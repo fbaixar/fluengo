@@ -1,0 +1,128 @@
+// Uma história do começo ao fim. Sem rede: o áudio e a gravação da conclusão vêm por props.
+import type { Story } from '@fluengo/contracts';
+import { useRef, useState } from 'react';
+import flui from '../../../../design/assets/flui-lendo.webp';
+import { SceneView } from './Scene.tsx';
+import { useTapGuard } from './tapGuard.ts';
+import { Title } from './Title.tsx';
+import type { StoryCompletedRequest } from './types.ts';
+import type { Speak } from './useNarration.ts';
+import './stories.css';
+
+export type { Speak };
+
+interface Props {
+  story: Story;
+  speak: Speak;
+  /**
+   * Chamado ao concluir. Se devolver uma promessa que falha, a tela oferece enviar de novo o
+   * mesmo evento.
+   */
+  onComplete: (event: StoryCompletedRequest) => void | Promise<unknown>;
+  onExit: () => void;
+  now?: () => Date;
+  newId?: () => string;
+}
+
+type Delivery = 'sending' | 'saved' | 'failed';
+
+function Reader({
+  story,
+  speak,
+  onComplete,
+  onExit,
+  now = () => new Date(),
+  newId = () => crypto.randomUUID(),
+}: Props) {
+  const [scene, setScene] = useState(0);
+  const [delivery, setDelivery] = useState<Delivery>();
+  /** Criado uma única vez: todo reenvio leva o mesmo `eventId`. */
+  const event = useRef<StoryCompletedRequest>(undefined);
+  const { guard } = useTapGuard();
+
+  const send = async () => {
+    setDelivery('sending');
+    try {
+      await onComplete(event.current!);
+      setDelivery('saved');
+    } catch {
+      setDelivery('failed');
+    }
+  };
+
+  const next = () => {
+    if (scene + 1 < story.scenes.length) return setScene(scene + 1);
+    if (event.current) return;
+    event.current = {
+      eventId: newId(),
+      course: story.course,
+      storyId: story.id,
+      occurredAt: now().toISOString(),
+    };
+    void send();
+  };
+
+  return (
+    <main className="st-screen">
+      <div className="st-top">
+        <button type="button" className="st-link" onClick={onExit}>
+          Sair da história
+        </button>
+        <span className="st-meta" lang={story.course}>
+          {story.title.target}
+        </span>
+      </div>
+      <progress
+        className="st-progress"
+        aria-label="Cenas lidas"
+        max={story.scenes.length}
+        value={delivery ? story.scenes.length : scene}
+      />
+      {scene === 0 && !delivery && (
+        <div className="st-intro">
+          <img src={flui} alt="" />
+          <p>Toque em uma frase para ver a tradução.</p>
+        </div>
+      )}
+      {delivery ? (
+        <div className="st-done">
+          <img src={flui} alt="" />
+          <Title>História concluída!</Title>
+          <p>{story.title.pt}</p>
+          {delivery === 'failed' ? (
+            <>
+              <p className="st-warning" role="alert">
+                Não foi possível guardar a conclusão. Confira a conexão e envie de novo.
+              </p>
+              <button type="button" className="st-button" onClick={guard(() => void send())}>
+                Enviar de novo
+              </button>
+            </>
+          ) : (
+            <p role="status">
+              {delivery === 'sending' ? 'Guardando a conclusão…' : 'Conclusão guardada.'}
+            </p>
+          )}
+          <div className="st-actions">
+            <button type="button" className="st-button st-primary" onClick={guard(onExit)}>
+              Voltar às histórias
+            </button>
+          </div>
+        </div>
+      ) : (
+        <SceneView
+          key={scene}
+          story={story}
+          index={scene}
+          speak={speak}
+          guard={guard}
+          onNext={next}
+        />
+      )}
+    </main>
+  );
+}
+
+export function StoryReader(props: Props) {
+  return <Reader key={props.story.id} {...props} />;
+}
