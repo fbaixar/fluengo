@@ -108,9 +108,10 @@ export function Shop({ flui, shop, onBuy, onFeed, onWear, onOpenNest, offline }:
   }
 
   function offer(itemId: string) {
+    if (!onFeed) return;
     void run(
       `feed:${itemId}`,
-      () => onFeed?.(itemId),
+      () => onFeed(itemId),
       () => setNotice({ kind: 'pending', text: 'Um instante…' }),
       () => setNotice({ kind: 'affection' }),
       () =>
@@ -122,10 +123,11 @@ export function Shop({ flui, shop, onBuy, onFeed, onWear, onOpenNest, offline }:
   }
 
   function useItem(category: ShopCategory, itemId: string | null) {
+    if (!onWear) return;
     const key = `wear:${category}:${itemId ?? 'none'}`;
     void run(
       key,
-      () => onWear?.(category, itemId),
+      () => onWear(category, itemId),
       () => setNotice({ kind: 'pending', text: 'Um instante…' }),
       () =>
         setNotice({
@@ -146,12 +148,15 @@ export function Shop({ flui, shop, onBuy, onFeed, onWear, onOpenNest, offline }:
     if (entry.blocked) {
       return <strong className="flui-shop__blocked">{blockedText(entry)}</strong>;
     }
+    if (!onBuy) {
+      return <strong className="flui-shop__blocked">Comprar indisponível agora.</strong>;
+    }
     const pending = isPending(`buy:${current.id}`);
     return (
       <button
         type="button"
         className={label === 'Comprar mais' ? 'flui-btn' : 'flui-btn flui-btn--primary'}
-        disabled={!onBuy || pending}
+        disabled={pending}
         onClick={() => purchase(current.id)}
       >
         {label} · {entry.cost} sementes
@@ -177,14 +182,18 @@ export function Shop({ flui, shop, onBuy, onFeed, onWear, onOpenNest, offline }:
       const gain = learningConfig.affection[current.price];
       return (
         <div className="flui-shop__actions">
-          <button
-            type="button"
-            className="flui-btn flui-btn--primary"
-            disabled={isPending(`feed:${current.id}`)}
-            onClick={() => offer(current.id)}
-          >
-            Oferecer · +{gain} de carinho
-          </button>
+          {onFeed ? (
+            <button
+              type="button"
+              className="flui-btn flui-btn--primary"
+              disabled={isPending(`feed:${current.id}`)}
+              onClick={() => offer(current.id)}
+            >
+              Oferecer · +{gain} de carinho
+            </button>
+          ) : (
+            <strong className="flui-shop__blocked">Oferecer indisponível agora.</strong>
+          )}
           {buyButton(entry, 'Comprar mais')}
         </div>
       );
@@ -200,6 +209,9 @@ export function Shop({ flui, shop, onBuy, onFeed, onWear, onOpenNest, offline }:
       }
       const nextItem = worn ? null : current.id;
       const label = worn ? 'Retirar' : current.category === 'ninho' ? 'Decorar' : 'Vestir';
+      if (!onWear) {
+        return <strong className="flui-shop__blocked">{label} indisponível agora.</strong>;
+      }
       return (
         <button
           type="button"
@@ -213,21 +225,7 @@ export function Shop({ flui, shop, onBuy, onFeed, onWear, onOpenNest, offline }:
     }
 
     if (!current.price) return null;
-    if (entry.blocked) {
-      return <strong className="flui-shop__blocked">{blockedText(entry)}</strong>;
-    }
-    if (entry.cost === null) return null;
-    const pending = isPending(`buy:${current.id}`);
-    return (
-      <button
-        type="button"
-        className="flui-btn flui-btn--primary"
-        disabled={!onBuy || pending}
-        onClick={() => purchase(current.id)}
-      >
-        Comprar · {entry.cost} sementes
-      </button>
-    );
+    return buyButton(entry, 'Comprar');
   }
 
   function shelfLabel(entry: ShopEntry): string {

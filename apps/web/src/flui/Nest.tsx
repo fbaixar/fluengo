@@ -38,8 +38,12 @@ const reactionPose: Record<string, string> = {
 };
 
 const nameRefused = 'Que tal outro nome para o seu filhote?';
+const nameRetry = 'Não deu para salvar o nome agora. Tente de novo.';
 
 function renameErrorMessage(error: unknown): string {
+  if (typeof error === 'string' && error.trim().toUpperCase() === 'NAME_REFUSED') {
+    return nameRefused;
+  }
   if (error && typeof error === 'object') {
     const maybe = error as {
       code?: unknown;
@@ -48,12 +52,17 @@ function renameErrorMessage(error: unknown): string {
     };
     const body = maybe.error && typeof maybe.error === 'object' ? maybe.error : maybe;
     const message = typeof body.message === 'string' ? body.message.trim() : '';
-    if (body.code === 'NAME_REFUSED') {
-      return /nome|letras/i.test(message) && message !== nameRefused ? message : nameRefused;
+    const refused =
+      body.code === 'NAME_REFUSED' ||
+      message.toUpperCase() === 'NAME_REFUSED' ||
+      (/nome/i.test(message) && /outro|escolh/i.test(message));
+    if (refused) {
+      return /nome|letras/i.test(message) && !/^name_refused$/i.test(message)
+        ? message
+        : nameRefused;
     }
-    if (/nome/i.test(message) && /outro|escolh/i.test(message)) return message;
   }
-  return nameRefused;
+  return nameRetry;
 }
 
 export function Nest({
@@ -70,6 +79,7 @@ export function Nest({
 }: NestProps) {
   const titleId = useId();
   const inputId = useId();
+  const nameReasonId = useId();
   const titleRef = useRef<HTMLHeadingElement>(null);
   const touchRef = useRef<HTMLButtonElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -85,8 +95,8 @@ export function Nest({
 
   useEffect(() => {
     setSavedName(flui.name);
-    setDraft(flui.name ?? '');
-    setDirty(false);
+    // O rascunho digitado só é sincronizado quando a pessoa ainda não mexeu no campo.
+    if (!dirty) setDraft(flui.name ?? '');
   }, [flui.name]);
 
   const displayName = fluiDisplayName(savedName);
@@ -129,6 +139,7 @@ export function Nest({
   );
 
   function pat() {
+    if (!onPat) return;
     gesture(
       touchRef.current,
       [
@@ -141,7 +152,7 @@ export function Nest({
     );
     void run(
       'pat',
-      () => onPat?.(),
+      () => onPat(),
       () => setNotice({ kind: 'pending', text: 'Um instante…' }),
       () => setNotice({ kind: 'pat' }),
       () =>
@@ -166,9 +177,10 @@ export function Nest({
   }
 
   function feed(itemId: string) {
+    if (!onFeed) return;
     void run(
       `feed:${itemId}`,
-      () => onFeed?.(itemId),
+      () => onFeed(itemId),
       () => setNotice({ kind: 'pending', text: 'Um instante…' }),
       () => setNotice({ kind: 'affection' }),
       () =>
@@ -180,10 +192,11 @@ export function Nest({
   }
 
   function wear(category: ShopCategory, itemId: string | null) {
+    if (!onWear) return;
     const key = `wear:${category}:${itemId ?? 'none'}`;
     void run(
       key,
-      () => onWear?.(category, itemId),
+      () => onWear(category, itemId),
       () => setNotice({ kind: 'pending', text: 'Um instante…' }),
       () => setNotice({ kind: 'wear', removed: itemId === null }),
       () =>
@@ -196,6 +209,7 @@ export function Nest({
 
   function saveName(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!onRename) return;
     const result = parseFluiName(draft);
     if (!result.ok) {
       setNotice(null);
@@ -203,10 +217,9 @@ export function Nest({
       return;
     }
     const name = result.name;
-    const previousSavedName = savedName;
     void run(
       'rename',
-      () => onRename?.(name),
+      () => onRename(name),
       () => setNotice({ kind: 'pending', text: 'Salvando…' }),
       () => {
         setSavedName(name);
@@ -215,7 +228,6 @@ export function Nest({
         setNotice({ kind: 'saved' });
       },
       (error) => {
-        setSavedName(previousSavedName);
         setDirty(true);
         setNotice({ kind: 'message', text: renameErrorMessage(error) });
       },
@@ -238,16 +250,22 @@ export function Nest({
         {heading}
       </h1>
       <div className="flui-habitat flui-nest__habitat">
-        <button
-          type="button"
-          ref={touchRef}
-          className="flui-nest__touch"
-          aria-label="Fazer carinho"
-          disabled={isPending('pat')}
-          onClick={pat}
-        >
-          <Companion stage={stage} wearing={flui.wearing} />
-        </button>
+        {onPat ? (
+          <button
+            type="button"
+            ref={touchRef}
+            className="flui-nest__touch"
+            aria-label="Fazer carinho"
+            disabled={isPending('pat')}
+            onClick={pat}
+          >
+            <Companion stage={stage} wearing={flui.wearing} />
+          </button>
+        ) : (
+          <div className="flui-nest__touch flui-nest__touch--static">
+            <Companion stage={stage} wearing={flui.wearing} />
+          </div>
+        )}
       </div>
       <p role="status" className="flui-nest__status">
         {status}
@@ -281,7 +299,11 @@ export function Nest({
         </div>
       )}
       {stage !== 'ovo' ? (
-        <form className="flui-nest__name" onSubmit={saveName}>
+        <form
+          className="flui-nest__name"
+          onSubmit={saveName}
+          aria-describedby={onRename ? undefined : nameReasonId}
+        >
           <label htmlFor={inputId}>Escolha o nome do Flui</label>
           <input
             id={inputId}
@@ -289,7 +311,7 @@ export function Nest({
             autoComplete="off"
             placeholder="Ex. Carlos"
             value={draft}
-            disabled={isPending('rename')}
+            disabled={!onRename || isPending('rename')}
             onChange={(event) => {
               setDraft(event.target.value);
               setDirty(true);
@@ -298,10 +320,15 @@ export function Nest({
           <output htmlFor={inputId} aria-live="polite" className="flui-nest__preview">
             {preview}
           </output>
+          {!onRename && (
+            <p id={nameReasonId} className="flui-nest__unavailable">
+              Salvar o nome não está disponível neste aparelho.
+            </p>
+          )}
           <button
             type="submit"
             className="flui-btn flui-btn--primary"
-            disabled={isPending('rename')}
+            disabled={!onRename || isPending('rename')}
           >
             Salvar nome
           </button>
