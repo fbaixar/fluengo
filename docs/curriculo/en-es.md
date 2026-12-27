@@ -1,4 +1,4 @@
-# Currículo de inglés para hispanohablantes: Pré-A1 y A1
+# Currículo de inglés para hispanohablantes: Pre-A1 y A1
 
 Inglés americano para personas adultas que hablan español colombiano. Son 10 unidades de 4 lecciones; la 4.ª lección de cada unidad es de repaso.
 
@@ -7,11 +7,11 @@ Inglés americano para personas adultas que hablan español colombiano. Son 10 u
 - Cada lección presenta de 5 a 8 ítems nuevos. Solo se evalúa lo que ya se enseñó.
 - El repaso no trae ítems ni gramática nueva: recombina lo anterior en otra situación.
 - Los nombres propios de personas y ciudades no cuentan como ítem nuevo.
-- Pré-A1: frases hechas y el verbo *be* en 1.ª y 2.ª persona. La 3.ª persona entra en la unidad 4.
+- Pre-A1: frases hechas y el verbo *be* en 1.ª y 2.ª persona. La 3.ª persona entra en la unidad 4.
 - A1: presente simple, *there is/are*, *can*, presente continuo y, al final, pasado y planes.
 - Toda la explicación y las instrucciones van en español colombiano con «tú», aunque en la calle se oiga también «usted».
 
-## Pré-A1
+## Pre-A1
 
 ### Unidad 1: Primeras conversaciones
 
@@ -21,7 +21,7 @@ Objetivo: saludar y presentarte.
 |---|---|---|---|---|---|
 | 1. Hola y adiós | Saludar y despedirte | hello, hi, good morning, good night, bye, goodbye, see you | Frases hechas | *h* aspirada | La *h* de *hello* es un soplo suave; no es la *j* fuerte del interior y no se omite como la *h* muda del español. *Good night* solo se usa al despedirte o antes de dormir. |
 | 2. ¿Cómo te llamas? | Decir y preguntar el nombre | my name is, I'm, what's your name?, nice to meet you, and, you | *I'm* = *I am*; *my* y *your* | Consonante final sin vocal extra | El sujeto es obligatorio: «Soy Valentina» es *I'm Valentina*, nunca *Am Valentina*. Haz sonar la consonante final de *nice*, *meet* y *name*; no la debilites ni la elimines. |
-| 3. ¿Cómo estás? | Preguntar y decir cómo estás | how are you?, fine, great, tired, not bad, thank you, thanks | *I'm* + adjetivo | *th* sorda | En *thank* y *thanks* la lengua va entre los dientes; no es *t* ni *s*. *I'm* sirve para «soy» y «estoy». |
+| 3. ¿Cómo estás? | Preguntar y decir cómo estás | how are you?, fine, great, tired, not bad, thank you, thanks | *I'm* + adjetivo | *th* sorda | En *thank* y *thanks* la punta de la lengua va entre los dientes de arriba y los de abajo; no es *t* ni *s*. *I'm* sirve para «soy» y «estoy». |
 | 4. Repaso: conociendo a alguien | Saludar, presentarte y despedirte en una sola conversación | Sin ítems nuevos | Recombinación | *h*, *th* y consonante final | *How are you?* muchas veces es solo un saludo y se responde con una frase corta. *Nice to meet you* equivale a «mucho gusto». |
 
 ### Unidad 2: Sobre ti
@@ -52,7 +52,7 @@ Objetivo: presentar a tu familia y señalar objetos cotidianos.
 
 | Lección | Objetivo comunicativo | Ítems nuevos | Gramática | Sonido | Contraste con el español |
 |---|---|---|---|---|---|
-| 1. Mi familia | Presentar a tus familiares | mother, father, sister, brother, this is, he's, she's | *he* y *she* con *be* | *th* sonora en *mother* | El *th* de *this*, *mother* y *father* es como la *d* suave del español entre vocales (*cada*, *lado*); al inicio de palabra la *d* española es más dura. La *sh* de *she* es un «shh» suave, no la *ch* de «chao». El sujeto no se omite: *He's my brother*. |
+| 1. Mi familia | Presentar a tus familiares | mother, father, sister, brother, this is, he's, she's | *he* y *she* con *be* | *th* sonora en *mother* | El *th* de *this*, *mother* y *father* lleva la punta de la lengua entre los dientes y vibra en la garganta, como la *d* suave del español entre vocales (*cada*, *lado*); al inicio de palabra la *d* española es más dura. La *sh* de *she* es un «shh» suave, no la *ch* de «chao». El sujeto no se omite: *He's my brother*. |
 | 2. Amigos e hijos | Hablar de otras personas | friend, son, daughter, husband, wife, his, her | Posesivos *his* y *her* | *gh* muda en *daughter* | En español «su» no dice si el dueño es hombre o mujer; en inglés *his* es de él y *her* es de ella. El posesivo sigue al dueño, no a la cosa poseída. *Daughter* se pronuncia sin *gh*. |
 | 3. ¿Qué es esto? | Decir el nombre de objetos y dónde están | what's this?, it's, a key, a bag, a phone, a book, where's…?, on the table | *it* para cosas; *a* antes de consonante | *i* corta en *it* y *this* | En español la llave es «ella» y el libro es «él»; en inglés los dos son *it*. El sujeto *it* no se omite: *It's a key*. *A bag* es «un bolso» (el que cargas); «bolsa» es la de compras. *A key* lleva artículo *a*; *the table* equivale a «la mesa». |
 | 4. Repaso: fotos y llaves | Mostrar fotos y encontrar cosas en casa | Sin ítems nuevos | Recombinación | *th* sonora y *h* aspirada | Elige entre *he*, *she* e *it* según si es persona o cosa. *His* y *her* dependen del dueño. |
@@ -76,7 +76,7 @@ Objetivo: describir dónde vives y pedir una dirección sencilla.
 
 | Lección | Objetivo comunicativo | Ítems nuevos | Gramática | Sonido | Contraste con el español |
 |---|---|---|---|---|---|
-| 1. Mi casa | Describir los cuartos de una casa | kitchen, bedroom, bathroom, living room, there is, there are, big, small | *there is* y *there are*; plural con *-s* | *th* sonora en *there* | «Hay» se dice *there is* (singular) o *there are* (plural), no *have*. El *th* de *there* es como la *d* suave de *cada* y *lado*; al inicio de palabra la *d* española es más dura. *Carpet* es «alfombra», no «carpeta». El plural *-s* no cambia el artículo como en español. No agregues *e* ante *s* + consonante: *small*, no «esmall». |
+| 1. Mi casa | Describir los cuartos de una casa | kitchen, bedroom, bathroom, living room, there is, there are, big, small | *there is* y *there are*; plural con *-s* | *th* sonora en *there* | «Hay» se dice *there is* (singular) o *there are* (plural), no *have*. El *th* de *there* lleva la punta de la lengua entre los dientes y vibra en la garganta, como la *d* suave de *cada* y *lado*; al inicio de palabra la *d* española es más dura. *Carpet* es «alfombra», no «carpeta». El plural *-s* no cambia el artículo como en español. No agregues *e* ante *s* + consonante: *small*, no «esmall». |
 | 2. En el barrio | Decir y preguntar qué hay cerca | supermarket, bank, pharmacy, bus stop, near, next to, is there…? | Preguntas con *is there* | *ph* con sonido de *f* | *Library* es «biblioteca», no «librería». No agregues *e* delante de la *s* inicial: *supermarket*, *stop*, *school*, *Spain*. *Pharmacy* se escribe con *ph* y suena con *f*. En Colombia, *bus stop* es «paradero» o «parada de bus». |
 | 3. ¿Cómo llego? | Pedir y dar indicaciones cortas | excuse me, go straight, turn left, turn right, corner, across from | Imperativo | *gh* muda en *straight* y *right* | *Excuse me* sirve para llamar la atención; *derecha* es *right* e *izquierda* es *left*. *Across from* es «enfrente de» o «al frente de». *Straight* y *right* no pronuncian la *gh*. Con tú se dice «disculpa», «sigue derecho» y «gira a la derecha». Para la esquina de la calle se dice *on the corner*, no *in the corner*. No agregues *e* ante *s* + consonante: *straight*, no «estraight». |
 | 4. Repaso: una visita a casa | Guiar a una visita hasta tu casa y mostrar los cuartos | Sin ítems nuevos | Recombinación | *th* y *r* | Encadena varias direcciones con *there is/are* y el vocabulario de la casa. |
@@ -89,7 +89,7 @@ Objetivo: pedir comida y bebida y pagar la cuenta.
 |---|---|---|---|---|---|
 | 1. En la cafetería | Pedir una bebida y algo de comer | coffee, tea, water, juice, sandwich, can I have…?, sure | Pedido con *Can I have* | *t* de *water* en el acento americano | *Can I have…?* equivale a «¿Me da…?». *Sure* es «claro» o «con gusto». En Colombia, *juice* es «jugo» y *tea* es «té». El *t* de *water* suena como un golpe rápido, parecido a la *r* suave de «caro», en el acento americano. |
 | 2. ¿Qué te gusta comer? | Decir qué comida te gusta y preguntar a alguien | like, chicken, fish, rice, beans, salad, don't like | *like* + sustantivo; *do* y *don't* | *i* corta en *chicken* y *fish* | En español la comida es el sujeto («me gusta el pollo», «me gustan el arroz y los frijoles»); en inglés la persona es el sujeto: *I like chicken*. No agregues *of*. *Beans* son «frijoles»; *rice* es «arroz». *Chicken* y *kitchen* se parecen, pero *kitchen* es «cocina». Para negar se usa *don't like*. |
-| 3. La cuenta, por favor | Hacer el pedido en el restaurante y pagar | menu, I'd like, would you like…?, anything else?, check, card, cash, or | *would like* como pedido educado | *l* muda en *would* | *I'd like…* equivale a «quisiera…», más amable que *I want*. *Check* es «la cuenta» y *cash* es «efectivo». *Assist* significa «ayudar» o «atender», no «asistir». *Would* no pronuncia la *l*. |
+| 3. La cuenta, por favor | Hacer el pedido en el restaurante y pagar | menu, I'd like, would you like…?, anything else?, check, card, cash, or | *would like* como pedido educado | *l* muda en *would* | *I'd like…* equivale a «quisiera…», más amable que *I want*. *Check* es «la cuenta» y *cash* es «efectivo». *Assist* es ayudar. Para asistir a una reunión se usa *attend*. *Would* no pronuncia la *l*. |
 | 4. Repaso: almuerzo con un colega | Hablar de gustos, hacer el pedido y pagar el almuerzo | Sin ítems nuevos | Recombinación | Vocales cortas y largas | Alterna *like* y *would like* sin confundir gusto general con pedido educado. |
 
 ### Unidad 4: Compras
