@@ -17,3 +17,10 @@
 
 - A1, U1. Em Armenia, como soam “lleva gafas” e “lleva una camisa azul” ao identificar alguém no terminal? Em Medellín, conferir a sequência “¿Qué más, parce? ¿Cómo vas?” e a resposta “Todo bien, ¿y vos?”.
 - A1, U2. Em Salento, comparar “¿Hay una habitación libre para hoy?” com “¿Tiene una habitación disponible?”. Em Boyacá e Pasto, conferir “otra cobija” e “La llave de la habitación no funciona” no atendimento. Em Pasto, conferir se “¿Ya probó otra vez?” soa natural vindo da recepção. Conferir também as ordens aceitas “No funciona la luz del baño” e, com ênfase, “Agua caliente no hay”.
+- A1, U3, casa. Em Bucaramanga, conferir usted entre pessoas que dividem a casa (“¿A qué hora se levanta mañana?”, traduzido por “você”) e “Entonces usted se ducha primero”.
+- A1, U3, trabalho. Conferir “Yo lo envío” diante de “Yo lo mando” no dia a dia de um escritório em Bogotá e se “taller”, sozinho, já faz pensar em conserto de carro.
+- A1, U3, rotina. Avaliar “trabajo desde casa” diante de “trabajo en casa” e a naturalidade das ordens aceitas “Trabajo los martes desde casa”, “Desayuno los martes temprano” e “A las siete es la reunión”.
+- A1, U4, feira. Conferir “una libra de papa” no singular, com “papas” também aceita, “banano” sem artigo em “¿Tiene banano?” e “¿Qué más?” como “Algo mais?” no balcão. Confirmar que a libra vale 500 gramas e se “medio kilo” soa menos comum que “una libra”.
+- A1, U4, pedidos. Avaliar “¿Me vende una libra de papa?”, “¿Me regala una libra de papa?” e “¿Podría regalarme…?”, todas aceitas.
+- A1, U4, comparação. Em Cali, conferir “El aguacate está maduro” e “¿Tiene aguacate para hoy?” para a fruta no ponto e se “maduro”, sozinho, faz pensar em plátano. Conferir também a ordem aceita “Es más caro el aguacate que el banano”.
+- A1, U4, troco. Em Pereira, comparar “las vueltas”, “la vuelta”, “la devuelta” e “el cambio”, todas aceitas, e avaliar “Me faltan mil pesos” ao avisar que o troco veio incompleto.
