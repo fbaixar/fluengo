@@ -1,0 +1,130 @@
+# Sobe tudo: docker compose -f infra/compose.yml up -d --build
+# As variáveis vêm de infra/.env (veja infra/.env.example).
+name: fluengo
+
+x-service: &service
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options:
+      max-size: '10m'
+      max-file: '3'
+
+x-database: &database # A senha vai em PGPASSWORD: assim ela pode ter qualquer caractere.
+  DATABASE_URL: postgres://fluengo@db:5432/fluengo
+  PGPASSWORD: ${POSTGRES_PASSWORD:?preencha POSTGRES_PASSWORD em infra/.env}
+
+services:
+  db:
+    <<: *service
+    image: postgres:17.12-alpine
+    environment:
+      POSTGRES_USER: fluengo
+      POSTGRES_DB: fluengo
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?preencha POSTGRES_PASSWORD em infra/.env}
+    command: postgres -c shared_buffers=128MB -c max_connections=40
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    shm_size: 128mb
+    mem_limit: 512m
+    networks: [db]
+    healthcheck:
+      # Por TCP: o servidor provisório da primeira partida só atende no socket.
+      test: ['CMD', 'pg_isready', '-h', '127.0.0.1', '-U', 'fluengo', '-d', 'fluengo']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # Passo único: aplica as migrações e termina. A API só sobe se ele der certo.
+  migrate:
+    <<: *service
+    image: ${COMPOSE_PROJECT_NAME:-fluengo}-api
+    pull_policy: never
+    restart: 'no'
+    command: ['node', 'apps/api/src/db/migrate.ts']
+    environment: *database
+    healthcheck:
+      disable: true
+    mem_limit: 256m
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    networks: [db]
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    <<: *service
+    image: ${COMPOSE_PROJECT_NAME:-fluengo}-api
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+      target: api
+    environment:
+      <<: *database
+      HOST: 0.0.0.0
+      PORT: '3000'
+      CONTENT_DIR: /app/content
+      APP_ORIGIN: ${APP_ORIGIN:-https://${DOMAIN:?preencha DOMAIN em infra/.env}}
+      # Só o Caddy, no endereço fixo abaixo, pode dizer qual é o IP do visitante.
+      TRUST_PROXY: ${WEB_SUBNET_PREFIX:-172.30.11}.2
+      SMTP_HOST: ${SMTP_HOST:?preencha SMTP_HOST em infra/.env}
+      SMTP_PORT: ${SMTP_PORT:-}
+      SMTP_SECURE: ${SMTP_SECURE:-false}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      MAIL_FROM: ${MAIL_FROM:?preencha MAIL_FROM em infra/.env}
+    mem_limit: 512m
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    networks: [db, web]
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+
+  caddy:
+    <<: *service
+    image: ${COMPOSE_PROJECT_NAME:-fluengo}-web
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+      target: web
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-${DOMAIN:?preencha DOMAIN em infra/.env}}
+      DOMAIN: ${DOMAIN}
+      # Só atende o www (redirecionando) se o dono preencher WWW_ADDRESS.
+      WWW_ADDRESS: ${WWW_ADDRESS:-http://www.invalid}
+    ports:
+      - '${HTTP_PORT:-80}:80'
+      - '${HTTPS_PORT:-443}:443'
+      - '${HTTPS_PORT:-443}:443/udp'
+    volumes:
+      - caddy-data:/data
+      - caddy-config:/config
+    mem_limit: 128m
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    networks:
+      web:
+        ipv4_address: ${WEB_SUBNET_PREFIX:-172.30.11}.2
+    depends_on:
+      api:
+        condition: service_healthy
+
+networks:
+  # Sem saída para a internet.
+  db:
+    internal: true
+  web:
+    ipam:
+      config:
+        - subnet: ${WEB_SUBNET_PREFIX:-172.30.11}.0/24
+          # Os endereços automáticos ficam na metade de cima; o do Caddy fica reservado.
+          ip_range: ${WEB_SUBNET_PREFIX:-172.30.11}.128/25
+
+volumes:
+  db-data:
+  caddy-data:
+  caddy-config:

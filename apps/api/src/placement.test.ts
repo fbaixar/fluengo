@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
+  accountExportResponseSchema,
   apiErrorSchema,
   placementAnswerResponseSchema,
   placementStartResponseSchema,
@@ -198,13 +199,49 @@ describe('quem responde', () => {
     expect(placement_attempts).toHaveLength(1);
   });
 
-  it('a exportação traz o teste, e excluir a conta o apaga', async () => {
+  // As perguntas voltam em retestes: a exportação nunca diz o que foi acerto.
+  it.each<Mode>(['right', 'wrong', 'dontKnow'])(
+    'durante e depois do teste, a exportação traz o que se respondeu (%s), sem o acerto',
+    async (mode) => {
+      const ana = { cookie: (await t.register('ana@example.com')).cookie };
+      const exported = async () => {
+        const reply = await t.request('GET', '/account/export', ana);
+        expect(reply.text).not.toMatch(/correct|answerId|nextId/i);
+        return accountExportResponseSchema.parse(reply.body).events;
+      };
+      const event = (answers: unknown[], rest: object = {}) => ({
+        kind: 'placement',
+        course: 'en',
+        startedAt: expect.any(String),
+        answers,
+        ...rest,
+      });
+      const first = await start('en', ana);
+      const given: unknown[] = [];
+      expect(await exported()).toEqual([event(given)]);
+      let question = first.question;
+      for (;;) {
+        const body = answerFor('en', first.attemptId, question, mode);
+        const reply = await answer(body, ana);
+        const next = placementAnswerResponseSchema.parse(reply.body);
+        const { questionId, optionId, dontKnow } = body as Record<string, unknown>;
+        given.push(mode === 'dontKnow' ? { questionId, dontKnow } : { questionId, optionId });
+        if (next.done) {
+          const { level, suggestedLessonId } = next;
+          expect(await exported()).toEqual([
+            event(given, { result: { level, suggestedLessonId } }),
+          ]);
+          break;
+        }
+        expect(await exported()).toEqual([event(given)]);
+        question = next.question;
+      }
+    },
+  );
+
+  it('excluir a conta apaga o teste', async () => {
     const ana = { cookie: (await t.register('ana@example.com')).cookie };
     await finish('en', 'right', ana);
-    const exported = await t.request('GET', '/account/export', ana);
-    expect(exported.body.events).toContainEqual(
-      expect.objectContaining({ kind: 'placement', course: 'en' }),
-    );
     const gone = await t.request('DELETE', '/account', {
       ...ana,
       body: { password: 'senha-segura-1' },
