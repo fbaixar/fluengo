@@ -299,6 +299,25 @@ describe('números na fala', () => {
   });
 
   it.each([
+    ['5:05', 'cinco e cinco'],
+    ['20:05', 'vinte e cinco'],
+    ['25', 'vinte e cinco'],
+  ])('aceita minutos de 1 a 9 sem quebrar o cardinal: %s = %s', (digits, words) => {
+    expect(say('pt-BR', digits, words)).toBe('correct');
+    expect(say('pt-BR', words, digits)).toBe('correct');
+  });
+
+  it.each([
+    ['5:05', 'cinco e seis'],
+    ['20:05', 'vinte e seis'],
+    ['20:05', 'cinco e cinco'],
+    ['25', 'dois mil e cinco'],
+  ])('recusa minuto ou cardinal diferente: %s ≠ %s', (target, transcript) => {
+    expect(say('pt-BR', target, transcript)).toBe('incorrect');
+    expect(say('pt-BR', transcript, target)).toBe('incorrect');
+  });
+
+  it.each([
     ['cinco e meia', '5:15'],
     ['cinco horas', '5:30'],
     ['cinco e quinze', '5:45'],

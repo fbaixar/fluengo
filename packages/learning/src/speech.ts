@@ -249,10 +249,7 @@ function portugueseTimes(words: Words): string[] {
         : undefined;
   if (named !== undefined) {
     if (words.length === 2) add(named, 0);
-    else if (words.length >= 3 && words[2] === 'e') {
-      const minutes = ptMinutes(words.slice(3));
-      if (minutes !== undefined && minutes >= 10) add(named, minutes);
-    }
+    else if (words.length >= 3 && words[2] === 'e') add(named, ptMinutes(words.slice(3)));
   }
   if (words.at(-1) === 'hora' || words.at(-1) === 'horas') {
     add(ptHour(words.slice(0, -1)), 0);
@@ -261,8 +258,7 @@ function portugueseTimes(words: Words): string[] {
     if (words[at] !== 'e') continue;
     const hour = ptHour(words.slice(0, at));
     if (hour === undefined) continue;
-    const minutes = ptMinutes(words.slice(at + 1));
-    if (minutes !== undefined && minutes >= 10) add(hour, minutes);
+    add(hour, ptMinutes(words.slice(at + 1)));
   }
   const para = words.indexOf('para');
   if (para > 0 && para < words.length - 1) {
