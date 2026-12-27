@@ -1,0 +1,289 @@
+{
+  "id": "pt-BR-a1-u06-l04",
+  "unitId": "pt-BR-a1-u06",
+  "order": 4,
+  "title": "Revisión · Mensajes de fin de semana",
+  "goal": "Cierra el plan del fin de semana.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-BR-v202",
+      "target": "Tempo livre",
+      "pt": "Tiempo libre",
+      "example": "No tempo livre, gosto de ouvir música.",
+      "examplePt": "En el tiempo libre, me gusta escuchar música."
+    },
+    {
+      "id": "pt-BR-v203",
+      "target": "Ouvir música",
+      "pt": "Escuchar música",
+      "example": "Gosto de ouvir música em casa.",
+      "examplePt": "Me gusta escuchar música en casa."
+    },
+    {
+      "id": "pt-BR-v210",
+      "target": "Vamos ao cinema?",
+      "pt": "¿Vamos al cine?",
+      "example": "Vamos ao cinema no sábado?",
+      "examplePt": "¿Vamos al cine el sábado?"
+    },
+    {
+      "id": "pt-BR-v211",
+      "target": "A gente vai junto",
+      "pt": "Vamos juntos (informal)",
+      "example": "Pode ser. A gente vai junto.",
+      "examplePt": "Puede ser. Vamos juntos."
+    },
+    {
+      "id": "pt-BR-v212",
+      "target": "Topa?",
+      "pt": "¿Te animas?",
+      "example": "Topa um filme no sábado?",
+      "examplePt": "¿Te animas con una película el sábado?"
+    },
+    {
+      "id": "pt-BR-v216",
+      "target": "Na porta do cinema",
+      "pt": "En la puerta del cine",
+      "example": "Te busco na porta do cinema.",
+      "examplePt": "Paso por ti en la puerta del cine."
+    },
+    {
+      "id": "pt-BR-v217",
+      "target": "No fim de semana",
+      "pt": "El fin de semana",
+      "example": "No fim de semana, vou viajar para a praia.",
+      "examplePt": "El fin de semana voy a viajar a la playa."
+    },
+    {
+      "id": "pt-BR-v223",
+      "target": "Levo um casaco",
+      "pt": "Llevo un abrigo",
+      "example": "Está frio. Levo um casaco.",
+      "examplePt": "Hace frío. Llevo un abrigo."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Lívia",
+          "target": "Oi, Mateo! Vamos ao cinema no fim de semana?",
+          "pt": "¡Hola, Mateo! ¿Vamos al cine el fin de semana?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Pode ser! A gente vai junto?",
+          "pt": "¡Puede ser! ¿Vamos juntos?"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Vai. Te busco às sete na porta do cinema?",
+          "pt": "Sí. ¿Paso por ti a las siete en la puerta del cine?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Pode ser. Mas está frio. Levo um casaco?",
+          "pt": "Puede ser. Pero hace frío. ¿Llevo un abrigo?"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Está frio. Levo um casaco também.",
+          "pt": "Hace frío. Llevo un abrigo también."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Combinado!",
+          "pt": "¡Trato hecho!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "No fim de semana vou viajar para a praia.",
+      "prompt": "¿Qué plan tiene la persona?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ir al cine el sábado"
+        },
+        {
+          "id": "b",
+          "text": "Quedarse en casa"
+        },
+        {
+          "id": "c",
+          "text": "Viajar a la playa el fin de semana"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Escucha el plan que sigue a «vou».",
+      "explain": "«Vou viajar para a praia» es voy a viajar a la playa."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Un amigo te invita: «Vamos ao cinema?». ¿Qué preguntas para saber si van juntos?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A gente vai junto?"
+        },
+        {
+          "id": "b",
+          "text": "Vamos ao cinema?"
+        },
+        {
+          "id": "c",
+          "text": "Te busco às sete?"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Piensa en cómo preguntar si van juntos.",
+      "explain": "«A gente vai junto?» pregunta si van juntos."
+    },
+    {
+      "id": "s04",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Vamos ao cinema?",
+          "pt": "¿Vamos al cine?"
+        },
+        {
+          "target": "A gente vai junto",
+          "pt": "Vamos juntos"
+        },
+        {
+          "target": "Topa?",
+          "pt": "¿Te animas?"
+        },
+        {
+          "target": "Combinar",
+          "pt": "Coordinar"
+        },
+        {
+          "target": "Na porta do cinema",
+          "pt": "En la puerta del cine"
+        }
+      ],
+      "hint": "Relaciona cada expresión con su significado.",
+      "explain": "«Topa?» es ¿te animas? y «combinar» es coordinar."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Topa?",
+      "pt": "¿Te animas?",
+      "note": "«Topa?» es informal; para aceptar se puede decir «Pode ser!» o «Vamos!»."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "¿Vamos al cine el fin de semana?",
+      "tokens": [
+        "ao",
+        "Vamos",
+        "fim",
+        "cinema",
+        "no",
+        "de",
+        "semana"
+      ],
+      "answers": [
+        [
+          "Vamos",
+          "ao",
+          "cinema",
+          "no",
+          "fim",
+          "de",
+          "semana"
+        ]
+      ],
+      "hint": "Empieza por la invitación y termina por el tiempo.",
+      "explain": "«Vamos ao cinema no fim de semana?» es ¿vamos al cine el fin de semana?; «ao» = a + o."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Escribe en portugués: «Voy a viajar el fin de semana».",
+      "accepted": [
+        "Vou viajar no fim de semana.",
+        "Eu vou viajar no fim de semana.",
+        "Vou viajar no final de semana.",
+        "Eu vou viajar no final de semana.",
+        "No fim de semana vou viajar.",
+        "No fim de semana eu vou viajar.",
+        "No final de semana vou viajar.",
+        "No final de semana eu vou viajar."
+      ],
+      "hint": "Usa «vou viajar» y «no fim de semana»; el sujeto «eu» es opcional.",
+      "explain": "«Vou viajar no fim de semana» es voy a viajar el fin de semana."
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "Vas a la playa y hace frío. ¿Qué dices?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Está calor. Levo um casaco."
+        },
+        {
+          "id": "b",
+          "text": "Está frio. Levo um casaco."
+        },
+        {
+          "id": "c",
+          "text": "Está frio. Não levo casaco."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Fíjate en el clima y en la ropa.",
+      "explain": "«Está frio» es hace frío y «levo um casaco» es llevo un abrigo."
+    },
+    {
+      "id": "s09",
+      "type": "speak",
+      "target": "No fim de semana, vou viajar para a praia. Levo um casaco.",
+      "pt": "El fin de semana voy a viajar a la playa. Llevo un abrigo.",
+      "hint": "Haz nasal la vocal de «fim» y pronuncia la o final de «casaco» como u.",
+      "explain": "«Fim» suena nasal; la o final suena como u."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "falso-cognato",
+      "title": "Repaso de tiempo libre y planes",
+      "body": "«Gostar de» + infinitivo: gosto de ouvir música. «Vamos ao cinema?» es una invitación; «topa?» es ¿te animas?; «a gente vai junto» es vamos juntos. «Vai chover» es va a llover; «está calor/frio» es hace calor/frío. «No fim de semana» es el fin de semana."
+    },
+    {
+      "id": "s11",
+      "type": "listen",
+      "target": "Vai chover no fim de semana?",
+      "prompt": "¿Qué pregunta la persona?",
+      "options": [
+        {
+          "id": "a",
+          "text": "¿Hace frío el fin de semana?"
+        },
+        {
+          "id": "b",
+          "text": "¿Vamos a la playa el fin de semana?"
+        },
+        {
+          "id": "c",
+          "text": "¿Va a llover el fin de semana?"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Escucha el verbo que sigue a «vai».",
+      "explain": "«Vai chover» es va a llover."
+    }
+  ]
+}
