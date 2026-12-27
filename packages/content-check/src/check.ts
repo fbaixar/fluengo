@@ -1,0 +1,269 @@
+// Valida content/: formato, IDs, ordem, referências e regras contáveis de docs/CONTEUDO.md.
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { courseSchema, lessonSchema, unitSchema } from '@fluengo/contracts';
+import type { Lesson, Step, Unit, Vocabulary } from '@fluengo/contracts';
+import { z } from 'zod';
+
+export interface Problem {
+  file: string;
+  step?: string;
+  reason: string;
+}
+export interface Report {
+  files: number;
+  errors: Problem[];
+}
+
+type Fail = (reason: string, step?: string) => void;
+
+const ptBr = z.locales.pt().localeError;
+const two = (n: number) => String(n).padStart(2, '0');
+/** Compara texto sem maiúsculas nem pontuação. */
+const plain = (value: string) =>
+  value
+    .normalize('NFC')
+    .toLowerCase()
+    .replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ')
+    .trim();
+const hasRepeated = (values: string[]) => new Set(values).size !== values.length;
+
+function listJson(root: string): string[] {
+  if (!existsSync(root)) return [];
+  return readdirSync(root, { recursive: true, encoding: 'utf8' })
+    .map((path) => path.replaceAll('\\', '/'))
+    .filter((path) => path.endsWith('.json'))
+    .sort();
+}
+
+export function checkContent(root: string): Report {
+  const paths = listJson(root);
+  const errors: Problem[] = [];
+  const failAt =
+    (file: string): Fail =>
+    (reason, step) =>
+      void errors.push(step ? { file, step, reason } : { file, reason });
+
+  const data = new Map<string, unknown>();
+  for (const file of paths) {
+    try {
+      data.set(file, JSON.parse(readFileSync(join(root, file), 'utf8').replace(/^\uFEFF/, '')));
+    } catch (error) {
+      failAt(file)(`JSON inválido: ${(error as Error).message}`);
+    }
+  }
+
+  /** Devolve o valor validado, ou registra cada problema de formato. */
+  function parse<T>(schema: z.ZodType<T>, file: string): T | undefined {
+    if (!data.has(file)) return undefined;
+    const raw = data.get(file);
+    const result = schema.safeParse(raw, { error: ptBr });
+    if (result.success) return result.data;
+    for (const issue of result.error.issues) {
+      const [first, index] = issue.path;
+      const step =
+        first === 'steps' && typeof index === 'number'
+          ? (raw as { steps: { id?: unknown }[] }).steps[index]?.id
+          : undefined;
+      const where = issue.path.join('.') || '(raiz)';
+      failAt(file)(`${where}: ${issue.message}`, typeof step === 'string' ? step : undefined);
+    }
+    return undefined;
+  }
+
+  const courses = new Set<string>();
+  const unitDirs = new Set<string>();
+  for (const file of paths) {
+    const match =
+      /^(en|es-CO)\/(?:(course\.json|placement\.json|stories\/[^/]+\.json)|((?:pre-a1|a1)\/unit-\d{2})\/(?:unit|lesson-\d{2})\.json)$/.exec(
+        file,
+      );
+    if (!match) {
+      failAt(file)('caminho fora do formato de docs/CONTEUDO.md');
+      continue;
+    }
+    const [, course, , unitDir] = match;
+    courses.add(course!);
+    if (unitDir) unitDirs.add(`${course}/${unitDir}`);
+  }
+
+  const levels = new Map<string, string[]>();
+  for (const id of courses) {
+    const file = `${id}/course.json`;
+    if (!paths.includes(file)) {
+      failAt(file)('falta o course.json deste curso');
+      continue;
+    }
+    const course = parse(courseSchema, file);
+    if (!course) continue;
+    if (course.id !== id) failAt(file)(`id: deve ser "${id}", como a pasta`);
+    levels.set(id, course.levels);
+  }
+
+  // Ordem de estudo: pre-a1 antes de a1, unidades em sequência.
+  const order = (dir: string) => dir.replace('/a1/', '/b-a1/').replace('/pre-a1/', '/a-pre-a1/');
+  const known = new Map<string, Map<string, Vocabulary>>();
+  const taught = new Map<string, Set<string>>();
+
+  for (const dir of [...unitDirs].sort((a, b) => order(a).localeCompare(order(b)))) {
+    const [course, level, folder] = dir.split('/') as [string, string, string];
+    const number = Number(folder.slice(-2));
+    const unitFile = `${dir}/unit.json`;
+    const lessonFiles = paths.filter((p) => p.startsWith(`${dir}/lesson-`));
+    if (!paths.includes(unitFile)) {
+      failAt(unitFile)('falta o unit.json desta unidade');
+    }
+    const unit: Unit | undefined = parse(unitSchema, unitFile);
+
+    // O documento só mostra o inglês; aceita "es-co-…" e "es-CO-…".
+    const unitIds = [course, course.toLowerCase()].map((c) => `${c}-${level}-u${two(number)}`);
+    const unitId = unit && unitIds.includes(unit.id) ? unit.id : undefined;
+
+    if (unit) {
+      const fail = failAt(unitFile);
+      if (!unitId) fail(`id: deve ser "${unitIds.at(-1)}"`);
+      if (unit.course !== course) fail(`course: deve ser "${course}", como a pasta`);
+      if (unit.level !== level) fail(`level: deve ser "${level}", como a pasta`);
+      if (unit.order !== number) fail(`order: deve ser ${number}, como a pasta`);
+      if (levels.get(course)?.includes(level) === false) {
+        fail(`level: "${level}" não está em levels do course.json`);
+      }
+      unit.lessons.forEach((id, i) => {
+        const name = `lesson-${two(i + 1)}.json`;
+        if (!paths.includes(`${dir}/${name}`)) fail(`lessons: "${id}" pede o arquivo ${name}`);
+      });
+    }
+
+    const vocabulary = known.get(course) ?? new Map<string, Vocabulary>();
+    const targets = taught.get(course) ?? new Set<string>();
+    known.set(course, vocabulary);
+    taught.set(course, targets);
+
+    for (const file of lessonFiles) {
+      const fail = failAt(file);
+      const position = Number(file.slice(-7, -5));
+      if (unit && position > unit.lessons.length) {
+        fail('lição não está em lessons do unit.json');
+      }
+      const lesson = parse(lessonSchema, file);
+      if (!lesson) continue;
+
+      const prefix = unit?.id ?? unitIds.at(-1)!;
+      const expected = unit?.lessons[position - 1] ?? `${prefix}-l${two(position)}`;
+      if (lesson.id !== expected || lesson.id !== `${prefix}-l${two(position)}`) {
+        fail(`id: deve ser "${prefix}-l${two(position)}", igual em lessons do unit.json`);
+      }
+      if (lesson.unitId !== prefix) fail(`unitId: deve ser "${prefix}"`);
+      if (lesson.order !== position) fail(`order: deve ser ${position}, como o arquivo`);
+
+      const isReview = !!unit && unit.lessons.length > 1 && position === unit.lessons.length;
+      checkVocabulary(lesson, isReview, vocabulary, targets, fail);
+      checkSteps(lesson.steps, fail);
+    }
+  }
+
+  return { files: paths.length, errors };
+}
+
+function checkVocabulary(
+  lesson: Lesson,
+  isReview: boolean,
+  vocabulary: Map<string, Vocabulary>,
+  targets: Set<string>,
+  fail: Fail,
+) {
+  if (hasRepeated(lesson.vocabulary.map((v) => v.id))) fail('vocabulary: id repetido na lição');
+  if (hasRepeated(lesson.vocabulary.map((v) => plain(v.target)))) {
+    fail('vocabulary: target repetido na lição');
+  }
+
+  let fresh = 0;
+  for (const item of lesson.vocabulary) {
+    const earlier = vocabulary.get(item.id);
+    const fields = ['target', 'pt', 'example', 'examplePt'] as const;
+    if (earlier && fields.some((field) => earlier[field] !== item[field])) {
+      fail(`vocabulary: o id "${item.id}" já existe com outros dados`);
+    }
+    if (!earlier && !targets.has(plain(item.target))) {
+      fresh += 1;
+      if (isReview) fail(`vocabulary: lição de revisão não traz palavra nova ("${item.target}")`);
+    }
+  }
+  if (!isReview && (fresh < 5 || fresh > 8)) {
+    fail(`vocabulary: são 5 a 8 palavras ou expressões novas, há ${fresh}`);
+  }
+
+  for (const item of lesson.vocabulary) {
+    vocabulary.set(item.id, item);
+    targets.add(plain(item.target));
+  }
+  for (const step of lesson.steps) {
+    if (step.type !== 'teach') continue;
+    const target = plain(step.target);
+    if (isReview && !targets.has(target)) {
+      fail(`lição de revisão não ensina conteúdo novo ("${step.target}")`, step.id);
+    }
+    targets.add(target);
+  }
+}
+
+function checkSteps(steps: Step[], fail: Fail) {
+  const count = (type: Step['type']) => steps.filter((s) => s.type === type).length;
+  if (steps.length < 10 || steps.length > 14) {
+    fail(`são 10 a 14 passos por lição, há ${steps.length}`);
+  }
+  if (count('tip') > 2) fail(`no máximo 2 passos tip, há ${count('tip')}`);
+  for (const type of ['listen', 'speak', 'dialogue'] as const) {
+    if (count(type) === 0) fail(`falta ao menos 1 passo ${type}`);
+  }
+  if (count('order') + count('type') === 0) fail('falta ao menos 1 passo order ou type');
+
+  const positions: number[] = [];
+  steps.forEach((step, i) => {
+    if (step.id !== `s${two(i + 1)}`) fail(`id: deve ser "s${two(i + 1)}"`, step.id);
+    checkStep(step, (reason) => fail(reason, step.id));
+    if (step.type === 'choose' || step.type === 'listen') {
+      const position = step.options.findIndex((o) => o.id === step.answerId);
+      if (position >= 0) positions.push(position);
+    }
+  });
+  if (positions.length >= 3 && new Set(positions).size === 1) {
+    fail('varie a posição da resposta correta em choose e listen');
+  }
+}
+
+function checkStep(step: Step, fail: (reason: string) => void) {
+  if ((step.type === 'speak' || step.type === 'listen') && /…|\.{3}/.test(step.target)) {
+    fail('target: não use reticências, o áudio e a fala precisam da frase completa');
+  }
+  switch (step.type) {
+    case 'choose':
+    case 'listen':
+      if (hasRepeated(step.options.map((o) => o.id))) fail('options: id repetido');
+      if (hasRepeated(step.options.map((o) => plain(o.text)))) fail('options: texto repetido');
+      if (!step.options.some((o) => o.id === step.answerId)) {
+        fail(`answerId: "${step.answerId}" não é uma das opções`);
+      }
+      return;
+    case 'order':
+      for (const answer of step.answers) {
+        const left = [...step.tokens];
+        for (const token of answer) {
+          const at = left.indexOf(token);
+          if (at < 0) {
+            fail(`answers: falta o token "${token}" em tokens`);
+            break;
+          }
+          left.splice(at, 1);
+        }
+        if (answer.join('\n') === step.tokens.join('\n')) {
+          fail('tokens: devem vir embaralhados, não na ordem de uma resposta');
+        }
+      }
+      return;
+    case 'match':
+      for (const side of ['target', 'pt'] as const) {
+        if (hasRepeated(step.pairs.map((p) => plain(p[side])))) fail(`pairs: ${side} repetido`);
+      }
+  }
+}
