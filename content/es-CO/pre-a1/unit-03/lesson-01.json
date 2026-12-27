@@ -1,0 +1,240 @@
+{
+  "id": "es-co-pre-a1-u03-l01",
+  "unitId": "es-co-pre-a1-u03",
+  "order": 1,
+  "title": "Um endereço em Bogotá",
+  "goal": "Pergunte por um endereço.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-co-v036",
+      "target": "calle",
+      "pt": "rua",
+      "example": "Vivo en la calle diez.",
+      "examplePt": "Moro na rua dez."
+    },
+    {
+      "id": "es-co-v037",
+      "target": "carrera",
+      "pt": "carrera, via que cruza as calles",
+      "example": "Queda en la carrera quinta.",
+      "examplePt": "Fica na carrera quinta."
+    },
+    {
+      "id": "es-co-v038",
+      "target": "dirección",
+      "pt": "endereço",
+      "example": "¿Me da la dirección, por favor?",
+      "examplePt": "Pode me dar o endereço, por favor?"
+    },
+    {
+      "id": "es-co-v039",
+      "target": "esquina",
+      "pt": "esquina",
+      "example": "Queda en la esquina.",
+      "examplePt": "Fica na esquina."
+    },
+    {
+      "id": "es-co-v040",
+      "target": "¿dónde queda?",
+      "pt": "onde fica?",
+      "example": "¿Dónde queda la calle diez?",
+      "examplePt": "Onde fica a rua dez?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "calle",
+      "pt": "rua",
+      "note": "Palavra feminina: la calle."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "carrera",
+      "pt": "carrera, via que cruza as calles",
+      "note": "Em endereços colombianos, não tem nada a ver com profissão."
+    },
+    {
+      "id": "s03",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Ruas com número",
+      "body": "Em Bogotá, muitas vias têm número. Em geral, as calles vão de leste a oeste e as carreras de norte a sul. Em “Calle 10 # 5-20”, o lugar fica na calle 10, perto da carrera 5."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "dirección",
+      "pt": "endereço",
+      "note": "Palavra feminina: la dirección."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "¿dónde queda?",
+      "pt": "onde fica?",
+      "note": "Para localizar um lugar, use quedar: ¿Dónde queda? Queda en la esquina."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "esquina",
+      "pt": "esquina"
+    },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Marta",
+          "target": "Buenos días. ¿Me da la dirección de la panadería?",
+          "pt": "Bom dia. Pode me dar o endereço da padaria?"
+        },
+        {
+          "speaker": "Nico",
+          "target": "Claro. Calle diez con carrera quinta.",
+          "pt": "Claro. Rua dez com a carrera quinta."
+        },
+        {
+          "speaker": "Marta",
+          "target": "¿Queda en la esquina?",
+          "pt": "Fica na esquina?"
+        },
+        {
+          "speaker": "Nico",
+          "target": "Sí, en la esquina.",
+          "pt": "Sim, na esquina."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "¿Me da la dirección, por favor?",
+      "prompt": "O que a pessoa está pedindo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Um café preto"
+        },
+        {
+          "id": "b",
+          "text": "O endereço"
+        },
+        {
+          "id": "c",
+          "text": "O preço"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Ouça a palavra que vem depois de ¿Me da…?",
+      "explain": "Dirección é endereço. Com ¿Me da…?, a pessoa pede que o informem."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "Você quer saber onde fica um lugar. Qual pergunta serve?",
+      "options": [
+        {
+          "id": "a",
+          "text": "¿Cuánto vale?"
+        },
+        {
+          "id": "b",
+          "text": "¿De dónde es?"
+        },
+        {
+          "id": "c",
+          "text": "¿Dónde queda?"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Duas opções têm dónde. Veja qual verbo fala de localização.",
+      "explain": "¿Dónde queda? pergunta a localização. ¿De dónde es? pergunta a origem de uma pessoa."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "Fica na esquina.",
+      "tokens": [
+        "esquina",
+        "en",
+        "queda",
+        "la"
+      ],
+      "answers": [
+        [
+          "queda",
+          "en",
+          "la",
+          "esquina"
+        ],
+        [
+          "en",
+          "la",
+          "esquina",
+          "queda"
+        ]
+      ],
+      "hint": "A preposição vem antes do artigo.",
+      "explain": "Queda en indica onde algo está. Esquina é feminina e pede la."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "Pode me dar o endereço, por favor?",
+      "accepted": [
+        "¿Me da la dirección, por favor?",
+        "Por favor, ¿me da la dirección?",
+        "¿Me regala la dirección, por favor?",
+        "Por favor, ¿me regala la dirección?",
+        "¿Me puede dar la dirección, por favor?"
+      ],
+      "hint": "Use a forma de pedir que você já aprendeu na padaria.",
+      "explain": "¿Me da…? serve para pedir uma informação. É la dirección porque se trata de um endereço específico."
+    },
+    {
+      "id": "s12",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "calle",
+          "pt": "rua"
+        },
+        {
+          "target": "carrera",
+          "pt": "via que cruza as calles"
+        },
+        {
+          "target": "dirección",
+          "pt": "endereço"
+        },
+        {
+          "target": "¿dónde queda?",
+          "pt": "onde fica?"
+        }
+      ],
+      "hint": "Comece pela pergunta e depois pelo que se anota em uma carta.",
+      "explain": "Calle e carrera são vias que se cruzam. A dirección combina as duas com números."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "O rr de carrera",
+      "body": "Em carrera, a ponta da língua vibra várias vezes no rr. Com um toque só, você diz outra coisa. Compare: caro, com um toque, e carro, com vibração."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "¿Dónde queda la carrera quinta?",
+      "pt": "Onde fica a carrera quinta?",
+      "hint": "Vibre a língua no rr e suba o tom na pergunta.",
+      "explain": "Dónde queda abre a pergunta sobre localização, e carrera pede o rr forte."
+    }
+  ]
+}

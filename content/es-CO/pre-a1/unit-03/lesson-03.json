@@ -1,0 +1,239 @@
+{
+  "id": "es-co-pre-a1-u03-l03",
+  "unitId": "es-co-pre-a1-u03",
+  "order": 3,
+  "title": "No ônibus em Pasto",
+  "goal": "Confirme onde descer.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-co-v046",
+      "target": "bus",
+      "pt": "ônibus",
+      "example": "El bus para en la esquina.",
+      "examplePt": "O ônibus para na esquina."
+    },
+    {
+      "id": "es-co-v047",
+      "target": "paradero",
+      "pt": "ponto de ônibus",
+      "example": "El paradero queda en la esquina.",
+      "examplePt": "O ponto de ônibus fica na esquina."
+    },
+    {
+      "id": "es-co-v048",
+      "target": "me bajo",
+      "pt": "eu desço",
+      "example": "Me bajo en la esquina.",
+      "examplePt": "Desço na esquina."
+    },
+    {
+      "id": "es-co-v049",
+      "target": "aquí",
+      "pt": "aqui",
+      "example": "Me bajo aquí.",
+      "examplePt": "Desço aqui."
+    },
+    {
+      "id": "es-co-v050",
+      "target": "allá",
+      "pt": "lá",
+      "example": "El paradero queda allá.",
+      "examplePt": "O ponto de ônibus fica lá."
+    },
+    {
+      "id": "es-co-v051",
+      "target": "¿me avisa?",
+      "pt": "o senhor ou a senhora me avisa?",
+      "example": "¿Me avisa en el paradero, por favor?",
+      "examplePt": "Me avisa no ponto, por favor?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "bus",
+      "pt": "ônibus"
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "paradero",
+      "pt": "ponto de ônibus"
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "aquí",
+      "pt": "aqui",
+      "note": "Perto de quem fala."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "allá",
+      "pt": "lá",
+      "note": "Longe de quem fala."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "¿me avisa?",
+      "pt": "o senhor ou a senhora me avisa?",
+      "note": "Pedido curto para falar com usted."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "me bajo",
+      "pt": "eu desço"
+    },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Camila",
+          "target": "Buenos días. ¿Este bus pasa por el centro?",
+          "pt": "Bom dia. Este ônibus passa pelo centro?"
+        },
+        {
+          "speaker": "Don Julio",
+          "target": "Sí, señora.",
+          "pt": "Sim, senhora."
+        },
+        {
+          "speaker": "Camila",
+          "target": "¿Me avisa en el paradero de la plaza, por favor?",
+          "pt": "Me avisa no ponto da praça, por favor?"
+        },
+        {
+          "speaker": "Don Julio",
+          "target": "Claro que sí. Señora, es aquí.",
+          "pt": "Claro que sim. Senhora, é aqui."
+        },
+        {
+          "speaker": "Camila",
+          "target": "Gracias. Me bajo aquí.",
+          "pt": "Obrigada. Desço aqui."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Eu me bajo",
+      "body": "Para descer do ônibus, use bajarse: me bajo é eu desço; se baja é o senhor ou a senhora desce. O me mostra que quem desce é você."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "¿Me avisa en el paradero?",
+      "prompt": "O que a pessoa pede?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Que o ônibus espere por ela"
+        },
+        {
+          "id": "b",
+          "text": "Que avisem quando chegar ao ponto"
+        },
+        {
+          "id": "c",
+          "text": "Que informem o preço da passagem"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Ouça o verbo e o lugar citado no fim.",
+      "explain": "¿Me avisa? pede um aviso, e paradero é o ponto de ônibus."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "O ônibus chegou ao lugar onde você quer ficar. O que você diz?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Me bajo aquí."
+        },
+        {
+          "id": "b",
+          "text": "¿Dónde queda el paradero?"
+        },
+        {
+          "id": "c",
+          "text": "Siga derecho."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Você está no lugar certo e quer sair do ônibus.",
+      "explain": "Me bajo aquí anuncia que você vai descer neste ponto."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "Desço na esquina.",
+      "tokens": [
+        "esquina",
+        "bajo",
+        "en",
+        "me",
+        "la"
+      ],
+      "answers": [
+        [
+          "me",
+          "bajo",
+          "en",
+          "la",
+          "esquina"
+        ],
+        [
+          "en",
+          "la",
+          "esquina",
+          "me",
+          "bajo"
+        ]
+      ],
+      "hint": "O pronome me fica antes do verbo.",
+      "explain": "Me bajo forma um bloco, e en la esquina diz onde."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "O ponto de ônibus fica lá, à direita.",
+      "accepted": [
+        "El paradero queda allá, a la derecha.",
+        "El paradero queda allí, a la derecha.",
+        "El paradero queda ahí, a la derecha.",
+        "El paradero está allá, a la derecha.",
+        "El paradero queda a la derecha, allá.",
+        "El paradero queda allá a mano derecha.",
+        "Allá a la derecha queda el paradero.",
+        "La parada queda allá, a la derecha."
+      ],
+      "hint": "Comece pelo artigo e pelo lugar onde o ônibus para.",
+      "explain": "Paradero é masculino: el paradero. Allá indica um lugar afastado."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Allá, com força no fim",
+      "body": "Em allá, a sílaba forte é a última. O ll costuma lembrar o i de “iaiá”. Compare com aquí, que também termina na sílaba forte."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "¿Me avisa en el paradero, por favor?",
+      "pt": "Me avisa no ponto, por favor?",
+      "hint": "Separe o pedido em duas partes e termine com por favor.",
+      "explain": "¿Me avisa? é um pedido cortês a quem você trata por usted."
+    }
+  ]
+}
