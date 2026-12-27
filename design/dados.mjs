@@ -1,4 +1,5 @@
-﻿import { readFileSync, writeFileSync } from 'node:fs';
+import { stripTypeScriptTypes } from 'node:module';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { learningConfig } from '../packages/learning/src/config.ts';
 const read = (path) => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 const json = (path) => JSON.parse(read(path + '.json'));
@@ -26,11 +27,18 @@ const atlas = ['en', 'es-CO'].map((lang) =>
     };
   }),
 );
+const naming = stripTypeScriptTypes(
+  read('packages/learning/src/text.ts') + '\n' + read('packages/learning/src/name.ts'),
+)
+  .replace(/^import .*$/gm, '')
+  .replaceAll('export ', '')
+  .replace('fluiNameSchema.parse(name)', 'name');
 writeFileSync(
   new URL('prototipo/dados.js', import.meta.url),
   '// Gerado por node design/dados.mjs\nconst atlas=' +
     JSON.stringify(atlas) +
     ', rules=' +
     JSON.stringify(learningConfig) +
-    ';\n',
+    ';\nconst learningConfig=rules;\n' +
+    naming,
 );

@@ -196,3 +196,78 @@
     clip-path: inset(100%);
   }
 }
+.nestLink .pet {
+  width: 48px;
+  height: 46px;
+}
+.stone .pet {
+  position: absolute;
+  width: 84px;
+  height: 76px;
+  right: calc(100% - 12px);
+  bottom: 0;
+  pointer-events: none;
+}
+.stone[data-action$='1'] .pet,
+.stone[data-action$='3'] .pet,
+.stone[data-action$='5'] .pet,
+.stone[data-action$='7'] .pet,
+.stone[data-action$='9'] .pet {
+  right: auto;
+  left: calc(100% - 10px);
+}
+.roost {
+  text-align: center;
+  display: grid;
+  gap: 10px;
+  max-width: 520px;
+  margin: auto;
+}
+.roost .row {
+  justify-content: space-between;
+}
+.roost input {
+  border: 2px solid var(--edge);
+  border-radius: 14px;
+  text-align: center;
+  width: 100%;
+}
+.roost h1 {
+  overflow-wrap: anywhere;
+}
+.habitat {
+  background: linear-gradient(#91eddf, #fff1ae 65%, #61bc89 65%, #197668);
+  border-radius: 30px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.habitat:before,
+.habitat:after {
+  content: '';
+  background: url(ramo.svg) left bottom/contain no-repeat;
+  position: absolute;
+  inset: 0 54% 0 -12%;
+  z-index: -1;
+}
+.habitat:after {
+  transform: scaleX(-1);
+  inset: 0 -12% 0 54%;
+}
+.habitat [role='status'] {
+  background: var(--navy);
+  color: white;
+  font-weight: bold;
+}
+.touch {
+  margin: auto;
+  width: 100%;
+}
+.touch .pet {
+  width: 240px;
+  height: clamp(155px, 27vh, 225px);
+}
+.touch:focus-visible {
+  outline-offset: -6px;
+  outline-color: var(--navy);
+}

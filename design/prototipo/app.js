@@ -165,6 +165,9 @@ function screen() {
           ? button('logout', 'Sair da conta', 'link')
           : link('criar', 'Salvar progresso em uma conta'))
       );
+    case 'nasceu':
+    case 'ninho':
+      return nest();
     case 'trilha':
       return forest();
     case 'pratica':
@@ -448,6 +451,7 @@ function render(focus = true) {
   document.title = document.querySelector('h1').textContent + ' · Fluengo';
   mountMotion(focus);
   mountForest();
+  mountPet();
   if (focus) {
     document.querySelector('h1').focus({ preventScroll: true });
     scrollTo(0, 0);
@@ -601,6 +605,7 @@ document.onclick = (e) => {
   if (!b) return;
   const a = b.dataset.action,
     i = Number(a.slice(-1));
+  if (petClick(a)) return;
   if (forestClick(a, e)) return;
   if (b.closest('footer')) {
     if (

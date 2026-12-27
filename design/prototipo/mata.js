@@ -1,4 +1,4 @@
-﻿const places = [
+const places = [
   [
     'Bosque das boas-vindas',
     'Cabana do lago',
@@ -36,6 +36,8 @@ const done = () => completed[+es];
 const current = () => Array.from({ length: 40 }, (_, i) => i).find((i) => !done().has(i)) ?? 39;
 const level = (i) => (i < 4 ? 'Pré-A1 · ' + (i + 1) : 'A1 · ' + (i - 3));
 function finishStudy(n) {
+  const before = stage();
+  previous = current();
   const fresh = !done().has(n);
   earned = fresh
     ? rules.xp.lessonFirst
@@ -49,7 +51,7 @@ function finishStudy(n) {
     Math.floor(xp / rules.seeds.xpPerSeed) +
     bonus;
   xp += earned;
-  location.hash = 'fim';
+  location.hash = before < stage() ? 'nasceu' : 'fim';
 }
 const full = (i) => [0, 1, 2, 3].every((j) => done().has(i * 4 + j));
 function sample() {
@@ -117,14 +119,14 @@ function forest() {
     )
     .join(
       '',
-    )}</select>${link('inicio', 'Início')}</div><div class="woods" tabindex="0" role="region" aria-label="Suba para explorar a floresta">${units()
+    )}</select>${link('ninho', pet(stage()) + 'Ninho', 'nestLink')}</div><div class="woods" tabindex="0" role="region" aria-label="Suba para explorar a floresta">${units()
     .map(
       ({ title, lessons }, i) =>
         `<section class="grove ${full(i) ? 'bloom' : ''}" style="--sky:hsl(${175 + i * 21} 72% 79%)">${landscape(i)}<div class="sign"><small>${level(i)} · ${places[+es][i]}</small><h2>${title}</h2></div>${lessons
           .map(([label], j) => {
             const k = i * 4 + j,
               active = n === k && !done().has(k);
-            return `<button class="stone ${done().has(k) ? 'past' : ''}" data-action="stop-${k}" style="--x:${[42, -47, 58, -66][j]}px;bottom:${[49, 166, 281, 410][j]}px" ${active ? 'aria-current="step"' : ''}><b>${done().has(k) ? '✓' : j + 1}</b><span>${label}${active ? '<small>Continuar →</small>' : ''}</span></button>`;
+            return `<button class="stone ${done().has(k) ? 'past' : ''}" data-action="stop-${k}" style="--x:${[42, -47, 58, -66][j]}px;bottom:${[49, 166, 281, 410][j]}px" ${active ? 'aria-current="step"' : ''}>${active ? pet(stage()) : ''}<b>${done().has(k) ? '✓' : j + 1}</b><span>${label}${active ? '<small>Continuar →</small>' : ''}</span></button>`;
           })
           .join('')}<i class="spark"></i></section>`,
     )
