@@ -256,13 +256,51 @@ describe('envio da conclusão', () => {
     expect(onExit).not.toHaveBeenCalled();
   });
 
-  it('sem função recebida, conclui a leitura sem anunciar envio', () => {
-    read(tinto, { onComplete: undefined });
+  it('trata a retirada da função como falha e reenvia o mesmo evento quando ela volta', async () => {
+    const onComplete = vi
+      .fn<Complete>()
+      .mockRejectedValueOnce(new Error('offline'))
+      .mockResolvedValue();
+    let ids = 0;
+    const newId = () => `00000000-0000-4000-8000-00000000000${++ids}`;
+    const onExit = vi.fn();
+    const view = (complete: Complete | undefined) => (
+      <StoryReader
+        story={tinto}
+        speak={silent}
+        onComplete={complete as Complete}
+        onExit={onExit}
+        newId={newId}
+      />
+    );
+    const { rerender } = render(view(onComplete));
     finish(tinto);
+    await act(async () => {});
+    expect(heading()).toBe('Conclusão não guardada');
+    expect(onComplete).toHaveBeenCalledTimes(1);
+    rerender(view(undefined));
+    await act(async () => press('Enviar de novo'));
+    expect(heading()).toBe('Conclusão não guardada');
+    expect(screen.queryByRole('heading', { name: 'História concluída!' })).toBeNull();
+    expect(onComplete).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole('button', { name: 'Enviar de novo' })).toBeTruthy();
+    rerender(view(onComplete));
+    await act(async () => press('Enviar de novo'));
     expect(heading()).toBe('História concluída!');
-    expect(screen.queryByRole('status')).toBeNull();
-    expect(screen.queryByRole('alert')).toBeNull();
-    expect(document.body.textContent).not.toMatch(/guard|envi/i);
+    expect(screen.getByRole('status').textContent).toContain('guardada');
+    expect(onComplete).toHaveBeenCalledTimes(2);
+    expect(onComplete.mock.calls[1]![0]).toBe(onComplete.mock.calls[0]![0]);
+    expect(ids).toBe(1);
+  });
+
+  it('sem função recebida, trata a conclusão como não guardada e não anuncia sucesso', async () => {
+    read(tinto, { onComplete: undefined as unknown as Complete });
+    finish(tinto);
+    await act(async () => {});
+    expect(heading()).toBe('Conclusão não guardada');
+    expect(screen.queryByRole('heading', { name: 'História concluída!' })).toBeNull();
+    expect(screen.getByRole('alert').textContent).toContain('Não foi possível guardar');
+    expect(screen.getByRole('button', { name: 'Enviar de novo' })).toBeTruthy();
   });
 });
 

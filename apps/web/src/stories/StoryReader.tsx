@@ -16,20 +16,18 @@ interface Props {
   speak: Speak;
   /**
    * Chamado ao concluir. Se devolver uma promessa que falha, a tela oferece enviar de novo o
-   * mesmo evento. Sem ela, nada é enviado nem anunciado.
+   * mesmo evento.
    */
-  onComplete?: ((event: StoryCompletedRequest) => void | Promise<unknown>) | undefined;
+  onComplete: (event: StoryCompletedRequest) => void | Promise<unknown>;
   onExit: () => void;
   now?: () => Date;
   newId?: () => string;
 }
 
-/** `read`: terminou a leitura e não há para onde enviar. */
-type Delivery = 'read' | 'sending' | 'saved' | 'failed';
+type Delivery = 'sending' | 'saved' | 'failed';
 
 /** O sucesso só aparece depois que o envio resolve. */
 const titles: Record<Delivery, string> = {
-  read: 'História concluída!',
   sending: 'Enviando a conclusão',
   saved: 'História concluída!',
   failed: 'Conclusão não guardada',
@@ -50,7 +48,11 @@ function Reader({
   const { guard, arm } = useTapGuard();
 
   const send = async () => {
-    if (!onComplete) return setDelivery('read');
+    if (typeof onComplete !== 'function') {
+      setDelivery('failed');
+      arm();
+      return;
+    }
     setDelivery('sending');
     try {
       await onComplete(event.current!);
@@ -101,7 +103,7 @@ function Reader({
           <img src={flui} alt="" />
           <Title key={delivery}>{titles[delivery]}</Title>
           <p>{story.title.pt}</p>
-          {delivery === 'read' ? null : delivery === 'failed' ? (
+          {delivery === 'failed' ? (
             <>
               <p className="st-warning" role="alert">
                 Não foi possível guardar a conclusão. Confira a conexão e envie de novo.
