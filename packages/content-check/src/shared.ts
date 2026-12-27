@@ -1,0 +1,70 @@
+import type { Level, Step } from '@fluengo/contracts';
+
+export interface Problem {
+  file: string;
+  step?: string;
+  reason: string;
+}
+export type Fail = (reason: string, step?: string) => void;
+
+/** O que as lições de um curso oferecem às histórias e ao teste de nível. */
+export interface UnitInfo {
+  id: string;
+  level: Level;
+  lessonIds: string[];
+  /** Palavras e expressões ensinadas até o fim desta unidade, já normalizadas. */
+  taught: ReadonlySet<string>;
+}
+export interface CourseInfo {
+  id: string;
+  /** `levels` do course.json. */
+  levels: Level[];
+  /** Em ordem de estudo. */
+  units: UnitInfo[];
+}
+
+export const two = (n: number) => String(n).padStart(2, '0');
+/** Compara texto sem maiúsculas nem pontuação. */
+export const plain = (value: string) =>
+  value
+    .normalize('NFC')
+    .toLowerCase()
+    .replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ')
+    .trim();
+export const hasRepeated = (values: string[]) => new Set(values).size !== values.length;
+
+export function checkStep(step: Step, fail: (reason: string) => void) {
+  if ((step.type === 'speak' || step.type === 'listen') && /…|\.{3}/.test(step.target)) {
+    fail('target: não use reticências, o áudio e a fala precisam da frase completa');
+  }
+  switch (step.type) {
+    case 'choose':
+    case 'listen':
+      if (hasRepeated(step.options.map((o) => o.id))) fail('options: id repetido');
+      if (hasRepeated(step.options.map((o) => plain(o.text)))) fail('options: texto repetido');
+      if (!step.options.some((o) => o.id === step.answerId)) {
+        fail(`answerId: "${step.answerId}" não é uma das opções`);
+      }
+      return;
+    case 'order':
+      for (const answer of step.answers) {
+        const left = [...step.tokens];
+        for (const token of answer) {
+          const at = left.indexOf(token);
+          if (at < 0) {
+            fail(`answers: falta o token "${token}" em tokens`);
+            break;
+          }
+          left.splice(at, 1);
+        }
+        if (answer.join('\n') === step.tokens.join('\n')) {
+          fail('tokens: devem vir embaralhados, não na ordem de uma resposta');
+        }
+      }
+      return;
+    case 'match':
+      for (const side of ['target', 'pt'] as const) {
+        if (hasRepeated(step.pairs.map((p) => plain(p[side])))) fail(`pairs: ${side} repetido`);
+      }
+  }
+}
