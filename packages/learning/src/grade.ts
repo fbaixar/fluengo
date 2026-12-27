@@ -1,21 +1,9 @@
 // Correção pura: ignora maiúsculas, pontuação e espaços; acento diferente gera aviso.
-import type { Answer, Step } from '@fluengo/contracts';
+import type { Answer, CourseId, Step } from '@fluengo/contracts';
+import { sameSpeech } from './speech.ts';
+import { normalize, stripAccents } from './text.ts';
 
 export type Grade = 'correct' | 'accent' | 'incorrect';
-
-function normalize(value: string): string {
-  return (
-    value
-      .normalize('NFC')
-      .toLowerCase()
-      // Apóstrofo some ("I'm" = "Im"); o resto da pontuação separa palavras.
-      .replace(/['’‘`´]/g, '')
-      .replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ')
-      .trim()
-  );
-}
-
-const stripAccents = (value: string) => value.normalize('NFD').replace(/\p{M}/gu, '');
 
 export function gradeText(
   answer: string,
@@ -55,7 +43,8 @@ function gradeOrder(
   return matches((a, b) => plain(a) === plain(b)) ? 'accent' : 'incorrect';
 }
 
-export function gradeStep(step: Step, answer: Answer): Grade | 'skipped' {
+/** Usada no aparelho e no servidor. O idioma do curso decide como ler números na fala. */
+export function gradeStep(step: Step, answer: Answer, course: CourseId): Grade | 'skipped' {
   if (step.type !== answer.type) {
     throw new Error(`Resposta "${answer.type}" não serve para o passo "${step.type}".`);
   }
@@ -81,7 +70,7 @@ export function gradeStep(step: Step, answer: Answer): Grade | 'skipped' {
       const { transcript, skipped } = answer as Extract<Answer, { type: 'speak' }>;
       if (skipped) return 'skipped';
       // Acento vem do reconhecedor, não da pessoa: não gera aviso.
-      return verdict(gradeText(transcript ?? '', [step.target]).result !== 'incorrect');
+      return verdict(sameSpeech(step.target, transcript ?? '', course));
     }
     default:
       throw new Error(`O passo "${answer.type}" não é um exercício.`);
