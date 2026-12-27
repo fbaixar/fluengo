@@ -30,7 +30,10 @@ type GoalStatus = 'idle' | 'saving' | 'saved' | 'error';
 
 interface GoalDraft {
   days: number;
-  saved: number;
+  /** Última meta confirmada pela promessa de salvar ou pela origem. */
+  confirmed: number;
+  /** Último valor que a origem mandou; só uma mudança dele vale como meta nova. */
+  origin: number;
   status: GoalStatus;
 }
 
@@ -141,18 +144,23 @@ function ProgressView({
     };
   }, []);
 
-  // A meta da API é a base; nunca sobrescreve o ajuste que a pessoa está fazendo.
+  // A meta da API é a base; a última confirmada vale até a origem mandar um valor diferente.
+  // O ajuste que a pessoa está fazendo nunca é sobrescrito.
   useEffect(() => {
     setDrafts((previous) => {
       const entry = previous[course];
-      if (!entry || entry.saved === progress.weeklyGoal) return previous;
+      if (!entry || entry.origin === progress.weeklyGoal) return previous;
+      const pendingEdit = entry.days !== entry.confirmed;
+      const keepSaved =
+        !pendingEdit && entry.status === 'saved' && progress.weeklyGoal === entry.confirmed;
       return {
         ...previous,
         [course]: {
           ...entry,
-          saved: progress.weeklyGoal,
-          status:
-            entry.status === 'saved' && entry.days !== progress.weeklyGoal ? 'idle' : entry.status,
+          origin: progress.weeklyGoal,
+          confirmed: progress.weeklyGoal,
+          days: pendingEdit ? entry.days : progress.weeklyGoal,
+          status: pendingEdit ? entry.status : keepSaved ? 'saved' : 'idle',
         },
       };
     });
@@ -160,15 +168,16 @@ function ProgressView({
 
   const draft = drafts[course] ?? {
     days: progress.weeklyGoal,
-    saved: progress.weeklyGoal,
+    confirmed: progress.weeklyGoal,
+    origin: progress.weeklyGoal,
     status: 'idle' as const,
   };
   const days = draft.days;
-  const savedGoal = draft.saved;
+  const goal = draft.confirmed;
   const status = draft.status;
   const saving = status === 'saving';
 
-  const canSave = Boolean(onSaveWeeklyGoal) && !saving && days !== savedGoal;
+  const canSave = Boolean(onSaveWeeklyGoal) && !saving && days !== goal;
 
   const chooseGoal = (next: number) => {
     if (saving) return;
@@ -178,7 +187,8 @@ function ProgressView({
         ...previous,
         [course]: {
           days: next,
-          saved: entry?.saved ?? progress.weeklyGoal,
+          confirmed: entry?.confirmed ?? progress.weeklyGoal,
+          origin: entry?.origin ?? progress.weeklyGoal,
           status: 'idle',
         },
       };
@@ -189,16 +199,19 @@ function ProgressView({
     if (!canSave || !onSaveWeeklyGoal || pending.current.has(course)) return;
     const targetCourse = course;
     const targetDays = days;
-    const baseline = savedGoal;
     pending.current.add(targetCourse);
-    setDrafts((previous) => ({
-      ...previous,
-      [targetCourse]: {
-        days: targetDays,
-        saved: previous[targetCourse]?.saved ?? baseline,
-        status: 'saving',
-      },
-    }));
+    setDrafts((previous) => {
+      const entry = previous[targetCourse];
+      return {
+        ...previous,
+        [targetCourse]: {
+          days: targetDays,
+          confirmed: entry?.confirmed ?? goal,
+          origin: entry?.origin ?? progress.weeklyGoal,
+          status: 'saving',
+        },
+      };
+    });
 
     let request: Promise<unknown>;
     try {
@@ -217,7 +230,7 @@ function ProgressView({
             ...previous,
             [targetCourse]: {
               ...entry,
-              saved: targetDays,
+              confirmed: targetDays,
               status: entry.days === targetDays ? 'saved' : 'idle',
             },
           };
@@ -243,7 +256,6 @@ function ProgressView({
   };
 
   const daysThisWeek = summary.daysThisWeek;
-  const goal = progress.weeklyGoal;
   const goalReached = daysThisWeek >= goal;
   const goalSummary = goalReached
     ? `Meta da semana concluída · ${daysThisWeek} ${studyDayLabel(daysThisWeek)}`

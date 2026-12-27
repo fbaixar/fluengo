@@ -52,6 +52,11 @@ function setup(overrides: Partial<ProgressScreenProps> = {}) {
 const dayButton = (days: number, word: 'dia' | 'dias') =>
   screen.getByRole('button', { name: `${days} ${word} por semana` });
 const saveButton = () => screen.getByRole('button', { name: 'Salvar meta' });
+const goalBar = () => screen.getByRole('progressbar', { name: 'Dias de estudo nesta semana' });
+const expectGoalBar = (goal: number, daysThisWeek = 2) => {
+  expect(goalBar().getAttribute('max')).toBe(String(goal));
+  expect(goalBar().getAttribute('value')).toBe(String(Math.min(daysThisWeek, goal)));
+};
 const escape = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const group = (name: string) =>
   screen.getByRole('group', { name: new RegExp(`^${escape(name)}(?:\\.|$)`) });
@@ -257,7 +262,45 @@ describe('meta semanal', () => {
     expect(saveButton().hasAttribute('disabled')).toBe(true);
   });
 
-  it('mantém a escolha e deixa tentar de novo quando falha', async () => {
+  it('usa a meta confirmada no resumo, na conclusão e no máximo da barra', async () => {
+    const onSave = vi.fn<SaveGoal>(async () => {});
+    setup({ onSaveWeeklyGoal: onSave });
+
+    expect(screen.getByText('2 de 4 dias nesta semana')).toBeTruthy();
+    expectGoalBar(4);
+
+    fireEvent.click(dayButton(7, 'dias'));
+    fireEvent.click(saveButton());
+    await waitFor(() => expect(screen.getByRole('status').textContent).toBe('Meta salva.'));
+    expect(onSave).toHaveBeenLastCalledWith('en', 7);
+    expect(dayButton(7, 'dias').getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByText('2 de 7 dias nesta semana')).toBeTruthy();
+    expect(screen.queryByText(/Meta da semana concluída/)).toBeNull();
+    expectGoalBar(7);
+    expect(saveButton().hasAttribute('disabled')).toBe(true);
+
+    fireEvent.click(dayButton(2, 'dias'));
+    fireEvent.click(saveButton());
+    await waitFor(() => expect(screen.getByRole('status').textContent).toBe('Meta salva.'));
+    expect(screen.getByText('Meta da semana concluída · 2 dias de estudo')).toBeTruthy();
+    expectGoalBar(2);
+
+    fireEvent.click(dayButton(1, 'dia'));
+    fireEvent.click(saveButton());
+    await waitFor(() => expect(screen.getByRole('status').textContent).toBe('Meta salva.'));
+    expect(screen.getByText('Meta da semana concluída · 2 dias de estudo')).toBeTruthy();
+    expectGoalBar(1);
+
+    fireEvent.click(dayButton(3, 'dias'));
+    fireEvent.click(saveButton());
+    await waitFor(() => expect(screen.getByRole('status').textContent).toBe('Meta salva.'));
+    expect(screen.getByText('2 de 3 dias nesta semana')).toBeTruthy();
+    expect(screen.queryByText(/Meta da semana concluída/)).toBeNull();
+    expectGoalBar(3);
+    expect(onSave).toHaveBeenCalledTimes(4);
+  });
+
+  it('mantém escolha, resumo e barra quando falha e deixa tentar de novo', async () => {
     const onSave = vi.fn<SaveGoal>(async () => {
       throw new Error('sem rede');
     });
@@ -274,11 +317,124 @@ describe('meta semanal', () => {
     expect(screen.queryByText('Meta salva.')).toBeNull();
     expect(dayButton(1, 'dia').getAttribute('aria-pressed')).toBe('true');
     expect(saveButton().hasAttribute('disabled')).toBe(false);
+    expect(screen.getByText('2 de 4 dias nesta semana')).toBeTruthy();
+    expectGoalBar(4);
 
     onSave.mockResolvedValueOnce(undefined);
     fireEvent.click(saveButton());
     await waitFor(() => expect(screen.getByRole('status').textContent).toBe('Meta salva.'));
     expect(onSave).toHaveBeenCalledTimes(2);
+    expect(screen.getByText('Meta da semana concluída · 2 dias de estudo')).toBeTruthy();
+    expectGoalBar(1);
+
+    // Falhar depois de já ter uma meta confirmada também não mexe no resumo nem na barra.
+    onSave.mockRejectedValueOnce(new Error('sem rede'));
+    fireEvent.click(dayButton(5, 'dias'));
+    fireEvent.click(saveButton());
+    await waitFor(() =>
+      expect(screen.getByRole('alert').textContent).toBe(
+        'Não deu para salvar a meta agora. Tente de novo.',
+      ),
+    );
+    expect(screen.getByText('Meta da semana concluída · 2 dias de estudo')).toBeTruthy();
+    expectGoalBar(1);
+    expect(dayButton(5, 'dias').getAttribute('aria-pressed')).toBe('true');
+
+    onSave.mockResolvedValueOnce(undefined);
+    fireEvent.click(saveButton());
+    await waitFor(() => expect(screen.getByRole('status').textContent).toBe('Meta salva.'));
+    expect(screen.getByText('2 de 5 dias nesta semana')).toBeTruthy();
+    expectGoalBar(5);
+    expect(onSave).toHaveBeenCalledTimes(4);
+  });
+
+  it('guarda a meta confirmada por curso na ida e volta com as mesmas props', async () => {
+    const onSave = vi.fn<SaveGoal>(async () => {});
+    const { rerender, onCreateAccount } = setup({
+      summary: twoCoursesSummary,
+      onSaveWeeklyGoal: onSave,
+    });
+    const renderCourse = (course: 'en' | 'es-CO') =>
+      rerender(
+        <ProgressScreen
+          summary={twoCoursesSummary}
+          course={course}
+          detail={course === 'en' ? enDetail : esDetail}
+          onSaveWeeklyGoal={onSave}
+          onCreateAccount={onCreateAccount}
+        />,
+      );
+
+    fireEvent.click(dayButton(7, 'dias'));
+    fireEvent.click(saveButton());
+    await waitFor(() => expect(screen.getByRole('status').textContent).toBe('Meta salva.'));
+    expect(screen.getByText('2 de 7 dias nesta semana')).toBeTruthy();
+    expectGoalBar(7);
+
+    renderCourse('es-CO');
+    expect(dayButton(5, 'dias').getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByText('2 de 5 dias nesta semana')).toBeTruthy();
+    expectGoalBar(5);
+    fireEvent.click(dayButton(6, 'dias'));
+    fireEvent.click(saveButton());
+    await waitFor(() => expect(screen.getByRole('status').textContent).toBe('Meta salva.'));
+    expect(screen.getByText('2 de 6 dias nesta semana')).toBeTruthy();
+    expectGoalBar(6);
+
+    renderCourse('en');
+    expect(dayButton(7, 'dias').getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByText('2 de 7 dias nesta semana')).toBeTruthy();
+    expect(screen.queryByText('2 de 4 dias nesta semana')).toBeNull();
+    expectGoalBar(7);
+    expect(saveButton().hasAttribute('disabled')).toBe(true);
+
+    renderCourse('es-CO');
+    expect(dayButton(6, 'dias').getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByText('2 de 6 dias nesta semana')).toBeTruthy();
+    expectGoalBar(6);
+    expect(saveButton().hasAttribute('disabled')).toBe(true);
+  });
+
+  it('adota um resumo novo só quando a origem traz um valor diferente', async () => {
+    const onSave = vi.fn<SaveGoal>(async () => {});
+    const { rerender, onCreateAccount } = setup({ onSaveWeeklyGoal: onSave });
+    const renderSummary = (summary: typeof midSummary) =>
+      rerender(
+        <ProgressScreen
+          summary={summary}
+          course="en"
+          detail={enDetail}
+          onSaveWeeklyGoal={onSave}
+          onCreateAccount={onCreateAccount}
+        />,
+      );
+
+    fireEvent.click(dayButton(7, 'dias'));
+    fireEvent.click(saveButton());
+    await waitFor(() => expect(screen.getByRole('status').textContent).toBe('Meta salva.'));
+    expectGoalBar(7);
+
+    // Outro objeto de resumo, mas a origem ainda manda a meta antiga 4: fica a confirmada 7.
+    renderSummary(makeSummary([{ ...midProgress, xp: 90 }], { ...midSummary, xp: 115, seeds: 40 }));
+    expect(dayButton(7, 'dias').getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByText('2 de 7 dias nesta semana')).toBeTruthy();
+    expectGoalBar(7);
+    expect(screen.getByRole('status').textContent).toBe('Meta salva.');
+
+    // A origem finalmente confirma 7: tudo continua igual.
+    renderSummary(makeSummary([{ ...midProgress, weeklyGoal: 7 }], midSummary));
+    expect(dayButton(7, 'dias').getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByText('2 de 7 dias nesta semana')).toBeTruthy();
+    expectGoalBar(7);
+
+    // A origem traz um valor realmente novo (5): resumo, barra e escolha acompanham.
+    renderSummary(makeSummary([{ ...midProgress, weeklyGoal: 5 }], midSummary));
+    expect(dayButton(5, 'dias').getAttribute('aria-pressed')).toBe('true');
+    expect(dayButton(7, 'dias').getAttribute('aria-pressed')).toBe('false');
+    expect(screen.getByText('2 de 5 dias nesta semana')).toBeTruthy();
+    expectGoalBar(5);
+    expect(saveButton().hasAttribute('disabled')).toBe(true);
+    expect(screen.queryByText('Meta salva.')).toBeNull();
   });
 
   it('ignora o toque duplo enquanto a meta está sendo salva', async () => {
