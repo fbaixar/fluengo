@@ -85,6 +85,16 @@ export const accountExportResponseSchema = z.strictObject({
   weeklyGoals: z.array(
     z.strictObject({ course: courseIdSchema, days: z.number().int().min(1).max(7) }),
   ),
+  reviewCards: z.array(
+    z.strictObject({
+      course: courseIdSchema,
+      itemId: text,
+      box: z.number().int().nonnegative(),
+      dueOn: z.iso.date(),
+      lastReviewedOn: z.iso.date().nullable(),
+    }),
+  ),
+  timeZone: text,
 });
 
 export type User = z.infer<typeof userSchema>;

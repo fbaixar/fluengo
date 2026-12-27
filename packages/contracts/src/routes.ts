@@ -140,6 +140,60 @@ const routes = {
     request: progress.reviewAnswerRequestSchema,
     response: progress.answerResponseSchema,
   },
+  completeStory: {
+    method: 'POST',
+    path: '/progress/stories',
+    request: progress.storyCompletedRequestSchema,
+    response: progress.storyCompletedResponseSchema,
+  },
+  progressSummary: {
+    method: 'GET',
+    path: '/progress/summary',
+    request: null,
+    response: progress.progressSummaryResponseSchema,
+  },
+  timeZone: {
+    method: 'PUT',
+    path: '/progress/time-zone',
+    request: progress.timeZoneRequestSchema,
+    response: null,
+  },
+  shop: {
+    method: 'GET',
+    path: '/shop',
+    request: null,
+    response: progress.shopResponseSchema,
+  },
+  buy: {
+    method: 'POST',
+    path: '/shop/purchases',
+    request: progress.buyRequestSchema,
+    response: progress.fluiResponseSchema,
+  },
+  flui: {
+    method: 'GET',
+    path: '/flui',
+    request: null,
+    response: progress.fluiResponseSchema,
+  },
+  feed: {
+    method: 'POST',
+    path: '/flui/feed',
+    request: progress.feedRequestSchema,
+    response: progress.fluiResponseSchema,
+  },
+  wear: {
+    method: 'PUT',
+    path: '/flui/wear',
+    request: progress.wearRequestSchema,
+    response: progress.fluiResponseSchema,
+  },
+  fluiName: {
+    method: 'PUT',
+    path: '/flui/name',
+    request: progress.fluiNameRequestSchema,
+    response: progress.fluiResponseSchema,
+  },
 } as const;
 
 type Routes = typeof routes;

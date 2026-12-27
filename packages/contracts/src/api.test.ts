@@ -241,6 +241,14 @@ describe('contratos da API', () => {
       'LESSON_CHANGED',
       'RATE_LIMITED',
       'INTERNAL_ERROR',
+      'NOT_FOR_SALE',
+      'ALREADY_OWNED',
+      'STAGE_REQUIRED',
+      'ACHIEVEMENT_REQUIRED',
+      'INSUFFICIENT_SEEDS',
+      'NOT_OWNED',
+      'WRONG_CATEGORY',
+      'NAME_REFUSED',
     ]);
     const error = { error: { code: 'NOT_FOUND', message: 'Lição não encontrada.' } };
     expect(apiErrorSchema.parse(error)).toEqual(error);
