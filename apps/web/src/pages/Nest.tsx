@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useResource } from '../api/useResource.ts';
 import { useSession } from '../data/session.tsx';
+import { useSynced } from '../data/useSync.ts';
 import { Nest } from '../flui/Nest.tsx';
 import { Shop } from '../flui/Shop.tsx';
 import { guestStore } from '../storage/guest.ts';
@@ -14,6 +15,7 @@ export function NestPage() {
   const { source } = useSession();
   const navigate = useNavigate();
   const { resource, retry, refresh } = useResource(`nest:${source.owner}`, () => source.flui());
+  useSynced(() => void refresh());
   const then = async (action: Promise<void>) => {
     await action;
     await refresh();
@@ -43,6 +45,7 @@ export function ShopPage() {
   const online = useOnline();
   const load = () => Promise.all([source.flui(), source.shop()]);
   const { resource, retry, refresh } = useResource(`shop:${source.owner}`, load);
+  useSynced(() => void refresh());
   const [, setNamed] = useState(0);
   const then = async (action: Promise<void>) => {
     await action;

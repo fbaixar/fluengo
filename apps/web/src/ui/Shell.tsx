@@ -7,6 +7,7 @@ import { guestStore } from '../storage/guest.ts';
 import { Growth } from './Growth.tsx';
 import { HeaderControls } from './HeaderControls.tsx';
 import { Icon } from './Icon.tsx';
+import { SyncNotice } from './SyncNotice.tsx';
 
 export interface ShellProps {
   children: ReactNode;
@@ -62,6 +63,7 @@ export function Shell({ children, home = '/', action, nav = true, onNamed }: She
           </NavLink>
         </nav>
       )}
+      {nav && <SyncNotice />}
       {children}
       {nav && <Growth {...(onNamed && { onNamed })} />}
     </>

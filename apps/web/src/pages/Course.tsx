@@ -6,6 +6,7 @@ import { api } from '../api/client.ts';
 import { useResource } from '../api/useResource.ts';
 import { useSession } from '../data/session.tsx';
 import type { Source } from '../data/source.ts';
+import { useSynced } from '../data/useSync.ts';
 import { Companion } from '../flui/Companion.tsx';
 import { ForestMap } from '../forest/ForestMap.tsx';
 import { guestStore } from '../storage/guest.ts';
@@ -13,7 +14,6 @@ import { Page } from '../ui/Page.tsx';
 import { Failure, Loading } from '../ui/States.tsx';
 import { Title } from '../ui/Title.tsx';
 import { CourseSwitch } from './useCourse.tsx';
-import { UnsentNotice } from './UnsentNotice.tsx';
 
 /** Curso, progresso e filhote juntos. Se o progresso da conta falhar, a trilha abre sem ele. */
 async function load(source: Source, id: CourseId) {
@@ -26,7 +26,6 @@ async function load(source: Source, id: CourseId) {
 }
 
 function Trail({ detail, done, flui }: Awaited<ReturnType<typeof load>>) {
-  const { source } = useSession();
   const navigate = useNavigate();
   const arrived = useLocation().key !== 'default';
   const course = detail.course.id;
@@ -65,7 +64,6 @@ function Trail({ detail, done, flui }: Awaited<ReturnType<typeof load>>) {
         companion={companion}
       />
       <div className="after-forest">
-        {source.signedIn && <UnsentNotice />}
         <Link className="link" to={`/nivel/${course}`}>
           Já sabe um pouco? Fazer o teste de nível
         </Link>
@@ -81,6 +79,7 @@ export function Course() {
   const { resource, retry, refresh } = useResource(`course:${id}:${source.owner}`, () =>
     id ? load(source, id) : Promise.resolve(undefined),
   );
+  useSynced(() => void refresh());
   useEffect(() => {
     if (id) guestStore.setCourse(id);
   }, [id]);

@@ -52,16 +52,12 @@ export type ReviewRequest = {
   text: string;
   occurredAt: string;
 };
-/** Resposta de revisão de uma conta que ainda não foi aceita pelo servidor. */
-type Held = { owner: string; request: ReviewRequest };
-
 interface Data {
   course?: CourseId;
   sessions: Record<string, unknown>;
   events: SyncEvent[];
   ledger: LedgerEntry[];
   words: StudiedWord[];
-  held: Held[];
   /** Meta semanal de cada curso. Só neste aparelho: o envio não tem evento para ela. */
   goals: Partial<Record<CourseId, number>>;
 }
@@ -71,7 +67,6 @@ const empty = (): Data => ({
   events: [],
   ledger: [],
   words: [],
-  held: [],
   goals: {},
 });
 
@@ -105,15 +100,6 @@ const isWord = (w: unknown): w is StudiedWord => {
     typeof word.box === 'number'
   );
 };
-const isHeld = (h: unknown): h is Held => {
-  const held = h as Partial<Held> | null;
-  return (
-    !!held &&
-    typeof held.owner === 'string' &&
-    syncEventSchema.safeParse({ ...held.request, kind: 'review' }).success
-  );
-};
-
 /** Item inválido sai sozinho: um estrago não leva o resto do progresso. */
 function valid<T>(list: unknown, schema: { safeParse(v: unknown): { data?: T } }): T[] {
   if (!Array.isArray(list)) return [];
@@ -134,7 +120,6 @@ function parse(raw: string | null): Data {
       events: valid(saved.events, syncEventSchema),
       ledger: valid(saved.ledger, ledgerEntrySchema),
       words: Array.isArray(saved.words) ? saved.words.filter(isWord) : [],
-      held: Array.isArray(saved.held) ? saved.held.filter(isHeld) : [],
       goals: { ...(saved.goals as Data['goals'] | undefined) },
     };
   } catch {
@@ -393,21 +378,15 @@ export function createGuestStore(
       command({ kind: 'name', ...request }, (ledger) => rename(ledger, request));
     },
 
-    holdReview(owner: string, request: ReviewRequest) {
-      write((data) => {
-        if (data.held.some((h) => h.request.eventId === request.eventId)) return;
-        data.held.push({ owner, request });
-      });
-      if (memory) throw new Error('O aparelho não deixou guardar.');
-    },
-    settleReview(eventId: string) {
-      write((data) => void (data.held = data.held.filter((h) => h.request.eventId !== eventId)));
-    },
-    heldReviews: (owner: string) =>
-      read().held.flatMap((h) => (h.owner === owner ? [h.request] : [])),
-
     /** Quantos eventos deste aparelho esperam o envio (tarefa 030). */
     unsent: () => read().events.length,
+
+    /** Zera o progresso do visitante, mantendo o curso escolhido. */
+    forget: () =>
+      write((data) => {
+        const { course } = data;
+        Object.assign(data, empty(), course && { course });
+      }),
 
     syncBatches(zone: string = timeZone()) {
       const { events } = read();

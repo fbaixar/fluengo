@@ -1,5 +1,5 @@
 // Uma lição do começo ao fim. As regras (pista, explicação, reforço, retomada) são de learning;
-// o que é feito vai para o armazenamento do visitante.
+// o que é feito vai para a fonte de quem estuda; a lição em andamento fica no aparelho.
 import type { Answer, CourseDetail, Lesson } from '@fluengo/contracts';
 import {
   currentStep,
@@ -11,6 +11,7 @@ import {
 } from '@fluengo/learning';
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router';
+import { guestSource, type Source } from '../data/source.ts';
 import { courseName } from '../pages/levels.ts';
 import type { GuestStore } from '../storage/guest.ts';
 import { HeaderControls } from '../ui/HeaderControls.tsx';
@@ -27,15 +28,23 @@ interface Props {
   version: string;
   detail: CourseDetail;
   store: GuestStore;
+  /** Para onde vão respostas e conclusão; sem ela, o registro do visitante. */
+  record?: Pick<Source, 'recordAnswer' | 'completeLesson'>;
 }
 
-export function LessonPlayer({ lesson, version, detail, store }: Props) {
+export function LessonPlayer({
+  lesson,
+  version,
+  detail,
+  store,
+  record = guestSource(store),
+}: Props) {
   const course = detail.course.id;
   const [session, setSession] = useState(() =>
     resumeSession(lesson, version, store.session(lesson.id)),
   );
   const [feedback, setFeedback] = useState<{ stepId: string; kind: Feedback }>();
-  const [reward, setReward] = useState<number>();
+  const [reward, setReward] = useState<{ xpAwarded?: number; saved: boolean }>();
   /** Muda a cada tela: recomeça o passo e leva o foco ao título. */
   const [screen, setScreen] = useState(0);
   const arrived = useLocation().key !== 'default';
@@ -54,7 +63,7 @@ export function LessonPlayer({ lesson, version, detail, store }: Props) {
     const next = submit(lesson, session, step.id, grade);
     if (next.feedback === 'ignored') return;
     if (given) {
-      store.recordAnswer({
+      record.recordAnswer({
         lessonId: lesson.id,
         lessonVersion: version,
         stepId: step.id,
@@ -68,14 +77,15 @@ export function LessonPlayer({ lesson, version, detail, store }: Props) {
         course: unit.course,
         lessons: unit.lessons.map((item) => item.id),
       }));
-      const result = store.completeLesson({
-        course,
-        units,
-        lessonId: lesson.id,
-        lessonVersion: version,
-        vocabulary: lesson.vocabulary,
-      });
-      setReward(result.xpAwarded);
+      setReward(
+        record.completeLesson({
+          course,
+          units,
+          lessonId: lesson.id,
+          lessonVersion: version,
+          vocabulary: lesson.vocabulary,
+        }),
+      );
       store.clearSession(lesson.id);
     } else store.saveSession(next.session);
     setSession(next.session);
@@ -121,8 +131,8 @@ export function LessonPlayer({ lesson, version, detail, store }: Props) {
       {finished ? (
         <Completion
           lesson={lesson}
-          xp={reward ?? 0}
-          saved={store.saved()}
+          xp={reward ? reward.xpAwarded : 0}
+          saved={reward?.saved ?? store.saved()}
           courseHref={courseHref}
           nextHref={following && `${courseHref}/licao/${following.id}`}
           guard={guard}

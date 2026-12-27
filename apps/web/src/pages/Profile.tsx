@@ -10,15 +10,15 @@ import { PasswordReset } from '../account/PasswordReset.tsx';
 import { Register, type VisitorProgressState } from '../account/Register.tsx';
 import { SessionActions } from '../account/SessionActions.tsx';
 import { api } from '../api/client.ts';
-import { sendDeviceProgress } from '../data/sendDeviceProgress.ts';
 import { useSession } from '../data/session.tsx';
+import { useSynced, useSyncState } from '../data/useSync.ts';
 import { codeRequest } from '../storage/codeRequest.ts';
 import { guestStore } from '../storage/guest.ts';
 import { Icon } from '../ui/Icon.tsx';
 import { Page } from '../ui/Page.tsx';
 import { Loading } from '../ui/States.tsx';
 import { Title } from '../ui/Title.tsx';
-import { UnsentNotice } from './UnsentNotice.tsx';
+import { useOnline } from '../ui/useOnline.ts';
 
 function Row({ to, title, text }: { to: string; title: string; text: string }) {
   return (
@@ -37,7 +37,6 @@ function Account() {
   return source.signedIn ? (
     <>
       <p>{user ? `Você entrou como ${user.email}.` : 'Você está na sua conta.'}</p>
-      <UnsentNotice />
       <div className="list">
         <Row to="/perfil/senha" title="Trocar senha" text="Com a senha atual." />
         <Row to="/perfil/dados" title="Baixar meus dados" text="Um arquivo com tudo." />
@@ -69,6 +68,7 @@ export function ProfilePage() {
       return { detail, summary: await source.summary(detail) };
     },
   );
+  useSynced(() => void refresh());
   const data = resource.status === 'ready' ? resource.data : undefined;
   return (
     <Page onNamed={() => void refresh()}>
@@ -129,7 +129,15 @@ export function RegisterPage() {
   const navigate = useNavigate();
   const pending = codeRequest('register');
   const [initial] = useState(pending.read);
-  const [progress, setProgress] = useState<VisitorProgressState>();
+  // O estado real do envio do que foi feito como visitante.
+  const sync = useSyncState();
+  const online = useOnline();
+  const progress: VisitorProgressState =
+    sync.status === 'failed' || sync.rejected > 0 || (sync.pending > 0 && !online)
+      ? 'failed'
+      : sync.pending > 0
+        ? 'sending'
+        : 'sent';
   return (
     <Page narrow>
       <Register
@@ -137,13 +145,8 @@ export function RegisterPage() {
         onConfirm={api.confirmRegistration}
         initialRequest={initial}
         onRequestChange={pending.save}
-        {...(progress && { progressState: progress })}
-        onSuccess={({ user }) => {
-          signIn(user);
-          if (!guestStore.unsent()) return;
-          setProgress('sending');
-          void sendDeviceProgress().then(setProgress, () => setProgress('failed'));
-        }}
+        progressState={progress}
+        onSuccess={({ user }) => signIn(user)}
         onNavigateLogin={() => void navigate('/entrar')}
       />
     </Page>

@@ -1,6 +1,8 @@
 // O único lugar que decide de onde vêm ninho, loja, nome, revisão e progresso: sem conta, do
-// aparelho (com as regras de `@fluengo/learning`); com conta, da API.
+// aparelho (com as regras de `@fluengo/learning`); com conta, da API, e o que é estudado entra na
+// fila de envio.
 import type {
+  Answer,
   AnswerResponse,
   CourseDetail,
   CourseId,
@@ -10,11 +12,12 @@ import type {
   ShopCategory,
   ShopResponse,
 } from '@fluengo/contracts';
-import { fluiState } from '@fluengo/learning';
+import { fluiState, gradeText } from '@fluengo/learning';
 import type { Api } from '../api/client.ts';
 import { shopFromLedger } from '../flui/shopModel.ts';
 import type { GameWord } from '../game/rounds.ts';
-import { uuid, type GuestStore, type ReviewRequest } from '../storage/guest.ts';
+import { uuid, type GuestStore, type LessonEvent, type ReviewRequest } from '../storage/guest.ts';
+import type { Sync } from '../sync/index.ts';
 
 export type StoryDone = { eventId: string; course: CourseId; storyId: string; occurredAt: string };
 
@@ -34,9 +37,14 @@ export interface Source {
   words(course: CourseId): Promise<GameWord[]>;
   reviewQueue(course: CourseId): Promise<ReviewItem[]>;
   submitReview(request: ReviewRequest): Promise<AnswerResponse>;
+  /** Guarda a resposta antes do envio; lança quando o aparelho não deixa. */
   holdReview(request: ReviewRequest): void;
-  settleReview(eventId: string): void;
-  pendingReviews(): ReviewRequest[];
+  recordAnswer(event: LessonEvent & { stepId: string; answer: Answer }): void;
+  /** Sem `xpAwarded`, o XP é o que a conta calcular quando o envio chegar. */
+  completeLesson(lesson: Parameters<GuestStore['completeLesson']>[0]): {
+    xpAwarded?: number;
+    saved: boolean;
+  };
   completeStory(event: StoryDone): Promise<void>;
 }
 
@@ -59,14 +67,19 @@ export function guestSource(store: GuestStore): Source {
     submitReview: async (request) => store.answerReview(request),
     // A própria resposta já fica guardada no aparelho.
     holdReview: () => {},
-    settleReview: () => {},
-    pendingReviews: () => [],
+    recordAnswer: (event) => store.recordAnswer(event),
+    completeLesson(lesson) {
+      const { xpAwarded } = store.completeLesson(lesson);
+      return { xpAwarded, saved: store.saved() };
+    },
     completeStory: async (event) => store.completeStory(event),
   };
 }
 
-export function accountSource(api: Api, store: GuestStore, userId: string): Source {
+export function accountSource(api: Api, sync: Sync, userId: string): Source {
   const command = () => ({ eventId: uuid(), occurredAt: new Date().toISOString() });
+  /** Alvo de cada item da fila, para corrigir a resposta mesmo sem rede. */
+  const targets = new Map<string, string>();
   return {
     owner: userId,
     signedIn: true,
@@ -85,11 +98,33 @@ export function accountSource(api: Api, store: GuestStore, userId: string): Sour
       const words = lessons.flatMap(({ lesson }) => lesson.vocabulary);
       return [...new Map(words.map(({ id, target, pt }) => [id, { id, target, pt }])).values()];
     },
-    reviewQueue: async (course) => (await api.reviewQueue(course)).items,
-    submitReview: (request) => api.reviewAnswer(request),
-    holdReview: (request) => store.holdReview(userId, request),
-    settleReview: (eventId) => store.settleReview(eventId),
-    pendingReviews: () => store.heldReviews(userId),
-    completeStory: async (event) => void (await api.completeStory(event)),
+    async reviewQueue(course) {
+      const { items } = await api.reviewQueue(course);
+      for (const item of items) targets.set(item.itemId, item.target);
+      return items;
+    },
+    holdReview(request) {
+      if (sync.enqueue({ kind: 'review', ...request }) === 'memory')
+        throw new Error('O aparelho não deixou guardar.');
+    },
+    async submitReview({ eventId, itemId, text }) {
+      // Pedido para esperar (429) é respeitado; a fila sai sozinha depois.
+      const before = sync.getState();
+      const state = (before.retryAt ?? 0) > Date.now() ? before : await sync.flush();
+      if (state.pending > 0 || sync.rejectedEvents().some((event) => event.eventId === eventId))
+        throw new Error('A resposta ainda não foi aceita.');
+      return { eventId, result: gradeText(text, [targets.get(itemId) ?? '']).result, xpAwarded: 0 };
+    },
+    recordAnswer: (event) => void sync.enqueue({ kind: 'answer', ...command(), ...event }),
+    completeLesson({ lessonId, lessonVersion }) {
+      const result = sync.enqueue({
+        kind: 'lessonCompleted',
+        ...command(),
+        lessonId,
+        lessonVersion,
+      });
+      return { saved: result === 'saved' };
+    },
+    completeStory: async (event) => void sync.enqueue({ kind: 'story', ...event }),
   };
 }

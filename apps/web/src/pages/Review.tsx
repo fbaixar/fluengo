@@ -1,5 +1,4 @@
 import type { CourseId } from '@fluengo/contracts';
-import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useResource } from '../api/useResource.ts';
 import { useSession } from '../data/session.tsx';
@@ -11,7 +10,6 @@ import { WithCourse } from './useCourse.tsx';
 function Review({ course }: { course: CourseId }) {
   const { source } = useSession();
   const navigate = useNavigate();
-  const [pending] = useState(() => source.pendingReviews());
   const { resource, retry } = useResource(`review:${source.owner}:${course}`, () =>
     source.reviewQueue(course),
   );
@@ -23,10 +21,10 @@ function Review({ course }: { course: CourseId }) {
           <ReviewSession
             items={items}
             course={course}
-            pending={pending}
             onSubmit={source.submitReview}
             onHold={source.holdReview}
-            onSettled={source.settleReview}
+            // Quem tira da fila é o próprio envio.
+            onSettled={() => {}}
             // Sem conta a resposta é corrigida e guardada no aparelho, com ou sem rede.
             {...(!source.signedIn && { online: true })}
             onExit={() => void navigate('/praticar')}

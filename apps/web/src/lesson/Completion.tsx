@@ -4,6 +4,7 @@ import { Link } from 'react-router';
 import { Flui } from '../ui/Flui.tsx';
 import { Growth } from '../ui/Growth.tsx';
 import { reducedMotion } from '../ui/motion.ts';
+import { SyncNotice } from '../ui/SyncNotice.tsx';
 import { Title } from '../ui/Title.tsx';
 import { Footer } from './Footer.tsx';
 
@@ -29,7 +30,8 @@ function useCount(total: number) {
 
 interface Props {
   lesson: Lesson;
-  xp: number;
+  /** Ausente com conta: quem calcula o XP é o servidor. */
+  xp: number | undefined;
   saved: boolean;
   courseHref: string;
   nextHref: string | undefined;
@@ -37,14 +39,16 @@ interface Props {
 }
 
 export function Completion({ lesson, xp, saved, courseHref, nextHref, guard }: Props) {
-  const shown = useCount(xp);
+  const shown = useCount(xp ?? 0);
   return (
     <>
       <main className="narrow activity enter">
         <div className="center finish">
-          <span className="tag" role="img" aria-label={`${xp} XP ganhos`}>
-            +{shown} XP
-          </span>
+          {xp !== undefined && (
+            <span className="tag" role="img" aria-label={`${xp} XP ganhos`}>
+              +{shown} XP
+            </span>
+          )}
           <div className="confetti" aria-hidden="true">
             {Array.from({ length: 22 }, (_, i) => (
               <i
@@ -68,6 +72,7 @@ export function Completion({ lesson, xp, saved, courseHref, nextHref, guard }: P
           </div>
           <Title focus>Lição concluída!</Title>
           <p>{lesson.goal}</p>
+          {xp === undefined && <SyncNotice done="Lição enviada para a sua conta." />}
           {!saved && (
             <p role="alert">
               Este navegador não deixou guardar o progresso: ele some ao fechar a página.

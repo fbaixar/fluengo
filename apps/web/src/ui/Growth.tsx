@@ -3,6 +3,7 @@ import { fluiStageSchema, type FluiResponse, type FluiStage } from '@fluengo/con
 import { parseFluiName } from '@fluengo/learning';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useSession } from '../data/session.tsx';
+import { useSynced } from '../data/useSync.ts';
 import { Companion } from '../flui/Companion.tsx';
 import { stageLabels } from '../flui/labels.ts';
 
@@ -26,6 +27,9 @@ function saveSeen(owner: string, stage: FluiStage) {
 
 export function Growth({ onNamed }: { onNamed?: () => void }) {
   const { source } = useSession();
+  /** O ovo pode abrir quando o envio chega à conta. */
+  const [sent, setSent] = useState(0);
+  useSynced(() => setSent((n) => n + 1));
   const [moment, setMoment] = useState<{ flui: FluiResponse; hatched: boolean }>();
   const [name, setName] = useState('');
   const [problem, setProblem] = useState('');
@@ -48,7 +52,7 @@ export function Growth({ onNamed }: { onNamed?: () => void }) {
     return () => {
       live = false;
     };
-  }, [source]);
+  }, [source, sent]);
 
   useEffect(() => {
     const element = dialog.current;
