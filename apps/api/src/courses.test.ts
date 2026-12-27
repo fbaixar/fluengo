@@ -3,6 +3,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import {
+  accountExportResponseSchema,
   apiErrorSchema,
   courseDetailResponseSchema,
   coursesResponseSchema,
@@ -322,6 +323,23 @@ describe('progresso, meta, teste de nível e histórias por curso', () => {
         expect(answered.status).toBe(200);
         placementAnswerResponseSchema.parse(answered.body);
       }
+
+      const exported = accountExportResponseSchema.parse(
+        (await t.request('GET', '/account/export', { cookie })).body,
+      );
+      expect(exported.weeklyGoals).toEqual(
+        expect.arrayContaining([
+          { course: 'en-es', days: 2 },
+          { course: 'pt-BR', days: 6 },
+        ]),
+      );
+      expect(exported.reviewCards.map((card) => card.course)).toContain('en-es');
+      expect(exported.events).toEqual(
+        expect.arrayContaining([
+          expect.objectContaining({ kind: 'placement', course: 'en-es' }),
+          expect.objectContaining({ kind: 'placement', course: 'pt-BR' }),
+        ]),
+      );
     } finally {
       await t.close();
     }
