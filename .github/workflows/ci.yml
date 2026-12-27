@@ -84,6 +84,18 @@ jobs:
       - run: npm ci
       - run: npm run build
 
+  # Constrói as imagens, sobe o Compose com valores falsos e prova backup e restauração.
+  # Nada é publicado.
+  infra:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: sh infra/test-scripts.sh
+      - run: sh infra/smoke.sh
+
   content:
     runs-on: ubuntu-latest
     timeout-minutes: 10
