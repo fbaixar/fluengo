@@ -24,3 +24,11 @@
 - A1, U4, pedidos. Avaliar “¿Me vende una libra de papa?”, “¿Me regala una libra de papa?” e “¿Podría regalarme…?”, todas aceitas.
 - A1, U4, comparação. Em Cali, conferir “El aguacate está maduro” e “¿Tiene aguacate para hoy?” para a fruta no ponto e se “maduro”, sozinho, faz pensar em plátano. Conferir também a ordem aceita “Es más caro el aguacate que el banano”.
 - A1, U4, troco. Em Pereira, comparar “las vueltas”, “la vuelta”, “la devuelta” e “el cambio”, todas aceitas, e avaliar “Me faltan mil pesos” ao avisar que o troco veio incompleto.
+- A1, U5, consulta. Em Neiva, conferir “¿Qué le duele?” e “¿Qué tiene?” como abertura do atendimento, comparar “Me duele la cabeza” com “Tengo dolor de cabeza” e avaliar as aceitas “La cabeza me duele” e “Estoy con dolor de cabeza”.
+- A1, U5, sintomas. Em Bogotá, comparar “Tengo mareo” com “Estoy mareado/mareada” e conferir “Tengo fiebre” diante da aceita “Estoy con fiebre”.
+- A1, U5, farmácia e clínica. Conferir em Cartagena o peso de “droguería” e “farmacia”, “Necesito un turno” para pegar a senha, “Tengo el turno diez” no balcão e “¿De quién es el turno?” para perguntar de quem é a vez.
+- A1, U5, horário. Avaliar “¿A qué hora abren?” e as aceitas “¿A qué horas abren?” e “¿Mañana a qué hora abren?”.
+- A1, U6, convites. Conferir “¿Quieres ir al cine conmigo?” entre amigos em Bogotá, onde também se usa usted, e a aceita “Voy para el parque” diante de “Voy al parque”.
+- A1, U6, negociação. Em Cali, conferir “De pronto voy más tarde” com sentido de talvez, as ordens aceitas “Más tarde de pronto voy” e “De pronto más tarde voy”, e “¿te parece?” depois da proposta, em um lugar onde também se ouve vos.
+- A1, U6, encontro. Em Medellín, comparar “frente a la taquilla” com “al frente de la taquilla” e “Nos vemos” com “Nos encontramos”. Conferir se “entrada” também é entendida como ingresso ou se “boleta” é a palavra esperada.
+- A1, U6, mensagens. Em Cali, avaliar “¿Qué más, Mateo?” como abertura de mensagem escrita e “¡Listo! Nos vemos el sábado” como despedida.
