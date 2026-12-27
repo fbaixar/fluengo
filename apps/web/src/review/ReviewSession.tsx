@@ -144,12 +144,12 @@ export function ReviewSession({
   const onSubmitRef = useRef(onSubmit);
   onSubmitRef.current = onSubmit;
   const mountedRef = useRef(true);
-  useEffect(
-    () => () => {
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
       mountedRef.current = false;
-    },
-    [],
-  );
+    };
+  }, []);
 
   const previousQueue = useRef(queueKey);
   useEffect(() => {

@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { StrictMode } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { AnswerResponse, ReviewItem } from '@fluengo/contracts';
@@ -136,6 +137,19 @@ describe('ReviewSession', () => {
     await screen.findByText(/Resposta enviada/);
     fireEvent.click(screen.getByRole('button', { name: 'Continuar' }));
     expect(screen.getByText(/Acertos: 1/)).toBeTruthy();
+  });
+
+  it('funciona também com efeitos repetidos do StrictMode', async () => {
+    const onSubmit = vi.fn(async (request: ReviewAnswerRequest) => answer(request));
+    render(
+      <StrictMode>
+        <ReviewSession items={[item()]} onSubmit={onSubmit} createEventId={() => ID_ONE} />
+      </StrictMode>,
+    );
+
+    typeAndCheck('hello');
+    expect(await screen.findByText(/Resposta enviada/)).toBeTruthy();
+    expect(onSubmit).toHaveBeenCalledTimes(1);
   });
 
   it('falha ao enviar mantém a resposta e reenvia com o mesmo eventId', async () => {
