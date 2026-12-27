@@ -509,10 +509,8 @@ function spellDashes(value: string, { cardinal, minus }: Language): string {
   });
 }
 
-/** Sinais com significado viram palavras; os demais viram um marcador que só iguala a si mesmo. */ function spellSymbols(
-  value: string,
-  language: Language,
-): string {
+/** Sinais com significado viram palavras; os demais viram um marcador que só iguala a si mesmo. */
+function spellSymbols(value: string, language: Language): string {
   const { plus, percent, and, currency } = language;
   const priced = value.replace(
     /(?:R\$\s*|\$\s?)(\d+(?:[.,]\d+)*)(\s*(?:dollars?|pesos?|reais?)(?!\p{L}))?/giu,
