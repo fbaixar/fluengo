@@ -84,8 +84,10 @@ aparelho recebe um identificador (cookie na web; `deviceToken` no Android, devol
 | --------------------- | ------------------ | -------------- | --------- |
 | Pedido de código, 1 h | 100                | 5              | 20        |
 | Confirmação, 1 h      | 150                | 10             | 30        |
-| Entrada, 15 min       | 30                 | 10             | 40        |
+| Entrada, 15 min       | 100                | 10             | 40        |
 | Senha atual, 15 min   | 30                 |                | 10        |
+
+Na entrada, a senha certa devolve a vaga do IP e a da conta: esses dois tetos contam erros.
 
 ## Estrutura
 
