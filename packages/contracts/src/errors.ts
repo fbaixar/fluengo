@@ -5,12 +5,13 @@ export const errorCodeSchema = z.enum([
   'VALIDATION_FAILED',
   'UNAUTHENTICATED',
   'INVALID_CREDENTIALS',
-  'REGISTRATION_FAILED',
-  'INVALID_RESET_TOKEN',
+  'INVALID_CODE',
   'ORIGIN_NOT_ALLOWED',
   'FORBIDDEN',
   'NOT_FOUND',
   'EVENT_CONFLICT',
+  // A versão da lição do evento não é mais a publicada e não dá para corrigir.
+  'LESSON_CHANGED',
   'RATE_LIMITED',
   'INTERNAL_ERROR',
 ]);

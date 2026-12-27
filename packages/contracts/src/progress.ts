@@ -1,55 +1,50 @@
 // Respostas, progresso e revisão. O servidor corrige e calcula o XP.
 import { z } from 'zod';
-import { courseIdSchema, levelSchema, pairSchema, stepId, text } from './content.ts';
+import { courseIdSchema, levelSchema, pairSchema, stepId, text, typedText } from './content.ts';
 import { errorCodeSchema } from './errors.ts';
+import { lessonVersionSchema } from './catalog.ts';
 
 const eventId = z.uuid();
 const occurredAt = z.iso.datetime({ offset: true });
 const count = z.number().int().nonnegative();
-const typed = z.string().max(500);
 
 export const answerSchema = z.discriminatedUnion('type', [
   z.strictObject({ type: z.literal('choose'), optionId: text }),
   z.strictObject({ type: z.literal('listen'), optionId: text }),
-  z.strictObject({ type: z.literal('order'), tokens: z.array(text).max(50) }),
-  z.strictObject({ type: z.literal('type'), text: typed }),
-  z.strictObject({ type: z.literal('match'), pairs: z.array(pairSchema).max(5) }),
+  z.strictObject({ type: z.literal('order'), tokens: z.array(text).min(1).max(50) }),
+  z.strictObject({ type: z.literal('type'), text: typedText }),
+  z.strictObject({ type: z.literal('match'), pairs: z.array(pairSchema).min(1).max(5) }),
   // Fala: transcrição reconhecida ou pular. A transcrição nunca vai para log.
-  z.strictObject({
-    type: z.literal('speak'),
-    transcript: typed.optional(),
-    skipped: z.literal(true).optional(),
-  }),
+  z
+    .strictObject({
+      type: z.literal('speak'),
+      transcript: typedText.optional(),
+      skipped: z.literal(true).optional(),
+    })
+    .refine((speak) => (speak.transcript === undefined) !== (speak.skipped === undefined), {
+      message: 'envie transcript ou skipped, não os dois',
+    }),
 ]);
 
 export const answerRequestSchema = z.strictObject({
   eventId,
   lessonId: text,
+  lessonVersion: lessonVersionSchema,
   stepId,
   answer: answerSchema,
   occurredAt,
 });
 
-const graded = {
+// O aparelho já corrigiu com `gradeStep`; o servidor corrige de novo e só este resultado vale.
+export const answerResponseSchema = z.strictObject({
   eventId,
-  explain: text,
-  solution: text,
+  result: z.enum(['correct', 'accent', 'incorrect', 'skipped']),
   xpAwarded: count,
-};
-
-export const answerResponseSchema = z.discriminatedUnion('result', [
-  // Primeiro erro: só a pista.
-  z.strictObject({ eventId, result: z.literal('retry'), hint: text }),
-  z.strictObject({ result: z.literal('correct'), ...graded }),
-  // Certo, mas faltou ou sobrou acento: avisar.
-  z.strictObject({ result: z.literal('accent'), ...graded }),
-  z.strictObject({ result: z.literal('incorrect'), ...graded }),
-  z.strictObject({ eventId, result: z.literal('skipped') }),
-]);
-
+});
 export const lessonCompletedRequestSchema = z.strictObject({
   eventId,
   lessonId: text,
+  lessonVersion: lessonVersionSchema,
   occurredAt,
 });
 export const lessonCompletedResponseSchema = z.strictObject({ eventId, xpAwarded: count });
@@ -96,6 +91,8 @@ export const weeklyGoalRequestSchema = z.strictObject({
 export const reviewItemSchema = z.strictObject({
   itemId: text,
   vocabularyId: text,
+  /** Resposta esperada: o aparelho corrige na hora e sem conexão. */
+  target: text,
   pt: text,
   dueOn: z.iso.date(),
 });
@@ -105,7 +102,7 @@ export const reviewQueueResponseSchema = z.strictObject({
 export const reviewAnswerRequestSchema = z.strictObject({
   eventId,
   itemId: text,
-  text: typed,
+  text: typedText,
   occurredAt,
 });
 

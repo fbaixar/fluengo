@@ -2,18 +2,25 @@ import { z } from 'zod';
 import * as account from './account.ts';
 import * as catalog from './catalog.ts';
 import * as progress from './progress.ts';
-import { publicLessonSchema } from './public-lesson.ts';
+import * as placement from './placement.ts';
 
 export const healthResponseSchema = z.strictObject({ status: z.literal('ok') });
 
 /** `request` é o corpo (ou a query, em GET); `null` quando não há. Sem resposta: 204. */
-export const apiRoutes = {
+const routes = {
   health: { method: 'GET', path: '/health', request: null, response: healthResponseSchema },
-  register: {
+  requestRegistration: {
     method: 'POST',
-    path: '/account',
-    request: account.registerRequestSchema,
+    path: '/account/registration',
+    request: account.registrationRequestSchema,
+    response: account.codeRequestedResponseSchema,
+  },
+  confirmRegistration: {
+    method: 'POST',
+    path: '/account/registration/confirm',
+    request: account.registrationConfirmSchema,
     response: account.sessionResponseSchema,
+    issuesSession: true,
   },
   changePassword: {
     method: 'PUT',
@@ -25,13 +32,14 @@ export const apiRoutes = {
     method: 'POST',
     path: '/account/password-reset',
     request: account.passwordResetRequestSchema,
-    response: null,
+    response: account.codeRequestedResponseSchema,
   },
   confirmPasswordReset: {
     method: 'POST',
     path: '/account/password-reset/confirm',
     request: account.passwordResetConfirmSchema,
-    response: null,
+    response: account.sessionResponseSchema,
+    issuesSession: true,
   },
   exportAccount: {
     method: 'GET',
@@ -50,6 +58,7 @@ export const apiRoutes = {
     path: '/session',
     request: account.loginRequestSchema,
     response: account.sessionResponseSchema,
+    issuesSession: true,
   },
   currentSession: {
     method: 'GET',
@@ -74,7 +83,19 @@ export const apiRoutes = {
     method: 'GET',
     path: '/lessons/:lessonId',
     request: null,
-    response: publicLessonSchema,
+    response: catalog.lessonResponseSchema,
+  },
+  startPlacement: {
+    method: 'POST',
+    path: '/placement',
+    request: placement.placementStartRequestSchema,
+    response: placement.placementStartResponseSchema,
+  },
+  answerPlacement: {
+    method: 'POST',
+    path: '/placement/answers',
+    request: placement.placementAnswerRequestSchema,
+    response: placement.placementAnswerResponseSchema,
   },
   answer: {
     method: 'POST',
@@ -119,3 +140,9 @@ export const apiRoutes = {
     response: progress.answerResponseSchema,
   },
 } as const;
+
+type Routes = typeof routes;
+/** `issuesSession` marca as únicas rotas que criam cookie ou token. */
+export const apiRoutes = Object.fromEntries(
+  Object.entries(routes).map(([name, route]) => [name, { issuesSession: false, ...route }]),
+) as { [Name in keyof Routes]: Routes[Name] & { issuesSession: boolean } };
