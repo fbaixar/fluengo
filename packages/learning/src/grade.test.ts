@@ -310,15 +310,21 @@ describe('números na fala', () => {
   });
 
   it.each([
-    ['6', 'meia'],
     ['65', 'meia cinco'],
     ['605', 'meia zero cinco'],
     ['675', 'meia sete cinco'],
+    ['9861', 'nove oito meia um'],
   ])('aceita telefone em português %s = %s', (digits, words) => {
     expect(say('pt-BR', digits, words)).toBe('correct');
+    expect(say('pt-BR', words, digits)).toBe('correct');
   });
 
   it.each([
+    ['6', 'meia'],
+    ['meia', '6'],
+    ['a meia', 'a 6'],
+    ['meia hora', '6 hora'],
+    ['meia xícara', '6 xícara'],
     ['65', 'cinco meia'],
     ['56', 'meia cinco'],
     ['605', 'meia zero seis'],

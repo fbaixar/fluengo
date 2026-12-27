@@ -389,9 +389,6 @@ function spoken(words: Words, language: Language): string[] {
   if (words.length > 1) {
     const sequence = words.map((w) => (/^\d$/.test(w) ? Number(w) : language.digit(w)));
     if (sequence.every((d) => d !== undefined && d < 10)) keys.push(`s:${sequence.join('')}`);
-  } else {
-    const single = language.digit(words[0]!);
-    if (single !== undefined) keys.push(`s:${single}`);
   }
   return keys;
 }
