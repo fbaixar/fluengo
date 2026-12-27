@@ -9,7 +9,7 @@ describe('WrongAudience', () => {
   it('avisa em português e oferece trocar de idioma ou ver os meus cursos', () => {
     const onSwitchLanguage = vi.fn();
     const onSeeMyCourses = vi.fn();
-    render(
+    const { container } = render(
       <WrongAudience
         current="pt-BR"
         courseFrom="es-CO"
@@ -17,6 +17,7 @@ describe('WrongAudience', () => {
         onSeeMyCourses={onSeeMyCourses}
       />,
     );
+    expect(container.querySelector('.lang-wrong')?.getAttribute('lang')).toBe('pt-BR');
     expect(
       screen.getByRole('heading', { level: 1, name: 'Este curso é para quem fala espanhol' }),
     ).toBeTruthy();
@@ -30,7 +31,7 @@ describe('WrongAudience', () => {
   it('avisa em espanhol e oferece cambiar de idioma ou ver mis cursos', () => {
     const onSwitchLanguage = vi.fn();
     const onSeeMyCourses = vi.fn();
-    render(
+    const { container } = render(
       <WrongAudience
         current="es-CO"
         courseFrom="pt-BR"
@@ -38,6 +39,7 @@ describe('WrongAudience', () => {
         onSeeMyCourses={onSeeMyCourses}
       />,
     );
+    expect(container.querySelector('.lang-wrong')?.getAttribute('lang')).toBe('es-CO');
     expect(
       screen.getByRole('heading', {
         level: 1,

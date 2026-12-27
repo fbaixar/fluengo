@@ -18,6 +18,7 @@
   --lang-highlight: #064ef5;
   --lang-react: #0cf3cf;
   --lang-shadow: #0034b3;
+  --lang-glow: 0.32;
   --lang-forest-h: 190px;
   position: relative;
   isolation: isolate;
@@ -50,6 +51,7 @@
   --lang-highlight: #0cf3cf;
   --lang-react: #ffd400;
   --lang-shadow: #00102e;
+  --lang-glow: 0.16;
 }
 .lang-chooser[data-active='pt-BR'] {
   --lang-react: #0cf3cf;
@@ -166,7 +168,11 @@
   font-weight: 700;
   line-height: 1.2;
   transform-origin: bottom left;
-  animation: lang-pop 300ms ease-out;
+  animation: lang-pop-a 300ms ease-out;
+}
+.lang-greeting:empty {
+  opacity: 0;
+  animation: none;
 }
 .lang-greeting.is-go {
   background: var(--mint, #0cf3cf);
@@ -189,7 +195,6 @@
 .lang-question span + span {
   font-size: 0.72em;
   margin-top: 4px;
-  opacity: 0.9;
 }
 .lang-options {
   width: 100%;
@@ -370,7 +375,7 @@
   transition: opacity 220ms ease-out;
 }
 .lang-chooser[data-active] .lang-forest::after {
-  opacity: 0.32;
+  opacity: var(--lang-glow);
   animation: lang-glow 650ms ease-out;
 }
 .lang-sun {
@@ -504,7 +509,13 @@
   animation: none !important;
   transition: none !important;
 }
-@keyframes lang-pop {
+@keyframes lang-pop-a {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.8);
+  }
+}
+@keyframes lang-pop-b {
   from {
     opacity: 0;
     transform: translateY(8px) scale(0.8);

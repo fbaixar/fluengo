@@ -212,6 +212,14 @@ describe('catálogo e conteúdo dos quatro cursos', () => {
         400,
         'VALIDATION_FAILED',
       ]);
+      expect(errorOf(await t.request('GET', '/courses?from=pt-BR&from=es-CO'))).toEqual([
+        400,
+        'VALIDATION_FAILED',
+      ]);
+      expect(
+        apiErrorSchema.parse((await t.request('GET', '/courses?from=pt-BR&from=pt-BR')).body).error
+          .fields,
+      ).toContain('from');
 
       const detail = courseDetailResponseSchema.parse(
         (await t.request('GET', '/courses/en-es')).body,

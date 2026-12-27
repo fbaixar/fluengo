@@ -4,7 +4,7 @@ Componentes visuais por props, ainda sem rotas ligadas. A integração (tarefa 0
 
 ## `language.ts`
 
-- `decideInitialLanguage({ saved, languages })`: devolve `{ source: 'saved', locale }`, `{ source: 'browser', locale }` ou `{ source: 'ask', locale: null }`. Passe `localStorage` e `navigator.languages` para a função; `pt*` vira `pt-BR` e `es*` vira `es-CO`. `browser` é só sugestão: ainda mostre `LanguageChooser` com `suggested` pré-destacado.
+- `decideInitialLanguage({ saved, languages })`: devolve `{ source: 'saved', locale }`, `{ source: 'browser', locale }` ou `{ source: 'ask', locale: null }`. Passe o valor salvo lido (não o objeto `localStorage`) e `navigator.languages`; a leitura e a gravação precisam de `try/catch`, pois armazenamento bloqueado lança erro antes de chegar à função pura. `pt*` vira `pt-BR` e `es*` vira `es-CO`. `browser` é só sugestão: ainda mostre `LanguageChooser` com `suggested` pré-destacado.
 - `isCourseForAudience(course, audience)`: compara o `from` do curso com o idioma de quem fala. Use para filtrar/avisar em link direto.
 - `localeForLanguageTag(tag)`: converte uma tag BCP 47 atendida, ou `null`.
 

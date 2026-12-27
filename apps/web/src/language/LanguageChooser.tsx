@@ -270,16 +270,22 @@ export function LanguageChooser({
               <span className="blink" />
             </span>
           </div>
-          {speech && (
-            <p
-              className={`lang-greeting${speech.kind === 'go' ? ' is-go' : ''}`}
-              lang={speech.locale}
-              role="status"
-              key={`speech-${speech.kind}-${speech.locale}-${speech.count}`}
-            >
-              {speech.kind === 'go' ? goCalls[speech.locale] : greetings[speech.locale]}
-            </p>
-          )}
+          <p
+            className={`lang-greeting${speech?.kind === 'go' ? ' is-go' : ''}`}
+            lang={speech?.locale}
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+            style={
+              speech ? { animationName: speech.count % 2 ? 'lang-pop-a' : 'lang-pop-b' } : undefined
+            }
+          >
+            {speech
+              ? speech.kind === 'go'
+                ? goCalls[speech.locale]
+                : greetings[speech.locale]
+              : ''}
+          </p>
         </div>
 
         <h1 id={headingId} className="lang-question">

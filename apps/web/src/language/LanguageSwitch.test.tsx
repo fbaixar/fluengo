@@ -8,7 +8,11 @@ afterEach(cleanup);
 describe('LanguageSwitch', () => {
   it('em português mostra o idioma atual e confirma antes de trocar', () => {
     const onChange = vi.fn();
-    render(<LanguageSwitch current="pt-BR" onChange={onChange} />);
+    const { container } = render(<LanguageSwitch current="pt-BR" onChange={onChange} />);
+    expect(container.querySelector('.lang-switch')?.getAttribute('lang')).toBe('pt-BR');
+    expect(screen.getByRole('group', { name: 'Idioma que você fala' }).getAttribute('lang')).toBe(
+      'pt-BR',
+    );
     expect(screen.getByText('Português').getAttribute('lang')).toBe('pt-BR');
     const toggle = screen.getByRole('button', { name: 'Trocar idioma' });
     expect(toggle.getAttribute('aria-expanded')).toBe('false');
@@ -35,7 +39,11 @@ describe('LanguageSwitch', () => {
 
   it('em espanhol mostra o idioma atual e confirma antes de trocar', () => {
     const onChange = vi.fn();
-    render(<LanguageSwitch current="es-CO" onChange={onChange} />);
+    const { container } = render(<LanguageSwitch current="es-CO" onChange={onChange} />);
+    expect(container.querySelector('.lang-switch')?.getAttribute('lang')).toBe('es-CO');
+    expect(screen.getByRole('group', { name: 'Idioma que hablas' }).getAttribute('lang')).toBe(
+      'es-CO',
+    );
     expect(screen.getByText('Español').getAttribute('lang')).toBe('es-CO');
     const toggle = screen.getByRole('button', { name: 'Cambiar idioma' });
     fireEvent.click(toggle);

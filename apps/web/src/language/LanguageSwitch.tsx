@@ -49,7 +49,7 @@ export function LanguageSwitch({ current, onChange }: LanguageSwitchProps) {
   }, [confirming]);
 
   return (
-    <div className="lang-switch" role="group" aria-label={t.group}>
+    <div className="lang-switch" lang={current} role="group" aria-label={t.group}>
       <span className="lang-switch__current" lang={current}>
         {languageName[current]}
       </span>

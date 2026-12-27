@@ -54,7 +54,7 @@ export function WrongAudience({
   const t = text[current];
   const copy = courseFrom === 'pt-BR' ? t.whenPortuguese : t.whenSpanish;
   return (
-    <section className="lang-wrong" aria-labelledby={titleId}>
+    <section className="lang-wrong" lang={current} aria-labelledby={titleId}>
       <img className="lang-wrong__art" src={flui} alt="" />
       <h1 id={titleId} className="lang-wrong__title">
         {copy.title}

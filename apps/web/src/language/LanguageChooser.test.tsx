@@ -77,26 +77,32 @@ describe('LanguageChooser', () => {
     const portuguese = screen.getByRole('button', { name: 'Falo português' });
     const spanish = screen.getByRole('button', { name: 'Hablo español' });
 
-    expect(screen.queryByRole('status')).toBeNull();
+    const status = screen.getByRole('status');
+    expect(status.textContent).toBe('');
+    expect(status.children).toHaveLength(0);
     fireEvent.pointerEnter(portuguese);
-    const greeting = screen.getByRole('status');
-    expect(greeting.textContent).toBe('Oi!');
-    expect(greeting.getAttribute('lang')).toBe('pt-BR');
+    expect(status).toBe(screen.getByRole('status'));
+    expect(status.textContent).toBe('Oi!');
+    expect(status.children).toHaveLength(0);
+    expect(status.getAttribute('lang')).toBe('pt-BR');
     expect(root.getAttribute('data-active')).toBe('pt-BR');
 
     // Os demais eventos do mesmo toque não reiniciam a saudação.
     fireEvent.pointerDown(portuguese);
     fireEvent.touchStart(portuguese);
     fireEvent.focus(portuguese);
-    expect(screen.getByRole('status')).toBe(greeting);
+    expect(screen.getByRole('status')).toBe(status);
+    expect(status.textContent).toBe('Oi!');
 
     fireEvent.pointerDown(spanish);
-    expect(screen.getByRole('status').textContent).toBe('¡Hola!');
-    expect(screen.getByRole('status').getAttribute('lang')).toBe('es-CO');
+    expect(screen.getByRole('status')).toBe(status);
+    expect(status.textContent).toBe('¡Hola!');
+    expect(status.getAttribute('lang')).toBe('es-CO');
     expect(root.getAttribute('data-active')).toBe('es-CO');
 
     fireEvent.touchStart(portuguese);
-    expect(screen.getByRole('status').textContent).toBe('Oi!');
+    expect(screen.getByRole('status')).toBe(status);
+    expect(status.textContent).toBe('Oi!');
     expect(root.getAttribute('data-active')).toBe('pt-BR');
   });
 
@@ -132,6 +138,39 @@ describe('LanguageChooser', () => {
     expect(screen.getByRole('status').getAttribute('lang')).toBe('es-CO');
     act(() => vi.advanceTimersByTime(360));
     expect(onChoose).toHaveBeenCalledWith('es-CO');
+  });
+
+  it('toque em duas opções seguidas escolhe só a primeira', () => {
+    vi.useFakeTimers();
+    setReducedMotion(false);
+    const onChoose = vi.fn();
+    const { container } = render(<LanguageChooser onChoose={onChoose} />);
+    const portuguese = screen.getByRole('button', { name: 'Falo português' });
+    const spanish = screen.getByRole('button', { name: 'Hablo español' });
+
+    fireEvent.click(portuguese);
+    fireEvent.click(spanish);
+    expect(onChoose).not.toHaveBeenCalled();
+    expect(portuguese.getAttribute('data-chosen')).toBe('true');
+    expect(spanish.hasAttribute('data-chosen')).toBe(false);
+    expect(screen.getByRole('status').textContent).toBe('Vamos!');
+    expect(screen.getByRole('status').getAttribute('lang')).toBe('pt-BR');
+    expect(container.querySelector('.lang-chooser')?.getAttribute('data-active')).toBe('pt-BR');
+
+    act(() => vi.advanceTimersByTime(360));
+    expect(onChoose).toHaveBeenCalledTimes(1);
+    expect(onChoose).toHaveBeenCalledWith('pt-BR');
+  });
+
+  it('desmontar antes do atraso cancela a escolha', () => {
+    vi.useFakeTimers();
+    setReducedMotion(false);
+    const onChoose = vi.fn();
+    const { unmount } = render(<LanguageChooser onChoose={onChoose} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Hablo español' }));
+    unmount();
+    act(() => vi.advanceTimersByTime(360));
+    expect(onChoose).not.toHaveBeenCalled();
   });
 
   it('com movimento reduzido, escolher chama onChoose na hora', () => {
