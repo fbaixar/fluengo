@@ -771,6 +771,186 @@ describe('ReviewSession', () => {
     expect(screen.getByText('1 de 1')).toBeTruthy();
   });
 
+  const hello = item();
+  const bye = item({ itemId: 'en-bye', vocabularyId: 'en-bye', target: 'bye', pt: 'tchau' });
+  const oldHello: ReviewAnswerRequest = {
+    eventId: ID_TWO,
+    itemId: 'en-hello',
+    text: 'hello',
+    occurredAt: '2026-12-26T12:00:00.000Z',
+  };
+  const oldBye: ReviewAnswerRequest = {
+    eventId: ID_THREE,
+    itemId: 'en-bye',
+    text: 'bye',
+    occurredAt: '2026-12-26T12:00:00.000Z',
+  };
+
+  const sessionProps = () => ({
+    onSubmit: vi.fn(async (request: ReviewAnswerRequest) => answer(request, 'correct', 0)),
+    onHold: vi.fn(),
+    onSettled: vi.fn(),
+    createEventId: vi.fn(() => ID_ONE),
+  });
+
+  it('pendência que chega depois da fila tira o último item sem criar outro eventId', async () => {
+    const props = sessionProps();
+    const { rerender } = render(<ReviewSession items={[hello]} pending={[]} {...props} />);
+    expect(screen.getByText('1 de 1')).toBeTruthy();
+
+    rerender(<ReviewSession items={[hello]} pending={[oldHello]} {...props} />);
+    await waitFor(() => expect(props.onSettled).toHaveBeenCalledWith(ID_TWO));
+    rerender(<ReviewSession items={[]} pending={[]} {...props} />);
+
+    expect(screen.queryByRole('textbox')).toBeNull();
+    expect(screen.getByRole('heading', { name: /Nada para revisar hoje/i })).toBeTruthy();
+    expect(props.createEventId).not.toHaveBeenCalled();
+  });
+
+  it('pendência tardia do item atual passa ao próximo sem perder o progresso', async () => {
+    const third = item({ itemId: 'en-cat', vocabularyId: 'en-cat', target: 'cat', pt: 'gato' });
+    const props = sessionProps();
+    const items = [hello, bye, third];
+    const { rerender } = render(<ReviewSession items={items} {...props} />);
+    typeAndCheck('hello');
+    await screen.findByText(/Resposta enviada/);
+    fireEvent.click(screen.getByRole('button', { name: 'Continuar' }));
+    expect(screen.getByText('2 de 3')).toBeTruthy();
+    fireEvent.change(screen.getByLabelText(/sua resposta/i), { target: { value: 'by' } });
+
+    rerender(<ReviewSession items={items} pending={[oldBye]} {...props} />);
+
+    expect(screen.getByRole('heading', { name: /Como se diz “gato”/i })).toBeTruthy();
+    expect(screen.getByText('2 de 2')).toBeTruthy();
+    expect((screen.getByLabelText(/sua resposta/i) as HTMLInputElement).value).toBe('');
+    typeAndCheck('cat');
+    await screen.findByText(/Resposta enviada/);
+    fireEvent.click(screen.getByRole('button', { name: 'Continuar' }));
+    expect(screen.getByText(/Acertos: 2/)).toBeTruthy();
+  });
+
+  it('a sessão encerrada oferece de novo o item respondido quando o dueOn é mais novo', async () => {
+    const props = sessionProps();
+    const { rerender } = render(<ReviewSession items={[hello]} {...props} />);
+    typeAndCheck('hello');
+    await screen.findByText(/Resposta enviada/);
+    fireEvent.click(screen.getByRole('button', { name: 'Continuar' }));
+
+    rerender(<ReviewSession items={[{ ...hello }]} {...props} />);
+    expect(screen.getByRole('heading', { name: 'Revisão concluída' })).toBeTruthy();
+
+    rerender(<ReviewSession items={[{ ...hello, dueOn: '2026-12-28' }]} {...props} />);
+    expect(screen.getByRole('heading', { name: /Como se diz “olá”/i })).toBeTruthy();
+    typeAndCheck('hello');
+    await screen.findByText(/Resposta enviada/);
+    expect(props.createEventId).toHaveBeenCalledTimes(2);
+  });
+
+  it('oferece de novo, com dueOn mais novo, o item que veio de pending', async () => {
+    const props = sessionProps();
+    const { rerender } = render(<ReviewSession items={[hello]} pending={[oldHello]} {...props} />);
+    await waitFor(() => expect(props.onSettled).toHaveBeenCalledWith(ID_TWO));
+
+    rerender(<ReviewSession items={[{ ...hello, dueOn: '2026-12-28' }]} pending={[]} {...props} />);
+    expect(screen.getByRole('heading', { name: /Como se diz “olá”/i })).toBeTruthy();
+  });
+
+  // Todas as ordens de chegada, com o usuário respondendo assim que pode ou só no fim.
+  it('cria no máximo um eventId por itemId em todas as ordens de chegada', async () => {
+    const events = ['items', 'noItems', 'pendingHello', 'pendingBye', 'accept', 'reject'] as const;
+    type Event = (typeof events)[number];
+    const orders = (rest: readonly Event[]): Event[][] =>
+      rest.length === 0
+        ? [[]]
+        : rest.flatMap((first) =>
+            orders(rest.filter((other) => other !== first)).map((tail) => [first, ...tail]),
+          );
+
+    for (const eager of [true, false]) {
+      for (const order of orders(events)) {
+        const label = `${eager ? 'logo' : 'no fim'}: ${order.join(' ')}`;
+        let items: ReviewItem[] = [];
+        let pending: ReviewAnswerRequest[] = [];
+        let outstanding: Array<{ ok: () => void; fail: () => void }> = [];
+        const created: string[] = [];
+        const repeated: string[] = [];
+        const fromPending = new Set<string>();
+        let counter = 0;
+        const view = () => (
+          <ReviewSession
+            items={items}
+            pending={pending}
+            onHold={(request) => {
+              created.push(request.itemId);
+              // Pendência vista antes da resposta: a tela não pode criar outra.
+              // Anotado, e não expect: a tela engole o que onHold lança.
+              if (fromPending.has(request.itemId)) repeated.push(request.itemId);
+            }}
+            onSubmit={(request) =>
+              new Promise<AnswerResponse>((resolve, reject) => {
+                outstanding.push({
+                  ok: () => resolve(answer(request)),
+                  fail: () => reject(new Error('falha')),
+                });
+              })
+            }
+            onSettled={(eventId) => {
+              pending = pending.filter((request) => request.eventId !== eventId);
+            }}
+            createEventId={() => `00000000-0000-4000-8000-${String(++counter).padStart(12, '0')}`}
+          />
+        );
+        const { container, rerender, unmount } = render(view());
+
+        const answerAll = async () => {
+          for (let step = 0; step < 6; step++) {
+            const input = container.querySelector('input');
+            if (input) {
+              const pt = container.querySelector('h2 span')!.textContent!;
+              fireEvent.change(input, { target: { value: pt.includes('olá') ? 'hello' : 'bye' } });
+              fireEvent.submit(container.querySelector('form')!);
+              await act(async () => {});
+              continue;
+            }
+            const next = [...container.querySelectorAll('button')].find(
+              (button) => button.textContent === 'Continuar',
+            );
+            if (!next) return;
+            fireEvent.click(next, { detail: 0 });
+          }
+        };
+
+        for (const event of order) {
+          if (event === 'items') items = [hello, bye];
+          if (event === 'noItems') items = [];
+          if (event === 'pendingHello') {
+            fromPending.add('en-hello');
+            pending = [...pending, oldHello];
+          }
+          if (event === 'pendingBye') {
+            fromPending.add('en-bye');
+            pending = [...pending, oldBye];
+          }
+          if (event === 'accept' || event === 'reject') {
+            const waiting = outstanding;
+            outstanding = [];
+            await act(async () => {
+              for (const send of waiting) (event === 'accept' ? send.ok : send.fail)();
+            });
+          }
+          rerender(view());
+          await act(async () => {});
+          if (eager) await answerAll();
+        }
+        await answerAll();
+
+        expect(repeated, label).toEqual([]);
+        expect(new Set(created).size, label).toBe(created.length);
+        unmount();
+      }
+    }
+  }, 120_000);
+
   it('também mantém a exclusão quando items chega antes de pending limpar', async () => {
     const first = item();
     const second = item({
