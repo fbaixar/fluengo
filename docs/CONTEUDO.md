@@ -80,6 +80,10 @@ Um arquivo por história: `content/<curso>/stories/<slug>.json`, com slug em min
 | `question` | Opcional em cada cena, ao menos uma na história. Passo `choose` ou `listen`, igual ao das lições, com `id` em sequência (`s01`, `s02`) |
 | `glossary` | Até 10 palavras novas, que aparecem nas falas e não foram ensinadas até `fromUnitId` |
 
+O `content:check` também recusa HTML em qualquer texto e `listen` com frase que não está nas falas da cena. No glossário, o artigo não conta: se "a key" já foi ensinada, "key" não é palavra nova.
+
+A API responde `{ story, version }`, com o SHA-256 da história servida, como nas lições; o autor não escreve `version` no arquivo.
+
 Limites por nível (conta as palavras de `target`):
 
 | Nível | Falas | Palavras | Palavras por fala | `minutes` |
@@ -109,7 +113,10 @@ Para autores: use o que as lições até `fromUnitId` ensinam e deixe o resto no
 - `questionId` começa com o curso e nunca é reaproveitado. Enunciados não se repetem.
 - 3 ou 4 opções, com ids `a`, `b`, `c`, `d` nesta ordem, uma única correta, em posição variada.
 
-Para autores: o enunciado se entende sozinho, em português, e cobra só o que a unidade ensina. Alternativas plausíveis, mas nenhuma que um falante também aceitaria. Ao criar uma unidade, crie a faixa dela no mesmo PR.
+- Não escreva "Não sei" nas opções. A tela mostra essa escolha sempre, separada das alternativas e sem texto que desanime; o cliente envia `{ "dontKnow": true }` no lugar de `optionId`, e conta como erro.
+- **Reteste:** a API evita as perguntas da tentativa anterior da pessoa no curso, enquanto houver outras na faixa. Retira-as das faixas antes de chamar `nextPlacement`; se a faixa ficar com menos de 3, devolve algumas.
+
+Para autores: o enunciado não pode trazer a resposta nem a tradução dela, e saudação tem de combinar com a hora da cena. O enunciado se entende sozinho, em português, e cobra só o que a unidade ensina. Alternativas plausíveis, mas nenhuma que um falante também aceitaria. Ao criar uma unidade, crie a faixa dela no mesmo PR.
 
 ## Espanhol colombiano
 - `usted` e `tú` desde o início, explicando que variam por região e relação; `vos` só como reconhecimento (Medellín, Cali).
