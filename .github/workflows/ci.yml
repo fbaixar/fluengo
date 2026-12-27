@@ -94,6 +94,7 @@ jobs:
         with:
           persist-credentials: false
       - run: sh infra/test-scripts.sh
+      - run: sudo ss -ltnup | grep -E ':(80|443) ' || true
       - run: sh infra/smoke.sh
 
   content:
