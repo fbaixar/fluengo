@@ -47,6 +47,34 @@ npm run dev -w @fluengo/web   # http://localhost:5173
 
 A API não tem etapa de build: o Node 26 executa o TypeScript diretamente.
 
+## API
+
+Sem `DATABASE_URL`, o desenvolvimento usa PGlite em `.data/pglite` (um processo por vez) e aplica
+as migrações sozinho. Os e-mails com os códigos aparecem em `.data/emails`. No PostgreSQL, aplique
+as migrações antes de subir:
+
+```sh
+npm run db:migrate -w @fluengo/api
+```
+
+Depois de mudar `apps/api/src/db/schema.ts`, gere a migração com
+`npm run db:generate -w @fluengo/api` e versione o resultado.
+
+Variáveis de ambiente: veja [`.env.example`](.env.example).
+
+| Rota                                                               | Para quê                    |
+| ------------------------------------------------------------------ | --------------------------- |
+| `GET /health`, `GET /ready`                                        | Processo e banco            |
+| `POST /account/registration`, `.../confirm`                        | Cadastro em dois passos     |
+| `POST /account/password-reset`, `.../confirm`                      | Recuperação de senha        |
+| `POST`, `GET`, `DELETE /session`                                   | Entrar, sessão atual, sair  |
+| `DELETE /sessions`                                                 | Sair de todos os aparelhos  |
+| `PUT /account/password`, `GET /account/export`, `DELETE /account`  | Senha, exportação, exclusão |
+| `GET /courses`, `GET /courses/:courseId`, `GET /lessons/:lessonId` | Catálogo, com ETag          |
+
+Web usa cookie `HttpOnly`; Android manda `Authorization: Bearer <token>`. O catálogo é lido de
+`content/` na partida: conteúdo inválido impede o servidor de subir.
+
 ## Estrutura
 
 | Caminho                  | Conteúdo                                  |
