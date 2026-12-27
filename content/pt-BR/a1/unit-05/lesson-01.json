@@ -1,0 +1,235 @@
+{
+  "id": "pt-BR-a1-u05-l01",
+  "unitId": "pt-BR-a1-u05",
+  "order": 1,
+  "title": "En el consultorio",
+  "goal": "Explica síntomas en el consultorio.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-BR-v180",
+      "target": "Não estou me sentindo bem",
+      "pt": "No me siento bien",
+      "example": "Bom dia, doutora. Não estou me sentindo bem.",
+      "examplePt": "Buenos días, doctora. No me siento bien."
+    },
+    {
+      "id": "pt-BR-v181",
+      "target": "Estou com dor de cabeça",
+      "pt": "Tengo dolor de cabeza",
+      "example": "Estou com dor de cabeça e febre.",
+      "examplePt": "Tengo dolor de cabeza y fiebre."
+    },
+    {
+      "id": "pt-BR-v182",
+      "target": "Estou com febre",
+      "pt": "Tengo fiebre",
+      "example": "Estou com febre e dor de cabeça.",
+      "examplePt": "Tengo fiebre y dolor de cabeza."
+    },
+    {
+      "id": "pt-BR-v183",
+      "target": "Estou gripado",
+      "pt": "Estoy resfriado",
+      "example": "Estou gripado desde ontem.",
+      "examplePt": "Estoy resfriado desde ayer."
+    },
+    {
+      "id": "pt-BR-v184",
+      "target": "Estou gripada",
+      "pt": "Estoy resfriada",
+      "example": "Estou gripada desde ontem.",
+      "examplePt": "Estoy resfriada desde ayer."
+    },
+    {
+      "id": "pt-BR-v185",
+      "target": "Desde ontem",
+      "pt": "Desde ayer",
+      "example": "Estou com febre desde ontem.",
+      "examplePt": "Tengo fiebre desde ayer."
+    },
+    {
+      "id": "pt-BR-v186",
+      "target": "Preciso de um atestado?",
+      "pt": "¿Necesito una incapacidad?",
+      "example": "Doutora, preciso de um atestado?",
+      "examplePt": "Doctora, ¿necesito una incapacidad?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Não estou me sentindo bem",
+      "pt": "No me siento bien"
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Estou com dor de cabeça",
+      "pt": "Tengo dolor de cabeza"
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "Estou com febre",
+      "pt": "Tengo fiebre"
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "En el consultorio dices que tienes fiebre. ¿Qué dices?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Estou com dor de cabeça."
+        },
+        {
+          "id": "b",
+          "text": "Estou com febre."
+        },
+        {
+          "id": "c",
+          "text": "Estou gripado."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Piensa en el síntoma que corresponde a la temperatura alta.",
+      "explain": "«Estou com febre» es tengo fiebre."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Estou gripado",
+      "pt": "Estoy resfriado"
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Estou gripada",
+      "pt": "Estoy resfriada"
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "«Estar com» y el género",
+      "body": "Para síntomas usamos «estar com»: estou com febre, estou com dor de cabeça. «Estou gripado» lo dice un hombre y «estou gripada» una mujer. «Desde ontem» indica desde cuándo: estou com febre desde ontem."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "Desde ontem",
+      "pt": "Desde ayer"
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "Preciso de um atestado?",
+      "pt": "¿Necesito una incapacidad?"
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "La nasal de «bem» y «ontem»",
+      "body": "En «bem» y «ontem», la vocal es nasal: el aire sale por la nariz. La o final de «gripado» suena como u."
+    },
+    {
+      "id": "s11",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Mateo",
+          "target": "Bom dia, doutora. Não estou me sentindo bem.",
+          "pt": "Buenos días, doctora. No me siento bien."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Bom dia! Está com febre?",
+          "pt": "¡Buenos días! ¿Tienes fiebre?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Estou com febre e dor de cabeça desde ontem.",
+          "pt": "Tengo fiebre y dolor de cabeza desde ayer."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "E está gripado?",
+          "pt": "¿Y estás resfriado?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Estou gripado. Preciso de um atestado?",
+          "pt": "Estoy resfriado. ¿Necesito una incapacidad?"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Precisa.",
+          "pt": "Sí, lo necesitas."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Obrigado!",
+          "pt": "¡Gracias!"
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "type": "listen",
+      "target": "Estou com febre e dor de cabeça desde ontem.",
+      "prompt": "¿Qué síntomas tiene la persona?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dolor de cabeza y fiebre desde hoy"
+        },
+        {
+          "id": "b",
+          "text": "Solo fiebre"
+        },
+        {
+          "id": "c",
+          "text": "Fiebre y dolor de cabeza desde ayer"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Escucha los dos síntomas y desde cuándo.",
+      "explain": "«Febre e dor de cabeça» es fiebre y dolor de cabeza; «desde ontem» es desde ayer."
+    },
+    {
+      "id": "s13",
+      "type": "order",
+      "pt": "Tengo fiebre desde ayer.",
+      "tokens": [
+        "desde",
+        "com",
+        "Estou",
+        "febre",
+        "ontem"
+      ],
+      "answers": [
+        [
+          "Estou",
+          "com",
+          "febre",
+          "desde",
+          "ontem"
+        ]
+      ],
+      "hint": "Empieza por cómo se siente la persona y termina por el tiempo.",
+      "explain": "«Estou com febre desde ontem» es tengo fiebre desde ayer."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Não estou me sentindo bem. Estou gripada.",
+      "pt": "No me siento bien. Estoy resfriada.",
+      "hint": "Haz nasal la vocal de «bem» y di «gripada» con la fuerza en «pa».",
+      "explain": "«Bem» suena nasal; «gripada» es la forma que usa una mujer."
+    }
+  ]
+}

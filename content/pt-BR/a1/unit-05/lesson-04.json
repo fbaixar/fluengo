@@ -1,0 +1,290 @@
+{
+  "id": "pt-BR-a1-u05-l04",
+  "unitId": "pt-BR-a1-u05",
+  "order": 4,
+  "title": "Revisión · Retorno al consultorio",
+  "goal": "Cuenta cómo fue la consulta.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-BR-v180",
+      "target": "Não estou me sentindo bem",
+      "pt": "No me siento bien",
+      "example": "Bom dia, doutora. Não estou me sentindo bem.",
+      "examplePt": "Buenos días, doctora. No me siento bien."
+    },
+    {
+      "id": "pt-BR-v181",
+      "target": "Estou com dor de cabeça",
+      "pt": "Tengo dolor de cabeza",
+      "example": "Estou com dor de cabeça e febre.",
+      "examplePt": "Tengo dolor de cabeza y fiebre."
+    },
+    {
+      "id": "pt-BR-v184",
+      "target": "Estou gripada",
+      "pt": "Estoy resfriada",
+      "example": "Estou gripada desde ontem.",
+      "examplePt": "Estoy resfriada desde ayer."
+    },
+    {
+      "id": "pt-BR-v185",
+      "target": "Desde ontem",
+      "pt": "Desde ayer",
+      "example": "Estou com febre desde ontem.",
+      "examplePt": "Tengo fiebre desde ayer."
+    },
+    {
+      "id": "pt-BR-v187",
+      "target": "Marcar consulta",
+      "pt": "Pedir una cita médica",
+      "example": "Preciso marcar consulta pelo convênio.",
+      "examplePt": "Necesito pedir una cita por el convenio."
+    },
+    {
+      "id": "pt-BR-v190",
+      "target": "O exame",
+      "pt": "El examen",
+      "example": "O exame é na quinta-feira.",
+      "examplePt": "El examen es el jueves."
+    },
+    {
+      "id": "pt-BR-v194",
+      "target": "Estou grávida",
+      "pt": "Estoy embarazada",
+      "example": "Estou grávida e preciso de um exame.",
+      "examplePt": "Estoy embarazada y necesito un examen."
+    },
+    {
+      "id": "pt-BR-v197",
+      "target": "Fico embaraçada",
+      "pt": "Me da vergüenza (lo dice una mujer)",
+      "example": "Fico embaraçada na recepção.",
+      "examplePt": "Me da vergüenza en la recepción."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Bia",
+          "target": "Bom dia, Lívia! Tudo bem?",
+          "pt": "¡Buenos días, Lívia! ¿Todo bien?"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Bom dia! Não estou me sentindo bem. Estou gripada e com dor de cabeça desde ontem.",
+          "pt": "¡Buenos días! No me siento bien. Estoy resfriada y con dolor de cabeza desde ayer."
+        },
+        {
+          "speaker": "Bia",
+          "target": "A consulta é hoje?",
+          "pt": "¿La cita es hoy?"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "É. Estou grávida e esqueci o exame.",
+          "pt": "Sí. Estoy embarazada y olvidé el examen."
+        },
+        {
+          "speaker": "Bia",
+          "target": "Não faz mal. Pode ficar tranquila.",
+          "pt": "No pasa nada. Puedes quedarte tranquila."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Fico embaraçada.",
+          "pt": "Me da vergüenza."
+        },
+        {
+          "speaker": "Bia",
+          "target": "A médica já está na recepção.",
+          "pt": "La médica ya está en la recepción."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Obrigada!",
+          "pt": "¡Gracias!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Não estou me sentindo bem. Estou gripada desde ontem.",
+      "prompt": "¿Qué le pasa a Lívia?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Está resfriada desde ayer"
+        },
+        {
+          "id": "b",
+          "text": "Está embarazada"
+        },
+        {
+          "id": "c",
+          "text": "Tiene dolor de cabeza desde hoy"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha cómo se siente y desde cuándo.",
+      "explain": "«Estou gripada» es estoy resfriada; «desde ontem» es desde ayer."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "La recepcionista te pregunta si estás embarazada. ¿Qué respondes si eres mujer y estás embarazada?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Estou embaraçada."
+        },
+        {
+          "id": "b",
+          "text": "Estou grávida."
+        },
+        {
+          "id": "c",
+          "text": "Estou gripada."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Distingue «grávida» de «embaraçada».",
+      "explain": "«Estou grávida» es estoy embarazada; «embaraçada» es avergonzada."
+    },
+    {
+      "id": "s04",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Marcar consulta",
+          "pt": "Pedir una cita médica"
+        },
+        {
+          "target": "O exame",
+          "pt": "El examen"
+        },
+        {
+          "target": "Estou grávida",
+          "pt": "Estoy embarazada"
+        },
+        {
+          "target": "Fico embaraçada",
+          "pt": "Me da vergüenza"
+        },
+        {
+          "target": "Estou gripada",
+          "pt": "Estoy resfriada"
+        }
+      ],
+      "hint": "Relaciona cada expresión con su significado.",
+      "explain": "«Estou grávida» es estoy embarazada; «fico embaraçada» es me da vergüenza."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Estou grávida",
+      "pt": "Estoy embarazada",
+      "note": "Cuidado: «embaraçada» es avergonzada, no embarazada. «Grávida» es embarazada."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "Estoy resfriada desde ayer.",
+      "tokens": [
+        "gripada",
+        "desde",
+        "Estou",
+        "ontem"
+      ],
+      "answers": [
+        [
+          "Estou",
+          "gripada",
+          "desde",
+          "ontem"
+        ]
+      ],
+      "hint": "Empieza por cómo se siente y termina por el tiempo.",
+      "explain": "«Estou gripada desde ontem» es estoy resfriada desde ayer."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Escribe en portugués: «Tengo dolor de cabeza».",
+      "accepted": [
+        "Estou com dor de cabeça.",
+        "Eu estou com dor de cabeça.",
+        "Tenho dor de cabeça.",
+        "Eu tenho dor de cabeça.",
+        "Estou com uma dor de cabeça."
+      ],
+      "hint": "Puedes usar «estou com» o «tenho»; el sujeto «eu» es opcional.",
+      "explain": "«Estou com dor de cabeça» y «tenho dor de cabeça» significan tengo dolor de cabeza."
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "La médica te pregunta cómo estás. Respondes que no te sientes bien. ¿Qué dices?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Estou me sentindo bem."
+        },
+        {
+          "id": "b",
+          "text": "Não faz mal."
+        },
+        {
+          "id": "c",
+          "text": "Não estou me sentindo bem."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Fíjate en la palabra que indica malestar.",
+      "explain": "«Não estou me sentindo bem» es no me siento bien."
+    },
+    {
+      "id": "s09",
+      "type": "speak",
+      "target": "Não estou me sentindo bem. Estou com dor de cabeça desde ontem.",
+      "pt": "No me siento bien. Tengo dolor de cabeza desde ayer.",
+      "hint": "Haz nasales las vocales de «bem» y «ontem».",
+      "explain": "«Bem» y «ontem» suenan nasales."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "falso-cognato",
+      "title": "Repaso de salud",
+      "body": "«Estou com» + síntoma: estou com febre, estou com dor de cabeça. «Gripado» lo dice un hombre; «gripada», una mujer. «Grávida» es embarazada; «embaraçada» es avergonzada. «Desde ontem» es desde ayer."
+    },
+    {
+      "id": "s11",
+      "type": "listen",
+      "target": "Preciso marcar consulta.",
+      "prompt": "¿Qué quiere la persona?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pedir una cita"
+        },
+        {
+          "id": "b",
+          "text": "Tomar un medicamento"
+        },
+        {
+          "id": "c",
+          "text": "Cancelar la cita"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha la palabra que sigue a «marcar».",
+      "explain": "«Marcar consulta» es pedir una cita médica."
+    }
+  ]
+}

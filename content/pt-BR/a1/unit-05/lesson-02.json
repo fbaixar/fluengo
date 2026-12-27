@@ -1,0 +1,239 @@
+{
+  "id": "pt-BR-a1-u05-l02",
+  "unitId": "pt-BR-a1-u05",
+  "order": 2,
+  "title": "Marcar una consulta",
+  "goal": "Pide una cita médica y entiende las indicaciones de la recepción.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-BR-v076",
+      "target": "A consulta",
+      "pt": "La cita médica",
+      "example": "A consulta é na quarta-feira.",
+      "examplePt": "La cita médica es el miércoles."
+    },
+    {
+      "id": "pt-BR-v187",
+      "target": "Marcar consulta",
+      "pt": "Pedir una cita médica",
+      "example": "Preciso marcar consulta pelo convênio.",
+      "examplePt": "Necesito pedir una cita por el convenio."
+    },
+    {
+      "id": "pt-BR-v188",
+      "target": "A médica",
+      "pt": "La médica",
+      "example": "A médica está na recepção.",
+      "examplePt": "La médica está en la recepción."
+    },
+    {
+      "id": "pt-BR-v189",
+      "target": "O convênio",
+      "pt": "El convenio (plan de salud)",
+      "example": "A consulta é pelo convênio.",
+      "examplePt": "La cita es por el convenio."
+    },
+    {
+      "id": "pt-BR-v190",
+      "target": "O exame",
+      "pt": "El examen",
+      "example": "O exame é na quinta-feira.",
+      "examplePt": "El examen es el jueves."
+    },
+    {
+      "id": "pt-BR-v191",
+      "target": "O jejum",
+      "pt": "El ayuno",
+      "example": "O jejum é para o exame.",
+      "examplePt": "El ayuno es para el examen."
+    },
+    {
+      "id": "pt-BR-v192",
+      "target": "A recepção",
+      "pt": "La recepción",
+      "example": "A recepção fica perto da farmácia.",
+      "examplePt": "La recepción queda cerca de la farmacia."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Marcar consulta",
+      "pt": "Pedir una cita médica"
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "A médica",
+      "pt": "La médica"
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "O convênio",
+      "pt": "El convenio (plan de salud)"
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Quieres preguntar si la cita es por el convenio. ¿Qué dices?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A consulta é pelo convênio?"
+        },
+        {
+          "id": "b",
+          "text": "A consulta é em jejum?"
+        },
+        {
+          "id": "c",
+          "text": "A consulta é na recepção?"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Busca la expresión que menciona el plan de salud.",
+      "explain": "«A consulta é pelo convênio?» pregunta si la cita es por el convenio."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "O exame",
+      "pt": "El examen"
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "O jejum",
+      "pt": "El ayuno"
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "«Pelo convênio», «em jejum» y «marcar consulta»",
+      "body": "«Marcar consulta» es pedir una cita médica. «Pelo convênio» indica el plan de salud; «pelo» = por + o. «Em jejum» es en ayunas: o exame é em jejum. «A médica» es la médica; «a recepção» es la recepción."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "A recepção",
+      "pt": "La recepción"
+    },
+    {
+      "id": "s09",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "La «j» de «jejum» y la «x» de «exame»",
+      "body": "En «jejum», la j suena como la j francesa y la palabra termina nasal: «jejúm». En «exame», la x suena como z: «ezame». La nasal de «convênio» sale por la nariz."
+    },
+    {
+      "id": "s10",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Mateo",
+          "target": "Bom dia! Preciso marcar consulta.",
+          "pt": "¡Buenos días! Necesito pedir una cita médica."
+        },
+        {
+          "speaker": "Bia",
+          "target": "Bom dia! É pelo convênio?",
+          "pt": "¡Buenos días! ¿Es por el convenio?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "É. A consulta é com a médica?",
+          "pt": "Sí. ¿La cita es con la médica?"
+        },
+        {
+          "speaker": "Bia",
+          "target": "É. A consulta é na quinta-feira e o exame é em jejum.",
+          "pt": "Sí. La cita es el jueves y el examen es en ayunas."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Em jejum? Tudo bem. Obrigado!",
+          "pt": "¿En ayunas? Está bien. ¡Gracias!"
+        },
+        {
+          "speaker": "Bia",
+          "target": "De nada!",
+          "pt": "¡De nada!"
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "type": "listen",
+      "target": "O exame é em jejum.",
+      "prompt": "¿Qué indica la recepcionista?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La consulta es el jueves"
+        },
+        {
+          "id": "b",
+          "text": "El examen es en ayunas"
+        },
+        {
+          "id": "c",
+          "text": "El examen es por el convenio"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Escucha las palabras que siguen a «é».",
+      "explain": "«Em jejum» es en ayunas."
+    },
+    {
+      "id": "s12",
+      "type": "order",
+      "pt": "La cita es por el convenio.",
+      "tokens": [
+        "pelo",
+        "consulta",
+        "A",
+        "convênio",
+        "é"
+      ],
+      "answers": [
+        [
+          "A",
+          "consulta",
+          "é",
+          "pelo",
+          "convênio"
+        ]
+      ],
+      "hint": "Empieza por la cita y termina por el plan de salud.",
+      "explain": "«Pelo convênio» es por el convenio; «pelo» = por + o."
+    },
+    {
+      "id": "s13",
+      "type": "type",
+      "pt": "Escribe en portugués: «Necesito pedir una cita».",
+      "accepted": [
+        "Preciso marcar consulta.",
+        "Eu preciso marcar consulta.",
+        "Preciso marcar uma consulta.",
+        "Eu preciso marcar uma consulta.",
+        "Preciso agendar consulta.",
+        "Eu preciso agendar consulta."
+      ],
+      "hint": "Usa «preciso» y «marcar consulta»; el artículo y el sujeto son opcionales.",
+      "explain": "«Preciso marcar consulta» es necesito pedir una cita médica."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "A consulta é pelo convênio. O exame é em jejum.",
+      "pt": "La cita es por el convenio. El examen es en ayunas.",
+      "hint": "Haz que la j de «jejum» suene como la j francesa y que la x de «exame» suene como z.",
+      "explain": "«Jejum» lleva j francesa y final nasal; «exame» suena «ezame»."
+    }
+  ]
+}
