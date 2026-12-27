@@ -4,11 +4,13 @@ import { join } from 'node:path';
 import { checkContent } from '@fluengo/content-check';
 import {
   courseSchema,
+  learnerLocaleSchema,
   lessonSchema,
   storySchema,
   unitSchema,
   type Course,
   type CourseDetail,
+  type LearnerLocale,
   type Lesson,
   type LessonResponse,
   type Story,
@@ -26,7 +28,10 @@ export interface Entry<T> {
 type StoryResponse = { story: Story; version: string };
 
 export interface Catalog {
-  courses(): Entry<{ courses: Course[] }>;
+  /** Cursos daquele público; sem `from`, os de quem fala português. */
+  courses(from?: LearnerLocale): Entry<{ courses: Course[] }>;
+  /** Todos os cursos, para uso interno (progresso, aviso de catálogo vazio). */
+  allCourses(): Entry<{ courses: Course[] }>;
   course(id: string): Entry<CourseDetail> | undefined;
   lesson(id: string): Entry<LessonResponse> | undefined;
   stories(course: string): Entry<{ stories: StorySummary[] }> | undefined;
@@ -143,8 +148,15 @@ export function loadCatalog(root: string): Catalog {
   );
 
   const all = entry({ courses: [...courses.values()] });
+  const byLearner = new Map<LearnerLocale, Entry<{ courses: Course[] }>>(
+    learnerLocaleSchema.options.map((from) => [
+      from,
+      entry({ courses: all.body.courses.filter((course) => course.from === from) }),
+    ]),
+  );
   return {
-    courses: () => all,
+    courses: (from = 'pt-BR') => byLearner.get(from)!,
+    allCourses: () => all,
     course: (id) => details.get(id as Course['id']),
     lesson: (id) => lessonEntries.get(id),
     stories: (course) => storyLists.get(course as Course['id']),
@@ -156,6 +168,7 @@ export function loadCatalog(root: string): Catalog {
 
 export const emptyCatalog = (): Catalog => ({
   courses: () => entry({ courses: [] }),
+  allCourses: () => entry({ courses: [] }),
   course: () => undefined,
   lesson: () => undefined,
   stories: () => undefined,
