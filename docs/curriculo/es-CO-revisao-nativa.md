@@ -14,3 +14,6 @@
 - Pré-A1, U4, horas. Confirmar o peso relativo de “¿Qué hora es?” e “¿Qué horas son?” e se o exercício deve ensinar a segunda como forma principal.
 - Pré-A1, U4, agenda. Avaliar “¿Me da una cita?” em comparação com “Quisiera pedir una cita”, e “por la tarde” em comparação com “en la tarde”.
 - Pré-A1, U4, atrasos. Conferir “voy tarde” para quem ainda não saiu, “¿En cuánto llegas?”, “Listo, aquí te espero” e as aceitas “voy retrasado/retrasada”.
+
+- A1, U1. Em Armenia, como soam “lleva gafas” e “lleva una camisa azul” ao identificar alguém no terminal? Em Medellín, conferir a sequência “¿Qué más, parce? ¿Cómo vas?” e a resposta “Todo bien, ¿y vos?”.
+- A1, U2. Em Salento, comparar “¿Hay una habitación libre para hoy?” com “¿Tiene una habitación disponible?”. Em Boyacá e Pasto, conferir “otra cobija” e “La llave de la habitación no funciona” no atendimento. Em Pasto, conferir se “¿Ya probó otra vez?” soa natural vindo da recepção. Conferir também as ordens aceitas “No funciona la luz del baño” e, com ênfase, “Agua caliente no hay”.
