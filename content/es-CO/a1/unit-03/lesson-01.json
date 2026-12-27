@@ -1,0 +1,256 @@
+{
+  "id": "es-co-a1-u03-l01",
+  "unitId": "es-co-a1-u03",
+  "order": 1,
+  "title": "Uma manhã em Bucaramanga",
+  "goal": "Conte como começa o dia.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-co-v099",
+      "target": "me levanto",
+      "pt": "eu me levanto",
+      "example": "Me levanto temprano.",
+      "examplePt": "Eu me levanto cedo."
+    },
+    {
+      "id": "es-co-v100",
+      "target": "desayuno",
+      "pt": "tomo café da manhã",
+      "example": "Desayuno en casa.",
+      "examplePt": "Tomo café da manhã em casa."
+    },
+    {
+      "id": "es-co-v101",
+      "target": "salgo",
+      "pt": "eu saio",
+      "example": "Salgo a las siete y media.",
+      "examplePt": "Saio às sete e meia."
+    },
+    {
+      "id": "es-co-v102",
+      "target": "temprano",
+      "pt": "cedo",
+      "example": "Hoy salgo temprano.",
+      "examplePt": "Hoje saio cedo."
+    },
+    {
+      "id": "es-co-v103",
+      "target": "a las siete",
+      "pt": "às sete",
+      "example": "La cita es a las siete.",
+      "examplePt": "A consulta é às sete."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "a las siete",
+      "pt": "às sete",
+      "note": "La cita es a las siete. — A consulta é às sete."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "me levanto",
+      "pt": "eu me levanto",
+      "note": "Me levanto temprano. — Eu me levanto cedo."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "temprano",
+      "pt": "cedo",
+      "note": "Hoy salgo temprano. — Hoje saio cedo."
+    },
+    {
+      "id": "s04",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "O pronome acompanha a pessoa",
+      "body": "Em me levanto, me indica que você fala de si, como em me llamo e me bajo. Com tú, diga te levantas. Com usted, se levanta. Nessas formas, o pronome vem antes do verbo."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "desayuno",
+      "pt": "tomo café da manhã",
+      "note": "Desayuno en casa. — Tomo café da manhã em casa. Também é o nome da refeição: el desayuno."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "salgo",
+      "pt": "eu saio",
+      "note": "Salgo a las siete y media. — Saio às sete e meia."
+    },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Nora",
+          "target": "Iván, ¿a qué hora se levanta mañana?",
+          "pt": "Iván, a que horas você se levanta amanhã?"
+        },
+        {
+          "speaker": "Iván",
+          "target": "A las siete. ¿Y usted?",
+          "pt": "Às sete. E você?"
+        },
+        {
+          "speaker": "Nora",
+          "target": "Yo me levanto temprano, porque salgo a las siete.",
+          "pt": "Eu me levanto cedo, porque saio às sete."
+        },
+        {
+          "speaker": "Iván",
+          "target": "Entonces usted se ducha primero.",
+          "pt": "Então você toma banho primeiro."
+        },
+        {
+          "speaker": "Nora",
+          "target": "Listo. ¿Desayuna en casa?",
+          "pt": "Combinado. Você toma café da manhã em casa?"
+        },
+        {
+          "speaker": "Iván",
+          "target": "Sí, desayuno aquí.",
+          "pt": "Sim, tomo café da manhã aqui."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "Me levanto a las siete. Salgo a las siete y media.",
+      "prompt": "O que a pessoa faz às sete e meia?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sai de casa"
+        },
+        {
+          "id": "b",
+          "text": "Levanta-se"
+        },
+        {
+          "id": "c",
+          "text": "Toma café da manhã"
+        }
+      ],
+      "answerId": "a",
+      "hint": "A fala traz dois horários. Associe cada um a uma ação.",
+      "explain": "Salgo a las siete y media indica a hora da saída. Às sete, a pessoa se levanta."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "Um colega pergunta a que horas você sai de casa. O que responde?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Me levanto a las siete."
+        },
+        {
+          "id": "b",
+          "text": "Desayuno a las siete."
+        },
+        {
+          "id": "c",
+          "text": "Salgo a las siete."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Imagine o momento em que você fecha a porta.",
+      "explain": "Salgo é a forma de salir para falar de si e quer dizer eu saio."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "Tomo café da manhã às sete.",
+      "tokens": [
+        "siete",
+        "desayuno",
+        "las",
+        "a"
+      ],
+      "answers": [
+        [
+          "desayuno",
+          "a",
+          "las",
+          "siete"
+        ],
+        [
+          "a",
+          "las",
+          "siete",
+          "desayuno"
+        ]
+      ],
+      "hint": "Junte primeiro as palavras que formam o horário.",
+      "explain": "Desayuno já reúne a ideia de tomar café da manhã. O horário pode vir depois ou antes."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "Eu me levanto às sete.",
+      "accepted": [
+        "Me levanto a las siete.",
+        "Yo me levanto a las siete.",
+        "A las siete me levanto.",
+        "Me levanto a las 7.",
+        "Yo me levanto a las 7.",
+        "A las 7 me levanto."
+      ],
+      "hint": "Lembre onde fica o pronome em me llamo.",
+      "explain": "Me vem antes de levanto. O yo é opcional, porque o verbo já indica quem fala."
+    },
+    {
+      "id": "s12",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "me levanto",
+          "pt": "eu me levanto"
+        },
+        {
+          "target": "desayuno",
+          "pt": "tomo café da manhã"
+        },
+        {
+          "target": "salgo",
+          "pt": "eu saio"
+        },
+        {
+          "target": "temprano",
+          "pt": "cedo"
+        },
+        {
+          "target": "a las siete",
+          "pt": "às sete"
+        }
+      ],
+      "hint": "Imagine a sequência da sua manhã.",
+      "explain": "Me levanto, desayuno e salgo são ações. Temprano e a las siete dizem quando."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "O y de desayuno",
+      "body": "Em muitas vozes colombianas, o y de desayuno soa como o ll de llamo e lembra o i de “iaiá”. A sílaba forte é yu."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Me levanto temprano y desayuno en casa.",
+      "pt": "Eu me levanto cedo e tomo café da manhã em casa.",
+      "hint": "Faça uma pausa curta antes de y desayuno.",
+      "explain": "A palavra y liga as duas ações da manhã."
+    }
+  ]
+}
