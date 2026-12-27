@@ -28,14 +28,27 @@ const completed = [new Set(), new Set()];
 let xp = 0,
   seeds = 0,
   earned = 0,
-  selected = 0,
   repeats = 0,
   bonus = 0;
 const units = () => atlas[+es];
 const done = () => completed[+es];
 const current = () => Array.from({ length: 40 }, (_, i) => i).find((i) => !done().has(i)) ?? 39;
 const level = (i) => (i < 4 ? 'Pré-A1 · ' + (i + 1) : 'A1 · ' + (i - 3));
+// Cada abertura pela trilha cria uma tentativa. Voltar restaura a mesma tentativa.
+function practiceEntry() {
+  const entry = history.state;
+  return Number.isInteger(entry?.lesson) &&
+    entry.lesson > 0 &&
+    entry.lesson < 40 &&
+    typeof entry.es === 'boolean'
+    ? entry
+    : null;
+}
 function finishStudy(n) {
+  if (history.state?.credited) {
+    location.hash = 'trilha';
+    return;
+  }
   const before = stage();
   previous = current();
   const fresh = !done().has(n);
@@ -51,11 +64,12 @@ function finishStudy(n) {
     Math.floor(xp / rules.seeds.xpPerSeed) +
     bonus;
   xp += earned;
-  selected = 0;
+  history.replaceState({ ...history.state, credited: true }, '');
   location.hash = before < stage() ? 'nasceu' : 'fim';
 }
 const full = (i) => [0, 1, 2, 3].every((j) => done().has(i * 4 + j));
 function sample() {
+  const selected = practiceEntry().lesson;
   const [name, example, pt] = units()[Math.floor(selected / 4)].lessons[selected % 4];
   return (
     '<small>Prática curta · ' +
@@ -126,7 +140,7 @@ function forest() {
     )}</select>${link('ninho', pet(stage()) + 'Ninho', 'nestLink')}</div><div class="woods" tabindex="0" role="region" aria-label="Suba para explorar a floresta">${units()
     .map(
       ({ title, lessons }, i) =>
-        `<section class="grove ${full(i) ? 'bloom' : ''}" style="--sky:hsl(${175 + i * 21} 72% 79%)">${landscape(i)}<div class="sign"><small>${level(i)} · ${places[+es][i]}</small><h2>${title}</h2></div>${lessons
+        `<section class="grove ${full(i) ? 'bloom' : ''}" style="order:${-i};--sky:hsl(${175 + i * 21} 72% 79%)">${landscape(i)}<div class="sign"><small>${level(i)} · ${places[+es][i]}</small><h2>${title}</h2></div>${lessons
           .map(([label], j) => {
             const k = i * 4 + j,
               active = n === k && !done().has(k);
@@ -134,7 +148,6 @@ function forest() {
           })
           .join('')}<i class="spark"></i></section>`,
     )
-    .reverse()
     .join('')}</div>`;
 }
 let watch;
@@ -145,7 +158,7 @@ function mountForest() {
   const rows = [...woods.children],
     select = document.querySelector('.compass select');
   const jump = () => {
-    const row = rows[9 - select.value],
+    const row = rows[select.value],
       target = row.querySelector('[aria-current]');
     woods.scrollTop =
       row.offsetTop +
@@ -159,7 +172,7 @@ function mountForest() {
   woods.onkeydown = (e) => {
     if (e.target === woods && e.key === 'Tab' && !e.shiftKey) {
       e.preventDefault();
-      const row = rows[9 - select.value];
+      const row = rows[select.value];
       (row.querySelector('[aria-current]') || row.querySelector('button')).focus();
     }
   };
@@ -191,12 +204,18 @@ function forestClick(a, e) {
     lastAdvance = e.timeStamp;
   }
   if (a.startsWith('stop-')) {
-    selected = Number(a.slice(5));
-    location.hash = selected ? 'pratica' : course.next;
+    const lesson = Number(a.slice(5));
+    if (lesson === 0) location.hash = course.next;
+    else {
+      history.pushState({ lesson, es }, '', '#pratica');
+      openPage();
+    }
   } else if (a === 'reveal') {
     document.querySelector('#translate').hidden = false;
     document.querySelector('[data-action=learn]').focus();
-  } else if (a === 'learn') finishStudy(selected);
-  else return false;
+  } else if (a === 'learn') {
+    const entry = practiceEntry();
+    if (route === 'pratica' && entry && entry.es === es) finishStudy(entry.lesson);
+  } else return false;
   return true;
 }

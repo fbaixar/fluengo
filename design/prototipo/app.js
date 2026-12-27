@@ -50,6 +50,7 @@ let signedIn = false,
   es = false,
   route,
   step,
+  activeRun,
   words,
   pt,
   course,
@@ -60,8 +61,8 @@ let signedIn = false,
   attempt = 0,
   recognizer;
 const courses = [
-  { next: 1, redo: [], done: false },
-  { next: 1, redo: [], done: false },
+  { next: 1, redo: [], done: false, run: 0 },
+  { next: 1, redo: [], done: false, run: 0 },
 ];
 const theme = () =>
   button('theme', icon(root.dataset.theme === 'dark' ? 'sun' : 'moon'), 'theme').replace(
@@ -95,7 +96,7 @@ function journey() {
   const index = sequence.indexOf(course.next);
   const count = course.done && !index ? sequence.length : index;
   const label = index ? 'Retomar lição' : course.done ? 'Praticar de novo' : 'Começar lição';
-  return `<section class="journey"><small>Pré-A1 · Unidade 1</small>${title('Primeiras conversas')}<div class="row">${flui(course.done ? 'comemorando' : 'lendo')}<div><h2>Oi e tchau</h2><p>Lição 1 de 4 · 4 min</p><progress aria-label="Passos da lição" value="${count}" max="${sequence.length}"></progress><strong>${count} de ${sequence.length} passos</strong></div></div>${go(course.next, label)}</section>`;
+  return `<section class="journey"><small>Pré-A1 · Unidade 1</small>${title(units()[0].title)}<div class="row">${flui(course.done ? 'comemorando' : 'lendo')}<div><h2>${units()[0].lessons[0][0]}</h2><p>Lição 1 de 4 · 4 min</p><progress aria-label="Passos da lição" value="${count}" max="${sequence.length}"></progress><strong>${count} de ${sequence.length} passos</strong></div></div>${go(course.next, label)}</section>`;
 }
 const read = (label, text) =>
   button('audio', icon('voz') + label, 'link').replace(
@@ -434,7 +435,7 @@ function lesson() {
       'btn primary',
     );
   } else content = title(step === 'tip' ? tip.title : prompts[step]) + content;
-  return `<header><div class="bar lesson"><a aria-label="Sair e retomar depois" href="#inicio">${icon('close')}</a><progress aria-label="Lição" max="${sequence.length}" value="${sequence.indexOf(step) + 1}"></progress><strong>${course.review ? 'Reforço' : sequence.indexOf(step) + 1 + ' / ' + sequence.length}</strong>${effectsControl()}${theme()}</div></header><main class="narrow activity ${feedback}" data-step="${step}"><small>${es ? 'Espanhol' : 'Inglês'} · Oi e tchau</small>${content}<p role="status"></p></main><footer><div class="bar">${action}</div></footer>`;
+  return `<header><div class="bar lesson"><a aria-label="Sair e retomar depois" href="#inicio">${icon('close')}</a><progress aria-label="Lição" max="${sequence.length}" value="${sequence.indexOf(step) + 1}"></progress><strong>${course.review ? 'Reforço' : sequence.indexOf(step) + 1 + ' / ' + sequence.length}</strong>${effectsControl()}${theme()}</div></header><main class="narrow activity ${feedback}" data-step="${step}"><small>${es ? 'Espanhol' : 'Inglês'} · ${units()[0].lessons[0][0]}</small>${content}<p role="status"></p></main><footer><div class="bar">${action}</div></footer>`;
 }
 function reset() {
   choice = null;
@@ -472,9 +473,22 @@ function openPage() {
   recognizer = null;
   lastCheck = null;
   route = location.hash.slice(1) || 'ola';
+  if (route === 'pratica') {
+    const entry = practiceEntry();
+    if (!entry) {
+      history.replaceState(null, '', '#trilha');
+      route = 'trilha';
+    } else es = entry.es;
+  }
   step = sequence.find((id) => String(id) === route) ?? 0;
+  if (step && typeof history.state?.es === 'boolean') es = history.state.es;
   course = courses[Number(es)];
-  if (step) course.next = step;
+  if (step) {
+    // Os 11 passos compartilham uma tentativa, inclusive quando há reforço.
+    if (history.state?.run == null) history.replaceState({ es, run: course.run }, '');
+    activeRun = history.state.run;
+    if (activeRun === course.run) course.next = step;
+  }
   words = es
     ? ['Hola', 'Chao', 'Buenos días', 'Hola, Ana!']
     : ['Hello', 'Bye', 'Good morning', 'Hello, Ana!'];
@@ -558,7 +572,8 @@ function audio(control) {
   }
 }
 function grade(ok) {
-  if (!ok && !course.review && !course.redo.includes(step)) course.redo.push(step);
+  if (activeRun === course.run && !ok && !course.review && !course.redo.includes(step))
+    course.redo.push(step);
   playEffect(ok ? 'win' : 'soft');
   feedback = ok ? 'ok' : ++attempt === 1 ? 'hint' : 'explain';
   render();
@@ -595,6 +610,10 @@ function speak() {
   }
 }
 function next() {
+  if (activeRun !== course.run) {
+    location.hash = 'trilha';
+    return;
+  }
   if (course.review || step === 10) {
     course.review = course.redo.length > 0;
     if (course.review) {
@@ -603,6 +622,7 @@ function next() {
       else location.hash = id;
       return;
     }
+    course.run++;
     course.done = true;
     course.next = 1;
     finishStudy(0);
