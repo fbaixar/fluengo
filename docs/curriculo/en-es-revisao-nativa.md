@@ -18,3 +18,6 @@
 - A1, U4. Confirmar las tallas S, M, L, «I'm looking for» = «estoy buscando», «probarse» y «me lo llevo».
 - A1, U5. Confirmar «suena bien» para *sounds good*, «¿Te gustaría…?» para *Would you like to…?*, «estoy ocupado/ocupada» y «manejar» para *drive*.
 - A1, U6. Confirmar «anoche» para *last night*, «¿cómo estuvo…?», «divertido/aburrido», «voy a + infinitivo» e «I'm gonna» como forma hablada; y la diferencia entre «estuve»/«fui» (período terminado) y «estaba» (estado).
+- Historias. Confirmar los términos de oficio y lugar: «floristería» (U1 A1), «tienda de segunda» (U4 A1), «piscina» y «clase de natación» (U5 A1), «ascensor» (Pre-A1 U2), «pastelería» (Pre-A1 U3) y «banano» (Pre-A1 U4).
+- Historias, U6 A1. Revisar «sofá» o «sillón» y la naturalidad de «¿Estaba bueno el café?» / «Estaba muy malo» para hablar del sabor en pasado.
+- Teste de nivel. Confirmar que enunciados y opciones suenan naturales en Colombia (por ejemplo, «Estás soltero», «¿Cuál cuarto es *kitchen*?» y «La chaqueta no sirve porque te queda pequeña»).
