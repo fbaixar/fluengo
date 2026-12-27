@@ -14,6 +14,7 @@ import { learningConfig } from '@fluengo/learning';
 import pg from 'pg';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { loadCatalog, type Catalog } from './catalog.ts';
+import { createProgress } from './progress/store.ts';
 import { sha256 } from './security.ts';
 import { createTestDatabase, startTestApp, type TestApp, type TestDatabase } from './testing.ts';
 
@@ -139,6 +140,11 @@ describe('lição', () => {
     expect(await flui()).toMatchObject({ xp: 80, seeds: 65, owned: ['oculos-leitura'] });
     await complete(first);
     expect((await flui()).seeds).toBe(67);
+  });
+
+  it('recusa a meta se a conta deixou de existir depois da autenticação', async () => {
+    const store = createProgress(t.db.orm, catalog, () => new Date());
+    await expect(store.setWeeklyGoal(randomUUID(), 'en', 5)).rejects.toThrow('UNAUTHENTICATED');
   });
 
   it('guarda a meta semanal de cada curso', async () => {

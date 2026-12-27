@@ -440,11 +440,13 @@ export function createProgress(db: Orm, catalog: Catalog, now: () => Date) {
     setTimeZone: (userId: string, timeZone: string) =>
       locked(userId, (tx) => setTimeZone(tx, userId, timeZone)),
 
-    async setWeeklyGoal(userId: string, course: CourseId, days: number) {
-      await db
-        .insert(weeklyGoals)
-        .values({ userId, course, days })
-        .onConflictDoUpdate({ target: [weeklyGoals.userId, weeklyGoals.course], set: { days } });
+    setWeeklyGoal(userId: string, course: CourseId, days: number) {
+      return locked(userId, async (tx) => {
+        await tx
+          .insert(weeklyGoals)
+          .values({ userId, course, days })
+          .onConflictDoUpdate({ target: [weeklyGoals.userId, weeklyGoals.course], set: { days } });
+      });
     },
 
     async course(userId: string, course: CourseId) {
