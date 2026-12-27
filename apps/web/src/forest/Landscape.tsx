@@ -90,18 +90,23 @@ const landmarks: Record<Landmark, React.ReactNode> = {
   ),
 };
 
-function Terrain({ scene: { hue, water } }: { scene: Scene }) {
+function Far() {
   return (
     <>
-      <g className="ff-far">
-        <circle cx="160" cy="112" r="56" fill="#fff7b0" opacity=".8" />
-        <path
-          fill="#107488"
-          opacity=".45"
-          d="M0 197L100 60L171 123L275 52L429 172L502 77L600 145V302H0Z"
-        />
-        <path fill="#267c74" d="M0 95Q155 218 340 152T600 110V320H0Z" />
-      </g>
+      <circle cx="160" cy="112" r="56" fill="#fff7b0" opacity=".8" />
+      <path
+        fill="#107488"
+        opacity=".45"
+        d="M0 197L100 60L171 123L275 52L429 172L502 77L600 145V302H0Z"
+      />
+      <path fill="#267c74" d="M0 95Q155 218 340 152T600 110V320H0Z" />
+    </>
+  );
+}
+
+function Ground({ scene: { hue, water } }: { scene: Scene }) {
+  return (
+    <>
       <path fill={`hsl(${hue} 51% 65%)`} d="M0 128Q118 134 225 205T600 142V600H0Z" />
       <path
         fill={water ? '#20bad0' : '#0a8176'}
@@ -113,59 +118,77 @@ function Terrain({ scene: { hue, water } }: { scene: Scene }) {
   );
 }
 
-/** Cenário de um trecho: céu e montanhas ao fundo, lugar temático, árvores, fauna e folhagem. */
+/** Cópias espelhadas, só visíveis nas telas largas. */
+function Mirrored({ children }: { children: React.ReactNode }) {
+  return (
+    <g className="ff-wide">
+      <g transform="scale(-1 1)">{children}</g>
+      <g transform="translate(1200 0) scale(-1 1)">{children}</g>
+    </g>
+  );
+}
+
+function Layer({ className, children }: { className: string; children: React.ReactNode }) {
+  return (
+    <svg className={className} viewBox="0 0 600 600" aria-hidden="true" focusable="false">
+      {children}
+    </svg>
+  );
+}
+
+/**
+ * Cenário de um trecho. Fundo, chão, fauna e folhagem são SVGs separados: o que se move vira
+ * uma camada própria no navegador e não repinta o resto.
+ */
 export function Landscape({ scene }: { scene: Scene }) {
   const palm = scene.palm ?? false;
   return (
-    <svg className="ff-land" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
-      {/* Encostas espelhadas, só visíveis nas telas largas. */}
-      <g className="ff-wide">
-        <g transform="scale(-1 1)">
-          <Terrain scene={scene} />
+    <>
+      <Layer className="ff-land ff-far">
+        <Mirrored>
+          <Far />
+        </Mirrored>
+        <Far />
+      </Layer>
+      <Layer className="ff-land">
+        <Mirrored>
+          <Ground scene={scene} />
+        </Mirrored>
+        <g className="ff-wide">
+          {[-145, 755, -54, 661].map((x, k) => (
+            <Tree key={x} x={x} y={340 + k * 75} s={2.35} palm={palm} />
+          ))}
         </g>
-        <g transform="translate(1200 0) scale(-1 1)">
-          <Terrain scene={scene} />
-        </g>
-        {[-145, 755, -54, 661].map((x, k) => (
-          <Tree key={x} x={x} y={340 + k * 75} s={2.35} palm={palm} />
-        ))}
-      </g>
-      <Terrain scene={scene} />
-      {[0, 1, 2, 3, 4, 5, 6, 7].map((k) => (
-        <Tree
-          key={k}
-          x={k % 2 ? 558 : 33}
-          y={203 + Math.floor(k / 2) * 128}
-          s={0.9 + (k % 3) * 0.28}
-          palm={palm}
-        />
-      ))}
-      <g transform="translate(424 235)">{landmarks[scene.landmark]}</g>
-      <Tree x={161} y={356} s={0.85} palm={palm} />
-      <Tree x={444} y={526} s={1.09} palm={palm} />
-      <g className="ff-sprout">
-        <Tree x={130} y={548} s={0.68} palm={palm} />
-      </g>
-      <g className="ff-sprout">
-        <Tree x={487} y={368} s={0.59} palm={palm} />
-      </g>
-      <g transform="translate(163 405)">
-        <g className="ff-butterfly">
-          <path fill="#f98037" d="M0 0Q-40-36-28-2Q-29 30 0 6Q31 27 28-4Q40-34 0 0" />
-          <path stroke="#00204a" strokeWidth="4" d="M0-7v22" />
-        </g>
-      </g>
-      <g transform="translate(189 268)">
-        <g className="ff-bird">
-          <path
-            fill="#064260"
-            d="M-35 19L-14 0Q-39-43-5-20L4-11Q16-27 21-12L45-9L21-7Q18 16-7 8Z"
+        <Ground scene={scene} />
+        {[0, 1, 2, 3, 4, 5, 6, 7].map((k) => (
+          <Tree
+            key={k}
+            x={k % 2 ? 558 : 33}
+            y={203 + Math.floor(k / 2) * 128}
+            s={0.9 + (k % 3) * 0.28}
+            palm={palm}
           />
-          <path fill="#07f9cd" d="M-9 3L21-7Q12 17-9 3" />
-          <circle cx="12" cy="-12" r="3" fill="#fff" />
+        ))}
+        <g transform="translate(424 235)">{landmarks[scene.landmark]}</g>
+        <Tree x={161} y={356} s={0.85} palm={palm} />
+        <Tree x={444} y={526} s={1.09} palm={palm} />
+        <g className="ff-sprout">
+          <Tree x={130} y={548} s={0.68} palm={palm} />
         </g>
-      </g>
-      <g className="ff-fore">
+        <g className="ff-sprout">
+          <Tree x={487} y={368} s={0.59} palm={palm} />
+        </g>
+      </Layer>
+      <svg className="ff-butterfly" viewBox="-36 -26 72 52" aria-hidden="true" focusable="false">
+        <path fill="#f98037" d="M0 0Q-40-36-28-2Q-29 30 0 6Q31 27 28-4Q40-34 0 0" />
+        <path stroke="#00204a" strokeWidth="4" d="M0-7v22" />
+      </svg>
+      <svg className="ff-bird" viewBox="-40 -34 90 56" aria-hidden="true" focusable="false">
+        <path fill="#064260" d="M-35 19L-14 0Q-39-43-5-20L4-11Q16-27 21-12L45-9L21-7Q18 16-7 8Z" />
+        <path fill="#07f9cd" d="M-9 3L21-7Q12 17-9 3" />
+        <circle cx="12" cy="-12" r="3" fill="#fff" />
+      </svg>
+      <Layer className="ff-land ff-fore">
         {[28, 572, 62, 540].map((x, k) => (
           <path
             key={x}
@@ -175,11 +198,10 @@ export function Landscape({ scene }: { scene: Scene }) {
             d="M-40 40Q-30-30 10-44Q4-14-6 2Q22-20 48-14Q28 14 2 20Q28 18 40 34Q4 52-40 40Z"
           />
         ))}
-      </g>
-    </svg>
+      </Layer>
+    </>
   );
 }
-
 /** Caminho do trecho. Começa e termina no meio, então os trechos se emendam. */
 export function Road() {
   return (

@@ -44,6 +44,8 @@
   background: #096359;
 }
 .ff-grove {
+  /* Fora da tela o navegador nem pinta; a altura fixa mantém a rolagem estável. */
+  content-visibility: auto;
   position: relative;
   flex: none;
   height: max(600px, calc(var(--ff-rows) * 117px + 122px));
@@ -60,6 +62,24 @@
 }
 .ff-land {
   overflow: hidden;
+  pointer-events: none;
+}
+.ff-butterfly,
+.ff-bird {
+  position: absolute;
+  pointer-events: none;
+}
+.ff-butterfly {
+  top: 379px;
+  left: calc(50% - 173px);
+  width: 72px;
+  height: 52px;
+}
+.ff-bird {
+  top: 234px;
+  left: calc(50% - 151px);
+  width: 90px;
+  height: 56px;
 }
 .ff-road {
   overflow: visible;
@@ -231,8 +251,6 @@
   }
 }
 
-.ff-bird,
-.ff-butterfly,
 .ff-sprout {
   transform-box: fill-box;
   transform-origin: bottom;
@@ -258,8 +276,9 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .ff-far,
-  .ff-fore {
+  .ff-grove[data-near] .ff-far,
+  .ff-grove[data-near] .ff-fore {
+    will-change: transform;
     transition: transform 180ms ease-out;
   }
   .ff-grove[data-near] .ff-bird {
