@@ -268,9 +268,28 @@ function portugueseTimes(words: Words): string[] {
   if (para > 0 && para < words.length - 1) {
     const minutes = ptMinutes(words.slice(0, para));
     const rest = words.slice(para + 1);
-    const hourWords = rest[0] === 'as' || rest[0] === 'a' ? rest.slice(1) : rest;
-    const hour = ptHour(hourWords);
-    if (minutes !== undefined && hour !== undefined) keys.push(clock(hour - 1, 60 - minutes));
+    const hourWords =
+      rest[0] === 'a' || rest[0] === 'as' || rest[0] === 'o' || rest[0] === 'os'
+        ? rest.slice(1)
+        : rest;
+    const namedHour =
+      hourWords.length === 2 && hourWords[0] === 'meio' && hourWords[1] === 'dia'
+        ? 12
+        : hourWords.length === 2 && hourWords[0] === 'meia' && hourWords[1] === 'noite'
+          ? 0
+          : undefined;
+    const hour = namedHour ?? ptHour(hourWords);
+    if (minutes !== undefined && hour !== undefined) {
+      const previous = 60 - minutes;
+      if (hour === 0) {
+        keys.push(clock(23, previous));
+      } else if (hour === 1) {
+        keys.push(clock(12, previous));
+        keys.push(clock(0, previous));
+      } else {
+        keys.push(clock(hour - 1, previous));
+      }
+    }
   }
   return keys;
 }

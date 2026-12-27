@@ -265,14 +265,27 @@ describe('números na fala', () => {
     ['cinco e quinze', '5:15'],
     ['cinco e quarenta e cinco', '5:45'],
     ['quinze para as seis', '5:45'],
+    ['quinze para a uma', '12:45'],
+    ['quinze para o meio-dia', '11:45'],
+    ['dez para a meia-noite', '23:50'],
     ['meio-dia', '12:00'],
     ['meia-noite', '00:00'],
     ['meio-dia e meia', '12:30'],
     ['uma hora', '1:00'],
     ['duas horas', '2:00'],
+    ['treze horas', '13:00'],
+    ['quatorze e meia', '14:30'],
+    ['quinze para as quatorze', '13:45'],
+    ['vinte e três horas', '23:00'],
   ])('aceita hora em português %s = %s', (words, digits) => {
     expect(say('pt-BR', words, digits)).toBe('correct');
     expect(say('pt-BR', digits, words)).toBe('correct');
+  });
+
+  it('aceita quinze para a uma também como 0:45', () => {
+    expect(say('pt-BR', 'quinze para a uma', '0:45')).toBe('correct');
+    expect(say('pt-BR', 'quinze para a uma', '00:45')).toBe('correct');
+    expect(say('pt-BR', 'quinze para a uma', '13:45')).toBe('incorrect');
   });
 
   it.each([
@@ -280,9 +293,13 @@ describe('números na fala', () => {
     ['cinco horas', '5:30'],
     ['cinco e quinze', '5:45'],
     ['quinze para as seis', '6:15'],
+    ['quinze para a uma', '13:45'],
+    ['quinze para o meio-dia', '23:45'],
+    ['dez para a meia-noite', '00:50'],
     ['meio-dia e meia', '12:00'],
     ['uma hora', '2:00'],
     ['meia-noite', '12:00'],
+    ['treze horas', '1:00'],
     ['cinco e meia', '5 e 6'],
     ['cinco e meia', 'cinco e 6'],
     ['5:30', '5 e 6'],
