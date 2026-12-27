@@ -1,5 +1,5 @@
 import { sampleSteps } from '@fluengo/contracts/fixtures';
-import type { Step } from '@fluengo/contracts';
+import type { CourseId, Step } from '@fluengo/contracts';
 import { describe, expect, it } from 'vitest';
 import { gradeStep, gradeText } from './index.ts';
 
@@ -27,6 +27,24 @@ describe('gradeText', () => {
 
   it('prefere a resposta aceita exata à que difere só no acento', () => {
     expect(gradeText('si', ['sí', 'si'])).toEqual({ result: 'correct', matched: 'si' });
+  });
+
+  it.each([
+    ['nao', 'não'],
+    ['coracao', 'coração'],
+    ['informacoes', 'informações'],
+    ['voce', 'você'],
+    ['esta', 'está'],
+    ['a noite', 'à noite'],
+  ])('avisa sobre acento em português: %s vira %s', (answer, accepted) => {
+    expect(gradeText(answer, [accepted])).toEqual({ result: 'accent', matched: accepted });
+  });
+
+  it('aceita português com os acentos certos', () => {
+    expect(gradeText('Coração, você está à noite!', ['coração você está à noite'])).toEqual({
+      result: 'correct',
+      matched: 'coração você está à noite',
+    });
   });
 
   it('aceita qualquer uma das respostas', () => {
@@ -86,6 +104,19 @@ describe('gradeStep', () => {
     expect(gradeStep(accents, { type: 'order', tokens: ['si', 'claro'] }, 'en')).toBe('accent');
   });
 
+  it('avisa sobre acento em order e type no português', () => {
+    const order = {
+      ...sampleSteps.order,
+      tokens: ['voce', 'esta', 'aqui'],
+      answers: [['você', 'está', 'aqui']],
+    } as Step;
+    expect(gradeStep(order, { type: 'order', tokens: ['voce', 'esta', 'aqui'] }, 'pt-BR')).toBe(
+      'accent',
+    );
+    const type = { ...sampleSteps.type, accepted: ['coração'] } as Step;
+    expect(gradeStep(type, { type: 'type', text: 'coracao' }, 'pt-BR')).toBe('accent');
+  });
+
   it('corrige type', () => {
     expect(gradeStep(step('type'), { type: 'type', text: 'Hi!' }, 'en')).toBe('correct');
   });
@@ -122,7 +153,7 @@ describe('gradeStep', () => {
 });
 
 describe('números na fala', () => {
-  const say = (course: 'en' | 'es-CO', target: string, transcript: string) =>
+  const say = (course: CourseId, target: string, transcript: string) =>
     gradeStep({ ...sampleSteps.speak, target } as Step, { type: 'speak', transcript }, course);
 
   it.each([
@@ -194,6 +225,40 @@ describe('números na fala', () => {
     expect(say('es-CO', 'seven', '7')).toBe('incorrect');
   });
 
+  it('segue o idioma-alvo de cada curso: en-es fala inglês e pt-BR fala português', () => {
+    expect(say('en-es', 'seven', '7')).toBe('correct');
+    expect(say('en-es', 'siete', '7')).toBe('incorrect');
+    expect(say('pt-BR', 'sete', '7')).toBe('correct');
+    expect(say('pt-BR', 'seven', '7')).toBe('incorrect');
+    expect(say('pt-BR', 'não', 'nao')).toBe('correct');
+  });
+
+  it.each([
+    ['sete', '7'],
+    ['dez', '10'],
+    ['dezesseis', '16'],
+    ['vinte e um', '21'],
+    ['trinta e cinco', '35'],
+    ['cem', '100'],
+    ['cento e um', '101'],
+    ['duzentos e cinquenta', '250'],
+    ['mil', '1.000'],
+    ['dois mil e quinhentos', '2.500'],
+    ['2.000', 'dois mil'],
+  ])('aceita em português %s = %s', (target, transcript) => {
+    expect(say('pt-BR', target, transcript)).toBe('correct');
+  });
+
+  it.each([
+    ['oito', '7'],
+    ['sessenta', '7'],
+    ['trinta e cinco', '3005'],
+    ['cem', '200'],
+    ['dois mil', '2.500'],
+  ])('recusa em português: %s não é %s', (target, transcript) => {
+    expect(say('pt-BR', target, transcript)).toBe('incorrect');
+  });
+
   it('não vale em type nem em order: ali se escreve o que foi pedido', () => {
     const type = { ...sampleSteps.type, accepted: ['seven'] } as Step;
     expect(gradeStep(type, { type: 'type', text: '7' }, 'en')).toBe('incorrect');
@@ -208,7 +273,7 @@ const clock = 'Son las dos y media.';
 const blocks = 'Siga derecho dos cuadras.';
 
 describe('formas faladas de um número', () => {
-  const say = (course: 'en' | 'es-CO', target: string, transcript: string) =>
+  const say = (course: CourseId, target: string, transcript: string) =>
     gradeStep({ ...sampleSteps.speak, target } as Step, { type: 'speak', transcript }, course);
 
   it.each([
@@ -302,7 +367,7 @@ describe('formas faladas de um número', () => {
 });
 
 describe('sinal antes de número na fala', () => {
-  const say = (course: 'en' | 'es-CO', target: string, transcript: string) =>
+  const say = (course: CourseId, target: string, transcript: string) =>
     gradeStep({ ...sampleSteps.speak, target } as Step, { type: 'speak', transcript }, course);
 
   // hífen, hífen Unicode, hífen inseparável, menos, meia-risca, travessão, barra, hífen largo, mais

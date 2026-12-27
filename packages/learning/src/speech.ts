@@ -40,6 +40,28 @@ const esHundreds = new Map(
     .flatMap((stem, i) => [`${stem}os`, `${stem}as`].map((word) => [word, (i + 2) * 100])),
 );
 
+// Português sem acentos, como os tokens chegam depois de `stripAccents`.
+const ptDigit = table('zero um dois tres quatro cinco seis sete oito nove');
+const ptUnits = new Map([...ptDigit, ['uma', 1], ['duas', 2]]);
+const ptSmall = new Map([
+  ...ptUnits,
+  ...table('dez onze doze treze catorze quinze dezesseis dezessete dezoito dezenove', 10),
+  ['quatorze', 14],
+]);
+const ptTens = table('vinte trinta quarenta cinquenta sessenta setenta oitenta noventa', 20, 10);
+const ptHundreds = new Map(
+  [
+    'duzent',
+    'trezent',
+    'quatrocent',
+    'quinhent',
+    'seiscent',
+    'setecent',
+    'oitocent',
+    'novecent',
+  ].flatMap((stem, i) => [`${stem}os`, `${stem}as`].map((word) => [word, (i + 2) * 100])),
+);
+
 const digits: Parse = ([word, ...rest]) =>
   rest.length === 0 && /^\d+$/.test(word ?? '') ? Number(word) : undefined;
 
@@ -109,6 +131,51 @@ const parseSpanish: Parse = (words) => {
   return times && times < 1000 && tail !== undefined ? times * 1000 + tail : undefined;
 };
 
+function ptBelow100(words: Words): number | undefined {
+  if (words.length === 0) return undefined;
+  if (words.length === 1) return ptSmall.get(words[0]!) ?? ptTens.get(words[0]!);
+  const [first = '', connector, last = ''] = words;
+  if (words.length === 3 && connector === 'e') {
+    const tens = ptTens.get(first);
+    const unit = ptSmall.get(last);
+    return tens !== undefined && unit !== undefined && unit > 0 && unit < 10
+      ? tens + unit
+      : undefined;
+  }
+  return undefined;
+}
+
+function ptBelow1000(words: Words): number | undefined {
+  const [first = '', ...rest] = words;
+  if (first === 'cem') return rest.length === 0 ? 100 : undefined;
+  if (first === 'cento') {
+    const tailWords = rest[0] === 'e' ? rest.slice(1) : rest;
+    const tail = ptBelow100(tailWords);
+    return tail !== undefined && tail > 0 && tail < 100 ? 100 + tail : undefined;
+  }
+  const hundreds = ptHundreds.get(first);
+  if (hundreds !== undefined) {
+    if (rest.length === 0) return hundreds;
+    const tailWords = rest[0] === 'e' ? rest.slice(1) : rest;
+    const tail = ptBelow100(tailWords);
+    return tail !== undefined && tail > 0 && tail < 100 ? hundreds + tail : undefined;
+  }
+  return ptBelow100(words);
+}
+
+const parsePortuguese: Parse = (words) => {
+  const at = words.indexOf('mil');
+  if (at < 0) return ptBelow1000(words);
+  const before = words.slice(0, at);
+  const rawAfter = words.slice(at + 1);
+  const after = rawAfter[0] === 'e' ? rawAfter.slice(1) : rawAfter;
+  const times = before.length === 0 ? 1 : (ptBelow1000(before) ?? digits(before));
+  const tail = after.length === 0 ? 0 : ptBelow1000(after);
+  return times && times < 1000 && tail !== undefined && tail < 1000
+    ? times * 1000 + tail
+    : undefined;
+};
+
 /** Chave de hora ou preço: "five thirty" e "5:30" são `t:5:30`. */
 const clock = (hour: number, minutes: number) => `t:${hour}:${String(minutes).padStart(2, '0')}`;
 
@@ -169,7 +236,17 @@ interface Language {
   currency: [one: string, many: string];
 }
 
-const languages: Record<CourseId, Language> = {
+type LanguageCode = 'en' | 'es' | 'pt';
+
+/** O idioma-alvo do curso decide como ler números e sinais na fala. */
+const courseLanguages: Record<CourseId, LanguageCode> = {
+  en: 'en',
+  'es-CO': 'es',
+  'en-es': 'en',
+  'pt-BR': 'pt',
+};
+
+const languages: Record<LanguageCode, Language> = {
   en: {
     cardinal: parseEnglish,
     times: englishTimes,
@@ -181,7 +258,7 @@ const languages: Record<CourseId, Language> = {
     and: 'and',
     currency: ['dollar', 'dollars'],
   },
-  'es-CO': {
+  es: {
     cardinal: parseSpanish,
     times: spanishTimes,
     digit: (word) => esUnits.get(word),
@@ -190,6 +267,16 @@ const languages: Record<CourseId, Language> = {
     percent: 'por ciento',
     and: 'y',
     currency: ['peso', 'pesos'],
+  },
+  pt: {
+    cardinal: parsePortuguese,
+    times: () => [],
+    digit: (word) => ptDigit.get(word),
+    minus: 'menos',
+    plus: 'mais',
+    percent: 'por cento',
+    and: 'e',
+    currency: ['real', 'reais'],
   },
 };
 
@@ -291,7 +378,7 @@ function tokens(value: string, language: Language): string[] {
 const longest = 16;
 
 export function sameSpeech(target: string, transcript: string, course: CourseId): boolean {
-  const language = languages[course];
+  const language = languages[courseLanguages[course]];
   const expected = tokens(target, language);
   const heard = tokens(transcript, language);
   const seen = new Set<string>();
