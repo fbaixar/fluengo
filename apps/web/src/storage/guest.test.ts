@@ -86,3 +86,92 @@ describe('armazenamento do visitante', () => {
     expect(store.saved()).toBe(false);
   });
 });
+
+/** Aparelho que pode deixar de ler ou de gravar, como num SecurityError ou em cota cheia. */
+function flakyStorage() {
+  const storage = memoryStorage();
+  const { getItem, setItem } = storage;
+  const broken = { read: false, write: false };
+  storage.getItem = (name) => {
+    if (broken.read) throw new Error('SecurityError');
+    return getItem(name);
+  };
+  storage.setItem = (name, value) => {
+    if (broken.write) throw new Error('QuotaExceededError');
+    setItem(name, value);
+  };
+  return { storage, broken };
+}
+
+/** Histórico anterior: uma resposta, uma lição concluída e uma sessão aberta. */
+function withHistory() {
+  const flaky = flakyStorage();
+  const store = createGuestStore(flaky.storage);
+  store.recordAnswer(answer);
+  store.completeLesson(done);
+  store.saveSession({ ...startSession(lesson, version), lessonId: 'outra' });
+  return flaky;
+}
+
+const kinds = (store: ReturnType<typeof createGuestStore>) =>
+  store.syncBatches().flatMap((batch) => batch.events.map((event) => event.kind));
+
+describe('leitura ou gravação que falha por um tempo', () => {
+  it('não grava por cima do que não conseguiu ler e junta tudo quando a leitura volta', () => {
+    const { storage, broken } = withHistory();
+    const store = createGuestStore(storage);
+    broken.read = true;
+    expect(store.course()).toBeUndefined();
+    store.setCourse('en');
+    store.recordAnswer(answer);
+    expect(store.saved()).toBe(false);
+    expect(kinds(store)).toEqual(['answer']);
+    broken.read = false;
+    expect(store.saved()).toBe(true);
+    const reopened = createGuestStore(storage);
+    expect(kinds(reopened)).toEqual(['answer', 'lessonCompleted', 'answer']);
+    expect(reopened.course()).toBe('en');
+    expect(reopened.completedLessonIds()).toEqual([lesson.id]);
+    expect(reopened.session('outra')).toBeDefined();
+  });
+
+  it('sobrevive a uma única leitura bloqueada seguida da escrita automática do curso', () => {
+    const { storage } = withHistory();
+    const { getItem } = storage;
+    storage.getItem = (name) => {
+      storage.getItem = getItem;
+      throw new Error(`SecurityError ${name}`);
+    };
+    const store = createGuestStore(storage);
+    store.course();
+    store.setCourse('en');
+    expect(kinds(createGuestStore(storage))).toEqual(['answer', 'lessonCompleted']);
+  });
+
+  it('junta com o que outra aba gravou enquanto a gravação falhava', () => {
+    const { storage, broken } = withHistory();
+    const first = createGuestStore(storage);
+    broken.write = true;
+    first.recordAnswer(answer);
+    first.completeLesson(done);
+    expect(first.saved()).toBe(false);
+    broken.write = false;
+    const second = createGuestStore(storage);
+    second.recordAnswer(answer);
+    second.completeLesson({ ...done, lessonId: 'outra' });
+    first.clearSession('outra');
+    expect(first.saved()).toBe(true);
+    const reopened = createGuestStore(storage);
+    expect(kinds(reopened)).toEqual([
+      'answer',
+      'lessonCompleted',
+      'answer',
+      'lessonCompleted',
+      'answer',
+      'lessonCompleted',
+    ]);
+    expect(reopened.completedLessonIds().sort()).toEqual([lesson.id, 'outra'].sort());
+    expect(reopened.xp()).toBe(first.xp());
+    expect(reopened.session('outra')).toBeUndefined();
+  });
+});

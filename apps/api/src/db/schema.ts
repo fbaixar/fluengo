@@ -1,5 +1,5 @@
 // O painel entra depois, com suas próprias tabelas e migrações.
-import type { CourseId, LedgerEntry, Lesson } from '@fluengo/contracts';
+import type { CourseId, LedgerEntry, Lesson, Level } from '@fluengo/contracts';
 import {
   index,
   integer,
@@ -148,9 +148,15 @@ export const lessonVersions = pgTable('lesson_versions', {
 /** Uma pergunta respondida: o bastante para recalcular o teste e repetir a resposta no reenvio. */
 export interface PlacementStep {
   questionId: string;
+  /** O que a pessoa respondeu: a alternativa ou "não sei". */
+  optionId?: string;
+  dontKnow?: true;
+  /** Só do servidor: não sai em resposta nenhuma nem na exportação. */
   correct: boolean;
   /** A pergunta enviada em seguida; `null` quando o teste terminou. */
   nextId: string | null;
+  /** Só no último passo: o resultado, que vale mesmo se o banco mudar depois. */
+  result?: { level: Level; suggestedLessonId: string };
 }
 
 /**

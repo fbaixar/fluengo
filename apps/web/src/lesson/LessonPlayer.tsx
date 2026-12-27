@@ -18,7 +18,7 @@ import { HeaderControls } from '../ui/HeaderControls.tsx';
 import { Icon } from '../ui/Icon.tsx';
 import { playEffect } from '../ui/preferences.ts';
 import { useOnline } from '../ui/useOnline.ts';
-import { Completion } from './Completion.tsx';
+import { Completion, unsavedWarning } from './Completion.tsx';
 import { FeedbackScreen } from './FeedbackScreen.tsx';
 import { useTapGuard } from './Footer.tsx';
 import { StepScreen } from './StepScreen.tsx';
@@ -110,6 +110,10 @@ export function LessonPlayer({
     </small>
   );
   const finished = !feedback && !step;
+  // Lido a cada tela: a gravação que falhou acabou de redesenhar a lição.
+  const saved = store.saved();
+  // Com conta, a conclusão vai para a fila de envio, que pode não ter conseguido gravar.
+  const accountSaved = reward && reward.xpAwarded === undefined ? reward.saved : true;
 
   return (
     <>
@@ -123,16 +127,23 @@ export function LessonPlayer({
           <HeaderControls />
         </div>
       </header>
-      {!online && (
-        <p className="banner" role="status">
-          Sem conexão. A lição continua e o progresso fica guardado neste aparelho.
-        </p>
-      )}
+      {!saved
+        ? // Na conclusão o aviso já está na própria tela.
+          !finished && (
+            <p className="banner" role="alert">
+              {unsavedWarning}
+            </p>
+          )
+        : !online && (
+            <p className="banner" role="status">
+              Sem conexão. A lição continua e o progresso fica guardado neste aparelho.
+            </p>
+          )}
       {finished ? (
         <Completion
           lesson={lesson}
           xp={reward ? reward.xpAwarded : 0}
-          saved={reward?.saved ?? store.saved()}
+          saved={saved && accountSaved}
           courseHref={courseHref}
           nextHref={following && `${courseHref}/licao/${following.id}`}
           guard={guard}

@@ -8,6 +8,9 @@ import { SyncNotice } from '../ui/SyncNotice.tsx';
 import { Title } from '../ui/Title.tsx';
 import { Footer } from './Footer.tsx';
 
+export const unsavedWarning =
+  'O progresso ainda não foi guardado neste aparelho. Se fechar ou recarregar a página, ele se perde.';
+
 /** O contador sobe com o quadro; o leitor de tela já recebe o total no rótulo. */
 function useCount(total: number) {
   const still = reducedMotion() || typeof requestAnimationFrame !== 'function';
@@ -73,11 +76,7 @@ export function Completion({ lesson, xp, saved, courseHref, nextHref, guard }: P
           <Title focus>Lição concluída!</Title>
           <p>{lesson.goal}</p>
           {xp === undefined && <SyncNotice done="Lição enviada para a sua conta." />}
-          {!saved && (
-            <p role="alert">
-              Este navegador não deixou guardar o progresso: ele some ao fechar a página.
-            </p>
-          )}
+          {!saved && <p role="alert">{unsavedWarning}</p>}
         </div>
       </main>
       <Footer>
