@@ -1,0 +1,251 @@
+{
+  "id": "en-es-a1-u02-l01",
+  "unitId": "en-es-a1-u02",
+  "order": 1,
+  "title": "Mi casa",
+  "goal": "Describir los cuartos de una casa.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-es-kitchen",
+      "target": "kitchen",
+      "pt": "cocina",
+      "example": "I have breakfast in the kitchen.",
+      "examplePt": "Desayuno en la cocina."
+    },
+    {
+      "id": "en-es-bedroom",
+      "target": "bedroom",
+      "pt": "cuarto, habitación",
+      "example": "My phone is in the bedroom.",
+      "examplePt": "Mi celular está en el cuarto."
+    },
+    {
+      "id": "en-es-bathroom",
+      "target": "bathroom",
+      "pt": "baño",
+      "example": "Where's the bathroom?",
+      "examplePt": "¿Dónde está el baño?"
+    },
+    {
+      "id": "en-es-living-room",
+      "target": "living room",
+      "pt": "sala (de estar)",
+      "example": "Your bag is in the living room.",
+      "examplePt": "Tu bolso está en la sala."
+    },
+    {
+      "id": "en-es-there-is",
+      "target": "there is",
+      "pt": "hay (uno, una)",
+      "example": "There is a book on the table.",
+      "examplePt": "Hay un libro en la mesa."
+    },
+    {
+      "id": "en-es-there-are",
+      "target": "there are",
+      "pt": "hay (varios, varias)",
+      "example": "There are two phones on the table.",
+      "examplePt": "Hay dos teléfonos en la mesa."
+    },
+    {
+      "id": "en-es-big",
+      "target": "big",
+      "pt": "grande",
+      "example": "The kitchen is big.",
+      "examplePt": "La cocina es grande."
+    },
+    {
+      "id": "en-es-small",
+      "target": "small",
+      "pt": "pequeño, pequeña",
+      "example": "It's a small bag.",
+      "examplePt": "Es un bolso pequeño."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "There is a kitchen.",
+      "pt": "Hay una cocina.",
+      "note": "“There is” dice que algo existe. La forma corta es “there's”."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "There are two bedrooms.",
+      "pt": "Hay dos cuartos.",
+      "note": "En plural, la palabra lleva -s: “bedroom”, “bedrooms”."
+    },
+    {
+      "id": "s03",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "«Hay» no es «have»",
+      "body": "Para decir que algo existe en un lugar, no uses “have”. Usa “there is” para una cosa y “there are” para varias: “There are two bedrooms”."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "The bathroom is small.",
+      "pt": "El baño es pequeño."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "There is a big living room.",
+      "pt": "Hay una sala grande.",
+      "note": "El tamaño va antes del sustantivo: “a big living room”."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "El th de there",
+      "body": "En “there”, pon la punta de la lengua entre los dientes y haz vibrar la garganta, como en “this” y “mother”. No lo pronuncies como d ni como s."
+    },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Valeria",
+          "target": "Hi, Andrés! This is the living room.",
+          "pt": "¡Hola, Andrés! Esta es la sala."
+        },
+        {
+          "speaker": "Andrés",
+          "target": "It's big! And there is a small kitchen.",
+          "pt": "¡Es grande! Y hay una cocina pequeña."
+        },
+        {
+          "speaker": "Valeria",
+          "target": "Yes. And there are two bedrooms.",
+          "pt": "Sí. Y hay dos cuartos."
+        },
+        {
+          "speaker": "Andrés",
+          "target": "Where's the bathroom, please?",
+          "pt": "¿Dónde está el baño, por favor?"
+        },
+        {
+          "speaker": "Valeria",
+          "target": "It's here.",
+          "pt": "Está aquí."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "There are two bathrooms.",
+      "prompt": "¿Qué escuchaste?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hay un baño."
+        },
+        {
+          "id": "b",
+          "text": "Hay dos cuartos."
+        },
+        {
+          "id": "c",
+          "text": "Hay dos baños."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Fíjate en la cantidad y en el cuarto.",
+      "explain": "“Two bathrooms” son dos baños."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "Completa: “___ two bedrooms here.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "There are"
+        },
+        {
+          "id": "b",
+          "text": "There is"
+        },
+        {
+          "id": "c",
+          "text": "It's"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Cuenta cuántos cuartos menciona la frase.",
+      "explain": "Con más de uno, usa “there are”."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "La cocina es pequeña.",
+      "tokens": [
+        "small",
+        "kitchen",
+        "the",
+        "is"
+      ],
+      "answers": [
+        ["the", "kitchen", "is", "small"]
+      ],
+      "hint": "Empieza por el cuarto, con el artículo.",
+      "explain": "El orden es “the kitchen”, “is” y la cualidad."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "Hay un cuarto grande.",
+      "accepted": [
+        "There is a big bedroom.",
+        "There's a big bedroom.",
+        "There is a large bedroom.",
+        "There's a large bedroom."
+      ],
+      "hint": "Empieza diciendo que existe. El tamaño va antes del cuarto.",
+      "explain": "“There is” se usa para uno solo, y “big” va antes de “bedroom”."
+    },
+    {
+      "id": "s12",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "kitchen",
+          "pt": "cocina"
+        },
+        {
+          "target": "bedroom",
+          "pt": "cuarto"
+        },
+        {
+          "target": "bathroom",
+          "pt": "baño"
+        },
+        {
+          "target": "living room",
+          "pt": "sala"
+        },
+        {
+          "target": "small",
+          "pt": "pequeño"
+        }
+      ],
+      "hint": "Empieza por los cuartos cuyo nombre termina en “room”.",
+      "explain": "“Bedroom” y “bathroom” terminan en “room”, que también aparece en “living room”."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "There is a small kitchen and a big living room.",
+      "pt": "Hay una cocina pequeña y una sala grande.",
+      "hint": "Haz vibrar la garganta en el th de “there”.",
+      "explain": "Con “and”, nombras dos cuartos en una sola frase."
+    }
+  ]
+}
