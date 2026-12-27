@@ -225,6 +225,18 @@ describe('números na fala', () => {
     expect(say('es-CO', 'seven', '7')).toBe('incorrect');
   });
 
+  it.each<[CourseId, string, string]>([
+    ['en', 'five thirty', '5 thirty'],
+    ['es-CO', 'cinco y media', '5 y media'],
+    ['pt-BR', 'cinco e meia', '5 e meia'],
+    ['pt-BR', 'quinze para as 6', 'quinze para as seis'],
+    ['pt-BR', '5:30', '5 e meia'],
+    ['pt-BR', '5:45', 'quinze para as 6'],
+  ])('aceita transcrição mista em %s: %s = %s', (course, target, transcript) => {
+    expect(say(course, target, transcript)).toBe('correct');
+    expect(say(course, transcript, target)).toBe('correct');
+  });
+
   it('segue o idioma-alvo de cada curso: en-es fala inglês e pt-BR fala português', () => {
     expect(say('en-es', 'seven', '7')).toBe('correct');
     expect(say('en-es', 'siete', '7')).toBe('incorrect');
@@ -289,6 +301,25 @@ describe('números na fala', () => {
   });
 
   it.each([
+    ['5:05', 'cinco e cinco'],
+    ['20:05', 'vinte e cinco'],
+    ['25', 'vinte e cinco'],
+  ])('aceita minutos de 1 a 9 sem quebrar o cardinal: %s = %s', (digits, words) => {
+    expect(say('pt-BR', digits, words)).toBe('correct');
+    expect(say('pt-BR', words, digits)).toBe('correct');
+  });
+
+  it.each([
+    ['5:05', 'cinco e seis'],
+    ['20:05', 'vinte e seis'],
+    ['20:05', 'cinco e cinco'],
+    ['25', 'dois mil e cinco'],
+  ])('recusa minuto ou cardinal diferente: %s ≠ %s', (target, transcript) => {
+    expect(say('pt-BR', target, transcript)).toBe('incorrect');
+    expect(say('pt-BR', transcript, target)).toBe('incorrect');
+  });
+
+  it.each([
     ['cinco e meia', '5:15'],
     ['cinco horas', '5:30'],
     ['cinco e quinze', '5:45'],
@@ -349,6 +380,40 @@ describe('números na fala', () => {
     expect(say('pt-BR', 'vida real', 'vida real')).toBe('correct');
     expect(say('pt-BR', 'O problema é real', 'o problema é')).toBe('incorrect');
     expect(say('pt-BR', 'vida real', 'vida')).toBe('incorrect');
+    expect(say('pt-BR', 'uma real ameaça', 'uma ameaça')).toBe('incorrect');
+    expect(say('pt-BR', 'uma ameaça', 'uma real ameaça')).toBe('incorrect');
+  });
+
+  it.each([
+    ['R$ 12,50', 'doze reais e cinquenta'],
+    ['R$ 12,50', 'doze reais e cinquenta centavos'],
+    ['R$ 12,50', 'doze e cinquenta'],
+    ['doze reais e cinquenta', 'doze e cinquenta'],
+    ['doze reais e cinquenta centavos', 'doze reais e cinquenta'],
+    ['R$ 25,50', 'vinte e cinco reais e cinquenta'],
+    ['R$ 12,00', 'doze reais'],
+    ['R$ 0,50', 'cinquenta centavos'],
+    ['R$ 1.250,00', 'mil duzentos e cinquenta reais'],
+    ['R$ 1', 'um real'],
+  ])('aceita preço em português %s = %s', (target, transcript) => {
+    expect(say('pt-BR', target, transcript)).toBe('correct');
+    expect(say('pt-BR', transcript, target)).toBe('correct');
+  });
+
+  it.each([
+    ['R$ 12,50', 'dez para a uma'],
+    ['R$ 12,50', 'meio-dia e cinquenta'],
+    ['12:50', 'R$ 12,50'],
+    ['12:50', 'doze reais e cinquenta'],
+    ['12:50', 'doze reais e cinquenta centavos'],
+    ['R$ 25,50', 'vinte e cinco reais'],
+    ['R$ 12,50', 'doze reais'],
+    ['R$ 0,50', 'cinquenta'],
+    ['R$ 1.250,50', 'mil duzentos e cinquenta reais'],
+    ['R$ 12,00', 'doze e cinquenta'],
+  ])('não mistura preço e hora em português: %s ≠ %s', (target, transcript) => {
+    expect(say('pt-BR', target, transcript)).toBe('incorrect');
+    expect(say('pt-BR', transcript, target)).toBe('incorrect');
   });
 
   it.each([
