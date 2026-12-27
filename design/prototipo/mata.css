@@ -1,0 +1,412 @@
+main.narrow:has(.woods) {
+  width: 100%;
+  max-width: 1024px;
+  padding: 0;
+}
+.compass {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 14px;
+}
+.compass h1 {
+  font-size: 22px;
+}
+.compass select {
+  min-width: 0;
+  flex: 1;
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+  background: var(--soft);
+  color: var(--ink);
+  font: 700 16px Nunito;
+  height: 44px;
+  padding-inline: 10px;
+}
+.woods {
+  position: relative;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh - 114px - var(--dock, 68px));
+  margin: 0;
+  background: #096359;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.woods + p:empty {
+  display: none;
+}
+.grove {
+  height: 600px;
+  flex: none;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(#086959, var(--sky) 17%, #218c7b 67%, #086959);
+}
+.land {
+  position: absolute;
+  height: 600px;
+  width: 600px;
+  overflow: hidden;
+  left: calc(50% - 300px);
+}
+.grove:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(#08594d, transparent 9%, transparent 91%, #08594d);
+}
+[data-theme='dark'] .grove:after {
+  background-color: #00144360;
+}
+.grove:not(.bloom):after {
+  box-shadow: inset 0 0 90px #003e465c;
+}
+.bloom .sign {
+  border-color: var(--gold);
+}
+@media (max-width: 600px) {
+  .borderTrees {
+    display: none;
+  }
+}
+@media (min-width: 601px) {
+  .land {
+    overflow: visible;
+  }
+}
+.sign,
+.stone {
+  position: absolute;
+  left: 50%;
+  z-index: 1;
+  text-align: center;
+  background: var(--paper);
+  border-radius: 22px;
+  box-shadow: 0 5px 0 #00334470;
+  color: var(--ink);
+  padding: 9px 16px;
+}
+.sign {
+  width: min(320px, 92%);
+  transform: translateX(-50%);
+  top: 13px;
+  background: var(--navy);
+  color: white;
+  border: 3px solid #50dfbe;
+}
+.sign small,
+.stone small {
+  color: inherit;
+  display: block;
+  font-size: 14px;
+}
+.sign h2 {
+  margin: 0;
+  font-size: 21px;
+}
+.stone {
+  scroll-margin-block: 14px;
+  left: calc(50% + var(--x));
+  transform: translate(-50%, 50%);
+  max-width: min(210px, 56vw);
+  width: max-content;
+  border: 2px dashed var(--navy);
+  padding: 7px 12px 7px 7px;
+  line-height: 1.15;
+}
+.stone b {
+  display: grid;
+  place-items: center;
+  background: var(--soft);
+  color: var(--ink);
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: 50%;
+}
+.stone[aria-current] {
+  background: var(--blue);
+  color: white;
+  border: 3px solid white;
+  box-shadow:
+    0 0 0 5px var(--gold),
+    0 8px 0 #643e15;
+}
+.stone.past {
+  background: var(--mint);
+  color: var(--navy);
+  border-style: solid;
+}
+.stone:hover {
+  outline: 4px solid var(--gold);
+}
+.sprout,
+.bird {
+  transform-box: fill-box;
+  transform-origin: bottom;
+}
+.sprout {
+  transform: scale(0.42);
+}
+.bloom .sprout {
+  transform: scale(1);
+}
+.spark {
+  position: absolute;
+  left: 25%;
+  top: 60%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fffd99;
+  box-shadow:
+    32px 70px 4px yellow,
+    204px -100px 2px white,
+    155px 140px 3px yellow;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .near .bird {
+    animation: wing 2.6s ease-in-out infinite alternate;
+  }
+  .near .spark {
+    animation: drift 4s infinite alternate;
+  }
+  .bloom.near .sprout {
+    animation: grow 0.85s ease-out;
+  }
+  @keyframes wing {
+    to {
+      transform: translate(209px, 253px) rotate(10deg);
+    }
+  }
+  @keyframes drift {
+    to {
+      transform: translate(-22px, -64px);
+      opacity: 0.1;
+    }
+  }
+  @keyframes grow {
+    from {
+      transform: scale(0.42);
+    }
+  }
+}
+@media (min-width: 760px) {
+  .woods {
+    height: calc(100dvh - 195px);
+    border-radius: 26px;
+  }
+  .grove {
+    background: linear-gradient(90deg, #054a44, transparent 30% 70%, #054a44), var(--sky);
+  }
+}
+@media (max-width: 500px) {
+  .compass h1 {
+    position: absolute;
+    clip-path: inset(100%);
+  }
+}
+.nestLink .pet {
+  width: 48px;
+  height: 46px;
+}
+.stone .pet {
+  position: absolute;
+  width: 84px;
+  height: 76px;
+  right: calc(100% - 12px);
+  bottom: 0;
+  pointer-events: none;
+}
+.stone[data-action$='1'] .pet,
+.stone[data-action$='3'] .pet,
+.stone[data-action$='5'] .pet,
+.stone[data-action$='7'] .pet,
+.stone[data-action$='9'] .pet {
+  right: auto;
+  left: calc(100% - 10px);
+}
+.roost {
+  text-align: center;
+  display: grid;
+  gap: 10px;
+  max-width: 520px;
+  margin: auto;
+}
+.roost .row {
+  justify-content: space-between;
+}
+.roost input {
+  border: 2px solid var(--edge);
+  border-radius: 14px;
+  text-align: center;
+  width: 100%;
+}
+.roost h1 {
+  overflow-wrap: anywhere;
+}
+.habitat {
+  background: linear-gradient(#91eddf, #fff1ae 65%, #61bc89 65%, #197668);
+  border-radius: 30px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.habitat:before,
+.habitat:after {
+  content: '';
+  background: url(ramo.svg) left bottom/contain no-repeat;
+  position: absolute;
+  inset: 0 54% 0 -12%;
+  z-index: -1;
+}
+.habitat:after {
+  transform: scaleX(-1);
+  inset: 0 -12% 0 54%;
+}
+.habitat [role='status'] {
+  background: var(--navy);
+  color: white;
+  font-weight: bold;
+}
+.touch {
+  margin: auto;
+  width: 100%;
+}
+.touch .pet {
+  width: 240px;
+  height: clamp(155px, 27vh, 225px);
+}
+.touch:focus-visible {
+  outline-offset: -6px;
+  outline-color: var(--navy);
+}
+.store > .row {
+  justify-content: space-between;
+}
+.store h1,
+.store h2 {
+  margin: 0;
+  font-size: 22px;
+}
+.preview {
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  align-items: center;
+  gap: 12px;
+  padding-block: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.preview .pet {
+  width: 100%;
+  height: auto;
+}
+.preview p,
+.store small {
+  font-size: 14px;
+  line-height: 1.3;
+  color: var(--muted);
+}
+.preview .btn {
+  margin: 8px 0;
+  font-size: 15px;
+  padding: 8px;
+}
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  padding: 12px 0;
+}
+.goods {
+  scroll-margin-top: 260px;
+  flex-direction: column;
+  border-radius: 20px;
+  background: var(--soft);
+  border: 2px solid var(--line);
+  padding: 10px;
+  gap: 3px;
+}
+.goods svg {
+  width: 96px;
+  height: 64px;
+}
+.goods[aria-pressed='true'] {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+main:has(.store),
+main:has(.roost) {
+  padding-top: 4px;
+}
+@media (max-width: 480px) {
+  .preview {
+    grid-template-columns: 34% 1fr;
+  }
+  .preview h2 {
+    font-size: 18px;
+  }
+  .preview .habitat {
+    border-radius: 18px;
+  }
+  .preview .btn {
+    width: 100%;
+  }
+}
+.home .touch:before {
+  content: '';
+  position: absolute;
+  bottom: 5%;
+  width: min(70%, 224px);
+  height: 24%;
+  background: repeating-linear-gradient(-25deg, #a95326 0 5px, #dd893d 5px 10px, #733a24 10px 13px);
+  box-shadow: inset 0 14px 0 #733a24;
+  border-radius: 50% 50% 55% 55%/30% 30% 80% 80%;
+  z-index: -1;
+}
+.home .touch {
+  position: relative;
+  isolation: isolate;
+}
+.home .touch .pet {
+  transform: translateY(-5%);
+}
+.home .touch {
+  padding-top: 10px;
+}
+.grove:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    url(ramo.svg) left bottom / 32% auto no-repeat,
+    url(ramo.svg) right center / 30% auto no-repeat;
+  opacity: 0.65;
+}
+@media (max-width: 600px) {
+  .grove:before {
+    display: none;
+  }
+}
+.grove:not(.near) * {
+  animation-play-state: paused;
+}
+@media (max-width: 375px) {
+  .stone {
+    font-size: 14px;
+  }
+  .stone .pet {
+    width: 67px;
+  }
+  .sign small {
+    font-size: 12px;
+  }
+}

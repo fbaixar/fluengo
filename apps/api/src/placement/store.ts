@@ -139,18 +139,25 @@ export function createPlacement(db: Orm, catalog: Catalog, now: () => Date) {
 
         const step: PlacementStep = {
           questionId: sent.questionId,
+          ...('optionId' in sent ? { optionId: sent.optionId } : { dontKnow: true }),
           correct: isPlacementCorrect(question, sent),
           nextId: null,
         };
         const answers = [...attempt.answers, step];
         const result = next(bank, attempt.excluded, answers);
-        if (!result.done) step.nextId = result.question.questionId;
+        if (result.done) {
+          const { level, suggestedLessonId } = result;
+          step.result = { level, suggestedLessonId };
+        } else step.nextId = result.question.questionId;
         await tx.update(placementAttempts).set({ answers, pendingId: step.nextId }).where(byId);
         return reply(answers, step.nextId);
       });
     },
 
-    /** O que se guarda da pessoa: quais perguntas ela viu e se acertou. */
+    /**
+     * O que a pessoa respondeu e, no teste terminado, o resultado. O acerto de cada pergunta não
+     * sai nunca: as perguntas voltam em retestes, e durante o teste ele entregaria a resposta.
+     */
     async export(userId: string) {
       const rows = await db
         .select()
@@ -160,7 +167,12 @@ export function createPlacement(db: Orm, catalog: Catalog, now: () => Date) {
         kind: 'placement',
         course: row.course,
         startedAt: row.createdAt.toISOString(),
-        answers: row.answers.map(({ questionId, correct }) => ({ questionId, correct })),
+        answers: row.answers.map(({ questionId, optionId, dontKnow }) => ({
+          questionId,
+          optionId,
+          dontKnow,
+        })),
+        result: row.answers.at(-1)?.result,
       }));
     },
   };
