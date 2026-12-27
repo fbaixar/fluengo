@@ -39,7 +39,12 @@ const intense: Profile = {
   story: () => true,
 };
 
-const slug = { en: 'en', 'es-CO': 'es-co' } as const;
+const slug: Record<CourseId, string> = {
+  en: 'en',
+  'es-CO': 'es-co',
+  'en-es': 'en-es',
+  'pt-BR': 'pt-br',
+};
 const planned = (course: CourseId) =>
   ['pre-a1-u01', 'pre-a1-u02', 'pre-a1-u03', 'pre-a1-u04']
     .concat(['a1-u01', 'a1-u02', 'a1-u03', 'a1-u04', 'a1-u05', 'a1-u06'])

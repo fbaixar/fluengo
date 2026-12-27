@@ -39,7 +39,7 @@ export function checkStory(story: Story, slug: string, course: CourseInfo, fail:
   checkCast(story, fail);
   checkScenes(story, fail);
   checkLength(story, fail);
-  checkGlossary(story, course.id, unit?.taught, fail);
+  checkGlossary(story, course, unit?.taught, fail);
 }
 
 /** Todos os textos da história, em qualquer profundidade. */
@@ -123,19 +123,20 @@ function checkLength(story: Story, fail: Fail) {
   }
 }
 
-/** Artigos iniciais, por curso: "a key" ensinada cobre "key" no glossário. */
-const articles: Record<string, RegExp> = {
-  en: /^(a|an|the) /,
+/** Artigos iniciais, por idioma-alvo: "a key" ensinada cobre "key" no glossário. */
+const articles: Record<CourseInfo['locale'], RegExp> = {
+  'en-US': /^(a|an|the) /,
   'es-CO': /^(un|una|unos|unas|el|la|los|las) /,
+  'pt-BR': /^(o|a|os|as|um|uma|uns|umas) /,
 };
 
 function checkGlossary(
   story: Story,
-  course: string,
+  course: CourseInfo,
   taught: ReadonlySet<string> | undefined,
   fail: Fail,
 ) {
-  const bare = (value: string) => value.replace(articles[course] ?? /^$/, '');
+  const bare = (value: string) => value.replace(articles[course.locale], '');
   const known = new Set([...(taught ?? [])].map(bare));
   if (story.glossary.length > maxGlossary) {
     fail(`glossary: no máximo ${maxGlossary} itens, há ${story.glossary.length}`);
