@@ -11,6 +11,7 @@ O aluno entende rápido por causa da proximidade entre as línguas, então o cur
 - A1: a gente, gostar de, rotina, serviços, saúde e tempo livre, sempre com contraste de som e de uso.
 - Como o aluno já lê espanhol, a compreensão escrita avança mais depressa do que a produção e a pronúncia.
 - Expressões transparentes ao espanhol entram em notas e exemplos, sem gastar um passo `teach` próprio; os passos livres vão para som e diferenças enganosas.
+- Os números de um a quatro são ensinados na unidade 3 antes de aparecerem nas horas; preços e telefones não usam números ainda não ensinados.
 
 ## Som e contraste: fio condutor
 
@@ -45,19 +46,19 @@ O aluno entende rápido por causa da proximidade entre as línguas, então o cur
 
 | Lição | Objetivo | Itens | Gramática | Som | Contraste com o espanhol | Contexto brasileiro |
 |---|---|---|---|---|---|---|
-| 1 | Peça uma informação na rua. | com licença, onde fica?, a farmácia, a padaria, a praça, fica perto, fica longe | `onde fica?`; `fica` + adjetivo | `r` inicial forte de `rua` | `onde fica?` para lugar fixo; `perto` e `longe` | Centro de Goiânia |
-| 2 | Entenda e dê direções a pé. | siga reto, vire à direita, vire à esquerda, atravesse a rua, o semáforo, a esquina, fica em frente | imperativo com `você`; `à direita`/`à esquerda` | `r` inicial e `rr`; vogais abertas de `direita`/`esquerda` | `direita` e `esquerda` não são `derecha` e `izquierda`; `reto` | Caminhada no centro de Campinas |
-| 3 | Use o ônibus e pergunte onde descer. | o ônibus, a parada, que linha é?, esse passa no centro?, pode me avisar?, eu desço aqui, o ponto final | demonstrativo `esse`; `pode me avisar?` | `s` sonoro de `passa`; `ô` fechado de `ônibus` | `ônibus` não é `bus`; `parada` é parada/paradero; `ponto final` é terminal | Terminal de ônibus em Natal |
-| 4 · Revisão | Localize um endereço e tome o ônibus certo. | com licença, onde fica?, fica longe, vire à direita, o semáforo, a parada, que linha é?, pode me avisar? | perguntas com `você` e imperativo | `r` inicial, `s` sonoro, `o` final | falsos amigos de endereço e transporte | Trajeto em Florianópolis |
+| 1 | Peça uma informação na rua. | com licença, onde fica?, a farmácia, a padaria, a rua, fica perto, fica longe | `onde fica?`; `fica` + adjetivo | `r` inicial forte de `rua` | `onde fica?` para lugar fixo; `perto` e `longe` | Centro de Goiânia |
+| 2 | Entenda e dê direções a pé. | siga reto, vire à direita, vire à esquerda, atravesse a rua, o semáforo, a esquina, fica em frente | imperativo com `você`; `à direita`/`à esquerda` | força em `direita`/`esquerda`; `r` inicial de `reto` | `direita` e `esquerda` não são `derecha` e `izquierda`; `reto` | Caminhada no centro de Campinas |
+| 3 | Use o ônibus, pergunte a linha e conte de um a quatro. | o ônibus, a parada, que linha é?, pode me avisar?, um, dois, três, quatro | números 1–4; `uma`/`duas` no feminino; `que linha é?` | `nh` de `linha` como `ñ`; `s` vibrado de `avisar`; `ô` fechado de `ônibus` | `ônibus` não é `bus`; `parada` é paradero; `um/uma` e `dois/duas` concordam | Terminal de ônibus em Natal |
+| 4 · Revisão | Localize um endereço, siga indicações e tome o ônibus certo. | com licença, onde fica?, fica longe, vire à direita, o semáforo, a parada, que linha é?, três | perguntas com `você`, imperativo e números | `r` inicial, `nh` de `linha`, `s` vibrado de `avisar`, `o` final | falsos amigos de endereço e transporte | Trajeto em Florianópolis |
 
 ## Pré-A1 · 4 · Horas, dias e combinados
 
 | Lição | Objetivo | Itens | Gramática | Som | Contraste com o espanhol | Contexto brasileiro |
 |---|---|---|---|---|---|---|
-| 1 | Pergunte e diga as horas. | que horas são?, é uma hora, são duas horas, e meia, em ponto, da manhã, da noite | `ser` no singular e no plural; `da` = `de` + `a` | `h` mudo de `hora`; `o` final | `são duas horas`; `é uma hora`; `e meia` | Recepção de consultório em Campo Grande |
-| 2 | Fale dos dias da semana e marque um compromisso. | segunda-feira, terça-feira, quarta-feira, quinta-feira, sexta-feira, sábado, domingo | artigo com dia (`na segunda-feira`, `no sábado`); `de … a …` | nasal de `segunda`; vogal aberta de `sábado`; `o` final | dias com `-feira` e femininos; `sábado` e `domingo` sem `-feira` | Agenda de uma clínica em Brasília |
-| 3 | Combine um horário e avise que vai atrasar. | pode ser?, às três, às cinco e meia, eu chego, estou atrasado, estou atrasada, já estou indo, desculpa | `estar` + adjetivo com gênero; `às` = `a` + `as`; `ir` + gerúndio | `j` de `já`; nasal de `indo`; `s` sonoro de `atrasado` | `atrasado`/`atrasada` varia com quem fala; `desculpa`; `já` | Encontro de trabalho em Vitória |
-| 4 · Revisão | Remarque um compromisso. | que horas são?, é uma hora, são três horas, e meia, segunda-feira, quarta-feira, pode ser?, estou atrasado, desculpa | horas, dias e `estar atrasado` | `h` mudo, nasal de `segunda`, `j` de `já` | dias com `-feira` e artigo; horas com `ser` | Recepção de consultório em Vitória |
+| 1 | Pergunte e diga as horas. | que horas são?, é uma hora, são duas horas, e meia, em ponto, da manhã, da tarde, da noite | `ser` no singular e no plural; `da` = `de` + `a` | `h` mudo de `hora`; `ão` nasal de `são` | `são duas horas`; `é uma hora`; `e meia`; `da tarde` | Recepção de consultório em Campo Grande |
+| 2 | Fale dos dias da semana e marque um compromisso. | a consulta, segunda-feira, terça-feira, quarta-feira, quinta-feira, sexta-feira, sábado, domingo | artigo com dia (`na segunda-feira`, `no sábado`); `de … a …` | nasal em `segunda`, `quinta` e `domingo`; `ç` de `terça` | dias com `-feira` e femininos; `sábado` e `domingo` sem `-feira`; `consulta` = cita médica | Agenda de uma clínica em Brasília |
+| 3 | Combine um horário e avise que vai atrasar. | pode ser?, às três, às quatro e meia, estou atrasado, estou atrasada, já estou indo, desculpa | `estar` + adjetivo com gênero; `às` = `a` + `as`; `ir` + gerúndio | `j` de `já` como `j` francesa; nasal de `indo`; `s` vibrado de `atrasado` | `atrasado`/`atrasada` varia com quem fala; `desculpa`; `já` | Encontro de trabalho em Vitória |
+| 4 · Revisão | Remarque um compromisso. | que horas são?, e meia, a consulta, quarta-feira, quinta-feira, pode ser?, estou atrasado, desculpa | horas, dias e `estar atrasado` | `h` mudo, nasal em `segunda`/`quinta`/`domingo`, `j` de `já` | dias com `-feira` e artigo; horas com `ser` | Recepção de consultório em Vitória |
 
 ## A1 · 1 · Casa e família
 
