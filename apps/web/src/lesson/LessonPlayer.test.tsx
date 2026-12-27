@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { MemoryRouter } from 'react-router';
+import { MemoryRouter, useLocation } from 'react-router';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createGuestStore } from '../storage/guest.ts';
 import { courseDetail, makeLesson, version } from '../testing/lesson.ts';
@@ -9,9 +9,12 @@ import { LessonPlayer } from './LessonPlayer.tsx';
 
 type Names = Parameters<typeof makeLesson>;
 
+const Where = () => <span data-testid="where">{useLocation().pathname}</span>;
+
 function setup(names: Names = [], store = createGuestStore(memoryStorage())) {
   const view = render(
     <MemoryRouter>
+      <Where />
       <LessonPlayer
         lesson={makeLesson(...names)}
         version={version}
@@ -182,6 +185,13 @@ describe('sair, retomar e concluir', () => {
     expect(screen.getByRole('link', { name: 'Sair e retomar depois' }).getAttribute('href')).toBe(
       '/curso/en',
     );
+  });
+
+  it('o segundo toque rápido no último Continuar não sai da conclusão', () => {
+    setup(['teach']);
+    press('Continuar', { detail: 1 });
+    fireEvent.click(screen.getByRole('link', { name: 'Próxima lição' }), { detail: 2 });
+    expect(screen.getByTestId('where').textContent).toBe('/');
   });
 
   it('conclui com XP, guarda o evento e apaga a sessão', () => {

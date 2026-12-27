@@ -1,5 +1,5 @@
 import type { Lesson } from '@fluengo/contracts';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type MouseEvent } from 'react';
 import { Link } from 'react-router';
 import { Flui } from '../ui/Flui.tsx';
 import { reducedMotion } from '../ui/motion.ts';
@@ -32,9 +32,10 @@ interface Props {
   saved: boolean;
   courseHref: string;
   nextHref: string | undefined;
+  guard: (act: () => void) => (event: MouseEvent) => void;
 }
 
-export function Completion({ lesson, xp, saved, courseHref, nextHref }: Props) {
+export function Completion({ lesson, xp, saved, courseHref, nextHref, guard }: Props) {
   const shown = useCount(xp);
   return (
     <>
@@ -58,6 +59,12 @@ export function Completion({ lesson, xp, saved, courseHref, nextHref }: Props) {
             ))}
           </div>
           <Flui pose="comemorando" />
+          <div className="path" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+            <i />
+          </div>
           <Title focus>Lição concluída!</Title>
           <p>{lesson.goal}</p>
           {!saved && (
@@ -69,11 +76,11 @@ export function Completion({ lesson, xp, saved, courseHref, nextHref }: Props) {
       </main>
       <Footer>
         {nextHref && (
-          <Link className="link" to={courseHref}>
+          <Link className="link" to={courseHref} onClick={guard(() => {})}>
             Voltar ao curso
           </Link>
         )}
-        <Link className="btn primary" to={nextHref ?? courseHref}>
+        <Link className="btn primary" to={nextHref ?? courseHref} onClick={guard(() => {})}>
           {nextHref ? 'Próxima lição' : 'Voltar ao curso'}
         </Link>
       </Footer>

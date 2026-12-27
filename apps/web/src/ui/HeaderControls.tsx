@@ -20,8 +20,7 @@ export function HeaderControls() {
       <button
         type="button"
         className="theme"
-        aria-label="Tema escuro"
-        aria-pressed={theme === 'dark'}
+        aria-label={theme === 'dark' ? 'Usar tema claro' : 'Usar tema escuro'}
         onClick={toggle}
       >
         <Icon name={theme === 'dark' ? 'sun' : 'moon'} />

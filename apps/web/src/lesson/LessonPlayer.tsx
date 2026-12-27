@@ -124,6 +124,7 @@ export function LessonPlayer({ lesson, version, detail, store }: Props) {
           saved={store.saved()}
           courseHref={courseHref}
           nextHref={following && `${courseHref}/licao/${following.id}`}
+          guard={guard}
         />
       ) : feedback ? (
         <FeedbackScreen

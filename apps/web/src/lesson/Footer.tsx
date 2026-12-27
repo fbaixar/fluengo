@@ -9,7 +9,7 @@ export function useTapGuard() {
   return (act: () => void) => (event: MouseEvent) => {
     if (event.detail > 0) {
       const now = performance.now();
-      if (event.detail > 1 || now - last.current < 350) return;
+      if (event.detail > 1 || now - last.current < 350) return event.preventDefault();
       last.current = now;
     }
     act();
