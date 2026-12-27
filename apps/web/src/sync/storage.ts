@@ -1,20 +1,27 @@
-// Fila de envio guardada no aparelho. Cada evento, recusa e espera ficam em chaves próprias:
-// incluir um evento nunca regrava os outros, e confirmar/recusar mexe só na chave daquele evento.
+// Fila de envio guardada no aparelho. Cada evento, recusa, espera e posse ficam em chaves próprias:
+// nenhuma gravação reescreve o que outra aba gravou.
+//
+// Posse do visitante: ao entrar numa conta, UMA chave nova guarda o dono e todos os eventos de
+// visitante ainda sem dono. Ou ela coube, e o conjunto inteiro é dessa conta, ou não coube e nada
+// é de ninguém nem é enviado; se a pessoa sai assim, quem entrar depois leva tudo. O que for
+// respondido depois da posse é evento novo, livre para a próxima conta. Não há cópia: a fila do
+// visitante é o próprio registro dele, filtrado pela posse. Se duas chaves citam o mesmo evento
+// (só sem exclusão entre abas), vale a de menor nome. A chave some quando nenhum dos seus eventos
+// está mais no aparelho.
 import {
   errorCodeSchema,
   syncEventSchema,
   type ErrorCode,
   type SyncEvent,
 } from '@fluengo/contracts';
-import { guestClaimPrefix } from '../storage/guest.ts';
 
 export const syncEventPrefix = 'fluengo.sync.event.v2.';
 export const syncRejectedPrefix = 'fluengo.sync.rejected.v2.';
 export const syncRetryPrefix = 'fluengo.sync.retry.v2.';
+export const syncClaimPrefix = 'fluengo.sync.claim.v1.';
 
 /** Prazo maior que isto é tratado como corrompido/absurdo para não travar o envio. */
 export const maxSharedRetryMs = 24 * 60 * 60 * 1000;
-
 export type RejectCode = ErrorCode | 'INVALID_EVENT';
 
 export interface RejectedEvent {
@@ -26,17 +33,31 @@ export interface RejectedEvent {
 
 export interface QueuedEvent {
   event: SyncEvent;
-  guest: boolean;
   order: string;
 }
 
 export interface StoredEvent {
   ownerId: string;
-  guest: boolean;
   order: string;
   event: SyncEvent;
 }
 
+export interface GuestQueue {
+  /** Posse desta conta. */
+  mine: SyncEvent[];
+  /** Ainda de ninguém. */
+  free: SyncEvent[];
+  /** `false` quando não deu para ler as posses: nada do visitante pode sair. */
+  readable: boolean;
+}
+
+interface Claim {
+  key: string;
+  owner: string;
+  ids: string[];
+  /** Citava evento que só existia na memória: sumir do aparelho não prova que foi resolvido. */
+  volatile: boolean;
+}
 export interface RetryState {
   until: number;
   failure: string;
@@ -47,20 +68,20 @@ export interface SyncStore {
   readonly saved: boolean;
   listEvents(ownerId: string): QueuedEvent[];
   enqueueEvent(ownerId: string, event: SyncEvent): 'saved' | 'memory';
-  /** Eventos do visitante que ainda podem entrar na fila desta conta. */
-  waitingGuest(ownerId: string, events: SyncEvent[]): SyncEvent[];
-  /** Marca a posse, confere e só então copia para a fila; `false` se algo não coube. */
-  claimGuestEvents(ownerId: string, events: SyncEvent[]): boolean;
-  /** O servidor já respondeu por este evento: não é enviado de novo. */
-  finishGuestEvent(ownerId: string, eventId: string): void;
-  removeEvent(ownerId: string, eventId: string): boolean;
+  /** `events` é lido depois das posses: o que sumiu entre as duas leituras já foi resolvido. */
+  guestQueue(ownerId: string, events: () => SyncEvent[]): GuestQueue;
+  /** Grava a posse em uma chave e confere; `false` se não coube. */
+  claim(ownerId: string, eventIds: string[], volatile: boolean): boolean;
+  releaseClaims(onDevice: (eventId: string) => boolean): void;
+  /** O servidor respondeu por um evento de visitante; `persisted` se o aparelho registrou isso. */
+  settled(eventId: string, persisted: boolean): void;
+  removeEvent(ownerId: string, eventId: string): void;
   rejectEvent(ownerId: string, event: SyncEvent, code: RejectCode, rejectedAt: string): boolean;
   listRejected(ownerId: string): RejectedEvent[];
   loadRetry(ownerId: string, now: number): RetryState | null;
   saveRetry(ownerId: string, state: RetryState): void;
   clearRetry(ownerId: string): void;
 }
-
 const unknownAt = new Date(0).toISOString();
 
 function isObject(value: unknown): value is Record<string, unknown> {
@@ -76,14 +97,13 @@ function decodePart(value: string): string {
   return decodeURIComponent(value);
 }
 
-function eventKeyName(ownerId: string, guest: boolean, order: string, eventId: string): string {
-  return `${syncEventPrefix}${encodePart(ownerId)}.${guest ? '0' : '1'}.${order}.${encodePart(eventId)}`;
+function eventKeyName(ownerId: string, order: string, eventId: string): string {
+  return `${syncEventPrefix}${encodePart(ownerId)}.${order}.${encodePart(eventId)}`;
 }
 
 interface EventKeyParts {
   key: string;
   ownerId: string;
-  guest: boolean;
   order: string;
   eventId: string;
 }
@@ -91,22 +111,15 @@ interface EventKeyParts {
 function parseEventKeyName(key: string): EventKeyParts | undefined {
   if (!key.startsWith(syncEventPrefix)) return undefined;
   const parts = key.slice(syncEventPrefix.length).split('.');
-  if (parts.length !== 4) return undefined;
-  const [owner, flag, order, eventId] = parts as [string, string, string, string];
-  if ((flag !== '0' && flag !== '1') || !order || !eventId) return undefined;
+  if (parts.length !== 3) return undefined;
+  const [owner, order, eventId] = parts as [string, string, string];
+  if (!order || !eventId) return undefined;
   try {
-    return {
-      key,
-      ownerId: decodePart(owner),
-      guest: flag === '0',
-      order,
-      eventId: decodePart(eventId),
-    };
+    return { key, ownerId: decodePart(owner), order, eventId: decodePart(eventId) };
   } catch {
     return undefined;
   }
 }
-
 function rejectedKeyName(ownerId: string, eventId: string): string {
   return `${syncRejectedPrefix}${encodePart(ownerId)}.${encodePart(eventId)}`;
 }
@@ -120,13 +133,8 @@ function parseStoredEvent(raw: string | null, parts: EventKeyParts): SyncEvent |
   try {
     const saved: unknown = JSON.parse(raw);
     if (!isObject(saved)) return undefined;
-    if (
-      saved.ownerId !== parts.ownerId ||
-      saved.guest !== parts.guest ||
-      saved.order !== parts.order
-    ) {
-      return undefined;
-    }
+    if (saved.ownerId !== parts.ownerId || saved.order !== parts.order) return undefined;
+
     const parsed = syncEventSchema.safeParse(saved.event);
     if (!parsed.success || parsed.data.eventId !== parts.eventId) return undefined;
     return parsed.data;
@@ -208,11 +216,10 @@ export function createSyncStore(
   const backing = storage ?? createMemoryStorage();
   let storageOk = durable;
   const memoryEvents = new Map<string, StoredEvent>();
-  const memoryRemoved = new Set<string>();
-  const memoryDone = new Set<string>();
+  /** Respondidos pelo servidor que o aparelho ainda não conseguiu registrar. */
+  const unsettled = new Set<string>();
   const memoryRejected = new Map<string, { ownerId: string; rejected: RejectedEvent }>();
   const takeOrder = () => nextOrder(now);
-
   function keysWithPrefix(prefix: string): string[] | undefined {
     try {
       const keys: string[] = [];
@@ -274,60 +281,67 @@ export function createSyncStore(
     }
   }
 
-  /** `null` sem marca; `undefined` quando não deu para ler. Marca ilegível não é de ninguém. */
-  function readClaim(eventId: string): { owner: string; done: boolean } | null | undefined {
-    const raw = readItem(guestClaimPrefix + eventId);
-    if (typeof raw !== 'string') return raw;
-    try {
-      const saved: unknown = JSON.parse(raw);
-      if (isObject(saved) && typeof saved.owner === 'string') {
-        return { owner: saved.owner, done: saved.done === true };
+  /** `undefined` quando não deu para ler. Chave ilegível não cita evento nenhum. */
+  function readClaims(): Claim[] | undefined {
+    const keys = keysWithPrefix(syncClaimPrefix);
+    if (!keys) return undefined;
+    const claims: Claim[] = [];
+    for (const key of keys.sort()) {
+      const raw = readItem(key);
+      if (raw === undefined) return undefined;
+      try {
+        const saved: unknown = JSON.parse(raw ?? 'null');
+        if (isObject(saved) && typeof saved.owner === 'string' && Array.isArray(saved.ids)) {
+          claims.push({
+            key,
+            owner: saved.owner,
+            ids: saved.ids.filter((id) => typeof id === 'string'),
+            volatile: saved.volatile === true,
+          });
+        }
+      } catch {
+        // Gravada em uma operação e conferida: só estraga por fora do app.
       }
-    } catch {
-      // Cai no retorno abaixo.
     }
-    return { owner: '', done: true };
+    return claims;
   }
 
-  /** Grava e confere lendo de volta. */
-  function writeVerified(key: string, value: string): boolean {
+  function guestQueue(ownerId: string, events: () => SyncEvent[]): GuestQueue {
+    const claims = readClaims();
+    const rejected = rejectedIdsFor(ownerId);
+    const waiting = events().filter(
+      ({ eventId }) => !unsettled.has(eventId) && !rejected.has(eventId),
+    );
+    if (!claims) return { mine: [], free: waiting, readable: false };
+    const owners = new Map<string, string>();
+    for (const claim of claims) {
+      for (const id of claim.ids) if (!owners.has(id)) owners.set(id, claim.owner);
+    }
+    return {
+      mine: waiting.filter((event) => owners.get(event.eventId) === ownerId),
+      free: waiting.filter((event) => !owners.has(event.eventId)),
+      readable: true,
+    };
+  }
+
+  function claim(ownerId: string, eventIds: string[], volatile: boolean): boolean {
+    const key = `${syncClaimPrefix}${takeOrder()}-${Math.random().toString(36).slice(2, 10)}`;
+    const value = JSON.stringify({ owner: ownerId, ids: eventIds, volatile });
     if (writeDurable(key, value) && readItem(key) === value) return true;
     storageOk = false;
     removeDurable(key);
     return false;
   }
 
-  function finishGuestEvent(ownerId: string, eventId: string): void {
-    const value = JSON.stringify({ owner: ownerId, done: true });
-    if (writeDurable(guestClaimPrefix + eventId, value)) memoryDone.delete(eventId);
-    else memoryDone.add(eventId);
-  }
-
-  function waitingGuest(ownerId: string, events: SyncEvent[]): SyncEvent[] {
-    if (events.length === 0) return [];
-    const taken = rejectedIdsFor(ownerId);
-    for (const item of listEvents(ownerId)) taken.add(item.event.eventId);
-    return events.filter(({ eventId }) => {
-      if (taken.has(eventId) || memoryDone.has(eventId)) return false;
-      const claim = readClaim(eventId);
-      return !claim || (claim.owner === ownerId && !claim.done);
-    });
-  }
-
-  function claimGuestEvents(ownerId: string, events: SyncEvent[]): boolean {
-    for (const event of events) {
-      const claim = readClaim(event.eventId);
-      if (claim === undefined) return false;
-      if (claim === null) {
-        const mark = JSON.stringify({ owner: ownerId, done: false });
-        if (!writeVerified(guestClaimPrefix + event.eventId, mark)) return false;
-      }
-      const order = takeOrder();
-      const record: StoredEvent = { ownerId, guest: true, order, event };
-      const key = eventKeyName(ownerId, true, order, event.eventId);
-      if (!writeVerified(key, JSON.stringify(record))) return false;
+  function releaseClaims(onDevice: (eventId: string) => boolean): void {
+    for (const item of readClaims() ?? []) {
+      if (!item.volatile && !item.ids.some(onDevice)) removeDurable(item.key);
     }
-    return true;
+  }
+
+  function settled(eventId: string, persisted: boolean): void {
+    if (persisted) unsettled.delete(eventId);
+    else unsettled.add(eventId);
   }
   function rejectedIdsFor(ownerId: string): Set<string> {
     const prefix = `${syncRejectedPrefix}${encodePart(ownerId)}.`;
@@ -350,50 +364,31 @@ export function createSyncStore(
 
   function listEvents(ownerId: string): QueuedEvent[] {
     const prefix = `${syncEventPrefix}${encodePart(ownerId)}.`;
-    const keys = keysWithPrefix(prefix) ?? [];
     const rejectedIds = rejectedIdsFor(ownerId);
+    const skip = (id: string) => rejectedIds.has(id) || unsettled.has(id);
     const found = new Map<string, QueuedEvent>();
-    for (const key of keys) {
-      if (memoryRemoved.has(key)) continue;
+    for (const key of keysWithPrefix(prefix) ?? []) {
       const parts = parseEventKeyName(key);
-      if (!parts || parts.ownerId !== ownerId) continue;
-      if (rejectedIds.has(parts.eventId)) continue;
-      // Sem a marca de posse desta conta, evento de visitante não é enviado.
-      if (parts.guest) {
-        const claim = readClaim(parts.eventId);
-        if (claim?.owner !== ownerId || claim.done || memoryDone.has(parts.eventId)) continue;
-      }
-      const raw = readItem(key);
-      if (raw === undefined) continue;
-      const event = parseStoredEvent(raw ?? null, parts);
-      if (!event) continue;
-      found.set(parts.eventId, { event, guest: parts.guest, order: parts.order });
+      if (!parts || parts.ownerId !== ownerId || skip(parts.eventId)) continue;
+      const event = parseStoredEvent(readItem(key) ?? null, parts);
+      if (event) found.set(parts.eventId, { event, order: parts.order });
     }
-    for (const [key, saved] of memoryEvents) {
-      if (memoryRemoved.has(key)) continue;
-      const parts = parseEventKeyName(key);
-      if (!parts || parts.ownerId !== ownerId) continue;
-      if (found.has(parts.eventId) || rejectedIds.has(parts.eventId)) continue;
-      found.set(parts.eventId, {
-        event: saved.event,
-        guest: saved.guest,
-        order: saved.order,
-      });
+    for (const { ownerId: owner, event, order } of memoryEvents.values()) {
+      if (owner !== ownerId || found.has(event.eventId) || skip(event.eventId)) continue;
+      found.set(event.eventId, { event, order });
     }
-    return [...found.values()].sort((a, b) => {
-      if (a.guest !== b.guest) return a.guest ? -1 : 1;
-      return a.order.localeCompare(b.order) || a.event.eventId.localeCompare(b.event.eventId);
-    });
+    return [...found.values()].sort(
+      (a, b) => a.order.localeCompare(b.order) || a.event.eventId.localeCompare(b.event.eventId),
+    );
   }
 
   function enqueueEvent(ownerId: string, event: SyncEvent): 'saved' | 'memory' {
     const order = takeOrder();
-    const key = eventKeyName(ownerId, false, order, event.eventId);
-    const record: StoredEvent = { ownerId, guest: false, order, event };
+    const key = eventKeyName(ownerId, order, event.eventId);
+    const record: StoredEvent = { ownerId, order, event };
     if (writeDurable(key, JSON.stringify(record))) {
-      for (const memoryKey of [...memoryEvents.keys()]) {
-        const parts = parseEventKeyName(memoryKey);
-        if (parts?.eventId === event.eventId) memoryEvents.delete(memoryKey);
+      for (const [memoryKey, saved] of [...memoryEvents]) {
+        if (saved.event.eventId === event.eventId) memoryEvents.delete(memoryKey);
       }
       return 'saved';
     }
@@ -401,32 +396,17 @@ export function createSyncStore(
     return 'memory';
   }
 
-  function removeEvent(ownerId: string, eventId: string): boolean {
-    let ok = true;
-    const prefix = `${syncEventPrefix}${encodePart(ownerId)}.`;
-    const keys = keysWithPrefix(prefix);
-    if (!keys) ok = false;
+  function removeEvent(ownerId: string, eventId: string): void {
+    const keys = keysWithPrefix(`${syncEventPrefix}${encodePart(ownerId)}.`);
+    let ok = keys !== undefined;
     for (const key of keys ?? []) {
-      const parts = parseEventKeyName(key);
-      if (!parts || parts.eventId !== eventId) continue;
-      memoryEvents.delete(key);
-      const raw = readItem(key);
-      if (raw === undefined) {
-        memoryRemoved.add(key);
-        ok = false;
-        continue;
-      }
-      if (raw !== null && !removeDurable(key)) {
-        memoryRemoved.add(key);
-        ok = false;
-      }
+      if (parseEventKeyName(key)?.eventId === eventId && !removeDurable(key)) ok = false;
     }
     for (const [key, record] of [...memoryEvents]) {
-      if (record.ownerId === ownerId && record.event.eventId === eventId) {
-        memoryEvents.delete(key);
-      }
+      if (record.ownerId === ownerId && record.event.eventId === eventId) memoryEvents.delete(key);
     }
-    return ok;
+    if (!ok) unsettled.add(eventId);
+    else if (keys?.length) unsettled.delete(eventId);
   }
 
   function rejectEvent(
@@ -437,15 +417,14 @@ export function createSyncStore(
   ): boolean {
     const key = rejectedKeyName(ownerId, event.eventId);
     const rejected: RejectedEvent = { eventId: event.eventId, code, rejectedAt, event };
-    const stored = writeDurable(key, JSON.stringify(rejected));
-    if (!stored) {
+    if (!writeDurable(key, JSON.stringify(rejected))) {
       memoryRejected.set(key, { ownerId, rejected });
       return false;
     }
     memoryRejected.delete(key);
-    return removeEvent(ownerId, event.eventId);
+    removeEvent(ownerId, event.eventId);
+    return true;
   }
-
   function listRejected(ownerId: string): RejectedEvent[] {
     const prefix = `${syncRejectedPrefix}${encodePart(ownerId)}.`;
     const keys = keysWithPrefix(prefix) ?? [];
@@ -500,16 +479,16 @@ export function createSyncStore(
         durable &&
         storageOk &&
         memoryEvents.size === 0 &&
-        memoryRemoved.size === 0 &&
-        memoryDone.size === 0 &&
+        unsettled.size === 0 &&
         memoryRejected.size === 0
       );
     },
     listEvents,
     enqueueEvent,
-    waitingGuest,
-    claimGuestEvents,
-    finishGuestEvent,
+    guestQueue,
+    claim,
+    releaseClaims,
+    settled,
     removeEvent,
     rejectEvent,
     listRejected,

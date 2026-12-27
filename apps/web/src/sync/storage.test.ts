@@ -52,27 +52,36 @@ describe('armazenamento por evento', () => {
     expect(store.enqueueEvent('user-a', doneEvent(E3))).toBe('saved');
     storage.setItem = originalSet;
 
-    expect(store.removeEvent('user-a', E1)).toBe(true);
+    store.removeEvent('user-a', E1);
     expect(store.listEvents('user-a').map((item) => item.event.eventId)).toEqual([E2, E3]);
     expect(new Set(eventIds(storage))).toEqual(new Set([E2, E3]));
   });
 
-  it('a marca de posse fica: outra conta nunca recebe o mesmo evento', () => {
+  it('a posse é uma chave só, fica com a primeira conta e sai quando nada dela resta', () => {
     const storage = memoryStorage();
     const store = createSyncStore(storage);
-    const event = doneEvent(EG);
-    expect(store.claimGuestEvents('user-a', [event])).toBe(true);
-    expect(store.listEvents('user-a').map((item) => item.event.eventId)).toEqual([EG]);
-    expect(store.waitingGuest('user-a', [event])).toEqual([]);
-    expect(store.waitingGuest('user-b', [event])).toEqual([]);
+    const events = [doneEvent(E1), doneEvent(E2)];
+    const read = () => events;
+    expect(store.claim('user-a', [E1, E2], false)).toBe(true);
+    expect(storage.length).toBe(1);
+    // Posse concorrente (só possível sem exclusão entre abas): vale a de menor nome.
+    expect(store.claim('user-b', [E2, E3], false)).toBe(true);
+    expect(store.guestQueue('user-a', read)).toMatchObject({ mine: events, free: [] });
+    expect(store.guestQueue('user-b', read)).toMatchObject({ mine: [], free: [] });
 
-    store.finishGuestEvent('user-a', EG);
-    store.removeEvent('user-a', EG);
-    const reloaded = createSyncStore(storage);
-    expect(reloaded.waitingGuest('user-a', [event])).toEqual([]);
-    expect(reloaded.waitingGuest('user-b', [event])).toEqual([]);
+    store.releaseClaims((id) => id === E2);
+    expect(storage.length).toBe(2);
+    store.releaseClaims(() => false);
+    expect(storage.length).toBe(0);
   });
 
+  it('a posse de evento que só existia na memória não é apagada', () => {
+    const storage = memoryStorage();
+    const store = createSyncStore(storage);
+    store.claim('user-a', [EG], true);
+    store.releaseClaims(() => false);
+    expect(store.guestQueue('user-b', () => [doneEvent(EG)])).toMatchObject({ mine: [], free: [] });
+  });
   it('descarta prazo compartilhado corrompido ou absurdo', () => {
     const storage = memoryStorage();
     const store = createSyncStore(storage);

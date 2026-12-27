@@ -3,7 +3,6 @@
 import { syncEventSchema, type ErrorCode, type SyncEvent } from '@fluengo/contracts';
 import {
   createGuestStore,
-  guestClaimPrefix,
   guestStorageKey,
   guestStore as defaultGuestStore,
   timeZone as deviceTimeZone,
@@ -14,6 +13,7 @@ import { createSender, type SessionOutcome, type SyncRequest } from './send.ts';
 import {
   createSyncStore,
   maxSharedRetryMs,
+  syncClaimPrefix,
   syncEventPrefix,
   syncRejectedPrefix,
   syncRetryPrefix,
@@ -197,10 +197,8 @@ export function createSync(options: SyncOptions = {}): Sync {
   const backoff = (attempt: number) =>
     Math.min(maxDelay, baseDelay * 2 ** Math.max(0, attempt - 1));
 
-  function readGuestEvents(): SyncEvent[] {
-    return guest.syncBatches(zone()).flatMap((batch) => batch.events);
-  }
-
+  const queueGuest = (ownerId: string) =>
+    store.guestQueue(ownerId, () => guest.syncBatches(zone()).flatMap((batch) => batch.events));
   function loadSharedRetry(
     ownerId: string,
   ): { failure: SyncFailure; until: number; attempts: number } | null {
@@ -215,9 +213,9 @@ export function createSync(options: SyncOptions = {}): Sync {
   }
 
   function buildState(): SyncState {
-    const queueEvents = owner ? store.listEvents(owner) : [];
-    const waitingGuest = owner ? store.waitingGuest(owner, readGuestEvents()).length : 0;
-    const pending = owner ? queueEvents.length + waitingGuest : 0;
+    const fromGuest = owner ? queueGuest(owner) : undefined;
+    const waitingGuest = fromGuest ? fromGuest.mine.length + fromGuest.free.length : 0;
+    const pending = owner ? store.listEvents(owner).length + waitingGuest : 0;
     const rejected = owner ? store.listRejected(owner).length : 0;
     const status: SyncStatus = sending
       ? 'sending'
@@ -350,19 +348,18 @@ export function createSync(options: SyncOptions = {}): Sync {
         complete = false;
         continue;
       }
+      // Um por um: só sai do aparelho o evento que o servidor confirmou ou recusou.
       if (result.status === 'rejected') {
         const code: RejectCode = result.code ?? 'VALIDATION_FAILED';
         const rejectedAt = new Date(now()).toISOString();
         const stored = store.rejectEvent(targetOwner, event, code, rejectedAt);
-        if (stored && fromGuest) store.finishGuestEvent(targetOwner, event.eventId);
-        emit();
-        continue;
-      }
-      // Um por um: só sai do aparelho o evento que o servidor confirmou.
-      if (fromGuest) store.finishGuestEvent(targetOwner, event.eventId);
-      store.removeEvent(targetOwner, event.eventId);
-      emit();
+        if (stored && fromGuest) store.settled(event.eventId, guest.settle(event.eventId));
+      } else if (fromGuest) store.settled(event.eventId, guest.settle(event.eventId));
+      else store.removeEvent(targetOwner, event.eventId);
     }
+    // A posse só sai depois que os eventos saíram.
+    if (fromGuest) store.releaseClaims(guest.onDevice);
+    emit();
     return complete;
   }
 
@@ -386,30 +383,47 @@ export function createSync(options: SyncOptions = {}): Sync {
     const controller = new AbortController();
     abortController = controller;
     try {
-      const waiting = store.waitingGuest(passOwner, readGuestEvents());
-      if (waiting.length > 0) {
+      let visitor = queueGuest(passOwner);
+      if (!visitor.readable) return failed('storage', false);
+      if (visitor.free.length > 0) {
         const denied = await confirmOwner(passOwner, controller.signal);
         if (denied) return denied;
-        if (!store.claimGuestEvents(passOwner, waiting)) return failed('storage', false);
+        // Relê depois da espera: a posse é o conjunto de agora, em uma gravação só.
+        const { free } = queueGuest(passOwner);
+        const ids = free.map((event) => event.eventId);
+        // Com gravação pendente, algum deles pode existir só na memória desta aba.
+        const volatile = !guest.saved();
+        if (ids.length > 0 && !store.claim(passOwner, ids, volatile)) {
+          return failed('storage', false);
+        }
         emit();
+        visitor = queueGuest(passOwner);
+        if (!visitor.readable) return failed('storage', false);
       }
+      store.releaseClaims(guest.onDevice);
 
-      const queued = store.listEvents(passOwner);
-      if (queued.length === 0) return { kind: 'done' };
-      const guestQueue = queued.filter((item) => item.guest);
-      const fromGuest = guestQueue.length > 0;
-      const sent = (fromGuest ? guestQueue : queued).slice(0, maxBatch).map((item) => item.event);
+      const fromGuest = visitor.mine.length > 0;
+      let sent = (
+        fromGuest ? visitor.mine : store.listEvents(passOwner).map((item) => item.event)
+      ).slice(0, maxBatch);
+      if (sent.length === 0) return { kind: 'done' };
+      sending = true;
+      emit();
+
+      // Depois da resposta da sessão não há espera nem assinante até o POST.
+      const denied = await confirmOwner(passOwner, controller.signal);
+      if (denied) return denied;
+      if (fromGuest) {
+        // A posse é conferida de novo imediatamente antes do envio.
+        const mine = new Set(queueGuest(passOwner).mine.map((event) => event.eventId));
+        sent = sent.filter((event) => mine.has(event.eventId));
+        if (sent.length === 0) return { kind: 'again' };
+      }
       const request: SyncRequest = {
         ...(fromGuest && { guest: true }),
         timeZone: zone(),
         events: sent,
       };
-      sending = true;
-      emit();
-
-      // Entre a resposta da sessão e o POST não há nada além do próprio envio.
-      const denied = await confirmOwner(passOwner, controller.signal);
-      if (denied) return denied;
       const result = await sender(request, controller.signal);
       if (result.kind === 'aborted' || disposed || owner !== passOwner) return { kind: 'stop' };
       if (result.kind === 'ok') {
@@ -707,11 +721,11 @@ export function createSync(options: SyncOptions = {}): Sync {
     const key = (raw as StorageEvent).key;
     const ours =
       key === null ||
-      key === guestStorageKey ||
+      key.startsWith(guestStorageKey) ||
       key.startsWith(syncEventPrefix) ||
       key.startsWith(syncRejectedPrefix) ||
       key.startsWith(syncRetryPrefix) ||
-      key.startsWith(guestClaimPrefix);
+      key.startsWith(syncClaimPrefix);
     if (!ours) return;
     if (owner !== null) {
       const shared = loadSharedRetry(owner);

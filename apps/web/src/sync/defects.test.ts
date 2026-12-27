@@ -7,7 +7,7 @@ import { memoryStorage } from '../testing/memory.ts';
 import { createSync, type Sync, type SyncOptions } from './index.ts';
 import type { SyncLocks } from './lock.ts';
 
-const guestKey = 'fluengo.guest.v1';
+const guestKey = 'fluengo.guest.v1.';
 
 const answer = {
   lessonId: lesson.id,
@@ -84,7 +84,7 @@ function memoryOnlyAnswer() {
   const guest = createGuestStore(storage);
   const setItem = storage.setItem;
   storage.setItem = (key, value) => {
-    if (key === guestKey) throw new Error('QuotaExceededError');
+    if (key.startsWith(guestKey)) throw new Error('QuotaExceededError');
     setItem(key, value);
   };
   guest.recordAnswer(answer);
@@ -163,7 +163,7 @@ describe('2: o envio não regrava o registro do visitante a partir de leitura an
       expect(otherTab.saved()).toBe(true);
     };
     storage.setItem = (key, value) => {
-      if (key === guestKey) inject();
+      if (key.startsWith(guestKey)) inject();
       setItem(key, value);
     };
     await sync.flush();

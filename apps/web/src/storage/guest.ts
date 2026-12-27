@@ -1,5 +1,10 @@
 // Tudo o que o visitante faz fica neste módulo, no próprio aparelho. Os eventos já estão no
 // formato de POST /progress/sync, para subirem quando houver conta.
+//
+// Não há valor compartilhado entre abas: cada resposta ou lição concluída tem a sua chave, por
+// `eventId`, escrita uma vez com o lançamento do livro no mesmo valor; cada sessão tem a chave da
+// lição e o curso a dele. O livro mostrado é a reunião dos lançamentos, refeita pelas regras de
+// `learning`. Depois que o servidor responde, o evento sai da chave e o lançamento fica.
 import {
   courseIdSchema,
   ledgerEntrySchema,
@@ -12,47 +17,73 @@ import {
 } from '@fluengo/contracts';
 import { recordStudy, totals, type StudyContext } from '@fluengo/learning';
 
+/** Começo de todas as chaves do visitante. */
 export const guestStorageKey = 'fluengo.guest.v1';
-/**
- * Marca de posse de um evento de visitante, uma chave por evento: `{ owner, done }`. Quem marca é o
- * envio (`sync/`), que nunca regrava o registro do visitante. A marca não é apagada.
- */
-export const guestClaimPrefix = 'fluengo.sync.claim.v1.';
+const courseKey = `${guestStorageKey}.course`;
+const sessionPrefix = `${guestStorageKey}.session.`;
+const eventPrefix = `${guestStorageKey}.event.`;
 /** Limite de eventos por lote no contrato. */
 const batchSize = 200;
 
-interface Data {
-  course?: CourseId;
-  sessions: Record<string, unknown>;
-  events: SyncEvent[];
-  ledger: LedgerEntry[];
+type LessonEntry = Extract<LedgerEntry, { kind: 'lesson' }>;
+
+interface GuestRecord {
+  /** Posição estável entre abas: hora de criação e ordem de inclusão. */
+  order: string;
+  event?: SyncEvent;
+  study?: { entry: LessonEntry; zone: string };
 }
 
-const empty = (): Data => ({ sessions: {}, events: [], ledger: [] });
-
-/** Item inválido sai sozinho: um estrago não leva o resto do progresso. */
-function valid<T>(list: unknown, schema: { safeParse(v: unknown): { data?: T } }): T[] {
-  if (!Array.isArray(list)) return [];
-  return list.flatMap((item) => {
-    const { data } = schema.safeParse(item);
-    return data === undefined ? [] : [data];
-  });
-}
-
-function parse(raw: string | null): Data {
-  if (!raw) return empty();
+function parseRecord(raw: string | null): GuestRecord | undefined {
   try {
-    const saved = JSON.parse(raw) as Partial<Record<keyof Data, unknown>>;
-    const course = courseIdSchema.safeParse(saved.course).data;
+    const saved = JSON.parse(raw ?? 'null') as {
+      order?: unknown;
+      event?: unknown;
+      study?: { entry?: unknown; zone?: unknown };
+    } | null;
+    if (typeof saved?.order !== 'string') return undefined;
+    const event = syncEventSchema.safeParse(saved.event).data;
+    const entry = ledgerEntrySchema.safeParse(saved.study?.entry).data;
+    const zone = saved.study?.zone;
     return {
-      ...(course && { course }),
-      sessions: { ...(saved.sessions as Record<string, unknown> | undefined) },
-      events: valid(saved.events, syncEventSchema),
-      ledger: valid(saved.ledger, ledgerEntrySchema),
+      order: saved.order,
+      ...(event && { event }),
+      ...(entry?.kind === 'lesson' && typeof zone === 'string' && { study: { entry, zone } }),
     };
   } catch {
-    return empty();
+    return undefined;
   }
+}
+
+/**
+ * Cada lançamento é refeito por `recordStudy` sobre os anteriores: a mesma lição concluída em duas
+ * abas não vale duas primeiras vezes, nem o bônus da unidade sai em dobro.
+ */
+function replay(records: GuestRecord[]): LedgerEntry[] {
+  return records.reduce<LedgerEntry[]>((ledger, { study }) => {
+    if (!study) return ledger;
+    const { eventId, occurredAt, course, lessonId, completedUnitId } = study.entry;
+    const units = completedUnitId ? [{ id: completedUnitId, course, lessons: [lessonId] }] : [];
+    try {
+      const result = recordStudy(
+        ledger,
+        { kind: 'lesson', eventId, occurredAt, course, lessonId },
+        { timeZone: study.zone, units, items: [] },
+      );
+      return result.ok ? result.ledger : ledger;
+    } catch {
+      // Fuso estragado no aparelho: só este lançamento fica de fora.
+      return ledger;
+    }
+  }, []);
+}
+
+let lastTime = 0;
+let sequence = 0;
+function nextOrder(): string {
+  lastTime = Math.max(Date.now(), lastTime);
+  sequence += 1;
+  return `${lastTime.toString(36).padStart(11, '0')}-${sequence.toString(36).padStart(7, '0')}`;
 }
 
 /** `crypto.randomUUID` só existe em contexto seguro; a prévia em rede local é http. */
@@ -81,81 +112,116 @@ export interface LessonEvent {
 }
 
 export function createGuestStore(storage: Storage | undefined = deviceStorage()) {
-  /** Mudanças que ainda não chegaram ao aparelho, na ordem em que foram feitas. */
-  let pending: ((data: Data) => void)[] = [];
-  /** Último conteúdo lido ou gravado: é o que se mostra enquanto a leitura falha. */
-  let known: string | null = null;
+  /**
+   * Gravações que ainda não couberam no aparelho. `before` é o que a chave tinha quando foi feita:
+   * se outra aba gravou nela depois, vale a da outra. `undefined` quando não deu para ler.
+   */
+  const pending = new Map<string, { value: string | null; before: string | null | undefined }>();
+  /** Último conteúdo visto de cada chave: é o que se mostra enquanto a leitura falha. */
+  const known = new Map<string, string>();
 
-  /** Sem conseguir ler a marca, o evento fica. */
-  function settled(eventId: string): boolean {
+  /** `undefined` quando não deu para ler. */
+  function disk(key: string): string | null | undefined {
     try {
-      const raw = storage!.getItem(guestClaimPrefix + eventId);
-      return raw !== null && (JSON.parse(raw) as { done?: unknown }).done === true;
+      const raw = storage!.getItem(key);
+      if (raw === null) known.delete(key);
+      else known.set(key, raw);
+      return raw;
     } catch {
-      return false;
+      return undefined;
     }
   }
 
-  /**
-   * Lê o aparelho, aplica o pendente por cima e tenta gravar. Sem conseguir ler, não grava:
-   * escrever sobre um conteúdo desconhecido apagaria o histórico.
-   */
-  function sync(): { data: Data; saved: boolean } {
-    let readable = true;
-    try {
-      known = storage!.getItem(guestStorageKey);
-    } catch {
-      readable = false;
-    }
-    const data = parse(known);
-    for (const change of pending) change(data);
-    // O que a conta já confirmou ou recusou sai daqui, e do aparelho na próxima gravação.
-    data.events = data.events.filter((event) => !settled(event.eventId));
-    if (readable && pending.length > 0) {
+  /** Sem conseguir ler, não grava: o que está lá é desconhecido. */
+  function flush() {
+    for (const [key, { value, before }] of pending) {
+      const current = disk(key);
+      if (current === undefined) continue;
+      if (before !== undefined && current !== before) {
+        pending.delete(key);
+        continue;
+      }
       try {
-        const next = JSON.stringify(data);
-        storage!.setItem(guestStorageKey, next);
-        known = next;
-        pending = [];
+        if (value === null) storage!.removeItem(key);
+        else storage!.setItem(key, value);
+        pending.delete(key);
       } catch {
         // Fica pendente para a próxima leitura ou gravação.
       }
     }
-    return { data, saved: readable && pending.length === 0 };
   }
 
-  const read = () => sync().data;
-
-  /** `change` pode ser reaplicada sobre dados mais novos: nada de id ou hora gerados dentro dela. */
-  function write(change: (data: Data) => void) {
-    pending.push(change);
-    sync();
+  function put(key: string, value: string | null) {
+    const before = pending.has(key) ? pending.get(key)!.before : disk(key);
+    pending.set(key, { value, before });
+    flush();
   }
 
-  const add = (data: Data, event: SyncEvent) => {
-    if (data.events.some((item) => item.eventId === event.eventId)) return;
-    data.events.push(syncEventSchema.parse(event));
-  };
+  function get(key: string): string | null {
+    const change = pending.get(key);
+    if (change) return change.value;
+    const raw = disk(key);
+    return raw === undefined ? (known.get(key) ?? null) : raw;
+  }
+
+  function records(): (GuestRecord & { eventId: string })[] {
+    flush();
+    const keys = new Set([...pending.keys(), ...known.keys()]);
+    try {
+      for (let index = 0; index < storage!.length; index++) {
+        const key = storage!.key(index);
+        if (key) keys.add(key);
+      }
+    } catch {
+      // Sem listar, ficam as chaves já vistas.
+    }
+    return [...keys]
+      .filter((key) => key.startsWith(eventPrefix))
+      .flatMap((key) => {
+        const record = parseRecord(get(key));
+        return record ? [{ ...record, eventId: key.slice(eventPrefix.length) }] : [];
+      })
+      .sort((a, b) => a.order.localeCompare(b.order) || a.eventId.localeCompare(b.eventId));
+  }
+
+  const ledger = () => replay(records());
+  const events = () => records().flatMap(({ event }) => (event ? [event] : []));
+
+  function add(event: SyncEvent, study?: GuestRecord['study']) {
+    const record: GuestRecord = {
+      order: nextOrder(),
+      event: syncEventSchema.parse(event),
+      ...(study && { study }),
+    };
+    put(eventPrefix + event.eventId, JSON.stringify(record));
+  }
 
   return {
     /** `false` quando o progresso só existe enquanto a página estiver aberta. */
-    saved: () => sync().saved,
-    course: () => read().course,
-    setCourse: (course: CourseId) => write((data) => void (data.course = course)),
+    saved() {
+      flush();
+      return disk(courseKey) !== undefined && pending.size === 0;
+    },
+    course() {
+      flush();
+      return courseIdSchema.safeParse(get(courseKey)).data;
+    },
+    setCourse: (course: CourseId) => put(courseKey, course),
 
-    session: (lessonId: string): unknown => read().sessions[lessonId],
+    session(lessonId: string): unknown {
+      flush();
+      try {
+        return JSON.parse(get(sessionPrefix + lessonId) ?? 'null') ?? undefined;
+      } catch {
+        return undefined;
+      }
+    },
     saveSession: (session: LessonSession) =>
-      write((data) => void (data.sessions[session.lessonId] = session)),
-    clearSession: (lessonId: string) => write((data) => void delete data.sessions[lessonId]),
+      put(sessionPrefix + session.lessonId, JSON.stringify(session)),
+    clearSession: (lessonId: string) => put(sessionPrefix + lessonId, null),
 
     recordAnswer(event: LessonEvent & { stepId: string; answer: Answer }) {
-      const recorded: SyncEvent = {
-        kind: 'answer',
-        eventId: uuid(),
-        occurredAt: new Date().toISOString(),
-        ...event,
-      };
-      write((data) => add(data, recorded));
+      add({ kind: 'answer', eventId: uuid(), occurredAt: new Date().toISOString(), ...event });
     },
 
     /** O XP mostrado é o das regras de `learning`; na conta, vale o que o servidor calcular. */
@@ -164,39 +230,54 @@ export function createGuestStore(storage: Storage | undefined = deviceStorage())
       units,
       ...event
     }: LessonEvent & { course: CourseId; units: StudyContext['units'] }) {
-      let xpAwarded = 0;
-      let totalXp = 0;
       const eventId = uuid();
       const occurredAt = new Date().toISOString();
       const zone = timeZone();
-      write((data) => {
-        add(data, { kind: 'lessonCompleted', eventId, occurredAt, ...event });
-        const result = recordStudy(
-          data.ledger,
-          { kind: 'lesson', eventId, occurredAt, course, lessonId: event.lessonId },
-          { timeZone: zone, units, items: [] },
-        );
-        if (result.ok) {
-          data.ledger = result.ledger;
-          xpAwarded = 'xp' in result.entry ? result.entry.xp : 0;
-        }
-        totalXp = totals(data.ledger).xp;
-      });
-      return { xpAwarded, totalXp };
+      const result = recordStudy(
+        ledger(),
+        { kind: 'lesson', eventId, occurredAt, course, lessonId: event.lessonId },
+        { timeZone: zone, units, items: [] },
+      );
+      const entry = result.ok && result.entry.kind === 'lesson' ? result.entry : undefined;
+      add({ kind: 'lessonCompleted', eventId, occurredAt, ...event }, entry && { entry, zone });
+      return { xpAwarded: entry?.xp ?? 0, totalXp: totals(ledger()).xp };
     },
 
     completedLessonIds: () => [
-      ...new Set(read().ledger.flatMap((e) => (e.kind === 'lesson' ? [e.lessonId] : []))),
+      ...new Set(ledger().flatMap((e) => (e.kind === 'lesson' ? [e.lessonId] : []))),
     ],
-    xp: () => totals(read().ledger).xp,
+    xp: () => totals(ledger()).xp,
 
     syncBatches(zone: string = timeZone()) {
-      const { events } = read();
-      return Array.from({ length: Math.ceil(events.length / batchSize) }, (_, index) => ({
+      const all = events();
+      return Array.from({ length: Math.ceil(all.length / batchSize) }, (_, index) => ({
         guest: true,
         timeZone: zone,
-        events: events.slice(index * batchSize, (index + 1) * batchSize),
+        events: all.slice(index * batchSize, (index + 1) * batchSize),
       }));
+    },
+
+    /** `true` enquanto o aparelho guarda o evento ainda sem resposta, ou quando não dá para saber. */
+    onDevice(eventId: string): boolean {
+      const raw = disk(eventPrefix + eventId);
+      if (raw === undefined) return true;
+      if (raw === null) return false;
+      const record = parseRecord(raw);
+      return !record || record.event !== undefined;
+    },
+
+    /**
+     * O servidor respondeu: o evento sai e o lançamento fica, para XP e lições não voltarem.
+     * `false` se o aparelho ainda não deixou gravar isso.
+     */
+    settle(eventId: string): boolean {
+      const key = eventPrefix + eventId;
+      const record = parseRecord(get(key));
+      if (record?.event) {
+        const { order, study } = record;
+        put(key, study ? JSON.stringify({ order, study }) : null);
+      } else flush();
+      return !pending.has(key) && disk(key) !== undefined;
     },
   };
 }

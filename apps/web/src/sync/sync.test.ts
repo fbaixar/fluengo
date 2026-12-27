@@ -1,16 +1,11 @@
 import { syncRequestSchema, type SyncEvent, type SyncResponse } from '@fluengo/contracts';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import {
-  createGuestStore,
-  guestClaimPrefix,
-  guestStorageKey,
-  type GuestStore,
-} from '../storage/guest.ts';
+import { createGuestStore, guestStorageKey, type GuestStore } from '../storage/guest.ts';
 import { lesson, version } from '../testing/lesson.ts';
 import { memoryStorage } from '../testing/memory.ts';
 import { createSync, type Sync, type SyncOptions, type SyncState } from './index.ts';
 import type { SyncLocks } from './lock.ts';
-import { syncEventPrefix } from './storage.ts';
+import { syncClaimPrefix, syncEventPrefix } from './storage.ts';
 
 type Sent = {
   url: string;
@@ -179,7 +174,10 @@ describe('envio do progresso guardado', () => {
       accountB.eventId,
     ]);
     expect(guest.syncBatches()).toEqual([]);
-    expect(storage.getItem(guestStorageKey)).not.toContain(accountA.eventId);
+    const guestValues = Array.from({ length: storage.length }, (_, index) => storage.key(index)!)
+      .filter((key) => key.startsWith(guestStorageKey))
+      .map((key) => storage.getItem(key));
+    expect(guestValues.join()).not.toContain(accountA.eventId);
   });
 
   it('separa o evento recusado com o motivo e não trava a fila', async () => {
@@ -548,7 +546,7 @@ describe('envio do progresso guardado', () => {
     const valid1 = doneEvent();
     const valid2 = doneEvent();
     sync.enqueue(valid1);
-    storage.setItem(`${syncEventPrefix}user-1.1.zzz.bad-1`, '{quebrado');
+    storage.setItem(`${syncEventPrefix}user-1.zzz.bad-1`, '{quebrado');
     sync.enqueue(valid2);
     expect(sync.getState()).toMatchObject({ status: 'pending', pending: 2, rejected: 1 });
     expect(sync.rejectedEvents()).toMatchObject([{ eventId: 'bad-1', code: 'INVALID_EVENT' }]);
@@ -669,17 +667,14 @@ describe('correções da revisão do coordenador', () => {
     expect(server.sent[2]!.body.events.map((event) => event.eventId)).toEqual(oldIds);
   });
 
-  it.each([
-    ['a marca de posse', guestClaimPrefix],
-    ['a cópia na conta', syncEventPrefix],
-  ])('sem gravar %s do visitante, não envia e mostra falha', async (_, prefix) => {
+  it('sem gravar a posse do visitante, não envia e mostra falha', async () => {
     const storage = memoryStorage();
     const guest = createGuestStore(storage);
     guest.recordAnswer(answerEvent());
     const originalSet = storage.setItem.bind(storage);
     let full = false;
     storage.setItem = (key, value) => {
-      if (full && key.startsWith(prefix)) throw new Error('QuotaExceededError');
+      if (full && key.startsWith(syncClaimPrefix)) throw new Error('QuotaExceededError');
       originalSet(key, value);
     };
     const server = fakeServer();
@@ -713,22 +708,22 @@ describe('correções da revisão do coordenador', () => {
     expect(guest.syncBatches()).toEqual([]);
   });
 
-  it('queda entre marcar e copiar não deixa outra conta pegar o visitante', async () => {
+  it('queda depois da posse, antes de enviar, não deixa outra conta pegar o visitante', async () => {
     const storage = memoryStorage();
     const guest = createGuestStore(storage);
     guest.recordAnswer(answerEvent());
     const eventId = guest.syncBatches()[0]!.events[0]!.eventId;
-    const originalSet = storage.setItem.bind(storage);
-    let failCopy = true;
-    storage.setItem = (key, value) => {
-      if (failCopy && key.startsWith(syncEventPrefix)) throw new Error('QuotaExceededError');
-      originalSet(key, value);
-    };
-    const server = fakeServer();
+    let closing = true;
+    const server = fakeServer((entry) => {
+      if (closing) throw new TypeError('a página fechou antes de o pedido sair');
+      return json(applied(entry.body.events));
+    });
     const first = makeSync(server.send, { storage, guestStore: guest });
     first.setAccount('user-a');
     await first.flush();
-    failCopy = false;
+    first.dispose();
+    closing = false;
+    server.sent.length = 0;
 
     const other = makeSync(server.send, { storage });
     other.setAccount('user-b');
@@ -742,7 +737,6 @@ describe('correções da revisão do coordenador', () => {
       [eventId],
     ]);
   });
-
   it('troca de sessão em outra aba pausa com account-changed sem enviar nem perder', async () => {
     const storage = memoryStorage();
     const server = fakeServer();
