@@ -45,18 +45,17 @@ it('leva da escolha do idioma ao curso, move o foco e lembra a escolha', async (
   );
   fireEvent.click(screen.getByRole('link', { name: /Inglês/ }));
   expect(
-    await screen.findByRole('heading', { level: 1, name: 'Primeiras conversas' }),
+    await screen.findByRole('heading', { level: 2, name: 'Primeiras conversas' }),
   ).toBeTruthy();
   expect(fetch).toHaveBeenCalledWith('/api/courses/en', expect.anything());
   expect(localStorage.getItem('fluengo.guest.v1')).toContain('"course":"en"');
 });
 
-it('lista as lições da API e oferece a primeira', async () => {
+it('mostra as lições da API na trilha e marca a primeira como atual', async () => {
   open('/curso/en');
-  expect((await screen.findByRole('link', { name: /Começar lição/ })).getAttribute('href')).toBe(
-    '/curso/en/licao/en-pre-a1-u01-l01',
-  );
-  expect(screen.getByRole('link', { name: /Meu nome/ })).toBeTruthy();
+  const current = await screen.findByRole('button', { name: /Atual · Continuar/ });
+  expect(current.getAttribute('data-lesson')).toBe('en-pre-a1-u01-l01');
+  expect(screen.getByRole('button', { name: /Meu nome/ })).toBeTruthy();
 });
 
 it('mostra a falha da API e tenta de novo', async () => {
@@ -65,7 +64,7 @@ it('mostra a falha da API e tenta de novo', async () => {
   expect(await screen.findByRole('heading', { name: 'Não deu para abrir' })).toBeTruthy();
   fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }));
   await waitFor(() =>
-    expect(screen.getByRole('heading', { level: 1, name: 'Primeiras conversas' })).toBeTruthy(),
+    expect(screen.getByRole('heading', { level: 2, name: 'Primeiras conversas' })).toBeTruthy(),
   );
 });
 

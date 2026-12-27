@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { useResource } from '../api/useResource.ts';
+import { ProgressScreen } from '../progress/ProgressScreen.tsx';
 import { Link, Navigate, useNavigate, useParams } from 'react-router';
 import { ChangePassword } from '../account/ChangePassword.tsx';
 import { DeleteAccount } from '../account/DeleteAccount.tsx';
@@ -14,6 +16,7 @@ import { codeRequest } from '../storage/codeRequest.ts';
 import { guestStore } from '../storage/guest.ts';
 import { Icon } from '../ui/Icon.tsx';
 import { Page } from '../ui/Page.tsx';
+import { Loading } from '../ui/States.tsx';
 import { Title } from '../ui/Title.tsx';
 import { UnsentNotice } from './UnsentNotice.tsx';
 
@@ -29,36 +32,80 @@ function Row({ to, title, text }: { to: string; title: string; text: string }) {
   );
 }
 
-export function ProfilePage() {
+function Account() {
   const { source, user } = useSession();
-  return (
-    <Page narrow>
-      <Title>Perfil</Title>
-      {/* A tela de progresso (tarefa 029) entra aqui. */}
-      {source.signedIn ? (
-        <>
-          <p>{user ? `Você entrou como ${user.email}.` : 'Você está na sua conta.'}</p>
-          <UnsentNotice />
-          <div className="list">
-            <Row to="/perfil/senha" title="Trocar senha" text="Com a senha atual." />
-            <Row to="/perfil/dados" title="Baixar meus dados" text="Um arquivo com tudo." />
-            <Row to="/perfil/sessao" title="Sair" text="Deste aparelho ou de todos." />
-            <Row to="/perfil/excluir" title="Excluir conta" text="Apaga tudo, sem volta." />
-          </div>
-        </>
-      ) : (
-        <>
-          <p>Seu progresso está guardado neste aparelho.</p>
-          <div className="list">
-            <Row to="/criar-conta" title="Criar conta" text="Para guardar seu progresso." />
-            <Row to="/entrar" title="Entrar" text="Já tenho uma conta." />
-          </div>
-        </>
-      )}
-    </Page>
+  return source.signedIn ? (
+    <>
+      <p>{user ? `Você entrou como ${user.email}.` : 'Você está na sua conta.'}</p>
+      <UnsentNotice />
+      <div className="list">
+        <Row to="/perfil/senha" title="Trocar senha" text="Com a senha atual." />
+        <Row to="/perfil/dados" title="Baixar meus dados" text="Um arquivo com tudo." />
+        <Row to="/perfil/sessao" title="Sair" text="Deste aparelho ou de todos." />
+        <Row to="/perfil/excluir" title="Excluir conta" text="Apaga tudo, sem volta." />
+      </div>
+    </>
+  ) : (
+    <>
+      <p>Seu progresso está guardado neste aparelho.</p>
+      <div className="list">
+        <Row to="/criar-conta" title="Criar conta" text="Para guardar seu progresso." />
+        <Row to="/entrar" title="Entrar" text="Já tenho uma conta." />
+      </div>
+    </>
   );
 }
 
+/** O progresso do curso escolhido (tarefa 029); a conta fica abaixo. */
+export function ProfilePage() {
+  const { source } = useSession();
+  const navigate = useNavigate();
+  const course = guestStore.course();
+  const { resource, retry, refresh } = useResource(
+    `profile:${source.owner}:${course}`,
+    async () => {
+      if (!course) return undefined;
+      const detail = await api.course(course);
+      return { detail, summary: await source.summary(detail) };
+    },
+  );
+  const data = resource.status === 'ready' ? resource.data : undefined;
+  return (
+    <Page onNamed={() => void refresh()}>
+      {data && course ? (
+        <>
+          <ProgressScreen
+            summary={data.summary}
+            course={course}
+            detail={data.detail}
+            guest={!source.signedIn}
+            onSaveWeeklyGoal={async (target, days) => {
+              await source.saveWeeklyGoal(target, days);
+              await refresh();
+            }}
+            onCreateAccount={() => void navigate('/criar-conta')}
+          />
+          <h2>Conta</h2>
+        </>
+      ) : resource.status === 'loading' ? (
+        <Loading />
+      ) : (
+        <>
+          <Title>Perfil</Title>
+          {resource.status === 'failed' && (
+            <p role="alert">
+              Não deu para carregar o progresso agora.{' '}
+              <button type="button" className="link" onClick={retry}>
+                Tentar de novo
+              </button>
+            </p>
+          )}
+        </>
+      )}
+      <Account />
+    </Page>
+  );
+}
 export function LoginPage() {
   const { signIn } = useSession();
   const navigate = useNavigate();

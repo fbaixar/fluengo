@@ -104,21 +104,18 @@ a.btn {
   border: 2px solid var(--navy);
 }
 
-/* Filhote no início e momento de crescer. */
-.home-flui {
-  justify-content: flex-start;
-  gap: var(--m);
-  padding: 8px 16px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+/* A floresta ocupa a tela inteira; o que vem depois dela fica logo abaixo. */
+main.forest-page {
+  width: 100%;
+  padding: 0 0 var(--l);
 }
-.home-flui svg:first-child {
-  width: 72px;
-  height: auto;
+.after-forest {
+  display: grid;
+  justify-items: center;
+  padding-inline: 20px;
+  text-align: center;
 }
-.home-flui span {
-  flex: 1;
-}
+/* Momento de crescer. */
 .growth {
   width: min(100% - 40px, 400px);
   max-height: calc(100dvh - 32px);
@@ -151,4 +148,11 @@ a.btn {
   border: 2px solid var(--edge);
   border-radius: var(--radius);
   text-align: center;
+}
+/* A floresta foi aprovada sem o estilo global de `small` (maiúsculas e cinza). */
+.ff-map small {
+  color: inherit;
+  font-weight: inherit;
+  letter-spacing: normal;
+  text-transform: none;
 }

@@ -1,97 +1,75 @@
-import { courseIdSchema, lessonSessionSchema, type CourseDetail } from '@fluengo/contracts';
-import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router';
+// A Trilha: a floresta do curso, com o filhote de quem estuda na lição atual.
+import { courseIdSchema, lessonSessionSchema, type CourseId } from '@fluengo/contracts';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import { api } from '../api/client.ts';
 import { useResource } from '../api/useResource.ts';
 import { useSession } from '../data/session.tsx';
 import type { Source } from '../data/source.ts';
 import { Companion } from '../flui/Companion.tsx';
+import { ForestMap } from '../forest/ForestMap.tsx';
 import { guestStore } from '../storage/guest.ts';
-import { Flui } from '../ui/Flui.tsx';
-import { Icon } from '../ui/Icon.tsx';
 import { Page } from '../ui/Page.tsx';
 import { Failure, Loading } from '../ui/States.tsx';
 import { Title } from '../ui/Title.tsx';
-import { LessonList } from './LessonList.tsx';
-import { courseName, levelName } from './levels.ts';
+import { CourseSwitch } from './useCourse.tsx';
 import { UnsentNotice } from './UnsentNotice.tsx';
 
-/** A lição interrompida; senão a primeira que falta; senão a primeira, para praticar. */
-function pickLesson(units: CourseDetail['units'], done: readonly string[]) {
-  const all = units.flatMap((unit) => unit.lessons.map((lesson) => ({ unit, lesson })));
-  const saved = all.flatMap((item) => {
-    const session = lessonSessionSchema.safeParse(guestStore.session(item.lesson.id)).data;
-    return session ? [{ ...item, session }] : [];
-  })[0];
-  if (saved) return { ...saved, label: 'Retomar lição' };
-  const next = all.find(({ lesson }) => !done.includes(lesson.id));
-  if (next) return { ...next, session: undefined, label: 'Começar lição' };
-  return all[0] && { ...all[0], session: undefined, label: 'Praticar de novo' };
-}
-
 /** Curso, progresso e filhote juntos. Se o progresso da conta falhar, a trilha abre sem ele. */
-async function load(source: Source, id: ReturnType<typeof courseIdSchema.parse>) {
-  const [detail, done, xp, flui] = await Promise.all([
+async function load(source: Source, id: CourseId) {
+  const [detail, done, flui] = await Promise.all([
     api.course(id),
-    source.completedLessonIds(id).catch(() => []),
-    source.xp(id).catch(() => undefined),
+    source.completedLessonIds(id).catch((): string[] => []),
     source.flui().catch(() => undefined),
   ]);
-  return { detail, done, xp, flui };
+  return { detail, done, flui };
 }
 
-function CourseHome({ detail, done, xp, flui }: Awaited<ReturnType<typeof load>>) {
+function Trail({ detail, done, flui }: Awaited<ReturnType<typeof load>>) {
   const { source } = useSession();
-  const picked = pickLesson(detail.units, done);
+  const navigate = useNavigate();
+  const arrived = useLocation().key !== 'default';
+  const course = detail.course.id;
+  // Referências estáveis: mudando a cada desenho, as cenas seriam refeitas na rolagem.
+  const open = useCallback(
+    (lessonId: string) => void navigate(`/curso/${course}/licao/${lessonId}`),
+    [course, navigate],
+  );
+  const stage = flui?.stage;
+  const wearing = JSON.stringify(flui?.wearing ?? {});
+  const companion = useMemo(
+    () => stage && <Companion stage={stage} wearing={JSON.parse(wearing)} />,
+    [stage, wearing],
+  );
+  /** A lição interrompida vale mais que a primeira que falta. */
+  const interrupted = useMemo(
+    () =>
+      detail.units
+        .flatMap((unit) => unit.lessons)
+        .find((l) => lessonSessionSchema.safeParse(guestStore.session(l.id)).success)?.id,
+    [detail],
+  );
+  useEffect(() => {
+    document.title = 'Trilha · Fluengo';
+    if (arrived) document.querySelector<HTMLElement>('main h1')?.focus({ preventScroll: true });
+  }, []);
+
+  if (detail.units.length === 0) return <Title>Ainda não há lições neste curso</Title>;
   return (
     <>
-      <div className="row">
-        <strong className="greeting">{source.signedIn ? 'Oi!' : 'Oi, visitante!'}</strong>
-        {xp !== undefined && <span className="tag push">★ {xp} XP</span>}
-      </div>
-      {source.signedIn && <UnsentNotice />}
-      {flui && (
-        <Link className="home-flui" to="/ninho">
-          <Companion stage={flui.stage} wearing={flui.wearing} />
-          <span>{flui.stage === 'ovo' ? 'Ovo do Flui' : flui.displayName}</span>
-          <Icon name="arrow" />
-        </Link>
-      )}
-      {picked ? (
-        <section className="journey">
-          <small>
-            {levelName[picked.unit.level]} · Unidade {picked.unit.order}
-          </small>
-          <Title>{picked.unit.title}</Title>
-          <div className="row">
-            <Flui pose="lendo" />
-            <div>
-              <h2>{picked.lesson.title}</h2>
-              <p>
-                Lição {picked.lesson.order} de {picked.unit.lessons.length} ·{' '}
-                {picked.lesson.minutes} min
-              </p>
-              {picked.session && <strong>Você parou no meio.</strong>}
-            </div>
-          </div>
-          <Link className="btn primary" to={`/curso/${detail.course.id}/licao/${picked.lesson.id}`}>
-            {picked.label}
-            <Icon name="arrow" />
-          </Link>
-        </section>
-      ) : (
-        <Title>Ainda não há lições neste curso</Title>
-      )}
-      <Link className="link" to={`/nivel/${detail.course.id}`}>
-        Já sabe um pouco? Fazer o teste de nível
-      </Link>
-      {/* A floresta (tarefa 027) entra no lugar da lista e recebe o filhote em `companion`. */}
-      <LessonList
-        courseId={detail.course.id}
-        units={detail.units}
-        completedIds={done}
-        currentId={picked?.lesson.id}
+      <ForestMap
+        detail={detail}
+        completedLessonIds={done}
+        currentLessonId={interrupted}
+        onOpenLesson={open}
+        companion={companion}
       />
+      <div className="after-forest">
+        {source.signedIn && <UnsentNotice />}
+        <Link className="link" to={`/nivel/${course}`}>
+          Já sabe um pouco? Fazer o teste de nível
+        </Link>
+      </div>
     </>
   );
 }
@@ -108,17 +86,12 @@ export function Course() {
   }, [id]);
   return (
     <Page
+      className="forest-page"
       onNamed={() => {
         setNamed((n) => n + 1);
         void refresh();
       }}
-      action={
-        <Link className="link" to="/idiomas">
-          {id ? courseName[id] : 'Idioma'}
-          <Icon name="down" />
-          <span className="sr-only">, trocar idioma</span>
-        </Link>
-      }
+      action={<CourseSwitch course={id} />}
     >
       {!id ? (
         <Failure kind="not-found" />
@@ -127,7 +100,7 @@ export function Course() {
       ) : resource.status === 'failed' ? (
         <Failure kind={resource.kind} retry={retry} />
       ) : (
-        <CourseHome {...resource.data!} />
+        <Trail {...resource.data!} />
       )}
     </Page>
   );

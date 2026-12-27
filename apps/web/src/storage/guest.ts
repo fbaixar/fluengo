@@ -6,9 +6,11 @@ import {
   syncEventSchema,
   type Answer,
   type AnswerResponse,
+  type CourseDetail,
   type CourseId,
   type LedgerEntry,
   type LessonSession,
+  type ProgressSummary,
   type ShopCategory,
   type SyncEvent,
   type Vocabulary,
@@ -17,15 +19,19 @@ import {
   buy,
   dailyQueue,
   feed,
+  fluiState,
   gradeText,
   localDay,
   newCard,
+  nextAchievements,
   recordStudy,
   rename,
   reviewCard,
   shopCatalog,
+  studyDays,
   totals,
   wear,
+  weekProgress,
   type CommandResult,
   type ReviewCard,
   type StudyContext,
@@ -35,6 +41,8 @@ import {
 const key = 'fluengo.guest.v1';
 /** Limite de eventos por lote no contrato. */
 const batchSize = 200;
+/** A mesma meta inicial do servidor. */
+const defaultWeeklyGoal = 3;
 
 /** Palavra estudada e a agenda de revisão dela, como o servidor guarda na conta. */
 export type StudiedWord = ReviewCard & { course: CourseId; target: string; pt: string };
@@ -54,9 +62,18 @@ interface Data {
   ledger: LedgerEntry[];
   words: StudiedWord[];
   held: Held[];
+  /** Meta semanal de cada curso. Só neste aparelho: o envio não tem evento para ela. */
+  goals: Partial<Record<CourseId, number>>;
 }
 
-const empty = (): Data => ({ sessions: {}, events: [], ledger: [], words: [], held: [] });
+const empty = (): Data => ({
+  sessions: {},
+  events: [],
+  ledger: [],
+  words: [],
+  held: [],
+  goals: {},
+});
 
 /** Recusa das regras de `learning`, com o mesmo código que a API daria. */
 export class Refused extends Error {
@@ -118,6 +135,7 @@ function parse(raw: string | null): Data {
       ledger: valid(saved.ledger, ledgerEntrySchema),
       words: Array.isArray(saved.words) ? saved.words.filter(isWord) : [],
       held: Array.isArray(saved.held) ? saved.held.filter(isHeld) : [],
+      goals: { ...(saved.goals as Data['goals'] | undefined) },
     };
   } catch {
     return empty();
@@ -261,6 +279,44 @@ export function createGuestStore(
     ],
     xp: () => totals(read().ledger).xp,
     ledger: (): readonly LedgerEntry[] => read().ledger,
+
+    setWeeklyGoal: (course: CourseId, days: number) =>
+      write((data) => void (data.goals[course] = days)),
+
+    /** O mesmo resumo que o servidor faz para a conta, a partir do livro deste aparelho. */
+    summary(detail: CourseDetail): ProgressSummary {
+      const { ledger, goals } = read();
+      const course = detail.course.id;
+      const goal = goals[course] ?? defaultWeeklyGoal;
+      const own = ledger.filter((entry) => 'course' in entry && entry.course === course);
+      const completed = [...new Set(own.flatMap((e) => (e.kind === 'lesson' ? [e.lessonId] : [])))];
+      const current =
+        detail.units.find((unit) => unit.lessons.some((l) => !completed.includes(l.id))) ??
+        detail.units.at(-1);
+      const days = studyDays(ledger);
+      const today = localDay(now().toISOString(), timeZone());
+      const week = weekProgress(days, today, goal).days;
+      const { xp, seeds, stage } = fluiState(ledger);
+      return {
+        xp,
+        seeds,
+        stage,
+        studyDays: days.length,
+        daysThisWeek: week,
+        courses: [
+          {
+            course,
+            level: current?.level ?? 'pre-a1',
+            xp: totals(own).xp,
+            studyDays: days.length,
+            weeklyGoal: goal,
+            daysThisWeek: week,
+            completedLessonIds: completed,
+            nextAchievements: nextAchievements(ledger),
+          },
+        ],
+      };
+    },
 
     words: (course: CourseId) => read().words.filter((word) => word.course === course),
     reviewQueue(course: CourseId) {

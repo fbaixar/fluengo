@@ -49,6 +49,29 @@ describe('rotas do site', () => {
     ).toEqual(['Trilha', 'Praticar', 'Histórias', 'Ninho', 'Perfil']);
   });
 
+  it('a trilha é a floresta, com o filhote e a lição interrompida como atual', async () => {
+    hatch();
+    localStorage.setItem('fluengo.stage.guest', 'filhote');
+    guestStore.setCourse('en');
+    open('/curso/en');
+    expect(await title('Trilha')).toBeTruthy();
+    const current = screen.getByRole('button', { name: /Atual · Continuar/ });
+    expect(current.getAttribute('data-lesson')).toBe('en-pre-a1-u01-l02');
+    expect(document.querySelector('.ff-pet svg')).toBeTruthy();
+    expect(screen.getByRole('link', { name: /teste de nível/ })).toBeTruthy();
+  });
+
+  it('o perfil mostra o progresso e salva a meta semanal', async () => {
+    guestStore.setCourse('en');
+    open('/perfil');
+    expect(await title('Seu progresso')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: '5 dias por semana' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Salvar meta' }));
+    expect(await screen.findByText('Meta salva.')).toBeTruthy();
+    expect(await screen.findByText('0 de 5 dias nesta semana')).toBeTruthy();
+    expect(screen.getByRole('link', { name: /Entrar/ })).toBeTruthy();
+  });
+
   it('tira a navegação durante a lição', async () => {
     vi.mocked(fetch).mockImplementation(async (url) =>
       json(String(url).includes('/lessons/') ? { lesson, version } : courseDetail),

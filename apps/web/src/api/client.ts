@@ -121,6 +121,7 @@ export function createApi(send: typeof fetch = (...args) => fetch(...args)) {
 
     progress: (course: CourseId) => call(r.progress, { query: { course } }),
     progressSummary: () => call(r.progressSummary),
+    weeklyGoal: (body: { course: CourseId; days: number }) => call(r.weeklyGoal, { body }),
     reviewQueue: (course: CourseId) => call(r.reviewQueue, { query: { course } }),
     reviewAnswer: (body: Command & { itemId: string; text: string }) =>
       call(r.reviewAnswer, { body }),

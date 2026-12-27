@@ -29,6 +29,15 @@ export default function Practice() {
               </span>
               <Icon name="arrow" />
             </Link>
+            <Link to={`/nivel/${course}`}>
+              <div className="badge">
+                <Icon name="trilha" />
+              </div>
+              <span>
+                Teste de nível<p>Opcional, para escolher por onde começar.</p>
+              </span>
+              <Icon name="arrow" />
+            </Link>
           </div>
         </Page>
       )}

@@ -2,8 +2,10 @@
 // aparelho (com as regras de `@fluengo/learning`); com conta, da API.
 import type {
   AnswerResponse,
+  CourseDetail,
   CourseId,
   FluiResponse,
+  ProgressSummary,
   ReviewItem,
   ShopCategory,
   ShopResponse,
@@ -27,7 +29,8 @@ export interface Source {
   wear(category: ShopCategory, itemId: string | null): Promise<void>;
   rename(name: string): Promise<void>;
   completedLessonIds(course: CourseId): Promise<string[]>;
-  xp(course: CourseId): Promise<number>;
+  summary(detail: CourseDetail): Promise<ProgressSummary>;
+  saveWeeklyGoal(course: CourseId, days: number): Promise<void>;
   words(course: CourseId): Promise<GameWord[]>;
   reviewQueue(course: CourseId): Promise<ReviewItem[]>;
   submitReview(request: ReviewRequest): Promise<AnswerResponse>;
@@ -48,7 +51,8 @@ export function guestSource(store: GuestStore): Source {
     wear: async (category, itemId) => store.wear(category, itemId),
     rename: async (name) => store.rename(name),
     completedLessonIds: async () => store.completedLessonIds(),
-    xp: async () => store.xp(),
+    summary: async (detail) => store.summary(detail),
+    saveWeeklyGoal: async (course, days) => store.setWeeklyGoal(course, days),
     words: async (course) =>
       store.words(course).map(({ itemId, target, pt }) => ({ id: itemId, target, pt })),
     reviewQueue: async (course) => store.reviewQueue(course),
@@ -73,7 +77,8 @@ export function accountSource(api: Api, store: GuestStore, userId: string): Sour
     wear: async (category, itemId) => void (await api.wear({ ...command(), category, itemId })),
     rename: async (name) => void (await api.fluiName({ ...command(), name })),
     completedLessonIds: async (course) => (await api.progress(course)).completedLessonIds,
-    xp: async (course) => (await api.progress(course)).xp,
+    summary: () => api.progressSummary(),
+    saveWeeklyGoal: (course, days) => api.weeklyGoal({ course, days }),
     async words(course) {
       const { completedLessonIds } = await api.progress(course);
       const lessons = await Promise.all(completedLessonIds.map((id) => api.lesson(id)));

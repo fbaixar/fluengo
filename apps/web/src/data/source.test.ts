@@ -1,4 +1,4 @@
-import { syncRequestSchema } from '@fluengo/contracts';
+import { progressSummaryResponseSchema, syncRequestSchema } from '@fluengo/contracts';
 import { describe, expect, it, vi } from 'vitest';
 import type { Api } from '../api/client.ts';
 import { createGuestStore } from '../storage/guest.ts';
@@ -99,6 +99,29 @@ describe('visitante: tudo no aparelho, no formato que vai subir', () => {
     await source.completeStory(event);
     expect(store.syncBatches()[0]!.events).toHaveLength(1);
     expect(store.xp()).toBeGreaterThan(0);
+  });
+});
+
+describe('visitante: progresso e meta no aparelho', () => {
+  const detail = {
+    course: { id: 'en' as const },
+    units: [{ level: 'pre-a1' as const, lessons: [{ id: lesson.id }, { id: 'outra' }] }],
+  };
+
+  it('resume o que foi feito e guarda a meta escolhida', async () => {
+    const { store, source } = guest();
+    store.completeLesson(done);
+    await source.saveWeeklyGoal('en', 5);
+    const summary = await source.summary(detail as never);
+    expect(progressSummaryResponseSchema.parse(summary)).toEqual(summary);
+    expect(summary).toMatchObject({ studyDays: 1, daysThisWeek: 1, stage: 'filhote' });
+    expect(summary.courses[0]).toMatchObject({
+      course: 'en',
+      level: 'pre-a1',
+      weeklyGoal: 5,
+      completedLessonIds: [lesson.id],
+    });
+    expect(summary.courses[0]!.xp).toBe(store.xp());
   });
 });
 
