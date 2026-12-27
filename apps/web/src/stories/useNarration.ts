@@ -1,0 +1,47 @@
+import type { CourseId } from '@fluengo/contracts';
+import { useEffect, useRef, useState } from 'react';
+
+/** Mesma assinatura do serviço de voz do site: `done(false)` quando não há como falar. */
+export type Speak = (text: string, course: CourseId, done: (spoken: boolean) => void) => () => void;
+
+/** Fala uma sequência de textos, um depois do outro; só uma sequência toca por vez. */
+export function useNarration(speak: Speak, course: CourseId) {
+  const [playing, setPlaying] = useState<string>();
+  const [failed, setFailed] = useState<{ key: string; text: string }>();
+  const cancel = useRef(() => {});
+  const run = useRef(0);
+
+  const halt = () => {
+    run.current++;
+    cancel.current();
+    cancel.current = () => {};
+  };
+  useEffect(() => halt, []);
+
+  const stop = () => {
+    halt();
+    setPlaying(undefined);
+  };
+
+  const play = (key: string, texts: readonly string[]) => {
+    halt();
+    const mine = run.current;
+    let current = 0;
+    setFailed(undefined);
+    setPlaying(key);
+    const next = (index: number) => {
+      current = index;
+      const stopThis = speak(texts[index]!, course, (ok) => {
+        if (mine !== run.current) return;
+        if (ok && index + 1 < texts.length) return next(index + 1);
+        setPlaying(undefined);
+        if (!ok) setFailed({ key, text: texts[index]! });
+      });
+      // `done` pode vir na hora, e então quem vale é o cancelamento da fala seguinte.
+      if (current === index) cancel.current = stopThis;
+    };
+    next(0);
+  };
+
+  return { playing, failed, play, stop };
+}
