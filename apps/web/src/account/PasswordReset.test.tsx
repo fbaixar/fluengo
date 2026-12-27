@@ -195,7 +195,8 @@ describe('PasswordReset', () => {
     );
     await waitFor(() => expect(onSuccess).toHaveBeenCalledWith(session));
     expect(await screen.findByRole('heading', { name: 'Senha alterada' })).toBeTruthy();
-    expect(screen.getByText(/Você já está entrando/i)).toBeTruthy();
+    expect(screen.getByText('Senha alterada.')).toBeTruthy();
+    expect(screen.queryByText(/entrando/i)).toBeNull();
     expect(screen.queryByLabelText('Nova senha')).toBeNull();
     expect(localStorage.length).toBe(0);
     expect(sessionStorage.length).toBe(0);

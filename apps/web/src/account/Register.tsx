@@ -82,7 +82,7 @@ export function Register({
   client = 'web',
   initialRequest,
   onRequestChange,
-  progressState = 'sending',
+  progressState,
 }: RegisterProps) {
   return (
     <CodeFlow
@@ -100,7 +100,7 @@ export function Register({
         <>
           <FormAlert message="Conta criada." tone="success" />
           <p className="flu-account-note" role="status">
-            {progressMessages[progressState]}
+            {progressState && progressMessages[progressState]}
           </p>
         </>
       }

@@ -259,6 +259,63 @@ describe('Register', () => {
     expect(screen.queryByText(/foi mantido/i)).toBeNull();
   });
 
+  it('sem progressState mostra só "Conta criada.", sem anunciar envio', async () => {
+    const onRequestCode = vi.fn().mockResolvedValue(codeRequested);
+    const onConfirm = vi.fn().mockResolvedValue(session);
+    render(<Register onRequestCode={onRequestCode} onConfirm={onConfirm} />);
+    await goToCode();
+    fillCode();
+    fireEvent.click(screen.getByRole('button', { name: 'Criar conta' }));
+
+    expect(await screen.findByText('Conta criada.')).toBeTruthy();
+    expect(screen.queryByText(/enviando|enviado|enviar/i)).toBeNull();
+  });
+
+  it('enquanto pede outro código, só o botão de reenvio mostra espera', async () => {
+    const second = deferred<typeof codeRequested>();
+    const onRequestCode = vi
+      .fn()
+      .mockResolvedValueOnce(codeRequested)
+      .mockImplementationOnce(() => second.promise);
+    const { onConfirm } = setup({ onRequestCode });
+    await goToCode();
+    fillCode();
+    const confirm = screen.getByRole('button', { name: 'Criar conta' }) as HTMLButtonElement;
+    const resend = screen.getByRole('button', { name: 'Pedir outro código' }) as HTMLButtonElement;
+    fireEvent.click(resend);
+
+    expect(resend.textContent).toBe('Enviando...');
+    expect(resend.getAttribute('aria-busy')).toBe('true');
+    expect(confirm.textContent).toBe('Criar conta');
+    expect(confirm.getAttribute('aria-busy')).toBeNull();
+    expect(confirm.disabled).toBe(true);
+    fireEvent.click(confirm);
+    expect(onConfirm).not.toHaveBeenCalled();
+    second.resolve(otherCodeRequested);
+    await screen.findByText('Enviamos outro e-mail com as instruções.');
+  });
+
+  it('enquanto confirma, só o botão de criar conta mostra espera', async () => {
+    const pending = deferred<typeof session>();
+    const onConfirm = vi.fn(() => pending.promise);
+    const { onRequestCode } = setup({ onConfirm });
+    await goToCode();
+    fillCode();
+    const confirm = screen.getByRole('button', { name: 'Criar conta' }) as HTMLButtonElement;
+    const resend = screen.getByRole('button', { name: 'Pedir outro código' }) as HTMLButtonElement;
+    fireEvent.click(confirm);
+
+    expect(confirm.textContent).toBe('Criando conta...');
+    expect(confirm.getAttribute('aria-busy')).toBe('true');
+    expect(resend.textContent).toBe('Pedir outro código');
+    expect(resend.getAttribute('aria-busy')).toBeNull();
+    expect(resend.disabled).toBe(true);
+    fireEvent.click(resend);
+    expect(onRequestCode).toHaveBeenCalledTimes(1);
+    pending.resolve(session);
+    await screen.findByRole('heading', { name: 'Conta criada' });
+  });
+
   it('abre direto no passo do código com o pedido guardado válido e limpa ao confirmar', async () => {
     const onRequestCode = vi.fn();
     const onConfirm = vi.fn().mockResolvedValue(session);

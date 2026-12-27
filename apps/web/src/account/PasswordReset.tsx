@@ -86,9 +86,7 @@ export function PasswordReset({
       client={client}
       initialRequest={initialRequest}
       onRequestChange={onRequestChange}
-      doneContent={
-        <FormAlert message="Senha alterada. Você já está entrando na sua conta." tone="success" />
-      }
+      doneContent={<FormAlert message="Senha alterada." tone="success" />}
     />
   );
 }
