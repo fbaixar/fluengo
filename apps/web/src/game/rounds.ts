@@ -1,5 +1,6 @@
 // Rodadas do jogo de ligar pares. Tudo puro para testar com semente fixa.
-import type { Vocabulary } from '@fluengo/contracts';
+import type { CourseId, Vocabulary } from '@fluengo/contracts';
+import { SYNONYM_GROUPS } from './synonyms.ts';
 
 export type GameWord = Pick<Vocabulary, 'id' | 'target' | 'pt'>;
 
@@ -91,12 +92,6 @@ const intersects = (left: ReadonlySet<string>, right: readonly string[]): boolea
   return false;
 };
 
-/**
- * Maior grupo compatível até 5 palavras. Duas palavras são compatíveis quando não repetem o
- * target e nenhuma tradução aceita de uma (pelo vocabulário recebido) coincide com uma
- * alternativa da opção da outra — assim nenhuma ligação cruzada válida é tratada como erro.
- * Se não houver 5 compatíveis, devolve o maior grupo encontrado (para `have` de `too-few`).
- */
 function acceptedTranslations(words: readonly GameWord[]): Map<string, Set<string>> {
   const acceptedByTarget = new Map<string, Set<string>>();
   for (const word of words) {
@@ -111,7 +106,25 @@ function acceptedTranslations(words: readonly GameWord[]): Map<string, Set<strin
   return acceptedByTarget;
 }
 
-function compatibilityGraph(words: readonly GameWord[]): {
+/** Para cada palavra-alvo, os sinônimos dela na língua estudada pelo curso. */
+function synonymsByTarget(course: CourseId): Map<string, Set<string>> {
+  const synonyms = new Map<string, Set<string>>();
+  for (const group of SYNONYM_GROUPS[course.startsWith('es') ? 'es' : 'en']) {
+    const keys = group.map(translationKey);
+    for (const key of keys) synonyms.set(key, new Set([...(synonyms.get(key) ?? []), ...keys]));
+  }
+  return synonyms;
+}
+
+/**
+ * Duas palavras são compatíveis quando não repetem o target, não são sinônimas e nenhuma
+ * tradução aceita de uma (pelo vocabulário recebido) coincide com uma alternativa da opção
+ * da outra — assim nenhuma ligação cruzada válida é tratada como erro.
+ */
+function compatibilityGraph(
+  words: readonly GameWord[],
+  course: CourseId,
+): {
   compatible: ReadonlyArray<ReadonlySet<number>>;
   order: number[];
 } {
@@ -119,11 +132,13 @@ function compatibilityGraph(words: readonly GameWord[]): {
   const acceptedByTarget = acceptedTranslations(words);
   const targetKeys = words.map((word) => translationKey(word.target));
   const optionAlts = words.map((word) => translationAlternatives(word.pt));
+  const synonyms = synonymsByTarget(course);
   const compatible = Array.from({ length: count }, () => new Set<number>());
   for (let left = 0; left < count; left++) {
     const acceptedLeft = acceptedByTarget.get(targetKeys[left]!)!;
     for (let right = left + 1; right < count; right++) {
       if (targetKeys[left] === targetKeys[right]) continue;
+      if (synonyms.get(targetKeys[left]!)?.has(targetKeys[right]!)) continue;
       if (intersects(acceptedLeft, optionAlts[right]!)) continue;
       const acceptedRight = acceptedByTarget.get(targetKeys[right]!)!;
       if (intersects(acceptedRight, optionAlts[left]!)) continue;
@@ -138,6 +153,30 @@ function compatibilityGraph(words: readonly GameWord[]): {
   return { compatible, order };
 }
 
+/**
+ * Teto do grupo que cabe em cada final da lista: palavras incompatíveis entre si dividem a
+ * mesma "cor" e só uma delas pode entrar. Para de contar quando já dá uma rodada.
+ */
+function colorBounds(
+  candidates: readonly number[],
+  compatible: ReadonlyArray<ReadonlySet<number>>,
+): number[] {
+  const bounds = new Array<number>(candidates.length).fill(ROUND_SIZE);
+  const colors: number[][] = [];
+  for (let index = candidates.length - 1; index >= 0; index--) {
+    const vertex = candidates[index]!;
+    const color = colors.find((members) =>
+      members.every((other) => !compatible[vertex]!.has(other)),
+    );
+    if (color) color.push(vertex);
+    else colors.push([vertex]);
+    if (colors.length >= ROUND_SIZE) break;
+    bounds[index] = colors.length;
+  }
+  return bounds;
+}
+
+/** Primeiro grupo de 5 compatíveis; sem ele, o maior que existir (o `have` de `too-few`). */
 function bestGroup(
   active: readonly number[],
   compatible: ReadonlyArray<ReadonlySet<number>>,
@@ -145,10 +184,11 @@ function bestGroup(
   let best: number[] = [];
   const search = (chosen: number[], candidates: readonly number[]) => {
     if (best.length === ROUND_SIZE) return;
-    if (chosen.length + candidates.length <= best.length) return;
+    const bounds = colorBounds(candidates, compatible);
     for (let index = 0; index < candidates.length; index++) {
       if (best.length === ROUND_SIZE) return;
-      if (chosen.length + (candidates.length - index) <= best.length) return;
+      if (chosen.length + Math.min(candidates.length - index, bounds[index]!) <= best.length)
+        return;
       const vertex = candidates[index]!;
       const next: number[] = [];
       for (let nextIndex = index + 1; nextIndex < candidates.length; nextIndex++) {
@@ -166,11 +206,15 @@ function bestGroup(
 }
 
 /**
- * Monta rodadas completas de 5 pares sem repetir target nem tradução e sem ligação cruzada
- * que o vocabulário recebido considere certa. Antes de devolver `too-few`, procura o maior
+ * Monta rodadas completas de 5 pares sem repetir target nem tradução, sem sinônimos e sem
+ * ligação cruzada que o vocabulário recebido considere certa. Antes de devolver `too-few`, procura o maior
  * grupo compatível. O resultado é estável para a mesma semente.
  */
-export function buildRounds(words: readonly GameWord[], seed: number): RoundsResult {
+export function buildRounds(
+  words: readonly GameWord[],
+  seed: number,
+  course: CourseId = 'en',
+): RoundsResult {
   const seen = new Set<string>();
   const unique: GameWord[] = [];
   for (const word of words) {
@@ -181,7 +225,7 @@ export function buildRounds(words: readonly GameWord[], seed: number): RoundsRes
 
   const random = seededRandom(seed);
   const shuffled = shuffle(unique, random);
-  const { compatible, order } = compatibilityGraph(shuffled);
+  const { compatible, order } = compatibilityGraph(shuffled, course);
   let active = [...order];
   const rounds: GameRound[] = [];
   let tooFewHave = 0;

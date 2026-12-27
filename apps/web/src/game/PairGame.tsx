@@ -56,7 +56,7 @@ export function PairGame({
   if (fallbackSeed.current === null) fallbackSeed.current = randomSeed();
   const activeSeed = (seed ?? fallbackSeed.current) + replay;
 
-  const result = useMemo(() => buildRounds(words, activeSeed), [words, activeSeed]);
+  const result = useMemo(() => buildRounds(words, activeSeed, course), [words, activeSeed, course]);
   const rounds = result.status === 'ready' ? result.rounds : [];
   const wordsKey = words
     .map((word) => `${word.id}\u0001${word.target}\u0001${word.pt}`)

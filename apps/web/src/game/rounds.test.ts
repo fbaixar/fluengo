@@ -300,6 +300,81 @@ describe('embaralhamento do jogo', () => {
     expect(buildRounds(words, 1)).toEqual({ status: 'too-few', have: 4, need: ROUND_SIZE });
   });
 
+  // Escrito aqui, e não importado da produção, para o teste não repetir um erro da lista.
+  const INTERCHANGEABLE: Record<'en' | 'es-CO', string[][]> = {
+    en: [
+      ['hi', 'hello'],
+      ['bye', 'goodbye'],
+      ['goodbye', 'see you'],
+      ['thanks', 'thank you'],
+      ['big', 'large'],
+      ['sorry', 'excuse me'],
+      ['I’d like', 'wanted'],
+    ],
+    'es-CO': [
+      ['Hasta luego', 'nos vemos'],
+      ['¿Cómo estás?', '¿cómo vas?'],
+      ['¿Y tú?', '¿y vos?'],
+    ],
+  };
+
+  const expectNoSynonyms = (round: GameRound, course: 'en' | 'es-CO', label: string) => {
+    const targets = new Set(round.pairs.map((pair) => translationKey(pair.target)));
+    for (const group of INTERCHANGEABLE[course]) {
+      const found = group.filter((target) => targets.has(translationKey(target)));
+      expect(found.length, `${label}: ${found.join(' + ')}`).toBeLessThanOrEqual(1);
+    }
+  };
+
+  it('não junta hi e hello na lição 1', () => {
+    const entry = Object.entries(lessonFiles).find(([path]) =>
+      path.endsWith('/content/en/pre-a1/unit-01/lesson-01.json'),
+    );
+    const result = buildRounds(entry![1].vocabulary!, 5);
+    expect(result.status).toBe('ready');
+    if (result.status !== 'ready') return;
+    for (const round of result.rounds) expectNoSynonyms(round, 'en', 'lição 1');
+  });
+
+  it.each(['en', 'es-CO'] as const)(
+    'não repete grupo de palavras intercambiáveis em nenhuma rodada de %s',
+    (course) => {
+      const lists = Object.entries(lessonFiles)
+        .filter(([path]) => path.includes(`/content/${course}/`))
+        .map(([path, lesson]) => [path, lesson.vocabulary ?? []] as const);
+      lists.push([`curso ${course}`, realVocabulary(course)]);
+      for (const [path, words] of lists) {
+        for (let seed = 0; seed < 12; seed++) {
+          const result = buildRounds(words, seed, course);
+          expect(result.status, `${path} semente ${seed}`).toBe('ready');
+          if (result.status !== 'ready') continue;
+          for (const round of result.rounds) expectNoSynonyms(round, course, `${path} ${seed}`);
+        }
+      }
+    },
+  );
+
+  // A meta é 100 ms; a folga do limite é para máquinas de CI lentas.
+  it.each([
+    ['quatro traduções', (i: number) => [`t${i}`, `pt${i % 4}`]],
+    ['quatro targets', (i: number) => [`t${i % 4}`, `pt${i}`]],
+    [
+      'no máximo quatro pares apesar de muitos targets e traduções',
+      (i: number) => (i % 2 ? [`t${i % 3}`, `pt${i}`] : [`u${i}`, 'pt-comum']),
+    ],
+  ] as const)('termina depressa sem grupo de cinco: %s', (name, make) => {
+    const words = Array.from({ length: 400 }, (_, i) => {
+      const [target, pt] = make(i);
+      return word(`w${i}`, target!, pt!);
+    });
+    const started = performance.now();
+    const result = buildRounds(words, 1);
+    const elapsed = performance.now() - started;
+    console.log(`${name}: ${elapsed.toFixed(1)} ms`);
+    expect(result).toEqual({ status: 'too-few', have: 4, need: ROUND_SIZE });
+    expect(elapsed).toBeLessThan(400);
+  });
+
   it('é rápido com algumas centenas de palavras e mantém as rodadas sem ambiguidade', () => {
     const words = Array.from({ length: 400 }, (_, index) =>
       word(`w${index}`, `target-${index % 240}`, `pt-${index % 230}`),
