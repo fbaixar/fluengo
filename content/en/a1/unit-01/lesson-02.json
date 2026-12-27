@@ -1,0 +1,109 @@
+{
+  "id": "en-a1-u01-l02",
+  "unitId": "en-a1-u01",
+  "order": 2,
+  "title": "Que horas são?",
+  "goal": "Dizer e perguntar horários.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    { "id": "en-what-time-is-it", "target": "what time is it?", "pt": "que horas são?", "example": "Good morning! What time is it?", "examplePt": "Bom dia! Que horas são?" },
+    { "id": "en-oclock", "target": "o'clock", "pt": "em ponto (nas horas cheias)", "example": "It's nine o'clock.", "examplePt": "São nove horas." },
+    { "id": "en-thirty", "target": "thirty", "pt": "trinta", "example": "It's six thirty.", "examplePt": "São seis e meia." },
+    { "id": "en-fifteen", "target": "fifteen", "pt": "quinze", "example": "It's ten fifteen.", "examplePt": "São dez e quinze." },
+    { "id": "en-at-seven", "target": "at seven", "pt": "às sete", "example": "I wake up at seven.", "examplePt": "Eu acordo às sete." },
+    { "id": "en-do-you", "target": "do you…?", "pt": "você…? (pergunta sobre o que se faz)", "example": "Do you work every day?", "examplePt": "Você trabalha todos os dias?" }
+  ],
+  "steps": [
+    { "id": "s01", "type": "teach", "target": "What time is it?", "pt": "Que horas são?" },
+    { "id": "s02", "type": "teach", "target": "It's seven o'clock.", "pt": "São sete horas.", "note": "Na resposta completa, comece com “It's”. “O'clock” só aparece na hora cheia." },
+    { "id": "s03", "type": "teach", "target": "It's seven fifteen. It's seven thirty.", "pt": "São sete e quinze. São sete e meia.", "note": "Diga a hora e depois os minutos, sem “e” no meio." },
+    { "id": "s04", "type": "tip", "kind": "pronuncia", "title": "Fifteen e thirty", "body": "Em “fifteen” (15), a força fica no fim: fif-TEEN. Em “thirty” (30), fica no começo: THIR-ty. Essa diferença também separa “fifteen” de “fifty” (50)." },
+    { "id": "s05", "type": "teach", "target": "I get up at seven.", "pt": "Eu me levanto às sete.", "note": "Antes do horário de uma ação, use “at”." },
+    { "id": "s06", "type": "teach", "target": "Do you work at home?", "pt": "Você trabalha em casa?", "note": "Resposta curta: “Yes, I do.” ou “No, I don't.”" },
+    { "id": "s07", "type": "tip", "kind": "gramatica", "title": "Are you ou do you?", "body": "Com “be”, a pergunta usa “are”: “Are you tired?”. Com verbos como “work” ou “get up”, ela começa com “do”: “Do you work here?”." },
+    {
+      "id": "s08",
+      "type": "dialogue",
+      "lines": [
+        { "speaker": "Sonia", "target": "What time is it, Beto?", "pt": "Que horas são, Beto?" },
+        { "speaker": "Beto", "target": "It's six thirty. Do you work at seven?", "pt": "São seis e meia. Você trabalha às sete?" },
+        { "speaker": "Sonia", "target": "No, I don't. I work at eight fifteen. Do you have breakfast here?", "pt": "Não. Eu trabalho às oito e quinze. Você toma café da manhã aqui?" },
+        { "speaker": "Beto", "target": "Yes, I do. At seven o'clock. And you?", "pt": "Sim. Às sete em ponto. E você?" },
+        { "speaker": "Sonia", "target": "Great! See you at seven.", "pt": "Ótimo! Até às sete." }
+      ]
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "It's eight fifteen.",
+      "prompt": "Que horas você ouviu?",
+      "options": [
+        { "id": "a", "text": "8h15" },
+        { "id": "b", "text": "8h30" },
+        { "id": "c", "text": "9h15" }
+      ],
+      "answerId": "a",
+      "hint": "Ouça primeiro a hora e depois os minutos.",
+      "explain": "“Eight” é 8 e “fifteen” é 15."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Complete a pergunta: “___ you go to work at seven?”",
+      "options": [
+        { "id": "a", "text": "Are" },
+        { "id": "b", "text": "Do" },
+        { "id": "c", "text": "It's" }
+      ],
+      "answerId": "b",
+      "hint": "Veja qual é o verbo principal da pergunta.",
+      "explain": "O verbo principal é “go”, então a pergunta começa com “do”."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "Que horas são?",
+      "tokens": ["it", "what", "is", "time"],
+      "answers": [["what", "time", "is", "it"]],
+      "hint": "Comece perguntando pelo “tempo”, em duas palavras.",
+      "explain": "A ordem é “what time”, depois “is it”."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Você toma café da manhã às sete?",
+      "accepted": [
+        "Do you have breakfast at seven?",
+        "Do you eat breakfast at seven?",
+        "Do you have breakfast at seven o'clock?",
+        "Do you eat breakfast at seven o'clock?",
+        "Do you have your breakfast at seven?",
+        "Do you have your breakfast at seven o'clock?",
+        "Do you eat your breakfast at seven?",
+        "Do you eat your breakfast at seven o'clock?",
+        "Do you have breakfast at 7?",
+        "Do you eat breakfast at 7?",
+        "Do you have breakfast at 7 o'clock?",
+        "Do you eat breakfast at 7 o'clock?",
+        "Do you have breakfast at 7:00?",
+        "Do you eat breakfast at 7:00?", "At seven, do you have breakfast?", "At seven, do you eat breakfast?", "At seven o'clock, do you have breakfast?", "At seven o'clock, do you eat breakfast?"
+      ],
+      "hint": "É uma pergunta sobre um hábito. O horário vai no fim.",
+      "explain": "“Do you” abre a pergunta, “have breakfast” é a ação e “at seven” diz o horário."
+    },
+    {
+      "id": "s13",
+      "type": "match",
+      "pairs": [
+        { "target": "six o'clock", "pt": "6h" },
+        { "target": "six fifteen", "pt": "6h15" },
+        { "target": "six thirty", "pt": "6h30" },
+        { "target": "at six", "pt": "às seis" }
+      ],
+      "hint": "Olhe primeiro os minutos de cada horário.",
+      "explain": "“O'clock” marca a hora cheia, e “at” diz o momento em que algo acontece."
+    },
+    { "id": "s14", "type": "speak", "target": "What time is it? It's seven thirty.", "pt": "Que horas são? São sete e meia.", "hint": "Em “thirty”, ponha a língua nos dentes e force o começo.", "explain": "Pergunta e resposta juntas ajudam a ganhar ritmo." }
+  ]
+}
