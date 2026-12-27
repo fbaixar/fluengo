@@ -20,9 +20,9 @@ const stripAccents = (value        ) => value.normalize('NFD').replace(/\p{M}/gu
 
 
 
-                                                                           
-                        
-                                                                                   
+
+
+
 
 const messages                              = {
   length: 'Escolha um nome de 2 a 12 letras.',

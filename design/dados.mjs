@@ -31,6 +31,7 @@ const naming = stripTypeScriptTypes(
   read('packages/learning/src/text.ts') + '\n' + read('packages/learning/src/name.ts'),
 )
   .replace(/^import .*$/gm, '')
+  .replace(/[ \t]+$/gm, '')
   .replaceAll('export ', '')
   .replace('fluiNameSchema.parse(name)', 'name');
 writeFileSync(
