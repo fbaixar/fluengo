@@ -73,6 +73,7 @@ export function LessonPlayer({ lesson, version, detail, store }: Props) {
         units,
         lessonId: lesson.id,
         lessonVersion: version,
+        vocabulary: lesson.vocabulary,
       });
       setReward(result.xpAwarded);
       store.clearSession(lesson.id);

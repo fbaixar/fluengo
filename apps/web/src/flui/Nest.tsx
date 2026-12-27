@@ -51,9 +51,9 @@ function renameErrorMessage(error: unknown): string {
     if (body.code === 'NAME_REFUSED') {
       return /nome|letras/i.test(message) && message !== nameRefused ? message : nameRefused;
     }
-    if (/nome/i.test(message) && /outro|escolh/i.test(message)) return message;
+    if (body.code === 'VALIDATION_FAILED') return nameRefused;
   }
-  return nameRefused;
+  return 'Não deu para salvar agora. Tente de novo.';
 }
 
 export function Nest({

@@ -5,7 +5,7 @@ import { Title } from '../ui/Title.tsx';
 
 export function Languages() {
   return (
-    <Page narrow>
+    <Page narrow nav={false}>
       <Title>O que você quer aprender?</Title>
       <div className="speech">
         <Flui pose="acenando" />

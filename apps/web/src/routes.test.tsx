@@ -1,0 +1,148 @@
+// @vitest-environment jsdom
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { MemoryRouter } from 'react-router';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { App } from './App.tsx';
+import { guestStore } from './storage/guest.ts';
+import { courseDetail, lesson, version } from './testing/lesson.ts';
+
+const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status });
+const open = (path: string) =>
+  render(
+    <MemoryRouter initialEntries={[path]}>
+      <App />
+    </MemoryRouter>,
+  );
+const hatch = () =>
+  guestStore.completeLesson({
+    course: 'en',
+    lessonId: lesson.id,
+    lessonVersion: version,
+    units: [],
+  });
+const title = (name: string) => screen.findByRole('heading', { level: 1, name });
+
+beforeEach(() => {
+  localStorage.clear();
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async (url: string) => {
+      if (url.includes('/stories')) return json({ stories: [] });
+      return json(courseDetail);
+    }),
+  );
+});
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
+
+describe('rotas do site', () => {
+  it('mostra a navegação fixa com os cinco destinos, sempre com rótulo', async () => {
+    guestStore.setCourse('en');
+    open('/curso/en');
+    const nav = await screen.findByRole('navigation', { name: 'Principal' });
+    expect(
+      within(nav)
+        .getAllByRole('link')
+        .map((link) => link.textContent),
+    ).toEqual(['Trilha', 'Praticar', 'Histórias', 'Ninho', 'Perfil']);
+  });
+
+  it('tira a navegação durante a lição', async () => {
+    vi.mocked(fetch).mockImplementation(async (url) =>
+      json(String(url).includes('/lessons/') ? { lesson, version } : courseDetail),
+    );
+    open(`/curso/en/licao/${lesson.id}`);
+    await screen.findByRole('heading', { name: 'Nova expressão' });
+    expect(screen.queryByRole('navigation')).toBeNull();
+  });
+
+  it('abre o ninho do visitante sem chamar a API', async () => {
+    open('/ninho');
+    expect(await title('Ovo do Flui')).toBeTruthy();
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it('o ovo nasce, a pessoa escolhe o nome e o momento não se repete', async () => {
+    hatch();
+    open('/ninho');
+    const dialog = await screen.findByRole('dialog', { name: 'O ovo abriu!' });
+    fireEvent.change(within(dialog).getByLabelText('Escolha o nome do Flui'), {
+      target: { value: 'Bia' },
+    });
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Salvar nome' }));
+    expect(await title('Bia-Flui')).toBeTruthy();
+    expect(screen.queryByRole('dialog')).toBeNull();
+    cleanup();
+    open('/ninho');
+    await title('Bia-Flui');
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it('o momento de crescer pode ser pulado', async () => {
+    hatch();
+    open('/perfil');
+    const dialog = await screen.findByRole('dialog');
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Pular' }));
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it('pede o idioma antes das histórias e usa o escolhido', async () => {
+    open('/historias');
+    expect(await title('O que você quer aprender?')).toBeTruthy();
+    cleanup();
+    guestStore.setCourse('es-CO');
+    open('/historias');
+    expect(await title('Histórias')).toBeTruthy();
+    await screen.findByText(/Ainda não há histórias/);
+    expect(fetch).toHaveBeenCalledWith('/api/courses/es-CO/stories', expect.anything());
+  });
+
+  it('oferece criar conta ou entrar a quem não tem conta', async () => {
+    open('/perfil');
+    expect((await screen.findByRole('link', { name: /Criar conta/ })).getAttribute('href')).toBe(
+      '/criar-conta',
+    );
+    expect(screen.getByRole('link', { name: /Entrar/ }).getAttribute('href')).toBe('/entrar');
+  });
+
+  it('abre o cadastro no passo do código quando há pedido guardado', async () => {
+    localStorage.setItem(
+      'fluengo.request.register',
+      JSON.stringify({
+        requestId: 'a'.repeat(43),
+        email: 'voce@example.com',
+        deadline: Date.now() + 600_000,
+      }),
+    );
+    open('/criar-conta');
+    expect(await title('Confirme seu e-mail')).toBeTruthy();
+  });
+
+  it('com conta, o ninho vem da API', async () => {
+    localStorage.setItem('fluengo.user', 'u1');
+    vi.mocked(fetch).mockImplementation(async (url) =>
+      json(
+        String(url).endsWith('/session')
+          ? { user: { id: 'u1', email: 'voce@example.com', role: 'user' } }
+          : {
+              xp: 500,
+              seeds: 3,
+              stage: 'jovem',
+              name: 'Nuvem',
+              displayName: 'Nuvem-Flui',
+              affection: 0,
+              reactions: [],
+              owned: [],
+              food: {},
+              wearing: {},
+            },
+      ),
+    );
+    open('/ninho');
+    expect(await title('Nuvem-Flui')).toBeTruthy();
+    // Primeira vez neste aparelho: a fase atual não é novidade.
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+});

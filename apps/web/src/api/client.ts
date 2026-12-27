@@ -46,6 +46,12 @@ interface Route<T> {
   path: string;
   response: z.ZodType<T> | null;
 }
+/** Sem corpo de resposta (204). */
+interface Empty {
+  method: string;
+  path: string;
+  response: null;
+}
 interface Options {
   id?: string;
   query?: Record<string, string>;
@@ -63,6 +69,8 @@ async function failureOf(response: Response) {
 }
 
 export function createApi(send: typeof fetch = (...args) => fetch(...args)) {
+  function call(route: Empty, options?: Options): Promise<void>;
+  function call<T>(route: Route<T>, options?: Options): Promise<T>;
   async function call<T>(route: Route<T>, { id, query, body }: Options = {}): Promise<T> {
     const path = id ? route.path.replace(/:\w+/, () => encodeURIComponent(id)) : route.path;
     const search = query ? `?${new URLSearchParams(query)}` : '';

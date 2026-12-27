@@ -25,9 +25,9 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-it('mostra o produto e a miniaula na página inicial', () => {
+it('mostra o produto e a miniaula na página inicial', async () => {
   open('/');
-  expect(screen.getAllByAltText('Fluengo').length).toBeGreaterThan(0);
+  expect((await screen.findAllByAltText('Fluengo')).length).toBeGreaterThan(0);
   expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(
     'Um novo idioma começa com um oi.',
   );
@@ -39,8 +39,10 @@ it('mostra o produto e a miniaula na página inicial', () => {
 
 it('leva da escolha do idioma ao curso, move o foco e lembra a escolha', async () => {
   open('/');
-  fireEvent.click(screen.getByRole('link', { name: /Começar sem conta/ }));
-  expect(document.activeElement?.textContent).toBe('O que você quer aprender?');
+  fireEvent.click(await screen.findByRole('link', { name: /Começar sem conta/ }));
+  await waitFor(() =>
+    expect(document.activeElement?.textContent).toBe('O que você quer aprender?'),
+  );
   fireEvent.click(screen.getByRole('link', { name: /Inglês/ }));
   expect(
     await screen.findByRole('heading', { level: 1, name: 'Primeiras conversas' }),
@@ -73,9 +75,9 @@ it('avisa quando está sem conexão', async () => {
   expect(await screen.findByRole('heading', { name: 'Você está sem conexão' })).toBeTruthy();
 });
 
-it('responde a um endereço que não existe', () => {
+it('responde a um endereço que não existe', async () => {
   open('/nada');
-  expect(screen.getByRole('heading', { name: 'Página não encontrada' })).toBeTruthy();
+  expect(await screen.findByRole('heading', { name: 'Página não encontrada' })).toBeTruthy();
 });
 
 it('abre a lição com o curso e a versão vindos da API', async () => {

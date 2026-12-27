@@ -1,8 +1,11 @@
 import { courseIdSchema, lessonSessionSchema, type CourseDetail } from '@fluengo/contracts';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { api } from '../api/client.ts';
 import { useResource } from '../api/useResource.ts';
+import { useSession } from '../data/session.tsx';
+import type { Source } from '../data/source.ts';
+import { Companion } from '../flui/Companion.tsx';
 import { guestStore } from '../storage/guest.ts';
 import { Flui } from '../ui/Flui.tsx';
 import { Icon } from '../ui/Icon.tsx';
@@ -11,6 +14,7 @@ import { Failure, Loading } from '../ui/States.tsx';
 import { Title } from '../ui/Title.tsx';
 import { LessonList } from './LessonList.tsx';
 import { courseName, levelName } from './levels.ts';
+import { UnsentNotice } from './UnsentNotice.tsx';
 
 /** A lição interrompida; senão a primeira que falta; senão a primeira, para praticar. */
 function pickLesson(units: CourseDetail['units'], done: readonly string[]) {
@@ -25,15 +29,34 @@ function pickLesson(units: CourseDetail['units'], done: readonly string[]) {
   return all[0] && { ...all[0], session: undefined, label: 'Praticar de novo' };
 }
 
-function CourseHome({ detail }: { detail: CourseDetail }) {
-  const done = guestStore.completedLessonIds();
+/** Curso, progresso e filhote juntos. Se o progresso da conta falhar, a trilha abre sem ele. */
+async function load(source: Source, id: ReturnType<typeof courseIdSchema.parse>) {
+  const [detail, done, xp, flui] = await Promise.all([
+    api.course(id),
+    source.completedLessonIds(id).catch(() => []),
+    source.xp(id).catch(() => undefined),
+    source.flui().catch(() => undefined),
+  ]);
+  return { detail, done, xp, flui };
+}
+
+function CourseHome({ detail, done, xp, flui }: Awaited<ReturnType<typeof load>>) {
+  const { source } = useSession();
   const picked = pickLesson(detail.units, done);
   return (
     <>
       <div className="row">
-        <strong className="greeting">Oi, visitante!</strong>
-        <span className="tag push">★ {guestStore.xp()} XP</span>
+        <strong className="greeting">{source.signedIn ? 'Oi!' : 'Oi, visitante!'}</strong>
+        {xp !== undefined && <span className="tag push">★ {xp} XP</span>}
       </div>
+      {source.signedIn && <UnsentNotice />}
+      {flui && (
+        <Link className="home-flui" to="/ninho">
+          <Companion stage={flui.stage} wearing={flui.wearing} />
+          <span>{flui.stage === 'ovo' ? 'Ovo do Flui' : flui.displayName}</span>
+          <Icon name="arrow" />
+        </Link>
+      )}
       {picked ? (
         <section className="journey">
           <small>
@@ -59,6 +82,10 @@ function CourseHome({ detail }: { detail: CourseDetail }) {
       ) : (
         <Title>Ainda não há lições neste curso</Title>
       )}
+      <Link className="link" to={`/nivel/${detail.course.id}`}>
+        Já sabe um pouco? Fazer o teste de nível
+      </Link>
+      {/* A floresta (tarefa 027) entra no lugar da lista e recebe o filhote em `companion`. */}
       <LessonList
         courseId={detail.course.id}
         units={detail.units}
@@ -71,14 +98,20 @@ function CourseHome({ detail }: { detail: CourseDetail }) {
 
 export function Course() {
   const id = courseIdSchema.safeParse(useParams().courseId).data;
-  const { resource, retry } = useResource(`course:${id}`, () =>
-    id ? api.course(id) : Promise.resolve(undefined),
+  const { source } = useSession();
+  const [, setNamed] = useState(0);
+  const { resource, retry, refresh } = useResource(`course:${id}:${source.owner}`, () =>
+    id ? load(source, id) : Promise.resolve(undefined),
   );
   useEffect(() => {
     if (id) guestStore.setCourse(id);
   }, [id]);
   return (
     <Page
+      onNamed={() => {
+        setNamed((n) => n + 1);
+        void refresh();
+      }}
       action={
         <Link className="link" to="/idiomas">
           {id ? courseName[id] : 'Idioma'}
@@ -94,7 +127,7 @@ export function Course() {
       ) : resource.status === 'failed' ? (
         <Failure kind={resource.kind} retry={retry} />
       ) : (
-        <CourseHome detail={resource.data!} />
+        <CourseHome {...resource.data!} />
       )}
     </Page>
   );

@@ -1,38 +1,17 @@
 import type { ReactNode } from 'react';
-import { Link } from 'react-router';
-import logoDark from '../assets/logo-escuro.svg';
-import logo from '../assets/logo.svg';
-import { HeaderControls } from './HeaderControls.tsx';
+import { Shell, type ShellProps } from './Shell.tsx';
 
-interface Props {
+interface Props extends ShellProps {
   children: ReactNode;
   narrow?: boolean;
-  home?: string;
-  /** Ação à direita do cabeçalho, antes de efeitos e tema. */
-  action?: ReactNode;
 }
 
-export function Page({ children, narrow, home = '/', action }: Props) {
+export function Page({ children, narrow, ...shell }: Props) {
   return (
-    <>
-      <a className="skip" href="#conteudo">
-        Pular para o conteúdo
-      </a>
-      <header>
-        <div className="bar">
-          <Link className="logo" to={home}>
-            <img src={logo} alt="Fluengo" />
-            <img src={logoDark} alt="Fluengo" />
-          </Link>
-          <div className="row">
-            {action}
-            <HeaderControls />
-          </div>
-        </div>
-      </header>
+    <Shell {...shell}>
       <main id="conteudo" tabIndex={-1} className={narrow ? 'narrow' : undefined}>
         {children}
       </main>
-    </>
+    </Shell>
   );
 }

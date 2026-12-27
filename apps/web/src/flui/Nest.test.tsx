@@ -146,6 +146,21 @@ describe('ninho', () => {
     ).toBe(false);
   });
 
+  it.each([
+    ['sem rede', { kind: 'offline' }, 'Não deu para salvar agora. Tente de novo.'],
+    ['sessão vencida', { code: 'UNAUTHENTICATED' }, 'Não deu para salvar agora. Tente de novo.'],
+    ['limite', { code: 'RATE_LIMITED' }, 'Não deu para salvar agora. Tente de novo.'],
+    ['nome inválido', { code: 'VALIDATION_FAILED' }, 'Que tal outro nome para o seu filhote?'],
+  ])('só culpa o nome quando é o nome: %s', async (_case, error, message) => {
+    const flui = fluiFixture({ name: 'Pipoca', displayName: 'Pipoca-Flui' });
+    render(<Nest flui={flui} onRename={() => Promise.reject(error)} />);
+    fireEvent.change(screen.getByLabelText('Escolha o nome do Flui'), {
+      target: { value: 'Carlos' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Salvar nome' }));
+    expect(await screen.findByText(message)).toBeTruthy();
+  });
+
   it('oferece comida e veste, decora ou retira o que já é seu', () => {
     const onFeed = vi.fn();
     const onWear = vi.fn();

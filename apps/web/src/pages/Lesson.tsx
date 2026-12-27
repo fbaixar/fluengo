@@ -27,7 +27,7 @@ export function LessonPage() {
     return <LessonPlayer {...resource.data} store={guestStore} />;
   }
   return (
-    <Page narrow home={courseId ? `/curso/${courseId}` : '/'}>
+    <Page narrow nav={false} home={courseId ? `/curso/${courseId}` : '/'}>
       {resource.status === 'loading' ? <Loading /> : <Failure kind={resource.kind} retry={retry} />}
     </Page>
   );

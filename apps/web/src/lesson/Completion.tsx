@@ -2,6 +2,7 @@ import type { Lesson } from '@fluengo/contracts';
 import { useEffect, useState, type MouseEvent } from 'react';
 import { Link } from 'react-router';
 import { Flui } from '../ui/Flui.tsx';
+import { Growth } from '../ui/Growth.tsx';
 import { reducedMotion } from '../ui/motion.ts';
 import { Title } from '../ui/Title.tsx';
 import { Footer } from './Footer.tsx';
@@ -84,6 +85,7 @@ export function Completion({ lesson, xp, saved, courseHref, nextHref, guard }: P
           {nextHref ? 'Próxima lição' : 'Voltar ao curso'}
         </Link>
       </Footer>
+      <Growth />
     </>
   );
 }
