@@ -57,8 +57,9 @@ grep -qi '^content-encoding: gzip' "$work/headers"
 [ "$(curl -s -o /dev/null -w '%{http_code}' http://localhost/assets/nao-existe.js)" = 404 ]
 curl -fsS http://localhost/uma/rota/do/site | grep -q '<div id="root">'
 # Um domínio de verdade liga o HTTPS (porta 443) com a mesma configuração.
-compose run --rm --no-deps -T -e SITE_ADDRESS=fluengo.example caddy \
-  caddy adapt --config /etc/caddy/Caddyfile </dev/null >"$work/caddy.json"
+# (`docker run`, porque `compose run` disputaria o IP fixo com o Caddy que está no ar.)
+docker run --rm --network none -e SITE_ADDRESS=fluengo.example --entrypoint caddy fluengo-web \
+  adapt --config /etc/caddy/Caddyfile >"$work/caddy.json"
 grep -q '":443"' "$work/caddy.json"
 
 step 'API pelo Caddy'
