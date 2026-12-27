@@ -1,0 +1,302 @@
+{
+  "id": "en-es-pre-a1-u01-l03",
+  "unitId": "en-es-pre-a1-u01",
+  "order": 3,
+  "title": "¿Cómo estás?",
+  "goal": "Preguntar y decir cómo estás.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-es-how-are-you",
+      "target": "how are you?",
+      "pt": "¿cómo estás?",
+      "example": "Hi, Camila! How are you?",
+      "examplePt": "¡Hola, Camila! ¿Cómo estás?"
+    },
+    {
+      "id": "en-es-fine",
+      "target": "fine",
+      "pt": "bien",
+      "example": "I'm fine.",
+      "examplePt": "Estoy bien."
+    },
+    {
+      "id": "en-es-great",
+      "target": "great",
+      "pt": "muy bien, genial",
+      "example": "I'm great!",
+      "examplePt": "¡Estoy muy bien!"
+    },
+    {
+      "id": "en-es-tired",
+      "target": "tired",
+      "pt": "cansado, cansada",
+      "example": "I'm tired.",
+      "examplePt": "Estoy cansada."
+    },
+    {
+      "id": "en-es-not-bad",
+      "target": "not bad",
+      "pt": "nada mal",
+      "example": "Not bad, and you?",
+      "examplePt": "Nada mal, ¿y tú?"
+    },
+    {
+      "id": "en-es-thank-you",
+      "target": "thank you",
+      "pt": "gracias",
+      "example": "Thank you, Mateo!",
+      "examplePt": "¡Gracias, Mateo!"
+    },
+    {
+      "id": "en-es-thanks",
+      "target": "thanks",
+      "pt": "gracias (informal)",
+      "example": "I'm fine, thanks.",
+      "examplePt": "Estoy bien, gracias."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "How are you?",
+      "pt": "¿Cómo estás?",
+      "note": "Es la pregunta para saber cómo está alguien; en Colombia también se oye “¿Qué más?”."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "I'm fine.",
+      "pt": "Estoy bien.",
+      "note": "“I'm” sirve para “soy” y para “estoy”."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "I'm great!",
+      "pt": "¡Estoy muy bien! / ¡Estoy genial!",
+      "note": "La palabra en inglés no cambia para hombre o mujer."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "I'm tired.",
+      "pt": "Estoy cansado. / Estoy cansada."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Not bad.",
+      "pt": "Nada mal."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Thank you!",
+      "pt": "¡Gracias!"
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "Thanks!",
+      "pt": "¡Gracias!",
+      "note": "Forma corta e informal de “thank you”."
+    },
+    {
+      "id": "s08",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "El sonido de th",
+      "body": "En “thank” y “thanks”, pon la punta de la lengua entre los dientes superiores y suelta el aire. No lo pronuncies como t, f, s ni como la z del español."
+    },
+    {
+      "id": "s09",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Mateo",
+          "target": "Hi, Camila! How are you?",
+          "pt": "¡Hola, Camila! ¿Cómo estás?"
+        },
+        {
+          "speaker": "Camila",
+          "target": "I'm great, thanks. And you?",
+          "pt": "Estoy muy bien, gracias. ¿Y tú?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Not bad. I'm tired.",
+          "pt": "Nada mal. Estoy cansado."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Dormiste muy poco. Un compañero te pregunta “How are you?”. ¿Qué respuesta cuenta eso?",
+      "options": [
+        {
+          "id": "a",
+          "text": "I'm great."
+        },
+        {
+          "id": "b",
+          "text": "Nice to meet you."
+        },
+        {
+          "id": "c",
+          "text": "I'm tired."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Piensa en cómo te sientes cuando casi no duermes.",
+      "explain": "“I'm tired” significa que estás cansado o cansada."
+    },
+    {
+      "id": "s11",
+      "type": "listen",
+      "target": "Not bad.",
+      "prompt": "¿Qué respondió la persona?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nada mal."
+        },
+        {
+          "id": "b",
+          "text": "Estoy muy bien."
+        },
+        {
+          "id": "c",
+          "text": "Estoy cansado."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Son dos palabras cortas.",
+      "explain": "“Not bad” es “nada mal”: las cosas van razonablemente bien."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Estoy bien, gracias.",
+      "accepted": [
+        "I'm fine, thank you.",
+        "I am fine, thank you.",
+        "I'm fine, thanks.",
+        "I am fine, thanks.",
+        "I'm good, thank you.",
+        "I am good, thank you.",
+        "I'm good, thanks.",
+        "I am good, thanks.",
+        "Fine, thank you.",
+        "Fine, thanks.",
+        "I'm well, thank you.",
+        "I am well, thank you.",
+        "I'm well, thanks.",
+        "I am well, thanks.",
+        "I'm okay, thank you.",
+        "I am okay, thank you.",
+        "I'm okay, thanks.",
+        "I am okay, thanks.",
+        "I'm OK, thank you.",
+        "I am OK, thank you.",
+        "I'm OK, thanks.",
+        "I am OK, thanks.",
+        "I'm doing fine, thank you.",
+        "I'm doing fine, thanks.",
+        "I am doing fine, thank you.",
+        "I am doing fine, thanks.",
+        "I'm doing good, thank you.",
+        "I'm doing good, thanks.",
+        "I am doing good, thank you.",
+        "I am doing good, thanks.",
+        "Good, thank you.",
+        "Good, thanks.",
+        "I'm doing okay, thank you.",
+        "I'm doing okay, thanks.",
+        "I am doing okay, thank you.",
+        "I am doing okay, thanks.",
+        "Okay, thank you.",
+        "Okay, thanks.",
+        "I'm doing OK, thank you.",
+        "I'm doing OK, thanks.",
+        "I am doing OK, thank you.",
+        "I am doing OK, thanks.",
+        "OK, thank you.",
+        "OK, thanks.",
+        "I'm all right, thank you.",
+        "I'm all right, thanks.",
+        "I am all right, thank you.",
+        "I am all right, thanks.",
+        "I'm doing all right, thank you.",
+        "I'm doing all right, thanks.",
+        "I am doing all right, thank you.",
+        "I am doing all right, thanks.",
+        "All right, thank you.",
+        "All right, thanks.",
+        "I'm alright, thank you.",
+        "I'm alright, thanks.",
+        "I am alright, thank you.",
+        "I am alright, thanks.",
+        "I'm doing alright, thank you.",
+        "I'm doing alright, thanks.",
+        "I am doing alright, thank you.",
+        "I am doing alright, thanks.",
+        "Alright, thank you.",
+        "Alright, thanks.",
+        "I'm doing well, thank you.",
+        "I'm doing well, thanks.",
+        "I am doing well, thank you.",
+        "I am doing well, thanks.",
+        "Thank you, I'm fine.",
+        "Thank you, I am fine.",
+        "Thanks, I'm fine.",
+        "Thanks, I am fine.",
+        "Thank you, I'm good.",
+        "Thank you, I am good.",
+        "Thanks, I'm good.",
+        "Thanks, I am good."
+      ],
+      "hint": "Di cómo estás y luego agradece.",
+      "explain": "“I'm fine” es “estoy bien”. Para agradecer sirven “thank you” o “thanks”."
+    },
+    {
+      "id": "s13",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "How are you?",
+          "pt": "¿Cómo estás?"
+        },
+        {
+          "target": "great",
+          "pt": "muy bien"
+        },
+        {
+          "target": "tired",
+          "pt": "cansado"
+        },
+        {
+          "target": "not bad",
+          "pt": "nada mal"
+        },
+        {
+          "target": "thank you",
+          "pt": "gracias"
+        }
+      ],
+      "hint": "Empieza por la única pregunta.",
+      "explain": "Son las piezas de un saludo: la pregunta, tres respuestas y el agradecimiento."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "How are you? I'm fine, thanks.",
+      "pt": "¿Cómo estás? Estoy bien, gracias.",
+      "hint": "Suelta el aire en la h de “how” y pon la lengua entre los dientes en “thanks”.",
+      "explain": "Practicar pregunta y respuesta juntas ayuda a ganar ritmo."
+    }
+  ]
+}
