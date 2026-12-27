@@ -1,0 +1,102 @@
+{
+  "id": "en-a1-u04-l02",
+  "unitId": "en-a1-u04",
+  "order": 2,
+  "title": "Roupas e cores",
+  "goal": "Pedir uma peça de roupa pela cor.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    { "id": "en-shirt", "target": "shirt", "pt": "camisa", "example": "His shirt is new.", "examplePt": "A camisa dele é nova." },
+    { "id": "en-pants", "target": "pants", "pt": "calça", "example": "My pants are new.", "examplePt": "Minha calça é nova." },
+    { "id": "en-shoes", "target": "shoes", "pt": "sapatos", "example": "Her shoes are expensive.", "examplePt": "Os sapatos dela são caros." },
+    { "id": "en-jacket", "target": "jacket", "pt": "jaqueta", "example": "Where's my jacket?", "examplePt": "Onde está a minha jaqueta?" },
+    { "id": "en-black", "target": "black", "pt": "preto, preta", "example": "It's a black bag.", "examplePt": "É uma bolsa preta." },
+    { "id": "en-white", "target": "white", "pt": "branco, branca", "example": "The kitchen is white.", "examplePt": "A cozinha é branca." },
+    { "id": "en-blue", "target": "blue", "pt": "azul", "example": "The book is blue.", "examplePt": "O livro é azul." },
+    { "id": "en-looking-for", "target": "I'm looking for", "pt": "estou procurando", "example": "I'm looking for the bus stop.", "examplePt": "Estou procurando o ponto de ônibus." }
+  ],
+  "steps": [
+    { "id": "s01", "type": "teach", "target": "I'm looking for a shirt.", "pt": "Estou procurando uma camisa.", "note": "Aprenda “I'm looking for” como um bloco. Ele já inclui o “por” de “procurar por”." },
+    { "id": "s02", "type": "teach", "target": "It's a white shirt.", "pt": "É uma camisa branca." },
+    { "id": "s03", "type": "teach", "target": "The pants are black.", "pt": "A calça é preta.", "note": "“Pants” vai no plural mesmo quando é uma calça só: “the pants are”." },
+    { "id": "s04", "type": "teach", "target": "The shoes are black.", "pt": "Os sapatos são pretos." },
+    { "id": "s05", "type": "teach", "target": "It's a blue jacket.", "pt": "É uma jaqueta azul." },
+    { "id": "s06", "type": "tip", "kind": "gramatica", "title": "A cor vem antes", "body": "Junto da peça, a cor vem primeiro: “a blue shirt”, e não “a shirt blue”. E ela não vai para o plural: “black shoes”, mesmo com dois sapatos." },
+    { "id": "s07", "type": "tip", "kind": "pronuncia", "title": "O som de shirt", "body": "O “sh” de “shirt” e “shoes” soa como o “ch” de “chave”. O “ir” de “shirt” não é o “i” de “six”: tem a mesma vogal de “nurse” e “work”." },
+    {
+      "id": "s08",
+      "type": "dialogue",
+      "lines": [
+        { "speaker": "Vendedor", "target": "Good morning!", "pt": "Bom dia!" },
+        { "speaker": "Malu", "target": "Hi! I'm looking for black shoes.", "pt": "Oi! Estou procurando sapatos pretos." },
+        { "speaker": "Vendedor", "target": "Sure! The black shoes are here.", "pt": "Claro! Os sapatos pretos estão aqui." },
+        { "speaker": "Malu", "target": "Great. And do you have a white shirt?", "pt": "Ótimo. E você tem uma camisa branca?" },
+        { "speaker": "Vendedor", "target": "Yes, I do. It's next to the blue jacket.", "pt": "Tenho. Está ao lado da jaqueta azul." },
+        { "speaker": "Malu", "target": "Thanks! How much is it?", "pt": "Obrigada! Quanto custa?" },
+        { "speaker": "Vendedor", "target": "It's twenty dollars.", "pt": "Custa vinte dólares." }
+      ]
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "I'm looking for a blue jacket.",
+      "prompt": "O que a pessoa procura?",
+      "options": [
+        { "id": "a", "text": "Uma jaqueta azul." },
+        { "id": "b", "text": "Uma jaqueta preta." },
+        { "id": "c", "text": "Uma camisa azul." }
+      ],
+      "answerId": "a",
+      "hint": "Ouça a cor primeiro e a peça depois.",
+      "explain": "“Blue” é azul, e “jacket” é jaqueta."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Você quer uma calça branca. Complete: “I'm looking for ___.”",
+      "options": [
+        { "id": "a", "text": "pants white" },
+        { "id": "b", "text": "whites pants" },
+        { "id": "c", "text": "white pants" }
+      ],
+      "answerId": "c",
+      "hint": "Repare na posição da cor e na palavra que vai para o plural.",
+      "explain": "A cor vem antes e não ganha -s: “white pants”."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "Estou procurando uma camisa preta.",
+      "tokens": ["shirt", "for", "black", "I'm", "a", "looking"],
+      "answers": [["I'm", "looking", "for", "a", "black", "shirt"]],
+      "hint": "Monte primeiro o bloco de “estou procurando”.",
+      "explain": "Depois de “I'm looking for” vêm o artigo, a cor e a peça."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Os sapatos azuis são baratos.",
+      "accepted": [
+        "The blue shoes are cheap.",
+        "The blue shoes are inexpensive."
+      ],
+      "hint": "Pense na ordem entre cor e peça e em qual delas vai para o plural.",
+      "explain": "“Blue” vem antes e fica igual; só “shoes” está no plural. Como são vários, o verbo é “are”."
+    },
+    {
+      "id": "s13",
+      "type": "match",
+      "pairs": [
+        { "target": "shirt", "pt": "camisa" },
+        { "target": "pants", "pt": "calça" },
+        { "target": "shoes", "pt": "sapatos" },
+        { "target": "jacket", "pt": "jaqueta" },
+        { "target": "white", "pt": "branco" }
+      ],
+      "hint": "Comece pela palavra que lembra o português. Só uma delas é cor.",
+      "explain": "São quatro peças e uma cor."
+    },
+    { "id": "s14", "type": "speak", "target": "I'm looking for a white shirt.", "pt": "Estou procurando uma camisa branca.", "hint": "Em “shirt”, use a vogal de “work”.", "explain": "É uma frase pronta para quando alguém vem atender você." }
+  ]
+}
