@@ -16,11 +16,13 @@ type Purpose = 'registration' | 'password-reset';
  * conhecido) e `total` (a conta, somando os IPs; não vale para aparelho conhecido).
  * O total de confirmações limita a adivinhação de códigos: no máximo 25 janelas tocam um
  * dia, 750 palpites em 10^6, ou 0,075% por conta por dia, somando cadastro e recuperação.
+ * Na entrada, a senha certa devolve a vaga do IP e a do total (veja `release`): os dois
+ * tetos contam erros, com folga para uma turma que entra ao mesmo tempo.
  */
 const limits = {
   'code-request': { seconds: 3600, ip: 100, pair: 5, total: 20 },
   'code-confirm': { seconds: 3600, ip: 150, pair: 10, total: 30 },
-  login: { seconds: 900, ip: 30, pair: 10, total: 40 },
+  login: { seconds: 900, ip: 100, pair: 10, total: 40 },
   // Exige sessão: um terceiro não chega aqui, então não há contador por IP e conta.
   password: { seconds: 900, ip: 30, pair: undefined, total: 10 },
 } as const;
@@ -29,6 +31,12 @@ export interface Requester {
   ip: string;
   /** Identificador de aparelho apresentado, conhecido ou não. */
   device?: string | undefined;
+}
+
+/** Vaga reservada em um contador, para devolver só ela e só na mesma janela. */
+export interface Slot {
+  key: string;
+  resetAt: Date;
 }
 
 const accountKey = (scope: LimitScope, email: string) => `${scope}:account:${sha256(email)}`;
@@ -40,7 +48,7 @@ const codeFilter = (email: string, purpose: Purpose) =>
 export function createStore(db: Orm, now: () => Date) {
   const later = (seconds: number) => new Date(now().getTime() + seconds * 1000);
 
-  async function hit(key: string, max: number, seconds: number) {
+  async function hit(key: string, max: number, seconds: number): Promise<Slot> {
     const current = now().toISOString();
     const reset = later(seconds);
     const expired = sql`${rateLimits.resetAt} <= ${current}::timestamptz`;
@@ -58,6 +66,22 @@ export function createStore(db: Orm, now: () => Date) {
     if (row!.count > max) {
       const retryAfter = Math.ceil((row!.resetAt.getTime() - now().getTime()) / 1000);
       throw new HttpError('RATE_LIMITED', { retryAfter });
+    }
+    return { key, resetAt: row!.resetAt };
+  }
+
+  /**
+   * Devolve uma vaga de cada contador, sem zerar: as falhas de outros continuam contadas. Uma
+   * janela que já virou não é descontada, e nenhum contador fica negativo.
+   */
+  async function release(slots: Slot[]) {
+    for (const { key, resetAt } of slots) {
+      await db
+        .update(rateLimits)
+        .set({ count: sql`${rateLimits.count} - 1` })
+        .where(
+          and(eq(rateLimits.key, key), eq(rateLimits.resetAt, resetAt), gt(rateLimits.count, 0)),
+        );
     }
   }
 
@@ -116,20 +140,22 @@ export function createStore(db: Orm, now: () => Date) {
 
     /**
      * A ordem importa: quem já estourou o próprio limite não gasta o total da conta, senão um
-     * só IP trancaria a conta de outra pessoa.
+     * só IP trancaria a conta de outra pessoa. Devolve as vagas reservadas no IP e no total.
      */
     async limit(scope: LimitScope, { ip, device }: Requester, email: string) {
       const { seconds, pair, total, ip: perIp } = limits[scope];
       const network = sha256(ipKey(ip));
-      await hit(`${scope}:ip:${network}`, perIp, seconds);
+      const slots = [await hit(`${scope}:ip:${network}`, perIp, seconds)];
       const account = accountKey(scope, email);
       if (pair !== undefined) {
         if (device && (await isKnownDevice(email, device))) {
-          return hit(`${account}:device:${sha256(device)}`, pair, seconds);
+          await hit(`${account}:device:${sha256(device)}`, pair, seconds);
+          return slots;
         }
         await hit(`${account}:ip:${network}`, pair, seconds);
       }
-      await hit(account, total, seconds);
+      slots.push(await hit(account, total, seconds));
+      return slots;
     },
 
     /**
@@ -205,12 +231,13 @@ export function createStore(db: Orm, now: () => Date) {
       });
     },
 
-    async login(email: string, password: string, { ip, device }: Requester) {
+    /** `reserved` são as vagas que `limit` tomou para esta tentativa. */
+    async login(email: string, password: string, { ip, device }: Requester, reserved: Slot[]) {
       const found = await findByEmail(email);
       if (!(await verifySecret(password, found?.passwordHash))) {
         throw new HttpError('INVALID_CREDENTIALS');
       }
-      return db.transaction(async (tx) => {
+      const session = await db.transaction(async (tx) => {
         // Se a senha mudou enquanto conferíamos, a sessão antiga não pode nascer.
         const [current] = await tx
           .select({ ...publicUser, passwordHash: users.passwordHash })
@@ -220,7 +247,7 @@ export function createStore(db: Orm, now: () => Date) {
         if (current?.passwordHash !== found!.passwordHash) {
           throw new HttpError('INVALID_CREDENTIALS');
         }
-        // Zera só o contador de quem entrou; o total da conta continua valendo.
+        // Zera só o contador desta conta neste IP ou aparelho.
         const account = accountKey('login', email);
         const own = [`${account}:ip:${sha256(ipKey(ip))}`];
         if (device) own.push(`${account}:device:${sha256(device)}`);
@@ -228,6 +255,9 @@ export function createStore(db: Orm, now: () => Date) {
         const user: User = { id: current.id, email: current.email, role: current.role };
         return { user, ...(await startSession(tx, user.id, device)) };
       });
+      // Fora da transação: entradas do mesmo IP não precisam esperar umas pelas outras.
+      await release(reserved);
+      return session;
     },
 
     async userByToken(token: string): Promise<User | undefined> {

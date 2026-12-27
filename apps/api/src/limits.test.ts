@@ -214,6 +214,53 @@ it('uma sala de 40 pessoas no mesmo IP consegue se cadastrar', async () => {
   }
 });
 
+describe('limite por IP na entrada', () => {
+  const room = '192.0.2.40';
+  const enter = (email: string, secret = password) =>
+    from(room, 'POST', '/session', { email, password: secret, client: 'web' });
+  /** Senhas erradas, cada uma em uma conta diferente. */
+  const sprayed = (count: number, tag: string) =>
+    Promise.all(
+      Array.from({ length: count }, (_, i) => enter(`${tag}${i}@example.com`, 'errada-errada')),
+    ).then((replies) => replies.map((reply) => reply.status));
+  const tally = (all: number[]) =>
+    all.reduce<Record<number, number>>((sum, s) => ({ ...sum, [s]: (sum[s] ?? 0) + 1 }), {});
+
+  it('40 pessoas com a senha certa no mesmo IP entram, em sequência e juntas', async () => {
+    const emails = Array.from({ length: 40 }, (_, i) => `aluno${i}@example.com`);
+    for (const email of emails) {
+      const sent = await ask(room, 'registration', {}, email);
+      expect((await confirm(room, 'registration', sent, {}, email)).status).toBe(200);
+    }
+    for (let round = 0; round < 3; round++) {
+      const inTurn = await statuses(40, (i) => enter(emails[i]!));
+      expect(tally(inTurn)).toEqual({ 200: 40 });
+    }
+    const together = await Promise.all(emails.map((email) => enter(email)));
+    expect(tally(together.map((reply) => reply.status))).toEqual({ 200: 40 });
+  });
+
+  it('uma pessoa entra mais vezes que o teto da conta: acerto não gasta', async () => {
+    await t.register(ana);
+    expect(tally(await statuses(45, () => enter(ana)))).toEqual({ 200: 45 });
+  });
+
+  it('erros em paralelo contra muitas contas param no teto', async () => {
+    expect(tally(await sprayed(110, 'alvo'))).toEqual({ 401: 100, 429: 10 });
+  });
+
+  it('entrar na própria conta não libera as falhas já contadas', async () => {
+    await t.register(ana);
+    for (let part = 0; part < 3; part++) {
+      expect(tally(await sprayed(33, `lote${part}-`))).toEqual({ 401: 33 });
+      expect((await enter(ana)).status).toBe(200);
+    }
+    expect((await enter('ultima@example.com', 'errada-errada')).status).toBe(401);
+    expect((await enter('demais@example.com', 'errada-errada')).status).toBe(429);
+    expect((await enter(ana)).status).toBe(429);
+  });
+});
+
 describe('IPv6', () => {
   const attempts = async (address: (i: number) => string) =>
     statuses(11, (i) => login(address(i), 'errada-errada'));

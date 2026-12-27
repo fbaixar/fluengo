@@ -69,6 +69,7 @@ describe('cadastro', () => {
     expect(asked.status).toBe(202);
     const { requestId } = codeRequestedResponseSchema.parse(asked.body);
     expect(asked.headers.getSetCookie()).toEqual([]);
+    expect((await t.mailTo(ana))?.text).toContain('mais de um código');
 
     const done = await confirm('registration', ana, { requestId, code: await t.codeFor(ana) });
     expect(done.status).toBe(200);
@@ -288,6 +289,7 @@ describe('senha', () => {
   it('recuperar revoga as sessões antigas e emite uma nova', async () => {
     const old = await t.register(ana);
     const sent = await ask('password-reset', ana);
+    expect((await t.mailTo(ana))?.text).toContain('mais de um código');
     const done = await confirm('password-reset', ana, sent, newPassword);
     expect(done.status).toBe(200);
     expect(await session({ cookie: old.cookie })).toBeNull();
@@ -471,14 +473,17 @@ describe('proteções', () => {
   });
 
   it('limita por IP, ignorando X-Forwarded-For sem TRUST_PROXY', async () => {
-    let last: Reply | undefined;
-    for (let i = 0; i < 31; i++) {
-      last = await t.request('POST', '/session', {
-        headers: { 'x-forwarded-for': `10.0.0.${i}` },
-        body: { email: `p${i}@example.com`, password, client: 'web' },
-      });
-    }
-    expectError(last!, 429, 'RATE_LIMITED');
+    const replies = await Promise.all(
+      Array.from({ length: 101 }, (_, i) =>
+        t.request('POST', '/session', {
+          headers: { 'x-forwarded-for': `10.0.0.${i}` },
+          body: { email: `p${i}@example.com`, password, client: 'web' },
+        }),
+      ),
+    );
+    const refused = replies.filter((reply) => reply.status === 429);
+    expect(refused).toHaveLength(1);
+    expectError(refused[0]!, 429, 'RATE_LIMITED');
   }, 30_000);
 
   it.each([
@@ -532,9 +537,9 @@ describe('TRUST_PROXY', () => {
           headers: { 'x-forwarded-for': ip },
           body: { email: `p${i}@example.com`, password, client: 'web' },
         });
-      for (let i = 0; i < 30; i++) await attempt('203.0.113.1', i);
-      expect((await attempt('203.0.113.1', 30)).status).toBe(429);
-      expect((await attempt('203.0.113.2', 31)).status).toBe(401);
+      await Promise.all(Array.from({ length: 100 }, (_, i) => attempt('203.0.113.1', i)));
+      expect((await attempt('203.0.113.1', 100)).status).toBe(429);
+      expect((await attempt('203.0.113.2', 101)).status).toBe(401);
     } finally {
       await behind.close();
     }

@@ -121,8 +121,8 @@ export function accountRoutes(
     const body = parseBody(apiRoutes.login.request, request.body);
     const email = normalized(body.email);
     const from = requester(request);
-    await store.limit('login', from, email);
-    return deliver(reply, await store.login(email, body.password, from), body.client);
+    const reserved = await store.limit('login', from, email);
+    return deliver(reply, await store.login(email, body.password, from, reserved), body.client);
   });
 
   app.get(apiRoutes.currentSession.path, async (request) => {
