@@ -1,0 +1,50 @@
+import { useEffect, useState } from 'react';
+import acenando from '../assets/flui-acenando.webp';
+import comemorando from '../assets/flui-comemorando.webp';
+import lendo from '../assets/flui-lendo.webp';
+import pensando from '../assets/flui-pensando.webp';
+import { gesture } from './motion.ts';
+
+const poses = { acenando, comemorando, lendo, pensando };
+export type Pose = keyof typeof poses;
+
+export function Flui({ pose, greeting = 'Oi!' }: { pose: Pose; greeting?: string }) {
+  const [hello, setHello] = useState(false);
+  useEffect(() => {
+    if (!hello) return;
+    const timer = setTimeout(() => setHello(false), 1100);
+    return () => clearTimeout(timer);
+  }, [hello]);
+  const sprite = <img alt="" src={poses[pose]} />;
+  return (
+    <button
+      type="button"
+      className={`flui ${pose}`}
+      aria-label="Interagir com o Flui"
+      onClick={(event) => {
+        setHello(true);
+        gesture(
+          event.currentTarget,
+          [
+            { transform: 'none' },
+            { transform: 'translateY(-9%) rotate(-7deg)' },
+            { transform: 'rotate(5deg)' },
+            { transform: 'none' },
+          ],
+          420,
+        );
+      }}
+    >
+      <span className="sprite">
+        {sprite}
+        {pose === 'acenando' && (
+          <>
+            <span className="wing">{sprite}</span>
+            <span className="blink" />
+          </>
+        )}
+      </span>
+      {hello && <span className="hello">{greeting}</span>}
+    </button>
+  );
+}

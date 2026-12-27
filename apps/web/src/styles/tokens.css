@@ -1,0 +1,48 @@
+@font-face {
+  font-family: Nunito;
+  src: url(../assets/nunito.woff2) format('woff2');
+  font-weight: 200 1000;
+  font-display: swap;
+}
+:root {
+  --navy: #001443;
+  --blue: #064ef5;
+  --mint: #0cf3cf;
+  --gold: #ffd400;
+  --white: #fff;
+  --paper: white;
+  --ink: var(--navy);
+  --soft: #f1f7ff;
+  --muted: #465976;
+  --accent: var(--blue);
+  --line: #cbd9ef;
+  --edge: #697e99;
+  --s: 8px;
+  --m: 16px;
+  --l: 24px;
+  --xl: 32px;
+  --radius: 16px;
+  --round: 32px;
+  --lift: 0 4px 0 #0034b3;
+  --motion: 180ms ease-out;
+  font:
+    400 16px/1.5 Nunito,
+    sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #071939;
+  --soft: #122c53;
+  --ink: #fff;
+  --muted: #bdd1ee;
+  --accent: var(--mint);
+  --line: #385178;
+  --edge: #8eaacf;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion: 0s;
+  }
+}
