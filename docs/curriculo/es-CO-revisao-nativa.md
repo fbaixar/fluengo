@@ -32,3 +32,13 @@
 - A1, U6, negociação. Em Cali, conferir “De pronto voy más tarde” com sentido de talvez, as ordens aceitas “Más tarde de pronto voy” e “De pronto más tarde voy”, e “¿te parece?” depois da proposta, em um lugar onde também se ouve vos.
 - A1, U6, encontro. Em Medellín, comparar “frente a la taquilla” com “al frente de la taquilla” e “Nos vemos” com “Nos encontramos”. Conferir se “entrada” também é entendida como ingresso ou se “boleta” é a palavra esperada.
 - A1, U6, mensagens. Em Cali, avaliar “¿Qué más, Mateo?” como abertura de mensagem escrita e “¡Listo! Nos vemos el sábado” como despedida.
+
+## Histórias
+
+- Pré-A1, U2, Manizales. “Ahora para llevar” soa natural como mudança de pedido na praça? O eco de “se lleva” funciona na fala?
+- Pré-A1, U3, Bogotá. Conferir “huele a tinto” na rua e o tom de carinho em “Siempre se le quema el pan”.
+- A1, U1, Medellín. Conferir “¿Y vos?” entre amigos e a identificação por “el de gafas” numa foto de família.
+- A1, U2, Salento. Chamar o gato de “don Tomás” preserva o humor da confusão com o hóspede?
+- A1, U3, Bucaramanga. Conferir o uso de usted entre sócios e “ensayo de mi cara de sorpresa”.
+- A1, U4, Cali. O jogo de palavras com papa e papá funciona na leitura em voz alta da lista? A assinatura é lida sem acento de propósito.
+- A1, U5 e U6, Caribe. Avaliar o usted brincalhão com o urso em Cartagena e o usted recíproco entre avó e neto em Barranquilla.
