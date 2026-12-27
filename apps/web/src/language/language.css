@@ -168,7 +168,7 @@
   transform-origin: bottom left;
   animation: lang-pop 300ms ease-out;
 }
-.lang-greeting.is-bye {
+.lang-greeting.is-go {
   background: var(--mint, #0cf3cf);
 }
 .lang-question {
@@ -495,8 +495,8 @@
 .lang-chooser[data-active] .lang-flui {
   animation: lang-hop 420ms ease-out;
 }
-.lang-chooser[data-speech='bye'] .lang-flui {
-  animation: lang-wave-bye 360ms ease-in-out;
+.lang-chooser[data-speech='go'] .lang-flui {
+  animation: lang-wave-go 360ms ease-in-out;
 }
 .lang-chooser.still *,
 .lang-chooser.still *::before,
@@ -515,7 +515,7 @@
     transform: translateY(-9%) rotate(-5deg);
   }
 }
-@keyframes lang-wave-bye {
+@keyframes lang-wave-go {
   35% {
     transform: translateY(-6%) rotate(6deg);
   }

@@ -100,7 +100,7 @@ describe('LanguageChooser', () => {
     expect(root.getAttribute('data-active')).toBe('pt-BR');
   });
 
-  it('ao escolher, mostra resposta e uma despedida curta antes de sair', () => {
+  it('ao escolher, mostra “Vamos!” por até 360 ms antes de chamar onChoose', () => {
     vi.useFakeTimers();
     setReducedMotion(false);
     const onChoose = vi.fn();
@@ -110,9 +110,9 @@ describe('LanguageChooser', () => {
     fireEvent.click(portuguese);
     expect(onChoose).not.toHaveBeenCalled();
     expect(portuguese.getAttribute('data-chosen')).toBe('true');
-    expect(screen.getByRole('status').textContent).toBe('Tchau!');
+    expect(screen.getByRole('status').textContent).toBe('Vamos!');
     expect(screen.getByRole('status').getAttribute('lang')).toBe('pt-BR');
-    expect(container.querySelector('.lang-chooser')?.getAttribute('data-speech')).toBe('bye');
+    expect(container.querySelector('.lang-chooser')?.getAttribute('data-speech')).toBe('go');
 
     fireEvent.click(portuguese);
     act(() => vi.advanceTimersByTime(359));
@@ -122,7 +122,19 @@ describe('LanguageChooser', () => {
     expect(onChoose).toHaveBeenCalledWith('pt-BR');
   });
 
-  it('com movimento reduzido, escolher chama a saída na hora', () => {
+  it('também diz “¡Vamos!” em espanhol antes de escolher', () => {
+    vi.useFakeTimers();
+    setReducedMotion(false);
+    const onChoose = vi.fn();
+    render(<LanguageChooser onChoose={onChoose} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Hablo español' }));
+    expect(screen.getByRole('status').textContent).toBe('¡Vamos!');
+    expect(screen.getByRole('status').getAttribute('lang')).toBe('es-CO');
+    act(() => vi.advanceTimersByTime(360));
+    expect(onChoose).toHaveBeenCalledWith('es-CO');
+  });
+
+  it('com movimento reduzido, escolher chama onChoose na hora', () => {
     setReducedMotion(true);
     const onChoose = vi.fn();
     render(<LanguageChooser onChoose={onChoose} />);

@@ -31,18 +31,18 @@ const greetings: Record<LearnerLocale, string> = {
   'es-CO': '¡Hola!',
 };
 
-const goodbyes: Record<LearnerLocale, string> = {
-  'pt-BR': 'Tchau!',
-  'es-CO': '¡Chao!',
+const goCalls: Record<LearnerLocale, string> = {
+  'pt-BR': 'Vamos!',
+  'es-CO': '¡Vamos!',
 };
 
 const pauseLabel = 'Pausar animações / Pausar animaciones';
-const GOODBYE_MS = 360;
+const GO_DELAY_MS = 360;
 const GREETING_WINDOW_MS = 450;
 
 interface Speech {
   locale: LearnerLocale;
-  kind: 'hello' | 'bye';
+  kind: 'hello' | 'go';
   count: number;
 }
 
@@ -165,7 +165,7 @@ export function LanguageChooser({
   const [speech, setSpeech] = useState<Speech | null>(null);
   const [chosen, setChosen] = useState<LearnerLocale | null>(null);
   const lastGreeting = useRef<{ locale: LearnerLocale; at: number } | null>(null);
-  const leaving = useRef(false);
+  const decided = useRef(false);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const paused = pausedProp ?? ownPaused;
   const active = speech?.locale ?? null;
@@ -186,7 +186,7 @@ export function LanguageChooser({
 
   /** Vários eventos do mesmo toque (pointer, touch, foco) viram uma saudação só. */
   const greet = (locale: LearnerLocale) => {
-    if (leaving.current) return;
+    if (decided.current) return;
     const now = Date.now();
     const previous = lastGreeting.current;
     if (previous?.locale === locale && now - previous.at < GREETING_WINDOW_MS) return;
@@ -195,11 +195,11 @@ export function LanguageChooser({
   };
 
   const choose = (locale: LearnerLocale) => {
-    if (leaving.current) return;
-    leaving.current = true;
+    if (decided.current) return;
+    decided.current = true;
     setChosen(locale);
     lastGreeting.current = { locale, at: Date.now() };
-    setSpeech((current) => ({ locale, kind: 'bye', count: (current?.count ?? 0) + 1 }));
+    setSpeech((current) => ({ locale, kind: 'go', count: (current?.count ?? 0) + 1 }));
     if (reducedMotion() || paused) {
       onChoose(locale);
       return;
@@ -207,7 +207,7 @@ export function LanguageChooser({
     timer.current = setTimeout(() => {
       timer.current = undefined;
       onChoose(locale);
-    }, GOODBYE_MS);
+    }, GO_DELAY_MS);
   };
 
   return (
@@ -272,12 +272,12 @@ export function LanguageChooser({
           </div>
           {speech && (
             <p
-              className={`lang-greeting${speech.kind === 'bye' ? ' is-bye' : ''}`}
+              className={`lang-greeting${speech.kind === 'go' ? ' is-go' : ''}`}
               lang={speech.locale}
               role="status"
               key={`speech-${speech.kind}-${speech.locale}-${speech.count}`}
             >
-              {speech.kind === 'bye' ? goodbyes[speech.locale] : greetings[speech.locale]}
+              {speech.kind === 'go' ? goCalls[speech.locale] : greetings[speech.locale]}
             </p>
           )}
         </div>
