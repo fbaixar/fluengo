@@ -43,6 +43,14 @@ O CI repete os testes da API em um PostgreSQL real. Nada pode depender do Window
 - **Painel de conteúdo:** administrador vê lições, estado de revisão e problemas relatados, e publica ou retira lições.
 - **Sem conexão:** a lição já aberta continua e o progresso é enviado depois, sem duplicar.
 
+## Evolução do Flui e trilha pela floresta
+- **Trilha:** o progresso aparece como um caminho pela floresta, um trecho por unidade, com cenário que muda a cada unidade. A trilha mostra o que já foi feito e não tranca o que vem antes.
+- **Filhote de cada aluno:** nasce do ovo ao terminar a primeira lição e cresce com o XP total (Ovo, Filhote, Jovem, Adulto, Guardião da Floresta), sem nunca regredir. O Flui adulto da marca continua como professor nas lições.
+- **Sementes:** vêm junto com o XP, mais bônus por unidade e por marcos de dias, e compram comida, roupas, penas e decoração do ninho. O XP nunca é gasto. Alguns itens só se ganham.
+- **Carinho:** dar comida só aumenta o carinho e libera reações. Não há fome, tristeza, doença, perda por ausência, sorteio pago, caixa surpresa nem dinheiro real.
+- **Nome:** a pessoa escolhe de 2 a 12 caracteres (letras, com um espaço ou hífen no meio); guarda-se só essa parte e a tela mostra `<nome>-Flui`, ou `Meu-Flui` sem escolha. Pode trocar quando quiser, sem custo; visitante também escolhe, e o nome acompanha o progresso ao criar a conta. O nome da conta é apenas sugerido, para a pessoa confirmar. Palavras ofensivas são recusadas com gentileza. O nome é privado e só sai do app se a própria pessoa compartilhar.
+- Regras e números em `packages/learning` (`config.ts` e `shop-catalog.json`).
+
 ## Segurança e privacidade
 - Senha com scrypt do Node e sal individual. Sessão opaca, guardada no banco apenas como hash.
 - Web: cookie `HttpOnly`, `Secure` em produção, `SameSite=Lax` e verificação de `Origin`. Android: token Bearer em armazenamento protegido pelo Keystore.

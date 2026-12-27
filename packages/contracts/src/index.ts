@@ -2,6 +2,8 @@ export * from './account.ts';
 export * from './catalog.ts';
 export * from './content.ts';
 export * from './errors.ts';
+export * from './flui.ts';
+export * from './session.ts';
 export * from './placement.ts';
 export * from './progress.ts';
 export * from './routes.ts';

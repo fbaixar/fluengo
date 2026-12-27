@@ -1,0 +1,115 @@
+{
+  "id": "en-a1-u03-l02",
+  "unitId": "en-a1-u03",
+  "order": 2,
+  "title": "O que você gosta de comer?",
+  "goal": "Dizer de que comida você gosta e perguntar a alguém.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    { "id": "en-like", "target": "like", "pt": "gostar de", "example": "I like tea.", "examplePt": "Eu gosto de chá." },
+    { "id": "en-chicken", "target": "chicken", "pt": "frango", "example": "Can I have a chicken sandwich, please?", "examplePt": "Pode me dar um sanduíche de frango, por favor?" },
+    { "id": "en-fish", "target": "fish", "pt": "peixe", "example": "My father likes fish.", "examplePt": "Meu pai gosta de peixe." },
+    { "id": "en-rice", "target": "rice", "pt": "arroz", "example": "I like chicken and rice.", "examplePt": "Eu gosto de frango com arroz." },
+    { "id": "en-beans", "target": "beans", "pt": "feijão", "example": "I have rice and beans every day.", "examplePt": "Eu como arroz e feijão todos os dias." },
+    { "id": "en-salad", "target": "salad", "pt": "salada", "example": "The salad is on the table.", "examplePt": "A salada está na mesa." },
+    { "id": "en-dont-like", "target": "don't like", "pt": "não gostar de", "example": "I don't like coffee.", "examplePt": "Eu não gosto de café." }
+  ],
+  "steps": [
+    { "id": "s01", "type": "teach", "target": "I like chicken.", "pt": "Eu gosto de frango.", "note": "“Like” já inclui o “de” de “gostar de”. Não diga “I like of chicken”." },
+    { "id": "s02", "type": "teach", "target": "I like rice and beans.", "pt": "Eu gosto de arroz e feijão.", "note": "Como comida, “beans” vai no plural e “rice” não ganha -s." },
+    { "id": "s03", "type": "teach", "target": "I don't like fish.", "pt": "Eu não gosto de peixe.", "note": "“Don't” é a forma curta de “do not”." },
+    { "id": "s04", "type": "teach", "target": "Do you like salad?", "pt": "Você gosta de salada?", "note": "Resposta curta: “Yes, I do.” ou “No, I don't.”" },
+    { "id": "s05", "type": "teach", "target": "She likes rice. He doesn't like salad.", "pt": "Ela gosta de arroz. Ele não gosta de salada.", "note": "Com “she” e “he”, use “likes”. Depois de “doesn't”, volta a ser “like”." },
+    { "id": "s06", "type": "tip", "kind": "pronuncia", "title": "Chicken não é kitchen", "body": "“Chicken” (frango) começa com som de “tch”. “Kitchen” (cozinha) começa com som de “k”. O “i” das duas é curto, como o de “six”. É o mesmo “i” de “fish”." },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        { "speaker": "Vera", "target": "Do you like chicken, Ivan?", "pt": "Você gosta de frango, Ivan?" },
+        { "speaker": "Ivan", "target": "Yes, I do. And I like salad.", "pt": "Gosto. E gosto de salada." },
+        { "speaker": "Vera", "target": "Great! And your daughter?", "pt": "Ótimo! E a sua filha?" },
+        { "speaker": "Ivan", "target": "She doesn't like chicken. She likes fish.", "pt": "Ela não gosta de frango. Ela gosta de peixe." },
+        { "speaker": "Vera", "target": "Great! There is fish in the kitchen.", "pt": "Ótimo! Tem peixe na cozinha." }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "I don't like fish.",
+      "prompt": "O que a pessoa disse?",
+      "options": [
+        { "id": "a", "text": "Eu gosto de peixe." },
+        { "id": "b", "text": "Eu não gosto de peixe." },
+        { "id": "c", "text": "Eu não gosto de frango." }
+      ],
+      "answerId": "b",
+      "hint": "Ouça se há uma negação e qual é a comida.",
+      "explain": "“I don't like” é “eu não gosto de”, e “fish” é peixe."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "Complete: “My husband ___ beans.”",
+      "options": [
+        { "id": "a", "text": "don't like" },
+        { "id": "b", "text": "not like" },
+        { "id": "c", "text": "doesn't like" }
+      ],
+      "answerId": "c",
+      "hint": "Pense em qual pronome substitui “my husband”.",
+      "explain": "“My husband” equivale a “he”, e a negativa com “he” usa “doesn't”."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Um amigo vem almoçar na sua casa, e você pensa em fazer peixe. O que pergunta antes?",
+      "options": [
+        { "id": "a", "text": "Do you like fish?" },
+        { "id": "b", "text": "Are you like fish?" },
+        { "id": "c", "text": "Do you like chicken?" }
+      ],
+      "answerId": "a",
+      "hint": "Confira a comida e a primeira palavra da pergunta.",
+      "explain": "Com o verbo “like”, a pergunta começa com “do you”."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "Você gosta de arroz e feijão?",
+      "tokens": ["beans", "you", "rice", "do", "and", "like"],
+      "answers": [
+        ["do", "you", "like", "rice", "and", "beans"],
+        ["do", "you", "like", "beans", "and", "rice"]
+      ],
+      "hint": "Pense em qual palavra vem antes de “you” na pergunta.",
+      "explain": "A ordem é “do you”, “like” e as comidas. Não há palavra para o “de”."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Ela não gosta de frango.",
+      "accepted": [
+        "She doesn't like chicken.",
+        "She does not like chicken.",
+        "She dislikes chicken."
+      ],
+      "hint": "Lembre como se faz a negativa quando se fala de “she”.",
+      "explain": "A forma mais comum é “doesn't like”, com “like” sem -s."
+    },
+    {
+      "id": "s13",
+      "type": "match",
+      "pairs": [
+        { "target": "chicken", "pt": "frango" },
+        { "target": "fish", "pt": "peixe" },
+        { "target": "rice", "pt": "arroz" },
+        { "target": "beans", "pt": "feijão" },
+        { "target": "salad", "pt": "salada" }
+      ],
+      "hint": "Comece pela palavra que lembra o português.",
+      "explain": "Com essas cinco palavras, você já monta um almoço completo."
+    },
+    { "id": "s14", "type": "speak", "target": "I like chicken and I don't like fish.", "pt": "Eu gosto de frango e não gosto de peixe.", "hint": "Faça curto o “i” de “chicken” e de “fish”.", "explain": "Numa frase só, você diz do que gosta e do que não gosta." }
+  ]
+}

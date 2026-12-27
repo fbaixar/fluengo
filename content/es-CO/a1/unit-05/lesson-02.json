@@ -1,0 +1,265 @@
+{
+  "id": "es-co-a1-u05-l02",
+  "unitId": "es-co-a1-u05",
+  "order": 2,
+  "title": "Triagem em Bogotá",
+  "goal": "Descreva sintomas.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-co-v136",
+      "target": "tengo fiebre",
+      "pt": "estou com febre",
+      "example": "Hoy tengo fiebre.",
+      "examplePt": "Hoje estou com febre."
+    },
+    {
+      "id": "es-co-v137",
+      "target": "tos",
+      "pt": "tosse",
+      "example": "Tengo mucha tos.",
+      "examplePt": "Estou com muita tosse."
+    },
+    {
+      "id": "es-co-v138",
+      "target": "gripa",
+      "pt": "gripe",
+      "example": "Mi papá tiene gripa.",
+      "examplePt": "Meu pai está com gripe."
+    },
+    {
+      "id": "es-co-v139",
+      "target": "mareo",
+      "pt": "tontura",
+      "example": "Tengo mareo.",
+      "examplePt": "Estou com tontura."
+    },
+    {
+      "id": "es-co-v140",
+      "target": "desde ayer",
+      "pt": "desde ontem",
+      "example": "Me duele la espalda desde ayer.",
+      "examplePt": "Estou com dor nas costas desde ontem."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "tengo fiebre",
+      "pt": "estou com febre",
+      "note": "Hoy tengo fiebre. — Hoje estou com febre."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "tos",
+      "pt": "tosse",
+      "note": "Tengo mucha tos. — Estou com muita tosse. Palavra feminina: la tos."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "mareo",
+      "pt": "tontura",
+      "note": "Tengo mareo. — Estou com tontura. Também se ouve estoy mareado ou estoy mareada."
+    },
+    {
+      "id": "s04",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Tengo para os sintomas",
+      "body": "Em português, dizemos “estou com febre”. Em espanhol, o mais comum é usar tener: tengo fiebre, tengo tos. Com usted, tiene; com tú, tienes. Se o sintoma continua, fique no presente: tengo tos desde ayer."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "gripa",
+      "pt": "gripe",
+      "note": "Mi papá tiene gripa. — Meu pai está com gripe. Na Colômbia, a palavra termina em a: la gripa."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "desde ayer",
+      "pt": "desde ontem",
+      "note": "Me duele la espalda desde ayer. — Estou com dor nas costas desde ontem."
+    },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Enfermero",
+          "target": "Buenas noches. ¿Qué tiene?",
+          "pt": "Boa noite. O que a senhora está sentindo?"
+        },
+        {
+          "speaker": "Beatriz",
+          "target": "Tengo fiebre y mucha tos.",
+          "pt": "Estou com febre e muita tosse."
+        },
+        {
+          "speaker": "Enfermero",
+          "target": "¿Desde cuándo?",
+          "pt": "Desde quando?"
+        },
+        {
+          "speaker": "Beatriz",
+          "target": "Desde ayer por la tarde.",
+          "pt": "Desde ontem à tarde."
+        },
+        {
+          "speaker": "Enfermero",
+          "target": "¿También tiene mareo?",
+          "pt": "Também está com tontura?"
+        },
+        {
+          "speaker": "Beatriz",
+          "target": "No, pero me duele la cabeza.",
+          "pt": "Não, mas estou com dor de cabeça."
+        },
+        {
+          "speaker": "Enfermero",
+          "target": "Puede ser gripa. Ya viene el médico.",
+          "pt": "Pode ser gripe. O médico já vem."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "Tengo tos desde ayer, pero no tengo fiebre.",
+      "prompt": "Qual sintoma a pessoa tem?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Febre"
+        },
+        {
+          "id": "b",
+          "text": "Tontura"
+        },
+        {
+          "id": "c",
+          "text": "Tosse"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Um dos sintomas é citado só para dizer que ela não tem.",
+      "explain": "Tengo tos desde ayer: ela está com tosse. No tengo fiebre nega a febre."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "O enfermeiro pergunta: “¿Desde cuándo tiene fiebre?” O que você responde?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Los martes."
+        },
+        {
+          "id": "b",
+          "text": "Desde ayer."
+        },
+        {
+          "id": "c",
+          "text": "En diez minutos."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Ele quer saber quando o sintoma começou.",
+      "explain": "Desde ayer marca o começo: a febre começou ontem e continua."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "Estou com tosse desde ontem.",
+      "tokens": [
+        "desde",
+        "tos",
+        "ayer",
+        "tengo"
+      ],
+      "answers": [
+        [
+          "tengo",
+          "tos",
+          "desde",
+          "ayer"
+        ],
+        [
+          "desde",
+          "ayer",
+          "tengo",
+          "tos"
+        ]
+      ],
+      "hint": "Forme dois grupos: o sintoma e o momento em que ele começou.",
+      "explain": "Tengo apresenta o sintoma. Desde ayer pode vir depois ou antes."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "Estou com febre e tosse.",
+      "accepted": [
+        "Tengo fiebre y tos.",
+        "Yo tengo fiebre y tos.",
+        "Tengo tos y fiebre.",
+        "Yo tengo tos y fiebre.",
+        "Tengo fiebre y tengo tos.",
+        "Tengo tos y tengo fiebre.",
+        "Estoy con fiebre y tos.",
+        "Yo estoy con fiebre y tos.",
+        "Estoy con tos y fiebre.",
+        "Yo estoy con tos y fiebre."
+      ],
+      "hint": "Os dois sintomas ficam ligados por y.",
+      "explain": "Tengo serve para os dois sintomas: não precisa repetir. Também se ouve estoy con fiebre."
+    },
+    {
+      "id": "s12",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "tengo fiebre",
+          "pt": "estou com febre"
+        },
+        {
+          "target": "tos",
+          "pt": "tosse"
+        },
+        {
+          "target": "gripa",
+          "pt": "gripe"
+        },
+        {
+          "target": "mareo",
+          "pt": "tontura"
+        },
+        {
+          "target": "desde ayer",
+          "pt": "desde ontem"
+        }
+      ],
+      "hint": "Um dos itens fala de tempo, não de sintoma.",
+      "explain": "Fiebre, tos e mareo são sintomas. Gripa é a doença, e desde ayer diz quando começou."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "O y de ayer",
+      "body": "O y de ayer soa como o de desayuno e, em muitas vozes, lembra o i de “iaiá”. A força fica na última sílaba: a-yer."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Tengo mareo y me duele la cabeza.",
+      "pt": "Estou com tontura e dor de cabeça.",
+      "hint": "Faça uma pausa curta antes de y.",
+      "explain": "Tengo apresenta a tontura, e me duele diz onde dói."
+    }
+  ]
+}
