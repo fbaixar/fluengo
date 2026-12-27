@@ -1,0 +1,204 @@
+{
+  "id": "es-co-pre-a1-u02-l01",
+  "unitId": "es-co-pre-a1-u02",
+  "order": 1,
+  "title": "Café da manhã",
+  "goal": "Peça um café sem açúcar e uma arepa.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-co-v018",
+      "target": "un tinto",
+      "pt": "um café preto",
+      "example": "Un tinto, por favor.",
+      "examplePt": "Um café preto, por favor."
+    },
+    {
+      "id": "es-co-v019",
+      "target": "una arepa",
+      "pt": "uma arepa",
+      "example": "Una arepa, por favor.",
+      "examplePt": "Uma arepa, por favor."
+    },
+    {
+      "id": "es-co-v020",
+      "target": "¿Me da…?",
+      "pt": "Pode me dar…?",
+      "example": "¿Me da una arepa?",
+      "examplePt": "Pode me dar uma arepa?"
+    },
+    {
+      "id": "es-co-v021",
+      "target": "por favor",
+      "pt": "por favor",
+      "example": "Un tinto, por favor.",
+      "examplePt": "Um café preto, por favor."
+    },
+    {
+      "id": "es-co-v022",
+      "target": "con gusto",
+      "pt": "por nada",
+      "example": "Con gusto, Ana.",
+      "examplePt": "Por nada, Ana."
+    },
+    {
+      "id": "es-co-v023",
+      "target": "sin azúcar",
+      "pt": "sem açúcar",
+      "example": "Un tinto sin azúcar.",
+      "examplePt": "Um café preto sem açúcar."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "un tinto",
+      "pt": "um café preto"
+    },
+    {
+      "id": "s02",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "No balcão",
+      "body": "Na Colômbia, pedir un tinto numa padaria é pedir café preto. Con gusto é uma resposta cordial comum a um agradecimento no atendimento."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "una arepa",
+      "pt": "uma arepa"
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "¿Me da…?",
+      "pt": "Pode me dar…?"
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "por favor",
+      "pt": "por favor"
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "sin azúcar",
+      "pt": "sem açúcar"
+    },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Luz",
+          "target": "¿Me da un tinto sin azúcar, por favor?",
+          "pt": "Pode me dar um café preto sem açúcar, por favor?"
+        },
+        {
+          "speaker": "Leo",
+          "target": "Un tinto sin azúcar.",
+          "pt": "Um café preto sem açúcar."
+        },
+        {
+          "speaker": "Luz",
+          "target": "Gracias.",
+          "pt": "Obrigada."
+        },
+        {
+          "speaker": "Leo",
+          "target": "Con gusto.",
+          "pt": "Por nada."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "Un tinto sin azúcar, por favor.",
+      "prompt": "Qual pedido você ouviu agora?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Uma arepa"
+        },
+        {
+          "id": "b",
+          "text": "Um café preto sem açúcar"
+        },
+        {
+          "id": "c",
+          "text": "Um café e uma arepa"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Preste atenção aos detalhes do pedido.",
+      "explain": "Tinto é café preto nesse balcão. Sin azúcar indica que o café vem sem açúcar."
+    },
+    {
+      "id": "s09",
+      "type": "order",
+      "pt": "Uma arepa, por favor.",
+      "tokens": [
+        "favor",
+        "Una",
+        "por",
+        "arepa"
+      ],
+      "answers": [
+        [
+          "Una",
+          "arepa",
+          "por",
+          "favor"
+        ],
+        [
+          "por",
+          "favor",
+          "Una",
+          "arepa"
+        ]
+      ],
+      "hint": "Mantenha o artigo junto da comida.",
+      "explain": "Arepa é feminina. Por favor pode vir antes ou depois do pedido."
+    },
+    {
+      "id": "s10",
+      "type": "teach",
+      "target": "con gusto",
+      "pt": "por nada"
+    },
+    {
+      "id": "s11",
+      "type": "speak",
+      "target": "Un tinto sin azúcar.",
+      "pt": "Um café preto sem açúcar.",
+      "hint": "Faça o z soar como o s de sopa.",
+      "explain": "Na Colômbia, o z de azúcar tem som de s."
+    },
+    {
+      "id": "s12",
+      "type": "choose",
+      "prompt": "Depois de ouvir gracias, como responder com cortesia?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Con gusto."
+        },
+        {
+          "id": "b",
+          "text": "Mucho gusto."
+        },
+        {
+          "id": "c",
+          "text": "Por favor."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Diferencie uma apresentação de uma resposta ao agradecimento.",
+      "explain": "Con gusto equivale aqui a por nada."
+    }
+  ]
+}

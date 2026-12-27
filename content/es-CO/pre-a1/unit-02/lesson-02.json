@@ -1,0 +1,207 @@
+{
+  "id": "es-co-pre-a1-u02-l02",
+  "unitId": "es-co-pre-a1-u02",
+  "order": 2,
+  "title": "Na barraca de sucos",
+  "goal": "Escolha um recipiente e diga onde vai tomar o suco.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-co-v024",
+      "target": "el jugo",
+      "pt": "o suco",
+      "example": "Un jugo de mora, por favor.",
+      "examplePt": "Um suco de amora, por favor."
+    },
+    {
+      "id": "es-co-v025",
+      "target": "la mora",
+      "pt": "a amora",
+      "example": "Un jugo de mora.",
+      "examplePt": "Um suco de amora."
+    },
+    {
+      "id": "es-co-v026",
+      "target": "la jarra",
+      "pt": "a jarra",
+      "example": "Una jarra de jugo.",
+      "examplePt": "Uma jarra de suco."
+    },
+    {
+      "id": "es-co-v027",
+      "target": "el vaso",
+      "pt": "o copo",
+      "example": "Un vaso de jugo.",
+      "examplePt": "Um copo de suco."
+    },
+    {
+      "id": "es-co-v028",
+      "target": "para llevar",
+      "pt": "para viagem",
+      "example": "Un jugo para llevar.",
+      "examplePt": "Um suco para viagem."
+    },
+    {
+      "id": "es-co-v029",
+      "target": "para tomar aquí",
+      "pt": "para tomar aqui",
+      "example": "Un tinto para tomar aquí.",
+      "examplePt": "Um café preto para tomar aqui."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "el jugo",
+      "pt": "o suco"
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "la mora",
+      "pt": "a amora"
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "la jarra",
+      "pt": "a jarra"
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "el vaso",
+      "pt": "o copo"
+    },
+    {
+      "id": "s05",
+      "type": "tip",
+      "kind": "falso-cognato",
+      "title": "Na mesa",
+      "body": "El vaso é o copo de beber. Em português, “vaso” pode ser o recipiente de uma planta. Para servir várias pessoas, peça uma jarra."
+    },
+    {
+      "id": "s06",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Leo",
+          "target": "¿En vaso o en jarra?",
+          "pt": "No copo ou na jarra?"
+        },
+        {
+          "speaker": "Ana",
+          "target": "Un vaso de jugo de mora, por favor.",
+          "pt": "Um copo de suco de amora, por favor."
+        },
+        {
+          "speaker": "Leo",
+          "target": "¿Para llevar?",
+          "pt": "Para viagem?"
+        },
+        {
+          "speaker": "Ana",
+          "target": "Para tomar aquí.",
+          "pt": "Para tomar aqui."
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "para llevar",
+      "pt": "para viagem"
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "para tomar aquí",
+      "pt": "para tomar aqui"
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Para tomar aquí.",
+      "prompt": "Onde Ana vai beber o suco?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fora da barraca"
+        },
+        {
+          "id": "b",
+          "text": "Ela não informou"
+        },
+        {
+          "id": "c",
+          "text": "Na própria barraca"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Escute a palavra que indica lugar.",
+      "explain": "Aquí indica o local da conversa."
+    },
+    {
+      "id": "s10",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "el jugo",
+          "pt": "o suco"
+        },
+        {
+          "target": "la mora",
+          "pt": "a amora"
+        },
+        {
+          "target": "la jarra",
+          "pt": "a jarra"
+        },
+        {
+          "target": "el vaso",
+          "pt": "o copo"
+        }
+      ],
+      "hint": "Separe a fruta, a bebida e os dois recipientes.",
+      "explain": "Mora é a fruta e jugo é a bebida. Vaso é individual e jarra serve para dividir."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "O suco de amora",
+      "tokens": [
+        "mora",
+        "El",
+        "de",
+        "jugo"
+      ],
+      "answers": [
+        [
+          "El",
+          "jugo",
+          "de",
+          "mora"
+        ]
+      ],
+      "hint": "Pense na relação entre a bebida e a fruta.",
+      "explain": "De liga jugo ao nome da fruta."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Mora e jarra",
+      "body": "Em mora, toque rapidamente a ponta da língua atrás dos dentes de cima. Em jarra, tente fazê-la vibrar mais de uma vez."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Una jarra, por favor.",
+      "pt": "Uma jarra, por favor.",
+      "hint": "Solte o ar no j e vibre a língua no rr.",
+      "explain": "No rr de jarra, a ponta da língua vibra várias vezes. No r simples de mora, ela dá um toque só."
+    }
+  ]
+}
