@@ -226,11 +226,19 @@ function spanishTimes(words: Words): string[] {
 }
 
 const ptHour: Parse = (words) => {
+  if (words.length === 1 && /^\d+$/.test(words[0]!)) {
+    const value = Number(words[0]);
+    return value >= 1 && value <= 23 ? value : undefined;
+  }
   const value = ptBelow100(words);
   return value !== undefined && value >= 1 && value <= 23 ? value : undefined;
 };
 
 function ptMinutes(words: Words): number | undefined {
+  if (words.length === 1 && /^\d+$/.test(words[0]!)) {
+    const value = Number(words[0]);
+    return value > 0 && value < 60 ? value : undefined;
+  }
   if (words.length === 1 && words[0] === 'meia') return 30;
   const value = ptBelow100(words);
   return value !== undefined && value > 0 && value < 60 ? value : undefined;

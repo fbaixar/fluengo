@@ -230,6 +230,8 @@ describe('números na fala', () => {
     ['es-CO', 'cinco y media', '5 y media'],
     ['pt-BR', 'cinco e meia', '5 e meia'],
     ['pt-BR', 'quinze para as 6', 'quinze para as seis'],
+    ['pt-BR', '5:30', '5 e meia'],
+    ['pt-BR', '5:45', 'quinze para as 6'],
   ])('aceita transcrição mista em %s: %s = %s', (course, target, transcript) => {
     expect(say(course, target, transcript)).toBe('correct');
     expect(say(course, transcript, target)).toBe('correct');
