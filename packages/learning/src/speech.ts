@@ -1,5 +1,7 @@
-// Fala: o reconhecedor troca números por extenso por algarismos ("seven" vira "7").
-// Algarismo só vale pelo número de mesmo valor; palavra com palavra continua exata.
+// Fala: o reconhecedor troca o que foi dito por algarismos ("seven" vira "7", "five thirty"
+// vira "5:30"). Um bloco de algarismos vale pelas formas que uma pessoa diz: por extenso,
+// dígito a dígito, hora ou preço. Palavra com palavra continua exata, e o que não é
+// reconhecido (sinal, moeda, fração, unidade, decimal) fica para a comparação de texto.
 import type { CourseId } from '@fluengo/contracts';
 import { normalize, stripAccents } from './text.ts';
 
@@ -107,28 +109,172 @@ const parseSpanish: Parse = (words) => {
   return times && times < 1000 && tail !== undefined ? times * 1000 + tail : undefined;
 };
 
-const parsers: Record<CourseId, Parse> = { en: parseEnglish, 'es-CO': parseSpanish };
-/** Maior número por extenso aceito, em palavras. */
-const longest = 12;
+/** Chave de hora ou preço: "five thirty" e "5:30" são `t:5:30`. */
+const clock = (hour: number, minutes: number) => `t:${hour}:${String(minutes).padStart(2, '0')}`;
 
-function tokens(value: string): string[] {
-  // "2.000" e "2,000" são dois mil.
-  const joined = value.replace(/\b\d{1,3}(?:[.,]\d{3})+\b/g, (n) => n.replace(/[.,]/g, ''));
-  return stripAccents(normalize(joined)).split(' ').filter(Boolean);
+function englishTimes(words: Words): string[] {
+  const keys: string[] = [];
+  const add = (hour: Words, minutes: number | undefined) => {
+    const value = enBelow100(hour);
+    if (value && minutes !== undefined) keys.push(clock(value, minutes));
+  };
+  const [first, second] = words;
+  if (words.at(-1) === 'oclock') add(words.slice(0, -1), 0);
+  if (second === 'past' && first === 'half') add(words.slice(2), 30);
+  if (second === 'past' && first === 'quarter') add(words.slice(2), 15);
+  if (words.at(-2) === 'oh') {
+    const unit = enUnits.get(words.at(-1)!);
+    if (unit && unit < 10) add(words.slice(0, -2), unit);
+  }
+  for (let at = 1; at < words.length; at++) {
+    const minutes = enBelow100(words.slice(at));
+    if (minutes !== undefined && minutes >= 10) add(words.slice(0, at), minutes);
+  }
+  return keys;
 }
 
+const esHour: Parse = (words) =>
+  words.length === 1 && words[0] === 'una' ? 1 : esBelow100(words, esUnits);
+
+function spanishTimes(words: Words): string[] {
+  const keys: string[] = [];
+  const add = (hour: Words, minutes: number | undefined, limit = 99) => {
+    const value = esHour(hour);
+    if (value && value <= limit && minutes !== undefined) keys.push(clock(value, minutes));
+  };
+  if (words.at(-2) === 'en' && words.at(-1) === 'punto') add(words.slice(0, -2), 0, 23);
+  for (let at = 1; at < words.length; at++) {
+    const rest = words.slice(at);
+    if (rest[0] === 'y') {
+      const part = rest.slice(1);
+      const named = part.length === 1 ? { media: 30, cuarto: 15 }[part[0]!] : undefined;
+      const minutes = named ?? esBelow100(part, esCompoundUnits);
+      if (minutes && minutes < 60) add(words.slice(0, at), minutes, 23);
+    } else {
+      const minutes = esBelow100(rest, esCompoundUnits);
+      if (minutes !== undefined && minutes >= 10) add(words.slice(0, at), minutes);
+    }
+  }
+  return keys;
+}
+
+interface Language {
+  cardinal: Parse;
+  times: (words: Words) => string[];
+  digit: (word: string) => number | undefined;
+  minus: string;
+  plus: string;
+  percent: string;
+  and: string;
+  currency: [one: string, many: string];
+}
+
+const languages: Record<CourseId, Language> = {
+  en: {
+    cardinal: parseEnglish,
+    times: englishTimes,
+    // "oh" é como se dita o zero num telefone.
+    digit: (word) => (word === 'oh' ? 0 : enUnits.get(word)),
+    minus: 'minus',
+    plus: 'plus',
+    percent: 'percent',
+    and: 'and',
+    currency: ['dollar', 'dollars'],
+  },
+  'es-CO': {
+    cardinal: parseSpanish,
+    times: spanishTimes,
+    digit: (word) => esUnits.get(word),
+    minus: 'menos',
+    plus: 'más',
+    percent: 'por ciento',
+    and: 'y',
+    currency: ['peso', 'pesos'],
+  },
+};
+
+const numeric = /^\d+(?:[.,:]\d+)*$/;
+
+/** Leituras de um bloco de algarismos; sem leitura, só vale o texto idêntico. */
+function written(token: string): string[] {
+  if (/^\d+$/.test(token)) {
+    const keys = [`s:${token}`];
+    if (token === '0' || !token.startsWith('0')) {
+      keys.push(`c:${Number(token)}`);
+      const minutes = token.slice(-2);
+      if ((token.length === 3 || token.length === 4) && minutes !== '00') {
+        keys.push(clock(Number(token.slice(0, -2)), Number(minutes)));
+      }
+    }
+    return keys;
+  }
+  // "2.000" e "2,000" são sempre dois mil.
+  if (/^\d{1,3}([.,])\d{3}(\1\d{3})*$/.test(token)) {
+    return [`c:${Number(token.replace(/[.,]/g, ''))}`];
+  }
+  const time = /^(\d{1,2})([:.,])(\d{2})$/.exec(token);
+  if (!time) return [];
+  const [, hour, separator, minutes] = time;
+  const key = clock(Number(hour), Number(minutes));
+  return separator === ':' && minutes === '00' ? [key, `c:${Number(hour)}`] : [key];
+}
+
+/** Leituras de um trecho dito. */
+function spoken(words: Words, language: Language): string[] {
+  if (words.length === 1 && numeric.test(words[0]!)) return written(words[0]!);
+  const keys = language.times(words);
+  const cardinal = language.cardinal(words);
+  if (cardinal !== undefined) keys.push(`c:${cardinal}`);
+  if (words.length > 1) {
+    const sequence = words.map((w) => (/^\d$/.test(w) ? Number(w) : language.digit(w)));
+    if (sequence.every((d) => d !== undefined && d < 10)) keys.push(`s:${sequence.join('')}`);
+  }
+  return keys;
+}
+
+/** Sinais com significado viram palavras; os demais viram um marcador que só iguala a si mesmo. */
+function spellSymbols(value: string, { minus, plus, percent, and, currency }: Language): string {
+  return value
+    .replace(
+      /\$\s?(\d+(?:[.,]\d+)*)(\s*(?:dollars?|pesos?)(?!\p{L}))?/giu,
+      (_match, amount: string, unit?: string) =>
+        `${amount} ${unit ?? currency[amount === '1' ? 0 : 1]}`,
+    )
+    .replace(/(?<![\p{L}\p{M}\p{N}])[-−–](?=[\p{L}\p{N}.,])/gu, ` ${minus} `)
+    .replace(/%/g, ` ${percent} `)
+    .replace(/\+/g, ` ${plus} `)
+    .replace(/&/g, ` ${and} `)
+    .replace(
+      /(?<![\p{L}\p{N}])[.,](?=\d)|(?<=\d)\s*\/\s*(?=\d)|(?![`´])[\p{S}‰#\\/*@]/gu,
+      (mark) => ` qx${mark.trim().codePointAt(0)} `,
+    );
+}
+
+/** Palavras normalizadas; blocos de algarismos ficam como foram escritos. */
+function tokens(value: string, language: Language): string[] {
+  const parts = spellSymbols(value, language).split(
+    /(?<![\p{L}\p{N}])(\d+(?:[.,:]\d+)*)(?![\p{L}\p{N}])/u,
+  );
+  return parts.flatMap((part, i) =>
+    i % 2 === 1 ? [part] : stripAccents(normalize(part)).split(' ').filter(Boolean),
+  );
+}
+
+/** Maior trecho que diz um número, em palavras: cabe um telefone dígito a dígito. */
+const longest = 16;
+
 export function sameSpeech(target: string, transcript: string, course: CourseId): boolean {
-  const expected = tokens(target);
-  const heard = tokens(transcript);
-  const parse = parsers[course];
+  const language = languages[course];
+  const expected = tokens(target, language);
+  const heard = tokens(transcript, language);
   const seen = new Set<string>();
 
-  /** `a[i]` é algarismo e um trecho de `b` a partir de `j` diz o mesmo número. */
+  /** `a[i]` é algarismo e um trecho de `b` a partir de `j` diz o mesmo. */
   function number(a: Words, i: number, b: Words, j: number, next: (end: number) => boolean) {
-    const value = digits([a[i]!]);
-    if (value === undefined) return false;
+    if (!numeric.test(a[i]!)) return false;
+    const keys = new Set(written(a[i]!));
     for (let end = j + 1; end <= Math.min(b.length, j + longest); end++) {
-      if (parse(b.slice(j, end)) === value && next(end)) return true;
+      if (spoken(b.slice(j, end), language).some((key) => keys.has(key)) && next(end)) return true;
     }
     return false;
   }

@@ -199,3 +199,104 @@ describe('números na fala', () => {
     expect(gradeStep(type, { type: 'type', text: '7' }, 'en')).toBe('incorrect');
   });
 });
+
+// Alvos de content/005-en-pre-a1-u3-u4 e content/006-es-co-pre-a1-u3-u4.
+const spell = 'Five, three, zero.';
+const phone = 'My phone number is nine, three, five.';
+const bus = 'Ya voy. Llego en diez minutos.';
+const clock = 'Son las dos y media.';
+const blocks = 'Siga derecho dos cuadras.';
+
+describe('formas faladas de um número', () => {
+  const say = (course: 'en' | 'es-CO', target: string, transcript: string) =>
+    gradeStep({ ...sampleSteps.speak, target } as Step, { type: 'speak', transcript }, course);
+
+  it.each([
+    // dígito a dígito
+    ['en', spell, '530'],
+    ['en', spell, '5 3 0'],
+    ['en', spell, '5-3-0'],
+    ['en', spell, 'five three zero'],
+    ['en', phone, 'My phone number is 935'],
+    ['en', phone, 'my phone number is 9-3-5'],
+    ['en', 'oh five three', '053'],
+    ['en', 'five oh five', '505'],
+    ['en', 'two, one', '21'],
+    ['es-CO', 'cinco, tres, cero', '530'],
+    ['es-CO', 'cero siete', '07'],
+    // horas e preços
+    ['en', 'five thirty', '5:30'],
+    ['en', 'five thirty', '530'],
+    ['en', 'five thirty', '5.30'],
+    ['en', 'nine thirty-five', '9:35'],
+    ['en', 'nine thirty-five', '935'],
+    ['en', '9:35', 'nine thirty five'],
+    ['en', 'nine oh five', '9:05'],
+    ['en', "five o'clock", '5:00'],
+    ['en', 'half past two', '2:30'],
+    ['en', 'twenty five fifty', '25.50'],
+    ['es-CO', clock, 'son las 2:30'],
+    ['es-CO', clock, 'son las 2 y media'],
+    ['es-CO', 'Son las dos y cuarto.', 'son las 2:15'],
+    ['es-CO', 'nueve y treinta y cinco', '9:35'],
+    ['es-CO', 'nueve treinta y cinco', '935'],
+    ['es-CO', 'Es la una y media.', 'es la 1:30'],
+    ['es-CO', 'las cinco en punto', 'las 5:00'],
+    ['es-CO', 'Son las cinco.', 'son las 5:00'],
+    // alvos com número dos branches
+    ['es-CO', bus, 'ya voy llego en 10 minutos'],
+    ['es-CO', blocks, 'siga derecho 2 cuadras'],
+    // sinal, percentual e moeda que o alvo tem
+    ['es-CO', 'menos diez', '-10'],
+    ['en', 'minus twenty-one', '-21'],
+    ['en', 'twenty-one percent', '21%'],
+    ['es-CO', 'diez por ciento', '10 %'],
+    ['en', 'twenty dollars', '$20'],
+    ['es-CO', 'dos mil pesos', '$2.000'],
+    ['es-CO', 'dos mil pesos', '$ 2.000 pesos'],
+  ] as const)('aceita em %s: %s = %s', (course, target, transcript) => {
+    expect(say(course, target, transcript)).toBe('correct');
+  });
+
+  it.each([
+    // troca, omissão e sobra de dígitos
+    ['en', spell, '503'],
+    ['en', spell, '53'],
+    ['en', spell, '5300'],
+    ['en', phone, 'My phone number is 953'],
+    ['en', phone, 'My phone number is 93'],
+    ['en', 'oh five three', '53'],
+    ['en', 'seven', '07'],
+    ['en', 'twenty-one', 'two one'],
+    ['en', 'two, one', 'twenty one'],
+    ['en', 'twenty-one', '2 1'],
+    ['es-CO', 'treinta y cinco', '3005'],
+    // horas e preços errados
+    ['en', 'five thirty', '5:13'],
+    ['en', 'five thirty', '6:30'],
+    ['en', 'five thirty', '5:03'],
+    ['es-CO', clock, 'son las 2:15'],
+    ['es-CO', clock, 'son las 3:30'],
+    // sinal, percentual, moeda, fração e unidade que o alvo não tem
+    ['es-CO', bus, 'Ya voy. Llego en -10 minutos.'],
+    ['es-CO', bus, 'Ya voy. Llego en −10 minutos.'],
+    ['en', 'twenty-one', '-21'],
+    ['en', 'twenty-one', '+21'],
+    ['en', 'twenty-one', '21%'],
+    ['en', 'twenty-one', '$21'],
+    ['en', 'twenty-one', '€21'],
+    ['en', 'twenty-one', '21°'],
+    ['en', 'twenty-one', '#21'],
+    ['en', 'twenty-one', '21km'],
+    ['en', 'twenty-one', '21 km'],
+    ['en', 'one two', '1/2'],
+    ['en', 'one', '½'],
+    ['en', 'five', '.5'],
+    ['en', 'five five', '5.5'],
+    ['en', 'twenty oh oh', '2,000'],
+    ['es-CO', blocks, 'siga derecho -2 cuadras'],
+    ['en', phone, 'My phone number is -935'],
+  ] as const)('recusa em %s: %s não é %s', (course, target, transcript) => {
+    expect(say(course, target, transcript)).toBe('incorrect');
+  });
+});
