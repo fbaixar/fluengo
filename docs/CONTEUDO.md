@@ -7,11 +7,23 @@
 - `content/<curso>/stories/<slug>.json` (ver [Histórias](#histórias))
 - `content/<curso>/placement.json` (ver [Teste de nível](#teste-de-nível))
 
-`<curso>` é `en` ou `es-CO`. `<nivel>` é `pre-a1` ou `a1`. UTF-8, 2 espaços, sem campos extras.
+## Cursos
+Cada par de idiomas é um curso próprio:
+
+| pasta e `id` | `from` (idioma do aluno) | `locale` (idioma-alvo e voz) |
+|---|---|---|
+| `en` | `pt-BR` | `en-US` |
+| `es-CO` | `pt-BR` | `es-CO` |
+| `en-es` | `es-CO` | `en-US` |
+| `pt-BR` | `es-CO` | `pt-BR` |
+
+`<curso>` é um desses ids. `<nivel>` é `pre-a1` ou `a1`. UTF-8, 2 espaços, sem campos extras.
+
+Um curso novo pode ficar em construção só com `course.json`, ou com unidades ainda sem `stories/` e sem `placement.json`: histórias e banco de nível são validados quando existem, e os cursos publicados seguem com todas as regras abaixo.
 
 ```json
 // course.json
-{ "id": "en", "title": "Inglês", "locale": "en-US", "levels": ["pre-a1", "a1"] }
+{ "id": "en", "title": "Inglês", "from": "pt-BR", "locale": "en-US", "levels": ["pre-a1", "a1"] }
 
 // unit.json
 { "id": "en-pre-a1-u01", "course": "en", "level": "pre-a1", "order": 1,
@@ -27,6 +39,8 @@
 ```
 
 `review`: `draft`, `ai-reviewed` ou `native-reviewed`. Só uma pessoa nativa autoriza o último.
+
+Os campos `pt` (vocabulário, passos e glossário) e `examplePt` continuam com esse nome por compatibilidade, mas significam **texto no idioma do aluno** (`from` do curso): português em `en` e `es-CO`, espanhol em `en-es` e `pt-BR`. Não renomeie esses campos. Enunciados, pistas e explicações também usam o idioma do aluno.
 
 ## Tipos de passo
 Todo passo tem `id` (`s01`, `s02`...) e `type`. Exercícios têm `hint` (uma pista, sem entregar a resposta) e `explain` (por que a resposta é essa), em português.
@@ -51,7 +65,7 @@ Todo passo tem `id` (`s01`, `s02`...) e `type`. Exercícios têm `hint` (uma pis
 - Uma única resposta correta em `choose` e `listen`; posição da correta variada; alternativas plausíveis. Em `order` e `type`, liste todas as respostas naturais, com e sem contração.
 - A correção ignora maiúsculas, pontuação e espaços extras. Acentos e `ñ` importam para o ensino, mas a falta deles gera aviso, não erro.
 - A última lição de cada unidade é revisão e não traz conteúdo novo.
-- Português brasileiro natural, situações adultas do dia a dia, sem estereótipos. Tudo original.
+- Texto de apoio no idioma do aluno, natural, situações adultas do dia a dia, sem estereótipos. Tudo original.
 
 ## Histórias
 Um arquivo por história: `content/<curso>/stories/<slug>.json`, com slug em minúsculas, sem acento, com hífens. A tela mostra uma conversa em balões com o Flui ao lado, então o JSON leva só texto: sem HTML, cor, imagem ou posição.
@@ -80,7 +94,7 @@ Um arquivo por história: `content/<curso>/stories/<slug>.json`, com slug em min
 | `question` | Opcional em cada cena, ao menos uma na história. Passo `choose` ou `listen`, igual ao das lições, com `id` em sequência (`s01`, `s02`) |
 | `glossary` | Até 10 palavras novas, que aparecem nas falas e não foram ensinadas até `fromUnitId` |
 
-O `content:check` também recusa HTML em qualquer texto e `listen` com frase que não está nas falas da cena. No glossário, o artigo não conta: se "a key" já foi ensinada, "key" não é palavra nova.
+O `content:check` também recusa HTML em qualquer texto e `listen` com frase que não está nas falas da cena. No glossário, o artigo do idioma-alvo não conta: se "a key" já foi ensinada, "key" não é palavra nova (artigos em inglês: `a`, `an`, `the`; em espanhol: `el`, `la`, `los`, `las`, `un`, `una`, `unos`, `unas`; em português: `o`, `a`, `os`, `as`, `um`, `uma`, `uns`, `umas`).
 
 A API responde `{ story, version }`, com o SHA-256 da história servida, como nas lições; o autor não escreve `version` no arquivo.
 
@@ -113,10 +127,10 @@ Para autores: use o que as lições até `fromUnitId` ensinam e deixe o resto no
 - `questionId` começa com o curso e nunca é reaproveitado. Enunciados não se repetem.
 - 3 ou 4 opções, com ids `a`, `b`, `c`, `d` nesta ordem, uma única correta, em posição variada.
 
-- Não escreva "Não sei" nas opções. A tela mostra essa escolha sempre, separada das alternativas e sem texto que desanime; o cliente envia `{ "dontKnow": true }` no lugar de `optionId`, e conta como erro.
+- Não escreva a opção de "não sei" nas alternativas (`Não sei` para quem fala português; `No se` ou `No sé` para quem fala espanhol). A tela mostra essa escolha sempre, separada das alternativas e sem texto que desanime; o cliente envia `{ "dontKnow": true }` no lugar de `optionId`, e conta como erro.
 - **Reteste:** a API evita as perguntas da tentativa anterior da pessoa no curso, enquanto houver outras na faixa. Retira-as das faixas antes de chamar `nextPlacement`; se a faixa ficar com menos de 3, devolve algumas.
 
-Para autores: o enunciado não pode trazer a resposta nem a tradução dela, e saudação tem de combinar com a hora da cena. O enunciado se entende sozinho, em português, e cobra só o que a unidade ensina. Alternativas plausíveis, mas nenhuma que um falante também aceitaria. Ao criar uma unidade, crie a faixa dela no mesmo PR.
+Para autores: o enunciado não pode trazer a resposta nem a tradução dela, e saudação tem de combinar com a hora da cena. O enunciado se entende sozinho, no idioma do aluno (`from`), e cobra só o que a unidade ensina. Alternativas plausíveis, mas nenhuma que um falante também aceitaria. Ao criar uma unidade, crie a faixa dela no mesmo PR.
 
 ## Espanhol colombiano
 - `usted` e `tú` desde o início, explicando que variam por região e relação; `vos` só como reconhecimento (Medellín, Cali).
