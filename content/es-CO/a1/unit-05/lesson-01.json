@@ -1,0 +1,259 @@
+{
+  "id": "es-co-a1-u05-l01",
+  "unitId": "es-co-a1-u05",
+  "order": 1,
+  "title": "Uma consulta em Neiva",
+  "goal": "Explique onde dói.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-co-v131",
+      "target": "me duele",
+      "pt": "me dói",
+      "example": "Me duele aquí.",
+      "examplePt": "Dói aqui."
+    },
+    {
+      "id": "es-co-v132",
+      "target": "me duelen",
+      "pt": "me doem",
+      "example": "Me duelen los pies.",
+      "examplePt": "Estou com dor nos pés."
+    },
+    {
+      "id": "es-co-v133",
+      "target": "cabeza",
+      "pt": "cabeça",
+      "example": "Me duele la cabeza.",
+      "examplePt": "Estou com dor de cabeça."
+    },
+    {
+      "id": "es-co-v134",
+      "target": "espalda",
+      "pt": "costas",
+      "example": "Me duele la espalda.",
+      "examplePt": "Estou com dor nas costas."
+    },
+    {
+      "id": "es-co-v135",
+      "target": "pies",
+      "pt": "pés",
+      "example": "A veces me duelen los pies.",
+      "examplePt": "Às vezes meus pés doem."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Doctora",
+          "target": "Buenos días. ¿Qué le duele?",
+          "pt": "Bom dia. O que está doendo?"
+        },
+        {
+          "speaker": "Ramiro",
+          "target": "Me duele la espalda, doctora.",
+          "pt": "Estou com dor nas costas, doutora."
+        },
+        {
+          "speaker": "Doctora",
+          "target": "¿Siempre o a veces?",
+          "pt": "Sempre ou às vezes?"
+        },
+        {
+          "speaker": "Ramiro",
+          "target": "Siempre por la tarde, después del trabajo.",
+          "pt": "Sempre à tarde, depois do trabalho."
+        },
+        {
+          "speaker": "Doctora",
+          "target": "¿Le duele aquí?",
+          "pt": "Dói aqui?"
+        },
+        {
+          "speaker": "Ramiro",
+          "target": "Sí, mucho. Y también me duelen los pies.",
+          "pt": "Sim, muito. E meus pés também doem."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "me duele",
+      "pt": "me dói",
+      "note": "Me duele aquí. — Dói aqui."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "cabeza",
+      "pt": "cabeça",
+      "note": "Me duele la cabeza. — Estou com dor de cabeça."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "espalda",
+      "pt": "costas",
+      "note": "Me duele la espalda. — Estou com dor nas costas. Em português, as costas vão no plural. Aqui é singular: la espalda."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "me duelen",
+      "pt": "me doem",
+      "note": "Me duelen los pies. — Estou com dor nos pés."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "pies",
+      "pt": "pés",
+      "note": "A veces me duelen los pies. — Às vezes meus pés doem. No singular, el pie."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Quem manda é a parte do corpo",
+      "body": "O verbo concorda com o que dói: me duele la cabeza, me duelen los pies. É como me falta e me faltan. Antes da parte do corpo, use o artigo: la cabeza. Para perguntar a quem você trata por usted, diga ¿Le duele?"
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "Por la tarde me duele la cabeza. Por la noche me duelen los pies.",
+      "prompt": "O que dói à noite?",
+      "options": [
+        {
+          "id": "a",
+          "text": "As costas"
+        },
+        {
+          "id": "b",
+          "text": "Os pés"
+        },
+        {
+          "id": "c",
+          "text": "A cabeça"
+        }
+      ],
+      "answerId": "b",
+      "hint": "A fala traz dois momentos do dia, cada um com uma dor.",
+      "explain": "Por la noche me duelen los pies: à noite, são os pés que doem. A dor de cabeça vem à tarde."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "Você carregou caixas o dia todo, e agora suas costas doem. O que conta à médica?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Me duele la espalda."
+        },
+        {
+          "id": "b",
+          "text": "Me duele la cabeza."
+        },
+        {
+          "id": "c",
+          "text": "Me duelen los pies."
+        }
+      ],
+      "answerId": "a",
+      "hint": "As três frases falam de dor. Compare a parte do corpo.",
+      "explain": "La espalda são as costas. O verbo fica no singular: me duele."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "Estou com dor nos pés.",
+      "tokens": [
+        "pies",
+        "me",
+        "los",
+        "duelen"
+      ],
+      "answers": [
+        [
+          "me",
+          "duelen",
+          "los",
+          "pies"
+        ],
+        [
+          "los",
+          "pies",
+          "me",
+          "duelen"
+        ]
+      ],
+      "hint": "O verbo e o artigo estão no plural, como a parte que dói.",
+      "explain": "Duelen concorda com los pies. A ordem mais comum é me duelen los pies. Começar por los pies dá destaque a eles."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "Estou com dor de cabeça.",
+      "accepted": [
+        "Me duele la cabeza.",
+        "A mí me duele la cabeza.",
+        "Tengo dolor de cabeza.",
+        "Yo tengo dolor de cabeza.",
+        "Estoy con dolor de cabeza.",
+        "Yo estoy con dolor de cabeza.",
+        "Me está doliendo la cabeza.",
+        "La cabeza me duele.",
+        "La cabeza me está doliendo."
+      ],
+      "hint": "Pense no que você diria a um médico sobre esta parte do corpo.",
+      "explain": "Me duele fica no singular com la cabeza. Também se diz tengo dolor de cabeza."
+    },
+    {
+      "id": "s12",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "me duele",
+          "pt": "me dói"
+        },
+        {
+          "target": "me duelen",
+          "pt": "me doem"
+        },
+        {
+          "target": "cabeza",
+          "pt": "cabeça"
+        },
+        {
+          "target": "espalda",
+          "pt": "costas"
+        },
+        {
+          "target": "pies",
+          "pt": "pés"
+        }
+      ],
+      "hint": "Separe as partes do corpo dos verbos.",
+      "explain": "Me duele acompanha uma parte, como la cabeza ou la espalda. Me duelen acompanha mais de uma, como los pies."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Duele em duas sílabas",
+      "body": "Diga due-le, com ue em uma sílaba só, como em “sueco”. Em cabeza, o z tem som de s na Colômbia."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Me duele mucho la espalda.",
+      "pt": "Estou com muita dor nas costas.",
+      "hint": "Junte o u e o e de duele na mesma sílaba.",
+      "explain": "Mucho vem depois do verbo e mostra que a dor é forte."
+    }
+  ]
+}

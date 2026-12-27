@@ -1,0 +1,253 @@
+{
+  "id": "es-co-a1-u06-l01",
+  "unitId": "es-co-a1-u06",
+  "order": 1,
+  "title": "Um convite em Bogotá",
+  "goal": "Convide uma pessoa para sair.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-co-v146",
+      "target": "¿quieres ir?",
+      "pt": "quer ir? (com tú)",
+      "example": "¿Quieres ir mañana?",
+      "examplePt": "Você quer ir amanhã?"
+    },
+    {
+      "id": "es-co-v147",
+      "target": "¿quiere ir?",
+      "pt": "quer ir? (com usted)",
+      "example": "Señora, ¿quiere ir hoy?",
+      "examplePt": "Senhora, quer ir hoje?"
+    },
+    {
+      "id": "es-co-v148",
+      "target": "al cine",
+      "pt": "ao cinema",
+      "example": "Hoy voy al cine.",
+      "examplePt": "Hoje vou ao cinema."
+    },
+    {
+      "id": "es-co-v149",
+      "target": "al parque",
+      "pt": "ao parque",
+      "example": "A veces voy al parque.",
+      "examplePt": "Às vezes vou ao parque."
+    },
+    {
+      "id": "es-co-v150",
+      "target": "conmigo",
+      "pt": "comigo",
+      "example": "Mi mamá vive conmigo.",
+      "examplePt": "Minha mãe mora comigo."
+    },
+    {
+      "id": "es-co-v151",
+      "target": "el sábado",
+      "pt": "no sábado",
+      "example": "El sábado no trabajo.",
+      "examplePt": "No sábado não trabalho."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Camilo",
+          "target": "Juana, ¿quieres ir al cine conmigo?",
+          "pt": "Juana, quer ir ao cinema comigo?"
+        },
+        {
+          "speaker": "Juana",
+          "target": "¡Claro! ¿Cuándo?",
+          "pt": "Claro! Quando?"
+        },
+        {
+          "speaker": "Camilo",
+          "target": "El sábado por la tarde.",
+          "pt": "No sábado à tarde."
+        },
+        {
+          "speaker": "Juana",
+          "target": "El sábado voy al parque con mi mamá. ¿Y el viernes?",
+          "pt": "No sábado vou ao parque com minha mãe. E na sexta?"
+        },
+        {
+          "speaker": "Camilo",
+          "target": "¡Listo! El viernes a las siete.",
+          "pt": "Combinado! Na sexta, às sete."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "¿quieres ir?",
+      "pt": "quer ir? (com tú)",
+      "note": "¿Quieres ir mañana? — Você quer ir amanhã?"
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "¿quiere ir?",
+      "pt": "quer ir? (com usted)",
+      "note": "Señora, ¿quiere ir hoy? — Senhora, quer ir hoje?"
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "al cine",
+      "pt": "ao cinema",
+      "note": "Hoy voy al cine. — Hoje vou ao cinema."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "al parque",
+      "pt": "ao parque",
+      "note": "A veces voy al parque. — Às vezes vou ao parque."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "A e el viram al",
+      "body": "Depois de ir, o lugar leva a. Com lugar masculino, a e el se juntam: al cine, al parque. Com lugar feminino, nada se junta: a la oficina."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "el sábado",
+      "pt": "no sábado",
+      "note": "El sábado no trabajo. — No sábado não trabalho. Como el lunes, não leva en."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "conmigo",
+      "pt": "comigo",
+      "note": "Mi mamá vive conmigo. — Minha mãe mora comigo. É uma palavra só, como comigo. Com tú, diga contigo."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "¿Quiere ir al parque el viernes?",
+      "prompt": "Para onde é o convite?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Para o cinema"
+        },
+        {
+          "id": "b",
+          "text": "Para o parque"
+        },
+        {
+          "id": "c",
+          "text": "Para o escritório"
+        }
+      ],
+      "answerId": "b",
+      "hint": "O lugar vem logo depois de ir.",
+      "explain": "Al parque é ao parque. El viernes diz o dia."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Você quer convidar uma vizinha que trata por usted. O que diz?",
+      "options": [
+        {
+          "id": "a",
+          "text": "¿Quieres ir al cine?"
+        },
+        {
+          "id": "b",
+          "text": "Voy al cine con usted."
+        },
+        {
+          "id": "c",
+          "text": "¿Quiere ir al cine?"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Confira o tratamento e veja se a frase é mesmo um convite.",
+      "explain": "Quiere combina com usted, e quieres com tú. Voy al cine con usted conta um plano, não pergunta nada."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "Quer ir ao cinema comigo? (com tú)",
+      "tokens": [
+        "conmigo",
+        "cine",
+        "quieres",
+        "al",
+        "ir"
+      ],
+      "answers": [
+        [
+          "quieres",
+          "ir",
+          "al",
+          "cine",
+          "conmigo"
+        ],
+        [
+          "quieres",
+          "ir",
+          "conmigo",
+          "al",
+          "cine"
+        ]
+      ],
+      "hint": "O verbo que mostra a vontade vem antes de ir.",
+      "explain": "Quieres vem com ir, sem nada no meio. Conmigo pode vir antes ou depois do lugar."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "No sábado vou ao parque.",
+      "accepted": [
+        "El sábado voy al parque.",
+        "El sábado yo voy al parque.",
+        "Voy al parque el sábado.",
+        "Yo voy al parque el sábado.",
+        "Yo el sábado voy al parque.",
+        "El sábado voy a ir al parque.",
+        "El sábado yo voy a ir al parque.",
+        "Voy a ir al parque el sábado.",
+        "Yo voy a ir al parque el sábado.",
+        "Yo el sábado voy a ir al parque.",
+        "El sábado voy para el parque.",
+        "El sábado yo voy para el parque.",
+        "Voy para el parque el sábado.",
+        "Yo voy para el parque el sábado.",
+        "Yo el sábado voy para el parque.",
+        "Voy el sábado al parque.",
+        "Yo voy el sábado al parque.",
+        "Voy a ir el sábado al parque.",
+        "Yo voy a ir el sábado al parque."
+      ],
+      "hint": "O dia leva só o artigo, como em el lunes.",
+      "explain": "El sábado vai sem en. Al junta a e el antes de parque. Na Colômbia, também se ouve voy para el parque."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "O u de quieres não soa",
+      "body": "Em quieres e quiere, o qu tem som de k: diga kie-res, com ie em uma sílaba só. O s do final mostra que a conversa é com tú."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "¿Quieres ir al cine el sábado?",
+      "pt": "Quer ir ao cinema no sábado?",
+      "hint": "Faça soar o s no fim de quieres.",
+      "explain": "Quieres ir faz o convite, al cine diz o lugar, e el sábado diz o dia."
+    }
+  ]
+}

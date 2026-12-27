@@ -1,0 +1,294 @@
+{
+  "id": "es-co-a1-u05-l04",
+  "unitId": "es-co-a1-u05",
+  "order": 4,
+  "title": "Revisão · Na recepção da clínica",
+  "goal": "Descreva a queixa na recepção.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-co-v142",
+      "target": "turno",
+      "pt": "senha, vez",
+      "example": "Tengo el turno diez.",
+      "examplePt": "Estou com a senha dez."
+    },
+    {
+      "id": "es-co-v140",
+      "target": "desde ayer",
+      "pt": "desde ontem",
+      "example": "Me duele la espalda desde ayer.",
+      "examplePt": "Estou com dor nas costas desde ontem."
+    },
+    {
+      "id": "es-co-v131",
+      "target": "me duele",
+      "pt": "me dói",
+      "example": "Me duele aquí.",
+      "examplePt": "Dói aqui."
+    },
+    {
+      "id": "es-co-v133",
+      "target": "cabeza",
+      "pt": "cabeça",
+      "example": "Me duele la cabeza.",
+      "examplePt": "Estou com dor de cabeça."
+    },
+    {
+      "id": "es-co-v136",
+      "target": "tengo fiebre",
+      "pt": "estou com febre",
+      "example": "Hoy tengo fiebre.",
+      "examplePt": "Hoje estou com febre."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Recepção",
+          "target": "Turno diez, por favor.",
+          "pt": "Senha dez, por favor."
+        },
+        {
+          "speaker": "Álvaro",
+          "target": "Soy yo. Buenas tardes.",
+          "pt": "Sou eu. Boa tarde."
+        },
+        {
+          "speaker": "Recepção",
+          "target": "Buenas tardes. ¿Qué tiene?",
+          "pt": "Boa tarde. O que o senhor está sentindo?"
+        },
+        {
+          "speaker": "Álvaro",
+          "target": "Me duele la cabeza desde ayer, y hoy tengo fiebre.",
+          "pt": "Estou com dor de cabeça desde ontem, e hoje estou com febre."
+        },
+        {
+          "speaker": "Recepção",
+          "target": "¿También tiene tos?",
+          "pt": "Também está com tosse?"
+        },
+        {
+          "speaker": "Álvaro",
+          "target": "No, tos no.",
+          "pt": "Não, tosse não."
+        },
+        {
+          "speaker": "Recepção",
+          "target": "Listo. El médico lo llama en diez minutos.",
+          "pt": "Certo. O médico chama o senhor em dez minutos."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "choose",
+      "prompt": "O que começou hoje?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A dor de cabeça"
+        },
+        {
+          "id": "b",
+          "text": "A tosse"
+        },
+        {
+          "id": "c",
+          "text": "A febre"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Álvaro liga cada queixa a um momento. Releia a resposta mais longa dele.",
+      "explain": "Hoy tengo fiebre: a febre é de hoje. A dor de cabeça vem desde ayer."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "me duele",
+      "pt": "me dói",
+      "note": "Me duele aquí. — Dói aqui."
+    },
+    {
+      "id": "s04",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "turno",
+          "pt": "senha, vez"
+        },
+        {
+          "target": "desde ayer",
+          "pt": "desde ontem"
+        },
+        {
+          "target": "me duele",
+          "pt": "me dói"
+        },
+        {
+          "target": "cabeza",
+          "pt": "cabeça"
+        },
+        {
+          "target": "tengo fiebre",
+          "pt": "estou com febre"
+        }
+      ],
+      "hint": "Lembre a conversa de Álvaro, da senha até os sintomas.",
+      "explain": "Turno é a senha. Me duele fala da dor, tengo fiebre fala da febre, e desde ayer diz desde quando."
+    },
+    {
+      "id": "s05",
+      "type": "listen",
+      "target": "Mi mamá tiene fiebre. Yo tengo mareo.",
+      "prompt": "O que a pessoa que fala está sentindo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tontura"
+        },
+        {
+          "id": "b",
+          "text": "Febre"
+        },
+        {
+          "id": "c",
+          "text": "Tosse"
+        }
+      ],
+      "answerId": "a",
+      "hint": "São duas pessoas. Preste atenção a quem aparece em cada frase.",
+      "explain": "Yo tengo mareo: quem fala está com tontura. A febre é da mãe."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Dor ou sintoma?",
+      "body": "Para dizer onde dói, use me duele e a parte do corpo: me duele la cabeza. Para um sintoma como febre ou tosse, use tengo: tengo fiebre. Desde ayer combina com os dois."
+    },
+    {
+      "id": "s07",
+      "type": "order",
+      "pt": "Estou com febre desde ontem.",
+      "tokens": [
+        "ayer",
+        "fiebre",
+        "desde",
+        "tengo"
+      ],
+      "answers": [
+        [
+          "tengo",
+          "fiebre",
+          "desde",
+          "ayer"
+        ],
+        [
+          "desde",
+          "ayer",
+          "tengo",
+          "fiebre"
+        ]
+      ],
+      "hint": "Desde fica junto da palavra que diz quando começou.",
+      "explain": "Tengo fica no presente porque a febre continua. Desde ayer pode vir depois ou antes."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "Estou com dor de cabeça desde ontem.",
+      "accepted": [
+        "Me duele la cabeza desde ayer.",
+        "Desde ayer me duele la cabeza.",
+        "A mí me duele la cabeza desde ayer.",
+        "Desde ayer a mí me duele la cabeza.",
+        "Tengo dolor de cabeza desde ayer.",
+        "Desde ayer tengo dolor de cabeza.",
+        "Yo tengo dolor de cabeza desde ayer.",
+        "Desde ayer yo tengo dolor de cabeza.",
+        "Estoy con dolor de cabeza desde ayer.",
+        "Desde ayer estoy con dolor de cabeza.",
+        "Yo estoy con dolor de cabeza desde ayer.",
+        "Desde ayer yo estoy con dolor de cabeza.",
+        "Me está doliendo la cabeza desde ayer.",
+        "Desde ayer me está doliendo la cabeza.",
+        "La cabeza me duele desde ayer.",
+        "Desde ayer la cabeza me duele.",
+        "La cabeza me está doliendo desde ayer.",
+        "Desde ayer la cabeza me está doliendo.",
+        "Me duele desde ayer la cabeza.",
+        "Tengo desde ayer dolor de cabeza.",
+        "Estoy desde ayer con dolor de cabeza.",
+        "Llevo desde ayer con dolor de cabeza."
+      ],
+      "hint": "Junte a dor e o momento em que ela começou.",
+      "explain": "Me duele la cabeza diz onde dói, e desde ayer diz desde quando. O verbo fica no presente."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Tengo el turno diez. Me duele la espalda desde el viernes.",
+      "prompt": "Desde quando as costas doem?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Desde segunda-feira"
+        },
+        {
+          "id": "b",
+          "text": "Desde sexta-feira"
+        },
+        {
+          "id": "c",
+          "text": "Desde ontem"
+        }
+      ],
+      "answerId": "b",
+      "hint": "O número da senha não responde à pergunta. Ouça até o fim.",
+      "explain": "Desde el viernes é desde sexta-feira. Diez é o número da senha."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Duele e fiebre",
+      "body": "Em duele, o ue fica em uma sílaba só: due-le. Em fiebre, o ie também: fie-bre. Nos dois casos, a força está no e."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "Você chega sem hora marcada, e a clínica atende por ordem de chegada. O que pede?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Una cita para el lunes, por favor."
+        },
+        {
+          "id": "b",
+          "text": "El recibo, por favor."
+        },
+        {
+          "id": "c",
+          "text": "Un turno, por favor."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Pense no que mostra o seu lugar na fila de hoje.",
+      "explain": "El turno é a senha de quem espera na fila. Una cita é um horário marcado."
+    },
+    {
+      "id": "s12",
+      "type": "speak",
+      "target": "Me duele la cabeza desde ayer.",
+      "pt": "Estou com dor de cabeça desde ontem.",
+      "hint": "Diga a frase em dois blocos: a dor e o tempo.",
+      "explain": "Desde ayer diz quando a dor começou, e me duele mostra que ela continua."
+    }
+  ]
+}
