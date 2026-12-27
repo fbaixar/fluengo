@@ -1,0 +1,183 @@
+{
+  "id": "es-co-pre-a1-u02-l03",
+  "unitId": "es-co-pre-a1-u02",
+  "order": 3,
+  "title": "Na hora de pagar",
+  "goal": "Confira um preço em pesos e informe a forma de pagamento.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-co-v030",
+      "target": "¿Cuánto vale?",
+      "pt": "Quanto custa?",
+      "example": "¿Cuánto vale el jugo?",
+      "examplePt": "Quanto custa o suco?"
+    },
+    {
+      "id": "es-co-v031",
+      "target": "mil pesos",
+      "pt": "mil pesos",
+      "example": "Vale mil pesos.",
+      "examplePt": "Custa mil pesos."
+    },
+    {
+      "id": "es-co-v032",
+      "target": "dos mil pesos",
+      "pt": "dois mil pesos",
+      "example": "Son dos mil pesos.",
+      "examplePt": "São dois mil pesos."
+    },
+    {
+      "id": "es-co-v033",
+      "target": "en efectivo",
+      "pt": "em dinheiro",
+      "example": "Pago en efectivo.",
+      "examplePt": "Pago em dinheiro."
+    },
+    {
+      "id": "es-co-v034",
+      "target": "con tarjeta",
+      "pt": "com cartão",
+      "example": "Pago con tarjeta.",
+      "examplePt": "Pago com cartão."
+    },
+    {
+      "id": "es-co-v035",
+      "target": "pago",
+      "pt": "pago",
+      "example": "Pago en efectivo.",
+      "examplePt": "Pago em dinheiro."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "¿Cuánto vale?",
+      "pt": "Quanto custa?"
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "mil pesos",
+      "pt": "mil pesos"
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "dos mil pesos",
+      "pt": "dois mil pesos"
+    },
+    {
+      "id": "s04",
+      "type": "listen",
+      "target": "Dos mil pesos.",
+      "prompt": "Quanto custa a arepa nesta cena?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dois mil pesos"
+        },
+        {
+          "id": "b",
+          "text": "Mil pesos"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Confira se há um número antes de mil.",
+      "explain": "Dos multiplica mil por dois."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "en efectivo",
+      "pt": "em dinheiro"
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "con tarjeta",
+      "pt": "com cartão"
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "pago",
+      "pt": "pago"
+    },
+    {
+      "id": "s08",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Luis",
+          "target": "¿Cuánto vale la arepa?",
+          "pt": "Quanto custa a arepa?"
+        },
+        {
+          "speaker": "Luz",
+          "target": "Dos mil pesos.",
+          "pt": "Dois mil pesos."
+        },
+        {
+          "speaker": "Luis",
+          "target": "Pago en efectivo.",
+          "pt": "Pago em dinheiro."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Como você paga?",
+      "body": "Com dinheiro em espécie, diga en efectivo. Antes de tarjeta, use con. O verbo pago já indica quem está falando."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "Dois mil pesos",
+      "tokens": [
+        "pesos",
+        "mil",
+        "Dos"
+      ],
+      "answers": [
+        [
+          "Dos",
+          "mil",
+          "pesos"
+        ]
+      ],
+      "hint": "Deixe o nome da moeda para o fim.",
+      "explain": "Em espanhol, mil não varia depois de dos."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "Luis só tem notas e moedas. Qual fala serve?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pago con tarjeta."
+        },
+        {
+          "id": "b",
+          "text": "Pago en efectivo."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Pense na forma de pagamento disponível.",
+      "explain": "Efectivo inclui notas e moedas."
+    },
+    {
+      "id": "s12",
+      "type": "speak",
+      "target": "Pago con tarjeta.",
+      "pt": "Pago com cartão.",
+      "hint": "Solte um pouco de ar no j.",
+      "explain": "Tarjeta tem a sílaba forte no meio."
+    }
+  ]
+}

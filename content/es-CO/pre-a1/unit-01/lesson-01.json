@@ -1,0 +1,182 @@
+{
+  "id": "es-co-pre-a1-u01-l01",
+  "unitId": "es-co-pre-a1-u01",
+  "order": 1,
+  "title": "No elevador",
+  "goal": "Cumprimente uma vizinha e pergunte como ela está.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-co-v001",
+      "target": "Buenos días",
+      "pt": "Bom dia",
+      "example": "Buenos días, Luz.",
+      "examplePt": "Bom dia, Luz."
+    },
+    {
+      "id": "es-co-v002",
+      "target": "Hola",
+      "pt": "Oi",
+      "example": "¡Hola, Juan!",
+      "examplePt": "Oi, Juan!"
+    },
+    {
+      "id": "es-co-v003",
+      "target": "¿Cómo está usted?",
+      "pt": "Como vai o senhor ou a senhora?",
+      "example": "Ana, ¿cómo está usted?",
+      "examplePt": "Ana, como a senhora vai?"
+    },
+    {
+      "id": "es-co-v004",
+      "target": "¿Cómo estás tú?",
+      "pt": "Como você está?",
+      "example": "¿Y cómo estás tú?",
+      "examplePt": "E você, como está?"
+    },
+    {
+      "id": "es-co-v005",
+      "target": "Muy bien",
+      "pt": "Muito bem",
+      "example": "Muy bien, gracias.",
+      "examplePt": "Muito bem, obrigado."
+    },
+    {
+      "id": "es-co-v006",
+      "target": "Gracias",
+      "pt": "Obrigado ou obrigada",
+      "example": "Gracias, Luis.",
+      "examplePt": "Obrigada, Luis."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Buenos días",
+      "pt": "Bom dia"
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Hola",
+      "pt": "Oi"
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "¿Cómo está usted?",
+      "pt": "Como vai o senhor ou a senhora?"
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "¿Cómo estás tú?",
+      "pt": "Como você está?"
+    },
+    {
+      "id": "s05",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Dois jeitos de dizer você",
+      "body": "Na Colômbia, a escolha depende da região e da relação. Usted pode indicar respeito ou proximidade. Com tú, ouça o s de estás. Com usted, diga está."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Muy bien",
+      "pt": "Muito bem"
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "Gracias",
+      "pt": "Obrigado ou obrigada"
+    },
+    {
+      "id": "s08",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Luz",
+          "target": "Buenos días. ¿Cómo está usted?",
+          "pt": "Bom dia. Como o senhor vai?"
+        },
+        {
+          "speaker": "Luis",
+          "target": "Muy bien, gracias. ¿Cómo está usted?",
+          "pt": "Muito bem, obrigado. Como a senhora vai?"
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "¿Cómo está usted?",
+      "prompt": "Qual tratamento você ouviu?",
+      "options": [
+        {
+          "id": "a",
+          "text": "tú"
+        },
+        {
+          "id": "b",
+          "text": "usted"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Ouça a última palavra.",
+      "explain": "Está combina com usted."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "Bom dia",
+      "tokens": [
+        "días",
+        "Buenos"
+      ],
+      "answers": [
+        [
+          "Buenos",
+          "días"
+        ]
+      ],
+      "hint": "Comece pela qualidade do dia.",
+      "explain": "Em espanhol, as duas palavras ficam no plural."
+    },
+    {
+      "id": "s11",
+      "type": "speak",
+      "target": "Hola, ¿cómo estás tú?",
+      "pt": "Oi, como você está?",
+      "hint": "Deixe o s aparecer antes de tú.",
+      "explain": "Estás marca a forma de tú."
+    },
+    {
+      "id": "s12",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Buenos días",
+          "pt": "Bom dia"
+        },
+        {
+          "target": "Hola",
+          "pt": "Oi"
+        },
+        {
+          "target": "Muy bien",
+          "pt": "Muito bem"
+        },
+        {
+          "target": "Gracias",
+          "pt": "Obrigado ou obrigada"
+        }
+      ],
+      "hint": "Separe os cumprimentos da resposta e do agradecimento.",
+      "explain": "Buenos días indica a manhã. Hola serve a qualquer hora."
+    }
+  ]
+}

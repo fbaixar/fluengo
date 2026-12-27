@@ -1,0 +1,222 @@
+{
+  "id": "es-co-pre-a1-u01-l04",
+  "unitId": "es-co-pre-a1-u01",
+  "order": 4,
+  "title": "Revisão · Café com colegas",
+  "goal": "Apresente-se e identifique onde uma colega mora.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-co-v001",
+      "target": "Buenos días",
+      "pt": "Bom dia",
+      "example": "Buenos días, Luz.",
+      "examplePt": "Bom dia, Luz."
+    },
+    {
+      "id": "es-co-v003",
+      "target": "¿Cómo está usted?",
+      "pt": "Como vai o senhor ou a senhora?",
+      "example": "Ana, ¿cómo está usted?",
+      "examplePt": "Ana, como a senhora vai?"
+    },
+    {
+      "id": "es-co-v007",
+      "target": "Me llamo",
+      "pt": "Eu me chamo",
+      "example": "Me llamo Julia.",
+      "examplePt": "Eu me chamo Julia."
+    },
+    {
+      "id": "es-co-v010",
+      "target": "Mucho gusto",
+      "pt": "Prazer",
+      "example": "Mucho gusto, Julia.",
+      "examplePt": "Prazer, Julia."
+    },
+    {
+      "id": "es-co-v014",
+      "target": "Soy de",
+      "pt": "Sou de",
+      "example": "Soy de Brasil.",
+      "examplePt": "Sou do Brasil."
+    },
+    {
+      "id": "es-co-v015",
+      "target": "Vivo en",
+      "pt": "Moro em",
+      "example": "Vivo en Cali.",
+      "examplePt": "Moro em Cali."
+    },
+    {
+      "id": "es-co-v017",
+      "target": "Hasta luego",
+      "pt": "Até logo",
+      "example": "Hasta luego, Ana.",
+      "examplePt": "Até logo, Ana."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Julia",
+          "target": "Buenos días. Me llamo Julia.",
+          "pt": "Bom dia. Eu me chamo Julia."
+        },
+        {
+          "speaker": "Luis",
+          "target": "Mucho gusto. ¿De dónde es usted?",
+          "pt": "Prazer. De onde a senhora é?"
+        },
+        {
+          "speaker": "Julia",
+          "target": "Soy de Cali. Vivo en Bogotá.",
+          "pt": "Sou de Cali. Moro em Bogotá."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "choose",
+      "prompt": "Qual é a cidade de origem de Julia?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bogotá"
+        },
+        {
+          "id": "b",
+          "text": "Cali"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Separe o lugar de onde ela é do lugar onde vive.",
+      "explain": "Soy de apresenta a origem."
+    },
+    {
+      "id": "s03",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Buenos días",
+          "pt": "Bom dia"
+        },
+        {
+          "target": "Me llamo",
+          "pt": "Eu me chamo"
+        },
+        {
+          "target": "Mucho gusto",
+          "pt": "Prazer"
+        },
+        {
+          "target": "Hasta luego",
+          "pt": "Até logo"
+        }
+      ],
+      "hint": "Pense na ordem de uma conversa, da chegada à saída.",
+      "explain": "Me llamo introduz o nome e mucho gusto reage à apresentação."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "¿Cómo está usted?",
+      "pt": "Como vai o senhor ou a senhora?"
+    },
+    {
+      "id": "s05",
+      "type": "listen",
+      "target": "¿Cómo está usted?",
+      "prompt": "Na gravação, o que a pessoa quer saber?",
+      "options": [
+        {
+          "id": "a",
+          "text": "O nome"
+        },
+        {
+          "id": "b",
+          "text": "A origem"
+        },
+        {
+          "id": "c",
+          "text": "Como a pessoa está"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Ouça o verbo antes do tratamento.",
+      "explain": "Está pergunta pelo estado da pessoa."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "Moro em Bogotá.",
+      "tokens": [
+        "en",
+        "Bogotá",
+        "Vivo"
+      ],
+      "answers": [
+        [
+          "Vivo",
+          "en",
+          "Bogotá"
+        ],
+        [
+          "en",
+          "Bogotá",
+          "Vivo"
+        ]
+      ],
+      "hint": "Coloque a preposição junto da cidade.",
+      "explain": "Vivo pede en para indicar lugar."
+    },
+    {
+      "id": "s07",
+      "type": "speak",
+      "target": "Me llamo Julia.",
+      "pt": "Eu me chamo Julia.",
+      "hint": "Faça um único som para ll.",
+      "explain": "Llamo tem duas sílabas."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "Vivo en",
+      "pt": "Moro em"
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "Você quer saber o nome de um colega usando tú.",
+      "options": [
+        {
+          "id": "a",
+          "text": "¿Cómo te llamas?"
+        },
+        {
+          "id": "b",
+          "text": "¿Cómo se llama?"
+        },
+        {
+          "id": "c",
+          "text": "¿Cómo estás tú?"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Identifique a pergunta sobre nome e confira o tratamento.",
+      "explain": "Te llamas é a combinação de tú."
+    },
+    {
+      "id": "s10",
+      "type": "speak",
+      "target": "Hasta luego.",
+      "pt": "Até logo.",
+      "hint": "Comece pela vogal.",
+      "explain": "O h não tem som."
+    }
+  ]
+}
