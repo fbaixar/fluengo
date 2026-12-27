@@ -1,5 +1,11 @@
 // Tudo o que o visitante faz fica neste módulo, no próprio aparelho. Os eventos já estão no
 // formato de POST /progress/sync, para subirem quando houver conta.
+//
+// Não há valor compartilhado entre abas: cada evento tem a sua chave, por `eventId`, escrita uma
+// vez com o que ele muda no mesmo valor; cada sessão tem a chave da lição, cada meta a do curso e o
+// curso escolhido a dele. O livro, as palavras e a agenda de revisão são a reunião desses
+// registros, refeita pelas regras de `learning`. Depois que o servidor responde, o evento sai da
+// chave e o resto fica.
 import {
   courseIdSchema,
   ledgerEntrySchema,
@@ -38,7 +44,12 @@ import {
   type StudyEvent,
 } from '@fluengo/learning';
 
-const key = 'fluengo.guest.v1';
+/** Chave do curso (`{ course }`) e começo das outras chaves do visitante. */
+export const guestStorageKey = 'fluengo.guest.v1';
+const sessionPrefix = `${guestStorageKey}.session.`;
+const eventPrefix = `${guestStorageKey}.event.`;
+/** Meta semanal de cada curso. Só neste aparelho: o envio não tem evento para ela. */
+const goalPrefix = `${guestStorageKey}.goal.`;
 /** Limite de eventos por lote no contrato. */
 const batchSize = 200;
 /** A mesma meta inicial do servidor. */
@@ -52,23 +63,29 @@ export type ReviewRequest = {
   text: string;
   occurredAt: string;
 };
-interface Data {
-  course?: CourseId;
-  sessions: Record<string, unknown>;
-  events: SyncEvent[];
-  ledger: LedgerEntry[];
-  words: StudiedWord[];
-  /** Meta semanal de cada curso. Só neste aparelho: o envio não tem evento para ela. */
-  goals: Partial<Record<CourseId, number>>;
-}
 
-const empty = (): Data => ({
-  sessions: {},
-  events: [],
-  ledger: [],
-  words: [],
-  goals: {},
-});
+type StudyEntry = Extract<LedgerEntry, { kind: 'lesson' | 'review' | 'story' }>;
+type Command = Extract<SyncEvent, { kind: 'buy' | 'feed' | 'wear' | 'name' }>;
+type Word = Pick<Vocabulary, 'id' | 'target' | 'pt'>;
+
+/** O que um evento muda no aparelho; fica mesmo depois de o evento sair. */
+type Change =
+  | {
+      entry: StudyEntry;
+      zone: string;
+      /** Palavras que a lição põe na revisão. */
+      words?: Word[];
+      /** Resposta de revisão certa ou quase. */
+      correct?: boolean;
+    }
+  | { command: Command };
+
+interface GuestRecord {
+  /** Posição estável entre abas: hora de criação e ordem de inclusão. */
+  order: string;
+  event?: SyncEvent;
+  study?: Change;
+}
 
 /** Recusa das regras de `learning`, com o mesmo código que a API daria. */
 export class Refused extends Error {
@@ -91,40 +108,126 @@ const refusalCodes: Record<Extract<CommandResult, { ok: false }>['reason'], stri
   name: 'NAME_REFUSED',
 };
 
-const isWord = (w: unknown): w is StudiedWord => {
-  const word = w as Partial<StudiedWord> | null;
-  return (
-    !!word &&
-    courseIdSchema.safeParse(word.course).success &&
-    [word.itemId, word.target, word.pt, word.dueOn].every((v) => typeof v === 'string') &&
-    typeof word.box === 'number'
-  );
+const isWord = (w: unknown): w is Word => {
+  const word = w as Partial<Word> | null;
+  return !!word && [word.id, word.target, word.pt].every((v) => typeof v === 'string');
 };
-/** Item inválido sai sozinho: um estrago não leva o resto do progresso. */
-function valid<T>(list: unknown, schema: { safeParse(v: unknown): { data?: T } }): T[] {
-  if (!Array.isArray(list)) return [];
-  return list.flatMap((item) => {
-    const { data } = schema.safeParse(item);
-    return data === undefined ? [] : [data];
-  });
+
+function parseChange(raw: unknown): Change | undefined {
+  const saved = raw as {
+    entry?: unknown;
+    zone?: unknown;
+    words?: unknown;
+    correct?: unknown;
+    command?: unknown;
+  } | null;
+  const command = syncEventSchema.safeParse(saved?.command).data;
+  if (command) {
+    const { kind } = command;
+    return kind === 'buy' || kind === 'feed' || kind === 'wear' || kind === 'name'
+      ? { command }
+      : undefined;
+  }
+  const entry = ledgerEntrySchema.safeParse(saved?.entry).data;
+  const zone = saved?.zone;
+  if (typeof zone !== 'string') return undefined;
+  if (entry?.kind !== 'lesson' && entry?.kind !== 'review' && entry?.kind !== 'story')
+    return undefined;
+  return {
+    entry,
+    zone,
+    ...(Array.isArray(saved!.words) && { words: saved!.words.filter(isWord) }),
+    ...(typeof saved!.correct === 'boolean' && { correct: saved!.correct }),
+  };
 }
 
-function parse(raw: string | null): Data {
-  if (!raw) return empty();
+function parseRecord(raw: string | null): GuestRecord | undefined {
   try {
-    const saved = JSON.parse(raw) as Partial<Record<keyof Data, unknown>>;
-    const course = courseIdSchema.safeParse(saved.course).data;
-    return {
-      ...(course && { course }),
-      sessions: { ...(saved.sessions as Record<string, unknown> | undefined) },
-      events: valid(saved.events, syncEventSchema),
-      ledger: valid(saved.ledger, ledgerEntrySchema),
-      words: Array.isArray(saved.words) ? saved.words.filter(isWord) : [],
-      goals: { ...(saved.goals as Data['goals'] | undefined) },
-    };
+    const saved = JSON.parse(raw ?? 'null') as {
+      order?: unknown;
+      event?: unknown;
+      study?: unknown;
+    } | null;
+    if (typeof saved?.order !== 'string') return undefined;
+    const event = syncEventSchema.safeParse(saved.event).data;
+    const study = parseChange(saved.study);
+    return { order: saved.order, ...(event && { event }), ...(study && { study }) };
   } catch {
-    return empty();
+    return undefined;
   }
+}
+
+function studyEvent(entry: StudyEntry): StudyEvent {
+  const { eventId, occurredAt, course } = entry;
+  const base = { eventId, occurredAt, course };
+  if (entry.kind === 'lesson') return { ...base, kind: 'lesson', lessonId: entry.lessonId };
+  if (entry.kind === 'review') return { ...base, kind: 'review', itemId: entry.itemId };
+  return { ...base, kind: 'story', storyId: entry.storyId };
+}
+
+function runCommand(ledger: LedgerEntry[], command: Command): CommandResult {
+  if (command.kind === 'buy') return buy(ledger, command);
+  if (command.kind === 'feed') return feed(ledger, command);
+  if (command.kind === 'wear') return wear(ledger, command);
+  return rename(ledger, command);
+}
+
+/**
+ * Cada lançamento é refeito pelas regras sobre os anteriores: a mesma lição concluída em duas abas
+ * não vale duas primeiras vezes, nem o bônus da unidade sai em dobro, nem a segunda compra passa sem
+ * sementes. A revisão vale uma vez por item e por dia; antes do vencimento, não anda.
+ */
+function replay(records: GuestRecord[]) {
+  let ledger: LedgerEntry[] = [];
+  const words = new Map<string, StudiedWord>();
+  for (const { study } of records) {
+    if (!study) continue;
+    try {
+      if ('command' in study) {
+        const result = runCommand(ledger, study.command);
+        if (result.ok) ledger = result.ledger;
+        continue;
+      }
+      const { entry, zone } = study;
+      const day = localDay(entry.occurredAt, zone);
+      const repeated =
+        entry.kind === 'review' &&
+        ledger.some((e) => e.kind === 'review' && e.itemId === entry.itemId && e.day === day);
+      if (repeated) continue;
+      const units =
+        entry.kind === 'lesson' && entry.completedUnitId
+          ? [{ id: entry.completedUnitId, course: entry.course, lessons: [entry.lessonId] }]
+          : [];
+      const result = recordStudy(ledger, studyEvent(entry), {
+        timeZone: zone,
+        units,
+        items: shopCatalog,
+      });
+      if (!result.ok) continue;
+      ledger = result.ledger;
+      for (const { id, target, pt } of study.words ?? []) {
+        const key = `${entry.course}.${id}`;
+        if (!words.has(key))
+          words.set(key, { ...newCard(id, day), course: entry.course, target, pt });
+      }
+      if (entry.kind === 'review') {
+        const key = `${entry.course}.${entry.itemId}`;
+        const word = words.get(key);
+        if (word && day >= word.dueOn)
+          words.set(key, { ...word, ...reviewCard(word, study.correct === true, day) });
+      }
+    } catch {
+      // Fuso estragado no aparelho: só este lançamento fica de fora.
+    }
+  }
+  return { ledger, words: [...words.values()] };
+}
+let lastTime = 0;
+let sequence = 0;
+function nextOrder(): string {
+  lastTime = Math.max(Date.now(), lastTime);
+  sequence += 1;
+  return `${lastTime.toString(36).padStart(11, '0')}-${sequence.toString(36).padStart(7, '0')}`;
 }
 
 /** `crypto.randomUUID` só existe em contexto seguro; a prévia em rede local é http. */
@@ -156,102 +259,149 @@ export function createGuestStore(
   storage: Storage | undefined = deviceStorage(),
   now: () => Date = () => new Date(),
 ) {
-  /** Mudanças que ainda não chegaram ao aparelho, na ordem em que foram feitas. */
-  let pending: ((data: Data) => void)[] = [];
-  /** Último conteúdo lido ou gravado: é o que se mostra enquanto a leitura falha. */
-  let known: string | null = null;
-
   /**
-   * Lê o aparelho, aplica o pendente por cima e tenta gravar. Sem conseguir ler, não grava:
-   * escrever sobre um conteúdo desconhecido apagaria o histórico.
+   * Gravações que ainda não couberam no aparelho. `before` é o que a chave tinha quando foi feita:
+   * se outra aba gravou nela depois, vale a da outra. `undefined` quando não deu para ler.
    */
-  function sync(): { data: Data; saved: boolean } {
-    let readable = true;
+  const pending = new Map<string, { value: string | null; before: string | null | undefined }>();
+  /** Último conteúdo visto de cada chave: é o que se mostra enquanto a leitura falha. */
+  const known = new Map<string, string>();
+
+  /** `undefined` quando não deu para ler. */
+  function disk(key: string): string | null | undefined {
     try {
-      known = storage!.getItem(key);
+      const raw = storage!.getItem(key);
+      if (raw === null) known.delete(key);
+      else known.set(key, raw);
+      return raw;
     } catch {
-      readable = false;
+      return undefined;
     }
-    const data = parse(known);
-    for (const change of pending) change(data);
-    if (readable && pending.length > 0) {
+  }
+
+  /** Sem conseguir ler, não grava: o que está lá é desconhecido. */
+  function flush() {
+    for (const [key, { value, before }] of pending) {
+      const current = disk(key);
+      if (current === undefined) continue;
+      if (before !== undefined && current !== before) {
+        pending.delete(key);
+        continue;
+      }
       try {
-        const next = JSON.stringify(data);
-        storage!.setItem(key, next);
-        known = next;
-        pending = [];
+        if (value === null) storage!.removeItem(key);
+        else storage!.setItem(key, value);
+        pending.delete(key);
       } catch {
         // Fica pendente para a próxima leitura ou gravação.
       }
     }
-    return { data, saved: readable && pending.length === 0 };
   }
 
-  const read = () => sync().data;
-
-  /** `change` pode ser reaplicada sobre dados mais novos: nada de id ou hora gerados dentro dela. */
-  function write(change: (data: Data) => void) {
-    pending.push(change);
-    sync();
+  function put(key: string, value: string | null) {
+    const before = pending.has(key) ? pending.get(key)!.before : disk(key);
+    pending.set(key, { value, before });
+    flush();
   }
 
-  const add = (data: Data, event: SyncEvent) => {
-    if (data.events.some((item) => item.eventId === event.eventId)) return;
-    data.events.push(syncEventSchema.parse(event));
-  };
+  function get(key: string): string | null {
+    const change = pending.get(key);
+    if (change) return change.value;
+    const raw = disk(key);
+    return raw === undefined ? (known.get(key) ?? null) : raw;
+  }
 
-  /** Lança a atividade no livro com as regras de `learning` e devolve o XP que ela rendeu. */
-  function study(data: Data, event: StudyEvent, units: StudyContext['units']) {
-    const result = recordStudy(data.ledger, event, {
-      timeZone: timeZone(),
-      units,
-      items: shopCatalog,
-    });
-    if (!result.ok) return 0;
-    data.ledger = result.ledger;
-    return 'xp' in result.entry ? result.entry.xp : 0;
+  /** Chaves do visitante que começam com `prefix`, no aparelho, na espera ou já vistas. */
+  function keys(prefix: string): string[] {
+    flush();
+    const found = new Set([...pending.keys(), ...known.keys()]);
+    try {
+      for (let index = 0; index < storage!.length; index++) {
+        const key = storage!.key(index);
+        if (key) found.add(key);
+      }
+    } catch {
+      // Sem listar, ficam as chaves já vistas.
+    }
+    return [...found].filter((key) => key.startsWith(prefix));
+  }
+
+  function records(): (GuestRecord & { eventId: string })[] {
+    return keys(eventPrefix)
+      .flatMap((key) => {
+        const record = parseRecord(get(key));
+        return record ? [{ ...record, eventId: key.slice(eventPrefix.length) }] : [];
+      })
+      .sort((a, b) => a.order.localeCompare(b.order) || a.eventId.localeCompare(b.eventId));
+  }
+
+  const state = () => replay(records());
+  const ledger = () => state().ledger;
+  const events = () => records().flatMap(({ event }) => (event ? [event] : []));
+  const stamp = () => ({ eventId: uuid(), occurredAt: now().toISOString() });
+
+  function add(event: SyncEvent, study?: Change) {
+    const record: GuestRecord = {
+      order: nextOrder(),
+      event: syncEventSchema.parse(event),
+      ...(study && { study }),
+    };
+    put(eventPrefix + event.eventId, JSON.stringify(record));
+  }
+
+  /** O lançamento que as regras dão agora, para guardar com o evento. */
+  function study(
+    before: LedgerEntry[],
+    event: StudyEvent,
+    units: StudyContext['units'],
+  ): { entry: StudyEntry; zone: string } | undefined {
+    const zone = timeZone();
+    const result = recordStudy(before, event, { timeZone: zone, units, items: shopCatalog });
+    return result.ok ? { entry: result.entry as StudyEntry, zone } : undefined;
   }
 
   /**
    * Compra, comida, roupa e nome: só vira evento o que as regras aceitam, e só vale se o aparelho
    * gravar. Sem isso a tela diria "salvo" para algo que some ao fechar a página.
    */
-  function command(
-    event: Extract<SyncEvent, { kind: 'buy' | 'feed' | 'wear' | 'name' }>,
-    run: (ledger: LedgerEntry[]) => CommandResult,
-  ) {
-    let refused: string | undefined;
-    const change = (data: Data) => {
-      const result = run(data.ledger);
-      if (!result.ok) refused = refusalCodes[result.reason];
-      else if (!result.duplicate) {
-        add(data, event);
-        data.ledger = result.ledger;
-      }
-    };
-    write(change);
-    if (refused) throw new Refused(refused);
-    if (pending.includes(change)) {
-      pending = pending.filter((item) => item !== change);
-      throw new Refused('NOT_SAVED');
-    }
+  function command(event: Command) {
+    const result = runCommand(ledger(), event);
+    if (!result.ok) throw new Refused(refusalCodes[result.reason]);
+    if (result.duplicate) return;
+    add(event, { command: event });
+    if (pending.delete(eventPrefix + event.eventId)) throw new Refused('NOT_SAVED');
   }
-  const stamp = () => ({ eventId: uuid(), occurredAt: now().toISOString() });
-
   return {
     /** `false` quando o progresso só existe enquanto a página estiver aberta. */
-    saved: () => sync().saved,
-    course: () => read().course,
-    setCourse: (course: CourseId) => write((data) => void (data.course = course)),
+    saved() {
+      flush();
+      return disk(guestStorageKey) !== undefined && pending.size === 0;
+    },
+    course() {
+      flush();
+      try {
+        const saved = JSON.parse(get(guestStorageKey) ?? 'null') as { course?: unknown } | null;
+        return courseIdSchema.safeParse(saved?.course).data;
+      } catch {
+        return undefined;
+      }
+    },
+    setCourse: (course: CourseId) => put(guestStorageKey, JSON.stringify({ course })),
 
-    session: (lessonId: string): unknown => read().sessions[lessonId],
+    session(lessonId: string): unknown {
+      flush();
+      try {
+        return JSON.parse(get(sessionPrefix + lessonId) ?? 'null') ?? undefined;
+      } catch {
+        return undefined;
+      }
+    },
     saveSession: (session: LessonSession) =>
-      write((data) => void (data.sessions[session.lessonId] = session)),
-    clearSession: (lessonId: string) => write((data) => void delete data.sessions[lessonId]),
+      put(sessionPrefix + session.lessonId, JSON.stringify(session)),
+    clearSession: (lessonId: string) => put(sessionPrefix + lessonId, null),
 
     recordAnswer(event: LessonEvent & { stepId: string; answer: Answer }) {
-      const recorded: SyncEvent = { kind: 'answer', ...stamp(), ...event };
-      write((data) => add(data, recorded));
+      add({ kind: 'answer', ...stamp(), ...event });
     },
 
     /** O XP mostrado é o das regras de `learning`; na conta, vale o que o servidor calcular. */
@@ -265,49 +415,41 @@ export function createGuestStore(
       units: StudyContext['units'];
       vocabulary?: readonly Vocabulary[];
     }) {
-      let xpAwarded = 0;
-      let totalXp = 0;
       const sent = stamp();
-      write((data) => {
-        add(data, { kind: 'lessonCompleted', ...sent, ...event });
-        xpAwarded = study(
-          data,
-          { kind: 'lesson', ...sent, course, lessonId: event.lessonId },
-          units,
-        );
-        totalXp = totals(data.ledger).xp;
-        const day = localDay(sent.occurredAt, timeZone());
-        for (const { id, target, pt } of vocabulary) {
-          if (data.words.some((w) => w.course === course && w.itemId === id)) continue;
-          data.words.push({ ...newCard(id, day), course, target, pt });
-        }
-      });
-      return { xpAwarded, totalXp };
+      const done = study(
+        ledger(),
+        { kind: 'lesson', ...sent, course, lessonId: event.lessonId },
+        units,
+      );
+      const words = vocabulary.map(({ id, target, pt }) => ({ id, target, pt }));
+      add({ kind: 'lessonCompleted', ...sent, ...event }, done && { ...done, words });
+      const xpAwarded = done && 'xp' in done.entry ? done.entry.xp : 0;
+      return { xpAwarded, totalXp: totals(ledger()).xp };
     },
 
     completedLessonIds: () => [
-      ...new Set(read().ledger.flatMap((e) => (e.kind === 'lesson' ? [e.lessonId] : []))),
+      ...new Set(ledger().flatMap((e) => (e.kind === 'lesson' ? [e.lessonId] : []))),
     ],
-    xp: () => totals(read().ledger).xp,
-    ledger: (): readonly LedgerEntry[] => read().ledger,
+    xp: () => totals(ledger()).xp,
+    ledger: (): readonly LedgerEntry[] => ledger(),
 
-    setWeeklyGoal: (course: CourseId, days: number) =>
-      write((data) => void (data.goals[course] = days)),
+    setWeeklyGoal: (course: CourseId, days: number) => put(goalPrefix + course, String(days)),
 
     /** O mesmo resumo que o servidor faz para a conta, a partir do livro deste aparelho. */
     summary(detail: CourseDetail): ProgressSummary {
-      const { ledger, goals } = read();
+      const all = ledger();
       const course = detail.course.id;
-      const goal = goals[course] ?? defaultWeeklyGoal;
-      const own = ledger.filter((entry) => 'course' in entry && entry.course === course);
+      flush();
+      const goal = Number(get(goalPrefix + course)) || defaultWeeklyGoal;
+      const own = all.filter((entry) => 'course' in entry && entry.course === course);
       const completed = [...new Set(own.flatMap((e) => (e.kind === 'lesson' ? [e.lessonId] : [])))];
       const current =
         detail.units.find((unit) => unit.lessons.some((l) => !completed.includes(l.id))) ??
         detail.units.at(-1);
-      const days = studyDays(ledger);
+      const days = studyDays(all);
       const today = localDay(now().toISOString(), timeZone());
       const week = weekProgress(days, today, goal).days;
-      const { xp, seeds, stage } = fluiState(ledger);
+      const { xp, seeds, stage } = fluiState(all);
       return {
         xp,
         seeds,
@@ -323,55 +465,45 @@ export function createGuestStore(
             weeklyGoal: goal,
             daysThisWeek: week,
             completedLessonIds: completed,
-            nextAchievements: nextAchievements(ledger),
+            nextAchievements: nextAchievements(all),
           },
         ],
       };
     },
 
-    words: (course: CourseId) => read().words.filter((word) => word.course === course),
+    words: (course: CourseId) => state().words.filter((word) => word.course === course),
     reviewQueue(course: CourseId) {
-      const { ledger } = read();
+      const { ledger: all, words } = state();
       const today = localDay(now().toISOString(), timeZone());
-      const words = read().words.filter((word) => word.course === course);
-      const doneToday = ledger.filter(
+      const own = words.filter((word) => word.course === course);
+      const doneToday = all.filter(
         (e) => e.kind === 'review' && e.course === course && e.day === today,
       ).length;
-      return dailyQueue(words, today, doneToday).map(({ itemId, dueOn }) => {
-        const { target, pt } = words.find((word) => word.itemId === itemId)!;
+      return dailyQueue(own, today, doneToday).map(({ itemId, dueOn }) => {
+        const { target, pt } = own.find((word) => word.itemId === itemId)!;
         return { itemId, vocabularyId: itemId, target, pt, dueOn };
       });
     },
 
     /** Como no servidor: uma resposta por item e por dia rende; antes do vencimento, não anda. */
     answerReview(request: ReviewRequest): AnswerResponse {
-      let response: AnswerResponse | undefined;
-      write((data) => {
-        const word = data.words.find((item) => item.itemId === request.itemId);
-        if (!word) return;
-        const { result } = gradeText(request.text, [word.target]);
-        const day = localDay(request.occurredAt, timeZone());
-        const studied = data.ledger.find(
-          (e) => e.kind === 'review' && e.itemId === word.itemId && e.day === day,
-        );
-        const sent = data.events.some((e) => e.eventId === request.eventId);
-        if (!sent) add(data, { kind: 'review', ...request });
-        let xpAwarded = 0;
-        if (studied) {
-          if (studied.eventId === request.eventId && 'xp' in studied) xpAwarded = studied.xp;
-        } else {
-          const { eventId, occurredAt, itemId } = request;
-          xpAwarded = study(
-            data,
-            { kind: 'review', eventId, occurredAt, itemId, course: word.course },
-            [],
-          );
-          if (day >= word.dueOn) Object.assign(word, reviewCard(word, result !== 'incorrect', day));
-        }
-        response = { eventId: request.eventId, result, xpAwarded };
-      });
-      if (!response) throw new Refused('NOT_FOUND');
-      return response;
+      const { ledger: all, words } = state();
+      const word = words.find((item) => item.itemId === request.itemId);
+      if (!word) throw new Refused('NOT_FOUND');
+      const { eventId, occurredAt, itemId } = request;
+      const { result } = gradeText(request.text, [word.target]);
+      const day = localDay(occurredAt, timeZone());
+      const studied = all.find((e) => e.kind === 'review' && e.itemId === itemId && e.day === day);
+      let xpAwarded = studied?.eventId === eventId && 'xp' in studied ? studied.xp : 0;
+      // Reenvio: o registro já existe e não é regravado, mesmo que o evento já tenha saído.
+      if (get(eventPrefix + eventId) === null) {
+        const done = studied
+          ? undefined
+          : study(all, { kind: 'review', eventId, occurredAt, itemId, course: word.course }, []);
+        add({ kind: 'review', ...request }, done && { ...done, correct: result !== 'incorrect' });
+        if (done && 'xp' in done.entry) xpAwarded = done.entry.xp;
+      }
+      return { eventId, result, xpAwarded };
     },
 
     completeStory(event: {
@@ -380,47 +512,61 @@ export function createGuestStore(
       storyId: string;
       occurredAt: string;
     }) {
-      write((data) => {
-        if (data.events.some((e) => e.eventId === event.eventId)) return;
-        add(data, { kind: 'story', ...event });
-        study(data, { kind: 'story', ...event }, []);
-      });
+      flush();
+      if (get(eventPrefix + event.eventId) !== null) return;
+      add({ kind: 'story', ...event }, study(ledger(), { kind: 'story', ...event }, []));
     },
 
-    buy(itemId: string) {
-      const request = { ...stamp(), itemId };
-      command({ kind: 'buy', ...request }, (ledger) => buy(ledger, request));
-    },
-    feed(itemId: string) {
-      const request = { ...stamp(), itemId };
-      command({ kind: 'feed', ...request }, (ledger) => feed(ledger, request));
-    },
-    wear(category: ShopCategory, itemId: string | null) {
-      const request = { ...stamp(), category, itemId };
-      command({ kind: 'wear', ...request }, (ledger) => wear(ledger, request));
-    },
-    rename(name: string) {
-      const request = { ...stamp(), name };
-      command({ kind: 'name', ...request }, (ledger) => rename(ledger, request));
-    },
+    buy: (itemId: string) => command({ kind: 'buy', ...stamp(), itemId }),
+    feed: (itemId: string) => command({ kind: 'feed', ...stamp(), itemId }),
+    wear: (category: ShopCategory, itemId: string | null) =>
+      command({ kind: 'wear', ...stamp(), category, itemId }),
+    rename: (name: string) => command({ kind: 'name', ...stamp(), name }),
 
     /** Quantos eventos deste aparelho esperam o envio (tarefa 030). */
-    unsent: () => read().events.length,
+    unsent: () => events().length,
 
-    /** Zera o progresso do visitante, mantendo o curso escolhido. */
-    forget: () =>
-      write((data) => {
-        const { course } = data;
-        Object.assign(data, empty(), course && { course });
-      }),
-
+    /**
+     * Zera o que já subiu, mantendo o curso escolhido. Evento sem resposta do servidor fica,
+     * inclusive o que outra aba acabou de gravar.
+     */
+    forget() {
+      for (const key of keys(eventPrefix)) {
+        const record = parseRecord(get(key));
+        if (record && !record.event) put(key, null);
+      }
+      for (const key of [...keys(sessionPrefix), ...keys(goalPrefix)]) put(key, null);
+    },
     syncBatches(zone: string = timeZone()) {
-      const { events } = read();
-      return Array.from({ length: Math.ceil(events.length / batchSize) }, (_, index) => ({
+      const all = events();
+      return Array.from({ length: Math.ceil(all.length / batchSize) }, (_, index) => ({
         guest: true,
         timeZone: zone,
-        events: events.slice(index * batchSize, (index + 1) * batchSize),
+        events: all.slice(index * batchSize, (index + 1) * batchSize),
       }));
+    },
+
+    /** `true` enquanto o aparelho guarda o evento ainda sem resposta, ou quando não dá para saber. */
+    onDevice(eventId: string): boolean {
+      const raw = disk(eventPrefix + eventId);
+      if (raw === undefined) return true;
+      if (raw === null) return false;
+      const record = parseRecord(raw);
+      return !record || record.event !== undefined;
+    },
+
+    /**
+     * O servidor respondeu: o evento sai e o lançamento fica, para XP e lições não voltarem.
+     * `false` se o aparelho ainda não deixou gravar isso.
+     */
+    settle(eventId: string): boolean {
+      const key = eventPrefix + eventId;
+      const record = parseRecord(get(key));
+      if (record?.event) {
+        const { order, study } = record;
+        put(key, study ? JSON.stringify({ order, study }) : null);
+      } else flush();
+      return !pending.has(key) && disk(key) !== undefined;
     },
   };
 }

@@ -21,6 +21,7 @@ function device() {
   const storage = memoryStorage();
   const net = { status: 429 };
   const eventIds: string[] = [];
+  const clock = { skip: 0 };
   const api = {
     // O servidor ainda não recebeu a resposta: o item continua vencido.
     reviewQueue: async (course: string) => ({
@@ -34,6 +35,7 @@ function device() {
       autoSync: false,
       locks: null,
       lockSettleMs: 0,
+      now: () => Date.now() + clock.skip,
       send: async (url, init) => {
         if (String(url).endsWith('/session'))
           return Response.json({ user: { id: 'u1', email: 'voce@example.com', role: 'user' } });
@@ -49,7 +51,12 @@ function device() {
     sync.setAccount('u1');
     return { sync, source: accountSource(api, sync, 'u1', storage) };
   }
-  return { load, net, eventIds };
+  /** Passa a espera pedida pelo 429 e o servidor volta a aceitar. */
+  const recover = () => {
+    clock.skip = 3_600_001;
+    net.status = 200;
+  };
+  return { load, recover, eventIds };
 }
 
 const ids = async (source: Source, course: 'en' | 'es-CO' = 'en') =>
@@ -76,7 +83,7 @@ afterEach(cleanup);
 
 describe('revisão com conta: resposta guardada e ainda não enviada', () => {
   it('sair e voltar durante a espera do 429 não oferece o item de novo', async () => {
-    const { load, eventIds, net } = device();
+    const { load, eventIds, recover } = device();
     const { source, sync } = load();
     await answer(source, await source.reviewQueue('en'));
     expect(sync.getState().retryAt).toBeGreaterThan(Date.now());
@@ -84,8 +91,10 @@ describe('revisão com conta: resposta guardada e ainda não enviada', () => {
     expect(await ids(source)).toEqual(['b']);
     expect(sync.getState().pending).toBe(1);
 
-    net.status = 200;
+    recover();
     await sync.flush();
+    expect(sync.getState().pending).toBe(0);
+    expect(eventIds).toHaveLength(2);
     expect(new Set(eventIds).size).toBe(1);
   });
 
@@ -105,10 +114,10 @@ describe('revisão com conta: resposta guardada e ainda não enviada', () => {
   });
 
   it('depois de enviada, o que o servidor mandar volta a valer', async () => {
-    const { load, net } = device();
+    const { load, recover } = device();
     const { source, sync } = load();
     await answer(source, await source.reviewQueue('en'));
-    net.status = 200;
+    recover();
     await sync.flush();
     await waitFor(() => expect(sync.getState().pending).toBe(0));
     expect(await ids(source)).toEqual(['a', 'b']);

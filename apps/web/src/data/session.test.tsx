@@ -1,4 +1,4 @@
-﻿// @vitest-environment jsdom
+// @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -69,8 +69,8 @@ describe('conta no envio', () => {
     guestStore.setCourse('en');
     study();
     // O envio tira do registro os eventos confirmados; o livro continua.
-    const saved = JSON.parse(localStorage.getItem('fluengo.guest.v1')!);
-    localStorage.setItem('fluengo.guest.v1', JSON.stringify({ ...saved, events: [] }));
+    for (const { events } of guestStore.syncBatches())
+      for (const { eventId } of events) guestStore.settle(eventId);
     open(fakeSync());
     press('entrar');
     press('sair');
