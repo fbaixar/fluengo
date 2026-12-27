@@ -359,6 +359,37 @@ describe('números na fala', () => {
     expect(say('pt-BR', 'vida real', 'vida real')).toBe('correct');
     expect(say('pt-BR', 'O problema é real', 'o problema é')).toBe('incorrect');
     expect(say('pt-BR', 'vida real', 'vida')).toBe('incorrect');
+    expect(say('pt-BR', 'uma real ameaça', 'uma ameaça')).toBe('incorrect');
+    expect(say('pt-BR', 'uma ameaça', 'uma real ameaça')).toBe('incorrect');
+  });
+
+  it.each([
+    ['R$ 12,50', 'doze reais e cinquenta'],
+    ['R$ 12,50', 'doze reais e cinquenta centavos'],
+    ['R$ 12,50', 'doze e cinquenta'],
+    ['doze reais e cinquenta', 'doze e cinquenta'],
+    ['doze reais e cinquenta centavos', 'doze reais e cinquenta'],
+    ['R$ 25,50', 'vinte e cinco reais e cinquenta'],
+    ['R$ 12,00', 'doze reais'],
+    ['R$ 0,50', 'cinquenta centavos'],
+    ['R$ 1.250,00', 'mil duzentos e cinquenta reais'],
+    ['R$ 1', 'um real'],
+  ])('aceita preço em português %s = %s', (target, transcript) => {
+    expect(say('pt-BR', target, transcript)).toBe('correct');
+    expect(say('pt-BR', transcript, target)).toBe('correct');
+  });
+
+  it.each([
+    ['R$ 12,50', 'dez para a uma'],
+    ['R$ 12,50', 'meio-dia e cinquenta'],
+    ['R$ 25,50', 'vinte e cinco reais'],
+    ['R$ 12,50', 'doze reais'],
+    ['R$ 0,50', 'cinquenta'],
+    ['R$ 1.250,50', 'mil duzentos e cinquenta reais'],
+    ['R$ 12,00', 'doze e cinquenta'],
+  ])('não mistura preço e hora em português: %s ≠ %s', (target, transcript) => {
+    expect(say('pt-BR', target, transcript)).toBe('incorrect');
+    expect(say('pt-BR', transcript, target)).toBe('incorrect');
   });
 
   it.each([

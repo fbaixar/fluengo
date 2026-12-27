@@ -294,9 +294,52 @@ function portugueseTimes(words: Words): string[] {
   return keys;
 }
 
+function portuguesePrices(words: Words): string[] {
+  const keys: string[] = [];
+  const centsOnly = words.at(-1) === 'centavos';
+  const body = centsOnly ? words.slice(0, -1) : words;
+  if (body.length === 0) return keys;
+  const whole = parsePortuguese(body);
+  if (centsOnly) {
+    if (whole !== undefined && whole > 0) keys.push(`p:${whole}`);
+    else {
+      for (let at = 1; at < body.length - 1; at++) {
+        if (body[at] !== 'e') continue;
+        const reais = parsePortuguese(body.slice(0, at));
+        const cents = parsePortuguese(body.slice(at + 1));
+        if (
+          reais !== undefined &&
+          reais >= 1 &&
+          cents !== undefined &&
+          cents > 0 &&
+          cents < 100
+        ) {
+          keys.push(`p:${reais * 100 + cents}`);
+        }
+      }
+    }
+    return keys;
+  }
+  if (whole !== undefined) {
+    keys.push(`p:${whole * 100}`);
+    return keys;
+  }
+  for (let at = 1; at < body.length - 1; at++) {
+    if (body[at] !== 'e') continue;
+    const reais = parsePortuguese(body.slice(0, at));
+    const cents = parsePortuguese(body.slice(at + 1));
+    if (reais !== undefined && reais >= 1 && cents !== undefined && cents > 0 && cents < 100) {
+      keys.push(`p:${reais * 100 + cents}`);
+    }
+  }
+  return keys;
+}
+
 interface Language {
+  code: LanguageCode;
   cardinal: Parse;
   times: (words: Words) => string[];
+  prices?: (words: Words) => string[];
   digit: (word: string) => number | undefined;
   minus: string;
   plus: string;
@@ -319,6 +362,7 @@ const courseLanguages: Record<CourseId, LanguageCode> = {
 
 const languages: Record<LanguageCode, Language> = {
   en: {
+    code: 'en',
     cardinal: parseEnglish,
     times: englishTimes,
     // "oh" é como se dita o zero num telefone.
@@ -331,6 +375,7 @@ const languages: Record<LanguageCode, Language> = {
     ignored: [],
   },
   es: {
+    code: 'es',
     cardinal: parseSpanish,
     times: spanishTimes,
     digit: (word) => esUnits.get(word),
@@ -342,8 +387,10 @@ const languages: Record<LanguageCode, Language> = {
     ignored: [],
   },
   pt: {
+    code: 'pt',
     cardinal: parsePortuguese,
     times: portugueseTimes,
+    prices: portuguesePrices,
     digit: (word) => (word === 'meia' ? 6 : ptDigit.get(word)),
     minus: 'menos',
     plus: 'mais',
@@ -356,8 +403,47 @@ const languages: Record<LanguageCode, Language> = {
 
 const numeric = /^\d+(?:[.,:]\d+)*$/;
 
+function writtenPortuguese(token: string): string[] {
+  if (/^\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?$/.test(token)) {
+    const [whole = '0', fraction = ''] = token.split(',');
+    const reais = Number(whole.replaceAll('.', ''));
+    const cents = Number((fraction + '00').slice(0, 2));
+    const keys = [`p:${reais * 100 + cents}`];
+    if (cents === 0) keys.push(`c:${reais}`);
+    return keys;
+  }
+  if (/^\d+[.,]\d{1,2}$/.test(token)) {
+    const [whole = '0', fraction = ''] = token.split(/[.,]/);
+    const reais = Number(whole);
+    const cents = Number((fraction + '00').slice(0, 2));
+    const keys = [`p:${reais * 100 + cents}`];
+    if (cents === 0 && !whole.startsWith('0')) keys.push(`c:${reais}`);
+    return keys;
+  }
+  if (/^\d+$/.test(token)) {
+    const keys = [`s:${token}`];
+    if (token === '0' || !token.startsWith('0')) {
+      keys.push(`c:${Number(token)}`);
+      const minutes = token.slice(-2);
+      if ((token.length === 3 || token.length === 4) && minutes !== '00') {
+        keys.push(clock(Number(token.slice(0, -2)), Number(minutes)));
+      }
+    }
+    return keys;
+  }
+  if (/^\d{1,3}([.,])\d{3}(\1\d{3})*$/.test(token)) {
+    return [`c:${Number(token.replace(/[.,]/g, ''))}`];
+  }
+  const time = /^(\d{1,2}):(\d{2})$/.exec(token);
+  if (!time) return [];
+  const [, hour, minutes] = time;
+  const key = clock(Number(hour), Number(minutes));
+  return minutes === '00' ? [key, `c:${Number(hour)}`] : [key];
+}
+
 /** Leituras de um bloco de algarismos; sem leitura, só vale o texto idêntico. */
-function written(token: string): string[] {
+function written(token: string, language: Language): string[] {
+  if (language.code === 'pt') return writtenPortuguese(token);
   if (/^\d+$/.test(token)) {
     const keys = [`s:${token}`];
     if (token === '0' || !token.startsWith('0')) {
@@ -382,8 +468,9 @@ function written(token: string): string[] {
 
 /** Leituras de um trecho dito. */
 function spoken(words: Words, language: Language): string[] {
-  if (words.length === 1 && numeric.test(words[0]!)) return written(words[0]!);
+  if (words.length === 1 && numeric.test(words[0]!)) return written(words[0]!, language);
   const keys = language.times(words);
+  keys.push(...(language.prices?.(words) ?? []));
   const cardinal = language.cardinal(words);
   if (cardinal !== undefined) keys.push(`c:${cardinal}`);
   if (words.length > 1) {
@@ -449,9 +536,15 @@ function tokens(value: string, language: Language): string[] {
   return raw.filter((word, i) => {
     if (!language.ignored.includes(word)) return true;
     const before = raw[i - 1];
-    return (
-      before === undefined || !(numeric.test(before) || language.cardinal([before]) !== undefined)
-    );
+    const isAmount =
+      before !== undefined &&
+      (numeric.test(before) || language.cardinal([before]) !== undefined);
+    if (!isAmount) return true;
+    const next = raw[i + 1];
+    if (next === undefined) return false;
+    if (next !== 'e') return true;
+    const cents = raw[i + 2];
+    return !(cents !== undefined && language.cardinal([cents]) !== undefined);
   });
 }
 
@@ -467,7 +560,7 @@ export function sameSpeech(target: string, transcript: string, course: CourseId)
   /** `a[i]` é algarismo e um trecho de `b` a partir de `j` diz o mesmo. */
   function number(a: Words, i: number, b: Words, j: number, next: (end: number) => boolean) {
     if (!numeric.test(a[i]!)) return false;
-    const keys = new Set(written(a[i]!));
+    const keys = new Set(written(a[i]!, language));
     for (let end = j + 1; end <= Math.min(b.length, j + longest); end++) {
       if (spoken(b.slice(j, end), language).some((key) => keys.has(key)) && next(end)) return true;
     }
@@ -488,5 +581,16 @@ export function sameSpeech(target: string, transcript: string, course: CourseId)
     );
   }
 
-  return expected.length > 0 && match(0, 0);
+  if (expected.length > 0 && match(0, 0)) return true;
+  if (
+    language.prices &&
+    expected.length > 0 &&
+    heard.length > 0 &&
+    expected.every((token) => !numeric.test(token)) &&
+    heard.every((token) => !numeric.test(token))
+  ) {
+    const left = new Set(language.prices(expected));
+    return language.prices(heard).some((key) => left.has(key));
+  }
+  return false;
 }
