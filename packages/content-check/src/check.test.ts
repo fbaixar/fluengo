@@ -101,12 +101,9 @@ describe('content:check', () => {
     expect(check(withReview({ vocabulary: vocabulary(['hello']) })).errors).toEqual([]);
   });
 
-  it('confere só a sintaxe de histórias e teste de nível', () => {
-    const files = { ...validFiles(), 'en/placement.json': {}, 'en/stories/cafe.json': {} };
-    expect(check(files).errors).toEqual([]);
+  it('aponta JSON inválido em histórias e teste de nível', () => {
     expect(check({ 'en/placement.json': '{' }).errors[0]?.file).toBe('en/placement.json');
   });
-
   it('aponta arquivo, passo e motivo de erro de formato', () => {
     const { errors } = checkLesson((_l, s) => delete s[3]!.answerId);
     expect(errors).toEqual([
@@ -304,5 +301,253 @@ describe('content:check', () => {
       file: 'en/extra.json',
       reason: expect.stringContaining('caminho'),
     });
+  });
+});
+
+const storyFile = 'en/stories/cafe.json';
+const bankFile = 'en/placement.json';
+
+const story = (): Json => ({
+  id: 'en-story-cafe',
+  course: 'en',
+  level: 'pre-a1',
+  fromUnitId: 'en-pre-a1-u01',
+  title: { target: 'Coffee', pt: 'Café' },
+  summary: 'Ana pede um café.',
+  minutes: 3,
+  review: 'draft',
+  characters: [{ id: 'ana', name: 'Ana', role: 'Cliente' }],
+  glossary: [{ target: 'coffee', pt: 'café' }],
+  scenes: [
+    {
+      id: 'c01',
+      lines: [
+        { speaker: 'narration', target: 'Ana wants coffee.', pt: 'Ana quer café.' },
+        { speaker: 'ana', target: 'Hello!', pt: 'Olá!' },
+      ],
+      question: { ...sampleSteps.choose, id: 's01' },
+    },
+  ],
+});
+
+const bankQuestion = (n: number): Json => ({
+  questionId: `en-q${n}`,
+  unitId: 'en-pre-a1-u01',
+  prompt: `Pergunta ${n}`,
+  options: [
+    { id: 'a', text: 'hello' },
+    { id: 'b', text: 'bye' },
+    { id: 'c', text: 'name' },
+  ],
+  answerId: ['a', 'b', 'c'][n % 3],
+});
+
+const bank = (): Json => ({
+  course: 'en',
+  review: 'draft',
+  bands: [
+    {
+      level: 'pre-a1',
+      startLessonId: 'en-pre-a1-u01-l01',
+      questions: [1, 2, 3, 4, 5, 6].map(bankQuestion),
+    },
+  ],
+});
+
+type Story = {
+  [key: string]: unknown;
+  characters: Json[];
+  glossary: Json[];
+  scenes: { id: string; lines: Json[]; question?: Json }[];
+};
+type Bank = {
+  [key: string]: unknown;
+  bands: { level: string; startLessonId: string; questions: Json[] }[];
+};
+
+function checkWith(file: string, value: unknown) {
+  return check({ ...validFiles(), [file]: value });
+}
+
+function expectProblem(errors: { file: string; reason: string }[], file: string, reason: RegExp) {
+  const found = errors.find((e) => e.file === file && reason.test(e.reason));
+  expect(found, JSON.stringify(errors)).toBeDefined();
+}
+
+describe('content:check de histórias', () => {
+  it('passa com história válida', () => {
+    expect(checkWith(storyFile, story()).errors).toEqual([]);
+  });
+
+  const problems: [string, (s: Story) => void, RegExp][] = [
+    ['formato vazio', (s) => delete s.scenes[0]!.lines[0]!.pt, /pt/],
+    ['texto vazio', (s) => (s.scenes[0]!.lines[0]!.target = ' '), /texto vazio/],
+    ['id que não bate com o arquivo', (s) => (s.id = 'en-story-tea'), /"en-story-cafe"/],
+    ['curso errado', (s) => (s.course = 'es-CO'), /course/],
+    ['nível fora do curso', (s) => (s.level = 'a1'), /level/],
+    ['unidade inexistente', (s) => (s.fromUnitId = 'en-pre-a1-u09'), /unidade .* não existe/],
+    ['personagem inexistente', (s) => (s.scenes[0]!.lines[1]!.speaker = 'bia'), /"bia"/],
+    ['personagem sem fala', (s) => s.characters.push({ id: 'bo', name: 'Bo', role: 'x' }), /"bo"/],
+    ['personagem repetido', (s) => s.characters.push({ ...s.characters[0]! }), /repetido/],
+    ['personagem chamado narration', (s) => (s.characters[0]!.id = 'narration'), /reservado/],
+    ['cena fora de ordem', (s) => (s.scenes[0]!.id = 'c02'), /"c01"/],
+    ['pergunta fora de ordem', (s) => (s.scenes[0]!.question!.id = 's02'), /"s01"/],
+    ['sem pergunta', (s) => delete s.scenes[0]!.question, /ao menos 1 pergunta/],
+    ['resposta fora das opções', (s) => (s.scenes[0]!.question!.answerId = 'z'), /answerId/],
+    ['pronúncia igual ao texto', (s) => (s.scenes[0]!.lines[1]!.say = 'Hello!'), /say/],
+    ['glossário fora da história', (s) => (s.glossary[0]!.target = 'tea'), /não aparece/],
+    ['glossário repetido', (s) => s.glossary.push({ ...s.glossary[0]! }), /repetid/],
+    ['glossário com palavra já ensinada', (s) => (s.glossary[0]!.target = 'hello'), /já ensinad/],
+    [
+      'glossário longo demais',
+      (s) => {
+        s.glossary = Array.from({ length: 11 }, () => ({ target: 'coffee', pt: 'café' }));
+      },
+      /no máximo 10/,
+    ],
+    [
+      'falas demais para o nível',
+      (s) => {
+        for (let i = 0; i < 24; i++)
+          s.scenes[0]!.lines.push({ speaker: 'ana', target: 'Hi', pt: 'Oi' });
+      },
+      /no máximo 24 falas/,
+    ],
+    [
+      'palavras demais para o nível',
+      (s) => {
+        for (let i = 0; i < 20; i++)
+          s.scenes[0]!.lines.push({ speaker: 'ana', target: 'a b c d e f g h', pt: 'x' });
+      },
+      /no máximo 150 palavras/,
+    ],
+    [
+      'fala comprida demais',
+      (s) => (s.scenes[0]!.lines[1]!.target = 'one two three four five six seven '.repeat(2)),
+      /no máximo 12 palavras/,
+    ],
+    ['tempo demais', (s) => (s.minutes = 6), /minutes/],
+    [
+      'glossário com palavra ensinada sem o artigo',
+      (s) => (s.glossary[0]!.target = 'the hello'),
+      /já ensinad/,
+    ],
+    ['HTML no texto', (s) => (s.scenes[0]!.lines[1]!.target = '<b>Hello!</b>'), /HTML/],
+    ['HTML no resumo', (s) => (s.summary = 'Ana.<br/>Fim.'), /HTML/],
+    [
+      'listen com frase fora da cena',
+      (s) => (s.scenes[0]!.question = { ...sampleSteps.listen, id: 's01', target: 'Good night' }),
+      /não está nas falas da cena/,
+    ],
+    ['campo ausente', (s) => delete s.summary, /campo obrigatório ausente/],
+  ];
+
+  it.each(problems)('recusa %s', (_name, change, reason) => {
+    const value = story() as Story;
+    change(value);
+    expectProblem(checkWith(storyFile, value).errors, storyFile, reason);
+  });
+
+  it('recusa nome de arquivo que não é slug', () => {
+    const file = 'en/stories/Meu Café.json';
+    expectProblem(checkWith(file, story()).errors, file, /slug/);
+  });
+});
+
+describe('content:check do teste de nível', () => {
+  it('passa com banco válido', () => {
+    expect(checkWith(bankFile, bank()).errors).toEqual([]);
+  });
+
+  const problems: [string, (b: Bank) => void, RegExp][] = [
+    ['curso errado', (b) => (b.course = 'es-CO'), /course/],
+    ['faixa com poucas perguntas', (b) => b.bands[0]!.questions.pop(), /ao menos 6/],
+    ['id repetido', (b) => (b.bands[0]!.questions[1]!.questionId = 'en-q1'), /repetido/],
+    ['id sem o curso', (b) => (b.bands[0]!.questions[1]!.questionId = 'q2'), /"en-"/],
+    ['enunciado repetido', (b) => (b.bands[0]!.questions[1]!.prompt = 'Pergunta 1'), /repetid/],
+    ['unidade inexistente', (b) => (b.bands[0]!.questions[0]!.unitId = 'x'), /não existe/],
+    ['lição inicial inexistente', (b) => (b.bands[0]!.startLessonId = 'x'), /startLessonId/],
+    ['resposta fora das opções', (b) => (b.bands[0]!.questions[0]!.answerId = 'z'), /answerId/],
+    [
+      'só duas opções',
+      (b) => {
+        b.bands[0]!.questions[0]!.options = [
+          { id: 'a', text: 'x' },
+          { id: 'b', text: 'y' },
+        ];
+        b.bands[0]!.questions[0]!.answerId = 'a';
+      },
+      /3 a 4 opções/,
+    ],
+    [
+      'ids de opção fora de ordem',
+      (b) => {
+        b.bands[0]!.questions[0]!.options = [
+          { id: 'certa', text: 'x' },
+          { id: 'b', text: 'y' },
+          { id: 'c', text: 'z' },
+        ];
+      },
+      /a, b, c/,
+    ],
+    [
+      'opções com texto repetido',
+      (b) => {
+        b.bands[0]!.questions[0]!.options = [
+          { id: 'a', text: 'x' },
+          { id: 'b', text: 'X!' },
+          { id: 'c', text: 'z' },
+        ];
+      },
+      /texto repetido/,
+    ],
+    [
+      'correta sempre na mesma posição',
+      (b) => b.bands[0]!.questions.forEach((q) => (q.answerId = 'a')),
+      /posição/,
+    ],
+    [
+      'opção "não sei"',
+      (b) => {
+        (b.bands[0]!.questions[0]!.options as Json[])[2] = { id: 'c', text: 'Não sei.' };
+      },
+      /a tela já mostra/,
+    ],
+    ['faixas demais', (b) => (b.bands = Array(16).fill(b.bands[0])), /no máximo 15 faixas/],
+    ['faixas fora de ordem', (b) => b.bands.push(structuredClone(b.bands[0]!)), /ordem de estudo/],
+  ];
+
+  it.each(problems)('recusa %s', (_name, change, reason) => {
+    const value = bank() as Bank;
+    change(value);
+    expectProblem(checkWith(bankFile, value).errors, bankFile, reason);
+  });
+
+  it('exige faixa de cada nível, unidade medida e começo na primeira lição', () => {
+    const files = {
+      ...validFiles(),
+      'en/course.json': { id: 'en', title: 'Inglês', locale: 'en-US', levels: ['pre-a1', 'a1'] },
+      'en/pre-a1/unit-02/unit.json': {
+        id: 'en-pre-a1-u02',
+        course: 'en',
+        level: 'pre-a1',
+        order: 2,
+        title: 'x',
+        goal: 'x',
+        lessons: ['en-pre-a1-u02-l01'],
+      },
+      'en/pre-a1/unit-02/lesson-01.json': lesson(1, {
+        id: 'en-pre-a1-u02-l01',
+        unitId: 'en-pre-a1-u02',
+      }),
+      [bankFile]: bank(),
+    };
+    const late = files[bankFile] as Bank;
+    late.bands[0]!.startLessonId = 'en-pre-a1-u02-l01';
+    const { errors } = check(files);
+    expectProblem(errors, bankFile, /nível "a1"/);
+    expectProblem(errors, bankFile, /"en-pre-a1-u02" não tem pergunta/);
+    expectProblem(errors, bankFile, /primeira lição do curso/);
+    expectProblem(errors, bankFile, /fora da faixa/);
   });
 });

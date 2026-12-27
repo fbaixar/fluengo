@@ -7,3 +7,4 @@ export * from './session.ts';
 export * from './placement.ts';
 export * from './progress.ts';
 export * from './routes.ts';
+export * from './story.ts';
