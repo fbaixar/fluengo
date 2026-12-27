@@ -1,7 +1,79 @@
-import { renderToStaticMarkup } from 'react-dom/server';
-import { expect, it } from 'vitest';
+// @vitest-environment jsdom
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { MemoryRouter } from 'react-router';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { App } from './App.tsx';
+import { courseDetail } from './testing/lesson.ts';
 
-it('mostra o nome do produto', () => {
-  expect(renderToStaticMarkup(<App />)).toContain('<h1>Fluengo</h1>');
+const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status });
+const open = (path: string) =>
+  render(
+    <MemoryRouter initialEntries={[path]}>
+      <App />
+    </MemoryRouter>,
+  );
+
+beforeEach(() => {
+  localStorage.clear();
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async () => json(courseDetail)),
+  );
+});
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
+
+it('mostra o produto e a miniaula na página inicial', () => {
+  open('/');
+  expect(screen.getAllByAltText('Fluengo').length).toBeGreaterThan(0);
+  expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(
+    'Um novo idioma começa com um oi.',
+  );
+  fireEvent.click(screen.getByRole('button', { name: 'Bye!' }));
+  expect(screen.getByText('Bye é tchau. Tente dizer oi!')).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: 'Hello!' }));
+  expect(screen.getByText('✓ Isso! Hello é um oi.')).toBeTruthy();
+});
+
+it('leva da escolha do idioma ao curso, move o foco e lembra a escolha', async () => {
+  open('/');
+  fireEvent.click(screen.getByRole('link', { name: /Começar sem conta/ }));
+  expect(document.activeElement?.textContent).toBe('O que você quer aprender?');
+  fireEvent.click(screen.getByRole('link', { name: /Inglês/ }));
+  expect(
+    await screen.findByRole('heading', { level: 1, name: 'Primeiras conversas' }),
+  ).toBeTruthy();
+  expect(fetch).toHaveBeenCalledWith('/api/courses/en', expect.anything());
+  expect(localStorage.getItem('fluengo.guest.v1')).toContain('"course":"en"');
+});
+
+it('lista as lições da API e oferece a primeira', async () => {
+  open('/curso/en');
+  expect((await screen.findByRole('link', { name: /Começar lição/ })).getAttribute('href')).toBe(
+    '/curso/en/licao/en-pre-a1-u01-l01',
+  );
+  expect(screen.getByRole('link', { name: /Meu nome/ })).toBeTruthy();
+});
+
+it('mostra a falha da API e tenta de novo', async () => {
+  vi.mocked(fetch).mockResolvedValueOnce(json({}, 500));
+  open('/curso/en');
+  expect(await screen.findByRole('heading', { name: 'Não deu para abrir' })).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }));
+  await waitFor(() =>
+    expect(screen.getByRole('heading', { level: 1, name: 'Primeiras conversas' })).toBeTruthy(),
+  );
+});
+
+it('avisa quando está sem conexão', async () => {
+  vi.mocked(fetch).mockRejectedValue(new TypeError('Failed to fetch'));
+  open('/curso/en');
+  expect(await screen.findByRole('heading', { name: 'Você está sem conexão' })).toBeTruthy();
+});
+
+it('responde a um endereço que não existe', () => {
+  open('/nada');
+  expect(screen.getByRole('heading', { name: 'Página não encontrada' })).toBeTruthy();
 });
