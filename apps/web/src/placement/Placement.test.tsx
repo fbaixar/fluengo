@@ -19,7 +19,7 @@ const questions = bank.bands.flatMap((band) => band.questions).map(toPlacementQu
 const attemptId = '11111111-1111-4111-8111-111111111111';
 
 const detail: CourseDetail = {
-  course: { id: 'en', title: 'Inglês', locale: 'en-US', levels: ['pre-a1', 'a1'] },
+  course: { id: 'en', title: 'Inglês', from: 'pt-BR', locale: 'en-US', levels: ['pre-a1', 'a1'] },
   units: [1, 2].map((n) => ({
     id: `en-pre-a1-u0${n}`,
     course: 'en',
