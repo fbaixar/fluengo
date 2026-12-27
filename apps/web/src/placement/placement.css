@@ -1,0 +1,137 @@
+/* Teste de nível. Cores e medidas vêm dos tokens (design/tokens.css), lidos na raiz. */
+.pl-screen {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 20px 32px;
+  color: var(--ink);
+}
+.pl-screen *,
+.pl-screen *::before,
+.pl-screen *::after {
+  box-sizing: border-box;
+}
+.pl-screen > * + * {
+  margin-top: 20px;
+}
+.pl-screen > img {
+  display: block;
+  width: min(45%, 180px);
+  height: auto;
+  margin-inline: auto;
+}
+.pl-screen h1 {
+  margin-bottom: 0;
+  font-size: 28px;
+  line-height: 1.15;
+}
+.pl-screen h1:focus {
+  outline: none;
+}
+.pl-screen p {
+  margin-block: 0;
+}
+.pl-screen button:focus-visible {
+  outline: 3px dashed var(--ink);
+  outline-offset: 3px;
+}
+.pl-screen button {
+  min-width: 44px;
+  min-height: 44px;
+  font: inherit;
+  font-weight: 700;
+  color: inherit;
+  cursor: pointer;
+}
+.pl-screen .pl-button {
+  width: 100%;
+  min-height: 54px;
+  padding: 12px 16px;
+  background: var(--paper);
+  border: 2px solid var(--edge);
+  border-radius: var(--radius);
+}
+.pl-screen .pl-primary {
+  background: var(--blue);
+  color: var(--white);
+  border-color: transparent;
+  box-shadow: var(--lift);
+}
+.pl-screen .pl-button[aria-disabled='true'] {
+  cursor: default;
+  opacity: 0.7;
+}
+.pl-top {
+  text-align: right;
+}
+.pl-link {
+  padding: 0 4px;
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.pl-prompt {
+  font-size: 20px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.pl-options,
+.pl-points {
+  display: grid;
+  gap: 12px;
+}
+.pl-screen .pl-option {
+  text-align: left;
+}
+.pl-screen .pl-option[aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--soft);
+}
+.pl-option[aria-pressed='true']::after {
+  content: ' ●';
+}
+.pl-unknown {
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.pl-screen .pl-unknown .pl-button {
+  border-style: dashed;
+}
+.pl-alert {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border: 2px solid var(--edge);
+  border-radius: var(--radius);
+}
+.pl-suggestion {
+  padding: 16px;
+  background: var(--soft);
+  border-radius: var(--radius);
+  font-size: 20px;
+  font-weight: 700;
+}
+.pl-points {
+  padding: 0;
+  list-style: none;
+}
+.pl-points span {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.pl-points strong {
+  display: block;
+}
+@media (min-width: 760px) {
+  .pl-screen {
+    padding-top: 40px;
+  }
+  .pl-screen h1 {
+    font-size: 36px;
+  }
+}
