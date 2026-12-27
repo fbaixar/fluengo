@@ -181,7 +181,7 @@ input {
   background: var(--mint);
   color: var(--navy);
   border-radius: var(--round);
-  padding: 36px 24px 24px;
+  padding: 42px 24px 24px;
   display: flex;
   flex-direction: column-reverse;
   align-items: center;
@@ -203,10 +203,9 @@ input {
   width: 205px;
   position: relative;
 }
-.art img {
+.art .flui {
   width: 100%;
   display: block;
-  animation: rise var(--motion);
 }
 .art:before {
   content: "";
@@ -218,7 +217,7 @@ input {
 }
 .art b {
   position: absolute;
-  bottom: 81%;
+  bottom: 84%;
   left: -15%;
   background: white;
   border-radius: 24px 24px 4px;
@@ -290,7 +289,7 @@ input {
 .list .badge svg {
   margin: auto;
 }
-.speech img {
+.speech .flui {
   width: 106px;
 }
 .speech {
@@ -360,7 +359,7 @@ progress::-moz-progress-bar {
 .center {
   text-align: center;
 }
-.center img {
+.center .flui {
   width: min(70%, 260px);
   display: block;
   margin: 16px auto;
@@ -459,7 +458,7 @@ summary {
     bottom: -46px;
     transform: scaleY(-1);
   }
-  .speech img {
+  .speech .flui {
     width: 150px;
   }
   .bubble {
@@ -494,7 +493,7 @@ input::placeholder {
 .bubble {
   overflow-wrap: anywhere;
 }
-.speech img {
+.speech .flui {
   flex-shrink: 0;
 }
 footer {
@@ -576,7 +575,7 @@ main:has(+ footer) .bubble:before {
 .journey .row > div {
   flex: 1;
 }
-.journey img {
+.journey .flui {
   width: 43%;
   display: block;
 }
@@ -650,7 +649,7 @@ main:has(+ footer) .bubble:before {
   color: var(--ink);
   font-size: 19px;
 }
-.trail img {
+.trail .flui {
   width: min(29%, 134px);
 }
 .activity h1 {
@@ -661,7 +660,7 @@ main:has(+ footer) .bubble:before {
   isolation: isolate;
   gap: 8px;
 }
-.activity .speech img {
+.activity .speech .flui {
   width: 42%;
   position: relative;
 }
@@ -701,7 +700,7 @@ main:has(+ footer) .bubble:before {
   flex-direction: column;
   gap: 12px;
 }
-.activity:is(.ok, .hint, .explain) .speech img {
+.activity:is(.ok, .hint, .explain) .speech .flui {
   width: min(65%, 260px);
 }
 .activity:is(.ok, .hint, .explain) .speech:before {
@@ -749,7 +748,7 @@ main:has(+ footer) .bubble:before {
   .journey:before {
     inset: 10% -4% -40% 62%;
   }
-  .journey img {
+  .journey .flui {
     position: absolute;
     right: 6%;
     width: 30%;
@@ -764,7 +763,7 @@ main:has(+ footer) .bubble:before {
   .activity {
     padding-block: 22px;
   }
-  .activity .speech img {
+  .activity .speech .flui {
     width: 34%;
   }
   .activity .speech:before {
@@ -781,7 +780,7 @@ main:has(+ footer) .bubble:before {
   .activity {
     padding: 12px 0;
   }
-  .activity .speech img {
+  .activity .speech .flui {
     width: min(35%, 136px);
   }
   .activity .bubble {
@@ -798,7 +797,7 @@ main:has(+ footer) .bubble:before {
   main.activity:has(+ footer) .speech {
     margin: 10px 0;
   }
-  .activity:is(.ok, .hint, .explain) .speech img {
+  .activity:is(.ok, .hint, .explain) .speech .flui {
     width: 155px;
   }
   footer:has(.btn) {
@@ -823,7 +822,7 @@ main:has(+ footer) .bubble:before {
       [data-step="6"]
     ):not(.hint, .ok, .explain)
     .speech
-    img {
+    .flui {
     width: 59%;
     margin-left: -5%;
     align-self: flex-end;
@@ -849,6 +848,6 @@ main:has(+ footer) .bubble:before {
     left: 10%;
   }
 }
-.activity .speech img {
+.activity .speech .flui {
   object-fit: contain;
 }

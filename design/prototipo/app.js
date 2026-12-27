@@ -14,7 +14,10 @@ const paths = {
 };
 const icon = (k) =>
   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${paths[k]}"/></svg>`;
-const flui = (pose) => `<img alt="Flui" src="../assets/flui-${pose}.webp">`;
+const flui = (pose) => {
+  const sprite = `<img alt="" src="../assets/flui-${pose}.webp">`;
+  return `<button type="button" class="flui ${pose}" aria-label="Interagir com o Flui" data-action="flui"><span class="sprite">${sprite}${pose === "acenando" ? '<span class="wing">' + sprite + '</span><span class="blink"></span>' : ""}</span></button>`;
+};
 const link = (id, label, cls = "link") =>
   `<a href="#${id}" class="${cls}">${label}</a>`;
 const go = (id, label) => link(id, label + icon("arrow"), "btn primary");
@@ -74,7 +77,7 @@ function header(publicPage) {
     ? link("entrar", "Entrar")
     : link("idiomas", (es ? "Espanhol" : "Inglês") + icon("down"), "");
   return (
-    `<header><div class="bar"><a class="logo" href="#${publicPage ? "ola" : "inicio"}"><img src="../assets/logo.svg" alt="Fluengo"><img src="../assets/logo-escuro.svg" alt="Fluengo"></a><div class="row">${right}${theme()}</div></div></header>` +
+    `<header><div class="bar"><a class="logo" href="#${publicPage ? "ola" : "inicio"}"><img src="../assets/logo.svg" alt="Fluengo"><img src="../assets/logo-escuro.svg" alt="Fluengo"></a><div class="row">${right}${effectsControl()}${theme()}</div></div></header>` +
     (publicPage
       ? ""
       : "<nav>" +
@@ -90,7 +93,7 @@ function header(publicPage) {
   );
 }
 function scene() {
-  return `<section class="scene"><div class="copy"><span class="tag">100% gratuito</span>${title("Um novo idioma começa com um oi.")}<p>Inglês e espanhol colombiano em lições curtas.</p>${go("idiomas", "Começar sem conta")}</div><div class="art">${flui("acenando")}<b>Hello!</b><b>¡Hola!</b></div></section>`;
+  return `<section class="scene"><div class="copy"><span class="tag">100% gratuito</span>${title("Um novo idioma começa com um oi.")}<p>Inglês e espanhol colombiano em lições curtas.</p><div class="mini"><strong aria-live="polite">Como dar um oi em inglês?</strong><div class="row">${button("hello", "Hello!", "quick")}${button("bye", "Bye!", "quick")}</div></div>${go("idiomas", "Começar sem conta")}</div><div class="art">${flui("acenando")}<b lang="en"><span>Hello!</span><span>Hi!</span></b><b lang="es-CO"><span>¡Hola!</span><span>¡Buenas!</span></b></div></section>`;
 }
 function journey() {
   const index = sequence.indexOf(course.next);
@@ -243,8 +246,9 @@ function screen() {
       );
     case "fim":
       return (
-        '<div class="center"><span class="tag">+20 XP</span>' +
+        '<div class="center finish"><span class="tag" aria-label="20 XP">+20 XP</span><div class="confetti" aria-hidden="true"></div>' +
         flui("comemorando") +
+        '<div class="path" aria-hidden="true"><i></i><i></i><i></i><i></i></div>' +
         title("Lição concluída!") +
         "<p>Agora você já sabe dizer oi e tchau.</p></div>" +
         go("progresso", "Ver progresso") +
@@ -474,7 +478,7 @@ function lesson() {
       "btn primary",
     );
   } else content = title(step === "tip" ? tip.title : prompts[step]) + content;
-  return `<header><div class="bar lesson"><a aria-label="Sair e retomar depois" href="#inicio">${icon("close")}</a><progress aria-label="Lição" max="${sequence.length}" value="${sequence.indexOf(step) + 1}"></progress><strong>${course.review ? "Reforço" : sequence.indexOf(step) + 1 + " / " + sequence.length}</strong>${theme()}</div></header><main class="narrow activity ${feedback}" data-step="${step}"><small>${es ? "Espanhol" : "Inglês"} · Oi e tchau</small>${content}<p role="status"></p></main><footer><div class="bar">${action}</div></footer>`;
+  return `<header><div class="bar lesson"><a aria-label="Sair e retomar depois" href="#inicio">${icon("close")}</a><progress aria-label="Lição" max="${sequence.length}" value="${sequence.indexOf(step) + 1}"></progress><strong>${course.review ? "Reforço" : sequence.indexOf(step) + 1 + " / " + sequence.length}</strong>${effectsControl()}${theme()}</div></header><main class="narrow activity ${feedback}" data-step="${step}"><small>${es ? "Espanhol" : "Inglês"} · Oi e tchau</small>${content}<p role="status"></p></main><footer><div class="bar">${action}</div></footer>`;
 }
 function reset() {
   choice = null;
@@ -500,6 +504,7 @@ function render(focus = true) {
       )
       .forEach((el) => (el.lang = language));
   document.title = document.querySelector("h1").textContent + " · Fluengo";
+  mountMotion(focus);
   if (focus) {
     document.querySelector("h1").focus({ preventScroll: true });
     scrollTo(0, 0);
@@ -507,6 +512,7 @@ function render(focus = true) {
 }
 function openPage() {
   recognizer?.abort();
+  recognizer = null;
   window.speechSynthesis?.cancel();
   route = location.hash.slice(1) || "ola";
   step = sequence.find((id) => String(id) === route) ?? 0;
@@ -543,11 +549,15 @@ function audio(control) {
   u.onerror = () => {
     if (control.isConnected) fallback();
   };
+  const stop = wave(control);
+  u.onend = stop;
+  u.addEventListener("error", stop);
   synth.speak(u);
 }
 function grade(ok) {
   if (!ok && !course.review && !course.redo.includes(step))
     course.redo.push(step);
+  playEffect(ok ? "win" : "soft");
   feedback = ok ? "ok" : ++attempt === 1 ? "hint" : "explain";
   render();
 }
@@ -573,10 +583,13 @@ function speak() {
   r.onerror = (e) => {
     if (e.error !== "aborted" && step === 8) unavailable();
   };
+  const stop = wave(document.querySelector("[data-action=mic]"));
+  r.onend = stop;
   statusMessage("Ouvindo…");
   try {
     r.start();
   } catch {
+    stop();
     unavailable();
   }
 }
@@ -599,6 +612,18 @@ document.onclick = (e) => {
   if (!b) return;
   const a = b.dataset.action,
     i = Number(a.slice(-1));
+  if (a === "effects") {
+    toggleEffects(b);
+    return;
+  }
+  if (a === "flui") {
+    greet(b);
+    return;
+  }
+  if (a === "hello" || a === "bye") {
+    answerMini(a === "hello");
+    return;
+  }
   if (a === "logout") {
     signedIn = false;
     location.hash = "ola";
@@ -649,19 +674,32 @@ document.onclick = (e) => {
         (step === 5 ? order[0] === 0 : choice === (step === 3 ? 0 : 1)),
     );
   }
-  if (a.startsWith("pick")) choice = i;
+  if (a.startsWith("pick")) {
+    choice = i;
+    document
+      .querySelectorAll(".option")
+      .forEach((el) => el.setAttribute("aria-pressed", String(el === b)));
+    playEffect("soft");
+    return;
+  }
+  const from = b.getBoundingClientRect();
+  let joined = null;
   if (a.startsWith("token"))
     order = order.includes(i) ? order.filter((n) => n !== i) : [...order, i];
   if (a.startsWith("pair")) {
     if (choice === null || choice < 3 === i < 3) choice = i;
     else if (choice % 3 === i % 3) {
-      matched.push(i % 3);
+      joined = i % 3;
+      matched.push(joined);
       choice = null;
     } else return grade(false);
   }
   render(false);
-  if (e.detail !== 0) return;
+
   const target = document.querySelector('[data-action="' + a + '"]');
+  if (a.startsWith("token")) flyToken(target, from);
+  if (joined !== null) playEffect("win");
+  if (e.detail !== 0) return;
   (target.disabled
     ? document.querySelector(".pairs button:enabled, footer button")
     : target
