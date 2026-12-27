@@ -1,11 +1,160 @@
-import type { apiRoutes } from '@fluengo/contracts';
-import Fastify from 'fastify';
-import type { z } from 'zod';
+import cookies from '@fastify/cookie';
+import { apiRoutes } from '@fluengo/contracts';
+import Fastify, {
+  type FastifyReply,
+  type FastifyRequest,
+  type FastifyServerOptions,
+} from 'fastify';
+import { accountRoutes, bearerToken, cookieName } from './account/routes.ts';
+import { createStore } from './account/store.ts';
+import type { Catalog, Entry } from './catalog.ts';
+import type { Config } from './config.ts';
+import type { Database } from './db/client.ts';
+import { HttpError } from './errors.ts';
+import type { Mail, Mailer } from './mail.ts';
+import { verifySecret } from './security.ts';
 
-type Health = z.infer<typeof apiRoutes.health.response>;
+declare module 'fastify' {
+  interface FastifyInstance {
+    /** Resolve quando não há e-mail em envio. */
+    mailIdle(): Promise<void>;
+  }
+}
 
-export function buildApp(options: { logger?: boolean } = {}) {
-  const app = Fastify({ logger: options.logger ?? false });
-  app.get('/health', async (): Promise<Health> => ({ status: 'ok' }));
+export interface AppOptions {
+  config: Config;
+  db: Database;
+  mailer: Mailer;
+  catalog: Catalog;
+  now?: () => Date;
+  logger?: FastifyServerOptions['logger'];
+}
+
+/** Só o que ajuda a investigar: mensagens de erro do banco trazem dados dos parâmetros. */
+const describeError = (error: unknown) => {
+  const { name, code, cause } = error as {
+    name?: string;
+    code?: string;
+    cause?: { code?: string };
+  };
+  return { name, code: code ?? cause?.code };
+};
+
+export function buildApp(options: AppOptions) {
+  const { config, db, mailer, catalog } = options;
+  const now = options.now ?? (() => new Date());
+  const logger = options.logger ?? false;
+  const app = Fastify({
+    logger: logger && {
+      ...(logger === true ? {} : logger),
+      serializers: {
+        // Sem query string: ninguém garante o que um cliente põe nela.
+        req: (request: { method: string; url: string; ip: string }) => ({
+          method: request.method,
+          url: request.url.split('?', 1)[0]!,
+          remoteAddress: request.ip,
+        }),
+      },
+    },
+    trustProxy: config.trustProxy,
+    bodyLimit: 32 * 1024,
+    forceCloseConnections: true,
+  });
+  const store = createStore(db.orm, now);
+
+  const sending = new Set<Promise<void>>();
+  function sendLater(mail: Mail) {
+    const task = mailer
+      .send(mail)
+      .catch((error: unknown) => app.log.error(describeError(error), 'falha ao enviar e-mail'))
+      .finally(() => sending.delete(task));
+    sending.add(task);
+  }
+  app.decorate('mailIdle', async () => {
+    await Promise.all(sending);
+  });
+
+  const purge = setInterval(
+    () =>
+      void store
+        .purgeExpired()
+        .catch((error: unknown) => app.log.error(describeError(error), 'falha na limpeza')),
+    60 * 60 * 1000,
+  );
+  purge.unref();
+  app.addHook('onClose', async () => {
+    clearInterval(purge);
+    await Promise.all(sending);
+  });
+
+  app.register(cookies);
+  // Prepara o hash de comparação: a primeira conta inexistente não pode demorar mais.
+  app.addHook('onReady', async () => void (await verifySecret('', undefined)));
+
+  // CSRF: navegador sempre manda Origin ao mudar estado. Sem ele, só passa quem não usa cookie.
+  app.addHook('preValidation', async (request) => {
+    if (['GET', 'HEAD', 'OPTIONS'].includes(request.method)) return;
+    const { origin } = request.headers;
+    if (origin !== undefined) {
+      if (!config.origins.includes(origin)) throw new HttpError('ORIGIN_NOT_ALLOWED');
+      return;
+    }
+    const wantsCookie = (request.body as { client?: unknown } | undefined)?.client === 'web';
+    const usesCookie = request.cookies[cookieName(config)] !== undefined;
+    if (wantsCookie || (usesCookie && !bearerToken(request))) {
+      throw new HttpError('ORIGIN_NOT_ALLOWED');
+    }
+  });
+
+  function sendError(reply: FastifyReply, error: HttpError) {
+    if (error.retryAfter) reply.header('retry-after', error.retryAfter);
+    return reply.code(error.status).send(error.body);
+  }
+  app.setErrorHandler((error, request, reply) => {
+    if (error instanceof HttpError) return sendError(reply, error);
+    const status = (error as { statusCode?: number }).statusCode;
+    if (status && status < 500) {
+      return sendError(reply, new HttpError('VALIDATION_FAILED', { status }));
+    }
+    request.log.error(describeError(error), 'erro inesperado');
+    return sendError(reply, new HttpError('INTERNAL_ERROR'));
+  });
+  app.setNotFoundHandler((_request, reply) => sendError(reply, new HttpError('NOT_FOUND')));
+
+  app.get(apiRoutes.health.path, async () => ({ status: 'ok' }));
+  app.get('/ready', async (request, reply) => {
+    try {
+      await db.ping();
+    } catch (error) {
+      request.log.error(describeError(error), 'banco indisponível');
+      return sendError(reply, new HttpError('INTERNAL_ERROR', { status: 503 }));
+    }
+    return { status: 'ok' };
+  });
+
+  app.register(async (scope) => {
+    accountRoutes(scope, { config, store, sendLater, now });
+  });
+
+  function cached<T>(request: FastifyRequest, reply: FastifyReply, found: Entry<T> | undefined) {
+    if (!found) throw new HttpError('NOT_FOUND');
+    reply.header('etag', found.etag);
+    reply.header('cache-control', 'public, max-age=60, must-revalidate');
+    const known = request.headers['if-none-match']?.split(',') ?? [];
+    if (known.some((tag) => tag.trim().replace(/^W\//, '') === found.etag)) {
+      return reply.code(304).send();
+    }
+    return reply.send(found.body);
+  }
+  app.get(apiRoutes.courses.path, async (request, reply) =>
+    cached(request, reply, catalog.courses()),
+  );
+  app.get<{ Params: { courseId: string } }>(apiRoutes.course.path, async (request, reply) =>
+    cached(request, reply, catalog.course(request.params.courseId)),
+  );
+  app.get<{ Params: { lessonId: string } }>(apiRoutes.lesson.path, async (request, reply) =>
+    cached(request, reply, catalog.lesson(request.params.lessonId)),
+  );
+
   return app;
 }

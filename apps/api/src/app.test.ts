@@ -1,11 +1,12 @@
 import { healthResponseSchema } from '@fluengo/contracts';
 import { expect, it } from 'vitest';
-import { buildApp } from './app.ts';
+import { startTestApp } from './testing.ts';
 
-it('responde em /health', async () => {
-  const app = buildApp();
-  const response = await app.inject({ method: 'GET', url: '/health' });
-  expect(response.statusCode).toBe(200);
-  expect(healthResponseSchema.parse(response.json())).toEqual({ status: 'ok' });
-  await app.close();
+it('responde em /health e em /ready', async () => {
+  const t = await startTestApp();
+  const health = await t.request('GET', '/health');
+  expect(health.status).toBe(200);
+  expect(healthResponseSchema.parse(health.body)).toEqual({ status: 'ok' });
+  expect((await t.request('GET', '/ready')).body).toEqual({ status: 'ok' });
+  await t.close();
 });
