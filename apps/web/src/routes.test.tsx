@@ -1,10 +1,13 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { cleanup, configure, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from './App.tsx';
 import { guestStore } from './storage/guest.ts';
 import { courseDetail, lesson, version } from './testing/lesson.ts';
+
+// As telas chegam sob demanda: a primeira carga de cada uma pode passar de 1 s no CI.
+configure({ asyncUtilTimeout: 5000 });
 
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status });
 const open = (path: string) =>
