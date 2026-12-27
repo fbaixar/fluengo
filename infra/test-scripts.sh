@@ -11,7 +11,12 @@ mkdir "$work/bin"
 cat >"$work/bin/docker" <<'STUB'
 #!/bin/sh
 printf '%s\n' "$*" >>"$STUB_LOG"
+# Simula um sinal (queda do SSH, por exemplo) chegando ao script durante um comando.
+if [ -n "${SIGNAL_AT:-}" ]; then
+  case "$*" in *"$SIGNAL_AT"*) kill -"$SIGNAL_NAME" "$PPID" ;; esac
+fi
 case "$*" in
+  *'up -d'*' api') [ -z "${FAIL_API:-}" ] || exit 1 ;;
   *pg_dump*)
     printf 'PGDMP dados'
     [ -z "${FAIL_DUMP:-}" ] || exit 1
@@ -104,17 +109,74 @@ reset
 check 'restauração confirmada funciona' restore RESTAURAR "$work/good.dump"
 check 'guarda o estado anterior' [ "$(count 'antes-restauracao-*.dump')" = 1 ]
 check 'troca o banco' logged 'RENAME TO fluengo;'
-check 'religa a API' logged 'up -d api'
+check 'religa a API' logged 'up -d .*api'
 
 reset
 export FAIL_LOAD=1
 check 'falha ao carregar dá erro' fails restore RESTAURAR "$work/good.dump"
 unset FAIL_LOAD
 check 'falha ao carregar não troca o banco' not_logged 'RENAME'
-check 'falha ao carregar religa a API' logged 'up -d api'
+check 'falha ao carregar religa a API' logged 'up -d .*api'
 
 reset
 check '--sim dispensa a pergunta' restore '' --sim "$work/good.dump"
+
+# A sequência inteira de comandos: nada a mais, nada a menos, nesta ordem.
+commands() { sed 's/^compose -f [^ ]* //' "$STUB_LOG"; }
+reset
+restore RESTAURAR "$work/good.dump" >/dev/null
+cat >"$work/expected" <<'EXPECTED'
+up -d --wait db
+exec -T db pg_restore -f /dev/null
+stop api
+exec -T db pg_dump -U fluengo -d fluengo -Fc
+exec -T db pg_restore -f /dev/null
+exec -T db dropdb -U fluengo --if-exists --force fluengo_restaurando
+exec -T db createdb -U fluengo fluengo_restaurando
+exec -T db pg_restore -U fluengo -d fluengo_restaurando --no-owner --exit-on-error
+exec -T db dropdb -U fluengo --if-exists --force fluengo_anterior
+exec -T db psql -U fluengo -d postgres -q -v ON_ERROR_STOP=1 -c select pg_terminate_backend(pid) from pg_stat_activity where datname = 'fluengo' and pid <> pg_backend_pid()
+exec -T db psql -U fluengo -d postgres -q -v ON_ERROR_STOP=1 -c ALTER DATABASE fluengo RENAME TO fluengo_anterior; ALTER DATABASE fluengo_restaurando RENAME TO fluengo;
+exec -T db dropdb -U fluengo --if-exists --force fluengo_anterior
+up -d --wait --wait-timeout 120 api
+EXPECTED
+commands >"$work/actual"
+check 'restauração executa os passos na ordem' diff "$work/expected" "$work/actual"
+
+reset
+export FAIL_API=1
+check 'API que não volta dá código de erro' fails restore RESTAURAR "$work/good.dump"
+output=$(restore RESTAURAR "$work/good.dump" 2>&1) || true
+unset FAIL_API
+said() { case $output in *"$1"*) ;; *) return 1 ;; esac; }
+silent() { ! said "$1"; }
+check 'API que não volta não anuncia conclusão' silent 'Restauração concluída'
+
+for signal in HUP INT TERM; do
+  reset
+  export SIGNAL_NAME=$signal SIGNAL_AT=createdb
+  check "$signal na restauração dá código de erro" fails restore RESTAURAR "$work/good.dump"
+  check "$signal na restauração religa a API" logged 'up -d .*api'
+  check "$signal na restauração não troca o banco" not_logged 'RENAME'
+  reset
+  export SIGNAL_AT=pg_dump
+  check "$signal no backup dá código de erro" fails backup
+  check "$signal no backup não deixa parcial" [ "$(count '.parcial*')" = 0 ]
+  unset SIGNAL_NAME SIGNAL_AT
+done
+
+reset
+export FAIL_DUMP=1
+check 'banco ilegível: o padrão é parar' fails restore RESTAURAR "$work/good.dump"
+check 'banco ilegível: o padrão não troca o banco' not_logged 'RENAME'
+: >"$STUB_LOG"
+check '--sem-copia exige confirmação própria' fails restore RESTAURAR --sim --sem-copia "$work/good.dump"
+check 'sem a confirmação própria, a API não para' not_logged 'stop api'
+: >"$STUB_LOG"
+check '--sem-copia confirmado restaura' restore 'SEM COPIA' --sim --sem-copia "$work/good.dump"
+check '--sem-copia troca o banco' logged 'RENAME TO fluengo;'
+check '--sem-copia não deixa arquivo pela metade' [ "$(count '*.dump')$(count '.parcial*')" = 00 ]
+unset FAIL_DUMP
 
 [ "$failures" = 0 ] || {
   echo "$failures falha(s)"
