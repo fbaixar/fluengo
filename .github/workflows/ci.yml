@@ -84,6 +84,37 @@ jobs:
       - run: npm ci
       - run: npm run build
 
+  # Constrói as imagens, sobe o Compose com valores falsos e prova backup e restauração.
+  # Nada é publicado.
+  infra:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: sh infra/test-scripts.sh
+      - name: smoke.sh se recusa a rodar sem a variável ou com sobras
+        run: |
+          if sh infra/smoke.sh; then exit 1; fi
+          docker volume create --label com.docker.compose.project=fluengo-smoke sobra
+          if FLUENGO_SMOKE_DESTRUTIVO=sim sh infra/smoke.sh; then exit 1; fi
+          docker volume inspect sobra >/dev/null
+          docker volume rm sobra
+      - name: cria o volume de outra instalação, com o nome do de produção
+        run: |
+          docker volume create --label com.docker.compose.project=fluengo fluengo_db-data
+          docker run --rm -v fluengo_db-data:/d postgres:17.12-alpine sh -c 'echo intacto > /d/marca'
+      - run: sh infra/smoke.sh
+        env:
+          FLUENGO_SMOKE_DESTRUTIVO: sim
+      - name: o volume de outra instalação continua lá
+        run: |
+          docker volume ls
+          marca=$(docker run --rm -v fluengo_db-data:/d:ro postgres:17.12-alpine cat /d/marca)
+          echo "marca: $marca"
+          test "$marca" = intacto
+
   content:
     runs-on: ubuntu-latest
     timeout-minutes: 10

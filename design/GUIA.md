@@ -26,7 +26,7 @@ Importe [tokens.css](tokens.css) uma vez na raiz, preservando o caminho relativo
 | Componente sugerido | Responsabilidade                                                                                                                                                                                                                                                                                                                                                                              |
 | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | AppShell            | Logo e ações em 56 px no celular. Abaixo de 760 px, fixar a navegação embaixo e reservar 68 px mais `safe-area-inset-bottom` no conteúdo e na rolagem por foco. Acima disso, usar a navegação no topo. Sublinhar `aria-current`. Na aula, exibir só saída, progresso, efeitos e tema no cabeçalho e as ações da lição no rodapé.                                                              |
-| CourseHero          | Apresentação turquesa com miniaula. Início com Flui lendo e contagem por posição na sequência de 11 passos. Na trilha, ligar os marcos e usar quadrado arredondado com anel, Flui e `aria-current="step"` na etapa atual.                                                                                                                                                                     |
+| CourseHero          | Apresentação turquesa com miniaula. Início com Flui lendo e contagem por posição na sequência de 11 passos. Na trilha, ligar os marcos e usar contorno, companheiro e `aria-current="step"` na etapa atual.                                                                                                                                                                     |
 | ActivityList        | Linhas inteiras clicáveis, ícone, nome, descrição e seta. Divisórias leves podem separar conteúdo, sem indicar seleção.                                                                                                                                                                                                                                                                       |
 | LessonShell         | Uma etapa por vez. Cabeçalho, conteúdo flexível e rodapé irmão em fluxo normal com espaço para a área segura. Em tela grande, alinhar a ação à direita da coluna de 640 px. Se a altura faltar, a página rola inteira.                                                                                                                                                                        |
 | StepView            | Despachar pelo campo `type` dos contratos. Em `tip`, mostrar a categoria `kind`, o título `title`, o corpo `body` de até 280 caracteres e o Flui. O exemplo tem 280 caracteres. Continuar avança sem correção. Usar botões nativos com `aria-pressed` e marca de seleção. Para digitar, associar o rótulo e aceitar Enter. Para tradução, usar details e summary.                             |
@@ -68,7 +68,7 @@ Use [motion.css](prototipo/motion.css) para os ciclos e [motion.js](prototipo/mo
 | Ordenar                           | Arraste com captura do ponteiro após 7 px. Toque, Enter ou Espaço também movem a peça. Anime do retângulo anterior ao novo em 230 ms, ease-out.                                                                                             | Peça segue o dedo e encaixa sem transição. |
 | Completar um par                  | Linha SVG cresce em 260 ms, ease-out. Recalcular extremos ao redimensionar.                                                                                                                                                                 | Linha e marcas de acerto imediatas.        |
 | Ouvir ou falar                    | Barras alternam altura a cada 280 ms, ease-in-out, até o fim ou erro. Indicam atividade, sem medir volume.                                                                                                                                  | Barras estáticas durante a atividade.      |
-| Abrir trilha                      | Cada segmento cresce em 260 ms, ease-out, com início a cada 220 ms. Flui permanece na etapa atual.                                                                                                                                          | Caminho já desenhado.                      |
+| Abrir trilha                      | O caminho já aparece inteiro. O companheiro acompanha a etapa atual em 740 ms.                                                                                                                                          | Caminho já desenhado.                      |
 | Terminar a lição                  | Confetes caem em 1050 ms, ease-out, com atrasos de 0 a 390 ms. XP cresce linearmente em 720 ms. Flui avança em 740 ms, ease-in-out. Pode sair imediatamente.                                                                                | Sem confete, XP e pose finais.             |
 
 Na implementação React, registre os observadores e eventos em efeitos com limpeza na desmontagem. Use `IntersectionObserver` e `visibilitychange` para pausar ciclos e gestos fora de vista. Observe cada balão da apresentação separadamente para pausar também seus textos quando só parte da cena estiver visível. Consulte `prefers-reduced-motion` também antes de disparar Web Animations. O contador usa `requestAnimationFrame` e apresenta o total ao ficar oculto.
@@ -103,4 +103,56 @@ Razões calculadas pela luminância relativa sRGB da WCAG. Para texto comum use 
 | Contorno de opção em branco                 |  4,16:1 |
 | Contorno de opção em fundo escuro           |  7,29:1 |
 
-As [12 capturas](capturas/) cobrem apresentação, início, trilha, história, exercício, pista, acerto e conclusão em uma seleção de larguras e temas. Os nomes combinam fragmento, largura e tema.
+As [12 capturas originais](capturas/) cobrem apresentação, início, trilha, história, exercício, pista, acerto e conclusão em uma seleção de larguras e temas. Os nomes combinam fragmento, largura e tema.
+
+## Floresta, companheiro e loja
+
+Abra [a trilha](prototipo/index.html#trilha) pelo disco. Role para cima ou escolha a unidade. O anel com **Continuar** marca a primeira lição por fazer. O traço indica uma lição disponível e o visto indica uma conclusão. Os três estados têm nome acessível. A primeira aula conserva os 11 passos da demonstração anterior. As outras 39 de cada curso usam uma prática curta com uma frase da lição e a tradução. O professor nas aulas continua sendo a arte oficial.
+
+### Percursos de revisão
+
+- [Ovo](prototipo/index.html#ninho) reage ao toque. Termine uma prática e escolha o nome no nascimento. Digite Carlos, confira Carlos-Flui e salve. Para trocar o nome, abra o ninho outra vez.
+- [Filhote sem saldo](prototipo/index.html?demo=filhote#loja), [Jovem no espanhol](prototipo/index.html?curso=es&demo=jovem#trilha), [Adulto](prototipo/index.html?demo=adulto#ninho), [Guardião](prototipo/index.html?demo=guardiao#ninho) e [coleção completa](prototipo/index.html?demo=colecao#loja). São exemplos independentes em memória. Recarregar reinicia a sessão. A conta simulada mantém o nome enquanto a página estiver aberta.
+- Em Loja, selecione o item. A prévia usa a primeira fase compatível se o companheiro ainda for pequeno. Comprar desconta sementes. Oferecer consome a porção e aumenta o carinho. Vestir ou decorar substitui apenas a mesma categoria. Retirar devolve a aparência anterior daquela parte. Os itens de estudo mostram o motivo. Compare a coroa com os óculos de leitura.
+- Emule a rede desconectada antes de abrir a loja. O aviso indica prévia local. Não há servidor, fila de sincronização, virada de dia ou armazenamento permanente. Os marcos de dias são simulados. Os efeitos começam desligados e o botão de som é independente do áudio de estudo.
+
+### Histórico e foco na trilha
+
+A primeira pedra e o início usam o título da primeira lição do curso, **No elevador** em espanhol e **Oi e tchau** em inglês. A aula longa compartilha uma tentativa entre os 11 passos e o reforço. Voltar a um passo de uma tentativa encerrada não altera a retomada. Continuar nesse caso leva à trilha.
+
+Cada prática curta guarda o curso, a pedra e a conclusão na entrada do histórico. Abrir `#pratica` sem identificação volta à trilha. Para conferir, termine a segunda pedra antes da primeira, volte no navegador, avance, volte outra vez e conclua a mesma prática. O saldo continua em 20 XP e 10 sementes. Para repetir por 5 XP, escolha a pedra novamente pela trilha.
+
+A ordem no DOM segue o curso. Só a apresentação visual das unidades é invertida por CSS. Na demonstração Jovem, Tab entra no índice 15, passa ao 16 e Shift+Tab retorna ao 15. A margem de rolagem deixa o contorno visível.
+
+| Prova em espanhol | 390 px | 1280 px |
+| --- | --- | --- |
+| Entrada pelo início | [Início](capturas/019-inicio-es-390.jpg) | [Início](capturas/019-inicio-es-1280.jpg) |
+| Primeira pedra | [No elevador](capturas/019-aula-es-390.jpg) | [No elevador](capturas/019-aula-es-1280.jpg) |
+| Voltar após nascer | [A primeira aula](capturas/019-voltar-es-390.jpg) | [A primeira aula](capturas/019-voltar-es-1280.jpg) |
+| Tab entre unidades | [Foco](capturas/019-foco-390.jpg) | [Foco](capturas/019-foco-1280.jpg) |
+
+### Implementação React
+
+| Componente | Contrato e camadas |
+| --- | --- |
+| ForestMap | Renderizar 4 unidades de Pré-A1 e 6 de A1 em ordem visual ascendente. Cada UnitScene ocupa 600 px. O seletor acompanha a rolagem. Tab a partir da região entra na etapa atual ou na primeira da unidade escolhida. Preservar o foco visível. |
+| UnitScene | Céu por unidade, sol e montanhas com deslocamento de 12% da rolagem, terreno, árvores, lugar temático, fauna, caminho SVG, placa e botões HTML. Espelhar as encostas só nas telas largas. O mesmo eixo central une as curvas. Concluir as quatro práticas faz crescer árvores e realça a placa. |
+| Companion | SVG de 230 × 206, com origem horizontal no meio. Desenhar plumagem, pés, corpo, asas, penas, cabeça, olhos, bico, chapéu, óculos e pescoço. Aplicar o deslocamento de fase ao grupo do corpo e aos encaixes em conjunto. Chapéu em y=52, óculos em 88, asas em 119 e pescoço em 132. Comida e decoração ficam no chão em x=−78 e 79. |
+| Nest | Compor o cenário e o botão de carinho com o mesmo Companion da trilha. Usar parseFluiName e fluiDisplayName para prévia e gravação. Guardar só o nome confirmado. Manter o status em região viva e focar o título ao mudar de tela. |
+| Shop | Separar a seleção temporária da roupa salva. Usar botões com aria-pressed e prévia fixa. O catálogo determina fase, preço, conquista e origem. Na aplicação, usar fluiState, buy, feed, wear e rename do pacote learning. A API deve validar saldo e posse. |
+
+No protótipo, rode `node design/dados.mjs` na raiz para atualizar o recorte de conteúdo, regras, catálogo e funções de nome. A versão para disco remove os tipos e a validação de fronteira do contrato. No React importe as funções do pacote diretamente. Troque os índices das artes por IDs se reordenar o catálogo. XP acumulado determina a fase. O gasto só afeta o saldo em sementes.
+
+### Movimento e verificação
+
+O segundo avanço é ignorado por 380 ms inclusive na troca de rota. O tratamento anterior de Conferir continua em vigor. Use transform e opacity para o salto de carinho (480 ms), a caminhada (740 ms), o crescimento (850 ms) e a entrada da nova fase (1.050 ms, saída imediata disponível). O voo alterna em 2,6 s e o brilho em 4 s. IntersectionObserver restringe os ciclos aos trechos visíveis. Com movimento reduzido, mostrar o estado final e manter as mensagens.
+
+Para repetir a prova, use `python design/prova.py` com Playwright para Python e Chromium instalados. A execução usa um navegador, grava os JPG e mede requestAnimationFrame durante 3 s de rolagem programada em 390 × 844 com CPU 4× mais lenta no CDP. A medição de 59,7 fps é local e não prevê a taxa de um celular físico. O protótipo, tokens e arquivos de primeiro nível de assets somam cerca de 692 KiB sem compressão de transporte. As capturas são separadas.
+
+| Tela | 390 claro e escuro | 1280 claro e escuro |
+| --- | --- | --- |
+| Trilha | [Claro](capturas/019-trilha-390-light.jpg) · [Escuro](capturas/019-trilha-390-dark.jpg) | [Claro](capturas/019-trilha-1280-light.jpg) · [Escuro](capturas/019-trilha-1280-dark.jpg) |
+| Ninho | [Claro](capturas/019-ninho-390-light.jpg) · [Escuro](capturas/019-ninho-390-dark.jpg) | [Claro](capturas/019-ninho-1280-light.jpg) · [Escuro](capturas/019-ninho-1280-dark.jpg) |
+| Loja | [Claro](capturas/019-loja-390-light.jpg) · [Escuro](capturas/019-loja-390-dark.jpg) | [Claro](capturas/019-loja-1280-light.jpg) · [Escuro](capturas/019-loja-1280-dark.jpg) |
+
+Confira [ovo](capturas/019-ovo.jpg), [nascimento](capturas/019-nasceu.jpg), [visitante](capturas/019-ninho.jpg), [saldo insuficiente](capturas/019-loja.jpg), [roupa e decoração](capturas/019-vestir.jpg), [coleção](capturas/019-colecao.jpg), [sem rede](capturas/019-offline.jpg) e [87 combinações dos 24 itens](capturas/019-itens.jpg). A prancha segue a ordem do catálogo, da fase mínima até o Guardião.
