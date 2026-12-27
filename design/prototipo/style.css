@@ -851,3 +851,103 @@ main:has(+ footer) .bubble:before {
 .activity .speech .flui {
   object-fit: contain;
 }
+.bar .effects {
+  flex-direction: column;
+  gap: 0;
+  font-size: 11px;
+  line-height: 1.2;
+}
+.bar .effects[aria-pressed="true"] {
+  border-radius: 10px;
+}
+.chat {
+  display: grid;
+  gap: 16px;
+}
+.line {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+.line:nth-child(even) {
+  flex-direction: row-reverse;
+}
+.initial {
+  background: var(--navy);
+  color: white;
+  border: 2px solid var(--paper);
+  outline: 2px solid var(--edge);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  font-weight: 700;
+  flex: none;
+}
+.line:nth-child(even) .initial {
+  background: var(--gold);
+  color: var(--navy);
+}
+.message {
+  background: var(--soft);
+  border-radius: 22px 22px 22px 4px;
+  padding: 12px 18px 6px;
+  width: fit-content;
+  min-width: 55%;
+  max-width: 80%;
+}
+.line:nth-child(even) .message {
+  border-radius: 22px 22px 4px 22px;
+  background: #cffbf3;
+  color: var(--navy);
+}
+.line:nth-child(even) .message :is(p, button, strong) {
+  color: var(--navy);
+}
+.line:nth-child(even) .message :focus-visible {
+  outline-color: var(--navy);
+}
+.message strong {
+  color: var(--accent);
+  font-size: 15px;
+}
+.message details {
+  padding: 0;
+  border: 0;
+}
+.message summary {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  font-size: 20px;
+}
+.message summary::-webkit-details-marker {
+  display: none;
+}
+.message details p {
+  padding: 4px 0 8px;
+}
+.message .link {
+  font-size: 15px;
+}
+.voice-warning {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+  font-weight: 400;
+  scroll-margin-block: 10px;
+  overflow-wrap: anywhere;
+  padding: 8px 0;
+}
+main:has(.chat) .speech {
+  margin-block: 14px;
+}
+@media (min-width: 760px) {
+  .chat {
+    gap: 8px;
+  }
+  .message {
+    min-width: 45%;
+  }
+}

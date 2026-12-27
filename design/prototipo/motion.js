@@ -12,7 +12,7 @@ const effectsControl = () =>
 function toggleEffects(b) {
   effects = !effects;
   b.setAttribute("aria-pressed", effects);
-  b.innerHTML = effectsIcon()+"<span>Efeitos</span>";
+  b.innerHTML = effectsIcon() + "<span>Efeitos</span>";
   playEffect("soft");
 }
 function playEffect(kind) {

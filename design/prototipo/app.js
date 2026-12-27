@@ -145,6 +145,25 @@ function lines(rows) {
     )
     .join("");
 }
+function conversation(rows) {
+  return (
+    '<div class="chat">' +
+    rows
+      .map(
+        ([name, phrase, translation]) => `
+ <div class="line">
+  <span class="initial" aria-hidden="true">${name[0]}</span>
+  <div class="message">
+   <strong>${name}</strong>
+   <details><summary><span lang="${es ? "es-CO" : "en-US"}">${phrase}</span></summary><p>${translation}</p></details>
+   ${read("Ouvir " + name, phrase)}
+  </div>
+ </div>`,
+      )
+      .join("") +
+    "</div>"
+  );
+}
 function screen() {
   const story = es
     ? ["¡Hola, Leo!", "¡Hola, Ana! ¿Un café?", "Sí, gracias."]
@@ -201,7 +220,7 @@ function screen() {
         "<small>História · 2 min</small>" +
         title("Um café para dois") +
         speech("lendo", "Toque em uma fala para ver a tradução.") +
-        lines([
+        conversation([
           ["Ana", story[0], "Oi, Leo!"],
           ["Leo", story[1], "Oi, Ana! Um café?"],
           ["Ana", story[2], "Sim, obrigada."],
@@ -487,6 +506,7 @@ function reset() {
   feedback = "";
 }
 function render(focus = true) {
+  stopSpeech();
   const publicPage = ["ola", "idiomas", "entrar", "criar"].includes(route);
   document.body.innerHTML = step
     ? lesson()
@@ -513,7 +533,7 @@ function render(focus = true) {
 function openPage() {
   recognizer?.abort();
   recognizer = null;
-  window.speechSynthesis?.cancel();
+  lastCheck = null;
   route = location.hash.slice(1) || "ola";
   step = sequence.find((id) => String(id) === route) ?? 0;
   course = courses[Number(es)];
@@ -533,26 +553,74 @@ function openPage() {
 function statusMessage(s) {
   document.querySelector("[role=status]").textContent = s;
 }
+let playing;
+function stopSpeech() {
+  if (!playing) return;
+  const synth = window.speechSynthesis;
+  playing.finish();
+  if (synth?.speaking || synth?.pending) synth.cancel();
+}
 function audio(control) {
-  const text = control.dataset.phrase,
-    synth = window.speechSynthesis;
-  const fallback = () =>
-    statusMessage("Áudio indisponível. Leia a frase: " + text);
-  if (!synth) return fallback();
-  const voice = (es ? ["es-CO", "es-MX", "es-US", "es-419"] : ["en-US"])
-    .map((lang) => synth.getVoices().find((v) => v.lang === lang))
-    .find(Boolean);
-  if (!voice) return fallback();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = voice.lang;
-  u.voice = voice;
-  u.onerror = () => {
-    if (control.isConnected) fallback();
+  stopSpeech();
+  document.querySelector(".voice-warning")?.remove();
+  const synth = window.speechSynthesis;
+  const text = control.dataset.phrase;
+  const warn = () => {
+    if (!control.isConnected) return;
+    const note = document.createElement("p");
+    note.className = "voice-warning";
+    note.setAttribute("role", "alert");
+    note.textContent =
+      "Não foi possível iniciar o áudio. Confira o volume de mídia e se há uma voz em " +
+      (es ? "espanhol" : "inglês") +
+      " instalada. Se faltar, instale a voz e toque de novo. Frase: " +
+      text;
+    control.after(note);
+    note.scrollIntoView({ block: "nearest" });
   };
-  const stop = wave(control);
-  u.onend = stop;
-  u.addEventListener("error", stop);
-  synth.speak(u);
+  if (!synth || !window.SpeechSynthesisUtterance) return warn();
+  const locales = es ? ["es-CO", "es-MX", "es-US", "es-419"] : ["en-US"];
+  const voices = synth.getVoices();
+  const normalize = (lang) => lang.replaceAll("_", "-").toLowerCase();
+  const voice =
+    locales
+      .map((tag) => voices.find((v) => normalize(v.lang) === normalize(tag)))
+      .find(Boolean) ??
+    voices.find((v) => normalize(v.lang).split("-")[0] === (es ? "es" : "en"));
+  if (voices.length && !voice) return warn();
+  // O Android pode só publicar a lista depois do primeiro toque.
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = voice ? voice.lang.replaceAll("_", "-") : locales[0];
+  if (voice) utterance.voice = voice;
+  const stopWave = wave(control);
+  let started = false;
+  function finish() {
+    clearTimeout(timer);
+    stopWave();
+    playing = null;
+  }
+  function fail() {
+    if (playing?.utterance !== utterance) return;
+    stopSpeech();
+    warn();
+  }
+  const timer = setTimeout(fail, 2500);
+  playing = { utterance, finish };
+  utterance.onstart = () => {
+    started = true;
+    clearTimeout(timer);
+  };
+  utterance.onend = () => {
+    if (playing?.utterance !== utterance) return;
+    if (started) finish();
+    else fail();
+  };
+  utterance.onerror = fail;
+  try {
+    synth.speak(utterance);
+  } catch {
+    fail();
+  }
 }
 function grade(ok) {
   if (!ok && !course.review && !course.redo.includes(step))
@@ -608,17 +676,25 @@ function next() {
   } else location.hash = sequence[sequence.indexOf(step) + 1];
 }
 // Protege apenas a segunda ativação por ponteiro no lugar de Conferir.
-let lastCheck
+let lastCheck;
 document.onclick = (e) => {
   const b = e.target.closest("button[data-action]");
   if (!b) return;
   const a = b.dataset.action,
     i = Number(a.slice(-1));
-  if(b.closest("footer")){
-    if(e.detail && lastCheck && (a==="retry"||a==="next") &&
-       e.timeStamp-lastCheck.time<350 &&
-       Math.hypot(e.clientX-lastCheck.x,e.clientY-lastCheck.y)<28)return
-    lastCheck=e.detail&&a==="check"?{x:e.clientX,y:e.clientY,time:e.timeStamp}:null
+  if (b.closest("footer")) {
+    if (
+      e.detail &&
+      lastCheck &&
+      (a === "retry" || a === "next") &&
+      e.timeStamp - lastCheck.time < 350 &&
+      Math.hypot(e.clientX - lastCheck.x, e.clientY - lastCheck.y) < 28
+    )
+      return;
+    lastCheck =
+      e.detail && a === "check"
+        ? { x: e.clientX, y: e.clientY, time: e.timeStamp }
+        : null;
   }
   if (a === "effects") {
     toggleEffects(b);
