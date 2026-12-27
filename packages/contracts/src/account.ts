@@ -1,0 +1,79 @@
+// Conta e sessão.
+import { z } from 'zod';
+import { courseIdSchema, text } from './content.ts';
+
+const email = z.email().max(254);
+const password = z.string().min(8).max(128);
+/** `web` recebe cookie; `android` recebe o token na resposta. */
+const client = z.enum(['web', 'android']);
+const isoDateTime = z.iso.datetime({ offset: true });
+
+export const userSchema = z.strictObject({
+  id: text,
+  email,
+  role: z.enum(['user', 'admin']),
+});
+
+export const loginRequestSchema = z.strictObject({
+  email,
+  password: z.string().min(1).max(128),
+  client,
+});
+export const sessionResponseSchema = z.strictObject({
+  user: userSchema,
+  token: text.optional(),
+});
+/** Na web a sessão vai só no cookie `HttpOnly`; no Android, só como token no corpo. */
+export const sessionResponseFor = {
+  web: z.strictObject({ user: userSchema }),
+  android: z.strictObject({ user: userSchema, token: text }),
+} as const;
+
+/**
+ * Cadastro e recuperação de senha em dois passos. O pedido responde sempre igual (HTTP 202,
+ * sem cookie nem token), exista ou não a conta; só a confirmação do código emite a sessão.
+ * Todo código recusado (errado, vencido, usado, esgotado ou nunca enviado) é `INVALID_CODE`.
+ * Um pedido novo invalida o código anterior.
+ */
+export const verificationCodePolicy = {
+  digits: 6,
+  ttlSeconds: 900,
+  maxAttempts: 5,
+  singleUse: true,
+} as const;
+export const codeRequestedResponseSchema = z.strictObject({
+  expiresInSeconds: z.literal(verificationCodePolicy.ttlSeconds),
+});
+const code = z.string().regex(/^\d{6}$/);
+const codeConfirmation = z.strictObject({ email, code, password, client });
+
+/** Se a conta já existe, o e-mail enviado explica como entrar e não leva código. */
+export const registrationRequestSchema = z.strictObject({ email });
+export const registrationConfirmSchema = codeConfirmation;
+export const currentSessionResponseSchema = z.strictObject({ user: userSchema.nullable() });
+
+export const changePasswordRequestSchema = z.strictObject({
+  currentPassword: z.string().min(1).max(128),
+  newPassword: password,
+});
+export const passwordResetRequestSchema = z.strictObject({ email });
+/** `password` é a senha nova. */
+export const passwordResetConfirmSchema = codeConfirmation;
+export const deleteAccountRequestSchema = z.strictObject({
+  password: z.string().min(1).max(128),
+});
+export const accountExportResponseSchema = z.strictObject({
+  exportedAt: isoDateTime,
+  user: userSchema,
+  events: z.array(z.record(z.string(), z.unknown())),
+  studyDays: z.array(z.iso.date()),
+  weeklyGoals: z.array(
+    z.strictObject({ course: courseIdSchema, days: z.number().int().min(1).max(7) }),
+  ),
+});
+
+export type User = z.infer<typeof userSchema>;
+export type RegistrationConfirm = z.infer<typeof registrationConfirmSchema>;
+export type LoginRequest = z.infer<typeof loginRequestSchema>;
+export type SessionResponse = z.infer<typeof sessionResponseSchema>;
+export type AccountExport = z.infer<typeof accountExportResponseSchema>;

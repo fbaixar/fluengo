@@ -1,0 +1,73 @@
+import { describe, expect, it } from 'vitest';
+import { sampleSteps } from './fixtures.ts';
+import { courseSchema, lessonSchema, stepSchema, unitSchema } from './index.ts';
+
+const lesson = {
+  id: 'en-pre-a1-u01-l01',
+  unitId: 'en-pre-a1-u01',
+  order: 1,
+  title: 'Oi e tchau',
+  goal: 'Cumprimentar e se despedir.',
+  minutes: 4,
+  review: 'draft',
+  vocabulary: [
+    { id: 'en-hello', target: 'hello', pt: 'olá', example: 'Hello!', examplePt: 'Olá!' },
+  ],
+  steps: [],
+};
+
+describe('contratos de conteúdo', () => {
+  it('aceita os exemplos do documento', () => {
+    const course = { id: 'en', title: 'Inglês', locale: 'en-US', levels: ['pre-a1', 'a1'] };
+    const unit = {
+      id: 'en-pre-a1-u01',
+      course: 'en',
+      level: 'pre-a1',
+      order: 1,
+      title: 'Primeiras conversas',
+      goal: 'Cumprimentar e se apresentar.',
+      lessons: ['en-pre-a1-u01-l01'],
+    };
+    expect(courseSchema.parse(course)).toEqual(course);
+    expect(unitSchema.parse(unit)).toEqual(unit);
+    expect(lessonSchema.parse(lesson)).toEqual(lesson);
+  });
+
+  it.each(Object.entries(sampleSteps))('aceita o passo %s', (_name, step) => {
+    expect(stepSchema.parse(step)).toEqual(step);
+  });
+
+  it.each(Object.entries(sampleSteps))('rejeita campo extra no passo %s', (_name, step) => {
+    expect(stepSchema.safeParse({ ...step, extra: 1 }).success).toBe(false);
+  });
+
+  it('rejeita campo extra aninhado', () => {
+    const vocabulary = [{ ...lesson.vocabulary[0], extra: 1 }];
+    expect(lessonSchema.safeParse({ ...lesson, vocabulary }).success).toBe(false);
+  });
+
+  it('rejeita dica em passo que não é exercício', () => {
+    expect(stepSchema.safeParse({ ...sampleSteps.teach, hint: 'x' }).success).toBe(false);
+  });
+
+  const course = { id: 'en', title: 'Curso', locale: 'en-US', levels: ['pre-a1', 'a1'] };
+  it.each([
+    ['inglês com voz colombiana', { locale: 'es-CO' }],
+    ['espanhol com voz americana', { id: 'es-CO' }],
+    ['nível repetido', { levels: ['a1', 'pre-a1', 'a1'] }],
+    ['níveis invertidos', { levels: ['a1', 'pre-a1'] }],
+  ])('rejeita curso com %s', (_name, change) => {
+    expect(courseSchema.safeParse({ ...course, ...change }).success).toBe(false);
+  });
+
+  it('aceita o curso de espanhol e um único nível', () => {
+    const spanish = { ...course, id: 'es-CO', locale: 'es-CO', levels: ['a1'] };
+    expect(courseSchema.parse(spanish)).toEqual(spanish);
+  });
+
+  it('limita o texto de tip e a quantidade de pares', () => {
+    expect(stepSchema.safeParse({ ...sampleSteps.tip, body: 'x'.repeat(281) }).success).toBe(false);
+    const pairs = sampleSteps.match.pairs.slice(0, 2);
+    expect(stepSchema.safeParse({ ...sampleSteps.match, pairs }).success).toBe(false);
+  });
+});
