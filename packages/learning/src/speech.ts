@@ -312,13 +312,7 @@ function portuguesePrices(words: Words): string[] {
         if (body[at] !== 'e') continue;
         const reais = parsePortuguese(body.slice(0, at));
         const cents = parsePortuguese(body.slice(at + 1));
-        if (
-          reais !== undefined &&
-          reais >= 1 &&
-          cents !== undefined &&
-          cents > 0 &&
-          cents < 100
-        ) {
+        if (reais !== undefined && reais >= 1 && cents !== undefined && cents > 0 && cents < 100) {
           keys.push(`p:${reais * 100 + cents}`);
         }
       }
@@ -586,9 +580,7 @@ function spellSymbols(value: string, language: Language): string {
   const priced = value.replace(
     /(?:R\$\s*|\$\s?)(\d+(?:[.,]\d+)*)(\s*(?:dollars?|pesos?|reais?)(?!\p{L}))?/giu,
     (_match, amount: string, unit?: string) =>
-      language.code === 'pt'
-        ? amount
-        : `${amount} ${unit ?? currency[amount === '1' ? 0 : 1]}`,
+      language.code === 'pt' ? amount : `${amount} ${unit ?? currency[amount === '1' ? 0 : 1]}`,
   );
   return spellDashes(priced, language)
     .replace(/%/g, ` ${percent} `)

@@ -225,7 +225,7 @@ describe('números na fala', () => {
     expect(say('es-CO', 'seven', '7')).toBe('incorrect');
   });
 
-  it.each([
+  it.each<[CourseId, string, string]>([
     ['en', 'five thirty', '5 thirty'],
     ['es-CO', 'cinco y media', '5 y media'],
     ['pt-BR', 'cinco e meia', '5 e meia'],
