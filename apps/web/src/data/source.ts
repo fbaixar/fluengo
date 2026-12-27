@@ -72,7 +72,11 @@ export function guestSource(store: GuestStore): Source {
       const { xpAwarded } = store.completeLesson(lesson);
       return { xpAwarded, saved: store.saved() };
     },
-    completeStory: async (event) => store.completeStory(event),
+    // A tela só anuncia a conclusão quando ela fica guardada.
+    async completeStory(event) {
+      store.completeStory(event);
+      if (!store.saved()) throw new Error('O aparelho não deixou guardar.');
+    },
   };
 }
 
@@ -125,6 +129,9 @@ export function accountSource(api: Api, sync: Sync, userId: string): Source {
       });
       return { saved: result === 'saved' };
     },
-    completeStory: async (event) => void sync.enqueue({ kind: 'story', ...event }),
+    async completeStory(event) {
+      if (sync.enqueue({ kind: 'story', ...event }) === 'memory')
+        throw new Error('O aparelho não deixou guardar.');
+    },
   };
 }

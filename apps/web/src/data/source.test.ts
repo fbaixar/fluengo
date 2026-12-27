@@ -121,6 +121,32 @@ describe('visitante: só confirma o que foi gravado', () => {
   });
 });
 
+describe('história: só conclui quando fica guardada', () => {
+  const event = {
+    eventId: crypto.randomUUID(),
+    course: 'en' as const,
+    storyId: 'en-story-1',
+    occurredAt: '2026-03-01T12:00:00.000Z',
+  };
+  const full = () => {
+    throw new DOMException('cheio', 'QuotaExceededError');
+  };
+
+  it('visitante sem espaço recebe a falha', async () => {
+    const device = memoryStorage();
+    device.setItem = full;
+    await expect(guestSource(createGuestStore(device)).completeStory(event)).rejects.toThrow();
+  });
+
+  it('com conta sem espaço recebe a falha', async () => {
+    const device = memoryStorage();
+    device.setItem = full;
+    const sync = createSync({ storage: device, autoSync: false, locks: null });
+    sync.setAccount('u1');
+    await expect(accountSource({} as Api, sync, 'u1').completeStory(event)).rejects.toThrow();
+  });
+});
+
 describe('visitante: progresso e meta no aparelho', () => {
   const detail = {
     course: { id: 'en' as const },
