@@ -1,0 +1,264 @@
+{
+  "id": "es-co-a1-u04-l03",
+  "unitId": "es-co-a1-u04",
+  "order": 3,
+  "title": "O troco em Pereira",
+  "goal": "Confira o troco.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-co-v126",
+      "target": "billete",
+      "pt": "nota, cédula",
+      "example": "Tengo un billete de diez mil.",
+      "examplePt": "Tenho uma nota de dez mil."
+    },
+    {
+      "id": "es-co-v127",
+      "target": "moneda",
+      "pt": "moeda",
+      "example": "Tengo una moneda de mil.",
+      "examplePt": "Tenho uma moeda de mil."
+    },
+    {
+      "id": "es-co-v128",
+      "target": "vueltas",
+      "pt": "troco",
+      "example": "Las vueltas son mil pesos.",
+      "examplePt": "O troco é de mil pesos."
+    },
+    {
+      "id": "es-co-v129",
+      "target": "recibo",
+      "pt": "recibo",
+      "example": "¿Me da el recibo, por favor?",
+      "examplePt": "Pode me dar o recibo, por favor?"
+    },
+    {
+      "id": "es-co-v130",
+      "target": "me falta",
+      "pt": "está faltando para mim",
+      "example": "Me falta una moneda de mil.",
+      "examplePt": "Está faltando uma moeda de mil para mim."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Cajera",
+          "target": "Son ocho mil pesos.",
+          "pt": "São oito mil pesos."
+        },
+        {
+          "speaker": "Raúl",
+          "target": "Aquí tiene un billete de diez mil.",
+          "pt": "Aqui está uma nota de dez mil."
+        },
+        {
+          "speaker": "Cajera",
+          "target": "Gracias. Aquí están las vueltas y el recibo.",
+          "pt": "Obrigada. Aqui estão o troco e o recibo."
+        },
+        {
+          "speaker": "Raúl",
+          "target": "Perdón, me faltan mil pesos.",
+          "pt": "Desculpe, estão faltando mil pesos."
+        },
+        {
+          "speaker": "Cajera",
+          "target": "¡Ay, sí! Aquí está la moneda de mil.",
+          "pt": "Ai, é verdade! Aqui está a moeda de mil."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "billete",
+      "pt": "nota, cédula",
+      "note": "Tengo un billete de diez mil. — Tenho uma nota de dez mil."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "moneda",
+      "pt": "moeda",
+      "note": "Tengo una moneda de mil. — Tenho uma moeda de mil."
+    },
+    {
+      "id": "s04",
+      "type": "tip",
+      "kind": "falso-cognato",
+      "title": "Billete e bilhete",
+      "body": "No caixa, el billete é a nota de dinheiro. O ll não tem o som de lh de “bilhete”: em muitas vozes lembra o i de “iaiá”. O bilhete com um recado é una nota."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "vueltas",
+      "pt": "troco",
+      "note": "Las vueltas son mil pesos. — O troco é de mil pesos. Na Colômbia, costuma ir no plural: las vueltas. Também se ouve el cambio."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "recibo",
+      "pt": "recibo",
+      "note": "¿Me da el recibo, por favor? — Pode me dar o recibo, por favor?"
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "me falta",
+      "pt": "está faltando para mim",
+      "note": "Me falta una moneda de mil. — Está faltando uma moeda de mil para mim."
+    },
+    {
+      "id": "s08",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Me falta, me faltan",
+      "body": "O verbo concorda com o que falta: me falta una moneda, me faltan dos mil pesos. Me indica para quem falta. Sem me, falta una moneda só diz que ela não está ali."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Aquí está el recibo. Las vueltas son dos mil pesos.",
+      "prompt": "De quanto é o troco?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mil pesos"
+        },
+        {
+          "id": "b",
+          "text": "Dez mil pesos"
+        },
+        {
+          "id": "c",
+          "text": "Dois mil pesos"
+        }
+      ],
+      "answerId": "c",
+      "hint": "O valor aparece depois da palavra que indica o troco.",
+      "explain": "Las vueltas são o troco: dos mil pesos."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Você conta o troco e percebe que veio dinheiro a menos. O que diz?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Perdón, me faltan mil pesos."
+        },
+        {
+          "id": "b",
+          "text": "¿Me da el recibo, por favor?"
+        },
+        {
+          "id": "c",
+          "text": "Tengo una moneda de mil."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Pense em qual frase apresenta um problema ao caixa.",
+      "explain": "Me faltan concorda com mil pesos, que é plural, e avisa que o troco está incompleto."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "Está faltando uma moeda para mim.",
+      "tokens": [
+        "moneda",
+        "me",
+        "una",
+        "falta"
+      ],
+      "answers": [
+        [
+          "me",
+          "falta",
+          "una",
+          "moneda"
+        ]
+      ],
+      "hint": "O pronome vem antes do verbo.",
+      "explain": "Falta fica no singular porque o que falta é una moneda."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Aqui está o troco.",
+      "accepted": [
+        "Aquí están las vueltas.",
+        "Aquí tiene las vueltas.",
+        "Acá están las vueltas.",
+        "Acá tiene las vueltas.",
+        "Las vueltas están aquí.",
+        "Aquí están sus vueltas.",
+        "Aquí tiene sus vueltas.",
+        "Acá están sus vueltas.",
+        "Acá tiene sus vueltas.",
+        "Sus vueltas están aquí.",
+        "Aquí está la vuelta.",
+        "Aquí tiene la vuelta.",
+        "Acá está la vuelta.",
+        "Acá tiene la vuelta.",
+        "La vuelta está aquí.",
+        "Aquí está la devuelta.",
+        "Aquí tiene la devuelta.",
+        "Acá está la devuelta.",
+        "Acá tiene la devuelta.",
+        "La devuelta está aquí.",
+        "Aquí está el cambio.",
+        "Aquí tiene el cambio.",
+        "Acá está el cambio.",
+        "Acá tiene el cambio.",
+        "El cambio está aquí."
+      ],
+      "hint": "Na Colômbia, esta palavra costuma ir no plural, e o verbo acompanha.",
+      "explain": "Aquí están concorda com las vueltas. Outras palavras para troco, como el cambio, pedem aquí está."
+    },
+    {
+      "id": "s13",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "billete",
+          "pt": "nota, cédula"
+        },
+        {
+          "target": "moneda",
+          "pt": "moeda"
+        },
+        {
+          "target": "vueltas",
+          "pt": "troco"
+        },
+        {
+          "target": "recibo",
+          "pt": "recibo"
+        },
+        {
+          "target": "me falta",
+          "pt": "está faltando para mim"
+        }
+      ],
+      "hint": "Imagine o que passa pelas suas mãos no caixa.",
+      "explain": "Billete e moneda são dinheiro. Vueltas é o que volta para você, e recibo comprova a compra."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "¿Me da el recibo, por favor?",
+      "pt": "Pode me dar o recibo, por favor?",
+      "hint": "Vibre o r no começo de recibo.",
+      "explain": "No início da palavra, o r vibra, como em reunión."
+    }
+  ]
+}

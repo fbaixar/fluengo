@@ -1,0 +1,275 @@
+{
+  "id": "es-co-a1-u04-l04",
+  "unitId": "es-co-a1-u04",
+  "order": 4,
+  "title": "Revisão · De volta à banca",
+  "goal": "Corrija a compra.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-co-v118",
+      "target": "libra",
+      "pt": "libra (500 gramas)",
+      "example": "Una libra de papa, por favor.",
+      "examplePt": "Uma libra de batata, por favor."
+    },
+    {
+      "id": "es-co-v115",
+      "target": "papa",
+      "pt": "batata",
+      "example": "La papa vale dos mil pesos.",
+      "examplePt": "A batata custa dois mil pesos."
+    },
+    {
+      "id": "es-co-v123",
+      "target": "maduro",
+      "pt": "maduro",
+      "example": "El banano está maduro.",
+      "examplePt": "A banana está madura."
+    },
+    {
+      "id": "es-co-v129",
+      "target": "recibo",
+      "pt": "recibo",
+      "example": "¿Me da el recibo, por favor?",
+      "examplePt": "Pode me dar o recibo, por favor?"
+    },
+    {
+      "id": "es-co-v128",
+      "target": "vueltas",
+      "pt": "troco",
+      "example": "Las vueltas son mil pesos.",
+      "examplePt": "O troco é de mil pesos."
+    },
+    {
+      "id": "es-co-v130",
+      "target": "me falta",
+      "pt": "está faltando para mim",
+      "example": "Me falta una moneda de mil.",
+      "examplePt": "Está faltando uma moeda de mil para mim."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Amparo",
+          "target": "Perdón, señor, me falta una libra de papa.",
+          "pt": "Desculpe, senhor, está faltando uma libra de batata."
+        },
+        {
+          "speaker": "Don Efraín",
+          "target": "¿Tiene el recibo?",
+          "pt": "A senhora tem o recibo?"
+        },
+        {
+          "speaker": "Amparo",
+          "target": "Sí, aquí está: dos libras de papa y un aguacate maduro.",
+          "pt": "Sim, está aqui: duas libras de batata e um abacate maduro."
+        },
+        {
+          "speaker": "Don Efraín",
+          "target": "Claro, aquí está la otra libra.",
+          "pt": "Claro, aqui está a outra libra."
+        },
+        {
+          "speaker": "Amparo",
+          "target": "Gracias. ¿Y las vueltas?",
+          "pt": "Obrigada. E o troco?"
+        },
+        {
+          "speaker": "Don Efraín",
+          "target": "Son dos mil pesos. Aquí están.",
+          "pt": "São dois mil pesos. Aqui estão."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "choose",
+      "prompt": "Que produto faltava na compra de Amparo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Um abacate"
+        },
+        {
+          "id": "b",
+          "text": "Uma libra de batata"
+        },
+        {
+          "id": "c",
+          "text": "Uma libra de banana"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Volte à primeira fala dela.",
+      "explain": "Me falta una libra de papa avisa que falta uma libra de batata."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "me falta",
+      "pt": "está faltando para mim",
+      "note": "Me falta una moneda de mil. — Está faltando uma moeda de mil para mim."
+    },
+    {
+      "id": "s04",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "libra",
+          "pt": "libra (500 gramas)"
+        },
+        {
+          "target": "papa",
+          "pt": "batata"
+        },
+        {
+          "target": "maduro",
+          "pt": "maduro"
+        },
+        {
+          "target": "recibo",
+          "pt": "recibo"
+        },
+        {
+          "target": "vueltas",
+          "pt": "troco"
+        }
+      ],
+      "hint": "Lembre o que Amparo mostrou e o que recebeu.",
+      "explain": "Libra é a medida, e papa é o produto. Vueltas é o troco, e recibo comprova a compra."
+    },
+    {
+      "id": "s05",
+      "type": "listen",
+      "target": "Tengo el recibo, pero me faltan las vueltas.",
+      "prompt": "O que a pessoa ainda não recebeu?",
+      "options": [
+        {
+          "id": "a",
+          "text": "O troco"
+        },
+        {
+          "id": "b",
+          "text": "O recibo"
+        },
+        {
+          "id": "c",
+          "text": "A batata"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Separe o que ela já tem do que ela pede.",
+      "explain": "Me faltan las vueltas avisa que falta o troco. O recibo ela já tem."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Quantidade e concordância",
+      "body": "Depois da quantidade vem de: una libra de papa. O verbo concorda com o que falta: me falta una libra, me faltan dos libras."
+    },
+    {
+      "id": "s07",
+      "type": "order",
+      "pt": "Estão faltando duas libras de batata para mim.",
+      "tokens": [
+        "papa",
+        "dos",
+        "me",
+        "de",
+        "faltan",
+        "libras"
+      ],
+      "answers": [
+        [
+          "me",
+          "faltan",
+          "dos",
+          "libras",
+          "de",
+          "papa"
+        ]
+      ],
+      "hint": "Monte primeiro a quantidade com o produto.",
+      "explain": "Faltan vai para o plural por causa de dos libras."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "O abacate está maduro?",
+      "accepted": [
+        "¿El aguacate está maduro?",
+        "¿Está maduro el aguacate?",
+        "¿Está el aguacate maduro?"
+      ],
+      "hint": "Você quer saber o ponto da fruta agora.",
+      "explain": "Está fala do ponto da fruta. Na pergunta, a fruta pode vir antes ou depois do verbo."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "El aguacate verde es más barato que el maduro.",
+      "prompt": "Qual abacate custa menos?",
+      "options": [
+        {
+          "id": "a",
+          "text": "O maduro"
+        },
+        {
+          "id": "b",
+          "text": "Os dois custam o mesmo"
+        },
+        {
+          "id": "c",
+          "text": "O verde"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Observe qual deles vem antes da comparação.",
+      "explain": "Más barato fala do abacate verde. O maduro custa mais."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Papa, papá e billete",
+      "body": "Papa, batata, tem força no começo. Papá, pai, tem força no fim. Em billete, a nota de dinheiro, o ll não soa como o lh de “bilhete”."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "Você pagou com uma nota maior que o preço e não recebeu o troco. O que pergunta?",
+      "options": [
+        {
+          "id": "a",
+          "text": "¿Y el recibo?"
+        },
+        {
+          "id": "b",
+          "text": "¿Y las vueltas?"
+        },
+        {
+          "id": "c",
+          "text": "¿Cuánto vale?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Pense no que o vendedor ainda precisa entregar a você.",
+      "explain": "Las vueltas é o troco. El recibo é o comprovante da compra."
+    },
+    {
+      "id": "s12",
+      "type": "speak",
+      "target": "Me falta una libra de papa.",
+      "pt": "Está faltando uma libra de batata para mim.",
+      "hint": "Em papa, dê força à primeira sílaba.",
+      "explain": "Falta fica no singular com una libra."
+    }
+  ]
+}
