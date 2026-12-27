@@ -15,6 +15,6 @@
 - A1, U2, lecciones 2 y 3. Confirmar «paradero» frente a «parada de bus», «Sí, hay» / «Sí, hay una/uno», «disculpa», «sigue derecho», «gira a la izquierda/derecha» y «enfrente del banco» con tú.
 - A1, U3, lecciones 1 y 2. Confirmar «¿Me da un agua/un jugo/un té?», «claro, con gusto», «me gusta el pollo» / «me gustan el arroz y los frijoles», «a ella no le gusta…» y «pescado» como comida.
 - A1, U3, lección 3. Confirmar «Quisiera…», «¿Quieres un café?» para *Would you like a coffee?*, «¿Tarjeta o efectivo?» y «En efectivo, por favor».
-- A1, U4. Confirmar las tallas S, M, L (y si conviene mencionar P, M, G), «I'm looking for» = «estoy buscando», «probarse» y «me lo llevo».
+- A1, U4. Confirmar las tallas S, M, L, «I'm looking for» = «estoy buscando», «probarse» y «me lo llevo».
 - A1, U5. Confirmar «suena bien» para *sounds good*, «¿Te gustaría…?» para *Would you like to…?*, «estoy ocupado/ocupada» y «manejar» para *drive*.
-- A1, U6. Confirmar «anoche» para *last night*, «¿cómo estuvo…?», «divertido/aburrido», «voy a + infinitivo» e «I'm gonna» como forma hablada.
+- A1, U6. Confirmar «anoche» para *last night*, «¿cómo estuvo…?», «divertido/aburrido», «voy a + infinitivo» e «I'm gonna» como forma hablada; y la diferencia entre «estuve»/«fui» (período terminado) y «estaba» (estado).
