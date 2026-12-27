@@ -11,12 +11,15 @@ export const SYNONYM_GROUPS: Record<'en' | 'es', readonly (readonly string[])[]>
     ['thanks', 'thank you'],
     ['big', 'large'],
     ['sorry', 'excuse me'],
-    ['I’d like', 'wanted'],
+    ["I'd like", 'wanted'],
   ],
   // Pares usted/tú ficam de fora: a carta mostra "o senhor ou a senhora" ou "você".
   es: [
     ['Hasta luego', 'nos vemos'],
     ['¿Cómo estás?', '¿cómo vas?'],
     ['¿Y tú?', '¿y vos?'],
+    ['libra', 'medio kilo'],
+    ['falta', 'me falta'],
+    ['Hola', '¿Qué más?'],
   ],
 };

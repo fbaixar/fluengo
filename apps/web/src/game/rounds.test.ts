@@ -8,6 +8,7 @@ import {
   type GameRound,
   type GameWord,
 } from './rounds.ts';
+import { SYNONYM_GROUPS } from './synonyms.ts';
 
 const word = (id: string, target: string, pt: string): GameWord => ({ id, target, pt });
 
@@ -315,6 +316,9 @@ describe('embaralhamento do jogo', () => {
       ['Hasta luego', 'nos vemos'],
       ['¿Cómo estás?', '¿cómo vas?'],
       ['¿Y tú?', '¿y vos?'],
+      ['libra', 'medio kilo'],
+      ['falta', 'me falta'],
+      ['Hola', '¿Qué más?'],
     ],
   };
 
@@ -373,6 +377,64 @@ describe('embaralhamento do jogo', () => {
     console.log(`${name}: ${elapsed.toFixed(1)} ms`);
     expect(result).toEqual({ status: 'too-few', have: 4, need: ROUND_SIZE });
     expect(elapsed).toBeLessThan(400);
+  });
+
+  it('separa libra e medio kilo na lição da feira em todas as sementes', () => {
+    const entry = Object.entries(lessonFiles).find(([path]) =>
+      path.endsWith('/content/es-CO/a1/unit-04/lesson-01.json'),
+    );
+    expect(entry).toBeTruthy();
+    const words = (entry![1].vocabulary ?? []).map(({ id, target, pt }) => ({
+      id,
+      target,
+      pt,
+    }));
+    for (const seed of [4, ...Array.from({ length: 201 }, (_, index) => index)]) {
+      const result = buildRounds(words, seed, 'es-CO');
+      expect(result.status, `semente ${seed}`).toBe('ready');
+      if (result.status !== 'ready') continue;
+      expect(result.rounds.length).toBeGreaterThan(0);
+      for (const round of result.rounds) {
+        expect(round.pairs).toHaveLength(ROUND_SIZE);
+        const targets = round.pairs.map((pair) => pair.target);
+        expect(targets.includes('libra') && targets.includes('medio kilo')).toBe(false);
+      }
+    }
+  });
+
+  it('todo termo citado em SYNONYM_GROUPS existe no vocabulário real do curso', () => {
+    for (const [groupKey, course] of [
+      ['en', 'en'],
+      ['es', 'es-CO'],
+    ] as const) {
+      const targets = new Set(realVocabulary(course).map((item) => item.target));
+      for (const group of SYNONYM_GROUPS[groupKey]) {
+        for (const term of group) {
+          expect(targets.has(term), `${course}: ${term}`).toBe(true);
+        }
+      }
+    }
+  });
+
+  it('cada lição real com cinco ou mais palavras ainda gera rodada', () => {
+    for (const [path, lesson] of Object.entries(lessonFiles)) {
+      const words = (lesson.vocabulary ?? []).map(({ id, target, pt }) => ({
+        id,
+        target,
+        pt,
+      }));
+      if (words.length < ROUND_SIZE) continue;
+      const course = path.includes('/content/es-CO/') ? 'es-CO' : 'en';
+      for (const seed of [0, 4, 7]) {
+        const result = buildRounds(words, seed, course);
+        expect(result.status, `${path} semente ${seed}`).toBe('ready');
+        if (result.status !== 'ready') continue;
+        expect(result.rounds.length).toBeGreaterThan(0);
+        for (const round of result.rounds) {
+          expect(round.pairs).toHaveLength(ROUND_SIZE);
+        }
+      }
+    }
   });
 
   it('é rápido com algumas centenas de palavras e mantém as rodadas sem ambiguidade', () => {
