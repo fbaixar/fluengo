@@ -1,6 +1,6 @@
 const stages = ['Ovo', 'Filhote', 'Jovem', 'Adulto', 'Guardião da Floresta'];
 const limits = Object.values(rules.stages);
-const stage = () => limits.findLastIndex((v) => xp >= v);
+const stage = () => (!completed.some((set) => set.size) ? 0 : limits.findLastIndex((v) => xp >= v));
 let petName = null,
   previous = null,
   affection = 0;
@@ -24,9 +24,9 @@ function pet(age, gear = wardrobe) {
 ${
   !age
     ? `<path fill="#ffe5a0" stroke="#8c4c32" stroke-width="4" d="M0 30C-47 30 -105 186 0 186S47 30 0 30"/><path fill="#fff5d9" d="M-35 154Q-74 115 -15 45Q28 11 45 112Q33 189 -35 154"/><g fill="#0cbcaf"><circle cx="-18" cy="89" r="16"/><circle cx="26" cy="116" r="11"/><circle cx="-23" cy="151" r="9"/></g>`
-    : `${plumage}<g fill="#ffa12d"><ellipse cx="-19" cy="166" rx="16" ry="9"/><ellipse cx="19" cy="166" rx="16" ry="9"/></g>
+    : `${plumage}${age === 3 ? '<path d="M-19 132L-58 183L-28 171L-30 192L15 145Z" fill="#053bb7"/><path d="M-19 158L-25 182L5 150Z" fill="#0cf3cf"/>' : ''}<g fill="#ffa12d"><ellipse cx="-19" cy="166" rx="16" ry="9"/><ellipse cx="19" cy="166" rx="16" ry="9"/></g>
 <g transform="translate(0 ${43 - h})">
-<ellipse cy="${129 - h / 2}" rx="${42 + age}" ry="${h}" fill="#053bb7"/><ellipse cy="${143 - h / 2}" rx="28" ry="${h - 11}" fill="#2785ff"/>
+<ellipse cy="${129 - h / 2}" rx="${42 + age}" ry="${1.5 * h - 5}" fill="#053bb7"/><ellipse cy="${143 - h / 2}" rx="28" ry="${1.5 * h - 22}" fill="#2785ff"/>
 ${[-1, 1].map((d) => `<g transform="scale(${d} 1)"><path fill="#075bf9" d="M30 93Q${66 + age * 6} 88 ${50 + age * 5} ${108 + h}Q30 148 30 93"/></g>`).join('')}
 ${layer(gear.asas)}${crown}<path fill="#064ef5" d="M0 45C-79 42 -74 126 -40 128Q0 143 40 128C74 126 79 42 0 45"/>
 ${[-1, 1].map((d) => `<g transform="scale(${d} 1)"><ellipse cx="25" cy="90" rx="26" ry="31" fill="#effcff"/><ellipse cx="22" cy="88" rx="13" ry="18" fill="#001443"/><circle cx="18" cy="81" r="5" fill="white"/><ellipse cx="43" cy="109" rx="9" ry="4" fill="#ffaf94"/></g>`).join('')}
@@ -69,11 +69,16 @@ function mountPet() {
     };
   const child = document.querySelector('.stone .pet');
   if (child && previous !== null && previous !== current()) {
-    const dx = previous % 2 ? 95 : -95;
+    const old = document
+      .querySelector('[data-action="stop-' + previous + '"]')
+      .getBoundingClientRect();
+    const now = child.getBoundingClientRect();
+    const dx = old.left + old.width / 2 - now.left - now.width / 2;
+    const dy = Math.min(200, old.top - now.top);
     animateOnce(
       child,
       [
-        { transform: `translate(${dx}px,110px)` },
+        { transform: `translate(${dx}px,${dy}px)` },
         { transform: 'translateY(54px) rotate(-14deg)' },
         { transform: 'none' },
       ],

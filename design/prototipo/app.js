@@ -615,7 +615,13 @@ document.onclick = (e) => {
   if (!b) return;
   const a = b.dataset.action,
     i = Number(a.slice(-1));
-  if (a === 'coffee') storyRead = true;
+  if (a === 'coffee' && !storyRead) {
+    storyRead = true;
+    const gain = rules.xp.story;
+    seeds +=
+      Math.floor((xp + gain) / rules.seeds.xpPerSeed) - Math.floor(xp / rules.seeds.xpPerSeed);
+    xp += gain;
+  }
   if (shopClick(a)) return;
   if (petClick(a)) return;
   if (forestClick(a, e)) return;

@@ -1,4 +1,4 @@
-﻿const wardrobe = {},
+const wardrobe = {},
   stock = {};
 let item = 0,
   days = 1,
@@ -182,8 +182,12 @@ function shopClick(a) {
       message = wardrobe[cat] == null ? 'Item retirado.' : 'Item em uso.';
     }
   } else return false;
+  const scroll = scrollY;
   render(false);
+  scrollTo(0, scroll);
   document.querySelector('.goods[aria-pressed=true]').focus({ preventScroll: true });
+  if (a.startsWith('item-'))
+    document.querySelector('.preview button')?.focus({ preventScroll: true });
   if (message) {
     statusMessage(message);
     playEffect('win');

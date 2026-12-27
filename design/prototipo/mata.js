@@ -96,18 +96,21 @@ function landscape(i) {
   const hue = [153, 132, 181, 112, 84, 166, 57, 32, 197, 212][i];
   const palm = es && [0, 2, 5, 9].includes(i);
   return `<svg class="land" viewBox="0 0 600 600" aria-hidden="true">
-<g class="far"><circle cx="${115 + i * 41}" cy="110" r="62" fill="#fff7b0" opacity=".8"/>
+<g id="terrain${i}"><g class="far"><circle cx="${115 + i * 41}" cy="110" r="62" fill="#fff7b0" opacity=".8"/>
 <path fill="#107488" opacity=".45" d="M0 197L100 ${44 + i * 8}L171 123L275 52L429 172L502 77L600 145V302H0Z"/>
 <path fill="#267c74" d="M0 95Q155 218 340 152T600 110V320H0Z"/></g>
 <path fill="hsl(${hue} 51% 65%)" d="M0 128Q118 134 225 205T600 142V600H0Z"/>
 <path fill="${coast ? '#20bad0' : '#0a8176'}" opacity="${coast ? 1 : 0.32}" d="M0 315Q90 220 313 314T600 253V600H0Z"/>
 <path fill="#0f6754" opacity=".32" d="M0 430Q157 370 320 491T600 390V600H0Z"/>
-${[0, 1, 2, 3, 4, 5, 6, 7].map((k) => tree(k % 2 ? 558 : 33, 203 + Math.floor(k / 2) * 128, 0.9 + ((k + i) % 3) * 0.28, palm)).join('')}
-<g transform="translate(424 235)">${landmark(i)}</g>
+</g><g class="borderTrees"><use href="#terrain${i}" transform="scale(-1 1)"/><use href="#terrain${i}" transform="translate(1200 0) scale(-1 1)"/>
+${[-145, 755, -54, 661].map((x, k) => tree(x, 340 + k * 75, 2.35, palm)).join('')}
+</g>${[0, 1, 2, 3, 4, 5, 6, 7].map((k) => tree(k % 2 ? 558 : 33, 203 + Math.floor(k / 2) * 128, 0.9 + ((k + i) % 3) * 0.28, palm)).join('')}
+<g transform="translate(424 235)">${es && [1, 6].includes(i) ? tree(0, 0, 0.82, true) + [-24, 0, 24].map((x) => dot(x, -76, 9, '#cd302d')).join('') : landmark(i)}</g>
 ${tree(161, 356, 0.85, palm)}${tree(444, 526, 1.09, palm)}
 <g class="sprout">${tree(130, 548, 0.68, palm)}${tree(487, 368, 0.59, palm)}</g>
 ${Array.from({ length: 42 }, (_, k) => `<g transform="translate(${(k * 139) % 600} ${210 + ((k * 59) % 387)})"><path fill="#005a49" opacity=".6" d="M0 0L-9 -9L0 -5L5 -15L6 0Z"/>${k % 3 ? '' : '<circle r="4" fill="#ffed83"/>'}</g>`).join('')}
-<g class="bird" transform="translate(169 170)"><path fill="#064260" d="M-35 19L-14 0Q-39 -43 -5 -20L4 -11Q16 -27 21 -12L45 -9L21 -7Q18 16 -7 8Z"/><path fill="#07f9cd" d="M-9 3L21 -7Q12 17 -9 3"/><circle cx="12" cy="-12" r="3" fill="white"/></g>
+<g transform="translate(${i % 2 ? 438 : 163} 405)"><path fill="${es ? '#0246d2' : '#f98037'}" d="M0 0Q-40 -36 -28 -2Q-29 30 0 6Q31 27 28 -4Q40 -34 0 0"/><path stroke="#00204a" stroke-width="4" d="M0 -7v22"/></g>
+<g class="bird"  transform="translate(189 268)"><path fill="#064260" d="M-35 19L-14 0Q-39 -43 -5 -20L4 -11Q16 -27 21 -12L45 -9L21 -7Q18 16 -7 8Z"/><path fill="#07f9cd" d="M-9 3L21 -7Q12 17 -9 3"/><circle cx="12" cy="-12" r="3" fill="white"/></g>
 <g fill="none" stroke-linecap="round"><defs><path id="road${i}" d="M300 -10C300 76 197 108 238 187S408 274 354 340S164 423 238 479S300 548 300 610"/></defs><use href="#road${i}" stroke="#935a39" stroke-width="45"/><use href="#road${i}" stroke="#ffdb94" stroke-width="38"/><use href="#road${i}" stroke="#c38959" stroke-width="4" stroke-dasharray="5 13"/></g></svg>`;
 }
 function forest() {
@@ -127,7 +130,7 @@ function forest() {
           .map(([label], j) => {
             const k = i * 4 + j,
               active = n === k && !done().has(k);
-            return `<button class="stone ${done().has(k) ? 'past' : ''}" data-action="stop-${k}" style="--x:${[42, -47, 58, -66][j]}px;bottom:${[49, 166, 281, 410][j]}px" ${active ? 'aria-current="step"' : ''}>${active ? pet(stage()) : ''}<b>${done().has(k) ? '✓' : j + 1}</b><span>${label}${active ? '<small>Continuar →</small>' : ''}</span></button>`;
+            return `<button class="stone ${done().has(k) ? 'past' : ''}" aria-label="${label.replaceAll('"', '&quot;')} · ${done().has(k) ? 'Concluída' : active ? 'Atual · Continuar' : 'Disponível'}" data-action="stop-${k}"  style="--x:${[42, -47, 58, -66][j]}px;bottom:${[49, 166, 281, 410][j]}px" ${active ? 'aria-current="step"' : ''}>${active ? pet(stage()) : ''}<b>${done().has(k) ? '✓' : j + 1}</b><span>${label}${active ? '<small>Continuar →</small>' : ''}</span></button>`;
           })
           .join('')}<i class="spark"></i></section>`,
     )
@@ -153,6 +156,13 @@ function mountForest() {
   };
   jump();
   select.onchange = jump;
+  woods.onkeydown = (e) => {
+    if (e.target === woods && e.key === 'Tab' && !e.shiftKey) {
+      e.preventDefault();
+      const row = rows[9 - select.value];
+      (row.querySelector('[aria-current]') || row.querySelector('button')).focus();
+    }
+  };
   watch = new IntersectionObserver(
     (entries) =>
       entries.forEach(({ target, isIntersecting }) =>
