@@ -11,15 +11,38 @@ import {
 
 const word = (id: string, target: string, pt: string): GameWord => ({ id, target, pt });
 
-const expectUnambiguous = (round: GameRound) => {
+const alternatives = (value: string): string[] => {
+  const cleaned = value.replace(/\([^)]*\)/g, ' ');
+  const parts = cleaned
+    .split(/[,/;|]+|\s+ou\s+/i)
+    .map(translationKey)
+    .filter(Boolean);
+  return [...new Set([...parts, translationKey(value)].filter(Boolean))];
+};
+
+const expectUnambiguous = (round: GameRound, vocabulary: readonly GameWord[]) => {
   expect(round.pairs).toHaveLength(ROUND_SIZE);
   const targets = round.pairs.map((pair) => translationKey(pair.target));
   const translations = round.pairs.map((pair) => translationKey(pair.pt));
   expect(new Set(targets).size).toBe(ROUND_SIZE);
   expect(new Set(translations).size).toBe(ROUND_SIZE);
-  const correctByTarget = new Map(targets.map((target, index) => [target, translations[index]]));
-  expect(correctByTarget.size).toBe(ROUND_SIZE);
-  expect(new Set(correctByTarget.values()).size).toBe(ROUND_SIZE);
+
+  const accepted = new Map<string, Set<string>>();
+  for (const item of vocabulary) {
+    const key = translationKey(item.target);
+    const set = accepted.get(key) ?? new Set<string>();
+    for (const alternative of alternatives(item.pt)) set.add(alternative);
+    accepted.set(key, set);
+  }
+  const options = round.pairs.map((pair) => alternatives(pair.pt));
+  for (let left = 0; left < round.pairs.length; left++) {
+    const allowed = accepted.get(targets[left]!)!;
+    expect(options[left]!.some((alternative) => allowed.has(alternative))).toBe(true);
+    for (let right = 0; right < round.pairs.length; right++) {
+      if (left === right) continue;
+      expect(options[right]!.some((alternative) => allowed.has(alternative))).toBe(false);
+    }
+  }
 };
 
 const lessonFiles = import.meta.glob('../../../../content/*/**/lesson-*.json', {
@@ -216,7 +239,7 @@ describe('embaralhamento do jogo', () => {
         expect(result.status).toBe('ready');
         if (result.status !== 'ready') continue;
         expect(result.rounds.length).toBeGreaterThan(0);
-        for (const round of result.rounds) expectUnambiguous(round);
+        for (const round of result.rounds) expectUnambiguous(round, words);
       }
     });
   });
@@ -229,6 +252,7 @@ describe('embaralhamento do jogo', () => {
       word('c-z', 'C', 'Z'),
       word('d-w', 'D', 'W'),
       word('e-v', 'E', 'V'),
+      word('f-u', 'F', 'U'),
     ];
     const result = buildRounds(words, 1);
 
@@ -236,10 +260,32 @@ describe('embaralhamento do jogo', () => {
     if (result.status !== 'ready') return;
     expect(result.rounds).toHaveLength(1);
     const round = result.rounds[0]!;
-    expectUnambiguous(round);
-    expect(round.pairs.map((pair) => pair.id).sort()).toEqual(['a-x', 'b-y', 'c-z', 'd-w', 'e-v']);
-    expect(round.pairs.some((pair) => pair.id === 'a-y')).toBe(false);
+    expectUnambiguous(round, words);
+    const ids = round.pairs.map((pair) => pair.id);
+    expect(ids).toEqual(expect.arrayContaining(['c-z', 'd-w', 'e-v', 'f-u']));
+    expect(ids.filter((id) => ['a-x', 'b-y', 'a-y'].includes(id))).toHaveLength(1);
     expect(buildRounds(words, 1)).toEqual(result);
+  });
+
+  it('não junta thanks e thank you com ligação cruzada na lição 3', () => {
+    const entry = Object.entries(lessonFiles).find(([path]) =>
+      path.endsWith('/content/en/pre-a1/unit-01/lesson-03.json'),
+    );
+    expect(entry).toBeTruthy();
+    const words = (entry![1].vocabulary ?? []).map(({ id, target, pt }) => ({
+      id,
+      target,
+      pt,
+    }));
+    const result = buildRounds(words, 1);
+    expect(result.status).toBe('ready');
+    if (result.status !== 'ready') return;
+    expect(result.rounds.length).toBeGreaterThan(0);
+    for (const round of result.rounds) {
+      expectUnambiguous(round, words);
+      const targets = round.pairs.map((pair) => pair.target);
+      expect(targets.includes('thank you') && targets.includes('thanks')).toBe(false);
+    }
   });
 
   it('recusa quando o emparelhamento máximo tem menos de 5 pares', () => {
@@ -265,7 +311,29 @@ describe('embaralhamento do jogo', () => {
     expect(result.status).toBe('ready');
     if (result.status !== 'ready') return;
     expect(result.rounds.length).toBeGreaterThan(10);
-    for (const round of result.rounds) expectUnambiguous(round);
+    for (const round of result.rounds) expectUnambiguous(round, words);
     expect(elapsed).toBeLessThan(1500);
+  });
+
+  it('todas as lições reais ficam sem ligação cruzada em várias sementes', () => {
+    const started = performance.now();
+    let checked = 0;
+    for (const [path, lesson] of Object.entries(lessonFiles)) {
+      const words = (lesson.vocabulary ?? []).map(({ id, target, pt }) => ({
+        id,
+        target,
+        pt,
+      }));
+      expect(words.length, path).toBeGreaterThanOrEqual(ROUND_SIZE);
+      for (const seed of [1, 7, 42]) {
+        const result = buildRounds(words, seed);
+        expect(result.status, `${path} semente ${seed}`).toBe('ready');
+        if (result.status !== 'ready') continue;
+        for (const round of result.rounds) expectUnambiguous(round, words);
+        checked++;
+      }
+    }
+    expect(checked).toBe(Object.keys(lessonFiles).length * 3);
+    expect(performance.now() - started).toBeLessThan(5000);
   });
 });

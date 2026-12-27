@@ -75,82 +75,100 @@ export function shuffle<T>(items: readonly T[], random: () => number): T[] {
   return result;
 }
 
-interface WordEdge {
-  word: GameWord;
-  targetKey: string;
-  ptKey: string;
-  order: number;
+/** Alternativas de uma tradução (ex.: "obrigado, obrigada" → obrigado / obrigada). */
+export function translationAlternatives(value: string): string[] {
+  const cleaned = value.replace(/\([^)]*\)/g, ' ');
+  const parts = cleaned
+    .split(/[,/;|]+|\s+ou\s+/i)
+    .map(translationKey)
+    .filter(Boolean);
+  const full = translationKey(value);
+  return [...new Set([...parts, full].filter(Boolean))];
 }
 
+const intersects = (left: ReadonlySet<string>, right: readonly string[]): boolean => {
+  for (const value of right) if (left.has(value)) return true;
+  return false;
+};
+
 /**
- * Maior emparelhamento entre targets e traduções, limitado a 5 pares. Cada palavra é uma
- * aresta target→tradução; um emparelhamento garante que nenhum target ou tradução se repete
- * na rodada (sem dois pares igualmente certos). Se não chegar a 5, o resultado é máximo.
+ * Maior grupo compatível até 5 palavras. Duas palavras são compatíveis quando não repetem o
+ * target e nenhuma tradução aceita de uma (pelo vocabulário recebido) coincide com uma
+ * alternativa da opção da outra — assim nenhuma ligação cruzada válida é tratada como erro.
+ * Se não houver 5 compatíveis, devolve o maior grupo encontrado (para `have` de `too-few`).
  */
-function bestMatching(words: readonly GameWord[]): GameWord[] {
-  const edges: WordEdge[] = words.map((word, order) => ({
-    word,
-    targetKey: translationKey(word.target),
-    ptKey: translationKey(word.pt),
-    order,
-  }));
-  if (edges.length === 0) return [];
-
-  const targetCounts = new Map<string, number>();
-  const ptCounts = new Map<string, number>();
-  for (const edge of edges) {
-    targetCounts.set(edge.targetKey, (targetCounts.get(edge.targetKey) ?? 0) + 1);
-    ptCounts.set(edge.ptKey, (ptCounts.get(edge.ptKey) ?? 0) + 1);
-  }
-
-  const byTarget = new Map<string, WordEdge[]>();
-  for (const edge of edges) {
-    const list = byTarget.get(edge.targetKey);
-    if (list) list.push(edge);
-    else byTarget.set(edge.targetKey, [edge]);
-  }
-  for (const list of byTarget.values()) {
-    list.sort(
-      (a, b) =>
-        ptCounts.get(b.ptKey)! - ptCounts.get(a.ptKey)! ||
-        targetCounts.get(b.targetKey)! - targetCounts.get(a.targetKey)! ||
-        a.order - b.order,
-    );
-  }
-
-  const priority = (targetKey: string) =>
-    targetCounts.get(targetKey)! + ptCounts.get(byTarget.get(targetKey)![0]!.ptKey)!;
-  const targets = [...byTarget.keys()].sort(
-    (a, b) => priority(b) - priority(a) || byTarget.get(a)![0]!.order - byTarget.get(b)![0]!.order,
-  );
-
-  const matchedPt = new Map<string, WordEdge>();
-  const tryMatch = (targetKey: string, visited: Set<string>): boolean => {
-    for (const edge of byTarget.get(targetKey)!) {
-      if (visited.has(edge.ptKey)) continue;
-      visited.add(edge.ptKey);
-      const current = matchedPt.get(edge.ptKey);
-      if (!current || tryMatch(current.targetKey, visited)) {
-        matchedPt.set(edge.ptKey, edge);
-        return true;
-      }
+function acceptedTranslations(words: readonly GameWord[]): Map<string, Set<string>> {
+  const acceptedByTarget = new Map<string, Set<string>>();
+  for (const word of words) {
+    const key = translationKey(word.target);
+    let accepted = acceptedByTarget.get(key);
+    if (!accepted) {
+      accepted = new Set<string>();
+      acceptedByTarget.set(key, accepted);
     }
-    return false;
-  };
-
-  let matched = 0;
-  for (const targetKey of targets) {
-    if (!tryMatch(targetKey, new Set())) continue;
-    matched++;
-    if (matched === ROUND_SIZE) break;
+    for (const alternative of translationAlternatives(word.pt)) accepted.add(alternative);
   }
-  return [...matchedPt.values()].map((edge) => edge.word);
+  return acceptedByTarget;
+}
+
+function compatibilityGraph(words: readonly GameWord[]): {
+  compatible: ReadonlyArray<ReadonlySet<number>>;
+  order: number[];
+} {
+  const count = words.length;
+  const acceptedByTarget = acceptedTranslations(words);
+  const targetKeys = words.map((word) => translationKey(word.target));
+  const optionAlts = words.map((word) => translationAlternatives(word.pt));
+  const compatible = Array.from({ length: count }, () => new Set<number>());
+  for (let left = 0; left < count; left++) {
+    const acceptedLeft = acceptedByTarget.get(targetKeys[left]!)!;
+    for (let right = left + 1; right < count; right++) {
+      if (targetKeys[left] === targetKeys[right]) continue;
+      if (intersects(acceptedLeft, optionAlts[right]!)) continue;
+      const acceptedRight = acceptedByTarget.get(targetKeys[right]!)!;
+      if (intersects(acceptedRight, optionAlts[left]!)) continue;
+      compatible[left]!.add(right);
+      compatible[right]!.add(left);
+    }
+  }
+  // Palavras mais restritas primeiro, para espalhar conflitos entre as rodadas.
+  const order = Array.from({ length: count }, (_, index) => index).sort(
+    (a, b) => compatible[a]!.size - compatible[b]!.size || a - b,
+  );
+  return { compatible, order };
+}
+
+function bestGroup(
+  active: readonly number[],
+  compatible: ReadonlyArray<ReadonlySet<number>>,
+): number[] {
+  let best: number[] = [];
+  const search = (chosen: number[], candidates: readonly number[]) => {
+    if (best.length === ROUND_SIZE) return;
+    if (chosen.length + candidates.length <= best.length) return;
+    for (let index = 0; index < candidates.length; index++) {
+      if (best.length === ROUND_SIZE) return;
+      if (chosen.length + (candidates.length - index) <= best.length) return;
+      const vertex = candidates[index]!;
+      const next: number[] = [];
+      for (let nextIndex = index + 1; nextIndex < candidates.length; nextIndex++) {
+        const other = candidates[nextIndex]!;
+        if (compatible[vertex]!.has(other)) next.push(other);
+      }
+      const nextChosen = [...chosen, vertex];
+      if (nextChosen.length > best.length) best = nextChosen;
+      if (nextChosen.length === ROUND_SIZE) return;
+      if (next.length > 0) search(nextChosen, next);
+    }
+  };
+  search([], active);
+  return best;
 }
 
 /**
- * Monta rodadas completas de 5 pares. Numa mesma rodada não repetem nem o target nem a
- * tradução normalizados: cada rodada é um emparelhamento de tamanho 5. Antes de devolver
- * `too-few`, verifica o emparelhamento máximo. O resultado é estável para a mesma semente.
+ * Monta rodadas completas de 5 pares sem repetir target nem tradução e sem ligação cruzada
+ * que o vocabulário recebido considere certa. Antes de devolver `too-few`, procura o maior
+ * grupo compatível. O resultado é estável para a mesma semente.
  */
 export function buildRounds(words: readonly GameWord[], seed: number): RoundsResult {
   const seen = new Set<string>();
@@ -162,16 +180,21 @@ export function buildRounds(words: readonly GameWord[], seed: number): RoundsRes
   }
 
   const random = seededRandom(seed);
-  const remaining = shuffle(unique, random);
+  const shuffled = shuffle(unique, random);
+  const { compatible, order } = compatibilityGraph(shuffled);
+  let active = [...order];
   const rounds: GameRound[] = [];
+  let tooFewHave = 0;
 
-  while (remaining.length >= ROUND_SIZE) {
-    const chosen = bestMatching(remaining);
-    if (chosen.length < ROUND_SIZE) break;
-    const chosenIds = new Set(chosen.map((word) => word.id));
-    for (let index = remaining.length - 1; index >= 0; index--) {
-      if (chosenIds.has(remaining[index]!.id)) remaining.splice(index, 1);
+  while (active.length >= ROUND_SIZE) {
+    const chosenIndices = bestGroup(active, compatible);
+    if (chosenIndices.length < ROUND_SIZE) {
+      tooFewHave = chosenIndices.length;
+      break;
     }
+    const chosenSet = new Set(chosenIndices);
+    active = active.filter((index) => !chosenSet.has(index));
+    const chosen = chosenIndices.map((index) => shuffled[index]!);
     const pairs: GamePair[] = shuffle(
       chosen.map((word) => ({ id: word.id, target: word.target, pt: word.pt })),
       random,
@@ -181,7 +204,8 @@ export function buildRounds(words: readonly GameWord[], seed: number): RoundsRes
   }
 
   if (rounds.length === 0) {
-    return { status: 'too-few', have: bestMatching(unique).length, need: ROUND_SIZE };
+    if (tooFewHave === 0) tooFewHave = bestGroup(active, compatible).length;
+    return { status: 'too-few', have: tooFewHave, need: ROUND_SIZE };
   }
   return { status: 'ready', rounds };
 }
