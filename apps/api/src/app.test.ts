@@ -1,6 +1,8 @@
 import { healthResponseSchema } from '@fluengo/contracts';
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import { startTestApp } from './testing.ts';
+
+vi.setConfig({ testTimeout: 30_000 });
 
 it('responde em /health e em /ready', async () => {
   const t = await startTestApp();

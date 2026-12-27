@@ -8,9 +8,11 @@ import {
   lessonResponseSchema,
 } from '@fluengo/contracts';
 import { sampleSteps } from '@fluengo/contracts/fixtures';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { loadCatalog } from './catalog.ts';
 import { startTestApp, type TestApp } from './testing.ts';
+
+vi.setConfig({ testTimeout: 30_000, hookTimeout: 30_000 });
 
 const course = { id: 'en', title: 'Inglês', locale: 'en-US', levels: ['pre-a1'] };
 const unit = {

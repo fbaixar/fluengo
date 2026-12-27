@@ -4,11 +4,14 @@ import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { createServer, type Server } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { afterAll, describe, expect, it } from 'vitest';
+import { afterAll, describe, expect, it, vi } from 'vitest';
 import { loadConfig } from './config.ts';
 import { smtpMailer } from './mail.ts';
 import { start } from './start.ts';
 import { createTestDatabase, origin, send, startTestApp } from './testing.ts';
+
+// Vários testes fazem muitos scrypt de verdade; nos runners do CI passam dos 5 s padrão.
+vi.setConfig({ testTimeout: 30_000, hookTimeout: 30_000 });
 
 const temp = mkdtempSync(join(tmpdir(), 'fluengo-server-'));
 afterAll(() => rmSync(temp, { recursive: true, force: true }));

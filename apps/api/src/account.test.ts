@@ -4,8 +4,11 @@ import {
   currentSessionResponseSchema,
   sessionResponseFor,
 } from '@fluengo/contracts';
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { origin, startTestApp, type Reply, type TestApp } from './testing.ts';
+
+// Vários testes fazem muitos scrypt de verdade; nos runners do CI passam dos 5 s padrão.
+vi.setConfig({ testTimeout: 30_000, hookTimeout: 30_000 });
 
 let t: TestApp;
 beforeAll(async () => {
