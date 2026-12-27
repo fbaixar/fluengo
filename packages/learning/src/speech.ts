@@ -462,20 +462,6 @@ export function sameSpeech(target: string, transcript: string, course: CourseId)
   const language = languages[courseLanguages[course]];
   const expected = tokens(target, language);
   const heard = tokens(transcript, language);
-  const expectedTimes = language.times(expected);
-  const heardTimes = language.times(heard);
-  if (expectedTimes.length > 0 || heardTimes.length > 0) {
-    const keys = (words: Words, times: string[]) => {
-      const set = new Set(times);
-      if (words.length === 1 && numeric.test(words[0]!)) {
-        for (const key of written(words[0]!)) set.add(key);
-      }
-      return set;
-    };
-    const left = keys(expected, expectedTimes);
-    const right = keys(heard, heardTimes);
-    return [...left].some((key) => right.has(key));
-  }
   const seen = new Set<string>();
 
   /** `a[i]` é algarismo e um trecho de `b` a partir de `j` diz o mesmo. */

@@ -225,6 +225,16 @@ describe('números na fala', () => {
     expect(say('es-CO', 'seven', '7')).toBe('incorrect');
   });
 
+  it.each([
+    ['en', 'five thirty', '5 thirty'],
+    ['es-CO', 'cinco y media', '5 y media'],
+    ['pt-BR', 'cinco e meia', '5 e meia'],
+    ['pt-BR', 'quinze para as 6', 'quinze para as seis'],
+  ])('aceita transcrição mista em %s: %s = %s', (course, target, transcript) => {
+    expect(say(course, target, transcript)).toBe('correct');
+    expect(say(course, transcript, target)).toBe('correct');
+  });
+
   it('segue o idioma-alvo de cada curso: en-es fala inglês e pt-BR fala português', () => {
     expect(say('en-es', 'seven', '7')).toBe('correct');
     expect(say('en-es', 'siete', '7')).toBe('incorrect');
