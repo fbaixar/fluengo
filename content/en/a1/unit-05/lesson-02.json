@@ -1,0 +1,108 @@
+{
+  "id": "en-a1-u05-l02",
+  "unitId": "en-a1-u05",
+  "order": 2,
+  "title": "O que você está fazendo?",
+  "goal": "Contar o que está acontecendo agora.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    { "id": "en-right-now", "target": "right now", "pt": "agora, neste momento", "example": "I'm at the bank right now.", "examplePt": "Estou no banco agora." },
+    { "id": "en-watching", "target": "watching", "pt": "assistindo, vendo", "example": "I'm watching TV in the living room.", "examplePt": "Estou vendo TV na sala." },
+    { "id": "en-reading", "target": "reading", "pt": "lendo", "example": "She's reading the menu.", "examplePt": "Ela está lendo o cardápio." },
+    { "id": "en-cooking", "target": "cooking", "pt": "cozinhando", "example": "He's cooking rice and beans.", "examplePt": "Ele está cozinhando arroz e feijão." },
+    { "id": "en-listening-to-music", "target": "listening to music", "pt": "ouvindo música", "example": "My daughter is listening to music.", "examplePt": "Minha filha está ouvindo música." },
+    { "id": "en-what-are-you-doing", "target": "what are you doing?", "pt": "o que você está fazendo?", "example": "Hi, Bia! What are you doing?", "examplePt": "Oi, Bia! O que você está fazendo?" }
+  ],
+  "steps": [
+    { "id": "s01", "type": "teach", "target": "What are you doing?", "pt": "O que você está fazendo?", "note": "Pergunta sobre este momento. Já “What do you do?” pergunta a profissão." },
+    { "id": "s02", "type": "teach", "target": "I'm reading a book.", "pt": "Estou lendo um livro.", "note": "Junte “I'm” e o verbo com -ing." },
+    { "id": "s03", "type": "teach", "target": "He's watching TV.", "pt": "Ele está vendo TV.", "note": "“TV” se lê “ti-VI”, com a força no fim." },
+    { "id": "s04", "type": "teach", "target": "I'm listening to music.", "pt": "Estou ouvindo música.", "note": "O “to” liga “listening” ao que você ouve." },
+    { "id": "s05", "type": "teach", "target": "She's cooking right now.", "pt": "Ela está cozinhando agora.", "note": "“Right now” é neste exato momento. Aqui “right” não quer dizer “direita”." },
+    { "id": "s06", "type": "tip", "kind": "gramatica", "title": "Dois pedaços", "body": "A ação em andamento tem dois pedaços: “be” e o verbo com -ing. Diga “I'm cooking”, e não “I cooking”. Na pergunta, “are” vem antes: “Are you cooking?”." },
+    { "id": "s07", "type": "tip", "kind": "pronuncia", "title": "O fim de -ing", "body": "Em “reading” e “cooking”, o fim soa pelo nariz, e o g não aparece sozinho. Não acrescente “gui”: “cooking” não é “cúkingui”." },
+    {
+      "id": "s08",
+      "type": "dialogue",
+      "lines": [
+        { "speaker": "Cíntia", "target": "Hi, Leo! What are you doing?", "pt": "Oi, Leo! O que você está fazendo?" },
+        { "speaker": "Leo", "target": "I'm cooking chicken. And you?", "pt": "Estou cozinhando frango. E você?" },
+        { "speaker": "Cíntia", "target": "I'm at the supermarket right now. Would you like a juice?", "pt": "Estou no supermercado agora. Você quer um suco?" },
+        { "speaker": "Leo", "target": "Yes, please! My daughter likes juice.", "pt": "Quero, por favor! Minha filha gosta de suco." },
+        { "speaker": "Cíntia", "target": "Sure! Is there rice in the kitchen?", "pt": "Claro! Tem arroz na cozinha?" },
+        { "speaker": "Leo", "target": "Yes, there is. Thanks, Cíntia!", "pt": "Tem. Valeu, Cíntia!" }
+      ]
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "She's reading right now.",
+      "prompt": "O que você ouviu?",
+      "options": [
+        { "id": "a", "text": "Ela está cozinhando agora." },
+        { "id": "b", "text": "Ela está lendo agora." },
+        { "id": "c", "text": "Ela está vendo TV agora." }
+      ],
+      "answerId": "b",
+      "hint": "Ouça a palavra que termina em -ing.",
+      "explain": "“Reading” é lendo, e “right now” é agora."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Complete: “My father ___ TV right now.”",
+      "options": [
+        { "id": "a", "text": "watching" },
+        { "id": "b", "text": "are watching" },
+        { "id": "c", "text": "is watching" }
+      ],
+      "answerId": "c",
+      "hint": "Troque “my father” por um pronome e monte a frase inteira.",
+      "explain": "“My father” equivale a “he”, que pede “is” antes de “watching”."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "Você liga para uma amiga e quer saber qual é a atividade dela neste momento. O que pergunta?",
+      "options": [
+        { "id": "a", "text": "What are you doing?" },
+        { "id": "b", "text": "What do you do?" },
+        { "id": "c", "text": "Where are you from?" }
+      ],
+      "answerId": "a",
+      "hint": "Pense se a pergunta fala deste momento ou da vida em geral.",
+      "explain": "“What are you doing?” fala de agora. “What do you do?” pergunta a profissão."
+    },
+    {
+      "id": "s12",
+      "type": "order",
+      "pt": "O que você está fazendo agora?",
+      "tokens": ["doing", "now", "are", "what", "right", "you"],
+      "answers": [
+        ["what", "are", "you", "doing", "right", "now"],
+        ["right", "now", "what", "are", "you", "doing"]
+      ],
+      "hint": "Na pergunta, pense em qual palavra vem antes de “you”.",
+      "explain": "“Are” vem antes de “you”, e “right now” costuma ir no fim."
+    },
+    {
+      "id": "s13",
+      "type": "type",
+      "pt": "Ela está vendo TV.",
+      "accepted": [
+        "She's watching TV.",
+        "She's watching the TV.",
+        "She's watching television.",
+        "She's watching the television.",
+        "She is watching TV.",
+        "She is watching the TV.",
+        "She is watching television.",
+        "She is watching the television."
+      ],
+      "hint": "São dois pedaços: um acompanha “she”, e o outro termina em -ing.",
+      "explain": "“She's” traz o “está”, e “watching” é a ação em andamento."
+    },
+    { "id": "s14", "type": "speak", "target": "I'm cooking and listening to music.", "pt": "Estou cozinhando e ouvindo música.", "hint": "Termine “cooking” e “listening” pelo nariz, sem “gui”.", "explain": "Um só “I'm” vale para as duas ações." }
+  ]
+}

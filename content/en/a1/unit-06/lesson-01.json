@@ -1,0 +1,88 @@
+{
+  "id": "en-a1-u06-l01",
+  "unitId": "en-a1-u06",
+  "order": 1,
+  "title": "Como foi?",
+  "goal": "Dizer onde você estava e como foi.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    { "id": "en-yesterday", "target": "yesterday", "pt": "ontem", "example": "She was tired yesterday.", "examplePt": "Ela estava cansada ontem." },
+    { "id": "en-last-night", "target": "last night", "pt": "ontem à noite", "example": "He was at home last night.", "examplePt": "Ele estava em casa ontem à noite." },
+    { "id": "en-i-was", "target": "I was", "pt": "eu estava, eu era", "example": "I was at the pharmacy.", "examplePt": "Eu estava na farmácia." },
+    { "id": "en-you-were", "target": "you were", "pt": "você estava, você era", "example": "You were great!", "examplePt": "Você estava ótima!" },
+    { "id": "en-how-was", "target": "how was…?", "pt": "como foi…?", "example": "How was lunch?", "examplePt": "Como foi o almoço?" },
+    { "id": "en-weekend", "target": "weekend", "pt": "fim de semana", "example": "My weekend was great.", "examplePt": "Meu fim de semana foi ótimo." },
+    { "id": "en-fun", "target": "fun", "pt": "divertido, divertida", "example": "My brother is fun.", "examplePt": "Meu irmão é divertido." },
+    { "id": "en-boring", "target": "boring", "pt": "chato, chata (sem graça)", "example": "My weekend was boring.", "examplePt": "Meu fim de semana foi chato." }
+  ],
+  "steps": [
+    { "id": "s01", "type": "teach", "target": "I was at home yesterday.", "pt": "Eu estava em casa ontem.", "note": "“Was” é o passado de “am” e de “is”." },
+    { "id": "s02", "type": "teach", "target": "You were busy last night.", "pt": "Você estava ocupado ontem à noite. / Você estava ocupada ontem à noite.", "note": "“Were” é o passado de “are”. “Ontem à noite” é “last night”." },
+    { "id": "s03", "type": "teach", "target": "How was your weekend?", "pt": "Como foi o seu fim de semana?", "note": "Pergunta comum entre colegas na segunda-feira." },
+    { "id": "s04", "type": "teach", "target": "It was fun!", "pt": "Foi divertido!", "note": "“It was” serve para contar como algo foi." },
+    { "id": "s05", "type": "teach", "target": "The book was boring.", "pt": "O livro era chato.", "note": "“Boring” é chato no sentido de sem graça, que dá tédio." },
+    { "id": "s06", "type": "teach", "target": "Were you at home yesterday?", "pt": "Você estava em casa ontem?", "note": "Na pergunta, “were” vem antes de “you”. Resposta curta: “Yes, I was.” ou “No, I wasn't.”" },
+    { "id": "s07", "type": "tip", "kind": "gramatica", "title": "Was ou were?", "body": "Com “I”, “he”, “she” e “it”, use “was”. Com “you”, use “were”. “Is” fica no presente: para ontem, diga “It was fun”, e não “It is fun”." },
+    { "id": "s08", "type": "tip", "kind": "pronuncia", "title": "Was e were", "body": "No meio da frase, “was” e “were” saem fracos e curtos. “Were” tem a mesma vogal de “work” e “nurse”. Não soa como “where”, de “Where's my bag?”." },
+    {
+      "id": "s09",
+      "type": "dialogue",
+      "lines": [
+        { "speaker": "Olga", "target": "Good morning, Enzo! How was your weekend?", "pt": "Bom dia, Enzo! Como foi o seu fim de semana?" },
+        { "speaker": "Enzo", "target": "It was fun! I was in Santos on Saturday. Were you at home?", "pt": "Foi divertido! Eu estava em Santos no sábado. Você estava em casa?" },
+        { "speaker": "Olga", "target": "Yes, I was. It was boring.", "pt": "Estava. Foi chato." },
+        { "speaker": "Enzo", "target": "Let's go to the movies on Saturday!", "pt": "Vamos ao cinema no sábado!" },
+        { "speaker": "Olga", "target": "Sounds good!", "pt": "Boa ideia!" }
+      ]
+    },
+    {
+      "id": "s10",
+      "type": "listen",
+      "target": "I was at home last night.",
+      "prompt": "O que a pessoa disse?",
+      "options": [
+        { "id": "a", "text": "Eu estava em casa ontem à noite." },
+        { "id": "b", "text": "Eu estou em casa agora." },
+        { "id": "c", "text": "Eu estava no trabalho ontem à noite." }
+      ],
+      "answerId": "a",
+      "hint": "Ouça o lugar e as duas últimas palavras.",
+      "explain": "“I was” é eu estava, “at home” é em casa, e “last night” é ontem à noite."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "Complete: “You ___ at the bank yesterday.”",
+      "options": [
+        { "id": "a", "text": "are" },
+        { "id": "b", "text": "was" },
+        { "id": "c", "text": "were" }
+      ],
+      "answerId": "c",
+      "hint": "Confira duas coisas: quando aconteceu e quem é a pessoa.",
+      "explain": "“Yesterday” pede o passado, e com “you” o passado é “were”."
+    },
+    {
+      "id": "s12",
+      "type": "order",
+      "pt": "Como foi o seu fim de semana?",
+      "tokens": ["your", "was", "weekend", "how"],
+      "answers": [["how", "was", "your", "weekend"]],
+      "hint": "Comece pela palavra de “como”.",
+      "explain": "A ordem é “how was” e depois aquilo que você quer saber."
+    },
+    {
+      "id": "s13",
+      "type": "type",
+      "pt": "Eu estava cansado ontem.",
+      "accepted": [
+        "I was tired yesterday.",
+        "Yesterday, I was tired."
+      ],
+      "hint": "Use o passado de “I'm”.",
+      "explain": "“I was” é eu estava. “Yesterday” pode ficar no fim ou no começo."
+    },
+    { "id": "s14", "type": "speak", "target": "How was your weekend? It was fun!", "pt": "Como foi o seu fim de semana? Foi divertido!", "hint": "Diga “was” rápido e dê força a “weekend” e a “fun”.", "explain": "É um bom começo de conversa depois do fim de semana." }
+  ]
+}
