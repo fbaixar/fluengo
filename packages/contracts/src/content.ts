@@ -2,18 +2,40 @@
 import { z } from 'zod';
 
 export const text = z.string().trim().min(1);
+/** Texto digitado ou falado: não pode ser vazio; o valor não é alterado. */
+export const typedText = z.string().max(500).regex(/\S/);
 const positiveInt = z.number().int().positive();
 
 export const courseIdSchema = z.enum(['en', 'es-CO']);
 export const levelSchema = z.enum(['pre-a1', 'a1']);
 export const reviewStatusSchema = z.enum(['draft', 'ai-reviewed', 'native-reviewed']);
 
-export const courseSchema = z.strictObject({
-  id: courseIdSchema,
-  title: text,
-  locale: z.enum(['en-US', 'es-CO']),
-  levels: z.array(levelSchema).min(1),
-});
+const courseLocales = { en: 'en-US', 'es-CO': 'es-CO' } as const;
+
+export const courseSchema = z
+  .strictObject({
+    id: courseIdSchema,
+    title: text,
+    locale: z.enum(['en-US', 'es-CO']),
+    levels: z.array(levelSchema).min(1),
+  })
+  .superRefine(({ id, locale, levels }, context) => {
+    if (locale !== courseLocales[id]) {
+      context.addIssue({
+        code: 'custom',
+        path: ['locale'],
+        message: `o curso "${id}" usa locale "${courseLocales[id]}"`,
+      });
+    }
+    const order = levels.map((level) => levelSchema.options.indexOf(level));
+    if (order.some((position, i) => i > 0 && position <= order[i - 1]!)) {
+      context.addIssue({
+        code: 'custom',
+        path: ['levels'],
+        message: `sem repetir e na ordem ${levelSchema.options.join(', ')}`,
+      });
+    }
+  });
 
 export const unitSchema = z.strictObject({
   id: text,

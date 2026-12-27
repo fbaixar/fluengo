@@ -288,6 +288,16 @@ describe('content:check', () => {
     }
   });
 
+  it('recusa locale e níveis incoerentes no course.json', () => {
+    const files = validFiles();
+    Object.assign(files['en/course.json'] as Json, { locale: 'es-CO', levels: ['a1', 'pre-a1'] });
+    const found = check(files).errors.filter((e) => e.file === 'en/course.json');
+    expect(found.map((e) => e.reason)).toEqual([
+      expect.stringContaining('locale'),
+      expect.stringContaining('levels'),
+    ]);
+  });
+
   it('recusa arquivo fora do formato', () => {
     const files = { ...validFiles(), 'en/extra.json': {} };
     expect(check(files).errors).toContainEqual({

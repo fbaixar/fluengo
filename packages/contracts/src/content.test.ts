@@ -50,6 +50,21 @@ describe('contratos de conteúdo', () => {
     expect(stepSchema.safeParse({ ...sampleSteps.teach, hint: 'x' }).success).toBe(false);
   });
 
+  const course = { id: 'en', title: 'Curso', locale: 'en-US', levels: ['pre-a1', 'a1'] };
+  it.each([
+    ['inglês com voz colombiana', { locale: 'es-CO' }],
+    ['espanhol com voz americana', { id: 'es-CO' }],
+    ['nível repetido', { levels: ['a1', 'pre-a1', 'a1'] }],
+    ['níveis invertidos', { levels: ['a1', 'pre-a1'] }],
+  ])('rejeita curso com %s', (_name, change) => {
+    expect(courseSchema.safeParse({ ...course, ...change }).success).toBe(false);
+  });
+
+  it('aceita o curso de espanhol e um único nível', () => {
+    const spanish = { ...course, id: 'es-CO', locale: 'es-CO', levels: ['a1'] };
+    expect(courseSchema.parse(spanish)).toEqual(spanish);
+  });
+
   it('limita o texto de tip e a quantidade de pares', () => {
     expect(stepSchema.safeParse({ ...sampleSteps.tip, body: 'x'.repeat(281) }).success).toBe(false);
     const pairs = sampleSteps.match.pairs.slice(0, 2);
