@@ -110,6 +110,6 @@ Objetivo: contar como foi e dizer o que vai fazer.
 | Lição | Objetivo comunicativo | Itens novos | Gramática | Som | Dificuldade típica de brasileiros |
 |---|---|---|---|---|---|
 | 1. Como foi? | Dizer onde estava e como foi | yesterday, last night, I was, you were, how was…?, fun, boring | *was* e *were* | Forma fraca de *was* e *were* | Usar *is* para o passado |
-| 2. O que você fez? | Contar ações passadas | worked, watched, cooked, went, had, did you…?, didn't | Passado regular, *went*, *had* e perguntas com *did* | Os três sons de *-ed* | Falar "uorquedi"; repetir o passado depois de *did* |
+| 2. O que você fez? | Contar ações passadas | worked, played, wanted, went, had, did you…?, didn't | Passado regular, *went*, *had* e perguntas com *did* | Os três sons de *-ed* | Falar "uorquedi"; repetir o passado depois de *did* |
 | 3. Planos | Falar de planos próximos | tomorrow, next week, going to, visit, travel, stay, what are you going to do? | *be going to* | *going to* na fala rápida | Omitir o *be* antes de *going to* |
 | 4. Revisão | Conversar sobre o fim de semana | Sem itens novos | Recombinação | *-ed* e formas fracas | Trocar entre passado, presente e plano |
