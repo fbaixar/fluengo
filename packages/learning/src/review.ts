@@ -1,5 +1,6 @@
 // Revisão espaçada: uma agenda por item. Atrasar não custa nada.
 import { addDays } from './calendar.ts';
+import { compareText } from './compare.ts';
 import { learningConfig } from './config.ts';
 
 export interface ReviewCard {
@@ -23,8 +24,12 @@ export function reviewCard(card: ReviewCard, correct: boolean, today: string): R
 }
 
 const oldestFirst = (a: ReviewCard, b: ReviewCard) =>
-  a.dueOn.localeCompare(b.dueOn) || a.itemId.localeCompare(b.itemId);
+  compareText(a.dueOn, b.dueOn) || compareText(a.itemId, b.itemId);
 
+/**
+ * Única fila: o vencido há mais tempo primeiro. O que não couber fica como está, sem mudar
+ * `dueOn`, e por isso passa à frente do que vencer depois.
+ */
 export function dailyQueue(
   cards: readonly ReviewCard[],
   today: string,
@@ -34,26 +39,4 @@ export function dailyQueue(
     .filter((card) => card.dueOn <= today)
     .sort(oldestFirst)
     .slice(0, Math.max(0, perDay - doneToday));
-}
-
-/** Empurra o que passa do limite para os próximos dias com vaga. A caixa não muda. */
-export function spreadOverflow(
-  cards: readonly ReviewCard[],
-  today: string,
-  doneToday = 0,
-): ReviewCard[] {
-  const overflow = cards
-    .filter((card) => card.dueOn <= today)
-    .sort(oldestFirst)
-    .slice(Math.max(0, perDay - doneToday));
-  const load = new Map<string, number>();
-  for (const { dueOn } of cards) load.set(dueOn, (load.get(dueOn) ?? 0) + 1);
-  const moved = new Map<string, string>();
-  let day = addDays(today, 1);
-  for (const card of overflow) {
-    while ((load.get(day) ?? 0) >= perDay) day = addDays(day, 1);
-    load.set(day, (load.get(day) ?? 0) + 1);
-    moved.set(card.itemId, day);
-  }
-  return cards.map((card) => ({ ...card, dueOn: moved.get(card.itemId) ?? card.dueOn }));
 }

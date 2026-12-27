@@ -1,6 +1,7 @@
 // Estado do Flui e pedidos da loja, todos derivados do livro de lançamentos.
 import type { LedgerEntry, ShopCategory, ShopItem } from '@fluengo/contracts';
 import { achievementList } from './achievements.ts';
+import { compareText } from './compare.ts';
 import { learningConfig, type LearningConfig } from './config.ts';
 import { fluiDisplayName, parseFluiName } from './name.ts';
 import { totals } from './progress.ts';
@@ -15,7 +16,7 @@ type Entry<K extends LedgerEntry['kind']> = Extract<LedgerEntry, { kind: K }>;
 const byTime = <E extends LedgerEntry>(entries: E[]) =>
   entries.sort(
     (a, b) =>
-      Date.parse(a.occurredAt) - Date.parse(b.occurredAt) || a.eventId.localeCompare(b.eventId),
+      Date.parse(a.occurredAt) - Date.parse(b.occurredAt) || compareText(a.eventId, b.eventId),
   );
 
 export function fluiState(ledger: readonly LedgerEntry[], config: LearningConfig = learningConfig) {

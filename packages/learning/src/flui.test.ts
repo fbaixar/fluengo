@@ -14,11 +14,12 @@ const later = '2026-03-02T12:00:00Z';
 function studied(n: number): LedgerEntry[] {
   let ledger: LedgerEntry[] = [];
   for (let i = 0; i < n; i++) {
-    ledger = recordStudy(
+    const result = recordStudy(
       ledger,
       { eventId: `l${i}`, kind: 'lesson', course: 'en', lessonId: `x${i}`, occurredAt: at },
       context,
-    ).ledger;
+    );
+    if (result.ok) ledger = result.ledger;
   }
   return ledger;
 }
@@ -152,6 +153,18 @@ describe('loja', () => {
     expect(dress('w2', 'coroa-orquideas')).toEqual({ ok: false, reason: 'not-owned' });
     expect(dress('w3', 'mirtilos')).toEqual({ ok: false, reason: 'category' });
     expect(fluiState(ok(dress('w4', null)).ledger).wearing).toEqual({});
+  });
+
+  it('no mesmo horário, o desempate não depende do idioma do aparelho', () => {
+    const request = { category: 'chapeu' as const, occurredAt: at };
+    const play = (first: string | null, second: string | null) => {
+      let ledger = ok(buy(studied(10), command('c1', 'bone-caminhada'))).ledger;
+      ledger = ok(wear(ledger, { ...request, eventId: 'B', itemId: first })).ledger;
+      ledger = ok(wear(ledger, { ...request, eventId: 'a', itemId: second })).ledger;
+      return fluiState(ledger).wearing;
+    };
+    expect(play(null, 'bone-caminhada')).toEqual({ chapeu: 'bone-caminhada' });
+    expect(play('bone-caminhada', null)).toEqual({});
   });
 
   it('troca de roupa fora de ordem respeita o horário do pedido', () => {
