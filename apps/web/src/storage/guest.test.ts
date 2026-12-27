@@ -66,15 +66,13 @@ describe('armazenamento do visitante', () => {
   it('ignora dado corrompido sem perder os eventos válidos', () => {
     const storage = memoryStorage();
     createGuestStore(storage).recordAnswer(answer);
-    const key = storage.key(0)!;
-    const saved = JSON.parse(storage.getItem(key)!);
-    saved.events.push({ kind: 'answer', eventId: 'x' });
-    storage.setItem(key, JSON.stringify(saved));
+    createGuestStore(storage).recordAnswer(answer);
+    const [first, second] = [storage.key(0)!, storage.key(1)!];
+    storage.setItem(first, '{"order":"0","event":{"kind":"answer","eventId":"x"}}');
     expect(createGuestStore(storage).syncBatches()[0]!.events).toHaveLength(1);
-    storage.setItem(key, '{quebrado');
+    storage.setItem(second, '{quebrado');
     expect(createGuestStore(storage).syncBatches()).toEqual([]);
   });
-
   it('continua em memória quando o aparelho não deixa gravar', () => {
     const storage = memoryStorage();
     storage.setItem = () => {
