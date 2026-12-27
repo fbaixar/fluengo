@@ -31,10 +31,17 @@ export function useResource<T>(key: string, load: () => Promise<T>) {
     window.addEventListener('online', retry);
     return () => window.removeEventListener('online', retry);
   }, [offline, retry]);
-  /** Busca outra vez sem voltar para "carregando": a tela continua montada. */
+  /**
+   * Busca outra vez sem voltar para "carregando": a tela continua montada. Se falhar, ficam os
+   * dados de antes, para uma compra feita não aparecer como recusada.
+   */
   const refresh = async () => {
-    const data = await load();
-    setState({ id, resource: { status: 'ready', data } });
+    try {
+      const data = await load();
+      setState({ id, resource: { status: 'ready', data } });
+    } catch {
+      // A próxima visita à tela busca de novo.
+    }
   };
   return { resource, retry, refresh };
 }
