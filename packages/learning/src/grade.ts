@@ -64,6 +64,6 @@ export function gradeStep(step: Step, answer: Answer): Grade | 'skipped' {
       return verdict(gradeText(transcript ?? '', [step.target]).result !== 'incorrect');
     }
     default:
-      throw new Error(`O passo "${step.type}" não é um exercício.`);
+      throw new Error(`O passo "${answer.type}" não é um exercício.`);
   }
 }
