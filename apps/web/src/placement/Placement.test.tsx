@@ -202,6 +202,14 @@ describe('perguntas', () => {
     },
   );
 
+  it('entende o erro do cliente da API, que informa só o tipo', async () => {
+    const { onAnswer } = setup();
+    await press('Fazer o teste');
+    onAnswer.mockRejectedValueOnce(Object.assign(new Error(), { kind: 'not-found' }));
+    await press('Não sei');
+    expect(screen.getByRole('alert').textContent).toContain('venceu');
+  });
+
   it('falha ao começar: avisa e tenta de novo, ou pula', async () => {
     const { onStart } = setup();
     onStart.mockRejectedValueOnce(new TypeError('fetch'));

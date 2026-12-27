@@ -11,7 +11,7 @@ import './placement.css';
 
 interface Props {
   detail: CourseDetail;
-  /** As duas chamadas falham com um erro que leve o `code` da API; sem `code`, é falta de rede. */
+  /** As falhas levam o `code` da API ou o `kind` do cliente; sem nenhum, é falta de rede. */
   onStart: () => Promise<PlacementStartResponse>;
   onAnswer: (request: PlacementAnswerRequest) => Promise<PlacementAnswerResponse>;
   /** Pular ou sair do teste. */
@@ -36,7 +36,9 @@ const messages: Record<Failure, string> = {
 };
 
 function classify(error: unknown, answering: boolean): Failure {
-  const code = (error as { code?: unknown } | undefined)?.code;
+  const { code: sent, kind } = (error ?? {}) as { code?: unknown; kind?: unknown };
+  // O cliente do site informa só o tipo da falha; o corpo da API traz o código.
+  const code = sent ?? (kind === 'not-found' ? 'NOT_FOUND' : kind === 'offline' ? undefined : kind);
   if (typeof code !== 'string') return 'offline';
   if (code === 'RATE_LIMITED') return 'limit';
   if (code === 'NOT_FOUND') return answering ? 'expired' : 'unavailable';

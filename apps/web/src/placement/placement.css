@@ -29,8 +29,8 @@
 .pl-screen h1:focus {
   outline: none;
 }
-.pl-screen p {
-  margin-block: 0;
+:where(.pl-screen) p {
+  margin: 0;
 }
 .pl-screen button:focus-visible {
   outline: 3px dashed var(--ink);
@@ -126,6 +126,9 @@
 }
 .pl-points strong {
   display: block;
+}
+.pl-screen .pl-points .pl-button {
+  text-align: left;
 }
 @media (min-width: 760px) {
   .pl-screen {
