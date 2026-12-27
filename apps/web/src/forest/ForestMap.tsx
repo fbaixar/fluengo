@@ -7,7 +7,8 @@ import { levelName, UnitScene } from './UnitScene.tsx';
 
 export interface ForestMapProps {
   detail: CourseDetail;
-  completedLessonIds: Iterable<string>;
+  /** Coleção reutilizável: o componente a relê a cada renderização. */
+  completedLessonIds: readonly string[] | ReadonlySet<string>;
   /** A lição interrompida, se houver. Sem ela, vale a primeira que falta. */
   currentLessonId?: string | undefined;
   onOpenLesson: (lessonId: string, unitId: string) => void;
@@ -33,7 +34,9 @@ function Trail({
   companion,
 }: ForestMapProps) {
   const { units } = detail;
-  const done = new Set(completedLessonIds);
+  // Guarda a leitura: mesmo que chegue um iterável de uso único em tempo de execução,
+  // ele é consumido uma vez e o conjunto sobrevive às renderizações seguintes.
+  const done = useMemo(() => new Set(completedLessonIds), [completedLessonIds]);
   const lessons = units.flatMap((unit) => unit.lessons.map((lesson) => ({ unit, lesson })));
   const current =
     lessons.find(({ lesson }) => lesson.id === currentLessonId) ??
