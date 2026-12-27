@@ -450,8 +450,7 @@ function tokens(value: string, language: Language): string[] {
     if (!language.ignored.includes(word)) return true;
     const before = raw[i - 1];
     return (
-      before === undefined ||
-      !(numeric.test(before) || language.cardinal([before]) !== undefined)
+      before === undefined || !(numeric.test(before) || language.cardinal([before]) !== undefined)
     );
   });
 }
