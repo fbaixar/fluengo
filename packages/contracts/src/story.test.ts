@@ -1,0 +1,135 @@
+import { describe, expect, it } from 'vitest';
+import {
+  apiRoutes,
+  placementQuestionSchema,
+  storiesResponseSchema,
+  storyResponseSchema,
+  storySchema,
+} from './index.ts';
+import { placementBankSchema, toPlacementQuestion } from './placement-bank.ts';
+
+const question = {
+  id: 's01',
+  type: 'choose',
+  prompt: 'Onde está a chave?',
+  options: [
+    { id: 'a', text: 'Na bolsa' },
+    { id: 'b', text: 'Na mesa' },
+  ],
+  answerId: 'b',
+  hint: 'Releia a fala.',
+  explain: 'On the table é na mesa.',
+};
+
+const story = {
+  id: 'en-story-key',
+  course: 'en',
+  level: 'pre-a1',
+  fromUnitId: 'en-pre-a1-u04',
+  title: { target: 'The key', pt: 'A chave' },
+  summary: 'Nina procura a chave.',
+  minutes: 3,
+  review: 'draft',
+  characters: [{ id: 'nina', name: 'Nina', role: 'Dona da chave' }],
+  glossary: [{ target: 'door', pt: 'porta' }],
+  scenes: [
+    {
+      id: 'c01',
+      lines: [
+        { speaker: 'narration', target: 'Nina is at the door.', pt: 'Nina está na porta.' },
+        { speaker: 'nina', target: "Where's my key?", say: 'Where is my key?', pt: 'Cadê?' },
+      ],
+      question,
+    },
+  ],
+};
+
+describe('história', () => {
+  it('aceita o formato completo', () => {
+    expect(storySchema.parse(story)).toEqual(story);
+  });
+
+  it('recusa campo visual, texto vazio e pergunta que não é de escolha', () => {
+    expect(storySchema.safeParse({ ...story, html: '<b>' }).success).toBe(false);
+    expect(storySchema.safeParse({ ...story, summary: '  ' }).success).toBe(false);
+    const scene = { ...story.scenes[0], question: { ...question, type: 'speak' } };
+    expect(storySchema.safeParse({ ...story, scenes: [scene] }).success).toBe(false);
+  });
+
+  it('a lista leva só o resumo, sem cenas', () => {
+    const { id, level, fromUnitId, title, summary, minutes, review } = story;
+    const item = { id, level, fromUnitId, title, summary, minutes, review };
+    expect(storiesResponseSchema.parse({ stories: [item] }).stories).toEqual([item]);
+    expect(storiesResponseSchema.safeParse({ stories: [story] }).success).toBe(false);
+    expect(storyResponseSchema.parse({ story }).story.id).toBe(id);
+  });
+
+  it('tem rotas de listar e ler', () => {
+    expect(apiRoutes.stories).toMatchObject({
+      method: 'GET',
+      path: '/courses/:courseId/stories',
+      request: null,
+      response: storiesResponseSchema,
+      issuesSession: false,
+    });
+    expect(apiRoutes.story).toMatchObject({
+      method: 'GET',
+      path: '/stories/:storyId',
+      request: null,
+      response: storyResponseSchema,
+      issuesSession: false,
+    });
+  });
+});
+
+const bankQuestion = {
+  questionId: 'en-q001',
+  unitId: 'en-pre-a1-u01',
+  prompt: 'Como se diz "oi"?',
+  options: [
+    { id: 'a', text: 'bye' },
+    { id: 'b', text: 'hi' },
+    { id: 'c', text: 'no' },
+  ],
+  answerId: 'b',
+};
+const bank = {
+  course: 'en',
+  review: 'draft',
+  bands: [
+    {
+      level: 'pre-a1',
+      startLessonId: 'en-pre-a1-u01-l01',
+      questions: [bankQuestion],
+    },
+  ],
+};
+
+describe('banco do teste de nível', () => {
+  it('aceita o arquivo, só no servidor', () => {
+    expect(placementBankSchema.parse(bank)).toEqual(bank);
+    expect(placementQuestionSchema.safeParse(bankQuestion).success).toBe(false);
+  });
+
+  it('a conversão para o cliente não vaza resposta nem unidade', () => {
+    const extra = {
+      ...bankQuestion,
+      explain: 'segredo',
+      options: bankQuestion.options.map((o) => ({ ...o, correct: o.id === 'b' })),
+    };
+    const sent = toPlacementQuestion(extra);
+    expect(sent).toStrictEqual({
+      questionId: 'en-q001',
+      prompt: bankQuestion.prompt,
+      options: bankQuestion.options,
+    });
+    expect(placementQuestionSchema.parse(sent)).toEqual(sent);
+    expect(JSON.stringify(sent)).not.toMatch(/answerId|unitId|correct|segredo/);
+  });
+
+  it('o índice do pacote não exporta o banco', async () => {
+    const index = await import('./index.ts');
+    expect(index).not.toHaveProperty('placementBankSchema');
+    expect(index).not.toHaveProperty('toPlacementQuestion');
+  });
+});
