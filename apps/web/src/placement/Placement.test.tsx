@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import {
+  courseIdSchema,
   placementAnswerRequestSchema,
   placementAnswerResponseSchema,
   placementStartResponseSchema,
@@ -99,8 +100,25 @@ describe('apresentação', () => {
     expect(onStart).not.toHaveBeenCalled();
   });
 
-  it('há banco real dos dois idiomas', () => {
-    expect(banks.map((b) => b.course).sort()).toEqual(['en', 'es-CO']);
+  it('tem banco real de en e es-CO e valida cada curso presente', () => {
+    const courses = new Set(banks.map((bank) => bank.course));
+    expect(courses.has('en')).toBe(true);
+    expect(courses.has('es-CO')).toBe(true);
+    for (const course of courses) {
+      expect(courseIdSchema.parse(course)).toBe(course);
+      const fromCourse = banks.filter((bank) => bank.course === course);
+      expect(fromCourse.length).toBeGreaterThan(0);
+      for (const present of fromCourse) {
+        expect(placementBankSchema.parse(present)).toEqual(present);
+        expect(present.bands.length).toBeGreaterThan(0);
+        for (const band of present.bands) {
+          expect(band.questions.length).toBeGreaterThanOrEqual(6);
+          for (const question of band.questions) {
+            expect(question.questionId.startsWith(`${course}-`)).toBe(true);
+          }
+        }
+      }
+    }
   });
 });
 

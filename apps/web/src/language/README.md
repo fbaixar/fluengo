@@ -10,7 +10,7 @@ Componentes visuais por props, ainda sem rotas ligadas. A integração (tarefa 0
 
 ## Componentes
 
-- `LanguageChooser`: primeira pergunta do site. Props: `onChoose(locale)`, `suggested?: 'pt-BR' | 'es-CO' | null`, `paused?: boolean`, `onPauseChange?(paused)`. Sem `paused`, o botão "Pausar animações" controla a própria tela. Ao focar, pairar ou tocar uma opção, o Flui cumprimenta no idioma e a floresta reage; com `prefers-reduced-motion` ou pausado, o texto e o estado mudam sem animação.
+- `LanguageChooser`: primeira pergunta do site. Props: `onChoose(locale)`, `suggested?: 'pt-BR' | 'es-CO' | null`, `paused?: boolean`, `onPauseChange?(paused)`. Cada opção tem seu próprio balão (`Oi!` / `¡Hola!`) e a sugestão aparece no idioma da opção (`Sugerido para você` / `Sugerido para ti`). Sem `paused`, o botão de pausa (símbolo com nome acessível nos dois idiomas) controla a própria tela. Um mesmo toque gera uma saudação só; ao escolher, o Flui se despede por até 360 ms antes de chamar `onChoose`. Com `prefers-reduced-motion` (ou pausado), a escolha chama `onChoose` na hora.
 - `LanguageSwitch`: controle pequeno para o perfil. Props: `current`, `onChange(next)`. Só chama `onChange` depois da confirmação de que o progresso de cada curso fica guardado, e já passa o outro idioma.
 - `WrongAudience`: aviso de link direto de curso do outro público, em português ou espanhol conforme `current`. Props: `current`, `courseFrom`, `onSwitchLanguage(locale)` (recebe `courseFrom`), `onSeeMyCourses()`. Não renderiza nada quando `current === courseFrom`.
 

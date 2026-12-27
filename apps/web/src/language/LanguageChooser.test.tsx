@@ -1,15 +1,28 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { LanguageChooser } from './LanguageChooser.tsx';
 
+function setReducedMotion(matches: boolean) {
+  vi.stubGlobal(
+    'matchMedia',
+    vi.fn((query: string) => ({
+      matches: query.includes('prefers-reduced-motion') ? matches : false,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    })),
+  );
+}
+
 afterEach(() => {
   cleanup();
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
   vi.restoreAllMocks();
 });
 
 describe('LanguageChooser', () => {
-  it('pergunta em português e espanhol, cada opção no próprio idioma', () => {
+  it('pergunta em português e espanhol, cada opção no próprio idioma e com desenho próprio', () => {
     const { container } = render(<LanguageChooser onChoose={vi.fn()} />);
     expect(screen.getByRole('heading', { level: 1 }).textContent).toContain(
       'Qual idioma você fala?',
@@ -22,32 +35,60 @@ describe('LanguageChooser', () => {
     expect(portuguese.hasAttribute('aria-pressed')).toBe(false);
     expect(spanish.hasAttribute('aria-pressed')).toBe(false);
     expect(container.querySelector('.lang-forest')).toBeTruthy();
-    expect(screen.getAllByAltText('Fluengo').length).toBeGreaterThanOrEqual(1);
+    const bubbles = [...container.querySelectorAll('.lang-bubble')].map((node) => node.textContent);
+    expect(bubbles).toEqual(['Oi!', '¡Hola!']);
+    expect(container.querySelector('.lang-option__art')?.getAttribute('aria-hidden')).toBe('true');
+    expect(container.querySelectorAll('.lang-art-mark')).toHaveLength(2);
   });
 
-  it('só pré-destaca o idioma sugerido, sem escolher nem anunciar como selecionado', () => {
+  it('tem um único logotipo com nome acessível, sem imagem repetida', () => {
+    const { container } = render(<LanguageChooser onChoose={vi.fn()} />);
+    expect(screen.getAllByRole('img', { name: 'Fluengo' })).toHaveLength(1);
+    expect(container.querySelector('.lang-logo')?.getAttribute('role')).toBe('img');
+    expect(container.querySelectorAll('.lang-logo img')).toHaveLength(2);
+    for (const image of container.querySelectorAll('.lang-logo img')) {
+      expect(image.getAttribute('alt')).toBe('');
+      expect(image.getAttribute('aria-hidden')).toBe('true');
+    }
+  });
+
+  it('pré-destaca a sugestão no idioma da opção, sem escolher nem anunciar como selecionada', () => {
     const onChoose = vi.fn();
-    render(<LanguageChooser suggested="es-CO" onChoose={onChoose} />);
-    const spanish = screen.getByRole('button', { name: /Hablo español/ });
-    const portuguese = screen.getByRole('button', { name: 'Falo português' });
-    expect(spanish.getAttribute('data-suggested')).toBe('true');
-    expect(portuguese.hasAttribute('data-suggested')).toBe(false);
-    expect(spanish.hasAttribute('aria-pressed')).toBe(false);
-    expect(spanish.textContent).toContain('Sugerido');
+    const { rerender } = render(<LanguageChooser suggested="pt-BR" onChoose={onChoose} />);
+    const portuguese = screen.getByRole('button', { name: /Falo português/ });
+    const spanish = screen.getByRole('button', { name: 'Hablo español' });
+    expect(portuguese.getAttribute('data-suggested')).toBe('true');
+    expect(spanish.hasAttribute('data-suggested')).toBe(false);
+    expect(portuguese.hasAttribute('aria-pressed')).toBe(false);
+    const hintPt = screen.getByText('Sugerido para você');
+    expect(hintPt.getAttribute('lang')).toBe('pt-BR');
+    expect(portuguese.contains(hintPt)).toBe(true);
+
+    rerender(<LanguageChooser suggested="es-CO" onChoose={onChoose} />);
+    const hintEs = screen.getByText('Sugerido para ti');
+    expect(hintEs.getAttribute('lang')).toBe('es-CO');
+    expect(screen.getByRole('button', { name: /Hablo español/ }).contains(hintEs)).toBe(true);
     expect(onChoose).not.toHaveBeenCalled();
   });
 
-  it('ao focar ou tocar uma opção, o Flui cumprimenta no idioma e a floresta reage', () => {
+  it('ao focar ou tocar uma opção, o Flui cumprimenta uma vez no idioma e a floresta reage', () => {
     const { container } = render(<LanguageChooser onChoose={vi.fn()} />);
     const root = container.querySelector('.lang-chooser')!;
     const portuguese = screen.getByRole('button', { name: 'Falo português' });
     const spanish = screen.getByRole('button', { name: 'Hablo español' });
 
     expect(screen.queryByRole('status')).toBeNull();
-    fireEvent.focus(portuguese);
-    expect(screen.getByRole('status').textContent).toBe('Oi!');
-    expect(screen.getByRole('status').getAttribute('lang')).toBe('pt-BR');
+    fireEvent.pointerEnter(portuguese);
+    const greeting = screen.getByRole('status');
+    expect(greeting.textContent).toBe('Oi!');
+    expect(greeting.getAttribute('lang')).toBe('pt-BR');
     expect(root.getAttribute('data-active')).toBe('pt-BR');
+
+    // Os demais eventos do mesmo toque não reiniciam a saudação.
+    fireEvent.pointerDown(portuguese);
+    fireEvent.touchStart(portuguese);
+    fireEvent.focus(portuguese);
+    expect(screen.getByRole('status')).toBe(greeting);
 
     fireEvent.pointerDown(spanish);
     expect(screen.getByRole('status').textContent).toBe('¡Hola!');
@@ -59,22 +100,46 @@ describe('LanguageChooser', () => {
     expect(root.getAttribute('data-active')).toBe('pt-BR');
   });
 
-  it('escolhe ao tocar ou apertar Enter no botão', () => {
+  it('ao escolher, mostra resposta e uma despedida curta antes de sair', () => {
+    vi.useFakeTimers();
+    setReducedMotion(false);
     const onChoose = vi.fn();
-    render(<LanguageChooser onChoose={onChoose} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Falo português' }));
-    expect(onChoose).toHaveBeenLastCalledWith('pt-BR');
-    fireEvent.click(screen.getByRole('button', { name: 'Hablo español' }));
-    expect(onChoose).toHaveBeenLastCalledWith('es-CO');
+    const { container } = render(<LanguageChooser onChoose={onChoose} />);
+    const portuguese = screen.getByRole('button', { name: 'Falo português' });
+
+    fireEvent.click(portuguese);
+    expect(onChoose).not.toHaveBeenCalled();
+    expect(portuguese.getAttribute('data-chosen')).toBe('true');
+    expect(screen.getByRole('status').textContent).toBe('Tchau!');
+    expect(screen.getByRole('status').getAttribute('lang')).toBe('pt-BR');
+    expect(container.querySelector('.lang-chooser')?.getAttribute('data-speech')).toBe('bye');
+
+    fireEvent.click(portuguese);
+    act(() => vi.advanceTimersByTime(359));
+    expect(onChoose).not.toHaveBeenCalled();
+    act(() => vi.advanceTimersByTime(1));
+    expect(onChoose).toHaveBeenCalledTimes(1);
+    expect(onChoose).toHaveBeenCalledWith('pt-BR');
   });
 
-  it('tem botão de pausar animações como a apresentação', () => {
+  it('com movimento reduzido, escolher chama a saída na hora', () => {
+    setReducedMotion(true);
+    const onChoose = vi.fn();
+    render(<LanguageChooser onChoose={onChoose} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Hablo español' }));
+    expect(onChoose).toHaveBeenCalledTimes(1);
+    expect(onChoose).toHaveBeenCalledWith('es-CO');
+  });
+
+  it('tem botão de pausar bilíngue com nome acessível nos dois idiomas', () => {
     const onPauseChange = vi.fn();
     const { container } = render(
       <LanguageChooser onChoose={vi.fn()} onPauseChange={onPauseChange} />,
     );
     const root = container.querySelector('.lang-chooser')!;
-    const pause = screen.getByRole('button', { name: 'Pausar animações' });
+    const pause = screen.getByRole('button', {
+      name: 'Pausar animações / Pausar animaciones',
+    });
     expect(pause.getAttribute('aria-pressed')).toBe('false');
     expect(root.classList.contains('still')).toBe(false);
 
@@ -89,14 +154,20 @@ describe('LanguageChooser', () => {
     expect(onPauseChange).toHaveBeenLastCalledWith(false);
   });
 
-  it('aceita pausa controlada por props', () => {
-    const { container } = render(<LanguageChooser paused suggested="pt-BR" onChoose={vi.fn()} />);
+  it('aceita pausa controlada por props e não atrasa a escolha pausada', () => {
+    setReducedMotion(false);
+    const onChoose = vi.fn();
+    const { container } = render(<LanguageChooser paused suggested="pt-BR" onChoose={onChoose} />);
     expect(container.querySelector('.lang-chooser')!.classList.contains('still')).toBe(true);
     expect(
-      screen.getByRole('button', { name: 'Pausar animações' }).getAttribute('aria-pressed'),
+      screen
+        .getByRole('button', { name: 'Pausar animações / Pausar animaciones' })
+        .getAttribute('aria-pressed'),
     ).toBe('true');
     expect(
       screen.getByRole('button', { name: /Falo português/ }).getAttribute('data-suggested'),
     ).toBe('true');
+    fireEvent.click(screen.getByRole('button', { name: /Falo português/ }));
+    expect(onChoose).toHaveBeenCalledWith('pt-BR');
   });
 });

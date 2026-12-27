@@ -1,8 +1,9 @@
 import type { LearnerLocale } from '@fluengo/contracts';
-import { useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import flui from '../assets/flui-acenando.webp';
 import logoDark from '../assets/logo-escuro.svg';
 import logo from '../assets/logo.svg';
+import { reducedMotion } from '../ui/motion.ts';
 import './language.css';
 
 export interface LanguageChooserProps {
@@ -15,45 +16,141 @@ export interface LanguageChooserProps {
   onPauseChange?: (paused: boolean) => void;
 }
 
-const options: readonly { locale: LearnerLocale; label: string }[] = [
-  { locale: 'pt-BR', label: 'Falo português' },
-  { locale: 'es-CO', label: 'Hablo español' },
-];
+const options = [
+  { locale: 'pt-BR', label: 'Falo português', bubble: 'Oi!', hint: 'Sugerido para você' },
+  { locale: 'es-CO', label: 'Hablo español', bubble: '¡Hola!', hint: 'Sugerido para ti' },
+] as const satisfies readonly {
+  locale: LearnerLocale;
+  label: string;
+  bubble: string;
+  hint: string;
+}[];
 
 const greetings: Record<LearnerLocale, string> = {
   'pt-BR': 'Oi!',
   'es-CO': '¡Hola!',
 };
 
-function Tree({ x, scale, palm = false }: { x: number; scale: number; palm?: boolean }) {
+const goodbyes: Record<LearnerLocale, string> = {
+  'pt-BR': 'Tchau!',
+  'es-CO': '¡Chao!',
+};
+
+const pauseLabel = 'Pausar animações / Pausar animaciones';
+const GOODBYE_MS = 360;
+const GREETING_WINDOW_MS = 450;
+
+interface Speech {
+  locale: LearnerLocale;
+  kind: 'hello' | 'bye';
+  count: number;
+}
+
+function Tree({
+  x,
+  y,
+  scale,
+  palm = false,
+}: {
+  x: number;
+  y: number;
+  scale: number;
+  palm?: boolean;
+}) {
   return (
-    <g className="lang-tree" transform={`translate(${x} 260) scale(${scale})`}>
-      <path className="lang-trunk" d="M-7 0Q2-45-5-105H5Q13-44 8 0Z" />
-      {palm ? (
-        <g transform="translate(0 -102)">
-          {[-78, -36, 0, 42, 84].map((angle) => (
+    <g transform={`translate(${x} ${y}) scale(${scale})`}>
+      <g className="lang-tree">
+        <ellipse className="lang-tree-shadow" cx="0" cy="2" rx="27" ry="5" />
+        <path className="lang-trunk" d="M-7 0Q2-45-5-105H5Q13-44 8 0Z" />
+        {palm ? (
+          <g transform="translate(0 -102)">
+            {[-78, -36, 0, 42, 84].map((angle) => (
+              <path
+                key={angle}
+                className={angle % 2 ? 'lang-leaf-1' : 'lang-leaf-2'}
+                transform={`rotate(${angle})`}
+                d="M0 4Q-20-46 12-64Q7-52 13-38L6-39L13-30Q13-8 0 4Z"
+              />
+            ))}
+          </g>
+        ) : (
+          <g transform="translate(0 -60)">
             <path
-              key={angle}
-              className={angle % 2 ? 'lang-leaf-1' : 'lang-leaf-2'}
-              transform={`rotate(${angle})`}
-              d="M0 4Q-20-46 12-64Q7-52 13-38L6-39L13-30Q13-8 0 4Z"
+              className="lang-canopy-1"
+              d="M0-92Q24-77 36-36L25-38Q48-17 50 7Q2 64-50 7Q-46-17-25-36L-35-34Q-24-74 0-92Z"
             />
-          ))}
-        </g>
-      ) : (
-        <g transform="translate(0 -60)">
-          <path
-            className="lang-canopy-1"
-            d="M0-92Q24-77 36-36L25-38Q48-17 50 7Q2 64-50 7Q-46-17-25-36L-35-34Q-24-74 0-92Z"
-          />
-          <path
-            className="lang-canopy-2"
-            d="M0-92Q22-76 31-40Q5-22-34-36Q-25-72 0-92ZM-29-27Q-9-18 17-25Q-8 8-47 7Q-42-10-29-27Z"
-          />
-          <path className="lang-canopy-3" d="M0-92Q-8-79-10-63L-25-56Q-16-80 0-92Z" />
-        </g>
-      )}
+            <path
+              className="lang-canopy-2"
+              d="M0-92Q22-76 31-40Q5-22-34-36Q-25-72 0-92ZM-29-27Q-9-18 17-25Q-8 8-47 7Q-42-10-29-27Z"
+            />
+            <path className="lang-canopy-3" d="M0-92Q-8-79-10-63L-25-56Q-16-80 0-92Z" />
+          </g>
+        )}
+      </g>
     </g>
+  );
+}
+
+/** Retrato: árvores inteiras na faixa de baixo, cada tronco apoiado no relevo. */
+function PortraitForest() {
+  return (
+    <svg
+      className="lang-landscape__portrait"
+      viewBox="0 0 350 200"
+      preserveAspectRatio="xMidYMax slice"
+      focusable="false"
+    >
+      <path className="lang-hill lang-hill--far" d="M0 152Q84 116 172 140T350 126V200H0Z" />
+      <path
+        className="lang-hill lang-hill--near"
+        d="M0 176C40 166 78 161 128 169C165 176 195 171 235 170C275 168 305 161 350 164V200H0Z"
+      />
+      <Tree x={34} y={170} scale={0.62} />
+      <Tree x={78} y={164} scale={0.42} />
+      <Tree x={125} y={170} scale={0.55} />
+      <Tree x={172} y={174} scale={0.4} palm />
+      <Tree x={218} y={172} scale={0.45} />
+      <Tree x={268} y={168} scale={0.58} palm />
+      <Tree x={318} y={164} scale={0.46} />
+      <path className="lang-hill lang-hill--front" d="M0 195Q88 179 176 191T350 185V200H0Z" />
+    </svg>
+  );
+}
+
+/** Tela larga: mais árvores, cada uma na sua altura do relevo. */
+function WideForest() {
+  return (
+    <svg
+      className="lang-landscape__wide"
+      viewBox="0 0 1000 240"
+      preserveAspectRatio="xMidYMax slice"
+      focusable="false"
+    >
+      <path
+        className="lang-hill lang-hill--far"
+        d="M0 176Q130 124 250 152T510 132T770 150T1000 124V240H0Z"
+      />
+      <path
+        className="lang-hill lang-hill--near"
+        d="M0 208C90 196 150 190 235 202C310 214 360 210 430 202C510 192 570 198 650 208C730 218 790 206 860 198C915 192 960 198 1000 200V240H0Z"
+      />
+      <Tree x={58} y={204} scale={0.98} />
+      <Tree x={132} y={196} scale={0.68} />
+      <Tree x={218} y={204} scale={0.78} palm />
+      <Tree x={306} y={213} scale={0.84} />
+      <Tree x={392} y={208} scale={1.02} />
+      <Tree x={474} y={200} scale={0.62} palm />
+      <Tree x={556} y={204} scale={0.7} />
+      <Tree x={638} y={209} scale={0.9} />
+      <Tree x={724} y={215} scale={0.75} palm />
+      <Tree x={806} y={210} scale={0.78} />
+      <Tree x={886} y={200} scale={0.9} />
+      <Tree x={946} y={201} scale={0.62} palm />
+      <path
+        className="lang-hill lang-hill--front"
+        d="M0 230Q180 218 360 226T720 224T1000 220V240H0Z"
+      />
+    </svg>
   );
 }
 
@@ -65,10 +162,21 @@ export function LanguageChooser({
 }: LanguageChooserProps) {
   const headingId = useId();
   const [ownPaused, setOwnPaused] = useState(false);
-  const [preview, setPreview] = useState<{ locale: LearnerLocale; count: number } | null>(null);
+  const [speech, setSpeech] = useState<Speech | null>(null);
+  const [chosen, setChosen] = useState<LearnerLocale | null>(null);
+  const lastGreeting = useRef<{ locale: LearnerLocale; at: number } | null>(null);
+  const leaving = useRef(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const paused = pausedProp ?? ownPaused;
-  const active = preview?.locale ?? null;
-  const count = preview?.count ?? 0;
+  const active = speech?.locale ?? null;
+  const count = speech?.count ?? 0;
+
+  useEffect(
+    () => () => {
+      clearTimeout(timer.current);
+    },
+    [],
+  );
 
   const togglePause = () => {
     const next = !paused;
@@ -76,11 +184,30 @@ export function LanguageChooser({
     onPauseChange?.(next);
   };
 
-  const showGreeting = (locale: LearnerLocale) => {
-    setPreview((current) => ({
-      locale,
-      count: current?.locale === locale ? current.count + 1 : (current?.count ?? 0) + 1,
-    }));
+  /** Vários eventos do mesmo toque (pointer, touch, foco) viram uma saudação só. */
+  const greet = (locale: LearnerLocale) => {
+    if (leaving.current) return;
+    const now = Date.now();
+    const previous = lastGreeting.current;
+    if (previous?.locale === locale && now - previous.at < GREETING_WINDOW_MS) return;
+    lastGreeting.current = { locale, at: now };
+    setSpeech((current) => ({ locale, kind: 'hello', count: (current?.count ?? 0) + 1 }));
+  };
+
+  const choose = (locale: LearnerLocale) => {
+    if (leaving.current) return;
+    leaving.current = true;
+    setChosen(locale);
+    lastGreeting.current = { locale, at: Date.now() };
+    setSpeech((current) => ({ locale, kind: 'bye', count: (current?.count ?? 0) + 1 }));
+    if (reducedMotion() || paused) {
+      onChoose(locale);
+      return;
+    }
+    timer.current = setTimeout(() => {
+      timer.current = undefined;
+      onChoose(locale);
+    }, GOODBYE_MS);
   };
 
   return (
@@ -88,32 +215,14 @@ export function LanguageChooser({
       className={`lang-chooser${paused ? ' still' : ''}`}
       aria-labelledby={headingId}
       data-active={active ?? undefined}
+      data-speech={speech?.kind}
     >
       <div className="lang-forest" aria-hidden="true">
         <span className="lang-sun" />
-        <svg
-          className="lang-hills"
-          viewBox="0 0 360 300"
-          preserveAspectRatio="xMidYMax slice"
-          focusable="false"
-        >
-          <path className="lang-hill lang-hill--far" d="M0 210Q75 130 165 185T360 158V300H0Z" />
-          <path className="lang-hill lang-hill--near" d="M0 254Q82 190 172 233T360 214V300H0Z" />
-        </svg>
-        <svg
-          className="lang-trees"
-          viewBox="0 0 360 280"
-          preserveAspectRatio="xMidYMax slice"
-          key={count}
-          focusable="false"
-        >
-          <Tree x={30} scale={1.12} />
-          <Tree x={326} scale={1.28} palm />
-          <Tree x={82} scale={0.68} />
-          <Tree x={286} scale={0.76} />
-          <Tree x={186} scale={0.5} />
-          <Tree x={132} scale={0.44} palm />
-        </svg>
+        <div className="lang-landscape" key={count}>
+          <PortraitForest />
+          <WideForest />
+        </div>
         <span className="lang-leaf lang-leaf--1" />
         <span className="lang-leaf lang-leaf--2" />
         <span className="lang-leaf lang-leaf--3" />
@@ -122,17 +231,28 @@ export function LanguageChooser({
 
       <div className="lang-chooser__inner">
         <header className="lang-top">
-          <div className="logo lang-logo">
-            <img src={logo} alt="Fluengo" />
-            <img src={logoDark} alt="Fluengo" />
-          </div>
+          <span className="logo lang-logo" role="img" aria-label="Fluengo">
+            <img src={logo} alt="" aria-hidden="true" />
+            <img src={logoDark} alt="" aria-hidden="true" />
+          </span>
           <button
             type="button"
             className="pause lang-pause"
+            aria-label={pauseLabel}
+            title={pauseLabel}
             aria-pressed={paused}
             onClick={togglePause}
           >
-            Pausar animações
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              {paused ? (
+                <path d="M7 5v14l12-7Z" fill="currentColor" />
+              ) : (
+                <>
+                  <rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor" />
+                  <rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor" />
+                </>
+              )}
+            </svg>
           </button>
         </header>
 
@@ -150,9 +270,14 @@ export function LanguageChooser({
               <span className="blink" />
             </span>
           </div>
-          {active && (
-            <p className="lang-greeting" lang={active} role="status" key={`greeting-${count}`}>
-              {greetings[active]}
+          {speech && (
+            <p
+              className={`lang-greeting${speech.kind === 'bye' ? ' is-bye' : ''}`}
+              lang={speech.locale}
+              role="status"
+              key={`speech-${speech.kind}-${speech.locale}-${speech.count}`}
+            >
+              {speech.kind === 'bye' ? goodbyes[speech.locale] : greetings[speech.locale]}
             </p>
           )}
         </div>
@@ -163,26 +288,44 @@ export function LanguageChooser({
         </h1>
 
         <div className="lang-options" role="group" aria-labelledby={headingId}>
-          {options.map(({ locale, label }) => (
-            <button
-              key={locale}
-              type="button"
-              lang={locale}
-              className="lang-option"
-              data-suggested={suggested === locale ? 'true' : undefined}
-              onFocus={() => showGreeting(locale)}
-              onPointerEnter={() => showGreeting(locale)}
-              onPointerDown={() => showGreeting(locale)}
-              onTouchStart={() => showGreeting(locale)}
-              onClick={() => {
-                showGreeting(locale);
-                onChoose(locale);
-              }}
-            >
-              <span className="lang-option__label">{label}</span>
-              {suggested === locale && <span className="lang-option__hint">Sugerido</span>}
-            </button>
-          ))}
+          {options.map((option) => {
+            const isChosen = chosen === option.locale;
+            return (
+              <button
+                key={option.locale}
+                type="button"
+                lang={option.locale}
+                className="lang-option"
+                data-suggested={suggested === option.locale ? 'true' : undefined}
+                data-chosen={isChosen ? 'true' : undefined}
+                onFocus={() => greet(option.locale)}
+                onPointerEnter={() => greet(option.locale)}
+                onPointerDown={() => greet(option.locale)}
+                onTouchStart={() => greet(option.locale)}
+                onClick={() => choose(option.locale)}
+              >
+                <span className="lang-option__art" aria-hidden="true">
+                  <span className="lang-bubble" lang={option.locale}>
+                    {option.bubble}
+                  </span>
+                  <span className="lang-art-mark" />
+                </span>
+                <span className="lang-option__copy">
+                  <span className="lang-option__label">{option.label}</span>
+                  {suggested === option.locale && (
+                    <span className="lang-option__hint" lang={option.locale}>
+                      {option.hint}
+                    </span>
+                  )}
+                </span>
+                {isChosen && (
+                  <span className="lang-option__check" aria-hidden="true">
+                    ✓
+                  </span>
+                )}
+              </button>
+            );
+          })}
         </div>
 
         <p className="lang-note">
