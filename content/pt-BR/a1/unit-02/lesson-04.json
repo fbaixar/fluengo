@@ -11,22 +11,22 @@
       "id": "pt-BR-v114",
       "target": "O cardápio",
       "pt": "El menú",
-      "example": "O cardápio, por favor.",
-      "examplePt": "El menú, por favor."
+      "example": "O cardápio está na mesa.",
+      "examplePt": "El menú está en la mesa."
     },
     {
       "id": "pt-BR-v117",
       "target": "Peixe grelhado",
       "pt": "Pescado a la plancha",
-      "example": "Peixe grelhado, por favor.",
-      "examplePt": "Pescado a la plancha, por favor."
+      "example": "O prato do dia é peixe grelhado.",
+      "examplePt": "El plato del día es pescado a la plancha."
     },
     {
       "id": "pt-BR-v118",
       "target": "Polvo",
       "pt": "Pulpo",
-      "example": "Polvo, por favor.",
-      "examplePt": "Pulpo, por favor."
+      "example": "Polvo grelhado, por favor.",
+      "examplePt": "Pulpo a la plancha, por favor."
     },
     {
       "id": "pt-BR-v119",
@@ -53,8 +53,8 @@
       "id": "pt-BR-v131",
       "target": "O troco",
       "pt": "El vuelto",
-      "example": "O troco está certo.",
-      "examplePt": "El vuelto está bien."
+      "example": "O troco está certo?",
+      "examplePt": "¿El vuelto está bien?"
     },
     {
       "id": "pt-BR-v134",
@@ -86,33 +86,18 @@
         },
         {
           "speaker": "Mateo",
-          "target": "Um suco de laranja sem gelo, por favor.",
-          "pt": "Un jugo de naranja sin hielo, por favor."
+          "target": "Polvo, por favor. Para beber, um suco de laranja sem gelo.",
+          "pt": "Pulpo, por favor. Para tomar, un jugo de naranja sin hielo."
         },
         {
           "speaker": "Rui",
-          "target": "A conta?",
-          "pt": "¿La cuenta?"
+          "target": "Já trago.",
+          "pt": "Ya lo traigo."
         },
         {
           "speaker": "Mateo",
-          "target": "Em crédito, em duas vezes, por favor.",
-          "pt": "En crédito, en dos cuotas, por favor."
-        },
-        {
-          "speaker": "Rui",
-          "target": "O cartão, por favor. O troco está certo.",
-          "pt": "La tarjeta, por favor. El vuelto está bien."
-        },
-        {
-          "speaker": "Mateo",
-          "target": "Está certo. Obrigado!",
-          "pt": "Está bien. ¡Gracias!"
-        },
-        {
-          "speaker": "Rui",
-          "target": "De nada!",
-          "pt": "¡De nada!"
+          "target": "Obrigado!",
+          "pt": "¡Gracias!"
         }
       ]
     },
@@ -124,18 +109,18 @@
       "options": [
         {
           "id": "a",
-          "text": "También hay pulpo y pregunta qué tomar"
-        },
-        {
-          "id": "b",
           "text": "Solo hay pescado a la plancha"
         },
         {
-          "id": "c",
+          "id": "b",
           "text": "No hay pulpo"
+        },
+        {
+          "id": "c",
+          "text": "También hay pulpo y pregunta qué tomar"
         }
       ],
-      "answerId": "a",
+      "answerId": "c",
       "hint": "Escucha «tem polvo» y «para beber».",
       "explain": "«Tem polvo também» es también hay pulpo; «para beber?» pregunta qué vas a tomar."
     },
@@ -150,15 +135,15 @@
         },
         {
           "id": "b",
-          "text": "Tem polvo?"
+          "text": "Falta polvo?"
         },
         {
           "id": "c",
-          "text": "Falta polvo?"
+          "text": "Tem polvo?"
         }
       ],
-      "answerId": "b",
-      "hint": "Usa «tem» para preguntar si hay algo.",
+      "answerId": "c",
+      "hint": "Usa la forma de preguntar si algo existe.",
       "explain": "«Tem polvo?» pregunta si hay pulpo."
     },
     {
@@ -220,7 +205,7 @@
           "conta"
         ]
       ],
-      "hint": "Empieza con el artículo y la cuenta; «por favor» puede ir al inicio o al final.",
+      "hint": "Empieza por la cuenta; «por favor» puede ir al inicio o al final.",
       "explain": "«A conta, por favor» pide la cuenta."
     },
     {
@@ -229,15 +214,37 @@
       "pt": "Escribe en portugués: «Hay bastante leche».",
       "accepted": [
         "Tem bastante leite.",
-        "Tem bastante leite"
+        "Tem muito leite."
       ],
-      "hint": "Usa «tem» para «hay» y «bastante».",
-      "explain": "«Tem bastante leite» significa hay bastante leche."
+      "hint": "Usa «tem» para «hay»; puedes decir «bastante» o «muito».",
+      "explain": "«Tem bastante leite» y «Tem muito leite» significan hay bastante leche."
     },
     {
       "id": "s08",
       "type": "choose",
-      "prompt": "Pagas en dos cuotas. ¿Qué dices?",
+      "prompt": "Pagas la cuenta con tarjeta en dos cuotas. ¿Qué dices?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Em dinheiro, por favor."
+        },
+        {
+          "id": "b",
+          "text": "Em duas vezes no cartão, por favor."
+        },
+        {
+          "id": "c",
+          "text": "Faltou o troco."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Piensa en la forma de pago con tarjeta y cuotas.",
+      "explain": "«Em duas vezes no cartão» es en dos cuotas con tarjeta; no hay vuelto."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "Pagas en efectivo y el vuelto viene incompleto. ¿Qué dices?",
       "options": [
         {
           "id": "a",
@@ -245,19 +252,19 @@
         },
         {
           "id": "b",
-          "text": "Em débito, por favor."
+          "text": "Faltou o troco."
         },
         {
           "id": "c",
-          "text": "O troco está certo."
+          "text": "O cartão, por favor."
         }
       ],
-      "answerId": "a",
-      "hint": "Piensa en «duas vezes».",
-      "explain": "«Em duas vezes» es en dos cuotas."
+      "answerId": "b",
+      "hint": "Piensa en la situación: pagaste en efectivo.",
+      "explain": "Al pagar en efectivo, si falta dinero en el vuelto se dice «Faltou o troco»."
     },
     {
-      "id": "s09",
+      "id": "s10",
       "type": "speak",
       "target": "A conta, por favor. Em crédito, em duas vezes.",
       "pt": "La cuenta, por favor. En crédito, en dos cuotas.",
@@ -265,14 +272,14 @@
       "explain": "«Vezes» lleva z vibrada; «crédito» termina en sonido de u."
     },
     {
-      "id": "s10",
+      "id": "s11",
       "type": "tip",
       "kind": "falso-cognato",
       "title": "Repaso: polvo, cartão, caixa y troco",
-      "body": "«Polvo» es pulpo; «cartão» es tarjeta, no cartón; «caixa» es caja y su x suena como la sh inglesa. «Troco» es el vuelto. «Tem» significa hay."
+      "body": "«Polvo» es pulpo; «cartão» es tarjeta, no cartón; «caixa» es caja y su x suena como la sh inglesa. «Troco» es el vuelto y solo existe al pagar en dinero en efectivo."
     },
     {
-      "id": "s11",
+      "id": "s12",
       "type": "listen",
       "target": "O troco está certo?",
       "prompt": "¿Qué pregunta la persona?",
@@ -283,14 +290,14 @@
         },
         {
           "id": "b",
-          "text": "¿Hay bastante pan?"
+          "text": "¿Está bien el vuelto?"
         },
         {
           "id": "c",
-          "text": "¿Está bien el vuelto?"
+          "text": "¿Hay bastante pan?"
         }
       ],
-      "answerId": "c",
+      "answerId": "b",
       "hint": "Escucha «está certo».",
       "explain": "«O troco está certo?» pregunta si el vuelto está bien."
     }

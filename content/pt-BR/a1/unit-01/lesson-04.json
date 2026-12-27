@@ -53,15 +53,15 @@
       "id": "pt-BR-v104",
       "target": "Usa óculos",
       "pt": "Usa gafas",
-      "example": "Meu pai usa óculos.",
-      "examplePt": "Mi papá usa gafas."
+      "example": "Meu pai usa óculos no escritório.",
+      "examplePt": "Mi papá usa gafas en la oficina."
     },
     {
       "id": "pt-BR-v112",
       "target": "O vaso de flores",
       "pt": "El florero",
-      "example": "O vaso de flores fica na sala.",
-      "examplePt": "El florero queda en la sala."
+      "example": "O vaso de flores está na sala.",
+      "examplePt": "El florero está en la sala."
     }
   ],
   "steps": [
@@ -71,38 +71,8 @@
       "lines": [
         {
           "speaker": "Lívia",
-          "target": "Oi, Mateo! Minha mãe põe a mesa.",
-          "pt": "¡Hola, Mateo! Mi mamá pone la mesa."
-        },
-        {
-          "speaker": "Mateo",
-          "target": "Meu pai é alto e usa óculos.",
-          "pt": "Mi papá es alto y usa gafas."
-        },
-        {
-          "speaker": "Lívia",
-          "target": "Meu irmão é alto. Minha irmã é baixa.",
-          "pt": "Mi hermano es alto. Mi hermana es baja."
-        },
-        {
-          "speaker": "Mateo",
-          "target": "O vaso de flores fica na sala?",
-          "pt": "¿El florero queda en la sala?"
-        },
-        {
-          "speaker": "Lívia",
-          "target": "Fica. A chave está na mesa.",
-          "pt": "Sí queda. La llave está en la mesa."
-        },
-        {
-          "speaker": "Mateo",
-          "target": "E o copo?",
-          "pt": "¿Y el vaso?"
-        },
-        {
-          "speaker": "Lívia",
-          "target": "O copo fica na cozinha.",
-          "pt": "El vaso queda en la cocina."
+          "target": "Mateo, minha mãe está na cozinha. Quem põe a mesa?",
+          "pt": "Mateo, mi mamá está en la cocina. ¿Quién pone la mesa?"
         },
         {
           "speaker": "Mateo",
@@ -111,8 +81,33 @@
         },
         {
           "speaker": "Lívia",
+          "target": "Pode ser. O copo está na cozinha?",
+          "pt": "Puede ser. ¿El vaso está en la cocina?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Está. E o vaso de flores está na sala?",
+          "pt": "Sí. ¿Y el florero está en la sala?"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Está. A chave está na mesa.",
+          "pt": "Sí. La llave está en la mesa."
+        },
+        {
+          "speaker": "Mateo",
           "target": "A gente põe a mesa.",
           "pt": "Nosotros ponemos la mesa."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Obrigada, Mateo!",
+          "pt": "¡Gracias, Mateo!"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "De nada!",
+          "pt": "¡De nada!"
         }
       ]
     },
@@ -124,40 +119,40 @@
       "options": [
         {
           "id": "a",
-          "text": "Es alto y usa gafas"
+          "text": "Es bajo y usa gafas"
         },
         {
           "id": "b",
-          "text": "Es bajo y usa gafas"
+          "text": "Es alto y usa gafas"
         },
         {
           "id": "c",
           "text": "Es alto y usa camiseta azul"
         }
       ],
-      "answerId": "a",
+      "answerId": "b",
       "hint": "Escucha el adjetivo y el accesorio que menciona.",
       "explain": "«Alto» es alto y «óculos» es gafas."
     },
     {
       "id": "s03",
       "type": "choose",
-      "prompt": "En la casa, quieres el vaso de agua, no el florero. ¿Qué pides?",
+      "prompt": "Quieres agua en un vaso, no el florero. ¿Qué pides?",
       "options": [
         {
           "id": "a",
-          "text": "O vaso, por favor."
+          "text": "Um copo, por favor."
         },
         {
           "id": "b",
-          "text": "O copo, por favor."
+          "text": "Um vaso, por favor."
         },
         {
           "id": "c",
-          "text": "A chave, por favor."
+          "text": "O vaso de flores, por favor."
         }
       ],
-      "answerId": "b",
+      "answerId": "a",
       "hint": "Recuerda la diferencia entre «copo» y «vaso».",
       "explain": "«Copo» es el vaso para beber; «vaso» es el florero."
     },
@@ -216,7 +211,7 @@
           "mesa"
         ]
       ],
-      "hint": "Empieza con el posesivo femenino y termina con «a mesa».",
+      "hint": "Empieza por la persona y termina por «a mesa».",
       "explain": "«Minha mãe» es mi mamá; «põe a mesa» es pone la mesa."
     },
     {
@@ -225,9 +220,8 @@
       "pt": "Escribe en portugués: «Mi hermana es baja».",
       "accepted": [
         "Minha irmã é baixa.",
-        "Minha irmã é baixa",
         "A minha irmã é baixa.",
-        "A minha irmã é baixa"
+        "Ela é baixa."
       ],
       "hint": "Usa el posesivo femenino y el adjetivo en femenino.",
       "explain": "«Minha irmã» es mi hermana; «baixa» es baja."
@@ -239,19 +233,19 @@
       "options": [
         {
           "id": "a",
-          "text": "Minha avó põe a mesa."
+          "text": "Meu avô põe a mesa."
         },
         {
           "id": "b",
-          "text": "Meu avô põe a mesa."
+          "text": "Minha avó põe a mesa."
         },
         {
           "id": "c",
           "text": "Minha irmã põe a mesa."
         }
       ],
-      "answerId": "a",
-      "hint": "Distingue «avó» (abierta) de «avô» (cerrada).",
+      "answerId": "b",
+      "hint": "Recuerda cómo cambia la o abierta y cerrada en «avó» y «avô».",
       "explain": "«Avó» es abuela; «avô» es abuelo."
     },
     {
@@ -272,23 +266,23 @@
     {
       "id": "s11",
       "type": "listen",
-      "target": "O copo fica na cozinha.",
-      "prompt": "¿Dónde queda el vaso?",
+      "target": "O copo está na cozinha.",
+      "prompt": "¿Dónde está el vaso?",
       "options": [
         {
           "id": "a",
-          "text": "En la sala"
+          "text": "En la cocina"
         },
         {
           "id": "b",
-          "text": "En la cocina"
+          "text": "En la sala"
         },
         {
           "id": "c",
           "text": "En el baño"
         }
       ],
-      "answerId": "b",
+      "answerId": "a",
       "hint": "Escucha el lugar que aparece al final.",
       "explain": "«Na cozinha» es en la cocina."
     }
