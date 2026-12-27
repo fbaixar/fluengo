@@ -18,6 +18,7 @@ import { shopFromLedger } from '../flui/shopModel.ts';
 import type { GameWord } from '../game/rounds.ts';
 import { uuid, type GuestStore, type LessonEvent, type ReviewRequest } from '../storage/guest.ts';
 import type { Sync } from '../sync/index.ts';
+import { browserStorage, pendingReviews } from './pendingReviews.ts';
 
 export type StoryDone = { eventId: string; course: CourseId; storyId: string; occurredAt: string };
 
@@ -80,10 +81,17 @@ export function guestSource(store: GuestStore): Source {
   };
 }
 
-export function accountSource(api: Api, sync: Sync, userId: string): Source {
+export function accountSource(
+  api: Api,
+  sync: Sync,
+  userId: string,
+  storage: Storage | undefined = browserStorage(),
+): Source {
   const command = () => ({ eventId: uuid(), occurredAt: new Date().toISOString() });
   /** Alvo de cada item da fila, para corrigir a resposta mesmo sem rede. */
   const targets = new Map<string, string>();
+  const courses = new Map<string, CourseId>();
+  const held = pendingReviews(sync, userId, storage);
   return {
     owner: userId,
     signedIn: true,
@@ -103,13 +111,22 @@ export function accountSource(api: Api, sync: Sync, userId: string): Source {
       return [...new Map(words.map(({ id, target, pt }) => [id, { id, target, pt }])).values()];
     },
     async reviewQueue(course) {
+      // Antes e depois do pedido: o envio pode sair enquanto a fila vem, com o item ainda nela.
+      const before = held.items(course);
       const { items } = await api.reviewQueue(course);
-      for (const item of items) targets.set(item.itemId, item.target);
-      return items;
+      const waiting = new Set([...before, ...held.items(course)]);
+      for (const item of items) {
+        targets.set(item.itemId, item.target);
+        courses.set(item.itemId, course);
+      }
+      // Quem já tem resposta guardada não volta: só o envio a manda de novo, com o mesmo id.
+      return items.filter((item) => !waiting.has(item.itemId));
     },
     holdReview(request) {
-      if (sync.enqueue({ kind: 'review', ...request }) === 'memory')
-        throw new Error('O aparelho não deixou guardar.');
+      const saved = sync.enqueue({ kind: 'review', ...request });
+      const course = courses.get(request.itemId);
+      if (course) held.add(request.eventId, { course, itemId: request.itemId });
+      if (saved === 'memory') throw new Error('O aparelho não deixou guardar.');
     },
     async submitReview({ eventId, itemId, text }) {
       // Pedido para esperar (429) é respeitado; a fila sai sozinha depois.
