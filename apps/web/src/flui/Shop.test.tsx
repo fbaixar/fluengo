@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { Shop } from './Shop.tsx';
 import { fluiFrom, lessonEntry, shopFrom } from './testing.ts';
@@ -12,6 +12,16 @@ beforeAll(() => {
 });
 
 afterEach(cleanup);
+
+function deferred() {
+  let resolve!: () => void;
+  let reject!: (error: unknown) => void;
+  const promise = new Promise<void>((ok, fail) => {
+    resolve = ok;
+    reject = fail;
+  });
+  return { promise, resolve, reject };
+}
 
 describe('loja', () => {
   it('mostra a prévia ao escolher, sem comprar nem vestir', () => {
@@ -81,17 +91,67 @@ describe('loja', () => {
     expect(screen.getByRole('button', { name: 'Vestir' })).toBeTruthy();
   });
 
-  it('compra uma vez só no segundo toque', () => {
+  it('mostra Comprando…, ignora o segundo toque e só anuncia o saldo novo das props', async () => {
     const ledger = [lessonEntry({ xp: 100, seeds: 100 })];
-    const onBuy = vi.fn();
-    render(<Shop flui={fluiFrom(ledger)} shop={shopFrom(ledger)} onBuy={onBuy} onWear={vi.fn()} />);
+    const purchase = deferred();
+    const onBuy = vi.fn(() => purchase.promise);
+    const { rerender } = render(
+      <Shop flui={fluiFrom(ledger)} shop={shopFrom(ledger)} onBuy={onBuy} onWear={vi.fn()} />,
+    );
     fireEvent.click(screen.getByRole('button', { name: /Boné de caminhada/ }));
     const buy = screen.getByRole('button', { name: 'Comprar · 40 sementes' });
     fireEvent.click(buy);
     fireEvent.click(buy);
     expect(onBuy).toHaveBeenCalledTimes(1);
     expect(onBuy).toHaveBeenCalledWith('bone-caminhada');
+    expect(screen.getByRole('status').textContent).toBe('Comprando…');
+    expect(screen.queryByText(/Compra feita/)).toBeNull();
+    expect((buy as HTMLButtonElement).disabled).toBe(true);
+
+    const updated = [lessonEntry({ xp: 100, seeds: 60 })];
+    rerender(
+      <Shop flui={fluiFrom(updated)} shop={shopFrom(updated)} onBuy={onBuy} onWear={vi.fn()} />,
+    );
+    expect(screen.getByText('60 sementes')).toBeTruthy();
+    expect(screen.getByRole('status').textContent).toBe('Comprando…');
+
+    await act(async () => {
+      purchase.resolve();
+    });
     expect(screen.getByText('Compra feita. Saldo de 60 sementes.')).toBeTruthy();
+    expect(
+      (screen.getByRole('button', { name: 'Comprar · 40 sementes' }) as HTMLButtonElement).disabled,
+    ).toBe(false);
+  });
+
+  it('libera o botão de compra quando o sucesso não muda o saldo', async () => {
+    const ledger = [lessonEntry({ xp: 100, seeds: 100 })];
+    const purchase = deferred();
+    const onBuy = vi.fn(() => purchase.promise);
+    render(<Shop flui={fluiFrom(ledger)} shop={shopFrom(ledger)} onBuy={onBuy} onWear={vi.fn()} />);
+    fireEvent.click(screen.getByRole('button', { name: /Boné de caminhada/ }));
+    const buy = screen.getByRole('button', { name: 'Comprar · 40 sementes' });
+    fireEvent.click(buy);
+    await act(async () => {
+      purchase.resolve();
+    });
+    expect(screen.getByText('Compra feita. Saldo de 100 sementes.')).toBeTruthy();
+    expect((buy as HTMLButtonElement).disabled).toBe(false);
+    fireEvent.click(buy);
+    expect(onBuy).toHaveBeenCalledTimes(2);
+  });
+
+  it('mostra erro e libera o botão quando a compra falha', async () => {
+    const ledger = [lessonEntry({ xp: 100, seeds: 100 })];
+    const onBuy = vi.fn(() => Promise.reject(new Error('falhou')));
+    render(<Shop flui={fluiFrom(ledger)} shop={shopFrom(ledger)} onBuy={onBuy} onWear={vi.fn()} />);
+    fireEvent.click(screen.getByRole('button', { name: /Boné de caminhada/ }));
+    const buy = screen.getByRole('button', { name: 'Comprar · 40 sementes' });
+    fireEvent.click(buy);
+    expect(await screen.findByText('Não deu para comprar agora. Tente de novo.')).toBeTruthy();
+    expect((buy as HTMLButtonElement).disabled).toBe(false);
+    fireEvent.click(buy);
+    await waitFor(() => expect(onBuy).toHaveBeenCalledTimes(2));
   });
 
   it('veste, decora e retira pelo item selecionado', () => {
@@ -127,15 +187,126 @@ describe('loja', () => {
     expect(onWear).toHaveBeenLastCalledWith('ninho', 'lanterna-ninho');
   });
 
-  it('quantifica a comida na cesta e oferece ao selecionar', () => {
+  it('só confirma vestir ao resolver e ignora o segundo toque', async () => {
+    const ledger = [lessonEntry({ xp: 100, seeds: 100, grants: ['bone-caminhada'] })];
+    const change = deferred();
+    const onWear = vi.fn(() => change.promise);
+    render(
+      <Shop flui={fluiFrom(ledger)} shop={shopFrom(ledger)} onWear={onWear} onBuy={vi.fn()} />,
+    );
+    fireEvent.click(screen.getByRole('button', { name: /Boné de caminhada/ }));
+    const wear = screen.getByRole('button', { name: 'Vestir' });
+    fireEvent.click(wear);
+    fireEvent.click(wear);
+    expect(onWear).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole('status').textContent).toBe('Um instante…');
+    await act(async () => {
+      change.resolve();
+    });
+    expect(screen.getByText('Item em uso.')).toBeTruthy();
+    expect((wear as HTMLButtonElement).disabled).toBe(false);
+  });
+
+  it('mostra erro e libera o vestir quando falha', async () => {
+    const ledger = [lessonEntry({ xp: 100, seeds: 100, grants: ['bone-caminhada'] })];
+    const onWear = vi.fn(() => Promise.reject(new Error('falhou')));
+    render(
+      <Shop flui={fluiFrom(ledger)} shop={shopFrom(ledger)} onWear={onWear} onBuy={vi.fn()} />,
+    );
+    fireEvent.click(screen.getByRole('button', { name: /Boné de caminhada/ }));
+    const wear = screen.getByRole('button', { name: 'Vestir' });
+    fireEvent.click(wear);
+    expect(await screen.findByText('Não deu para mudar o item agora. Tente de novo.')).toBeTruthy();
+    expect((wear as HTMLButtonElement).disabled).toBe(false);
+    fireEvent.click(wear);
+    await waitFor(() => expect(onWear).toHaveBeenCalledTimes(2));
+  });
+
+  it('quantifica a comida na cesta, oferece e só confirma ao resolver', async () => {
     const ledger = [lessonEntry({ xp: 100, seeds: 100 })];
     const flui = fluiFrom(ledger);
-    const withFood = { ...flui, food: { mirtilos: 2 } };
-    const onFeed = vi.fn();
-    render(<Shop flui={withFood} shop={shopFrom(ledger)} onWear={vi.fn()} onFeed={onFeed} />);
+    const withFood = { ...flui, food: { mirtilos: 2 }, affection: 5 };
+    const feeding = deferred();
+    const onFeed = vi.fn(() => feeding.promise);
+    const { rerender } = render(
+      <Shop
+        flui={withFood}
+        shop={shopFrom(ledger)}
+        onWear={vi.fn()}
+        onFeed={onFeed}
+        onBuy={vi.fn()}
+      />,
+    );
     expect(screen.getByText('2 na cesta')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: /Mirtilos/ }));
-    fireEvent.click(screen.getByRole('button', { name: /Oferecer · \+1 de carinho/ }));
+    const offer = screen.getByRole('button', { name: /Oferecer · \+1 de carinho/ });
+    fireEvent.click(offer);
+    fireEvent.click(offer);
+    expect(onFeed).toHaveBeenCalledTimes(1);
     expect(onFeed).toHaveBeenCalledWith('mirtilos');
+    expect(screen.getByRole('status').textContent).toBe('Um instante…');
+
+    rerender(
+      <Shop
+        flui={{ ...withFood, food: { mirtilos: 1 }, affection: 6 }}
+        shop={shopFrom(ledger)}
+        onWear={vi.fn()}
+        onFeed={onFeed}
+        onBuy={vi.fn()}
+      />,
+    );
+    expect(screen.getByRole('status').textContent).toBe('Um instante…');
+    await act(async () => {
+      feeding.resolve();
+    });
+    expect(screen.getByRole('status').textContent).toBe('♥ 6 de carinho');
+    expect((offer as HTMLButtonElement).disabled).toBe(false);
+  });
+
+  it('mostra erro e libera a oferta quando falha', async () => {
+    const ledger = [lessonEntry({ xp: 100, seeds: 100 })];
+    const flui = { ...fluiFrom(ledger), food: { mirtilos: 1 } };
+    const onFeed = vi.fn(() => Promise.reject(new Error('falhou')));
+    render(
+      <Shop flui={flui} shop={shopFrom(ledger)} onFeed={onFeed} onWear={vi.fn()} onBuy={vi.fn()} />,
+    );
+    fireEvent.click(screen.getByRole('button', { name: /Mirtilos/ }));
+    const offer = screen.getByRole('button', { name: /Oferecer · \+1 de carinho/ });
+    fireEvent.click(offer);
+    expect(await screen.findByText('Não deu para oferecer agora. Tente de novo.')).toBeTruthy();
+    expect((offer as HTMLButtonElement).disabled).toBe(false);
+    fireEvent.click(offer);
+    await waitFor(() => expect(onFeed).toHaveBeenCalledTimes(2));
+  });
+
+  it('com comida na cesta mostra Oferecer e Comprar mais respeitando blocked e cost', async () => {
+    const ledger = [lessonEntry({ xp: 100, seeds: 100 })];
+    const flui = { ...fluiFrom(ledger), food: { mirtilos: 2 } };
+    const onBuy = vi.fn();
+    const first = render(
+      <Shop flui={flui} shop={shopFrom(ledger)} onBuy={onBuy} onFeed={vi.fn()} onWear={vi.fn()} />,
+    );
+    fireEvent.click(screen.getByRole('button', { name: /Mirtilos/ }));
+    expect(screen.getByRole('button', { name: /Oferecer · \+1 de carinho/ })).toBeTruthy();
+    const more = screen.getByRole('button', { name: 'Comprar mais · 10 sementes' });
+    fireEvent.click(more);
+    expect(onBuy).toHaveBeenCalledWith('mirtilos');
+    expect(await screen.findByText('Compra feita. Saldo de 100 sementes.')).toBeTruthy();
+    first.unmount();
+
+    const low = [lessonEntry({ xp: 100, seeds: 5 })];
+    render(
+      <Shop
+        flui={{ ...fluiFrom(low), food: { mirtilos: 1 } }}
+        shop={shopFrom(low)}
+        onBuy={vi.fn()}
+        onFeed={vi.fn()}
+        onWear={vi.fn()}
+      />,
+    );
+    fireEvent.click(screen.getByRole('button', { name: /Mirtilos/ }));
+    expect(screen.getByRole('button', { name: /Oferecer · \+1 de carinho/ })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /Comprar mais/ })).toBeNull();
+    expect(screen.getByText('Faltam 5 sementes')).toBeTruthy();
   });
 });
