@@ -13,6 +13,7 @@ import {
   events,
   knownDevices,
   lessonVersions,
+  placementAttempts,
   rateLimits,
   reviewCards,
   sessions,
@@ -34,6 +35,7 @@ const tables = {
   study_profiles: studyProfiles,
   weekly_goals: weeklyGoals,
   lesson_versions: lessonVersions,
+  placement_attempts: placementAttempts,
 };
 
 export type Orm = PgDatabase<PgQueryResultHKT>;
@@ -68,7 +70,7 @@ function wrap(
       // As versões de lição vêm do catálogo, não de pessoas: ficam.
       await orm.execute(
         sql`truncate users, sessions, verification_codes, known_devices, rate_limits, events,
-          review_cards, study_profiles, weekly_goals`,
+          review_cards, study_profiles, weekly_goals, placement_attempts`,
       );
     },
     async clearRateLimits() {

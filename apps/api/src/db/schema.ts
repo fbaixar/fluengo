@@ -1,5 +1,5 @@
 // O painel entra depois, com suas próprias tabelas e migrações.
-import type { CourseId, LedgerEntry, Lesson } from '@fluengo/contracts';
+import type { CourseId, LedgerEntry, Lesson, Level } from '@fluengo/contracts';
 import {
   index,
   integer,
@@ -144,3 +144,40 @@ export const lessonVersions = pgTable('lesson_versions', {
   course: text('course').$type<CourseId>().notNull(),
   body: jsonb('body').$type<Lesson>().notNull(),
 });
+
+/** Uma pergunta respondida: o bastante para recalcular o teste e repetir a resposta no reenvio. */
+export interface PlacementStep {
+  questionId: string;
+  /** O que a pessoa respondeu: a alternativa ou "não sei". */
+  optionId?: string;
+  dontKnow?: true;
+  /** Só do servidor: não sai em resposta nenhuma nem na exportação. */
+  correct: boolean;
+  /** A pergunta enviada em seguida; `null` quando o teste terminou. */
+  nextId: string | null;
+  /** Só no último passo: o resultado, que vale mesmo se o banco mudar depois. */
+  result?: { level: Level; suggestedLessonId: string };
+}
+
+/**
+ * O estado do teste de nível fica aqui, nunca no cliente. A de visitante vence em um dia; a de
+ * conta dura mais, só a última por curso, para o reteste evitar as mesmas perguntas.
+ */
+export const placementAttempts = pgTable(
+  'placement_attempts',
+  {
+    id: uuid('id').primaryKey(),
+    userId: uuid('user_id').references(() => users.id, { onDelete: 'cascade' }),
+    course: text('course').$type<CourseId>().notNull(),
+    /** Hash do banco: se ele mudar, a tentativa não continua. */
+    bankVersion: text('bank_version').notNull(),
+    /** Perguntas da tentativa anterior que ficaram de fora desta. */
+    excluded: jsonb('excluded').$type<string[]>().notNull(),
+    answers: jsonb('answers').$type<PlacementStep[]>().notNull(),
+    /** A pergunta que espera resposta; `null` quando o teste terminou. */
+    pendingId: text('pending_id'),
+    createdAt: time('created_at'),
+    expiresAt: time('expires_at'),
+  },
+  (table) => [index('placement_attempts_user').on(table.userId, table.course)],
+);

@@ -12,6 +12,8 @@ import type { Config } from './config.ts';
 import type { Database } from './db/client.ts';
 import { HttpError } from './errors.ts';
 import type { Mail, Mailer } from './mail.ts';
+import { placementRoutes } from './placement/routes.ts';
+import { createPlacement } from './placement/store.ts';
 import { progressRoutes } from './progress/routes.ts';
 import { createProgress } from './progress/store.ts';
 import { verifySecret } from './security.ts';
@@ -78,6 +80,7 @@ export function buildApp(options: AppOptions) {
   });
   const store = createStore(db.orm, now);
   const progress = createProgress(db.orm, catalog, now);
+  const placement = createPlacement(db.orm, catalog, now);
 
   const sending = new Set<Promise<void>>();
   function sendLater(mail: Mail) {
@@ -156,7 +159,10 @@ export function buildApp(options: AppOptions) {
   });
 
   app.register(async (scope) => {
-    accountRoutes(scope, { config, store, progress, sendLater, now });
+    accountRoutes(scope, { config, store, progress, placement, sendLater, now });
+  });
+  app.register(async (scope) => {
+    placementRoutes(scope, { config, store, placement });
   });
   app.register(async (scope) => {
     progressRoutes(scope, { config, store, progress });
@@ -180,6 +186,12 @@ export function buildApp(options: AppOptions) {
   );
   app.get<{ Params: { lessonId: string } }>(apiRoutes.lesson.path, async (request, reply) =>
     cached(request, reply, catalog.lesson(request.params.lessonId)),
+  );
+  app.get<{ Params: { courseId: string } }>(apiRoutes.stories.path, async (request, reply) =>
+    cached(request, reply, catalog.stories(request.params.courseId)),
+  );
+  app.get<{ Params: { storyId: string } }>(apiRoutes.story.path, async (request, reply) =>
+    cached(request, reply, catalog.storyDetail(request.params.storyId)),
   );
 
   return app;
