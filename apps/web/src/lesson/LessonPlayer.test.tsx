@@ -1,0 +1,196 @@
+// @vitest-environment jsdom
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { createGuestStore } from '../storage/guest.ts';
+import { courseDetail, makeLesson, version } from '../testing/lesson.ts';
+import { memoryStorage } from '../testing/memory.ts';
+import { LessonPlayer } from './LessonPlayer.tsx';
+
+type Names = Parameters<typeof makeLesson>;
+
+function setup(names: Names = [], store = createGuestStore(memoryStorage())) {
+  const view = render(
+    <MemoryRouter>
+      <LessonPlayer
+        lesson={makeLesson(...names)}
+        version={version}
+        detail={courseDetail}
+        store={store}
+      />
+    </MemoryRouter>,
+  );
+  return { store, ...view };
+}
+const press = (name: string | RegExp, init?: object) =>
+  fireEvent.click(screen.getByRole('button', { name }), init);
+const heading = () => screen.getByRole('heading', { level: 1 }).textContent;
+const events = (store: ReturnType<typeof createGuestStore>) =>
+  store.syncBatches().flatMap((batch) => batch.events);
+
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
+
+describe('passos sem correção', () => {
+  it('mostra expressão, dica e diálogo, um por tela, e anda a barra', () => {
+    setup(['teach', 'tip', 'dialogue']);
+    expect(screen.getByText('hello')).toBeTruthy();
+    expect(screen.getByRole('progressbar').getAttribute('value')).toBe('0');
+    press('Continuar');
+    expect(heading()).toBe('Sorria');
+    expect(screen.getByText('Cumprimente sorrindo.')).toBeTruthy();
+    expect(document.activeElement?.textContent).toBe('Sorria');
+    press('Continuar');
+    expect(screen.getByText('Ana')).toBeTruthy();
+    expect(screen.getByText('Olá!')).toBeTruthy();
+    expect(screen.getByRole('progressbar').getAttribute('value')).toBe('2');
+  });
+
+  it('não pula etapa no segundo toque rápido em Continuar', () => {
+    setup(['teach', 'tip', 'dialogue']);
+    press('Continuar', { detail: 1 });
+    press('Continuar', { detail: 2 });
+    press('Continuar', { detail: 1 });
+    expect(heading()).toBe('Sorria');
+  });
+});
+
+describe('exercícios', () => {
+  it('dá a pista na primeira falha, explica depois e repete o item no fim', () => {
+    const { store } = setup(['choose', 'teach']);
+    press(/bye/);
+    press('Conferir');
+    expect(screen.getByText('Pense no cumprimento.')).toBeTruthy();
+    expect(screen.queryByText('É a forma usual.')).toBeNull();
+    press('Tentar de novo');
+    press(/bye/);
+    press('Conferir');
+    expect(screen.getByText('É a forma usual.')).toBeTruthy();
+    expect(screen.getByText('hello')).toBeTruthy();
+    press('Continuar');
+    press('Continuar'); // teach
+    expect(heading()).toBe('Como se diz olá?');
+    expect(screen.getByText('Reforço')).toBeTruthy();
+    press(/hello/);
+    press('Conferir');
+    press('Continuar');
+    expect(heading()).toBe('Lição concluída!');
+    expect(events(store).map((e) => e.kind)).toEqual([
+      'answer',
+      'answer',
+      'answer',
+      'lessonCompleted',
+    ]);
+  });
+
+  it('pede uma resposta antes de conferir', () => {
+    const { store } = setup(['choose']);
+    press('Conferir');
+    expect(screen.getByRole('status').textContent).toContain('Escolha');
+    expect(events(store)).toEqual([]);
+  });
+
+  it('ouvir: avisa e mostra o texto quando não há voz', () => {
+    setup(['listen']);
+    press('Ouvir a frase');
+    expect(screen.getByRole('alert').textContent).toContain('bye');
+    press(/tchau/);
+    press('Conferir');
+    expect(heading()).toBe('Acertou!');
+  });
+
+  it('ordenar: monta, devolve e envia as peças', () => {
+    const { store } = setup(['order']);
+    press('am');
+    press('am'); // devolve
+    press('I');
+    press('am');
+    press('Ana');
+    press('Conferir');
+    expect(heading()).toBe('Acertou!');
+    expect(events(store)[0]).toMatchObject({
+      answer: { type: 'order', tokens: ['I', 'am', 'Ana'] },
+    });
+  });
+
+  it('escrever: aceita Enter e envia o texto', () => {
+    const { store } = setup(['type']);
+    const input = screen.getByLabelText('Sua resposta');
+    fireEvent.change(input, { target: { value: 'Hello' } });
+    fireEvent.keyDown(input, { key: 'Enter' });
+    expect(heading()).toBe('Acertou!');
+    expect(events(store)[0]).toMatchObject({ answer: { type: 'type', text: 'Hello' } });
+  });
+
+  it('pares: liga os três e confere', () => {
+    setup(['match']);
+    for (const [target, pt] of [
+      ['hello', 'olá'],
+      ['bye', 'tchau'],
+      ['thanks', 'obrigado'],
+    ]) {
+      press(target!);
+      press(pt!);
+    }
+    press('Conferir');
+    expect(heading()).toBe('Acertou!');
+  });
+
+  it('pares: um par errado já vale como falha, com pista', () => {
+    setup(['match']);
+    press('hello');
+    press('tchau');
+    expect(screen.getByText('Pense no cumprimento.')).toBeTruthy();
+  });
+
+  it('fala: sempre dá para pular, sem perder nada', () => {
+    const { store } = setup(['speak', 'teach']);
+    press('Falar agora');
+    expect(screen.getByRole('status').textContent).toContain('pule');
+    press('Pular fala');
+    expect(screen.getByText('hello')).toBeTruthy();
+    expect(events(store)[0]).toMatchObject({ answer: { type: 'speak', skipped: true } });
+  });
+
+  it('fala: compara o que o aparelho reconheceu', () => {
+    vi.stubGlobal(
+      'SpeechRecognition',
+      class {
+        onresult?: (e: unknown) => void;
+        start() {
+          this.onresult?.({ results: [[{ transcript: 'nice to meet you' }]] });
+        }
+        abort() {}
+      },
+    );
+    setup(['speak']);
+    press('Falar agora');
+    expect(heading()).toBe('Acertou!');
+  });
+});
+
+describe('sair, retomar e concluir', () => {
+  it('retoma no passo em que parou', () => {
+    const storage = memoryStorage();
+    const first = setup(['teach', 'tip'], createGuestStore(storage));
+    press('Continuar');
+    first.unmount();
+    setup(['teach', 'tip'], createGuestStore(storage));
+    expect(heading()).toBe('Sorria');
+    expect(screen.getByRole('link', { name: 'Sair e retomar depois' }).getAttribute('href')).toBe(
+      '/curso/en',
+    );
+  });
+
+  it('conclui com XP, guarda o evento e apaga a sessão', () => {
+    const { store } = setup(['teach']);
+    press('Continuar');
+    expect(heading()).toBe('Lição concluída!');
+    expect(screen.getByLabelText(`${store.xp()} XP ganhos`)).toBeTruthy();
+    expect(store.xp()).toBeGreaterThan(0);
+    expect(store.session('en-pre-a1-u01-l01')).toBeUndefined();
+    expect(events(store).map((e) => e.kind)).toEqual(['lessonCompleted']);
+  });
+});

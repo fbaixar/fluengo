@@ -1,0 +1,82 @@
+import type { Lesson } from '@fluengo/contracts';
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router';
+import { Flui } from '../ui/Flui.tsx';
+import { reducedMotion } from '../ui/motion.ts';
+import { Title } from '../ui/Title.tsx';
+import { Footer } from './Footer.tsx';
+
+/** O contador sobe com o quadro; o leitor de tela já recebe o total no rótulo. */
+function useCount(total: number) {
+  const still = reducedMotion() || typeof requestAnimationFrame !== 'function';
+  const [value, setValue] = useState(still ? total : 0);
+  useEffect(() => {
+    if (still) return;
+    let frame = 0;
+    let start: number | undefined;
+    const tick = (now: number) => {
+      start ??= now;
+      const next = document.hidden ? total : Math.min(total, ((now - start) / 720) * total);
+      setValue(Math.floor(next));
+      if (next < total) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [total, still]);
+  return value;
+}
+
+interface Props {
+  lesson: Lesson;
+  xp: number;
+  saved: boolean;
+  courseHref: string;
+  nextHref: string | undefined;
+}
+
+export function Completion({ lesson, xp, saved, courseHref, nextHref }: Props) {
+  const shown = useCount(xp);
+  return (
+    <>
+      <main className="narrow activity enter">
+        <div className="center finish">
+          <span className="tag" role="img" aria-label={`${xp} XP ganhos`}>
+            +{shown} XP
+          </span>
+          <div className="confetti" aria-hidden="true">
+            {Array.from({ length: 22 }, (_, i) => (
+              <i
+                key={i}
+                style={
+                  {
+                    left: `${3 + ((i * 37) % 93)}%`,
+                    animationDelay: `${(i % 7) * 65}ms`,
+                    '--tilt': `${(i % 2 ? -1 : 1) * (60 + i * 15)}deg`,
+                  } as React.CSSProperties
+                }
+              />
+            ))}
+          </div>
+          <Flui pose="comemorando" />
+          <Title focus>Lição concluída!</Title>
+          <p>{lesson.goal}</p>
+          {!saved && (
+            <p role="alert">
+              Este navegador não deixou guardar o progresso: ele some ao fechar a página.
+            </p>
+          )}
+        </div>
+      </main>
+      <Footer>
+        {nextHref && (
+          <Link className="link" to={courseHref}>
+            Voltar ao curso
+          </Link>
+        )}
+        <Link className="btn primary" to={nextHref ?? courseHref}>
+          {nextHref ? 'Próxima lição' : 'Voltar ao curso'}
+        </Link>
+      </Footer>
+    </>
+  );
+}

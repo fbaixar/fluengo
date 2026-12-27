@@ -3,7 +3,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import { MemoryRouter } from 'react-router';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { App } from './App.tsx';
-import { courseDetail } from './testing/lesson.ts';
+import { courseDetail, lessonResponse } from './testing/lesson.ts';
 
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status });
 const open = (path: string) =>
@@ -76,4 +76,20 @@ it('avisa quando está sem conexão', async () => {
 it('responde a um endereço que não existe', () => {
   open('/nada');
   expect(screen.getByRole('heading', { name: 'Página não encontrada' })).toBeTruthy();
+});
+
+it('abre a lição com o curso e a versão vindos da API', async () => {
+  vi.mocked(fetch).mockImplementation(async (url) =>
+    json(String(url).includes('/lessons/') ? lessonResponse : courseDetail),
+  );
+  open('/curso/en/licao/en-pre-a1-u01-l01');
+  expect(await screen.findByRole('heading', { name: 'Nova expressão' })).toBeTruthy();
+});
+
+it('recusa uma lição que não é do curso', async () => {
+  vi.mocked(fetch).mockImplementation(async (url) =>
+    json(String(url).includes('/lessons/') ? lessonResponse : courseDetail),
+  );
+  open('/curso/en/licao/es-pre-a1-u01-l01');
+  expect(await screen.findByRole('heading', { name: 'Página não encontrada' })).toBeTruthy();
 });

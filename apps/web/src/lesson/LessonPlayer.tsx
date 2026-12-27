@@ -1,0 +1,151 @@
+// Uma lição do começo ao fim. As regras (pista, explicação, reforço, retomada) são de learning;
+// o que é feito vai para o armazenamento do visitante.
+import type { Answer, CourseDetail, Lesson } from '@fluengo/contracts';
+import {
+  currentStep,
+  gradeStep,
+  resumeSession,
+  sessionProgress,
+  submit,
+  type Feedback,
+} from '@fluengo/learning';
+import { useState } from 'react';
+import { Link, useLocation } from 'react-router';
+import { courseName } from '../pages/levels.ts';
+import type { GuestStore } from '../storage/guest.ts';
+import { HeaderControls } from '../ui/HeaderControls.tsx';
+import { Icon } from '../ui/Icon.tsx';
+import { playEffect } from '../ui/preferences.ts';
+import { useOnline } from '../ui/useOnline.ts';
+import { Completion } from './Completion.tsx';
+import { FeedbackScreen } from './FeedbackScreen.tsx';
+import { useTapGuard } from './Footer.tsx';
+import { StepScreen } from './StepScreen.tsx';
+
+interface Props {
+  lesson: Lesson;
+  version: string;
+  detail: CourseDetail;
+  store: GuestStore;
+}
+
+export function LessonPlayer({ lesson, version, detail, store }: Props) {
+  const course = detail.course.id;
+  const [session, setSession] = useState(() =>
+    resumeSession(lesson, version, store.session(lesson.id)),
+  );
+  const [feedback, setFeedback] = useState<{ stepId: string; kind: Feedback }>();
+  const [reward, setReward] = useState<number>();
+  /** Muda a cada tela: recomeça o passo e leva o foco ao título. */
+  const [screen, setScreen] = useState(0);
+  const arrived = useLocation().key !== 'default';
+  const guard = useTapGuard();
+  const online = useOnline();
+
+  const step = feedback
+    ? lesson.steps.find((item) => item.id === feedback.stepId)
+    : currentStep(lesson, session);
+  const { done, total } = sessionProgress(lesson, session);
+  const reviewing = step && (session.records[step.id]?.returns ?? 0) > 0;
+
+  function answer(given?: Answer) {
+    if (!step) return;
+    const grade = given ? gradeStep(step, given, course) : 'seen';
+    const next = submit(lesson, session, step.id, grade);
+    if (next.feedback === 'ignored') return;
+    if (given) {
+      store.recordAnswer({
+        lessonId: lesson.id,
+        lessonVersion: version,
+        stepId: step.id,
+        answer: given,
+      });
+    }
+    if (next.session.queue.length === 0) {
+      // Registra já: sair na última correção não perde a conclusão.
+      const units = detail.units.map((unit) => ({
+        id: unit.id,
+        course: unit.course,
+        lessons: unit.lessons.map((item) => item.id),
+      }));
+      const result = store.completeLesson({
+        course,
+        units,
+        lessonId: lesson.id,
+        lessonVersion: version,
+      });
+      setReward(result.xpAwarded);
+      store.clearSession(lesson.id);
+    } else store.saveSession(next.session);
+    setSession(next.session);
+    if (next.feedback === 'seen' || next.feedback === 'skipped') setScreen((n) => n + 1);
+    else {
+      playEffect(next.feedback === 'correct' || next.feedback === 'accent' ? 'win' : 'soft');
+      setFeedback({ stepId: step.id, kind: next.feedback });
+    }
+  }
+
+  const proceed = () => {
+    setFeedback(undefined);
+    setScreen((n) => n + 1);
+  };
+
+  const courseHref = `/curso/${course}`;
+  const lessons = detail.units.flatMap((unit) => unit.lessons);
+  const following = lessons[lessons.findIndex((item) => item.id === lesson.id) + 1];
+  const kicker = (
+    <small>
+      {courseName[course]} · {lesson.title}
+    </small>
+  );
+  const finished = !feedback && !step;
+
+  return (
+    <>
+      <header>
+        <div className="bar lesson">
+          <Link to={courseHref} aria-label="Sair e retomar depois">
+            <Icon name="close" />
+          </Link>
+          <progress aria-label="Passos concluídos da lição" max={total} value={done} />
+          <strong>{reviewing ? 'Reforço' : `${done} / ${total}`}</strong>
+          <HeaderControls />
+        </div>
+      </header>
+      {!online && (
+        <p className="banner" role="status">
+          Sem conexão. A lição continua e o progresso fica guardado neste aparelho.
+        </p>
+      )}
+      {finished ? (
+        <Completion
+          lesson={lesson}
+          xp={reward ?? 0}
+          saved={store.saved()}
+          courseHref={courseHref}
+          nextHref={following && `${courseHref}/licao/${following.id}`}
+        />
+      ) : feedback ? (
+        <FeedbackScreen
+          key={screen}
+          step={step!}
+          course={course}
+          feedback={feedback.kind}
+          kicker={kicker}
+          guard={guard}
+          onNext={proceed}
+        />
+      ) : (
+        <StepScreen
+          key={screen}
+          step={step!}
+          course={course}
+          kicker={kicker}
+          focus={screen > 0 || arrived}
+          guard={guard}
+          onDone={answer}
+        />
+      )}
+    </>
+  );
+}
