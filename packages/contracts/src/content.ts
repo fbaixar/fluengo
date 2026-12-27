@@ -6,25 +6,46 @@ export const text = z.string().trim().min(1);
 export const typedText = z.string().max(500).regex(/\S/);
 const positiveInt = z.number().int().positive();
 
-export const courseIdSchema = z.enum(['en', 'es-CO']);
+export const courseIdSchema = z.enum(['en', 'es-CO', 'en-es', 'pt-BR']);
+export const learnerLocaleSchema = z.enum(['pt-BR', 'es-CO']);
 export const levelSchema = z.enum(['pre-a1', 'a1']);
 export const reviewStatusSchema = z.enum(['draft', 'ai-reviewed', 'native-reviewed']);
 
-const courseLocales = { en: 'en-US', 'es-CO': 'es-CO' } as const;
+const courseLocales = {
+  en: { from: 'pt-BR', locale: 'en-US' },
+  'es-CO': { from: 'pt-BR', locale: 'es-CO' },
+  'en-es': { from: 'es-CO', locale: 'en-US' },
+  'pt-BR': { from: 'es-CO', locale: 'pt-BR' },
+} as const satisfies Record<
+  z.infer<typeof courseIdSchema>,
+  { from: z.infer<typeof learnerLocaleSchema>; locale: 'en-US' | 'es-CO' | 'pt-BR' }
+>;
 
 export const courseSchema = z
   .strictObject({
     id: courseIdSchema,
     title: text,
-    locale: z.enum(['en-US', 'es-CO']),
+    /** Idioma do aluno: a interface e as traduções (`pt`, `examplePt`) usam este idioma. */
+    from: learnerLocaleSchema,
+    /** Idioma-alvo e voz do curso. */
+    locale: z.enum(['en-US', 'es-CO', 'pt-BR']),
     levels: z.array(levelSchema).min(1),
   })
-  .superRefine(({ id, locale, levels }, context) => {
-    if (locale !== courseLocales[id]) {
+  .superRefine(({ id, from, locale, levels }, context) => {
+    const expected = courseLocales[id];
+    if (!expected) return;
+    if (from !== expected.from) {
+      context.addIssue({
+        code: 'custom',
+        path: ['from'],
+        message: `o curso "${id}" é para quem fala "${expected.from}"`,
+      });
+    }
+    if (locale !== expected.locale) {
       context.addIssue({
         code: 'custom',
         path: ['locale'],
-        message: `o curso "${id}" usa locale "${courseLocales[id]}"`,
+        message: `o curso "${id}" usa locale "${expected.locale}"`,
       });
     }
     const order = levels.map((level) => levelSchema.options.indexOf(level));
@@ -152,6 +173,7 @@ export const lessonSchema = z.strictObject({
 });
 
 export type CourseId = z.infer<typeof courseIdSchema>;
+export type LearnerLocale = z.infer<typeof learnerLocaleSchema>;
 export type Level = z.infer<typeof levelSchema>;
 export type Course = z.infer<typeof courseSchema>;
 export type Unit = z.infer<typeof unitSchema>;
