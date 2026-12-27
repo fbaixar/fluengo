@@ -4,7 +4,13 @@ import type { ComponentProps } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AccountRequestError } from './errors.ts';
 import { PasswordReset } from './PasswordReset.tsx';
-import { codeRequested, deferred, otherCodeRequested, session } from './test-utils.ts';
+import {
+  codeRequested,
+  deferred,
+  otherCodeRequested,
+  otherRequestId,
+  session,
+} from './test-utils.ts';
 
 afterEach(() => {
   cleanup();
@@ -265,6 +271,97 @@ describe('PasswordReset', () => {
     await waitFor(() => expect(document.activeElement).toBe(password));
   });
 
+  it('abre direto no passo do código com o pedido guardado válido e limpa ao confirmar', async () => {
+    const onRequestCode = vi.fn();
+    const onConfirm = vi.fn().mockResolvedValue(session);
+    const onRequestChange = vi.fn();
+    setup({
+      onRequestCode,
+      onConfirm,
+      onRequestChange,
+      initialRequest: {
+        requestId: otherRequestId,
+        email: 'voce@example.com',
+        deadline: Date.now() + 120_000,
+      },
+    });
+
+    expect(screen.getByRole('heading', { name: 'Confirme o código' })).toBeTruthy();
+    expect(screen.getByText(/voce@example.com/)).toBeTruthy();
+    expect(screen.getByRole('timer').textContent).toContain('2:00');
+    expect(screen.queryByLabelText('E-mail')).toBeNull();
+    expect(onRequestCode).not.toHaveBeenCalled();
+    expect(onRequestChange).not.toHaveBeenCalled();
+
+    fillCode('123456', 'novasegredo1');
+    fireEvent.click(screen.getByRole('button', { name: 'Alterar senha' }));
+    await waitFor(() =>
+      expect(onConfirm).toHaveBeenCalledWith(
+        expect.objectContaining({
+          requestId: otherRequestId,
+          email: 'voce@example.com',
+          code: '123456',
+          password: 'novasegredo1',
+          client: 'web',
+        }),
+      ),
+    );
+    await waitFor(() => expect(onRequestChange).toHaveBeenCalledWith(null));
+  });
+
+  it('ignora pedido guardado vencido e avisa null para limpar o aparelho', async () => {
+    const onRequestChange = vi.fn();
+    setup({
+      onRequestChange,
+      initialRequest: {
+        requestId: otherRequestId,
+        email: 'voce@example.com',
+        deadline: Date.now() - 1000,
+      },
+    });
+
+    expect(screen.getByRole('heading', { name: 'Recuperar senha' })).toBeTruthy();
+    expect(screen.queryByRole('heading', { name: 'Confirme o código' })).toBeNull();
+    expect(screen.queryByLabelText('Código de 6 dígitos')).toBeNull();
+    await waitFor(() => expect(onRequestChange).toHaveBeenCalledWith(null));
+    expect(onRequestChange).toHaveBeenCalledTimes(1);
+  });
+
+  it('avisa mudanças do pedido sem código nem senha', async () => {
+    const onRequestChange = vi.fn();
+    const onRequestCode = vi
+      .fn()
+      .mockResolvedValueOnce(codeRequested)
+      .mockResolvedValueOnce(otherCodeRequested);
+    setup({ onRequestChange, onRequestCode });
+
+    await goToCode();
+    expect(onRequestChange).toHaveBeenCalledTimes(1);
+    const first = onRequestChange.mock.calls[0]?.[0];
+    expect(first).toMatchObject({ requestId: codeRequested.requestId, email: 'ana@example.com' });
+    expect(typeof first.deadline).toBe('number');
+    expect(first.deadline).toBeGreaterThan(Date.now());
+    expect(Object.keys(first).sort()).toEqual(['deadline', 'email', 'requestId']);
+    expect(first).not.toHaveProperty('code');
+    expect(first).not.toHaveProperty('password');
+
+    fillCode('123456', 'novasegredo1');
+    fireEvent.click(screen.getByRole('button', { name: 'Pedir outro código' }));
+    await screen.findByText('Se esse e-mail tiver conta, enviamos outro código.');
+    const second = onRequestChange.mock.calls[1]?.[0];
+    expect(second).toMatchObject({
+      requestId: otherCodeRequested.requestId,
+      email: 'ana@example.com',
+    });
+    expect(Object.keys(second).sort()).toEqual(['deadline', 'email', 'requestId']);
+    expect(JSON.stringify(onRequestChange.mock.calls)).not.toContain('123456');
+    expect(JSON.stringify(onRequestChange.mock.calls)).not.toContain('novasegredo1');
+    expect(JSON.stringify(onRequestChange.mock.calls)).not.toMatch(/"(code|password|senha)"/);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Usar outro e-mail' }));
+    expect(onRequestChange).toHaveBeenLastCalledWith(null);
+  });
+
   it('pede outro código, guarda o novo requestId e limpa os segredos', async () => {
     const onRequestCode = vi
       .fn()
@@ -336,18 +433,22 @@ describe('PasswordReset', () => {
   it('mostra o vencimento do código e permite pedir outro depois de vencer', async () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date('2026-12-27T12:00:00Z'));
-    setup();
+    const onRequestChange = vi.fn();
+    setup({ onRequestChange });
     fireEvent.change(screen.getByLabelText('E-mail'), { target: { value: 'ana@example.com' } });
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: 'Enviar código' }));
       await Promise.resolve();
     });
     expect(screen.getByRole('timer').textContent).toContain('15:00');
+    expect(onRequestChange).toHaveBeenCalledTimes(1);
     act(() => {
       vi.advanceTimersByTime(900_000);
     });
     expect(screen.getByText('O código venceu. Peça outro código.')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Pedir outro código' })).toBeTruthy();
+    expect(onRequestChange).toHaveBeenLastCalledWith(null);
+    expect(onRequestChange).toHaveBeenCalledTimes(2);
   });
 
   it('volta para outro e-mail limpando o pedido', async () => {

@@ -4,7 +4,13 @@ import type { ComponentProps } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AccountRequestError } from './errors.ts';
 import { Register } from './Register.tsx';
-import { codeRequested, deferred, otherCodeRequested, session } from './test-utils.ts';
+import {
+  codeRequested,
+  deferred,
+  otherCodeRequested,
+  otherRequestId,
+  session,
+} from './test-utils.ts';
 
 afterEach(() => {
   cleanup();
@@ -18,7 +24,7 @@ function setup(overrides: Partial<ComponentProps<typeof Register>> = {}) {
   const onRequestCode = overrides.onRequestCode ?? vi.fn().mockResolvedValue(codeRequested);
   const onConfirm = overrides.onConfirm ?? vi.fn().mockResolvedValue(session);
   const onSuccess = overrides.onSuccess ?? vi.fn();
-  render(
+  const view = render(
     <Register
       {...overrides}
       onRequestCode={onRequestCode}
@@ -26,7 +32,7 @@ function setup(overrides: Partial<ComponentProps<typeof Register>> = {}) {
       onSuccess={onSuccess}
     />,
   );
-  return { onRequestCode, onConfirm, onSuccess };
+  return { onRequestCode, onConfirm, onSuccess, rerender: view.rerender };
 }
 
 async function goToCode() {
@@ -193,7 +199,7 @@ describe('Register', () => {
 
   it('confirma com o requestId guardado, limpa segredos e avisa o sucesso', async () => {
     const spies = [vi.spyOn(console, 'log'), vi.spyOn(console, 'warn'), vi.spyOn(console, 'error')];
-    const { onConfirm, onSuccess } = setup();
+    const { onConfirm, onSuccess } = setup({ progressState: 'sent' });
     await goToCode();
     fillCode('123456', 'segredo123');
     fireEvent.click(screen.getByRole('button', { name: 'Criar conta' }));
@@ -209,7 +215,11 @@ describe('Register', () => {
     );
     await waitFor(() => expect(onSuccess).toHaveBeenCalledWith(session));
     expect(await screen.findByRole('heading', { name: 'Conta criada' })).toBeTruthy();
-    expect(screen.getByText(/progresso de visitante foi mantido/i)).toBeTruthy();
+    expect(screen.getByText('Conta criada.')).toBeTruthy();
+    expect(
+      screen.getByText(/Seu progresso de visitante foi enviado para a sua conta/i),
+    ).toBeTruthy();
+    expect(screen.queryByText(/foi mantido/i)).toBeNull();
     expect(screen.queryByLabelText('Senha')).toBeNull();
     expect(screen.queryByLabelText('Código de 6 dígitos')).toBeNull();
     expect(localStorage.length).toBe(0);
@@ -218,6 +228,126 @@ describe('Register', () => {
       expect(JSON.stringify(spy.mock.calls)).not.toContain('segredo123');
       expect(JSON.stringify(spy.mock.calls)).not.toContain('123456');
     }
+  });
+
+  it('mostra texto honesto do progresso ao concluir e acompanha mudanças de estado', async () => {
+    const onRequestCode = vi.fn().mockResolvedValue(codeRequested);
+    const onConfirm = vi.fn().mockResolvedValue(session);
+    const { rerender } = render(
+      <Register onRequestCode={onRequestCode} onConfirm={onConfirm} progressState="sending" />,
+    );
+    await goToCode();
+    fillCode();
+    fireEvent.click(screen.getByRole('button', { name: 'Criar conta' }));
+
+    expect(await screen.findByText('Conta criada.')).toBeTruthy();
+    expect(screen.getByText(/Enviando seu progresso de visitante/i)).toBeTruthy();
+    expect(screen.queryByText(/foi mantido/i)).toBeNull();
+
+    rerender(<Register onRequestCode={onRequestCode} onConfirm={onConfirm} progressState="sent" />);
+    expect(
+      screen.getByText(/Seu progresso de visitante foi enviado para a sua conta/i),
+    ).toBeTruthy();
+
+    rerender(
+      <Register onRequestCode={onRequestCode} onConfirm={onConfirm} progressState="failed" />,
+    );
+    expect(
+      screen.getByText(/Não foi possível enviar seu progresso de visitante agora/i),
+    ).toBeTruthy();
+    expect(screen.getByText(/segue guardado neste aparelho/i)).toBeTruthy();
+    expect(screen.queryByText(/foi mantido/i)).toBeNull();
+  });
+
+  it('abre direto no passo do código com o pedido guardado válido e limpa ao confirmar', async () => {
+    const onRequestCode = vi.fn();
+    const onConfirm = vi.fn().mockResolvedValue(session);
+    const onRequestChange = vi.fn();
+    setup({
+      onRequestCode,
+      onConfirm,
+      onRequestChange,
+      initialRequest: {
+        requestId: otherRequestId,
+        email: 'voce@example.com',
+        deadline: Date.now() + 120_000,
+      },
+    });
+
+    expect(screen.getByRole('heading', { name: 'Confirme seu e-mail' })).toBeTruthy();
+    expect(screen.getByText(/voce@example.com/)).toBeTruthy();
+    expect(screen.getByRole('timer').textContent).toContain('2:00');
+    expect(screen.queryByLabelText('E-mail')).toBeNull();
+    expect(onRequestCode).not.toHaveBeenCalled();
+    expect(onRequestChange).not.toHaveBeenCalled();
+
+    fillCode('123456', 'segredo123');
+    fireEvent.click(screen.getByRole('button', { name: 'Criar conta' }));
+    await waitFor(() =>
+      expect(onConfirm).toHaveBeenCalledWith(
+        expect.objectContaining({
+          requestId: otherRequestId,
+          email: 'voce@example.com',
+          code: '123456',
+          password: 'segredo123',
+          client: 'web',
+        }),
+      ),
+    );
+    await waitFor(() => expect(onRequestChange).toHaveBeenCalledWith(null));
+  });
+
+  it('ignora pedido guardado vencido e avisa null para limpar o aparelho', async () => {
+    const onRequestChange = vi.fn();
+    setup({
+      onRequestChange,
+      initialRequest: {
+        requestId: otherRequestId,
+        email: 'voce@example.com',
+        deadline: Date.now() - 1000,
+      },
+    });
+
+    expect(screen.getByRole('heading', { name: 'Criar conta' })).toBeTruthy();
+    expect(screen.queryByRole('heading', { name: 'Confirme seu e-mail' })).toBeNull();
+    expect(screen.queryByLabelText('Código de 6 dígitos')).toBeNull();
+    await waitFor(() => expect(onRequestChange).toHaveBeenCalledWith(null));
+    expect(onRequestChange).toHaveBeenCalledTimes(1);
+  });
+
+  it('avisa mudanças do pedido sem código nem senha', async () => {
+    const onRequestChange = vi.fn();
+    const onRequestCode = vi
+      .fn()
+      .mockResolvedValueOnce(codeRequested)
+      .mockResolvedValueOnce(otherCodeRequested);
+    setup({ onRequestChange, onRequestCode });
+
+    await goToCode();
+    expect(onRequestChange).toHaveBeenCalledTimes(1);
+    const first = onRequestChange.mock.calls[0]?.[0];
+    expect(first).toMatchObject({ requestId: codeRequested.requestId, email: 'ana@example.com' });
+    expect(typeof first.deadline).toBe('number');
+    expect(first.deadline).toBeGreaterThan(Date.now());
+    expect(Object.keys(first).sort()).toEqual(['deadline', 'email', 'requestId']);
+    expect(first).not.toHaveProperty('code');
+    expect(first).not.toHaveProperty('password');
+
+    fillCode('123456', 'segredo123');
+    fireEvent.click(screen.getByRole('button', { name: 'Pedir outro código' }));
+    await screen.findByText('Enviamos outro e-mail com as instruções.');
+    const second = onRequestChange.mock.calls[1]?.[0];
+    expect(second).toMatchObject({
+      requestId: otherCodeRequested.requestId,
+      email: 'ana@example.com',
+    });
+    expect(Object.keys(second).sort()).toEqual(['deadline', 'email', 'requestId']);
+    expect(JSON.stringify(onRequestChange.mock.calls)).not.toContain('123456');
+    expect(JSON.stringify(onRequestChange.mock.calls)).not.toContain('segredo123');
+    expect(JSON.stringify(onRequestChange.mock.calls)).not.toMatch(/"(code|password|senha)"/);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Usar outro e-mail' }));
+    expect(onRequestChange).toHaveBeenLastCalledWith(null);
   });
 
   it('trata código inválido, foca o campo e permite tentar de novo com o mesmo pedido', async () => {
@@ -363,7 +493,8 @@ describe('Register', () => {
   it('mostra o vencimento do código e permite pedir outro depois de vencer', async () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date('2026-12-27T12:00:00Z'));
-    const { onRequestCode } = setup();
+    const onRequestChange = vi.fn();
+    const { onRequestCode } = setup({ onRequestChange });
     fireEvent.change(screen.getByLabelText('E-mail'), { target: { value: 'ana@example.com' } });
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: 'Continuar' }));
@@ -371,6 +502,7 @@ describe('Register', () => {
     });
     expect(screen.getByRole('timer').textContent).toContain('15:00');
     expect(onRequestCode).toHaveBeenCalledTimes(1);
+    expect(onRequestChange).toHaveBeenCalledTimes(1);
 
     act(() => {
       vi.advanceTimersByTime(60_000);
@@ -382,6 +514,8 @@ describe('Register', () => {
     });
     expect(screen.getByText('O código venceu. Peça outro código.')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Pedir outro código' })).toBeTruthy();
+    expect(onRequestChange).toHaveBeenLastCalledWith(null);
+    expect(onRequestChange).toHaveBeenCalledTimes(2);
   });
 
   it('volta para outro e-mail limpando o pedido e os segredos', async () => {
