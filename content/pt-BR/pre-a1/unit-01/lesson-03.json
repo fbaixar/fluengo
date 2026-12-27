@@ -1,0 +1,260 @@
+{
+  "id": "pt-BR-pre-a1-u01-l03",
+  "unitId": "pt-BR-pre-a1-u01",
+  "order": 3,
+  "title": "¿De dónde eres?",
+  "goal": "Pregunta de dónde es alguien y habla de trabajo y estudio.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-BR-v017",
+      "target": "De onde você é?",
+      "pt": "¿De dónde eres?",
+      "example": "De onde você é, Mateo?",
+      "examplePt": "¿De dónde eres, Mateo?"
+    },
+    {
+      "id": "pt-BR-v018",
+      "target": "Eu trabalho no escritório.",
+      "pt": "Trabajo en la oficina.",
+      "example": "Eu trabalho no escritório.",
+      "examplePt": "Trabajo en la oficina."
+    },
+    {
+      "id": "pt-BR-v019",
+      "target": "Estudo na faculdade.",
+      "pt": "Estudio en la universidad.",
+      "example": "Estudo na faculdade.",
+      "examplePt": "Estudio en la universidad."
+    },
+    {
+      "id": "pt-BR-v020",
+      "target": "Qual é o seu sobrenome?",
+      "pt": "¿Cuál es tu apellido?",
+      "example": "Qual é o seu sobrenome?",
+      "examplePt": "¿Cuál es tu apellido?"
+    },
+    {
+      "id": "pt-BR-v021",
+      "target": "Meu apelido é...",
+      "pt": "Mi apodo es...",
+      "example": "Meu apelido é Teo.",
+      "examplePt": "Mi apodo es Teo."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "De onde você é?",
+      "pt": "¿De dónde eres?",
+      "note": "«De onde» pregunta el origen; «onde» también significa dónde."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Eu trabalho no escritório.",
+      "pt": "Trabajo en la oficina.",
+      "note": "«no» = em + o. Con «você», el verbo queda en 3ª persona: você trabalha."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "Estudo na faculdade.",
+      "pt": "Estudio en la universidad.",
+      "note": "«na» = em + a. Con palabra masculina se usa «no»: no escritório."
+    },
+    {
+      "id": "s04",
+      "type": "tip",
+      "kind": "falso-cognato",
+      "title": "Escritório, oficina, apelido",
+      "body": "«Escritório» es la oficina o el despacho; «oficina» es el taller mecánico. «Apelido» es apodo o sobrenombre; «sobrenome» es el apellido de la familia."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Qual é o seu sobrenome?",
+      "pt": "¿Cuál es tu apellido?"
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Meu apelido é...",
+      "pt": "Mi apodo es..."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "La «lh» de «trabalho»",
+      "body": "En «trabalho», la lh suena como la ll o la y suave, según la región: «trabayo». No pronuncies una l seguida de h."
+    },
+    {
+      "id": "s08",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Ana",
+          "target": "Oi, Mateo! De onde você é?",
+          "pt": "¡Hola, Mateo! ¿De dónde eres?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Sou da Colômbia. Moro em São Paulo.",
+          "pt": "Soy de Colombia. Vivo en São Paulo."
+        },
+        {
+          "speaker": "Ana",
+          "target": "Você trabalha no escritório?",
+          "pt": "¿Trabajas en la oficina?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Eu trabalho no escritório. Estudo na faculdade também.",
+          "pt": "Trabajo en la oficina. Estudio en la universidad también."
+        },
+        {
+          "speaker": "Ana",
+          "target": "Qual é o seu sobrenome?",
+          "pt": "¿Cuál es tu apellido?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Meu sobrenome é Rojas. Meu apelido é Teo. Até logo!",
+          "pt": "Mi apellido es Rojas. Mi apodo es Teo. ¡Hasta luego!"
+        },
+        {
+          "speaker": "Ana",
+          "target": "Até logo, Teo!",
+          "pt": "¡Hasta luego, Teo!"
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Qual é o seu sobrenome?",
+      "prompt": "¿Qué dato te pide la persona?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tu apodo"
+        },
+        {
+          "id": "b",
+          "text": "Tu ciudad"
+        },
+        {
+          "id": "c",
+          "text": "Tu apellido"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Relaciona «sobrenome» con el apellido de la familia.",
+      "explain": "«Sobrenome» es el apellido; «apelido» es el apodo."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "Trabajo en la oficina.",
+      "tokens": [
+        "trabalho",
+        "escritório",
+        "Eu",
+        "no"
+      ],
+      "answers": [
+        [
+          "Eu",
+          "trabalho",
+          "no",
+          "escritório"
+        ],
+        [
+          "trabalho",
+          "no",
+          "escritório"
+        ]
+      ],
+      "hint": "El sujeto «Eu» es opcional; el lugar lleva «no».",
+      "explain": "«No» es la contracción de «em» + «o» delante de «escritório»."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "Escribe en portugués: «Estudio en la universidad».",
+      "accepted": [
+        "Estudo na faculdade.",
+        "Estudo na faculdade",
+        "Eu estudo na faculdade.",
+        "Eu estudo na faculdade",
+        "Estudo na universidade.",
+        "Estudo na universidade",
+        "Eu estudo na universidade.",
+        "Eu estudo na universidade",
+        "Faço faculdade.",
+        "Faço faculdade",
+        "Eu faço faculdade.",
+        "Eu faço faculdade"
+      ],
+      "hint": "Usa «estudo» y la contracción «na».",
+      "explain": "«Na» = em + a; el sujeto «eu» se puede omitir."
+    },
+    {
+      "id": "s12",
+      "type": "choose",
+      "prompt": "¿Qué significa «Meu apelido é Teo»?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mi apodo es Teo"
+        },
+        {
+          "id": "b",
+          "text": "Mi apellido es Teo"
+        },
+        {
+          "id": "c",
+          "text": "Mi nombre es Teo"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Distingue «apelido» de «sobrenome».",
+      "explain": "«Apelido» es apodo; el apellido es «sobrenome»."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "De onde você é?",
+      "pt": "¿De dónde eres?",
+      "hint": "Sube la entonación al final y haz nasal la primera sílaba de «onde».",
+      "explain": "«De onde você é?» sirve para preguntar el origen."
+    },
+    {
+      "id": "s14",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Eu trabalho no escritório.",
+          "pt": "Trabajo en la oficina."
+        },
+        {
+          "target": "Estudo na faculdade.",
+          "pt": "Estudio en la universidad."
+        },
+        {
+          "target": "Sobrenome",
+          "pt": "Apellido"
+        },
+        {
+          "target": "Apelido",
+          "pt": "Apodo"
+        }
+      ],
+      "hint": "Cuidado con los dos falsos amigos.",
+      "explain": "«Escritório» es oficina o despacho; «oficina» es taller. «Sobrenome» es apellido."
+    }
+  ]
+}

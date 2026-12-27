@@ -1,0 +1,298 @@
+{
+  "id": "pt-BR-pre-a1-u01-l04",
+  "unitId": "pt-BR-pre-a1-u01",
+  "order": 4,
+  "title": "Revisión · Primer día en la oficina",
+  "goal": "Preséntate y conoce a un colega en tu primer día de trabajo.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-BR-v001",
+      "target": "Oi",
+      "pt": "Hola (informal)",
+      "example": "Oi, Ana!",
+      "examplePt": "¡Hola, Ana!"
+    },
+    {
+      "id": "pt-BR-v003",
+      "target": "Tudo bem?",
+      "pt": "¿Cómo estás? / ¿Qué tal?",
+      "example": "Oi, tudo bem?",
+      "examplePt": "Hola, ¿cómo estás?"
+    },
+    {
+      "id": "pt-BR-v007",
+      "target": "Prazer",
+      "pt": "Mucho gusto",
+      "example": "Prazer, Ana.",
+      "examplePt": "Mucho gusto, Ana."
+    },
+    {
+      "id": "pt-BR-v009",
+      "target": "Meu nome é",
+      "pt": "Me llamo",
+      "example": "Meu nome é Mateo.",
+      "examplePt": "Me llamo Mateo."
+    },
+    {
+      "id": "pt-BR-v010",
+      "target": "Qual é o seu nome?",
+      "pt": "¿Cómo te llamas?",
+      "example": "Qual é o seu nome?",
+      "examplePt": "¿Cómo te llamas?"
+    },
+    {
+      "id": "pt-BR-v011",
+      "target": "Sou da Colômbia",
+      "pt": "Soy de Colombia",
+      "example": "Eu sou da Colômbia.",
+      "examplePt": "Soy de Colombia."
+    },
+    {
+      "id": "pt-BR-v020",
+      "target": "Qual é o seu sobrenome?",
+      "pt": "¿Cuál es tu apellido?",
+      "example": "Qual é o seu sobrenome?",
+      "examplePt": "¿Cuál es tu apellido?"
+    },
+    {
+      "id": "pt-BR-v016",
+      "target": "Até logo",
+      "pt": "Hasta luego",
+      "example": "Até logo, Ana!",
+      "examplePt": "¡Hasta luego, Ana!"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Lívia",
+          "target": "Oi, tudo bem? Meu nome é Lívia.",
+          "pt": "Hola, ¿cómo estás? Me llamo Lívia."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Olá, Lívia. Prazer. Meu nome é Mateo.",
+          "pt": "Hola, Lívia. Mucho gusto. Me llamo Mateo."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Prazer, Mateo. Qual é o seu sobrenome?",
+          "pt": "Mucho gusto, Mateo. ¿Cuál es tu apellido?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Sou da Colômbia. Meu sobrenome é Rojas.",
+          "pt": "Soy de Colombia. Mi apellido es Rojas."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Até logo, Mateo!",
+          "pt": "¡Hasta luego, Mateo!"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Até logo, Lívia!",
+          "pt": "¡Hasta luego, Lívia!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Qual é o seu nome?",
+      "prompt": "¿Qué le pregunta Lívia a Mateo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Su apellido"
+        },
+        {
+          "id": "b",
+          "text": "Su nombre"
+        },
+        {
+          "id": "c",
+          "text": "Su apodo"
+        }
+      ],
+      "answerId": "b",
+      "hint": "«Nome» es nombre; «sobrenome» es apellido.",
+      "explain": "«Qual é o seu nome?» pide el nombre."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Mateo dice: «Sou da Colômbia». ¿Qué te está diciendo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Que es de Colombia"
+        },
+        {
+          "id": "b",
+          "text": "Que vive en Colombia"
+        },
+        {
+          "id": "c",
+          "text": "Que trabaja en Colombia"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Fíjate en «sou de».",
+      "explain": "«Sou da Colômbia» expresa origen, no residencia."
+    },
+    {
+      "id": "s04",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Meu nome é",
+          "pt": "Me llamo"
+        },
+        {
+          "target": "Tudo bem?",
+          "pt": "¿Cómo estás?"
+        },
+        {
+          "target": "Prazer",
+          "pt": "Mucho gusto"
+        },
+        {
+          "target": "Sobrenome",
+          "pt": "Apellido"
+        },
+        {
+          "target": "Até logo",
+          "pt": "Hasta luego"
+        }
+      ],
+      "hint": "Repasa las expresiones de la unidad.",
+      "explain": "«Prazer» se usa al conocer a alguien y «até logo» al despedirse."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Meu nome é",
+      "pt": "Me llamo",
+      "note": "También puedes presentarte con «Sou a Ana» o «Sou o Mateo»."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "Me llamo Mateo.",
+      "tokens": [
+        "Mateo",
+        "nome",
+        "é",
+        "Meu"
+      ],
+      "answers": [
+        [
+          "Meu",
+          "nome",
+          "é",
+          "Mateo"
+        ]
+      ],
+      "hint": "La frase empieza con el posesivo.",
+      "explain": "«Meu nome é» es una presentación completa."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Escribe en portugués: «Me llamo Ana».",
+      "accepted": [
+        "Meu nome é Ana.",
+        "Meu nome é Ana",
+        "Sou a Ana.",
+        "Sou a Ana",
+        "Sou Ana.",
+        "Sou Ana",
+        "Eu sou a Ana.",
+        "Eu sou a Ana",
+        "Eu sou Ana.",
+        "Eu sou Ana",
+        "Me chamo Ana.",
+        "Me chamo Ana",
+        "Eu me chamo Ana.",
+        "Eu me chamo Ana"
+      ],
+      "hint": "Usa «Meu nome é» o «Sou»; en Brasil es común decir «a Ana» con artículo.",
+      "explain": "«Meu nome é Ana» y «Sou a Ana» son naturales; el artículo con nombres es común en Brasil."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "Qual é o seu sobrenome?",
+      "pt": "¿Cuál es tu apellido?",
+      "note": "Recuerda: «apelido» es apodo, no apellido."
+    },
+    {
+      "id": "s09",
+      "type": "speak",
+      "target": "Muito prazer, meu nome é Mateo.",
+      "pt": "Mucho gusto, me llamo Mateo.",
+      "hint": "Haz nasal la primera sílaba de «muito» y haz que vibre la z de «prazer».",
+      "explain": "«Muito» suena nasal; la z de «prazer» vibra como la z inglesa."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "falso-cognato",
+      "title": "Repaso: escritório y taller",
+      "body": "«Escritório» es la oficina o el despacho; «oficina» es el taller mecánico. «Apelido» es apodo; «sobrenome» es apellido. En «trabalho», la lh suena como y suave."
+    },
+    {
+      "id": "s11",
+      "type": "listen",
+      "target": "De onde você é?",
+      "prompt": "¿Qué te pregunta la persona?",
+      "options": [
+        {
+          "id": "a",
+          "text": "¿Cómo te llamas?"
+        },
+        {
+          "id": "b",
+          "text": "¿Dónde trabajas?"
+        },
+        {
+          "id": "c",
+          "text": "¿De dónde eres?"
+        }
+      ],
+      "answerId": "c",
+      "hint": "«De onde» se refiere al lugar de origen.",
+      "explain": "«De onde você é?» pregunta el origen."
+    },
+    {
+      "id": "s12",
+      "type": "order",
+      "pt": "¡Hasta luego, Mateo!",
+      "tokens": [
+        "Mateo",
+        "logo",
+        "Até"
+      ],
+      "answers": [
+        [
+          "Até",
+          "logo",
+          "Mateo"
+        ],
+        [
+          "Mateo",
+          "Até",
+          "logo"
+        ]
+      ],
+      "hint": "Es una despedida; el nombre puede ir antes o después.",
+      "explain": "«Até logo» se usa al despedirse; la segunda orden es «Mateo, até logo»."
+    }
+  ]
+}
