@@ -116,6 +116,21 @@ Abra [a trilha](prototipo/index.html#trilha) pelo disco. Role para cima ou escol
 - Em Loja, selecione o item. A prévia usa a primeira fase compatível se o companheiro ainda for pequeno. Comprar desconta sementes. Oferecer consome a porção e aumenta o carinho. Vestir ou decorar substitui apenas a mesma categoria. Retirar devolve a aparência anterior daquela parte. Os itens de estudo mostram o motivo. Compare a coroa com os óculos de leitura.
 - Emule a rede desconectada antes de abrir a loja. O aviso indica prévia local. Não há servidor, fila de sincronização, virada de dia ou armazenamento permanente. Os marcos de dias são simulados. Os efeitos começam desligados e o botão de som é independente do áudio de estudo.
 
+### Histórico e foco na trilha
+
+A primeira pedra e o início usam o título da primeira lição do curso, **No elevador** em espanhol e **Oi e tchau** em inglês. A aula longa compartilha uma tentativa entre os 11 passos e o reforço. Voltar a um passo de uma tentativa encerrada não altera a retomada. Continuar nesse caso leva à trilha.
+
+Cada prática curta guarda o curso, a pedra e a conclusão na entrada do histórico. Abrir `#pratica` sem identificação volta à trilha. Para conferir, termine a segunda pedra antes da primeira, volte no navegador, avance, volte outra vez e conclua a mesma prática. O saldo continua em 20 XP e 10 sementes. Para repetir por 5 XP, escolha a pedra novamente pela trilha.
+
+A ordem no DOM segue o curso. Só a apresentação visual das unidades é invertida por CSS. Na demonstração Jovem, Tab entra no índice 15, passa ao 16 e Shift+Tab retorna ao 15. A margem de rolagem deixa o contorno visível.
+
+| Prova em espanhol | 390 px | 1280 px |
+| --- | --- | --- |
+| Entrada pelo início | [Início](capturas/019-inicio-es-390.jpg) | [Início](capturas/019-inicio-es-1280.jpg) |
+| Primeira pedra | [No elevador](capturas/019-aula-es-390.jpg) | [No elevador](capturas/019-aula-es-1280.jpg) |
+| Voltar após nascer | [A primeira aula](capturas/019-voltar-es-390.jpg) | [A primeira aula](capturas/019-voltar-es-1280.jpg) |
+| Tab entre unidades | [Foco](capturas/019-foco-390.jpg) | [Foco](capturas/019-foco-1280.jpg) |
+
 ### Implementação React
 
 | Componente | Contrato e camadas |
@@ -132,7 +147,7 @@ No protótipo, rode `node design/dados.mjs` na raiz para atualizar o recorte de 
 
 O segundo avanço é ignorado por 380 ms inclusive na troca de rota. O tratamento anterior de Conferir continua em vigor. Use transform e opacity para o salto de carinho (480 ms), a caminhada (740 ms), o crescimento (850 ms) e a entrada da nova fase (1.050 ms, saída imediata disponível). O voo alterna em 2,6 s e o brilho em 4 s. IntersectionObserver restringe os ciclos aos trechos visíveis. Com movimento reduzido, mostrar o estado final e manter as mensagens.
 
-Para repetir a prova, use `python design/prova.py` com Playwright para Python e Chromium instalados. A execução usa um navegador, grava os JPG e mede requestAnimationFrame durante 3 s de rolagem programada em 390 × 844 com CPU 4× mais lenta no CDP. A medição de 44,4 fps é local e não prevê a taxa de um celular físico. O protótipo, tokens e arquivos de primeiro nível de assets somam cerca de 691 KiB sem compressão de transporte. As capturas são separadas.
+Para repetir a prova, use `python design/prova.py` com Playwright para Python e Chromium instalados. A execução usa um navegador, grava os JPG e mede requestAnimationFrame durante 3 s de rolagem programada em 390 × 844 com CPU 4× mais lenta no CDP. A medição de 59,7 fps é local e não prevê a taxa de um celular físico. O protótipo, tokens e arquivos de primeiro nível de assets somam cerca de 692 KiB sem compressão de transporte. As capturas são separadas.
 
 | Tela | 390 claro e escuro | 1280 claro e escuro |
 | --- | --- | --- |
