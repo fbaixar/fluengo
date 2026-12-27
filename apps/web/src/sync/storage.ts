@@ -1,5 +1,5 @@
-// Fila de envio guardada no aparelho. Cada evento fica preso ao dono (o id opaco da conta),
-// nunca ao e-mail, para uma troca de conta não levar o progresso de uma pessoa para outra.
+// Fila de envio guardada no aparelho. Cada evento, recusa e espera ficam em chaves próprias:
+// incluir um evento nunca regrava os outros, e confirmar/recusar mexe só na chave daquele evento.
 import {
   errorCodeSchema,
   syncEventSchema,
@@ -7,7 +7,15 @@ import {
   type SyncEvent,
 } from '@fluengo/contracts';
 
+/** Formato antigo (uma chave só), lido e migrado por evento. */
 export const syncStorageKey = 'fluengo.sync.v1';
+export const syncEventPrefix = 'fluengo.sync.event.v2.';
+export const syncRejectedPrefix = 'fluengo.sync.rejected.v2.';
+export const syncRetryPrefix = 'fluengo.sync.retry.v2.';
+export const syncDonePrefix = 'fluengo.sync.done.v2.';
+
+/** Prazo maior que isto é tratado como corrompido/absurdo para não travar o envio. */
+export const maxSharedRetryMs = 24 * 60 * 60 * 1000;
 
 export type RejectCode = ErrorCode | 'INVALID_EVENT';
 
@@ -18,55 +26,188 @@ export interface RejectedEvent {
   event: unknown;
 }
 
-export interface GuestClaim {
-  eventId: string;
+export interface QueuedEvent {
+  event: SyncEvent;
+  guest: boolean;
+  order: string;
+}
+
+export interface StoredEvent {
   ownerId: string;
+  guest: boolean;
+  order: string;
+  event: SyncEvent;
 }
 
-export interface OwnerQueue {
-  ownerId: string;
-  events: SyncEvent[];
-  /** Eventos de visitante já presos a este dono e que sobem com `guest: true`. */
-  guestEvents: SyncEvent[];
-  rejected: RejectedEvent[];
+export interface RetryState {
+  until: number;
+  failure: string;
+  attempts: number;
 }
 
-export interface SyncData {
-  owners: OwnerQueue[];
-  /** Posse durável dos eventos de visitante, mesmo antes de saírem do armazenamento do visitante. */
-  guestClaims: GuestClaim[];
-  /** Compatibilidade: eventos de visitante confirmados cuja remoção falhou. */
-  guestDone: string[];
-  /** Eventos já confirmados/removidos; impedem que uma cópia antiga em memória os ressuscite. */
-  confirmed: string[];
+export type CopyGuestResult = 'saved' | 'owned-same' | 'owned-other' | 'failed';
+
+export interface SyncStore {
+  readonly saved: boolean;
+  listEvents(ownerId: string): QueuedEvent[];
+  enqueueEvent(ownerId: string, event: SyncEvent): 'saved' | 'memory';
+  /** Grava a cópia na conta, confere lendo de volta e só então o chamador remove a original. */
+  copyGuestEvent(ownerId: string, event: SyncEvent): CopyGuestResult;
+  findEventOwner(eventId: string): { ownerId: string; guest: boolean } | undefined;
+  isDoneEvent(eventId: string): boolean;
+  markDone(eventId: string): boolean;
+  removeEvent(ownerId: string, eventId: string): boolean;
+  rejectEvent(ownerId: string, event: SyncEvent, code: RejectCode, rejectedAt: string): boolean;
+  listRejected(ownerId: string): RejectedEvent[];
+  migrateLegacy(): boolean;
+  loadRetry(ownerId: string, now: number): RetryState | null;
+  saveRetry(ownerId: string, state: RetryState): void;
+  clearRetry(ownerId: string): void;
 }
 
-const empty = (): SyncData => ({
-  owners: [],
-  guestClaims: [],
-  guestDone: [],
-  confirmed: [],
-});
 const unknownAt = new Date(0).toISOString();
 
 function isObject(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
-function parseRejected(raw: unknown): RejectedEvent | undefined {
+/** Sem pontos no valor para o nome da chave continuar dividindo em partes previsíveis. */
+function encodePart(value: string): string {
+  return encodeURIComponent(value).replace(/\./g, '%2E');
+}
+
+function decodePart(value: string): string {
+  return decodeURIComponent(value);
+}
+
+function eventKeyName(ownerId: string, guest: boolean, order: string, eventId: string): string {
+  return `${syncEventPrefix}${encodePart(ownerId)}.${guest ? '0' : '1'}.${order}.${encodePart(eventId)}`;
+}
+
+interface EventKeyParts {
+  key: string;
+  ownerId: string;
+  guest: boolean;
+  order: string;
+  eventId: string;
+}
+
+function parseEventKeyName(key: string): EventKeyParts | undefined {
+  if (!key.startsWith(syncEventPrefix)) return undefined;
+  const parts = key.slice(syncEventPrefix.length).split('.');
+  if (parts.length !== 4) return undefined;
+  const [owner, flag, order, eventId] = parts as [string, string, string, string];
+  if ((flag !== '0' && flag !== '1') || !order || !eventId) return undefined;
+  try {
+    return {
+      key,
+      ownerId: decodePart(owner),
+      guest: flag === '0',
+      order,
+      eventId: decodePart(eventId),
+    };
+  } catch {
+    return undefined;
+  }
+}
+
+function rejectedKeyName(ownerId: string, eventId: string): string {
+  return `${syncRejectedPrefix}${encodePart(ownerId)}.${encodePart(eventId)}`;
+}
+
+function retryKeyName(ownerId: string): string {
+  return `${syncRetryPrefix}${encodePart(ownerId)}`;
+}
+
+function doneKeyName(eventId: string): string {
+  return `${syncDonePrefix}${encodePart(eventId)}`;
+}
+
+function parseStoredEvent(raw: string | null, parts: EventKeyParts): SyncEvent | undefined {
+  if (!raw) return undefined;
+  try {
+    const saved: unknown = JSON.parse(raw);
+    if (!isObject(saved)) return undefined;
+    if (
+      saved.ownerId !== parts.ownerId ||
+      saved.guest !== parts.guest ||
+      saved.order !== parts.order
+    ) {
+      return undefined;
+    }
+    const parsed = syncEventSchema.safeParse(saved.event);
+    if (!parsed.success || parsed.data.eventId !== parts.eventId) return undefined;
+    return parsed.data;
+  } catch {
+    return undefined;
+  }
+}
+
+function parseRejectedValue(raw: string | null): RejectedEvent | undefined {
+  if (!raw) return undefined;
+  try {
+    const saved: unknown = JSON.parse(raw);
+    if (!isObject(saved) || typeof saved.eventId !== 'string') return undefined;
+    const parsedCode = errorCodeSchema.safeParse(saved.code);
+    return {
+      eventId: saved.eventId,
+      code: parsedCode.success ? parsedCode.data : 'INVALID_EVENT',
+      rejectedAt: typeof saved.rejectedAt === 'string' ? saved.rejectedAt : unknownAt,
+      event: saved.event,
+    };
+  } catch {
+    return undefined;
+  }
+}
+
+function parseRetryValue(raw: string | null, now: number): RetryState | null {
+  if (!raw) return null;
+  try {
+    const saved: unknown = JSON.parse(raw);
+    if (
+      !isObject(saved) ||
+      typeof saved.until !== 'number' ||
+      !Number.isFinite(saved.until) ||
+      typeof saved.failure !== 'string' ||
+      !saved.failure ||
+      typeof saved.attempts !== 'number' ||
+      !Number.isInteger(saved.attempts) ||
+      saved.attempts < 0
+    ) {
+      return null;
+    }
+    const remaining = saved.until - now;
+    if (remaining <= 0 || remaining > maxSharedRetryMs) return null;
+    return { until: saved.until, failure: saved.failure, attempts: saved.attempts };
+  } catch {
+    return null;
+  }
+}
+
+interface LegacyOwner {
+  ownerId: string;
+  events: { event: SyncEvent; guest: boolean }[];
+  rejected: RejectedEvent[];
+}
+
+interface LegacyData {
+  owners: LegacyOwner[];
+  confirmed: string[];
+  guestDone: string[];
+}
+
+function parseLegacyRejected(raw: unknown): RejectedEvent | undefined {
   if (!isObject(raw) || typeof raw.eventId !== 'string') return undefined;
   const parsedCode = errorCodeSchema.safeParse(raw.code);
-  const code: RejectCode = parsedCode.success ? parsedCode.data : 'INVALID_EVENT';
   return {
     eventId: raw.eventId,
-    code,
+    code: parsedCode.success ? parsedCode.data : 'INVALID_EVENT',
     rejectedAt: typeof raw.rejectedAt === 'string' ? raw.rejectedAt : unknownAt,
     event: raw.event,
   };
 }
 
-/** Um evento estragado não leva os outros: vira recusado com o motivo. */
-function parseEvent(raw: unknown): SyncEvent | RejectedEvent {
+function parseLegacyEvent(raw: unknown): SyncEvent | RejectedEvent {
   const parsed = syncEventSchema.safeParse(raw);
   if (parsed.success) return parsed.data;
   return {
@@ -77,223 +218,67 @@ function parseEvent(raw: unknown): SyncEvent | RejectedEvent {
   };
 }
 
-const isRejected = (value: SyncEvent | RejectedEvent): value is RejectedEvent => 'code' in value;
+function strings(value: unknown): string[] {
+  return Array.isArray(value)
+    ? [...new Set(value.filter((item): item is string => typeof item === 'string'))]
+    : [];
+}
 
-function parse(raw: string | null): SyncData {
-  if (!raw) return empty();
+function parseLegacy(raw: string): LegacyData | undefined {
   try {
     const saved: unknown = JSON.parse(raw);
-    if (!isObject(saved)) return empty();
-    const owners = new Map<string, OwnerQueue>();
+    if (!isObject(saved)) return undefined;
+    const owners = new Map<string, LegacyOwner>();
     if (Array.isArray(saved.owners)) {
       for (const item of saved.owners) {
         if (!isObject(item) || typeof item.ownerId !== 'string' || !item.ownerId) continue;
-        let queue = owners.get(item.ownerId);
-        if (!queue) {
-          queue = { ownerId: item.ownerId, events: [], guestEvents: [], rejected: [] };
-          owners.set(item.ownerId, queue);
+        let owner = owners.get(item.ownerId);
+        if (!owner) {
+          owner = { ownerId: item.ownerId, events: [], rejected: [] };
+          owners.set(item.ownerId, owner);
         }
         const lists = [
-          ['events', queue.events],
-          ['guestEvents', queue.guestEvents],
+          ['events', false],
+          ['guestEvents', true],
         ] as const;
-        for (const [field, destination] of lists) {
+        for (const [field, guest] of lists) {
           if (!Array.isArray(item[field])) continue;
           for (const entry of item[field]) {
-            const parsed = parseEvent(entry);
-            if (isRejected(parsed)) queue.rejected.push(parsed);
-            else destination.push(parsed);
+            const parsed = parseLegacyEvent(entry);
+            if ('code' in parsed) owner.rejected.push(parsed);
+            else owner.events.push({ event: parsed, guest });
           }
         }
         if (Array.isArray(item.rejected)) {
           for (const entry of item.rejected) {
-            const parsed = parseRejected(entry);
-            if (parsed) queue.rejected.push(parsed);
+            const parsed = parseLegacyRejected(entry);
+            if (parsed) owner.rejected.push(parsed);
           }
         }
       }
     }
-    const claimMap = new Map<string, GuestClaim>();
-    if (Array.isArray(saved.guestClaims)) {
-      for (const entry of saved.guestClaims) {
-        if (
-          !isObject(entry) ||
-          typeof entry.eventId !== 'string' ||
-          !entry.eventId ||
-          typeof entry.ownerId !== 'string' ||
-          !entry.ownerId ||
-          claimMap.has(entry.eventId)
-        ) {
-          continue;
-        }
-        claimMap.set(entry.eventId, { eventId: entry.eventId, ownerId: entry.ownerId });
-      }
-    }
-    const strings = (value: unknown): string[] =>
-      Array.isArray(value)
-        ? [...new Set(value.filter((item): item is string => typeof item === 'string'))]
-        : [];
     return {
       owners: [...owners.values()],
-      guestClaims: [...claimMap.values()],
-      guestDone: strings(saved.guestDone),
       confirmed: strings(saved.confirmed),
+      guestDone: strings(saved.guestDone),
     };
   } catch {
-    return empty();
+    return undefined;
   }
 }
 
-export function ensureQueue(data: SyncData, ownerId: string): OwnerQueue {
-  let queue = data.owners.find((item) => item.ownerId === ownerId);
-  if (!queue) {
-    queue = { ownerId, events: [], guestEvents: [], rejected: [] };
-    data.owners.push(queue);
-  }
-  return queue;
+function legacyOrder(index: number): string {
+  return `0${index.toString(36).padStart(12, '0')}`;
 }
 
-export function addOwnerEvent(
-  data: SyncData,
-  ownerId: string,
-  event: SyncEvent,
-): { duplicate: boolean } {
-  const queue = ensureQueue(data, ownerId);
-  const duplicate =
-    queue.events.some((item) => item.eventId === event.eventId) ||
-    queue.guestEvents.some((item) => item.eventId === event.eventId) ||
-    queue.rejected.some((item) => item.eventId === event.eventId);
-  if (!duplicate) queue.events.push(event);
-  return { duplicate };
-}
+let orderTime = 0;
+let orderSequence = 0;
 
-export function addGuestEvent(data: SyncData, ownerId: string, event: SyncEvent): void {
-  const queue = ensureQueue(data, ownerId);
-  const duplicate =
-    queue.events.some((item) => item.eventId === event.eventId) ||
-    queue.guestEvents.some((item) => item.eventId === event.eventId) ||
-    queue.rejected.some((item) => item.eventId === event.eventId);
-  if (!duplicate) queue.guestEvents.push(event);
-  if (!data.guestClaims.some((claim) => claim.eventId === event.eventId)) {
-    data.guestClaims.push({ eventId: event.eventId, ownerId });
-  }
-}
-
-export function removeOwnerEvent(data: SyncData, ownerId: string, eventId: string): boolean {
-  const queue = data.owners.find((item) => item.ownerId === ownerId);
-  if (!queue) return false;
-  const before = queue.events.length + queue.guestEvents.length;
-  queue.events = queue.events.filter((event) => event.eventId !== eventId);
-  queue.guestEvents = queue.guestEvents.filter((event) => event.eventId !== eventId);
-  return queue.events.length + queue.guestEvents.length !== before;
-}
-
-export function addConfirmedEvent(data: SyncData, eventId: string): void {
-  if (eventId && !data.confirmed.includes(eventId)) data.confirmed.push(eventId);
-}
-
-export function addRejectedEvent(data: SyncData, ownerId: string, rejected: RejectedEvent): void {
-  const queue = ensureQueue(data, ownerId);
-  if (rejected.eventId && queue.rejected.some((item) => item.eventId === rejected.eventId)) {
-    return;
-  }
-  queue.rejected.push(rejected);
-}
-
-export function moveToRejected(
-  data: SyncData,
-  ownerId: string,
-  eventId: string,
-  event: unknown,
-  code: RejectCode,
-  rejectedAt: string,
-): void {
-  removeOwnerEvent(data, ownerId, eventId);
-  addRejectedEvent(data, ownerId, { eventId, code, rejectedAt, event });
-}
-
-function pendingEventIds(data: SyncData): Set<string> {
-  const ids = new Set<string>();
-  for (const queue of data.owners) {
-    for (const event of queue.events) ids.add(event.eventId);
-    for (const event of queue.guestEvents) ids.add(event.eventId);
-  }
-  return ids;
-}
-
-/**
- * Junta duas cópias por eventId. Evento confirmado em qualquer uma das cópias não volta, e
- * recusado também não; o que outra aba guardou enquanto esta só tinha memória é preservado.
- */
-function mergeData(first: SyncData, second: SyncData): SyncData {
-  const rejectedIds = new Set<string>();
-  for (const source of [first, second]) {
-    for (const queue of source.owners) {
-      for (const rejected of queue.rejected) {
-        if (rejected.eventId) rejectedIds.add(rejected.eventId);
-      }
-    }
-  }
-  const blocked = new Set([...first.confirmed, ...second.confirmed, ...rejectedIds]);
-  const owners = new Map<string, OwnerQueue>();
-  const ordered: OwnerQueue[] = [];
-  const ownerFor = (ownerId: string) => {
-    let queue = owners.get(ownerId);
-    if (!queue) {
-      queue = { ownerId, events: [], guestEvents: [], rejected: [] };
-      owners.set(ownerId, queue);
-      ordered.push(queue);
-    }
-    return queue;
-  };
-  for (const source of [first, second]) {
-    for (const sourceQueue of source.owners) {
-      const target = ownerFor(sourceQueue.ownerId);
-      const seenEvents = new Set(
-        [...target.events, ...target.guestEvents].map((event) => event.eventId),
-      );
-      for (const event of sourceQueue.events) {
-        if (blocked.has(event.eventId) || seenEvents.has(event.eventId)) continue;
-        seenEvents.add(event.eventId);
-        target.events.push(event);
-      }
-      for (const event of sourceQueue.guestEvents) {
-        if (blocked.has(event.eventId) || seenEvents.has(event.eventId)) continue;
-        seenEvents.add(event.eventId);
-        target.guestEvents.push(event);
-      }
-      const rejectedIdsHere = new Set(
-        target.rejected.map((rejected) => rejected.eventId).filter(Boolean),
-      );
-      for (const rejected of sourceQueue.rejected) {
-        if (rejected.eventId && rejectedIdsHere.has(rejected.eventId)) continue;
-        if (rejected.eventId) rejectedIdsHere.add(rejected.eventId);
-        target.rejected.push(rejected);
-      }
-    }
-  }
-  const claims = new Map<string, GuestClaim>();
-  for (const source of [first, second]) {
-    for (const claim of source.guestClaims) {
-      if (!claims.has(claim.eventId)) claims.set(claim.eventId, claim);
-    }
-  }
-  const guestDone = [...new Set([...first.guestDone, ...second.guestDone])];
-  const confirmed = [...new Set([...first.confirmed, ...second.confirmed])];
-  return {
-    owners: ordered,
-    guestClaims: [...claims.values()],
-    guestDone,
-    confirmed,
-  };
-}
-
-export interface SyncStore {
-  readonly saved: boolean;
-  read(): SyncData;
-  update<T>(change: (data: SyncData) => T): { value: T; saved: boolean };
-  /** Só vale quando a gravação no aparelho realmente acontece; em falha não guarda a mudança. */
-  tryUpdate<T>(change: (data: SyncData) => T): { value: T; saved: boolean };
+function nextOrder(now: () => number): string {
+  const time = Math.max(now(), orderTime);
+  orderTime = time;
+  orderSequence += 1;
+  return `1${time.toString(36).padStart(11, '0')}-${orderSequence.toString(36).padStart(7, '0')}`;
 }
 
 export function createMemoryStorage(): Storage {
@@ -310,75 +295,424 @@ export function createMemoryStorage(): Storage {
   };
 }
 
-/**
- * Envolve o `Storage` com queda em memória: se o aparelho encher ou bloquear a gravação,
- * o que a pessoa fez continua na fila desta página e `saved` passa a ser `false`. Quando a
- * gravação volta, a memória é fundida por eventId com o que outra aba guardou no aparelho.
- */
-export function createSyncStore(storage: Storage | undefined): SyncStore {
+export function createSyncStore(
+  storage: Storage | undefined,
+  now: () => number = () => Date.now(),
+): SyncStore {
   const durable = storage !== undefined;
   const backing = storage ?? createMemoryStorage();
-  let memory: SyncData | undefined;
-  let savedFlag = durable;
+  let storageOk = durable;
+  const memoryEvents = new Map<string, StoredEvent>();
+  const memoryRemoved = new Set<string>();
+  const memoryDone = new Set<string>();
+  const memoryRejected = new Map<string, { ownerId: string; rejected: RejectedEvent }>();
+  const takeOrder = () => nextOrder(now);
 
-  const clone = (data: SyncData): SyncData => structuredClone(data);
-
-  function readBacking(): SyncData | undefined {
+  function keysWithPrefix(prefix: string): string[] | undefined {
     try {
-      return parse(backing.getItem(syncStorageKey));
+      const keys: string[] = [];
+      for (let index = 0; index < backing.length; index++) {
+        const key = backing.key(index);
+        if (key?.startsWith(prefix)) keys.push(key);
+      }
+      return keys;
     } catch {
-      savedFlag = false;
+      storageOk = false;
       return undefined;
     }
   }
 
-  function read(): SyncData {
-    const disk = readBacking();
-    if (memory) return disk ? mergeData(memory, disk) : clone(memory);
-    return disk ?? empty();
+  function readItem(key: string): string | null | undefined {
+    try {
+      return backing.getItem(key);
+    } catch {
+      storageOk = false;
+      return undefined;
+    }
   }
 
-  function commit<T>(
-    change: (data: SyncData) => T,
-    rollbackOnFailure: boolean,
-  ): { value: T; saved: boolean } {
-    const base = read();
-    const data = clone(base);
-    const before = pendingEventIds(data);
-    const value = change(data);
-    const after = pendingEventIds(data);
-    for (const eventId of before) {
-      if (!after.has(eventId)) addConfirmedEvent(data, eventId);
+  function persistMemoryEvents(): void {
+    for (const [key, record] of [...memoryEvents]) {
+      try {
+        backing.setItem(key, JSON.stringify(record));
+        memoryEvents.delete(key);
+      } catch {
+        storageOk = false;
+        break;
+      }
     }
+  }
+
+  function writeDurable(key: string, value: string): boolean {
     if (!durable) {
-      savedFlag = false;
-      memory = clone(rollbackOnFailure ? base : data);
-      return { value, saved: false };
+      storageOk = false;
+      return false;
     }
-    const disk = readBacking();
-    const merged = disk ? mergeData(data, disk) : data;
     try {
-      backing.setItem(syncStorageKey, JSON.stringify(merged));
-      memory = undefined;
-      savedFlag = true;
-      return { value, saved: true };
+      backing.setItem(key, value);
+      storageOk = true;
+      persistMemoryEvents();
+      return true;
     } catch {
-      savedFlag = false;
-      memory = clone(rollbackOnFailure ? base : merged);
-      return { value, saved: false };
+      storageOk = false;
+      return false;
     }
+  }
+
+  function removeDurable(key: string): boolean {
+    try {
+      backing.removeItem(key);
+      return true;
+    } catch {
+      storageOk = false;
+      return false;
+    }
+  }
+
+  function isDone(eventId: string): boolean {
+    if (memoryDone.has(eventId)) return true;
+    const raw = readItem(doneKeyName(eventId));
+    return raw !== undefined && raw !== null;
+  }
+
+  function markDone(eventId: string): boolean {
+    if (writeDurable(doneKeyName(eventId), '1')) {
+      memoryDone.delete(eventId);
+      return true;
+    }
+    memoryDone.add(eventId);
+    return false;
+  }
+
+  function rejectedIdsFor(ownerId: string): Set<string> {
+    const prefix = `${syncRejectedPrefix}${encodePart(ownerId)}.`;
+    const keys = keysWithPrefix(prefix) ?? [];
+    const ids = new Set<string>();
+    for (const key of keys) {
+      try {
+        ids.add(decodePart(key.slice(prefix.length)));
+      } catch {
+        // Chave quebrada não identifica evento.
+      }
+    }
+    for (const entry of memoryRejected.values()) {
+      if (entry.ownerId === ownerId && entry.rejected.eventId) {
+        ids.add(entry.rejected.eventId);
+      }
+    }
+    return ids;
+  }
+
+  function doneIds(): Set<string> {
+    const keys = keysWithPrefix(syncDonePrefix) ?? [];
+    const ids = new Set<string>();
+    for (const key of keys) {
+      try {
+        ids.add(decodePart(key.slice(syncDonePrefix.length)));
+      } catch {
+        // Chave quebrada não identifica evento.
+      }
+    }
+    return ids;
+  }
+
+  function listEvents(ownerId: string): QueuedEvent[] {
+    const prefix = `${syncEventPrefix}${encodePart(ownerId)}.`;
+    const keys = keysWithPrefix(prefix) ?? [];
+    const done = doneIds();
+    const rejectedIds = rejectedIdsFor(ownerId);
+    const found = new Map<string, QueuedEvent>();
+    for (const key of keys) {
+      if (memoryRemoved.has(key)) continue;
+      const parts = parseEventKeyName(key);
+      if (!parts || parts.ownerId !== ownerId) continue;
+      if (done.has(parts.eventId) || rejectedIds.has(parts.eventId)) continue;
+      const raw = readItem(key);
+      if (raw === undefined) continue;
+      const event = parseStoredEvent(raw ?? null, parts);
+      if (!event) continue;
+      found.set(parts.eventId, { event, guest: parts.guest, order: parts.order });
+    }
+    for (const [key, saved] of memoryEvents) {
+      if (memoryRemoved.has(key)) continue;
+      const parts = parseEventKeyName(key);
+      if (!parts || parts.ownerId !== ownerId) continue;
+      if (found.has(parts.eventId) || done.has(parts.eventId) || rejectedIds.has(parts.eventId)) {
+        continue;
+      }
+      found.set(parts.eventId, {
+        event: saved.event,
+        guest: saved.guest,
+        order: saved.order,
+      });
+    }
+    const legacyRaw = readItem(syncStorageKey);
+    if (typeof legacyRaw === 'string') {
+      const legacy = parseLegacy(legacyRaw);
+      const owner = legacy?.owners.find((item) => item.ownerId === ownerId);
+      if (legacy && owner) {
+        const legacyDone = new Set([...legacy.confirmed, ...legacy.guestDone]);
+        const ownerRejected = new Set(owner.rejected.map((item) => item.eventId));
+        let accountIndex = 0;
+        let guestIndex = 0;
+        for (const entry of owner.events) {
+          const index = entry.guest ? guestIndex++ : accountIndex++;
+          const id = entry.event.eventId;
+          if (
+            found.has(id) ||
+            done.has(id) ||
+            rejectedIds.has(id) ||
+            legacyDone.has(id) ||
+            ownerRejected.has(id)
+          ) {
+            continue;
+          }
+          found.set(id, {
+            event: entry.event,
+            guest: entry.guest,
+            order: legacyOrder(index),
+          });
+        }
+      }
+    }
+    return [...found.values()].sort((a, b) => {
+      if (a.guest !== b.guest) return a.guest ? -1 : 1;
+      return a.order.localeCompare(b.order) || a.event.eventId.localeCompare(b.event.eventId);
+    });
+  }
+
+  function enqueueEvent(ownerId: string, event: SyncEvent): 'saved' | 'memory' {
+    const order = takeOrder();
+    const key = eventKeyName(ownerId, false, order, event.eventId);
+    const record: StoredEvent = { ownerId, guest: false, order, event };
+    if (writeDurable(key, JSON.stringify(record))) {
+      for (const memoryKey of [...memoryEvents.keys()]) {
+        const parts = parseEventKeyName(memoryKey);
+        if (parts?.eventId === event.eventId) memoryEvents.delete(memoryKey);
+      }
+      return 'saved';
+    }
+    memoryEvents.set(key, record);
+    return 'memory';
+  }
+
+  function findEvent(eventId: string): (EventKeyParts & { event: SyncEvent }) | undefined {
+    const keys = keysWithPrefix(syncEventPrefix) ?? [];
+    for (const key of keys) {
+      if (memoryRemoved.has(key)) continue;
+      const parts = parseEventKeyName(key);
+      if (!parts || parts.eventId !== eventId) continue;
+      const raw = readItem(key);
+      if (typeof raw !== 'string') continue;
+      const event = parseStoredEvent(raw, parts);
+      if (event) return { ...parts, event };
+    }
+    return undefined;
+  }
+
+  function findEventOwner(eventId: string): { ownerId: string; guest: boolean } | undefined {
+    const found = findEvent(eventId);
+    return found ? { ownerId: found.ownerId, guest: found.guest } : undefined;
+  }
+
+  function copyGuestEvent(ownerId: string, event: SyncEvent): CopyGuestResult {
+    if (isDone(event.eventId)) return 'owned-same';
+    const existing = findEvent(event.eventId);
+    if (existing) return existing.ownerId === ownerId ? 'owned-same' : 'owned-other';
+    if (!durable) return 'failed';
+    const order = takeOrder();
+    const key = eventKeyName(ownerId, true, order, event.eventId);
+    const record: StoredEvent = { ownerId, guest: true, order, event };
+    try {
+      backing.setItem(key, JSON.stringify(record));
+    } catch {
+      storageOk = false;
+      return 'failed';
+    }
+    const parts: EventKeyParts = { key, ownerId, guest: true, order, eventId: event.eventId };
+    const raw = readItem(key);
+    const verified = raw !== undefined ? parseStoredEvent(raw ?? null, parts) : undefined;
+    if (!verified) {
+      removeDurable(key);
+      return 'failed';
+    }
+    storageOk = true;
+    return 'saved';
+  }
+
+  function removeEvent(ownerId: string, eventId: string): boolean {
+    let ok = true;
+    const prefix = `${syncEventPrefix}${encodePart(ownerId)}.`;
+    const keys = keysWithPrefix(prefix);
+    if (!keys) ok = false;
+    for (const key of keys ?? []) {
+      const parts = parseEventKeyName(key);
+      if (!parts || parts.eventId !== eventId) continue;
+      memoryEvents.delete(key);
+      const raw = readItem(key);
+      if (raw === undefined) {
+        memoryRemoved.add(key);
+        ok = false;
+        continue;
+      }
+      if (raw !== null && !removeDurable(key)) {
+        memoryRemoved.add(key);
+        ok = false;
+      }
+    }
+    for (const [key, record] of [...memoryEvents]) {
+      if (record.ownerId === ownerId && record.event.eventId === eventId) {
+        memoryEvents.delete(key);
+      }
+    }
+    return ok;
+  }
+
+  function rejectEvent(
+    ownerId: string,
+    event: SyncEvent,
+    code: RejectCode,
+    rejectedAt: string,
+  ): boolean {
+    const key = rejectedKeyName(ownerId, event.eventId);
+    const rejected: RejectedEvent = { eventId: event.eventId, code, rejectedAt, event };
+    const stored = writeDurable(key, JSON.stringify(rejected));
+    if (!stored) {
+      memoryRejected.set(key, { ownerId, rejected });
+      return false;
+    }
+    memoryRejected.delete(key);
+    return removeEvent(ownerId, event.eventId);
+  }
+
+  function listRejected(ownerId: string): RejectedEvent[] {
+    const prefix = `${syncRejectedPrefix}${encodePart(ownerId)}.`;
+    const keys = keysWithPrefix(prefix) ?? [];
+    const found = new Map<string, RejectedEvent>();
+    for (const key of keys) {
+      const raw = readItem(key);
+      if (typeof raw !== 'string') continue;
+      const parsed = parseRejectedValue(raw);
+      if (!parsed) continue;
+      if (parsed.eventId && found.has(parsed.eventId)) continue;
+      found.set(parsed.eventId || key, parsed);
+    }
+    for (const entry of memoryRejected.values()) {
+      if (entry.ownerId !== ownerId) continue;
+      const id = entry.rejected.eventId;
+      if (id && found.has(id)) continue;
+      found.set(id || `${entry.rejected.rejectedAt}:${found.size}`, entry.rejected);
+    }
+    const eventPrefix = `${syncEventPrefix}${encodePart(ownerId)}.`;
+    for (const key of keysWithPrefix(eventPrefix) ?? []) {
+      const parts = parseEventKeyName(key);
+      if (!parts || parts.ownerId !== ownerId) continue;
+      if (found.has(parts.eventId)) continue;
+      const raw = readItem(key);
+      if (typeof raw !== 'string') continue;
+      if (parseStoredEvent(raw, parts)) continue;
+      found.set(parts.eventId, {
+        eventId: parts.eventId,
+        code: 'INVALID_EVENT',
+        rejectedAt: unknownAt,
+        event: raw,
+      });
+    }
+    const legacyRaw = readItem(syncStorageKey);
+    if (typeof legacyRaw === 'string') {
+      const legacy = parseLegacy(legacyRaw);
+      const owner = legacy?.owners.find((item) => item.ownerId === ownerId);
+      for (const rejected of owner?.rejected ?? []) {
+        const key = rejected.eventId || `${rejected.rejectedAt}:${found.size}`;
+        if (rejected.eventId && found.has(rejected.eventId)) continue;
+        found.set(key, rejected);
+      }
+    }
+    return [...found.values()];
+  }
+
+  function migrateLegacy(): boolean {
+    const raw = readItem(syncStorageKey);
+    if (raw === undefined) return false;
+    if (raw === null) return true;
+    if (!durable) return false;
+    const legacy = parseLegacy(raw);
+    if (!legacy) return removeDurable(syncStorageKey);
+    const legacyDone = new Set([...legacy.confirmed, ...legacy.guestDone]);
+    for (const eventId of legacyDone) {
+      if (!writeDurable(doneKeyName(eventId), '1')) return false;
+    }
+    for (const owner of legacy.owners) {
+      const rejectedIds = new Set(owner.rejected.map((item) => item.eventId).filter(Boolean));
+      let accountIndex = 0;
+      let guestIndex = 0;
+      for (const entry of owner.events) {
+        const index = entry.guest ? guestIndex++ : accountIndex++;
+        const eventId = entry.event.eventId;
+        if (legacyDone.has(eventId) || rejectedIds.has(eventId)) continue;
+        const order = legacyOrder(index);
+        const key = eventKeyName(owner.ownerId, entry.guest, order, eventId);
+        const record: StoredEvent = {
+          ownerId: owner.ownerId,
+          guest: entry.guest,
+          order,
+          event: entry.event,
+        };
+        if (!writeDurable(key, JSON.stringify(record))) return false;
+      }
+      for (const [index, rejected] of owner.rejected.entries()) {
+        const suffix = rejected.eventId || `invalid-${index}`;
+        if (!writeDurable(rejectedKeyName(owner.ownerId, suffix), JSON.stringify(rejected))) {
+          return false;
+        }
+      }
+    }
+    return removeDurable(syncStorageKey);
+  }
+
+  function loadRetry(ownerId: string, at: number): RetryState | null {
+    const key = retryKeyName(ownerId);
+    const raw = readItem(key);
+    if (typeof raw !== 'string') return null;
+    const parsed = parseRetryValue(raw, at);
+    if (!parsed) {
+      removeDurable(key);
+      return null;
+    }
+    return parsed;
+  }
+
+  function saveRetry(ownerId: string, state: RetryState): void {
+    writeDurable(retryKeyName(ownerId), JSON.stringify(state));
+  }
+
+  function clearRetry(ownerId: string): void {
+    removeDurable(retryKeyName(ownerId));
   }
 
   return {
     get saved() {
-      return savedFlag;
+      return (
+        durable &&
+        storageOk &&
+        memoryEvents.size === 0 &&
+        memoryRemoved.size === 0 &&
+        memoryDone.size === 0 &&
+        memoryRejected.size === 0
+      );
     },
-    read,
-    update<T>(change: (data: SyncData) => T) {
-      return commit(change, false);
-    },
-    tryUpdate<T>(change: (data: SyncData) => T) {
-      return commit(change, true);
-    },
+    listEvents,
+    enqueueEvent,
+    copyGuestEvent,
+    findEventOwner,
+    isDoneEvent: isDone,
+    markDone,
+    removeEvent,
+    rejectEvent,
+    listRejected,
+    migrateLegacy,
+    loadRetry,
+    saveRetry,
+    clearRetry,
   };
 }

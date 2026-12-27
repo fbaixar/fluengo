@@ -7,11 +7,18 @@ export interface SyncLocks {
 
 export interface LockOptions {
   locks?: SyncLocks;
-  storage: Storage;
+  storage?: Storage;
   now: () => number;
   settleMs?: number;
   pollMs?: number;
   leaseMs?: number;
+}
+
+/** Sem exclusão compartilhada garantida: quem chamou não pode enviar agora. */
+export class LockUnavailableError extends Error {
+  constructor() {
+    super('Não foi possível reservar a trava entre abas');
+  }
 }
 
 const lockName = 'fluengo.progress-sync';
@@ -35,7 +42,7 @@ interface Claim {
 }
 
 export function createLock(options: LockOptions) {
-  const { locks, storage, now } = options;
+  const { locks, now } = options;
   if (locks) {
     return <T>(task: () => Promise<T>): Promise<T> => locks.request(lockName, task);
   }
@@ -43,18 +50,10 @@ export function createLock(options: LockOptions) {
   const settleMs = options.settleMs ?? 8;
   const pollMs = options.pollMs ?? 8;
   const leaseMs = options.leaseMs ?? 60_000;
-  let localTail: Promise<void> = Promise.resolve();
-
-  function withLocalTail<T>(task: () => Promise<T>): Promise<T> {
-    const result = localTail.then(task);
-    localTail = result.then(
-      () => undefined,
-      () => undefined,
-    );
-    return result;
-  }
+  const storage = options.storage;
 
   function readClaims(at: number): Claim[] {
+    if (!storage) throw new LockUnavailableError();
     const claims: Claim[] = [];
     const keys: string[] = [];
     for (let index = 0; index < storage.length; index++) {
@@ -91,6 +90,7 @@ export function createLock(options: LockOptions) {
   }
 
   async function acquire(): Promise<string> {
+    if (!storage) throw new LockUnavailableError();
     const key = claimPrefix + randomToken();
     let ticket: number | undefined;
     let wrote = false;
@@ -114,29 +114,23 @@ export function createLock(options: LockOptions) {
         if (winner(claims) === key) return key;
         await wait(pollMs);
       }
-    } catch (error) {
+    } catch {
       try {
         storage.removeItem(key);
       } catch {
         // Nada mais a fazer se o armazenamento está bloqueado.
       }
-      throw error;
+      throw new LockUnavailableError();
     }
   }
 
   return async function withLock<T>(task: () => Promise<T>): Promise<T> {
-    let key: string | undefined;
-    try {
-      key = await acquire();
-    } catch {
-      // Sem como escrever no armazenamento: garante ao menos a ordem dentro desta página.
-      return withLocalTail(task);
-    }
+    const key = await acquire();
     try {
       return await task();
     } finally {
       try {
-        storage.removeItem(key);
+        storage!.removeItem(key);
       } catch {
         // Se a gravação está bloqueada, a reserva expira pelo tempo.
       }
