@@ -16,14 +16,19 @@ export const placementStartResponseSchema = z.strictObject({
   number,
   question: placementQuestionSchema,
 });
-export const placementAnswerRequestSchema = z.strictObject({
-  attemptId: z.uuid(),
-  questionId: text,
-  optionId: text,
-});
+const answerIds = { attemptId: z.uuid(), questionId: text };
+/**
+ * Uma opção da pergunta ou "não sei". "Não sei" não é opção do banco: a tela o mostra sempre,
+ * separado das alternativas e sem texto que desanime. Conta como erro.
+ */
+export const placementAnswerRequestSchema = z.union([
+  z.strictObject({ ...answerIds, optionId: text }),
+  z.strictObject({ ...answerIds, dontKnow: z.literal(true) }),
+]);
 export const placementAnswerResponseSchema = z.discriminatedUnion('done', [
   z.strictObject({ done: z.literal(false), number, question: placementQuestionSchema }),
   z.strictObject({ done: z.literal(true), level: levelSchema, suggestedLessonId: text }),
 ]);
 
 export type PlacementQuestion = z.infer<typeof placementQuestionSchema>;
+export type PlacementAnswerRequest = z.infer<typeof placementAnswerRequestSchema>;

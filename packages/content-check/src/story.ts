@@ -32,10 +32,21 @@ export function checkStory(story: Story, slug: string, course: CourseInfo, fail:
     fail(`fromUnitId: "${unit.id}" é do nível "${unit.level}"; ajuste level ou fromUnitId`);
   }
 
+  for (const value of allTexts(story)) {
+    if (/<\/?[a-z][^>]*>/i.test(value))
+      fail(`HTML não é permitido; deixe só o texto em "${value}"`);
+  }
   checkCast(story, fail);
   checkScenes(story, fail);
   checkLength(story, fail);
-  checkGlossary(story, unit?.taught, fail);
+  checkGlossary(story, course.id, unit?.taught, fail);
+}
+
+/** Todos os textos da história, em qualquer profundidade. */
+function allTexts(value: unknown): string[] {
+  if (typeof value === 'string') return [value];
+  if (typeof value !== 'object' || value === null) return [];
+  return Object.values(value).flatMap(allTexts);
 }
 
 function checkCast(story: Story, fail: Fail) {
@@ -75,6 +86,13 @@ function checkScenes(story: Story, fail: Fail) {
       fail(`id: a pergunta deve ser "s${two(questions)}"`, question.id);
     }
     checkStep(question, (reason) => fail(reason, question.id));
+    if (question.type === 'listen') {
+      const heard = ` ${plain(question.target)} `;
+      const spoken = scene.lines.flatMap((line) => [line.target, line.say ?? '']);
+      if (!spoken.some((line) => ` ${plain(line)} `.includes(heard))) {
+        fail(`target: "${question.target}" não está nas falas da cena`, question.id);
+      }
+    }
     positions.push(question.options.findIndex((o) => o.id === question.answerId));
   });
   if (questions === 0) fail('scenes: inclua ao menos 1 pergunta de compreensão');
@@ -105,7 +123,20 @@ function checkLength(story: Story, fail: Fail) {
   }
 }
 
-function checkGlossary(story: Story, taught: ReadonlySet<string> | undefined, fail: Fail) {
+/** Artigos iniciais, por curso: "a key" ensinada cobre "key" no glossário. */
+const articles: Record<string, RegExp> = {
+  en: /^(a|an|the) /,
+  'es-CO': /^(un|una|unos|unas|el|la|los|las) /,
+};
+
+function checkGlossary(
+  story: Story,
+  course: string,
+  taught: ReadonlySet<string> | undefined,
+  fail: Fail,
+) {
+  const bare = (value: string) => value.replace(articles[course] ?? /^$/, '');
+  const known = new Set([...(taught ?? [])].map(bare));
   if (story.glossary.length > maxGlossary) {
     fail(`glossary: no máximo ${maxGlossary} itens, há ${story.glossary.length}`);
   }
@@ -119,7 +150,7 @@ function checkGlossary(story: Story, taught: ReadonlySet<string> | undefined, fa
     if (!shown.some((line) => line.includes(` ${target} `))) {
       fail(`glossary: "${item.target}" não aparece na história; remova ou use numa fala`);
     }
-    if (taught?.has(target)) {
+    if (known.has(bare(target))) {
       fail(`glossary: "${item.target}" já ensinado nas lições; o glossário é só para o novo`);
     }
   });

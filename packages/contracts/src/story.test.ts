@@ -1,12 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import {
   apiRoutes,
+  placementAnswerRequestSchema,
   placementQuestionSchema,
   storiesResponseSchema,
   storyResponseSchema,
   storySchema,
 } from './index.ts';
-import { placementBankSchema, toPlacementQuestion } from './placement-bank.ts';
+import { isPlacementCorrect, placementBankSchema, toPlacementQuestion } from './placement-bank.ts';
 
 const question = {
   id: 's01',
@@ -61,7 +62,13 @@ describe('história', () => {
     const item = { id, level, fromUnitId, title, summary, minutes, review };
     expect(storiesResponseSchema.parse({ stories: [item] }).stories).toEqual([item]);
     expect(storiesResponseSchema.safeParse({ stories: [story] }).success).toBe(false);
-    expect(storyResponseSchema.parse({ story }).story.id).toBe(id);
+  });
+
+  it('a história servida leva a versão, como a lição', () => {
+    const version = 'a'.repeat(64);
+    expect(storyResponseSchema.parse({ story, version }).version).toBe(version);
+    expect(storyResponseSchema.safeParse({ story }).success).toBe(false);
+    expect(storyResponseSchema.safeParse({ story, version: 'v1' }).success).toBe(false);
   });
 
   it('tem rotas de listar e ler', () => {
@@ -125,6 +132,25 @@ describe('banco do teste de nível', () => {
     });
     expect(placementQuestionSchema.parse(sent)).toEqual(sent);
     expect(JSON.stringify(sent)).not.toMatch(/answerId|unitId|correct|segredo/);
+  });
+
+  it('aceita "não sei" como escolha explícita, sem opção junto', () => {
+    const ids = { attemptId: '3f2504e0-4f89-41d3-9a0c-0305e82c3301', questionId: 'en-q001' };
+    for (const answer of [{ optionId: 'a' }, { dontKnow: true }]) {
+      expect(placementAnswerRequestSchema.parse({ ...ids, ...answer })).toEqual({
+        ...ids,
+        ...answer,
+      });
+    }
+    for (const answer of [{}, { dontKnow: false }, { dontKnow: true, optionId: 'a' }]) {
+      expect(placementAnswerRequestSchema.safeParse({ ...ids, ...answer }).success).toBe(false);
+    }
+  });
+
+  it('"não sei" conta como erro', () => {
+    expect(isPlacementCorrect(bankQuestion, { optionId: 'b' })).toBe(true);
+    expect(isPlacementCorrect(bankQuestion, { optionId: 'a' })).toBe(false);
+    expect(isPlacementCorrect(bankQuestion, { dontKnow: true })).toBe(false);
   });
 
   it('o índice do pacote não exporta o banco', async () => {

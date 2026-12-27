@@ -80,6 +80,9 @@ export function checkPlacement(bank: PlacementBank, course: CourseInfo, fail: Fa
       if (hasRepeated(question.options.map((o) => plain(o.text)))) {
         at('options: texto repetido');
       }
+      if (question.options.some((o) => ['não sei', 'nao sei'].includes(plain(o.text)))) {
+        at('options: tire o "não sei", a tela já mostra essa escolha separada');
+      }
       const answer = ids.indexOf(question.answerId);
       if (answer < 0) at(`answerId: "${question.answerId}" não é uma das opções`);
       else positions.push(answer);

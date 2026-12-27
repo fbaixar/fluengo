@@ -427,6 +427,19 @@ describe('content:check de histórias', () => {
       /no máximo 12 palavras/,
     ],
     ['tempo demais', (s) => (s.minutes = 6), /minutes/],
+    [
+      'glossário com palavra ensinada sem o artigo',
+      (s) => (s.glossary[0]!.target = 'the hello'),
+      /já ensinad/,
+    ],
+    ['HTML no texto', (s) => (s.scenes[0]!.lines[1]!.target = '<b>Hello!</b>'), /HTML/],
+    ['HTML no resumo', (s) => (s.summary = 'Ana.<br/>Fim.'), /HTML/],
+    [
+      'listen com frase fora da cena',
+      (s) => (s.scenes[0]!.question = { ...sampleSteps.listen, id: 's01', target: 'Good night' }),
+      /não está nas falas da cena/,
+    ],
+    ['campo ausente', (s) => delete s.summary, /campo obrigatório ausente/],
   ];
 
   it.each(problems)('recusa %s', (_name, change, reason) => {
@@ -492,6 +505,13 @@ describe('content:check do teste de nível', () => {
       'correta sempre na mesma posição',
       (b) => b.bands[0]!.questions.forEach((q) => (q.answerId = 'a')),
       /posição/,
+    ],
+    [
+      'opção "não sei"',
+      (b) => {
+        (b.bands[0]!.questions[0]!.options as Json[])[2] = { id: 'c', text: 'Não sei.' };
+      },
+      /a tela já mostra/,
     ],
     ['faixas demais', (b) => (b.bands = Array(16).fill(b.bands[0])), /no máximo 15 faixas/],
     ['faixas fora de ordem', (b) => b.bands.push(structuredClone(b.bands[0]!)), /ordem de estudo/],

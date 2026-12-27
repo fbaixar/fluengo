@@ -18,10 +18,15 @@ export interface Report {
 }
 
 const ptDefault = z.locales.pt().localeError;
-const ptBr: z.core.$ZodErrorMap = (issue) =>
-  issue.code === 'too_small' && issue.origin === 'string'
-    ? 'texto vazio; escreva o texto ou remova o campo'
-    : ptDefault(issue);
+const ptBr: z.core.$ZodErrorMap = (issue) => {
+  if (issue.input === undefined && ['invalid_type', 'invalid_value'].includes(issue.code!)) {
+    return 'campo obrigatório ausente';
+  }
+  if (issue.code === 'too_small' && issue.origin === 'string') {
+    return 'texto vazio; escreva o texto ou remova o campo';
+  }
+  return ptDefault(issue);
+};
 function listJson(root: string): string[] {
   if (!existsSync(root)) return [];
   return readdirSync(root, { recursive: true, encoding: 'utf8' })

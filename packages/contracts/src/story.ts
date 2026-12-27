@@ -1,6 +1,7 @@
 // Histórias (content/<curso>/stories/<slug>.json). Só texto e estrutura: o visual é da tela.
 // Regras contáveis no content-check.
 import { z } from 'zod';
+import { lessonVersionSchema } from './catalog.ts';
 import {
   chooseStepSchema,
   courseIdSchema,
@@ -61,7 +62,11 @@ export const storySummarySchema = storySchema.pick({
   review: true,
 });
 export const storiesResponseSchema = z.strictObject({ stories: z.array(storySummarySchema) });
-export const storyResponseSchema = z.strictObject({ story: storySchema });
+export const storyResponseSchema = z.strictObject({
+  story: storySchema,
+  /** SHA-256 da história servida, como na lição: cenas e falas são localizadas por posição. */
+  version: lessonVersionSchema,
+});
 
 export type Story = z.infer<typeof storySchema>;
 export type StorySummary = z.infer<typeof storySummarySchema>;
