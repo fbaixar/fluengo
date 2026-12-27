@@ -1,6 +1,7 @@
 // Lê content/ uma vez, na partida. Qualquer problema impede o servidor de subir.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { checkContent } from '@fluengo/content-check';
 import {
   courseSchema,
   lessonSchema,
@@ -29,78 +30,48 @@ const entry = <T>(body: T, hash = sha256(JSON.stringify(body))): Entry<T> => ({
   etag: `"${hash}"`,
 });
 
-function fail(file: string, reason: string): never {
-  throw new Error(`Conteúdo inválido em ${file}: ${reason}`);
+/** As regras são as do `content:check`; aqui só se lê o que passou por elas. */
+function assertValid(root: string) {
+  const { errors } = checkContent(root);
+  if (errors.length === 0) return;
+  const lines = errors
+    .slice(0, 20)
+    .map(({ file, step, reason }) => `  ${file}${step ? ` (${step})` : ''}: ${reason}`);
+  if (errors.length > 20) lines.push(`  e mais ${errors.length - 20}`);
+  throw new Error(`Conteúdo inválido em ${root}:\n${lines.join('\n')}`);
 }
 
-function read<T>(root: string, file: string, schema: z.ZodType<T>): T {
-  let raw: unknown;
-  try {
-    raw = JSON.parse(readFileSync(join(root, file), 'utf8').replace(/^\uFEFF/, ''));
-  } catch (error) {
-    fail(file, `JSON inválido: ${(error as Error).message}`);
-  }
-  const result = schema.safeParse(raw);
-  if (result.success) return result.data;
-  const problems = result.error.issues.map((i) => `${i.path.join('.') || '(raiz)'}: ${i.message}`);
-  return fail(file, problems.join('; '));
-}
-
-function add<T>(map: Map<string, T>, id: string, value: T, file: string) {
-  if (map.has(id)) fail(file, `id repetido "${id}"`);
-  map.set(id, value);
+function load<T>(root: string, file: string, schema: z.ZodType<T>): T {
+  return schema.parse(JSON.parse(readFileSync(join(root, file), 'utf8').replace(/^\uFEFF/, '')));
 }
 
 export function loadCatalog(root: string): Catalog {
+  assertValid(root);
   const courses = new Map<string, Course>();
-  const units = new Map<string, Unit & { file: string }>();
-  const lessons = new Map<string, Lesson & { file: string }>();
+  const units: Unit[] = [];
+  const lessons = new Map<string, Lesson>();
   const paths = existsSync(root)
     ? readdirSync(root, { recursive: true, encoding: 'utf8' })
         .map((path) => path.replaceAll('\\', '/'))
         .sort()
     : [];
 
-  for (const file of paths.filter((p) => p.endsWith('.json'))) {
-    // Histórias e teste de nível têm formato definido em onda posterior.
-    if (/^[^/]+\/(placement\.json|stories\/.+)$/.test(file)) continue;
-    const folder = file.split('/')[0]!;
+  // Histórias e teste de nível têm formato definido em onda posterior.
+  for (const file of paths) {
     const name = file.slice(file.lastIndexOf('/') + 1);
     if (name === 'course.json') {
-      const course = read(root, file, courseSchema);
-      if (course.id !== folder) fail(file, `id deve ser "${folder}", como a pasta`);
-      add(courses, course.id, course, file);
+      const course = load(root, file, courseSchema);
+      courses.set(course.id, course);
     } else if (name === 'unit.json') {
-      const unit = read(root, file, unitSchema);
-      if (unit.course !== folder) fail(file, `course deve ser "${folder}", como a pasta`);
-      add(units, unit.id, { ...unit, file }, file);
+      units.push(load(root, file, unitSchema));
     } else if (/^lesson-\d{2}\.json$/.test(name)) {
-      const lesson = read(root, file, lessonSchema);
-      add(lessons, lesson.id, { ...lesson, file }, file);
-    } else {
-      fail(file, 'arquivo fora do formato de docs/CONTEUDO.md');
+      const lesson = load(root, file, lessonSchema);
+      lessons.set(lesson.id, lesson);
     }
-  }
-
-  const listed = new Set<string>();
-  for (const unit of units.values()) {
-    if (!courses.has(unit.course)) fail(unit.file, `falta o course.json de "${unit.course}"`);
-    for (const id of unit.lessons) {
-      if (lessons.get(id)?.unitId !== unit.id) {
-        fail(unit.file, `a lição "${id}" não existe nesta unidade`);
-      }
-      if (listed.has(id)) fail(unit.file, `lição repetida "${id}"`);
-      listed.add(id);
-    }
-  }
-  for (const lesson of lessons.values()) {
-    if (!listed.has(lesson.id)) fail(lesson.file, `"${lesson.id}" não está em nenhuma unidade`);
   }
 
   const lessonEntries = new Map(
-    [...lessons.values()].map((stored) => {
-      const lesson: Lesson & { file?: string } = { ...stored };
-      delete lesson.file;
+    [...lessons.values()].map((lesson) => {
       const version = sha256(JSON.stringify(lesson));
       return [lesson.id, entry<LessonResponse>({ lesson, version }, version)];
     }),
@@ -108,23 +79,19 @@ export function loadCatalog(root: string): Catalog {
 
   const details = new Map(
     [...courses.values()].map((course) => {
-      const ordered = [...units.values()]
+      const ordered = units
         .filter((unit) => unit.course === course.id)
         .sort(
           (a, b) =>
             course.levels.indexOf(a.level) - course.levels.indexOf(b.level) || a.order - b.order,
         )
-        .map(({ file, ...unit }) => {
-          if (!course.levels.includes(unit.level))
-            fail(file, `nível "${unit.level}" fora do curso`);
-          return {
-            ...unit,
-            lessons: unit.lessons.map((lessonId) => {
-              const { id, order, title, goal, minutes, review } = lessons.get(lessonId)!;
-              return { id, order, title, goal, minutes, review };
-            }),
-          };
-        });
+        .map((unit) => ({
+          ...unit,
+          lessons: unit.lessons.map((lessonId) => {
+            const { id, order, title, goal, minutes, review } = lessons.get(lessonId)!;
+            return { id, order, title, goal, minutes, review };
+          }),
+        }));
       return [course.id, entry<CourseDetail>({ course, units: ordered })];
     }),
   );

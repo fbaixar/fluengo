@@ -32,10 +32,17 @@ const lesson = {
   goal: 'Cumprimentar.',
   minutes: 4,
   review: 'draft',
-  vocabulary: [
-    { id: 'en-hello', target: 'hello', pt: 'olá', example: 'Hello!', examplePt: 'Olá!' },
-  ],
-  steps: Object.values(sampleSteps),
+  vocabulary: ['hello', 'bye', 'thanks', 'please', 'name'].map((word) => ({
+    id: `en-${word}`,
+    target: word,
+    pt: `pt ${word}`,
+    example: word,
+    examplePt: word,
+  })),
+  steps: [...Object.values(sampleSteps), sampleSteps.teach].map((step, i) => ({
+    ...step,
+    id: `s${String(i + 1).padStart(2, '0')}`,
+  })),
 };
 const files = {
   'en/course.json': course,
@@ -73,7 +80,7 @@ describe('catálogo por HTTP', () => {
     expect(detail.units[0]!.lessons).toEqual([expect.objectContaining({ id: lesson.id })]);
     expect(detail.units[0]!.lessons[0]).not.toHaveProperty('steps');
     const full = lessonResponseSchema.parse((await t.request('GET', `/lessons/${lesson.id}`)).body);
-    expect(full.lesson.steps).toHaveLength(9);
+    expect(full.lesson.steps).toHaveLength(10);
   });
 
   it.each(['/courses', '/courses/en', `/lessons/${lesson.id}`])(
@@ -111,18 +118,29 @@ describe('catálogo por HTTP', () => {
 
 describe('conteúdo inválido impede a partida', () => {
   const lessonFile = 'en/pre-a1/unit-01/lesson-01.json';
+  const broken = (change: object) => ({ ...files, [lessonFile]: { ...lesson, ...change } });
+  const [first, ...others] = lesson.steps;
   it.each<[string, Record<string, unknown>, RegExp]>([
     ['JSON quebrado', { ...files, [lessonFile]: '{' }, /lesson-01\.json: JSON inválido/],
     ['fora do contrato', { ...files, [lessonFile]: { ...lesson, extra: 1 } }, /lesson-01\.json/],
     ['lição que falta', { 'en/course.json': course, 'en/pre-a1/unit-01/unit.json': unit }, /l01/],
-    ['lição repetida', { ...files, 'en/pre-a1/unit-01/lesson-02.json': lesson }, /repetid/],
+    ['lição repetida', { ...files, 'en/pre-a1/unit-01/lesson-02.json': lesson }, /lesson-02/],
+    [
+      'resposta que não é uma opção',
+      broken({
+        steps: lesson.steps.map((step) => (step.id === 's04' ? { ...step, answerId: 'z' } : step)),
+      }),
+      /s04.*answerId/,
+    ],
+    ['id de passo repetido', broken({ steps: [first, first, ...others.slice(1)] }), /s01/],
+    ['lição sem passos', broken({ steps: [] }), /10 a 14 passos/],
     [
       'lição fora da unidade',
       {
         ...files,
         'en/pre-a1/unit-01/lesson-02.json': { ...lesson, id: 'en-pre-a1-u01-l02' },
       },
-      /l02/,
+      /lesson-02/,
     ],
     [
       'unidade sem curso',

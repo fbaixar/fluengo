@@ -7,6 +7,7 @@ import {
   apiErrorSchema,
   apiRoutes,
   codeRequestedResponseSchema,
+  deviceHeader,
   errorCodeSchema,
   lessonCompletedRequestSchema,
   lessonResponseSchema,
@@ -129,21 +130,34 @@ describe.each([
   ['cadastro', registrationRequestSchema, registrationConfirmSchema],
   ['recuperação de senha', passwordResetRequestSchema, passwordResetConfirmSchema],
 ] as const)('%s por código', (_name, requestSchema, confirmSchema) => {
-  const confirm = { email: user.email, code: '012345', password: 'senha-longa', client: 'web' };
+  const requestId = 'r'.repeat(43);
+  const confirm = {
+    requestId,
+    email: user.email,
+    code: '012345',
+    password: 'senha-longa',
+    client: 'web',
+  };
 
   it('pede só o e-mail e responde igual, sem usuário nem token', () => {
     expect(requestSchema.parse({ email: user.email })).toEqual({ email: user.email });
     expect(requestSchema.safeParse({ email: user.email, password: 'x' }).success).toBe(false);
-    const answer = { expiresInSeconds: 900 };
+    const answer = { expiresInSeconds: 900, requestId };
     expect(codeRequestedResponseSchema.parse(answer)).toEqual(answer);
     for (const leak of [{ user }, { token: 't' }, { exists: true }]) {
       expect(codeRequestedResponseSchema.safeParse({ ...answer, ...leak }).success).toBe(false);
     }
-    expect(codeRequestedResponseSchema.safeParse({ expiresInSeconds: 60 }).success).toBe(false);
+    expect(codeRequestedResponseSchema.safeParse({ ...answer, expiresInSeconds: 60 }).success).toBe(
+      false,
+    );
+    expect(codeRequestedResponseSchema.safeParse({ expiresInSeconds: 900 }).success).toBe(false);
   });
 
-  it('confirma com código de 6 dígitos', () => {
+  it('confirma com o pedido e o código de 6 dígitos', () => {
     expect(confirmSchema.parse(confirm)).toEqual(confirm);
+    for (const id of [undefined, 'curto', 'r'.repeat(44)]) {
+      expect(confirmSchema.safeParse({ ...confirm, requestId: id }).success).toBe(false);
+    }
     for (const code of ['12345', '1234567', 'abcdef', undefined]) {
       expect(confirmSchema.safeParse({ ...confirm, code }).success).toBe(false);
     }
@@ -175,10 +189,23 @@ describe('sessão', () => {
     expect(sessionResponseFor.web.safeParse({ user, token: 't' }).success).toBe(false);
   });
 
-  it('no Android a sessão vai como token', () => {
-    expect(sessionResponseFor.android.parse({ user, token: 't' }).token).toBe('t');
-    expect(sessionResponseFor.android.safeParse({ user }).success).toBe(false);
-    expect(sessionResponseFor.android.safeParse({ user, token: 't', x: 1 }).success).toBe(false);
+  it('no Android a sessão vai como token, com o identificador do aparelho', () => {
+    const android = { user, token: 't', deviceToken: 'd' };
+    expect(sessionResponseFor.android.parse(android)).toEqual(android);
+    expect(sessionResponseFor.android.safeParse({ user, token: 't' }).success).toBe(false);
+    expect(sessionResponseFor.android.safeParse({ ...android, x: 1 }).success).toBe(false);
+    expect(sessionResponseFor.web.safeParse({ user, deviceToken: 'd' }).success).toBe(false);
+    expect(deviceHeader).toBe('x-fluengo-device');
+  });
+
+  it('descreve sair de todos os aparelhos', () => {
+    expect(apiRoutes.logoutAll).toMatchObject({
+      method: 'DELETE',
+      path: '/sessions',
+      request: null,
+      response: null,
+      issuesSession: false,
+    });
   });
 
   it('não aceita papel enviado pelo cliente', () => {

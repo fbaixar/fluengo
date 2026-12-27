@@ -49,6 +49,32 @@ describe('configuração de produção', () => {
     expect(() => loadConfig({ ...production, [name]: value })).toThrow(name);
   });
 
+  it.each([
+    'nao-e-url',
+    'mysql://fluengo:segredo-do-banco@db/fluengo',
+    'postgres://fluengo:segredo-do-banco@:porta/fluengo',
+  ])('recusa DATABASE_URL malformada sem repetir o valor', (value) => {
+    const load = () => loadConfig({ ...production, DATABASE_URL: value });
+    expect(load).toThrow('DATABASE_URL');
+    expect(load).not.toThrow('segredo-do-banco');
+  });
+
+  it('o processo não sobe com DATABASE_URL malformada', () => {
+    const env = {
+      ...production,
+      DATABASE_URL: 'postgres://fluengo:segredo#do-banco@db/fluengo',
+      PATH: process.env.PATH ?? '',
+    };
+    const run = spawnSync(process.execPath, [join(import.meta.dirname, 'server.ts')], {
+      env,
+      encoding: 'utf8',
+      timeout: 20_000,
+    });
+    expect(run.status).toBe(1);
+    expect(run.stderr).toContain('DATABASE_URL');
+    expect(run.stderr).not.toContain('segredo');
+  });
+
   it.each(['DATABASE_URL', 'SMTP_HOST'])('o processo não sobe sem %s', (name) => {
     const env: Record<string, string> = { ...production, PATH: process.env.PATH ?? '' };
     delete env[name];
@@ -67,22 +93,25 @@ describe('configuração de produção', () => {
     });
     try {
       const secure = origin.replace('http', 'https');
-      await t.request('POST', '/account/registration', {
+      const asked = await t.request('POST', '/account/registration', {
         origin: secure,
         body: { email: 'ana@example.com' },
       });
       const done = await t.request('POST', '/account/registration/confirm', {
         origin: secure,
         body: {
+          requestId: asked.body.requestId,
           email: 'ana@example.com',
           code: await t.codeFor('ana@example.com'),
           password: 'senha-segura-1',
           client: 'web',
         },
       });
-      const [cookie] = done.headers.getSetCookie();
+      const [cookie, device] = done.headers.getSetCookie();
       expect(cookie).toMatch(/^__Host-fluengo_session=/);
       expect(cookie).toContain('Secure');
+      expect(device).toMatch(/^__Host-fluengo_device=/);
+      expect(device).toContain('Secure');
     } finally {
       await t.close();
     }

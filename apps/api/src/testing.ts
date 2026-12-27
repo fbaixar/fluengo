@@ -14,6 +14,8 @@ import type { Mail } from './mail.ts';
 export const origin = 'http://localhost:5173';
 
 export interface TestDatabase {
+  /** Só no PostgreSQL. */
+  url?: string;
   open(): Promise<Database>;
   drop(): Promise<void>;
 }
@@ -44,6 +46,7 @@ export async function createTestDatabase(persistent = false): Promise<TestDataba
   const url = new URL(server);
   url.pathname = `/${name}`;
   return {
+    url: url.href,
     open: () => openDatabase({ databaseUrl: url.href }),
     drop: () => admin(`drop database ${name} with (force)`),
   };
@@ -136,9 +139,15 @@ export async function startTestApp(options: TestAppOptions = {}) {
     return code;
   }
   async function register(email: string, password = 'senha-segura-1', client = 'web') {
-    await request('POST', '/account/registration', { body: { email } });
+    const asked = await request('POST', '/account/registration', { body: { email } });
     const reply = await request('POST', '/account/registration/confirm', {
-      body: { email, code: await codeFor(email), password, client },
+      body: {
+        requestId: asked.body.requestId,
+        email,
+        code: await codeFor(email),
+        password,
+        client,
+      },
     });
     if (reply.status !== 200) throw new Error(`cadastro falhou: ${reply.status} ${reply.text}`);
     return reply;

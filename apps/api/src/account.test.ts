@@ -1,5 +1,6 @@
 import {
   accountExportResponseSchema,
+  codeRequestedResponseSchema,
   apiErrorSchema,
   currentSessionResponseSchema,
   sessionResponseFor,
@@ -42,18 +43,23 @@ const requestCode = (kind: 'registration' | 'password-reset', email: string) =>
 const confirm = (
   kind: 'registration' | 'password-reset',
   email: string,
-  code: string,
+  { requestId, code }: { requestId: string; code: string },
   secret = password,
   client = 'web',
 ) =>
   t.request('POST', `/account/${kind}/confirm`, {
-    body: { email, code, password: secret, client },
+    body: { requestId, email, code, password: secret, client },
   });
+/** Pede um código e devolve o par que o confirma. */
+async function ask(kind: 'registration' | 'password-reset', email: string) {
+  const reply = await requestCode(kind, email);
+  return { requestId: reply.body.requestId as string, code: await t.codeFor(email) };
+}
 
 /** O que o cliente enxerga, sem o que muda a cada resposta. */
 const visible = (reply: Reply) => ({
   status: reply.status,
-  text: reply.text,
+  text: reply.text.replace(/"requestId":"[\w-]{43}"/, '"requestId":"…"'),
   headers: [...reply.headers.keys()].filter((name) => name !== 'date').sort(),
 });
 
@@ -61,10 +67,10 @@ describe('cadastro', () => {
   it('pede o código, confirma e entra na web só com cookie HttpOnly', async () => {
     const asked = await requestCode('registration', ana);
     expect(asked.status).toBe(202);
-    expect(asked.body).toEqual({ expiresInSeconds: 900 });
+    const { requestId } = codeRequestedResponseSchema.parse(asked.body);
     expect(asked.headers.getSetCookie()).toEqual([]);
 
-    const done = await confirm('registration', ana, await t.codeFor(ana));
+    const done = await confirm('registration', ana, { requestId, code: await t.codeFor(ana) });
     expect(done.status).toBe(200);
     expect(sessionResponseFor.web.parse(done.body).user).toMatchObject({
       email: ana,
@@ -105,8 +111,14 @@ describe('cadastro', () => {
     expect(notice?.text).not.toMatch(/\b\d{6}\b/);
 
     const code = await t.codeFor(bia);
-    const refusedExisting = await confirm('registration', ana, code);
-    const refusedUnknown = await confirm('registration', 'cris@example.com', code);
+    const refusedExisting = await confirm('registration', ana, {
+      requestId: existing.body.requestId,
+      code,
+    });
+    const refusedUnknown = await confirm('registration', 'cris@example.com', {
+      requestId: unknown.body.requestId,
+      code,
+    });
     expectError(refusedExisting, 400, 'INVALID_CODE');
     expect(visible(refusedExisting)).toEqual(visible(refusedUnknown));
     expect(refusedExisting.headers.getSetCookie()).toEqual([]);
@@ -127,34 +139,34 @@ describe('cadastro', () => {
 describe.each(['registration', 'password-reset'] as const)('código de %s', (kind) => {
   const prepare = async () => {
     if (kind === 'password-reset') await t.register(ana);
-    await requestCode(kind, ana);
-    return t.codeFor(ana);
+    return ask(kind, ana);
   };
 
   it('recusa código errado e esgota depois de 5 tentativas', async () => {
-    const code = await prepare();
+    const sent = await prepare();
+    const miss = { ...sent, code: wrong(sent.code) };
     for (let i = 0; i < 5; i++) {
-      expectError(await confirm(kind, ana, wrong(code), newPassword), 400, 'INVALID_CODE');
+      expectError(await confirm(kind, ana, miss, newPassword), 400, 'INVALID_CODE');
     }
-    expectError(await confirm(kind, ana, code, newPassword), 400, 'INVALID_CODE');
+    expectError(await confirm(kind, ana, sent, newPassword), 400, 'INVALID_CODE');
   });
 
   it('recusa código vencido', async () => {
-    const code = await prepare();
+    const sent = await prepare();
     t.advance(901);
-    expectError(await confirm(kind, ana, code, newPassword), 400, 'INVALID_CODE');
+    expectError(await confirm(kind, ana, sent, newPassword), 400, 'INVALID_CODE');
   });
 
   it('só vale uma vez', async () => {
-    const code = await prepare();
-    expect((await confirm(kind, ana, code, newPassword)).status).toBe(200);
-    expectError(await confirm(kind, ana, code, newPassword), 400, 'INVALID_CODE');
+    const sent = await prepare();
+    expect((await confirm(kind, ana, sent, newPassword)).status).toBe(200);
+    expectError(await confirm(kind, ana, sent, newPassword), 400, 'INVALID_CODE');
   });
 
   it('em paralelo, só uma confirmação vence', async () => {
-    const code = await prepare();
+    const sent = await prepare();
     const replies = await Promise.all(
-      Array.from({ length: 8 }, () => confirm(kind, ana, code, newPassword)),
+      Array.from({ length: 8 }, () => confirm(kind, ana, sent, newPassword)),
     );
     expect(replies.filter((r) => r.status === 200)).toHaveLength(1);
     for (const reply of replies.filter((r) => r.status !== 200)) {
@@ -162,14 +174,39 @@ describe.each(['registration', 'password-reset'] as const)('código de %s', (kin
     }
   });
 
-  it('um pedido novo invalida o anterior', async () => {
-    const first = await prepare();
-    await requestCode(kind, ana);
-    const second = await t.codeFor(ana);
-    if (first !== second) {
-      expectError(await confirm(kind, ana, first, newPassword), 400, 'INVALID_CODE');
+  it('um pedido novo não invalida o de outra pessoa nem gasta suas tentativas', async () => {
+    const mine = await prepare();
+    const theirs = await ask(kind, ana);
+    expect(theirs.requestId).not.toBe(mine.requestId);
+    for (let i = 0; i < 5; i++) {
+      const miss = { ...theirs, code: wrong(theirs.code) };
+      expectError(await confirm(kind, ana, miss, newPassword), 400, 'INVALID_CODE');
     }
+    expect((await confirm(kind, ana, mine, newPassword)).status).toBe(200);
+  });
+
+  it('dois pedidos confirmados em paralelo: um vence, o outro é recusado', async () => {
+    const first = await prepare();
+    const second = await ask(kind, ana);
+    const replies = await Promise.all(
+      [first, second].map((sent) => confirm(kind, ana, sent, newPassword)),
+    );
+    expect(replies.map((r) => r.status).sort()).toEqual([200, 400]);
+  });
+
+  it('o código não vale sem o pedido certo, e a confirmação encerra os outros pedidos', async () => {
+    const first = await prepare();
+    const second = await ask(kind, ana);
+    const crossed = { requestId: first.requestId, code: wrong(first.code) };
+    expectError(await confirm(kind, ana, crossed, newPassword), 400, 'INVALID_CODE');
+    const forged = { requestId: 'x'.repeat(43), code: second.code };
+    expectError(await confirm(kind, ana, forged, newPassword), 400, 'INVALID_CODE');
+    const missing = await t.request('POST', `/account/${kind}/confirm`, {
+      body: { email: ana, code: second.code, password: newPassword, client: 'web' },
+    });
+    expectError(missing, 400, 'VALIDATION_FAILED');
     expect((await confirm(kind, ana, second, newPassword)).status).toBe(200);
+    expectError(await confirm(kind, ana, first, newPassword), 400, 'INVALID_CODE');
   });
 });
 
@@ -250,8 +287,8 @@ describe('senha', () => {
 
   it('recuperar revoga as sessões antigas e emite uma nova', async () => {
     const old = await t.register(ana);
-    await requestCode('password-reset', ana);
-    const done = await confirm('password-reset', ana, await t.codeFor(ana), newPassword);
+    const sent = await ask('password-reset', ana);
+    const done = await confirm('password-reset', ana, sent, newPassword);
     expect(done.status).toBe(200);
     expect(await session({ cookie: old.cookie })).toBeNull();
     expect(await session({ cookie: done.cookie })).not.toBeNull();
@@ -268,9 +305,19 @@ describe('senha', () => {
     expect(existing.headers.getSetCookie()).toEqual([]);
     expect(await t.mailTo(bia)).toBeUndefined();
 
-    const code = await t.codeFor(ana);
-    const badExisting = await confirm('password-reset', ana, wrong(code), newPassword);
-    const badUnknown = await confirm('password-reset', bia, wrong(code), newPassword);
+    const code = wrong(await t.codeFor(ana));
+    const badExisting = await confirm(
+      'password-reset',
+      ana,
+      { requestId: existing.body.requestId, code },
+      newPassword,
+    );
+    const badUnknown = await confirm(
+      'password-reset',
+      bia,
+      { requestId: unknown.body.requestId, code },
+      newPassword,
+    );
     expect(visible(badExisting)).toEqual(visible(badUnknown));
   });
 });
@@ -325,16 +372,19 @@ describe('dados da pessoa', () => {
     expect(dump.users).toHaveLength(1);
     expect(dump.sessions).toHaveLength(0);
     expect(dump.verification_codes).toHaveLength(0);
+    const ids = dump.known_devices!.map((device) => device.user_id);
+    expect(ids).toEqual([dump.users![0]!.id]);
   });
 
   it('o banco guarda só hashes', async () => {
     const done = await t.register(ana, password, 'android');
-    await requestCode('password-reset', ana);
-    const code = await t.codeFor(ana);
+    const { requestId, code } = await ask('password-reset', ana);
     const dump = await t.db.dump();
     const stored = JSON.stringify(dump);
     expect(stored).not.toContain(password);
     expect(stored).not.toContain(done.body.token);
+    expect(stored).not.toContain(done.body.deviceToken);
+    expect(stored).not.toContain(requestId);
     expect(stored).not.toContain(`"${code}"`);
     expect(dump.users![0]!.password_hash).toMatch(/^scrypt\$32768\$8\$3\$/);
     expect(stored).not.toContain('127.0.0.1');
@@ -431,6 +481,35 @@ describe('proteções', () => {
     expectError(last!, 429, 'RATE_LIMITED');
   }, 30_000);
 
+  it.each([
+    ['/lessons/%zz', 400],
+    [`/lessons/${'a'.repeat(200)}`, 414],
+  ])('erro do roteador em %s também sai no formato do contrato', async (path, status) => {
+    const reply = await t.request('GET', path);
+    expectError(reply, status, 'VALIDATION_FAILED');
+    expect(reply.text).not.toContain('FST_');
+  });
+
+  it('sai mesmo com Content-Type JSON e sem corpo', async () => {
+    const { cookie } = await t.register(ana);
+    const out = await t.request('DELETE', '/session', {
+      cookie,
+      headers: { 'content-type': 'application/json' },
+    });
+    expect(out.status).toBe(204);
+    expect(await session({ cookie })).toBeNull();
+  });
+
+  it('aceita o esquema bearer em qualquer caixa', async () => {
+    const done = await t.register(ana, password, 'android');
+    for (const scheme of ['bearer', 'BEARER']) {
+      const reply = await t.request('GET', '/session', {
+        headers: { authorization: `${scheme} ${done.body.token}` },
+      });
+      expect(reply.body.user?.email).toBe(ana);
+    }
+  });
+
   it('erros saem no formato do contrato, sem detalhes internos', async () => {
     const invalid = await t.request('POST', '/account/registration', { body: { email: 'x' } });
     expectError(invalid, 400, 'VALIDATION_FAILED');
@@ -479,7 +558,8 @@ describe('log', () => {
       expectError(await logged.request('GET', '/ready'), 503, 'INTERNAL_ERROR');
       const all = lines.join('');
       expect(all).toContain('/session');
-      for (const secret of [ana, password, done.body.token, await logged.codeFor(ana)]) {
+      const { token, deviceToken } = done.body;
+      for (const secret of [ana, password, token, deviceToken, await logged.codeFor(ana)]) {
         expect(all).not.toContain(secret);
       }
     } finally {

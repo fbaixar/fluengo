@@ -67,6 +67,7 @@ const routes = {
     response: account.currentSessionResponseSchema,
   },
   logout: { method: 'DELETE', path: '/session', request: null, response: null },
+  logoutAll: { method: 'DELETE', path: '/sessions', request: null, response: null },
   courses: {
     method: 'GET',
     path: '/courses',

@@ -62,6 +62,18 @@ function origins(value: string, production: boolean): string[] {
   });
 }
 
+/** Sem repetir o valor na mensagem: ele carrega a senha do banco. */
+function databaseUrl(value: string): string {
+  const protocol = URL.canParse(value) ? new URL(value).protocol : '';
+  if (protocol !== 'postgres:' && protocol !== 'postgresql:') {
+    fail(
+      'DATABASE_URL',
+      'não é um endereço postgres:// válido (codifique caracteres especiais da senha)',
+    );
+  }
+  return value;
+}
+
 export function loadConfig(env: Env): Config {
   const production = env.NODE_ENV === 'production';
   const required = (name: string) => env[name] || fail(name, 'é obrigatória em produção');
@@ -88,7 +100,7 @@ export function loadConfig(env: Env): Config {
     production,
     host: env.HOST || '127.0.0.1',
     port: port(env, 'PORT', 3000),
-    databaseUrl: env.DATABASE_URL || undefined,
+    databaseUrl: env.DATABASE_URL ? databaseUrl(env.DATABASE_URL) : undefined,
     dataDir: env.DATA_DIR || join(repository, '.data'),
     contentDir: env.CONTENT_DIR || join(repository, 'content'),
     contentRequired: Boolean(env.CONTENT_DIR),

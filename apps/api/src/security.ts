@@ -1,5 +1,6 @@
 // scrypt para o que a pessoa digita; SHA-256 para o que já nasce aleatório.
 import { createHash, randomBytes, randomInt, scrypt, timingSafeEqual } from 'node:crypto';
+import { isIPv6 } from 'node:net';
 
 const cost = { N: 2 ** 15, r: 8, p: 3 };
 const keyLength = 32;
@@ -34,6 +35,23 @@ export async function verifySecret(secret: string, stored: string | undefined): 
   const expected = Buffer.from(hash!, 'base64');
   const key = await derive(secret, Buffer.from(salt!, 'base64'), Number(N), Number(r), Number(p));
   return timingSafeEqual(key, expected) && stored !== undefined;
+}
+
+/**
+ * O que conta como "um IP" nos limites: o próprio IPv4, ou a rede /64 em IPv6, que costuma ser
+ * de um só assinante. IPv4 escrito como IPv6 continua valendo um por endereço.
+ */
+export function ipKey(ip: string): string {
+  const address = ip.split('%', 1)[0]!;
+  if (!isIPv6(address)) return address;
+  const canonical = new URL(`http://[${address}]`).hostname.slice(1, -1);
+  const [head = '', tail = ''] = canonical.split('::');
+  const left = head ? head.split(':') : [];
+  const right = tail ? tail.split(':') : [];
+  const zeros = Array<string>(8 - left.length - right.length).fill('0');
+  const groups = [...left, ...zeros, ...right];
+  const mapped = groups.slice(0, 6).join(':') === '0:0:0:0:0:ffff';
+  return (mapped ? groups.slice(6) : groups.slice(0, 4)).join(':');
 }
 
 export const sha256 = (value: string) => createHash('sha256').update(value).digest('hex');

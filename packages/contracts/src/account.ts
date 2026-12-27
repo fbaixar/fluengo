@@ -7,6 +7,17 @@ const password = z.string().min(8).max(128);
 /** `web` recebe cookie; `android` recebe o token na resposta. */
 const client = z.enum(['web', 'android']);
 const isoDateTime = z.iso.datetime({ offset: true });
+/** 256 bits em base64url. */
+const opaqueId = z.string().regex(/^[\w-]{43}$/);
+
+/**
+ * Aparelho conhecido. Depois de uma entrada válida o servidor dá ao aparelho um identificador
+ * aleatório: na web, em cookie `HttpOnly` próprio; no Android, em `deviceToken`, que o app
+ * guarda e devolve neste cabeçalho ao entrar, pedir código e confirmar. Ele só dá ao aparelho
+ * um contador de tentativas próprio naquela conta. Não autentica nada, expira, e é revogado ao
+ * trocar ou recuperar a senha e ao sair de todos os aparelhos.
+ */
+export const deviceHeader = 'x-fluengo-device';
 
 export const userSchema = z.strictObject({
   id: text,
@@ -22,18 +33,21 @@ export const loginRequestSchema = z.strictObject({
 export const sessionResponseSchema = z.strictObject({
   user: userSchema,
   token: text.optional(),
+  deviceToken: text.optional(),
 });
 /** Na web a sessão vai só no cookie `HttpOnly`; no Android, só como token no corpo. */
 export const sessionResponseFor = {
   web: z.strictObject({ user: userSchema }),
-  android: z.strictObject({ user: userSchema, token: text }),
+  android: z.strictObject({ user: userSchema, token: text, deviceToken: text }),
 } as const;
 
 /**
  * Cadastro e recuperação de senha em dois passos. O pedido responde sempre igual (HTTP 202,
  * sem cookie nem token), exista ou não a conta; só a confirmação do código emite a sessão.
+ * O código fica preso ao `requestId` devolvido no pedido (e não à rede de quem pediu): a
+ * confirmação exige os dois. Um pedido novo não invalida o anterior nem gasta suas tentativas;
+ * uma confirmação aceita encerra os outros pedidos da mesma conta e finalidade.
  * Todo código recusado (errado, vencido, usado, esgotado ou nunca enviado) é `INVALID_CODE`.
- * Um pedido novo invalida o código anterior.
  */
 export const verificationCodePolicy = {
   digits: 6,
@@ -43,9 +57,10 @@ export const verificationCodePolicy = {
 } as const;
 export const codeRequestedResponseSchema = z.strictObject({
   expiresInSeconds: z.literal(verificationCodePolicy.ttlSeconds),
+  requestId: opaqueId,
 });
 const code = z.string().regex(/^\d{6}$/);
-const codeConfirmation = z.strictObject({ email, code, password, client });
+const codeConfirmation = z.strictObject({ requestId: opaqueId, email, code, password, client });
 
 /** Se a conta já existe, o e-mail enviado explica como entrar e não leva código. */
 export const registrationRequestSchema = z.strictObject({ email });
