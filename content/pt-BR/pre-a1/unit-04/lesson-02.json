@@ -75,13 +75,15 @@
       "id": "s02",
       "type": "teach",
       "target": "Segunda-feira",
-      "pt": "Lunes"
+      "pt": "Lunes",
+      "note": "En el habla diaria se dice solo «segunda». La sílaba «gun» es nasal."
     },
     {
       "id": "s03",
       "type": "teach",
       "target": "Terça-feira",
-      "pt": "Martes"
+      "pt": "Martes",
+      "note": "El «ç» suena como s."
     },
     {
       "id": "s04",
@@ -91,44 +93,84 @@
     },
     {
       "id": "s05",
-      "type": "teach",
-      "target": "Quinta-feira",
-      "pt": "Jueves"
+      "type": "order",
+      "pt": "La cita médica es el miércoles.",
+      "tokens": [
+        "quarta-feira",
+        "é",
+        "A",
+        "na",
+        "consulta"
+      ],
+      "answers": [
+        [
+          "A",
+          "consulta",
+          "é",
+          "na",
+          "quarta-feira"
+        ]
+      ],
+      "hint": "Empieza con el artículo y la cita; el día lleva «na».",
+      "explain": "«Na» = em + a: na quarta-feira."
     },
     {
       "id": "s06",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "El truco de los días",
+      "body": "Domingo es el primero; segunda es el segundo; quarta es el cuarto. De lunes a viernes son femeninos: na quarta-feira, na sexta-feira; sábado y domingo, masculinos: no sábado, no domingo. En el habla diaria se dice solo «segunda», «terça», «quarta»."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "Quinta-feira",
+      "pt": "Jueves",
+      "note": "En el habla diaria se dice «quinta». La sílaba «quin» es nasal."
+    },
+    {
+      "id": "s08",
       "type": "teach",
       "target": "Sexta-feira",
       "pt": "Viernes"
     },
     {
-      "id": "s07",
+      "id": "s09",
       "type": "teach",
       "target": "Sábado",
       "pt": "Sábado"
     },
     {
-      "id": "s08",
+      "id": "s10",
       "type": "teach",
       "target": "Domingo",
-      "pt": "Domingo"
-    },
-    {
-      "id": "s09",
-      "type": "tip",
-      "kind": "gramatica",
-      "title": "Días con artículo",
-      "body": "De lunes a viernes, los días son femeninos: a segunda-feira, na quarta-feira. Sábado y domingo son masculinos: no sábado, no domingo. Con «de» no se usa artículo: de segunda a sexta."
-    },
-    {
-      "id": "s10",
-      "type": "tip",
-      "kind": "pronuncia",
-      "title": "Nasal en «segunda», «quinta» y «domingo»",
-      "body": "En «segunda», «quinta» y «domingo», la sílaba fuerte es nasal: el aire sale por la nariz. En «terça», el «ç» suena como s."
+      "pt": "Domingo",
+      "note": "La sílaba «min» es nasal."
     },
     {
       "id": "s11",
+      "type": "choose",
+      "prompt": "Si domingo es el primer día de la semana, ¿cuál es el segundo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Segunda"
+        },
+        {
+          "id": "b",
+          "text": "Terça"
+        },
+        {
+          "id": "c",
+          "text": "Quinta"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Piensa en el nombre que viene de «segundo».",
+      "explain": "«Segunda» es el segundo día si la semana empieza el domingo."
+    },
+    {
+      "id": "s12",
       "type": "dialogue",
       "lines": [
         {
@@ -154,7 +196,7 @@
       ]
     },
     {
-      "id": "s12",
+      "id": "s13",
       "type": "listen",
       "target": "A consulta é na quinta-feira.",
       "prompt": "¿Cuándo es la cita?",
@@ -175,29 +217,6 @@
       "answerId": "b",
       "hint": "Escucha el día que sigue a «na».",
       "explain": "«Quinta-feira» es jueves."
-    },
-    {
-      "id": "s13",
-      "type": "order",
-      "pt": "La cita médica es el miércoles.",
-      "tokens": [
-        "quarta-feira",
-        "é",
-        "A",
-        "na",
-        "consulta"
-      ],
-      "answers": [
-        [
-          "A",
-          "consulta",
-          "é",
-          "na",
-          "quarta-feira"
-        ]
-      ],
-      "hint": "Empieza con el artículo y la cita; el día lleva «na».",
-      "explain": "«Na» = em + a: na quarta-feira."
     },
     {
       "id": "s14",
