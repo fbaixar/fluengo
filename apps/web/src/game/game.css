@@ -1,0 +1,304 @@
+/* Jogo de ligar pares: prefixo fg- e tokens de design/tokens.css. */
+.fg-game {
+  --fg-wrong-bg: #ffe0ca;
+  --fg-wrong-ink: var(--navy);
+  width: 100%;
+  max-width: 640px;
+  margin-inline: auto;
+  display: grid;
+  gap: var(--m);
+  color: var(--ink);
+  font: inherit;
+}
+
+:root[data-theme='dark'] .fg-game {
+  --fg-wrong-bg: #5c2616;
+  --fg-wrong-ink: var(--white);
+}
+
+.fg-head {
+  display: grid;
+  gap: var(--s);
+}
+
+.fg-title,
+.fg-done-title {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+
+.fg-done-title {
+  font-size: 23px;
+}
+
+.fg-title:focus,
+.fg-done-title:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.fg-meta {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--s);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.fg-progress {
+  width: 100%;
+  height: 12px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--line);
+  overflow: hidden;
+  appearance: none;
+}
+
+.fg-progress::-webkit-progress-bar {
+  background: var(--line);
+  border-radius: 20px;
+}
+
+.fg-progress::-webkit-progress-value {
+  background: var(--accent);
+  border-radius: 20px;
+}
+
+.fg-progress::-moz-progress-bar {
+  background: var(--accent);
+  border-radius: 20px;
+}
+
+.fg-note,
+.fg-status {
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.fg-status {
+  min-height: 24px;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.fg-board {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--m);
+}
+
+.fg-column {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.fg-column-title {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.fg-card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s);
+  width: 100%;
+  min-width: 44px;
+  min-height: 52px;
+  padding: 10px 12px;
+  border: 2px solid var(--edge);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    700 16px/1.25 Nunito,
+    sans-serif;
+  text-align: center;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition:
+    transform var(--motion),
+    border-color var(--motion),
+    background-color var(--motion),
+    color var(--motion);
+}
+
+.fg-card:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.fg-card:active:not(:disabled) {
+  transform: translateY(2px);
+}
+
+.fg-card:focus-visible {
+  outline: 3px dashed var(--ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--paper);
+}
+
+.fg-card:disabled {
+  cursor: default;
+  color: var(--ink);
+  opacity: 1;
+}
+
+.fg-card[data-state='selected'] {
+  border-color: var(--accent);
+  background: var(--soft);
+  color: var(--accent);
+}
+
+.fg-card[data-state='matched'] {
+  border-style: dashed;
+  border-color: var(--accent);
+  background: var(--soft);
+  color: var(--ink);
+}
+
+.fg-card[data-state='wrong'] {
+  border-color: var(--fg-wrong-ink);
+  background: var(--fg-wrong-bg);
+  color: var(--fg-wrong-ink);
+}
+
+.fg-mark {
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.fg-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  color: var(--accent);
+}
+
+.fg-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation-name: fg-draw;
+  animation-timing-function: ease-out;
+  animation-fill-mode: both;
+}
+
+@keyframes fg-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.fg-empty,
+.fg-done {
+  display: grid;
+  gap: var(--m);
+  padding: var(--l);
+  border-radius: var(--round);
+  background: var(--soft);
+}
+
+.fg-empty p,
+.fg-done p {
+  margin: 0;
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.fg-suggestion {
+  font-weight: 700;
+}
+
+.fg-primary {
+  min-width: 44px;
+  min-height: 52px;
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  background: var(--blue);
+  color: var(--white);
+  font:
+    700 16px/1.25 Nunito,
+    sans-serif;
+  cursor: pointer;
+  box-shadow: var(--lift);
+  transition: transform var(--motion);
+}
+
+:root[data-theme='dark'] .fg-primary {
+  border-color: var(--edge);
+}
+
+.fg-primary:hover {
+  transform: translateY(-2px);
+}
+
+.fg-primary:active {
+  transform: translateY(2px);
+}
+
+.fg-primary:focus-visible {
+  outline: 3px dashed var(--ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--paper);
+}
+
+@media (min-width: 760px) {
+  .fg-title {
+    font-size: 36px;
+  }
+
+  .fg-primary {
+    width: auto;
+    justify-self: start;
+    padding-inline: var(--xl);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fg-card,
+  .fg-primary {
+    transition: none;
+  }
+
+  .fg-card:hover:not(:disabled),
+  .fg-primary:hover,
+  .fg-primary:active {
+    transform: none;
+  }
+
+  .fg-line {
+    animation: none;
+  }
+}
