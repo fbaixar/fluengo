@@ -1,0 +1,306 @@
+{
+  "id": "en-es-a1-u03-l04",
+  "unitId": "en-es-a1-u03",
+  "order": 4,
+  "title": "Repaso: almuerzo con un colega",
+  "goal": "Hablar de gustos, hacer el pedido y pagar el almuerzo.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-es-can-i-have",
+      "target": "can I have…?",
+      "pt": "¿me da…?",
+      "example": "Can I have a water, please?",
+      "examplePt": "¿Me da un agua, por favor?"
+    },
+    {
+      "id": "en-es-water",
+      "target": "water",
+      "pt": "agua",
+      "example": "There is water in the kitchen.",
+      "examplePt": "Hay agua en la cocina."
+    },
+    {
+      "id": "en-es-chicken",
+      "target": "chicken",
+      "pt": "pollo",
+      "example": "Can I have a chicken sandwich, please?",
+      "examplePt": "¿Me da un sándwich de pollo, por favor?"
+    },
+    {
+      "id": "en-es-dont-like",
+      "target": "don't like",
+      "pt": "no me gusta",
+      "example": "I don't like coffee.",
+      "examplePt": "No me gusta el café."
+    },
+    {
+      "id": "en-es-id-like",
+      "target": "I'd like",
+      "pt": "quisiera (pedido educado)",
+      "example": "I'd like a tea, please.",
+      "examplePt": "Quisiera un té, por favor."
+    },
+    {
+      "id": "en-es-would-you-like",
+      "target": "would you like…?",
+      "pt": "¿quieres…? (al ofrecer)",
+      "example": "Would you like a coffee?",
+      "examplePt": "¿Quieres un café?"
+    },
+    {
+      "id": "en-es-check",
+      "target": "check",
+      "pt": "la cuenta",
+      "example": "Can I have the check, please?",
+      "examplePt": "¿Me da la cuenta, por favor?"
+    },
+    {
+      "id": "en-es-card",
+      "target": "card",
+      "pt": "tarjeta",
+      "example": "Where's my card?",
+      "examplePt": "¿Dónde está mi tarjeta?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Mateo",
+          "target": "Do you like fish, Sofía?",
+          "pt": "¿Te gusta el pescado, Sofía?"
+        },
+        {
+          "speaker": "Sofía",
+          "target": "No, I don't. I like chicken.",
+          "pt": "No. Me gusta el pollo."
+        },
+        {
+          "speaker": "Mesero",
+          "target": "Hi! Would you like the menu?",
+          "pt": "¡Hola! ¿Quieren el menú?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "No, thank you. I'd like the fish and a water, please.",
+          "pt": "No, gracias. Quisiera el pescado y un agua, por favor."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Can I have the chicken and a juice, please?",
+          "pt": "¿Me da el pollo y un jugo, por favor?"
+        },
+        {
+          "speaker": "Mesero",
+          "target": "Sure!",
+          "pt": "¡Claro!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Would you like a coffee?",
+      "prompt": "¿Qué te preguntaron?",
+      "options": [
+        {
+          "id": "a",
+          "text": "¿Quieres un café?"
+        },
+        {
+          "id": "b",
+          "text": "¿Te gusta el café?"
+        },
+        {
+          "id": "c",
+          "text": "¿Quieres un té?"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Fíjate en el comienzo de la pregunta y en la bebida.",
+      "explain": "“Would you like” ofrece algo. “Do you like” pregunta por gustos."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "El mesero pregunta “Would you like a salad?”, y sí quieres. ¿Qué respondes?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes, I am."
+        },
+        {
+          "id": "b",
+          "text": "No, thank you."
+        },
+        {
+          "id": "c",
+          "text": "Yes, please."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Te está ofreciendo algo y lo vas a aceptar.",
+      "explain": "“Yes, please” acepta una oferta con educación."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Tu colega quiere saber qué te gusta. No estás pidiendo nada, solo contando. ¿Qué dices?",
+      "options": [
+        {
+          "id": "a",
+          "text": "I'd like rice and beans, please."
+        },
+        {
+          "id": "b",
+          "text": "I like rice and beans."
+        },
+        {
+          "id": "c",
+          "text": "Would you like rice and beans?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Una frase pide, otra ofrece y otra habla de gustos.",
+      "explain": "“I like” habla de lo que te gusta en general."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Quisiera el pollo y una ensalada, por favor.",
+      "tokens": [
+        "salad",
+        "like",
+        "the",
+        "please",
+        "I'd",
+        "a",
+        "chicken",
+        "and"
+      ],
+      "answers": [
+        ["I'd", "like", "the", "chicken", "and", "a", "salad", "please"],
+        ["please", "I'd", "like", "the", "chicken", "and", "a", "salad"]
+      ],
+      "hint": "Primero decide qué palabras forman el pedido educado. Después une cada comida con su artículo.",
+      "explain": "“I'd like” hace el pedido, y “and” une los dos platos."
+    },
+    {
+      "id": "s06",
+      "type": "type",
+      "pt": "¿Me da la cuenta, por favor?",
+      "accepted": [
+        "Can I have the check, please?",
+        "Please, can I have the check?",
+        "Can I have the check?",
+        "Could I have the check, please?",
+        "Please, could I have the check?",
+        "May I have the check, please?",
+        "Can I get the check, please?",
+        "Could I get the check, please?",
+        "Can you bring me the check, please?",
+        "Could you bring me the check, please?",
+        "Can you bring the check, please?",
+        "Could you bring the check, please?",
+        "I'd like the check, please.",
+        "I would like the check, please.",
+        "Can I have the bill, please?",
+        "Could I have the bill, please?"
+      ],
+      "hint": "Recuerda cómo se pide algo al mesero con educación.",
+      "explain": "“The check” es la cuenta. Con “Can I have” y “please”, el pedido queda educado."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "¿Gusto o pedido?",
+      "body": "“I like coffee” cuenta que te gusta el café. “I'd like a coffee” pide un café ahora. En las preguntas, “Do you like…?” habla de gustos y “Would you like…?” ofrece."
+    },
+    {
+      "id": "s08",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "I like",
+          "pt": "me gusta"
+        },
+        {
+          "target": "I don't like",
+          "pt": "no me gusta"
+        },
+        {
+          "target": "I'd like",
+          "pt": "quisiera"
+        },
+        {
+          "target": "do you like…?",
+          "pt": "¿te gusta…?"
+        },
+        {
+          "target": "would you like…?",
+          "pt": "¿quieres…?"
+        }
+      ],
+      "hint": "Separa primero las preguntas de las frases sobre ti.",
+      "explain": "“I'd like” lleva la d de “would”; “I like” no. “Would you like…?” ofrece y “Do you like…?” pregunta por gustos."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Can I have a water and the check, please?",
+      "prompt": "¿Qué pidió la persona?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Un jugo y la cuenta."
+        },
+        {
+          "id": "b",
+          "text": "Un agua y el menú."
+        },
+        {
+          "id": "c",
+          "text": "Un agua y la cuenta."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Son dos pedidos: escucha lo que va antes y después de “and”.",
+      "explain": "“A water” es un agua, y “the check” es la cuenta."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "El mesero pregunta “Card or cash?”. Solo tienes tarjeta. ¿Qué respondes?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Card, please."
+        },
+        {
+          "id": "b",
+          "text": "Cash, please."
+        },
+        {
+          "id": "c",
+          "text": "No, thank you."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Él quiere saber cómo vas a pagar.",
+      "explain": "“Card” es tarjeta, y “cash” es efectivo."
+    },
+    {
+      "id": "s11",
+      "type": "speak",
+      "target": "I'd like the fish and a salad, please.",
+      "pt": "Quisiera el pescado y una ensalada, por favor.",
+      "hint": "Haz rápida la “d” de “I'd” y haz corta la “i” de “fish”.",
+      "explain": "Es un pedido completo y educado."
+    }
+  ]
+}
