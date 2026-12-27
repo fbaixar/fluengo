@@ -125,13 +125,15 @@ export function PlacementTest({ detail, onStart, onAnswer, onSkip, onChoose }: P
           Recomeçar o teste
         </button>
       ) : (
-        view.name === 'question' && (
+        view.name === 'question' &&
+        failure !== 'unavailable' && (
+          // Sem resposta por entregar, o que falhou foi o recomeço.
           <button
             type="button"
             className="pl-button"
-            onClick={guard(() => deliver(pending.current!))}
+            onClick={guard(() => (pending.current ? deliver(pending.current) : start()))}
           >
-            Enviar de novo
+            {pending.current ? 'Enviar de novo' : 'Tentar de novo'}
           </button>
         )
       )}
@@ -212,7 +214,7 @@ export function PlacementTest({ detail, onStart, onAnswer, onSkip, onChoose }: P
         </div>
         <div role="status">
           {asked && <p>Escolha uma alternativa ou toque em “Não sei”.</p>}
-          {busy && <p>Enviando…</p>}
+          {busy && <p>{pending.current ? 'Enviando…' : 'Preparando o teste…'}</p>}
         </div>
         {alert}
         <button

@@ -228,6 +228,87 @@ describe('perguntas', () => {
   });
 });
 
+describe('recomeçar depois de vencer', () => {
+  const second = '22222222-2222-4222-8222-222222222222';
+  const restarted = (): PlacementStartResponse => ({ ...question(0), attemptId: second });
+  const alertText = () => screen.getByRole('alert').textContent;
+  async function expire() {
+    const calls = setup();
+    await press('Fazer o teste');
+    calls.onAnswer.mockRejectedValueOnce(failure('NOT_FOUND'));
+    await press('Não sei');
+    return calls;
+  }
+
+  it.each([
+    ['sem conexão', new TypeError('fetch'), /Sem conexão/],
+    ['limite de uso', failure('RATE_LIMITED'), /Muitas tentativas/],
+    ['falha do servidor', failure('INTERNAL_ERROR'), /Algo deu errado/],
+  ])('%s: tentar de novo recomeça, sem enviar resposta', async (_name, error, message) => {
+    const { onStart, onAnswer } = await expire();
+    onStart.mockRejectedValueOnce(error).mockRejectedValueOnce(error);
+    onStart.mockResolvedValue(restarted());
+    await press('Recomeçar o teste');
+    expect(alertText()).toMatch(message);
+    expect(screen.queryByRole('button', { name: 'Enviar de novo' })).toBeNull();
+    await press('Tentar de novo');
+    expect(alertText()).toMatch(message);
+    await press('Tentar de novo');
+    expect(onStart).toHaveBeenCalledTimes(4);
+    expect(onAnswer).toHaveBeenCalledTimes(1);
+    expect(heading()).toBe('Pergunta 1 de até 12');
+    expect(screen.queryByRole('alert')).toBeNull();
+    await press('Não sei');
+    expect(onAnswer.mock.calls[1]![0]).toMatchObject({ attemptId: second });
+  });
+
+  it('teste indisponível ao recomeçar: não oferece reenvio, só pular', async () => {
+    const { onStart, onAnswer } = await expire();
+    onStart.mockRejectedValueOnce(failure('NOT_FOUND'));
+    await press('Recomeçar o teste');
+    expect(alertText()).toContain('não está disponível');
+    expect(screen.queryByRole('button', { name: /de novo/ })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Pular o teste' })).toBeTruthy();
+    expect(onAnswer).toHaveBeenCalledTimes(1);
+  });
+
+  it('enquanto recomeça, não diz que está enviando nem aceita outro toque', async () => {
+    const { onStart, onAnswer } = await expire();
+    let arrive!: (value: PlacementStartResponse) => void;
+    onStart.mockReturnValueOnce(new Promise((resolve) => (arrive = resolve)));
+    await press('Recomeçar o teste');
+    expect(screen.getByRole('status').textContent).toBe('Preparando o teste…');
+    await press('Não sei');
+    await press('Continuar');
+    expect(onAnswer).toHaveBeenCalledTimes(1);
+    expect(onStart).toHaveBeenCalledTimes(2);
+    await act(async () => arrive(restarted()));
+    expect(heading()).toBe('Pergunta 1 de até 12');
+  });
+
+  it('falha, vence, falha ao recomeçar, recomeça e falha de novo: cada reenvio é o certo', async () => {
+    const { onStart, onAnswer } = setup();
+    await press('Fazer o teste');
+    onAnswer
+      .mockRejectedValueOnce(new TypeError('fetch'))
+      .mockRejectedValueOnce(failure('VALIDATION_FAILED'));
+    await press('Não sei');
+    await press('Enviar de novo');
+    onStart.mockRejectedValueOnce(new TypeError('fetch')).mockResolvedValue(restarted());
+    await press('Recomeçar o teste');
+    await press('Tentar de novo');
+    onAnswer.mockRejectedValueOnce(new TypeError('fetch'));
+    await press(optionText(0));
+    await press('Continuar');
+    await press('Enviar de novo');
+    expect(onStart).toHaveBeenCalledTimes(3);
+    expect(onAnswer).toHaveBeenCalledTimes(4);
+    expect(onAnswer.mock.calls[3]![0]).toEqual(onAnswer.mock.calls[2]![0]);
+    expect(onAnswer.mock.calls[3]![0]).toMatchObject({ attemptId: second });
+    expect(heading()).toBe('Pergunta 2 de até 12');
+  });
+});
+
 describe('resultado', () => {
   async function toResult() {
     const calls = setup();

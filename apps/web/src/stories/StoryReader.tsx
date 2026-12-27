@@ -26,6 +26,13 @@ interface Props {
 
 type Delivery = 'sending' | 'saved' | 'failed';
 
+/** O sucesso só aparece depois que o envio resolve. */
+const titles: Record<Delivery, string> = {
+  sending: 'Enviando a conclusão',
+  saved: 'História concluída!',
+  failed: 'Conclusão não guardada',
+};
+
 function Reader({
   story,
   speak,
@@ -38,9 +45,14 @@ function Reader({
   const [delivery, setDelivery] = useState<Delivery>();
   /** Criado uma única vez: todo reenvio leva o mesmo `eventId`. */
   const event = useRef<StoryCompletedRequest>(undefined);
-  const { guard } = useTapGuard();
+  const { guard, arm } = useTapGuard();
 
   const send = async () => {
+    if (typeof onComplete !== 'function') {
+      setDelivery('failed');
+      arm();
+      return;
+    }
     setDelivery('sending');
     try {
       await onComplete(event.current!);
@@ -48,6 +60,8 @@ function Reader({
     } catch {
       setDelivery('failed');
     }
+    // A tela nova pode surgir sob o dedo de quem tocou duas vezes.
+    arm();
   };
 
   const next = () => {
@@ -87,7 +101,7 @@ function Reader({
       {delivery ? (
         <div className="st-done">
           <img src={flui} alt="" />
-          <Title>História concluída!</Title>
+          <Title key={delivery}>{titles[delivery]}</Title>
           <p>{story.title.pt}</p>
           {delivery === 'failed' ? (
             <>
