@@ -42,22 +42,25 @@ beforeEach(async () => {
 
 function apiSender(cookie: string, loseFirst: boolean) {
   const bodies: ReturnType<typeof syncRequestSchema.parse>[] = [];
-  let calls = 0;
+  let syncCalls = 0;
   const send = (async (input: RequestInfo | URL, init?: RequestInit) => {
-    calls += 1;
-    const body = syncRequestSchema.parse(JSON.parse(String(init?.body ?? '{}')));
-    bodies.push(body);
     const path = String(input).replace(/^\/api/, '');
+    const method = (init?.method ?? 'GET').toUpperCase();
+    const isSync = method === 'POST' && path === '/progress/sync';
+    if (isSync) {
+      syncCalls += 1;
+      bodies.push(syncRequestSchema.parse(JSON.parse(String(init?.body ?? '{}'))));
+    }
     const headers = new Headers(init?.headers);
     headers.set('cookie', cookie);
     headers.set('origin', origin);
     const response = await fetch(`${t.url}${path}`, {
-      method: init?.method ?? 'POST',
+      method,
       headers,
       ...(init?.body === undefined ? {} : { body: init.body }),
       ...(init?.signal ? { signal: init.signal } : {}),
     });
-    if (loseFirst && calls === 1) {
+    if (loseFirst && isSync && syncCalls === 1) {
       await response.text();
       throw new TypeError('resposta perdida depois de o servidor gravar');
     }

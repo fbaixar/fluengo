@@ -54,16 +54,53 @@ function testLocks(): SyncLocks {
   };
 }
 
-function fakeServer(handler?: (sent: Sent, call: number) => Response | Promise<Response>) {
+type FakeServer = {
+  send: typeof fetch;
+  sent: Sent[];
+  sessionGets: string[];
+  setSession(userId: string | null): void;
+};
+
+const serverBySend = new WeakMap<typeof fetch, FakeServer>();
+
+const sessionUser = (id: string) => ({ id, email: 'sync@example.com', role: 'user' as const });
+
+function fakeServer(
+  handler?: (sent: Sent, call: number) => Response | Promise<Response>,
+  options: {
+    session?: string | null;
+    sessionHandler?: (call: number) => Response | Promise<Response>;
+  } = {},
+): FakeServer {
   const sent: Sent[] = [];
+  const sessionGets: string[] = [];
+  let current: ReturnType<typeof sessionUser> | null = options.session
+    ? sessionUser(options.session)
+    : null;
   const send = (async (input: RequestInfo | URL, init?: RequestInit) => {
+    const url = String(input);
+    const method = (init?.method ?? 'GET').toUpperCase();
+    if (method === 'GET' && url.endsWith('/session')) {
+      sessionGets.push(url);
+      if (options.sessionHandler) return options.sessionHandler(sessionGets.length);
+      return json({ user: current });
+    }
     const body = syncRequestSchema.parse(JSON.parse(String(init?.body ?? '{}')));
-    const entry: Sent = { url: String(input), body };
+    const entry: Sent = { url, body };
     sent.push(entry);
     if (handler) return handler(entry, sent.length);
     return json(applied(body.events));
   }) as typeof fetch;
-  return { send, sent };
+  const server: FakeServer = {
+    send,
+    sent,
+    sessionGets,
+    setSession(userId) {
+      current = userId ? sessionUser(userId) : null;
+    },
+  };
+  serverBySend.set(send, server);
+  return server;
 }
 
 const created: Sync[] = [];
@@ -80,6 +117,14 @@ function makeSync(send: typeof fetch, options: Partial<SyncOptions> = {}): Sync 
     autoSync: false,
     ...options,
   });
+  const server = serverBySend.get(send);
+  if (server) {
+    const setAccount = sync.setAccount.bind(sync);
+    sync.setAccount = (userId) => {
+      server.setSession(userId);
+      setAccount(userId);
+    };
+  }
   created.push(sync);
   return sync;
 }
@@ -376,12 +421,18 @@ describe('envio do progresso guardado', () => {
       startedResolve = resolve;
     });
     let aborted = false;
+    let session = 'user-a';
     const a = doneEvent();
     const b = doneEvent();
     const sent: Sent[] = [];
     const send = (async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input);
+      const method = (init?.method ?? 'GET').toUpperCase();
+      if (method === 'GET' && url.endsWith('/session')) {
+        return json({ user: session ? sessionUser(session) : null });
+      }
       const body = syncRequestSchema.parse(JSON.parse(String(init?.body ?? '{}')));
-      sent.push({ url: String(input), body });
+      sent.push({ url, body });
       if (sent.length === 1) {
         const signal = init?.signal;
         startedResolve();
@@ -395,6 +446,11 @@ describe('envio do progresso guardado', () => {
       return json(applied(body.events));
     }) as typeof fetch;
     const sync = makeSync(send);
+    const setAccount = sync.setAccount.bind(sync);
+    sync.setAccount = (userId) => {
+      session = userId ?? '';
+      setAccount(userId);
+    };
     sync.setAccount('user-a');
     sync.enqueue(a);
     const pA = sync.flush();
@@ -576,6 +632,258 @@ describe('envio do progresso guardado', () => {
   });
 });
 
+describe('correções da revisão do coordenador', () => {
+  it('progresso de visitante fica preso à primeira conta e eventos novos ficam livres', async () => {
+    const storage = memoryStorage();
+    const guest = createGuestStore(storage);
+    guest.recordAnswer(answerEvent());
+    guest.recordAnswer(answerEvent());
+    const oldIds = guest
+      .syncBatches()
+      .flatMap((batch) => batch.events)
+      .map((event) => event.eventId);
+    const server = fakeServer((entry, call) => {
+      if (call === 1) throw new TypeError('resposta perdida depois de gravar');
+      return json(applied(entry.body.events));
+    });
+    const sync = makeSync(server.send, { storage, guestStore: guest });
+    sync.setAccount('user-a');
+    const lost = await sync.flush();
+    expect(lost).toMatchObject({ status: 'failed', pending: 2, failure: 'network' });
+    expect(server.sent).toHaveLength(1);
+    expect(server.sent[0]!.body.guest).toBe(true);
+    expect(server.sent[0]!.body.events.map((event) => event.eventId)).toEqual(oldIds);
+    expect(guest.syncBatches()).toEqual([]);
+    expect(sync.getState().pending).toBe(2);
+
+    sync.setAccount(null);
+    guest.recordAnswer(answerEvent());
+    const newId = guest
+      .syncBatches()
+      .flatMap((batch) => batch.events)
+      .map((event) => event.eventId)
+      .find((id) => !oldIds.includes(id))!;
+    sync.setAccount('user-b');
+    const forB = await sync.flush();
+    expect(forB).toMatchObject({ status: 'idle', pending: 0 });
+    expect(server.sent).toHaveLength(2);
+    expect(server.sent[1]!.body.guest).toBe(true);
+    expect(server.sent[1]!.body.events.map((event) => event.eventId)).toEqual([newId]);
+
+    sync.setAccount('user-a');
+    expect(sync.getState().pending).toBe(2);
+    const forA = await sync.flush();
+    expect(forA).toMatchObject({ status: 'idle', pending: 0 });
+    expect(server.sent).toHaveLength(3);
+    expect(server.sent[2]!.body.events.map((event) => event.eventId)).toEqual(oldIds);
+  });
+
+  it('sem gravar a posse do visitante, não envia e mostra falha de armazenamento', async () => {
+    const storage = memoryStorage();
+    const guest = createGuestStore(storage);
+    guest.recordAnswer(answerEvent());
+    const originalSet = storage.setItem.bind(storage);
+    let full = false;
+    storage.setItem = (key, value) => {
+      if (full && key === syncStorageKey) throw new Error('QuotaExceededError');
+      originalSet(key, value);
+    };
+    const server = fakeServer();
+    const sync = makeSync(server.send, { storage, guestStore: guest });
+    sync.setAccount('user-1');
+    full = true;
+    const blocked = await sync.flush();
+    expect(server.sent).toHaveLength(0);
+    expect(blocked).toMatchObject({
+      status: 'failed',
+      pending: 1,
+      saved: false,
+      failure: 'storage',
+    });
+    expect(guest.syncBatches()[0]!.events).toHaveLength(1);
+
+    const again = await sync.flush();
+    expect(server.sent).toHaveLength(0);
+    expect(again).toMatchObject({
+      status: 'failed',
+      pending: 1,
+      saved: false,
+      failure: 'storage',
+    });
+
+    full = false;
+    const done = await sync.flush();
+    expect(done).toMatchObject({ status: 'idle', pending: 0, saved: true });
+    expect(server.sent).toHaveLength(1);
+    expect(server.sent[0]!.body.guest).toBe(true);
+    expect(guest.syncBatches()).toEqual([]);
+  });
+
+  it('queda entre copiar e remover não perde nem deixa outra conta pegar o visitante', async () => {
+    const storage = memoryStorage();
+    const guest = createGuestStore(storage);
+    guest.recordAnswer(answerEvent());
+    const eventId = guest.syncBatches()[0]!.events[0]!.eventId;
+    const originalSet = storage.setItem.bind(storage);
+    let failGuest = false;
+    storage.setItem = (key, value) => {
+      if (failGuest && key === guestStorageKey) throw new Error('QuotaExceededError');
+      originalSet(key, value);
+    };
+    const server = fakeServer((entry, call) => {
+      if (call === 1) throw new TypeError('resposta perdida');
+      return json(applied(entry.body.events));
+    });
+    const sync = makeSync(server.send, { storage, guestStore: guest });
+    sync.setAccount('user-a');
+    failGuest = true;
+    const lost = await sync.flush();
+    expect(lost).toMatchObject({ status: 'failed', pending: 1, failure: 'network' });
+    expect(server.sent).toHaveLength(1);
+    expect(guest.syncBatches()[0]!.events[0]!.eventId).toBe(eventId);
+
+    sync.setAccount('user-b');
+    const forB = await sync.flush();
+    expect(forB).toMatchObject({ status: 'idle', pending: 0 });
+    expect(server.sent).toHaveLength(1);
+
+    sync.setAccount('user-a');
+    expect(sync.getState().pending).toBe(1);
+    const forA = await sync.flush();
+    expect(forA).toMatchObject({ status: 'idle', pending: 0 });
+    expect(server.sent).toHaveLength(2);
+    expect(server.sent[1]!.body.events.map((event) => event.eventId)).toEqual([eventId]);
+  });
+
+  it('troca de sessão em outra aba pausa com account-changed sem enviar nem perder', async () => {
+    const storage = memoryStorage();
+    const server = fakeServer();
+    const sync = makeSync(server.send, { storage });
+    sync.setAccount('user-a');
+    const event = doneEvent();
+    sync.enqueue(event);
+    server.setSession('user-b');
+    const blocked = await sync.flush();
+    expect(server.sent).toHaveLength(0);
+    expect(blocked).toMatchObject({
+      status: 'failed',
+      pending: 1,
+      saved: true,
+      failure: 'account-changed',
+    });
+    expect(blocked.retryAt).toBeNull();
+    const saved = JSON.parse(storage.getItem(syncStorageKey)!) as {
+      owners: { ownerId: string; events: SyncEvent[] }[];
+    };
+    expect(saved.owners.find((queue) => queue.ownerId === 'user-a')!.events).toHaveLength(1);
+
+    server.setSession('user-a');
+    sync.setAccount('user-a');
+    await sync.flush();
+    expect(server.sent).toHaveLength(1);
+    expect(server.sent[0]!.body.events.map((item) => item.eventId)).toEqual([event.eventId]);
+    expect(sync.getState()).toMatchObject({ status: 'idle', pending: 0 });
+  });
+
+  it('confirma GET /session antes de cada lote', async () => {
+    const server = fakeServer();
+    const sync = makeSync(server.send);
+    sync.setAccount('user-1');
+    for (let index = 0; index < 201; index++) sync.enqueue(doneEvent());
+    const done = await sync.flush();
+    expect(done).toMatchObject({ status: 'idle', pending: 0 });
+    expect(server.sent).toHaveLength(2);
+    expect(server.sessionGets).toHaveLength(2);
+  });
+
+  it('voltar online não antecipa Retry-After de 429 nem de 503', async () => {
+    for (const [status, code, failure] of [
+      [429, 'RATE_LIMITED', 'rate-limit'],
+      [503, 'INTERNAL_ERROR', 'server'],
+    ] as const) {
+      vi.useFakeTimers();
+      const online = new EventTarget();
+      const server = fakeServer((entry, call) =>
+        call === 1
+          ? json({ error: { code, message: 'Espere' } }, status, { 'retry-after': '30' })
+          : json(applied(entry.body.events)),
+      );
+      const sync = makeSync(server.send, { autoSync: true, onlineTarget: online });
+      sync.setAccount('user-1');
+      sync.enqueue(doneEvent());
+      const first = await sync.flush();
+      expect(first).toMatchObject({ status: 'failed', failure });
+      const retryAt = first.retryAt!;
+      expect(retryAt).not.toBeNull();
+
+      online.dispatchEvent(new Event('online'));
+      await vi.advanceTimersByTimeAsync(1);
+      expect(server.sent).toHaveLength(1);
+      expect(sync.getState()).toMatchObject({ failure, retryAt });
+      await vi.advanceTimersByTimeAsync(29_998);
+      expect(server.sent).toHaveLength(1);
+      await vi.advanceTimersByTimeAsync(2);
+      expect(server.sent).toHaveLength(2);
+      sync.dispose();
+      vi.useRealTimers();
+    }
+  });
+
+  it('voltar online antecipa a espera de falha de rede', async () => {
+    vi.useFakeTimers();
+    const online = new EventTarget();
+    const server = fakeServer((entry, call) => {
+      if (call === 1) throw new TypeError('rede caiu');
+      return json(applied(entry.body.events));
+    });
+    const sync = makeSync(server.send, { autoSync: true, onlineTarget: online });
+    sync.setAccount('user-1');
+    sync.enqueue(doneEvent());
+    const first = await sync.flush();
+    expect(first).toMatchObject({ status: 'failed', failure: 'network' });
+    expect(server.sent).toHaveLength(1);
+    await vi.advanceTimersByTimeAsync(100);
+    online.dispatchEvent(new Event('online'));
+    await vi.advanceTimersByTimeAsync(1);
+    expect(server.sent).toHaveLength(2);
+    expect(sync.getState()).toMatchObject({ status: 'idle', pending: 0 });
+  });
+
+  it('tempo limite vale até o fim do corpo e libera a trava', async () => {
+    let hang = true;
+    const send = (async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input);
+      const method = (init?.method ?? 'GET').toUpperCase();
+      if (method === 'GET' && url.endsWith('/session')) {
+        return json({ user: sessionUser('user-1') });
+      }
+      const body = syncRequestSchema.parse(JSON.parse(String(init?.body ?? '{}')));
+      if (hang) {
+        return {
+          status: 200,
+          ok: true,
+          headers: new Headers(),
+          json: () => new Promise<unknown>(() => {}),
+        } as unknown as Response;
+      }
+      return json(applied(body.events));
+    }) as typeof fetch;
+    const sync = makeSync(send, { requestTimeoutMs: 25 });
+    sync.setAccount('user-1');
+    sync.enqueue(doneEvent());
+    const result = await Promise.race([
+      sync.flush(),
+      new Promise<'hung'>((resolve) => setTimeout(() => resolve('hung'), 250)),
+    ]);
+    expect(result).not.toBe('hung');
+    expect(result).toMatchObject({ status: 'failed', pending: 1, failure: 'network' });
+    hang = false;
+    const done = await sync.flush();
+    expect(done).toMatchObject({ status: 'idle', pending: 0 });
+    expect(sync.getState().pending).toBe(0);
+  });
+});
+
 async function twoTabs(useWebLocks: boolean) {
   const storage = memoryStorage();
   const guest1: GuestStore = createGuestStore(storage);
@@ -592,7 +900,12 @@ async function twoTabs(useWebLocks: boolean) {
   let active = 0;
   let maxActive = 0;
   const bodies: SyncEvent[][] = [];
-  const send = (async (_input: RequestInfo | URL, init?: RequestInit) => {
+  const send = (async (input: RequestInfo | URL, init?: RequestInit) => {
+    const url = String(input);
+    const method = (init?.method ?? 'GET').toUpperCase();
+    if (method === 'GET' && url.endsWith('/session')) {
+      return json({ user: sessionUser('user-1') });
+    }
     calls += 1;
     active += 1;
     maxActive = Math.max(maxActive, active);
