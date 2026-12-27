@@ -1,33 +1,32 @@
 // Valida content/: formato, IDs, ordem, referências e regras contáveis de docs/CONTEUDO.md.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { courseSchema, lessonSchema, unitSchema } from '@fluengo/contracts';
-import type { Lesson, Step, Unit, Vocabulary } from '@fluengo/contracts';
+import { courseSchema, lessonSchema, storySchema, unitSchema } from '@fluengo/contracts';
+import { placementBankSchema } from '@fluengo/contracts/placement-bank';
+import type { Lesson, Level, Step, Unit, Vocabulary } from '@fluengo/contracts';
 import { z } from 'zod';
+import { checkPlacement } from './placement.ts';
+import { checkStep, hasRepeated, plain, two } from './shared.ts';
+import type { CourseInfo, Fail, Problem, UnitInfo } from './shared.ts';
+import { checkStory } from './story.ts';
 
-export interface Problem {
-  file: string;
-  step?: string;
-  reason: string;
-}
+export type { Problem } from './shared.ts';
+
 export interface Report {
   files: number;
   errors: Problem[];
 }
 
-type Fail = (reason: string, step?: string) => void;
-
-const ptBr = z.locales.pt().localeError;
-const two = (n: number) => String(n).padStart(2, '0');
-/** Compara texto sem maiúsculas nem pontuação. */
-const plain = (value: string) =>
-  value
-    .normalize('NFC')
-    .toLowerCase()
-    .replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ')
-    .trim();
-const hasRepeated = (values: string[]) => new Set(values).size !== values.length;
-
+const ptDefault = z.locales.pt().localeError;
+const ptBr: z.core.$ZodErrorMap = (issue) => {
+  if (issue.input === undefined && ['invalid_type', 'invalid_value'].includes(issue.code!)) {
+    return 'campo obrigatório ausente';
+  }
+  if (issue.code === 'too_small' && issue.origin === 'string') {
+    return 'texto vazio; escreva o texto ou remova o campo';
+  }
+  return ptDefault(issue);
+};
 function listJson(root: string): string[] {
   if (!existsSync(root)) return [];
   return readdirSync(root, { recursive: true, encoding: 'utf8' })
@@ -87,7 +86,8 @@ export function checkContent(root: string): Report {
     if (unitDir) unitDirs.add(`${course}/${unitDir}`);
   }
 
-  const levels = new Map<string, string[]>();
+  const levels = new Map<string, Level[]>();
+  const units = new Map<string, UnitInfo[]>();
   for (const id of courses) {
     const file = `${id}/course.json`;
     if (!paths.includes(file)) {
@@ -125,7 +125,7 @@ export function checkContent(root: string): Report {
       if (unit.course !== course) fail(`course: deve ser "${course}", como a pasta`);
       if (unit.level !== level) fail(`level: deve ser "${level}", como a pasta`);
       if (unit.order !== number) fail(`order: deve ser ${number}, como a pasta`);
-      if (levels.get(course)?.includes(level) === false) {
+      if (levels.get(course)?.includes(level as Level) === false) {
         fail(`level: "${level}" não está em levels do course.json`);
       }
       unit.lessons.forEach((id, i) => {
@@ -160,6 +160,30 @@ export function checkContent(root: string): Report {
       checkVocabulary(lesson, isReview, vocabulary, targets, fail);
       checkSteps(lesson.steps, fail);
     }
+
+    if (unit) {
+      const list = units.get(course) ?? [];
+      units.set(course, list);
+      list.push({
+        id: unit.id,
+        level: level as Level,
+        lessonIds: unit.lessons,
+        taught: new Set(targets),
+      });
+    }
+  }
+
+  // Histórias e teste de nível, depois das lições, de que dependem.
+  for (const id of courses) {
+    const course: CourseInfo = { id, levels: levels.get(id) ?? [], units: units.get(id) ?? [] };
+    if (!levels.has(id)) continue;
+    for (const file of paths.filter((p) => p.startsWith(`${id}/stories/`))) {
+      const story = parse(storySchema, file);
+      if (story) checkStory(story, file.slice(`${id}/stories/`.length, -5), course, failAt(file));
+    }
+    const file = `${id}/placement.json`;
+    const bank = parse(placementBankSchema, file);
+    if (bank) checkPlacement(bank, course, failAt(file));
   }
 
   return { files: paths.length, errors };
@@ -229,41 +253,5 @@ function checkSteps(steps: Step[], fail: Fail) {
   });
   if (positions.length >= 3 && new Set(positions).size === 1) {
     fail('varie a posição da resposta correta em choose e listen');
-  }
-}
-
-function checkStep(step: Step, fail: (reason: string) => void) {
-  if ((step.type === 'speak' || step.type === 'listen') && /…|\.{3}/.test(step.target)) {
-    fail('target: não use reticências, o áudio e a fala precisam da frase completa');
-  }
-  switch (step.type) {
-    case 'choose':
-    case 'listen':
-      if (hasRepeated(step.options.map((o) => o.id))) fail('options: id repetido');
-      if (hasRepeated(step.options.map((o) => plain(o.text)))) fail('options: texto repetido');
-      if (!step.options.some((o) => o.id === step.answerId)) {
-        fail(`answerId: "${step.answerId}" não é uma das opções`);
-      }
-      return;
-    case 'order':
-      for (const answer of step.answers) {
-        const left = [...step.tokens];
-        for (const token of answer) {
-          const at = left.indexOf(token);
-          if (at < 0) {
-            fail(`answers: falta o token "${token}" em tokens`);
-            break;
-          }
-          left.splice(at, 1);
-        }
-        if (answer.join('\n') === step.tokens.join('\n')) {
-          fail('tokens: devem vir embaralhados, não na ordem de uma resposta');
-        }
-      }
-      return;
-    case 'match':
-      for (const side of ['target', 'pt'] as const) {
-        if (hasRepeated(step.pairs.map((p) => plain(p[side])))) fail(`pairs: ${side} repetido`);
-      }
   }
 }

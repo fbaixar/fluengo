@@ -3,6 +3,7 @@ import * as account from './account.ts';
 import * as catalog from './catalog.ts';
 import * as progress from './progress.ts';
 import * as placement from './placement.ts';
+import * as story from './story.ts';
 
 export const healthResponseSchema = z.strictObject({ status: z.literal('ok') });
 
@@ -85,6 +86,18 @@ const routes = {
     path: '/lessons/:lessonId',
     request: null,
     response: catalog.lessonResponseSchema,
+  },
+  stories: {
+    method: 'GET',
+    path: '/courses/:courseId/stories',
+    request: null,
+    response: story.storiesResponseSchema,
+  },
+  story: {
+    method: 'GET',
+    path: '/stories/:storyId',
+    request: null,
+    response: story.storyResponseSchema,
   },
   startPlacement: {
     method: 'POST',

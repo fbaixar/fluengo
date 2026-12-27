@@ -4,7 +4,8 @@
 - `content/<curso>/course.json`
 - `content/<curso>/<nivel>/unit-01/unit.json`
 - `content/<curso>/<nivel>/unit-01/lesson-01.json`
-- `content/<curso>/stories/<slug>.json` e `content/<curso>/placement.json` (formatos definidos em onda posterior)
+- `content/<curso>/stories/<slug>.json` (ver [Histórias](#histórias))
+- `content/<curso>/placement.json` (ver [Teste de nível](#teste-de-nível))
 
 `<curso>` é `en` ou `es-CO`. `<nivel>` é `pre-a1` ou `a1`. UTF-8, 2 espaços, sem campos extras.
 
@@ -51,6 +52,71 @@ Todo passo tem `id` (`s01`, `s02`...) e `type`. Exercícios têm `hint` (uma pis
 - A correção ignora maiúsculas, pontuação e espaços extras. Acentos e `ñ` importam para o ensino, mas a falta deles gera aviso, não erro.
 - A última lição de cada unidade é revisão e não traz conteúdo novo.
 - Português brasileiro natural, situações adultas do dia a dia, sem estereótipos. Tudo original.
+
+## Histórias
+Um arquivo por história: `content/<curso>/stories/<slug>.json`, com slug em minúsculas, sem acento, com hífens. A tela mostra uma conversa em balões com o Flui ao lado, então o JSON leva só texto: sem HTML, cor, imagem ou posição.
+
+```json
+{ "id": "en-story-the-key", "course": "en", "level": "pre-a1", "fromUnitId": "en-pre-a1-u04",
+  "title": { "target": "The key", "pt": "A chave" },
+  "summary": "Nina procura a chave.", "minutes": 3, "review": "draft",
+  "characters": [{ "id": "nina", "name": "Nina", "role": "Dona da chave" }],
+  "glossary": [{ "target": "door", "pt": "porta" }],
+  "scenes": [{ "id": "c01",
+    "lines": [
+      { "speaker": "narration", "target": "Nina is at the door.", "pt": "Nina está na porta." },
+      { "speaker": "nina", "target": "Where's my key?", "pt": "Cadê a minha chave?" }],
+    "question": { "id": "s01", "type": "choose", "prompt": "O que Nina procura?",
+      "options": [{ "id": "a", "text": "A bolsa" }, { "id": "b", "text": "A chave" }],
+      "answerId": "b", "hint": "Releia a pergunta dela.", "explain": "Key é chave." } }] }
+```
+
+| Campo | Regra |
+|---|---|
+| `id` | `<curso>-story-<slug>`. Não muda depois de publicada |
+| `fromUnitId` | Unidade, do mesmo nível, depois da qual o aluno consegue ler |
+| `speaker` | `id` de um personagem ou `narration`. Todo personagem tem ao menos uma fala |
+| `say` | Opcional: o que o áudio pronuncia, só quando difere de `target` |
+| `question` | Opcional em cada cena, ao menos uma na história. Passo `choose` ou `listen`, igual ao das lições, com `id` em sequência (`s01`, `s02`) |
+| `glossary` | Até 10 palavras novas, que aparecem nas falas e não foram ensinadas até `fromUnitId` |
+
+O `content:check` também recusa HTML em qualquer texto e `listen` com frase que não está nas falas da cena. No glossário, o artigo não conta: se "a key" já foi ensinada, "key" não é palavra nova.
+
+A API responde `{ story, version }`, com o SHA-256 da história servida, como nas lições; o autor não escreve `version` no arquivo.
+
+Limites por nível (conta as palavras de `target`):
+
+| Nível | Falas | Palavras | Palavras por fala | `minutes` |
+|---|---|---|---|---|
+| `pre-a1` | 24 | 150 | 12 | 5 |
+| `a1` | 40 | 350 | 20 | 8 |
+
+Para autores: use o que as lições até `fromUnitId` ensinam e deixe o resto no glossário (cognatos evidentes podem ficar de fora). Situação cotidiana de adulto, humor leve, um problema e um final. A pergunta cobra o que acabou de ser lido, não conhecimento de fora. `ai-reviewed` só depois de reler como aluno e como professor.
+
+## Teste de nível
+`content/<curso>/placement.json` é o banco de perguntas. **Tem as respostas e fica só no servidor:** não sirva o arquivo nem o importe no site ou no app. O tipo dele está em `@fluengo/contracts/placement-bank`, fora do índice do pacote; para o cliente vai apenas o resultado de `toPlacementQuestion`.
+
+```json
+{ "course": "en", "review": "draft",
+  "bands": [{ "level": "pre-a1", "startLessonId": "en-pre-a1-u01-l01",
+    "questions": [{ "questionId": "en-p001", "unitId": "en-pre-a1-u01",
+      "prompt": "Você chega ao trabalho de manhã. O que diz?",
+      "options": [{ "id": "a", "text": "Good morning!" }, { "id": "b", "text": "Good night!" },
+        { "id": "c", "text": "Goodbye!" }],
+      "answerId": "a" }] }] }
+```
+
+- Faixas em ordem de estudo, da mais fácil à mais difícil. `startLessonId` é onde o aluno começa se aquela for a primeira faixa que ele não domina; a primeira faixa começa na primeira lição do curso.
+- Ao menos uma faixa por nível e no máximo 15 (o teste tem até 12 perguntas). Hoje há uma faixa por unidade.
+- Ao menos 6 perguntas por faixa: o teste gasta até 3 e um reteste pode ser todo novo.
+- Cada unidade tem ao menos uma pergunta, na faixa que a cobre (`unitId`).
+- `questionId` começa com o curso e nunca é reaproveitado. Enunciados não se repetem.
+- 3 ou 4 opções, com ids `a`, `b`, `c`, `d` nesta ordem, uma única correta, em posição variada.
+
+- Não escreva "Não sei" nas opções. A tela mostra essa escolha sempre, separada das alternativas e sem texto que desanime; o cliente envia `{ "dontKnow": true }` no lugar de `optionId`, e conta como erro.
+- **Reteste:** a API evita as perguntas da tentativa anterior da pessoa no curso, enquanto houver outras na faixa. Retira-as das faixas antes de chamar `nextPlacement`; se a faixa ficar com menos de 3, devolve algumas.
+
+Para autores: o enunciado não pode trazer a resposta nem a tradução dela, e saudação tem de combinar com a hora da cena. O enunciado se entende sozinho, em português, e cobra só o que a unidade ensina. Alternativas plausíveis, mas nenhuma que um falante também aceitaria. Ao criar uma unidade, crie a faixa dela no mesmo PR.
 
 ## Espanhol colombiano
 - `usted` e `tú` desde o início, explicando que variam por região e relação; `vos` só como reconhecimento (Medellín, Cali).
