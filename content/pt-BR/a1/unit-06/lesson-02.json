@@ -39,8 +39,8 @@
       "id": "pt-BR-v214",
       "target": "Te busco às sete",
       "pt": "Paso por ti a las siete",
-      "example": "Te busco às sete, pode ser?",
-      "examplePt": "Paso por ti a las siete, ¿puede ser?"
+      "example": "Te busco às sete, em casa.",
+      "examplePt": "Paso por ti a las siete, en casa."
     },
     {
       "id": "pt-BR-v215",
@@ -53,8 +53,8 @@
       "id": "pt-BR-v216",
       "target": "Na porta do cinema",
       "pt": "En la puerta del cine",
-      "example": "Te busco na porta do cinema.",
-      "examplePt": "Paso por ti en la puerta del cine."
+      "example": "Te espero na porta do cinema.",
+      "examplePt": "Te espero en la puerta del cine."
     }
   ],
   "steps": [
@@ -80,7 +80,7 @@
     {
       "id": "s04",
       "type": "choose",
-      "prompt": "Quieres saber si la otra persona se anima. ¿Qué preguntas?",
+      "prompt": "¿Cómo dices «¿te animas?»?",
       "options": [
         {
           "id": "a",
@@ -128,7 +128,8 @@
       "id": "s09",
       "type": "teach",
       "target": "Na porta do cinema",
-      "pt": "En la puerta del cine"
+      "pt": "En la puerta del cine",
+      "note": "«Te espero» significa te espero; «na porta do cinema» es en la puerta del cine."
     },
     {
       "id": "s10",
@@ -153,8 +154,8 @@
         },
         {
           "speaker": "Lívia",
-          "target": "Vamos! Às sete?",
-          "pt": "¡Vamos! ¿A las siete?"
+          "target": "Vamos! Te busco às sete, em casa?",
+          "pt": "¡Vamos! ¿Paso por ti a las siete en casa?"
         },
         {
           "speaker": "Mateo",
@@ -163,16 +164,21 @@
         },
         {
           "speaker": "Lívia",
-          "target": "Pode ser. A gente passa pelo centro?",
-          "pt": "Puede ser. ¿Pasamos por el centro?"
+          "target": "Pode ser. Te busco às oito, em casa.",
+          "pt": "Puede ser. Paso por ti a las ocho en casa."
         },
         {
           "speaker": "Mateo",
-          "target": "Passa. Te busco às oito, na porta do cinema?",
-          "pt": "Sí. ¿Paso por ti a las ocho en la puerta del cine?"
+          "target": "E a gente passa pelo centro?",
+          "pt": "¿Y pasamos por el centro?"
         },
         {
           "speaker": "Lívia",
+          "target": "Passa. Combinado!",
+          "pt": "Sí. ¡Trato hecho!"
+        },
+        {
+          "speaker": "Mateo",
           "target": "Combinado!",
           "pt": "¡Trato hecho!"
         }
@@ -181,16 +187,16 @@
     {
       "id": "s12",
       "type": "listen",
-      "target": "Te busco às sete na porta do cinema.",
+      "target": "Te busco às oito, em casa.",
       "prompt": "¿Dónde y a qué hora se encuentran?",
       "options": [
         {
           "id": "a",
-          "text": "A las siete en la puerta del cine"
+          "text": "A las ocho en casa"
         },
         {
           "id": "b",
-          "text": "A las seis en el centro"
+          "text": "A las ocho en la puerta del cine"
         },
         {
           "id": "c",
@@ -199,7 +205,7 @@
       ],
       "answerId": "a",
       "hint": "Escucha la hora y el lugar que se mencionan.",
-      "explain": "«Às sete» es a las siete; «na porta do cinema» es en la puerta del cine."
+      "explain": "«Às oito» es a las ocho; «em casa» es en casa."
     },
     {
       "id": "s13",
@@ -210,7 +216,9 @@
         "Vamos",
         "sábado",
         "ao",
-        "no"
+        "no",
+        "No",
+        "vamos"
       ],
       "answers": [
         [
@@ -219,6 +227,13 @@
           "cinema",
           "no",
           "sábado"
+        ],
+        [
+          "No",
+          "sábado",
+          "vamos",
+          "ao",
+          "cinema"
         ]
       ],
       "hint": "Empieza por la invitación y termina por el día.",
