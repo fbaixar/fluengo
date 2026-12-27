@@ -1,0 +1,230 @@
+{
+  "id": "es-co-pre-a1-u04-l01",
+  "unitId": "es-co-pre-a1-u04",
+  "order": 1,
+  "title": "O relógio da estação",
+  "goal": "Pergunte as horas.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-co-v052",
+      "target": "¿qué hora es?",
+      "pt": "que horas são?",
+      "example": "Señor, ¿qué hora es?",
+      "examplePt": "Senhor, que horas são?"
+    },
+    {
+      "id": "es-co-v053",
+      "target": "es la una",
+      "pt": "é uma hora",
+      "example": "Es la una en punto.",
+      "examplePt": "É uma em ponto."
+    },
+    {
+      "id": "es-co-v054",
+      "target": "son las dos",
+      "pt": "são duas horas",
+      "example": "Son las dos y media.",
+      "examplePt": "São duas e meia."
+    },
+    {
+      "id": "es-co-v055",
+      "target": "y media",
+      "pt": "e meia",
+      "example": "Es la una y media.",
+      "examplePt": "É uma e meia."
+    },
+    {
+      "id": "es-co-v056",
+      "target": "en punto",
+      "pt": "em ponto",
+      "example": "Son las dos en punto.",
+      "examplePt": "São duas em ponto."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "¿qué hora es?",
+      "pt": "que horas são?",
+      "note": "Na Colômbia, também se ouve muito ¿Qué horas son?"
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "es la una",
+      "pt": "é uma hora"
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "son las dos",
+      "pt": "são duas horas"
+    },
+    {
+      "id": "s04",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Es ou son",
+      "body": "Para uma hora, diga es la una. Para duas, três e as demais horas no relógio de 12 horas, use son las seguido do número."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "y media",
+      "pt": "e meia"
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "en punto",
+      "pt": "em ponto"
+    },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Sara",
+          "target": "Señor, ¿qué hora es?",
+          "pt": "Senhor, que horas são?"
+        },
+        {
+          "speaker": "Germán",
+          "target": "Son las dos y media.",
+          "pt": "São duas e meia."
+        },
+        {
+          "speaker": "Sara",
+          "target": "¿Las dos y media? Gracias.",
+          "pt": "Duas e meia? Obrigada."
+        },
+        {
+          "speaker": "Germán",
+          "target": "Con gusto.",
+          "pt": "Por nada."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "Es la una y media.",
+      "prompt": "Que horas você ouviu?",
+      "options": [
+        {
+          "id": "a",
+          "text": "12h30"
+        },
+        {
+          "id": "b",
+          "text": "1h30"
+        },
+        {
+          "id": "c",
+          "text": "2h30"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Ouça a hora antes de y media.",
+      "explain": "Es la una é uma hora, e y media acrescenta meia hora."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "O relógio da estação marca exatamente 2h00. Qual frase combina?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Son las dos en punto."
+        },
+        {
+          "id": "b",
+          "text": "Es la una en punto."
+        },
+        {
+          "id": "c",
+          "text": "Son las dos y media."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Confira a hora e também os minutos.",
+      "explain": "Duas exatas é son las dos en punto."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "É uma e meia.",
+      "tokens": [
+        "media",
+        "la",
+        "Es",
+        "y",
+        "una"
+      ],
+      "answers": [
+        [
+          "Es",
+          "la",
+          "una",
+          "y",
+          "media"
+        ]
+      ],
+      "hint": "Primeiro a hora, depois os minutos.",
+      "explain": "Com a uma, o verbo é es e o artigo é la."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "São duas em ponto.",
+      "accepted": [
+        "Son las dos en punto.",
+        "Son las 2 en punto."
+      ],
+      "hint": "A hora está no plural.",
+      "explain": "Son las acompanha as horas a partir das duas, e en punto indica exatidão."
+    },
+    {
+      "id": "s12",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "es la una",
+          "pt": "é uma hora"
+        },
+        {
+          "target": "son las dos",
+          "pt": "são duas horas"
+        },
+        {
+          "target": "y media",
+          "pt": "e meia"
+        },
+        {
+          "target": "en punto",
+          "pt": "em ponto"
+        }
+      ],
+      "hint": "Separe as duas horas cheias dos complementos.",
+      "explain": "Y media e en punto completam a hora."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "H sem som",
+      "body": "O h de hora é mudo: fale como se a palavra começasse pelo o. O mesmo vale para hasta."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "¿Qué hora es?",
+      "pt": "Que horas são?",
+      "hint": "Comece hora direto pela vogal.",
+      "explain": "O h não tem som, e o espanhol pergunta a hora no singular nesta forma."
+    }
+  ]
+}

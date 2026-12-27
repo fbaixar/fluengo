@@ -1,0 +1,288 @@
+{
+  "id": "es-co-pre-a1-u03-l04",
+  "unitId": "es-co-pre-a1-u03",
+  "order": 4,
+  "title": "Revisão · Até o ponto certo",
+  "goal": "Localize a parada com ajuda.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-co-v036",
+      "target": "calle",
+      "pt": "rua",
+      "example": "Vivo en la calle diez.",
+      "examplePt": "Moro na rua dez."
+    },
+    {
+      "id": "es-co-v037",
+      "target": "carrera",
+      "pt": "carrera, via que cruza as calles",
+      "example": "Queda en la carrera quinta.",
+      "examplePt": "Fica na carrera quinta."
+    },
+    {
+      "id": "es-co-v042",
+      "target": "a la derecha",
+      "pt": "à direita",
+      "example": "La esquina queda a la derecha.",
+      "examplePt": "A esquina fica à direita."
+    },
+    {
+      "id": "es-co-v044",
+      "target": "cuadra",
+      "pt": "quadra, quarteirão",
+      "example": "Queda a una cuadra.",
+      "examplePt": "Fica a um quarteirão."
+    },
+    {
+      "id": "es-co-v047",
+      "target": "paradero",
+      "pt": "ponto de ônibus",
+      "example": "El paradero queda en la esquina.",
+      "examplePt": "O ponto de ônibus fica na esquina."
+    },
+    {
+      "id": "es-co-v051",
+      "target": "¿me avisa?",
+      "pt": "o senhor ou a senhora me avisa?",
+      "example": "¿Me avisa en el paradero, por favor?",
+      "examplePt": "Me avisa no ponto, por favor?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Tomás",
+          "target": "Señora, ¿dónde queda el paradero?",
+          "pt": "Senhora, onde fica o ponto de ônibus?"
+        },
+        {
+          "speaker": "Elena",
+          "target": "A una cuadra, a la derecha.",
+          "pt": "A um quarteirão, à direita."
+        },
+        {
+          "speaker": "Tomás",
+          "target": "Gracias. ¿Me avisa en la carrera quince, por favor?",
+          "pt": "Obrigado. Pode me avisar na carrera quinze, por favor?"
+        },
+        {
+          "speaker": "Don Raúl",
+          "target": "Claro que sí.",
+          "pt": "Claro que sim."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "choose",
+      "prompt": "Onde fica o ponto de ônibus que Tomás procura?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A um quarteirão, à direita"
+        },
+        {
+          "id": "b",
+          "text": "A dois quarteirões, à direita"
+        },
+        {
+          "id": "c",
+          "text": "A um quarteirão, à esquerda"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Volte à resposta de Elena.",
+      "explain": "Una cuadra é um quarteirão, e a la derecha é à direita."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "¿me avisa?",
+      "pt": "o senhor ou a senhora me avisa?"
+    },
+    {
+      "id": "s04",
+      "type": "listen",
+      "target": "¿Me avisa en la carrera quince, por favor?",
+      "prompt": "Em que lugar Tomás quer ser avisado?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Em uma esquina"
+        },
+        {
+          "id": "b",
+          "text": "Em uma calle"
+        },
+        {
+          "id": "c",
+          "text": "Em uma carrera"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Preste atenção ao trecho entre me avisa e por favor.",
+      "explain": "Carrera é a via citada no pedido."
+    },
+    {
+      "id": "s05",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "calle",
+          "pt": "rua"
+        },
+        {
+          "target": "carrera",
+          "pt": "via que cruza as calles"
+        },
+        {
+          "target": "cuadra",
+          "pt": "quarteirão"
+        },
+        {
+          "target": "paradero",
+          "pt": "ponto de ônibus"
+        }
+      ],
+      "hint": "Duas palavras são vias, uma é distância e uma é onde se espera.",
+      "explain": "Cuadra mede a distância entre esquinas, e paradero é onde o ônibus para."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "rr e ch no caminho",
+      "body": "Carrera pede o rr vibrado. Derecha usa ch com som de tch, como em tchau."
+    },
+    {
+      "id": "s07",
+      "type": "order",
+      "pt": "O ponto de ônibus fica a um quarteirão.",
+      "tokens": [
+        "cuadra",
+        "el",
+        "queda",
+        "una",
+        "paradero",
+        "a"
+      ],
+      "answers": [
+        [
+          "el",
+          "paradero",
+          "queda",
+          "a",
+          "una",
+          "cuadra"
+        ],
+        [
+          "a",
+          "una",
+          "cuadra",
+          "queda",
+          "el",
+          "paradero"
+        ],
+        [
+          "queda",
+          "a",
+          "una",
+          "cuadra",
+          "el",
+          "paradero"
+        ]
+      ],
+      "hint": "Comece pelo lugar que você quer localizar.",
+      "explain": "Queda a una cuadra informa a distância."
+    },
+    {
+      "id": "s08",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Perguntas com usted",
+      "body": "Nestes pedidos, compare ¿Me avisa? e ¿Me da? com usted e ¿Me avisas? e ¿Me das? com tú."
+    },
+    {
+      "id": "s09",
+      "type": "type",
+      "pt": "Me avisa no ponto de ônibus, por favor? (com usted)",
+      "accepted": [
+        "¿Me avisa en el paradero, por favor?",
+        "Por favor, ¿me avisa en el paradero?",
+        "¿Me avisa en la parada, por favor?",
+        "¿Me puede avisar en el paradero, por favor?",
+        "¿Usted me avisa en el paradero, por favor?",
+        "Por favor, ¿me puede avisar en el paradero?",
+        "¿Puede avisarme en el paradero, por favor?",
+        "Por favor, ¿puede avisarme en el paradero?",
+        "Por favor, ¿usted me avisa en el paradero?",
+        "Por favor, ¿me avisa en la parada?",
+        "¿Me puede avisar en la parada, por favor?",
+        "Por favor, ¿me puede avisar en la parada?",
+        "¿Puede avisarme en la parada, por favor?",
+        "Por favor, ¿puede avisarme en la parada?",
+        "¿Usted me avisa en la parada, por favor?",
+        "Por favor, ¿usted me avisa en la parada?",
+        "¿Me avisa, por favor, en el paradero?",
+        "¿Me puede avisar, por favor, en el paradero?",
+        "¿Puede avisarme, por favor, en el paradero?",
+        "¿Usted me avisa, por favor, en el paradero?",
+        "¿Me puede, por favor, avisar en el paradero?",
+        "¿Puede, por favor, avisarme en el paradero?",
+        "¿Usted, por favor, me avisa en el paradero?",
+        "¿Me avisa, por favor, en la parada?",
+        "¿Me puede avisar, por favor, en la parada?",
+        "¿Puede avisarme, por favor, en la parada?",
+        "¿Usted me avisa, por favor, en la parada?",
+        "¿Me puede, por favor, avisar en la parada?",
+        "¿Puede, por favor, avisarme en la parada?",
+        "¿Usted, por favor, me avisa en la parada?"
+      ],
+      "hint": "Use o pedido para usted e diga o lugar com en.",
+      "explain": "¿Me avisa? pede um aviso a usted, e en el paradero indica onde."
+    },
+    {
+      "id": "s10",
+      "type": "speak",
+      "target": "¿Dónde queda el paradero?",
+      "pt": "Onde fica o ponto de ônibus?",
+      "hint": "Suba o tom no fim da pergunta.",
+      "explain": "¿Dónde queda…? pergunta a localização."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "Você trata o motorista por usted e quer ser avisado. O que diz?",
+      "options": [
+        {
+          "id": "a",
+          "text": "¿Me avisas?"
+        },
+        {
+          "id": "b",
+          "text": "¿Me avisa?"
+        },
+        {
+          "id": "c",
+          "text": "Me bajo aquí."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Pense no tratamento que você usa com o motorista.",
+      "explain": "Avisa combina com usted. Avisas combina com tú."
+    },
+    {
+      "id": "s12",
+      "type": "speak",
+      "target": "A la derecha, en la carrera quinta.",
+      "pt": "À direita, na carrera quinta.",
+      "hint": "Faça o ch como tch e vibre o rr.",
+      "explain": "Derecha e carrera trazem os dois sons da unidade."
+    }
+  ]
+}

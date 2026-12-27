@@ -1,0 +1,242 @@
+{
+  "id": "es-co-pre-a1-u03-l02",
+  "unitId": "es-co-pre-a1-u03",
+  "order": 2,
+  "title": "A pé pelo centro de Tunja",
+  "goal": "Siga indicações a pé.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-co-v041",
+      "target": "derecho",
+      "pt": "em frente, reto",
+      "example": "Siga derecho.",
+      "examplePt": "Siga em frente."
+    },
+    {
+      "id": "es-co-v042",
+      "target": "a la derecha",
+      "pt": "à direita",
+      "example": "La esquina queda a la derecha.",
+      "examplePt": "A esquina fica à direita."
+    },
+    {
+      "id": "es-co-v043",
+      "target": "a la izquierda",
+      "pt": "à esquerda",
+      "example": "Queda a la izquierda.",
+      "examplePt": "Fica à esquerda."
+    },
+    {
+      "id": "es-co-v044",
+      "target": "cuadra",
+      "pt": "quadra, quarteirão",
+      "example": "Queda a una cuadra.",
+      "examplePt": "Fica a um quarteirão."
+    },
+    {
+      "id": "es-co-v045",
+      "target": "siga",
+      "pt": "siga",
+      "example": "Siga dos cuadras.",
+      "examplePt": "Siga por dois quarteirões."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "siga",
+      "pt": "siga",
+      "note": "Forma para falar com usted."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "derecho",
+      "pt": "em frente, reto",
+      "note": "Siga derecho: continue sem virar."
+    },
+    {
+      "id": "s03",
+      "type": "tip",
+      "kind": "falso-cognato",
+      "title": "Derecho não é direita",
+      "body": "Derecho quer dizer em frente. A direita é a la derecha, com a no final. Uma só letra muda o caminho."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "a la derecha",
+      "pt": "à direita"
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "a la izquierda",
+      "pt": "à esquerda"
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "cuadra",
+      "pt": "quadra, quarteirão",
+      "note": "É a distância de uma esquina à outra: a una cuadra, a dos cuadras."
+    },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Rosa",
+          "target": "Buenos días. ¿Dónde queda la Plaza de Bolívar?",
+          "pt": "Bom dia. Onde fica a Plaza de Bolívar?"
+        },
+        {
+          "speaker": "Andrés",
+          "target": "Siga derecho dos cuadras.",
+          "pt": "Siga em frente por dois quarteirões."
+        },
+        {
+          "speaker": "Rosa",
+          "target": "¿Y después?",
+          "pt": "E depois?"
+        },
+        {
+          "speaker": "Andrés",
+          "target": "Después, a la izquierda. Ahí queda la plaza.",
+          "pt": "Depois, à esquerda. A praça fica ali."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "Siga derecho una cuadra.",
+      "prompt": "Que indicação você ouviu?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Vire à direita depois de um quarteirão"
+        },
+        {
+          "id": "b",
+          "text": "Siga em frente por um quarteirão"
+        },
+        {
+          "id": "c",
+          "text": "Siga em frente por dois quarteirões"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Preste atenção à direção e à quantidade.",
+      "explain": "Siga derecho é seguir em frente, e una cuadra é um quarteirão."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "Uma pessoa precisa virar para o lado direito. Qual indicação serve?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Siga derecho."
+        },
+        {
+          "id": "b",
+          "text": "A la izquierda."
+        },
+        {
+          "id": "c",
+          "text": "A la derecha."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Leia cada indicação até o fim antes de escolher.",
+      "explain": "A la derecha é à direita. Siga derecho é seguir em frente."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "Siga em frente por dois quarteirões.",
+      "tokens": [
+        "dos",
+        "derecho",
+        "cuadras",
+        "Siga"
+      ],
+      "answers": [
+        [
+          "Siga",
+          "derecho",
+          "dos",
+          "cuadras"
+        ],
+        [
+          "Siga",
+          "dos",
+          "cuadras",
+          "derecho"
+        ]
+      ],
+      "hint": "Comece pelo verbo que manda continuar.",
+      "explain": "A quantidade vem antes de cuadras. O espanhol não precisa de por nessa indicação."
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Siga, para usted",
+      "body": "Siga é a forma de dar indicação a quem você trata por usted. Entre pessoas que usam tú, você pode ouvir sigue."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Fica a um quarteirão, à esquerda.",
+      "accepted": [
+        "Queda a una cuadra, a la izquierda.",
+        "Queda a la izquierda, a una cuadra.",
+        "Queda a una cuadra a mano izquierda.",
+        "Está a una cuadra, a la izquierda.",
+        "Está a la izquierda, a una cuadra.",
+        "Queda a mano izquierda, a una cuadra.",
+        "Está a una cuadra, a mano izquierda.",
+        "Está a mano izquierda, a una cuadra."
+      ],
+      "hint": "Para localizar um lugar, comece pelo verbo quedar. A distância usa a.",
+      "explain": "Queda a una cuadra informa a distância, e a la izquierda informa o lado."
+    },
+    {
+      "id": "s13",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "derecho",
+          "pt": "em frente"
+        },
+        {
+          "target": "a la derecha",
+          "pt": "à direita"
+        },
+        {
+          "target": "a la izquierda",
+          "pt": "à esquerda"
+        },
+        {
+          "target": "cuadra",
+          "pt": "quarteirão"
+        }
+      ],
+      "hint": "Separe os dois lados antes de resolver o restante.",
+      "explain": "Derecho indica seguir reto; derecha e izquierda indicam os lados."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Siga derecho dos cuadras.",
+      "pt": "Siga em frente por dois quarteirões.",
+      "hint": "O ch soa como o tch de tchau.",
+      "explain": "Em derecho, o ch tem som de tch."
+    }
+  ]
+}
