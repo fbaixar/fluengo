@@ -1,0 +1,240 @@
+{
+  "id": "en-es-pre-a1-u03-l02",
+  "unitId": "en-es-pre-a1-u03",
+  "order": 2,
+  "title": "Mi teléfono",
+  "goal": "Dar y pedir el número de teléfono.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-es-six",
+      "target": "six",
+      "pt": "seis",
+      "example": "Five, six.",
+      "examplePt": "Cinco, seis."
+    },
+    {
+      "id": "en-es-seven",
+      "target": "seven",
+      "pt": "siete",
+      "example": "Seven, two, nine.",
+      "examplePt": "Siete, dos, nueve."
+    },
+    {
+      "id": "en-es-eight",
+      "target": "eight",
+      "pt": "ocho",
+      "example": "Eight, one, four.",
+      "examplePt": "Ocho, uno, cuatro."
+    },
+    {
+      "id": "en-es-nine",
+      "target": "nine",
+      "pt": "nueve",
+      "example": "Nine, zero, six.",
+      "examplePt": "Nueve, cero, seis."
+    },
+    {
+      "id": "en-es-ten",
+      "target": "ten",
+      "pt": "diez",
+      "example": "Nine, ten.",
+      "examplePt": "Nueve, diez."
+    },
+    {
+      "id": "en-es-phone-number",
+      "target": "phone number",
+      "pt": "número de teléfono",
+      "example": "My phone number is five, six, eight.",
+      "examplePt": "Mi número de teléfono es cinco, seis, ocho."
+    },
+    {
+      "id": "en-es-whats-your",
+      "target": "what's your…?",
+      "pt": "¿cuál es tu…?",
+      "example": "What's your phone number?",
+      "examplePt": "¿Cuál es tu número de teléfono?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Six, seven.",
+      "pt": "Seis, siete.",
+      "note": "La v de “seven” se pronuncia con el labio inferior contra los dientes superiores, distinta de la b."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Eight, nine, ten.",
+      "pt": "Ocho, nueve, diez."
+    },
+    {
+      "id": "s03",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Six, seven, eight y nine",
+      "body": "El sonido de “six” es corto y relajado; en “nine” es largo, casi “ái”. “Eight” suena “éit”: la “gh” no se pronuncia. No agregues e delante de la s: di “six”, no “esix”. Lo mismo pasa con “school” y “Spain”."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "My phone number is five, six, eight.",
+      "pt": "Mi número de teléfono es cinco, seis, ocho.",
+      "note": "La “ph” de “phone” suena como f."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "What's your phone number?",
+      "pt": "¿Cuál es tu número de teléfono?",
+      "note": "“What's your…?” pide una información, como en “What's your name?”."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Cero también es “oh”",
+      "body": "Al dictar teléfonos, muchos estadounidenses dicen “oh”, como la letra O, en lugar de “zero”. Los números suelen decirse uno a uno."
+    },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Diana",
+          "target": "Hi, Sam! What's your phone number?",
+          "pt": "¡Hola, Sam! ¿Cuál es tu número de teléfono?"
+        },
+        {
+          "speaker": "Sam",
+          "target": "My phone number is nine, one, seven, two, six, four.",
+          "pt": "Mi número de teléfono es nueve, uno, siete, dos, seis, cuatro."
+        },
+        {
+          "speaker": "Diana",
+          "target": "Thank you! My number is eight, three, zero, five.",
+          "pt": "¡Gracias! Mi número es ocho, tres, cero, cinco."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "Six, nine, eight.",
+      "prompt": "¿Qué números escuchaste?",
+      "options": [
+        {
+          "id": "a",
+          "text": "6, 9, 10"
+        },
+        {
+          "id": "b",
+          "text": "6, 5, 8"
+        },
+        {
+          "id": "c",
+          "text": "6, 9, 8"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Escucha un número a la vez, hasta el último.",
+      "explain": "La secuencia es “six” (6), “nine” (9) y “eight” (8)."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "Quieres anotar el teléfono de un compañero. ¿Qué preguntas?",
+      "options": [
+        {
+          "id": "a",
+          "text": "What's your name?"
+        },
+        {
+          "id": "b",
+          "text": "What's your phone number?"
+        },
+        {
+          "id": "c",
+          "text": "Where are you from?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Piensa en lo que quieres anotar.",
+      "explain": "“Phone number” es el número de teléfono. Las otras preguntas piden el nombre y el origen."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "Mi número de teléfono es siete, dos, nueve.",
+      "tokens": [
+        "seven",
+        "my",
+        "is",
+        "nine",
+        "number",
+        "two",
+        "phone"
+      ],
+      "answers": [
+        ["my", "phone", "number", "is", "seven", "two", "nine"],
+        ["seven", "two", "nine", "is", "my", "phone", "number"]
+      ],
+      "hint": "Primero une las palabras que forman “número de teléfono”.",
+      "explain": "En “phone number”, “phone” va antes de “number”."
+    },
+    {
+      "id": "s11",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "six",
+          "pt": "seis"
+        },
+        {
+          "target": "seven",
+          "pt": "siete"
+        },
+        {
+          "target": "eight",
+          "pt": "ocho"
+        },
+        {
+          "target": "nine",
+          "pt": "nueve"
+        },
+        {
+          "target": "ten",
+          "pt": "diez"
+        }
+      ],
+      "hint": "Cuenta en voz alta desde cinco.",
+      "explain": "La cuenta es “five, six, seven, eight, nine, ten”."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "¿Cuál es tu número de teléfono?",
+      "accepted": [
+        "What's your phone number?",
+        "What is your phone number?",
+        "What's your number?",
+        "What is your number?",
+        "What's your telephone number?",
+        "What is your telephone number?"
+      ],
+      "hint": "Empieza como en la pregunta del nombre.",
+      "explain": "“What's your” abre la pregunta y “phone number” dice lo que quieres saber."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "What's your phone number?",
+      "pt": "¿Cuál es tu número de teléfono?",
+      "hint": "Empieza “phone” con sonido de f.",
+      "explain": "Es la pregunta para intercambiar contacto con alguien."
+    }
+  ]
+}
