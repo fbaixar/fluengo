@@ -1,6 +1,8 @@
 import type { Lesson } from '@fluengo/contracts';
 import { useEffect, useState, type MouseEvent } from 'react';
 import { Link } from 'react-router';
+// Embutida: a conexão pode ter caído depois que a lição abriu.
+import celebrating from '../assets/flui-comemorando.webp?inline';
 import { Flui } from '../ui/Flui.tsx';
 import { Growth } from '../ui/Growth.tsx';
 import { reducedMotion } from '../ui/motion.ts';
@@ -66,7 +68,7 @@ export function Completion({ lesson, xp, saved, courseHref, nextHref, guard }: P
               />
             ))}
           </div>
-          <Flui pose="comemorando" />
+          <Flui pose="comemorando" src={celebrating} />
           <div className="path" aria-hidden="true">
             <i />
             <i />
