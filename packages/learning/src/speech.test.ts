@@ -446,3 +446,132 @@ describe('outras formas do reconhecedor em português', () => {
     expect(both(a, b, 'pt-BR')).toEqual([false, false]);
   });
 });
+
+describe('hora depois de "para" e de "às"', () => {
+  it.each([
+    ['A consulta é para as quatro e meia', 'A consulta é para as 4h30'],
+    ['A consulta é para as quatro e meia', 'A consulta é para as 4:30'],
+    ['A consulta é para as nove horas e dez', 'A consulta é para as 9h10'],
+    ['Quero uma mesa para duas horas', 'Quero uma mesa para 2h'],
+    ['às nove', 'às 9h'],
+    ['às nove', 'às 9:00'],
+    ['à uma', 'à 1h'],
+    ['às quatro e meia', 'às 4h30'],
+    ['das nove às seis', 'das 9h às 6h'],
+    ['das nove às dezoito', 'das 9h às 18h'],
+    ['São quinze para as cinco horas', 'São 15 para as 5'],
+    ['Faltam cinco minutos para as cinco horas', 'Faltam 5 minutos para as 5'],
+    ['São cinco para as seis', 'São 5 para as 6'],
+    ['Saio às cinco para as seis', 'Saio às 5 para as 6'],
+  ])('aceita %s = %s', (a, b) => {
+    expect(both(a, b, 'pt-BR')).toEqual([true, true]);
+  });
+
+  it.each([
+    ['Quero uma mesa para duas', 'Quero uma mesa para duas horas'],
+    ['Mesa para duas horas', 'Mesa para dois reais'],
+    ['Mesa para duas horas', 'Mesa para R$ 2'],
+    ['Tenho comida para cinco', 'Tenho comida para 5h'],
+    ['Vou para casa duas horas depois', 'Vou para casa duas depois'],
+    ['A consulta é para as quatro e meia', 'A consulta é para as 5h30'],
+    ['às nove', 'às 8h'],
+    ['das nove às seis', 'das 9h às 18h'],
+    ['São 5h', 'São 5 reais'],
+    ['Durmo oito horas', 'Durmo oito'],
+    ['Ando a dois passos', 'Ando a 2h'],
+  ])('recusa %s ≠ %s', (a, b) => {
+    expect(both(a, b, 'pt-BR')).toEqual([false, false]);
+  });
+});
+
+// Frases com hora ou número copiadas de content/pt-BR (branch content/041, que não está neste
+// branch); não há preço em algarismos nem telefone nelas. `{}` é onde entra o valor.
+type Case = [phrase: string, right: string[], wrong: string[]];
+
+/** Formas prováveis de uma hora cheia ou com minutos, por extenso e em algarismos. */
+const clockForms = (hour: number, minutes: number, words: string) =>
+  minutes === 0
+    ? [words, `${hour}`, `${hour}h`, `${hour}h00`, `${hour}:00`]
+    : [words, `${hour}h${minutes}`, `${hour}:${minutes}`, `${hour} e ${minutes}`];
+
+const names = 'zero uma duas três quatro cinco seis sete oito nove dez onze doze'.split(' ');
+
+/** Hora do conteúdo: a certa nas formas prováveis; erradas são as horas vizinhas. */
+function at(phrase: string, hour: number, minutes = 0): Case {
+  const tail = minutes ? ' e meia' : '';
+  const said = (h: number) => clockForms(h, minutes, `${names[h]}${tail}`);
+  const other = minutes ? [`${hour}h`, `${hour}:15`] : [`${hour}h30`];
+  return [phrase, said(hour), [...said(hour - 1), ...said(hour + 1), ...other]];
+}
+
+/** Hora dita com "horas". */
+function hours(phrase: string, hour: number): Case {
+  const said = (h: number) => [`${names[h]} horas`, `${h} horas`, `${h}h`, `${h}h00`, `${h}:00`];
+  return [phrase, said(hour), [...said(hour - 1), ...said(hour + 1)]];
+}
+
+const content: Case[] = [
+  at('Começo às {}', 9),
+  at('Acordo às {}.', 9),
+  at('As tarefas são às {}.', 9),
+  at('Bom dia! É. Acordo cedo e começo às {}.', 9),
+  at('A aula é às {}. O prazo é na sexta-feira.', 9),
+  at('Hoje tenho reunião às {} e aula à noite.', 9),
+  at('Tenho reunião às {}.', 9),
+  at('Tenho reunião às {} também. Vamos almoçar fora?', 9),
+  at('Que bom! Hoje tenho reunião às {} e almoço fora.', 9),
+  at('Eu também tenho reunião às {}. Volto para casa e estudo à noite.', 9),
+  at('Bom dia, Mateo! A reunião é às {}?', 9),
+  at('Saio às {}', 6),
+  at('Começo às {}.', 6),
+  at('Saio às {} e volto para casa.', 6),
+  at('Te busco às {}', 7),
+  at('Vamos! Às {}?', 7),
+  at('Vamos! Te busco às {} na porta do cinema?', 7),
+  at('Combinado! Te busco às {}, na porta do cinema?', 7),
+  at('Passa. Te busco às {}, na porta do cinema?', 8),
+  at('Tenho aula às sete. Pode ser às {}?', 8),
+  at('Às {}', 3),
+  at('Oi, Mateo! Pode ser às {}?', 3),
+  at('Bom dia! A consulta é às {}?', 3),
+  at('Às {}', 4, 30),
+  at('Não, é às {}.', 4, 30),
+  at('São {}.', 4, 30),
+  at('Pode ser às {}?', 4, 30),
+  at('Pode ser às {}?', 7, 30),
+  at('É na quinta-feira, às {}.', 4, 30),
+  at('A consulta é amanhã, na quinta-feira, às {}.', 4, 30),
+  at('A consulta é às {} em ponto.', 4, 30),
+  at('Desculpa, estou atrasado. Pode ser às {}?', 4, 30),
+  at('Pode ser. Almoço fora às {}.', 12, 30),
+  at('Vamos! Tenho reunião às onze e meia. Pode ser às {}?', 12, 30),
+  at('Oito e meia? {}', 8, 30),
+  hours('São {}', 2),
+  hours('São {} da tarde.', 3),
+  hours('São {} da noite.', 9),
+  hours('Bom dia! São {} da manhã.', 8),
+  hours('A consulta é na quarta-feira, às {} da manhã.', 9),
+  hours('Não, {} em ponto.', 8),
+  ['É {}', ['uma hora', '1 hora', '1h', '1:00'], ['duas horas', '2h', '12h']],
+  ['Em {}', ['duas vezes', '2 vezes'], ['três vezes', '3 vezes']],
+  ['A conta, por favor. Em crédito, em {}.', ['duas vezes', '2 vezes'], ['3 vezes']],
+  [
+    'O comprimido é {} ao dia, depois do almoço.',
+    ['três vezes', '3 vezes'],
+    ['2 vezes', '4 vezes'],
+  ],
+  ['Não. Faltaram {}.', ['dois reais', '2 reais', 'R$ 2', 'R$ 2,00'], ['R$ 3', 'três reais', '2h']],
+  ['É a linha {}.', ['três', '3'], ['2', '4', 'quatro']],
+  ['A linha certa é a linha {}.', ['quatro', '4'], ['3', '5', 'cinco']],
+  ['{}, seis, sete, oito', ['Cinco', '5'], ['4', '6']],
+  ['Nove, dez, onze, {}', ['doze', '12'], ['11', '13']],
+];
+
+describe('falas do conteúdo pt-BR', () => {
+  it.each(content)('%s', (phrase, right, wrong) => {
+    const target = phrase.replace('{}', right[0]!);
+    const heard = (value: string) => both(target, phrase.replace('{}', value), 'pt-BR');
+    expect(right.filter((value) => heard(value).includes(false))).toEqual([]);
+    expect(wrong.filter((value) => heard(value).includes(true))).toEqual([]);
+  });
+});

@@ -261,9 +261,6 @@ function portugueseTimes(words: Words): string[] {
     if (words.length === 2) add(named, 0);
     else if (words.length >= 3 && words[2] === 'e') add(named, ptMinutes(words.slice(3)));
   }
-  if (words.at(-1) === 'hora' || words.at(-1) === 'horas') {
-    add(ptHour(words.slice(0, -1)), 0);
-  }
   for (let at = 1; at < words.length - 1; at++) {
     if (words[at] !== 'e') continue;
     const hour = ptHour(words.slice(0, at));
@@ -383,18 +380,18 @@ function moneyTokens(raw: string[]): string[] {
 const dayParts = new Set(['manha', 'tarde', 'noite', 'madrugada']);
 const hourUnits = new Set(['hora', 'horas']);
 
-/** A hora dita logo antes de "horas": "cinco", "17" ou um "5:30" já escrito. */
-function hourBefore(words: Words) {
-  const written = /^(\d{1,2}):([0-5]\d)$/.exec(words.at(-1) ?? '');
+/** O maior número que começa em `at`: "cinco", "vinte e três", "17" ou um "5:30" já escrito. */
+function numberAt(raw: Words, at: number) {
+  const written = /^(\d{1,2}):([0-5]\d)$/.exec(raw[at] ?? '');
   if (written) {
     const [, hour, minutes] = written;
-    return { start: words.length - 1, hour: Number(hour), minutes: Number(minutes) };
+    return { end: at + 1, hour: Number(hour), minutes: Number(minutes) };
   }
-  // O maior número que termina aqui: em "cento e duas horas" a hora não é "duas".
-  for (let start = Math.max(0, words.length - 6); start < words.length; start++) {
-    const part = words.slice(start);
+  // O maior primeiro: em "cento e duas horas" a hora não é "duas".
+  for (let end = Math.min(raw.length, at + 6); end > at; end--) {
+    const part = raw.slice(at, end);
     const hour = digits(part) ?? parsePortuguese(part);
-    if (hour !== undefined) return { start, hour, minutes: undefined };
+    if (hour !== undefined) return { end, hour, minutes: undefined };
   }
   return undefined;
 }
@@ -418,34 +415,70 @@ function minutesAfter(raw: Words, at: number): { minutes: number; end: number } 
   return undefined;
 }
 
+const minuteUnits = new Set(['minuto', 'minutos']);
+const articles = new Set(['a', 'as', 'o', 'os']);
+
+/** "quinze [minutos] para [as]": o número que vem depois é o alvo da conta, não uma hora. */
+function countsDownTo(before: Words): boolean {
+  let at = before.length - 1;
+  if (articles.has(before[at]!)) at--;
+  if (!beforeHour.has(before[at]!)) return false;
+  at--;
+  if (minuteUnits.has(before[at]!)) at--;
+  return at >= 0 && ptMinutes([before[at]!]) !== undefined;
+}
+
+/** O número antes de `at` são os minutos de uma conta: "[às] cinco para as seis". */
+function isCountdownMinutes(raw: Words, at: number): boolean {
+  let next = minuteUnits.has(raw[at]!) ? at + 1 : at;
+  const word = raw[next];
+  if (!beforeHour.has(word!)) return false;
+  next++;
+  // Sem artigo, "para duas pessoas" não é conta.
+  if (articles.has(raw[next]!)) next++;
+  else if (word !== 'pras' && raw[next] !== 'uma' && raw[next] !== '1') return false;
+  return numberAt(raw, next) !== undefined || raw[next] === 'meio' || raw[next] === 'meia';
+}
+
 /**
- * Toda hora dita ou escrita com "horas" vira um token `@<h>:<mm>`, que nunca é quantia. Hora
- * cheia seguida de "da manhã" e afins vira `<h>:00`, que também casa com o número sozinho
- * ("às cinco da manhã"). Acima de 23 é duração e fica como está.
+ * Único lugar que decide se um número é hora. É quando vem seguido de "horas", depois de "às" ou
+ * "as", de "à" ou "a" sendo "uma", ou de "das" numa faixa ("das nove às seis"). A hora vira um
+ * token `@<h>:<mm>`, que nunca é quantia. Hora cheia seguida de "da manhã" e afins vira
+ * `<h>:00`, que também casa com o número sozinho. Acima de 23 é duração e fica como está.
  */
 function timeTokens(raw: string[]): string[] {
   const out: string[] = [];
   let i = 0;
   while (i < raw.length) {
-    const word = raw[i]!;
-    const found = hourUnits.has(word) ? hourBefore(out) : undefined;
-    if (found === undefined || found.hour > 23) {
-      out.push(word);
+    const found = numberAt(raw, i);
+    if (found === undefined) {
+      out.push(raw[i]!);
       i += 1;
       continue;
     }
-    const { start, hour } = found;
-    // "quinze para as cinco horas": o número é o alvo da conta, não uma hora cheia.
-    if (beforeHour.has(out[start - 1]!) || beforeHour.has(out[start - 2]!)) {
-      i += 1;
+    const { end: after, hour } = found;
+    const unit = hourUnits.has(raw[after]!);
+    const countdown = countsDownTo(out);
+    const next = unit ? after + 1 : after;
+    const more = found.minutes === undefined ? minutesAfter(raw, next) : undefined;
+    const end = more?.end ?? next;
+    const previous = out.at(-1);
+    const introduced =
+      previous === 'as' ||
+      (previous === 'a' && hour === 1 && raw[i] !== 'um') ||
+      (previous === 'das' && raw[end] === 'as' && numberAt(raw, end + 1) !== undefined);
+    const isHour =
+      hour <= 23 && !countdown && (unit || (introduced && !isCountdownMinutes(raw, after)));
+    if (!isHour) {
+      out.push(...raw.slice(i, after));
+      // "quinze para as cinco horas" diz o mesmo que "quinze para as cinco".
+      i = unit && countdown && hour <= 23 ? after + 1 : after;
       continue;
     }
-    const more = found.minutes === undefined ? minutesAfter(raw, i + 1) : undefined;
-    const end = more?.end ?? i + 1;
     const minutes = found.minutes ?? more?.minutes ?? 0;
     const period = raw[end] === 'da' && dayParts.has(raw[end + 1]!);
     const time = `${hour}:${String(minutes).padStart(2, '0')}`;
-    out.splice(start, out.length - start, minutes === 0 && period ? time : `@${time}`);
+    out.push(minutes === 0 && period ? time : `@${time}`);
     i = end;
   }
   return out;
