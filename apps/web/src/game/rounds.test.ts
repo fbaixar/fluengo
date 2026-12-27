@@ -5,10 +5,22 @@ import {
   shuffle,
   seededRandom,
   translationKey,
+  type GameRound,
   type GameWord,
 } from './rounds.ts';
 
 const word = (id: string, target: string, pt: string): GameWord => ({ id, target, pt });
+
+const expectUnambiguous = (round: GameRound) => {
+  expect(round.pairs).toHaveLength(ROUND_SIZE);
+  const targets = round.pairs.map((pair) => translationKey(pair.target));
+  const translations = round.pairs.map((pair) => translationKey(pair.pt));
+  expect(new Set(targets).size).toBe(ROUND_SIZE);
+  expect(new Set(translations).size).toBe(ROUND_SIZE);
+  const correctByTarget = new Map(targets.map((target, index) => [target, translations[index]]));
+  expect(correctByTarget.size).toBe(ROUND_SIZE);
+  expect(new Set(correctByTarget.values()).size).toBe(ROUND_SIZE);
+};
 
 const lessonFiles = import.meta.glob('../../../../content/*/**/lesson-*.json', {
   eager: true,
@@ -204,14 +216,56 @@ describe('embaralhamento do jogo', () => {
         expect(result.status).toBe('ready');
         if (result.status !== 'ready') continue;
         expect(result.rounds.length).toBeGreaterThan(0);
-        for (const round of result.rounds) {
-          expect(round.pairs).toHaveLength(ROUND_SIZE);
-          const targets = round.pairs.map((pair) => translationKey(pair.target));
-          const translations = round.pairs.map((pair) => translationKey(pair.pt));
-          expect(new Set(targets).size).toBe(targets.length);
-          expect(new Set(translations).size).toBe(translations.length);
-        }
+        for (const round of result.rounds) expectUnambiguous(round);
       }
     });
+  });
+
+  it('encontra a combinação máxima quando a escolha gulosa falharia', () => {
+    const words = [
+      word('a-x', 'A', 'X'),
+      word('b-y', 'B', 'Y'),
+      word('a-y', 'A', 'Y'),
+      word('c-z', 'C', 'Z'),
+      word('d-w', 'D', 'W'),
+      word('e-v', 'E', 'V'),
+    ];
+    const result = buildRounds(words, 1);
+
+    expect(result.status).toBe('ready');
+    if (result.status !== 'ready') return;
+    expect(result.rounds).toHaveLength(1);
+    const round = result.rounds[0]!;
+    expectUnambiguous(round);
+    expect(round.pairs.map((pair) => pair.id).sort()).toEqual(['a-x', 'b-y', 'c-z', 'd-w', 'e-v']);
+    expect(round.pairs.some((pair) => pair.id === 'a-y')).toBe(false);
+    expect(buildRounds(words, 1)).toEqual(result);
+  });
+
+  it('recusa quando o emparelhamento máximo tem menos de 5 pares', () => {
+    const words = [
+      word('a', 'A', 'X'),
+      word('b', 'B', 'Y'),
+      word('c', 'C', 'Z'),
+      word('d', 'D', 'W'),
+      word('e', 'E', 'X'),
+      word('f', 'A', 'Y'),
+    ];
+    expect(buildRounds(words, 1)).toEqual({ status: 'too-few', have: 4, need: ROUND_SIZE });
+  });
+
+  it('é rápido com algumas centenas de palavras e mantém as rodadas sem ambiguidade', () => {
+    const words = Array.from({ length: 400 }, (_, index) =>
+      word(`w${index}`, `target-${index % 240}`, `pt-${index % 230}`),
+    );
+    const started = performance.now();
+    const result = buildRounds(words, 42);
+    const elapsed = performance.now() - started;
+
+    expect(result.status).toBe('ready');
+    if (result.status !== 'ready') return;
+    expect(result.rounds.length).toBeGreaterThan(10);
+    for (const round of result.rounds) expectUnambiguous(round);
+    expect(elapsed).toBeLessThan(1500);
   });
 });

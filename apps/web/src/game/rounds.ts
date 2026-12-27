@@ -75,49 +75,82 @@ export function shuffle<T>(items: readonly T[], random: () => number): T[] {
   return result;
 }
 
-function compatibleCount(words: readonly GameWord[]): number {
-  const targets = new Set<string>();
-  const translations = new Set<string>();
-  let count = 0;
-  for (const word of words) {
-    const targetKey = translationKey(word.target);
-    const ptKey = translationKey(word.pt);
-    if (targets.has(targetKey) || translations.has(ptKey)) continue;
-    targets.add(targetKey);
-    translations.add(ptKey);
-    count++;
-  }
-  return count;
+interface WordEdge {
+  word: GameWord;
+  targetKey: string;
+  ptKey: string;
+  order: number;
 }
 
-function attemptRounds(words: readonly GameWord[], roundCount: number): GameWord[][] | null {
-  const rounds: GameWord[][] = Array.from({ length: roundCount }, () => []);
-  const targets = Array.from({ length: roundCount }, () => new Set<string>());
-  const translations = Array.from({ length: roundCount }, () => new Set<string>());
+/**
+ * Maior emparelhamento entre targets e traduções, limitado a 5 pares. Cada palavra é uma
+ * aresta target→tradução; um emparelhamento garante que nenhum target ou tradução se repete
+ * na rodada (sem dois pares igualmente certos). Se não chegar a 5, o resultado é máximo.
+ */
+function bestMatching(words: readonly GameWord[]): GameWord[] {
+  const edges: WordEdge[] = words.map((word, order) => ({
+    word,
+    targetKey: translationKey(word.target),
+    ptKey: translationKey(word.pt),
+    order,
+  }));
+  if (edges.length === 0) return [];
 
-  for (const word of words) {
-    const targetKey = translationKey(word.target);
-    const ptKey = translationKey(word.pt);
-    let best = -1;
-    for (let index = 0; index < roundCount; index++) {
-      if (rounds[index]!.length >= ROUND_SIZE) continue;
-      if (targets[index]!.has(targetKey) || translations[index]!.has(ptKey)) continue;
-      if (best === -1 || rounds[index]!.length < rounds[best]!.length) best = index;
-    }
-    if (best === -1) continue;
-    rounds[best]!.push(word);
-    targets[best]!.add(targetKey);
-    translations[best]!.add(ptKey);
+  const targetCounts = new Map<string, number>();
+  const ptCounts = new Map<string, number>();
+  for (const edge of edges) {
+    targetCounts.set(edge.targetKey, (targetCounts.get(edge.targetKey) ?? 0) + 1);
+    ptCounts.set(edge.ptKey, (ptCounts.get(edge.ptKey) ?? 0) + 1);
   }
 
-  return rounds.every((round) => round.length === ROUND_SIZE) ? rounds : null;
+  const byTarget = new Map<string, WordEdge[]>();
+  for (const edge of edges) {
+    const list = byTarget.get(edge.targetKey);
+    if (list) list.push(edge);
+    else byTarget.set(edge.targetKey, [edge]);
+  }
+  for (const list of byTarget.values()) {
+    list.sort(
+      (a, b) =>
+        ptCounts.get(b.ptKey)! - ptCounts.get(a.ptKey)! ||
+        targetCounts.get(b.targetKey)! - targetCounts.get(a.targetKey)! ||
+        a.order - b.order,
+    );
+  }
+
+  const priority = (targetKey: string) =>
+    targetCounts.get(targetKey)! + ptCounts.get(byTarget.get(targetKey)![0]!.ptKey)!;
+  const targets = [...byTarget.keys()].sort(
+    (a, b) => priority(b) - priority(a) || byTarget.get(a)![0]!.order - byTarget.get(b)![0]!.order,
+  );
+
+  const matchedPt = new Map<string, WordEdge>();
+  const tryMatch = (targetKey: string, visited: Set<string>): boolean => {
+    for (const edge of byTarget.get(targetKey)!) {
+      if (visited.has(edge.ptKey)) continue;
+      visited.add(edge.ptKey);
+      const current = matchedPt.get(edge.ptKey);
+      if (!current || tryMatch(current.targetKey, visited)) {
+        matchedPt.set(edge.ptKey, edge);
+        return true;
+      }
+    }
+    return false;
+  };
+
+  let matched = 0;
+  for (const targetKey of targets) {
+    if (!tryMatch(targetKey, new Set())) continue;
+    matched++;
+    if (matched === ROUND_SIZE) break;
+  }
+  return [...matchedPt.values()].map((edge) => edge.word);
 }
 
 /**
  * Monta rodadas completas de 5 pares. Numa mesma rodada não repetem nem o target nem a
- * tradução normalizados. Tenta o maior número de rodadas possível, distribuindo as
- * palavras de forma equilibrada entre elas. Se não houver 5 palavras compatíveis,
- * devolve `too-few`.
+ * tradução normalizados: cada rodada é um emparelhamento de tamanho 5. Antes de devolver
+ * `too-few`, verifica o emparelhamento máximo. O resultado é estável para a mesma semente.
  */
 export function buildRounds(words: readonly GameWord[], seed: number): RoundsResult {
   const seen = new Set<string>();
@@ -129,36 +162,26 @@ export function buildRounds(words: readonly GameWord[], seed: number): RoundsRes
   }
 
   const random = seededRandom(seed);
-  const shuffled = shuffle(unique, random);
-  const targetFrequency = new Map<string, number>();
-  const ptFrequency = new Map<string, number>();
-  for (const word of shuffled) {
-    const targetKey = translationKey(word.target);
-    const ptKey = translationKey(word.pt);
-    targetFrequency.set(targetKey, (targetFrequency.get(targetKey) ?? 0) + 1);
-    ptFrequency.set(ptKey, (ptFrequency.get(ptKey) ?? 0) + 1);
-  }
-  // Palavras com chaves repetidas vêm primeiro para não sobrarem no fim sem rodada compatível.
-  const degree = (word: GameWord) =>
-    targetFrequency.get(translationKey(word.target))! + ptFrequency.get(translationKey(word.pt))!;
-  const ordered = [...shuffled].sort((a, b) => degree(b) - degree(a));
+  const remaining = shuffle(unique, random);
+  const rounds: GameRound[] = [];
 
-  let layout: GameWord[][] | null = null;
-  for (let count = Math.floor(ordered.length / ROUND_SIZE); count >= 1; count--) {
-    layout = attemptRounds(ordered, count);
-    if (layout) break;
-  }
-  if (!layout) {
-    return { status: 'too-few', have: compatibleCount(unique), need: ROUND_SIZE };
-  }
-
-  const rounds: GameRound[] = layout.map((chosen) => {
+  while (remaining.length >= ROUND_SIZE) {
+    const chosen = bestMatching(remaining);
+    if (chosen.length < ROUND_SIZE) break;
+    const chosenIds = new Set(chosen.map((word) => word.id));
+    for (let index = remaining.length - 1; index >= 0; index--) {
+      if (chosenIds.has(remaining[index]!.id)) remaining.splice(index, 1);
+    }
     const pairs: GamePair[] = shuffle(
       chosen.map((word) => ({ id: word.id, target: word.target, pt: word.pt })),
       random,
     );
     const ids = pairs.map((pair) => pair.id);
-    return { pairs, left: shuffle(ids, random), right: shuffle(ids, random) };
-  });
+    rounds.push({ pairs, left: shuffle(ids, random), right: shuffle(ids, random) });
+  }
+
+  if (rounds.length === 0) {
+    return { status: 'too-few', have: bestMatching(unique).length, need: ROUND_SIZE };
+  }
   return { status: 'ready', rounds };
 }
