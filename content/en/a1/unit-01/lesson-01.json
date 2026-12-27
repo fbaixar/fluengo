@@ -1,0 +1,107 @@
+{
+  "id": "en-a1-u01-l01",
+  "unitId": "en-a1-u01",
+  "order": 1,
+  "title": "De manhã",
+  "goal": "Contar o começo do seu dia.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    { "id": "en-wake-up", "target": "wake up", "pt": "acordar", "example": "I wake up and get up.", "examplePt": "Eu acordo e me levanto." },
+    { "id": "en-get-up", "target": "get up", "pt": "levantar-se (da cama)", "example": "I get up and take a shower.", "examplePt": "Eu me levanto e tomo banho." },
+    { "id": "en-take-a-shower", "target": "take a shower", "pt": "tomar banho (de chuveiro)", "example": "I take a shower at home.", "examplePt": "Eu tomo banho em casa." },
+    { "id": "en-have-breakfast", "target": "have breakfast", "pt": "tomar café da manhã", "example": "I have breakfast at home.", "examplePt": "Eu tomo café da manhã em casa." },
+    { "id": "en-go-to-work", "target": "go to work", "pt": "ir para o trabalho", "example": "I have breakfast and go to work.", "examplePt": "Eu tomo café da manhã e vou para o trabalho." },
+    { "id": "en-every-day", "target": "every day", "pt": "todos os dias", "example": "I work every day.", "examplePt": "Eu trabalho todos os dias." }
+  ],
+  "steps": [
+    { "id": "s01", "type": "teach", "target": "I wake up.", "pt": "Eu acordo.", "note": "“Wake up” é despertar, abrir os olhos." },
+    { "id": "s02", "type": "teach", "target": "I get up.", "pt": "Eu me levanto.", "note": "“Get up” é sair da cama. Em inglês não se usa “me” aqui." },
+    { "id": "s03", "type": "teach", "target": "I take a shower.", "pt": "Eu tomo banho." },
+    { "id": "s04", "type": "teach", "target": "I have breakfast.", "pt": "Eu tomo café da manhã.", "note": "Para refeições, o “tomar” do português vira “have”, e não “take”." },
+    { "id": "s05", "type": "teach", "target": "I go to work.", "pt": "Eu vou para o trabalho." },
+    { "id": "s06", "type": "teach", "target": "You work every day.", "pt": "Você trabalha todos os dias.", "note": "Com “I” e “you”, o verbo fica igual: “I work”, “you work”." },
+    { "id": "s07", "type": "tip", "kind": "pronuncia", "title": "O k no fim", "body": "Em “wake” e “take”, o “e” final é mudo. A palavra termina num “k” seco, sem um “i” depois: não é “uêiqui” nem “têiqui”." },
+    {
+      "id": "s08",
+      "type": "dialogue",
+      "lines": [
+        { "speaker": "Bianca", "target": "Good morning, Rafa! Are you tired?", "pt": "Bom dia, Rafa! Você está cansado?" },
+        { "speaker": "Rafa", "target": "Yes, I am. I wake up and go to work. I have breakfast here.", "pt": "Sim, estou. Eu acordo e vou para o trabalho. Tomo café da manhã aqui." },
+        { "speaker": "Bianca", "target": "Every day?", "pt": "Todos os dias?" },
+        { "speaker": "Rafa", "target": "Yes, every day. And you?", "pt": "Sim, todos os dias. E você?" },
+        { "speaker": "Bianca", "target": "I get up, take a shower and have breakfast at home. I'm not tired!", "pt": "Eu me levanto, tomo banho e tomo café em casa. Não estou cansada!" }
+      ]
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "Todo dia, quando o despertador toca, você abre os olhos, mas continua na cama. Como descreve esse momento da rotina?",
+      "options": [
+        { "id": "a", "text": "I get up." },
+        { "id": "b", "text": "I wake up." },
+        { "id": "c", "text": "I go to work." }
+      ],
+      "answerId": "b",
+      "hint": "Pense na ordem das ações de uma manhã.",
+      "explain": "“Wake up” é despertar. “Get up” é sair da cama."
+    },
+    {
+      "id": "s10",
+      "type": "listen",
+      "target": "I take a shower.",
+      "prompt": "O que a pessoa disse?",
+      "options": [
+        { "id": "a", "text": "Eu tomo café da manhã." },
+        { "id": "b", "text": "Eu tomo banho." },
+        { "id": "c", "text": "Eu vou para o trabalho." }
+      ],
+      "answerId": "b",
+      "hint": "Preste atenção na última palavra.",
+      "explain": "“Take a shower” é tomar banho de chuveiro."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "Eu tomo café da manhã todos os dias.",
+      "tokens": ["every", "have", "I", "day", "breakfast"],
+      "answers": [
+        ["I", "have", "breakfast", "every", "day"],
+        ["every", "day", "I", "have", "breakfast"]
+      ],
+      "hint": "Diga quem faz e o quê. A frequência fica numa das pontas da frase.",
+      "explain": "“Every day” costuma ir no fim, mas também pode abrir a frase."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Eu acordo e me levanto.",
+      "accepted": [
+        "I wake up and get up.",
+        "I wake up and I get up.",
+        "I wake up and then get up.",
+        "I wake up and then I get up.",
+        "I wake and get up.",
+        "I wake and I get up.",
+        "I wake and then get up.",
+        "I wake and then I get up."
+      ],
+      "hint": "São duas ações ligadas por “e”. Na forma que você aprendeu, as duas terminam em “up”.",
+      "explain": "“Wake up” é acordar e “get up” é levantar-se. O “I” do começo pode valer para os dois verbos."
+    },
+    {
+      "id": "s13",
+      "type": "match",
+      "pairs": [
+        { "target": "wake up", "pt": "acordar" },
+        { "target": "get up", "pt": "levantar-se" },
+        { "target": "take a shower", "pt": "tomar banho" },
+        { "target": "have breakfast", "pt": "tomar café da manhã" },
+        { "target": "go to work", "pt": "ir para o trabalho" }
+      ],
+      "hint": "Comece pelas expressões que têm uma refeição ou o trabalho.",
+      "explain": "Essa é uma manhã comum, do despertar até a saída para o trabalho."
+    },
+    { "id": "s14", "type": "speak", "target": "I wake up and take a shower.", "pt": "Eu acordo e tomo banho.", "hint": "Termine “wake” e “take” no som de “k”, sem “i” depois.", "explain": "Ligar duas ações com “and” deixa o relato mais natural." }
+  ]
+}

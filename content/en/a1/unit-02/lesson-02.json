@@ -1,0 +1,110 @@
+{
+  "id": "en-a1-u02-l02",
+  "unitId": "en-a1-u02",
+  "order": 2,
+  "title": "No bairro",
+  "goal": "Dizer e perguntar o que há por perto.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    { "id": "en-supermarket", "target": "supermarket", "pt": "supermercado", "example": "I work at a supermarket.", "examplePt": "Eu trabalho em um supermercado." },
+    { "id": "en-bank", "target": "bank", "pt": "banco (instituição)", "example": "My sister works at a bank.", "examplePt": "Minha irmã trabalha em um banco." },
+    { "id": "en-pharmacy", "target": "pharmacy", "pt": "farmácia", "example": "The pharmacy is small.", "examplePt": "A farmácia é pequena." },
+    { "id": "en-bus-stop", "target": "bus stop", "pt": "ponto de ônibus", "example": "I'm at the bus stop.", "examplePt": "Estou no ponto de ônibus." },
+    { "id": "en-near", "target": "near", "pt": "perto de", "example": "I live near here.", "examplePt": "Eu moro perto daqui." },
+    { "id": "en-next-to", "target": "next to", "pt": "ao lado de", "example": "The kitchen is next to the living room.", "examplePt": "A cozinha fica ao lado da sala de estar." },
+    { "id": "en-is-there", "target": "is there…?", "pt": "tem…?, há…?", "example": "Is there a bathroom here?", "examplePt": "Tem um banheiro aqui?" }
+  ],
+  "steps": [
+    { "id": "s01", "type": "teach", "target": "There is a supermarket near here.", "pt": "Tem um supermercado aqui perto.", "note": "“Near here” é “perto daqui”." },
+    { "id": "s02", "type": "teach", "target": "The bank is next to the supermarket.", "pt": "O banco fica ao lado do supermercado." },
+    { "id": "s03", "type": "teach", "target": "Is there a pharmacy near here?", "pt": "Tem uma farmácia aqui perto?", "note": "Na pergunta, “is” vem antes de “there”." },
+    { "id": "s04", "type": "teach", "target": "Yes, there is.", "pt": "Sim, tem.", "note": "É a resposta curta para “Is there…?”." },
+    { "id": "s05", "type": "teach", "target": "The bus stop is near the bank.", "pt": "O ponto de ônibus fica perto do banco." },
+    { "id": "s06", "type": "tip", "kind": "pronuncia", "title": "Ph com som de f", "body": "Em “pharmacy”, como em “phone”, o “ph” soa “f”. A força fica no começo da palavra: PHAR-ma-cy." },
+    { "id": "s07", "type": "tip", "kind": "falso-cognato", "title": "Library não vende livros", "body": "“Library” é biblioteca, onde se pegam livros emprestados. A livraria, onde se compram, é “bookstore”." },
+    {
+      "id": "s08",
+      "type": "dialogue",
+      "lines": [
+        { "speaker": "Igor", "target": "Hi! I'm new here. Is there a pharmacy near here?", "pt": "Oi! Sou novo aqui. Tem uma farmácia aqui perto?" },
+        { "speaker": "Rosa", "target": "Yes, there is. It's next to the supermarket.", "pt": "Tem, sim. Fica ao lado do supermercado." },
+        { "speaker": "Igor", "target": "And is there a bank?", "pt": "E tem um banco?" },
+        { "speaker": "Rosa", "target": "Yes, there is. The bank is near the bus stop.", "pt": "Tem. O banco fica perto do ponto de ônibus." },
+        { "speaker": "Igor", "target": "Great, thank you!", "pt": "Ótimo, obrigado!" }
+      ]
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Is there a bank near here?",
+      "prompt": "O que perguntaram?",
+      "options": [
+        { "id": "a", "text": "Tem um ponto de ônibus aqui perto?" },
+        { "id": "b", "text": "Tem um banco aqui perto?" },
+        { "id": "c", "text": "Tem um supermercado aqui perto?" }
+      ],
+      "answerId": "b",
+      "hint": "Preste atenção no lugar que a pessoa procura.",
+      "explain": "“Bank” é banco."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Você precisa comprar um remédio. O que pergunta?",
+      "options": [
+        { "id": "a", "text": "Is there a bank near here?" },
+        { "id": "b", "text": "Is there a bus stop near here?" },
+        { "id": "c", "text": "Is there a pharmacy near here?" }
+      ],
+      "answerId": "c",
+      "hint": "Pense no lugar onde se compra remédio.",
+      "explain": "“Pharmacy” é farmácia."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "O ponto de ônibus fica ao lado da farmácia.",
+      "tokens": ["pharmacy", "stop", "is", "the", "to", "bus", "the", "next"],
+      "answers": [
+        ["the", "bus", "stop", "is", "next", "to", "the", "pharmacy"],
+        ["the", "pharmacy", "is", "next", "to", "the", "bus", "stop"]
+      ],
+      "hint": "Junte primeiro as duas palavras de “ponto de ônibus” e as duas de “ao lado de”.",
+      "explain": "A ordem é o lugar, “is”, “next to” e a referência."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Tem um supermercado aqui perto?",
+      "accepted": [
+        "Is there a supermarket near here?",
+        "Is there a supermarket nearby?",
+        "Is there a supermarket around here?",
+        "Is there a supermarket close to here?",
+        "Is there a supermarket close by?",
+        "Is there a grocery store near here?",
+        "Is there a grocery store nearby?",
+        "Is there a grocery store around here?",
+        "Is there a grocery store close by?",
+        "Is there a grocery store close to here?"
+      ],
+      "hint": "Pense na ordem de “is” e “there” em uma pergunta.",
+      "explain": "“Is there” abre a pergunta, e “near here” quer dizer “aqui perto”."
+    },
+    {
+      "id": "s13",
+      "type": "match",
+      "pairs": [
+        { "target": "supermarket", "pt": "supermercado" },
+        { "target": "bank", "pt": "banco" },
+        { "target": "pharmacy", "pt": "farmácia" },
+        { "target": "bus stop", "pt": "ponto de ônibus" },
+        { "target": "next to", "pt": "ao lado de" }
+      ],
+      "hint": "Comece pelos nomes que lembram o português.",
+      "explain": "São quatro lugares do bairro e uma expressão para dizer onde ficam."
+    },
+    { "id": "s14", "type": "speak", "target": "Is there a pharmacy near here?", "pt": "Tem uma farmácia aqui perto?", "hint": "Comece “pharmacy” com som de “f”.", "explain": "É a pergunta para achar uma farmácia num bairro novo." }
+  ]
+}
