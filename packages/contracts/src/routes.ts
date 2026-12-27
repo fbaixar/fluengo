@@ -72,7 +72,7 @@ const routes = {
   courses: {
     method: 'GET',
     path: '/courses',
-    request: null,
+    request: catalog.coursesQuerySchema,
     response: catalog.coursesResponseSchema,
   },
   course: {

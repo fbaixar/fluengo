@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { courseSchema, lessonSchema, unitSchema } from './content.ts';
+import { courseSchema, learnerLocaleSchema, lessonSchema, unitSchema } from './content.ts';
 
 /** SHA-256 (hex) da lição servida. Volta nos eventos para o servidor saber o que o aluno viu. */
 export const lessonVersionSchema = z.string().regex(/^[0-9a-f]{64}$/);
@@ -16,6 +16,10 @@ export const lessonSummarySchema = lessonSchema.pick({
   goal: true,
   minutes: true,
   review: true,
+});
+/** `from` é o idioma de quem fala; sem ele a lista traz os cursos de quem fala português. */
+export const coursesQuerySchema = z.strictObject({
+  from: learnerLocaleSchema.optional(),
 });
 export const coursesResponseSchema = z.strictObject({ courses: z.array(courseSchema) });
 export const courseDetailResponseSchema = z.strictObject({

@@ -7,6 +7,7 @@ import {
   apiErrorSchema,
   apiRoutes,
   codeRequestedResponseSchema,
+  coursesQuerySchema,
   deviceHeader,
   errorCodeSchema,
   lessonCompletedRequestSchema,
@@ -226,6 +227,17 @@ describe('contratos da API', () => {
     expect(reviewQueueResponseSchema.parse({ items: [item] })).toEqual({ items: [item] });
     const items = Array.from({ length: 21 }, () => item);
     expect(reviewQueueResponseSchema.safeParse({ items }).success).toBe(false);
+  });
+
+  it('filtra a lista de cursos pelo idioma de quem fala, opcionalmente', () => {
+    expect(coursesQuerySchema.parse({})).toEqual({});
+    expect(coursesQuerySchema.parse({ from: 'pt-BR' })).toEqual({ from: 'pt-BR' });
+    expect(coursesQuerySchema.parse({ from: 'es-CO' })).toEqual({ from: 'es-CO' });
+    expect(apiRoutes.courses.request).toBe(coursesQuerySchema);
+    for (const from of ['', 'pt', 'PT-BR', 'es', 'en-US', null]) {
+      expect(coursesQuerySchema.safeParse({ from }).success).toBe(false);
+    }
+    expect(coursesQuerySchema.safeParse({ from: 'pt-BR', extra: 'x' }).success).toBe(false);
   });
 
   it('mantém os códigos de erro estáveis', () => {

@@ -1,5 +1,10 @@
 // @vitest-environment jsdom
-import { storyCompletedRequestSchema, storySchema, type Story } from '@fluengo/contracts';
+import {
+  courseIdSchema,
+  storyCompletedRequestSchema,
+  storySchema,
+  type Story,
+} from '@fluengo/contracts';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { StoryList } from './StoryList.tsx';
@@ -82,8 +87,19 @@ describe('leitura', () => {
     },
   );
 
-  it('há histórias dos dois idiomas', () => {
-    expect(new Set(stories.map((s) => s.course))).toEqual(new Set(['en', 'es-CO']));
+  it('tem histórias de en e es-CO e valida cada curso presente', () => {
+    const courses = new Set(stories.map((story) => story.course));
+    expect(courses.has('en')).toBe(true);
+    expect(courses.has('es-CO')).toBe(true);
+    for (const course of courses) {
+      expect(courseIdSchema.parse(course)).toBe(course);
+      const fromCourse = stories.filter((story) => story.course === course);
+      expect(fromCourse.length).toBeGreaterThan(0);
+      for (const story of fromCourse) {
+        expect(storySchema.parse(story)).toEqual(story);
+        expect(story.id.startsWith(`${course}-`)).toBe(true);
+      }
+    }
   });
 
   it('mostra uma cena por vez e leva o foco ao título', () => {
