@@ -6,7 +6,7 @@ Nas três primeiras lições, os itens são novos. A quarta recupera expressões
 
 | Lição | Objetivo | Itens | Gramática | Som | Contraste com o português | Contexto colombiano |
 |---|---|---|---|---|---|---|
-| 1 | Cumprimente uma vizinha e pergunte como ela está. | Buenos días, Hola, ¿Cómo está usted?, ¿Cómo estás tú?, Muy bien, Gracias | está e estás | s final de estás | usted também entre próximos | Prédio em Bogotá |
+| 1 | Cumprimente uma vizinha e pergunte como ela está. | Buenos días, Hola, ¿Cómo está usted?, ¿Cómo estás?, Muy bien, Gracias | está e estás | s final de estás | usted também entre próximos | Prédio em Bogotá |
 | 2 | Troque nomes com um colega. | Me llamo, ¿Cómo se llama?, ¿Cómo te llamas?, Mucho gusto, Igualmente | me, te e se | ll de llamo | mucho gusto e muy bien | Oficina em Tunja |
 | 3 | Diferencie origem de lugar de moradia. | ¿De dónde es?, ¿De dónde eres?, Soy de, Vivo en, ¿Y tú?, Hasta luego | ser de e vivir en | j de José | de Brasil sem artigo | Encontro em Cali |
 | 4 · Revisão | Apresente-se e identifique onde uma colega mora. | Buenos días, ¿Cómo está usted?, Me llamo, Mucho gusto, Soy de, Vivo en, Hasta luego | es e soy | ll de llamo | origem e residência | Intervalo em Cali |
@@ -26,8 +26,8 @@ Nas três primeiras lições, os itens são novos. A quarta recupera expressões
 |---|---|---|---|---|---|---|
 | 1 | Pergunte por um endereço. | calle, carrera, dirección, esquina, ¿dónde queda? | quedar para localização | rr de carrera | carrera como via | Ruas de Bogotá |
 | 2 | Siga indicações a pé. | derecho, a la derecha, a la izquierda, cuadra, siga | imperativo de usted | ch de derecho | derecho é em frente, derecha é direita | Centro de Tunja |
-| 3 | Confirme onde descer. | bus, parada, me bajo, aquí, allá, ¿me avisa? | presente reflexivo | ll de allá | bajar para descer | Ônibus em Pasto |
-| 4 · Revisão | Localize a parada com ajuda. | calle, carrera, a la derecha, cuadra, parada, ¿me avisa? | perguntas com usted | rr e ch | cuadra é quarteirão | Trajeto em Bogotá |
+| 3 | Confirme onde descer. | bus, paradero, me bajo, aquí, allá, ¿me avisa? | presente reflexivo | ll de allá | bajar para descer | Ônibus em Pasto |
+| 4 · Revisão | Localize a parada com ajuda. | calle, carrera, a la derecha, cuadra, paradero, ¿me avisa? | perguntas com usted | rr e ch | cuadra é quarteirão | Trajeto em Bogotá |
 
 ## Pré-A1 · 4 · Hora marcada
 
