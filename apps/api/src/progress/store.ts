@@ -89,7 +89,7 @@ const nothing: Receipt = { xpAwarded: 0 };
 
 /** O que o catálogo publicado diz sobre cursos, unidades e vocabulário. */
 function indexCatalog(catalog: Catalog) {
-  const courses = catalog.courses().body.courses.map(({ id }) => catalog.course(id)!.body);
+  const courses = catalog.allCourses().body.courses.map(({ id }) => catalog.course(id)!.body);
   const lessons = new Map<string, { course: CourseId; lesson: Lesson; version: string }>();
   const vocabulary = new Map<string, Vocabulary>();
   const units: StudyContext['units'][number][] = [];
