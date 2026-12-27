@@ -19,16 +19,12 @@ import { createTestDatabase, startTestApp, type TestApp, type TestDatabase } fro
 
 vi.setConfig({ testTimeout: 30_000, hookTimeout: 60_000 });
 
-const content = loadCatalog(join(import.meta.dirname, '../../../content'));
-const catalog: Catalog = {
-  ...content,
-  story: (course, id) => course === 'en' && id === 'cafe',
-};
+const catalog = loadCatalog(join(import.meta.dirname, '../../../content'));
 
 const unit = 'en-pre-a1-u01';
-const lessons = content.course('en')!.body.units.find((u) => u.id === unit)!.lessons;
+const lessons = catalog.course('en')!.body.units.find((u) => u.id === unit)!.lessons;
 const [first, second] = lessons.map((lesson) => lesson.id) as [string, string];
-const lessonOf = (id: string) => content.lesson(id)!.body;
+const lessonOf = (id: string) => catalog.lesson(id)!.body;
 
 let database: TestDatabase;
 let t: TestApp;
@@ -353,10 +349,11 @@ describe('revisão', () => {
 
 describe('história', () => {
   const story = (storyId: string) => ({ ...command(), course: 'en', storyId });
+  const key = 'en-story-where-is-my-key';
 
   it('rende XP uma vez e só se existir', async () => {
-    expect((await post('/progress/stories', story('cafe'))).body.xpAwarded).toBe(10);
-    expect((await post('/progress/stories', story('cafe'))).body.xpAwarded).toBe(0);
+    expect((await post('/progress/stories', story(key))).body.xpAwarded).toBe(10);
+    expect((await post('/progress/stories', story(key))).body.xpAwarded).toBe(0);
     expect(code(await post('/progress/stories', story('inventada')))).toEqual([404, 'NOT_FOUND']);
   });
 });

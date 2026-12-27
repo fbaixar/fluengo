@@ -157,10 +157,10 @@ describe('conteúdo inválido impede a partida', () => {
 });
 
 describe('histórias no catálogo', () => {
-  it('conhece a história pelo nome do arquivo, só no curso dela', () => {
-    const catalog = loadCatalog(content({ ...files, 'en/stories/cafe.json': {} }));
-    expect(catalog.story('en', 'cafe')).toBe(true);
-    expect(catalog.story('es-CO', 'cafe')).toBe(false);
-    expect(catalog.story('en', 'outra')).toBe(false);
+  it('conhece cada história pelo id dela, só no curso dela', () => {
+    const catalog = loadCatalog(join(import.meta.dirname, '../../../content'));
+    expect(catalog.story('en', 'en-story-where-is-my-key')).toBe(true);
+    expect(catalog.story('es-CO', 'en-story-where-is-my-key')).toBe(false);
+    expect(catalog.story('en', 'where-is-my-key')).toBe(false);
   });
 });

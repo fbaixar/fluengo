@@ -50,7 +50,7 @@ export const lessonCompletedRequestSchema = z.strictObject({
 });
 export const lessonCompletedResponseSchema = z.strictObject({ eventId, xpAwarded: count });
 
-/** A história rende XP uma vez; o `storyId` é o nome do arquivo em `content/<curso>/stories`. */
+/** A história rende XP uma vez; o `storyId` é o `id` dela. */
 export const storyCompletedRequestSchema = z.strictObject({
   eventId,
   course: courseIdSchema,

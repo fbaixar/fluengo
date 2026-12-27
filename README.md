@@ -114,7 +114,7 @@ Tudo abaixo exige sessão. As regras e os números são de `packages/learning`; 
 - **Versão da lição:** o servidor guarda as versões que publicou. Concluir é aceito em qualquer
   versão. Resposta é corrigida pela versão enviada; versão desconhecida devolve `LESSON_CHANGED`.
 - **Revisão:** cada item conta uma vez por dia; antes do vencimento a agenda não anda.
-- **Histórias:** só são aceitas as que existem em `content/<curso>/stories/<slug>.json`.
+- **Histórias:** `storyId` é o `id` do JSON; só são aceitas as que existem no curso.
 - **Meta semanal** sem escolha: 3 dias.
 - Gravar progresso: até 1200 pedidos por hora por conta (um lote conta como um) e 3000 por IP.
 
