@@ -20,7 +20,7 @@ export function Loading() {
 }
 
 const messages: Record<FailureKind, [title: string, text: string]> = {
-  offline: ['Você está sem conexão', 'Seu progresso continua guardado neste aparelho.'],
+  offline: ['Você está sem conexão', 'Confira a internet. Vamos tentar de novo quando ela voltar.'],
   'not-found': ['Página não encontrada', 'Esse endereço não existe ou saiu do ar.'],
   server: ['Não deu para abrir', 'O servidor não respondeu. Vamos tentar de novo?'],
   invalid: ['Não deu para abrir', 'A resposta veio diferente do esperado. Vamos tentar de novo?'],

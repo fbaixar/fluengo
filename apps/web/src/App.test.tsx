@@ -71,6 +71,7 @@ it('avisa quando está sem conexão', async () => {
   vi.mocked(fetch).mockRejectedValue(new TypeError('Failed to fetch'));
   open('/curso/en');
   expect(await screen.findByRole('heading', { name: 'Você está sem conexão' })).toBeTruthy();
+  expect(screen.queryByText(/guardado/)).toBeNull();
 });
 
 it('responde a um endereço que não existe', () => {

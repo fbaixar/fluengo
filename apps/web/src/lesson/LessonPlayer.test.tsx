@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter, useLocation } from 'react-router';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createGuestStore } from '../storage/guest.ts';
@@ -34,6 +34,52 @@ const events = (store: ReturnType<typeof createGuestStore>) =>
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+});
+
+describe('gravação que falha', () => {
+  const warning = /ainda não foi guardado neste aparelho/;
+  const promise = /fica guardado/;
+
+  function failing() {
+    const storage = memoryStorage();
+    const { setItem } = storage;
+    const broken = { write: true };
+    storage.setItem = (name, value) => {
+      if (broken.write) throw new Error('QuotaExceededError');
+      setItem(name, value);
+    };
+    return { broken, store: createGuestStore(storage) };
+  }
+  const connection = (onLine: boolean) => {
+    vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(onLine);
+    act(() => void window.dispatchEvent(new Event(onLine ? 'online' : 'offline')));
+  };
+
+  it('avisa na hora, com ou sem conexão, sem prometer nada até a gravação voltar', () => {
+    const { broken, store } = failing();
+    setup(['teach', 'tip', 'dialogue'], store);
+    expect(screen.queryByText(warning)).toBeNull();
+    press('Continuar');
+    expect(screen.getByText(warning)).toBeTruthy();
+    connection(false);
+    expect(screen.getByText(warning)).toBeTruthy();
+    expect(screen.queryByText(promise)).toBeNull();
+    broken.write = false;
+    press('Continuar');
+    expect(screen.queryByText(warning)).toBeNull();
+    expect(screen.getByText(promise)).toBeTruthy();
+  });
+
+  it('não se contradiz na conclusão sem conexão', () => {
+    const { store } = failing();
+    setup(['teach'], store);
+    connection(false);
+    press('Continuar');
+    expect(heading()).toBe('Lição concluída!');
+    expect(screen.getAllByText(warning)).toHaveLength(1);
+    expect(screen.queryByText(promise)).toBeNull();
+  });
 });
 
 describe('passos sem correção', () => {
