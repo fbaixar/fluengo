@@ -59,7 +59,7 @@ const groves = () => [...document.querySelectorAll<HTMLElement>('.ff-grove')];
 
 function open(
   detail = courseDetail(3),
-  done: string[] = [],
+  done: Parameters<typeof ForestMap>[0]['completedLessonIds'] = [],
   props: Partial<Parameters<typeof ForestMap>[0]> = {},
 ) {
   const onOpenLesson = vi.fn();
@@ -256,6 +256,51 @@ it('não redesenha os trechos quando só o seletor muda', () => {
   fireEvent.change(select(), { target: { value: detail.units[2]!.id } });
   expect(select().value).toBe(detail.units[2]!.id);
   expect(read).not.toHaveBeenCalled();
+});
+
+it('mantém o progresso e a lição atual ao trocar de unidade com iterável de uso único', () => {
+  const detail = courseDetail(2, 1);
+  const [first] = lessonIds(detail);
+  // O contrato da prop proíbe iterador, mas o parecer o passou em tempo de execução:
+  // consumir uma única vez não pode apagar o progresso ao mudar de unidade.
+  const oneShot = new Set([first!]).values() as unknown as readonly string[];
+  open(detail, oneShot);
+  expect(stones().map((stone) => stone.getAttribute('aria-label'))).toEqual([
+    'Lição 1.1 · Concluída',
+    'Lição 2.1 · Atual · Continuar',
+  ]);
+
+  fireEvent.change(select(), { target: { value: detail.units[0]!.id } });
+  expect(stones().map((stone) => stone.getAttribute('aria-label'))).toEqual([
+    'Lição 1.1 · Concluída',
+    'Lição 2.1 · Atual · Continuar',
+  ]);
+});
+
+it('atualiza a tela quando as conclusões mudam de verdade', () => {
+  const detail = courseDetail(2, 1);
+  const [first, second] = lessonIds(detail);
+  const onOpenLesson = vi.fn();
+  const view = (completedLessonIds: readonly string[]) => (
+    <ForestMap
+      detail={detail}
+      completedLessonIds={completedLessonIds}
+      onOpenLesson={onOpenLesson}
+    />
+  );
+  const { rerender } = render(view([first!]));
+  expect(stones().map((stone) => stone.getAttribute('aria-label'))).toEqual([
+    'Lição 1.1 · Concluída',
+    'Lição 2.1 · Atual · Continuar',
+  ]);
+
+  rerender(view([first!, second!]));
+  expect(stones().map((stone) => stone.getAttribute('aria-label'))).toEqual([
+    'Lição 1.1 · Concluída',
+    'Lição 2.1 · Concluída',
+  ]);
+  expect(document.querySelector('[aria-current="step"]')).toBeNull();
+  expect(screen.getByRole('status').textContent).toContain('Trilha completa');
 });
 
 it('prepara os trechos vizinhos antes de aparecerem', () => {
