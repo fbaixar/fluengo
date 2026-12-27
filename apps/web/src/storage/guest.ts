@@ -17,9 +17,8 @@ import {
 } from '@fluengo/contracts';
 import { recordStudy, totals, type StudyContext } from '@fluengo/learning';
 
-/** Começo de todas as chaves do visitante. */
+/** Chave do curso (`{ course }`) e começo das outras chaves do visitante. */
 export const guestStorageKey = 'fluengo.guest.v1';
-const courseKey = `${guestStorageKey}.course`;
 const sessionPrefix = `${guestStorageKey}.session.`;
 const eventPrefix = `${guestStorageKey}.event.`;
 /** Limite de eventos por lote no contrato. */
@@ -200,13 +199,18 @@ export function createGuestStore(storage: Storage | undefined = deviceStorage())
     /** `false` quando o progresso só existe enquanto a página estiver aberta. */
     saved() {
       flush();
-      return disk(courseKey) !== undefined && pending.size === 0;
+      return disk(guestStorageKey) !== undefined && pending.size === 0;
     },
     course() {
       flush();
-      return courseIdSchema.safeParse(get(courseKey)).data;
+      try {
+        const saved = JSON.parse(get(guestStorageKey) ?? 'null') as { course?: unknown } | null;
+        return courseIdSchema.safeParse(saved?.course).data;
+      } catch {
+        return undefined;
+      }
     },
-    setCourse: (course: CourseId) => put(courseKey, course),
+    setCourse: (course: CourseId) => put(guestStorageKey, JSON.stringify({ course })),
 
     session(lessonId: string): unknown {
       flush();
