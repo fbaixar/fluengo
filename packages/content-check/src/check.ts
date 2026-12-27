@@ -1,7 +1,13 @@
 // Valida content/: formato, IDs, ordem, referências e regras contáveis de docs/CONTEUDO.md.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { courseSchema, lessonSchema, storySchema, unitSchema } from '@fluengo/contracts';
+import {
+  courseIdSchema,
+  courseSchema,
+  lessonSchema,
+  storySchema,
+  unitSchema,
+} from '@fluengo/contracts';
 import { placementBankSchema } from '@fluengo/contracts/placement-bank';
 import type { Lesson, Level, Step, Unit, Vocabulary } from '@fluengo/contracts';
 import { z } from 'zod';
@@ -72,11 +78,15 @@ export function checkContent(root: string): Report {
 
   const courses = new Set<string>();
   const unitDirs = new Set<string>();
+  const coursePattern = [...courseIdSchema.options]
+    .sort((a, b) => b.length - a.length)
+    .map((id) => id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+    .join('|');
+  const contentPath = new RegExp(
+    `^(${coursePattern})/(?:(course\\.json|placement\\.json|stories/[^/]+\\.json)|((?:pre-a1|a1)/unit-\\d{2})/(?:unit|lesson-\\d{2})\\.json)$`,
+  );
   for (const file of paths) {
-    const match =
-      /^(en|es-CO)\/(?:(course\.json|placement\.json|stories\/[^/]+\.json)|((?:pre-a1|a1)\/unit-\d{2})\/(?:unit|lesson-\d{2})\.json)$/.exec(
-        file,
-      );
+    const match = contentPath.exec(file);
     if (!match) {
       failAt(file)('caminho fora do formato de docs/CONTEUDO.md');
       continue;
