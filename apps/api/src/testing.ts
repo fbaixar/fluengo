@@ -5,6 +5,7 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import pg from 'pg';
+import { createStore } from './account/store.ts';
 import { buildApp } from './app.ts';
 import { emptyCatalog, type Catalog } from './catalog.ts';
 import { loadConfig } from './config.ts';
@@ -163,6 +164,8 @@ export async function startTestApp(options: TestAppOptions = {}) {
     codeFor,
     register,
     advance: (seconds: number) => void (offset += seconds * 1000),
+    /** A limpeza de hora em hora, no relógio do teste. */
+    purge: () => createStore(db.orm, () => new Date(Date.now() + offset)).purgeExpired(),
     async reset() {
       await app.mailIdle();
       await db.clear();
