@@ -6,6 +6,8 @@ import { fluiNameSchema, fluiStageSchema, shopCategorySchema, shopItemSchema } f
 import { lessonVersionSchema } from './catalog.ts';
 
 const eventId = z.uuid();
+// PostgreSQL recusa NUL em texto e abortaria a transação inteira do lote.
+const lookupId = text.refine((value) => !value.includes('\0'));
 const occurredAt = z.iso.datetime({ offset: true });
 const count = z.number().int().nonnegative();
 
@@ -29,7 +31,7 @@ export const answerSchema = z.discriminatedUnion('type', [
 
 export const answerRequestSchema = z.strictObject({
   eventId,
-  lessonId: text,
+  lessonId: lookupId,
   lessonVersion: lessonVersionSchema,
   stepId,
   answer: answerSchema,
@@ -44,7 +46,7 @@ export const answerResponseSchema = z.strictObject({
 });
 export const lessonCompletedRequestSchema = z.strictObject({
   eventId,
-  lessonId: text,
+  lessonId: lookupId,
   lessonVersion: lessonVersionSchema,
   occurredAt,
 });
@@ -61,7 +63,7 @@ export const storyCompletedResponseSchema = lessonCompletedResponseSchema;
 
 export const reviewAnswerRequestSchema = z.strictObject({
   eventId,
-  itemId: text,
+  itemId: lookupId,
   text: typedText,
   occurredAt,
 });

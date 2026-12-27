@@ -451,6 +451,22 @@ describe('lote sem conexão', () => {
     expect((await flui()).xp).toBe(20);
   });
 
+  it('isola identificadores com byte nulo antes de consultar o banco', async () => {
+    const results = await sync([
+      lessonEvent(first, at(-60)),
+      { ...lessonEvent(first, at(-30)), lessonId: first + '\0' },
+      command({ kind: 'review', itemId: 'a\0b', text: 'hello' }),
+      lessonEvent(second, at()),
+    ]);
+    expect(results.map((r) => ('code' in r ? r.code : r.status))).toEqual([
+      'applied',
+      'VALIDATION_FAILED',
+      'VALIDATION_FAILED',
+      'applied',
+    ]);
+    expect((await progress()).completedLessonIds).toEqual([first, second]);
+  });
+
   it('aceita o mesmo evento repetido dentro do lote uma vez', async () => {
     const event = lessonEvent(first, at());
     expect((await sync([event, event])).map((r) => r.status)).toEqual(['applied', 'duplicate']);
