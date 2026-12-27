@@ -1,0 +1,289 @@
+{
+  "id": "pt-BR-a1-u04-l04",
+  "unitId": "pt-BR-a1-u04",
+  "order": 4,
+  "title": "Revisión · Recados en el centro",
+  "goal": "Resuelve servicios en el centro.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-BR-v158",
+      "target": "A agência bancária",
+      "pt": "La sucursal bancaria",
+      "example": "A agência bancária fica perto do ponto de ônibus.",
+      "examplePt": "La sucursal bancaria queda cerca de la parada del bus."
+    },
+    {
+      "id": "pt-BR-v159",
+      "target": "O caixa eletrônico",
+      "pt": "El cajero automático",
+      "example": "O caixa eletrônico fica na agência bancária.",
+      "examplePt": "El cajero automático está en la sucursal bancaria."
+    },
+    {
+      "id": "pt-BR-v160",
+      "target": "Sacar dinheiro",
+      "pt": "Sacar dinero",
+      "example": "Preciso sacar dinheiro no caixa eletrônico.",
+      "examplePt": "Necesito sacar dinero en el cajero automático."
+    },
+    {
+      "id": "pt-BR-v164",
+      "target": "O endereço",
+      "pt": "La dirección",
+      "example": "O endereço está na encomenda.",
+      "examplePt": "La dirección está en el paquete."
+    },
+    {
+      "id": "pt-BR-v166",
+      "target": "O remédio",
+      "pt": "El medicamento",
+      "example": "O remédio está na prateleira.",
+      "examplePt": "El medicamento está en el estante."
+    },
+    {
+      "id": "pt-BR-v167",
+      "target": "A receita",
+      "pt": "La receta",
+      "example": "Tenho a receita do remédio.",
+      "examplePt": "Tengo la receta del medicamento."
+    },
+    {
+      "id": "pt-BR-v170",
+      "target": "Três vezes ao dia",
+      "pt": "Tres veces al día",
+      "example": "O comprimido é três vezes ao dia.",
+      "examplePt": "La pastilla es tres veces al día."
+    },
+    {
+      "id": "pt-BR-v176",
+      "target": "Fica ao lado do banco",
+      "pt": "Queda al lado del banco",
+      "example": "A farmácia fica ao lado do banco.",
+      "examplePt": "La farmacia queda al lado del banco."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Lívia",
+          "target": "Mateo, a agência bancária fica perto daqui?",
+          "pt": "Mateo, ¿la sucursal bancaria queda cerca de aquí?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Fica ao lado da farmácia. O caixa eletrônico está na agência.",
+          "pt": "Queda al lado de la farmacia. El cajero automático está en la sucursal."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Preciso sacar dinheiro. E depois, a farmácia?",
+          "pt": "Necesito sacar dinero. ¿Y después, la farmacia?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "A farmácia tem o remédio. A receita está aqui.",
+          "pt": "La farmacia tiene el medicamento. La receta está aquí."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Três vezes ao dia?",
+          "pt": "¿Tres veces al día?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "É. Depois do almoço.",
+          "pt": "Sí. Después del almuerzo."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Obrigada!",
+          "pt": "¡Gracias!"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "De nada!",
+          "pt": "¡De nada!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "O caixa eletrônico está na agência.",
+      "prompt": "¿Dónde está el cajero automático?",
+      "options": [
+        {
+          "id": "a",
+          "text": "En la sucursal"
+        },
+        {
+          "id": "b",
+          "text": "En la farmacia"
+        },
+        {
+          "id": "c",
+          "text": "En la calle"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha el lugar que sigue a «na».",
+      "explain": "«Na agência» es en la sucursal."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Quieres saber cada cuánto tiempo tomar el medicamento. ¿Qué preguntas?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Precisa de receita?"
+        },
+        {
+          "id": "b",
+          "text": "De quanto em quanto tempo?"
+        },
+        {
+          "id": "c",
+          "text": "Três vezes ao dia?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Busca la expresión que pregunta por la frecuencia.",
+      "explain": "«De quanto em quanto tempo?» pregunta cada cuánto tiempo."
+    },
+    {
+      "id": "s04",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "A agência bancária",
+          "pt": "La sucursal bancaria"
+        },
+        {
+          "target": "O caixa eletrônico",
+          "pt": "El cajero automático"
+        },
+        {
+          "target": "Sacar dinheiro",
+          "pt": "Sacar dinero"
+        },
+        {
+          "target": "O remédio",
+          "pt": "El medicamento"
+        },
+        {
+          "target": "A receita",
+          "pt": "La receta"
+        }
+      ],
+      "hint": "Relaciona cada expresión con su significado.",
+      "explain": "«Caixa eletrônico» es cajero automático y «receita» es receta."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "O caixa eletrônico",
+      "pt": "El cajero automático",
+      "note": "Recuerda: «agência bancária» es sucursal y «caixa eletrônico» es cajero automático."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "Tres veces al día.",
+      "tokens": [
+        "vezes",
+        "Três",
+        "dia",
+        "ao"
+      ],
+      "answers": [
+        [
+          "Três",
+          "vezes",
+          "ao",
+          "dia"
+        ]
+      ],
+      "hint": "Empieza por la cantidad y termina por «dia».",
+      "explain": "«Três vezes ao dia» es tres veces al día."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Escribe en portugués: «Necesito sacar dinero».",
+      "accepted": [
+        "Preciso sacar dinheiro.",
+        "Eu preciso sacar dinheiro.",
+        "Preciso retirar dinheiro.",
+        "Eu preciso retirar dinheiro."
+      ],
+      "hint": "Usa «preciso» + infinitivo; el sujeto «eu» es opcional.",
+      "explain": "«Preciso sacar dinheiro» es necesito sacar dinero."
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "En la farmacia, la recepcionista pregunta si necesitas receta. ¿Qué responde el cliente si sí?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Precisa de receita?"
+        },
+        {
+          "id": "b",
+          "text": "Não precisa de receita."
+        },
+        {
+          "id": "c",
+          "text": "Sim, precisa de receita."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Fíjate en que la pregunta es sobre la receta.",
+      "explain": "«Sim, precisa de receita» confirma que se necesita receta; «não precisa» niega."
+    },
+    {
+      "id": "s09",
+      "type": "speak",
+      "target": "Preciso sacar dinheiro no caixa eletrônico.",
+      "pt": "Necesito sacar dinero en el cajero automático.",
+      "hint": "Haz que la x de «caixa» suene como la sh inglesa y pronuncia la o final de «dinheiro» como u.",
+      "explain": "«Caixa» suena «caicha»; «dinheiro» lleva nh como ñ y o final como u."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "falso-cognato",
+      "title": "Repaso: banco, farmacia y calle",
+      "body": "«Agência bancária» es sucursal; «caixa eletrônico» es cajero; «CEP» es código postal; «endereço» es dirección. «Pelo»/«pela» = por el/por la: passa pelo centro, segue pela avenida. «Ao lado de» = al lado de."
+    },
+    {
+      "id": "s11",
+      "type": "listen",
+      "target": "Preciso de um remédio. A receita está aqui.",
+      "prompt": "¿Qué pide la persona?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Un remedio y tiene la receta"
+        },
+        {
+          "id": "b",
+          "text": "Solo la receta"
+        },
+        {
+          "id": "c",
+          "text": "Un examen de sangre"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha lo que necesita y lo que ya tiene.",
+      "explain": "«Preciso de um remédio» es necesito un medicamento; «a receita está aqui» es la receta está aquí."
+    }
+  ]
+}

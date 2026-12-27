@@ -1,0 +1,232 @@
+{
+  "id": "pt-BR-a1-u04-l01",
+  "unitId": "pt-BR-a1-u04",
+  "order": 1,
+  "title": "En el banco y en el correo",
+  "goal": "Pide ayuda en el banco y en el correo.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-BR-v158",
+      "target": "A agência bancária",
+      "pt": "La sucursal bancaria",
+      "example": "A agência bancária fica perto do ponto de ônibus.",
+      "examplePt": "La sucursal bancaria queda cerca de la parada del bus."
+    },
+    {
+      "id": "pt-BR-v159",
+      "target": "O caixa eletrônico",
+      "pt": "El cajero automático",
+      "example": "O caixa eletrônico fica na agência bancária.",
+      "examplePt": "El cajero automático está en la sucursal bancaria."
+    },
+    {
+      "id": "pt-BR-v160",
+      "target": "Sacar dinheiro",
+      "pt": "Sacar dinero",
+      "example": "Preciso sacar dinheiro no caixa eletrônico.",
+      "examplePt": "Necesito sacar dinero en el cajero automático."
+    },
+    {
+      "id": "pt-BR-v161",
+      "target": "Depositar",
+      "pt": "Depositar",
+      "example": "Preciso depositar dinheiro na agência.",
+      "examplePt": "Necesito depositar dinero en la sucursal."
+    },
+    {
+      "id": "pt-BR-v162",
+      "target": "Enviar uma encomenda",
+      "pt": "Enviar un paquete",
+      "example": "Preciso enviar uma encomenda para São Paulo.",
+      "examplePt": "Necesito enviar un paquete para São Paulo."
+    },
+    {
+      "id": "pt-BR-v163",
+      "target": "O CEP",
+      "pt": "El código postal",
+      "example": "Qual é o seu CEP?",
+      "examplePt": "¿Cuál es tu código postal?"
+    },
+    {
+      "id": "pt-BR-v164",
+      "target": "O endereço",
+      "pt": "La dirección",
+      "example": "O endereço está na encomenda.",
+      "examplePt": "La dirección está en el paquete."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "A agência bancária",
+      "pt": "La sucursal bancaria"
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "O caixa eletrônico",
+      "pt": "El cajero automático"
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "Sacar dinheiro",
+      "pt": "Sacar dinero",
+      "note": "«Preciso de» significa necesito: preciso de dinheiro. «Para» + infinitivo indica finalidad: é para depositar."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Estás en la agencia y necesitas dinero en efectivo. ¿Qué dices?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Preciso sacar dinheiro."
+        },
+        {
+          "id": "b",
+          "text": "Preciso depositar dinheiro."
+        },
+        {
+          "id": "c",
+          "text": "Preciso enviar uma encomenda."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Elige la acción que te da dinero en efectivo.",
+      "explain": "«Sacar dinheiro» es retirar dinero en el cajero o en la caja."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Depositar",
+      "pt": "Depositar"
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Enviar uma encomenda",
+      "pt": "Enviar un paquete"
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "«Preciso de» y «para» + infinitivo",
+      "body": "«Preciso de» va con sustantivo: preciso de dinheiro, preciso de ajuda. Para una acción usamos «preciso» + infinitivo o «para» + infinitivo: preciso sacar dinheiro; é para depositar."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "O CEP",
+      "pt": "El código postal",
+      "note": "«Não sei» significa no sé: não sei o CEP."
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "O endereço",
+      "pt": "La dirección"
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "La «g» de «agência», la «ç» de «endereço» y la «x» de «caixa»",
+      "body": "En «agência», la g antes de e suena como la j francesa: «ajência». La ç de «endereço» suena como s. La x de «caixa» suena como la sh inglesa: «caicha»."
+    },
+    {
+      "id": "s11",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Mateo",
+          "target": "Bom dia! Preciso enviar uma encomenda e sacar dinheiro.",
+          "pt": "¡Buenos días! Necesito enviar un paquete y sacar dinero."
+        },
+        {
+          "speaker": "Bia",
+          "target": "Bom dia! Qual é o CEP?",
+          "pt": "¡Buenos días! ¿Cuál es el código postal?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Não sei. O endereço está na encomenda.",
+          "pt": "No sé. La dirección está en el paquete."
+        },
+        {
+          "speaker": "Bia",
+          "target": "Está certo. O caixa eletrônico fica na agência bancária, perto do ponto de ônibus.",
+          "pt": "Está bien. El cajero automático está en la sucursal bancaria, cerca de la parada del bus."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Obrigado!",
+          "pt": "¡Gracias!"
+        },
+        {
+          "speaker": "Bia",
+          "target": "De nada!",
+          "pt": "¡De nada!"
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "type": "listen",
+      "target": "O endereço está na encomenda.",
+      "prompt": "¿Dónde está la dirección?",
+      "options": [
+        {
+          "id": "a",
+          "text": "En la agencia"
+        },
+        {
+          "id": "b",
+          "text": "En el paquete"
+        },
+        {
+          "id": "c",
+          "text": "En el cajero automático"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Escucha el lugar que sigue a «na».",
+      "explain": "«Na encomenda» es en el paquete."
+    },
+    {
+      "id": "s13",
+      "type": "order",
+      "pt": "¿Cuál es tu código postal?",
+      "tokens": [
+        "é",
+        "CEP",
+        "Qual",
+        "o",
+        "seu"
+      ],
+      "answers": [
+        [
+          "Qual",
+          "é",
+          "o",
+          "seu",
+          "CEP"
+        ]
+      ],
+      "hint": "Empieza por la palabra que pregunta y termina por «CEP».",
+      "explain": "«Qual é o seu CEP?» es ¿cuál es tu código postal?"
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Preciso sacar dinheiro e depositar.",
+      "pt": "Necesito sacar dinero y depositar.",
+      "hint": "Haz que la nh de «dinheiro» suene como ñ y pronuncia la o final de «preciso» como u.",
+      "explain": "«Dinheiro» lleva nh como ñ; la o final suena como u."
+    }
+  ]
+}
