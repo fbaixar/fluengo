@@ -11,8 +11,11 @@ import {
   type CourseDetail,
   type Lesson,
   type LessonResponse,
+  type Story,
+  type StorySummary,
   type Unit,
 } from '@fluengo/contracts';
+import { placementBankSchema, type PlacementBank } from '@fluengo/contracts/placement-bank';
 import type { z } from 'zod';
 import { sha256 } from './security.ts';
 
@@ -20,10 +23,16 @@ export interface Entry<T> {
   body: T;
   etag: string;
 }
+type StoryResponse = { story: Story; version: string };
+
 export interface Catalog {
   courses(): Entry<{ courses: Course[] }>;
   course(id: string): Entry<CourseDetail> | undefined;
   lesson(id: string): Entry<LessonResponse> | undefined;
+  stories(course: string): Entry<{ stories: StorySummary[] }> | undefined;
+  storyDetail(id: string): Entry<StoryResponse> | undefined;
+  /** Banco do teste de nível, com as respostas: nunca vai como está ao cliente. */
+  placement(course: string): { bank: PlacementBank; version: string } | undefined;
   /** Para o registro de história: só se ela existe no curso. */
   story(course: string, id: string): boolean;
 }
@@ -59,8 +68,8 @@ export function loadCatalog(root: string): Catalog {
         .sort()
     : [];
 
-  /** `curso/id` de cada história; servi-las é de outra parte da API. */
-  const stories = new Set<string>();
+  const stories = new Map<string, Story>();
+  const banks = new Map<string, { bank: PlacementBank; version: string }>();
 
   for (const file of paths) {
     const name = file.slice(file.lastIndexOf('/') + 1);
@@ -69,7 +78,10 @@ export function loadCatalog(root: string): Catalog {
       courses.set(course.id, course);
     } else if (/^[^/]+\/stories\/[^/]+\.json$/.test(file)) {
       const story = load(root, file, storySchema);
-      stories.add(`${story.course}/${story.id}`);
+      stories.set(story.id, story);
+    } else if (/^[^/]+\/placement\.json$/.test(file)) {
+      const bank = load(root, file, placementBankSchema);
+      banks.set(bank.course, { bank, version: sha256(JSON.stringify(bank)) });
     } else if (name === 'unit.json') {
       units.push(load(root, file, unitSchema));
     } else if (/^lesson-\d{2}\.json$/.test(name)) {
@@ -104,12 +116,41 @@ export function loadCatalog(root: string): Catalog {
     }),
   );
 
+  const storyEntries = new Map(
+    [...stories.values()].map((story) => {
+      const version = sha256(JSON.stringify(story));
+      return [story.id, entry<StoryResponse>({ story, version }, version)];
+    }),
+  );
+
+  /** Na ordem de estudo: nível, unidade a partir da qual dá para ler e, no empate, o id. */
+  const storyLists = new Map(
+    [...courses.values()].map((course) => {
+      const unitOrder = new Map(units.map((unit) => [unit.id, unit.order]));
+      const summaries = [...stories.values()]
+        .filter((story) => story.course === course.id)
+        .sort(
+          (a, b) =>
+            course.levels.indexOf(a.level) - course.levels.indexOf(b.level) ||
+            unitOrder.get(a.fromUnitId)! - unitOrder.get(b.fromUnitId)! ||
+            a.id.localeCompare(b.id, 'en'),
+        )
+        .map(({ id, level, fromUnitId, title, summary, minutes, review }) => {
+          return { id, level, fromUnitId, title, summary, minutes, review };
+        });
+      return [course.id, entry({ stories: summaries })];
+    }),
+  );
+
   const all = entry({ courses: [...courses.values()] });
   return {
     courses: () => all,
     course: (id) => details.get(id as Course['id']),
     lesson: (id) => lessonEntries.get(id),
-    story: (course, id) => stories.has(`${course}/${id}`),
+    stories: (course) => storyLists.get(course as Course['id']),
+    storyDetail: (id) => storyEntries.get(id),
+    placement: (course) => banks.get(course),
+    story: (course, id) => stories.get(id)?.course === course,
   };
 }
 
@@ -117,5 +158,8 @@ export const emptyCatalog = (): Catalog => ({
   courses: () => entry({ courses: [] }),
   course: () => undefined,
   lesson: () => undefined,
+  stories: () => undefined,
+  storyDetail: () => undefined,
+  placement: () => undefined,
   story: () => false,
 });

@@ -76,36 +76,53 @@ export interface LessonEvent {
 }
 
 export function createGuestStore(storage: Storage | undefined = deviceStorage()) {
-  /** Só é usada quando o aparelho não deixa ler ou gravar. */
-  let memory: Data | undefined = storage ? undefined : empty();
+  /** Mudanças que ainda não chegaram ao aparelho, na ordem em que foram feitas. */
+  let pending: ((data: Data) => void)[] = [];
+  /** Último conteúdo lido ou gravado: é o que se mostra enquanto a leitura falha. */
+  let known: string | null = null;
 
-  function read(): Data {
-    if (memory) return memory;
+  /**
+   * Lê o aparelho, aplica o pendente por cima e tenta gravar. Sem conseguir ler, não grava:
+   * escrever sobre um conteúdo desconhecido apagaria o histórico.
+   */
+  function sync(): { data: Data; saved: boolean } {
+    let readable = true;
     try {
-      return parse(storage!.getItem(key));
+      known = storage!.getItem(key);
     } catch {
-      return (memory = empty());
+      readable = false;
     }
+    const data = parse(known);
+    for (const change of pending) change(data);
+    if (readable && pending.length > 0) {
+      try {
+        const next = JSON.stringify(data);
+        storage!.setItem(key, next);
+        known = next;
+        pending = [];
+      } catch {
+        // Fica pendente para a próxima leitura ou gravação.
+      }
+    }
+    return { data, saved: readable && pending.length === 0 };
   }
 
+  const read = () => sync().data;
+
+  /** `change` pode ser reaplicada sobre dados mais novos: nada de id ou hora gerados dentro dela. */
   function write(change: (data: Data) => void) {
-    const data = read();
-    change(data);
-    try {
-      storage!.setItem(key, JSON.stringify(data));
-      memory = undefined;
-    } catch {
-      memory = data;
-    }
+    pending.push(change);
+    sync();
   }
 
   const add = (data: Data, event: SyncEvent) => {
+    if (data.events.some((item) => item.eventId === event.eventId)) return;
     data.events.push(syncEventSchema.parse(event));
   };
 
   return {
     /** `false` quando o progresso só existe enquanto a página estiver aberta. */
-    saved: () => memory === undefined,
+    saved: () => sync().saved,
     course: () => read().course,
     setCourse: (course: CourseId) => write((data) => void (data.course = course)),
 
@@ -115,14 +132,13 @@ export function createGuestStore(storage: Storage | undefined = deviceStorage())
     clearSession: (lessonId: string) => write((data) => void delete data.sessions[lessonId]),
 
     recordAnswer(event: LessonEvent & { stepId: string; answer: Answer }) {
-      write((data) =>
-        add(data, {
-          kind: 'answer',
-          eventId: uuid(),
-          occurredAt: new Date().toISOString(),
-          ...event,
-        }),
-      );
+      const recorded: SyncEvent = {
+        kind: 'answer',
+        eventId: uuid(),
+        occurredAt: new Date().toISOString(),
+        ...event,
+      };
+      write((data) => add(data, recorded));
     },
 
     /** O XP mostrado é o das regras de `learning`; na conta, vale o que o servidor calcular. */
@@ -133,14 +149,15 @@ export function createGuestStore(storage: Storage | undefined = deviceStorage())
     }: LessonEvent & { course: CourseId; units: StudyContext['units'] }) {
       let xpAwarded = 0;
       let totalXp = 0;
+      const eventId = uuid();
+      const occurredAt = new Date().toISOString();
+      const zone = timeZone();
       write((data) => {
-        const eventId = uuid();
-        const occurredAt = new Date().toISOString();
         add(data, { kind: 'lessonCompleted', eventId, occurredAt, ...event });
         const result = recordStudy(
           data.ledger,
           { kind: 'lesson', eventId, occurredAt, course, lessonId: event.lessonId },
-          { timeZone: timeZone(), units, items: [] },
+          { timeZone: zone, units, items: [] },
         );
         if (result.ok) {
           data.ledger = result.ledger;
