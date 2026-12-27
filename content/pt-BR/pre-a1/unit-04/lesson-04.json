@@ -1,0 +1,284 @@
+{
+  "id": "pt-BR-pre-a1-u04-l04",
+  "unitId": "pt-BR-pre-a1-u04",
+  "order": 4,
+  "title": "Revisión · Cambio de hora en la clínica",
+  "goal": "Cambia una cita con día y hora y avisa que llegas tarde.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-BR-v068",
+      "target": "Que horas são?",
+      "pt": "¿Qué hora es?",
+      "example": "Que horas são?",
+      "examplePt": "¿Qué hora es?"
+    },
+    {
+      "id": "pt-BR-v071",
+      "target": "E meia",
+      "pt": "Y media",
+      "example": "São duas horas e meia.",
+      "examplePt": "Son las dos y media."
+    },
+    {
+      "id": "pt-BR-v076",
+      "target": "A consulta",
+      "pt": "La cita médica",
+      "example": "A consulta é na quarta-feira.",
+      "examplePt": "La cita médica es el miércoles."
+    },
+    {
+      "id": "pt-BR-v079",
+      "target": "Quarta-feira",
+      "pt": "Miércoles",
+      "example": "A consulta é na quarta-feira.",
+      "examplePt": "La cita médica es el miércoles."
+    },
+    {
+      "id": "pt-BR-v080",
+      "target": "Quinta-feira",
+      "pt": "Jueves",
+      "example": "A consulta é na quinta-feira.",
+      "examplePt": "La cita médica es el jueves."
+    },
+    {
+      "id": "pt-BR-v084",
+      "target": "Pode ser?",
+      "pt": "¿Puede ser?",
+      "example": "Pode ser às três?",
+      "examplePt": "¿Puede ser a las tres?"
+    },
+    {
+      "id": "pt-BR-v088",
+      "target": "Estou atrasado",
+      "pt": "Estoy atrasado",
+      "example": "Estou atrasado.",
+      "examplePt": "Estoy atrasado."
+    },
+    {
+      "id": "pt-BR-v091",
+      "target": "Desculpa",
+      "pt": "Perdón",
+      "example": "Desculpa, estou atrasado.",
+      "examplePt": "Perdón, estoy atrasado."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Mateo",
+          "target": "Oi! Desculpa, estou atrasado.",
+          "pt": "¡Hola! Perdón, estoy atrasado."
+        },
+        {
+          "speaker": "Beatriz",
+          "target": "Tudo bem. A consulta é na quarta-feira, às três horas?",
+          "pt": "Está bien. ¿La cita médica es el miércoles, a las tres?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Pode ser na quinta-feira, às quatro e meia?",
+          "pt": "¿Puede ser el jueves, a las cuatro y media?"
+        },
+        {
+          "speaker": "Beatriz",
+          "target": "Pode ser. Até logo!",
+          "pt": "Puede ser. ¡Hasta luego!"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Até logo!",
+          "pt": "¡Hasta luego!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "A consulta é na quarta-feira, às três horas.",
+      "prompt": "¿Cuándo es la cita?",
+      "options": [
+        {
+          "id": "a",
+          "text": "El miércoles a las tres"
+        },
+        {
+          "id": "b",
+          "text": "El jueves a las cuatro y media"
+        },
+        {
+          "id": "c",
+          "text": "El miércoles a las dos y media"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha el día y la hora que se mencionan.",
+      "explain": "«Na quarta-feira, às três horas» es el miércoles a las tres."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Mateo dice: «Estou atrasado». Y si lo dice Ana, ¿qué dice?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Estou atrasado."
+        },
+        {
+          "id": "b",
+          "text": "Estou atrasada."
+        },
+        {
+          "id": "c",
+          "text": "Já estou indo."
+        }
+      ],
+      "answerId": "b",
+      "hint": "El adjetivo concuerda con quien habla.",
+      "explain": "Ana dice «estou atrasada»; Mateo dice «estou atrasado»."
+    },
+    {
+      "id": "s04",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "A consulta",
+          "pt": "La cita médica"
+        },
+        {
+          "target": "Quarta-feira",
+          "pt": "Miércoles"
+        },
+        {
+          "target": "Quinta-feira",
+          "pt": "Jueves"
+        },
+        {
+          "target": "Pode ser?",
+          "pt": "¿Puede ser?"
+        },
+        {
+          "target": "Estou atrasado",
+          "pt": "Estoy atrasado"
+        }
+      ],
+      "hint": "Relaciona cada expresión con su significado.",
+      "explain": "«Quarta-feira» es miércoles y «quinta-feira» es jueves."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "A consulta",
+      "pt": "La cita médica",
+      "note": "Recuerda: en Brasil es común decir «a consulta» para la cita médica."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "La cita médica es el miércoles.",
+      "tokens": [
+        "quarta-feira",
+        "é",
+        "A",
+        "na",
+        "consulta"
+      ],
+      "answers": [
+        [
+          "A",
+          "consulta",
+          "é",
+          "na",
+          "quarta-feira"
+        ]
+      ],
+      "hint": "Empieza con el artículo y la cita; el día lleva «na».",
+      "explain": "«Na» = em + a: na quarta-feira."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Escribe en portugués: «¿Puede ser el jueves a las cuatro y media?».",
+      "accepted": [
+        "Pode ser na quinta-feira, às quatro e meia?",
+        "Pode ser na quinta-feira, às quatro e meia",
+        "Pode ser quinta-feira, às quatro e meia?",
+        "Pode ser quinta-feira, às quatro e meia",
+        "Pode ser na quinta-feira às quatro e meia?",
+        "Pode ser na quinta-feira às quatro e meia",
+        "Pode ser na quinta, às quatro e meia?",
+        "Pode ser na quinta, às quatro e meia",
+        "Pode ser às quatro e meia na quinta-feira?",
+        "Pode ser às quatro e meia na quinta-feira",
+        "Pode ser às quatro e meia, na quinta-feira?",
+        "Pode ser às quatro e meia, na quinta-feira"
+      ],
+      "hint": "Usa «pode ser», el día con «na» y la hora con «às».",
+      "explain": "«Pode ser na quinta-feira, às quatro e meia?» propone el día y la hora."
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "Quieres cambiar la cita del miércoles al jueves. ¿Qué preguntas?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pode ser na quinta-feira?"
+        },
+        {
+          "id": "b",
+          "text": "A consulta é na quarta-feira?"
+        },
+        {
+          "id": "c",
+          "text": "Que horas são?"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Piensa en el día nuevo: jueves.",
+      "explain": "«Pode ser na quinta-feira?» propone cambiar la cita al jueves."
+    },
+    {
+      "id": "s09",
+      "type": "speak",
+      "target": "Desculpa, estou atrasado. Pode ser às quatro e meia?",
+      "pt": "Perdón, estoy atrasado. ¿Puede ser a las cuatro y media?",
+      "hint": "Haz que la s de «atrasado» vibre en la garganta y sube la voz al final de la pregunta.",
+      "explain": "En «atrasado», la s entre vocales vibra; «pode ser?» propone un horario."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Repaso de sonidos de la unidad",
+      "body": "La h de «hora» no tiene sonido. En «já», la j suena como la j francesa. En «atrasado», la s entre vocales vibra en la garganta, como un zumbido. En «segunda», «quinta» y «domingo», la sílaba fuerte es nasal."
+    },
+    {
+      "id": "s11",
+      "type": "listen",
+      "target": "Pode ser às quatro e meia?",
+      "prompt": "¿Qué hora propone la persona?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A las tres"
+        },
+        {
+          "id": "b",
+          "text": "A las cinco y media"
+        },
+        {
+          "id": "c",
+          "text": "A las cuatro y media"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Escucha el número que va después de «às» y si dice «meia».",
+      "explain": "«Às quatro e meia» es a las cuatro y media."
+    }
+  ]
+}

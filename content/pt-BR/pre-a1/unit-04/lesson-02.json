@@ -1,0 +1,211 @@
+{
+  "id": "pt-BR-pre-a1-u04-l02",
+  "unitId": "pt-BR-pre-a1-u04",
+  "order": 2,
+  "title": "Los días de la semana",
+  "goal": "Habla de los días de la semana y marca una cita.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-BR-v076",
+      "target": "A consulta",
+      "pt": "La cita médica",
+      "example": "A consulta é na quarta-feira.",
+      "examplePt": "La cita médica es el miércoles."
+    },
+    {
+      "id": "pt-BR-v077",
+      "target": "Segunda-feira",
+      "pt": "Lunes",
+      "example": "A consulta é na segunda-feira.",
+      "examplePt": "La cita médica es el lunes."
+    },
+    {
+      "id": "pt-BR-v078",
+      "target": "Terça-feira",
+      "pt": "Martes",
+      "example": "A consulta é na terça-feira.",
+      "examplePt": "La cita médica es el martes."
+    },
+    {
+      "id": "pt-BR-v079",
+      "target": "Quarta-feira",
+      "pt": "Miércoles",
+      "example": "A consulta é na quarta-feira.",
+      "examplePt": "La cita médica es el miércoles."
+    },
+    {
+      "id": "pt-BR-v080",
+      "target": "Quinta-feira",
+      "pt": "Jueves",
+      "example": "A consulta é na quinta-feira.",
+      "examplePt": "La cita médica es el jueves."
+    },
+    {
+      "id": "pt-BR-v081",
+      "target": "Sexta-feira",
+      "pt": "Viernes",
+      "example": "A consulta é na sexta-feira.",
+      "examplePt": "La cita médica es el viernes."
+    },
+    {
+      "id": "pt-BR-v082",
+      "target": "Sábado",
+      "pt": "Sábado",
+      "example": "A consulta é no sábado.",
+      "examplePt": "La cita médica es el sábado."
+    },
+    {
+      "id": "pt-BR-v083",
+      "target": "Domingo",
+      "pt": "Domingo",
+      "example": "A consulta é no domingo.",
+      "examplePt": "La cita médica es el domingo."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "A consulta",
+      "pt": "La cita médica"
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Segunda-feira",
+      "pt": "Lunes"
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "Terça-feira",
+      "pt": "Martes"
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "Quarta-feira",
+      "pt": "Miércoles"
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Quinta-feira",
+      "pt": "Jueves"
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Sexta-feira",
+      "pt": "Viernes"
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "Sábado",
+      "pt": "Sábado"
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "Domingo",
+      "pt": "Domingo"
+    },
+    {
+      "id": "s09",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Días con artículo",
+      "body": "De lunes a viernes, los días son femeninos: a segunda-feira, na quarta-feira. Sábado y domingo son masculinos: no sábado, no domingo. Con «de» no se usa artículo: de segunda a sexta."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Nasal en «segunda», «quinta» y «domingo»",
+      "body": "En «segunda», «quinta» y «domingo», la sílaba fuerte es nasal: el aire sale por la nariz. En «terça», el «ç» suena como s."
+    },
+    {
+      "id": "s11",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Cláudia",
+          "target": "Bom dia! A consulta é na quarta-feira?",
+          "pt": "¡Buenos días! ¿La cita médica es el miércoles?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Bom dia! Não, é na quinta-feira.",
+          "pt": "¡Buenos días! No, es el jueves."
+        },
+        {
+          "speaker": "Cláudia",
+          "target": "Quinta-feira. Obrigada!",
+          "pt": "Jueves. ¡Gracias!"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "De nada!",
+          "pt": "¡De nada!"
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "type": "listen",
+      "target": "A consulta é na quinta-feira.",
+      "prompt": "¿Cuándo es la cita?",
+      "options": [
+        {
+          "id": "a",
+          "text": "El miércoles"
+        },
+        {
+          "id": "b",
+          "text": "El jueves"
+        },
+        {
+          "id": "c",
+          "text": "El viernes"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Escucha el día que sigue a «na».",
+      "explain": "«Quinta-feira» es jueves."
+    },
+    {
+      "id": "s13",
+      "type": "order",
+      "pt": "La cita médica es el miércoles.",
+      "tokens": [
+        "quarta-feira",
+        "é",
+        "A",
+        "na",
+        "consulta"
+      ],
+      "answers": [
+        [
+          "A",
+          "consulta",
+          "é",
+          "na",
+          "quarta-feira"
+        ]
+      ],
+      "hint": "Empieza con el artículo y la cita; el día lleva «na».",
+      "explain": "«Na» = em + a: na quarta-feira."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "A consulta é na quarta-feira.",
+      "pt": "La cita médica es el miércoles.",
+      "hint": "Empieza con «A consulta é» y haz la fuerza en «fei» de «quarta-feira».",
+      "explain": "«Quarta-feira» es miércoles; en «segunda», «quinta» y «domingo» la sílaba fuerte es nasal."
+    }
+  ]
+}
