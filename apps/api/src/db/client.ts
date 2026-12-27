@@ -9,7 +9,18 @@ import type { PgDatabase, PgQueryResultHKT } from 'drizzle-orm/pg-core';
 import { drizzle as liteDrizzle } from 'drizzle-orm/pglite';
 import { migrate as liteMigrate } from 'drizzle-orm/pglite/migrator';
 import pg from 'pg';
-import { knownDevices, rateLimits, sessions, users, verificationCodes } from './schema.ts';
+import {
+  events,
+  knownDevices,
+  lessonVersions,
+  rateLimits,
+  reviewCards,
+  sessions,
+  studyProfiles,
+  users,
+  verificationCodes,
+  weeklyGoals,
+} from './schema.ts';
 
 const migrationsFolder = join(import.meta.dirname, '../../drizzle');
 const tables = {
@@ -18,13 +29,19 @@ const tables = {
   verification_codes: verificationCodes,
   known_devices: knownDevices,
   rate_limits: rateLimits,
+  events,
+  review_cards: reviewCards,
+  study_profiles: studyProfiles,
+  weekly_goals: weeklyGoals,
+  lesson_versions: lessonVersions,
 };
 
 export type Orm = PgDatabase<PgQueryResultHKT>;
 
 export interface Database {
   orm: Orm;
-  migrate(): Promise<void>;
+  /** `folder` só muda nos testes de migração. */
+  migrate(folder?: string): Promise<void>;
   /** Falha se o banco não responde ou se as migrações não foram aplicadas. */
   ping(): Promise<void>;
   close(): Promise<void>;
@@ -34,7 +51,11 @@ export interface Database {
   dump(): Promise<Record<string, Record<string, unknown>[]>>;
 }
 
-function wrap(orm: Orm, migrate: () => Promise<void>, end: () => Promise<void>): Database {
+function wrap(
+  orm: Orm,
+  migrate: (folder?: string) => Promise<void>,
+  end: () => Promise<void>,
+): Database {
   let closed: Promise<void> | undefined;
   return {
     orm,
@@ -44,8 +65,10 @@ function wrap(orm: Orm, migrate: () => Promise<void>, end: () => Promise<void>):
     },
     close: () => (closed ??= end()),
     async clear() {
+      // As versões de lição vêm do catálogo, não de pessoas: ficam.
       await orm.execute(
-        sql`truncate users, sessions, verification_codes, known_devices, rate_limits`,
+        sql`truncate users, sessions, verification_codes, known_devices, rate_limits, events,
+          review_cards, study_profiles, weekly_goals`,
       );
     },
     async clearRateLimits() {
@@ -75,7 +98,7 @@ export async function openDatabase(
     const orm = nodeDrizzle(pool);
     return wrap(
       orm,
-      () => nodeMigrate(orm, { migrationsFolder }),
+      (folder = migrationsFolder) => nodeMigrate(orm, { migrationsFolder: folder }),
       () => pool.end(),
     );
   }
@@ -85,7 +108,7 @@ export async function openDatabase(
   const orm = liteDrizzle(client);
   return wrap(
     orm,
-    () => liteMigrate(orm, { migrationsFolder }),
+    (folder = migrationsFolder) => liteMigrate(orm, { migrationsFolder: folder }),
     () => client.close(),
   );
 }

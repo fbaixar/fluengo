@@ -155,3 +155,12 @@ describe('conteúdo inválido impede a partida', () => {
     expect(loadCatalog(content({})).courses().body.courses).toEqual([]);
   });
 });
+
+describe('histórias no catálogo', () => {
+  it('conhece cada história pelo id dela, só no curso dela', () => {
+    const catalog = loadCatalog(join(import.meta.dirname, '../../../content'));
+    expect(catalog.story('en', 'en-story-where-is-my-key')).toBe(true);
+    expect(catalog.story('es-CO', 'en-story-where-is-my-key')).toBe(false);
+    expect(catalog.story('en', 'where-is-my-key')).toBe(false);
+  });
+});

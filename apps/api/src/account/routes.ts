@@ -4,6 +4,7 @@ import type { z } from 'zod';
 import type { Config } from '../config.ts';
 import { HttpError } from '../errors.ts';
 import { messages, type Mail } from '../mail.ts';
+import type { Progress } from '../progress/store.ts';
 import { deviceSeconds, sessionSeconds, type Requester, type Store } from './store.ts';
 
 export const cookieName = (config: Config) =>
@@ -27,11 +28,24 @@ export function sessionToken(request: FastifyRequest, config: Config): string | 
   return bearerToken(request) ?? request.cookies[cookieName(config)];
 }
 
+export async function authenticate(request: FastifyRequest, config: Config, store: Store) {
+  const token = sessionToken(request, config);
+  const user = token ? await store.userByToken(token) : undefined;
+  if (!token || !user) throw new HttpError('UNAUTHENTICATED');
+  return { user, token };
+}
+
 export function accountRoutes(
   app: FastifyInstance,
-  options: { config: Config; store: Store; sendLater: (mail: Mail) => void; now: () => Date },
+  options: {
+    config: Config;
+    store: Store;
+    progress: Progress;
+    sendLater: (mail: Mail) => void;
+    now: () => Date;
+  },
 ) {
-  const { config, store, sendLater, now } = options;
+  const { config, store, progress, sendLater, now } = options;
   const cookie = {
     path: '/',
     httpOnly: true,
@@ -60,12 +74,7 @@ export function accountRoutes(
     return { user: session.user };
   }
 
-  async function authenticated(request: FastifyRequest) {
-    const token = sessionToken(request, config);
-    const user = token ? await store.userByToken(token) : undefined;
-    if (!token || !user) throw new HttpError('UNAUTHENTICATED');
-    return { user, token };
-  }
+  const authenticated = (request: FastifyRequest) => authenticate(request, config, store);
 
   function signedOut(reply: FastifyReply, { forgetDevice = false } = {}) {
     reply.clearCookie(cookieName(config), cookie);
@@ -152,14 +161,7 @@ export function accountRoutes(
 
   app.get(apiRoutes.exportAccount.path, async (request) => {
     const { user } = await authenticated(request);
-    // Progresso ainda não existe no banco; as listas saem vazias.
-    return {
-      exportedAt: now().toISOString(),
-      user,
-      events: [],
-      studyDays: [],
-      weeklyGoals: [],
-    };
+    return { exportedAt: now().toISOString(), user, ...(await progress.export(user.id)) };
   });
 
   app.delete(apiRoutes.deleteAccount.path, async (request, reply) => {

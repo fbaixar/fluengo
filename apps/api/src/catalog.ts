@@ -5,6 +5,7 @@ import { checkContent } from '@fluengo/content-check';
 import {
   courseSchema,
   lessonSchema,
+  storySchema,
   unitSchema,
   type Course,
   type CourseDetail,
@@ -23,6 +24,8 @@ export interface Catalog {
   courses(): Entry<{ courses: Course[] }>;
   course(id: string): Entry<CourseDetail> | undefined;
   lesson(id: string): Entry<LessonResponse> | undefined;
+  /** Para o registro de história: só se ela existe no curso. */
+  story(course: string, id: string): boolean;
 }
 
 const entry = <T>(body: T, hash = sha256(JSON.stringify(body))): Entry<T> => ({
@@ -56,12 +59,17 @@ export function loadCatalog(root: string): Catalog {
         .sort()
     : [];
 
-  // Histórias e teste de nível têm formato definido em onda posterior.
+  /** `curso/id` de cada história; servi-las é de outra parte da API. */
+  const stories = new Set<string>();
+
   for (const file of paths) {
     const name = file.slice(file.lastIndexOf('/') + 1);
     if (name === 'course.json') {
       const course = load(root, file, courseSchema);
       courses.set(course.id, course);
+    } else if (/^[^/]+\/stories\/[^/]+\.json$/.test(file)) {
+      const story = load(root, file, storySchema);
+      stories.add(`${story.course}/${story.id}`);
     } else if (name === 'unit.json') {
       units.push(load(root, file, unitSchema));
     } else if (/^lesson-\d{2}\.json$/.test(name)) {
@@ -101,6 +109,7 @@ export function loadCatalog(root: string): Catalog {
     courses: () => all,
     course: (id) => details.get(id as Course['id']),
     lesson: (id) => lessonEntries.get(id),
+    story: (course, id) => stories.has(`${course}/${id}`),
   };
 }
 
@@ -108,4 +117,5 @@ export const emptyCatalog = (): Catalog => ({
   courses: () => entry({ courses: [] }),
   course: () => undefined,
   lesson: () => undefined,
+  story: () => false,
 });

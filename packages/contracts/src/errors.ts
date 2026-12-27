@@ -14,6 +14,15 @@ export const errorCodeSchema = z.enum([
   'LESSON_CHANGED',
   'RATE_LIMITED',
   'INTERNAL_ERROR',
+  // Recusas da loja e do filhote; a regra é de `@fluengo/learning`.
+  'NOT_FOR_SALE',
+  'ALREADY_OWNED',
+  'STAGE_REQUIRED',
+  'ACHIEVEMENT_REQUIRED',
+  'INSUFFICIENT_SEEDS',
+  'NOT_OWNED',
+  'WRONG_CATEGORY',
+  'NAME_REFUSED',
 ]);
 
 export const apiErrorSchema = z.strictObject({

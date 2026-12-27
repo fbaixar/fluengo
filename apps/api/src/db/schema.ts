@@ -1,5 +1,15 @@
-// Progresso, revisão e painel entram depois, com suas próprias tabelas e migrações.
-import { index, integer, pgTable, text, timestamp, uuid } from 'drizzle-orm/pg-core';
+// O painel entra depois, com suas próprias tabelas e migrações.
+import type { CourseId, LedgerEntry, Lesson } from '@fluengo/contracts';
+import {
+  index,
+  integer,
+  jsonb,
+  pgTable,
+  primaryKey,
+  text,
+  timestamp,
+  uuid,
+} from 'drizzle-orm/pg-core';
 
 const time = (name: string) => timestamp(name, { withTimezone: true }).notNull();
 
@@ -59,4 +69,78 @@ export const rateLimits = pgTable('rate_limits', {
   key: text('key').primaryKey(),
   count: integer('count').notNull(),
   resetAt: time('reset_at'),
+});
+
+const owner = () =>
+  uuid('user_id')
+    .notNull()
+    .references(() => users.id, { onDelete: 'cascade' });
+
+/** O que a resposta de um evento devolveu, para o reenvio devolver igual. */
+export interface Receipt {
+  xpAwarded: number;
+  result?: 'correct' | 'accent' | 'incorrect' | 'skipped';
+  lessonId?: string;
+  stepId?: string;
+  itemId?: string;
+}
+
+/**
+ * Todo evento aceito, uma vez por pessoa. As linhas com `entry` são o livro de lançamentos, a
+ * fonte da verdade de XP, sementes, posses, nome, carinho e dias de estudo; as demais (respostas)
+ * só existem para o reenvio. Não há resumo guardado.
+ */
+export const events = pgTable(
+  'events',
+  {
+    userId: owner(),
+    eventId: uuid('event_id').notNull(),
+    seq: integer('seq').generatedAlwaysAsIdentity(),
+    kind: text('kind').notNull(),
+    /** Fuso em que o dia de estudo foi contado. */
+    timeZone: text('time_zone'),
+    entry: jsonb('entry').$type<LedgerEntry>(),
+    receipt: jsonb('receipt').$type<Receipt>(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.userId, table.eventId] }),
+    index('events_user_seq').on(table.userId, table.seq),
+  ],
+);
+
+export const reviewCards = pgTable(
+  'review_cards',
+  {
+    userId: owner(),
+    course: text('course').$type<CourseId>().notNull(),
+    itemId: text('item_id').notNull(),
+    box: integer('box').notNull(),
+    /** Datas locais `AAAA-MM-DD`, como em `@fluengo/learning`. */
+    dueOn: text('due_on').notNull(),
+    lastReviewedOn: text('last_reviewed_on'),
+  },
+  (table) => [primaryKey({ columns: [table.userId, table.course, table.itemId] })],
+);
+
+export const studyProfiles = pgTable('study_profiles', {
+  userId: owner().primaryKey(),
+  timeZone: text('time_zone').notNull(),
+});
+
+export const weeklyGoals = pgTable(
+  'weekly_goals',
+  {
+    userId: owner(),
+    course: text('course').$type<CourseId>().notNull(),
+    days: integer('days').notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.userId, table.course] })],
+);
+
+/** Lições já servidas, para corrigir o que foi estudado numa versão anterior. Sem dado pessoal. */
+export const lessonVersions = pgTable('lesson_versions', {
+  version: text('version').primaryKey(),
+  lessonId: text('lesson_id').notNull(),
+  course: text('course').$type<CourseId>().notNull(),
+  body: jsonb('body').$type<Lesson>().notNull(),
 });

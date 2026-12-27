@@ -25,6 +25,8 @@ const limits = {
   login: { seconds: 900, ip: 100, pair: 10, total: 40 },
   // Exige sessão: um terceiro não chega aqui, então não há contador por IP e conta.
   password: { seconds: 900, ip: 30, pair: undefined, total: 10 },
+  // Pedidos que gravam progresso (um lote conta como um): só impede encher o banco.
+  progress: { seconds: 3600, ip: 3000, pair: undefined, total: 1200 },
 } as const;
 export type LimitScope = keyof typeof limits;
 export interface Requester {
