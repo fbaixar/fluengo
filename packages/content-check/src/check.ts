@@ -1,9 +1,15 @@
 // Valida content/: formato, IDs, ordem, referências e regras contáveis de docs/CONTEUDO.md.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { courseSchema, lessonSchema, storySchema, unitSchema } from '@fluengo/contracts';
+import {
+  courseIdSchema,
+  courseSchema,
+  lessonSchema,
+  storySchema,
+  unitSchema,
+} from '@fluengo/contracts';
 import { placementBankSchema } from '@fluengo/contracts/placement-bank';
-import type { Lesson, Level, Step, Unit, Vocabulary } from '@fluengo/contracts';
+import type { Course, Lesson, Level, Step, Unit, Vocabulary } from '@fluengo/contracts';
 import { z } from 'zod';
 import { checkPlacement } from './placement.ts';
 import { checkStep, hasRepeated, plain, two } from './shared.ts';
@@ -72,11 +78,15 @@ export function checkContent(root: string): Report {
 
   const courses = new Set<string>();
   const unitDirs = new Set<string>();
+  const coursePattern = [...courseIdSchema.options]
+    .sort((a, b) => b.length - a.length)
+    .map((id) => id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+    .join('|');
+  const contentPath = new RegExp(
+    `^(${coursePattern})/(?:(course\\.json|placement\\.json|stories/[^/]+\\.json)|((?:pre-a1|a1)/unit-\\d{2})/(?:unit|lesson-\\d{2})\\.json)$`,
+  );
   for (const file of paths) {
-    const match =
-      /^(en|es-CO)\/(?:(course\.json|placement\.json|stories\/[^/]+\.json)|((?:pre-a1|a1)\/unit-\d{2})\/(?:unit|lesson-\d{2})\.json)$/.exec(
-        file,
-      );
+    const match = contentPath.exec(file);
     if (!match) {
       failAt(file)('caminho fora do formato de docs/CONTEUDO.md');
       continue;
@@ -87,6 +97,7 @@ export function checkContent(root: string): Report {
   }
 
   const levels = new Map<string, Level[]>();
+  const coursesInfo = new Map<string, Course>();
   const units = new Map<string, UnitInfo[]>();
   for (const id of courses) {
     const file = `${id}/course.json`;
@@ -94,10 +105,11 @@ export function checkContent(root: string): Report {
       failAt(file)('falta o course.json deste curso');
       continue;
     }
-    const course = parse(courseSchema, file);
-    if (!course) continue;
-    if (course.id !== id) failAt(file)(`id: deve ser "${id}", como a pasta`);
-    levels.set(id, course.levels);
+    const parsed = parse(courseSchema, file);
+    if (!parsed) continue;
+    if (parsed.id !== id) failAt(file)(`id: deve ser "${id}", como a pasta`);
+    levels.set(id, parsed.levels);
+    coursesInfo.set(id, parsed);
   }
 
   // Ordem de estudo: pre-a1 antes de a1, unidades em sequência.
@@ -175,8 +187,15 @@ export function checkContent(root: string): Report {
 
   // Histórias e teste de nível, depois das lições, de que dependem.
   for (const id of courses) {
-    const course: CourseInfo = { id, levels: levels.get(id) ?? [], units: units.get(id) ?? [] };
     if (!levels.has(id)) continue;
+    const info = coursesInfo.get(id)!;
+    const course: CourseInfo = {
+      id,
+      from: info.from,
+      locale: info.locale,
+      levels: info.levels,
+      units: units.get(id) ?? [],
+    };
     for (const file of paths.filter((p) => p.startsWith(`${id}/stories/`))) {
       const story = parse(storySchema, file);
       if (story) checkStory(story, file.slice(`${id}/stories/`.length, -5), course, failAt(file));

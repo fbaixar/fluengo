@@ -4,15 +4,37 @@ type LessonSeed = { level: 'pre-a1' | 'a1'; unit: number; count: number };
 
 /** Curso de teste com unidades nos dois níveis, Pré-A1 antes do A1. */
 export function makeDetail(course: CourseId = 'en'): CourseDetail {
-  const title = course === 'en' ? 'Inglês' : 'Espanhol colombiano';
-  const locale = course === 'en' ? 'en-US' : 'es-CO';
+  const title: Record<CourseId, string> = {
+    en: 'Inglês',
+    'es-CO': 'Espanhol colombiano',
+    'en-es': 'Inglês para quem fala espanhol',
+    'pt-BR': 'Português para quem fala espanhol',
+  };
+  const from: Record<CourseId, 'pt-BR' | 'es-CO'> = {
+    en: 'pt-BR',
+    'es-CO': 'pt-BR',
+    'en-es': 'es-CO',
+    'pt-BR': 'es-CO',
+  };
+  const locale: Record<CourseId, 'en-US' | 'es-CO' | 'pt-BR'> = {
+    en: 'en-US',
+    'es-CO': 'es-CO',
+    'en-es': 'en-US',
+    'pt-BR': 'pt-BR',
+  };
   const seeds: LessonSeed[] = [
     { level: 'pre-a1', unit: 1, count: 2 },
     { level: 'pre-a1', unit: 2, count: 2 },
     { level: 'a1', unit: 1, count: 2 },
   ];
   return {
-    course: { id: course, title, locale, levels: ['pre-a1', 'a1'] },
+    course: {
+      id: course,
+      title: title[course],
+      from: from[course],
+      locale: locale[course],
+      levels: ['pre-a1', 'a1'],
+    },
     units: seeds.map(({ level, unit, count }, index) => ({
       id: `${course}-${level}-u0${unit}`,
       course,

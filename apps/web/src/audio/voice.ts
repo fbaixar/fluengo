@@ -4,6 +4,8 @@ import type { CourseId } from '@fluengo/contracts';
 export const locales: Record<CourseId, string[]> = {
   en: ['en-US'],
   'es-CO': ['es-CO', 'es-MX', 'es-US', 'es-419'],
+  'en-es': ['en-US'],
+  'pt-BR': ['pt-BR'],
 };
 
 const normalize = (lang: string) => lang.replaceAll('_', '-').toLowerCase();

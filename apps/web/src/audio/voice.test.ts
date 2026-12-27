@@ -48,6 +48,16 @@ describe('voz do aparelho', () => {
     expect(pickVoice(voices('pt-BR', 'es-CO'), 'en')).toBeUndefined();
   });
 
+  it('usa o idioma-alvo dos quatro cursos, inclusive en-es e pt-BR', () => {
+    expect(pickVoice(voices('en-GB', 'en-US'), 'en-es')?.lang).toBe('en-US');
+    expect(pickVoice(voices('pt-PT', 'pt-BR'), 'pt-BR')?.lang).toBe('pt-BR');
+    const said = synth([]);
+    speak('olá', 'pt-BR', () => {});
+    expect(said[0]).toMatchObject({ text: 'olá', lang: 'pt-BR' });
+    speak('hello', 'en-es', () => {});
+    expect(said[1]).toMatchObject({ text: 'hello', lang: 'en-US' });
+  });
+
   it('fala com o idioma do curso, mesmo antes de a lista de vozes chegar', () => {
     const said = synth([]);
     speak('hola', 'es-CO', () => {});

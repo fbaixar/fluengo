@@ -1,7 +1,7 @@
 // Regras contáveis do banco do teste de nível (docs/CONTEUDO.md).
 import type { PlacementBank } from '@fluengo/contracts/placement-bank';
 import { learningConfig } from '@fluengo/learning';
-import { hasRepeated, plain, type CourseInfo, type Fail } from './shared.ts';
+import { hasRepeated, isCourseId, plain, type CourseInfo, type Fail } from './shared.ts';
 
 const { maxQuestions, decisive } = learningConfig.placement;
 /** Perguntas que uma faixa pode gastar até decidir. */
@@ -69,7 +69,7 @@ export function checkPlacement(bank: PlacementBank, course: CourseInfo, fail: Fa
       } else if (start && (unit < start.unit || unit > Math.max(start.unit, next - 1))) {
         at(`unitId "${question.unitId}" está fora da faixa; mova a pergunta`);
       }
-      if (!question.questionId.startsWith(`${course.id}-`)) {
+      if (!isCourseId(question.questionId, course.id)) {
         at(`questionId: comece com "${course.id}-"`);
       }
       const ids = question.options.map((o) => o.id);
@@ -80,7 +80,13 @@ export function checkPlacement(bank: PlacementBank, course: CourseInfo, fail: Fa
       if (hasRepeated(question.options.map((o) => plain(o.text)))) {
         at('options: texto repetido');
       }
-      if (question.options.some((o) => ['não sei', 'nao sei'].includes(plain(o.text)))) {
+      if (
+        question.options.some((o) =>
+          (course.from === 'pt-BR' ? ['não sei', 'nao sei'] : ['no sé', 'no se']).includes(
+            plain(o.text),
+          ),
+        )
+      ) {
         at('options: tire o "não sei", a tela já mostra essa escolha separada');
       }
       const answer = ids.indexOf(question.answerId);

@@ -21,7 +21,7 @@ export const lesson = makeLesson();
 export const lessonResponse: LessonResponse = { lesson, version };
 
 export const courseDetail: CourseDetail = {
-  course: { id: 'en', title: 'Inglês', locale: 'en-US', levels: ['pre-a1'] },
+  course: { id: 'en', title: 'Inglês', from: 'pt-BR', locale: 'en-US', levels: ['pre-a1'] },
   units: [
     {
       id: lesson.unitId,

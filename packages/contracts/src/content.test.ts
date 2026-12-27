@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { sampleSteps } from './fixtures.ts';
-import { courseSchema, lessonSchema, stepSchema, unitSchema } from './index.ts';
+import {
+  courseIdSchema,
+  courseSchema,
+  learnerLocaleSchema,
+  lessonSchema,
+  stepSchema,
+  unitSchema,
+} from './index.ts';
 
 const lesson = {
   id: 'en-pre-a1-u01-l01',
@@ -18,7 +25,13 @@ const lesson = {
 
 describe('contratos de conteúdo', () => {
   it('aceita os exemplos do documento', () => {
-    const course = { id: 'en', title: 'Inglês', locale: 'en-US', levels: ['pre-a1', 'a1'] };
+    const course = {
+      id: 'en',
+      title: 'Inglês',
+      from: 'pt-BR',
+      locale: 'en-US',
+      levels: ['pre-a1', 'a1'],
+    };
     const unit = {
       id: 'en-pre-a1-u01',
       course: 'en',
@@ -50,10 +63,39 @@ describe('contratos de conteúdo', () => {
     expect(stepSchema.safeParse({ ...sampleSteps.teach, hint: 'x' }).success).toBe(false);
   });
 
-  const course = { id: 'en', title: 'Curso', locale: 'en-US', levels: ['pre-a1', 'a1'] };
+  const course = {
+    id: 'en',
+    title: 'Curso',
+    from: 'pt-BR',
+    locale: 'en-US',
+    levels: ['pre-a1', 'a1'],
+  };
+  const courses = [
+    ['en', 'pt-BR', 'en-US'],
+    ['es-CO', 'pt-BR', 'es-CO'],
+    ['en-es', 'es-CO', 'en-US'],
+    ['pt-BR', 'es-CO', 'pt-BR'],
+  ] as const;
+  it('define os quatro ids e os dois idiomas do aluno', () => {
+    expect(courseIdSchema.options).toEqual(['en', 'es-CO', 'en-es', 'pt-BR']);
+    expect(learnerLocaleSchema.options).toEqual(['pt-BR', 'es-CO']);
+  });
+
+  it.each(courses)('aceita o curso %s: de %s, voz %s', (id, from, locale) => {
+    const value = { ...course, id, from, locale, levels: ['a1'] as const };
+    expect(courseSchema.parse(value)).toEqual(value);
+  });
+
   it.each([
     ['inglês com voz colombiana', { locale: 'es-CO' }],
     ['espanhol com voz americana', { id: 'es-CO' }],
+    ['espanhol para quem fala espanhol', { id: 'es-CO', from: 'es-CO' }],
+    ['inglês para espanhol com from errado', { id: 'en-es', from: 'pt-BR' }],
+    ['inglês para espanhol com voz portuguesa', { id: 'en-es', locale: 'pt-BR' }],
+    ['português com voz espanhola', { id: 'pt-BR', locale: 'es-CO' }],
+    ['português para quem fala português', { id: 'pt-BR', from: 'pt-BR' }],
+    ['inglês sem from', { from: undefined }],
+    ['from desconhecido', { from: 'en-US' }],
     ['nível repetido', { levels: ['a1', 'pre-a1', 'a1'] }],
     ['níveis invertidos', { levels: ['a1', 'pre-a1'] }],
   ])('rejeita curso com %s', (_name, change) => {
