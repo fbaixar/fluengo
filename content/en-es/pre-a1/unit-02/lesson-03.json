@@ -1,0 +1,219 @@
+{
+  "id": "en-es-pre-a1-u02-l03",
+  "unitId": "en-es-pre-a1-u02",
+  "order": 3,
+  "title": "Sí o no",
+  "goal": "Hacer y responder preguntas sobre ti.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-es-yes",
+      "target": "yes",
+      "pt": "sí",
+      "example": "Yes, I am.",
+      "examplePt": "Sí, soy."
+    },
+    {
+      "id": "en-es-no",
+      "target": "no",
+      "pt": "no (como respuesta)",
+      "example": "No, I'm not.",
+      "examplePt": "No, no soy."
+    },
+    {
+      "id": "en-es-are-you",
+      "target": "are you…?",
+      "pt": "¿eres…?, ¿estás…?",
+      "example": "Are you a nurse?",
+      "examplePt": "¿Eres enfermera?"
+    },
+    {
+      "id": "en-es-i-am-not",
+      "target": "I'm not",
+      "pt": "no soy, no estoy",
+      "example": "I'm not a driver.",
+      "examplePt": "No soy conductor."
+    },
+    {
+      "id": "en-es-married",
+      "target": "married",
+      "pt": "casado, casada",
+      "example": "I'm married.",
+      "examplePt": "Estoy casado."
+    },
+    {
+      "id": "en-es-single",
+      "target": "single",
+      "pt": "soltero, soltera",
+      "example": "I'm single.",
+      "examplePt": "Estoy soltera."
+    },
+    {
+      "id": "en-es-new",
+      "target": "new",
+      "pt": "nuevo, nueva",
+      "example": "I'm new here.",
+      "examplePt": "Soy nuevo aquí."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Are you a student?",
+      "pt": "¿Eres estudiante?",
+      "note": "Para preguntar, “are” va antes de “you”. En español la pregunta no necesita verbo, pero en inglés sí."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Yes, I am.",
+      "pt": "Sí, soy.",
+      "note": "La “y” de “yes” suena como la “y” de “ya”, no como la “ch”."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "No, I'm not.",
+      "pt": "No, no soy."
+    },
+    {
+      "id": "s04",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Respuesta corta",
+      "body": "En la respuesta afirmativa no se contrae: di “Yes, I am”, nunca “Yes, I'm”. En la negativa sí puedes: “No, I'm not”."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "I'm not a teacher.",
+      "pt": "No soy profesor. / No soy profesora.",
+      "note": "Dentro de la frase, el “no” es “not”, después de “I'm”."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "I'm married.",
+      "pt": "Estoy casado. / Estoy casada."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "I'm single.",
+      "pt": "Estoy soltero. / Estoy soltera."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "I'm new here.",
+      "pt": "Soy nuevo aquí. / Soy nueva aquí."
+    },
+    {
+      "id": "s09",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Valeria",
+          "target": "Hi! Are you new here?",
+          "pt": "¡Hola! ¿Eres nuevo aquí?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Yes, I am. I'm an engineer.",
+          "pt": "Sí, soy. Soy ingeniero."
+        },
+        {
+          "speaker": "Valeria",
+          "target": "Are you from Mexico?",
+          "pt": "¿Eres de México?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "No, I'm not. I'm from Brazil.",
+          "pt": "No, no soy. Soy de Brasil."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "type": "listen",
+      "target": "Are you married?",
+      "prompt": "¿Qué te preguntaron?",
+      "options": [
+        {
+          "id": "a",
+          "text": "¿Eres casado?"
+        },
+        {
+          "id": "b",
+          "text": "¿Eres soltero?"
+        },
+        {
+          "id": "c",
+          "text": "¿Eres nuevo aquí?"
+        }
+      ],
+      "answerId": "a",
+      "hint": "La palabra importante es la última.",
+      "explain": "“Married” es casado o casada."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "Te preguntan “Are you a student?” y sí estudias. ¿Qué respuesta corta es correcta?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes, I'm."
+        },
+        {
+          "id": "b",
+          "text": "No, I'm not."
+        },
+        {
+          "id": "c",
+          "text": "Yes, I am."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Revisa las dos partes: el sí o no y la forma del verbo.",
+      "explain": "La respuesta positiva corta es “Yes, I am”, sin contracción."
+    },
+    {
+      "id": "s12",
+      "type": "order",
+      "pt": "No soy profesor.",
+      "tokens": [
+        "a",
+        "not",
+        "teacher",
+        "I'm"
+      ],
+      "answers": [
+        ["I'm", "not", "a", "teacher"]
+      ],
+      "hint": "En inglés, el “no” va en un lugar distinto al del español.",
+      "explain": "El orden es “I'm”, “not” y después “a teacher”."
+    },
+    {
+      "id": "s13",
+      "type": "type",
+      "pt": "¿Eres soltero?",
+      "accepted": [
+        "Are you single?"
+      ],
+      "hint": "Es una pregunta: el verbo va antes de “you”.",
+      "explain": "“Are you” abre la pregunta y “single” es soltero o soltera."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "No, I'm not married.",
+      "pt": "No, no estoy casado.",
+      "hint": "“No” termina con un leve sonido de “u”.",
+      "explain": "“No” responde a la pregunta. En “I'm not married”, “not” va después del verbo y vuelve negativa la frase."
+    }
+  ]
+}

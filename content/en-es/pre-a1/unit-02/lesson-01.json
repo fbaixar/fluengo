@@ -1,0 +1,219 @@
+{
+  "id": "en-es-pre-a1-u02-l01",
+  "unitId": "en-es-pre-a1-u02",
+  "order": 1,
+  "title": "¿De dónde eres?",
+  "goal": "Decir de dónde eres y dónde vives.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-es-where-are-you-from",
+      "target": "where are you from?",
+      "pt": "¿de dónde eres?",
+      "example": "Hi! Where are you from?",
+      "examplePt": "¡Hola! ¿De dónde eres?"
+    },
+    {
+      "id": "en-es-i-am-from",
+      "target": "I'm from",
+      "pt": "soy de",
+      "example": "I'm from Cali.",
+      "examplePt": "Soy de Cali."
+    },
+    {
+      "id": "en-es-brazil",
+      "target": "Brazil",
+      "pt": "Brasil",
+      "example": "I'm from Brazil.",
+      "examplePt": "Soy de Brasil."
+    },
+    {
+      "id": "en-es-canada",
+      "target": "Canada",
+      "pt": "Canadá",
+      "example": "I'm from Canada.",
+      "examplePt": "Soy de Canadá."
+    },
+    {
+      "id": "en-es-mexico",
+      "target": "Mexico",
+      "pt": "México",
+      "example": "I'm from Mexico.",
+      "examplePt": "Soy de México."
+    },
+    {
+      "id": "en-es-i-live-in",
+      "target": "I live in",
+      "pt": "vivo en",
+      "example": "I live in Bogotá.",
+      "examplePt": "Vivo en Bogotá."
+    },
+    {
+      "id": "en-es-here",
+      "target": "here",
+      "pt": "aquí",
+      "example": "I live here.",
+      "examplePt": "Vivo aquí."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Where are you from?",
+      "pt": "¿De dónde eres?",
+      "note": "“From” (de) va al final de la pregunta."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "I'm from Cali.",
+      "pt": "Soy de Cali."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "Brazil",
+      "pt": "Brasil",
+      "note": "La fuerza va al final: bra-ZIL. En inglés no se dice “the Brazil”."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "Canada",
+      "pt": "Canadá",
+      "note": "La fuerza va al principio: CA-na-da."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Mexico",
+      "pt": "México",
+      "note": "La x suena como “ks”."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "I live in Bogotá.",
+      "pt": "Vivo en Bogotá.",
+      "note": "“From” indica origen y “in” indica el lugar donde vives. La v de “live” se pronuncia con el labio inferior contra los dientes superiores, distinta de la b."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "I live here.",
+      "pt": "Vivo aquí.",
+      "note": "Con “here” no se usa “in”."
+    },
+    {
+      "id": "s08",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "La r del inglés",
+      "body": "En “from” y “Brazil”, la lengua se curva hacia atrás sin tocar el paladar. No es la r fuerte de “carro” ni la r suave de “caro”."
+    },
+    {
+      "id": "s09",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Mariana",
+          "target": "Where are you from, Juan?",
+          "pt": "¿De dónde eres, Juan?"
+        },
+        {
+          "speaker": "Juan",
+          "target": "I'm from Canada. And you?",
+          "pt": "Soy de Canadá. ¿Y tú?"
+        },
+        {
+          "speaker": "Mariana",
+          "target": "I'm from Mexico. I live here.",
+          "pt": "Soy de México. Vivo aquí."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "type": "listen",
+      "target": "I'm from Mexico.",
+      "prompt": "¿Qué dijo la persona?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Vivo en México."
+        },
+        {
+          "id": "b",
+          "text": "Soy de México."
+        },
+        {
+          "id": "c",
+          "text": "Soy de Canadá."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Fíjate si la frase habla de origen o de residencia.",
+      "explain": "“I'm from” dice el origen. Para residencia sería “I live in”."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "Naciste en Canadá y hoy vives en Brasil. ¿Qué opción dice eso?",
+      "options": [
+        {
+          "id": "a",
+          "text": "I'm from Brazil. I live in Canada."
+        },
+        {
+          "id": "b",
+          "text": "I'm from Canada. I live in Canada."
+        },
+        {
+          "id": "c",
+          "text": "I'm from Canada. I live in Brazil."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Separa las dos ideas: dónde naciste y dónde vives.",
+      "explain": "“From Canada” es el origen y “live in Brazil” es donde vives."
+    },
+    {
+      "id": "s12",
+      "type": "order",
+      "pt": "¿De dónde eres?",
+      "tokens": [
+        "you",
+        "from",
+        "where",
+        "are"
+      ],
+      "answers": [
+        ["where", "are", "you", "from"]
+      ],
+      "hint": "En inglés, la pregunta no sigue el orden del español.",
+      "explain": "En la pregunta, “are” va antes de “you” y “from” queda al final."
+    },
+    {
+      "id": "s13",
+      "type": "type",
+      "pt": "Vivo en Brasil.",
+      "accepted": [
+        "I live in Brazil.",
+        "I'm living in Brazil.",
+        "I am living in Brazil."
+      ],
+      "hint": "Es una frase sobre residencia. Cuidado con la escritura del país en inglés.",
+      "explain": "“I live in” es “vivo en”, y el país en inglés se escribe “Brazil”, con z."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "I'm from Brazil.",
+      "pt": "Soy de Brasil.",
+      "hint": "Curva la lengua en la r y marca el final de “Brazil”.",
+      "explain": "Es la frase que más usarás al presentarte."
+    }
+  ]
+}

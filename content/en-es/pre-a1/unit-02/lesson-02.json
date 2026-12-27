@@ -1,0 +1,211 @@
+{
+  "id": "en-es-pre-a1-u02-l02",
+  "unitId": "en-es-pre-a1-u02",
+  "order": 2,
+  "title": "¿A qué te dedicas?",
+  "goal": "Decir tu profesión y dónde trabajas.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-es-what-do-you-do",
+      "target": "what do you do?",
+      "pt": "¿a qué te dedicas?",
+      "example": "And you? What do you do?",
+      "examplePt": "¿Y tú? ¿A qué te dedicas?"
+    },
+    {
+      "id": "en-es-i-work",
+      "target": "I work",
+      "pt": "trabajo",
+      "example": "I work here.",
+      "examplePt": "Trabajo aquí."
+    },
+    {
+      "id": "en-es-at-home",
+      "target": "at home",
+      "pt": "en casa",
+      "example": "I work at home.",
+      "examplePt": "Trabajo en casa."
+    },
+    {
+      "id": "en-es-teacher",
+      "target": "a teacher",
+      "pt": "profesor, profesora",
+      "example": "I'm a teacher.",
+      "examplePt": "Soy profesora."
+    },
+    {
+      "id": "en-es-nurse",
+      "target": "a nurse",
+      "pt": "enfermero, enfermera",
+      "example": "I'm a nurse.",
+      "examplePt": "Soy enfermero."
+    },
+    {
+      "id": "en-es-driver",
+      "target": "a driver",
+      "pt": "conductor, conductora",
+      "example": "I'm a driver.",
+      "examplePt": "Soy conductor."
+    },
+    {
+      "id": "en-es-student",
+      "target": "a student",
+      "pt": "estudiante",
+      "example": "I'm a student.",
+      "examplePt": "Soy estudiante."
+    },
+    {
+      "id": "en-es-engineer",
+      "target": "an engineer",
+      "pt": "ingeniero, ingeniera",
+      "example": "I'm an engineer.",
+      "examplePt": "Soy ingeniera."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "What do you do?",
+      "pt": "¿A qué te dedicas?",
+      "note": "Es la pregunta más común sobre la profesión. En inglés la pregunta necesita el verbo auxiliar “do”: “What do you do?”."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "I'm a teacher.",
+      "pt": "Soy profesor. / Soy profesora."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "I'm a nurse.",
+      "pt": "Soy enfermero. / Soy enfermera."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "I'm a driver.",
+      "pt": "Soy conductor. / Soy conductora."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "I'm a student.",
+      "pt": "Soy estudiante."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "I'm an engineer.",
+      "pt": "Soy ingeniero. / Soy ingeniera."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "La profesión lleva a o an",
+      "body": "Di “I'm a teacher”, nunca “I'm teacher”. Antes de un sonido de vocal, usa “an”: “an engineer”. En español no necesitas artículo, pero en inglés sí."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "I work here.",
+      "pt": "Trabajo aquí."
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "I work at home.",
+      "pt": "Trabajo en casa.",
+      "note": "“At home” es “en casa”, sin artículo."
+    },
+    {
+      "id": "s10",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Laura",
+          "target": "What do you do, Andrés?",
+          "pt": "¿A qué te dedicas, Andrés?"
+        },
+        {
+          "speaker": "Andrés",
+          "target": "I'm a driver. And you?",
+          "pt": "Soy conductor. ¿Y tú?"
+        },
+        {
+          "speaker": "Laura",
+          "target": "I'm a nurse. And I'm a student.",
+          "pt": "Soy enfermera. Y soy estudiante."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "Completa: “I'm ___ engineer.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "a"
+        },
+        {
+          "id": "b",
+          "text": "an"
+        },
+        {
+          "id": "c",
+          "text": "at"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Fíjate en el sonido con que empieza la palabra siguiente.",
+      "explain": "“Engineer” empieza con sonido de vocal, por eso lleva “an”."
+    },
+    {
+      "id": "s12",
+      "type": "listen",
+      "target": "I'm a nurse.",
+      "prompt": "¿Cuál es la profesión de la persona?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Conductor."
+        },
+        {
+          "id": "b",
+          "text": "Estudiante."
+        },
+        {
+          "id": "c",
+          "text": "Enfermero o enfermera."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Escucha la palabra que viene después de “I'm a”.",
+      "explain": "“Nurse” es enfermero o enfermera."
+    },
+    {
+      "id": "s13",
+      "type": "type",
+      "pt": "Trabajo en casa.",
+      "accepted": [
+        "I work at home.",
+        "I work from home."
+      ],
+      "hint": "Empieza por el sujeto. “En casa” son dos palabras.",
+      "explain": "“I work at home” es la frase de la lección. “I work from home” también se usa mucho."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "What do you do?",
+      "pt": "¿A qué te dedicas?",
+      "hint": "Habla de corrido; el último “do” es el más fuerte.",
+      "explain": "Al hablar, las cuatro palabras suenan casi como una sola."
+    }
+  ]
+}
