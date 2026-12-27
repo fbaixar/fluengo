@@ -14,7 +14,13 @@ import { startTestApp, type TestApp } from './testing.ts';
 
 vi.setConfig({ testTimeout: 30_000, hookTimeout: 30_000 });
 
-const course = { id: 'en', title: 'Inglês', locale: 'en-US', levels: ['pre-a1'] };
+const course = {
+  id: 'en',
+  title: 'Inglês',
+  from: 'pt-BR',
+  locale: 'en-US',
+  levels: ['pre-a1'],
+};
 const unit = {
   id: 'en-pre-a1-u01',
   course: 'en',

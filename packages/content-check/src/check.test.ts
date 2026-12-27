@@ -44,7 +44,13 @@ const l2 = `${unitDir}/lesson-02.json`;
 
 function validFiles(): Record<string, unknown> {
   return {
-    'en/course.json': { id: 'en', title: 'Inglês', locale: 'en-US', levels: ['pre-a1'] },
+    'en/course.json': {
+      id: 'en',
+      title: 'Inglês',
+      from: 'pt-BR',
+      locale: 'en-US',
+      levels: ['pre-a1'],
+    },
     [`${unitDir}/unit.json`]: {
       id: 'en-pre-a1-u01',
       course: 'en',
@@ -302,6 +308,48 @@ describe('content:check', () => {
       reason: expect.stringContaining('caminho'),
     });
   });
+
+  it('aceita pastas dos cursos novos sem confundir en com en-es', () => {
+    const files = {
+      'en-es/course.json': {
+        id: 'en-es',
+        title: 'Inglês para espanhóis',
+        from: 'es-CO',
+        locale: 'en-US',
+        levels: ['pre-a1'],
+      },
+      'pt-BR/course.json': {
+        id: 'pt-BR',
+        title: 'Português para espanhóis',
+        from: 'es-CO',
+        locale: 'pt-BR',
+        levels: ['pre-a1'],
+      },
+    };
+    expect(check(files).errors).toEqual([]);
+    const wrong = {
+      ...files,
+      'en-es/unit.json': {},
+    };
+    expect(check(wrong).errors).toContainEqual({
+      file: 'en-es/unit.json',
+      reason: expect.stringContaining('caminho'),
+    });
+    const confused = {
+      ...files,
+      'en/course.json': {
+        id: 'en-es',
+        title: 'Inglês',
+        from: 'es-CO',
+        locale: 'en-US',
+        levels: ['pre-a1'],
+      },
+    };
+    expect(check(confused).errors).toContainEqual({
+      file: 'en/course.json',
+      reason: expect.stringContaining('"en"'),
+    });
+  });
 });
 
 const storyFile = 'en/stories/cafe.json';
@@ -526,7 +574,13 @@ describe('content:check do teste de nível', () => {
   it('exige faixa de cada nível, unidade medida e começo na primeira lição', () => {
     const files = {
       ...validFiles(),
-      'en/course.json': { id: 'en', title: 'Inglês', locale: 'en-US', levels: ['pre-a1', 'a1'] },
+      'en/course.json': {
+        id: 'en',
+        title: 'Inglês',
+        from: 'pt-BR',
+        locale: 'en-US',
+        levels: ['pre-a1', 'a1'],
+      },
       'en/pre-a1/unit-02/unit.json': {
         id: 'en-pre-a1-u02',
         course: 'en',
