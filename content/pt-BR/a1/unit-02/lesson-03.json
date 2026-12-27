@@ -1,0 +1,239 @@
+{
+  "id": "pt-BR-a1-u02-l03",
+  "unitId": "pt-BR-a1-u02",
+  "order": 3,
+  "title": "Pagar la cuenta",
+  "goal": "Paga la cuenta y confirma el vuelto.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-BR-v129",
+      "target": "O caixa",
+      "pt": "La caja",
+      "example": "No caixa, por favor.",
+      "examplePt": "En la caja, por favor."
+    },
+    {
+      "id": "pt-BR-v130",
+      "target": "O cartão",
+      "pt": "La tarjeta",
+      "example": "O cartão, por favor.",
+      "examplePt": "La tarjeta, por favor."
+    },
+    {
+      "id": "pt-BR-v131",
+      "target": "O troco",
+      "pt": "El vuelto",
+      "example": "O troco está certo.",
+      "examplePt": "El vuelto está bien."
+    },
+    {
+      "id": "pt-BR-v132",
+      "target": "Em débito",
+      "pt": "En débito",
+      "example": "Em débito, por favor.",
+      "examplePt": "En débito, por favor."
+    },
+    {
+      "id": "pt-BR-v133",
+      "target": "Em crédito",
+      "pt": "En crédito",
+      "example": "Em crédito, por favor.",
+      "examplePt": "En crédito, por favor."
+    },
+    {
+      "id": "pt-BR-v134",
+      "target": "Em duas vezes",
+      "pt": "En dos cuotas",
+      "example": "Em duas vezes, por favor.",
+      "examplePt": "En dos cuotas, por favor."
+    },
+    {
+      "id": "pt-BR-v135",
+      "target": "Está certo",
+      "pt": "Está bien",
+      "example": "O troco está certo.",
+      "examplePt": "El vuelto está bien."
+    },
+    {
+      "id": "pt-BR-v136",
+      "target": "Faltou",
+      "pt": "Faltó",
+      "example": "Faltou o troco.",
+      "examplePt": "Faltó el vuelto."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "O caixa",
+      "pt": "La caja"
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "O cartão",
+      "pt": "La tarjeta"
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "Em débito",
+      "pt": "En débito"
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "Em crédito",
+      "pt": "En crédito"
+    },
+    {
+      "id": "s05",
+      "type": "choose",
+      "prompt": "Quieres pagar con tarjeta de débito. ¿Qué dices?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Em débito, por favor."
+        },
+        {
+          "id": "b",
+          "text": "Em crédito, por favor."
+        },
+        {
+          "id": "c",
+          "text": "Em dinheiro, por favor."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Distingue «débito» de «crédito».",
+      "explain": "«Em débito» es en débito; «em crédito» es en crédito."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Em duas vezes",
+      "pt": "En dos cuotas"
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "O troco",
+      "pt": "El vuelto"
+    },
+    {
+      "id": "s08",
+      "type": "tip",
+      "kind": "falso-cognato",
+      "title": "Cartão, caixa, troco y «vezes»",
+      "body": "«Cartão» es tarjeta, no cartón. «Caixa» es caja y su x suena como la sh inglesa de «shoe»: «caicha». «Troco» es el cambio o el vuelto. En «vezes», la z vibra en la garganta, como un zumbido."
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "Está certo",
+      "pt": "Está bien"
+    },
+    {
+      "id": "s10",
+      "type": "teach",
+      "target": "Faltou",
+      "pt": "Faltó"
+    },
+    {
+      "id": "s11",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Rita",
+          "target": "Bom dia! Em débito ou em crédito?",
+          "pt": "¡Buenos días! ¿En débito o en crédito?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Em crédito, por favor. Em duas vezes.",
+          "pt": "En crédito, por favor. En dos cuotas."
+        },
+        {
+          "speaker": "Rita",
+          "target": "Em duas vezes. O cartão, por favor.",
+          "pt": "En dos cuotas. La tarjeta, por favor."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Obrigado.",
+          "pt": "Gracias."
+        },
+        {
+          "speaker": "Rita",
+          "target": "O troco está certo?",
+          "pt": "¿El vuelto está bien?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Está certo. Obrigado!",
+          "pt": "Está bien. ¡Gracias!"
+        },
+        {
+          "speaker": "Rita",
+          "target": "De nada!",
+          "pt": "¡De nada!"
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "type": "listen",
+      "target": "Faltou o troco.",
+      "prompt": "¿Qué pasó?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Faltó el vuelto"
+        },
+        {
+          "id": "b",
+          "text": "El vuelto está bien"
+        },
+        {
+          "id": "c",
+          "text": "Hay que pagar en débito"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha la palabra que significa «faltó».",
+      "explain": "«Faltou» es faltó; «o troco» es el vuelto."
+    },
+    {
+      "id": "s13",
+      "type": "order",
+      "pt": "¿El vuelto está bien?",
+      "tokens": [
+        "certo",
+        "troco",
+        "O",
+        "está"
+      ],
+      "answers": [
+        [
+          "O",
+          "troco",
+          "está",
+          "certo"
+        ]
+      ],
+      "hint": "Empieza con el artículo y el vuelto.",
+      "explain": "«Está certo» significa está bien."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Em crédito, por favor. Em duas vezes.",
+      "pt": "En crédito, por favor. En dos cuotas.",
+      "hint": "Haz que la z de «vezes» vibre en la garganta, como un zumbido, y pronuncia la o final de «crédito» como u.",
+      "explain": "«Vezes» lleva z vibrada; «crédito» termina en sonido de u."
+    }
+  ]
+}

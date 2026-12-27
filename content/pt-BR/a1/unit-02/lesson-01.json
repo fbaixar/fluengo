@@ -1,0 +1,230 @@
+{
+  "id": "pt-BR-a1-u02-l01",
+  "unitId": "pt-BR-a1-u02",
+  "order": 1,
+  "title": "En el restaurante",
+  "goal": "Pide un plato y una bebida en el restaurante.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-BR-v114",
+      "target": "O cardápio",
+      "pt": "El menú",
+      "example": "O cardápio, por favor.",
+      "examplePt": "El menú, por favor."
+    },
+    {
+      "id": "pt-BR-v115",
+      "target": "O prato do dia",
+      "pt": "El plato del día",
+      "example": "Qual é o prato do dia?",
+      "examplePt": "¿Cuál es el plato del día?"
+    },
+    {
+      "id": "pt-BR-v116",
+      "target": "Arroz com feijão",
+      "pt": "Arroz con fríjol",
+      "example": "O prato do dia é arroz com feijão.",
+      "examplePt": "El plato del día es arroz con fríjol."
+    },
+    {
+      "id": "pt-BR-v117",
+      "target": "Peixe grelhado",
+      "pt": "Pescado a la plancha",
+      "example": "Peixe grelhado, por favor.",
+      "examplePt": "Pescado a la plancha, por favor."
+    },
+    {
+      "id": "pt-BR-v118",
+      "target": "Polvo",
+      "pt": "Pulpo",
+      "example": "Polvo, por favor.",
+      "examplePt": "Pulpo, por favor."
+    },
+    {
+      "id": "pt-BR-v119",
+      "target": "Para beber",
+      "pt": "Para tomar",
+      "example": "Para beber, um suco de laranja.",
+      "examplePt": "Para tomar, un jugo de naranja."
+    },
+    {
+      "id": "pt-BR-v120",
+      "target": "Sem gelo",
+      "pt": "Sin hielo",
+      "example": "Um suco de laranja sem gelo, por favor.",
+      "examplePt": "Un jugo de naranja sin hielo, por favor."
+    },
+    {
+      "id": "pt-BR-v121",
+      "target": "A conta",
+      "pt": "La cuenta",
+      "example": "A conta, por favor.",
+      "examplePt": "La cuenta, por favor."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "O cardápio",
+      "pt": "El menú"
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "O prato do dia",
+      "pt": "El plato del día"
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "Arroz com feijão",
+      "pt": "Arroz con fríjol"
+    },
+    {
+      "id": "s04",
+      "type": "listen",
+      "target": "O prato do dia é arroz com feijão.",
+      "prompt": "¿Qué trae el plato del día?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Arroz con fríjol"
+        },
+        {
+          "id": "b",
+          "text": "Pescado a la plancha"
+        },
+        {
+          "id": "c",
+          "text": "Pulpo"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha lo que sigue a «é».",
+      "explain": "«Arroz com feijão» es arroz con fríjol."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Peixe grelhado",
+      "pt": "Pescado a la plancha"
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Polvo",
+      "pt": "Pulpo"
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "falso-cognato",
+      "title": "«Polvo» no es polvo",
+      "body": "En portugués, «polvo» es el pulpo. El polvo del español se dice «pó» o «poeira». «Peixe» es pez o pescado, y «grelhado» es a la plancha."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "Para beber",
+      "pt": "Para tomar"
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "Sem gelo",
+      "pt": "Sin hielo"
+    },
+    {
+      "id": "s10",
+      "type": "teach",
+      "target": "A conta",
+      "pt": "La cuenta"
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "La «lh» de «grelhado» y la «v» de «polvo»",
+      "body": "En «grelhado», la lh lleva la lengua ancha contra el paladar, como un «li» rápido en una sola sílaba. La v de «polvo» es labiodental: los dientes superiores tocan el labio inferior; no suena como la b del español."
+    },
+    {
+      "id": "s12",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Rui",
+          "target": "Bom dia! O cardápio.",
+          "pt": "¡Buenos días! El menú."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Obrigado. Qual é o prato do dia?",
+          "pt": "Gracias. ¿Cuál es el plato del día?"
+        },
+        {
+          "speaker": "Rui",
+          "target": "Arroz com feijão e peixe grelhado.",
+          "pt": "Arroz con fríjol y pescado a la plancha."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "E polvo?",
+          "pt": "¿Y pulpo?"
+        },
+        {
+          "speaker": "Rui",
+          "target": "Polvo também. Para beber?",
+          "pt": "Pulpo también. ¿Para tomar?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Um suco de laranja sem gelo, por favor.",
+          "pt": "Un jugo de naranja sin hielo, por favor."
+        },
+        {
+          "speaker": "Rui",
+          "target": "Obrigado.",
+          "pt": "Gracias."
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "type": "order",
+      "pt": "La cuenta, por favor.",
+      "tokens": [
+        "conta",
+        "A",
+        "favor",
+        "por"
+      ],
+      "answers": [
+        [
+          "A",
+          "conta",
+          "por",
+          "favor"
+        ],
+        [
+          "por",
+          "favor",
+          "A",
+          "conta"
+        ]
+      ],
+      "hint": "Empieza con el artículo y la cuenta; «por favor» puede ir al inicio o al final.",
+      "explain": "«A conta, por favor» pide la cuenta."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "O prato do dia é peixe grelhado.",
+      "pt": "El plato del día es pescado a la plancha.",
+      "hint": "Marca la lh de «grelhado» con la lengua ancha en el paladar.",
+      "explain": "La lh de «grelhado» se hace con la lengua en el paladar, como un «li» rápido."
+    }
+  ]
+}
