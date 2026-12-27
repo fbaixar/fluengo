@@ -8,11 +8,11 @@ const effectsIcon = () =>
     ? icon("voz")
     : icon("voz").replace(paths.voz, "M3 9h4l5-5v16l-5-5H3Zm13 0 6 6m0-6-6 6");
 const effectsControl = () =>
-  `<button class="effects" type="button" aria-label="Som e vibração" title="Som e vibração" aria-pressed="${effects}" data-action="effects">${effectsIcon()}</button>`;
+  `<button class="effects" type="button" aria-label="Só efeitos e vibração" title="Só efeitos e vibração" aria-pressed="${effects}" data-action="effects">${effectsIcon()}<span>Efeitos</span></button>`;
 function toggleEffects(b) {
   effects = !effects;
   b.setAttribute("aria-pressed", effects);
-  b.innerHTML = effectsIcon();
+  b.innerHTML = effectsIcon()+"<span>Efeitos</span>";
   playEffect("soft");
 }
 function playEffect(kind) {
@@ -177,7 +177,7 @@ function mountMotion(enter) {
   pairSize.disconnect();
   drag = null;
   document
-    .querySelectorAll(".scene,.flui,.finish,.trail,.activity")
+    .querySelectorAll(".scene,.art b,.flui,.finish,.trail,.activity")
     .forEach((el) => viewport.observe(el));
   document.querySelector(".activity")?.classList.toggle("enter", enter);
   const pairs = document.querySelector(".pairs");

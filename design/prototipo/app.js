@@ -607,11 +607,19 @@ function next() {
     location.hash = "fim";
   } else location.hash = sequence[sequence.indexOf(step) + 1];
 }
+// Protege apenas a segunda ativação por ponteiro no lugar de Conferir.
+let lastCheck
 document.onclick = (e) => {
   const b = e.target.closest("button[data-action]");
   if (!b) return;
   const a = b.dataset.action,
     i = Number(a.slice(-1));
+  if(b.closest("footer")){
+    if(e.detail && lastCheck && (a==="retry"||a==="next") &&
+       e.timeStamp-lastCheck.time<350 &&
+       Math.hypot(e.clientX-lastCheck.x,e.clientY-lastCheck.y)<28)return
+    lastCheck=e.detail&&a==="check"?{x:e.clientX,y:e.clientY,time:e.timeStamp}:null
+  }
   if (a === "effects") {
     toggleEffects(b);
     return;
