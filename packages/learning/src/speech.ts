@@ -244,6 +244,8 @@ function ptMinutes(words: Words): number | undefined {
   return value !== undefined && value > 0 && value < 60 ? value : undefined;
 }
 
+const beforeHour = new Set(['para', 'pra', 'pras']);
+
 function portugueseTimes(words: Words): string[] {
   const keys: string[] = [];
   const add = (hour: number | undefined, minutes: number | undefined) => {
@@ -268,7 +270,7 @@ function portugueseTimes(words: Words): string[] {
     if (hour === undefined) continue;
     add(hour, ptMinutes(words.slice(at + 1)));
   }
-  const para = words.indexOf('para');
+  const para = words.findIndex((word) => beforeHour.has(word));
   if (para > 0 && para < words.length - 1) {
     const minutes = ptMinutes(words.slice(0, para));
     const rest = words.slice(para + 1);
@@ -374,6 +376,77 @@ function moneyTokens(raw: string[]): string[] {
     }
     out.push(word);
     i += 1;
+  }
+  return out;
+}
+
+const dayParts = new Set(['manha', 'tarde', 'noite', 'madrugada']);
+const hourUnits = new Set(['hora', 'horas']);
+
+/** A hora dita logo antes de "horas": "cinco", "17" ou um "5:30" já escrito. */
+function hourBefore(words: Words) {
+  const written = /^(\d{1,2}):([0-5]\d)$/.exec(words.at(-1) ?? '');
+  if (written) {
+    const [, hour, minutes] = written;
+    return { start: words.length - 1, hour: Number(hour), minutes: Number(minutes) };
+  }
+  // O maior número que termina aqui: em "cento e duas horas" a hora não é "duas".
+  for (let start = Math.max(0, words.length - 6); start < words.length; start++) {
+    const part = words.slice(start);
+    const hour = digits(part) ?? parsePortuguese(part);
+    if (hour !== undefined) return { start, hour, minutes: undefined };
+  }
+  return undefined;
+}
+
+/** "e <minutos> [minutos]" a partir de `at`; como nos centavos, "um" solto no meio é artigo. */
+function minutesAfter(raw: Words, at: number): { minutes: number; end: number } | undefined {
+  if (raw[at] !== 'e') return undefined;
+  for (let end = Math.min(raw.length, at + 4); end > at + 1; end--) {
+    const part = raw.slice(at + 1, end);
+    const [first = ''] = part;
+    const half = part.length === 1 && first === 'meia';
+    const minutes = half ? 30 : (digits(part) ?? ptBelow100(part));
+    if (minutes === undefined || minutes < 1 || minutes > 59) continue;
+    const next = raw[end] ?? '';
+    // "duas horas e três horas" são duas durações.
+    if (hourUnits.has(next)) continue;
+    if (next === 'minuto' || next === 'minutos') return { minutes, end: end + 1 };
+    const closes = end === raw.length || (raw[end] === 'da' && dayParts.has(raw[end + 1]!));
+    if ((first !== 'um' && first !== 'uma') || closes) return { minutes, end };
+  }
+  return undefined;
+}
+
+/**
+ * Toda hora dita ou escrita com "horas" vira um token `@<h>:<mm>`, que nunca é quantia. Hora
+ * cheia seguida de "da manhã" e afins vira `<h>:00`, que também casa com o número sozinho
+ * ("às cinco da manhã"). Acima de 23 é duração e fica como está.
+ */
+function timeTokens(raw: string[]): string[] {
+  const out: string[] = [];
+  let i = 0;
+  while (i < raw.length) {
+    const word = raw[i]!;
+    const found = hourUnits.has(word) ? hourBefore(out) : undefined;
+    if (found === undefined || found.hour > 23) {
+      out.push(word);
+      i += 1;
+      continue;
+    }
+    const { start, hour } = found;
+    // "quinze para as cinco horas": o número é o alvo da conta, não uma hora cheia.
+    if (beforeHour.has(out[start - 1]!) || beforeHour.has(out[start - 2]!)) {
+      i += 1;
+      continue;
+    }
+    const more = found.minutes === undefined ? minutesAfter(raw, i + 1) : undefined;
+    const end = more?.end ?? i + 1;
+    const minutes = found.minutes ?? more?.minutes ?? 0;
+    const period = raw[end] === 'da' && dayParts.has(raw[end + 1]!);
+    const time = `${hour}:${String(minutes).padStart(2, '0')}`;
+    out.splice(start, out.length - start, minutes === 0 && period ? time : `@${time}`);
+    i = end;
   }
   return out;
 }
@@ -514,8 +587,9 @@ function written(token: string, language: Language): string[] {
 }
 
 /** Leituras de um trecho dito. */
-function spoken(words: Words, language: Language): string[] {
+function spoken(words: Words, language: Language, phone: boolean): string[] {
   if (words.length === 1 && numeric.test(words[0]!)) return written(words[0]!, language);
+  if (words.length === 1 && words[0]!.startsWith('@')) return [`t:${words[0]!.slice(1)}`];
   const keys = language.times(words);
   keys.push(...(language.amounts?.(words) ?? []));
   const cardinal = language.cardinal(words);
@@ -523,6 +597,14 @@ function spoken(words: Words, language: Language): string[] {
   if (words.length > 1) {
     const sequence = words.map((w) => (/^\d$/.test(w) ? Number(w) : language.digit(w)));
     if (sequence.every((d) => d !== undefined && d < 10)) keys.push(`s:${sequence.join('')}`);
+    else if (phone) {
+      // Telefone misto: "9861 meia 234".
+      const mixed = words.map((w) => (/^\d+$/.test(w) ? w : language.digit(w))).join('');
+      const whole = words.every((w) => /^\d+$/.test(w) || language.digit(w) !== undefined);
+      // Só com palavra no meio: dois blocos vizinhos já foram (ou não) juntados antes.
+      const spelledOut = words.some((w) => !/^\d+$/.test(w));
+      if (whole && spelledOut && mixed.length >= 8) keys.push(`s:${mixed}`);
+    }
   }
   return keys;
 }
@@ -552,6 +634,52 @@ function spellDashes(value: string, { cardinal, minus }: Language): string {
   });
 }
 
+const ordinals = 'primeir segund terceir quart quint sext setim oitav non decim'.split(' ');
+
+/** Grafias do reconhecedor em português: "5h30", "30 min", "1º" e "R$ 2 mil". */
+function spellPortuguese(value: string): string {
+  return value
+    .replace(
+      /(?<![\p{L}\p{N}.,:])(\d{1,3}(?::\d{2})?)\s*(?:hrs|hs|h)(?:\s*(\d{2})(?:\s*(?:minutos|min|m)(?!\p{L}))?)?(?![\p{L}\p{N}])/giu,
+      (_match, hour: string, minutes?: string) =>
+        minutes && minutes !== '00' ? `${hour} horas e ${minutes} minutos` : `${hour} horas`,
+    )
+    .replace(/(?<=\d)\s*min(?![\p{L}\p{N}])/giu, ' minutos')
+    .replace(
+      // "°" é também grau, então só vale como ordinal em "1° de maio".
+      /(?<![\p{L}\p{N}.,])(10|[1-9])\s?(?:([ºª])|°(?=\s+de(?!\p{L})))(?![\p{L}\p{N}])/gu,
+      (_match, n: string, mark?: string) => `${ordinals[Number(n) - 1]}${mark === 'ª' ? 'a' : 'o'}`,
+    )
+    .replace(/R\$\s*(\d+)\s+mil(?:\s+reais)?(?!\p{L}|\s+e\s)/giu, '$1 mil reais');
+}
+
+const phoneWords = new Set(
+  'telefone telefones fone celular numero whatsapp zap contato liga ligue ligar'.split(' '),
+);
+
+/** A frase pede um telefone: fala dele ou é só o número. */
+function asksPhone(target: string, { digit }: Language): boolean {
+  const words = stripAccents(normalize(target)).split(' ');
+  return (
+    words.some((word) => phoneWords.has(word)) ||
+    words.every((word) => /^\d+$/.test(word) || digit(word) !== undefined)
+  );
+}
+
+/**
+ * Junta os grupos de um telefone ("(11) 9861-1234", "9861.1234") num bloco só. Vírgula ou
+ * palavra no meio separa números diferentes. Vale de 8 a 13 dígitos.
+ */
+function joinPhones(value: string): string {
+  return value.replace(
+    /(?<![\p{L}\p{N}$.,:/])\(?\d+(?:(?:\s*[().\p{Pd}]\s*|\s+)\d+)+\)?(?![\p{L}\p{N}]|[,:/]\d)/gu,
+    (run) => {
+      const number = run.replace(/\D/g, '');
+      return number.length >= 8 && number.length <= 13 ? number : run;
+    },
+  );
+}
+
 /** Sinais com significado viram palavras; os demais viram um marcador que só iguala a si mesmo. */
 function spellSymbols(value: string, language: Language): string {
   const { plus, percent, and, currency } = language;
@@ -578,14 +706,16 @@ function spellSymbols(value: string, language: Language): string {
 }
 
 /** Palavras normalizadas; blocos de algarismos ficam como foram escritos. */
-function tokens(value: string, language: Language): string[] {
-  const parts = spellSymbols(value, language).split(
+function tokens(value: string, language: Language, phone: boolean): string[] {
+  const portuguese = language.code === 'pt';
+  const spelled = portuguese ? spellPortuguese(value) : value;
+  const parts = spellSymbols(phone ? joinPhones(spelled) : spelled, language).split(
     /(?<![\p{L}\p{N}])(\d+(?:[.,:]\d+)*)(?![\p{L}\p{N}])/u,
   );
   const raw = parts.flatMap((part, i) =>
     i % 2 === 1 ? [part] : stripAccents(normalize(part)).split(' ').filter(Boolean),
   );
-  return language.code === 'pt' ? moneyTokens(raw) : raw;
+  return portuguese ? timeTokens(moneyTokens(raw)) : raw;
 }
 
 /** Maior trecho que diz um número, em palavras: cabe um telefone dígito a dígito. */
@@ -593,18 +723,21 @@ const longest = 16;
 
 export function sameSpeech(target: string, transcript: string, course: CourseId): boolean {
   const language = languages[courseLanguages[course]];
-  const expected = tokens(target, language);
-  const heard = tokens(transcript, language);
+  const phone = language.code === 'pt' && asksPhone(target, language);
+  const expected = tokens(target, language, phone);
+  const heard = tokens(transcript, language, phone);
   const seen = new Set<string>();
 
   /** `a[i]` é algarismo ou quantia e um trecho de `b` a partir de `j` diz o mesmo. */
   function number(a: Words, i: number, b: Words, j: number, next: (end: number) => boolean) {
     const token = a[i]!;
     const money = token.startsWith('$');
-    if (!money && !numeric.test(token)) return false;
-    const keys = new Set(money ? [`m:${token.slice(1)}`] : written(token, language));
+    const time = token.startsWith('@');
+    if (!money && !time && !numeric.test(token)) return false;
+    const keys = new Set(money ? [`m:${token.slice(1)}`] : spoken([token], language, phone));
     for (let end = j + 1; end <= Math.min(b.length, j + longest); end++) {
-      if (spoken(b.slice(j, end), language).some((key) => keys.has(key)) && next(end)) return true;
+      if (spoken(b.slice(j, end), language, phone).some((key) => keys.has(key)) && next(end))
+        return true;
     }
     return false;
   }
@@ -628,6 +761,13 @@ export function sameSpeech(target: string, transcript: string, course: CourseId)
     );
   }
 
+  /** Num telefone ditado, "meia" é seis; só ao lado de outro dígito ("seis e meia" não é). */
+  const dialed = (words: Words, at: number) =>
+    (words[at] === 'seis' || words[at] === 'meia') &&
+    [words[at - 1], words[at + 1]].some(
+      (w) => w !== undefined && (/^\d+$/.test(w) || language.digit(w) !== undefined),
+    );
+
   function match(i: number, j: number): boolean {
     if (i === expected.length || j === heard.length) {
       return i === expected.length && j === heard.length;
@@ -637,6 +777,7 @@ export function sameSpeech(target: string, transcript: string, course: CourseId)
     seen.add(key);
     return (
       (expected[i] === heard[j] && match(i + 1, j + 1)) ||
+      (phone && dialed(expected, i) && dialed(heard, j) && match(i + 1, j + 1)) ||
       number(expected, i, heard, j, (end) => match(i + 1, end)) ||
       number(heard, j, expected, i, (end) => match(end, j + 1)) ||
       hour(i, j)

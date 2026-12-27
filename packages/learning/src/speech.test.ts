@@ -148,6 +148,18 @@ function timeForms(hour: number, minutes: number) {
   if (minutes === 45 && hour >= 1 && hour < 23) {
     clear.push(`quinze para as ${hourWords(hour + 1)}`, `quinze para as ${hour + 1}`);
   }
+  // Grafias do reconhecedor com "h" e "horas".
+  clear.push(`${hour}h${minutes ? pad : ''}`, `${hour} h${minutes ? ` ${pad}` : ''}`);
+  if (minutes) clear.push(`${hour}h ${pad}min`, `${hour}:${pad}h`, `${hour}:${pad} horas`);
+  const unit = hour <= 1 ? 'hora' : 'horas';
+  for (const h of hour ? [hourWords(hour), String(hour)] : ['zero', '0']) {
+    if (!minutes) clear.push(`${h} ${unit}`);
+    else {
+      clear.push(`${h} ${unit} e ${words(minutes)}`, `${h} ${unit} e ${minutes}`);
+      clear.push(`${h} ${unit} e ${words(minutes)} minutos`, `${h} ${unit} e ${minutes} minutos`);
+    }
+    if (minutes === 30) clear.push(`${h} ${unit} e meia`);
+  }
   return { clear, all: [...clear, ...open] };
 }
 // 0,01 a 1.300,00: as bordas e uma amostra de passo primo.
@@ -264,5 +276,173 @@ describe('horas geradas', () => {
       }
     }
     expect(failures.slice(0, 20)).toEqual([]);
+  });
+});
+
+describe('horas como o reconhecedor escreve', () => {
+  it.each([
+    ['São cinco e meia', 'São 5h30'],
+    ['São duas horas', 'São 2h'],
+    ['São cinco horas e meia', 'São 5:30'],
+    ['São cinco e cinco', 'São 5h05'],
+    ['São dezessete horas', 'São 17h'],
+    ['São cinco e meia', 'São 5 h 30'],
+    ['São cinco e meia', 'São 5H30min'],
+    ['Acordo às cinco da manhã', 'Acordo às 5h da manhã'],
+    ['Saio às cinco horas da tarde', 'Saio às 5h da tarde'],
+    ['Chego à uma da tarde', 'Chego à 1h da tarde'],
+    ['Janto às cinco e meia da noite', 'Janto às 5h30 da noite'],
+    ['É meio-dia e meia', 'É 12h30'],
+    ['É meia-noite', 'É 0h'],
+    ['São quinze para as seis', 'São quinze pras seis'],
+    ['São quinze pras seis', 'São 5h45'],
+    ['São quinze para as seis horas', 'São quinze para as seis'],
+    ['A loja abre 24 horas', 'A loja abre vinte e quatro horas'],
+    ['A loja abre 24h', 'A loja abre 24 horas'],
+    ['Espero 30 min', 'Espero trinta minutos'],
+  ])('aceita %s = %s', (a, b) => {
+    expect(both(a, b, 'pt-BR')).toEqual([true, true]);
+  });
+
+  it.each([
+    ['São cinco e meia', 'São 5h06'],
+    ['São cinco horas e meia', 'São 5:06'],
+    ['São duas horas', 'São 3h'],
+    ['São 5h30', 'São 17h30'],
+    ['São 5h30 da manhã', 'São 5h30 da noite'],
+    ['São 5h30', 'São 5h30 da tarde'],
+    ['São 5h', 'São 5'],
+    ['São cinco horas', 'São cinco reais'],
+    ['São 12h50', 'São R$ 12,50'],
+    ['São 2 horas e 3 horas', 'São 2h03'],
+    ['cinco horas e dois reais', '5h02'],
+    ['A loja abre 24 horas', 'A loja abre 23 horas'],
+    ['cento e duas horas', '102h30'],
+  ])('recusa %s ≠ %s', (a, b) => {
+    expect(both(a, b, 'pt-BR')).toEqual([false, false]);
+  });
+
+  it('com período igual dos dois lados continua valendo; diferente nunca', () => {
+    const failures: string[] = [];
+    for (const [hour, minutes] of times.filter(([h]) => h >= 1 && h <= 12)) {
+      const forms = timeForms(hour, minutes).all;
+      for (const a of forms) {
+        for (const b of forms) {
+          if (!same(`${a} da manhã`, `${b} da manhã`)) failures.push(`${a} ≠ ${b}`);
+          if (same(`${a} da manhã`, `${b} da noite`)) failures.push(`${a} manhã = ${b} noite`);
+        }
+      }
+    }
+    expect(failures.slice(0, 20)).toEqual([]);
+  });
+});
+
+/** Grafias de um telefone de 8 ou mais dígitos: agrupamentos, por extenso e misto. */
+function phoneForms(number: string) {
+  const local = number.slice(-8);
+  const prefix = number.slice(0, -8);
+  const head = prefix ? [prefix] : [];
+  const [a, b] = [local.slice(0, 4), local.slice(4)];
+  const said = [...number].map((d) => units[Number(d)]!);
+  return [
+    number,
+    [...head, a, b].join(' '),
+    [...head, `${a}-${b}`].join(' '),
+    [...head, `${a}.${b}`].join(' '),
+    [...number].join(' '),
+    [...number].join('-'),
+    number.match(/.{1,2}/g)!.join(' '),
+    number.match(/.{1,3}/g)!.join(' '),
+    said.join(' '),
+    said.join(' ').replace(/seis/g, 'meia'),
+    `${number.slice(0, 4)} ${said.slice(4).join(' ')}`,
+  ];
+}
+
+const phones = [
+  '98611234',
+  '98611235',
+  '89611234',
+  '00612060',
+  '06120600',
+  '998611234',
+  '11998611234',
+  '21998611234',
+];
+
+describe('telefones', () => {
+  const sentence = (n: string) => `O telefone é ${n}`;
+
+  it('o mesmo número com qualquer agrupamento é igual', () => {
+    const failures: string[] = [];
+    for (const phone of phones) {
+      const forms = phoneForms(phone);
+      for (const a of forms) {
+        for (const b of forms) {
+          if (!same(sentence(a), sentence(b))) failures.push(`${a} ≠ ${b}`);
+          if (!same(a, b)) failures.push(`só o número: ${a} ≠ ${b}`);
+        }
+      }
+    }
+    expect(failures.slice(0, 20)).toEqual([]);
+  });
+
+  it('números diferentes nunca são iguais', () => {
+    const failures: string[] = [];
+    for (const phone of phones) {
+      for (const other of phones.filter((p) => p !== phone)) {
+        for (const a of phoneForms(phone)) {
+          for (const b of phoneForms(other)) {
+            if (same(sentence(a), sentence(b))) failures.push(`${a} = ${b}`);
+          }
+        }
+      }
+    }
+    expect(failures.slice(0, 20)).toEqual([]);
+  });
+
+  it.each([
+    ['O telefone é (11) 99861-1234', 'O telefone é 11998611234'],
+    ['Meu celular é +55 (11) 99861-1234', 'Meu celular é +5511998611234'],
+  ])('aceita %s = %s', (a, b) => {
+    expect(both(a, b, 'pt-BR')).toEqual([true, true]);
+  });
+
+  it.each([
+    ['Ligue às seis e meia', 'Ligue às seis e seis'],
+    ['O telefone é 9861-1234', 'O telefone é 9861-12340'],
+    ['O telefone é 0061-2060', 'O telefone é 612060'],
+    ['O telefone é 9861, 1234', 'O telefone é 98611234'],
+    ['O telefone é 9861 e 1234', 'O telefone é 98611234'],
+    ['Tenho 1500 2000 reais', 'Tenho 15002000 reais'],
+    ['De 1990 2000', 'De 19902000'],
+    ['O número é 12 34', 'O número é 1234'],
+  ])('não junta: %s ≠ %s', (a, b) => {
+    expect(both(a, b, 'pt-BR')).toEqual([false, false]);
+  });
+});
+
+describe('outras formas do reconhecedor em português', () => {
+  it.each([
+    ['Tenho vinte e cinco anos', 'Tenho 25 anos'],
+    ['Hoje é primeiro de maio', 'Hoje é 1º de maio'],
+    ['Hoje é primeiro de maio', 'Hoje é 1° de maio'],
+    ['Moro no segundo andar', 'Moro no 2º andar'],
+    ['É a primeira vez', 'É a 1ª vez'],
+    ['Nasci em dois mil e quatro', 'Nasci em 2004'],
+    ['Nasci em doze de maio de mil novecentos e noventa', 'Nasci em 12 de maio de 1990'],
+    ['Quero dez por cento', 'Quero 10%'],
+    ['Custa dois mil reais', 'Custa R$ 2 mil'],
+    ['São três quilos', 'São 3 quilos'],
+  ])('aceita %s = %s', (a, b) => {
+    expect(both(a, b, 'pt-BR')).toEqual([true, true]);
+  });
+
+  it.each([
+    ['Hoje é segundo de maio', 'Hoje é 1º de maio'],
+    ['São 5°C', 'São quinto C'],
+    ['Custa três mil reais', 'Custa R$ 2 mil'],
+  ])('recusa %s ≠ %s', (a, b) => {
+    expect(both(a, b, 'pt-BR')).toEqual([false, false]);
   });
 });
