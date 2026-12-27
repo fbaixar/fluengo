@@ -1,0 +1,239 @@
+{
+  "id": "es-co-a1-u03-l02",
+  "unitId": "es-co-a1-u03",
+  "order": 2,
+  "title": "A equipe em Bogotá",
+  "goal": "Combine tarefas.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-co-v104",
+      "target": "trabajo",
+      "pt": "trabalho",
+      "example": "Trabajo en Bogotá.",
+      "examplePt": "Trabalho em Bogotá."
+    },
+    {
+      "id": "es-co-v105",
+      "target": "oficina",
+      "pt": "escritório",
+      "example": "La oficina queda en la carrera quinta.",
+      "examplePt": "O escritório fica na carrera quinta."
+    },
+    {
+      "id": "es-co-v106",
+      "target": "taller",
+      "pt": "oficina de consertos",
+      "example": "El bus está en el taller.",
+      "examplePt": "O ônibus está na oficina."
+    },
+    {
+      "id": "es-co-v107",
+      "target": "envío",
+      "pt": "eu envio",
+      "example": "Envío la dirección hoy.",
+      "examplePt": "Envio o endereço hoje."
+    },
+    {
+      "id": "es-co-v108",
+      "target": "archivo",
+      "pt": "arquivo",
+      "example": "Aquí está el archivo.",
+      "examplePt": "Aqui está o arquivo."
+    },
+    {
+      "id": "es-co-v109",
+      "target": "reunión",
+      "pt": "reunião",
+      "example": "La reunión es el lunes.",
+      "examplePt": "A reunião é na segunda-feira."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "trabajo",
+      "pt": "trabalho",
+      "note": "Trabajo en Bogotá. — Trabalho em Bogotá. Também é substantivo: el trabajo."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "oficina",
+      "pt": "escritório",
+      "note": "La oficina queda en la carrera quinta. — O escritório fica na carrera quinta."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "taller",
+      "pt": "oficina de consertos",
+      "note": "El bus está en el taller. — O ônibus está na oficina."
+    },
+    {
+      "id": "s04",
+      "type": "tip",
+      "kind": "falso-cognato",
+      "title": "Oficina é escritório",
+      "body": "La oficina é o escritório. O lugar onde se conserta um carro é el taller. Quem diz trabajo en una oficina trabalha em um escritório."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "archivo",
+      "pt": "arquivo",
+      "note": "Aquí está el archivo. — Aqui está o arquivo."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "envío",
+      "pt": "eu envio",
+      "note": "Envío la dirección hoy. — Envio o endereço hoje. Com usted, diga envía."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "reunión",
+      "pt": "reunião",
+      "note": "La reunión es el lunes. — A reunião é na segunda-feira."
+    },
+    {
+      "id": "s08",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Marcela",
+          "target": "Óscar, la reunión es a las dos. ¿Quién envía el archivo?",
+          "pt": "Óscar, a reunião é às duas. Quem envia o arquivo?"
+        },
+        {
+          "speaker": "Óscar",
+          "target": "Yo lo envío. ¿Estás en la oficina?",
+          "pt": "Eu envio. Você está no escritório?"
+        },
+        {
+          "speaker": "Marcela",
+          "target": "No, estoy en el taller, con el carro.",
+          "pt": "Não, estou na oficina, com o carro."
+        },
+        {
+          "speaker": "Óscar",
+          "target": "Listo. Envío el archivo antes de la reunión.",
+          "pt": "Combinado. Envio o arquivo antes da reunião."
+        },
+        {
+          "speaker": "Marcela",
+          "target": "¡Gracias!",
+          "pt": "Obrigada!"
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Trabajo en el taller. La oficina queda en la esquina.",
+      "prompt": "O que fica na esquina?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A oficina de consertos"
+        },
+        {
+          "id": "b",
+          "text": "O escritório"
+        },
+        {
+          "id": "c",
+          "text": "O ponto de ônibus"
+        }
+      ],
+      "answerId": "b",
+      "hint": "São dois lugares. Preste atenção ao que vem antes de queda.",
+      "explain": "La oficina é o escritório. El taller é onde a pessoa trabalha."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Você avisa a equipe sobre o horário de um encontro de trabalho. O que diz?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La reunión es a las dos."
+        },
+        {
+          "id": "b",
+          "text": "Envío el archivo a las dos."
+        },
+        {
+          "id": "c",
+          "text": "Salgo de la oficina a las dos."
+        }
+      ],
+      "answerId": "a",
+      "hint": "As três frases têm o mesmo horário. Compare o que acontece em cada uma.",
+      "explain": "La reunión é a reunião, e es a las dos informa quando ela acontece."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "Envio o arquivo hoje.",
+      "tokens": [
+        "archivo",
+        "hoy",
+        "el",
+        "envío"
+      ],
+      "answers": [
+        [
+          "envío",
+          "el",
+          "archivo",
+          "hoy"
+        ],
+        [
+          "hoy",
+          "envío",
+          "el",
+          "archivo"
+        ],
+        [
+          "envío",
+          "hoy",
+          "el",
+          "archivo"
+        ]
+      ],
+      "hint": "Deixe o artigo junto do substantivo.",
+      "explain": "Envío já indica quem fala. Hoy pode mudar de lugar nesta frase."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Trabalho em um escritório.",
+      "accepted": [
+        "Trabajo en una oficina.",
+        "Yo trabajo en una oficina."
+      ],
+      "hint": "Pense no lugar onde se trabalha com computadores e reuniões.",
+      "explain": "Escritório é oficina, palavra feminina: una oficina."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "O j de trabajo",
+      "body": "O j de trabajo soa como o de José: um sopro de ar, diferente do j de janela. Em archivo, o ch soa como o tch de tchau."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Envío el archivo antes de la reunión.",
+      "pt": "Envio o arquivo antes da reunião.",
+      "hint": "Dê força ao ví de envío.",
+      "explain": "O acento em envío marca a sílaba forte. Antes de la reunión diz quando."
+    }
+  ]
+}
