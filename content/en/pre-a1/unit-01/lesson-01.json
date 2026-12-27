@@ -1,0 +1,232 @@
+{
+  "id": "en-pre-a1-u01-l01",
+  "unitId": "en-pre-a1-u01",
+  "order": 1,
+  "title": "Oi e tchau",
+  "goal": "Cumprimentar e se despedir.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-hello",
+      "target": "hello",
+      "pt": "olá",
+      "example": "Hello, Ana!",
+      "examplePt": "Olá, Ana!"
+    },
+    {
+      "id": "en-hi",
+      "target": "hi",
+      "pt": "oi",
+      "example": "Hi, Pedro!",
+      "examplePt": "Oi, Pedro!"
+    },
+    {
+      "id": "en-good-morning",
+      "target": "good morning",
+      "pt": "bom dia",
+      "example": "Good morning, Marta!",
+      "examplePt": "Bom dia, Marta!"
+    },
+    {
+      "id": "en-good-night",
+      "target": "good night",
+      "pt": "boa noite (na despedida)",
+      "example": "Good night, Paulo!",
+      "examplePt": "Boa noite, Paulo!"
+    },
+    {
+      "id": "en-bye",
+      "target": "bye",
+      "pt": "tchau",
+      "example": "Bye, Ana!",
+      "examplePt": "Tchau, Ana!"
+    },
+    {
+      "id": "en-goodbye",
+      "target": "goodbye",
+      "pt": "adeus, até logo",
+      "example": "Goodbye, Marta!",
+      "examplePt": "Até logo, Marta!"
+    },
+    {
+      "id": "en-see-you",
+      "target": "see you",
+      "pt": "até mais",
+      "example": "Bye! See you!",
+      "examplePt": "Tchau! Até mais!"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Hello!",
+      "pt": "Olá!",
+      "note": "Serve em qualquer hora e com qualquer pessoa."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Hi!",
+      "pt": "Oi!",
+      "note": "Mais informal que “hello”."
+    },
+    {
+      "id": "s03",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "O h tem som",
+      "body": "Em “hi” e “hello”, o h é um sopro leve, como o de quem embaça um vidro, só que curto. Sem o sopro, a palavra fica difícil de entender."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "Good morning!",
+      "pt": "Bom dia!"
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Good night!",
+      "pt": "Boa noite!",
+      "note": "Só para se despedir ou antes de dormir. Não se usa para chegar."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Bye!",
+      "pt": "Tchau!"
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "Goodbye!",
+      "pt": "Até logo! / Adeus!",
+      "note": "Um pouco mais formal que “bye”."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "See you!",
+      "pt": "Até mais!"
+    },
+    {
+      "id": "s09",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Marta",
+          "target": "Bye, Paulo! See you!",
+          "pt": "Tchau, Paulo! Até mais!"
+        },
+        {
+          "speaker": "Paulo",
+          "target": "Good night, Marta!",
+          "pt": "Boa noite, Marta!"
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "São 8 da manhã e você entra na padaria. O que você diz?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Good night!"
+        },
+        {
+          "id": "b",
+          "text": "Good morning!"
+        },
+        {
+          "id": "c",
+          "text": "Goodbye!"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Você está chegando, e o dia está começando.",
+      "explain": "“Good morning” é o cumprimento da manhã. “Good night” e “goodbye” são despedidas."
+    },
+    {
+      "id": "s11",
+      "type": "listen",
+      "target": "Good night!",
+      "prompt": "O que você ouviu?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bom dia!"
+        },
+        {
+          "id": "b",
+          "text": "Até mais!"
+        },
+        {
+          "id": "c",
+          "text": "Boa noite!"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Preste atenção na segunda palavra.",
+      "explain": "“Night” quer dizer noite. “Good night” é a despedida da noite."
+    },
+    {
+      "id": "s12",
+      "type": "order",
+      "pt": "Tchau, até mais!",
+      "tokens": [
+        "you",
+        "bye",
+        "see"
+      ],
+      "answers": [
+        [
+          "bye",
+          "see",
+          "you"
+        ],
+        [
+          "see",
+          "you",
+          "bye"
+        ]
+      ],
+      "hint": "Lembre-se das duas despedidas que Marta usou no diálogo.",
+      "explain": "“See you” anda sempre nesta ordem. “Bye” pode vir antes ou depois."
+    },
+    {
+      "id": "s13",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Hi!",
+          "pt": "Oi!"
+        },
+        {
+          "target": "Good morning!",
+          "pt": "Bom dia!"
+        },
+        {
+          "target": "Good night!",
+          "pt": "Boa noite!"
+        },
+        {
+          "target": "See you!",
+          "pt": "Até mais!"
+        }
+      ],
+      "hint": "Comece pelos pares que têm a ver com o horário.",
+      "explain": "“Morning” é manhã e “night” é noite. “Hi” é o oi informal e “see you” é até mais."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Hi! Good morning!",
+      "pt": "Oi! Bom dia!",
+      "hint": "Comece com um sopro no h de “hi”.",
+      "explain": "Juntar “hi” e “good morning” é um jeito simpático de cumprimentar de manhã."
+    }
+  ]
+}

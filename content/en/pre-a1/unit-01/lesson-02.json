@@ -1,0 +1,232 @@
+{
+  "id": "en-pre-a1-u01-l02",
+  "unitId": "en-pre-a1-u01",
+  "order": 2,
+  "title": "Qual é o seu nome?",
+  "goal": "Dizer e perguntar o nome.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-my-name-is",
+      "target": "my name is",
+      "pt": "meu nome é",
+      "example": "My name is Rita.",
+      "examplePt": "Meu nome é Rita."
+    },
+    {
+      "id": "en-i-am",
+      "target": "I'm",
+      "pt": "eu sou, eu estou",
+      "example": "Hi, I'm Omar.",
+      "examplePt": "Oi, eu sou o Omar."
+    },
+    {
+      "id": "en-whats-your-name",
+      "target": "what's your name?",
+      "pt": "qual é o seu nome?",
+      "example": "Hello! What's your name?",
+      "examplePt": "Olá! Qual é o seu nome?"
+    },
+    {
+      "id": "en-nice-to-meet-you",
+      "target": "nice to meet you",
+      "pt": "prazer em conhecer você",
+      "example": "Nice to meet you, Nina.",
+      "examplePt": "Prazer em conhecer você, Nina."
+    },
+    {
+      "id": "en-and",
+      "target": "and",
+      "pt": "e",
+      "example": "Nina and Omar",
+      "examplePt": "Nina e Omar"
+    },
+    {
+      "id": "en-you",
+      "target": "you",
+      "pt": "você",
+      "example": "And you?",
+      "examplePt": "E você?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "My name is Rita.",
+      "pt": "Meu nome é Rita."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "I'm Rita.",
+      "pt": "Eu sou a Rita.",
+      "note": "“I'm” é a forma curta de “I am”. O “I” é sempre maiúsculo."
+    },
+    {
+      "id": "s03",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Não esqueça o “I”",
+      "body": "Em português dá para dizer só “Sou a Rita”. Em inglês o sujeito precisa aparecer: “I'm Rita”."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "What's your name?",
+      "pt": "Qual é o seu nome?",
+      "note": "“Your” quer dizer “seu” ou “sua”."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Rita and Paulo",
+      "pt": "Rita e Paulo"
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "And you?",
+      "pt": "E você?",
+      "note": "Devolve a pergunta sem repetir a frase inteira."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "Nice to meet you.",
+      "pt": "Prazer em conhecer você.",
+      "note": "Usado quando duas pessoas acabam de se conhecer."
+    },
+    {
+      "id": "s08",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Pare na consoante",
+      "body": "Em “nice”, “meet” e “name” não há “i” no fim. Diga “meet” cortando no t, sem virar “míti”."
+    },
+    {
+      "id": "s09",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Nina",
+          "target": "Hello! I'm Nina. What's your name?",
+          "pt": "Olá! Eu sou a Nina. Qual é o seu nome?"
+        },
+        {
+          "speaker": "Omar",
+          "target": "Hi! My name is Omar.",
+          "pt": "Oi! Meu nome é Omar."
+        },
+        {
+          "speaker": "Nina",
+          "target": "Nice to meet you, Omar.",
+          "pt": "Prazer em conhecer você, Omar."
+        },
+        {
+          "speaker": "Omar",
+          "target": "Nice to meet you, Nina.",
+          "pt": "Prazer em conhecer você, Nina."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Um colega novo diz: “Hi, I'm Lucas.” Como você responde com educação?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nice to meet you, Lucas."
+        },
+        {
+          "id": "b",
+          "text": "Goodbye, Lucas."
+        },
+        {
+          "id": "c",
+          "text": "My name is Lucas."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Vocês acabaram de se conhecer.",
+      "explain": "“Nice to meet you” é a resposta educada a uma apresentação. As outras despedem ou dizem que o seu nome é Lucas."
+    },
+    {
+      "id": "s11",
+      "type": "listen",
+      "target": "What's your name?",
+      "prompt": "O que a pessoa perguntou?",
+      "options": [
+        {
+          "id": "a",
+          "text": "E você?"
+        },
+        {
+          "id": "b",
+          "text": "Qual é o seu nome?"
+        },
+        {
+          "id": "c",
+          "text": "Prazer em conhecer você."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Pense no que a pessoa quer saber ou contar.",
+      "explain": "“What's your name?” pergunta o nome de alguém."
+    },
+    {
+      "id": "s12",
+      "type": "order",
+      "pt": "Oi, meu nome é Carla.",
+      "tokens": [
+        "name",
+        "hi",
+        "is",
+        "Carla",
+        "my"
+      ],
+      "answers": [
+        [
+          "hi",
+          "my",
+          "name",
+          "is",
+          "Carla"
+        ]
+      ],
+      "hint": "Qual parte da frase serve para cumprimentar?",
+      "explain": "A ordem é “my name is” e então o nome."
+    },
+    {
+      "id": "s13",
+      "type": "type",
+      "pt": "Eu sou o Pedro. E você?",
+      "accepted": [
+        "I'm Pedro. And you?",
+        "I am Pedro. And you?",
+        "My name is Pedro. And you?",
+        "My name's Pedro. And you?",
+        "I'm Pedro. What about you?",
+        "I'm Pedro. How about you?",
+        "I am Pedro. What about you?",
+        "I am Pedro. How about you?",
+        "My name is Pedro. What about you?",
+        "My name is Pedro. How about you?",
+        "My name's Pedro. What about you?",
+        "My name's Pedro. How about you?"
+      ],
+      "hint": "São duas frases curtas. Não deixe o sujeito de fora.",
+      "explain": "“I'm Pedro” apresenta você e “And you?” devolve a pergunta."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Nice to meet you.",
+      "pt": "Prazer em conhecer você.",
+      "hint": "Não ponha “i” depois de “nice” nem de “meet”.",
+      "explain": "A frase sai quase emendada, como um bloco só."
+    }
+  ]
+}
