@@ -12,6 +12,8 @@ import type { Config } from './config.ts';
 import type { Database } from './db/client.ts';
 import { HttpError } from './errors.ts';
 import type { Mail, Mailer } from './mail.ts';
+import { progressRoutes } from './progress/routes.ts';
+import { createProgress } from './progress/store.ts';
 import { verifySecret } from './security.ts';
 
 declare module 'fastify' {
@@ -75,6 +77,7 @@ export function buildApp(options: AppOptions) {
     else void parseJson(request, body as string, done);
   });
   const store = createStore(db.orm, now);
+  const progress = createProgress(db.orm, catalog, now);
 
   const sending = new Set<Promise<void>>();
   function sendLater(mail: Mail) {
@@ -104,6 +107,12 @@ export function buildApp(options: AppOptions) {
   app.register(cookies);
   // Prepara o hash de comparação: a primeira conta inexistente não pode demorar mais.
   app.addHook('onReady', async () => void (await verifySecret('', undefined)));
+  // Sem migrações a API sobe assim mesmo, e /ready avisa.
+  app.addHook('onReady', () =>
+    progress
+      .recordVersions()
+      .catch((error: unknown) => app.log.warn(describeError(error), 'versões não registradas')),
+  );
 
   // CSRF: navegador sempre manda Origin ao mudar estado. Sem ele, só passa quem não usa cookie.
   app.addHook('preValidation', async (request) => {
@@ -147,7 +156,10 @@ export function buildApp(options: AppOptions) {
   });
 
   app.register(async (scope) => {
-    accountRoutes(scope, { config, store, sendLater, now });
+    accountRoutes(scope, { config, store, progress, sendLater, now });
+  });
+  app.register(async (scope) => {
+    progressRoutes(scope, { config, store, progress });
   });
 
   function cached<T>(request: FastifyRequest, reply: FastifyReply, found: Entry<T> | undefined) {

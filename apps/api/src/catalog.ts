@@ -23,6 +23,8 @@ export interface Catalog {
   courses(): Entry<{ courses: Course[] }>;
   course(id: string): Entry<CourseDetail> | undefined;
   lesson(id: string): Entry<LessonResponse> | undefined;
+  /** Só se sabe que a história existe; o formato dela vem com o conteúdo. */
+  story(course: string, id: string): boolean;
 }
 
 const entry = <T>(body: T, hash = sha256(JSON.stringify(body))): Entry<T> => ({
@@ -55,6 +57,13 @@ export function loadCatalog(root: string): Catalog {
         .map((path) => path.replaceAll('\\', '/'))
         .sort()
     : [];
+
+  const stories = new Set(
+    paths.flatMap((file) => {
+      const found = /^([^/]+)\/stories\/([^/]+)\.json$/.exec(file);
+      return found ? [`${found[1]}/${found[2]}`] : [];
+    }),
+  );
 
   // Histórias e teste de nível têm formato definido em onda posterior.
   for (const file of paths) {
@@ -101,6 +110,7 @@ export function loadCatalog(root: string): Catalog {
     courses: () => all,
     course: (id) => details.get(id as Course['id']),
     lesson: (id) => lessonEntries.get(id),
+    story: (course, id) => stories.has(`${course}/${id}`),
   };
 }
 
@@ -108,4 +118,5 @@ export const emptyCatalog = (): Catalog => ({
   courses: () => entry({ courses: [] }),
   course: () => undefined,
   lesson: () => undefined,
+  story: () => false,
 });

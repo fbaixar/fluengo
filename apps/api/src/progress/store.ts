@@ -1,0 +1,548 @@
+// Guarda o progresso. As regras (XP, preços, limites, recusas) são todas de `@fluengo/learning`.
+//
+// Todo pedido que grava trava a linha do usuário: os da mesma pessoa entram em fila, e o livro
+// lido depois da trava já tem o que o anterior gravou.
+import type {
+  CourseId,
+  LedgerEntry,
+  Lesson,
+  Level,
+  SyncEvent,
+  Vocabulary,
+} from '@fluengo/contracts';
+import {
+  buy,
+  dailyQueue,
+  feed,
+  fluiState,
+  gradeStep,
+  gradeText,
+  learningConfig,
+  localDay,
+  newCard,
+  nextAchievements,
+  parseFluiName,
+  recordStudy,
+  rename,
+  reviewCard,
+  shopCatalog,
+  studyDays,
+  totals,
+  wear,
+  weekProgress,
+  type CommandResult,
+  type Refusal,
+  type ReviewCard,
+  type StudyContext,
+  type StudyEvent,
+} from '@fluengo/learning';
+import { and, asc, eq } from 'drizzle-orm';
+import type { Catalog } from '../catalog.ts';
+import type { Orm } from '../db/client.ts';
+import {
+  events,
+  lessonVersions,
+  reviewCards,
+  studyProfiles,
+  users,
+  weeklyGoals,
+  type Receipt,
+} from '../db/schema.ts';
+import { HttpError } from '../errors.ts';
+import { defaultTimeZone, parseTimeZone, zoneFor, type StudiedDay } from './zone.ts';
+
+/**
+ * Quanto do passado vale. O que veio de antes conta na borda da janela, e o que veio do futuro
+ * conta agora: o relógio do aparelho nunca abre mais dias do que isso, e ninguém perde a lição.
+ */
+export const pastDays = 30;
+const defaultWeeklyGoal = 3;
+
+const refusals = {
+  conflict: 'EVENT_CONFLICT',
+  'unknown-item': 'NOT_FOUND',
+  'not-for-sale': 'NOT_FOR_SALE',
+  'already-owned': 'ALREADY_OWNED',
+  stage: 'STAGE_REQUIRED',
+  achievement: 'ACHIEVEMENT_REQUIRED',
+  balance: 'INSUFFICIENT_SEEDS',
+  'not-owned': 'NOT_OWNED',
+  category: 'WRONG_CATEGORY',
+  name: 'NAME_REFUSED',
+} as const satisfies Record<Refusal, string>;
+
+export interface Outcome {
+  status: 'applied' | 'duplicate';
+  receipt: Receipt;
+}
+
+interface Person {
+  tx: Orm;
+  userId: string;
+  timeZone: string;
+  ledger: LedgerEntry[];
+  studied: StudiedDay[];
+  seen: Map<string, { kind: string; receipt: Receipt }>;
+}
+
+const nothing: Receipt = { xpAwarded: 0 };
+
+/** O que o catálogo publicado diz sobre cursos, unidades e vocabulário. */
+function indexCatalog(catalog: Catalog) {
+  const courses = catalog.courses().body.courses.map(({ id }) => catalog.course(id)!.body);
+  const lessons = new Map<string, { course: CourseId; lesson: Lesson; version: string }>();
+  const vocabulary = new Map<string, Vocabulary>();
+  const units: StudyContext['units'][number][] = [];
+  const levels = new Map<CourseId, { level: Level; lessons: string[] }[]>();
+  for (const { course, units: found } of courses) {
+    levels.set(course.id, []);
+    for (const unit of found) {
+      const ids = unit.lessons.map((lesson) => lesson.id);
+      units.push({ id: unit.id, course: course.id, lessons: ids });
+      levels.get(course.id)!.push({ level: unit.level, lessons: ids });
+      for (const id of ids) {
+        const { lesson, version } = catalog.lesson(id)!.body;
+        lessons.set(id, { course: course.id, lesson, version });
+        for (const word of lesson.vocabulary) vocabulary.set(`${course.id}/${word.id}`, word);
+      }
+    }
+  }
+  return { lessons, vocabulary, units, levels };
+}
+
+export function createProgress(db: Orm, catalog: Catalog, now: () => Date) {
+  const published = indexCatalog(catalog);
+
+  function clamp(occurredAt: string) {
+    const newest = now().getTime();
+    const oldest = newest - pastDays * 24 * 60 * 60 * 1000;
+    return new Date(Math.min(newest, Math.max(oldest, Date.parse(occurredAt)))).toISOString();
+  }
+
+  async function load(tx: Orm, userId: string): Promise<Person> {
+    const [profile] = await tx.select().from(studyProfiles).where(eq(studyProfiles.userId, userId));
+    const rows = await tx
+      .select()
+      .from(events)
+      .where(eq(events.userId, userId))
+      .orderBy(asc(events.seq));
+    const person: Person = {
+      tx,
+      userId,
+      timeZone: profile?.timeZone ?? defaultTimeZone,
+      ledger: [],
+      studied: [],
+      seen: new Map(),
+    };
+    for (const row of rows) {
+      person.seen.set(row.eventId, { kind: row.kind, receipt: row.receipt ?? nothing });
+      if (row.entry) remember(person, row.entry, row.timeZone);
+    }
+    return person;
+  }
+
+  function remember(person: Person, entry: LedgerEntry, timeZone: string | null) {
+    person.ledger.push(entry);
+    if (timeZone) {
+      person.studied.push({ at: Date.parse(entry.occurredAt), day: entry.day, timeZone });
+    }
+  }
+
+  async function save(
+    person: Person,
+    eventId: string,
+    kind: SyncEvent['kind'],
+    values: { entry?: LedgerEntry; receipt?: Receipt; timeZone?: string },
+  ): Promise<Outcome> {
+    const receipt = values.receipt ?? nothing;
+    await person.tx
+      .insert(events)
+      .values({ userId: person.userId, eventId, kind, ...values, receipt });
+    person.seen.set(eventId, { kind, receipt });
+    if (values.entry) remember(person, values.entry, values.timeZone ?? null);
+    return { status: 'applied', receipt };
+  }
+
+  /** Lança o estudo com o dia contado no fuso que não cria dia extra. */
+  async function study(person: Person, event: StudyEvent, extra: Partial<Receipt> = {}) {
+    const timeZone = zoneFor(event.occurredAt, person.timeZone, person.studied);
+    const result = recordStudy(person.ledger, event, {
+      timeZone,
+      units: published.units,
+      items: shopCatalog,
+    });
+    if (!result.ok) throw new HttpError('EVENT_CONFLICT');
+    const entry = result.entry as Extract<LedgerEntry, { xp: number }>;
+    const receipt = { ...extra, xpAwarded: entry.xp };
+    const outcome = await save(person, event.eventId, outcomeKind(event), {
+      entry,
+      receipt,
+      timeZone,
+    });
+    return { ...outcome, day: entry.day };
+  }
+  const outcomeKind = (event: StudyEvent) =>
+    event.kind === 'lesson' ? 'lessonCompleted' : event.kind;
+
+  /** A versão que a pessoa viu, se o servidor a conhece; senão a publicada, marcada como outra. */
+  async function lessonSeen(tx: Orm, lessonId: string, version: string) {
+    const current = published.lessons.get(lessonId);
+    if (current?.version === version) return { ...current, known: true };
+    const stored = await tx
+      .select()
+      .from(lessonVersions)
+      .where(eq(lessonVersions.lessonId, lessonId));
+    const exact = stored.find((row) => row.version === version);
+    if (exact) return { course: exact.course, lesson: exact.body, known: true };
+    const other = current ?? (stored[0] && { course: stored[0].course, lesson: stored[0].body });
+    if (!other) throw new HttpError('NOT_FOUND');
+    return { ...other, known: false };
+  }
+
+  async function answer(person: Person, event: Extract<SyncEvent, { kind: 'answer' }>) {
+    const seen = await lessonSeen(person.tx, event.lessonId, event.lessonVersion);
+    const { lesson, course, known } = seen;
+    if (!known) throw new HttpError('LESSON_CHANGED');
+    const step = lesson.steps.find((item) => item.id === event.stepId);
+    if (!step) throw new HttpError('NOT_FOUND');
+    let result;
+    try {
+      result = gradeStep(step, event.answer, course);
+    } catch {
+      throw new HttpError('VALIDATION_FAILED', { fields: ['answer'] });
+    }
+    // O que foi digitado ou falado não é guardado: só o resultado.
+    const receipt = { xpAwarded: 0, result, lessonId: lesson.id, stepId: step.id };
+    return save(person, event.eventId, 'answer', { receipt });
+  }
+
+  // Concluir não depende do conteúdo: versão antiga ou desconhecida nunca tira o XP de ninguém.
+  async function completeLesson(
+    person: Person,
+    event: Extract<SyncEvent, { kind: 'lessonCompleted' }>,
+  ) {
+    const { lesson, course } = await lessonSeen(person.tx, event.lessonId, event.lessonVersion);
+    const { eventId, occurredAt, lessonId } = event;
+    const outcome = await study(person, {
+      kind: 'lesson',
+      eventId,
+      occurredAt,
+      course,
+      lessonId,
+    });
+    const cards = lesson.vocabulary.map((word) => ({
+      userId: person.userId,
+      course,
+      ...newCard(word.id, outcome.day),
+    }));
+    if (cards.length > 0) await person.tx.insert(reviewCards).values(cards).onConflictDoNothing();
+    return outcome;
+  }
+
+  async function review(person: Person, event: Extract<SyncEvent, { kind: 'review' }>) {
+    const { eventId, occurredAt, itemId, text } = event;
+    const mine = and(eq(reviewCards.userId, person.userId), eq(reviewCards.itemId, itemId));
+    const [card] = await person.tx.select().from(reviewCards).where(mine);
+    if (!card) throw new HttpError('NOT_FOUND');
+    const word = published.vocabulary.get(`${card.course}/${itemId}`);
+    if (!word) throw new HttpError('LESSON_CHANGED');
+    const { result } = gradeText(text, [word.target]);
+    const day = localDay(occurredAt, zoneFor(occurredAt, person.timeZone, person.studied));
+    const repeated = person.ledger.some(
+      (e) =>
+        e.kind === 'review' && e.itemId === itemId && e.course === card.course && e.day === day,
+    );
+    // Uma resposta por item e por dia vale; as outras só recebem a correção.
+    if (repeated) {
+      return save(person, eventId, 'review', { receipt: { xpAwarded: 0, result, itemId } });
+    }
+    const studyEvent = {
+      kind: 'review',
+      eventId,
+      occurredAt,
+      course: card.course,
+      itemId,
+    } as const;
+    const outcome = await study(person, studyEvent, { result, itemId });
+    // Antes do vencimento a agenda não anda.
+    if (day >= card.dueOn) {
+      const { box, dueOn, lastReviewedOn } = reviewCard(card, result !== 'incorrect', day);
+      await person.tx
+        .update(reviewCards)
+        .set({ box, dueOn, lastReviewedOn })
+        .where(and(mine, eq(reviewCards.course, card.course)));
+    }
+    return outcome;
+  }
+
+  async function command(
+    person: Person,
+    eventId: string,
+    kind: SyncEvent['kind'],
+    r: CommandResult,
+  ) {
+    if (!r.ok) throw new HttpError(refusals[r.reason]);
+    return save(person, eventId, kind, { entry: r.ledger.at(-1)! });
+  }
+
+  /** `keepName` é o visitante subindo para uma conta que já deu nome ao filhote. */
+  async function apply(person: Person, raw: SyncEvent, keepName: boolean): Promise<Outcome> {
+    const event = { ...raw, occurredAt: clamp(raw.occurredAt) };
+    const eventId = (event.eventId = event.eventId.toLowerCase());
+    const before = person.seen.get(eventId);
+    if (before) {
+      if (before.kind !== event.kind) throw new HttpError('EVENT_CONFLICT');
+      return { status: 'duplicate', receipt: before.receipt };
+    }
+    const request = { eventId, occurredAt: event.occurredAt };
+    switch (event.kind) {
+      case 'answer':
+        return answer(person, event);
+      case 'lessonCompleted':
+        return completeLesson(person, event);
+      case 'review':
+        return review(person, event);
+      case 'story': {
+        const { course, storyId } = event;
+        if (!catalog.story(course, storyId)) throw new HttpError('NOT_FOUND');
+        return study(person, { ...request, kind: 'story', course, storyId });
+      }
+      case 'buy':
+      case 'feed': {
+        const run = event.kind === 'buy' ? buy : feed;
+        const result = run(person.ledger, { ...request, itemId: event.itemId });
+        return command(person, eventId, event.kind, result);
+      }
+      case 'wear': {
+        const { category, itemId } = event;
+        const result = wear(person.ledger, { ...request, category, itemId });
+        return command(person, eventId, 'wear', result);
+      }
+      case 'name': {
+        if (keepName) {
+          await save(person, eventId, 'name', {});
+          return { status: 'duplicate', receipt: nothing };
+        }
+        const parsed = parseFluiName(event.name);
+        const result = rename(person.ledger, { ...request, name: event.name });
+        if (!result.ok && result.reason === 'name' && !parsed.ok) {
+          throw new HttpError('NAME_REFUSED', { message: parsed.message });
+        }
+        return command(person, eventId, 'name', result);
+      }
+    }
+  }
+
+  async function setTimeZone(tx: Orm, userId: string, value: string) {
+    const timeZone = parseTimeZone(value);
+    if (!timeZone) throw new HttpError('VALIDATION_FAILED', { fields: ['timeZone'] });
+    await tx
+      .insert(studyProfiles)
+      .values({ userId, timeZone })
+      .onConflictDoUpdate({ target: studyProfiles.userId, set: { timeZone } });
+  }
+
+  function locked<T>(userId: string, work: (tx: Orm) => Promise<T>) {
+    return db.transaction(async (tx) => {
+      const found = await tx
+        .select({ id: users.id })
+        .from(users)
+        .where(eq(users.id, userId))
+        .for('update');
+      // A conta foi excluída enquanto o pedido esperava.
+      if (found.length === 0) throw new HttpError('UNAUTHENTICATED');
+      return work(tx);
+    });
+  }
+
+  const goalsOf = (userId: string) =>
+    db
+      .select({ course: weeklyGoals.course, days: weeklyGoals.days })
+      .from(weeklyGoals)
+      .where(eq(weeklyGoals.userId, userId));
+
+  const today = (person: Person) => {
+    const instant = now().toISOString();
+    return localDay(instant, zoneFor(instant, person.timeZone, person.studied));
+  };
+
+  function courseProgress(person: Person, course: CourseId, goal = defaultWeeklyGoal) {
+    const { ledger } = person;
+    const own = ledger.filter((entry) => 'course' in entry && entry.course === course);
+    const completed = new Set(own.flatMap((e) => (e.kind === 'lesson' ? [e.lessonId] : [])));
+    const units = published.levels.get(course) ?? [];
+    const current =
+      units.find((unit) => unit.lessons.some((id) => !completed.has(id))) ?? units.at(-1);
+    const days = studyDays(ledger);
+    return {
+      course,
+      level: current?.level ?? ('pre-a1' as const),
+      xp: totals(own).xp,
+      studyDays: days.length,
+      weeklyGoal: goal,
+      daysThisWeek: weekProgress(days, today(person), goal).days,
+      completedLessonIds: [...completed],
+      nextAchievements: nextAchievements(ledger),
+    };
+  }
+
+  return {
+    async recordVersions() {
+      const rows = [...published.lessons].map(([lessonId, { course, lesson, version }]) => ({
+        version,
+        lessonId,
+        course,
+        body: lesson,
+      }));
+      if (rows.length > 0) await db.insert(lessonVersions).values(rows).onConflictDoNothing();
+    },
+
+    /** Um evento; a recusa vira o erro da resposta. */
+    one(userId: string, event: SyncEvent) {
+      return locked(userId, async (tx) => {
+        const person = await load(tx, userId);
+        const outcome = await apply(person, event, false);
+        return { ...outcome, flui: fluiState(person.ledger) };
+      });
+    },
+
+    /**
+     * O lote inteiro numa transação, na ordem do horário (empate: a do envio). Cada recusa
+     * acontece antes de gravar, então não desfaz os outros. Devolve na ordem do pedido.
+     */
+    batch(
+      userId: string,
+      items: readonly (SyncEvent | undefined)[],
+      options: { guest?: boolean | undefined; timeZone?: string | undefined },
+    ) {
+      return locked(userId, async (tx) => {
+        if (options.timeZone !== undefined) await setTimeZone(tx, userId, options.timeZone);
+        const person = await load(tx, userId);
+        const keepName = options.guest === true && fluiState(person.ledger).name !== null;
+        const results: (Outcome | HttpError)[] = items.map(
+          () => new HttpError('VALIDATION_FAILED'),
+        );
+        const ordered = items
+          .flatMap((event, index) => (event ? [{ event, index }] : []))
+          .sort((a, b) => Date.parse(a.event.occurredAt) - Date.parse(b.event.occurredAt));
+        for (const { event, index } of ordered) {
+          try {
+            results[index] = await apply(person, event, keepName);
+          } catch (error) {
+            if (!(error instanceof HttpError)) throw error;
+            results[index] = error;
+          }
+        }
+        return results;
+      });
+    },
+
+    setTimeZone: (userId: string, timeZone: string) =>
+      locked(userId, (tx) => setTimeZone(tx, userId, timeZone)),
+
+    async setWeeklyGoal(userId: string, course: CourseId, days: number) {
+      await db
+        .insert(weeklyGoals)
+        .values({ userId, course, days })
+        .onConflictDoUpdate({ target: [weeklyGoals.userId, weeklyGoals.course], set: { days } });
+    },
+
+    async course(userId: string, course: CourseId) {
+      const person = await load(db, userId);
+      const goal = (await goalsOf(userId)).find((row) => row.course === course)?.days;
+      return courseProgress(person, course, goal);
+    },
+
+    async summary(userId: string) {
+      const person = await load(db, userId);
+      const goals = new Map((await goalsOf(userId)).map((row) => [row.course, row.days]));
+      const days = studyDays(person.ledger);
+      const { xp, seeds, stage } = fluiState(person.ledger);
+      return {
+        xp,
+        seeds,
+        stage,
+        studyDays: days.length,
+        daysThisWeek: weekProgress(days, today(person), defaultWeeklyGoal).days,
+        courses: [...published.levels.keys()].map((course) =>
+          courseProgress(person, course, goals.get(course)),
+        ),
+      };
+    },
+
+    async reviewQueue(userId: string, course: CourseId) {
+      const person = await load(db, userId);
+      const day = today(person);
+      const rows = await db
+        .select()
+        .from(reviewCards)
+        .where(and(eq(reviewCards.userId, userId), eq(reviewCards.course, course)));
+      // Palavra que saiu do conteúdo não ocupa lugar na fila.
+      const cards: ReviewCard[] = rows.filter((card) =>
+        published.vocabulary.has(`${course}/${card.itemId}`),
+      );
+      const doneToday = person.ledger.filter(
+        (e) => e.kind === 'review' && e.course === course && e.day === day,
+      ).length;
+      return dailyQueue(cards, day, doneToday).map(({ itemId, dueOn }) => {
+        const { id, target, pt } = published.vocabulary.get(`${course}/${itemId}`)!;
+        return { itemId, vocabularyId: id, target, pt, dueOn };
+      });
+    },
+
+    async flui(userId: string) {
+      return fluiState((await load(db, userId)).ledger);
+    },
+
+    async shop(userId: string) {
+      const { ledger } = await load(db, userId);
+      const { seeds, owned } = fluiState(ledger);
+      const occurredAt = now().toISOString();
+      const items = shopCatalog.map((item) => {
+        // Ensaio da compra: o motivo é o mesmo que a compra daria, e nada é gravado.
+        const trial = buy(ledger, { eventId: 'ensaio', occurredAt, itemId: item.id });
+        return {
+          item,
+          cost: item.price ? learningConfig.prices[item.price] : null,
+          owned: owned.includes(item.id),
+          blocked: trial.ok ? null : refusals[trial.reason],
+        };
+      });
+      return { seeds, items };
+    },
+
+    /** Tudo o que se guarda sobre o estudo da pessoa. */
+    async export(userId: string) {
+      const rows = await db
+        .select()
+        .from(events)
+        .where(eq(events.userId, userId))
+        .orderBy(asc(events.seq));
+      const [profile] = await db
+        .select()
+        .from(studyProfiles)
+        .where(eq(studyProfiles.userId, userId));
+      const cards = await db.select().from(reviewCards).where(eq(reviewCards.userId, userId));
+      return {
+        events: rows.map((row) => ({
+          eventId: row.eventId,
+          kind: row.kind,
+          ...(row.entry ?? row.receipt),
+          ...(row.receipt?.result && { result: row.receipt.result }),
+        })),
+        studyDays: studyDays(rows.flatMap((row) => row.entry ?? [])),
+        weeklyGoals: await goalsOf(userId),
+        reviewCards: cards.map(({ course, itemId, box, dueOn, lastReviewedOn }) => ({
+          course,
+          itemId,
+          box,
+          dueOn,
+          lastReviewedOn,
+        })),
+        timeZone: profile?.timeZone ?? defaultTimeZone,
+      };
+    },
+  };
+}
+
+export type Progress = ReturnType<typeof createProgress>;
