@@ -30,7 +30,7 @@ O CI repete os testes da API em um PostgreSQL real. Nada pode depender do Window
 
 ## Funções
 - **Entrada:** página inicial, escolha de idioma, experimentar a primeira unidade sem conta. Ao criar conta, o progresso feito como visitante é mantido.
-- **Conta:** e-mail e senha, sair, trocar senha, recuperar senha, exportar dados e excluir conta. Sem provedor de e-mail, o envio usa SMTP por variável de ambiente; no desenvolvimento a mensagem vai para um arquivo local ignorado pelo Git.
+- **Conta:** e-mail e senha, sair, trocar senha, recuperar senha, exportar dados e excluir conta. Cadastro e recuperação em dois passos: o pedido responde sempre igual, exista ou não a conta, e a sessão só é emitida ao confirmar o código de 6 dígitos enviado por e-mail (com validade, limite de tentativas e uso único). Se a conta já existe, o e-mail explica como entrar. Sem provedor de e-mail, o envio usa SMTP por variável de ambiente; no desenvolvimento a mensagem vai para um arquivo local ignorado pelo Git.
 - **Dois cursos:** a troca de idioma fica no topo. Nível, progresso, revisão e palavras são separados; dias de estudo são da pessoa.
 - **Teste de nível:** até 12 perguntas, adaptativo, pode ser pulado. Sugere o ponto de partida, sem trancar as lições anteriores.
 - **Lição:** um passo por tela, de 3 a 6 minutos, com barra de progresso, sair e retomar. Ao errar, uma pista e nova tentativa; depois, a resposta explicada. Itens errados voltam no fim.
@@ -47,7 +47,7 @@ O CI repete os testes da API em um PostgreSQL real. Nada pode depender do Window
 - Senha com scrypt do Node e sal individual. Sessão opaca, guardada no banco apenas como hash.
 - Web: cookie `HttpOnly`, `Secure` em produção, `SameSite=Lax` e verificação de `Origin`. Android: token Bearer em armazenamento protegido pelo Keystore.
 - Limite de tentativas em entrada, cadastro e recuperação; respostas que não revelam se um e-mail existe.
-- O servidor corrige respostas e calcula XP; não confia no cliente. Eventos de progresso têm ID único, para reenvio seguro.
+- A lição vai completa ao aplicativo, com respostas, pistas e explicações, para corrigir na hora, sem conexão e sem conta. O servidor corrige de novo com a mesma função e só o resultado dele vale para XP e progresso; não confia no cliente. Eventos de progresso têm ID único, para reenvio seguro, e levam a versão (hash) da lição usada. O teste de nível não envia respostas ao cliente.
 - Autorização testada: ninguém lê ou altera dados de outra pessoa; só administrador acessa o painel.
 - Coleta mínima. Senha, token e texto falado nunca vão para log.
 
