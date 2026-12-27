@@ -71,9 +71,10 @@ describe('lista de histórias', () => {
 describe('leitura', () => {
   it.each(stories.map((story) => [story.id, story] as const))(
     'lê %s do começo ao fim e entrega o evento no formato do contrato',
-    (_id, story) => {
+    async (_id, story) => {
       const { onComplete } = read(story);
       finish(story);
+      await act(async () => {});
       expect(heading()).toBe('História concluída!');
       expect(onComplete).toHaveBeenCalledTimes(1);
       const event = storyCompletedRequestSchema.parse(onComplete.mock.calls[0]![0]);
@@ -173,6 +174,95 @@ describe('leitura', () => {
     expect(onComplete.mock.calls[1]![0]).toEqual(onComplete.mock.calls[0]![0]);
     expect(ids).toBe(1);
     expect(screen.getByRole('status').textContent).toContain('guardada');
+  });
+});
+
+describe('envio da conclusão', () => {
+  type Complete = (event: StoryCompletedRequest) => Promise<void>;
+  function deferred() {
+    let resolve!: () => void;
+    let reject!: (error: Error) => void;
+    const promise = new Promise<void>((yes, no) => {
+      resolve = yes;
+      reject = no;
+    });
+    return { promise, resolve, reject };
+  }
+  const success = () => screen.queryByRole('heading', { name: 'História concluída!' });
+
+  it('só anuncia o sucesso depois que a promessa resolve', async () => {
+    const first = deferred();
+    read(tinto, { onComplete: vi.fn<Complete>().mockReturnValue(first.promise) });
+    finish(tinto);
+    expect(success()).toBeNull();
+    expect(heading()).toBe('Enviando a conclusão');
+    expect(document.activeElement?.textContent).toBe('Enviando a conclusão');
+    await act(async () => first.resolve());
+    expect(heading()).toBe('História concluída!');
+    expect(document.activeElement?.textContent).toBe('História concluída!');
+  });
+
+  it('na falha e no reenvio, não anuncia sucesso até resolver', async () => {
+    const first = deferred();
+    const second = deferred();
+    const onComplete = vi
+      .fn<Complete>()
+      .mockReturnValueOnce(first.promise)
+      .mockReturnValueOnce(second.promise);
+    read(tinto, { onComplete });
+    finish(tinto);
+    await act(async () => first.reject(new Error('offline')));
+    expect(success()).toBeNull();
+    expect(heading()).toBe('Conclusão não guardada');
+    expect(screen.getByRole('progressbar').getAttribute('value')).toBe(String(tinto.scenes.length));
+    press('Enviar de novo');
+    expect(success()).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Enviar de novo' })).toBeNull();
+    await act(async () => second.resolve());
+    expect(success()).toBeTruthy();
+    expect(onComplete).toHaveBeenCalledTimes(2);
+    expect(onComplete.mock.calls[1]![0]).toBe(onComplete.mock.calls[0]![0]);
+  });
+
+  it('o toque duplo em Concluir envia uma vez só', () => {
+    const onComplete = vi.fn<Complete>().mockReturnValue(deferred().promise);
+    read(tinto, { onComplete });
+    tinto.scenes.slice(0, -1).forEach((scene, index) => {
+      if (scene.question) {
+        press(option(tinto, index, true));
+        press('Conferir');
+      }
+      press('Continuar');
+    });
+    const last = tinto.scenes.length - 1;
+    if (tinto.scenes[last]!.question) {
+      press(option(tinto, last, true));
+      press('Conferir');
+    }
+    const button = screen.getByRole('button', { name: 'Concluir' });
+    fireEvent.click(button, { detail: 1 });
+    fireEvent.click(button, { detail: 2 });
+    expect(onComplete).toHaveBeenCalledTimes(1);
+  });
+
+  it('o toque que caía no botão antigo não sai da tela quando a resposta chega', async () => {
+    const first = deferred();
+    const { onExit } = read(tinto, {
+      onComplete: vi.fn<Complete>().mockReturnValue(first.promise),
+    });
+    finish(tinto);
+    await act(async () => first.resolve());
+    press('Voltar às histórias', { detail: 1 });
+    expect(onExit).not.toHaveBeenCalled();
+  });
+
+  it('sem função recebida, conclui a leitura sem anunciar envio', () => {
+    read(tinto, { onComplete: undefined });
+    finish(tinto);
+    expect(heading()).toBe('História concluída!');
+    expect(screen.queryByRole('status')).toBeNull();
+    expect(screen.queryByRole('alert')).toBeNull();
+    expect(document.body.textContent).not.toMatch(/guard|envi/i);
   });
 });
 

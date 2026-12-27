@@ -16,15 +16,24 @@ interface Props {
   speak: Speak;
   /**
    * Chamado ao concluir. Se devolver uma promessa que falha, a tela oferece enviar de novo o
-   * mesmo evento.
+   * mesmo evento. Sem ela, nada é enviado nem anunciado.
    */
-  onComplete: (event: StoryCompletedRequest) => void | Promise<unknown>;
+  onComplete?: ((event: StoryCompletedRequest) => void | Promise<unknown>) | undefined;
   onExit: () => void;
   now?: () => Date;
   newId?: () => string;
 }
 
-type Delivery = 'sending' | 'saved' | 'failed';
+/** `read`: terminou a leitura e não há para onde enviar. */
+type Delivery = 'read' | 'sending' | 'saved' | 'failed';
+
+/** O sucesso só aparece depois que o envio resolve. */
+const titles: Record<Delivery, string> = {
+  read: 'História concluída!',
+  sending: 'Enviando a conclusão',
+  saved: 'História concluída!',
+  failed: 'Conclusão não guardada',
+};
 
 function Reader({
   story,
@@ -38,9 +47,10 @@ function Reader({
   const [delivery, setDelivery] = useState<Delivery>();
   /** Criado uma única vez: todo reenvio leva o mesmo `eventId`. */
   const event = useRef<StoryCompletedRequest>(undefined);
-  const { guard } = useTapGuard();
+  const { guard, arm } = useTapGuard();
 
   const send = async () => {
+    if (!onComplete) return setDelivery('read');
     setDelivery('sending');
     try {
       await onComplete(event.current!);
@@ -48,6 +58,8 @@ function Reader({
     } catch {
       setDelivery('failed');
     }
+    // A tela nova pode surgir sob o dedo de quem tocou duas vezes.
+    arm();
   };
 
   const next = () => {
@@ -87,9 +99,9 @@ function Reader({
       {delivery ? (
         <div className="st-done">
           <img src={flui} alt="" />
-          <Title>História concluída!</Title>
+          <Title key={delivery}>{titles[delivery]}</Title>
           <p>{story.title.pt}</p>
-          {delivery === 'failed' ? (
+          {delivery === 'read' ? null : delivery === 'failed' ? (
             <>
               <p className="st-warning" role="alert">
                 Não foi possível guardar a conclusão. Confira a conexão e envie de novo.
