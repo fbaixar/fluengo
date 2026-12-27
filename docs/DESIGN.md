@@ -1,0 +1,81 @@
+# Fluengo: design da primeira versão
+
+## Intenção
+Curso gratuito de **inglês** e **espanhol colombiano** para brasileiros, no site e em app Android. Substitui a experiência de um site antigo do mesmo dono, sem reaproveitar código nem conteúdo. Deve ser mais bonito e mais prático: aprender fazendo, em passos curtos, com o mascote Flui.
+
+**Não fazer:** lição em forma de texto longo; botão flutuante cobrindo conteúdo; cabeçalho alto; vidas, punição por pausa, ranking, anúncios ou bloqueio pago; dezenas de conquistas de uma vez.
+
+**Fora desta versão:** publicação em VPS ou Play Store, pagamentos, importação de contas antigas, níveis A2 em diante, chat com IA.
+
+## Abordagens consideradas
+1. **Site React + app Capacitor (escolhida):** uma interface para os dois, bom uso do trabalho visual, APK real.
+2. React Native: mais nativo, porém duas interfaces para manter.
+3. Só PWA: mais simples, mas não atende ao pedido de app Android.
+
+## Arquitetura
+Monorepo com npm workspaces, TypeScript estrito, Node 26, ES modules.
+
+| Caminho | Responsabilidade |
+|---|---|
+| `packages/contracts` | Esquemas Zod e tipos da API e do conteúdo. Única fonte dos formatos |
+| `packages/learning` | Regras puras: correção, XP, revisão espaçada, teste de nível. Sem rede nem banco |
+| `apps/api` | Fastify 5, Drizzle ORM. PostgreSQL em produção; PGlite no desenvolvimento e nos testes locais |
+| `apps/web` | React 19, Vite, React Router, PWA |
+| `apps/mobile` | Capacitor sobre a build de `apps/web`, com URL da API configurável |
+| `content` | Lições, histórias e teste de nível em JSON |
+| `brand` | Arquivos originais da marca |
+| `infra` | Dockerfile, Compose, Caddy, backup e restauração para VPS Linux |
+
+O CI repete os testes da API em um PostgreSQL real. Nada pode depender do Windows. Configuração só por variáveis de ambiente, com `.env.example`.
+
+## Funções
+- **Entrada:** página inicial, escolha de idioma, experimentar a primeira unidade sem conta. Ao criar conta, o progresso feito como visitante é mantido.
+- **Conta:** e-mail e senha, sair, trocar senha, recuperar senha, exportar dados e excluir conta. Sem provedor de e-mail, o envio usa SMTP por variável de ambiente; no desenvolvimento a mensagem vai para um arquivo local ignorado pelo Git.
+- **Dois cursos:** a troca de idioma fica no topo. Nível, progresso, revisão e palavras são separados; dias de estudo são da pessoa.
+- **Teste de nível:** até 12 perguntas, adaptativo, pode ser pulado. Sugere o ponto de partida, sem trancar as lições anteriores.
+- **Lição:** um passo por tela, de 3 a 6 minutos, com barra de progresso, sair e retomar. Ao errar, uma pista e nova tentativa; depois, a resposta explicada. Itens errados voltam no fim.
+- **Fala:** compara palavras reconhecidas com a frase; nunca promete avaliar sotaque. Avisa que o reconhecimento pode usar o serviço de voz do aparelho ou navegador, pede permissão só na hora e sempre permite pular sem perda.
+- **Áudio:** usa arquivo gravado quando existir; senão, a voz do aparelho no idioma certo (`en-US`; `es-CO`, depois `es-MX`, `es-US`, `es-419`). Sem voz disponível, avisa e mostra o texto.
+- **Revisão:** espaçada, no máximo 20 itens por dia.
+- **Histórias:** leitura com tradução ao tocar, áudio e perguntas.
+- **Jogo:** ligar pares, com as palavras já estudadas.
+- **Progresso:** dias de estudo que só aumentam, XP, meta semanal, níveis em ordem (Pré-A1 antes do A1) e as próximas três conquistas.
+- **Painel de conteúdo:** administrador vê lições, estado de revisão e problemas relatados, e publica ou retira lições.
+- **Sem conexão:** a lição já aberta continua e o progresso é enviado depois, sem duplicar.
+
+## Segurança e privacidade
+- Senha com scrypt do Node e sal individual. Sessão opaca, guardada no banco apenas como hash.
+- Web: cookie `HttpOnly`, `Secure` em produção, `SameSite=Lax` e verificação de `Origin`. Android: token Bearer em armazenamento protegido pelo Keystore.
+- Limite de tentativas em entrada, cadastro e recuperação; respostas que não revelam se um e-mail existe.
+- O servidor corrige respostas e calcula XP; não confia no cliente. Eventos de progresso têm ID único, para reenvio seguro.
+- Autorização testada: ninguém lê ou altera dados de outra pessoa; só administrador acessa o painel.
+- Coleta mínima. Senha, token e texto falado nunca vão para log.
+
+## Marca
+Manual em `brand/Fluengo-Manual.pdf` e páginas em `brand/manual/`.
+
+| Cor | Hex | Uso |
+|---|---|---|
+| Marinho | `#001443` | Texto e títulos |
+| Azul Flui | `#064EF5` | Ações principais, com texto branco |
+| Turquesa | `#0CF3CF` | Fundo de marca, com texto marinho |
+| Amarelo | `#FFD400` | Conquistas, com texto marinho |
+| Branco | `#FFFFFF` | Área de leitura |
+
+- Nunito Bold 700: títulos de 28 a 36 px e botões de 16 px. Nunito Regular 400: texto de 16 px com entrelinha de 24 px. Fonte servida pelo próprio site.
+- Logotipo com no mínimo 120 px de largura e margem de metade da altura do "o". Preserve as proporções e o traço amarelo. Prefira branco ou turquesa; no escuro, use uma faixa clara.
+- Flui: acenando nas boas-vindas, comemorando em conquistas, pensando nas dicas, lendo nas histórias. Não redesenhe o mascote.
+- **Voz:** uma pista por vez; ao corrigir, mostre o próximo passo e incentive outra tentativa.
+- Acessibilidade WCAG 2.2 AA, alvos de toque de 44 px, respeito a movimento reduzido. Cor nunca é o único sinal de acerto ou erro.
+
+## Entregas
+1. **Onda 1:** base do repositório e contratos; sistema visual; primeira unidade de cada idioma.
+2. **Onda 2:** API, contas e progresso; telas de entrada e lição; regras de aprendizagem; mais conteúdo.
+3. **Onda 3:** revisão, histórias, jogo, progresso, painel; app Android; infraestrutura; conteúdo restante.
+4. **Onda 4:** testes de ponta a ponta, segurança, acessibilidade, revisão de conteúdo, APK e roteiro guiado.
+
+## Aceite
+- Visitante faz uma lição, cria conta e mantém o progresso, em cada idioma, no site.
+- Testes verdes no CI, incluindo PostgreSQL real e construção da imagem Docker.
+- APK de teste gerado, com SHA-256 e roteiro guiado de instalação e teste. Sem aparelho conectado, consta como **não testado em aparelho**.
+- Conteúdo em espanhol marcado como pendente de revisão por pessoa colombiana até ela acontecer.
