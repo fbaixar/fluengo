@@ -2,7 +2,8 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { sampleSteps } from '@fluengo/contracts/fixtures';
-import type { Story } from '@fluengo/contracts';
+import type { Story as ContractStory } from '@fluengo/contracts';
+import type { PlacementBank } from '@fluengo/contracts/placement-bank';
 import { afterEach, describe, expect, it } from 'vitest';
 import { checkContent } from './index.ts';
 import { checkPlacement } from './placement.ts';
@@ -662,7 +663,7 @@ describe('content:check dependente do idioma do curso', () => {
           },
         ],
       };
-      const story: Story = {
+      const story: ContractStory = {
         id: 'pt-BR-story-cafe',
         course: 'pt-BR',
         level: 'pre-a1',
@@ -683,7 +684,7 @@ describe('content:check dependente do idioma do curso', () => {
                 pt: `${capitalized} café aqui.`,
               },
             ],
-            question: { ...sampleSteps.choose, id: 's01' },
+            question: { ...sampleSteps.choose, type: 'choose' as const, id: 's01' },
           },
         ],
       };
@@ -708,12 +709,12 @@ describe('content:check dependente do idioma do curso', () => {
         },
       ],
     };
-    const bank = {
+    const bank: PlacementBank = {
       course: 'en-es',
-      review: 'draft' as const,
+      review: 'draft',
       bands: [
         {
-          level: 'pre-a1' as const,
+          level: 'pre-a1',
           startLessonId: 'en-es-pre-a1-u01-l01',
           questions: [1, 2, 3, 4, 5, 6].map((n) => ({
             questionId: `en-es-q${n}`,
@@ -724,7 +725,7 @@ describe('content:check dependente do idioma do curso', () => {
               { id: 'b', text: 'bye' },
               { id: 'c', text: 'name' },
             ],
-            answerId: ['a', 'b', 'c'][n % 3],
+            answerId: ['a', 'b', 'c'][n % 3]!,
           })),
         },
       ],

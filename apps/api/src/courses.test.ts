@@ -164,8 +164,8 @@ describe('catálogo e conteúdo dos quatro cursos', () => {
     const t = await startTestApp({ catalog: loadCatalog(allRoot) });
     try {
       const listed = coursesResponseSchema.parse((await t.request('GET', '/courses')).body);
-      const summary = (list: typeof listed.courses) =>
-        list
+      const summary = (list: readonly { id: string; from: string; locale: string }[]) =>
+        [...list]
           .map(({ id, from, locale }) => ({ id, from, locale }))
           .sort((a, b) => a.id.localeCompare(b.id, 'en'));
       expect(summary(listed.courses)).toEqual(
