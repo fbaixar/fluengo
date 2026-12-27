@@ -41,7 +41,9 @@ jobs:
       - run: npm ci
       - run: npm test
 
-20
+  api-postgres:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
     services:
       postgres:
         image: postgres:17-alpine

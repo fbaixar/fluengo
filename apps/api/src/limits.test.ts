@@ -226,6 +226,20 @@ describe('limite por IP na entrada', () => {
   const tally = (all: number[]) =>
     all.reduce<Record<number, number>>((sum, s) => ({ ...sum, [s]: (sum[s] ?? 0) + 1 }), {});
 
+  it('40 pessoas com a senha certa no mesmo IP entram, em sequência e juntas', async () => {
+    const emails = Array.from({ length: 40 }, (_, i) => `aluno${i}@example.com`);
+    for (const email of emails) {
+      const sent = await ask(room, 'registration', {}, email);
+      expect((await confirm(room, 'registration', sent, {}, email)).status).toBe(200);
+    }
+    // 120 entradas certas na mesma janela, acima do teto de 100: só passam se o acerto não gasta.
+    for (let round = 0; round < 2; round++) {
+      const inTurn = await statuses(40, (i) => enter(emails[i]!));
+      expect(tally(inTurn)).toEqual({ 200: 40 });
+    }
+    const together = await Promise.all(emails.map((email) => enter(email)));
+    expect(tally(together.map((reply) => reply.status))).toEqual({ 200: 40 });
+    // No runner com PostgreSQL leva mais de 70 s.
   }, 240_000);
 
   it('uma pessoa entra mais vezes que o teto da conta: acerto não gasta', async () => {
