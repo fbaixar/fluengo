@@ -1,0 +1,296 @@
+{
+  "id": "pt-BR-a1-u01-l04",
+  "unitId": "pt-BR-a1-u01",
+  "order": 4,
+  "title": "Revisión · Visita de colegas",
+  "goal": "Recibe visitas y presenta a tu familia y tu casa.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-BR-v092",
+      "target": "Minha mãe",
+      "pt": "Mi mamá",
+      "example": "Minha mãe põe a mesa.",
+      "examplePt": "Mi mamá pone la mesa."
+    },
+    {
+      "id": "pt-BR-v093",
+      "target": "Meu pai",
+      "pt": "Mi papá",
+      "example": "Meu pai trabalha no escritório.",
+      "examplePt": "Mi papá trabaja en la oficina."
+    },
+    {
+      "id": "pt-BR-v095",
+      "target": "Meus irmãos",
+      "pt": "Mis hermanos",
+      "example": "Meus irmãos moram em Belo Horizonte.",
+      "examplePt": "Mis hermanos viven en Belo Horizonte."
+    },
+    {
+      "id": "pt-BR-v098",
+      "target": "A gente",
+      "pt": "Nosotros (informal)",
+      "example": "A gente põe a mesa.",
+      "examplePt": "Nosotros ponemos la mesa."
+    },
+    {
+      "id": "pt-BR-v099",
+      "target": "Põe a mesa",
+      "pt": "Pone la mesa",
+      "example": "Minha mãe põe a mesa.",
+      "examplePt": "Mi mamá pone la mesa."
+    },
+    {
+      "id": "pt-BR-v100",
+      "target": "Ele é alto",
+      "pt": "Él es alto",
+      "example": "Meu irmão é alto.",
+      "examplePt": "Mi hermano es alto."
+    },
+    {
+      "id": "pt-BR-v104",
+      "target": "Usa óculos",
+      "pt": "Usa gafas",
+      "example": "Meu pai usa óculos.",
+      "examplePt": "Mi papá usa gafas."
+    },
+    {
+      "id": "pt-BR-v112",
+      "target": "O vaso de flores",
+      "pt": "El florero",
+      "example": "O vaso de flores fica na sala.",
+      "examplePt": "El florero queda en la sala."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Lívia",
+          "target": "Oi, Mateo! Minha mãe põe a mesa.",
+          "pt": "¡Hola, Mateo! Mi mamá pone la mesa."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Meu pai é alto e usa óculos.",
+          "pt": "Mi papá es alto y usa gafas."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Meu irmão é alto. Minha irmã é baixa.",
+          "pt": "Mi hermano es alto. Mi hermana es baja."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "O vaso de flores fica na sala?",
+          "pt": "¿El florero queda en la sala?"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Fica. A chave está na mesa.",
+          "pt": "Sí queda. La llave está en la mesa."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "E o copo?",
+          "pt": "¿Y el vaso?"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "O copo fica na cozinha.",
+          "pt": "El vaso queda en la cocina."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "A gente põe a mesa.",
+          "pt": "Nosotros ponemos la mesa."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "A gente põe a mesa.",
+          "pt": "Nosotros ponemos la mesa."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Meu pai é alto e usa óculos.",
+      "prompt": "¿Cómo es el papá?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Es alto y usa gafas"
+        },
+        {
+          "id": "b",
+          "text": "Es bajo y usa gafas"
+        },
+        {
+          "id": "c",
+          "text": "Es alto y usa camiseta azul"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha el adjetivo y el accesorio que menciona.",
+      "explain": "«Alto» es alto y «óculos» es gafas."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "En la casa, quieres el vaso de agua, no el florero. ¿Qué pides?",
+      "options": [
+        {
+          "id": "a",
+          "text": "O vaso, por favor."
+        },
+        {
+          "id": "b",
+          "text": "O copo, por favor."
+        },
+        {
+          "id": "c",
+          "text": "A chave, por favor."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Recuerda la diferencia entre «copo» y «vaso».",
+      "explain": "«Copo» es el vaso para beber; «vaso» es el florero."
+    },
+    {
+      "id": "s04",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Minha mãe",
+          "pt": "Mi mamá"
+        },
+        {
+          "target": "Meu pai",
+          "pt": "Mi papá"
+        },
+        {
+          "target": "Põe a mesa",
+          "pt": "Pone la mesa"
+        },
+        {
+          "target": "Usa óculos",
+          "pt": "Usa gafas"
+        },
+        {
+          "target": "O vaso de flores",
+          "pt": "El florero"
+        }
+      ],
+      "hint": "Relaciona cada expresión con su significado.",
+      "explain": "«Põe a mesa» es pone la mesa y «usa óculos» es usa gafas."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "O vaso de flores",
+      "pt": "El florero",
+      "note": "Recuerda: «copo» es el vaso para beber y «vaso» es el florero o jarrón."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "Mi mamá pone la mesa.",
+      "tokens": [
+        "põe",
+        "mãe",
+        "Minha",
+        "a",
+        "mesa"
+      ],
+      "answers": [
+        [
+          "Minha",
+          "mãe",
+          "põe",
+          "a",
+          "mesa"
+        ]
+      ],
+      "hint": "Empieza con el posesivo femenino y termina con «a mesa».",
+      "explain": "«Minha mãe» es mi mamá; «põe a mesa» es pone la mesa."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Escribe en portugués: «Mi hermana es baja».",
+      "accepted": [
+        "Minha irmã é baixa.",
+        "Minha irmã é baixa",
+        "A minha irmã é baixa.",
+        "A minha irmã é baixa"
+      ],
+      "hint": "Usa el posesivo femenino y el adjetivo en femenino.",
+      "explain": "«Minha irmã» es mi hermana; «baixa» es baja."
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "Tu abuela pone la mesa. ¿Cómo lo dices?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Minha avó põe a mesa."
+        },
+        {
+          "id": "b",
+          "text": "Meu avô põe a mesa."
+        },
+        {
+          "id": "c",
+          "text": "Minha irmã põe a mesa."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Distingue «avó» (abierta) de «avô» (cerrada).",
+      "explain": "«Avó» es abuela; «avô» es abuelo."
+    },
+    {
+      "id": "s09",
+      "type": "speak",
+      "target": "A gente põe a mesa.",
+      "pt": "Nosotros ponemos la mesa.",
+      "hint": "En «a gente põe», el verbo va en 3ª persona del singular; la «õe» de «põe» es nasal.",
+      "explain": "«A gente» equivale a nosotros, pero con verbo en singular."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "falso-cognato",
+      "title": "Repaso de casa y familia",
+      "body": "«Avó» tiene o abierta y «avô» o cerrada. En «chave», la ch suena como la sh inglesa. «Copo» es vaso para beber y «vaso» es florero. En «usa», la s entre vocales vibra."
+    },
+    {
+      "id": "s11",
+      "type": "listen",
+      "target": "O copo fica na cozinha.",
+      "prompt": "¿Dónde queda el vaso?",
+      "options": [
+        {
+          "id": "a",
+          "text": "En la sala"
+        },
+        {
+          "id": "b",
+          "text": "En la cocina"
+        },
+        {
+          "id": "c",
+          "text": "En el baño"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Escucha el lugar que aparece al final.",
+      "explain": "«Na cozinha» es en la cocina."
+    }
+  ]
+}

@@ -1,0 +1,228 @@
+{
+  "id": "pt-BR-a1-u01-l02",
+  "unitId": "pt-BR-a1-u01",
+  "order": 2,
+  "title": "¿Cómo es tu familia?",
+  "goal": "Describe a una persona y la ropa que lleva.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-BR-v100",
+      "target": "Ele é alto",
+      "pt": "Él es alto",
+      "example": "Meu irmão é alto.",
+      "examplePt": "Mi hermano es alto."
+    },
+    {
+      "id": "pt-BR-v101",
+      "target": "Ela é baixa",
+      "pt": "Ella es baja",
+      "example": "Minha irmã é baixa.",
+      "examplePt": "Mi hermana es baja."
+    },
+    {
+      "id": "pt-BR-v102",
+      "target": "Cabelo comprido",
+      "pt": "Cabello largo",
+      "example": "O cabelo da minha irmã é comprido.",
+      "examplePt": "El cabello de mi hermana es largo."
+    },
+    {
+      "id": "pt-BR-v103",
+      "target": "Cabelo curto",
+      "pt": "Cabello corto",
+      "example": "O cabelo do meu irmão é curto.",
+      "examplePt": "El cabello de mi hermano es corto."
+    },
+    {
+      "id": "pt-BR-v104",
+      "target": "Usa óculos",
+      "pt": "Usa gafas",
+      "example": "Meu pai usa óculos.",
+      "examplePt": "Mi papá usa gafas."
+    },
+    {
+      "id": "pt-BR-v105",
+      "target": "Camiseta azul",
+      "pt": "Camiseta azul",
+      "example": "Minha irmã usa camiseta azul.",
+      "examplePt": "Mi hermana usa camiseta azul."
+    },
+    {
+      "id": "pt-BR-v106",
+      "target": "Sapato",
+      "pt": "Zapato",
+      "example": "Meu sapato é azul.",
+      "examplePt": "Mi zapato es azul."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Ele é alto",
+      "pt": "Él es alto"
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Ela é baixa",
+      "pt": "Ella es baja"
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "Cabelo comprido",
+      "pt": "Cabello largo"
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Tu hermana es baja. ¿Cómo lo dices?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ela é baixa."
+        },
+        {
+          "id": "b",
+          "text": "Ele é baixo."
+        },
+        {
+          "id": "c",
+          "text": "Ela é alta."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Piensa en el femenino de «alto» y en el pronombre.",
+      "explain": "«Ela é baixa» es ella es baja; el adjetivo y el pronombre van en femenino."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Cabelo curto",
+      "pt": "Cabello corto"
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Usa óculos",
+      "pt": "Usa gafas"
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "falso-cognato",
+      "title": "Usar, cabelo e óculos",
+      "body": "«Usar» sirve para ropa y accesorios: usa óculos, usa camiseta azul. «Cabelo» es cabello o pelo. «Óculos» se usa siempre en plural: os óculos, meus óculos."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "Camiseta azul",
+      "pt": "Camiseta azul"
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "Sapato",
+      "pt": "Zapato"
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "La «s» vibrada de «usa» y «camiseta»",
+      "body": "En «usa» y «camiseta», la s queda entre vocales y vibra en la garganta, como un zumbido de abeja: «uza», «camizeta». La o final suena como u."
+    },
+    {
+      "id": "s11",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Lúcia",
+          "target": "Meu irmão é alto e usa óculos.",
+          "pt": "Mi hermano es alto y usa gafas."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Minha irmã é baixa. O cabelo da minha irmã é comprido.",
+          "pt": "Mi hermana es baja. El cabello de mi hermana es largo."
+        },
+        {
+          "speaker": "Lúcia",
+          "target": "O cabelo do meu irmão é curto.",
+          "pt": "El cabello de mi hermano es corto."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Minha irmã usa camiseta azul e sapato azul.",
+          "pt": "Mi hermana usa camiseta azul y zapato azul."
+        },
+        {
+          "speaker": "Lúcia",
+          "target": "Meu pai usa óculos.",
+          "pt": "Mi papá usa gafas."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Meu avô usa óculos e camiseta azul.",
+          "pt": "Mi abuelo usa gafas y camiseta azul."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "type": "listen",
+      "target": "Meu irmão é alto e usa óculos.",
+      "prompt": "¿Cómo es el hermano?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Es alto y usa gafas"
+        },
+        {
+          "id": "b",
+          "text": "Es bajo y tiene cabello largo"
+        },
+        {
+          "id": "c",
+          "text": "Es alto y usa camiseta azul"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha el adjetivo y el accesorio que menciona.",
+      "explain": "«Alto» es alto y «óculos» es gafas."
+    },
+    {
+      "id": "s13",
+      "type": "order",
+      "pt": "Mi hermana es baja.",
+      "tokens": [
+        "é",
+        "baixa",
+        "Minha",
+        "irmã"
+      ],
+      "answers": [
+        [
+          "Minha",
+          "irmã",
+          "é",
+          "baixa"
+        ]
+      ],
+      "hint": "Empieza con el posesivo femenino.",
+      "explain": "«Minha irmã é baixa» describe a una mujer."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Meu pai usa óculos e camiseta azul.",
+      "pt": "Mi papá usa gafas y camiseta azul.",
+      "hint": "Haz que la s de «usa» y «camiseta» vibre en la garganta.",
+      "explain": "En «usa» y «camiseta», la s entre vocales vibra como un zumbido."
+    }
+  ]
+}
