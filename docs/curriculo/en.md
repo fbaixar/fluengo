@@ -101,7 +101,7 @@ Objetivo: falar do que sabe fazer, do que está fazendo e convidar alguém.
 |---|---|---|---|---|---|
 | 1. O que você sabe fazer? | Falar de habilidades | can, can't, cook, swim, drive, play the guitar, very well | *can* sem *to* e sem *-s* | *can* fraco e *can't* forte | Dizer "I can to swim"; não ouvir o *can't* |
 | 2. O que você está fazendo? | Falar do que acontece agora | right now, watching, reading, cooking, listening to music, what are you doing? | Presente contínuo | *-ing* sem "gui" no final | Omitir o verbo *be* |
-| 3. Vamos? | Convidar, aceitar e recusar | let's, go to the movies, on Saturday, would you like to…?, sounds good, sorry, I'm busy | *would like to*; *on* + dia | *s* inicial em *sounds* e *Saturday* | Recusar com um "no" seco; usar *in* com dia |
+| 3. Vamos? | Convidar, aceitar e recusar | let's, go to the movies, on Saturday, on Sunday, would you like to…?, sounds good, sorry, I'm busy | *would like to*; *on* + dia | *s* inicial em *sounds* e *Saturday* | Recusar com um "no" seco; usar *in* com dia |
 | 4. Revisão | Combinar um programa de fim de semana | Sem itens novos | Recombinação | *can*, *can't* e *-ing* | Separar rotina de ação em andamento |
 
 ### Unidade 6: Ontem e amanhã
@@ -109,7 +109,7 @@ Objetivo: contar como foi e dizer o que vai fazer.
 
 | Lição | Objetivo comunicativo | Itens novos | Gramática | Som | Dificuldade típica de brasileiros |
 |---|---|---|---|---|---|
-| 1. Como foi? | Dizer onde estava e como foi | yesterday, last night, I was, you were, how was…?, fun, boring | *was* e *were* | Forma fraca de *was* e *were* | Usar *is* para o passado |
+| 1. Como foi? | Dizer onde estava e como foi | yesterday, last night, I was, you were, how was…?, weekend, fun, boring | *was* e *were* | Forma fraca de *was* e *were* | Usar *is* para o passado |
 | 2. O que você fez? | Contar ações passadas | worked, played, wanted, went, had, did you…?, didn't | Passado regular, *went*, *had* e perguntas com *did* | Os três sons de *-ed* | Falar "uorquedi"; repetir o passado depois de *did* |
 | 3. Planos | Falar de planos próximos | tomorrow, next week, going to, visit, travel, stay, what are you going to do? | *be going to* | *going to* na fala rápida | Omitir o *be* antes de *going to* |
 | 4. Revisão | Conversar sobre o fim de semana | Sem itens novos | Recombinação | *-ed* e formas fracas | Trocar entre passado, presente e plano |
