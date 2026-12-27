@@ -1,0 +1,233 @@
+{
+  "id": "en-es-a1-u01-l03",
+  "unitId": "en-es-a1-u01",
+  "order": 3,
+  "title": "La rutina de otra persona",
+  "goal": "Hablar de la rutina de otra persona.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-es-starts",
+      "target": "starts",
+      "pt": "empieza",
+      "example": "She starts work at nine.",
+      "examplePt": "Ella empieza a trabajar a las nueve."
+    },
+    {
+      "id": "en-es-finishes",
+      "target": "finishes",
+      "pt": "termina",
+      "example": "He finishes work at six.",
+      "examplePt": "Él termina de trabajar a las seis."
+    },
+    {
+      "id": "en-es-goes",
+      "target": "goes",
+      "pt": "va",
+      "example": "My son goes to work at eight.",
+      "examplePt": "Mi hijo va al trabajo a las ocho."
+    },
+    {
+      "id": "en-es-has-lunch",
+      "target": "has lunch",
+      "pt": "almuerza",
+      "example": "My father has lunch at twelve.",
+      "examplePt": "Mi papá almuerza a las doce."
+    },
+    {
+      "id": "en-es-doesnt",
+      "target": "doesn't",
+      "pt": "no (con he, she)",
+      "example": "She doesn't work here.",
+      "examplePt": "Ella no trabaja aquí."
+    },
+    {
+      "id": "en-es-always",
+      "target": "always",
+      "pt": "siempre",
+      "example": "He always has breakfast.",
+      "examplePt": "Él siempre desayuna."
+    },
+    {
+      "id": "en-es-never",
+      "target": "never",
+      "pt": "nunca",
+      "example": "She never has lunch at home.",
+      "examplePt": "Ella nunca almuerza en casa."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "He goes to work at seven.",
+      "pt": "Él va al trabajo a las siete."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "She starts at eight and finishes at five.",
+      "pt": "Ella empieza a las ocho y termina a las cinco."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "He has lunch at twelve.",
+      "pt": "Él almuerza a las doce.",
+      "note": "“Lunch” es el almuerzo. Con “he” y “she”, “have” se convierte en “has”."
+    },
+    {
+      "id": "s04",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Con he y she",
+      "body": "El verbo lleva -s: “I work”, “she works”. “Go” se convierte en “goes”. En la negativa usa “doesn't” y el verbo sin -s: “He doesn't work”."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "She doesn't work at home.",
+      "pt": "Ella no trabaja en casa.",
+      "note": "“Doesn't” es la forma corta de “does not”."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "I always have breakfast. I never have lunch at home.",
+      "pt": "Siempre desayuno. Nunca almuerzo en casa.",
+      "note": "Con verbos como “have” y “go”, “always” y “never” van antes del verbo. “Never” ya niega la frase; no se usa “don't” ni “doesn't”."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "El sonido de la -s final",
+      "body": "En “starts”, el final “-ts” suena con s sorda. En “goes”, suena z (s vibrada). En “finishes”, el “-es” agrega una sílaba: “fí-ni-shiz”."
+    },
+    {
+      "id": "s08",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Laura",
+          "target": "Hi, Nicolás! Where's your brother?",
+          "pt": "¡Hola, Nicolás! ¿Dónde está tu hermano?"
+        },
+        {
+          "speaker": "Nicolás",
+          "target": "He's at home. He doesn't work at seven. He starts at two and finishes at ten.",
+          "pt": "Está en casa. No trabaja a las siete. Empieza a las dos y termina a las diez."
+        },
+        {
+          "speaker": "Laura",
+          "target": "Do you have lunch here?",
+          "pt": "¿Almuerzas aquí?"
+        },
+        {
+          "speaker": "Nicolás",
+          "target": "Yes, I do. And my brother always has lunch here at one.",
+          "pt": "Sí. Y mi hermano siempre almuerza aquí a la una."
+        },
+        {
+          "speaker": "Laura",
+          "target": "Great! See you at one.",
+          "pt": "¡Genial! Nos vemos a la una."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "Completa: “My mother ___ work at home. She's a nurse.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "never"
+        },
+        {
+          "id": "b",
+          "text": "doesn't"
+        },
+        {
+          "id": "c",
+          "text": "not"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Fíjate en la forma del verbo que va después del espacio.",
+      "explain": "Después de “doesn't”, el verbo queda sin -s: “doesn't work”. Con “never” sería “never works”."
+    },
+    {
+      "id": "s10",
+      "type": "listen",
+      "target": "She finishes at five.",
+      "prompt": "¿Qué escuchaste?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ella empieza a las cinco."
+        },
+        {
+          "id": "b",
+          "text": "Ella termina a las nueve."
+        },
+        {
+          "id": "c",
+          "text": "Ella termina a las cinco."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Fíjate en el verbo y en el número.",
+      "explain": "“Finishes” es termina y “five” es cinco."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "Él siempre almuerza a las doce.",
+      "tokens": [
+        "lunch",
+        "twelve",
+        "always",
+        "he",
+        "at",
+        "has"
+      ],
+      "answers": [
+        ["he", "always", "has", "lunch", "at", "twelve"],
+        ["at", "twelve", "he", "always", "has", "lunch"]
+      ],
+      "hint": "La palabra de frecuencia va entre el sujeto y el verbo.",
+      "explain": "El orden es sujeto, “always” y después “has lunch”. La hora va al final o al comienzo."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Ella no empieza a las nueve.",
+      "accepted": [
+        "She doesn't start at nine.",
+        "She doesn't start at nine o'clock.",
+        "She doesn't start at 9.",
+        "She doesn't start at 9 o'clock.",
+        "She doesn't start work at nine.",
+        "She doesn't start work at nine o'clock.",
+        "She does not start at nine.",
+        "She does not start at nine o'clock.",
+        "She does not start at 9.",
+        "She does not start at 9 o'clock.",
+        "She does not start work at nine.",
+        "She does not start work at nine o'clock."
+      ],
+      "hint": "En la negativa con “she”, la -s no queda en el verbo principal.",
+      "explain": "“Doesn't” ya marca la tercera persona, por eso el verbo es “start”."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "He starts at nine and finishes at six.",
+      "pt": "Él empieza a las nueve y termina a las seis.",
+      "hint": "No dejes perder la -s de “starts” ni el “-es” de “finishes”.",
+      "explain": "Las terminaciones muestran que hablas de otra persona."
+    }
+  ]
+}

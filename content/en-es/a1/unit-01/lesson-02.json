@@ -1,0 +1,247 @@
+{
+  "id": "en-es-a1-u01-l02",
+  "unitId": "en-es-a1-u01",
+  "order": 2,
+  "title": "¿Qué hora es?",
+  "goal": "Decir y preguntar la hora.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-es-what-time-is-it",
+      "target": "what time is it?",
+      "pt": "¿qué hora es?",
+      "example": "Good morning! What time is it?",
+      "examplePt": "¡Buenos días! ¿Qué hora es?"
+    },
+    {
+      "id": "en-es-oclock",
+      "target": "o'clock",
+      "pt": "en punto",
+      "example": "It's nine o'clock.",
+      "examplePt": "Son las nueve en punto."
+    },
+    {
+      "id": "en-es-thirty",
+      "target": "thirty",
+      "pt": "treinta",
+      "example": "It's six thirty.",
+      "examplePt": "Son las seis y media."
+    },
+    {
+      "id": "en-es-fifteen",
+      "target": "fifteen",
+      "pt": "quince",
+      "example": "It's ten fifteen.",
+      "examplePt": "Son las diez y quince."
+    },
+    {
+      "id": "en-es-at-seven",
+      "target": "at seven",
+      "pt": "a las siete",
+      "example": "I wake up at seven.",
+      "examplePt": "Me despierto a las siete."
+    },
+    {
+      "id": "en-es-do-you",
+      "target": "do you…?",
+      "pt": "¿…? (pregunta sobre hábitos)",
+      "example": "Do you work every day?",
+      "examplePt": "¿Trabajas todos los días?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "What time is it?",
+      "pt": "¿Qué hora es?"
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "It's seven o'clock.",
+      "pt": "Son las siete en punto.",
+      "note": "En la respuesta completa, empieza con “It's”. “O'clock” solo aparece en la hora exacta."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "It's seven fifteen. It's seven thirty.",
+      "pt": "Son las siete y quince. Son las siete y media.",
+      "note": "En inglés se dice la hora y después los minutos, sin “y” en medio."
+    },
+    {
+      "id": "s04",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Fifteen y thirty",
+      "body": "En “fifteen” (15), la fuerza va al final: fif-TEEN. En “thirty” (30), va al principio: THIR-ty. Esa diferencia también separa “fifteen” de “fifty” (50)."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "I get up at seven.",
+      "pt": "Me levanto a las siete.",
+      "note": "Antes de la hora de una acción, usa “at”."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Do you work at home?",
+      "pt": "¿Trabajas en casa?",
+      "note": "Respuesta corta en inglés: “Yes, I do.” o “No, I don't.” En español basta “Sí” o “No”; el inglés repite el auxiliar."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "¿Are you o do you?",
+      "body": "Con “be”, la pregunta usa “are”: “Are you tired?”. Con verbos como “work” o “get up”, la pregunta empieza con “do”: “Do you work here?”."
+    },
+    {
+      "id": "s08",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Daniela",
+          "target": "What time is it, Mateo?",
+          "pt": "¿Qué hora es, Mateo?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "It's six thirty. Do you go to work at seven?",
+          "pt": "Son las seis y media. ¿Vas al trabajo a las siete?"
+        },
+        {
+          "speaker": "Daniela",
+          "target": "No, I don't. I go to work at eight fifteen. Do you have breakfast here?",
+          "pt": "No. Voy al trabajo a las ocho y quince. ¿Desayunas aquí?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Yes, I do. At seven o'clock. And you?",
+          "pt": "Sí. A las siete en punto. ¿Y tú?"
+        },
+        {
+          "speaker": "Daniela",
+          "target": "Great! See you at seven.",
+          "pt": "¡Genial! Nos vemos a las siete."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "It's eight fifteen.",
+      "prompt": "¿Qué hora escuchaste?",
+      "options": [
+        {
+          "id": "a",
+          "text": "8:15"
+        },
+        {
+          "id": "b",
+          "text": "8:30"
+        },
+        {
+          "id": "c",
+          "text": "9:15"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha primero la hora y después los minutos.",
+      "explain": "“Eight” es 8 y “fifteen” es 15."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Completa la pregunta: “___ you go to work at seven?”",
+      "options": [
+        {
+          "id": "a",
+          "text": "Are"
+        },
+        {
+          "id": "b",
+          "text": "Do"
+        },
+        {
+          "id": "c",
+          "text": "It's"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Fíjate en cuál es el verbo principal de la pregunta.",
+      "explain": "El verbo principal es “go”, así que la pregunta empieza con “do”."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "¿Qué hora es?",
+      "tokens": [
+        "it",
+        "what",
+        "is",
+        "time"
+      ],
+      "answers": [
+        ["what", "time", "is", "it"]
+      ],
+      "hint": "Empieza con las dos palabras que forman «qué hora».",
+      "explain": "El orden es “what time”, después “is it”."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "¿Desayunas a las siete?",
+      "accepted": [
+        "Do you have breakfast at seven?",
+        "Do you have breakfast at seven o'clock?",
+        "Do you have breakfast at 7?",
+        "Do you have breakfast at 7 o'clock?",
+        "Do you eat breakfast at seven?",
+        "Do you eat breakfast at seven o'clock?",
+        "Do you have your breakfast at seven?",
+        "Do you have your breakfast at seven o'clock?",
+        "At seven, do you have breakfast?",
+        "At seven o'clock, do you have breakfast?",
+        "At seven, do you eat breakfast?"
+      ],
+      "hint": "Es una pregunta sobre un hábito. Piensa en el auxiliar que acompaña a “you”.",
+      "explain": "En el orden más común, la pregunta empieza con “do you”. La hora también puede ir antes de la pregunta."
+    },
+    {
+      "id": "s13",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "six o'clock",
+          "pt": "6:00"
+        },
+        {
+          "target": "six fifteen",
+          "pt": "6:15"
+        },
+        {
+          "target": "six thirty",
+          "pt": "6:30"
+        },
+        {
+          "target": "at six",
+          "pt": "a las seis"
+        }
+      ],
+      "hint": "Fíjate primero en los minutos de cada hora.",
+      "explain": "“O'clock” marca la hora exacta, y “at” dice el momento en que algo pasa."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "What time is it? It's seven thirty.",
+      "pt": "¿Qué hora es? Son las siete y media.",
+      "hint": "En “thirty”, pon la lengua entre los dientes y marca la fuerza al principio.",
+      "explain": "Preguntar y responder juntos ayuda a ganar ritmo."
+    }
+  ]
+}
