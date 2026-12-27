@@ -93,7 +93,7 @@ const landmarks: Record<Landmark, React.ReactNode> = {
 function Far() {
   return (
     <>
-      <circle cx="160" cy="112" r="56" fill="#fff7b0" opacity=".8" />
+      <circle cx="160" cy="150" r="56" fill="#fff7b0" opacity=".8" />
       <path
         fill="#107488"
         opacity=".45"
@@ -130,7 +130,13 @@ function Mirrored({ children }: { children: React.ReactNode }) {
 
 function Layer({ className, children }: { className: string; children: React.ReactNode }) {
   return (
-    <svg className={className} viewBox="0 0 600 600" aria-hidden="true" focusable="false">
+    <svg
+      className={className}
+      viewBox="0 0 600 600"
+      preserveAspectRatio="xMidYMax meet"
+      aria-hidden="true"
+      focusable="false"
+    >
       {children}
     </svg>
   );
@@ -154,12 +160,13 @@ export function Landscape({ scene }: { scene: Scene }) {
         <Mirrored>
           <Ground scene={scene} />
         </Mirrored>
+        <Ground scene={scene} />
+        {/* Árvores só depois de todo o chão: nenhuma encosta as fatia. */}
         <g className="ff-wide">
           {[-145, 755, -54, 661].map((x, k) => (
-            <Tree key={x} x={x} y={340 + k * 75} s={2.35} palm={palm} />
+            <Tree key={x} x={x} y={420 + k * 55} s={2.35} palm={palm} />
           ))}
         </g>
-        <Ground scene={scene} />
         {[0, 1, 2, 3, 4, 5, 6, 7].map((k) => (
           <Tree
             key={k}
@@ -169,14 +176,17 @@ export function Landscape({ scene }: { scene: Scene }) {
             palm={palm}
           />
         ))}
-        <g transform="translate(424 235)">{landmarks[scene.landmark]}</g>
-        <Tree x={161} y={356} s={0.85} palm={palm} />
-        <Tree x={444} y={526} s={1.09} palm={palm} />
+        {/* Acima da pedra mais alta, onde não há lição nem filhote. */}
+        <g className="ff-landmark" transform="translate(432 138) scale(0.84)">
+          {landmarks[scene.landmark]}
+        </g>
+        <Tree x={96} y={372} s={0.85} palm={palm} />
+        <Tree x={512} y={526} s={1.09} palm={palm} />
         <g className="ff-sprout">
-          <Tree x={130} y={548} s={0.68} palm={palm} />
+          <Tree x={88} y={548} s={0.68} palm={palm} />
         </g>
         <g className="ff-sprout">
-          <Tree x={487} y={368} s={0.59} palm={palm} />
+          <Tree x={508} y={368} s={0.59} palm={palm} />
         </g>
       </Layer>
       <svg className="ff-butterfly" viewBox="-36 -26 72 52" aria-hidden="true" focusable="false">
@@ -202,6 +212,33 @@ export function Landscape({ scene }: { scene: Scene }) {
     </>
   );
 }
+/** Pinheiros que atravessam a divisa, sempre fora da coluna das lições. */
+const seamTrees = [-430, -300, -190, -60, 30, 98, 506, 572, 660, 790, 900, 1030];
+
+/**
+ * Terreno em cima da divisa. O trecho de baixo desenha a mesma peça no topo e o de cima na base:
+ * cada metade completa a outra, e a mata continua de um para o outro.
+ */
+export function Seam({ edge }: { edge: 'top' | 'bottom' }) {
+  return (
+    <svg
+      className={`ff-seam ff-seam-${edge}`}
+      viewBox="-660 -130 1920 260"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        fill="#17806a"
+        opacity=".42"
+        d="M-660-18Q-510-78-360-18T-60-18T240-18T540-18T840-18T1140-18T1440-18V22Q1290 82 1140 22T840 22T540 22T240 22T-60 22T-360 22T-660 22Z"
+      />
+      {seamTrees.map((x, k) => (
+        <Tree key={x} x={x} y={36 + (k % 3) * 18} s={0.62 + (k % 4) * 0.12} palm={false} />
+      ))}
+    </svg>
+  );
+}
+
 /** Caminho do trecho. Começa e termina no meio, então os trechos se emendam. */
 export function Road() {
   return (

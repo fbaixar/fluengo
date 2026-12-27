@@ -11,8 +11,10 @@ class Observer {
   targets: Element[] = [];
   disconnect = vi.fn();
   report: IntersectionObserverCallback;
-  constructor(report: IntersectionObserverCallback) {
+  options: IntersectionObserverInit | undefined;
+  constructor(report: IntersectionObserverCallback, options?: IntersectionObserverInit) {
     this.report = report;
+    this.options = options;
     Observer.all.push(this);
   }
   observe(target: Element) {
@@ -243,4 +245,63 @@ it('pausa o que está fora da tela ou com a aba escondida e limpa tudo ao desmon
   unmount();
   expect(observer.disconnect).toHaveBeenCalled();
   expect(removed).toHaveBeenCalledWith('visibilitychange', expect.any(Function));
+});
+
+it('não redesenha os trechos quando só o seletor muda', () => {
+  const detail = courseDetail(3);
+  const read = vi.fn(() => 'Lição contada');
+  Object.defineProperty(detail.units[0]!.lessons[0]!, 'title', { get: read });
+  open(detail);
+  read.mockClear();
+  fireEvent.change(select(), { target: { value: detail.units[2]!.id } });
+  expect(select().value).toBe(detail.units[2]!.id);
+  expect(read).not.toHaveBeenCalled();
+});
+
+it('prepara os trechos vizinhos antes de aparecerem', () => {
+  const { unmount } = open();
+  const ahead = Observer.all[1]!;
+  expect(ahead.options?.root).toBe(region());
+  expect(ahead.options?.rootMargin).toBe('100% 0px');
+  ahead.show(groves()[1]!, true);
+  expect(groves()[1]!.dataset.ready).toBe('');
+  ahead.show(groves()[1]!, false);
+  expect(groves()[1]!.dataset.ready).toBeUndefined();
+  unmount();
+  expect(ahead.disconnect).toHaveBeenCalled();
+});
+
+it('emenda cada trecho no céu do trecho de baixo', () => {
+  const detail = courseDetail(2);
+  detail.units[0]!.id = 'en-pre-a1-u01';
+  detail.units[1]!.id = 'en-pre-a1-u02';
+  open(detail);
+  const [first, second] = groves();
+  expect(second!.style.getPropertyValue('--ff-below')).toBe(
+    first!.style.getPropertyValue('--ff-sky'),
+  );
+});
+
+it('limita o deslocamento das camadas para não cortar o céu nem as montanhas', () => {
+  vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(600);
+  open(courseDetail(1));
+  Observer.all[0]!.show(groves()[0]!, true);
+  region().scrollTop = 590;
+  fireEvent.scroll(region());
+  expect(groves()[0]!.querySelector<HTMLElement>('.ff-far')!.style.transform).toBe(
+    'translate3d(0px, 40px, 0px)',
+  );
+});
+
+it('desenha o mesmo terreno dos dois lados de cada divisa, só onde há vizinho', () => {
+  open(courseDetail(3));
+  const seams = groves().map((grove) => ({
+    top: grove.querySelector('.ff-seam-top')?.innerHTML,
+    bottom: grove.querySelector('.ff-seam-bottom')?.innerHTML,
+  }));
+  expect(seams[0]!.top).toContain('<path');
+  expect(seams[0]!.bottom).toBeUndefined();
+  expect(seams[2]!.top).toBeUndefined();
+  expect(seams[1]!.bottom).toBe(seams[0]!.top);
+  expect(seams[2]!.bottom).toBe(seams[1]!.top);
 });

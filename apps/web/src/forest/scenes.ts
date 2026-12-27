@@ -44,4 +44,6 @@ const scenes = new Map<string, Scene>(
   }),
 );
 
+export const skyOf = ({ hue }: Scene) => `hsl(${hue} 72% 79%)`;
+
 export const sceneFor = (unitId: string): Scene => scenes.get(unitId) ?? fallback;

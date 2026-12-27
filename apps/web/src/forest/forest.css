@@ -48,9 +48,13 @@
   content-visibility: auto;
   position: relative;
   flex: none;
-  height: max(600px, calc(var(--ff-rows) * 117px + 122px));
+  /* Sobra uma faixa de céu entre a placa e a lição mais alta, para a fauna e o lugar. */
+  height: max(680px, calc(var(--ff-rows) * 117px + 212px));
   overflow: hidden;
-  background: linear-gradient(#086959, var(--ff-sky) 17%, #218c7b 67%, #086959);
+  background: linear-gradient(var(--ff-sky) 30%, #218c7b);
+}
+.ff-grove[data-ready] {
+  content-visibility: visible;
 }
 .ff-land,
 .ff-road {
@@ -69,33 +73,50 @@
   position: absolute;
   pointer-events: none;
 }
+/* Na faixa de céu: nunca disputam lugar com placa, pedra ou filhote. */
 .ff-butterfly {
-  top: 379px;
-  left: calc(50% - 173px);
-  width: 72px;
-  height: 52px;
+  top: 174px;
+  left: calc(50% - 168px);
+  width: 56px;
+  height: 40px;
 }
 .ff-bird {
-  top: 234px;
-  left: calc(50% - 151px);
-  width: 90px;
-  height: 56px;
+  top: 132px;
+  left: calc(50% - 76px);
+  width: 70px;
+  height: 44px;
 }
 .ff-road {
   overflow: visible;
 }
+/* Névoa: o chão de um trecho se dissolve no céu do trecho de baixo, sem linha entre eles. */
 .ff-fade {
+  --ff-tint: transparent;
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(#08594d, transparent 9%, transparent 91%, #08594d);
-  box-shadow: inset 0 0 90px #003e465c;
+  background:
+    linear-gradient(var(--ff-tint), var(--ff-tint)),
+    linear-gradient(transparent calc(100% - 150px), var(--ff-below, transparent));
 }
 :root[data-theme='dark'] .ff-fade {
-  background-color: #00144370;
+  --ff-tint: #00144370;
 }
-.ff-bloom .ff-fade {
-  box-shadow: none;
+.ff-seam {
+  position: absolute;
+  left: calc(50% - 960px);
+  width: 1920px;
+  height: 260px;
+  pointer-events: none;
+}
+.ff-seam-top {
+  top: -130px;
+}
+.ff-seam-bottom {
+  bottom: -130px;
+}
+:root[data-theme='dark'] .ff-seam {
+  filter: brightness(0.7);
 }
 .ff-wide {
   display: none;
@@ -264,22 +285,21 @@
 .ff-spark {
   position: absolute;
   top: 60%;
-  left: 25%;
+  left: max(6px, calc(50% - 215px));
   width: 6px;
   height: 6px;
   border-radius: 50%;
   background: #fffd99;
   box-shadow:
-    32px 70px 4px #ff0,
-    204px -100px 2px #fff,
-    155px 140px 3px #ff0;
+    12px 70px 4px #ff0,
+    -4px -100px 2px #fff,
+    8px 140px 3px #ff0;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .ff-grove[data-near] .ff-far,
   .ff-grove[data-near] .ff-fore {
     will-change: transform;
-    transition: transform 180ms ease-out;
   }
   .ff-grove[data-near] .ff-bird {
     animation: ff-wing 2.6s ease-in-out infinite alternate;
@@ -314,7 +334,7 @@
 }
 @keyframes ff-flutter {
   to {
-    transform: translate(34px, -26px) rotate(-8deg);
+    transform: translate(16px, -14px) rotate(-8deg);
   }
 }
 @keyframes ff-drift {

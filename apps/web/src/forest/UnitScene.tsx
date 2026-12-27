@@ -1,8 +1,8 @@
 import type { CourseDetail } from '@fluengo/contracts';
 import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
-import { Landscape, Road } from './Landscape.tsx';
+import { Landscape, Road, Seam } from './Landscape.tsx';
 import { reducedMotion } from './motion.ts';
-import { sceneFor } from './scenes.ts';
+import { sceneFor, skyOf } from './scenes.ts';
 
 export type Unit = CourseDetail['units'][number];
 
@@ -42,6 +42,10 @@ export interface UnitSceneProps {
   companion?: ReactNode;
   /** Posição visual, de baixo para cima. O DOM continua na ordem do curso. */
   order?: number;
+  /** Céu do trecho de baixo, em que o chão deste se dissolve. */
+  skyBelow?: string | undefined;
+  /** Há um trecho acima: a mata continua pelo topo. */
+  continues?: boolean;
 }
 
 export function UnitScene({
@@ -52,6 +56,8 @@ export function UnitScene({
   petLessonId = currentLessonId,
   companion,
   order = 0,
+  skyBelow,
+  continues = false,
 }: UnitSceneProps) {
   const scene = sceneFor(unit.id);
   const bloom =
@@ -59,7 +65,8 @@ export function UnitScene({
   const headingId = `ff-${unit.id}`;
   const style = {
     order,
-    '--ff-sky': `hsl(${scene.hue} 72% 79%)`,
+    '--ff-sky': skyOf(scene),
+    '--ff-below': skyBelow,
     '--ff-rows': unit.lessons.length,
   } as CSSProperties;
   return (
@@ -70,6 +77,8 @@ export function UnitScene({
     >
       <Landscape scene={scene} />
       <span className="ff-fade" aria-hidden="true" />
+      {continues && <Seam edge="top" />}
+      {skyBelow && <Seam edge="bottom" />}
       <Road />
       <span className="ff-spark" aria-hidden="true" />
       <div className="ff-sign">

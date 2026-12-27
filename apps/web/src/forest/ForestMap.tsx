@@ -1,7 +1,8 @@
 import type { CourseDetail } from '@fluengo/contracts';
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import './forest.css';
 import { reducedMotion } from './motion.ts';
+import { sceneFor, skyOf } from './scenes.ts';
 import { levelName, UnitScene } from './UnitScene.tsx';
 
 export interface ForestMapProps {
@@ -19,6 +20,8 @@ const depth = [
   ['.ff-far', 0.12],
   ['.ff-fore', -0.06],
 ] as const;
+/** Passando disso, o fundo sairia do trecho e apareceria cortado. */
+const reach = 40;
 
 const grovesOf = (woods: HTMLElement) => [...woods.querySelectorAll<HTMLElement>('.ff-grove')];
 
@@ -65,21 +68,30 @@ function Trail({
     const woods = woodsRef.current;
     if (!woods) return;
     const groves = grovesOf(woods);
-    const near = (grove: Element, visible: boolean) => grove.toggleAttribute('data-near', visible);
-    let observer: IntersectionObserver | undefined;
-    if (typeof IntersectionObserver === 'function') {
-      observer = new IntersectionObserver(
-        (entries) => entries.forEach((entry) => near(entry.target, entry.isIntersecting)),
-        // A raiz é a janela: assim a trilha rolada para fora da página também pausa.
-        { threshold: 0 },
+    const observers: IntersectionObserver[] = [];
+    /** Marca nos trechos o que o observador enxerga. */
+    const watch = (mark: string, options: IntersectionObserverInit) => {
+      if (typeof IntersectionObserver !== 'function') {
+        groves.forEach((grove) => grove.toggleAttribute(mark, true));
+        return;
+      }
+      const observer = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((entry) => entry.target.toggleAttribute(mark, entry.isIntersecting)),
+        options,
       );
-      groves.forEach((grove) => observer!.observe(grove));
-    } else groves.forEach((grove) => near(grove, true));
+      groves.forEach((grove) => observer.observe(grove));
+      observers.push(observer);
+    };
+    // A raiz é a janela: assim a trilha rolada para fora da página também pausa.
+    watch('data-near', { threshold: 0 });
+    // A raiz é a floresta, com uma tela de folga: o vizinho é pintado antes de aparecer.
+    watch('data-ready', { root: woods, rootMargin: '100% 0px' });
     const visibility = () => woods.toggleAttribute('data-hidden', document.hidden);
     visibility();
     document.addEventListener('visibilitychange', visibility);
     return () => {
-      observer?.disconnect();
+      observers.forEach((observer) => observer.disconnect());
       document.removeEventListener('visibilitychange', visibility);
       cancelAnimationFrame(frame.current);
       frame.current = 0;
@@ -98,13 +110,16 @@ function Trail({
     const unit = units[index];
     if (unit) setSelected(unit.id);
     if (reducedMotion() || document.hidden) return;
-    for (const grove of groves) {
-      if (!grove.hasAttribute('data-near')) continue;
-      const moved = woods.scrollTop - grove.offsetTop;
+    // Primeiro todas as leituras, depois todas as escritas: o navegador calcula o layout uma vez.
+    const top = woods.scrollTop;
+    const moving = groves
+      .filter((grove) => grove.hasAttribute('data-near'))
+      .map((grove) => [grove, top - grove.offsetTop] as const);
+    for (const [grove, moved] of moving) {
       for (const [layer, rate] of depth) {
-        grove.querySelectorAll<SVGElement>(layer).forEach((element) => {
-          element.style.transform = `translate3d(0, ${Math.round(moved * rate)}px, 0)`;
-        });
+        const shift = Math.round(Math.max(-reach, Math.min(reach, moved * rate)));
+        const element = grove.querySelector<SVGElement>(layer);
+        if (element) element.style.transform = `translate3d(0, ${shift}px, 0)`;
       }
     }
   };
@@ -115,6 +130,28 @@ function Trail({
     // Um quadro que já rodou (nos testes) zera a referência antes desta atribuição.
     frame.current = frame.current || id;
   };
+
+  // Mudar o seletor, inclusive ao rolar, não pode redesenhar as cenas.
+  const doneKey = [...done].join(' ');
+  const scenes = useMemo(
+    () =>
+      units.map((unit, index) => (
+        <UnitScene
+          key={unit.id}
+          unit={unit}
+          order={0 - index}
+          skyBelow={index ? skyOf(sceneFor(units[index - 1]!.id)) : undefined}
+          continues={index < units.length - 1}
+          completedLessonIds={done}
+          currentLessonId={current?.lesson.id}
+          onOpenLesson={onOpenLesson}
+          // Curso concluído: o filhote descansa na última lição, sem marcá-la como atual.
+          petLessonId={current?.lesson.id ?? lessons.at(-1)?.lesson.id}
+          companion={companion}
+        />
+      )),
+    [units, doneKey, current?.lesson.id, onOpenLesson, companion],
+  );
 
   return (
     <div className="ff-map">
@@ -157,19 +194,7 @@ function Trail({
           target.focus();
         }}
       >
-        {units.map((unit, index) => (
-          <UnitScene
-            key={unit.id}
-            unit={unit}
-            order={0 - index}
-            completedLessonIds={done}
-            currentLessonId={current?.lesson.id}
-            onOpenLesson={onOpenLesson}
-            // Curso concluído: o filhote descansa na última lição, sem marcá-la como atual.
-            petLessonId={current?.lesson.id ?? lessons.at(-1)?.lesson.id}
-            companion={companion}
-          />
-        ))}
+        {scenes}
       </div>
     </div>
   );
