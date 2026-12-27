@@ -1,5 +1,6 @@
 // Rodadas do jogo de ligar pares. Tudo puro para testar com semente fixa.
-import type { Vocabulary } from '@fluengo/contracts';
+import type { CourseId, Vocabulary } from '@fluengo/contracts';
+import { SYNONYM_GROUPS } from './synonyms.ts';
 
 export type GameWord = Pick<Vocabulary, 'id' | 'target' | 'pt'>;
 
@@ -75,51 +76,145 @@ export function shuffle<T>(items: readonly T[], random: () => number): T[] {
   return result;
 }
 
-function compatibleCount(words: readonly GameWord[]): number {
-  const targets = new Set<string>();
-  const translations = new Set<string>();
-  let count = 0;
-  for (const word of words) {
-    const targetKey = translationKey(word.target);
-    const ptKey = translationKey(word.pt);
-    if (targets.has(targetKey) || translations.has(ptKey)) continue;
-    targets.add(targetKey);
-    translations.add(ptKey);
-    count++;
-  }
-  return count;
+/** Alternativas de uma tradução (ex.: "obrigado, obrigada" → obrigado / obrigada). */
+export function translationAlternatives(value: string): string[] {
+  const cleaned = value.replace(/\([^)]*\)/g, ' ');
+  const parts = cleaned
+    .split(/[,/;|]+|\s+ou\s+/i)
+    .map(translationKey)
+    .filter(Boolean);
+  const full = translationKey(value);
+  return [...new Set([...parts, full].filter(Boolean))];
 }
 
-function attemptRounds(words: readonly GameWord[], roundCount: number): GameWord[][] | null {
-  const rounds: GameWord[][] = Array.from({ length: roundCount }, () => []);
-  const targets = Array.from({ length: roundCount }, () => new Set<string>());
-  const translations = Array.from({ length: roundCount }, () => new Set<string>());
+const intersects = (left: ReadonlySet<string>, right: readonly string[]): boolean => {
+  for (const value of right) if (left.has(value)) return true;
+  return false;
+};
 
+function acceptedTranslations(words: readonly GameWord[]): Map<string, Set<string>> {
+  const acceptedByTarget = new Map<string, Set<string>>();
   for (const word of words) {
-    const targetKey = translationKey(word.target);
-    const ptKey = translationKey(word.pt);
-    let best = -1;
-    for (let index = 0; index < roundCount; index++) {
-      if (rounds[index]!.length >= ROUND_SIZE) continue;
-      if (targets[index]!.has(targetKey) || translations[index]!.has(ptKey)) continue;
-      if (best === -1 || rounds[index]!.length < rounds[best]!.length) best = index;
+    const key = translationKey(word.target);
+    let accepted = acceptedByTarget.get(key);
+    if (!accepted) {
+      accepted = new Set<string>();
+      acceptedByTarget.set(key, accepted);
     }
-    if (best === -1) continue;
-    rounds[best]!.push(word);
-    targets[best]!.add(targetKey);
-    translations[best]!.add(ptKey);
+    for (const alternative of translationAlternatives(word.pt)) accepted.add(alternative);
   }
+  return acceptedByTarget;
+}
 
-  return rounds.every((round) => round.length === ROUND_SIZE) ? rounds : null;
+/** Para cada palavra-alvo, os sinônimos dela na língua estudada pelo curso. */
+function synonymsByTarget(course: CourseId): Map<string, Set<string>> {
+  const synonyms = new Map<string, Set<string>>();
+  for (const group of SYNONYM_GROUPS[course.startsWith('es') ? 'es' : 'en']) {
+    const keys = group.map(translationKey);
+    for (const key of keys) synonyms.set(key, new Set([...(synonyms.get(key) ?? []), ...keys]));
+  }
+  return synonyms;
 }
 
 /**
- * Monta rodadas completas de 5 pares. Numa mesma rodada não repetem nem o target nem a
- * tradução normalizados. Tenta o maior número de rodadas possível, distribuindo as
- * palavras de forma equilibrada entre elas. Se não houver 5 palavras compatíveis,
- * devolve `too-few`.
+ * Duas palavras são compatíveis quando não repetem o target, não são sinônimas e nenhuma
+ * tradução aceita de uma (pelo vocabulário recebido) coincide com uma alternativa da opção
+ * da outra — assim nenhuma ligação cruzada válida é tratada como erro.
  */
-export function buildRounds(words: readonly GameWord[], seed: number): RoundsResult {
+function compatibilityGraph(
+  words: readonly GameWord[],
+  course: CourseId,
+): {
+  compatible: ReadonlyArray<ReadonlySet<number>>;
+  order: number[];
+} {
+  const count = words.length;
+  const acceptedByTarget = acceptedTranslations(words);
+  const targetKeys = words.map((word) => translationKey(word.target));
+  const optionAlts = words.map((word) => translationAlternatives(word.pt));
+  const synonyms = synonymsByTarget(course);
+  const compatible = Array.from({ length: count }, () => new Set<number>());
+  for (let left = 0; left < count; left++) {
+    const acceptedLeft = acceptedByTarget.get(targetKeys[left]!)!;
+    for (let right = left + 1; right < count; right++) {
+      if (targetKeys[left] === targetKeys[right]) continue;
+      if (synonyms.get(targetKeys[left]!)?.has(targetKeys[right]!)) continue;
+      if (intersects(acceptedLeft, optionAlts[right]!)) continue;
+      const acceptedRight = acceptedByTarget.get(targetKeys[right]!)!;
+      if (intersects(acceptedRight, optionAlts[left]!)) continue;
+      compatible[left]!.add(right);
+      compatible[right]!.add(left);
+    }
+  }
+  // Palavras mais restritas primeiro, para espalhar conflitos entre as rodadas.
+  const order = Array.from({ length: count }, (_, index) => index).sort(
+    (a, b) => compatible[a]!.size - compatible[b]!.size || a - b,
+  );
+  return { compatible, order };
+}
+
+/**
+ * Teto do grupo que cabe em cada final da lista: palavras incompatíveis entre si dividem a
+ * mesma "cor" e só uma delas pode entrar. Para de contar quando já dá uma rodada.
+ */
+function colorBounds(
+  candidates: readonly number[],
+  compatible: ReadonlyArray<ReadonlySet<number>>,
+): number[] {
+  const bounds = new Array<number>(candidates.length).fill(ROUND_SIZE);
+  const colors: number[][] = [];
+  for (let index = candidates.length - 1; index >= 0; index--) {
+    const vertex = candidates[index]!;
+    const color = colors.find((members) =>
+      members.every((other) => !compatible[vertex]!.has(other)),
+    );
+    if (color) color.push(vertex);
+    else colors.push([vertex]);
+    if (colors.length >= ROUND_SIZE) break;
+    bounds[index] = colors.length;
+  }
+  return bounds;
+}
+
+/** Primeiro grupo de 5 compatíveis; sem ele, o maior que existir (o `have` de `too-few`). */
+function bestGroup(
+  active: readonly number[],
+  compatible: ReadonlyArray<ReadonlySet<number>>,
+): number[] {
+  let best: number[] = [];
+  const search = (chosen: number[], candidates: readonly number[]) => {
+    if (best.length === ROUND_SIZE) return;
+    const bounds = colorBounds(candidates, compatible);
+    for (let index = 0; index < candidates.length; index++) {
+      if (best.length === ROUND_SIZE) return;
+      if (chosen.length + Math.min(candidates.length - index, bounds[index]!) <= best.length)
+        return;
+      const vertex = candidates[index]!;
+      const next: number[] = [];
+      for (let nextIndex = index + 1; nextIndex < candidates.length; nextIndex++) {
+        const other = candidates[nextIndex]!;
+        if (compatible[vertex]!.has(other)) next.push(other);
+      }
+      const nextChosen = [...chosen, vertex];
+      if (nextChosen.length > best.length) best = nextChosen;
+      if (nextChosen.length === ROUND_SIZE) return;
+      if (next.length > 0) search(nextChosen, next);
+    }
+  };
+  search([], active);
+  return best;
+}
+
+/**
+ * Monta rodadas completas de 5 pares sem repetir target nem tradução, sem sinônimos e sem
+ * ligação cruzada que o vocabulário recebido considere certa. Antes de devolver `too-few`, procura o maior
+ * grupo compatível. O resultado é estável para a mesma semente.
+ */
+export function buildRounds(
+  words: readonly GameWord[],
+  seed: number,
+  course: CourseId = 'en',
+): RoundsResult {
   const seen = new Set<string>();
   const unique: GameWord[] = [];
   for (const word of words) {
@@ -130,35 +225,31 @@ export function buildRounds(words: readonly GameWord[], seed: number): RoundsRes
 
   const random = seededRandom(seed);
   const shuffled = shuffle(unique, random);
-  const targetFrequency = new Map<string, number>();
-  const ptFrequency = new Map<string, number>();
-  for (const word of shuffled) {
-    const targetKey = translationKey(word.target);
-    const ptKey = translationKey(word.pt);
-    targetFrequency.set(targetKey, (targetFrequency.get(targetKey) ?? 0) + 1);
-    ptFrequency.set(ptKey, (ptFrequency.get(ptKey) ?? 0) + 1);
-  }
-  // Palavras com chaves repetidas vêm primeiro para não sobrarem no fim sem rodada compatível.
-  const degree = (word: GameWord) =>
-    targetFrequency.get(translationKey(word.target))! + ptFrequency.get(translationKey(word.pt))!;
-  const ordered = [...shuffled].sort((a, b) => degree(b) - degree(a));
+  const { compatible, order } = compatibilityGraph(shuffled, course);
+  let active = [...order];
+  const rounds: GameRound[] = [];
+  let tooFewHave = 0;
 
-  let layout: GameWord[][] | null = null;
-  for (let count = Math.floor(ordered.length / ROUND_SIZE); count >= 1; count--) {
-    layout = attemptRounds(ordered, count);
-    if (layout) break;
-  }
-  if (!layout) {
-    return { status: 'too-few', have: compatibleCount(unique), need: ROUND_SIZE };
-  }
-
-  const rounds: GameRound[] = layout.map((chosen) => {
+  while (active.length >= ROUND_SIZE) {
+    const chosenIndices = bestGroup(active, compatible);
+    if (chosenIndices.length < ROUND_SIZE) {
+      tooFewHave = chosenIndices.length;
+      break;
+    }
+    const chosenSet = new Set(chosenIndices);
+    active = active.filter((index) => !chosenSet.has(index));
+    const chosen = chosenIndices.map((index) => shuffled[index]!);
     const pairs: GamePair[] = shuffle(
       chosen.map((word) => ({ id: word.id, target: word.target, pt: word.pt })),
       random,
     );
     const ids = pairs.map((pair) => pair.id);
-    return { pairs, left: shuffle(ids, random), right: shuffle(ids, random) };
-  });
+    rounds.push({ pairs, left: shuffle(ids, random), right: shuffle(ids, random) });
+  }
+
+  if (rounds.length === 0) {
+    if (tooFewHave === 0) tooFewHave = bestGroup(active, compatible).length;
+    return { status: 'too-few', have: tooFewHave, need: ROUND_SIZE };
+  }
   return { status: 'ready', rounds };
 }

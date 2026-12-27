@@ -27,8 +27,9 @@ export type ReviewAnswerResponse = AnswerResponse;
 export interface ReviewSessionProps {
   /**
    * Itens de `reviewQueue`; a tela usa no máximo 20 por dia. A primeira fila não vazia
-   * fica congelada durante a sessão e mudanças posteriores são ignoradas até terminar;
-   * uma fila que chega depois de uma vazia abre normalmente.
+   * fica congelada durante a sessão e mudanças posteriores são ignoradas até terminar.
+   * Um `itemId` com resposta (desta sessão ou de `pending`) não aceita outra: ele só
+   * volta numa fila nova, depois de encerrada a sessão, com `dueOn` mais novo.
    */
   items: readonly ReviewItem[];
   /** Envia `reviewAnswer` (`POST /review/answers`). Rejeição mantém a resposta para reenvio. */
@@ -48,7 +49,9 @@ export interface ReviewSessionProps {
   /**
    * Pendências antigas lidas do armazenamento do aparelho. Cada pedido é reenviado com
    * o mesmo `eventId` (sem chamar `onHold` de novo); se falhar, pode ser reenviado de
-   * novo pelo botão ou quando a conexão voltar, e `onSettled` é chamado ao ser aceito.
+   * novo pelo botão (inclusive com a fila vazia) ou quando a conexão voltar, e
+   * `onSettled` é chamado ao ser aceito. Um item pendente sai da fila quando quer que a
+   * pendência chegue.
    */
   pending?: readonly ReviewAnswerRequest[];
   course?: CourseId;
@@ -59,55 +62,46 @@ export interface ReviewSessionProps {
   onExit?: () => void;
 }
 
-type Phase = 'answering' | 'hint' | 'result' | 'summary';
+type Phase = 'answering' | 'hint' | 'result' | 'summary' | 'empty';
 type Failure = 'offline' | 'server' | null;
 
 interface PendingEntry {
   request: ReviewAnswerRequest;
-  /** Índice na fila congelada; `null` para pendência antiga ou de sessão anterior. */
-  index: number | null;
+
   holding: boolean;
   held: boolean;
   sending: boolean;
   failure: Failure;
 }
 
-interface SessionState {
-  index: number;
-  phase: Phase;
+/** O que está sendo digitado, preso ao item: se o item sair da fila, o rascunho não vale. */
+interface Draft {
+  itemId: string;
   input: string;
   attempts: number;
-  outcome: ReviewGrade | null;
-  currentRequestId: string | null;
   notice: string;
-  outcomes: Record<number, ReviewGrade>;
+}
+
+interface Answer {
+  eventId: string;
+  outcome: ReviewGrade;
+}
+
+interface SessionState {
+  draft: Draft;
+  /** Item cujo resultado está na tela, até "Continuar". */
+  resultId: string | null;
+  /** Respostas desta sessão, por `itemId`. */
+  answers: Record<string, Answer>;
   pending: Record<string, PendingEntry>;
-  responses: Record<number, ReviewAnswerResponse>;
+  responses: Record<string, ReviewAnswerResponse>;
 }
 
-function initialState(pending: Record<string, PendingEntry> = {}): SessionState {
-  return {
-    index: 0,
-    phase: 'answering',
-    input: '',
-    attempts: 0,
-    outcome: null,
-    currentRequestId: null,
-    notice: '',
-    outcomes: {},
-    pending: { ...pending },
-    responses: {},
-  };
-}
+const emptyDraft = (itemId = ''): Draft => ({ itemId, input: '', attempts: 0, notice: '' });
 
-function resetForNewSession(current: SessionState): SessionState {
-  const pending: Record<string, PendingEntry> = {};
-  for (const [id, entry] of Object.entries(current.pending)) {
-    pending[id] = { ...entry, index: null };
-  }
-  return initialState(pending);
+function newSession(pending: Record<string, PendingEntry> = {}): SessionState {
+  return { draft: emptyDraft(), resultId: null, answers: {}, pending, responses: {} };
 }
-
 function useIsOnline(override: boolean | undefined): boolean {
   const [online, setOnline] = useState(
     () => override ?? (typeof navigator === 'undefined' ? true : navigator.onLine !== false),
@@ -179,21 +173,63 @@ export function ReviewSession({
   const inputId = useId();
   const noticeId = useId();
 
-  const [queue, setQueue] = useState<ReviewItem[]>(() => limitQueue(items));
-  const queueKey = queue.map((item) => item.itemId).join('\u0000');
-  const incomingQueue = limitQueue(items);
-  const incomingKey = incomingQueue.map((item) => item.itemId).join('\u0000');
   const pendingList = pendingProp ?? [];
   const pendingKey = pendingList.map((request) => request.eventId).join('\u0000');
+
+  // A regra da sessão: um `itemId` com resposta nunca aceita outra. `answeredRef` guarda o
+  // `dueOn` sob o qual ele foi respondido (`null` enquanto nenhuma fila o mostrou) e só um
+  // `dueOn` mais novo, numa fila adotada depois de encerrada a sessão, o libera.
+  const answeredRef = useRef(new Map<string, string | null>());
+  const knownEventsRef = useRef(new Set<string>());
+  const answered = answeredRef.current;
+  for (const request of pendingList) {
+    if (knownEventsRef.current.has(request.eventId)) continue;
+    knownEventsRef.current.add(request.eventId);
+    if (!answered.has(request.itemId)) answered.set(request.itemId, null);
+  }
+  const sight = (list: readonly ReviewItem[]) => {
+    for (const item of list) {
+      if (answered.get(item.itemId) === null) answered.set(item.itemId, item.dueOn);
+    }
+  };
+  const isOpen = (item: ReviewItem) => {
+    const dueOn = answered.get(item.itemId);
+    return dueOn === undefined || (dueOn !== null && item.dueOn > dueOn);
+  };
+
+  const [queue, setQueue] = useState<ReviewItem[]>(() => {
+    sight(items);
+    return limitQueue(items.filter(isOpen));
+  });
+  sight(queue);
+  sight(items);
+  const incomingQueue = limitQueue(items.filter(isOpen));
+  const incomingKey = incomingQueue.map((item) => `${item.itemId}@${item.dueOn}`).join('\u0000');
   const isOnline = useIsOnline(online);
   const targetLang = course === 'es-CO' ? 'es-CO' : 'en-US';
   const languageName = course === 'es-CO' ? 'espanhol' : 'inglês';
 
-  const [state, setState] = useState<SessionState>(() => initialState());
+  const [state, setState] = useState<SessionState>(() => newSession());
   const stateRef = useRef(state);
   stateRef.current = state;
-  const queueRef = useRef(queue);
-  queueRef.current = queue;
+
+  // Fila ativa: o que foi respondido aqui continua contando; o que foi respondido fora sai.
+  const visible = queue.filter((item) => state.answers[item.itemId] || !answered.has(item.itemId));
+  const item = state.resultId
+    ? visible.find((candidate) => candidate.itemId === state.resultId)
+    : visible.find((candidate) => !state.answers[candidate.itemId]);
+  const draft = item && state.draft.itemId === item.itemId ? state.draft : emptyDraft(item?.itemId);
+  const phase: Phase = state.resultId
+    ? 'result'
+    : item
+      ? draft.attempts > 0
+        ? 'hint'
+        : 'answering'
+      : visible.length > 0
+        ? 'summary'
+        : 'empty';
+  const endedRef = useRef(false);
+  endedRef.current = phase === 'summary' || phase === 'empty';
   const incomingQueueRef = useRef(incomingQueue);
   incomingQueueRef.current = incomingQueue;
   const onlineRef = useRef(isOnline);
@@ -220,25 +256,22 @@ export function ReviewSession({
   const resultRef = useRef<HTMLDivElement>(null);
   const tapRef = useRef<TapPoint | null>(null);
   const inflightRef = useRef(new Set<string>());
-  const lastIndex = useRef(state.index);
-  const lastSummary = useRef(false);
-  const lastQueue = useRef(queueKey);
+  const [session, setSession] = useState(0);
+  const shownKey = `${session}\u0000${item?.itemId ?? phase}`;
+  const lastShown = useRef(shownKey);
 
   const lastIncomingKey = useRef(incomingKey);
   useEffect(() => {
     if (lastIncomingKey.current === incomingKey) return;
     lastIncomingKey.current = incomingKey;
     const incoming = incomingQueueRef.current;
-    if (incoming.length === 0) return;
-    const frozen = queueRef.current;
-    const current = stateRef.current;
-    if (frozen.length === 0 || current.phase === 'summary') {
-      setQueue(incoming);
-      setState((latest) => resetForNewSession(latest));
-      tapRef.current = null;
-    }
+    if (incoming.length === 0 || !endedRef.current) return;
+    for (const next of incoming) answeredRef.current.delete(next.itemId);
+    setQueue(incoming);
+    setSession((value) => value + 1);
+    setState((latest) => newSession(latest.pending));
+    tapRef.current = null;
   }, [incomingKey]);
-
   const send = useCallback((id: string, request: ReviewAnswerRequest) => {
     if (inflightRef.current.has(id)) return;
 
@@ -291,10 +324,11 @@ export function ReviewSession({
           if (!entry) return current;
           const nextPending = { ...current.pending };
           delete nextPending[id];
+          const { itemId } = entry.request;
           const responses =
-            entry.index === null
-              ? current.responses
-              : { ...current.responses, [entry.index]: response };
+            current.answers[itemId]?.eventId === id
+              ? { ...current.responses, [itemId]: response }
+              : current.responses;
           return { ...current, pending: nextPending, responses };
         });
       },
@@ -326,7 +360,7 @@ export function ReviewSession({
     wasOnline.current = isOnline;
     if (!cameBack) return;
     for (const entry of Object.values(stateRef.current.pending)) {
-      if (entry.failure === 'offline' && !entry.sending && !entry.holding) {
+      if (entry.failure !== null && !entry.sending && !entry.holding) {
         send(entry.request.eventId, entry.request);
       }
     }
@@ -346,7 +380,6 @@ export function ReviewSession({
         if (nextPending[request.eventId]) continue;
         nextPending[request.eventId] = {
           request,
-          index: null,
           holding: false,
           held: true,
           sending: false,
@@ -359,27 +392,21 @@ export function ReviewSession({
   }, [pendingKey, send]);
 
   useEffect(() => {
-    const becameSummary = state.phase === 'summary' && !lastSummary.current;
-    const changedItem = lastIndex.current !== state.index || lastQueue.current !== queueKey;
-    lastIndex.current = state.index;
-    lastSummary.current = state.phase === 'summary';
-    lastQueue.current = queueKey;
-    if (changedItem || becameSummary) headingRef.current?.focus();
-  }, [state.index, state.phase, queueKey]);
+    if (lastShown.current === shownKey) return;
+    lastShown.current = shownKey;
+    headingRef.current?.focus();
+  }, [shownKey]);
 
   useEffect(() => {
-    if (state.phase === 'hint') inputRef.current?.focus();
-    if (state.phase === 'result') resultRef.current?.focus();
-  }, [state.phase]);
+    if (phase === 'hint') inputRef.current?.focus();
+    if (phase === 'result') resultRef.current?.focus();
+  }, [phase]);
 
-  const finish = (
-    index: number,
-    item: ReviewItem,
-    outcome: ReviewGrade,
-    text: string,
-    attempts: number,
-  ) => {
+  const finish = (item: ReviewItem, outcome: ReviewGrade, text: string, attempts: number) => {
     const id = createEventId ? createEventId() : defaultEventId();
+    answeredRef.current.set(item.itemId, item.dueOn);
+    knownEventsRef.current.add(id);
+    seenPendingRef.current.add(id);
     const request: ReviewAnswerRequest = {
       eventId: id,
       itemId: item.itemId,
@@ -388,22 +415,12 @@ export function ReviewSession({
     };
     setState((current) => ({
       ...current,
-      phase: 'result',
-      attempts,
-      outcome,
-      notice: '',
-      currentRequestId: id,
-      outcomes: { ...current.outcomes, [index]: outcome },
+      draft: { itemId: item.itemId, input: text, attempts, notice: '' },
+      resultId: item.itemId,
+      answers: { ...current.answers, [item.itemId]: { eventId: id, outcome } },
       pending: {
         ...current.pending,
-        [id]: {
-          request,
-          index,
-          holding: true,
-          held: false,
-          sending: false,
-          failure: null,
-        },
+        [id]: { request, holding: true, held: false, sending: false, failure: null },
       },
     }));
 
@@ -432,54 +449,30 @@ export function ReviewSession({
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const item = queue[state.index];
-    if (!item || state.phase === 'result' || state.phase === 'summary') return;
-    const text = state.input;
+    if (!item || phase === 'result' || answeredRef.current.has(item.itemId)) return;
+    const text = draft.input;
     if (text.trim() === '') {
-      setState((current) => ({ ...current, notice: 'Digite uma resposta.' }));
+      setState((current) => ({ ...current, draft: { ...draft, notice: 'Digite uma resposta.' } }));
       return;
     }
     const outcome = gradeReview(text, item);
-    const attempts = state.attempts + 1;
+    const attempts = draft.attempts + 1;
     if (outcome === 'incorrect' && attempts < REVIEW_ATTEMPTS) {
-      setState((current) => ({
-        ...current,
-        phase: 'hint',
-        attempts,
-        notice: '',
-      }));
+      setState((current) => ({ ...current, draft: { ...draft, attempts, notice: '' } }));
       return;
     }
-    finish(state.index, item, outcome, text, attempts);
+    finish(item, outcome, text, attempts);
   };
 
   const handleCheckClick = (event: ReactMouseEvent<HTMLButtonElement>) => {
     const point = { detail: event.detail, clientX: event.clientX, clientY: event.clientY };
-    if (state.phase === 'hint' && isGuardedTap(tapRef.current, point, Date.now())) {
+    if (phase === 'hint' && isGuardedTap(tapRef.current, point, Date.now())) {
       event.preventDefault();
       return;
     }
     if (event.detail !== 0) {
       tapRef.current = { time: Date.now(), x: event.clientX, y: event.clientY };
     }
-  };
-
-  const advance = () => {
-    setState((current) => {
-      if (current.index + 1 >= queue.length) {
-        return { ...current, phase: 'summary', currentRequestId: null };
-      }
-      return {
-        ...current,
-        index: current.index + 1,
-        phase: 'answering',
-        input: '',
-        attempts: 0,
-        outcome: null,
-        currentRequestId: null,
-        notice: '',
-      };
-    });
   };
 
   const handleContinue = (event: ReactMouseEvent<HTMLButtonElement>) => {
@@ -489,7 +482,7 @@ export function ReviewSession({
       return;
     }
     tapRef.current = null;
-    advance();
+    setState((current) => ({ ...current, resultId: null }));
   };
 
   const retryAll = () => {
@@ -497,26 +490,55 @@ export function ReviewSession({
       if (!entry.sending && !entry.holding) send(entry.request.eventId, entry.request);
     }
   };
-
   const offlineNotice = !isOnline ? (
     <p className="fr-offline" role="status">
       Você está sem conexão. Pode responder e tentar enviar depois.
     </p>
   ) : null;
 
-  if (queue.length === 0) {
+  if (phase === 'empty') {
+    const pendingEntries = Object.values(state.pending);
+    const pendingCount = pendingEntries.length;
+    const pendingBusy = pendingEntries.some((entry) => entry.sending || entry.holding);
+    const failedMessages = [
+      ...new Set(
+        pendingEntries
+          .filter((entry) => !entry.holding && !entry.sending && entry.failure !== null)
+          .map(failureCopy),
+      ),
+    ];
     return (
       <section className="fr-review" aria-labelledby={titleId}>
         {offlineNotice}
         <div className="fr-head">
           <p className="fr-kicker">Revisão do dia</p>
           <h2 id={titleId} ref={headingRef} tabIndex={-1} className="fr-title">
-            Nada para revisar hoje
+            {pendingCount === 0 ? 'Nada para revisar hoje' : 'Respostas aguardando envio'}
           </h2>
         </div>
-        <p className="fr-text">
-          Você está em dia. Volte amanhã ou faça uma lição para continuar praticando.
-        </p>
+        {pendingCount === 0 ? (
+          <p className="fr-text">
+            Você está em dia. Volte amanhã ou faça uma lição para continuar praticando.
+          </p>
+        ) : (
+          <div className="fr-pending" role="status">
+            <p>
+              {pendingCount === 1
+                ? '1 resposta aguardando envio.'
+                : `${pendingCount} respostas aguardando envio.`}
+            </p>
+            {pendingBusy && <p>Enviando sua resposta...</p>}
+            {!pendingBusy && failedMessages.map((message) => <p key={message}>{message}</p>)}
+            <button
+              type="button"
+              className="fr-secondary"
+              onClick={retryAll}
+              disabled={pendingBusy}
+            >
+              {pendingBusy ? 'Enviando...' : 'Tentar de novo'}
+            </button>
+          </div>
+        )}
         {onExit && (
           <div className="fr-actions">
             <button type="button" className="fr-secondary" onClick={onExit}>
@@ -528,9 +550,9 @@ export function ReviewSession({
     );
   }
 
-  if (state.phase === 'summary') {
-    const results = queue.map(
-      (_, index) => state.responses[index]?.result ?? state.outcomes[index],
+  if (phase === 'summary' || !item) {
+    const results = visible.map(
+      ({ itemId }) => state.responses[itemId]?.result ?? state.answers[itemId]?.outcome,
     );
     const correct = results.filter((value) => value === 'correct' || value === 'accent').length;
     const incorrect = results.filter((value) => value === 'incorrect').length;
@@ -553,7 +575,7 @@ export function ReviewSession({
           </h2>
         </div>
         <p className="fr-text">
-          Você revisou {queue.length} {queue.length === 1 ? 'palavra' : 'palavras'}.
+          Você revisou {visible.length} {visible.length === 1 ? 'palavra' : 'palavras'}.
         </p>
         <ul className="fr-summary">
           <li>Acertos: {correct}</li>
@@ -595,11 +617,11 @@ export function ReviewSession({
     );
   }
 
-  const item = queue[state.index]!;
-  const pending = state.currentRequestId ? state.pending[state.currentRequestId] : undefined;
-  const response = state.responses[state.index];
-  const copy = state.outcome ? resultCopy(item, state.outcome) : null;
-
+  const given = state.resultId ? state.answers[item.itemId] : undefined;
+  const pending = given ? state.pending[given.eventId] : undefined;
+  const response = state.responses[item.itemId];
+  const copy = given ? resultCopy(item, given.outcome) : null;
+  const position = visible.indexOf(item);
   return (
     <section className="fr-review" aria-labelledby={titleId}>
       {offlineNotice}
@@ -609,17 +631,17 @@ export function ReviewSession({
           Como se diz <span lang="pt-BR">“{item.pt}”</span>?
         </h2>
         <p className="fr-meta">
-          {state.index + 1} de {queue.length}
+          {position + 1} de {visible.length}
         </p>
         <progress
           className="fr-progress"
-          max={queue.length}
-          value={state.index}
+          max={visible.length}
+          value={position}
           aria-label="Progresso da revisão"
         />
       </div>
 
-      {state.phase !== 'result' && (
+      {phase !== 'result' && (
         <form className="fr-form" onSubmit={handleSubmit} noValidate>
           <p className="fr-text">Escreva em {languageName}.</p>
           <label className="fr-label" htmlFor={inputId}>
@@ -631,23 +653,26 @@ export function ReviewSession({
             className="fr-input"
             type="text"
             lang={targetLang}
-            value={state.input}
+            value={draft.input}
             maxLength={500}
             autoComplete="off"
             autoCapitalize="none"
             spellCheck={false}
-            aria-describedby={state.notice ? noticeId : undefined}
+            aria-describedby={draft.notice ? noticeId : undefined}
             onChange={(event) => {
               const value = event.target.value;
-              setState((current) => ({ ...current, input: value, notice: '' }));
+              setState((current) => ({
+                ...current,
+                draft: { ...draft, input: value, notice: '' },
+              }));
             }}
           />
-          {state.notice && (
+          {draft.notice && (
             <p className="fr-notice" id={noticeId} role="status">
-              {state.notice}
+              {draft.notice}
             </p>
           )}
-          {state.phase === 'hint' && (
+          {phase === 'hint' && (
             <div className="fr-feedback fr-hint" role="status">
               <strong>Dica</strong>
               <p>{hintFor(item.target)}</p>
@@ -655,13 +680,13 @@ export function ReviewSession({
           )}
           <div className="fr-actions">
             <button type="submit" className="fr-primary" onClick={handleCheckClick}>
-              {state.phase === 'hint' ? 'Tentar de novo' : 'Conferir'}
+              {phase === 'hint' ? 'Tentar de novo' : 'Conferir'}
             </button>
           </div>
         </form>
       )}
 
-      {state.phase === 'result' && copy && (
+      {phase === 'result' && copy && (
         <>
           <div
             ref={resultRef}
@@ -674,7 +699,7 @@ export function ReviewSession({
               {copy.title}
             </strong>
             <p>{copy.text}</p>
-            <p className="fr-answer">Sua resposta: “{state.input}”.</p>
+            <p className="fr-answer">Sua resposta: “{draft.input}”.</p>
           </div>
 
           {pending?.holding && (
