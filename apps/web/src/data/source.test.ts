@@ -103,6 +103,24 @@ describe('visitante: tudo no aparelho, no formato que vai subir', () => {
   });
 });
 
+describe('visitante: só confirma o que foi gravado', () => {
+  it('sem conseguir gravar, o nome é recusado e não é aplicado depois', async () => {
+    const device = memoryStorage();
+    const save = device.setItem;
+    const store = createGuestStore(device);
+    const source = guestSource(store);
+    store.completeLesson(done);
+    device.setItem = () => {
+      throw new DOMException('cheio', 'QuotaExceededError');
+    };
+    await expect(source.rename('Bia')).rejects.toMatchObject({ code: 'NOT_SAVED' });
+    device.setItem = save;
+    store.setCourse('en');
+    expect((await source.flui()).name).toBeNull();
+    expect(store.syncBatches()[0]!.events.map((event) => event.kind)).toEqual(['lessonCompleted']);
+  });
+});
+
 describe('visitante: progresso e meta no aparelho', () => {
   const detail = {
     course: { id: 'en' as const },

@@ -212,21 +212,29 @@ export function createGuestStore(
     return 'xp' in result.entry ? result.entry.xp : 0;
   }
 
-  /** Compra, comida, roupa e nome: só vira evento o que as regras aceitam. */
+  /**
+   * Compra, comida, roupa e nome: só vira evento o que as regras aceitam, e só vale se o aparelho
+   * gravar. Sem isso a tela diria "salvo" para algo que some ao fechar a página.
+   */
   function command(
     event: Extract<SyncEvent, { kind: 'buy' | 'feed' | 'wear' | 'name' }>,
     run: (ledger: LedgerEntry[]) => CommandResult,
   ) {
     let refused: string | undefined;
-    write((data) => {
+    const change = (data: Data) => {
       const result = run(data.ledger);
       if (!result.ok) refused = refusalCodes[result.reason];
       else if (!result.duplicate) {
         add(data, event);
         data.ledger = result.ledger;
       }
-    });
+    };
+    write(change);
     if (refused) throw new Refused(refused);
+    if (pending.includes(change)) {
+      pending = pending.filter((item) => item !== change);
+      throw new Refused('NOT_SAVED');
+    }
   }
   const stamp = () => ({ eventId: uuid(), occurredAt: now().toISOString() });
 

@@ -27,6 +27,8 @@ export function NestPage() {
         {(flui) => (
           <Nest
             flui={flui}
+            // O carinho é só o gesto: não há o que guardar.
+            onPat={() => {}}
             onFeed={(id) => then(source.feed(id))}
             onWear={(category, id) => then(source.wear(category, id))}
             onRename={(name) => then(source.rename(name))}

@@ -279,6 +279,40 @@ describe('loja', () => {
     await waitFor(() => expect(onFeed).toHaveBeenCalledTimes(2));
   });
 
+  it('sem callbacks, não oferece, não compra nem veste e explica a indisponibilidade', () => {
+    const ledger = [lessonEntry({ xp: 100, seeds: 100, grants: ['bone-caminhada'] })];
+    const flui = { ...fluiFrom(ledger), food: { mirtilos: 1 } };
+    const { rerender } = render(<Shop flui={flui} shop={shopFrom(ledger)} />);
+    expect(screen.queryByRole('button', { name: /Ninho/ })).toBeNull();
+    expect(screen.queryByRole('button', { name: /Oferecer/ })).toBeNull();
+    expect(screen.getByText('Oferecer indisponível agora.')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /Comprar mais/ })).toBeNull();
+    expect(screen.getByText('Comprar indisponível agora.')).toBeTruthy();
+    expect(screen.getByRole('status').textContent).toBe('Escolha um item para experimentar.');
+
+    fireEvent.click(screen.getByRole('button', { name: /Boné de caminhada/ }));
+    expect(screen.queryByRole('button', { name: 'Vestir' })).toBeNull();
+    expect(screen.getByText('Vestir indisponível agora.')).toBeTruthy();
+    expect(screen.queryByText('Item em uso.')).toBeNull();
+
+    rerender(<Shop flui={flui} shop={shopFrom(ledger)} onBuy={vi.fn()} />);
+    fireEvent.click(screen.getByRole('button', { name: /Mirtilos/ }));
+    expect(screen.getByRole('button', { name: 'Comprar mais · 10 sementes' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /Oferecer/ })).toBeNull();
+    expect(screen.getByText('Oferecer indisponível agora.')).toBeTruthy();
+  });
+
+  it('sem onBuy, não oferece botão de compra e diz que comprar está indisponível', () => {
+    const ledger = [lessonEntry({ xp: 100, seeds: 100 })];
+    render(
+      <Shop flui={fluiFrom(ledger)} shop={shopFrom(ledger)} onFeed={vi.fn()} onWear={vi.fn()} />,
+    );
+    fireEvent.click(screen.getByRole('button', { name: /Óculos redondos/ }));
+    expect(screen.queryByRole('button', { name: /Comprar/ })).toBeNull();
+    expect(screen.getByText('Comprar indisponível agora.')).toBeTruthy();
+    expect(screen.getByRole('status').textContent).toBe('Escolha um item para experimentar.');
+  });
+
   it('com comida na cesta mostra Oferecer e Comprar mais respeitando blocked e cost', async () => {
     const ledger = [lessonEntry({ xp: 100, seeds: 100 })];
     const flui = { ...fluiFrom(ledger), food: { mirtilos: 2 } };

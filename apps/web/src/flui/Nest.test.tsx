@@ -146,19 +146,79 @@ describe('ninho', () => {
     ).toBe(false);
   });
 
-  it.each([
-    ['sem rede', { kind: 'offline' }, 'Não deu para salvar agora. Tente de novo.'],
-    ['sessão vencida', { code: 'UNAUTHENTICATED' }, 'Não deu para salvar agora. Tente de novo.'],
-    ['limite', { code: 'RATE_LIMITED' }, 'Não deu para salvar agora. Tente de novo.'],
-    ['nome inválido', { code: 'VALIDATION_FAILED' }, 'Que tal outro nome para o seu filhote?'],
-  ])('só culpa o nome quando é o nome: %s', async (_case, error, message) => {
-    const flui = fluiFixture({ name: 'Pipoca', displayName: 'Pipoca-Flui' });
-    render(<Nest flui={flui} onRename={() => Promise.reject(error)} />);
-    fireEvent.change(screen.getByLabelText('Escolha o nome do Flui'), {
-      target: { value: 'Carlos' },
-    });
+  it('mantém o rascunho e o nome mais novo quando a recusa chega depois de outra prop', async () => {
+    const saving = deferred();
+    const onRename = vi.fn(() => saving.promise);
+    const first = fluiFixture({ name: 'Ana', displayName: 'Ana-Flui' });
+    const { rerender } = render(<Nest flui={first} onRename={onRename} />);
+    const input = screen.getByLabelText('Escolha o nome do Flui') as HTMLInputElement;
+    fireEvent.change(input, { target: { value: 'Lia' } });
     fireEvent.click(screen.getByRole('button', { name: 'Salvar nome' }));
-    expect(await screen.findByText(message)).toBeTruthy();
+    expect(onRename).toHaveBeenCalledWith('Lia');
+    expect(statusText()).toBe('Salvando…');
+
+    rerender(
+      <Nest flui={fluiFixture({ name: 'Bia', displayName: 'Bia-Flui' })} onRename={onRename} />,
+    );
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Bia-Flui');
+    expect(input.value).toBe('Lia');
+
+    await act(async () => {
+      saving.reject(
+        Object.assign(new Error('NAME_REFUSED'), {
+          code: 'NAME_REFUSED',
+          message: 'Que tal outro nome para o seu filhote?',
+        }),
+      );
+    });
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Bia-Flui');
+    expect(input.value).toBe('Lia');
+    expect(await screen.findByText('Que tal outro nome para o seu filhote?')).toBeTruthy();
+  });
+
+  it('falha de conexão ao salvar pede para tentar de novo sem sugerir outro nome', async () => {
+    const onRename = vi.fn(() => Promise.reject(new TypeError('Failed to fetch')));
+    const flui = fluiFixture({ name: 'Ana', displayName: 'Ana-Flui' });
+    render(<Nest flui={flui} onRename={onRename} />);
+    const input = screen.getByLabelText('Escolha o nome do Flui') as HTMLInputElement;
+    fireEvent.change(input, { target: { value: 'Lia' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Salvar nome' }));
+    expect(
+      await screen.findByText('Não deu para salvar o nome agora. Tente de novo.'),
+    ).toBeTruthy();
+    expect(screen.queryByText('Que tal outro nome para o seu filhote?')).toBeNull();
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Ana-Flui');
+    expect(input.value).toBe('Lia');
+  });
+
+  it('sem callbacks (visitante sem persistência), não anuncia sucesso e explica o nome indisponível', () => {
+    const flui = fluiFixture({
+      name: 'Ana',
+      displayName: 'Ana-Flui',
+      food: { mirtilos: 1 },
+      owned: ['bone-caminhada'],
+      wearing: {},
+    });
+    const { container } = render(<Nest flui={flui} />);
+    expect(screen.queryByRole('button', { name: 'Fazer carinho' })).toBeNull();
+    expect(screen.queryByRole('button', { name: /Oferecer/ })).toBeNull();
+    expect(screen.queryByRole('button', { name: /Vestir/ })).toBeNull();
+    expect(screen.queryByRole('button', { name: /Loja/ })).toBeNull();
+    const input = screen.getByLabelText('Escolha o nome do Flui') as HTMLInputElement;
+    const save = screen.getByRole('button', { name: 'Salvar nome' }) as HTMLButtonElement;
+    expect(input.disabled).toBe(true);
+    expect(save.disabled).toBe(true);
+    expect(screen.getByText('Salvar o nome não está disponível neste aparelho.')).toBeTruthy();
+    fireEvent.change(input, { target: { value: 'Lia' } });
+    fireEvent.submit(container.querySelector('form')!);
+    expect(statusText()).toBe('');
+    expect(screen.queryByText('Nome salvo.')).toBeNull();
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Ana-Flui');
+  });
+
+  it('sem onStart, o ovo não oferece o botão de começar a estudar', () => {
+    render(<Nest flui={fluiFixture({ stage: 'ovo', xp: 0 })} />);
+    expect(screen.queryByRole('button', { name: 'Começar a estudar' })).toBeNull();
   });
 
   it('oferece comida e veste, decora ou retira o que já é seu', () => {
