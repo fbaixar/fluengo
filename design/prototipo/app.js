@@ -89,8 +89,45 @@ function header(publicPage) {
         "</nav>")
   );
 }
-function scene(home) {
-  return `<section class="scene"><div class="copy"><span class="tag">${home ? "Pré-A1 · Unidade 1" : "100% gratuito"}</span>${title(home ? "Primeiras conversas" : "Um novo idioma começa com um oi.")}<p>${home ? "Lição 1 de 4 · Oi e tchau · 4 min" : "Inglês e espanhol colombiano em lições curtas. Vem praticar com o Flui!"}</p>${go(home ? course.next : "idiomas", home ? (course.next !== 1 ? "Retomar lição" : course.done ? "Praticar de novo" : "Começar lição") : "Começar sem conta")}</div><div class="art">${flui(home && course.done ? "comemorando" : "acenando")}<b>${home && es ? "¡Hola!" : "Hello!"}</b><b>${home ? "Oi!" : "¡Hola!"}</b></div></section>`;
+function scene() {
+  return `<section class="scene"><div class="copy"><span class="tag">100% gratuito</span>${title("Um novo idioma começa com um oi.")}<p>Inglês e espanhol colombiano em lições curtas.</p>${go("idiomas", "Começar sem conta")}</div><div class="art">${flui("acenando")}<b>Hello!</b><b>¡Hola!</b></div></section>`;
+}
+function journey() {
+  const index = sequence.indexOf(course.next);
+  const count = course.done && !index ? sequence.length : index;
+  const label = index
+    ? "Retomar lição"
+    : course.done
+      ? "Praticar de novo"
+      : "Começar lição";
+  return `<section class="journey"><small>Pré-A1 · Unidade 1</small>${title("Primeiras conversas")}<div class="row">${flui(course.done ? "comemorando" : "lendo")}<div><h2>Oi e tchau</h2><p>Lição 1 de 4 · 4 min</p><progress aria-label="Passos da lição" value="${count}" max="${sequence.length}"></progress><strong>${count} de ${sequence.length} passos</strong></div></div>${go(course.next, label)}</section>`;
+}
+function trail() {
+  const now = course.done ? 3 : 0;
+  const rows = [
+    [
+      course.next,
+      "Oi e tchau",
+      course.done ? "Concluída" : "Lição atual · 4 min",
+    ],
+    ["vazio", "Meu nome", "Em breve"],
+    ["vazio", "Tudo bem?", "Em breve"],
+    [
+      "revisao",
+      "Revisão",
+      course.done ? "Próxima prática" : "Pratique as expressões",
+    ],
+  ];
+  return (
+    '<ol class="trail">' +
+    rows
+      .map(
+        ([id, name, desc], i) =>
+          `<li ${now === i ? 'aria-current="step"' : ""}>${link(id, `<span class="badge">${!i && course.done ? "✓" : "0" + (i + 1)}</span><span>${name}<p>${desc}</p></span>${icon("arrow")}`, "")}${now === i ? flui("acenando") : ""}</li>`,
+      )
+      .join("") +
+    "</ol>"
+  );
 }
 const read = (label, text) =>
   button("audio", icon("voz") + label, "link").replace(
@@ -113,7 +150,7 @@ function screen() {
   switch (route) {
     case "ola":
       return (
-        scene(false) +
+        scene() +
         list([
           [
             "idiomas",
@@ -140,7 +177,7 @@ function screen() {
     case "inicio":
       return (
         titleGreeting() +
-        scene(true) +
+        journey() +
         "<h2>Mais um pouquinho?</h2>" +
         list([
           ["historia", "historia", "Um café para dois", "História · 2 min"],
@@ -154,18 +191,7 @@ function screen() {
       return (
         "<small>Pré-A1 · Unidade 1</small>" +
         title("Primeiras conversas") +
-        speech("acenando", "Vamos aprender a chegar e se despedir?") +
-        list([
-          [
-            course.next,
-            course.done ? "✓" : "01",
-            "Oi e tchau",
-            course.done ? "Concluída" : "Em andamento · 4 min",
-          ],
-          ["vazio", "02", "Meu nome", "Em breve"],
-          ["vazio", "03", "Tudo bem?", "Em breve"],
-          ["revisao", "04", "Revisão", "Pratique as expressões"],
-        ])
+        trail()
       );
     case "historia":
       return (
@@ -360,12 +386,13 @@ function exercise() {
         ) + options()
       );
     case 4:
-      return read("Ouvir a frase", words[1]) + options();
+      return speech("lendo", read("Ouvir a frase", words[1])) + options();
     case 5: {
       const tokens = [words[0], "Ana"];
       const chip = (i) => button("token" + i, tokens[i]);
       return (
-        '<p>Olá, Ana!</p><div class="row bank">' +
+        speech("pensando", "Olá, Ana!") +
+        '<div class="row bank">' +
         order.map(chip).join("") +
         '</div><div class="row">' +
         [1, 0]
@@ -382,7 +409,8 @@ function exercise() {
       );
     case 7:
       return (
-        '<p>Escolha uma expressão e a tradução dela.</p><div class="pairs">' +
+        speech("pensando", "Junte cada expressão à tradução.") +
+        '<div class="pairs">' +
         [0, 5, 1, 3, 2, 4]
           .map((i) =>
             button(
@@ -432,16 +460,13 @@ function lesson() {
       retry = feedback === "hint";
     content =
       title(
-        ok
-          ? "✓ Acertou!"
-          : retry
-            ? "Quase lá! Veja a pista"
-            : "Vamos conferir?",
+        ok ? "Acertou!" : retry ? "Quase lá! Veja a pista" : "Vamos conferir?",
       ) +
       speech(
         ok ? "comemorando" : "pensando",
         retry ? tips()[step] : answers()[step],
       ) +
+      `<div class="verdict ${ok ? "right" : "wrong"}"><strong>${ok ? "✓ Resposta certa" : "× Resposta incorreta"}</strong>${choice !== null && [3, 4, 10].includes(step) ? "<span>" + words[choice] + "</span>" : ""}</div>` +
       (retry ? "" : "<p>" + explanations[step] + "</p>");
     action = button(
       retry ? "retry" : "next",
@@ -449,7 +474,7 @@ function lesson() {
       "btn primary",
     );
   } else content = title(step === "tip" ? tip.title : prompts[step]) + content;
-  return `<header><div class="bar lesson"><a aria-label="Sair e retomar depois" href="#inicio">${icon("close")}</a><progress aria-label="Lição" max="${sequence.length}" value="${sequence.indexOf(step) + 1}"></progress><strong>${course.review ? "Reforço" : sequence.indexOf(step) + 1 + " / " + sequence.length}</strong>${theme()}</div></header><main class="narrow"><small>${es ? "Espanhol" : "Inglês"} · Oi e tchau</small>${content}<p role="status"></p></main><footer><div class="bar">${action}</div></footer>`;
+  return `<header><div class="bar lesson"><a aria-label="Sair e retomar depois" href="#inicio">${icon("close")}</a><progress aria-label="Lição" max="${sequence.length}" value="${sequence.indexOf(step) + 1}"></progress><strong>${course.review ? "Reforço" : sequence.indexOf(step) + 1 + " / " + sequence.length}</strong>${theme()}</div></header><main class="narrow activity ${feedback}" data-step="${step}"><small>${es ? "Espanhol" : "Inglês"} · Oi e tchau</small>${content}<p role="status"></p></main><footer><div class="bar">${action}</div></footer>`;
 }
 function reset() {
   choice = null;
@@ -635,6 +660,7 @@ document.onclick = (e) => {
     } else return grade(false);
   }
   render(false);
+  if (e.detail !== 0) return;
   const target = document.querySelector('[data-action="' + a + '"]');
   (target.disabled
     ? document.querySelector(".pairs button:enabled, footer button")
