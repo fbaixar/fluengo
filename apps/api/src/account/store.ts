@@ -178,11 +178,8 @@ export function createStore(db: Orm, now: () => Date) {
       const passwordHash = await hashSecret(password);
 
       return db.transaction(async (tx) => {
-        const spent = await tx
-          .delete(verificationCodes)
-          .where(thisRequest)
-          .returning({ purpose: verificationCodes.purpose });
-        if (spent.length === 0) throw new HttpError('INVALID_CODE');
+        // Primeiro o usuário, depois os códigos: a mesma ordem da troca de senha e da
+        // exclusão, para o PostgreSQL não travar em cruz. Se o código já foi gasto, desfaz.
         const [user] =
           purpose === 'registration'
             ? await tx
@@ -196,6 +193,11 @@ export function createStore(db: Orm, now: () => Date) {
                 .where(eq(users.email, email))
                 .returning(publicUser);
         if (!user) throw new HttpError('INVALID_CODE');
+        const spent = await tx
+          .delete(verificationCodes)
+          .where(thisRequest)
+          .returning({ purpose: verificationCodes.purpose });
+        if (spent.length === 0) throw new HttpError('INVALID_CODE');
         await tx.delete(verificationCodes).where(codeFilter(email, purpose));
         await tx.delete(sessions).where(eq(sessions.userId, user.id));
         await tx.delete(knownDevices).where(eq(knownDevices.userId, user.id));
