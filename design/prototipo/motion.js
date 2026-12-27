@@ -37,18 +37,34 @@ function playEffect(kind) {
   oscillator.start(now);
   oscillator.stop(now + 0.15);
 }
+const gestures = new Map();
+function updateGestures() {
+  for (const [animation, el] of gestures) {
+    if (!el.isConnected || reduced.matches) {
+      animation.cancel();
+      continue;
+    }
+    if (document.hidden || el.closest(".paused")) animation.pause();
+    else if (animation.playState === "paused") animation.play();
+  }
+}
+reduced.addEventListener("change", updateGestures);
 const viewport = new IntersectionObserver((entries) => {
   for (const { target, isIntersecting } of entries) {
     target.classList.toggle("paused", !isIntersecting);
   }
+  updateGestures();
 });
 function pausePage() {
   document.documentElement.classList.toggle("hidden-page", document.hidden);
+  updateGestures();
 }
 document.addEventListener("visibilitychange", pausePage);
 function animateOnce(el, frames, duration) {
-  if (!reduced.matches && !document.hidden)
-    el.animate(frames, { duration, easing: "ease-out" });
+  if (reduced.matches || document.hidden) return;
+  const animation = el.animate(frames, { duration, easing: "ease-out" });
+  gestures.set(animation, el);
+  animation.onfinish = animation.oncancel = () => gestures.delete(animation);
 }
 function greet(el) {
   playEffect("win");
@@ -71,6 +87,7 @@ function greet(el) {
 }
 function answerMini(ok) {
   const el = document.querySelector(".art .flui");
+  viewport.unobserve(el);
   el.outerHTML = flui(ok ? "comemorando" : "pensando");
   viewport.observe(document.querySelector(".art .flui"));
   document.querySelector(".mini strong").textContent = ok
@@ -155,6 +172,7 @@ function celebrate(panel) {
   if (!reduced.matches) requestAnimationFrame(tick);
 }
 function mountMotion(enter) {
+  updateGestures();
   viewport.disconnect();
   pairSize.disconnect();
   drag = null;

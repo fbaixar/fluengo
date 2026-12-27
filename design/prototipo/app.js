@@ -403,7 +403,7 @@ function exercise() {
           .filter((i) => !order.includes(i))
           .map(chip)
           .join("") +
-        "</div><p>Toque de novo para remover.</p>"
+        "</div><p>Toque ou arraste até a linha. Toque de novo para remover.</p>"
       );
     }
     case 6:
@@ -687,7 +687,8 @@ document.onclick = (e) => {
   if (a.startsWith("token"))
     order = order.includes(i) ? order.filter((n) => n !== i) : [...order, i];
   if (a.startsWith("pair")) {
-    if (choice === null || choice < 3 === i < 3) choice = i;
+    if (choice === null || Math.floor(choice / 3) === Math.floor(i / 3))
+      choice = i;
     else if (choice % 3 === i % 3) {
       joined = i % 3;
       matched.push(joined);
