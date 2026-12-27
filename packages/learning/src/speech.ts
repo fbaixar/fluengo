@@ -225,6 +225,75 @@ function spanishTimes(words: Words): string[] {
   return keys;
 }
 
+const ptHour: Parse = (words) => {
+  const value = ptBelow100(words);
+  return value !== undefined && value >= 1 && value <= 23 ? value : undefined;
+};
+
+function ptMinutes(words: Words): number | undefined {
+  if (words.length === 1 && words[0] === 'meia') return 30;
+  const value = ptBelow100(words);
+  return value !== undefined && value > 0 && value < 60 ? value : undefined;
+}
+
+function portugueseTimes(words: Words): string[] {
+  const keys: string[] = [];
+  const add = (hour: number | undefined, minutes: number | undefined) => {
+    if (hour !== undefined && minutes !== undefined) keys.push(clock(hour, minutes));
+  };
+  const named =
+    words[0] === 'meio' && words[1] === 'dia'
+      ? 12
+      : words[0] === 'meia' && words[1] === 'noite'
+        ? 0
+        : undefined;
+  if (named !== undefined) {
+    if (words.length === 2) add(named, 0);
+    else if (words.length >= 3 && words[2] === 'e') {
+      const minutes = ptMinutes(words.slice(3));
+      if (minutes !== undefined && minutes >= 10) add(named, minutes);
+    }
+  }
+  if (words.at(-1) === 'hora' || words.at(-1) === 'horas') {
+    add(ptHour(words.slice(0, -1)), 0);
+  }
+  for (let at = 1; at < words.length - 1; at++) {
+    if (words[at] !== 'e') continue;
+    const hour = ptHour(words.slice(0, at));
+    if (hour === undefined) continue;
+    const minutes = ptMinutes(words.slice(at + 1));
+    if (minutes !== undefined && minutes >= 10) add(hour, minutes);
+  }
+  const para = words.indexOf('para');
+  if (para > 0 && para < words.length - 1) {
+    const minutes = ptMinutes(words.slice(0, para));
+    const rest = words.slice(para + 1);
+    const hourWords =
+      rest[0] === 'a' || rest[0] === 'as' || rest[0] === 'o' || rest[0] === 'os'
+        ? rest.slice(1)
+        : rest;
+    const namedHour =
+      hourWords.length === 2 && hourWords[0] === 'meio' && hourWords[1] === 'dia'
+        ? 12
+        : hourWords.length === 2 && hourWords[0] === 'meia' && hourWords[1] === 'noite'
+          ? 0
+          : undefined;
+    const hour = namedHour ?? ptHour(hourWords);
+    if (minutes !== undefined && hour !== undefined) {
+      const previous = 60 - minutes;
+      if (hour === 0) {
+        keys.push(clock(23, previous));
+      } else if (hour === 1) {
+        keys.push(clock(12, previous));
+        keys.push(clock(0, previous));
+      } else {
+        keys.push(clock(hour - 1, previous));
+      }
+    }
+  }
+  return keys;
+}
+
 interface Language {
   cardinal: Parse;
   times: (words: Words) => string[];
@@ -234,6 +303,8 @@ interface Language {
   percent: string;
   and: string;
   currency: [one: string, many: string];
+  /** Palavras de moeda que não distinguem o valor falado (o idioma diz o valor pelo número). */
+  ignored: readonly string[];
 }
 
 type LanguageCode = 'en' | 'es' | 'pt';
@@ -257,6 +328,7 @@ const languages: Record<LanguageCode, Language> = {
     percent: 'percent',
     and: 'and',
     currency: ['dollar', 'dollars'],
+    ignored: [],
   },
   es: {
     cardinal: parseSpanish,
@@ -267,16 +339,18 @@ const languages: Record<LanguageCode, Language> = {
     percent: 'por ciento',
     and: 'y',
     currency: ['peso', 'pesos'],
+    ignored: [],
   },
   pt: {
     cardinal: parsePortuguese,
-    times: () => [],
-    digit: (word) => ptDigit.get(word),
+    times: portugueseTimes,
+    digit: (word) => (word === 'meia' ? 6 : ptDigit.get(word)),
     minus: 'menos',
     plus: 'mais',
     percent: 'por cento',
     and: 'e',
     currency: ['real', 'reais'],
+    ignored: ['real', 'reais'],
   },
 };
 
@@ -350,7 +424,7 @@ function spellDashes(value: string, { cardinal, minus }: Language): string {
 ): string {
   const { plus, percent, and, currency } = language;
   const priced = value.replace(
-    /\$\s?(\d+(?:[.,]\d+)*)(\s*(?:dollars?|pesos?)(?!\p{L}))?/giu,
+    /(?:R\$\s*|\$\s?)(\d+(?:[.,]\d+)*)(\s*(?:dollars?|pesos?|reais?)(?!\p{L}))?/giu,
     (_match, amount: string, unit?: string) =>
       `${amount} ${unit ?? currency[amount === '1' ? 0 : 1]}`,
   );
@@ -369,9 +443,16 @@ function tokens(value: string, language: Language): string[] {
   const parts = spellSymbols(value, language).split(
     /(?<![\p{L}\p{N}])(\d+(?:[.,:]\d+)*)(?![\p{L}\p{N}])/u,
   );
-  return parts.flatMap((part, i) =>
+  const raw = parts.flatMap((part, i) =>
     i % 2 === 1 ? [part] : stripAccents(normalize(part)).split(' ').filter(Boolean),
   );
+  return raw.filter((word, i) => {
+    if (!language.ignored.includes(word)) return true;
+    const before = raw[i - 1];
+    return (
+      before === undefined || !(numeric.test(before) || language.cardinal([before]) !== undefined)
+    );
+  });
 }
 
 /** Maior trecho que diz um número, em palavras: cabe um telefone dígito a dígito. */
@@ -381,6 +462,20 @@ export function sameSpeech(target: string, transcript: string, course: CourseId)
   const language = languages[courseLanguages[course]];
   const expected = tokens(target, language);
   const heard = tokens(transcript, language);
+  const expectedTimes = language.times(expected);
+  const heardTimes = language.times(heard);
+  if (expectedTimes.length > 0 || heardTimes.length > 0) {
+    const keys = (words: Words, times: string[]) => {
+      const set = new Set(times);
+      if (words.length === 1 && numeric.test(words[0]!)) {
+        for (const key of written(words[0]!)) set.add(key);
+      }
+      return set;
+    };
+    const left = keys(expected, expectedTimes);
+    const right = keys(heard, heardTimes);
+    return [...left].some((key) => right.has(key));
+  }
   const seen = new Set<string>();
 
   /** `a[i]` é algarismo e um trecho de `b` a partir de `j` diz o mesmo. */

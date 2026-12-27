@@ -5,6 +5,7 @@ Inglês e espanhol colombiano grátis para brasileiros, no site e no Android.
 - [Design da primeira versão](docs/DESIGN.md)
 - [Formato do conteúdo](docs/CONTEUDO.md)
 - [Regras de trabalho](AGENTS.md)
+- [Instalar numa VPS Linux](docs/VPS.md)
 
 ## Rodar localmente
 
