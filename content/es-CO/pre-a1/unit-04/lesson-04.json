@@ -1,0 +1,271 @@
+{
+  "id": "es-co-pre-a1-u04-l04",
+  "unitId": "es-co-pre-a1-u04",
+  "order": 4,
+  "title": "Revisão · Remarcar em Cali",
+  "goal": "Remarque uma consulta.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-co-v062",
+      "target": "cita",
+      "pt": "consulta, horário marcado",
+      "example": "¿Me da una cita, por favor?",
+      "examplePt": "Pode marcar um horário para mim, por favor?"
+    },
+    {
+      "id": "es-co-v058",
+      "target": "mañana",
+      "pt": "amanhã",
+      "example": "La cita es mañana.",
+      "examplePt": "A consulta é amanhã."
+    },
+    {
+      "id": "es-co-v059",
+      "target": "el lunes",
+      "pt": "na segunda-feira",
+      "example": "La cita es el lunes.",
+      "examplePt": "A consulta é na segunda-feira."
+    },
+    {
+      "id": "es-co-v061",
+      "target": "por la tarde",
+      "pt": "à tarde",
+      "example": "Mañana por la tarde.",
+      "examplePt": "Amanhã à tarde."
+    },
+    {
+      "id": "es-co-v055",
+      "target": "y media",
+      "pt": "e meia",
+      "example": "Es la una y media.",
+      "examplePt": "É uma e meia."
+    },
+    {
+      "id": "es-co-v067",
+      "target": "perdón",
+      "pt": "desculpa",
+      "example": "Perdón, Luis.",
+      "examplePt": "Desculpa, Luis."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Paula",
+          "target": "Buenos días, ¿en qué le puedo ayudar?",
+          "pt": "Bom dia, em que posso ajudar?"
+        },
+        {
+          "speaker": "Hugo",
+          "target": "Perdón, hoy no puedo ir. ¿Me puede cambiar la cita?",
+          "pt": "Desculpe, hoje não posso ir. Pode remarcar a consulta?"
+        },
+        {
+          "speaker": "Paula",
+          "target": "Claro. ¿Mañana por la tarde?",
+          "pt": "Claro. Amanhã à tarde?"
+        },
+        {
+          "speaker": "Hugo",
+          "target": "Mañana no puedo. ¿El lunes?",
+          "pt": "Amanhã não posso. Na segunda?"
+        },
+        {
+          "speaker": "Paula",
+          "target": "El lunes a las dos y media.",
+          "pt": "Segunda às duas e meia."
+        },
+        {
+          "speaker": "Hugo",
+          "target": "Listo, gracias.",
+          "pt": "Pronto, obrigado."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "choose",
+      "prompt": "Para quando ficou a consulta de Hugo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amanhã à tarde"
+        },
+        {
+          "id": "b",
+          "text": "Segunda, às 2h30"
+        },
+        {
+          "id": "c",
+          "text": "Segunda, à 1h30"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Vale o que foi combinado no fim da conversa.",
+      "explain": "El lunes a las dos y media é na segunda, às duas e meia."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "y media",
+      "pt": "e meia"
+    },
+    {
+      "id": "s04",
+      "type": "listen",
+      "target": "Mañana por la tarde.",
+      "prompt": "Que momento você ouviu?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hoje à tarde"
+        },
+        {
+          "id": "b",
+          "text": "Segunda à tarde"
+        },
+        {
+          "id": "c",
+          "text": "Amanhã à tarde"
+        }
+      ],
+      "answerId": "c",
+      "hint": "A primeira palavra diz o dia.",
+      "explain": "Mañana é amanhã, e por la tarde é à tarde."
+    },
+    {
+      "id": "s05",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "cita",
+          "pt": "consulta"
+        },
+        {
+          "target": "mañana",
+          "pt": "amanhã"
+        },
+        {
+          "target": "por la tarde",
+          "pt": "à tarde"
+        },
+        {
+          "target": "perdón",
+          "pt": "desculpa"
+        }
+      ],
+      "hint": "Separe o que é tempo do que é pedido de desculpa.",
+      "explain": "Cita é o horário marcado, e perdón abre um pedido de desculpa."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Dia e hora",
+      "body": "Para o dia, use el: el lunes. Para a hora marcada, use a las: a las dos y media. Para a uma hora, a la una."
+    },
+    {
+      "id": "s07",
+      "type": "order",
+      "pt": "A consulta é na segunda à tarde.",
+      "tokens": [
+        "tarde",
+        "el",
+        "cita",
+        "por",
+        "la",
+        "es",
+        "la",
+        "lunes"
+      ],
+      "answers": [
+        [
+          "la",
+          "cita",
+          "es",
+          "el",
+          "lunes",
+          "por",
+          "la",
+          "tarde"
+        ],
+        [
+          "el",
+          "lunes",
+          "por",
+          "la",
+          "tarde",
+          "es",
+          "la",
+          "cita"
+        ]
+      ],
+      "hint": "O dia vem antes da parte do dia.",
+      "explain": "Antes de lunes vem só el, sem en."
+    },
+    {
+      "id": "s08",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "ñ e ll",
+      "body": "Em mañana, o ñ soa como nh. Em llego, o ll lembra o i de “iaiá”."
+    },
+    {
+      "id": "s09",
+      "type": "type",
+      "pt": "Desculpe, a consulta é amanhã?",
+      "accepted": [
+        "Perdón, ¿la cita es mañana?",
+        "Perdón, ¿mañana es la cita?",
+        "Perdón, ¿es mañana la cita?",
+        "Disculpe, ¿la cita es mañana?",
+        "Perdone, ¿la cita es mañana?"
+      ],
+      "hint": "Peça desculpa e depois faça a pergunta com la cita.",
+      "explain": "Perdón chama a atenção com cortesia, e la cita é mañana pergunta a data."
+    },
+    {
+      "id": "s10",
+      "type": "speak",
+      "target": "Perdón, ¿me da una cita para el lunes?",
+      "pt": "Desculpe, pode marcar um horário para mim na segunda?",
+      "hint": "Faça uma pausa depois de perdón.",
+      "explain": "Para el lunes indica o dia que você deseja."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "Você prefere a segunda-feira à tarde. O que responde?",
+      "options": [
+        {
+          "id": "a",
+          "text": "El lunes por la tarde."
+        },
+        {
+          "id": "b",
+          "text": "El viernes por la tarde."
+        },
+        {
+          "id": "c",
+          "text": "Mañana por la tarde."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Confira o nome do dia.",
+      "explain": "Lunes é segunda-feira. Viernes é sexta."
+    },
+    {
+      "id": "s12",
+      "type": "speak",
+      "target": "Son las dos y media.",
+      "pt": "São duas e meia.",
+      "hint": "Comece pelo plural e termine nos minutos.",
+      "explain": "Son las concorda com dos, e y media acrescenta trinta minutos."
+    }
+  ]
+}

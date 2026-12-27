@@ -1,0 +1,249 @@
+{
+  "id": "es-co-pre-a1-u04-l03",
+  "unitId": "es-co-pre-a1-u04",
+  "order": 3,
+  "title": "Mensagens em Barranquilla",
+  "goal": "Avise que vai atrasar.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-co-v063",
+      "target": "voy tarde",
+      "pt": "estou atrasado ou atrasada",
+      "example": "Perdón, voy tarde.",
+      "examplePt": "Desculpa, estou atrasado."
+    },
+    {
+      "id": "es-co-v064",
+      "target": "ya voy",
+      "pt": "já estou indo",
+      "example": "Ya voy, Ana.",
+      "examplePt": "Já estou indo, Ana."
+    },
+    {
+      "id": "es-co-v065",
+      "target": "llego",
+      "pt": "eu chego",
+      "example": "Llego a las dos.",
+      "examplePt": "Chego às duas."
+    },
+    {
+      "id": "es-co-v066",
+      "target": "en diez minutos",
+      "pt": "em dez minutos",
+      "example": "Llego en diez minutos.",
+      "examplePt": "Chego em dez minutos."
+    },
+    {
+      "id": "es-co-v067",
+      "target": "perdón",
+      "pt": "desculpa",
+      "example": "Perdón, Luis.",
+      "examplePt": "Desculpa, Luis."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "perdón",
+      "pt": "desculpa"
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "voy tarde",
+      "pt": "estou atrasado ou atrasada",
+      "note": "É o jeito comum de avisar que você está atrasado para um compromisso."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "llego",
+      "pt": "eu chego"
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "en diez minutos",
+      "pt": "em dez minutos"
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "ya voy",
+      "pt": "já estou indo",
+      "note": "Aqui ya mostra que a pessoa está saindo agora ou já está a caminho. Em outros contextos, o sentido muda."
+    },
+    {
+      "id": "s06",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Valentina",
+          "target": "Hola, ¿dónde estás? Ya son las dos.",
+          "pt": "Oi, onde você está? Já são duas."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Perdón, voy tarde.",
+          "pt": "Desculpa, estou atrasado."
+        },
+        {
+          "speaker": "Valentina",
+          "target": "¿En cuánto llegas?",
+          "pt": "Em quanto tempo você chega?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Llego en diez minutos.",
+          "pt": "Chego em dez minutos."
+        },
+        {
+          "speaker": "Valentina",
+          "target": "Listo, aquí te espero.",
+          "pt": "Beleza, te espero aqui."
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Voy e llego",
+      "body": "Voy vem de ir: ya voy diz que você está indo. Llego vem de llegar e fala da chegada: Llego en diez minutos."
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "Llego en diez minutos.",
+      "prompt": "Quando a pessoa vai chegar?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ela já chegou"
+        },
+        {
+          "id": "b",
+          "text": "Daqui a dez minutos"
+        },
+        {
+          "id": "c",
+          "text": "Às dez horas"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Repare na palavra que vem antes do número.",
+      "explain": "En diez minutos conta o tempo a partir de agora."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "Você percebe que não vai chegar no horário. Como avisa?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Llego en punto."
+        },
+        {
+          "id": "b",
+          "text": "Es la una."
+        },
+        {
+          "id": "c",
+          "text": "Voy tarde."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Procure a frase que admite o atraso.",
+      "explain": "Voy tarde avisa que você está atrasado. Llego en punto diz o contrário."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "Chego em dez minutos.",
+      "tokens": [
+        "diez",
+        "en",
+        "minutos",
+        "llego"
+      ],
+      "answers": [
+        [
+          "llego",
+          "en",
+          "diez",
+          "minutos"
+        ],
+        [
+          "en",
+          "diez",
+          "minutos",
+          "llego"
+        ]
+      ],
+      "hint": "A preposição vem antes do número.",
+      "explain": "Llego já indica quem chega, sem precisar de yo."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "Desculpa, vou chegar tarde.",
+      "accepted": [
+        "Perdón, voy tarde.",
+        "Perdón, voy a llegar tarde.",
+        "Perdón, llego tarde.",
+        "Voy tarde, perdón.",
+        "Voy a llegar tarde, perdón.",
+        "Perdón, voy retrasado.",
+        "Perdón, voy retrasada.",
+        "Disculpa, voy tarde.",
+        "Disculpe, voy tarde.",
+        "Disculpa, voy a llegar tarde.",
+        "Disculpe, voy a llegar tarde."
+      ],
+      "hint": "Comece pelo pedido de desculpa.",
+      "explain": "Perdón pede desculpa, e voy tarde avisa o atraso."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Llego",
+      "body": "O ll de llego costuma soar como o i inicial de “iaiá”. Depois, o g antes de o soa como em gato."
+    },
+    {
+      "id": "s13",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "voy tarde",
+          "pt": "estou atrasado ou atrasada"
+        },
+        {
+          "target": "ya voy",
+          "pt": "já estou indo"
+        },
+        {
+          "target": "llego",
+          "pt": "eu chego"
+        },
+        {
+          "target": "perdón",
+          "pt": "desculpa"
+        }
+      ],
+      "hint": "Comece pelo pedido de desculpa.",
+      "explain": "Ya voy responde a quem chama; voy tarde avisa o atraso."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Ya voy. Llego en diez minutos.",
+      "pt": "Já estou indo. Chego em dez minutos.",
+      "hint": "Faça uma pausa curta entre as duas frases.",
+      "explain": "Ya voy tranquiliza, e a segunda frase diz o prazo."
+    }
+  ]
+}
