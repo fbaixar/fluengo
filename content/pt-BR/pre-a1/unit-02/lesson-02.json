@@ -77,7 +77,7 @@
       "type": "teach",
       "target": "Meio quilo de banana",
       "pt": "Medio kilo de banano",
-      "note": "«Meio quilo» son 500 gramos."
+      "note": "«Meio quilo» son 500 gramos. Para comparar precios: «está caro» es está caro y «mais barato?» es ¿más barato?; «mais» significa más."
     },
     {
       "id": "s04",
@@ -89,61 +89,47 @@
     {
       "id": "s05",
       "type": "teach",
-      "target": "Está caro",
-      "pt": "Está caro",
-      "note": "«Caro» concuerda con lo que se habla: o tomate está caro, a feira está cara."
-    },
-    {
-      "id": "s06",
-      "type": "teach",
-      "target": "Mais barato?",
-      "pt": "¿Más barato?",
-      "note": "«Mais» es más; «barato» concuerda con el sustantivo."
-    },
-    {
-      "id": "s07",
-      "type": "teach",
       "target": "Em dinheiro",
       "pt": "En efectivo",
       "note": "«Dinheiro» es el dinero en billetes y monedas."
     },
     {
-      "id": "s08",
+      "id": "s06",
       "type": "teach",
       "target": "No cartão",
       "pt": "Con tarjeta",
       "note": "«Cartão» es tarjeta; también se dice «cartão de crédito» o «cartão de débito»."
     },
     {
-      "id": "s09",
+      "id": "s07",
       "type": "tip",
       "kind": "pronuncia",
       "title": "La «nh» de «dinheiro»",
-      "body": "En «dinheiro», la nh suena como la ñ: «diñeiru». En Río de Janeiro y São Paulo, la d antes de i suena como «dj»: «djiñeiru»; en otras regiones suena más parecida a la d española."
+      "body": "En «dinheiro», la nh suena como la ñ: «diñeiru». En la mayor parte del Brasil, la d antes de i suena como «dj» y la t, también antes de i, como «tch»: «djiñeiru». En buena parte del Nordeste se oyen más cerca de la d y la t españolas."
     },
     {
-      "id": "s10",
+      "id": "s08",
       "type": "dialogue",
       "lines": [
         {
           "speaker": "Mateo",
-          "target": "Bom dia! Quanto custa o quilo de tomate?",
-          "pt": "¡Buenos días! ¿Cuánto cuesta el kilo de tomate?"
+          "target": "Bom dia! O quilo de tomate está caro?",
+          "pt": "¡Buenos días! ¿El kilo de tomate está caro?"
         },
         {
           "speaker": "Rosa",
-          "target": "O quilo de tomate está caro: oito reais.",
-          "pt": "El kilo de tomate está caro: ocho reales."
+          "target": "Bom dia! Está caro.",
+          "pt": "¡Buenos días! Está caro."
         },
         {
           "speaker": "Mateo",
-          "target": "E o meio quilo de banana?",
-          "pt": "¿Y el medio kilo de banano?"
+          "target": "E meio quilo de banana?",
+          "pt": "¿Y medio kilo de banano?"
         },
         {
           "speaker": "Rosa",
-          "target": "O meio quilo de banana está mais barato: quatro reais.",
-          "pt": "El medio kilo de banano está más barato: cuatro reales."
+          "target": "Meio quilo de banana está mais barato.",
+          "pt": "Medio kilo de banano está más barato."
         },
         {
           "speaker": "Mateo",
@@ -168,30 +154,30 @@
       ]
     },
     {
-      "id": "s11",
+      "id": "s09",
       "type": "listen",
-      "target": "O meio quilo de banana está mais barato.",
-      "prompt": "¿Qué fruta está más barata?",
+      "target": "Meio quilo de banana está mais barato.",
+      "prompt": "¿Cuál de estos productos está más barato?",
       "options": [
         {
           "id": "a",
-          "text": "O tomate"
-        },
-        {
-          "id": "b",
           "text": "A banana"
         },
         {
+          "id": "b",
+          "text": "O tomate"
+        },
+        {
           "id": "c",
-          "text": "O pão de queijo"
+          "text": "A laranja"
         }
       ],
-      "answerId": "b",
-      "hint": "Escucha qué fruta acompaña a «mais barato».",
-      "explain": "«O meio quilo de banana está mais barato»: la banana está más barata."
+      "answerId": "a",
+      "hint": "Escucha qué producto aparece antes de «está mais barato».",
+      "explain": "El banano está más barato que el tomate."
     },
     {
-      "id": "s12",
+      "id": "s10",
       "type": "choose",
       "prompt": "En la feria, el vendedor te dice: «O tomate está caro.» ¿Qué significa?",
       "options": [
@@ -209,11 +195,33 @@
         }
       ],
       "answerId": "b",
-      "hint": "«Caro» habla del precio.",
+      "hint": "Piensa en el precio, no en el estado.",
       "explain": "«Está caro» significa que el precio está alto."
     },
     {
-      "id": "s13",
+      "id": "s11",
+      "type": "choose",
+      "prompt": "En la feria quieres pagar con tarjeta. ¿Qué palabra usas?",
+      "options": [
+        {
+          "id": "a",
+          "text": "cartón"
+        },
+        {
+          "id": "b",
+          "text": "carta"
+        },
+        {
+          "id": "c",
+          "text": "cartão"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Piensa en cómo se escribe «tarjeta» en portugués.",
+      "explain": "«Cartão» es tarjeta en portugués; «cartón» no se usa con ese sentido."
+    },
+    {
+      "id": "s12",
       "type": "order",
       "pt": "Un kilo de tomate, por favor.",
       "tokens": [
@@ -246,12 +254,29 @@
       "explain": "«Um quilo de tomate» es una cantidad con «de»."
     },
     {
+      "id": "s13",
+      "type": "type",
+      "pt": "Escribe en portugués: «Medio kilo de banano, por favor».",
+      "accepted": [
+        "Meio quilo de banana, por favor.",
+        "Meio quilo de banana, por favor",
+        "Meio quilo de bananas, por favor.",
+        "Meio quilo de bananas, por favor",
+        "Por favor, meio quilo de banana.",
+        "Por favor, meio quilo de banana",
+        "Por favor, meio quilo de bananas.",
+        "Por favor, meio quilo de bananas"
+      ],
+      "hint": "Usa «meio quilo de» y termina con cortesía.",
+      "explain": "«Meio quilo» es medio kilo y se une a «banana» con «de»."
+    },
+    {
       "id": "s14",
       "type": "speak",
-      "target": "Quanto custa o meio quilo de banana?",
-      "pt": "¿Cuánto cuesta el medio kilo de banano?",
-      "hint": "Marca la entonación de pregunta y haz nasal la primera sílaba de «meio».",
-      "explain": "«Meio» suena nasal y «quilo» termina en o como u suave."
+      "target": "Quanto custa meio quilo de banana?",
+      "pt": "¿Cuánto cuesta medio kilo de banano?",
+      "hint": "Marca la entonación de pregunta y di «quilo» con la i breve.",
+      "explain": "«Quilo» termina en o con sonido de u suave; la pregunta sube al final."
     }
   ]
 }

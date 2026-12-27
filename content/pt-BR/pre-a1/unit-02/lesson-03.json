@@ -22,13 +22,6 @@
       "examplePt": "El carro está en el taller."
     },
     {
-      "id": "pt-BR-v039",
-      "target": "O mecânico",
-      "pt": "El mecánico",
-      "example": "O mecânico olha o carro.",
-      "examplePt": "El mecánico revisa el carro."
-    },
-    {
       "id": "pt-BR-v040",
       "target": "Pode olhar?",
       "pt": "¿Puedes revisar?",
@@ -41,20 +34,6 @@
       "pt": "Mañana por la mañana",
       "example": "Amanhã de manhã, por favor.",
       "examplePt": "Mañana por la mañana, por favor."
-    },
-    {
-      "id": "pt-BR-v042",
-      "target": "Sem problema",
-      "pt": "Sin problema",
-      "example": "Sem problema, obrigado.",
-      "examplePt": "Sin problema, gracias."
-    },
-    {
-      "id": "pt-BR-v043",
-      "target": "De nada",
-      "pt": "De nada",
-      "example": "De nada!",
-      "examplePt": "¡De nada!"
     },
     {
       "id": "pt-BR-v044",
@@ -77,70 +56,51 @@
       "type": "teach",
       "target": "A oficina",
       "pt": "El taller (mecánico)",
-      "note": "En portugués, «oficina» es el taller de reparaciones; el despacho es «escritório»."
+      "note": "En portugués, «oficina» es el taller de reparaciones; el despacho es «escritório». El mecánico es «o mecânico»."
     },
     {
       "id": "s03",
       "type": "teach",
-      "target": "O mecânico",
-      "pt": "El mecánico"
+      "target": "Pode olhar?",
+      "pt": "¿Puedes revisar?",
+      "note": "Aquí «olhar» significa revisar o echar un vistazo. «Sem problema» es sin problema y «de nada» responde a «obrigado»."
     },
     {
       "id": "s04",
       "type": "teach",
-      "target": "Pode olhar?",
-      "pt": "¿Puedes revisar?",
-      "note": "Aquí «olhar» significa revisar o echar un vistazo."
+      "target": "Amanhã de manhã",
+      "pt": "Mañana por la mañana",
+      "note": "«Amanhã» es el día siguiente; «de manhã» es la parte de la mañana. «Pronto» significa listo, no rápido: o carro fica pronto."
     },
     {
       "id": "s05",
-      "type": "teach",
-      "target": "Amanhã de manhã",
-      "pt": "Mañana por la mañana",
-      "note": "«Amanhã» es el día siguiente; «de manhã» es la parte de la mañana."
-    },
-    {
-      "id": "s06",
-      "type": "teach",
-      "target": "Sem problema",
-      "pt": "Sin problema"
-    },
-    {
-      "id": "s07",
-      "type": "teach",
-      "target": "De nada",
-      "pt": "De nada",
-      "note": "Es una respuesta común a «obrigado» u «obrigada»."
-    },
-    {
-      "id": "s08",
       "type": "teach",
       "target": "Já",
       "pt": "Ya",
       "note": "Suele ir antes del verbo: o carro já está na oficina."
     },
     {
-      "id": "s09",
+      "id": "s06",
       "type": "tip",
       "kind": "falso-cognato",
       "title": "Esquisito, oficina y la «j» de «já»",
       "body": "«Esquisito» es raro o extraño, no exquisito. «Oficina» es taller; «escritório» es despacho. La j de «já» suena como la j francesa, no como la j española."
     },
     {
-      "id": "s10",
+      "id": "s07",
       "type": "tip",
       "kind": "pronuncia",
       "title": "La «nh» y la «ã» de «amanhã»",
       "body": "En «amanhã», la nh suena como la ñ: «amañã». La ã final es nasal. «Amanhã» es el día siguiente; «de manhã» es la mañana del día."
     },
     {
-      "id": "s11",
+      "id": "s08",
       "type": "dialogue",
       "lines": [
         {
           "speaker": "João",
-          "target": "Bom dia! Sou o mecânico. Qual é o problema?",
-          "pt": "¡Buenos días! Soy el mecánico. ¿Cuál es el problema?"
+          "target": "Bom dia! Sou o mecânico.",
+          "pt": "¡Buenos días! Soy el mecánico."
         },
         {
           "speaker": "Mateo",
@@ -149,8 +109,8 @@
         },
         {
           "speaker": "João",
-          "target": "Sem problema. Amanhã de manhã o carro já está pronto.",
-          "pt": "Sin problema. Mañana por la mañana el carro ya está listo."
+          "target": "Sem problema. Amanhã de manhã o carro já fica pronto.",
+          "pt": "Sin problema. Mañana por la mañana el carro ya queda listo."
         },
         {
           "speaker": "Mateo",
@@ -165,9 +125,9 @@
       ]
     },
     {
-      "id": "s12",
+      "id": "s09",
       "type": "listen",
-      "target": "Amanhã de manhã o carro já está pronto.",
+      "target": "Amanhã de manhã o carro já fica pronto.",
       "prompt": "¿Cuándo estará listo el carro?",
       "options": [
         {
@@ -184,11 +144,33 @@
         }
       ],
       "answerId": "b",
-      "hint": "Distingue «amanhã» de «de manhã».",
+      "hint": "Escucha el inicio de la frase: dice el día y la parte del día.",
       "explain": "«Amanhã de manhã» es mañana por la mañana."
     },
     {
-      "id": "s13",
+      "id": "s10",
+      "type": "choose",
+      "prompt": "En el taller, el mecánico dice: «O carro já fica pronto.» ¿Qué significa?",
+      "options": [
+        {
+          "id": "a",
+          "text": "El carro ya queda listo"
+        },
+        {
+          "id": "b",
+          "text": "El carro ya va rápido"
+        },
+        {
+          "id": "c",
+          "text": "El carro ya está limpio"
+        }
+      ],
+      "answerId": "a",
+      "hint": "«Pronto» se parece a «pronto» en español, pero aquí significa otra cosa.",
+      "explain": "«Pronto» significa listo, no rápido. «O carro já fica pronto» es que el carro ya queda listo."
+    },
+    {
+      "id": "s11",
       "type": "type",
       "pt": "Escribe en portugués: «¿Puedes revisar el carro?».",
       "accepted": [
@@ -219,12 +201,40 @@
       "explain": "«Pode olhar?» sirve para pedir que alguien revise algo."
     },
     {
-      "id": "s14",
+      "id": "s12",
       "type": "speak",
       "target": "Um barulho esquisito? Sem problema.",
       "pt": "¿Un ruido raro? Sin problema.",
-      "hint": "En «barulho», la lh suena como y suave: «baruyo».",
-      "explain": "La lh de «barulho» suena como y suave; «sem problema» tranquiliza a la otra persona."
+      "hint": "En «barulho», la lh lleva la lengua ancha contra el paladar, como un «li» rápido en una sola sílaba: «barúlio».",
+      "explain": "La lh de «barulho» se hace con la lengua en el paladar, no como y; «sem problema» tranquiliza a la otra persona."
+    },
+    {
+      "id": "s13",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Um barulho esquisito",
+          "pt": "Un ruido raro"
+        },
+        {
+          "target": "A oficina",
+          "pt": "El taller"
+        },
+        {
+          "target": "Pode olhar?",
+          "pt": "¿Puedes revisar?"
+        },
+        {
+          "target": "Amanhã de manhã",
+          "pt": "Mañana por la mañana"
+        },
+        {
+          "target": "Já",
+          "pt": "Ya"
+        }
+      ],
+      "hint": "Relaciona cada expresión con su significado.",
+      "explain": "«Oficina» es taller y «amanhã de manhã» es mañana por la mañana."
     }
   ]
 }
