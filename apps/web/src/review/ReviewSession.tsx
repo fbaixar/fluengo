@@ -26,9 +26,10 @@ export type ReviewAnswerResponse = AnswerResponse;
 
 export interface ReviewSessionProps {
   /**
-   * Itens de `reviewQueue`; a tela usa no máximo 20 por dia. A primeira fila não vazia
-   * fica congelada durante a sessão e mudanças posteriores são ignoradas até terminar;
-   * uma fila que chega depois de uma vazia abre normalmente.
+   * Itens de `reviewQueue`; a tela usa no máximo 20 por dia. Itens cujo `itemId` já
+   * está em `pending` saem da fila antes de congelá-la. A primeira fila não vazia fica
+   * congelada durante a sessão e mudanças posteriores são ignoradas até terminar; uma
+   * fila que chega depois de uma vazia abre normalmente.
    */
   items: readonly ReviewItem[];
   /** Envia `reviewAnswer` (`POST /review/answers`). Rejeição mantém a resposta para reenvio. */
@@ -48,7 +49,8 @@ export interface ReviewSessionProps {
   /**
    * Pendências antigas lidas do armazenamento do aparelho. Cada pedido é reenviado com
    * o mesmo `eventId` (sem chamar `onHold` de novo); se falhar, pode ser reenviado de
-   * novo pelo botão ou quando a conexão voltar, e `onSettled` é chamado ao ser aceito.
+   * novo pelo botão (inclusive com a fila vazia) ou quando a conexão voltar, e
+   * `onSettled` é chamado ao ser aceito. Os `itemId` pendentes saem da fila de `items`.
    */
   pending?: readonly ReviewAnswerRequest[];
   course?: CourseId;
@@ -179,12 +181,15 @@ export function ReviewSession({
   const inputId = useId();
   const noticeId = useId();
 
-  const [queue, setQueue] = useState<ReviewItem[]>(() => limitQueue(items));
-  const queueKey = queue.map((item) => item.itemId).join('\u0000');
-  const incomingQueue = limitQueue(items);
-  const incomingKey = incomingQueue.map((item) => item.itemId).join('\u0000');
   const pendingList = pendingProp ?? [];
   const pendingKey = pendingList.map((request) => request.eventId).join('\u0000');
+  const pendingItemIds = new Set(pendingList.map((request) => request.itemId));
+  const withoutPending = (list: readonly ReviewItem[]) =>
+    limitQueue(list.filter((item) => !pendingItemIds.has(item.itemId)));
+  const [queue, setQueue] = useState<ReviewItem[]>(() => withoutPending(items));
+  const queueKey = queue.map((item) => item.itemId).join('\u0000');
+  const incomingQueue = withoutPending(items);
+  const incomingKey = incomingQueue.map((item) => item.itemId).join('\u0000');
   const isOnline = useIsOnline(online);
   const targetLang = course === 'es-CO' ? 'es-CO' : 'en-US';
   const languageName = course === 'es-CO' ? 'espanhol' : 'inglês';
@@ -326,7 +331,7 @@ export function ReviewSession({
     wasOnline.current = isOnline;
     if (!cameBack) return;
     for (const entry of Object.values(stateRef.current.pending)) {
-      if (entry.failure === 'offline' && !entry.sending && !entry.holding) {
+      if (entry.failure !== null && !entry.sending && !entry.holding) {
         send(entry.request.eventId, entry.request);
       }
     }
@@ -439,6 +444,13 @@ export function ReviewSession({
       setState((current) => ({ ...current, notice: 'Digite uma resposta.' }));
       return;
     }
+    if (Object.values(state.pending).some((entry) => entry.request.itemId === item.itemId)) {
+      setState((current) => ({
+        ...current,
+        notice: 'Essa palavra já tem uma resposta aguardando envio.',
+      }));
+      return;
+    }
     const outcome = gradeReview(text, item);
     const attempts = state.attempts + 1;
     if (outcome === 'incorrect' && attempts < REVIEW_ATTEMPTS) {
@@ -505,18 +517,48 @@ export function ReviewSession({
   ) : null;
 
   if (queue.length === 0) {
+    const pendingEntries = Object.values(state.pending);
+    const pendingCount = pendingEntries.length;
+    const pendingBusy = pendingEntries.some((entry) => entry.sending || entry.holding);
+    const failedMessages = [
+      ...new Set(
+        pendingEntries
+          .filter((entry) => !entry.holding && !entry.sending && entry.failure !== null)
+          .map(failureCopy),
+      ),
+    ];
     return (
       <section className="fr-review" aria-labelledby={titleId}>
         {offlineNotice}
         <div className="fr-head">
           <p className="fr-kicker">Revisão do dia</p>
           <h2 id={titleId} ref={headingRef} tabIndex={-1} className="fr-title">
-            Nada para revisar hoje
+            {pendingCount === 0 ? 'Nada para revisar hoje' : 'Respostas aguardando envio'}
           </h2>
         </div>
-        <p className="fr-text">
-          Você está em dia. Volte amanhã ou faça uma lição para continuar praticando.
-        </p>
+        {pendingCount === 0 ? (
+          <p className="fr-text">
+            Você está em dia. Volte amanhã ou faça uma lição para continuar praticando.
+          </p>
+        ) : (
+          <div className="fr-pending" role="status">
+            <p>
+              {pendingCount === 1
+                ? '1 resposta aguardando envio.'
+                : `${pendingCount} respostas aguardando envio.`}
+            </p>
+            {pendingBusy && <p>Enviando sua resposta...</p>}
+            {!pendingBusy && failedMessages.map((message) => <p key={message}>{message}</p>)}
+            <button
+              type="button"
+              className="fr-secondary"
+              onClick={retryAll}
+              disabled={pendingBusy}
+            >
+              {pendingBusy ? 'Enviando...' : 'Tentar de novo'}
+            </button>
+          </div>
+        )}
         {onExit && (
           <div className="fr-actions">
             <button type="button" className="fr-secondary" onClick={onExit}>

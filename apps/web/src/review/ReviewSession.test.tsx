@@ -536,4 +536,158 @@ describe('ReviewSession', () => {
     await waitFor(() => expect(onSettled).toHaveBeenCalledWith(ID_THREE));
     expect(onHold).not.toHaveBeenCalled();
   });
+
+  it('tira da fila o item com pendência antiga sem criar outro eventId', async () => {
+    const first = item();
+    const second = item({
+      itemId: 'en-bye',
+      vocabularyId: 'en-bye',
+      target: 'bye',
+      pt: 'tchau',
+    });
+    const old: ReviewAnswerRequest = {
+      eventId: ID_TWO,
+      itemId: 'en-hello',
+      text: 'hello',
+      occurredAt: '2026-12-26T12:00:00.000Z',
+    };
+    const createEventId = vi.fn(() => ID_ONE);
+    const onHold = vi.fn();
+    const onSettled = vi.fn();
+    const onSubmit = vi.fn(async (request: ReviewAnswerRequest) => answer(request, 'correct', 0));
+    const props = {
+      items: [first, second],
+      pending: [old],
+      onSubmit,
+      onHold,
+      onSettled,
+      createEventId,
+    };
+    render(<ReviewSession {...props} />);
+
+    expect(screen.getByRole('heading', { name: /Como se diz “tchau”/i })).toBeTruthy();
+    expect(screen.queryByRole('heading', { name: /Como se diz “olá”/i })).toBeNull();
+    expect(screen.getByText('1 de 1')).toBeTruthy();
+    await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(1));
+    expect(onSubmit.mock.calls[0]![0]).toEqual(old);
+    await waitFor(() => expect(onSettled).toHaveBeenCalledWith(ID_TWO));
+    expect(createEventId).not.toHaveBeenCalled();
+
+    typeAndCheck('bye');
+    await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(2));
+    expect(onSubmit.mock.calls[1]![0].itemId).toBe('en-bye');
+    expect(onSubmit.mock.calls[1]![0].eventId).toBe(ID_ONE);
+    expect(createEventId).toHaveBeenCalledTimes(1);
+    expect(onHold).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole('heading', { name: /Como se diz “olá”/i })).toBeNull();
+  });
+
+  it('mantém o item pendente fora da fila ao desmontar e remontar com a fila desatualizada', async () => {
+    const first = item();
+    const second = item({
+      itemId: 'en-bye',
+      vocabularyId: 'en-bye',
+      target: 'bye',
+      pt: 'tchau',
+    });
+    const old: ReviewAnswerRequest = {
+      eventId: ID_TWO,
+      itemId: 'en-hello',
+      text: 'hello',
+      occurredAt: '2026-12-26T12:00:00.000Z',
+    };
+    const createEventId = vi.fn(() => ID_ONE);
+    const onHold = vi.fn();
+    const onSettled = vi.fn();
+    const onSubmit = vi.fn(async (request: ReviewAnswerRequest) => answer(request, 'correct', 0));
+    const props = {
+      items: [first, second],
+      pending: [old],
+      onSubmit,
+      onHold,
+      onSettled,
+      createEventId,
+    };
+
+    const firstMount = render(<ReviewSession {...props} />);
+    expect(screen.getByRole('heading', { name: /Como se diz “tchau”/i })).toBeTruthy();
+    expect(screen.queryByRole('heading', { name: /Como se diz “olá”/i })).toBeNull();
+    await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(1));
+    expect(onSubmit.mock.calls[0]![0]).toEqual(old);
+    await waitFor(() => expect(onSettled).toHaveBeenCalledTimes(1));
+    firstMount.unmount();
+
+    render(<ReviewSession {...props} />);
+    expect(screen.getByRole('heading', { name: /Como se diz “tchau”/i })).toBeTruthy();
+    expect(screen.queryByRole('heading', { name: /Como se diz “olá”/i })).toBeNull();
+    await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(2));
+    expect(onSubmit.mock.calls[1]![0]).toEqual(old);
+    expect(createEventId).not.toHaveBeenCalled();
+  });
+
+  it('mostra pendência que falhou com a fila vazia e reenvia com o mesmo eventId', async () => {
+    const old: ReviewAnswerRequest = {
+      eventId: ID_TWO,
+      itemId: 'en-old',
+      text: 'hello',
+      occurredAt: '2026-12-26T12:00:00.000Z',
+    };
+    const onHold = vi.fn();
+    const onSettled = vi.fn();
+    const onSubmit = vi
+      .fn<(request: ReviewAnswerRequest) => Promise<AnswerResponse>>()
+      .mockRejectedValueOnce(new Error('falha'))
+      .mockImplementationOnce(async (request) => answer(request, 'correct', 0));
+    render(
+      <ReviewSession
+        items={[]}
+        pending={[old]}
+        onSubmit={onSubmit}
+        onHold={onHold}
+        onSettled={onSettled}
+      />,
+    );
+
+    await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(1));
+    expect(await screen.findByText(/Não deu para enviar agora/)).toBeTruthy();
+    expect(screen.getByText(/1 resposta aguardando envio/)).toBeTruthy();
+    expect(screen.queryByText(/em dia/i)).toBeNull();
+    expect(screen.queryByRole('heading', { name: /Nada para revisar hoje/i })).toBeNull();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }));
+    await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(2));
+    expect(onSubmit.mock.calls[1]![0]).toEqual(old);
+    expect(onSubmit.mock.calls[1]![0].eventId).toBe(ID_TWO);
+    expect(await screen.findByRole('heading', { name: /Nada para revisar hoje/i })).toBeTruthy();
+    expect(screen.getByText(/Você está em dia/)).toBeTruthy();
+    expect(onSettled).toHaveBeenCalledWith(ID_TWO);
+    expect(onHold).not.toHaveBeenCalled();
+  });
+
+  it('na reconexão tenta de novo pendência que falhou com a rede ligada', async () => {
+    const old: ReviewAnswerRequest = {
+      eventId: ID_THREE,
+      itemId: 'en-old',
+      text: 'hello',
+      occurredAt: '2026-12-26T12:00:00.000Z',
+    };
+    const onHold = vi.fn();
+    const onSettled = vi.fn();
+    const onSubmit = vi
+      .fn<(request: ReviewAnswerRequest) => Promise<AnswerResponse>>()
+      .mockRejectedValueOnce(new Error('rede'))
+      .mockImplementationOnce(async (request) => answer(request, 'correct', 0));
+    const props = { items: [], pending: [old], onSubmit, onHold, onSettled };
+    const { rerender } = render(<ReviewSession online {...props} />);
+
+    await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(1));
+    expect(await screen.findByText(/Não deu para enviar agora/)).toBeTruthy();
+    rerender(<ReviewSession online={false} {...props} />);
+    rerender(<ReviewSession online {...props} />);
+    await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(2));
+    expect(onSubmit.mock.calls[1]![0]).toEqual(old);
+    expect(await screen.findByText(/Você está em dia/)).toBeTruthy();
+    expect(onSettled).toHaveBeenCalledWith(ID_THREE);
+    expect(onHold).not.toHaveBeenCalled();
+  });
 });
