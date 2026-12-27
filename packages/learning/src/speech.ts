@@ -427,13 +427,17 @@ function tokens(value: string, language: Language): string[] {
   const parts = spellSymbols(value, language).split(
     /(?<![\p{L}\p{N}])(\d+(?:[.,:]\d+)*)(?![\p{L}\p{N}])/u,
   );
-  return parts.flatMap((part, i) =>
-    i % 2 === 1
-      ? [part]
-      : stripAccents(normalize(part))
-          .split(' ')
-          .filter((word) => word && !language.ignored.includes(word)),
+  const raw = parts.flatMap((part, i) =>
+    i % 2 === 1 ? [part] : stripAccents(normalize(part)).split(' ').filter(Boolean),
   );
+  return raw.filter((word, i) => {
+    if (!language.ignored.includes(word)) return true;
+    const before = raw[i - 1];
+    return (
+      before === undefined ||
+      !(numeric.test(before) || language.cardinal([before]) !== undefined)
+    );
+  });
 }
 
 /** Maior trecho que diz um número, em palavras: cabe um telefone dígito a dígito. */

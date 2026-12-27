@@ -319,6 +319,15 @@ describe('números na fala', () => {
     expect(say('pt-BR', written, words)).toBe('correct');
   });
 
+  it('ignora reais só como moeda junto de número, não em "real" comum', () => {
+    expect(say('pt-BR', 'Custa doze reais', 'custa doze')).toBe('correct');
+    expect(say('pt-BR', 'Custa doze reais', 'custa R$ 12')).toBe('correct');
+    expect(say('pt-BR', 'Custa doze', 'custa R$ 12')).toBe('correct');
+    expect(say('pt-BR', 'vida real', 'vida real')).toBe('correct');
+    expect(say('pt-BR', 'O problema é real', 'o problema é')).toBe('incorrect');
+    expect(say('pt-BR', 'vida real', 'vida')).toBe('incorrect');
+  });
+
   it.each([
     ['doze reais', 'R$ 12,50'],
     ['doze e cinquenta', 'R$ 12'],
