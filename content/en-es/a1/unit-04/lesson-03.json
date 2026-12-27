@@ -1,0 +1,254 @@
+{
+  "id": "en-es-a1-u04-l03",
+  "unitId": "en-es-a1-u04",
+  "order": 3,
+  "title": "¿Puedo probármelo?",
+  "goal": "Hablar de talla, probarte una prenda y decidir.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-es-size",
+      "target": "size",
+      "pt": "talla",
+      "example": "What's your size?",
+      "examplePt": "¿Cuál es tu talla?"
+    },
+    {
+      "id": "en-es-try-it-on",
+      "target": "try it on",
+      "pt": "probarse (una prenda)",
+      "example": "It's a great jacket. Can I try it on?",
+      "examplePt": "Es una chaqueta genial. ¿Puedo probármela?"
+    },
+    {
+      "id": "en-es-fitting-room",
+      "target": "fitting room",
+      "pt": "probador",
+      "example": "The fitting room is next to the shoes.",
+      "examplePt": "El probador está al lado de los zapatos."
+    },
+    {
+      "id": "en-es-too",
+      "target": "too",
+      "pt": "demasiado (antes de una cualidad)",
+      "example": "The bag is too expensive.",
+      "examplePt": "El bolso es demasiado caro."
+    },
+    {
+      "id": "en-es-medium",
+      "target": "medium",
+      "pt": "mediano (talla M)",
+      "example": "I'd like a medium, please.",
+      "examplePt": "Quisiera una M, por favor."
+    },
+    {
+      "id": "en-es-large",
+      "target": "large",
+      "pt": "grande (talla L o G)",
+      "example": "The blue shirt is a large.",
+      "examplePt": "La camisa azul es talla L."
+    },
+    {
+      "id": "en-es-ill-take-it",
+      "target": "I'll take it",
+      "pt": "me lo llevo",
+      "example": "It's cheap. I'll take it!",
+      "examplePt": "Es barato. ¡Me lo llevo!"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "What's your size?",
+      "pt": "¿Cuál es tu talla?"
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Medium or large?",
+      "pt": "¿M o L?",
+      "note": "En las tallas de ropa, “small” es S, “medium” es M y “large” es L. En Colombia también verás P, M y G en algunas tiendas."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "Can I try it on?",
+      "pt": "¿Puedo probármelo?",
+      "note": "“Can I…?” también pide permiso. “It” es una prenda sola, como la camisa. Para “pants” y “shoes”, di “try them on”."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "Where's the fitting room?",
+      "pt": "¿Dónde está el probador?"
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "It's too small.",
+      "pt": "Es demasiado pequeña.",
+      "note": "Antes de una cualidad, “too” quiere decir «demasiado»."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "I'll take it.",
+      "pt": "Me lo llevo.",
+      "note": "Frase lista para decir que decidiste comprar."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "falso-cognato",
+      "title": "Large no es largo",
+      "body": "“Large” es «grande» o «talla L», no «largo». Empieza con la r del inglés, sin que la lengua toque el paladar, y haz sonar el final como la “j” inglesa de “job”: un sonido parecido a la “ll” de algunas regiones de Colombia."
+    },
+    {
+      "id": "s08",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Daniela",
+          "target": "I like the blue jacket. Can I try it on?",
+          "pt": "Me gusta la chaqueta azul. ¿Puedo probármela?"
+        },
+        {
+          "speaker": "Vendedora",
+          "target": "Sure! What's your size?",
+          "pt": "¡Claro! ¿Cuál es tu talla?"
+        },
+        {
+          "speaker": "Daniela",
+          "target": "Medium. Where's the fitting room?",
+          "pt": "M. ¿Dónde está el probador?"
+        },
+        {
+          "speaker": "Vendedora",
+          "target": "It's here, next to the shirts.",
+          "pt": "Está aquí, al lado de las camisas."
+        },
+        {
+          "speaker": "Daniela",
+          "target": "It's too small. Can I have a large, please?",
+          "pt": "Es demasiado pequeña. ¿Me da una L, por favor?"
+        },
+        {
+          "speaker": "Vendedora",
+          "target": "Sure!",
+          "pt": "¡Claro!"
+        },
+        {
+          "speaker": "Daniela",
+          "target": "It's great! I'll take it.",
+          "pt": "¡Está genial! Me la llevo."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "It's too big.",
+      "prompt": "¿Qué pensó la persona de la ropa?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Está demasiado pequeña."
+        },
+        {
+          "id": "b",
+          "text": "Está demasiado grande."
+        },
+        {
+          "id": "c",
+          "text": "Es demasiado cara."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Fíjate en la última palabra.",
+      "explain": "“Big” es grande, y “too” agrega «demasiado»."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Te gustó una camisa y quieres verte en el espejo. ¿Qué preguntas?",
+      "options": [
+        {
+          "id": "a",
+          "text": "How much is it?"
+        },
+        {
+          "id": "b",
+          "text": "What's your size?"
+        },
+        {
+          "id": "c",
+          "text": "Can I try it on?"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Antes de mirarte al espejo, tienes que ponerte la camisa.",
+      "explain": "“Can I try it on?” pide probarte la prenda."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "La chaqueta quedó genial y decidiste comprarla. ¿Qué dices a la vendedora?",
+      "options": [
+        {
+          "id": "a",
+          "text": "I'll take it."
+        },
+        {
+          "id": "b",
+          "text": "No, thank you."
+        },
+        {
+          "id": "c",
+          "text": "It's too expensive."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Quieres cerrar la compra.",
+      "explain": "“I'll take it” avisa que te llevas la prenda."
+    },
+    {
+      "id": "s12",
+      "type": "order",
+      "pt": "¿Dónde está el probador, por favor?",
+      "tokens": [
+        "room",
+        "please",
+        "the",
+        "where's",
+        "fitting"
+      ],
+      "answers": [
+        ["where's", "the", "fitting", "room", "please"],
+        ["please", "where's", "the", "fitting", "room"]
+      ],
+      "hint": "«Probador» son dos palabras en inglés. Únelas primero.",
+      "explain": "“Where's” pregunta por el lugar, y “the fitting room” es el probador."
+    },
+    {
+      "id": "s13",
+      "type": "type",
+      "pt": "La camisa es demasiado pequeña.",
+      "accepted": [
+        "The shirt is too small.",
+        "The shirt's too small."
+      ],
+      "hint": "Piensa en qué palabra traduce «demasiado» y dónde entra.",
+      "explain": "“Too” va antes de “small”, igual que «demasiado» va antes de «pequeña» en español."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Can I try it on, please?",
+      "pt": "¿Puedo probármelo, por favor?",
+      "hint": "Une “it” y “on” como si fueran una sola palabra.",
+      "explain": "Con “please”, el pedido queda aún más amable."
+    }
+  ]
+}
