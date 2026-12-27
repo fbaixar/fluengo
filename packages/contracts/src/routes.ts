@@ -70,7 +70,12 @@ export const apiRoutes = {
     request: null,
     response: catalog.courseDetailResponseSchema,
   },
-  lesson: { method: 'GET', path: '/lessons/:lessonId', request: null, response: publicLessonSchema },
+  lesson: {
+    method: 'GET',
+    path: '/lessons/:lessonId',
+    request: null,
+    response: publicLessonSchema,
+  },
   answer: {
     method: 'POST',
     path: '/progress/answers',

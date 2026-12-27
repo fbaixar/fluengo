@@ -144,16 +144,8 @@ describe('content:check', () => {
       /order ou type/,
     ],
     ['4 palavras', (l) => (l.vocabulary = vocabulary(words.slice(1))), /5 a 8/],
-    [
-      '9 palavras',
-      (l) => (l.vocabulary = vocabulary([...words, 'a', 'b', 'c', 'd'])),
-      /5 a 8/,
-    ],
-    [
-      'vocabulário repetido',
-      (l) => (l.vocabulary = vocabulary([...words, 'hello'])),
-      /repetido/,
-    ],
+    ['9 palavras', (l) => (l.vocabulary = vocabulary([...words, 'a', 'b', 'c', 'd'])), /5 a 8/],
+    ['vocabulário repetido', (l) => (l.vocabulary = vocabulary([...words, 'hello'])), /repetido/],
     ['id de passo fora de ordem', (_l, s) => (s[1]!.id = 's07'), /s02/, 's07'],
     ['resposta inexistente', (_l, s) => (s[3]!.answerId = 'z'), /answerId/, 's04'],
     [
