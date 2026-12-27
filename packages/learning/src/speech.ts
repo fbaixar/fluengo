@@ -232,15 +232,42 @@ function spoken(words: Words, language: Language): string[] {
   return keys;
 }
 
-/** Sinais com significado viram palavras; os demais viram um marcador que só iguala a si mesmo. */
-function spellSymbols(value: string, { minus, plus, percent, and, currency }: Language): string {
-  return value
-    .replace(
-      /\$\s?(\d+(?:[.,]\d+)*)(\s*(?:dollars?|pesos?)(?!\p{L}))?/giu,
-      (_match, amount: string, unit?: string) =>
-        `${amount} ${unit ?? currency[amount === '1' ? 0 : 1]}`,
-    )
-    .replace(/(?<![\p{L}\p{M}\p{N}])[-−–](?=[\p{L}\p{N}.,])/gu, ` ${minus} `)
+/**
+ * Traço (hífen, menos, travessão) é sinal quando o que vem depois é número, com qualquer
+ * espaço ou pontuação no meio. Antes de palavra é pontuação; hífen colado entre duas palavras
+ * ou dois algarismos ("twenty-one", "555-0123") só separa.
+ */
+function spellDashes(value: string, { cardinal, minus }: Language): string {
+  return value.replace(/[\p{Pd}−]/gu, (dash, at: number) => {
+    const before = value.slice(0, at);
+    const after = value.slice(at + 1);
+    const joins =
+      /[-‐‑]/.test(dash) &&
+      ((/[\p{L}\p{M}]$/u.test(before) && /^\p{L}/u.test(after)) ||
+        (/\p{N}$/u.test(before) && /^\p{N}/u.test(after)));
+    if (joins) return dash;
+    const [first = '', second = ''] = after.match(/[\p{L}\p{M}\p{N}]+/gu) ?? [];
+    // "a hundred" é número; "a book" não.
+    const word = stripAccents(normalize(first === 'a' ? second : first));
+    const isNumber =
+      /^\p{N}/u.test(word) ||
+      ['hundred', 'thousand', 'ciento'].includes(word) ||
+      cardinal([word]) !== undefined;
+    return isNumber ? ` ${minus} ` : ' ';
+  });
+}
+
+/** Sinais com significado viram palavras; os demais viram um marcador que só iguala a si mesmo. */ function spellSymbols(
+  value: string,
+  language: Language,
+): string {
+  const { plus, percent, and, currency } = language;
+  const priced = value.replace(
+    /\$\s?(\d+(?:[.,]\d+)*)(\s*(?:dollars?|pesos?)(?!\p{L}))?/giu,
+    (_match, amount: string, unit?: string) =>
+      `${amount} ${unit ?? currency[amount === '1' ? 0 : 1]}`,
+  );
+  return spellDashes(priced, language)
     .replace(/%/g, ` ${percent} `)
     .replace(/\+/g, ` ${plus} `)
     .replace(/&/g, ` ${and} `)

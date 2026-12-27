@@ -300,3 +300,62 @@ describe('formas faladas de um número', () => {
     expect(say(course, target, transcript)).toBe('incorrect');
   });
 });
+
+describe('sinal antes de número na fala', () => {
+  const say = (course: 'en' | 'es-CO', target: string, transcript: string) =>
+    gradeStep({ ...sampleSteps.speak, target } as Step, { type: 'speak', transcript }, course);
+
+  // hífen, hífen Unicode, hífen inseparável, menos, meia-risca, travessão, barra, hífen largo, mais
+  const signs = ['-', '\u2010', '\u2011', '\u2212', '\u2013', '\u2014', '\u2015', '\uff0d', '+'];
+  const spaces = ['', ' ', '   ', '\u00a0', '\t', '\n'];
+  const sentences = [
+    ['es-CO', 'Diez minutos.', '{}10 minutos.'],
+    ['es-CO', 'Diez minutos.', '{}diez minutos.'],
+    ['es-CO', 'Ya voy. Llego en diez minutos.', 'Ya voy. Llego en {}10 minutos.'],
+    ['es-CO', 'Ya voy. Llego en diez minutos.', 'Ya voy. Llego en {}diez minutos.'],
+    ['es-CO', 'Siga derecho dos cuadras.', 'Siga derecho {}2 cuadras.'],
+    ['es-CO', 'Dos mil pesos.', '{}$2.000.'],
+    ['en', 'Ten minutes.', '{}10 minutes.'],
+    ['en', 'Ten minutes.', '{}ten minutes.'],
+    ['en', 'I have twenty-one books.', 'I have {}21 books.'],
+    ['en', 'I have twenty-one books.', 'I have {}twenty-one books.'],
+    ['en', 'I need a hundred dollars.', 'I need {}a hundred dollars.'],
+  ] as const;
+
+  it.each(sentences)('recusa em %s: %s com sinal em %s', (course, target, template) => {
+    expect(say(course, target, template.replace('{}', ''))).toBe('correct');
+    const accepted = signs.flatMap((sign) =>
+      spaces
+        .map((space) => template.replace('{}', () => sign + space))
+        .filter((transcript) => say(course, target, transcript) !== 'incorrect'),
+    );
+    expect(accepted).toEqual([]);
+  });
+
+  it.each([
+    ['en', 'I have 10.', 'I have - , 10.'],
+    ['en', 'ten', '- - 10'],
+    ['es-CO', 'en diez minutos', 'en-10 minutos'],
+    ['es-CO', 'en diez minutos', 'en - .10 minutos'],
+  ] as const)('recusa em %s: %s não é %s', (course, target, transcript) => {
+    expect(say(course, target, transcript)).toBe('incorrect');
+  });
+
+  it.each([
+    ['en', 'twenty-one', 'twenty-one'],
+    ['en', 'twenty one', 'twenty\u2010one'],
+    ['en', 'twenty-one', '21'],
+    ['en', 'five five five, oh one two three', '555-0123'],
+    ['en', 'five three zero', '5-3-0'],
+    ['en', 'Hello! Good morning!', '- Hello! - Good morning!'],
+    ['en', 'I have a book.', 'I have - a book.'],
+    ['es-CO', 'Hola, ¿cómo estás?', '—Hola, ¿cómo estás?'],
+    ['es-CO', 'Hasta luego.', '— Hasta luego.'],
+    ['es-CO', 'Ya voy. Llego en diez minutos.', 'Ya voy — llego en 10 minutos.'],
+    ['es-CO', 'menos diez', '- 10'],
+    ['es-CO', 'más diez', '+ 10'],
+    ['en', 'minus ten', '\u2212 10'],
+  ] as const)('aceita em %s: %s = %s', (course, target, transcript) => {
+    expect(say(course, target, transcript)).toBe('correct');
+  });
+});
