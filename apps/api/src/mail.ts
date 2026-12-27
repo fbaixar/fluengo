@@ -38,6 +38,9 @@ export function fileMailer(folder: string): Mailer {
   };
 }
 
+// Outra pessoa pode pedir um código para este endereço, e ele não serve ao seu pedido.
+const several = 'Recebeu mais de um código? Se um não funcionar, tente o outro ou peça um novo.';
+
 const sign = '\n\nAté já,\nFlui, do Fluengo';
 
 export const messages = {
@@ -47,6 +50,7 @@ export const messages = {
     text: `Oi! Que bom ter você por aqui.
 
 Seu código de cadastro é ${code}. Ele vale por 15 minutos e só pode ser usado uma vez.
+${several}
 
 Se você não pediu este código, pode ignorar esta mensagem.${sign}`,
   }),
@@ -65,6 +69,7 @@ Se não foi você, pode ignorar: nada mudou.${sign}`,
     text: `Oi! Vamos criar uma senha nova.
 
 Seu código é ${code}. Ele vale por 15 minutos e só pode ser usado uma vez.
+${several}
 
 Se você não pediu, pode ignorar: sua senha continua a mesma.${sign}`,
   }),
