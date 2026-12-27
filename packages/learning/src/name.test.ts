@@ -36,7 +36,6 @@ describe('nome do filhote', () => {
     expect(accepted('Jose\u0301')).toBe('José');
     expect(accepted('Bia\u00a0Rosa')).toBe('Bia Rosa');
     expect(accepted('élida')).toBe('Élida');
-    expect(accepted('Flui')).toBe('Flui');
   });
 
   it('exige de 2 a 12 caracteres visíveis', () => {
@@ -45,7 +44,7 @@ describe('nome do filhote', () => {
     expect(accepted('Al')).toBe('Al');
     expect(accepted('Maximiliano!'.slice(0, 11) + 'a')).toHaveLength(12);
     expect(reason('Maximilianooo')).toBe('length');
-    expect(reason('-Flui')).toBe('length');
+    expect(reason('-Flui')).toBe('suffix');
     expect(accepted('Maximiliano-Flui')).toBe('Maximiliano');
   });
 
@@ -98,6 +97,59 @@ describe('nome do filhote', () => {
     expect(accepted(input)).toBe(input);
   });
 
+  it.each(['Flui', 'flui flui', 'Flui-Flui', 'FLUI', '-Flui', ' flui - flui '])(
+    'pede um nome antes do sufixo: %j',
+    (input) => {
+      expect(parseFluiName(input)).toEqual({
+        ok: false,
+        reason: 'suffix',
+        message: 'Escreva um nome antes do "-Flui".',
+      });
+      expect(suggestFluiName(input)).toBeNull();
+      expect(fluiNameSchema.safeParse(input.trim()).success).toBe(false);
+    },
+  );
+
+  it('recusar o sufixo sozinho mantém a exibição sem duplicar', () => {
+    const born = recordStudy(
+      [],
+      {
+        eventId: 'l',
+        kind: 'lesson',
+        course: 'en',
+        lessonId: 'a',
+        occurredAt: '2026-03-01T10:00:00Z',
+      },
+      { timeZone: 'UTC', units: [], items: [] },
+    );
+    if (!born.ok) throw new Error('lição recusada');
+    const request = { eventId: 'n', name: 'flui flui', occurredAt: '2026-03-01T11:00:00Z' };
+    expect(rename(born.ledger, request)).toEqual({ ok: false, reason: 'name' });
+    expect(fluiState(born.ledger).displayName).toBe('Meu-Flui');
+  });
+
+  it.each([
+    ['ßabcdefghijk', 'length'],
+    ['ǰana', 'characters'],
+    ['ẗana', 'characters'],
+  ])('recusa sem lançar exceção quando a maiúscula muda o nome: %s', (input, expected) => {
+    expect(reason(input)).toBe(expected);
+  });
+
+  it.each([
+    'foder',
+    'vai se foder',
+    'filhodaputa',
+    'putas',
+    'vadia',
+    'piroca',
+    'coño',
+    'pussy',
+    'Hitler',
+  ])('recusa também: %s', (input) => {
+    expect(reason(input)).toBe('offensive');
+  });
+
   it('sugere a partir do nome da conta sem escolher por ninguém', () => {
     expect(suggestFluiName('carlos alberto da silva')).toBe('Carlos');
     expect(suggestFluiName('x')).toBeNull();
@@ -118,7 +170,7 @@ describe('nome do filhote', () => {
       occurredAt: `2026-03-0${day}T12:00:00Z`,
     });
     expect(rename([], request('n0', 'Ana', 1))).toEqual({ ok: false, reason: 'stage' });
-    const born: LedgerEntry[] = recordStudy(
+    const lesson = recordStudy(
       [],
       {
         eventId: 'l',
@@ -128,7 +180,8 @@ describe('nome do filhote', () => {
         occurredAt: '2026-03-01T10:00:00Z',
       },
       { timeZone: 'UTC', units: [], items: [] },
-    ).ledger;
+    );
+    const born: LedgerEntry[] = lesson.ok ? lesson.ledger : [];
     expect(fluiState(born).displayName).toBe('Meu-Flui');
     const first = rename(born, request('n1', 'carlos flui', 2));
     expect(first).toMatchObject({ ok: true });

@@ -51,7 +51,10 @@ export const shopCatalogSchema = z.strictObject({ items: z.array(shopItemSchema)
  */
 export const fluiNameSchema = z
   .string()
-  .regex(/^(?=[\p{Script=Latin} -]{2,12}$)\p{Script=Latin}+(?:[ -]\p{Script=Latin}+)*$/u);
+  .regex(/^(?=[\p{Script=Latin} -]{2,12}$)\p{Script=Latin}+(?:[ -]\p{Script=Latin}+)*$/u)
+  .refine((name) => !/^flui(?:[ -]flui)*$/i.test(name), {
+    message: 'falta o nome antes do sufixo',
+  });
 
 const eventId = text;
 const occurredAt = z.iso.datetime({ offset: true });
