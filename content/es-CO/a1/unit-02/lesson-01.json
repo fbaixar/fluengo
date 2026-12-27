@@ -1,0 +1,230 @@
+{
+  "id": "es-co-a1-u02-l01",
+  "unitId": "es-co-a1-u02",
+  "order": 1,
+  "title": "Uma noite em Salento",
+  "goal": "Pergunte por uma vaga.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-co-v083",
+      "target": "habitación",
+      "pt": "quarto",
+      "example": "La habitación es para dos.",
+      "examplePt": "O quarto é para duas pessoas."
+    },
+    {
+      "id": "es-co-v084",
+      "target": "hay",
+      "pt": "tem, existe",
+      "example": "Hay una habitación.",
+      "examplePt": "Tem um quarto."
+    },
+    {
+      "id": "es-co-v085",
+      "target": "libre",
+      "pt": "disponível",
+      "example": "La habitación está libre.",
+      "examplePt": "O quarto está disponível."
+    },
+    {
+      "id": "es-co-v086",
+      "target": "una noche",
+      "pt": "uma noite",
+      "example": "Es para una noche.",
+      "examplePt": "É para uma noite."
+    },
+    {
+      "id": "es-co-v087",
+      "target": "reserva",
+      "pt": "reserva",
+      "example": "Tengo una reserva.",
+      "examplePt": "Tenho uma reserva."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "habitación",
+      "pt": "quarto",
+      "note": "La habitación es para dos. — O quarto é para duas pessoas."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "hay",
+      "pt": "tem, existe",
+      "note": "Hay una habitación. — Tem um quarto."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "libre",
+      "pt": "disponível",
+      "note": "La habitación está libre. — O quarto está disponível."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "una noche",
+      "pt": "uma noite",
+      "note": "Es para una noche. — É para uma noite."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "reserva",
+      "pt": "reserva",
+      "note": "Tengo una reserva. — Tenho uma reserva."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Tem quarto?",
+      "body": "Para perguntar se existe uma vaga, use hay. A forma é a mesma em ¿Hay una habitación libre? e ¿Hay dos habitaciones libres? Para falar de uma reserva em seu nome, diga tengo una reserva."
+    },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Luisa",
+          "target": "Buenos días. ¿Hay una habitación libre para hoy?",
+          "pt": "Bom dia. Tem quarto disponível para hoje?"
+        },
+        {
+          "speaker": "Recepção",
+          "target": "¿Tiene reserva?",
+          "pt": "Tem reserva?"
+        },
+        {
+          "speaker": "Luisa",
+          "target": "No. Es para una noche.",
+          "pt": "Não. É só por uma noite."
+        },
+        {
+          "speaker": "Recepção",
+          "target": "Sí, hay una habitación libre.",
+          "pt": "Sim, temos um quarto disponível."
+        },
+        {
+          "speaker": "Luisa",
+          "target": "Listo, gracias.",
+          "pt": "Ótimo, obrigada."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "La reserva es para el viernes por la tarde.",
+      "prompt": "Para quando é a reserva?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Segunda à tarde"
+        },
+        {
+          "id": "b",
+          "text": "Sexta de manhã"
+        },
+        {
+          "id": "c",
+          "text": "Sexta à tarde"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Ouça a data depois da menção à reserva.",
+      "explain": "El viernes indica sexta-feira e por la tarde indica o período."
+    },
+    {
+      "id": "s09",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Duas letras silenciosas",
+      "body": "O h não tem som em habitación nem em hay. Comece habitación pelo a e dê mais força ao final ción. Hay soa como “ai”."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Você chegou sem reserva e quer saber se há vaga. Qual pergunta faz?",
+      "options": [
+        {
+          "id": "a",
+          "text": "¿Hay una habitación libre?"
+        },
+        {
+          "id": "b",
+          "text": "¿Cuánto vale la noche?"
+        },
+        {
+          "id": "c",
+          "text": "¿Tiene reserva?"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Pense na informação que falta antes de discutir o preço.",
+      "explain": "Hay pergunta pela existência de um quarto e libre indica disponibilidade."
+    },
+    {
+      "id": "s11",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "habitación",
+          "pt": "quarto"
+        },
+        {
+          "target": "hay",
+          "pt": "tem, existe"
+        },
+        {
+          "target": "libre",
+          "pt": "disponível"
+        },
+        {
+          "target": "una noche",
+          "pt": "uma noite"
+        },
+        {
+          "target": "reserva",
+          "pt": "reserva"
+        }
+      ],
+      "hint": "Relembre o que se pergunta antes de passar a noite na pousada.",
+      "explain": "habitación — quarto • hay — tem, existe • libre — disponível • una noche — uma noite • reserva — reserva"
+    },
+    {
+      "id": "s12",
+      "type": "order",
+      "pt": "Tem um quarto disponível?",
+      "tokens": [
+        "libre",
+        "habitación",
+        "una",
+        "Hay"
+      ],
+      "answers": [
+        [
+          "Hay",
+          "una",
+          "habitación",
+          "libre"
+        ]
+      ],
+      "hint": "Pense em como consultar a disponibilidade.",
+      "explain": "Hay apresenta a possibilidade de encontrar uma habitación libre."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Es para una noche.",
+      "pt": "É para uma noite.",
+      "hint": "Diga a duração da estadia de uma vez.",
+      "explain": "Para introduz a duração da estadia no pedido."
+    }
+  ]
+}
