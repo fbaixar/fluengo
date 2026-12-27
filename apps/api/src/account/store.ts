@@ -1,0 +1,329 @@
+// Operações de conta no banco. O que precisa ser atômico é atômico aqui.
+import { randomUUID } from 'node:crypto';
+import { verificationCodePolicy, type User } from '@fluengo/contracts';
+import { and, eq, gt, inArray, like, lt, lte, ne, sql } from 'drizzle-orm';
+import type { Orm } from '../db/client.ts';
+import { knownDevices, rateLimits, sessions, users, verificationCodes } from '../db/schema.ts';
+import { HttpError } from '../errors.ts';
+import { hashSecret, ipKey, newCode, newToken, sha256, verifySecret } from '../security.ts';
+
+export const sessionSeconds = 30 * 24 * 60 * 60;
+export const deviceSeconds = 180 * 24 * 60 * 60;
+
+type Purpose = 'registration' | 'password-reset';
+/**
+ * Tentativas por janela: `ip` (todas as contas), `pair` (conta + IP, ou conta + aparelho
+ * conhecido) e `total` (a conta, somando os IPs; não vale para aparelho conhecido).
+ * O total de confirmações limita a adivinhação de códigos: no máximo 25 janelas tocam um
+ * dia, 750 palpites em 10^6, ou 0,075% por conta por dia, somando cadastro e recuperação.
+ * Na entrada, a senha certa devolve a vaga do IP e a do total (veja `release`): os dois
+ * tetos contam erros, com folga para uma turma que entra ao mesmo tempo.
+ */
+const limits = {
+  'code-request': { seconds: 3600, ip: 100, pair: 5, total: 20 },
+  'code-confirm': { seconds: 3600, ip: 150, pair: 10, total: 30 },
+  login: { seconds: 900, ip: 100, pair: 10, total: 40 },
+  // Exige sessão: um terceiro não chega aqui, então não há contador por IP e conta.
+  password: { seconds: 900, ip: 30, pair: undefined, total: 10 },
+} as const;
+export type LimitScope = keyof typeof limits;
+export interface Requester {
+  ip: string;
+  /** Identificador de aparelho apresentado, conhecido ou não. */
+  device?: string | undefined;
+}
+
+/** Vaga reservada em um contador, para devolver só ela e só na mesma janela. */
+export interface Slot {
+  key: string;
+  resetAt: Date;
+}
+
+const accountKey = (scope: LimitScope, email: string) => `${scope}:account:${sha256(email)}`;
+
+const publicUser = { id: users.id, email: users.email, role: users.role };
+const codeFilter = (email: string, purpose: Purpose) =>
+  and(eq(verificationCodes.emailHash, sha256(email)), eq(verificationCodes.purpose, purpose));
+
+export function createStore(db: Orm, now: () => Date) {
+  const later = (seconds: number) => new Date(now().getTime() + seconds * 1000);
+
+  async function hit(key: string, max: number, seconds: number): Promise<Slot> {
+    const current = now().toISOString();
+    const reset = later(seconds);
+    const expired = sql`${rateLimits.resetAt} <= ${current}::timestamptz`;
+    const [row] = await db
+      .insert(rateLimits)
+      .values({ key, count: 1, resetAt: reset })
+      .onConflictDoUpdate({
+        target: rateLimits.key,
+        set: {
+          count: sql`case when ${expired} then 1 else ${rateLimits.count} + 1 end`,
+          resetAt: sql`case when ${expired} then ${reset.toISOString()}::timestamptz else ${rateLimits.resetAt} end`,
+        },
+      })
+      .returning();
+    if (row!.count > max) {
+      const retryAfter = Math.ceil((row!.resetAt.getTime() - now().getTime()) / 1000);
+      throw new HttpError('RATE_LIMITED', { retryAfter });
+    }
+    return { key, resetAt: row!.resetAt };
+  }
+
+  /**
+   * Devolve uma vaga de cada contador, sem zerar: as falhas de outros continuam contadas. Uma
+   * janela que já virou não é descontada, e nenhum contador fica negativo.
+   */
+  async function release(slots: Slot[]) {
+    for (const { key, resetAt } of slots) {
+      await db
+        .update(rateLimits)
+        .set({ count: sql`${rateLimits.count} - 1` })
+        .where(
+          and(eq(rateLimits.key, key), eq(rateLimits.resetAt, resetAt), gt(rateLimits.count, 0)),
+        );
+    }
+  }
+
+  /** Renova o aparelho apresentado, ou cria um. Nunca adota um valor inventado pelo cliente. */
+  async function rememberDevice(tx: Orm, userId: string, presented: string | undefined) {
+    const expiresAt = later(deviceSeconds);
+    if (presented) {
+      const renewed = await tx
+        .update(knownDevices)
+        .set({ expiresAt })
+        .where(
+          and(
+            eq(knownDevices.tokenHash, sha256(presented)),
+            eq(knownDevices.userId, userId),
+            gt(knownDevices.expiresAt, now()),
+          ),
+        )
+        .returning({ userId: knownDevices.userId });
+      if (renewed.length > 0) return presented;
+    }
+    const token = newToken();
+    await tx.insert(knownDevices).values({ tokenHash: sha256(token), userId, expiresAt });
+    return token;
+  }
+
+  async function startSession(tx: Orm, userId: string, device: string | undefined) {
+    const token = newToken();
+    await tx
+      .insert(sessions)
+      .values({ tokenHash: sha256(token), userId, expiresAt: later(sessionSeconds) });
+    return { token, deviceToken: await rememberDevice(tx, userId, device) };
+  }
+
+  async function isKnownDevice(email: string, token: string) {
+    const rows = await db
+      .select({ userId: users.id })
+      .from(knownDevices)
+      .innerJoin(users, eq(users.id, knownDevices.userId))
+      .where(
+        and(
+          eq(knownDevices.tokenHash, sha256(token)),
+          eq(users.email, email),
+          gt(knownDevices.expiresAt, now()),
+        ),
+      );
+    return rows.length > 0;
+  }
+
+  async function findByEmail(email: string) {
+    const [row] = await db.select().from(users).where(eq(users.email, email));
+    return row;
+  }
+
+  return {
+    findByEmail,
+
+    /**
+     * A ordem importa: quem já estourou o próprio limite não gasta o total da conta, senão um
+     * só IP trancaria a conta de outra pessoa. Devolve as vagas reservadas no IP e no total.
+     */
+    async limit(scope: LimitScope, { ip, device }: Requester, email: string) {
+      const { seconds, pair, total, ip: perIp } = limits[scope];
+      const network = sha256(ipKey(ip));
+      const slots = [await hit(`${scope}:ip:${network}`, perIp, seconds)];
+      const account = accountKey(scope, email);
+      if (pair !== undefined) {
+        if (device && (await isKnownDevice(email, device))) {
+          await hit(`${account}:device:${sha256(device)}`, pair, seconds);
+          return slots;
+        }
+        await hit(`${account}:ip:${network}`, pair, seconds);
+      }
+      slots.push(await hit(account, total, seconds));
+      return slots;
+    },
+
+    /**
+     * Grava um código preso a um pedido novo, sem tocar nos outros. Com `usable: false` faz o
+     * mesmo trabalho, mas o código gravado não é enviado a ninguém.
+     */
+    async issueCode(email: string, purpose: Purpose, usable: boolean) {
+      const code = newCode();
+      const requestId = newToken();
+      await db.insert(verificationCodes).values({
+        requestHash: sha256(requestId),
+        emailHash: sha256(email),
+        purpose,
+        codeHash: await hashSecret(usable ? code : newToken()),
+        expiresAt: later(verificationCodePolicy.ttlSeconds),
+      });
+      return { code, requestId };
+    },
+
+    /**
+     * Confere o código, gasta-o e cria a conta ou troca a senha, tudo ou nada.
+     * A tentativa é contada antes da comparação; o uso único é o DELETE na transação.
+     */
+    async redeemCode(
+      purpose: Purpose,
+      sent: { requestId: string; email: string; code: string; password: string },
+      device: string | undefined,
+    ) {
+      const { email, code, password } = sent;
+      const thisRequest = and(
+        eq(verificationCodes.requestHash, sha256(sent.requestId)),
+        codeFilter(email, purpose),
+      );
+      const [row] = await db
+        .update(verificationCodes)
+        .set({ attempts: sql`${verificationCodes.attempts} + 1` })
+        .where(
+          and(
+            thisRequest,
+            lt(verificationCodes.attempts, verificationCodePolicy.maxAttempts),
+            gt(verificationCodes.expiresAt, now()),
+          ),
+        )
+        .returning({ codeHash: verificationCodes.codeHash });
+      if (!(await verifySecret(code, row?.codeHash))) throw new HttpError('INVALID_CODE');
+      const passwordHash = await hashSecret(password);
+
+      return db.transaction(async (tx) => {
+        // Primeiro o usuário, depois os códigos: a mesma ordem da troca de senha e da
+        // exclusão, para o PostgreSQL não travar em cruz. Se o código já foi gasto, desfaz.
+        const [user] =
+          purpose === 'registration'
+            ? await tx
+                .insert(users)
+                .values({ id: randomUUID(), email, passwordHash })
+                .onConflictDoNothing()
+                .returning(publicUser)
+            : await tx
+                .update(users)
+                .set({ passwordHash })
+                .where(eq(users.email, email))
+                .returning(publicUser);
+        if (!user) throw new HttpError('INVALID_CODE');
+        const spent = await tx
+          .delete(verificationCodes)
+          .where(thisRequest)
+          .returning({ purpose: verificationCodes.purpose });
+        if (spent.length === 0) throw new HttpError('INVALID_CODE');
+        await tx.delete(verificationCodes).where(codeFilter(email, purpose));
+        await tx.delete(sessions).where(eq(sessions.userId, user.id));
+        await tx.delete(knownDevices).where(eq(knownDevices.userId, user.id));
+        return { user, ...(await startSession(tx, user.id, device)) };
+      });
+    },
+
+    /** `reserved` são as vagas que `limit` tomou para esta tentativa. */
+    async login(email: string, password: string, { ip, device }: Requester, reserved: Slot[]) {
+      const found = await findByEmail(email);
+      if (!(await verifySecret(password, found?.passwordHash))) {
+        throw new HttpError('INVALID_CREDENTIALS');
+      }
+      const session = await db.transaction(async (tx) => {
+        // Se a senha mudou enquanto conferíamos, a sessão antiga não pode nascer.
+        const [current] = await tx
+          .select({ ...publicUser, passwordHash: users.passwordHash })
+          .from(users)
+          .where(eq(users.id, found!.id))
+          .for('update');
+        if (current?.passwordHash !== found!.passwordHash) {
+          throw new HttpError('INVALID_CREDENTIALS');
+        }
+        // Zera só o contador desta conta neste IP ou aparelho.
+        const account = accountKey('login', email);
+        const own = [`${account}:ip:${sha256(ipKey(ip))}`];
+        if (device) own.push(`${account}:device:${sha256(device)}`);
+        await tx.delete(rateLimits).where(inArray(rateLimits.key, own));
+        const user: User = { id: current.id, email: current.email, role: current.role };
+        return { user, ...(await startSession(tx, user.id, device)) };
+      });
+      // Fora da transação: entradas do mesmo IP não precisam esperar umas pelas outras.
+      await release(reserved);
+      return session;
+    },
+
+    async userByToken(token: string): Promise<User | undefined> {
+      const [user] = await db
+        .select(publicUser)
+        .from(sessions)
+        .innerJoin(users, eq(users.id, sessions.userId))
+        .where(and(eq(sessions.tokenHash, sha256(token)), gt(sessions.expiresAt, now())));
+      return user;
+    },
+
+    async logout(token: string) {
+      await db.delete(sessions).where(eq(sessions.tokenHash, sha256(token)));
+    },
+
+    async logoutAll(userId: string) {
+      await db.transaction(async (tx) => {
+        await tx.select({ id: users.id }).from(users).where(eq(users.id, userId)).for('update');
+        await tx.delete(sessions).where(eq(sessions.userId, userId));
+        await tx.delete(knownDevices).where(eq(knownDevices.userId, userId));
+      });
+    },
+
+    /** Mantém a sessão atual e derruba as outras. */
+    async changePassword(user: User, token: string, current: string, next: string) {
+      const found = await findByEmail(user.email);
+      if (!(await verifySecret(current, found?.passwordHash))) {
+        throw new HttpError('INVALID_CREDENTIALS');
+      }
+      const passwordHash = await hashSecret(next);
+      await db.transaction(async (tx) => {
+        const changed = await tx
+          .update(users)
+          .set({ passwordHash })
+          .where(and(eq(users.id, user.id), eq(users.passwordHash, found!.passwordHash)))
+          .returning({ id: users.id });
+        if (changed.length === 0) throw new HttpError('INVALID_CREDENTIALS');
+        await tx
+          .delete(sessions)
+          .where(and(eq(sessions.userId, user.id), ne(sessions.tokenHash, sha256(token))));
+        await tx.delete(knownDevices).where(eq(knownDevices.userId, user.id));
+        await tx.delete(verificationCodes).where(codeFilter(user.email, 'password-reset'));
+      });
+    },
+
+    async deleteAccount(user: User, password: string) {
+      const found = await findByEmail(user.email);
+      if (!(await verifySecret(password, found?.passwordHash))) {
+        throw new HttpError('INVALID_CREDENTIALS');
+      }
+      const emailHash = sha256(user.email);
+      await db.transaction(async (tx) => {
+        await tx.delete(users).where(eq(users.id, user.id));
+        await tx.delete(verificationCodes).where(eq(verificationCodes.emailHash, emailHash));
+        await tx.delete(rateLimits).where(like(rateLimits.key, `%:account:${emailHash}%`));
+      });
+    },
+
+    /** Apaga o que venceu, para não guardar dados além do necessário. */
+    async purgeExpired() {
+      await db.delete(sessions).where(lte(sessions.expiresAt, now()));
+      await db.delete(verificationCodes).where(lte(verificationCodes.expiresAt, now()));
+      await db.delete(knownDevices).where(lte(knownDevices.expiresAt, now()));
+      await db.delete(rateLimits).where(lte(rateLimits.resetAt, now()));
+    },
+  };
+}
+
+export type Store = ReturnType<typeof createStore>;

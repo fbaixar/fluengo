@@ -47,6 +47,48 @@ npm run dev -w @fluengo/web   # http://localhost:5173
 
 A API não tem etapa de build: o Node 26 executa o TypeScript diretamente.
 
+## API
+
+Sem `DATABASE_URL`, o desenvolvimento usa PGlite em `.data/pglite` (um processo por vez) e aplica
+as migrações sozinho. Os e-mails com os códigos aparecem em `.data/emails`. No PostgreSQL, aplique
+as migrações antes de subir:
+
+```sh
+npm run db:migrate -w @fluengo/api
+```
+
+Depois de mudar `apps/api/src/db/schema.ts`, gere a migração com
+`npm run db:generate -w @fluengo/api` e versione o resultado.
+
+Variáveis de ambiente: veja [`.env.example`](.env.example).
+
+| Rota                                                               | Para quê                    |
+| ------------------------------------------------------------------ | --------------------------- |
+| `GET /health`, `GET /ready`                                        | Processo e banco            |
+| `POST /account/registration`, `.../confirm`                        | Cadastro em dois passos     |
+| `POST /account/password-reset`, `.../confirm`                      | Recuperação de senha        |
+| `POST`, `GET`, `DELETE /session`                                   | Entrar, sessão atual, sair  |
+| `DELETE /sessions`                                                 | Sair de todos os aparelhos  |
+| `PUT /account/password`, `GET /account/export`, `DELETE /account`  | Senha, exportação, exclusão |
+| `GET /courses`, `GET /courses/:courseId`, `GET /lessons/:lessonId` | Catálogo, com ETag          |
+
+Web usa cookie `HttpOnly`; Android manda `Authorization: Bearer <token>`. O catálogo é lido de
+`content/` na partida, com as mesmas regras de `npm run content:check`: conteúdo inválido impede o
+servidor de subir.
+
+O pedido de código devolve `requestId`, que a confirmação exige junto do código. Depois de entrar, o
+aparelho recebe um identificador (cookie na web; `deviceToken` no Android, devolvido no cabeçalho
+`x-fluengo-device`), que só lhe dá um contador de tentativas próprio.
+
+| Limite                | Por IP (IPv6: /64) | Por conta e IP | Por conta |
+| --------------------- | ------------------ | -------------- | --------- |
+| Pedido de código, 1 h | 100                | 5              | 20        |
+| Confirmação, 1 h      | 150                | 10             | 30        |
+| Entrada, 15 min       | 100                | 10             | 40        |
+| Senha atual, 15 min   | 30                 |                | 10        |
+
+Na entrada, a senha certa devolve a vaga do IP e a da conta: esses dois tetos contam erros.
+
 ## Estrutura
 
 | Caminho                  | Conteúdo                                  |

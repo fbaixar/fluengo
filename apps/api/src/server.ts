@@ -1,12 +1,22 @@
-import { buildApp } from './app.ts';
+import { start } from './start.ts';
 
-const app = buildApp({ logger: true });
+const starting = start(process.env);
 
+// Antes de a partida terminar: um sinal que chegue no meio também precisa encerrar limpo.
 for (const signal of ['SIGINT', 'SIGTERM'] as const) {
-  process.once(signal, () => void app.close());
+  process.once(signal, () => {
+    // Se o encerramento travar, sai assim mesmo.
+    setTimeout(() => process.exit(1), 10_000).unref();
+    void starting.then(
+      (server) => server.close(),
+      () => {},
+    );
+  });
 }
 
-await app.listen({
-  host: process.env.HOST ?? '127.0.0.1',
-  port: Number(process.env.PORT ?? 3000),
-});
+try {
+  await starting;
+} catch (error) {
+  console.error((error as Error).message);
+  process.exitCode = 1;
+}
