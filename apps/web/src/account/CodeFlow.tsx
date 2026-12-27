@@ -140,6 +140,8 @@ export function CodeFlow({
   const [formError, setFormError] = useState<string | null>(null);
   const [status, setStatus] = useState<string | null>(null);
   const { pending, run } = useAsyncAction();
+  // A trava (pending) vale para os dois botões; o texto de espera, só para o acionado.
+  const [action, setAction] = useState<'confirm' | 'resend' | null>(null);
   const { alertRef, fields, focus } = useFocusManager(pending);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const previousStep = useRef<'email' | 'code' | 'done'>(restored ? 'email' : step);
@@ -175,6 +177,7 @@ export function CodeFlow({
   const submitEmail = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     void run(async () => {
+      setAction(null);
       setStatus(null);
       setFormError(null);
       const cleanEmail = email.trim();
@@ -218,6 +221,7 @@ export function CodeFlow({
 
   const resend = () => {
     void run(async () => {
+      setAction('resend');
       setStatus(null);
       setFormError(null);
       const cleanEmail = email.trim();
@@ -255,6 +259,7 @@ export function CodeFlow({
   const submitCode = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     void run(async () => {
+      setAction('confirm');
       setStatus(null);
       setFormError(null);
       if (!request) {
@@ -426,11 +431,16 @@ export function CodeFlow({
                 fields.current.password = node;
               }}
             />
-            <PrimaryButton pending={pending} pendingLabel={texts.buttons.codePending}>
+            <PrimaryButton
+              pending={pending && action === 'confirm'}
+              pendingLabel={texts.buttons.codePending}
+              disabled={pending}
+            >
               {texts.buttons.code}
             </PrimaryButton>
             <SecondaryButton
-              pending={pending}
+              pending={pending && action === 'resend'}
+              disabled={pending}
               pendingLabel={texts.buttons.resendPending}
               onClick={resend}
             >
