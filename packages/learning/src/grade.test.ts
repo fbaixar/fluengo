@@ -403,6 +403,9 @@ describe('números na fala', () => {
   it.each([
     ['R$ 12,50', 'dez para a uma'],
     ['R$ 12,50', 'meio-dia e cinquenta'],
+    ['12:50', 'R$ 12,50'],
+    ['12:50', 'doze reais e cinquenta'],
+    ['12:50', 'doze reais e cinquenta centavos'],
     ['R$ 25,50', 'vinte e cinco reais'],
     ['R$ 12,50', 'doze reais'],
     ['R$ 0,50', 'cinquenta'],

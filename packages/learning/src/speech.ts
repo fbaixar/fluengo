@@ -245,6 +245,7 @@ function ptMinutes(words: Words): number | undefined {
 }
 
 function portugueseTimes(words: Words): string[] {
+  if (words.some((word) => ['real', 'reais', 'centavos'].includes(word))) return [];
   const keys: string[] = [];
   const add = (hour: number | undefined, minutes: number | undefined) => {
     if (hour !== undefined && minutes !== undefined) keys.push(clock(hour, minutes));
@@ -339,6 +340,81 @@ function portuguesePrices(words: Words): string[] {
   return keys;
 }
 
+function parsePortugueseAmount(words: Words): number | undefined {
+  if (words.length === 1 && /^\d+$/.test(words[0]!)) return Number(words[0]);
+  return parsePortuguese(words);
+}
+
+function moneyToken(reais: number, cents: number) {
+  return cents > 0 ? `${reais},${String(cents).padStart(2, '0')}` : String(reais);
+}
+
+function takeCents(raw: string[], start: number): { cents: number; end: number } | undefined {
+  let found: { cents: number; end: number } | undefined;
+  const limit = Math.min(raw.length, start + 5);
+  for (let end = start + 1; end <= limit; end++) {
+    const value = parsePortugueseAmount(raw.slice(start, end));
+    if (value !== undefined && value > 0 && value < 100) {
+      let after = end;
+      if (raw[after] === 'centavos') after += 1;
+      found = { cents: value, end: after };
+    }
+  }
+  return found;
+}
+
+/** Frases com real/reais/centavos viram uma quantia fechada; "real" adjetivo fica. */
+function normalizePortuguesePrices(raw: string[]): string[] {
+  const out: string[] = [];
+  let i = 0;
+  while (i < raw.length) {
+    const word = raw[i]!;
+    if (word === 'reais' || word === 'real') {
+      const next = raw[i + 1];
+      const centsInfo = next === 'e' ? takeCents(raw, i + 2) : undefined;
+      const closes = word === 'reais' || next === undefined || centsInfo !== undefined;
+      if (closes) {
+        let start = -1;
+        let amount: number | undefined;
+        for (let s = 0; s < out.length; s++) {
+          const value = parsePortugueseAmount(out.slice(s));
+          if (value !== undefined) {
+            start = s;
+            amount = value;
+            break;
+          }
+        }
+        if (start >= 0 && amount !== undefined) {
+          out.splice(start);
+          out.push(moneyToken(amount, centsInfo?.cents ?? 0));
+          i = centsInfo ? centsInfo.end : i + 1;
+          continue;
+        }
+      }
+    } else if (word === 'centavos') {
+      let start = -1;
+      let cents: number | undefined;
+      for (let s = 0; s < out.length; s++) {
+        const value = parsePortugueseAmount(out.slice(s));
+        if (value !== undefined && value > 0) {
+          start = s;
+          cents = value;
+          break;
+        }
+      }
+      if (start >= 0 && cents !== undefined) {
+        out.splice(start);
+        out.push(moneyToken(Math.floor(cents / 100), cents % 100));
+        i += 1;
+        continue;
+      }
+    }
+    out.push(word);
+    i += 1;
+  }
+  return out;
+}
+
 interface Language {
   code: LanguageCode;
   cardinal: Parse;
@@ -350,8 +426,6 @@ interface Language {
   percent: string;
   and: string;
   currency: [one: string, many: string];
-  /** Palavras de moeda que não distinguem o valor falado (o idioma diz o valor pelo número). */
-  ignored: readonly string[];
 }
 
 type LanguageCode = 'en' | 'es' | 'pt';
@@ -376,7 +450,6 @@ const languages: Record<LanguageCode, Language> = {
     percent: 'percent',
     and: 'and',
     currency: ['dollar', 'dollars'],
-    ignored: [],
   },
   es: {
     code: 'es',
@@ -388,7 +461,6 @@ const languages: Record<LanguageCode, Language> = {
     percent: 'por ciento',
     and: 'y',
     currency: ['peso', 'pesos'],
-    ignored: [],
   },
   pt: {
     code: 'pt',
@@ -401,7 +473,6 @@ const languages: Record<LanguageCode, Language> = {
     percent: 'por cento',
     and: 'e',
     currency: ['real', 'reais'],
-    ignored: ['real', 'reais'],
   },
 };
 
@@ -515,7 +586,9 @@ function spellSymbols(value: string, language: Language): string {
   const priced = value.replace(
     /(?:R\$\s*|\$\s?)(\d+(?:[.,]\d+)*)(\s*(?:dollars?|pesos?|reais?)(?!\p{L}))?/giu,
     (_match, amount: string, unit?: string) =>
-      `${amount} ${unit ?? currency[amount === '1' ? 0 : 1]}`,
+      language.code === 'pt'
+        ? amount
+        : `${amount} ${unit ?? currency[amount === '1' ? 0 : 1]}`,
   );
   return spellDashes(priced, language)
     .replace(/%/g, ` ${percent} `)
@@ -535,19 +608,7 @@ function tokens(value: string, language: Language): string[] {
   const raw = parts.flatMap((part, i) =>
     i % 2 === 1 ? [part] : stripAccents(normalize(part)).split(' ').filter(Boolean),
   );
-  return raw.filter((word, i) => {
-    if (!language.ignored.includes(word)) return true;
-    const before = raw[i - 1];
-    const isAmount =
-      before !== undefined &&
-      (numeric.test(before) || language.cardinal([before]) !== undefined);
-    if (!isAmount) return true;
-    const next = raw[i + 1];
-    if (next === undefined) return false;
-    if (next !== 'e') return true;
-    const cents = raw[i + 2];
-    return !(cents !== undefined && language.cardinal([cents]) !== undefined);
-  });
+  return language.code === 'pt' ? normalizePortuguesePrices(raw) : raw;
 }
 
 /** Maior trecho que diz um número, em palavras: cabe um telefone dígito a dígito. */
