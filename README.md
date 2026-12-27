@@ -87,12 +87,43 @@ aparelho recebe um identificador (cookie na web; `deviceToken` no Android, devol
 | Entrada, 15 min       | 30                 | 10             | 40        |
 | Senha atual, 15 min   | 30                 |                | 10        |
 
+### Progresso, revisão, loja e filhote
+
+Tudo abaixo exige sessão. As regras e os números são de `packages/learning`; a API guarda e chama.
+
+| Rota                                                   | Para quê                              |
+| ------------------------------------------------------ | ------------------------------------- |
+| `POST /progress/answers`, `/lessons`, `/stories`       | Corrigir resposta, registrar estudo   |
+| `POST /progress/sync`                                  | Lote do que foi feito sem conexão     |
+| `GET /progress?course=`, `GET /progress/summary`       | Por idioma e geral                    |
+| `PUT /progress/weekly-goal`, `PUT /progress/time-zone` | Meta semanal e fuso                   |
+| `GET /review?course=`, `POST /review/answers`          | Fila do dia e resposta                |
+| `GET /shop`, `POST /shop/purchases`                    | Loja                                  |
+| `GET /flui`, `POST /flui/feed`                         | Filhote e comida                      |
+| `PUT /flui/wear`, `PUT /flui/name`                     | Vestir e tirar (`itemId: null`), nome |
+
+- **Fonte da verdade:** a tabela `events`, uma linha por `eventId` e pessoa (chave primária). Não há
+  resumo guardado: as funções de `learning` recebem o livro inteiro, e um resumo repetiria as regras.
+- **Simultâneos:** todo pedido que grava trava a linha do usuário.
+- **Lote:** até 200 eventos, aplicados na ordem de `occurredAt`; a resposta vem na ordem do pedido,
+  com `applied`, `duplicate` ou `rejected` e o código. Reenviar não soma de novo. Com `guest: true`,
+  a conta que já tem nome de filhote fica com o dela.
+- **Horário:** `occurredAt` no futuro conta como agora; anterior a 30 dias conta como 30 dias atrás.
+- **Fuso:** IANA, `America/Sao_Paulo` se não informado. Um instante que ainda cai num dia já
+  estudado, no fuso em que ele foi contado, continua nesse dia.
+- **Versão da lição:** o servidor guarda as versões que publicou. Concluir é aceito em qualquer
+  versão. Resposta é corrigida pela versão enviada; versão desconhecida devolve `LESSON_CHANGED`.
+- **Revisão:** cada item conta uma vez por dia; antes do vencimento a agenda não anda.
+- **Histórias:** só são aceitas as que existem em `content/<curso>/stories/<slug>.json`.
+- **Meta semanal** sem escolha: 3 dias.
+- Gravar progresso: até 1200 pedidos por hora por conta (um lote conta como um) e 3000 por IP.
+
 ## Estrutura
 
 | Caminho                  | Conteúdo                                  |
 | ------------------------ | ----------------------------------------- |
 | `packages/contracts`     | Esquemas Zod e tipos do conteúdo e da API |
-| `packages/learning`      | Correção de respostas                     |
+| `packages/learning`      | Regras: correção, XP, revisão, loja       |
 | `packages/content-check` | Validador de `content/`                   |
 | `apps/api`               | API Fastify                               |
 | `apps/web`               | Site React com Vite                       |
