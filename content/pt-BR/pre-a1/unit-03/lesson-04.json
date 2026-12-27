@@ -1,0 +1,293 @@
+{
+  "id": "pt-BR-pre-a1-u03-l04",
+  "unitId": "pt-BR-pre-a1-u03",
+  "order": 4,
+  "title": "Revisión · Un trayecto en el centro",
+  "goal": "Localiza un lugar, sigue indicaciones y toma el bus correcto.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-BR-v045",
+      "target": "Com licença",
+      "pt": "Con permiso",
+      "example": "Com licença, onde fica a farmácia?",
+      "examplePt": "Con permiso, ¿dónde queda la farmacia?"
+    },
+    {
+      "id": "pt-BR-v046",
+      "target": "Onde fica?",
+      "pt": "¿Dónde queda?",
+      "example": "Onde fica a padaria?",
+      "examplePt": "¿Dónde queda la panadería?"
+    },
+    {
+      "id": "pt-BR-v052",
+      "target": "Fica longe",
+      "pt": "Queda lejos",
+      "example": "A farmácia fica longe.",
+      "examplePt": "La farmacia queda lejos."
+    },
+    {
+      "id": "pt-BR-v054",
+      "target": "Vire à direita",
+      "pt": "Gira a la derecha",
+      "example": "Vire à direita na esquina.",
+      "examplePt": "Gira a la derecha en la esquina."
+    },
+    {
+      "id": "pt-BR-v057",
+      "target": "O semáforo",
+      "pt": "El semáforo",
+      "example": "Vire à esquerda no semáforo.",
+      "examplePt": "Gira a la izquierda en el semáforo."
+    },
+    {
+      "id": "pt-BR-v061",
+      "target": "A parada",
+      "pt": "La parada",
+      "example": "A parada fica perto da padaria.",
+      "examplePt": "La parada queda cerca de la panadería."
+    },
+    {
+      "id": "pt-BR-v062",
+      "target": "Que linha é?",
+      "pt": "¿Qué línea es?",
+      "example": "Que linha é?",
+      "examplePt": "¿Qué línea es?"
+    },
+    {
+      "id": "pt-BR-v066",
+      "target": "Três",
+      "pt": "Tres",
+      "example": "A linha é três.",
+      "examplePt": "La línea es tres."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Mateo",
+          "target": "Com licença, onde fica a farmácia?",
+          "pt": "Con permiso, ¿dónde queda la farmacia?"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Siga reto e vire à esquerda no semáforo.",
+          "pt": "Sigue derecho y gira a la izquierda en el semáforo."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Fica longe?",
+          "pt": "¿Queda lejos?"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Não, fica perto. A parada do ônibus fica em frente.",
+          "pt": "No, queda cerca. La parada del bus queda enfrente."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Que linha é?",
+          "pt": "¿Qué línea es?"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "É a linha três.",
+          "pt": "Es la línea tres."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Obrigado!",
+          "pt": "¡Gracias!"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "De nada!",
+          "pt": "¡De nada!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Vire à esquerda no semáforo.",
+      "prompt": "¿Qué debes hacer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Girar a la derecha en el semáforo"
+        },
+        {
+          "id": "b",
+          "text": "Seguir derecho hasta la plaza"
+        },
+        {
+          "id": "c",
+          "text": "Girar a la izquierda en el semáforo"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Escucha la palabra que va después de «vire».",
+      "explain": "«Esquerda» es izquierda."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Un señor te dice: «Siga reto e vire à direita na esquina.» ¿Qué haces?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sigo derecho y giro a la derecha en la esquina"
+        },
+        {
+          "id": "b",
+          "text": "Giro a la izquierda en el semáforo"
+        },
+        {
+          "id": "c",
+          "text": "Sigo derecho y cruzo la calle"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Distingue «direita» de «esquerda».",
+      "explain": "«Siga reto» es «sigue derecho»; «vire à direita» es «gira a la derecha»."
+    },
+    {
+      "id": "s04",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Com licença",
+          "pt": "Con permiso"
+        },
+        {
+          "target": "Onde fica?",
+          "pt": "¿Dónde queda?"
+        },
+        {
+          "target": "Vire à direita",
+          "pt": "Gira a la derecha"
+        },
+        {
+          "target": "O semáforo",
+          "pt": "El semáforo"
+        },
+        {
+          "target": "A parada",
+          "pt": "La parada"
+        }
+      ],
+      "hint": "Relaciona cada expresión con su significado.",
+      "explain": "«Vire à direita» es «gira a la derecha» y «a parada» es la parada."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Onde fica?",
+      "pt": "¿Dónde queda?",
+      "note": "Recuerda: el lugar va con su artículo: onde fica a padaria? onde fica a farmácia?"
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "¿La parada queda cerca?",
+      "tokens": [
+        "perto",
+        "parada",
+        "A",
+        "fica"
+      ],
+      "answers": [
+        [
+          "A",
+          "parada",
+          "fica",
+          "perto"
+        ]
+      ],
+      "hint": "Empieza con el artículo y la parada.",
+      "explain": "«Fica perto» indica que el lugar queda cerca."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Escribe en portugués: «¿Qué línea es?».",
+      "accepted": [
+        "Que linha é?",
+        "Que linha é",
+        "Qual é a linha?",
+        "Qual é a linha",
+        "Qual linha é?",
+        "Qual linha é",
+        "Que linha é essa?",
+        "Que linha é essa"
+      ],
+      "hint": "Recuerda la pregunta que aprendiste para saber la línea del bus.",
+      "explain": "«Que linha é?» pregunta qué línea de bus es."
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "Quieres saber qué línea de bus pasa por la parada. ¿Qué preguntas?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Onde fica a farmácia?"
+        },
+        {
+          "id": "b",
+          "text": "Que linha é?"
+        },
+        {
+          "id": "c",
+          "text": "Fica longe?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Piensa en el número del bus.",
+      "explain": "«Que linha é?» pregunta la línea del bus."
+    },
+    {
+      "id": "s09",
+      "type": "speak",
+      "target": "Com licença, onde fica a parada?",
+      "pt": "Con permiso, ¿dónde queda la parada?",
+      "hint": "Empieza con «Com licença» y sube la voz al final de la pregunta.",
+      "explain": "«Onde fica a parada?» pregunta dónde queda la parada del bus."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Repaso de sonidos de la unidad",
+      "body": "La r inicial de «rua» y «reto» es fuerte. La nh de «linha» suena como ñ. En «avisar», la s entre vocales vibra en la garganta, como un zumbido. La o final suena como u."
+    },
+    {
+      "id": "s11",
+      "type": "listen",
+      "target": "A linha é três. A parada fica em frente.",
+      "prompt": "¿Qué información da la persona?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La línea es tres y la parada queda enfrente"
+        },
+        {
+          "id": "b",
+          "text": "La línea es dos y la parada queda lejos"
+        },
+        {
+          "id": "c",
+          "text": "La parada queda en la esquina"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha el número y el lugar que se mencionan.",
+      "explain": "«É a linha três» indica la línea y «fica em frente» indica el lugar."
+    }
+  ]
+}
