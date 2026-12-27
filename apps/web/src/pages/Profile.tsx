@@ -129,7 +129,8 @@ export function RegisterPage() {
   const navigate = useNavigate();
   const pending = codeRequest('register');
   const [initial] = useState(pending.read);
-  // O estado real do envio do que foi feito como visitante.
+  // O estado real do envio do que foi feito como visitante; sem nada feito, a tela não fala disso.
+  const [carried, setCarried] = useState(false);
   const sync = useSyncState();
   const online = useOnline();
   const progress: VisitorProgressState =
@@ -145,8 +146,11 @@ export function RegisterPage() {
         onConfirm={api.confirmRegistration}
         initialRequest={initial}
         onRequestChange={pending.save}
-        progressState={progress}
-        onSuccess={({ user }) => signIn(user)}
+        {...(carried && { progressState: progress })}
+        onSuccess={({ user }) => {
+          setCarried(guestStore.unsent() > 0);
+          signIn(user);
+        }}
         onNavigateLogin={() => void navigate('/entrar')}
       />
     </Page>

@@ -146,6 +146,42 @@ describe('rotas do site', () => {
     expect(await title('Confirme seu e-mail')).toBeTruthy();
   });
 
+  it.each([
+    ['sem nada feito como visitante, não fala de envio', false],
+    ['com uma lição de visitante, conta o estado do envio', true],
+  ])('ao criar a conta %s', async (_, studied) => {
+    if (studied) hatch();
+    const user = { id: 'u9', email: 'voce@example.com', role: 'user' };
+    vi.mocked(fetch).mockImplementation(async (url, init) => {
+      const path = String(url);
+      if (path.endsWith('/progress/sync')) {
+        const { events } = JSON.parse(String(init!.body)) as { events: { eventId: string }[] };
+        return json({
+          results: events.map(({ eventId }) => ({ eventId, status: 'applied' })),
+        });
+      }
+      return json(path.endsWith('/session') ? { user } : { user });
+    });
+    localStorage.setItem(
+      'fluengo.request.register',
+      JSON.stringify({
+        requestId: 'a'.repeat(43),
+        email: 'voce@example.com',
+        deadline: Date.now() + 600_000,
+      }),
+    );
+    open('/criar-conta');
+    await title('Confirme seu e-mail');
+    fireEvent.change(screen.getByLabelText(/Código/), { target: { value: '123456' } });
+    fireEvent.change(screen.getByLabelText('Senha'), { target: { value: 'senha-de-teste-123' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Criar conta' }));
+    await title('Conta criada');
+    if (studied) {
+      expect(await screen.findByText(/progresso de visitante foi enviado/)).toBeTruthy();
+      expect(guestStore.unsent()).toBe(0);
+    } else expect(screen.queryByText(/progresso de visitante/)).toBeNull();
+  });
+
   it('com conta, o ninho vem da API', async () => {
     localStorage.setItem('fluengo.user', 'u1');
     vi.mocked(fetch).mockImplementation(async (url) =>
