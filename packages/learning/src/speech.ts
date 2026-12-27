@@ -245,7 +245,6 @@ function ptMinutes(words: Words): number | undefined {
 }
 
 function portugueseTimes(words: Words): string[] {
-  if (words.some((word) => ['real', 'reais', 'centavos'].includes(word))) return [];
   const keys: string[] = [];
   const add = (hour: number | undefined, minutes: number | undefined) => {
     if (hour !== undefined && minutes !== undefined) keys.push(clock(hour, minutes));
@@ -299,107 +298,77 @@ function portugueseTimes(words: Words): string[] {
   return keys;
 }
 
-function portuguesePrices(words: Words): string[] {
-  const keys: string[] = [];
-  const centsOnly = words.at(-1) === 'centavos';
-  const body = centsOnly ? words.slice(0, -1) : words;
-  if (body.length === 0) return keys;
-  const whole = parsePortuguese(body);
-  if (centsOnly) {
-    if (whole !== undefined && whole > 0) keys.push(`p:${whole}`);
-    else {
-      for (let at = 1; at < body.length - 1; at++) {
-        if (body[at] !== 'e') continue;
-        const reais = parsePortuguese(body.slice(0, at));
-        const cents = parsePortuguese(body.slice(at + 1));
-        if (reais !== undefined && reais >= 1 && cents !== undefined && cents > 0 && cents < 100) {
-          keys.push(`p:${reais * 100 + cents}`);
-        }
-      }
-    }
-    return keys;
-  }
-  if (whole !== undefined) {
-    keys.push(`p:${whole * 100}`);
-    return keys;
-  }
-  for (let at = 1; at < body.length - 1; at++) {
-    if (body[at] !== 'e') continue;
-    const reais = parsePortuguese(body.slice(0, at));
-    const cents = parsePortuguese(body.slice(at + 1));
-    if (reais !== undefined && reais >= 1 && cents !== undefined && cents > 0 && cents < 100) {
-      keys.push(`p:${reais * 100 + cents}`);
-    }
-  }
-  return keys;
+/** Centavos de um bloco de algarismos em reais: "12", "12,50", "12.50", "1.250,00", "2,000". */
+function centsOf(token: string): number | undefined {
+  const found =
+    /^(\d+|\d{1,3}(?:\.\d{3})+)(?:,(\d{1,2}))?$/.exec(token) ??
+    /^(\d+)\.(\d{1,2})$/.exec(token) ??
+    /^(\d{1,3}(?:,\d{3})+)$/.exec(token);
+  if (!found) return undefined;
+  const [, whole = '', fraction = ''] = found;
+  return Number(whole.replace(/[.,]/g, '')) * 100 + Number(fraction.padEnd(2, '0'));
 }
 
-function parsePortugueseAmount(words: Words): number | undefined {
-  if (words.length === 1 && /^\d+$/.test(words[0]!)) return Number(words[0]);
-  return parsePortuguese(words);
+/** Centavos de um número de reais dito antes da unidade, em algarismos ou por extenso. */
+function reaisOf(words: Words): number | undefined {
+  if (words.length === 1 && numeric.test(words[0]!)) return centsOf(words[0]!);
+  const value = parsePortuguese(words);
+  return value === undefined ? undefined : value * 100;
 }
 
-function moneyToken(reais: number, cents: number) {
-  return cents > 0 ? `${reais},${String(cents).padStart(2, '0')}` : String(reais);
+/** Os centavos depois do "e": de 1 a 99. */
+function centsPart(words: Words): number | undefined {
+  const [first = ''] = words;
+  const value =
+    words.length === 1 && /^\d{1,2}$/.test(first) ? Number(first) : parsePortuguese(words);
+  return value !== undefined && value > 0 && value < 100 ? value : undefined;
 }
 
-function takeCents(raw: string[], start: number): { cents: number; end: number } | undefined {
-  let found: { cents: number; end: number } | undefined;
-  const limit = Math.min(raw.length, start + 5);
-  for (let end = start + 1; end <= limit; end++) {
-    const value = parsePortugueseAmount(raw.slice(start, end));
-    if (value !== undefined && value > 0 && value < 100) {
-      let after = end;
-      if (raw[after] === 'centavos') after += 1;
-      found = { cents: value, end: after };
-    }
+/** "e <centavos> [centavos]" a partir de `at`; sem a palavra "centavos", "um" é artigo. */
+function centsAfter(raw: Words, at: number): { cents: number; end: number } | undefined {
+  if (raw[at] !== 'e') return undefined;
+  for (let end = Math.min(raw.length, at + 4); end > at + 1; end--) {
+    const part = raw.slice(at + 1, end);
+    const cents = centsPart(part);
+    if (cents === undefined) continue;
+    // "dez reais e dois reais" são duas quantias, não R$ 10,02.
+    if (raw[end] === 'reais' || raw[end] === 'real') return undefined;
+    if (raw[end] === 'centavos' || raw[end] === 'centavo') return { cents, end: end + 1 };
+    if (part[0] !== 'um' && part[0] !== 'uma') return { cents, end };
   }
-  return found;
+  return undefined;
 }
 
-/** Frases com real/reais/centavos viram uma quantia fechada; "real" adjetivo fica. */
-function normalizePortuguesePrices(raw: string[]): string[] {
+/**
+ * Toda quantia explícita vira um token `$<centavos>`, que nunca é lido como hora. "real",
+ * "reais" e "centavos" só contam logo depois de um número. O singular "real" só fecha "um"
+ * ou "1", no fim da frase ou antes dos centavos: no meio ele pode ser adjetivo ("um real
+ * problema") e fica como palavra, que ainda casa com R$ 1 (ver `portugueseAmounts`).
+ * Limite: "reais" depois de número é sempre moeda, mesmo em "dois reais perigos".
+ */
+function moneyTokens(raw: string[]): string[] {
   const out: string[] = [];
   let i = 0;
   while (i < raw.length) {
     const word = raw[i]!;
-    if (word === 'reais' || word === 'real') {
-      const next = raw[i + 1];
-      const centsInfo = next === 'e' ? takeCents(raw, i + 2) : undefined;
-      const closes = word === 'reais' || next === undefined || centsInfo !== undefined;
-      if (closes) {
-        let start = -1;
-        let amount: number | undefined;
-        for (let s = 0; s < out.length; s++) {
-          const value = parsePortugueseAmount(out.slice(s));
-          if (value !== undefined) {
-            start = s;
-            amount = value;
-            break;
-          }
-        }
-        if (start >= 0 && amount !== undefined) {
-          out.splice(start);
-          out.push(moneyToken(amount, centsInfo?.cents ?? 0));
-          i = centsInfo ? centsInfo.end : i + 1;
-          continue;
-        }
+    const isCents = word === 'centavos' || word === 'centavo';
+    if (isCents || word === 'reais' || word === 'real') {
+      // O maior número que termina aqui: "vinte e cinco", não só "cinco".
+      const start = out.findIndex((_, at) => reaisOf(out.slice(at)) !== undefined);
+      const number = start < 0 ? [] : out.slice(start);
+      let total = reaisOf(number);
+      let end = i + 1;
+      if (total !== undefined && isCents) total = total % 100 === 0 ? total / 100 : undefined;
+      else if (total !== undefined) {
+        const more = total % 100 === 0 ? centsAfter(raw, end) : undefined;
+        if (more) ({ end } = more);
+        const one = number.length === 1 && (number[0] === 'um' || number[0] === '1');
+        if (word === 'real' && !(one && (more || end === raw.length))) total = undefined;
+        else total += more?.cents ?? 0;
       }
-    } else if (word === 'centavos') {
-      let start = -1;
-      let cents: number | undefined;
-      for (let s = 0; s < out.length; s++) {
-        const value = parsePortugueseAmount(out.slice(s));
-        if (value !== undefined && value > 0) {
-          start = s;
-          cents = value;
-          break;
-        }
-      }
-      if (start >= 0 && cents !== undefined) {
-        out.splice(start);
-        out.push(moneyToken(Math.floor(cents / 100), cents % 100));
-        i += 1;
+      if (total !== undefined) {
+        out.splice(start, number.length, `$${total}`);
+        i = end;
         continue;
       }
     }
@@ -409,11 +378,34 @@ function normalizePortuguesePrices(raw: string[]): string[] {
   return out;
 }
 
+/**
+ * Quantias que um trecho sem moeda pode dizer: o cardinal ("doze" = R$ 12) ou, quando não é
+ * um cardinal, reais e centavos ("doze e cinquenta" = R$ 12,50; "vinte e cinco" é só 25).
+ */
+function portugueseAmounts(words: Words): string[] {
+  const whole = parsePortuguese(words);
+  if (whole !== undefined) return [`m:${whole * 100}`];
+  if (words.length === 2 && words[1] === 'real' && (words[0] === 'um' || words[0] === '1')) {
+    return ['m:100'];
+  }
+  const keys: string[] = [];
+  words.forEach((word, at) => {
+    if (word !== 'e') return;
+    const before = words.slice(0, at);
+    const reais = before.length === 1 && before[0] === '0' ? 0 : reaisOf(before);
+    const cents = centsPart(words.slice(at + 1));
+    if (reais !== undefined && cents !== undefined && reais % 100 === 0) {
+      keys.push(`m:${reais + cents}`);
+    }
+  });
+  return keys;
+}
+
 interface Language {
   code: LanguageCode;
   cardinal: Parse;
   times: (words: Words) => string[];
-  prices?: (words: Words) => string[];
+  amounts?: (words: Words) => string[];
   digit: (word: string) => number | undefined;
   minus: string;
   plus: string;
@@ -460,7 +452,7 @@ const languages: Record<LanguageCode, Language> = {
     code: 'pt',
     cardinal: parsePortuguese,
     times: portugueseTimes,
-    prices: portuguesePrices,
+    amounts: portugueseAmounts,
     digit: (word) => (word === 'meia' ? 6 : ptDigit.get(word)),
     minus: 'menos',
     plus: 'mais',
@@ -473,24 +465,18 @@ const languages: Record<LanguageCode, Language> = {
 const numeric = /^\d+(?:[.,:]\d+)*$/;
 
 function writtenPortuguese(token: string): string[] {
-  if (/^\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?$/.test(token)) {
-    const [whole = '0', fraction = ''] = token.split(',');
-    const reais = Number(whole.replaceAll('.', ''));
-    const cents = Number((fraction + '00').slice(0, 2));
-    const keys = [`p:${reais * 100 + cents}`];
-    if (cents === 0) keys.push(`c:${reais}`);
-    return keys;
+  const time = /^(\d{1,2}):(\d{2})$/.exec(token);
+  if (time) {
+    const [, hour, minutes] = time;
+    const key = clock(Number(hour), Number(minutes));
+    return minutes === '00' ? [key, `c:${Number(hour)}`] : [key];
   }
-  if (/^\d+[.,]\d{1,2}$/.test(token)) {
-    const [whole = '0', fraction = ''] = token.split(/[.,]/);
-    const reais = Number(whole);
-    const cents = Number((fraction + '00').slice(0, 2));
-    const keys = [`p:${reais * 100 + cents}`];
-    if (cents === 0 && !whole.startsWith('0')) keys.push(`c:${reais}`);
-    return keys;
-  }
+  const cents = centsOf(token);
+  if (cents === undefined) return [];
+  // "07" é dígito a dígito, não quantia.
+  const keys = /^0\d+$/.test(token) ? [] : [`m:${cents}`];
   if (/^\d+$/.test(token)) {
-    const keys = [`s:${token}`];
+    keys.push(`s:${token}`);
     if (token === '0' || !token.startsWith('0')) {
       keys.push(`c:${Number(token)}`);
       const minutes = token.slice(-2);
@@ -498,16 +484,8 @@ function writtenPortuguese(token: string): string[] {
         keys.push(clock(Number(token.slice(0, -2)), Number(minutes)));
       }
     }
-    return keys;
-  }
-  if (/^\d{1,3}([.,])\d{3}(\1\d{3})*$/.test(token)) {
-    return [`c:${Number(token.replace(/[.,]/g, ''))}`];
-  }
-  const time = /^(\d{1,2}):(\d{2})$/.exec(token);
-  if (!time) return [];
-  const [, hour, minutes] = time;
-  const key = clock(Number(hour), Number(minutes));
-  return minutes === '00' ? [key, `c:${Number(hour)}`] : [key];
+  } else if (cents % 100 === 0 && !token.startsWith('0')) keys.push(`c:${cents / 100}`);
+  return keys;
 }
 
 /** Leituras de um bloco de algarismos; sem leitura, só vale o texto idêntico. */
@@ -539,7 +517,7 @@ function written(token: string, language: Language): string[] {
 function spoken(words: Words, language: Language): string[] {
   if (words.length === 1 && numeric.test(words[0]!)) return written(words[0]!, language);
   const keys = language.times(words);
-  keys.push(...(language.prices?.(words) ?? []));
+  keys.push(...(language.amounts?.(words) ?? []));
   const cardinal = language.cardinal(words);
   if (cardinal !== undefined) keys.push(`c:${cardinal}`);
   if (words.length > 1) {
@@ -577,11 +555,18 @@ function spellDashes(value: string, { cardinal, minus }: Language): string {
 /** Sinais com significado viram palavras; os demais viram um marcador que só iguala a si mesmo. */
 function spellSymbols(value: string, language: Language): string {
   const { plus, percent, and, currency } = language;
-  const priced = value.replace(
-    /(?:R\$\s*|\$\s?)(\d+(?:[.,]\d+)*)(\s*(?:dollars?|pesos?|reais?)(?!\p{L}))?/giu,
-    (_match, amount: string, unit?: string) =>
-      language.code === 'pt' ? amount : `${amount} ${unit ?? currency[amount === '1' ? 0 : 1]}`,
-  );
+  // Em português só "R$" é moeda, e vira "reais" para `moneyTokens` não perder que é preço.
+  const priced =
+    language.code === 'pt'
+      ? value.replace(
+          /(?<!\p{L})R\$\s*(\d+(?:[.,]\d+)*)(\s*(?:reais|real)(?!\p{L}))?/giu,
+          '$1 reais',
+        )
+      : value.replace(
+          /\$\s?(\d+(?:[.,]\d+)*)(\s*(?:dollars?|pesos?)(?!\p{L}))?/giu,
+          (_match, amount: string, unit?: string) =>
+            `${amount} ${unit ?? currency[amount === '1' ? 0 : 1]}`,
+        );
   return spellDashes(priced, language)
     .replace(/%/g, ` ${percent} `)
     .replace(/\+/g, ` ${plus} `)
@@ -600,7 +585,7 @@ function tokens(value: string, language: Language): string[] {
   const raw = parts.flatMap((part, i) =>
     i % 2 === 1 ? [part] : stripAccents(normalize(part)).split(' ').filter(Boolean),
   );
-  return language.code === 'pt' ? normalizePortuguesePrices(raw) : raw;
+  return language.code === 'pt' ? moneyTokens(raw) : raw;
 }
 
 /** Maior trecho que diz um número, em palavras: cabe um telefone dígito a dígito. */
@@ -612,14 +597,35 @@ export function sameSpeech(target: string, transcript: string, course: CourseId)
   const heard = tokens(transcript, language);
   const seen = new Set<string>();
 
-  /** `a[i]` é algarismo e um trecho de `b` a partir de `j` diz o mesmo. */
+  /** `a[i]` é algarismo ou quantia e um trecho de `b` a partir de `j` diz o mesmo. */
   function number(a: Words, i: number, b: Words, j: number, next: (end: number) => boolean) {
-    if (!numeric.test(a[i]!)) return false;
-    const keys = new Set(written(a[i]!, language));
+    const token = a[i]!;
+    const money = token.startsWith('$');
+    if (!money && !numeric.test(token)) return false;
+    const keys = new Set(money ? [`m:${token.slice(1)}`] : written(token, language));
     for (let end = j + 1; end <= Math.min(b.length, j + longest); end++) {
       if (spoken(b.slice(j, end), language).some((key) => keys.has(key)) && next(end)) return true;
     }
     return false;
+  }
+
+  // Só no português: duas formas por extenso da mesma hora ("duas e meia", "2 e trinta").
+  const hours = (words: Words) =>
+    words.map((_, from) => {
+      const found: [end: number, keys: string[]][] = [];
+      for (let end = from + 1; end <= Math.min(words.length, from + longest); end++) {
+        const keys = language.times(words.slice(from, end));
+        if (keys.length > 0) found.push([end, keys]);
+      }
+      return found;
+    });
+  const [expectedHours, heardHours] =
+    language.code === 'pt' ? [hours(expected), hours(heard)] : [[], []];
+
+  function hour(i: number, j: number) {
+    return (expectedHours[i] ?? []).some(([endI, a]) =>
+      (heardHours[j] ?? []).some(([endJ, b]) => a.some((k) => b.includes(k)) && match(endI, endJ)),
+    );
   }
 
   function match(i: number, j: number): boolean {
@@ -632,20 +638,10 @@ export function sameSpeech(target: string, transcript: string, course: CourseId)
     return (
       (expected[i] === heard[j] && match(i + 1, j + 1)) ||
       number(expected, i, heard, j, (end) => match(i + 1, end)) ||
-      number(heard, j, expected, i, (end) => match(end, j + 1))
+      number(heard, j, expected, i, (end) => match(end, j + 1)) ||
+      hour(i, j)
     );
   }
 
-  if (expected.length > 0 && match(0, 0)) return true;
-  if (
-    language.prices &&
-    expected.length > 0 &&
-    heard.length > 0 &&
-    expected.every((token) => !numeric.test(token)) &&
-    heard.every((token) => !numeric.test(token))
-  ) {
-    const left = new Set(language.prices(expected));
-    return language.prices(heard).some((key) => left.has(key));
-  }
-  return false;
+  return expected.length > 0 && match(0, 0);
 }
