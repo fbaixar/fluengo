@@ -1,0 +1,262 @@
+{
+  "id": "en-es-a1-u05-l03",
+  "unitId": "en-es-a1-u05",
+  "order": 3,
+  "title": "¿Vamos?",
+  "goal": "Invitar a alguien, aceptar una invitación y rechazar con amabilidad.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-es-lets",
+      "target": "let's",
+      "pt": "vamos a… (invitación)",
+      "example": "Let's have lunch!",
+      "examplePt": "¡Vamos a almorzar!"
+    },
+    {
+      "id": "en-es-go-to-the-movies",
+      "target": "go to the movies",
+      "pt": "ir al cine",
+      "example": "I never go to the movies.",
+      "examplePt": "Nunca voy al cine."
+    },
+    {
+      "id": "en-es-on-saturday",
+      "target": "on Saturday",
+      "pt": "el sábado",
+      "example": "I don't work on Saturday.",
+      "examplePt": "No trabajo el sábado."
+    },
+    {
+      "id": "en-es-on-sunday",
+      "target": "on Sunday",
+      "pt": "el domingo",
+      "example": "See you on Sunday!",
+      "examplePt": "¡Nos vemos el domingo!"
+    },
+    {
+      "id": "en-es-would-you-like-to",
+      "target": "would you like to…?",
+      "pt": "¿te gustaría…? (invitación a hacer algo)",
+      "example": "Would you like to swim?",
+      "examplePt": "¿Te gustaría nadar?"
+    },
+    {
+      "id": "en-es-sounds-good",
+      "target": "sounds good",
+      "pt": "suena bien, buena idea",
+      "example": "At seven? Sounds good!",
+      "examplePt": "¿A las siete? ¡Suena bien!"
+    },
+    {
+      "id": "en-es-sorry",
+      "target": "sorry",
+      "pt": "lo siento, perdón",
+      "example": "Sorry, I can't go.",
+      "examplePt": "Lo siento, no puedo ir."
+    },
+    {
+      "id": "en-es-im-busy",
+      "target": "I'm busy",
+      "pt": "estoy ocupado, estoy ocupada",
+      "example": "I'm busy right now.",
+      "examplePt": "Estoy ocupada ahora mismo."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Let's go to the movies!",
+      "pt": "¡Vamos al cine!",
+      "note": "“Let's” invita a alguien a hacer algo contigo. El verbo va justo después."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Would you like to go to the movies on Saturday?",
+      "pt": "¿Te gustaría ir al cine el sábado?",
+      "note": "Ya ofreces cosas: “Would you like a coffee?”. Para invitar a una acción, pon “to” y el verbo."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "Sounds good!",
+      "pt": "¡Suena bien!",
+      "note": "Forma informal de aceptar una invitación."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "Sorry, I'm busy on Saturday.",
+      "pt": "Lo siento, estoy ocupado el sábado. / Lo siento, estoy ocupada el sábado."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Can you go on Sunday?",
+      "pt": "¿Puedes ir el domingo?",
+      "note": "“Can” también dice que algo es posible: aquí es «poder»."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "On para el día",
+      "body": "Con el día de la semana, usa “on”: “on Saturday”. Con la hora, usa “at”: “at seven”. En inglés, los días de la semana van en mayúscula."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Un no amable",
+      "body": "Rechazar una invitación solo con “No” puede sonar brusco. Di “Sorry, I'm busy.” Si quieres ir otro día, sugiere: “Can you go on Sunday?”."
+    },
+    {
+      "id": "s08",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Paula",
+          "target": "Hi, Andrés! Would you like to go to the movies on Saturday?",
+          "pt": "¡Hola, Andrés! ¿Te gustaría ir al cine el sábado?"
+        },
+        {
+          "speaker": "Andrés",
+          "target": "Sorry, I'm busy on Saturday. Can you go on Sunday?",
+          "pt": "Lo siento, estoy ocupado el sábado. ¿Puedes ir el domingo?"
+        },
+        {
+          "speaker": "Paula",
+          "target": "Yes, I can. What time?",
+          "pt": "Sí. ¿A qué hora?"
+        },
+        {
+          "speaker": "Andrés",
+          "target": "At six thirty?",
+          "pt": "¿A las seis y media?"
+        },
+        {
+          "speaker": "Paula",
+          "target": "Sounds good! See you on Sunday.",
+          "pt": "¡Suena bien! Nos vemos el domingo."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Let's go to the supermarket on Sunday.",
+      "prompt": "¿Cuál es la invitación?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ir al supermercado el domingo."
+        },
+        {
+          "id": "b",
+          "text": "Ir al supermercado el sábado."
+        },
+        {
+          "id": "c",
+          "text": "Ir al cine el domingo."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha el lugar y después el día.",
+      "explain": "El lugar es “the supermarket”, y “on Sunday” es el domingo."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Completa: “I have lunch at home ___ Saturday.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "at"
+        },
+        {
+          "id": "b",
+          "text": "in"
+        },
+        {
+          "id": "c",
+          "text": "on"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Fíjate si después del espacio viene una hora, una ciudad o un día.",
+      "explain": "Con día de la semana, usa “on”."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "Un amigo dice “Let's go to the movies!”. Quieres rechazar con amabilidad. ¿Qué respondes?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sounds good!"
+        },
+        {
+          "id": "b",
+          "text": "Sorry, I'm busy."
+        },
+        {
+          "id": "c",
+          "text": "Nice to meet you."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Piensa en qué le dirías a un amigo para no sonar brusco.",
+      "explain": "“Sorry” suaviza el rechazo, e “I'm busy” da la razón."
+    },
+    {
+      "id": "s12",
+      "type": "order",
+      "pt": "¿Te gustaría almorzar el sábado?",
+      "tokens": [
+        "lunch",
+        "like",
+        "on",
+        "would",
+        "to",
+        "Saturday",
+        "you",
+        "have"
+      ],
+      "answers": [
+        ["would", "you", "like", "to", "have", "lunch", "on", "Saturday"],
+        ["on", "Saturday", "would", "you", "like", "to", "have", "lunch"]
+      ],
+      "hint": "Empieza la invitación como quien ofrece algo. La acción necesita una palabra antes.",
+      "explain": "“Would you like to” invita, “have lunch” es la acción, y el día va con “on”."
+    },
+    {
+      "id": "s13",
+      "type": "type",
+      "pt": "¡Vamos al cine el domingo!",
+      "accepted": [
+        "Let's go to the movies on Sunday!",
+        "Let's go to the movie theater on Sunday!",
+        "Let us go to the movies on Sunday!",
+        "Let us go to the movie theater on Sunday!",
+        "On Sunday, let's go to the movies!",
+        "On Sunday, let's go to the movie theater!",
+        "Let's go see a movie on Sunday!",
+        "Let's watch a movie on Sunday!",
+        "Let's see a movie on Sunday!"
+      ],
+      "hint": "La invitación empieza con una sola palabra. Recuerda qué va antes del día.",
+      "explain": "“Let's” hace la invitación, y “on” acompaña al día."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Sounds good! See you on Saturday.",
+      "pt": "¡Suena bien! Nos vemos el sábado.",
+      "hint": "Haz sonar el final de “sounds” y la “t” rápida de “Saturday”, como en “water”.",
+      "explain": "Aceptas la invitación y confirmas el día."
+    }
+  ]
+}
