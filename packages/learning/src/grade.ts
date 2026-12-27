@@ -34,6 +34,27 @@ export function gradeText(
 
 const verdict = (ok: boolean): Grade => (ok ? 'correct' : 'incorrect');
 
+/** Cada peça só pode ser usada quantas vezes aparece; a sequência é comparada peça a peça. */
+function gradeOrder(
+  available: readonly string[],
+  answers: readonly (readonly string[])[],
+  given: readonly string[],
+): Grade {
+  const left = [...available];
+  for (const token of given) {
+    const at = left.indexOf(token);
+    if (at < 0) return 'incorrect';
+    left.splice(at, 1);
+  }
+  const matches = (same: (a: string, b: string) => boolean) =>
+    answers.some(
+      (answer) => answer.length === given.length && answer.every((t, i) => same(t, given[i]!)),
+    );
+  if (matches((a, b) => normalize(a) === normalize(b))) return 'correct';
+  const plain = (token: string) => stripAccents(normalize(token));
+  return matches((a, b) => plain(a) === plain(b)) ? 'accent' : 'incorrect';
+}
+
 export function gradeStep(step: Step, answer: Answer): Grade | 'skipped' {
   if (step.type !== answer.type) {
     throw new Error(`Resposta "${answer.type}" não serve para o passo "${step.type}".`);
@@ -44,8 +65,7 @@ export function gradeStep(step: Step, answer: Answer): Grade | 'skipped' {
       return verdict((answer as { optionId: string }).optionId === step.answerId);
     case 'order': {
       const { tokens } = answer as Extract<Answer, { type: 'order' }>;
-      const accepted = step.answers.map((sequence) => sequence.join(' '));
-      return gradeText(tokens.join(' '), accepted).result;
+      return gradeOrder(step.tokens, step.answers, tokens);
     }
     case 'type':
       return gradeText((answer as Extract<Answer, { type: 'type' }>).text, step.accepted).result;

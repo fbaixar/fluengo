@@ -53,6 +53,35 @@ describe('gradeStep', () => {
     expect(gradeStep(order, { type: 'order', tokens: ['Ana', 'am', 'I'] })).toBe('incorrect');
   });
 
+  it.each([
+    ['fundidos em um', ["I'm Ana"]],
+    ['fundidos em parte', ['I am', 'Ana']],
+    ['repetidos', ['I', 'am', 'Ana', 'Ana']],
+    ['que não existem', ['I', 'am', 'Bia']],
+  ])('recusa em order tokens %s', (_name, tokens) => {
+    expect(gradeStep(step('order'), { type: 'order', tokens })).toBe('incorrect');
+  });
+
+  it('respeita a quantidade de cada token', () => {
+    const twice = {
+      ...sampleSteps.order,
+      tokens: ['bye', 'bye', 'you'],
+      answers: [['bye', 'you', 'bye']],
+    } as Step;
+    expect(gradeStep(twice, { type: 'order', tokens: ['bye', 'you', 'bye'] })).toBe('correct');
+    const once = { ...twice, tokens: ['bye', 'you'] } as Step;
+    expect(gradeStep(once, { type: 'order', tokens: ['bye', 'you', 'bye'] })).toBe('incorrect');
+  });
+
+  it('avisa sobre acento em order quando há as duas peças', () => {
+    const accents = {
+      ...sampleSteps.order,
+      tokens: ['si', 'claro', 'sí'],
+      answers: [['sí', 'claro']],
+    } as Step;
+    expect(gradeStep(accents, { type: 'order', tokens: ['si', 'claro'] })).toBe('accent');
+  });
+
   it('corrige type', () => {
     expect(gradeStep(step('type'), { type: 'type', text: 'Hi!' })).toBe('correct');
   });
