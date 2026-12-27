@@ -1,0 +1,113 @@
+# Português do Brasil para colombianos
+
+Curso de português do Brasil (`pt-BR`) para quem fala espanhol colombiano (`es-CO`): 4 unidades de Pré-A1 e 6 unidades de A1, com 4 lições cada. A quarta lição de cada unidade é revisão e não traz conteúdo novo.
+
+O aluno entende rápido por causa da proximidade entre as línguas, então o curso avança depressa em compreensão e insiste no que engana: som, falsos amigos e diferenças de uso. Tudo que é instrução para o aluno (títulos, objetivos, enunciados, dicas, `hint`, `explain` e `note`) fica em espanhol colombiano, com `tú`. `target` é português; `pt` e `examplePt` são espanhol colombiano. Nomes de pessoas, cidades e países não contam como item novo.
+
+## Critérios de progressão
+
+- Cada lição nova apresenta de 5 a 8 itens novos. A revisão recombina o que já foi ensinado em outra situação.
+- Pré-A1: situações curtas e concretas, presente do indicativo, você, artigo com nomes, contrações básicas e ter no lugar de haver.
+- A1: a gente, gostar de, rotina, serviços, saúde e tempo livre, sempre com contraste de som e de uso.
+- Como o aluno já lê espanhol, a compreensão escrita avança mais depressa do que a produção e a pronúncia.
+
+## Som e contraste: fio condutor
+
+- Vogais nasais (`ão`, `õe`, `ã`, `em`, `im`): `pão`, `não`, `põe`, `mãe`, `amanhã`, `bem`, `dinheiro`.
+- `lh` como `y`/`ll` suave (`trabalho`, `barulho`, `grelhado`) e `nh` como `ñ` (`dinheiro`, `amanhã`, `minha`).
+- Vogais abertas e fechadas: `avó` (aberta) e `avô` (fechada) mudam o sentido.
+- `z` e `s` sonoros entre vogais (`prazer`, `casa`, `usa`, `vezes`), diferentes do `s` sordo do espanhol.
+- `j` e `g` antes de `e`/`i` como a `j` francesa (`já`, `hoje`, `jejum`, `agência`), não a `j` do espanhol.
+- `r` inicial forte (`rua`, `reunião`), `t` e `d` antes de `i` (`dinheiro`, `camiseta`, `remédio`) e `o` final reduzido a `u`.
+- Falsos amigos: `esquisito` (raro), `vaso` (jarrón), `oficina` (taller), `apelido` (apodo), `embaraçada` (avergonzada), `polvo` (pulpo), `escritório` (oficina/despacho), `sobrenome` (apellido).
+- Gramática de uso: `você` e `a gente`, contrações (`no`, `na`, `do`, `da`, `pelo`, `pela`), `gostar de`, dias da semana com `-feira`, artigo com nomes e `ter` no lugar de `haber`.
+
+## Pré-A1 · 1 · Primeiros contatos
+
+| Lição | Objetivo | Itens | Gramática | Som | Contraste com o espanhol | Contexto brasileiro |
+|---|---|---|---|---|---|---|
+| 1 | Cumprimente e pergunte como alguém está. | oi, olá, tudo bem?, bem, obrigado, obrigada, prazer, tchau | Saudação e resposta curta | `o` final em `u`; `z` sonoro de `prazer` | `tudo bem?` como saudação; `obrigado`/`obrigada` varia com quem fala | Elevador de um prédio em São Paulo |
+| 2 | Apresente-se, pergunte o nome e diga de onde é. | meu nome é, qual é o seu nome?, sou da Colômbia, sou do Brasil, moro em, também, e você?, até logo | `você` com verbo na 3ª pessoa; `de` + artigo (`da`, `do`); artigo com nomes | `l` final em `u` (`Brasil`, `qual`); nasal de `muito` | artigo antes de nomes e países (`a Ana`, `o Brasil`); `você` não é `tú` nem `usted` | Escritório em Belo Horizonte |
+| 3 | Pergunte de onde é alguém e fale de trabalho e estudo. | de onde você é?, eu trabalho no escritório, estudo na faculdade, qual é o seu sobrenome?, meu apelido é… | `no`/`na` = `em` + artigo; presente em `-o` | `lh` de `trabalho` como `y`/`ll` suave | `escritório` é oficina/despacho e `oficina` é taller; `apelido` é apodo e `sobrenome` é apellido | Coworking em Curitiba |
+| 4 · Revisão | Apresente-se e conheça um colega no primeiro dia de trabalho. | oi, tudo bem?, prazer, meu nome é, qual é o seu nome?, sou da Colômbia, qual é o seu sobrenome?, até logo | `você`, `no`/`na`, `de` + artigo | `o` final, `lh`, `z` sonoro | apresentação e falsos amigos de trabalho | Primeiro dia em uma empresa em Porto Alegre |
+
+## Pré-A1 · 2 · No café e na feira
+
+| Lição | Objetivo | Itens | Gramática | Som | Contraste com o espanhol | Contexto brasileiro |
+|---|---|---|---|---|---|---|
+| 1 | Peça um café da manhã e pergunte o preço. | bom dia, pão de queijo, café com leite, suco de laranja, sem açúcar, não, por favor, quanto custa? | `sem` + substantivo; pedido com `por favor` | `ão` nasal de `pão` e `não`; `o` final | `pão` não é `pan`; `suco` é o uso comum, não `jugo`; `padaria` | Padaria em Recife |
+| 2 | Compre frutas na feira e escolha a forma de pagamento. | feira, um quilo de tomate, meio quilo de banana, está caro, mais barato?, em dinheiro, no cartão | quantidade com `de`; `no` = `em` + `o` | `nh` de `dinheiro` como `ñ`; `d` antes de `i` (`dj` no Rio e em São Paulo) | `feira` é mercado ao ar livre; `cartão` é tarjeta, não cartón | Feira livre em Salvador |
+| 3 | Descreva um problema no carro e combine o conserto. | um barulho esquisito, a oficina, o mecânico, pode olhar?, amanhã de manhã, sem problema, de nada, já | `estar com` + problema; `pode` + infinitivo | `nh` e `ã` de `amanhã`; `lh` de `barulho`; `j` de `já` | `esquisito` é raro, não exquisito; `amanhã` é o dia seguinte e `de manhã` é a manhã do dia | Oficina mecânica em Manaus |
+| 4 · Revisão | Resolva pedidos e pagamentos em uma manhã de sábado. | bom dia, pão de queijo, café com leite, quanto custa?, um quilo de tomate, no cartão, um barulho esquisito, amanhã de manhã | pedidos, quantidades e `pode` + infinitivo | `ão`, `nh`, `lh`, `d` antes de `i`, `o` final | falsos amigos de comida e de oficina; formas de pagamento | Bairro em Fortaleza |
+
+## Pré-A1 · 3 · Na rua e no ônibus
+
+| Lição | Objetivo | Itens | Gramática | Som | Contraste com o espanhol | Contexto brasileiro |
+|---|---|---|---|---|---|---|
+| 1 | Peça uma informação na rua. | com licença, onde fica?, a farmácia, a padaria, a praça, fica perto, fica longe | `onde fica?`; `fica` + adjetivo | `r` inicial forte de `rua` | `onde fica?` para lugar fixo; `perto` e `longe` | Centro de Goiânia |
+| 2 | Entenda e dê direções a pé. | siga reto, vire à direita, vire à esquerda, atravesse a rua, o semáforo, a esquina, fica em frente | imperativo com `você`; `à direita`/`à esquerda` | `r` inicial e `rr`; vogais abertas de `direita`/`esquerda` | `direita` e `esquerda` não são `derecha` e `izquierda`; `reto` | Caminhada no centro de Campinas |
+| 3 | Use o ônibus e pergunte onde descer. | o ônibus, a parada, que linha é?, esse passa no centro?, pode me avisar?, eu desço aqui, o ponto final | demonstrativo `esse`; `pode me avisar?` | `s` sonoro de `passa`; `ô` fechado de `ônibus` | `ônibus` não é `bus`; `parada` é parada/paradero; `ponto final` é terminal | Terminal de ônibus em Natal |
+| 4 · Revisão | Localize um endereço e tome o ônibus certo. | com licença, onde fica?, fica longe, vire à direita, o semáforo, a parada, que linha é?, pode me avisar? | perguntas com `você` e imperativo | `r` inicial, `s` sonoro, `o` final | falsos amigos de endereço e transporte | Trajeto em Florianópolis |
+
+## Pré-A1 · 4 · Horas, dias e combinados
+
+| Lição | Objetivo | Itens | Gramática | Som | Contraste com o espanhol | Contexto brasileiro |
+|---|---|---|---|---|---|---|
+| 1 | Pergunte e diga as horas. | que horas são?, é uma hora, são duas horas, e meia, em ponto, da manhã, da noite | `ser` no singular e no plural; `da` = `de` + `a` | `h` mudo de `hora`; nasal de `meia` | `são duas horas`; `é uma hora`; `e meia` | Recepção de consultório em Campo Grande |
+| 2 | Fale dos dias da semana e marque um compromisso. | segunda-feira, terça-feira, quarta-feira, quinta-feira, sexta-feira, sábado, domingo | artigo com dia (`na segunda-feira`, `no sábado`); `de … a …` | nasal de `segunda`; vogal aberta de `sábado`; `o` final | dias com `-feira` e femininos; `sábado` e `domingo` sem `-feira` | Agenda de uma clínica em Brasília |
+| 3 | Combine um horário e avise que vai atrasar. | pode ser?, às três, às cinco e meia, eu chego, estou atrasado, estou atrasada, já estou indo, desculpa | `estar` + adjetivo com gênero; `às` = `a` + `as`; `ir` + gerúndio | `j` de `já`; nasal de `indo`; `s` sonoro de `atrasado` | `atrasado`/`atrasada` varia com quem fala; `desculpa`; `já` | Encontro de trabalho em Vitória |
+| 4 · Revisão | Remarque um compromisso. | que horas são?, é uma hora, são três horas, e meia, segunda-feira, quarta-feira, pode ser?, estou atrasado, desculpa | horas, dias e `estar atrasado` | `h` mudo, nasal de `segunda`, `j` de `já` | dias com `-feira` e artigo; horas com `ser` | Recepção de consultório em Vitória |
+
+## A1 · 1 · Casa e família
+
+| Lição | Objetivo | Itens | Gramática | Som | Contraste com o espanhol | Contexto brasileiro |
+|---|---|---|---|---|---|---|
+| 1 | Apresente a família e diga quem faz o quê em casa. | minha mãe, meu pai, minha irmã, meus irmãos, minha avó, meu avô, a gente, põe a mesa | possessivos (`meu`/`minha`); `a gente` + verbo na 3ª pessoa do singular | vogal aberta de `avó` e fechada de `avô`; `ã` de `mãe`/`irmã`; `õe` de `põe` | `avó` e `avô` mudam de sentido pela vogal; `a gente` é `nosotros` com verbo singular; `meus irmãos` inclui irmãs | Almoço de domingo em Uberlândia |
+| 2 | Descreva uma pessoa e a roupa dela. | ele é alto, ela é baixa, cabelo comprido, cabelo curto, usa óculos, camiseta azul, sapato | `ser` + adjetivo com concordância; `usar` + roupa | `s` sonoro de `usa` e `camiseta`; `t` antes de `i` em `camiseta` | `cabelo` é cabelo/pelo; `óculos` é sempre plural; `sapato` | Festa de aniversário em São Luís |
+| 3 | Mostre a casa e os objetos. | a sala, a cozinha, o quarto, o banheiro, o copo, o vaso de flores, a chave | artigo definido; `no`/`na`, `do`/`da` | `z` sonoro de `vaso`; `ch` de `chave`; `o` final | `vaso` é jarrón/florero e `copo` é vaso de beber; `banheiro` é baño; `chave` é llave | Apartamento em Campinas |
+| 4 · Revisão | Receba visitas e apresente a casa e a família. | minha mãe, meu pai, meus irmãos, a gente, o copo, o vaso, a chave, usa óculos | possessivos, `a gente`, `no`/`na`, `do`/`da` | `avó`/`avô`, `nh` de `minha`, `s` sonoro | falsos amigos de casa e pronúncia | Visita de colegas em Campinas |
+
+## A1 · 2 · Comida e compras
+
+| Lição | Objetivo | Itens | Gramática | Som | Contraste com o espanhol | Contexto brasileiro |
+|---|---|---|---|---|---|---|
+| 1 | Peça um prato e uma bebida no restaurante. | o cardápio, o prato do dia, arroz com feijão, peixe grelhado, polvo, para beber, sem gelo, a conta | pedido com `para` + infinitivo; `sem` + substantivo | `lh` de `grelhado`; `v` de `polvo`; `o` final | `polvo` é pulpo (polvo em espanhol é pó/poeira); `cardápio` é menú; `peixe` é pez/pescado | Restaurante em Florianópolis |
+| 2 | Faça compras no supermercado e use `ter` no lugar de `haber`. | tem leite?, não tem, só tem integral, tem bastante, falta pão?, o corredor, a prateleira | `ter` impessoal (`tem` = hay); `falta` impessoal | nasal de `tem`; `o` final | `tem` traduz `hay`; `só` é solo/solamente; `prateleira` é estante; `corredor` | Supermercado em Londrina |
+| 3 | Pague a conta e confira o troco. | o caixa, o cartão, o troco, em débito, em crédito, em duas vezes, está certo, faltou | `em` + forma de pagamento; `em duas vezes` | `x` de `caixa` como `ch`; `z` sonoro de `vezes`; `o` final | `cartão` é tarjeta, não cartón; `troco` é cambio/vuelto; `vezes` é veces | Caixa de mercado em Belo Horizonte |
+| 4 · Revisão | Almoce e pague a conta. | o cardápio, peixe grelhado, polvo, para beber, a conta, o cartão, o troco, em duas vezes | pedidos, `ter` impessoal e pagamento | `lh` de `grelhado`, `z` de `vezes`, `o` final | `polvo`, `cardápio`, `cartão` | Restaurante em Belo Horizonte |
+
+## A1 · 3 · Trabalho e estudo
+
+| Lição | Objetivo | Itens | Gramática | Som | Contraste com o espanhol | Contexto brasileiro |
+|---|---|---|---|---|---|---|
+| 1 | Fale da rotina de trabalho. | acordo cedo, começo às nove, tenho reunião, almoço fora, saio às seis, volto para casa, estudo à noite | presente regular na 1ª pessoa; `ter`; `às` + horas | nasal de `reunião`; `almoço` com `ç`; `o` final | `acordar` é despertar, não recordar; `reunião` é reunión; `escritório` é oficina/despacho | Escritório em Brasília |
+| 2 | Fale do que gosta no trabalho e nos estudos. | gosto de, não gosto de, prefiro, trabalho em equipe, atendo clientes, meus colegas, hoje | `gostar de` + substantivo ou infinitivo; `prefiro` + infinitivo | `j` de `hoje` como `j` francesa; `g` de `gosto`; `lh` de `trabalho` | `gostar de` exige `de`; `hoje` é hoy; `equipe` é equipo; `atendo` é atiendo | Startup em Natal |
+| 3 | Fale de estudos e cursos. | a aula, a prova, o trabalho em grupo, o prazo, a bolsa de estudos, o curso, as tarefas | artigo e plural simples; `fazer um curso` | `l` vocalizado em `u` em `bolsa`; `z` sonoro de `prazo`; `o` final | `aula` é clase (não a sala); `prova` é examen/prueba; `prazo` é plazo | Campus em Ouro Preto |
+| 4 · Revisão | Organize um dia de trabalho e de estudo. | acordo cedo, tenho reunião, gosto de, trabalho em equipe, atendo clientes, a aula, a prova, o prazo | presente na 1ª pessoa, `gostar de`, horas | `ão` de `reunião`, `j` de `hoje`, `lh` de `trabalho` | `acordar`/`recordar`, `escritório`/`oficina`, `gostar de` | Rotina em Vitória |
+
+## A1 · 4 · Cidade e serviços
+
+| Lição | Objetivo | Itens | Gramática | Som | Contraste com o espanhol | Contexto brasileiro |
+|---|---|---|---|---|---|---|
+| 1 | Peça ajuda no banco e no correio. | a agência bancária, o caixa eletrônico, sacar dinheiro, depositar, enviar uma encomenda, o CEP, o endereço | `preciso de` + substantivo; `para` + infinitivo | `g` antes de `e` em `agência` como `j`; `x` de `caixa`; `ç` de `endereço` | `agência` é sucursal; `caixa eletrônico` é cajero automático; `CEP` é código postal; `encomenda` é paquete | Correios e banco em Belém |
+| 2 | Peça informações em uma farmácia. | a farmácia, o remédio, a receita, o comprimido, de quanto em quanto tempo?, três vezes ao dia, depois do almoço, precisa de receita? | `de … em …`; `ao` = `a` + `o`; `precisa de` | `d` antes de `i` em `remédio`; `z` sonoro de `vezes`; `o` final | `remédio` é medicamento; `receita` é receta; `comprimido` é pastilla | Farmácia em João Pessoa |
+| 3 | Explique como chegar a um lugar usando `pelo`. | passa pelo centro?, vira à direita, segue pela avenida, fica ao lado do banco, cruza a praça, perto daqui, a avenida | `pelo`/`pela` = `por` + artigo; `ao lado de`; imperativo com `você` | `z` sonoro de `cruza`; `v` de `avenida`; `o` final | `pelo`/`pela` é contração obrigatória; `ao lado de`; `avenida` | Centro de Aracaju |
+| 4 · Revisão | Resolva serviços no centro. | a agência bancária, o caixa eletrônico, sacar dinheiro, o remédio, a receita, três vezes ao dia, passar pelo centro, ao lado do banco, o endereço | `no`/`na`, `do`/`da`, `pelo`/`pela`; `preciso de` | `g` antes de `e`/`i`, `z`/`s` sonoro, `o` final | `pelo`/`pela`, `caixa eletrônico`, `endereço`/`CEP` | Manhã de recados no centro de Aracaju |
+
+## A1 · 5 · Saúde e bem-estar
+
+| Lição | Objetivo | Itens | Gramática | Som | Contraste com o espanhol | Contexto brasileiro |
+|---|---|---|---|---|---|---|
+| 1 | Explique sintomas no consultório. | não estou me sentindo bem, estou com dor de cabeça, estou com febre, estou gripado, estou gripada, desde ontem, preciso de um atestado? | `estar com` + sintoma; adjetivo com gênero (`gripado`/`gripada`); `desde` | nasal de `bem` e `ontem`; `d` antes de `e` em `desde`; `o` final | `estou com` traduz `tengo`; `gripado`/`gripada` é resfriado/a; `atestado` é constancia/incapacidad | Consultório em Cuiabá |
+| 2 | Marque uma consulta. | marcar consulta, a consulta, a médica, o convênio, o exame, o jejum, a recepção | `marcar` e `ter consulta`; `pelo convênio` | `j` de `jejum` como `j` francesa; nasal de `convênio`; `x` de `exame` | `convênio` é convenio/plan de salud; `exame` é examen; `jejum` é ayuno | Recepção de clínica em Teresina |
+| 3 | Fale de gravidez e de situações constrangedoras. | estou grávida, a gravidez, o bebê, fico embaraçada, fico embaraçado, esqueci o exame, não faz mal, pode ficar tranquila | `ficar` + adjetivo com gênero; `não faz mal` | `z` final de `gravidez`; `qu` de `tranquila`; `o` final | `embaraçada` é avergonzada, não embarazada (`grávida`); `fico` é me pongo/me quedo; `não faz mal` | Consulta em Maceió |
+| 4 · Revisão | Conte como foi a consulta. | não estou me sentindo bem, estou com dor de cabeça, estou gripada, desde ontem, marcar consulta, o exame, estou grávida, fico embaraçada | `estar com`, `ficar` + adjetivo, `desde` | nasal de `bem` e `ontem`; `x` com som de `z` em `exame`; `o` final | `embaraçada`/`grávida`, `estar com` | Retorno ao consultório em Maceió |
+
+## A1 · 6 · Tempo livre e planos
+
+| Lição | Objetivo | Itens | Gramática | Som | Contraste com o espanhol | Contexto brasileiro |
+|---|---|---|---|---|---|---|
+| 1 | Fale do que gosta de fazer no tempo livre. | tempo livre, ouvir música, ver um filme, cozinhar, sair com os amigos, ficar em casa, jogar futebol, ler um livro | `gostar de` + infinitivo; `com os amigos`; `em casa` | `j` de `jogar` como `j` francesa; `z` de `cozinhar`; `o` final | `gostar de` exige `de`; `jogar` é jugar; `ficar em casa` é quedarse en casa | Domingo em Niterói |
+| 2 | Faça um convite e combine um programa. | vamos ao cinema?, a gente vai junto, topa?, combinar, te busco às sete, pelo centro, na porta do cinema | `ir a` + `o` = `ao`; `a gente` + verbo singular; convite com `vamos` | `ao` nasal; `o` final; `s` de `busco` | `a gente` é `nosotros`; `topa?` é ¿te animas?; `te busco` é paso por ti; `ao` é contração | Cinema em Belo Horizonte |
+| 3 | Fale de planos para o fim de semana e do tempo. | no fim de semana, vou viajar, vai chover?, o tempo, está calor, está frio, levo um casaco, a praia | futuro com `ir` + infinitivo (`vou viajar`, `vai chover`); `estar` + adjetivo para o clima | `ch` de `chover`; nasal de `fim`; `o` final | `vai chover` é va a llover; `tempo` é tiempo/clima; `está calor` é hace calor; `casaco` é abrigo | Fim de semana em Ubatuba |
+| 4 · Revisão | Feche o programa de sábado por mensagem. | tempo livre, ouvir música, sair com os amigos, vamos ao cinema?, a gente vai junto, topa?, combinar, na porta do cinema, no fim de semana, levo um casaco | `gostar de`, `ir` + infinitivo, `a gente`, convites | `j` de `jogar`, `ch` de `chover`, nasal de `fim` | `gostar de`, `a gente`, `tempo`/`clima` | Mensagens de fim de semana em Ubatuba |
