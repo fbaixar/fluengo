@@ -3,7 +3,14 @@ import { randomUUID } from 'node:crypto';
 import { verificationCodePolicy, type User } from '@fluengo/contracts';
 import { and, eq, gt, inArray, like, lt, lte, ne, sql } from 'drizzle-orm';
 import type { Orm } from '../db/client.ts';
-import { knownDevices, rateLimits, sessions, users, verificationCodes } from '../db/schema.ts';
+import {
+  knownDevices,
+  placementAttempts,
+  rateLimits,
+  sessions,
+  users,
+  verificationCodes,
+} from '../db/schema.ts';
 import { HttpError } from '../errors.ts';
 import { hashSecret, ipKey, newCode, newToken, sha256, verifySecret } from '../security.ts';
 
@@ -29,6 +36,14 @@ const limits = {
   progress: { seconds: 3600, ip: 3000, pair: undefined, total: 1200 },
 } as const;
 export type LimitScope = keyof typeof limits;
+/**
+ * Rotas sem conta: só há o IP. Folga para várias turmas de 40 na mesma rede, cada pessoa com um
+ * começo e até 12 respostas, repetindo o teste.
+ */
+const anonymousLimits = {
+  'placement-start': { seconds: 3600, ip: 400 },
+  'placement-answer': { seconds: 3600, ip: 6000 },
+} as const;
 export interface Requester {
   ip: string;
   /** Identificador de aparelho apresentado, conhecido ou não. */
@@ -139,6 +154,11 @@ export function createStore(db: Orm, now: () => Date) {
 
   return {
     findByEmail,
+
+    async limitIp(scope: keyof typeof anonymousLimits, ip: string) {
+      const { seconds, ip: max } = anonymousLimits[scope];
+      await hit(`${scope}:ip:${sha256(ipKey(ip))}`, max, seconds);
+    },
 
     /**
      * A ordem importa: quem já estourou o próprio limite não gasta o total da conta, senão um
@@ -324,6 +344,7 @@ export function createStore(db: Orm, now: () => Date) {
       await db.delete(verificationCodes).where(lte(verificationCodes.expiresAt, now()));
       await db.delete(knownDevices).where(lte(knownDevices.expiresAt, now()));
       await db.delete(rateLimits).where(lte(rateLimits.resetAt, now()));
+      await db.delete(placementAttempts).where(lte(placementAttempts.expiresAt, now()));
     },
   };
 }
