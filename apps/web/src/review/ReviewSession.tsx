@@ -1,0 +1,575 @@
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type FormEvent,
+  type MouseEvent as ReactMouseEvent,
+} from 'react';
+import type { AnswerResponse, CourseId, ReviewItem } from '@fluengo/contracts';
+import type { reviewAnswerRequestSchema } from '@fluengo/contracts';
+import {
+  defaultEventId,
+  gradeReview,
+  hintFor,
+  isGuardedTap,
+  limitQueue,
+  REVIEW_ATTEMPTS,
+  type ReviewGrade,
+  type TapPoint,
+} from './reviewLogic.ts';
+import './review.css';
+
+export type ReviewAnswerRequest = ReturnType<typeof reviewAnswerRequestSchema.parse>;
+export type ReviewAnswerResponse = AnswerResponse;
+
+export interface ReviewSessionProps {
+  /** Itens de `reviewQueue`; a tela usa no máximo 20 por dia. */
+  items: readonly ReviewItem[];
+  /** Envia `reviewAnswer`; a rejeição mantém a resposta guardada para reenvio. */
+  onSubmit: (request: ReviewAnswerRequest) => Promise<ReviewAnswerResponse>;
+  course?: CourseId;
+  /** `false` simula sem conexão; sem a prop, acompanha `navigator.onLine`. */
+  online?: boolean;
+  now?: () => Date;
+  createEventId?: () => string;
+  onExit?: () => void;
+}
+
+type Phase = 'answering' | 'hint' | 'result' | 'summary';
+type Failure = 'offline' | 'server' | null;
+
+interface PendingEntry {
+  request: ReviewAnswerRequest;
+  sending: boolean;
+  failure: Failure;
+}
+
+interface SessionState {
+  index: number;
+  phase: Phase;
+  input: string;
+  attempts: number;
+  outcome: ReviewGrade | null;
+  notice: string;
+  outcomes: Record<number, ReviewGrade>;
+  pending: Record<number, PendingEntry>;
+  responses: Record<number, ReviewAnswerResponse>;
+}
+
+function initialState(): SessionState {
+  return {
+    index: 0,
+    phase: 'answering',
+    input: '',
+    attempts: 0,
+    outcome: null,
+    notice: '',
+    outcomes: {},
+    pending: {},
+    responses: {},
+  };
+}
+
+function useIsOnline(override: boolean | undefined): boolean {
+  const [online, setOnline] = useState(
+    () => override ?? (typeof navigator === 'undefined' ? true : navigator.onLine !== false),
+  );
+  useEffect(() => {
+    if (override !== undefined) return;
+    const up = () => setOnline(true);
+    const down = () => setOnline(false);
+    setOnline(navigator.onLine !== false);
+    window.addEventListener('online', up);
+    window.addEventListener('offline', down);
+    return () => {
+      window.removeEventListener('online', up);
+      window.removeEventListener('offline', down);
+    };
+  }, [override]);
+  return override ?? online;
+}
+
+function resultCopy(item: ReviewItem, outcome: ReviewGrade) {
+  if (outcome === 'correct') {
+    return {
+      className: 'fr-right',
+      icon: '✓',
+      title: 'Acerto!',
+      text: `“${item.target}” significa “${item.pt}”.`,
+    };
+  }
+  if (outcome === 'accent') {
+    return {
+      className: 'fr-accent',
+      icon: '!',
+      title: 'Quase!',
+      text: `Só faltou o acento: “${item.target}”. “${item.target}” significa “${item.pt}”.`,
+    };
+  }
+  return {
+    className: 'fr-wrong',
+    icon: '×',
+    title: 'Ainda não',
+    text: `A resposta certa é “${item.target}”. “${item.target}” significa “${item.pt}”.`,
+  };
+}
+
+export function ReviewSession({
+  items,
+  onSubmit,
+  course = 'en',
+  online,
+  now,
+  createEventId,
+  onExit,
+}: ReviewSessionProps) {
+  const titleId = useId();
+  const inputId = useId();
+  const noticeId = useId();
+
+  const queue = useMemo(() => limitQueue(items), [items]);
+  const queueKey = queue.map((item) => item.itemId).join('\u0000');
+  const isOnline = useIsOnline(online);
+  const targetLang = course === 'es-CO' ? 'es-CO' : 'en-US';
+  const languageName = course === 'es-CO' ? 'espanhol' : 'inglês';
+
+  const [state, setState] = useState<SessionState>(initialState);
+  const stateRef = useRef(state);
+  stateRef.current = state;
+  const onlineRef = useRef(isOnline);
+  onlineRef.current = isOnline;
+  const onSubmitRef = useRef(onSubmit);
+  onSubmitRef.current = onSubmit;
+  const mountedRef = useRef(true);
+  useEffect(
+    () => () => {
+      mountedRef.current = false;
+    },
+    [],
+  );
+
+  const previousQueue = useRef(queueKey);
+  useEffect(() => {
+    if (previousQueue.current === queueKey) return;
+    previousQueue.current = queueKey;
+    setState(initialState());
+  }, [queueKey]);
+
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const resultRef = useRef<HTMLDivElement>(null);
+  const tapRef = useRef<TapPoint | null>(null);
+  const inflightRef = useRef(new Set<string>());
+  const lastIndex = useRef(state.index);
+  const lastSummary = useRef(false);
+  const lastQueue = useRef(queueKey);
+
+  const send = useCallback((index: number, request: ReviewAnswerRequest) => {
+    const id = request.eventId;
+    if (inflightRef.current.has(id)) return;
+
+    if (!onlineRef.current) {
+      setState((current) => {
+        const pending = current.pending[index];
+        if (!pending || pending.request.eventId !== id) return current;
+        return {
+          ...current,
+          pending: {
+            ...current.pending,
+            [index]: { ...pending, sending: false, failure: 'offline' },
+          },
+        };
+      });
+      return;
+    }
+
+    inflightRef.current.add(id);
+    setState((current) => {
+      const pending = current.pending[index];
+      if (!pending || pending.request.eventId !== id) return current;
+      return {
+        ...current,
+        pending: {
+          ...current.pending,
+          [index]: { ...pending, sending: true, failure: null },
+        },
+      };
+    });
+
+    let promise: Promise<ReviewAnswerResponse>;
+    try {
+      promise = Promise.resolve(onSubmitRef.current(request));
+    } catch (error) {
+      promise = Promise.reject(error);
+    }
+
+    promise.then(
+      (response) => {
+        inflightRef.current.delete(id);
+        if (!mountedRef.current) return;
+        setState((current) => {
+          const pending = current.pending[index];
+          if (!pending || pending.request.eventId !== id) return current;
+          const nextPending = { ...current.pending };
+          delete nextPending[index];
+          return {
+            ...current,
+            pending: nextPending,
+            responses: { ...current.responses, [index]: response },
+          };
+        });
+      },
+      () => {
+        inflightRef.current.delete(id);
+        if (!mountedRef.current) return;
+        setState((current) => {
+          const pending = current.pending[index];
+          if (!pending || pending.request.eventId !== id) return current;
+          return {
+            ...current,
+            pending: {
+              ...current.pending,
+              [index]: {
+                ...pending,
+                sending: false,
+                failure: onlineRef.current ? 'server' : 'offline',
+              },
+            },
+          };
+        });
+      },
+    );
+  }, []);
+
+  const wasOnline = useRef(isOnline);
+  useEffect(() => {
+    const cameBack = isOnline && !wasOnline.current;
+    wasOnline.current = isOnline;
+    if (!cameBack) return;
+    for (const [key, pending] of Object.entries(stateRef.current.pending)) {
+      if (pending.failure === 'offline' && !pending.sending) {
+        send(Number(key), pending.request);
+      }
+    }
+  }, [isOnline, send]);
+
+  useEffect(() => {
+    const becameSummary = state.phase === 'summary' && !lastSummary.current;
+    const changedItem = lastIndex.current !== state.index || lastQueue.current !== queueKey;
+    lastIndex.current = state.index;
+    lastSummary.current = state.phase === 'summary';
+    lastQueue.current = queueKey;
+    if (changedItem || becameSummary) headingRef.current?.focus();
+  }, [state.index, state.phase, queueKey]);
+
+  useEffect(() => {
+    if (state.phase === 'hint') inputRef.current?.focus();
+    if (state.phase === 'result') resultRef.current?.focus();
+  }, [state.phase]);
+
+  const finish = (
+    index: number,
+    item: ReviewItem,
+    outcome: ReviewGrade,
+    text: string,
+    attempts: number,
+  ) => {
+    const id = createEventId ? createEventId() : defaultEventId();
+    const request: ReviewAnswerRequest = {
+      eventId: id,
+      itemId: item.itemId,
+      text,
+      occurredAt: (now ? now() : new Date()).toISOString(),
+    };
+    setState((current) => ({
+      ...current,
+      phase: 'result',
+      attempts,
+      outcome,
+      notice: '',
+      outcomes: { ...current.outcomes, [index]: outcome },
+      pending: {
+        ...current.pending,
+        [index]: { request, sending: false, failure: null },
+      },
+    }));
+    send(index, request);
+  };
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const item = queue[state.index];
+    if (!item || state.phase === 'result' || state.phase === 'summary') return;
+    const text = state.input;
+    if (text.trim() === '') {
+      setState((current) => ({ ...current, notice: 'Digite uma resposta.' }));
+      return;
+    }
+    const outcome = gradeReview(text, item);
+    const attempts = state.attempts + 1;
+    if (outcome === 'incorrect' && attempts < REVIEW_ATTEMPTS) {
+      setState((current) => ({
+        ...current,
+        phase: 'hint',
+        attempts,
+        notice: '',
+      }));
+      return;
+    }
+    finish(state.index, item, outcome, text, attempts);
+  };
+
+  const handleCheckClick = (event: ReactMouseEvent<HTMLButtonElement>) => {
+    const point = { detail: event.detail, clientX: event.clientX, clientY: event.clientY };
+    if (state.phase === 'hint' && isGuardedTap(tapRef.current, point, Date.now())) {
+      event.preventDefault();
+      return;
+    }
+    if (event.detail !== 0) {
+      tapRef.current = { time: Date.now(), x: event.clientX, y: event.clientY };
+    }
+  };
+
+  const advance = () => {
+    setState((current) => {
+      if (current.index + 1 >= queue.length) return { ...current, phase: 'summary' };
+      return {
+        ...current,
+        index: current.index + 1,
+        phase: 'answering',
+        input: '',
+        attempts: 0,
+        outcome: null,
+        notice: '',
+      };
+    });
+  };
+
+  const handleContinue = (event: ReactMouseEvent<HTMLButtonElement>) => {
+    const point = { detail: event.detail, clientX: event.clientX, clientY: event.clientY };
+    if (isGuardedTap(tapRef.current, point, Date.now())) {
+      event.preventDefault();
+      return;
+    }
+    tapRef.current = null;
+    advance();
+  };
+
+  const retryAll = () => {
+    for (const [key, pending] of Object.entries(state.pending)) {
+      if (!pending.sending) send(Number(key), pending.request);
+    }
+  };
+
+  const offlineNotice = !isOnline ? (
+    <p className="fr-offline" role="status">
+      Você está sem conexão. Pode responder: guardamos suas respostas para enviar depois.
+    </p>
+  ) : null;
+
+  if (queue.length === 0) {
+    return (
+      <section className="fr-review" aria-labelledby={titleId}>
+        {offlineNotice}
+        <div className="fr-head">
+          <p className="fr-kicker">Revisão do dia</p>
+          <h2 id={titleId} ref={headingRef} tabIndex={-1} className="fr-title">
+            Nada para revisar hoje
+          </h2>
+        </div>
+        <p className="fr-text">
+          Você está em dia. Volte amanhã ou faça uma lição para continuar praticando.
+        </p>
+        {onExit && (
+          <div className="fr-actions">
+            <button type="button" className="fr-secondary" onClick={onExit}>
+              Voltar
+            </button>
+          </div>
+        )}
+      </section>
+    );
+  }
+
+  if (state.phase === 'summary') {
+    const results = queue.map(
+      (_, index) => state.responses[index]?.result ?? state.outcomes[index],
+    );
+    const correct = results.filter((value) => value === 'correct' || value === 'accent').length;
+    const incorrect = results.filter((value) => value === 'incorrect').length;
+    const xpAwarded = Object.values(state.responses).reduce(
+      (total, response) => total + response.xpAwarded,
+      0,
+    );
+    const pendingEntries = Object.entries(state.pending);
+    const pendingCount = pendingEntries.length;
+    const pendingSending = pendingEntries.some(([, entry]) => entry.sending);
+
+    return (
+      <section className="fr-review" aria-labelledby={titleId}>
+        {offlineNotice}
+        <div className="fr-head">
+          <p className="fr-kicker">Revisão do dia</p>
+          <h2 id={titleId} ref={headingRef} tabIndex={-1} className="fr-title">
+            Revisão concluída
+          </h2>
+        </div>
+        <p className="fr-text">
+          Você revisou {queue.length} {queue.length === 1 ? 'palavra' : 'palavras'}.
+        </p>
+        <ul className="fr-summary">
+          <li>Acertos: {correct}</li>
+          <li>Para rever: {incorrect}</li>
+          {xpAwarded > 0 && <li>XP recebido: {xpAwarded}</li>}
+        </ul>
+        {pendingCount > 0 && (
+          <div className="fr-pending" role="status">
+            <p>
+              {pendingCount === 1
+                ? '1 resposta aguardando envio.'
+                : `${pendingCount} respostas aguardando envio.`}
+            </p>
+            {!isOnline && <p>Sem conexão. Elas serão enviadas quando a conexão voltar.</p>}
+            <button
+              type="button"
+              className="fr-secondary"
+              onClick={retryAll}
+              disabled={pendingSending || !isOnline}
+            >
+              {pendingSending ? 'Enviando...' : 'Tentar enviar de novo'}
+            </button>
+          </div>
+        )}
+        <div className="fr-actions">
+          {onExit && (
+            <button type="button" className="fr-primary" onClick={onExit}>
+              Voltar
+            </button>
+          )}
+        </div>
+      </section>
+    );
+  }
+
+  const item = queue[state.index]!;
+  const pending = state.pending[state.index];
+  const response = state.responses[state.index];
+  const copy = state.outcome ? resultCopy(item, state.outcome) : null;
+
+  return (
+    <section className="fr-review" aria-labelledby={titleId}>
+      {offlineNotice}
+      <div className="fr-head">
+        <p className="fr-kicker">Revisão do dia</p>
+        <h2 id={titleId} ref={headingRef} tabIndex={-1} className="fr-title">
+          Como se diz <span lang="pt-BR">“{item.pt}”</span>?
+        </h2>
+        <p className="fr-meta">
+          {state.index + 1} de {queue.length}
+        </p>
+        <progress
+          className="fr-progress"
+          max={queue.length}
+          value={state.index}
+          aria-label="Progresso da revisão"
+        />
+      </div>
+
+      {state.phase !== 'result' && (
+        <form className="fr-form" onSubmit={handleSubmit} noValidate>
+          <p className="fr-text">Escreva em {languageName}.</p>
+          <label className="fr-label" htmlFor={inputId}>
+            Sua resposta em {languageName}
+          </label>
+          <input
+            id={inputId}
+            ref={inputRef}
+            className="fr-input"
+            type="text"
+            lang={targetLang}
+            value={state.input}
+            maxLength={500}
+            autoComplete="off"
+            autoCapitalize="none"
+            spellCheck={false}
+            aria-describedby={state.notice ? noticeId : undefined}
+            onChange={(event) => {
+              const value = event.target.value;
+              setState((current) => ({ ...current, input: value, notice: '' }));
+            }}
+          />
+          {state.notice && (
+            <p className="fr-notice" id={noticeId} role="status">
+              {state.notice}
+            </p>
+          )}
+          {state.phase === 'hint' && (
+            <div className="fr-feedback fr-hint" role="status">
+              <strong>Dica</strong>
+              <p>{hintFor(item.target)}</p>
+            </div>
+          )}
+          <div className="fr-actions">
+            <button type="submit" className="fr-primary" onClick={handleCheckClick}>
+              {state.phase === 'hint' ? 'Tentar de novo' : 'Conferir'}
+            </button>
+          </div>
+        </form>
+      )}
+
+      {state.phase === 'result' && copy && (
+        <>
+          <div
+            ref={resultRef}
+            tabIndex={-1}
+            className={`fr-feedback ${copy.className}`}
+            role="status"
+          >
+            <strong>
+              <span aria-hidden="true">{copy.icon} </span>
+              {copy.title}
+            </strong>
+            <p>{copy.text}</p>
+            <p className="fr-answer">Sua resposta: “{state.input}”.</p>
+          </div>
+
+          {pending?.sending && (
+            <p className="fr-sending" role="status">
+              Enviando sua resposta...
+            </p>
+          )}
+          {pending && !pending.sending && pending.failure && (
+            <div className="fr-send-error" role="status">
+              <p>
+                {pending.failure === 'offline'
+                  ? 'Sua resposta está guardada para enviar depois.'
+                  : 'Não deu para enviar agora. Sua resposta está guardada.'}
+              </p>
+              <button
+                type="button"
+                className="fr-secondary"
+                onClick={() => send(state.index, pending.request)}
+              >
+                Tentar de novo
+              </button>
+            </div>
+          )}
+          {!pending && response && (
+            <p className="fr-sent" role="status">
+              Resposta enviada.
+            </p>
+          )}
+
+          <div className="fr-actions">
+            <button type="button" className="fr-primary" onClick={handleContinue}>
+              Continuar
+            </button>
+          </div>
+        </>
+      )}
+    </section>
+  );
+}
