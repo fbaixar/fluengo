@@ -4,6 +4,7 @@ import type { z } from 'zod';
 import type { Config } from '../config.ts';
 import { HttpError } from '../errors.ts';
 import { messages, type Mail } from '../mail.ts';
+import type { Placement } from '../placement/store.ts';
 import type { Progress } from '../progress/store.ts';
 import { deviceSeconds, sessionSeconds, type Requester, type Store } from './store.ts';
 
@@ -41,11 +42,12 @@ export function accountRoutes(
     config: Config;
     store: Store;
     progress: Progress;
+    placement: Placement;
     sendLater: (mail: Mail) => void;
     now: () => Date;
   },
 ) {
-  const { config, store, progress, sendLater, now } = options;
+  const { config, store, progress, placement, sendLater, now } = options;
   const cookie = {
     path: '/',
     httpOnly: true,
@@ -161,7 +163,13 @@ export function accountRoutes(
 
   app.get(apiRoutes.exportAccount.path, async (request) => {
     const { user } = await authenticated(request);
-    return { exportedAt: now().toISOString(), user, ...(await progress.export(user.id)) };
+    const { events, ...study } = await progress.export(user.id);
+    return {
+      exportedAt: now().toISOString(),
+      user,
+      events: [...events, ...(await placement.export(user.id))],
+      ...study,
+    };
   });
 
   app.delete(apiRoutes.deleteAccount.path, async (request, reply) => {

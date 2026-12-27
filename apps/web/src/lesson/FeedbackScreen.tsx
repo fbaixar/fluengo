@@ -1,0 +1,75 @@
+import type { CourseId, Step } from '@fluengo/contracts';
+import type { Feedback } from '@fluengo/learning';
+import type { ReactNode, MouseEvent } from 'react';
+import { Flui } from '../ui/Flui.tsx';
+import { Title } from '../ui/Title.tsx';
+import { Footer } from './Footer.tsx';
+
+/** A resposta que se esperava, mostrada depois da segunda falha. */
+function expected(step: Step, course: CourseId): ReactNode {
+  const foreign = (value: string) => <span lang={course}>{value}</span>;
+  switch (step.type) {
+    case 'choose':
+      return step.options.find((o) => o.id === step.answerId)?.text;
+    case 'listen':
+      return (
+        <>
+          {foreign(step.target)} = {step.options.find((o) => o.id === step.answerId)?.text}
+        </>
+      );
+    case 'order':
+      return foreign(step.answers[0]!.join(' '));
+    case 'type':
+      return foreign(step.accepted[0]!);
+    case 'match':
+      return step.pairs.map((pair) => (
+        <span key={pair.target}>
+          {foreign(pair.target)} = {pair.pt}
+          <br />
+        </span>
+      ));
+    case 'speak':
+      return foreign(step.target);
+    default:
+      return null;
+  }
+}
+
+interface Props {
+  step: Step;
+  course: CourseId;
+  feedback: Feedback;
+  kicker: ReactNode;
+  guard: (act: () => void) => (event: MouseEvent) => void;
+  onNext: () => void;
+}
+
+export function FeedbackScreen({ step, course, feedback, kicker, guard, onNext }: Props) {
+  if (!('hint' in step)) return null;
+  const right = feedback === 'correct' || feedback === 'accent';
+  const hint = feedback === 'hint';
+  return (
+    <>
+      <main className={`narrow activity enter ${right ? 'ok' : hint ? 'hint' : 'explain'}`}>
+        {kicker}
+        <Title focus>
+          {right ? 'Acertou!' : hint ? 'Quase lá! Veja a pista' : 'Vamos conferir?'}
+        </Title>
+        <div className="speech">
+          <Flui pose={right ? 'comemorando' : 'pensando'} />
+          <div className="bubble">{hint ? step.hint : expected(step, course)}</div>
+        </div>
+        <div className={`verdict ${right ? 'right' : 'wrong'}`}>
+          <strong>{right ? '✓ Resposta certa' : '× Resposta incorreta'}</strong>
+          {feedback === 'accent' && <span>Atenção aos acentos.</span>}
+        </div>
+        {!hint && <p>{step.explain}</p>}
+      </main>
+      <Footer>
+        <button type="button" className="btn primary" onClick={guard(onNext)}>
+          {hint ? 'Tentar de novo' : 'Continuar'}
+        </button>
+      </Footer>
+    </>
+  );
+}
