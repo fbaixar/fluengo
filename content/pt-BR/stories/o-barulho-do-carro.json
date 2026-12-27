@@ -7,30 +7,42 @@
     "target": "O barulho do carro",
     "pt": "El ruido del carro"
   },
-  "summary": "Mateo compra tomate y banano en la feria. Al llegar al taller, el carro tiene un ruido muy raro.",
+  "summary": "Mateo compra tomate y banano en la plaza de mercado. Al llegar al taller, el carro tiene un ruido muy raro.",
   "minutes": 3,
   "review": "ai-reviewed",
   "characters": [
     {
       "id": "mateo",
       "name": "Mateo",
-      "role": "Cliente de la feria"
+      "role": "Cliente de la plaza de mercado"
     },
     {
       "id": "rosa",
       "name": "Rosa",
-      "role": "Vendedora de la feria"
+      "role": "Vendedora de la plaza de mercado"
     },
     {
       "id": "joao",
       "name": "João",
-      "role": "Mecánico de la oficina"
+      "role": "Mecánico del taller"
     }
   ],
   "glossary": [
     {
       "target": "ri",
       "pt": "se ríe"
+    },
+    {
+      "target": "motor",
+      "pt": "motor"
+    },
+    {
+      "target": "cai",
+      "pt": "cae"
+    },
+    {
+      "target": "no dia seguinte",
+      "pt": "al día siguiente"
     }
   ],
   "scenes": [
@@ -40,7 +52,7 @@
         {
           "speaker": "narration",
           "target": "Mateo está na feira.",
-          "pt": "Mateo está en la feria."
+          "pt": "Mateo está en la plaza de mercado."
         },
         {
           "speaker": "rosa",
@@ -81,7 +93,7 @@
       "question": {
         "id": "s01",
         "type": "choose",
-        "prompt": "¿Qué compra Mateo en la feria?",
+        "prompt": "¿Qué compra Mateo en la plaza de mercado?",
         "options": [
           {
             "id": "a",
@@ -106,8 +118,18 @@
       "lines": [
         {
           "speaker": "narration",
-          "target": "Mateo está na oficina. O carro está com um barulho esquisito.",
-          "pt": "Mateo está en el taller. El carro tiene un ruido raro."
+          "target": "Mateo está no carro com o tomate e a banana.",
+          "pt": "Mateo está en el carro con el tomate y el banano."
+        },
+        {
+          "speaker": "narration",
+          "target": "O tomate cai no motor.",
+          "pt": "El tomate cae en el motor."
+        },
+        {
+          "speaker": "narration",
+          "target": "Mateo está na oficina.",
+          "pt": "Mateo está en el taller."
         },
         {
           "speaker": "mateo",
@@ -153,28 +175,28 @@
       "lines": [
         {
           "speaker": "narration",
-          "target": "Amanhã de manhã, Mateo está na oficina. João olha o carro.",
-          "pt": "Mañana por la mañana, Mateo está en el taller. João mira el carro."
+          "target": "No dia seguinte, Mateo está na oficina. João olha o carro.",
+          "pt": "Al día siguiente, Mateo está en el taller. João mira el carro."
         },
         {
           "speaker": "joao",
-          "target": "Mateo, o barulho esquisito é um tomate!",
-          "pt": "Mateo, ¡el ruido raro es un tomate!"
+          "target": "Mateo, o barulho esquisito é um tomate no motor!",
+          "pt": "Mateo, ¡el ruido raro es un tomate en el motor!"
         },
         {
           "speaker": "mateo",
-          "target": "Um tomate? O tomate está no carro?",
-          "pt": "¿Un tomate? ¿El tomate está en el carro?"
+          "target": "Um tomate no motor? E a banana?",
+          "pt": "¿Un tomate en el motor? ¿Y el banano?"
         },
         {
           "speaker": "joao",
-          "target": "Está. E a banana também!",
-          "pt": "Está. ¡Y el banano también!"
+          "target": "A banana está no carro também!",
+          "pt": "¡El banano está en el carro también!"
         },
         {
           "speaker": "mateo",
-          "target": "Ah, não! O tomate está no carro! E a banana também!",
-          "pt": "¡Ah, no! ¡El tomate está en el carro! ¡Y el banano también!"
+          "target": "Ah, não! O tomate cai no motor!",
+          "pt": "¡Ah, no! ¡El tomate cae en el motor!"
         },
         {
           "speaker": "narration",
@@ -197,12 +219,12 @@
           },
           {
             "id": "c",
-            "text": "Un tomate y un banano."
+            "text": "Un tomate en el motor."
           }
         ],
         "answerId": "c",
-        "hint": "Lee lo que João encuentra en el carro.",
-        "explain": "João descubre que el «barulho esquisito» era un tomate y un banano olvidados en el carro."
+        "hint": "Lee lo que João encuentra en el motor.",
+        "explain": "João descubre que el tomate cayó en el motor y provocaba el «barulho esquisito»."
       }
     }
   ]

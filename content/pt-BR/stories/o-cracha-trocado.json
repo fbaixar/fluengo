@@ -7,7 +7,7 @@
     "target": "O crachá trocado",
     "pt": "El carné cambiado"
   },
-  "summary": "Es el primer día de Clara en la oficina. Un carné con el nombre de otra persona convierte la presentación en un pequeño enredo.",
+  "summary": "Es el primer día de Clara en la oficina. Los carnés están cambiados y la presentación se convierte en un pequeño enredo.",
   "minutes": 3,
   "review": "ai-reviewed",
   "characters": [
@@ -128,28 +128,18 @@
       "lines": [
         {
           "speaker": "narration",
-          "target": "Diego olha o crachá de Clara. O crachá diz «Ana».",
-          "pt": "Diego mira el carné de Clara. El carné dice «Ana»."
+          "target": "Diego olha o crachá de Clara. O crachá diz «Diego».",
+          "pt": "Diego mira el carné de Clara. El carné dice «Diego»."
         },
         {
           "speaker": "diego",
-          "target": "Clara, seu nome é Ana?",
-          "pt": "Clara, ¿tu nombre es Ana?"
+          "target": "Clara, seu crachá diz «Diego»?",
+          "pt": "Clara, ¿tu carné dice «Diego»?"
         },
         {
           "speaker": "clara",
-          "target": "Não! Meu nome é Clara.",
-          "pt": "¡No! Me llamo Clara."
-        },
-        {
-          "speaker": "diego",
-          "target": "Qual é o seu sobrenome?",
-          "pt": "¿Cuál es tu apellido?"
-        },
-        {
-          "speaker": "clara",
-          "target": "Meu sobrenome é Lima. E o seu?",
-          "pt": "Mi apellido es Lima. ¿Y el tuyo?"
+          "target": "Não! Meu nome é Clara. Qual é o seu sobrenome?",
+          "pt": "¡No! Me llamo Clara. ¿Cuál es tu apellido?"
         },
         {
           "speaker": "diego",
@@ -158,36 +148,41 @@
         },
         {
           "speaker": "clara",
-          "target": "Meu apelido é Cacá. O crachá está errado!",
-          "pt": "Mi apodo es Cacá. ¡El carné está equivocado!"
+          "target": "Meu sobrenome é Lima. Meu apelido é Cacá.",
+          "pt": "Mi apellido es Lima. Mi apodo es Cacá."
         },
         {
           "speaker": "diego",
           "target": "E o meu crachá diz «Clara»!",
           "pt": "¡Y mi carné dice «Clara»!"
+        },
+        {
+          "speaker": "clara",
+          "target": "O seu também está errado!",
+          "pt": "¡El tuyo también está equivocado!"
         }
       ],
       "question": {
         "id": "s02",
         "type": "choose",
-        "prompt": "¿Por qué se confunde Diego?",
+        "prompt": "¿Qué problema hay con los carnés?",
         "options": [
           {
             "id": "a",
-            "text": "Porque Clara se llama Ana."
+            "text": "Clara se llama Diego."
           },
           {
             "id": "b",
-            "text": "Porque el carné de Clara dice «Ana»."
+            "text": "Están cambiados: el de Clara dice «Diego» y el de Diego dice «Clara»."
           },
           {
             "id": "c",
-            "text": "Porque Diego olvidó su apellido."
+            "text": "Diego olvidó su apellido."
           }
         ],
         "answerId": "b",
-        "hint": "Mira lo que está escrito en el carné.",
-        "explain": "El carné de Clara tiene el nombre «Ana», pero ella dice «Meu nome é Clara»."
+        "hint": "Mira los nombres escritos en los dos carnés.",
+        "explain": "El carné de Clara dice «Diego» y el de Diego dice «Clara»: los dos están cambiados."
       }
     },
     {
@@ -200,8 +195,8 @@
         },
         {
           "speaker": "narration",
-          "target": "Agora o crachá de Clara diz «Clara». O de Diego diz «Diego».",
-          "pt": "Ahora el carné de Clara dice «Clara». El de Diego dice «Diego»."
+          "target": "Agora o de Clara diz «Clara» e o de Diego diz «Diego».",
+          "pt": "Ahora el de Clara dice «Clara» y el de Diego dice «Diego»."
         },
         {
           "speaker": "clara",

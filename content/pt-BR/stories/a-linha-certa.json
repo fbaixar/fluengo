@@ -7,7 +7,7 @@
     "target": "A linha certa",
     "pt": "La línea correcta"
   },
-  "summary": "Sofía busca una farmacia y recibe indicaciones. Un giro equivocado la lleva a la puerta de la panadería y a la línea de bus correcta.",
+  "summary": "Sofía busca una farmacia, gira en la esquina equivocada y, al llegar, Lia le ayuda a encontrar la línea correcta de bus.",
   "minutes": 3,
   "review": "ai-reviewed",
   "characters": [
@@ -19,7 +19,7 @@
     {
       "id": "lia",
       "name": "Lia",
-      "role": "Vecina que ayuda con las indicaciones"
+      "role": "Farmacéutica que ayuda con las indicaciones"
     },
     {
       "id": "caio",
@@ -31,6 +31,18 @@
     {
       "target": "aqui",
       "pt": "aquí"
+    },
+    {
+      "target": "certa",
+      "pt": "correcta"
+    },
+    {
+      "target": "passa",
+      "pt": "pasa"
+    },
+    {
+      "target": "quando",
+      "pt": "cuando"
     }
   ],
   "scenes": [
@@ -168,38 +180,48 @@
         },
         {
           "speaker": "sofia",
-          "target": "Aqui está a farmácia!",
-          "pt": "¡Aquí está la farmacia!"
+          "target": "Aqui está a farmácia! Lia, você está aqui?",
+          "pt": "¡Aquí está la farmacia! Lia, ¿estás aquí?"
         },
         {
           "speaker": "lia",
-          "target": "Você está na farmácia! E o ponto de ônibus?",
-          "pt": "¡Estás en la farmacia! ¿Y la parada del bus?"
+          "target": "Estou! Eu trabalho na farmácia.",
+          "pt": "¡Aquí estoy! Trabajo en la farmacia."
         },
         {
           "speaker": "sofia",
-          "target": "O ponto fica perto?",
-          "pt": "¿La parada queda cerca?"
+          "target": "E o ônibus? O ponto fica perto?",
+          "pt": "¿Y el bus? ¿La parada queda cerca?"
         },
         {
           "speaker": "lia",
           "target": "Fica. O ponto fica em frente. Que linha é?",
-          "pt": "Queda. La parada queda enfrente. ¿Qué línea es?"
+          "pt": "Sí. La parada queda enfrente. ¿Qué línea es?"
         },
         {
           "speaker": "sofia",
-          "target": "A linha três.",
-          "pt": "La línea tres."
+          "target": "A linha três?",
+          "pt": "¿La línea tres?"
         },
         {
           "speaker": "lia",
-          "target": "Pode me avisar?",
-          "pt": "¿Puedes avisarme?"
+          "target": "Não! A linha três não passa aqui.",
+          "pt": "¡No! La línea tres no pasa por aquí."
+        },
+        {
+          "speaker": "lia",
+          "target": "A linha certa é a linha quatro.",
+          "pt": "La línea correcta es la línea cuatro."
         },
         {
           "speaker": "sofia",
-          "target": "Tudo bem. Tchau!",
-          "pt": "Está bien. ¡Chao!"
+          "target": "A linha quatro? Obrigada! Pode me avisar quando o ônibus passa?",
+          "pt": "¿La línea cuatro? ¡Gracias! ¿Puedes avisarme cuando pasa el bus?"
+        },
+        {
+          "speaker": "lia",
+          "target": "Tudo bem. O ponto fica em frente.",
+          "pt": "Está bien. La parada queda enfrente."
         }
       ],
       "question": {
@@ -209,20 +231,20 @@
         "options": [
           {
             "id": "a",
-            "text": "La línea dos."
+            "text": "La línea tres."
           },
           {
             "id": "b",
-            "text": "La línea cuatro."
+            "text": "La línea dos."
           },
           {
             "id": "c",
-            "text": "La línea tres."
+            "text": "La línea cuatro."
           }
         ],
         "answerId": "c",
-        "hint": "Escucha el número que sigue a «linha».",
-        "explain": "Sofía dice «A linha três»: necesita la línea tres."
+        "hint": "Fíjate en lo que corrige Lia.",
+        "explain": "Lia dice que la línea tres no pasa por allí y que la línea correcta es la cuatro."
       }
     }
   ]

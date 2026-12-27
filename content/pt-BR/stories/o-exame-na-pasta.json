@@ -7,7 +7,7 @@
     "target": "O exame na pasta",
     "pt": "El examen en la carpeta"
   },
-  "summary": "Paula llega a su cita con una vergüenza: olvidó el examen en casa. Su esposo aparece con una carpeta que trae una sorpresa.",
+  "summary": "Paula olvidó el examen en casa y siente vergüenza. Diego aparece con la carpeta y trae el examen, pero la vergüenza cambia de lado.",
   "minutes": 5,
   "review": "ai-reviewed",
   "characters": [
@@ -33,16 +33,16 @@
       "pt": "carpeta"
     },
     {
-      "target": "abre",
-      "pt": "abre"
-    },
-    {
       "target": "aqui",
       "pt": "aquí"
     },
     {
       "target": "que bom",
       "pt": "qué bueno"
+    },
+    {
+      "target": "agora",
+      "pt": "ahora"
     }
   ],
   "scenes": [
@@ -113,70 +113,13 @@
       "lines": [
         {
           "speaker": "narration",
-          "target": "Diego está na recepção.",
-          "pt": "Diego está en la recepción."
+          "target": "Diego está na recepção com uma pasta.",
+          "pt": "Diego está en la recepción con una carpeta."
         },
         {
           "speaker": "diego",
-          "target": "Bom dia! Não estou me sentindo bem. Estou gripado e com dor de cabeça desde ontem.",
-          "pt": "¡Buenos días! No me siento bien. Tengo gripa y dolor de cabeza desde ayer."
-        },
-        {
-          "speaker": "bia",
-          "target": "Bom dia! Você precisa de um atestado?",
-          "pt": "¡Buenos días! ¿Necesitas una incapacidad?"
-        },
-        {
-          "speaker": "diego",
-          "target": "Preciso. E a consulta da Paula? É pelo convênio?",
-          "pt": "Sí, la necesito. ¿Y la cita de Paula? ¿Es por el seguro médico?"
-        },
-        {
-          "speaker": "bia",
-          "target": "É. A consulta é com a médica. Mas o exame está em casa.",
-          "pt": "Sí. La cita es con la médica. Pero el examen está en casa."
-        },
-        {
-          "speaker": "diego",
-          "target": "Não! O exame está na pasta!",
-          "pt": "¡No! ¡El examen está en la carpeta!"
-        },
-        {
-          "speaker": "bia",
-          "target": "Na pasta? Que bom!",
-          "pt": "¿En la carpeta? ¡Qué bueno!"
-        }
-      ],
-      "question": {
-        "id": "s02",
-        "type": "choose",
-        "prompt": "¿Qué le pasa a Diego?",
-        "options": [
-          {
-            "id": "a",
-            "text": "Está embarazado."
-          },
-          {
-            "id": "b",
-            "text": "Tiene gripa y dolor de cabeza desde ayer."
-          },
-          {
-            "id": "c",
-            "text": "Tiene fiebre desde hoy."
-          }
-        ],
-        "answerId": "b",
-        "hint": "Escucha los síntomas y desde cuándo.",
-        "explain": "Diego dice «Estou gripado e com dor de cabeça desde ontem»: tiene gripa y dolor de cabeza desde ayer."
-      }
-    },
-    {
-      "id": "c03",
-      "lines": [
-        {
-          "speaker": "narration",
-          "target": "Diego abre a pasta. O exame de Paula está na pasta. O atestado está na pasta também.",
-          "pt": "Diego abre la carpeta. El examen de Paula está en la carpeta. La incapacidad está en la carpeta también."
+          "target": "Bom dia! Trouxe o exame da Paula.",
+          "pt": "¡Buenos días! Traje el examen de Paula."
         },
         {
           "speaker": "paula",
@@ -185,41 +128,108 @@
         },
         {
           "speaker": "bia",
-          "target": "A médica já está na recepção.",
-          "pt": "La médica ya está en la recepción."
+          "target": "Que bom! Você também tem consulta hoje?",
+          "pt": "¡Qué bueno! ¿Tú también tienes cita hoy?"
         },
         {
           "speaker": "diego",
-          "target": "E o meu atestado?",
-          "pt": "¿Y mi incapacidad?"
+          "target": "Tenho. Estou gripado e com dor de cabeça desde ontem.",
+          "pt": "Sí. Tengo gripa y dolor de cabeza desde ayer."
         },
         {
           "speaker": "bia",
-          "target": "O atestado está aqui também.",
-          "pt": "La incapacidad está aquí también."
+          "target": "E o seu exame?",
+          "pt": "¿Y tu examen?"
+        },
+        {
+          "speaker": "diego",
+          "target": "O meu exame? ... Esqueci o meu exame em casa!",
+          "pt": "¿Mi examen? ... ¡Olvidé mi examen en casa!"
+        }
+      ],
+      "question": {
+        "id": "s02",
+        "type": "choose",
+        "prompt": "¿Qué sorpresa descubre Diego?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Que Paula no tiene cita."
+          },
+          {
+            "id": "b",
+            "text": "Que él también olvidó su examen en casa."
+          },
+          {
+            "id": "c",
+            "text": "Que la médica no está en la recepción."
+          }
+        ],
+        "answerId": "b",
+        "hint": "Fíjate en lo que pregunta Bia después de «Que bom».",
+        "explain": "Bia pregunta por el examen de Diego y él descubre que también lo olvidó en casa."
+      }
+    },
+    {
+      "id": "c03",
+      "lines": [
+        {
+          "speaker": "paula",
+          "target": "Agora quem esquece o exame é você!",
+          "pt": "¡Ahora el que olvida el examen eres tú!"
+        },
+        {
+          "speaker": "diego",
+          "target": "Que vergonha!",
+          "pt": "¡Qué vergüenza!"
+        },
+        {
+          "speaker": "bia",
+          "target": "Não faz mal. A consulta é com a médica. Pode marcar consulta para amanhã.",
+          "pt": "No pasa nada. La cita es con la médica. Puedes pedir una cita para mañana."
+        },
+        {
+          "speaker": "diego",
+          "target": "Obrigado.",
+          "pt": "Gracias."
+        },
+        {
+          "speaker": "bia",
+          "target": "De nada!",
+          "pt": "¡De nada!"
+        },
+        {
+          "speaker": "paula",
+          "target": "Obrigada pelo exame, Diego!",
+          "pt": "¡Gracias por el examen, Diego!"
+        },
+        {
+          "speaker": "diego",
+          "target": "De nada!",
+          "pt": "¡De nada!"
         }
       ],
       "question": {
         "id": "s03",
         "type": "choose",
-        "prompt": "¿Qué había en la carpeta de Diego?",
+        "prompt": "¿Cómo termina la historia?",
         "options": [
           {
             "id": "a",
-            "text": "Solo el atestado de Diego."
+            "text": "Diego se va sin traer el examen de Paula."
           },
           {
             "id": "b",
-            "text": "El examen de Diego y la receta de Paula."
+            "text": "Paula cambia la cita para mañana."
           },
           {
             "id": "c",
-            "text": "El examen de Paula y su atestado."
+            "text": "Diego sale con vergüenza porque olvidó su propio examen."
           }
         ],
         "answerId": "c",
-        "hint": "Mira lo que Diego encuentra al abrir la carpeta.",
-        "explain": "La carpeta tenía el examen de Paula y el atestado de Diego."
+        "hint": "Mira quién olvidó el examen al final.",
+        "explain": "Paula recupera su examen, pero Diego descubre que él también olvidó el suyo en casa."
       }
     }
   ]

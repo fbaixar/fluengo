@@ -7,7 +7,7 @@
     "target": "O prazo e a prova",
     "pt": "El plazo y el examen"
   },
-  "summary": "Teo cree que el trabajo en grupo es para hoy. Lia le recuerda que el plazo es el viernes y que las tareas no esperan.",
+  "summary": "Teo llega el lunes convencido de que el examen es hoy. Lia le aclara el plazo, pero descubre que las tareas son para hoy y que Teo las dejó en casa.",
   "minutes": 4,
   "review": "ai-reviewed",
   "characters": [
@@ -42,6 +42,10 @@
     {
       "target": "termina",
       "pt": "termina"
+    },
+    {
+      "target": "estão",
+      "pt": "están"
     }
   ],
   "scenes": [
@@ -55,56 +59,51 @@
         },
         {
           "speaker": "teo",
-          "target": "Oi, Lia! O trabalho em grupo é para hoje?",
-          "pt": "¡Hola, Lia! ¿El trabajo en grupo es para hoy?"
+          "target": "Bom dia, Lia! A prova é hoje? E o prazo do trabalho em grupo?",
+          "pt": "¡Buenos días, Lia! ¿El examen es hoy? ¿Y el plazo del trabajo en grupo?"
         },
         {
           "speaker": "lia",
-          "target": "Não, o prazo é na sexta-feira.",
-          "pt": "No, el plazo es el viernes."
+          "target": "Não, Teo! A prova é na sexta-feira. O prazo é na sexta-feira também.",
+          "pt": "¡No, Teo! El examen es el viernes. El plazo es el viernes también."
         },
         {
           "speaker": "teo",
-          "target": "Que bom! Hoje tenho reunião às nove e estudo à noite.",
-          "pt": "¡Qué bueno! Hoy tengo reunión a las nueve y estudio en la noche."
+          "target": "Que bom! Hoje tenho reunião às nove e almoço fora.",
+          "pt": "¡Qué bueno! Hoy tengo reunión a las nueve y almuerzo fuera."
         },
         {
           "speaker": "lia",
-          "target": "Eu também tenho reunião às nove. Acordo cedo e começo às nove.",
-          "pt": "Yo también tengo reunión a las nueve. Me despierto temprano y empiezo a las nueve."
+          "target": "Mas as tarefas são para hoje!",
+          "pt": "¡Pero las tareas son para hoy!"
         },
         {
           "speaker": "teo",
-          "target": "E a prova? A prova é na sexta-feira também?",
-          "pt": "¿Y el examen? ¿El examen es el viernes también?"
-        },
-        {
-          "speaker": "lia",
-          "target": "É. E as tarefas são para hoje.",
-          "pt": "Sí. Y las tareas son para hoy."
+          "target": "As tarefas são para hoje? Não gosto de tarefas!",
+          "pt": "¿Las tareas son para hoy? ¡No me gustan las tareas!"
         }
       ],
       "question": {
         "id": "s01",
         "type": "choose",
-        "prompt": "¿Cuándo es el plazo del trabajo en grupo?",
+        "prompt": "¿Qué cree Teo al principio?",
         "options": [
           {
             "id": "a",
-            "text": "El viernes."
+            "text": "Que el examen y el trabajo en grupo son para hoy."
           },
           {
             "id": "b",
-            "text": "El lunes."
+            "text": "Que el examen es el viernes."
           },
           {
             "id": "c",
-            "text": "El miércoles."
+            "text": "Que no tiene reunión a las nueve."
           }
         ],
         "answerId": "a",
-        "hint": "Escucha lo que responde Lia a la primera pregunta.",
-        "explain": "Lia dice «o prazo é na sexta-feira»: el plazo es el viernes."
+        "hint": "Mira las dos preguntas que hace Teo al llegar.",
+        "explain": "Teo pregunta «A prova é hoje? E o prazo do trabalho em grupo?»: cree que los dos son para hoy."
       }
     },
     {
@@ -112,28 +111,28 @@
       "lines": [
         {
           "speaker": "teo",
-          "target": "As tarefas são para hoje? Não gosto de tarefas!",
-          "pt": "¿Las tareas son para hoy? ¡No me gustan las tareas!"
+          "target": "As tarefas estão em casa!",
+          "pt": "¡Las tareas están en casa!"
         },
         {
           "speaker": "lia",
-          "target": "Calma, Teo! Eu prefiro trabalho em equipe.",
-          "pt": "¡Calma, Teo! Yo prefiero el trabajo en equipo."
+          "target": "Calma, Teo! Eu atendo clientes no escritório. A gente termina as tarefas junto.",
+          "pt": "¡Calma, Teo! Atiendo clientes en la oficina. Terminamos las tareas juntos."
         },
         {
           "speaker": "teo",
-          "target": "Eu também. Eu atendo clientes hoje. E você?",
-          "pt": "Yo también. Hoy atiendo clientes. ¿Y tú?"
+          "target": "Eu tenho reunião às nove e atendo clientes no escritório. Almoço fora e saio às seis.",
+          "pt": "Tengo reunión a las nueve y atiendo clientes en la oficina. Almuerzo fuera y salgo a las seis."
         },
         {
           "speaker": "lia",
-          "target": "Atendo clientes no escritório. Almoço fora e saio às seis.",
-          "pt": "Atiendo clientes en la oficina. Almuerzo fuera y salgo a las seis."
+          "target": "Eu também tenho reunião às nove. Volto para casa e estudo à noite.",
+          "pt": "Yo también tengo reunión a las nueve. Vuelvo a casa y estudio en la noche."
         },
         {
           "speaker": "teo",
-          "target": "Eu atendo clientes no escritório. Volto para casa e estudo à noite.",
-          "pt": "Atiendo clientes en la oficina. Vuelvo a casa y estudio en la noche."
+          "target": "Eu também estudo à noite. Gosto de trabalho em equipe.",
+          "pt": "Yo también estudio en la noche. Me gusta el trabajo en equipo."
         },
         {
           "speaker": "lia",
@@ -142,31 +141,31 @@
         },
         {
           "speaker": "teo",
-          "target": "Pode ser. Gosto de trabalho em equipe.",
-          "pt": "Puede ser. Me gusta el trabajo en equipo."
+          "target": "Pode ser.",
+          "pt": "Puede ser."
         }
       ],
       "question": {
         "id": "s02",
         "type": "choose",
-        "prompt": "¿Qué prefiere Lia?",
+        "prompt": "¿Cuál es el problema de Teo?",
         "options": [
           {
             "id": "a",
-            "text": "Trabajar sola en las tareas."
+            "text": "Su examen es hoy."
           },
           {
             "id": "b",
-            "text": "El trabajo en equipo."
+            "text": "Sus tareas son para hoy y están en casa."
           },
           {
             "id": "c",
-            "text": "Las reuniones a las nueve."
+            "text": "No tiene reunión a las nueve."
           }
         ],
         "answerId": "b",
-        "hint": "Fíjate en la frase «Eu prefiro».",
-        "explain": "Lia dice «Eu prefiro trabalho em equipe»: prefiere el trabajo en equipo."
+        "hint": "Fíjate en lo que dice Teo al empezar la escena.",
+        "explain": "Teo dice «As tarefas estão em casa»: las tareas son para hoy y quedaron en casa."
       }
     },
     {
@@ -174,8 +173,8 @@
       "lines": [
         {
           "speaker": "lia",
-          "target": "A gente estuda hoje à noite e termina o trabalho em grupo.",
-          "pt": "Estudiamos hoy en la noche y terminamos el trabajo en grupo."
+          "target": "A gente estuda hoje à noite e termina as tarefas.",
+          "pt": "Estudiamos hoy en la noche y terminamos las tareas."
         },
         {
           "speaker": "teo",
@@ -184,8 +183,8 @@
         },
         {
           "speaker": "lia",
-          "target": "É. A gente estuda hoje, amanhã e na quinta-feira.",
-          "pt": "Sí. Estudiamos hoy, mañana y el jueves."
+          "target": "A gente estuda hoje, amanhã e na quinta-feira.",
+          "pt": "Estudiamos hoy, mañana y el jueves."
         },
         {
           "speaker": "teo",
@@ -213,12 +212,12 @@
           },
           {
             "id": "c",
-            "text": "Estudiar juntos para el examen y el trabajo en grupo."
+            "text": "Terminar las tareas hoy y estudiar juntos para el examen."
           }
         ],
         "answerId": "c",
         "hint": "Mira lo que propone Lia al principio de la escena.",
-        "explain": "Lia dice «A gente estuda hoje à noite e termina o trabalho em grupo»: deciden estudiar juntos."
+        "explain": "Lia dice «A gente estuda hoje à noite e termina as tarefas»: deciden terminar las tareas y estudiar juntos."
       }
     }
   ]
