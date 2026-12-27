@@ -183,12 +183,15 @@ export function ReviewSession({
 
   const pendingList = pendingProp ?? [];
   const pendingKey = pendingList.map((request) => request.eventId).join('\u0000');
-  const pendingItemIds = new Set(pendingList.map((request) => request.itemId));
-  const withoutPending = (list: readonly ReviewItem[]) =>
-    limitQueue(list.filter((item) => !pendingItemIds.has(item.itemId)));
-  const [queue, setQueue] = useState<ReviewItem[]>(() => withoutPending(items));
+  // Exclusão por sessão montada: cobre pendências antigas, respostas desta sessão e props
+  // atrasadas de items/pending. Uma nova montagem (outra sessão/dia) começa sem exclusões.
+  const excludedItemIds = useRef<Set<string>>(new Set());
+  for (const request of pendingList) excludedItemIds.current.add(request.itemId);
+  const withoutExcluded = (list: readonly ReviewItem[]) =>
+    limitQueue(list.filter((item) => !excludedItemIds.current.has(item.itemId)));
+  const [queue, setQueue] = useState<ReviewItem[]>(() => withoutExcluded(items));
   const queueKey = queue.map((item) => item.itemId).join('\u0000');
-  const incomingQueue = withoutPending(items);
+  const incomingQueue = withoutExcluded(items);
   const incomingKey = incomingQueue.map((item) => item.itemId).join('\u0000');
   const isOnline = useIsOnline(online);
   const targetLang = course === 'es-CO' ? 'es-CO' : 'en-US';
@@ -384,6 +387,7 @@ export function ReviewSession({
     text: string,
     attempts: number,
   ) => {
+    excludedItemIds.current.add(item.itemId);
     const id = createEventId ? createEventId() : defaultEventId();
     const request: ReviewAnswerRequest = {
       eventId: id,

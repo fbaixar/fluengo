@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
-import { StrictMode } from 'react';
+import { StrictMode, useState } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { AnswerResponse, ReviewItem } from '@fluengo/contracts';
 import { reviewAnswerRequestSchema } from '@fluengo/contracts';
 import { ReviewSession } from './ReviewSession.tsx';
@@ -689,5 +689,131 @@ describe('ReviewSession', () => {
     expect(await screen.findByText(/Você está em dia/)).toBeTruthy();
     expect(onSettled).toHaveBeenCalledWith(ID_THREE);
     expect(onHold).not.toHaveBeenCalled();
+  });
+
+  it('não reoferece item já respondido quando pending limpa antes de items atualizar', async () => {
+    const first = item();
+    const second = item({
+      itemId: 'en-bye',
+      vocabularyId: 'en-bye',
+      target: 'bye',
+      pt: 'tchau',
+    });
+    const old: ReviewAnswerRequest = {
+      eventId: ID_TWO,
+      itemId: 'en-hello',
+      text: 'hello',
+      occurredAt: '2026-12-26T12:00:00.000Z',
+    };
+    const createEventId = vi.fn(() => ID_ONE);
+    const onHold = vi.fn();
+    const onSettled = vi.fn();
+    const onSubmit = vi.fn(async (request: ReviewAnswerRequest) => answer(request, 'correct', 0));
+    let updateItems: (next: ReviewItem[]) => void = () => undefined;
+
+    function Parent() {
+      const [items, setItems] = useState<ReviewItem[]>([first]);
+      const [pending, setPending] = useState<ReviewAnswerRequest[]>([old]);
+      updateItems = setItems;
+      return (
+        <ReviewSession
+          items={items}
+          pending={pending}
+          onSubmit={onSubmit}
+          onHold={onHold}
+          onSettled={(eventId: string) => {
+            onSettled(eventId);
+            setPending([]);
+          }}
+          createEventId={createEventId}
+        />
+      );
+    }
+
+    const { unmount } = render(<Parent />);
+    await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(1));
+    expect(onSubmit.mock.calls[0]![0]).toEqual(old);
+    await waitFor(() => expect(onSettled).toHaveBeenCalledWith(ID_TWO));
+    expect(await screen.findByRole('heading', { name: /Nada para revisar hoje/i })).toBeTruthy();
+    expect(screen.queryByRole('heading', { name: /Como se diz “olá”/i })).toBeNull();
+    expect(screen.queryByText('1 de 1')).toBeNull();
+
+    // Chegada atrasada de items ainda com A não reoferece A nem cria outro eventId.
+    act(() => updateItems([first]));
+    expect(screen.queryByRole('heading', { name: /Como se diz “olá”/i })).toBeNull();
+    expect(screen.getByRole('heading', { name: /Nada para revisar hoje/i })).toBeTruthy();
+    expect(createEventId).not.toHaveBeenCalled();
+    expect(onSubmit).toHaveBeenCalledTimes(1);
+
+    // Fila nova com B abre normalmente.
+    act(() => updateItems([second]));
+    expect(screen.getByRole('heading', { name: /Como se diz “tchau”/i })).toBeTruthy();
+    expect(screen.getByText('1 de 1')).toBeTruthy();
+    expect(screen.queryByRole('heading', { name: /Como se diz “olá”/i })).toBeNull();
+    expect(onSubmit).toHaveBeenCalledTimes(1);
+
+    // Outra sessão (nova montagem) pode receber A do servidor de verdade.
+    unmount();
+    const onSubmitNext = vi.fn(async (request: ReviewAnswerRequest) =>
+      answer(request, 'correct', 0),
+    );
+    render(
+      <ReviewSession
+        items={[first]}
+        pending={[]}
+        onSubmit={onSubmitNext}
+        onHold={onHold}
+        onSettled={onSettled}
+        createEventId={createEventId}
+      />,
+    );
+    expect(screen.getByRole('heading', { name: /Como se diz “olá”/i })).toBeTruthy();
+    expect(screen.getByText('1 de 1')).toBeTruthy();
+  });
+
+  it('também mantém a exclusão quando items chega antes de pending limpar', async () => {
+    const first = item();
+    const second = item({
+      itemId: 'en-bye',
+      vocabularyId: 'en-bye',
+      target: 'bye',
+      pt: 'tchau',
+    });
+    const old: ReviewAnswerRequest = {
+      eventId: ID_TWO,
+      itemId: 'en-hello',
+      text: 'hello',
+      occurredAt: '2026-12-26T12:00:00.000Z',
+    };
+    const createEventId = vi.fn(() => ID_ONE);
+    const onHold = vi.fn();
+    const onSettled = vi.fn();
+    const onSubmit = vi.fn(async (request: ReviewAnswerRequest) => answer(request, 'correct', 0));
+
+    const view = (items: ReviewItem[], pending: ReviewAnswerRequest[]) => (
+      <ReviewSession
+        items={items}
+        pending={pending}
+        onSubmit={onSubmit}
+        onHold={onHold}
+        onSettled={onSettled}
+        createEventId={createEventId}
+      />
+    );
+    const { rerender } = render(view([first], [old]));
+    await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(onSettled).toHaveBeenCalledWith(ID_TWO));
+
+    // items chega antes de pending limpar, já com B.
+    rerender(view([first, second], [old]));
+    expect(screen.getByRole('heading', { name: /Como se diz “tchau”/i })).toBeTruthy();
+    expect(screen.queryByRole('heading', { name: /Como se diz “olá”/i })).toBeNull();
+
+    // pending limpa atrasado com items ainda contendo A; A continua fora.
+    rerender(view([first, second], []));
+    expect(screen.getByRole('heading', { name: /Como se diz “tchau”/i })).toBeTruthy();
+    expect(screen.getByText('1 de 1')).toBeTruthy();
+    expect(screen.queryByRole('heading', { name: /Como se diz “olá”/i })).toBeNull();
+    expect(createEventId).not.toHaveBeenCalled();
   });
 });
