@@ -7,8 +7,9 @@ import { Title } from '../ui/Title.tsx';
 import { Footer } from './Footer.tsx';
 import { Listen } from './Listen.tsx';
 import { listen } from './recognition.ts';
+import { language } from '../pages/levels.ts';
 
-export const language: Record<CourseId, string> = { en: 'inglês', 'es-CO': 'espanhol' };
+export { language };
 
 const tipKind = {
   gramatica: 'gramática',
