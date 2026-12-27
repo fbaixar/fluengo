@@ -1,0 +1,225 @@
+{
+  "id": "en-es-pre-a1-u04-l03",
+  "unitId": "en-es-pre-a1-u04",
+  "order": 3,
+  "title": "¿Qué es esto?",
+  "goal": "Decir el nombre de objetos y dónde están.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-es-whats-this",
+      "target": "what's this?",
+      "pt": "¿qué es esto?",
+      "example": "Hi, Ana! What's this?",
+      "examplePt": "¡Hola, Ana! ¿Qué es esto?"
+    },
+    {
+      "id": "en-es-its",
+      "target": "it's",
+      "pt": "es, está (para cosas)",
+      "example": "It's new.",
+      "examplePt": "Es nuevo."
+    },
+    {
+      "id": "en-es-key",
+      "target": "a key",
+      "pt": "una llave",
+      "example": "It's a key.",
+      "examplePt": "Es una llave."
+    },
+    {
+      "id": "en-es-bag",
+      "target": "a bag",
+      "pt": "una bolsa",
+      "example": "It's a bag.",
+      "examplePt": "Es una bolsa."
+    },
+    {
+      "id": "en-es-phone",
+      "target": "a phone",
+      "pt": "un teléfono, un celular",
+      "example": "It's a phone.",
+      "examplePt": "Es un teléfono."
+    },
+    {
+      "id": "en-es-book",
+      "target": "a book",
+      "pt": "un libro",
+      "example": "It's a book.",
+      "examplePt": "Es un libro."
+    },
+    {
+      "id": "en-es-wheres",
+      "target": "where's…?",
+      "pt": "¿dónde está…?",
+      "example": "Where's my bag?",
+      "examplePt": "¿Dónde está mi bolsa?"
+    },
+    {
+      "id": "en-es-on-the-table",
+      "target": "on the table",
+      "pt": "en la mesa, sobre la mesa",
+      "example": "It's on the table.",
+      "examplePt": "Está en la mesa."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "What's this?",
+      "pt": "¿Qué es esto?"
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "It's a key.",
+      "pt": "Es una llave.",
+      "note": "“It's” es la forma corta de “it is”. El sujeto “it” no se omite. La “i” es corta, como en “six”."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "It's a bag.",
+      "pt": "Es una bolsa."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "It's a phone.",
+      "pt": "Es un teléfono. / Es un celular."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "It's a book.",
+      "pt": "Es un libro."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Where's my bag?",
+      "pt": "¿Dónde está mi bolsa?",
+      "note": "“Where's” es la forma corta de “where is”."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "It's on the table.",
+      "pt": "Está en la mesa."
+    },
+    {
+      "id": "s08",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "It para cosas",
+      "body": "Para objetos usa “it”, no “he” ni “she”. En español la llave es “ella” y el libro es “él”, pero en inglés los dos son “it”."
+    },
+    {
+      "id": "s09",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Mateo",
+          "target": "Where's my phone?",
+          "pt": "¿Dónde está mi celular?"
+        },
+        {
+          "speaker": "Ana",
+          "target": "It's on the table.",
+          "pt": "Está en la mesa."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Thanks! And what's this?",
+          "pt": "¡Gracias! ¿Y qué es esto?"
+        },
+        {
+          "speaker": "Ana",
+          "target": "It's a book. It's new.",
+          "pt": "Es un libro. Es nuevo."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "type": "listen",
+      "target": "Where's my key?",
+      "prompt": "¿Qué escuchaste?",
+      "options": [
+        {
+          "id": "a",
+          "text": "¿Dónde está mi bolsa?"
+        },
+        {
+          "id": "b",
+          "text": "¿Dónde está mi llave?"
+        },
+        {
+          "id": "c",
+          "text": "¿Qué es esto?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Escucha la primera y la última palabra.",
+      "explain": "“Where's” pregunta dónde está y “key” es llave."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "Te preguntan “Where's the book?”. ¿Qué respuesta dice dónde está?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It's on the table."
+        },
+        {
+          "id": "b",
+          "text": "It's a book."
+        },
+        {
+          "id": "c",
+          "text": "He's on the table."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Vuelve a leer la primera palabra de la pregunta.",
+      "explain": "“On the table” es el lugar, y un libro es “it”."
+    },
+    {
+      "id": "s12",
+      "type": "order",
+      "pt": "Es un teléfono.",
+      "tokens": [
+        "phone",
+        "a",
+        "it's"
+      ],
+      "answers": [
+        ["it's", "a", "phone"]
+      ],
+      "hint": "En inglés, la frase necesita un sujeto.",
+      "explain": "El orden es “it's”, después “a” y el objeto."
+    },
+    {
+      "id": "s13",
+      "type": "type",
+      "pt": "¿Dónde está mi llave?",
+      "accepted": [
+        "Where's my key?",
+        "Where is my key?"
+      ],
+      "hint": "Empieza por la palabra de lugar.",
+      "explain": "“Where's” es “dónde está” y “my key” es “mi llave”."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "What's this? It's a book.",
+      "pt": "¿Qué es esto? Es un libro.",
+      "hint": "Haz corta la “i” de “this” y de “it's”.",
+      "explain": "Pregunta y respuesta juntas ayudan a fijar el nombre de las cosas."
+    }
+  ]
+}

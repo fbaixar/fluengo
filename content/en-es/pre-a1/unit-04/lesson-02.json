@@ -1,0 +1,254 @@
+{
+  "id": "en-es-pre-a1-u04-l02",
+  "unitId": "en-es-pre-a1-u04",
+  "order": 2,
+  "title": "Amigos e hijos",
+  "goal": "Hablar de otras personas.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-es-friend",
+      "target": "friend",
+      "pt": "amigo, amiga",
+      "example": "This is my friend.",
+      "examplePt": "Este es mi amigo."
+    },
+    {
+      "id": "en-es-son",
+      "target": "son",
+      "pt": "hijo",
+      "example": "He's my son.",
+      "examplePt": "Él es mi hijo."
+    },
+    {
+      "id": "en-es-daughter",
+      "target": "daughter",
+      "pt": "hija",
+      "example": "She's my daughter.",
+      "examplePt": "Ella es mi hija."
+    },
+    {
+      "id": "en-es-husband",
+      "target": "husband",
+      "pt": "esposo, marido",
+      "example": "He's my husband.",
+      "examplePt": "Él es mi esposo."
+    },
+    {
+      "id": "en-es-wife",
+      "target": "wife",
+      "pt": "esposa",
+      "example": "She's my wife.",
+      "examplePt": "Ella es mi esposa."
+    },
+    {
+      "id": "en-es-his",
+      "target": "his",
+      "pt": "su (de él)",
+      "example": "His name is Andrés.",
+      "examplePt": "Su nombre es Andrés."
+    },
+    {
+      "id": "en-es-her",
+      "target": "her",
+      "pt": "su (de ella)",
+      "example": "Her name is Valentina.",
+      "examplePt": "Su nombre es Valentina."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "This is my friend.",
+      "pt": "Este es mi amigo. / Esta es mi amiga.",
+      "note": "“Friend” sirve para amigo y amiga."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "My son and my daughter",
+      "pt": "Mi hijo y mi hija",
+      "note": "“Son” rima con “one”. En “daughter”, la “gh” no se pronuncia."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "husband and wife",
+      "pt": "esposo y esposa"
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "His name is Andrés.",
+      "pt": "Su nombre es Andrés.",
+      "note": "“His” es “su” de él."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Her name is Valentina.",
+      "pt": "Su nombre es Valentina.",
+      "note": "“Her” es “su” de ella."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "¿His o her?",
+      "body": "Mira al dueño: si es hombre, usa “his”; si es mujer, usa “her”. La hija de un hombre es “his daughter”; el hijo de una mujer es “her son”."
+    },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Daniela",
+          "target": "Hi, Iván! This is my husband. His name is Santiago.",
+          "pt": "¡Hola, Iván! Este es mi esposo. Su nombre es Santiago."
+        },
+        {
+          "speaker": "Iván",
+          "target": "Nice to meet you, Santiago. This is my friend. Her name is Valentina.",
+          "pt": "Mucho gusto, Santiago. Esta es mi amiga. Su nombre es Valentina."
+        },
+        {
+          "speaker": "Santiago",
+          "target": "Nice to meet you, Valentina.",
+          "pt": "Mucho gusto, Valentina."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "Her name is Laura.",
+      "prompt": "¿Qué escuchaste?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Su nombre es Julio."
+        },
+        {
+          "id": "b",
+          "text": "Su nombre es Laura."
+        },
+        {
+          "id": "c",
+          "text": "Mi nombre es Laura."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Fíjate en la primera palabra.",
+      "explain": "“Her” significa “su”, de ella."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "Hablas de la hija de Nelson. Completa: “___ name is Sofía.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "My"
+        },
+        {
+          "id": "b",
+          "text": "His"
+        },
+        {
+          "id": "c",
+          "text": "Her"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Piensa en quién es la persona que tiene ese nombre.",
+      "explain": "El nombre es de la hija, una mujer: “Her name”."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Rita tiene un hijo. Completa: “This is Rita and ___ son.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "her"
+        },
+        {
+          "id": "b",
+          "text": "his"
+        },
+        {
+          "id": "c",
+          "text": "she's"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Piensa de quién es el hijo.",
+      "explain": "El hijo es de Rita, así que “her son”. El posesivo depende del dueño, no del hijo."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "Su nombre es Pedro.",
+      "tokens": [
+        "Pedro",
+        "name",
+        "is",
+        "his"
+      ],
+      "answers": [
+        ["his", "name", "is", "Pedro"]
+      ],
+      "hint": "El dueño del nombre es un hombre.",
+      "explain": "“His name” es “su nombre” cuando el dueño es hombre."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Ella es mi esposa.",
+      "accepted": [
+        "She's my wife.",
+        "She is my wife."
+      ],
+      "hint": "Empieza por el sujeto con el verbo.",
+      "explain": "“She's” es “ella es” y “wife” es esposa."
+    },
+    {
+      "id": "s13",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "friend",
+          "pt": "amigo, amiga"
+        },
+        {
+          "target": "son",
+          "pt": "hijo"
+        },
+        {
+          "target": "daughter",
+          "pt": "hija"
+        },
+        {
+          "target": "husband",
+          "pt": "esposo"
+        },
+        {
+          "target": "wife",
+          "pt": "esposa"
+        }
+      ],
+      "hint": "Empieza por la pareja.",
+      "explain": "“Husband” y “wife” son la pareja; “son” y “daughter”, los hijos."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "She's my daughter. Her name is Laura.",
+      "pt": "Ella es mi hija. Su nombre es Laura.",
+      "hint": "Suelta el aire en la h de “her” y no pronuncies la “gh” de “daughter”.",
+      "explain": "Con dos frases presentas a la persona y dices su nombre."
+    }
+  ]
+}
