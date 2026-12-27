@@ -1,87 +1,272 @@
 # Fluengo numa VPS Linux
 
-Roteiro para colocar o Fluengo no ar. Os comandos são digitados no terminal da VPS, entrando
-como `root`, um de cada vez.
+Roteiro para colocar o Fluengo no ar, para quem nunca usou um servidor. Uma **VPS** é um
+computador alugado, ligado o tempo todo, que você controla digitando comandos.
+
+**Como ler:** copie um bloco por vez, cole no terminal e aperte Enter. Depois de cada bloco há o
+que deve aparecer e o que fazer se não aparecer. Não continue com um erro na tela.
+
+No texto, troque `seudominio.com` pelo seu domínio e `IP-DA-VPS` pelo número que o provedor
+informou (algo como `203.0.113.10`).
 
 ## 1. O que você precisa comprar ou criar
 
 | Item    | Detalhe                                                                               |
 | ------- | ------------------------------------------------------------------------------------- |
-| VPS     | Linux (Ubuntu LTS é uma boa escolha), **2 GB de memória**, 20 GB de disco, IPv4 fixo. |
+| VPS     | **Ubuntu** (versão LTS), **2 GB de memória**, 20 GB de disco, endereço IPv4.          |
 | Domínio | Por exemplo `seudominio.com`, comprado num registrador.                               |
 | SMTP    | Serviço que envia os e-mails com os códigos. Anote servidor, porta, usuário e senha.  |
 
-No painel do domínio, crie um registro **A** apontando para o IPv4 da VPS. **Não crie registro
-AAAA** (IPv6): com a configuração atual, todos os visitantes por IPv6 pareceriam a mesma pessoa e
-dividiriam o limite de tentativas de entrada.
+No painel do domínio, crie um registro **A** com nome `@` apontando para o IP da VPS. **Não crie
+registro AAAA** (IPv6): todos os visitantes por IPv6 pareceriam a mesma pessoa e dividiriam o
+limite de tentativas de entrada.
+
+Se quiser que `www.seudominio.com` também funcione, crie outro registro **A** com nome `www` e
+preencha `WWW_ADDRESS` no passo 2.7; sem isso, o endereço com `www` não abre o site.
 
 No painel do provedor de e-mail, siga as instruções de **SPF e DKIM**, senão as mensagens tendem a
 cair no spam.
 
 ## 2. Instalação
 
-1. Instale o Docker (com o Compose) seguindo <https://docs.docker.com/engine/install/> e o Git:
-   `apt-get install -y git`.
-2. No firewall da VPS e do provedor, libere só as portas **22** (acesso), **80** e **443**.
-3. Em VPS de 2 GB, crie 2 GB de memória de troca, para a construção não faltar memória:
+### 2.1 Entrar na VPS
 
-   ```sh
-   fallocate -l 2G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile
-   echo '/swapfile none swap sw 0 0' >> /etc/fstab
-   ```
+No seu computador, abra o PowerShell (Windows) ou o Terminal (Mac/Linux):
 
-4. Copie o repositório para `/opt/fluengo`:
+```sh
+ssh root@IP-DA-VPS
+```
 
-   ```sh
-   git clone ENDERECO-DO-REPOSITORIO /opt/fluengo
-   cd /opt/fluengo
-   ```
+- **Deve aparecer:** na primeira vez, uma pergunta terminando em `(yes/no/[fingerprint])?`
+  (digite `yes`). Depois, o pedido da senha que o provedor enviou. A senha **não aparece**
+  enquanto você digita. No fim, uma linha parecida com `root@nome:~#`.
+- **Se não aparecer:** `Permission denied` é senha errada. `Connection timed out` é IP errado ou a
+  VPS desligada: confira no painel do provedor.
 
-5. Crie o arquivo de configuração e preencha (cada campo está explicado dentro dele):
+Tudo daqui em diante é digitado dentro da VPS. Se a conexão cair, entre de novo com o mesmo
+comando.
 
-   ```sh
-   cp infra/.env.example infra/.env
-   chmod 600 infra/.env
-   nano infra/.env
-   ```
+### 2.2 Instalar o Docker e o Git
 
-6. Suba tudo com um comando (a primeira vez demora alguns minutos):
+O Docker é o programa que roda o Fluengo. Cole um bloco de cada vez:
 
-   ```sh
-   docker compose -f infra/compose.yml up -d --build
-   ```
+```sh
+apt-get update
+apt-get install -y ca-certificates curl git nano
+```
 
-Todos os comandos daqui para frente são dados dentro de `/opt/fluengo`.
+```sh
+install -m 0755 -d /etc/apt/keyrings
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+chmod a+r /etc/apt/keyrings/docker.asc
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu $(. /etc/os-release && echo "$VERSION_CODENAME") stable" > /etc/apt/sources.list.d/docker.list
+```
+
+```sh
+apt-get update
+apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+docker compose version
+```
+
+- **Deve aparecer:** no fim, `Docker Compose version v2...` (ou um número maior).
+- **Se não aparecer:** leia a primeira linha com `E:`. `Could not get lock` significa que a VPS
+  ainda está se atualizando sozinha: espere cinco minutos e repita. Outros casos:
+  <https://docs.docker.com/engine/install/ubuntu/>.
+
+### 2.3 Firewall
+
+A ordem importa: a porta **22** é a do seu acesso. Libere-a **antes** de ligar o firewall, ou você
+fica do lado de fora.
+
+```sh
+ufw allow 22/tcp
+ufw allow 80/tcp
+ufw allow 443/tcp
+ufw allow 443/udp
+ufw enable
+```
+
+- **Deve aparecer:** `Rules updated` a cada linha; em `ufw enable`, uma pergunta (`y` e Enter) e
+  `Firewall is active`.
+- **Se não aparecer:** `ufw: command not found` pede `apt-get install -y ufw` e repetir o bloco.
+
+Se o painel do provedor também tiver um firewall, libere lá as mesmas portas.
+
+### 2.4 Conferir se as portas do site estão livres
+
+```sh
+ss -ltnp | grep -E ':(80|443) '
+```
+
+- **Deve aparecer:** **nada**.
+- **Se aparecer** uma linha com `apache2` ou `nginx`, a VPS veio com outro servidor de site.
+  Desligue o que apareceu e repita o comando:
+
+  ```sh
+  systemctl disable --now apache2
+  systemctl disable --now nginx
+  ```
+
+  `Unit ... does not exist` só quer dizer que aquele não está instalado.
+
+### 2.5 Memória de reserva
+
+Sem isto, a construção pode falhar numa VPS de 2 GB.
+
+```sh
+fallocate -l 2G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile
+echo '/swapfile none swap sw 0 0' >> /etc/fstab
+free -h
+```
+
+- **Deve aparecer:** na linha `Swap`, `2.0Gi`.
+- **Se não aparecer:** `Text file busy` significa que já existe memória de reserva; siga adiante.
+
+### 2.6 Baixar o Fluengo
+
+O repositório é privado. A VPS ganha uma **chave só de leitura** (*deploy key*): ela baixa o
+programa e não consegue alterar nada. Crie a chave:
+
+```sh
+ssh-keygen -t ed25519 -f /root/.ssh/fluengo -N '' -C fluengo-vps
+cat /root/.ssh/fluengo.pub
+```
+
+- **Deve aparecer:** um desenho de letras e, no fim, uma linha que começa com `ssh-ed25519` e
+  termina com `fluengo-vps`. **Copie essa linha inteira.**
+- **Se não aparecer:** `already exists ... Overwrite?` quer dizer que a chave já foi criada.
+  Responda `n` e rode só o `cat`.
+
+No navegador do seu computador, com a sua conta do GitHub:
+
+1. Abra <https://github.com/fbaixar/fluengo/settings/keys>.
+2. Clique em **Add deploy key**.
+3. Em **Title** escreva `VPS`; em **Key** cole a linha.
+4. **Deixe desmarcado** "Allow write access" e clique em **Add key**.
+
+De volta à VPS, diga ao SSH para usar essa chave e teste:
+
+```sh
+printf 'Host github.com\n  IdentityFile /root/.ssh/fluengo\n  IdentitiesOnly yes\n' >> /root/.ssh/config
+ssh -T git@github.com
+```
+
+- **Deve aparecer:** na primeira vez, uma pergunta com um código. Só responda `yes` se ele for
+  `SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU` (o do GitHub). Depois:
+  `Hi fbaixar/fluengo! You've successfully authenticated, but GitHub does not provide shell access.`
+- **Se não aparecer:** `Permission denied (publickey)` é chave não cadastrada ou colada pela
+  metade: repita o cadastro.
+
+```sh
+git clone git@github.com:fbaixar/fluengo.git /opt/fluengo
+cd /opt/fluengo
+ls infra
+```
+
+- **Deve aparecer:** `Cloning into '/opt/fluengo'...` e, na lista, `compose.yml`, `backup.sh`,
+  `restore.sh`.
+- **Se não aparecer:** `already exists and is not an empty directory` quer dizer que já foi
+  baixado: rode só `cd /opt/fluengo`. `Repository not found` é a chave do passo anterior.
+
+**Todos os comandos daqui para frente são dados dentro de `/opt/fluengo`.** Depois de entrar na
+VPS de novo, comece com `cd /opt/fluengo`.
+
+### 2.7 Configurar
+
+```sh
+cp -n infra/.env.example infra/.env
+chmod 600 infra/.env
+openssl rand -hex 32
+nano infra/.env
+```
+
+- **Deve aparecer:** uma sequência longa de letras e números (copie: é a senha do banco) e, em
+  seguida, o editor `nano` com o arquivo. Cada campo está explicado dentro dele.
+
+Ande com as setas e escreva depois de cada `=`, sem espaços. Para **salvar**: `Ctrl+O` e Enter.
+Para **sair**: `Ctrl+X`.
+
+Preencha `DOMAIN`, `POSTGRES_PASSWORD`, `SMTP_HOST`, `MAIL_FROM`, e também **`SMTP_USER` e
+`SMTP_PASSWORD`**.
+
+> **Atenção ao SMTP:** sem usuário ou senha o Fluengo **sobe sem avisar nada**, e o problema só
+> aparece quando alguém pede um cadastro e o e-mail não chega. Faça o teste do item 3.
+
+### 2.8 Ligar
+
+A primeira vez demora alguns minutos.
+
+```sh
+docker compose -f infra/compose.yml up -d --build
+```
+
+- **Deve aparecer:** muitas linhas de construção e, no fim, `Container fluengo-db-1 Healthy`,
+  `fluengo-api-1 Healthy` e `fluengo-caddy-1 Started`.
+- **Se não aparecer:** `preencha ... em infra/.env` é um campo vazio. `address already in use` é o
+  passo 2.4. Outros casos: item 9.
 
 ## 3. Primeiro acesso
 
-1. `docker compose -f infra/compose.yml ps` deve mostrar `db`, `api` e `caddy` em execução.
-2. Abra `https://seudominio.com`. O certificado HTTPS é criado sozinho; pode levar um minuto.
-3. Abra `https://seudominio.com/api/ready`. Deve aparecer `{"status":"ok"}`.
+```sh
+docker compose -f infra/compose.yml ps
+```
 
-O e-mail só é testado quando alguém pede um cadastro ou uma senha nova. Se o site desta versão
-ainda não tiver a tela de cadastro, teste assim e confira a sua caixa de entrada:
+- **Deve aparecer:** três linhas, `db`, `api` e `caddy`, com `Up` no estado.
+- **Se não aparecer:** veja o item 9.
+
+No navegador, abra `https://seudominio.com` e depois `https://seudominio.com/api/ready`.
+
+- **Deve aparecer:** o site com o nome Fluengo e, no segundo endereço, `{"status":"ok"}`. O
+  certificado HTTPS é criado sozinho e pode levar um minuto.
+- **Se não aparecer:** confira o registro A (pode demorar algumas horas para valer) e o item 9.
+
+Teste o e-mail, trocando os dois endereços:
 
 ```sh
-curl -X POST https://seudominio.com/api/account/registration \
+curl -i -X POST https://seudominio.com/api/account/registration \
   -H 'Origin: https://seudominio.com' -H 'Content-Type: application/json' \
   -d '{"email":"voce@seudominio.com"}'
 ```
 
+- **Deve aparecer:** uma primeira linha com `202`, e o e-mail com o código na sua caixa de entrada
+  em poucos minutos.
+- **Se não chegar:** olhe o spam e rode
+  `docker compose -f infra/compose.yml logs --tail 30 api`. A frase `falha ao enviar e-mail` indica
+  dados SMTP errados: corrija com `nano infra/.env` e repita o comando do passo 2.8.
+
 ## 4. Atualizar
 
+Primeiro o backup:
+
 ```sh
+cd /opt/fluengo
 sh infra/backup.sh
-git log -1 --oneline        # anote este código: é a versão atual
-git pull
+```
+
+- **Deve aparecer:** `Backup gravado em ...`.
+- **Se aparecer `Erro:`, não atualize.** Resolva antes (item 9); sem backup não há como voltar.
+
+```sh
+git log -1 --oneline
+```
+
+**Anote** o código do começo da linha e o nome do arquivo de backup: são o caminho de volta.
+
+```sh
+git pull --ff-only
 docker compose -f infra/compose.yml up -d --build
 ```
 
-O site fica fora do ar por alguns instantes. As migrações do banco rodam sozinhas, antes da API.
+- **Deve aparecer:** a lista do que mudou (ou `Already up to date.`) e, no fim, os contêineres
+  `Healthy` e `Started`. O site fica fora do ar por alguns instantes; o banco é atualizado
+  sozinho.
+- **Se não aparecer:** se o `git pull` falhar, nada mudou. Se a construção falhar, volte a versão
+  (item 5).
 
 ## 5. Voltar uma versão
 
-Use o código anotado antes de atualizar e o backup feito naquele momento:
+Use o código e o arquivo anotados no item 4, um comando de cada vez, só continuando se o anterior
+der certo:
 
 ```sh
 git checkout CODIGO-ANOTADO
@@ -90,35 +275,57 @@ sh infra/restore.sh infra/backups/fluengo-AAAAMMDD-HHMMSS.dump
 docker compose -f infra/compose.yml up -d
 ```
 
-A restauração volta os dados ao momento do backup: o que foi feito depois se perde (fica guardado
-na cópia `antes-restauracao-...`). Quando quiser voltar às versões novas: `git checkout main` e
-siga o item 4.
+- **Deve aparecer:** no `checkout`, um aviso sobre `detached HEAD` (é normal); no `restore.sh`, o
+  pedido para digitar `RESTAURAR` e, no fim, `Restauração concluída.`
+- **Se não aparecer:** veja o item 7. O banco só é trocado se o backup for carregado por inteiro.
 
-## 6. Backup agendado
+Os dados voltam ao momento do backup: o que foi feito depois se perde (fica guardado na cópia
+`antes-restauracao-...`). Para voltar às versões novas: `git checkout main` e siga o item 4.
 
-Backup manual:
+## 6. Backup
+
+Manual, quando quiser:
 
 ```sh
 sh infra/backup.sh
 ```
 
-O arquivo vai para `infra/backups`, com data e hora no nome. São guardados 14 dias
-(`BACKUP_RETENTION_DAYS` no `.env`). Para rodar todo dia às 3 h, abra o agendador com
-`crontab -e` e cole:
+Para rodar todo dia às 3 h, abra o agendador:
+
+```sh
+crontab -e
+```
+
+Se perguntar o editor, digite o número do `nano`. Cole no fim do arquivo, salve (`Ctrl+O`, Enter)
+e saia (`Ctrl+X`):
 
 ```
 0 3 * * * cd /opt/fluengo && sh infra/backup.sh >> /var/log/fluengo-backup.log 2>&1
 ```
 
-Um backup que fica só na VPS se perde junto com ela. De tempos em tempos, copie para o seu
-computador (rode no computador):
+- **Deve aparecer:** `crontab: installing new crontab`.
+
+**O backup agendado falha em silêncio.** No dia seguinte, e depois uma vez por semana, confira:
 
 ```sh
-scp root@IP-DA-VPS:/opt/fluengo/infra/backups/*.dump .
+ls -lt /opt/fluengo/infra/backups | head -n 4
 ```
 
-Os arquivos têm dados pessoais (e-mails): guarde em local protegido. Guarde também uma cópia do
-`infra/.env`.
+- **Deve aparecer:** no alto, um arquivo `fluengo-...dump` com a data de hoje (ou de ontem, antes
+  das 3 h). A data também está no nome.
+- **Se o mais recente for antigo:** `tail -n 20 /var/log/fluengo-backup.log` mostra o erro.
+
+São guardados 14 dias (`BACKUP_RETENTION_DAYS` no `.env`). Um backup que fica só na VPS se perde
+junto com ela: de tempos em tempos, **no seu computador**, rode:
+
+```sh
+scp "root@IP-DA-VPS:/opt/fluengo/infra/backups/*.dump" .
+scp root@IP-DA-VPS:/opt/fluengo/infra/.env env-da-vps.txt
+```
+
+- **Deve aparecer:** o nome de cada arquivo com `100%`.
+
+Eles têm e-mails e senhas: guarde em local protegido.
 
 ## 7. Restaurar
 
@@ -127,39 +334,79 @@ ls infra/backups
 sh infra/restore.sh infra/backups/NOME-DO-ARQUIVO.dump
 ```
 
-O script confere o arquivo, pede que você digite `RESTAURAR`, para a API, guarda o estado atual em
-`antes-restauracao-...` e só então troca o banco. Se algo falhar ao carregar, o banco atual
-continua como estava. Essas cópias de segurança não são apagadas sozinhas.
+- **Deve aparecer:** a pergunta `Digite RESTAURAR para continuar:` e, no fim,
+  `Restauração concluída.`
+- **Se não aparecer:** leia a linha que começa com `Erro:`. `não é um backup válido`: escolha outro
+  arquivo. `a API NÃO voltou`: o banco foi trocado, mas o site está sem a API; veja o item 9.
+
+O script confere o arquivo, para a API, guarda o estado atual em `antes-restauracao-...` e só então
+troca o banco. Se algo falhar ao carregar, o banco atual continua como estava. Se a conexão cair no
+meio, ele tenta religar a API e escreve em `infra/backups/restauracao.log`; entre de novo e confira
+com o item 3. Essas cópias de segurança não são apagadas sozinhas.
+
+**Só se o banco atual estiver estragado** e o script parar com
+`não foi possível copiar o banco atual`: existe a opção de restaurar sem a cópia. **Tudo o que está
+no banco atual e não está no backup se perde.** Confira antes se não é falta de espaço (`df -h`).
+
+```sh
+sh infra/restore.sh --sem-copia infra/backups/NOME-DO-ARQUIVO.dump
+```
+
+Ele pede `RESTAURAR` e depois `SEM COPIA`.
 
 ## 8. Levar do seu PC para a VPS
 
-- **Programa e lições:** vão junto com o repositório (item 2). Envie antes suas mudanças ao Git,
-  ou copie a pasta sem `node_modules`, `.data` e `.env`.
+- **Programa e lições:** vêm do GitHub (passo 2.6). Envie antes suas mudanças para lá.
 - **Configuração:** o `.env` do PC é de desenvolvimento. Na VPS, preencha um `infra/.env` novo.
 - **Contas criadas no PC:** no modo de desenvolvimento (sem Docker) os dados ficam em `.data` e são
   de teste; eles **não** são levados.
-- **Se o PC já rodava este Compose:** faça `sh infra/backup.sh` no PC, copie o arquivo com
-  `scp ARQUIVO.dump root@IP-DA-VPS:/opt/fluengo/infra/` e, na VPS, siga o item 7.
+- **Se o PC já rodava este Compose:** faça o backup no PC (`sh infra/backup.sh`, no Git Bash se for
+  Windows) e siga os três passos abaixo.
+
+Na VPS, crie a pasta:
+
+```sh
+mkdir -p /opt/fluengo/infra/backups
+```
+
+No PC, na pasta do projeto, envie o arquivo:
+
+```sh
+scp infra/backups/NOME-DO-ARQUIVO.dump root@IP-DA-VPS:/opt/fluengo/infra/backups/
+```
+
+Na VPS, restaure:
+
+```sh
+cd /opt/fluengo
+sh infra/restore.sh infra/backups/NOME-DO-ARQUIVO.dump
+```
+
+- **Deve aparecer:** `100%` no envio e `Restauração concluída.` no fim.
 
 ## 9. Se algo falhar
 
 Primeiro, veja o estado e as mensagens:
 
 ```sh
+cd /opt/fluengo
 docker compose -f infra/compose.yml ps -a
 docker compose -f infra/compose.yml logs --tail 50 api caddy db migrate
 ```
 
-| Sintoma                              | O que olhar                                                                |
-| ------------------------------------ | -------------------------------------------------------------------------- |
-| `preencha ... em infra/.env`         | Falta a variável citada.                                                   |
-| Sem HTTPS ou aviso de certificado    | O registro A aponta para a VPS? As portas 80 e 443 estão abertas?          |
-| `/api/ready` responde erro           | Logs de `db` e `migrate`.                                                  |
-| `password authentication failed`     | A senha do `.env` mudou depois da primeira partida. Volte à anterior.      |
-| E-mail não chega                     | Logs da `api` (`falha ao enviar e-mail`), dados SMTP, porta, caixa de spam |
-| `Pool overlaps` ao subir             | Outra rede usa `172.30.11.0/24`; troque a faixa no `infra/compose.yml`.    |
-| Construção morre sem explicação      | Falta memória: crie a memória de troca do item 2.                          |
-| Disco cheio                          | `df -h`; apague backups antigos e rode `docker image prune`.               |
+É normal `migrate` aparecer como `Exited (0)`: ele só atualiza o banco e termina.
 
-Para parar: `docker compose -f infra/compose.yml down`. **Nunca acrescente `-v`**: isso apaga o
-banco e os certificados.
+| Sintoma                            | O que fazer                                                                   |
+| ---------------------------------- | ----------------------------------------------------------------------------- |
+| `preencha ... em infra/.env`       | Preencha o campo citado (passo 2.7).                                          |
+| `address already in use`           | Outro programa usa a porta 80 ou 443 (passo 2.4).                             |
+| Sem HTTPS ou aviso de certificado  | O registro A aponta para a VPS? As portas 80 e 443 estão liberadas?           |
+| `/api/ready` responde erro         | Veja as mensagens de `db` e `migrate`.                                        |
+| `password authentication failed`   | A senha do `.env` mudou depois da primeira partida. Volte à anterior.         |
+| E-mail não chega                   | `falha ao enviar e-mail` nas mensagens da `api`: confira os dados SMTP.       |
+| `Pool overlaps` ao subir           | No `.env`, escreva `WEB_SUBNET_PREFIX=172.31.77` e suba de novo.              |
+| Construção para sem explicação     | Falta memória: passo 2.5.                                                     |
+| Disco cheio                        | `df -h` mostra o uso; `docker image prune` libera espaço (responda `y`).      |
+
+Para desligar: `docker compose -f infra/compose.yml down`. **Nunca acrescente `-v`**: isso apaga o
+banco e os certificados. O arquivo `infra/smoke.sh` é um teste automático: não o rode na VPS.

@@ -12,9 +12,9 @@ case $days in
 esac
 
 trap '[ -z "$partial" ] || rm -f "$partial"' EXIT
-trap 'exit 130' INT TERM
+trap 'exit 130' HUP INT TERM
 
-make_dump fluengo
+make_dump fluengo || die 'o backup não foi feito'
 echo "Backup gravado em $dump_file"
 
 # Só depois de um backup bom. As cópias "antes-restauracao-*" não são apagadas.

@@ -38,7 +38,7 @@ services:
   # Passo único: aplica as migrações e termina. A API só sobe se ele der certo.
   migrate:
     <<: *service
-    image: fluengo-api
+    image: ${COMPOSE_PROJECT_NAME:-fluengo}-api
     pull_policy: never
     restart: 'no'
     command: ['node', 'apps/api/src/db/migrate.ts']
@@ -55,7 +55,7 @@ services:
 
   api:
     <<: *service
-    image: fluengo-api
+    image: ${COMPOSE_PROJECT_NAME:-fluengo}-api
     build:
       context: ..
       dockerfile: infra/Dockerfile
@@ -67,7 +67,7 @@ services:
       CONTENT_DIR: /app/content
       APP_ORIGIN: ${APP_ORIGIN:-https://${DOMAIN:?preencha DOMAIN em infra/.env}}
       # Só o Caddy, no endereço fixo abaixo, pode dizer qual é o IP do visitante.
-      TRUST_PROXY: 172.30.11.2
+      TRUST_PROXY: ${WEB_SUBNET_PREFIX:-172.30.11}.2
       SMTP_HOST: ${SMTP_HOST:?preencha SMTP_HOST em infra/.env}
       SMTP_PORT: ${SMTP_PORT:-}
       SMTP_SECURE: ${SMTP_SECURE:-false}
@@ -86,17 +86,20 @@ services:
 
   caddy:
     <<: *service
-    image: fluengo-web
+    image: ${COMPOSE_PROJECT_NAME:-fluengo}-web
     build:
       context: ..
       dockerfile: infra/Dockerfile
       target: web
     environment:
       SITE_ADDRESS: ${SITE_ADDRESS:-${DOMAIN:?preencha DOMAIN em infra/.env}}
+      DOMAIN: ${DOMAIN}
+      # Só atende o www (redirecionando) se o dono preencher WWW_ADDRESS.
+      WWW_ADDRESS: ${WWW_ADDRESS:-http://www.invalid}
     ports:
-      - '80:80'
-      - '443:443'
-      - '443:443/udp'
+      - '${HTTP_PORT:-80}:80'
+      - '${HTTPS_PORT:-443}:443'
+      - '${HTTPS_PORT:-443}:443/udp'
     volumes:
       - caddy-data:/data
       - caddy-config:/config
@@ -105,7 +108,7 @@ services:
     cap_add: [NET_BIND_SERVICE]
     networks:
       web:
-        ipv4_address: 172.30.11.2
+        ipv4_address: ${WEB_SUBNET_PREFIX:-172.30.11}.2
     depends_on:
       api:
         condition: service_healthy
@@ -117,9 +120,9 @@ networks:
   web:
     ipam:
       config:
-        - subnet: 172.30.11.0/24
+        - subnet: ${WEB_SUBNET_PREFIX:-172.30.11}.0/24
           # Os endereços automáticos ficam na metade de cima; o do Caddy fica reservado.
-          ip_range: 172.30.11.128/25
+          ip_range: ${WEB_SUBNET_PREFIX:-172.30.11}.128/25
 
 volumes:
   db-data:

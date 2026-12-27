@@ -2,6 +2,11 @@
 	admin off
 }
 
+# Opcional: www.seudominio.com manda para o domínio. Sem WWW_ADDRESS, este bloco não atende nada.
+{$WWW_ADDRESS:http://www.invalid} {
+	redir https://{$DOMAIN:localhost}{uri} permanent
+}
+
 # Com um domínio, o Caddy pede e renova o certificado HTTPS sozinho.
 {$SITE_ADDRESS} {
 	encode zstd gzip
