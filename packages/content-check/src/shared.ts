@@ -1,4 +1,5 @@
-import type { Level, Step } from '@fluengo/contracts';
+import { courseIdSchema } from '@fluengo/contracts';
+import type { Course, Level, Step } from '@fluengo/contracts';
 
 export interface Problem {
   file: string;
@@ -17,6 +18,10 @@ export interface UnitInfo {
 }
 export interface CourseInfo {
   id: string;
+  /** Idioma do aluno (`from` do course.json). */
+  from: Course['from'];
+  /** Idioma-alvo e voz do curso (`locale` do course.json). */
+  locale: Course['locale'];
   /** `levels` do course.json. */
   levels: Level[];
   /** Em ordem de estudo. */
@@ -32,6 +37,15 @@ export const plain = (value: string) =>
     .replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ')
     .trim();
 export const hasRepeated = (values: string[]) => new Set(values).size !== values.length;
+
+/** `valor` começa com o prefixo do curso sem se confundir com um curso maior (en x en-es). */
+export function isCourseId(value: string, courseId: string) {
+  if (!value.startsWith(`${courseId}-`)) return false;
+  return !courseIdSchema.options.some(
+    (other) =>
+      other !== courseId && other.startsWith(`${courseId}-`) && value.startsWith(`${other}-`),
+  );
+}
 
 export function checkStep(step: Step, fail: (reason: string) => void) {
   if ((step.type === 'speak' || step.type === 'listen') && /…|\.{3}/.test(step.target)) {

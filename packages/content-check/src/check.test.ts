@@ -2,8 +2,12 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { sampleSteps } from '@fluengo/contracts/fixtures';
+import type { Story } from '@fluengo/contracts';
 import { afterEach, describe, expect, it } from 'vitest';
 import { checkContent } from './index.ts';
+import { checkPlacement } from './placement.ts';
+import type { CourseInfo, Fail } from './shared.ts';
+import { checkStory } from './story.ts';
 
 type Json = Record<string, unknown>;
 
@@ -309,6 +313,32 @@ describe('content:check', () => {
     });
   });
 
+  it('aceita curso novo em construção, mesmo com unidades e sem histórias nem placement', () => {
+    const files = {
+      'en-es/course.json': {
+        id: 'en-es',
+        title: 'Inglês para espanhóis',
+        from: 'es-CO',
+        locale: 'en-US',
+        levels: ['pre-a1'],
+      },
+      'en-es/pre-a1/unit-01/unit.json': {
+        id: 'en-es-pre-a1-u01',
+        course: 'en-es',
+        level: 'pre-a1',
+        order: 1,
+        title: 'Conversas',
+        goal: 'Cumprimentar.',
+        lessons: ['en-es-pre-a1-u01-l01'],
+      },
+      'en-es/pre-a1/unit-01/lesson-01.json': lesson(1, {
+        id: 'en-es-pre-a1-u01-l01',
+        unitId: 'en-es-pre-a1-u01',
+      }),
+    };
+    expect(check(files)).toEqual({ files: 3, errors: [] });
+  });
+
   it('aceita pastas dos cursos novos sem confundir en com en-es', () => {
     const files = {
       'en-es/course.json': {
@@ -512,6 +542,11 @@ describe('content:check do teste de nível', () => {
     ['faixa com poucas perguntas', (b) => b.bands[0]!.questions.pop(), /ao menos 6/],
     ['id repetido', (b) => (b.bands[0]!.questions[1]!.questionId = 'en-q1'), /repetido/],
     ['id sem o curso', (b) => (b.bands[0]!.questions[1]!.questionId = 'q2'), /"en-"/],
+    [
+      'id de curso maior que começa com o mesmo prefixo',
+      (b) => (b.bands[0]!.questions[1]!.questionId = 'en-es-q2'),
+      /"en-"/,
+    ],
     ['enunciado repetido', (b) => (b.bands[0]!.questions[1]!.prompt = 'Pergunta 1'), /repetid/],
     ['unidade inexistente', (b) => (b.bands[0]!.questions[0]!.unitId = 'x'), /não existe/],
     ['lição inicial inexistente', (b) => (b.bands[0]!.startLessonId = 'x'), /startLessonId/],
@@ -603,5 +638,98 @@ describe('content:check do teste de nível', () => {
     expectProblem(errors, bankFile, /"en-pre-a1-u02" não tem pergunta/);
     expectProblem(errors, bankFile, /primeira lição do curso/);
     expectProblem(errors, bankFile, /fora da faixa/);
+  });
+});
+
+describe('content:check dependente do idioma do curso', () => {
+  it.each(['o', 'a', 'os', 'as', 'um', 'uma', 'uns', 'umas'])(
+    'em pt-BR, o artigo "%s" não conta no glossário',
+    (article) => {
+      const errors: string[] = [];
+      const fail: Fail = (reason) => void errors.push(reason);
+      const capitalized = `${article[0]!.toUpperCase()}${article.slice(1)}`;
+      const course: CourseInfo = {
+        id: 'pt-BR',
+        from: 'es-CO',
+        locale: 'pt-BR',
+        levels: ['pre-a1'],
+        units: [
+          {
+            id: 'pt-BR-pre-a1-u01',
+            level: 'pre-a1',
+            lessonIds: ['pt-BR-pre-a1-u01-l01'],
+            taught: new Set(['café']),
+          },
+        ],
+      };
+      const story: Story = {
+        id: 'pt-BR-story-cafe',
+        course: 'pt-BR',
+        level: 'pre-a1',
+        fromUnitId: 'pt-BR-pre-a1-u01',
+        title: { target: 'Café', pt: 'Café' },
+        summary: 'Ana pede um café.',
+        minutes: 3,
+        review: 'draft',
+        characters: [{ id: 'ana', name: 'Ana', role: 'Cliente' }],
+        glossary: [{ target: `${article} café`, pt: 'café' }],
+        scenes: [
+          {
+            id: 'c01',
+            lines: [
+              {
+                speaker: 'ana',
+                target: `${capitalized} café aqui.`,
+                pt: `${capitalized} café aqui.`,
+              },
+            ],
+            question: { ...sampleSteps.choose, id: 's01' },
+          },
+        ],
+      };
+      checkStory(story, 'cafe', course, fail);
+      expect(errors).toContainEqual(expect.stringContaining('já ensinado'));
+    },
+  );
+
+  it('em curso para quem fala espanhol, "No sé" também é opção proibida', () => {
+    const errors: string[] = [];
+    const course: CourseInfo = {
+      id: 'en-es',
+      from: 'es-CO',
+      locale: 'en-US',
+      levels: ['pre-a1'],
+      units: [
+        {
+          id: 'en-es-pre-a1-u01',
+          level: 'pre-a1',
+          lessonIds: ['en-es-pre-a1-u01-l01'],
+          taught: new Set(),
+        },
+      ],
+    };
+    const bank = {
+      course: 'en-es',
+      review: 'draft' as const,
+      bands: [
+        {
+          level: 'pre-a1' as const,
+          startLessonId: 'en-es-pre-a1-u01-l01',
+          questions: [1, 2, 3, 4, 5, 6].map((n) => ({
+            questionId: `en-es-q${n}`,
+            unitId: 'en-es-pre-a1-u01',
+            prompt: `Pregunta ${n}`,
+            options: [
+              { id: 'a', text: n === 1 ? 'No sé.' : 'hello' },
+              { id: 'b', text: 'bye' },
+              { id: 'c', text: 'name' },
+            ],
+            answerId: ['a', 'b', 'c'][n % 3],
+          })),
+        },
+      ],
+    };
+    checkPlacement(bank, course, (reason) => void errors.push(reason));
+    expect(errors).toEqual([expect.stringContaining('a tela já mostra')]);
   });
 });
