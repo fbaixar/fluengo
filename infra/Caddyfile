@@ -1,0 +1,50 @@
+{
+	admin off
+}
+
+# Opcional: www.seudominio.com manda para o domínio. Sem WWW_ADDRESS, este bloco não atende nada.
+{$WWW_ADDRESS:http://www.invalid} {
+	redir https://{$DOMAIN:localhost}{uri} permanent
+}
+
+# Com um domínio, o Caddy pede e renova o certificado HTTPS sozinho.
+{$SITE_ADDRESS} {
+	encode zstd gzip
+
+	header {
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Cross-Origin-Opener-Policy "same-origin"
+		# O microfone fica liberado para o próprio site (exercícios de fala).
+		Permissions-Policy "camera=(), geolocation=(), payment=(), usb=(), microphone=(self)"
+		-Server
+	}
+
+	# /api/session chega à API como /session. Sem proxies confiáveis configurados, o Caddy
+	# descarta o X-Forwarded-For que vier de fora e escreve o IP de quem se conectou.
+	handle_path /api/* {
+		request_body {
+			max_size 64KB
+		}
+		reverse_proxy api:3000
+	}
+
+	# Arquivos com hash no nome: nunca mudam. Se não existir, é 404, não o index.html.
+	handle /assets/* {
+		root * /srv
+		@exists file
+		header @exists Cache-Control "public, max-age=31536000, immutable"
+		file_server
+	}
+
+	# index.html, service worker, manifesto e o resto: sempre conferir se mudou.
+	handle {
+		root * /srv
+		header Cache-Control "no-cache"
+		try_files {path} /index.html
+		file_server
+	}
+}
