@@ -1,24 +1,37 @@
 // Operações de conta no banco. O que precisa ser atômico é atômico aqui.
 import { randomUUID } from 'node:crypto';
 import { verificationCodePolicy, type User } from '@fluengo/contracts';
-import { and, eq, gt, like, lt, lte, ne, sql } from 'drizzle-orm';
+import { and, eq, gt, inArray, like, lt, lte, ne, sql } from 'drizzle-orm';
 import type { Orm } from '../db/client.ts';
-import { rateLimits, sessions, users, verificationCodes } from '../db/schema.ts';
+import { knownDevices, rateLimits, sessions, users, verificationCodes } from '../db/schema.ts';
 import { HttpError } from '../errors.ts';
-import { hashSecret, newCode, newToken, sha256, verifySecret } from '../security.ts';
+import { hashSecret, ipKey, newCode, newToken, sha256, verifySecret } from '../security.ts';
 
 export const sessionSeconds = 30 * 24 * 60 * 60;
-const windowSeconds = 15 * 60;
+export const deviceSeconds = 180 * 24 * 60 * 60;
 
 type Purpose = 'registration' | 'password-reset';
-/** Tentativas por janela de 15 minutos. */
+/**
+ * Tentativas por janela: `ip` (todas as contas), `pair` (conta + IP, ou conta + aparelho
+ * conhecido) e `total` (a conta, somando os IPs; não vale para aparelho conhecido).
+ * O total de confirmações limita a adivinhação de códigos: no máximo 25 janelas tocam um
+ * dia, 750 palpites em 10^6, ou 0,075% por conta por dia, somando cadastro e recuperação.
+ */
 const limits = {
-  'code-request': { ip: 20, account: 5 },
-  'code-confirm': { ip: 30, account: 10 },
-  login: { ip: 30, account: 10 },
-  password: { ip: 30, account: 10 },
+  'code-request': { seconds: 3600, ip: 100, pair: 5, total: 20 },
+  'code-confirm': { seconds: 3600, ip: 150, pair: 10, total: 30 },
+  login: { seconds: 900, ip: 30, pair: 10, total: 40 },
+  // Exige sessão: um terceiro não chega aqui, então não há contador por IP e conta.
+  password: { seconds: 900, ip: 30, pair: undefined, total: 10 },
 } as const;
 export type LimitScope = keyof typeof limits;
+export interface Requester {
+  ip: string;
+  /** Identificador de aparelho apresentado, conhecido ou não. */
+  device?: string | undefined;
+}
+
+const accountKey = (scope: LimitScope, email: string) => `${scope}:account:${sha256(email)}`;
 
 const publicUser = { id: users.id, email: users.email, role: users.role };
 const codeFilter = (email: string, purpose: Purpose) =>
@@ -27,9 +40,9 @@ const codeFilter = (email: string, purpose: Purpose) =>
 export function createStore(db: Orm, now: () => Date) {
   const later = (seconds: number) => new Date(now().getTime() + seconds * 1000);
 
-  async function hit(key: string, max: number) {
+  async function hit(key: string, max: number, seconds: number) {
     const current = now().toISOString();
-    const reset = later(windowSeconds);
+    const reset = later(seconds);
     const expired = sql`${rateLimits.resetAt} <= ${current}::timestamptz`;
     const [row] = await db
       .insert(rateLimits)
@@ -48,12 +61,49 @@ export function createStore(db: Orm, now: () => Date) {
     }
   }
 
-  async function startSession(tx: Orm, userId: string): Promise<string> {
+  /** Renova o aparelho apresentado, ou cria um. Nunca adota um valor inventado pelo cliente. */
+  async function rememberDevice(tx: Orm, userId: string, presented: string | undefined) {
+    const expiresAt = later(deviceSeconds);
+    if (presented) {
+      const renewed = await tx
+        .update(knownDevices)
+        .set({ expiresAt })
+        .where(
+          and(
+            eq(knownDevices.tokenHash, sha256(presented)),
+            eq(knownDevices.userId, userId),
+            gt(knownDevices.expiresAt, now()),
+          ),
+        )
+        .returning({ userId: knownDevices.userId });
+      if (renewed.length > 0) return presented;
+    }
+    const token = newToken();
+    await tx.insert(knownDevices).values({ tokenHash: sha256(token), userId, expiresAt });
+    return token;
+  }
+
+  async function startSession(tx: Orm, userId: string, device: string | undefined) {
     const token = newToken();
     await tx
       .insert(sessions)
       .values({ tokenHash: sha256(token), userId, expiresAt: later(sessionSeconds) });
-    return token;
+    return { token, deviceToken: await rememberDevice(tx, userId, device) };
+  }
+
+  async function isKnownDevice(email: string, token: string) {
+    const rows = await db
+      .select({ userId: users.id })
+      .from(knownDevices)
+      .innerJoin(users, eq(users.id, knownDevices.userId))
+      .where(
+        and(
+          eq(knownDevices.tokenHash, sha256(token)),
+          eq(users.email, email),
+          gt(knownDevices.expiresAt, now()),
+        ),
+      );
+    return rows.length > 0;
   }
 
   async function findByEmail(email: string) {
@@ -64,40 +114,61 @@ export function createStore(db: Orm, now: () => Date) {
   return {
     findByEmail,
 
-    async limit(scope: LimitScope, ip: string, email: string) {
-      await hit(`${scope}:ip:${sha256(ip)}`, limits[scope].ip);
-      await hit(`${scope}:account:${sha256(email)}`, limits[scope].account);
+    /**
+     * A ordem importa: quem já estourou o próprio limite não gasta o total da conta, senão um
+     * só IP trancaria a conta de outra pessoa.
+     */
+    async limit(scope: LimitScope, { ip, device }: Requester, email: string) {
+      const { seconds, pair, total, ip: perIp } = limits[scope];
+      const network = sha256(ipKey(ip));
+      await hit(`${scope}:ip:${network}`, perIp, seconds);
+      const account = accountKey(scope, email);
+      if (pair !== undefined) {
+        if (device && (await isKnownDevice(email, device))) {
+          return hit(`${account}:device:${sha256(device)}`, pair, seconds);
+        }
+        await hit(`${account}:ip:${network}`, pair, seconds);
+      }
+      await hit(account, total, seconds);
     },
 
     /**
-     * Grava um código novo e invalida o anterior. Com `usable: false` faz o mesmo trabalho,
-     * mas o código gravado não é enviado a ninguém.
+     * Grava um código preso a um pedido novo, sem tocar nos outros. Com `usable: false` faz o
+     * mesmo trabalho, mas o código gravado não é enviado a ninguém.
      */
-    async issueCode(email: string, purpose: Purpose, usable: boolean): Promise<string> {
+    async issueCode(email: string, purpose: Purpose, usable: boolean) {
       const code = newCode();
-      const codeHash = await hashSecret(usable ? code : newToken());
-      const values = { codeHash, attempts: 0, expiresAt: later(verificationCodePolicy.ttlSeconds) };
-      await db
-        .insert(verificationCodes)
-        .values({ emailHash: sha256(email), purpose, ...values })
-        .onConflictDoUpdate({
-          target: [verificationCodes.emailHash, verificationCodes.purpose],
-          set: values,
-        });
-      return code;
+      const requestId = newToken();
+      await db.insert(verificationCodes).values({
+        requestHash: sha256(requestId),
+        emailHash: sha256(email),
+        purpose,
+        codeHash: await hashSecret(usable ? code : newToken()),
+        expiresAt: later(verificationCodePolicy.ttlSeconds),
+      });
+      return { code, requestId };
     },
 
     /**
      * Confere o código, gasta-o e cria a conta ou troca a senha, tudo ou nada.
      * A tentativa é contada antes da comparação; o uso único é o DELETE na transação.
      */
-    async redeemCode(email: string, purpose: Purpose, code: string, password: string) {
+    async redeemCode(
+      purpose: Purpose,
+      sent: { requestId: string; email: string; code: string; password: string },
+      device: string | undefined,
+    ) {
+      const { email, code, password } = sent;
+      const thisRequest = and(
+        eq(verificationCodes.requestHash, sha256(sent.requestId)),
+        codeFilter(email, purpose),
+      );
       const [row] = await db
         .update(verificationCodes)
         .set({ attempts: sql`${verificationCodes.attempts} + 1` })
         .where(
           and(
-            codeFilter(email, purpose),
+            thisRequest,
             lt(verificationCodes.attempts, verificationCodePolicy.maxAttempts),
             gt(verificationCodes.expiresAt, now()),
           ),
@@ -109,7 +180,7 @@ export function createStore(db: Orm, now: () => Date) {
       return db.transaction(async (tx) => {
         const spent = await tx
           .delete(verificationCodes)
-          .where(and(codeFilter(email, purpose), eq(verificationCodes.codeHash, row!.codeHash)))
+          .where(thisRequest)
           .returning({ purpose: verificationCodes.purpose });
         if (spent.length === 0) throw new HttpError('INVALID_CODE');
         const [user] =
@@ -125,12 +196,14 @@ export function createStore(db: Orm, now: () => Date) {
                 .where(eq(users.email, email))
                 .returning(publicUser);
         if (!user) throw new HttpError('INVALID_CODE');
+        await tx.delete(verificationCodes).where(codeFilter(email, purpose));
         await tx.delete(sessions).where(eq(sessions.userId, user.id));
-        return { user, token: await startSession(tx, user.id) };
+        await tx.delete(knownDevices).where(eq(knownDevices.userId, user.id));
+        return { user, ...(await startSession(tx, user.id, device)) };
       });
     },
 
-    async login(email: string, password: string) {
+    async login(email: string, password: string, { ip, device }: Requester) {
       const found = await findByEmail(email);
       if (!(await verifySecret(password, found?.passwordHash))) {
         throw new HttpError('INVALID_CREDENTIALS');
@@ -145,9 +218,13 @@ export function createStore(db: Orm, now: () => Date) {
         if (current?.passwordHash !== found!.passwordHash) {
           throw new HttpError('INVALID_CREDENTIALS');
         }
-        await tx.delete(rateLimits).where(eq(rateLimits.key, `login:account:${sha256(email)}`));
+        // Zera só o contador de quem entrou; o total da conta continua valendo.
+        const account = accountKey('login', email);
+        const own = [`${account}:ip:${sha256(ipKey(ip))}`];
+        if (device) own.push(`${account}:device:${sha256(device)}`);
+        await tx.delete(rateLimits).where(inArray(rateLimits.key, own));
         const user: User = { id: current.id, email: current.email, role: current.role };
-        return { user, token: await startSession(tx, user.id) };
+        return { user, ...(await startSession(tx, user.id, device)) };
       });
     },
 
@@ -165,7 +242,11 @@ export function createStore(db: Orm, now: () => Date) {
     },
 
     async logoutAll(userId: string) {
-      await db.delete(sessions).where(eq(sessions.userId, userId));
+      await db.transaction(async (tx) => {
+        await tx.select({ id: users.id }).from(users).where(eq(users.id, userId)).for('update');
+        await tx.delete(sessions).where(eq(sessions.userId, userId));
+        await tx.delete(knownDevices).where(eq(knownDevices.userId, userId));
+      });
     },
 
     /** Mantém a sessão atual e derruba as outras. */
@@ -185,6 +266,7 @@ export function createStore(db: Orm, now: () => Date) {
         await tx
           .delete(sessions)
           .where(and(eq(sessions.userId, user.id), ne(sessions.tokenHash, sha256(token))));
+        await tx.delete(knownDevices).where(eq(knownDevices.userId, user.id));
         await tx.delete(verificationCodes).where(codeFilter(user.email, 'password-reset'));
       });
     },
@@ -198,7 +280,7 @@ export function createStore(db: Orm, now: () => Date) {
       await db.transaction(async (tx) => {
         await tx.delete(users).where(eq(users.id, user.id));
         await tx.delete(verificationCodes).where(eq(verificationCodes.emailHash, emailHash));
-        await tx.delete(rateLimits).where(like(rateLimits.key, `%:account:${emailHash}`));
+        await tx.delete(rateLimits).where(like(rateLimits.key, `%:account:${emailHash}%`));
       });
     },
 
@@ -206,6 +288,7 @@ export function createStore(db: Orm, now: () => Date) {
     async purgeExpired() {
       await db.delete(sessions).where(lte(sessions.expiresAt, now()));
       await db.delete(verificationCodes).where(lte(verificationCodes.expiresAt, now()));
+      await db.delete(knownDevices).where(lte(knownDevices.expiresAt, now()));
       await db.delete(rateLimits).where(lte(rateLimits.resetAt, now()));
     },
   };

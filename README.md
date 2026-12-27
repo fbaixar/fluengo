@@ -74,7 +74,19 @@ Variáveis de ambiente: veja [`.env.example`](.env.example).
 | `GET /courses`, `GET /courses/:courseId`, `GET /lessons/:lessonId` | Catálogo, com ETag          |
 
 Web usa cookie `HttpOnly`; Android manda `Authorization: Bearer <token>`. O catálogo é lido de
-`content/` na partida: conteúdo inválido impede o servidor de subir.
+`content/` na partida, com as mesmas regras de `npm run content:check`: conteúdo inválido impede o
+servidor de subir.
+
+O pedido de código devolve `requestId`, que a confirmação exige junto do código. Depois de entrar, o
+aparelho recebe um identificador (cookie na web; `deviceToken` no Android, devolvido no cabeçalho
+`x-fluengo-device`), que só lhe dá um contador de tentativas próprio.
+
+| Limite                | Por IP (IPv6: /64) | Por conta e IP | Por conta |
+| --------------------- | ------------------ | -------------- | --------- |
+| Pedido de código, 1 h | 100                | 5              | 20        |
+| Confirmação, 1 h      | 150                | 10             | 30        |
+| Entrada, 15 min       | 30                 | 10             | 40        |
+| Senha atual, 15 min   | 30                 |                | 10        |
 
 ## Estrutura
 

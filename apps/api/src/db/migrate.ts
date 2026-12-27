@@ -9,6 +9,12 @@ if (NODE_ENV === 'production' && !DATABASE_URL) {
   console.error('Configuração inválida: DATABASE_URL é obrigatória em produção');
   process.exit(1);
 }
+try {
+  loadConfig({ DATABASE_URL });
+} catch (error) {
+  console.error((error as Error).message);
+  process.exit(1);
+}
 const db = await openDatabase({
   databaseUrl: DATABASE_URL,
   dataDir: join(loadConfig({ DATA_DIR }).dataDir, 'pglite'),

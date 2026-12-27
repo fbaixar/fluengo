@@ -59,6 +59,20 @@ export function buildApp(options: AppOptions) {
     trustProxy: config.trustProxy,
     bodyLimit: 32 * 1024,
     forceCloseConnections: true,
+    // URL malformada ou parâmetro longo demais param no roteador, antes do setErrorHandler.
+    frameworkErrors: (error, _request, raw) => {
+      // O tipo genérico daqui não aceita o corpo; a resposta é a mesma de sempre.
+      const reply = raw as unknown as FastifyReply;
+      const status = error.statusCode ?? 400;
+      void reply.code(status).send(new HttpError('VALIDATION_FAILED', { status }).body);
+    },
+  });
+  // `Content-Type: application/json` sem corpo é um corpo vazio, não um erro.
+  const parseJson = app.getDefaultJsonParser('error', 'error');
+  app.removeContentTypeParser('application/json');
+  app.addContentTypeParser('application/json', { parseAs: 'string' }, (request, body, done) => {
+    if (body === '') done(null, undefined);
+    else void parseJson(request, body as string, done);
   });
   const store = createStore(db.orm, now);
 

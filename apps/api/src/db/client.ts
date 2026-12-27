@@ -9,10 +9,16 @@ import type { PgDatabase, PgQueryResultHKT } from 'drizzle-orm/pg-core';
 import { drizzle as liteDrizzle } from 'drizzle-orm/pglite';
 import { migrate as liteMigrate } from 'drizzle-orm/pglite/migrator';
 import pg from 'pg';
-import { rateLimits, sessions, users, verificationCodes } from './schema.ts';
+import { knownDevices, rateLimits, sessions, users, verificationCodes } from './schema.ts';
 
 const migrationsFolder = join(import.meta.dirname, '../../drizzle');
-const tables = { users, sessions, verification_codes: verificationCodes, rate_limits: rateLimits };
+const tables = {
+  users,
+  sessions,
+  verification_codes: verificationCodes,
+  known_devices: knownDevices,
+  rate_limits: rateLimits,
+};
 
 export type Orm = PgDatabase<PgQueryResultHKT>;
 
@@ -38,7 +44,9 @@ function wrap(orm: Orm, migrate: () => Promise<void>, end: () => Promise<void>):
     },
     close: () => (closed ??= end()),
     async clear() {
-      await orm.execute(sql`truncate users, sessions, verification_codes, rate_limits`);
+      await orm.execute(
+        sql`truncate users, sessions, verification_codes, known_devices, rate_limits`,
+      );
     },
     async clearRateLimits() {
       await orm.delete(rateLimits);
