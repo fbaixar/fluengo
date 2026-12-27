@@ -5,25 +5,97 @@ import {
   ledgerEntrySchema,
   syncEventSchema,
   type Answer,
+  type AnswerResponse,
   type CourseId,
   type LedgerEntry,
   type LessonSession,
+  type ShopCategory,
   type SyncEvent,
+  type Vocabulary,
 } from '@fluengo/contracts';
-import { recordStudy, totals, type StudyContext } from '@fluengo/learning';
+import {
+  buy,
+  dailyQueue,
+  feed,
+  gradeText,
+  localDay,
+  newCard,
+  recordStudy,
+  rename,
+  reviewCard,
+  shopCatalog,
+  totals,
+  wear,
+  type CommandResult,
+  type ReviewCard,
+  type StudyContext,
+  type StudyEvent,
+} from '@fluengo/learning';
 
 const key = 'fluengo.guest.v1';
 /** Limite de eventos por lote no contrato. */
 const batchSize = 200;
+
+/** Palavra estudada e a agenda de revisão dela, como o servidor guarda na conta. */
+export type StudiedWord = ReviewCard & { course: CourseId; target: string; pt: string };
+export type ReviewRequest = {
+  eventId: string;
+  itemId: string;
+  text: string;
+  occurredAt: string;
+};
+/** Resposta de revisão de uma conta que ainda não foi aceita pelo servidor. */
+type Held = { owner: string; request: ReviewRequest };
 
 interface Data {
   course?: CourseId;
   sessions: Record<string, unknown>;
   events: SyncEvent[];
   ledger: LedgerEntry[];
+  words: StudiedWord[];
+  held: Held[];
 }
 
-const empty = (): Data => ({ sessions: {}, events: [], ledger: [] });
+const empty = (): Data => ({ sessions: {}, events: [], ledger: [], words: [], held: [] });
+
+/** Recusa das regras de `learning`, com o mesmo código que a API daria. */
+export class Refused extends Error {
+  readonly code: string;
+  constructor(code: string) {
+    super(code);
+    this.code = code;
+  }
+}
+const refusalCodes: Record<Extract<CommandResult, { ok: false }>['reason'], string> = {
+  conflict: 'EVENT_CONFLICT',
+  'unknown-item': 'NOT_FOUND',
+  'not-for-sale': 'NOT_FOR_SALE',
+  'already-owned': 'ALREADY_OWNED',
+  stage: 'STAGE_REQUIRED',
+  achievement: 'ACHIEVEMENT_REQUIRED',
+  balance: 'INSUFFICIENT_SEEDS',
+  'not-owned': 'NOT_OWNED',
+  category: 'WRONG_CATEGORY',
+  name: 'NAME_REFUSED',
+};
+
+const isWord = (w: unknown): w is StudiedWord => {
+  const word = w as Partial<StudiedWord> | null;
+  return (
+    !!word &&
+    courseIdSchema.safeParse(word.course).success &&
+    [word.itemId, word.target, word.pt, word.dueOn].every((v) => typeof v === 'string') &&
+    typeof word.box === 'number'
+  );
+};
+const isHeld = (h: unknown): h is Held => {
+  const held = h as Partial<Held> | null;
+  return (
+    !!held &&
+    typeof held.owner === 'string' &&
+    syncEventSchema.safeParse({ ...held.request, kind: 'review' }).success
+  );
+};
 
 /** Item inválido sai sozinho: um estrago não leva o resto do progresso. */
 function valid<T>(list: unknown, schema: { safeParse(v: unknown): { data?: T } }): T[] {
@@ -44,6 +116,8 @@ function parse(raw: string | null): Data {
       sessions: { ...(saved.sessions as Record<string, unknown> | undefined) },
       events: valid(saved.events, syncEventSchema),
       ledger: valid(saved.ledger, ledgerEntrySchema),
+      words: Array.isArray(saved.words) ? saved.words.filter(isWord) : [],
+      held: Array.isArray(saved.held) ? saved.held.filter(isHeld) : [],
     };
   } catch {
     return empty();
@@ -51,7 +125,7 @@ function parse(raw: string | null): Data {
 }
 
 /** `crypto.randomUUID` só existe em contexto seguro; a prévia em rede local é http. */
-function uuid(): string {
+export function uuid(): string {
   if (crypto.randomUUID) return crypto.randomUUID();
   const bytes = crypto.getRandomValues(new Uint8Array(16));
   bytes[6] = (bytes[6]! & 0x0f) | 0x40;
@@ -75,7 +149,10 @@ export interface LessonEvent {
   lessonVersion: string;
 }
 
-export function createGuestStore(storage: Storage | undefined = deviceStorage()) {
+export function createGuestStore(
+  storage: Storage | undefined = deviceStorage(),
+  now: () => Date = () => new Date(),
+) {
   /** Só é usada quando o aparelho não deixa ler ou gravar. */
   let memory: Data | undefined = storage ? undefined : empty();
 
@@ -103,6 +180,36 @@ export function createGuestStore(storage: Storage | undefined = deviceStorage())
     data.events.push(syncEventSchema.parse(event));
   };
 
+  /** Lança a atividade no livro com as regras de `learning` e devolve o XP que ela rendeu. */
+  function study(data: Data, event: StudyEvent, units: StudyContext['units']) {
+    const result = recordStudy(data.ledger, event, {
+      timeZone: timeZone(),
+      units,
+      items: shopCatalog,
+    });
+    if (!result.ok) return 0;
+    data.ledger = result.ledger;
+    return 'xp' in result.entry ? result.entry.xp : 0;
+  }
+
+  /** Compra, comida, roupa e nome: só vira evento o que as regras aceitam. */
+  function command(
+    event: Extract<SyncEvent, { kind: 'buy' | 'feed' | 'wear' | 'name' }>,
+    run: (ledger: LedgerEntry[]) => CommandResult,
+  ) {
+    let refused: string | undefined;
+    write((data) => {
+      const result = run(data.ledger);
+      if (!result.ok) refused = refusalCodes[result.reason];
+      else if (!result.duplicate) {
+        add(data, event);
+        data.ledger = result.ledger;
+      }
+    });
+    if (refused) throw new Refused(refused);
+  }
+  const stamp = () => ({ eventId: uuid(), occurredAt: now().toISOString() });
+
   return {
     /** `false` quando o progresso só existe enquanto a página estiver aberta. */
     saved: () => memory === undefined,
@@ -115,38 +222,36 @@ export function createGuestStore(storage: Storage | undefined = deviceStorage())
     clearSession: (lessonId: string) => write((data) => void delete data.sessions[lessonId]),
 
     recordAnswer(event: LessonEvent & { stepId: string; answer: Answer }) {
-      write((data) =>
-        add(data, {
-          kind: 'answer',
-          eventId: uuid(),
-          occurredAt: new Date().toISOString(),
-          ...event,
-        }),
-      );
+      write((data) => add(data, { kind: 'answer', ...stamp(), ...event }));
     },
 
     /** O XP mostrado é o das regras de `learning`; na conta, vale o que o servidor calcular. */
     completeLesson({
       course,
       units,
+      vocabulary = [],
       ...event
-    }: LessonEvent & { course: CourseId; units: StudyContext['units'] }) {
+    }: LessonEvent & {
+      course: CourseId;
+      units: StudyContext['units'];
+      vocabulary?: readonly Vocabulary[];
+    }) {
       let xpAwarded = 0;
       let totalXp = 0;
       write((data) => {
-        const eventId = uuid();
-        const occurredAt = new Date().toISOString();
-        add(data, { kind: 'lessonCompleted', eventId, occurredAt, ...event });
-        const result = recordStudy(
-          data.ledger,
-          { kind: 'lesson', eventId, occurredAt, course, lessonId: event.lessonId },
-          { timeZone: timeZone(), units, items: [] },
+        const sent = stamp();
+        add(data, { kind: 'lessonCompleted', ...sent, ...event });
+        xpAwarded = study(
+          data,
+          { kind: 'lesson', ...sent, course, lessonId: event.lessonId },
+          units,
         );
-        if (result.ok) {
-          data.ledger = result.ledger;
-          xpAwarded = 'xp' in result.entry ? result.entry.xp : 0;
-        }
         totalXp = totals(data.ledger).xp;
+        const day = localDay(sent.occurredAt, timeZone());
+        for (const { id, target, pt } of vocabulary) {
+          if (data.words.some((w) => w.course === course && w.itemId === id)) continue;
+          data.words.push({ ...newCard(id, day), course, target, pt });
+        }
       });
       return { xpAwarded, totalXp };
     },
@@ -155,6 +260,98 @@ export function createGuestStore(storage: Storage | undefined = deviceStorage())
       ...new Set(read().ledger.flatMap((e) => (e.kind === 'lesson' ? [e.lessonId] : []))),
     ],
     xp: () => totals(read().ledger).xp,
+    ledger: (): readonly LedgerEntry[] => read().ledger,
+
+    words: (course: CourseId) => read().words.filter((word) => word.course === course),
+    reviewQueue(course: CourseId) {
+      const { ledger } = read();
+      const today = localDay(now().toISOString(), timeZone());
+      const words = read().words.filter((word) => word.course === course);
+      const doneToday = ledger.filter(
+        (e) => e.kind === 'review' && e.course === course && e.day === today,
+      ).length;
+      return dailyQueue(words, today, doneToday).map(({ itemId, dueOn }) => {
+        const { target, pt } = words.find((word) => word.itemId === itemId)!;
+        return { itemId, vocabularyId: itemId, target, pt, dueOn };
+      });
+    },
+
+    /** Como no servidor: uma resposta por item e por dia rende; antes do vencimento, não anda. */
+    answerReview(request: ReviewRequest): AnswerResponse {
+      let response: AnswerResponse | undefined;
+      write((data) => {
+        const word = data.words.find((item) => item.itemId === request.itemId);
+        if (!word) return;
+        const { result } = gradeText(request.text, [word.target]);
+        const day = localDay(request.occurredAt, timeZone());
+        const studied = data.ledger.find(
+          (e) => e.kind === 'review' && e.itemId === word.itemId && e.day === day,
+        );
+        const sent = data.events.some((e) => e.eventId === request.eventId);
+        if (!sent) add(data, { kind: 'review', ...request });
+        let xpAwarded = 0;
+        if (studied) {
+          if (studied.eventId === request.eventId && 'xp' in studied) xpAwarded = studied.xp;
+        } else {
+          const { eventId, occurredAt, itemId } = request;
+          xpAwarded = study(
+            data,
+            { kind: 'review', eventId, occurredAt, itemId, course: word.course },
+            [],
+          );
+          if (day >= word.dueOn) Object.assign(word, reviewCard(word, result !== 'incorrect', day));
+        }
+        response = { eventId: request.eventId, result, xpAwarded };
+      });
+      if (!response) throw new Refused('NOT_FOUND');
+      return response;
+    },
+
+    completeStory(event: {
+      eventId: string;
+      course: CourseId;
+      storyId: string;
+      occurredAt: string;
+    }) {
+      write((data) => {
+        if (data.events.some((e) => e.eventId === event.eventId)) return;
+        add(data, { kind: 'story', ...event });
+        study(data, { kind: 'story', ...event }, []);
+      });
+    },
+
+    buy(itemId: string) {
+      const request = { ...stamp(), itemId };
+      command({ kind: 'buy', ...request }, (ledger) => buy(ledger, request));
+    },
+    feed(itemId: string) {
+      const request = { ...stamp(), itemId };
+      command({ kind: 'feed', ...request }, (ledger) => feed(ledger, request));
+    },
+    wear(category: ShopCategory, itemId: string | null) {
+      const request = { ...stamp(), category, itemId };
+      command({ kind: 'wear', ...request }, (ledger) => wear(ledger, request));
+    },
+    rename(name: string) {
+      const request = { ...stamp(), name };
+      command({ kind: 'name', ...request }, (ledger) => rename(ledger, request));
+    },
+
+    holdReview(owner: string, request: ReviewRequest) {
+      write((data) => {
+        if (data.held.some((h) => h.request.eventId === request.eventId)) return;
+        data.held.push({ owner, request });
+      });
+      if (memory) throw new Error('O aparelho não deixou guardar.');
+    },
+    settleReview(eventId: string) {
+      write((data) => void (data.held = data.held.filter((h) => h.request.eventId !== eventId)));
+    },
+    heldReviews: (owner: string) =>
+      read().held.flatMap((h) => (h.owner === owner ? [h.request] : [])),
+
+    /** Quantos eventos deste aparelho esperam o envio (tarefa 030). */
+    unsent: () => read().events.length,
 
     syncBatches(zone: string = timeZone()) {
       const { events } = read();
