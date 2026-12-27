@@ -1,0 +1,117 @@
+import type { CourseDetail } from '@fluengo/contracts';
+import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
+import { Landscape, Road } from './Landscape.tsx';
+import { reducedMotion } from './motion.ts';
+import { sceneFor } from './scenes.ts';
+
+export type Unit = CourseDetail['units'][number];
+
+export const levelName: Record<Unit['level'], string> = { 'pre-a1': 'Pré-A1', a1: 'A1' };
+
+const offsets = [42, -47, 58, -66];
+const offset = (index: number) => offsets[index % offsets.length]!;
+/** Distância vertical entre duas pedras, em px. */
+const gap = 117;
+
+/** Posiciona o filhote recebido e o faz caminhar da pedra anterior até a atual. */
+function Pet({ index, children }: { index: number; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (reducedMotion() || document.hidden) return;
+    const dx = index ? offset(index - 1) - offset(index) : 0;
+    const walk = ref.current?.animate?.(
+      [{ transform: `translate(${dx}px, ${gap}px)` }, { transform: 'translate(0, 0)' }],
+      { duration: 740, easing: 'ease-in-out' },
+    );
+    return () => walk?.cancel();
+  }, [index]);
+  return (
+    <div ref={ref} className="ff-pet" aria-hidden="true">
+      {children}
+    </div>
+  );
+}
+
+export interface UnitSceneProps {
+  unit: Unit;
+  completedLessonIds: ReadonlySet<string>;
+  currentLessonId?: string | undefined;
+  onOpenLesson: (lessonId: string, unitId: string) => void;
+  /** Onde o filhote fica; sem informar, na lição atual. */
+  petLessonId?: string | undefined;
+  companion?: ReactNode;
+  /** Posição visual, de baixo para cima. O DOM continua na ordem do curso. */
+  order?: number;
+}
+
+export function UnitScene({
+  unit,
+  completedLessonIds,
+  currentLessonId,
+  onOpenLesson,
+  petLessonId = currentLessonId,
+  companion,
+  order = 0,
+}: UnitSceneProps) {
+  const scene = sceneFor(unit.id);
+  const bloom =
+    unit.lessons.length > 0 && unit.lessons.every((lesson) => completedLessonIds.has(lesson.id));
+  const headingId = `ff-${unit.id}`;
+  const style = {
+    order,
+    '--ff-sky': `hsl(${scene.hue} 72% 79%)`,
+    '--ff-rows': unit.lessons.length,
+  } as CSSProperties;
+  return (
+    <section
+      className={bloom ? 'ff-grove ff-bloom' : 'ff-grove'}
+      style={style}
+      aria-labelledby={headingId}
+    >
+      <Landscape scene={scene} />
+      <span className="ff-fade" aria-hidden="true" />
+      <Road />
+      <span className="ff-spark" aria-hidden="true" />
+      <div className="ff-sign">
+        <small>
+          {levelName[unit.level]} · Unidade {unit.order} · {scene.place}
+        </small>
+        <h2 id={headingId}>{unit.title}</h2>
+        {bloom && <small>Unidade concluída</small>}
+      </div>
+      <ol className="ff-trail">
+        {unit.lessons.map((lesson, index) => {
+          const done = completedLessonIds.has(lesson.id);
+          const current = lesson.id === currentLessonId;
+          const state = current ? 'Atual · Continuar' : done ? 'Concluída' : 'Disponível';
+          const x = offset(index);
+          return (
+            <li
+              key={lesson.id}
+              className={x > 0 ? 'ff-spot ff-right' : 'ff-spot'}
+              style={{ '--ff-x': `${x}px`, bottom: 49 + index * gap } as CSSProperties}
+            >
+              {lesson.id === petLessonId && companion != null && (
+                <Pet index={index}>{companion}</Pet>
+              )}
+              <button
+                type="button"
+                className={done ? 'ff-stone ff-done' : 'ff-stone'}
+                data-lesson={lesson.id}
+                aria-current={current ? 'step' : undefined}
+                aria-label={`${lesson.title} · ${state}`}
+                onClick={() => onOpenLesson(lesson.id, unit.id)}
+              >
+                <b aria-hidden="true">{done ? '✓' : index + 1}</b>
+                <span>
+                  {lesson.title}
+                  {current && <small>Continuar →</small>}
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  );
+}
