@@ -18,6 +18,12 @@ const units = [
 ];
 const context: StudyContext = { timeZone: 'America/Sao_Paulo', units, items: shopCatalog };
 
+function record(ledger: readonly LedgerEntry[], event: StudyEvent, ctx = context) {
+  const result = recordStudy(ledger, event, ctx);
+  if (!result.ok) throw new Error(result.reason);
+  return result;
+}
+
 let id = 0;
 const lesson = (lessonId: string, occurredAt: string): StudyEvent => ({
   eventId: `e${++id}`,
@@ -41,7 +47,7 @@ const story = (storyId: string, occurredAt: string): StudyEvent => ({
   occurredAt,
 });
 const run = (events: StudyEvent[], ctx = context) =>
-  events.reduce<LedgerEntry[]>((ledger, event) => recordStudy(ledger, event, ctx).ledger, []);
+  events.reduce<LedgerEntry[]>((ledger, event) => record(ledger, event, ctx).ledger, []);
 const noon = (day: number) => `2026-03-${String(day).padStart(2, '0')}T15:00:00Z`;
 
 describe('dia local', () => {
@@ -82,9 +88,14 @@ describe('XP e sementes', () => {
 
   it('evento repetido não soma duas vezes', () => {
     const event = lesson('a', noon(1));
-    const first = recordStudy([], event, context);
-    const second = recordStudy(first.ledger, event, context);
-    expect(second).toEqual({ ledger: first.ledger, entry: first.ledger[0], duplicate: true });
+    const first = record([], event);
+    const second = record(first.ledger, event);
+    expect(second).toEqual({
+      ok: true,
+      ledger: first.ledger,
+      entry: first.ledger[0],
+      duplicate: true,
+    });
   });
 
   it('evento fora de ordem dá o mesmo total e nunca tira XP', () => {
@@ -97,7 +108,7 @@ describe('XP e sementes', () => {
     let previous = 0;
     let ledger: LedgerEntry[] = [];
     for (const event of events) {
-      ledger = recordStudy(ledger, event, context).ledger;
+      ledger = record(ledger, event).ledger;
       expect(totals(ledger).xp).toBeGreaterThanOrEqual(previous);
       previous = totals(ledger).xp;
     }
@@ -124,7 +135,7 @@ describe('XP e sementes', () => {
     const ledger = run(days.map((day) => review(noon(day))));
     expect(ledger.at(-1)).toMatchObject({ milestones: ['dias-7'], grants: ['lenco-viagem'] });
     expect(totals(ledger).seeds).toBe(3 + 20);
-    const again = recordStudy(ledger, review(noon(13)), context).ledger.at(-1);
+    const again = record(ledger, review(noon(13))).ledger.at(-1);
     expect(again).toMatchObject({ milestones: [] });
   });
 });
@@ -146,11 +157,47 @@ describe('item de cultura', () => {
   });
 });
 
+describe('unidade com as lições publicadas', () => {
+  const published = (lessons: string[]): StudyContext => ({
+    ...context,
+    units: [{ id: 'en-pre-a1-u01', course: 'en', lessons }],
+  });
+
+  it.each([
+    ['repetindo uma lição', 'a'],
+    ['fazendo outra lição', 'fora'],
+  ])('lição retirada não impede o bônus, que sai %s uma única vez', (_label, next) => {
+    let ledger = run([lesson('a', noon(1)), lesson('b', noon(1))], published(['a', 'b', 'c']));
+    ledger = record(ledger, lesson(next, noon(2)), published(['a', 'b'])).ledger;
+    expect(ledger.at(-1)).toMatchObject({
+      completedUnitId: 'en-pre-a1-u01',
+      grants: ['oculos-leitura'],
+    });
+    ledger = record(ledger, lesson('a', noon(3)), published(['a', 'b'])).ledger;
+    ledger = record(ledger, lesson('d', noon(3)), published(['a', 'b', 'd'])).ledger;
+    expect(ledger.filter((e) => e.kind === 'lesson' && e.completedUnitId)).toHaveLength(1);
+  });
+
+  it('unidade sem lição publicada não se completa', () => {
+    const ledger = run([lesson('a', noon(1))], published([]));
+    expect(ledger[0]).not.toHaveProperty('completedUnitId');
+  });
+});
+
+describe('id já usado por outro tipo', () => {
+  it('é conflito e não grava', () => {
+    const event = lesson('a', noon(1));
+    const ledger = run([event]);
+    const other = { ...review(noon(1)), eventId: event.eventId };
+    expect(recordStudy(ledger, other, context)).toEqual({ ok: false, reason: 'conflict' });
+  });
+});
+
 describe('dias de estudo e meta semanal', () => {
   it('contam uma vez por dia local e não somem com a troca de fuso', () => {
     const ledger = run([review('2026-03-02T02:00:00Z'), review('2026-03-02T04:00:00Z')]);
     expect(studyDays(ledger)).toEqual(['2026-03-01', '2026-03-02']);
-    const moved = recordStudy(ledger, review(noon(5)), { ...context, timeZone: 'Asia/Tokyo' });
+    const moved = record(ledger, review(noon(5)), { ...context, timeZone: 'Asia/Tokyo' });
     expect(studyDays(moved.ledger)).toEqual(['2026-03-01', '2026-03-02', '2026-03-06']);
   });
 

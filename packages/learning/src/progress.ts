@@ -13,6 +13,7 @@ export type StudyEvent = { eventId: string; occurredAt: string; course: CourseId
 export interface StudyContext {
   /** Fuso da pessoa no momento em que o evento é registrado. */
   timeZone: string;
+  /** Passe só as lições publicadas agora: uma lição retirada deixa de ser exigida. */
   units: readonly { id: string; course: CourseId; lessons: readonly string[] }[];
   items: readonly ShopItem[];
 }
@@ -64,30 +65,35 @@ function xpFor(study: Study[], event: StudyEvent, day: string): number {
   return repeats < xp.repeatsPerDay ? xp.lessonRepeat : 0;
 }
 
-/** Unidade que esta lição acaba de completar. */
+/**
+ * Unidade completa e ainda sem bônus, conferida a cada lição (a desta lição primeiro). Assim,
+ * retirar uma lição não prende o bônus: ele sai na próxima lição, uma vez por unidade.
+ */
 function completedUnit(study: Study[], event: StudyEvent, { units }: StudyContext) {
   if (event.kind !== 'lesson') return undefined;
   const done = new Set(study.flatMap((e) => (e.kind === 'lesson' ? [e.lessonId] : [])));
-  if (done.has(event.lessonId)) return undefined;
   done.add(event.lessonId);
   const paid = new Set(study.flatMap((e) => (e.kind === 'lesson' ? [e.completedUnitId] : [])));
-  return units.find(
+  const ready = units.filter(
     (unit) =>
-      !paid.has(unit.id) &&
-      unit.lessons.includes(event.lessonId) &&
-      unit.lessons.every((id) => done.has(id)),
+      !paid.has(unit.id) && unit.lessons.length > 0 && unit.lessons.every((id) => done.has(id)),
   );
+  return ready.find((unit) => unit.lessons.includes(event.lessonId)) ?? ready[0];
 }
 
-/** Evento com `eventId` já lançado não soma de novo. */
+/** Evento com `eventId` já lançado não soma de novo; usado por outro tipo, é conflito. */
 export function recordStudy(
   ledger: readonly LedgerEntry[],
   event: StudyEvent,
   context: StudyContext,
-): { ledger: LedgerEntry[]; entry: LedgerEntry; duplicate: boolean } {
+):
+  | { ok: true; ledger: LedgerEntry[]; entry: LedgerEntry; duplicate: boolean }
+  | { ok: false; reason: 'conflict' } {
   const existing = ledger.find((entry) => entry.eventId === event.eventId);
-  if (existing) return { ledger: [...ledger], entry: existing, duplicate: true };
-
+  if (existing) {
+    if (existing.kind !== event.kind) return { ok: false, reason: 'conflict' };
+    return { ok: true, ledger: [...ledger], entry: existing, duplicate: true };
+  }
   const study = ledger.filter(isStudy);
   const day = localDay(event.occurredAt, context.timeZone);
   const xp = xpFor(study, event, day);
@@ -142,5 +148,5 @@ export function recordStudy(
       : event.kind === 'review'
         ? { ...common, kind: 'review', itemId: event.itemId }
         : { ...common, kind: 'story', storyId: event.storyId };
-  return { ledger: [...ledger, entry], entry, duplicate: false };
+  return { ok: true, ledger: [...ledger, entry], entry, duplicate: false };
 }

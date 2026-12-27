@@ -74,7 +74,8 @@ function simulate(profile: Profile) {
     const occurredAt = `${addDays('2026-03-02', day)}T15:00:00Z`;
     const add = (data: Record<string, string>) => {
       const study = { eventId: `e${event++}`, occurredAt, ...data } as StudyEvent;
-      ledger = recordStudy(ledger, study, context).ledger;
+      const result = recordStudy(ledger, study, context);
+      if (result.ok) ledger = result.ledger;
     };
     if (profile.studies(day)) {
       for (let i = 0; i < profile.newLessons && next < lessons.length; i++) {
