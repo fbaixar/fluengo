@@ -41,5 +41,15 @@ with sync_playwright() as pw:
         assert p.evaluate("seeds===0 && xp===20")
         click('use')
         assert p.evaluate("affection===1")
+        def shot(name):
+            p.wait_for_timeout(150)
+            p.screenshot(path=str(root/'capturas'/('019-'+name+'.jpg')),quality=72)
+        page('trilha')
+        shot('mata')
+        page('ninho')
+        shot('ninho')
+        page('loja')
+        click('item-4')
+        shot('loja')
         assert not errors,errors
     finally:browser.close()

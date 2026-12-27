@@ -165,6 +165,8 @@ function screen() {
           ? button('logout', 'Sair da conta', 'link')
           : link('criar', 'Salvar progresso em uma conta'))
       );
+    case 'loja':
+      return shop();
     case 'nasceu':
     case 'ninho':
       return nest();
@@ -216,11 +218,19 @@ function screen() {
       );
     case 'fim':
       return (
-        '<div class="center finish"><span class="tag" aria-label="20 XP">+20 XP</span><div class="confetti" aria-hidden="true"></div>' +
+        '<div class="center finish"><span class="tag" aria-label="' +
+        earned +
+        ' XP">+' +
+        earned +
+        ' XP</span><div class="confetti" aria-hidden="true"></div>' +
         flui('comemorando') +
         '<div class="path" aria-hidden="true"><i></i><i></i><i></i><i></i></div>' +
         title('Lição concluída!') +
-        '<p>A floresta cresce com você.</p></div>' +
+        '<p>Saldo de ' +
+        seeds +
+        ' sementes. ' +
+        (bonus ? 'Unidade concluída! +' + bonus + ' sementes.' : '') +
+        '</p></div>' +
         go('trilha', 'Voltar à trilha') +
         (signedIn ? link('inicio', 'Voltar ao início') : link('criar', 'Criar conta e salvar'))
       );
@@ -605,6 +615,8 @@ document.onclick = (e) => {
   if (!b) return;
   const a = b.dataset.action,
     i = Number(a.slice(-1));
+  if (a === 'coffee') storyRead = true;
+  if (shopClick(a)) return;
   if (petClick(a)) return;
   if (forestClick(a, e)) return;
   if (b.closest('footer')) {
@@ -714,5 +726,6 @@ document.onkeydown = (e) => {
   if (e.key === 'Enter' && step === 6 && e.target.matches('input'))
     document.querySelector('footer button').click();
 };
+demo();
 window.onhashchange = openPage;
 openPage();

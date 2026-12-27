@@ -40,5 +40,8 @@ writeFileSync(
     ', rules=' +
     JSON.stringify(learningConfig) +
     ';\nconst learningConfig=rules;\n' +
-    naming,
+    naming +
+    ';const catalog=' +
+    JSON.stringify(json('packages/learning/src/shop-catalog').items) +
+    ';',
 );
