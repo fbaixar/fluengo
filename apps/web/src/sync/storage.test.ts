@@ -2,7 +2,7 @@ import type { SyncEvent } from '@fluengo/contracts';
 import { describe, expect, it } from 'vitest';
 import { lesson, version } from '../testing/lesson.ts';
 import { memoryStorage } from '../testing/memory.ts';
-import { createSyncStore, syncEventPrefix, syncRetryPrefix, syncStorageKey } from './storage.ts';
+import { createSyncStore, syncEventPrefix, syncRetryPrefix } from './storage.ts';
 
 const E1 = '11111111-1111-4111-8111-111111111111';
 const E2 = '22222222-2222-4222-8222-222222222222';
@@ -57,57 +57,20 @@ describe('armazenamento por evento', () => {
     expect(new Set(eventIds(storage))).toEqual(new Set([E2, E3]));
   });
 
-  it('migra o formato antigo sem perda, com duas abas migrando juntas', () => {
-    const storage = memoryStorage();
-    const rejected = {
-      eventId: E3,
-      code: 'NOT_FOUND',
-      rejectedAt: new Date().toISOString(),
-      event: doneEvent(E3),
-    };
-    storage.setItem(
-      syncStorageKey,
-      JSON.stringify({
-        owners: [
-          {
-            ownerId: 'user-a',
-            events: [doneEvent(E1), doneEvent(E2)],
-            guestEvents: [doneEvent(EG)],
-            rejected: [rejected],
-          },
-        ],
-        guestClaims: [],
-        guestDone: [],
-        confirmed: [],
-      }),
-    );
-    const tab1 = createSyncStore(storage);
-    const tab2 = createSyncStore(storage);
-    const originalSet = storage.setItem.bind(storage);
-    let interleaved = false;
-    storage.setItem = (key, value) => {
-      originalSet(key, value);
-      if (!interleaved && key.startsWith(syncEventPrefix)) {
-        interleaved = true;
-        expect(tab2.migrateLegacy()).toBe(true);
-      }
-    };
-    expect(tab1.migrateLegacy()).toBe(true);
-    storage.setItem = originalSet;
-    expect(storage.getItem(syncStorageKey)).toBeNull();
-    expect(tab1.listEvents('user-a').map((item) => item.event.eventId)).toEqual([EG, E1, E2]);
-    expect(tab1.listRejected('user-a')).toMatchObject([{ eventId: E3, code: 'NOT_FOUND' }]);
-    expect(new Set(eventIds(storage))).toEqual(new Set([EG, E1, E2]));
-  });
-
-  it('cópia do visitante é conferida e uma segunda conta não pega o mesmo evento', () => {
+  it('a marca de posse fica: outra conta nunca recebe o mesmo evento', () => {
     const storage = memoryStorage();
     const store = createSyncStore(storage);
-    expect(store.copyGuestEvent('user-a', doneEvent(EG))).toBe('saved');
-    expect(store.findEventOwner(EG)).toEqual({ ownerId: 'user-a', guest: true });
-    expect(store.copyGuestEvent('user-a', doneEvent(EG))).toBe('owned-same');
-    expect(store.copyGuestEvent('user-b', doneEvent(EG))).toBe('owned-other');
-    expect(store.listEvents('user-b')).toEqual([]);
+    const event = doneEvent(EG);
+    expect(store.claimGuestEvents('user-a', [event])).toBe(true);
+    expect(store.listEvents('user-a').map((item) => item.event.eventId)).toEqual([EG]);
+    expect(store.waitingGuest('user-a', [event])).toEqual([]);
+    expect(store.waitingGuest('user-b', [event])).toEqual([]);
+
+    store.finishGuestEvent('user-a', EG);
+    store.removeEvent('user-a', EG);
+    const reloaded = createSyncStore(storage);
+    expect(reloaded.waitingGuest('user-a', [event])).toEqual([]);
+    expect(reloaded.waitingGuest('user-b', [event])).toEqual([]);
   });
 
   it('descarta prazo compartilhado corrompido ou absurdo', () => {
@@ -131,7 +94,6 @@ describe('armazenamento por evento', () => {
       JSON.stringify({ until: now + 10_000_000_000_000, failure: 'rate-limit', attempts: 1 }),
     );
     expect(store.loadRetry('user-a', now)).toBeNull();
-    expect(storage.getItem(retryKey)).toBeNull();
     storage.setItem(retryKey, '{quebrado');
     expect(store.loadRetry('user-a', now)).toBeNull();
   });

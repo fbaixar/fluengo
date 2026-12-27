@@ -1,12 +1,16 @@
 import { syncRequestSchema, type SyncEvent, type SyncResponse } from '@fluengo/contracts';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createGuestStore, type GuestStore } from '../storage/guest.ts';
+import {
+  createGuestStore,
+  guestClaimPrefix,
+  guestStorageKey,
+  type GuestStore,
+} from '../storage/guest.ts';
 import { lesson, version } from '../testing/lesson.ts';
 import { memoryStorage } from '../testing/memory.ts';
 import { createSync, type Sync, type SyncOptions, type SyncState } from './index.ts';
 import type { SyncLocks } from './lock.ts';
-import { guestStorageKey } from './guest-ack.ts';
-import { syncEventPrefix, syncStorageKey } from './storage.ts';
+import { syncEventPrefix } from './storage.ts';
 
 type Sent = {
   url: string;
@@ -538,37 +542,23 @@ describe('envio do progresso guardado', () => {
 
   it('armazenamento corrompido não quebra e separa inválido no meio dos válidos', async () => {
     const storage = memoryStorage();
-    storage.setItem(syncStorageKey, '{quebrado');
     const { send, sent } = fakeServer();
-    const first = makeSync(send, { storage });
-    first.setAccount('user-1');
-    expect(first.getState().pending).toBe(0);
-    expect(first.enqueue(doneEvent())).toBe('saved');
-    expect(first.getState().pending).toBe(1);
-    expect(persistedEventIds(storage)).toHaveLength(1);
-
+    const sync = makeSync(send, { storage });
+    sync.setAccount('user-1');
     const valid1 = doneEvent();
     const valid2 = doneEvent();
-    const broken = { kind: 'lessonCompleted', eventId: 'bad-1' };
-    storage.setItem(
-      syncStorageKey,
-      JSON.stringify({
-        owners: [{ ownerId: 'user-2', events: [valid1, broken, valid2], rejected: [] }],
-        guestDone: [],
-      }),
-    );
-    const second = makeSync(send, { storage });
-    second.setAccount('user-2');
-    expect(second.getState()).toMatchObject({ status: 'pending', pending: 2, rejected: 1 });
-    expect(second.rejectedEvents()).toMatchObject([{ eventId: 'bad-1', code: 'INVALID_EVENT' }]);
-    const result = await second.flush();
+    sync.enqueue(valid1);
+    storage.setItem(`${syncEventPrefix}user-1.1.zzz.bad-1`, '{quebrado');
+    sync.enqueue(valid2);
+    expect(sync.getState()).toMatchObject({ status: 'pending', pending: 2, rejected: 1 });
+    expect(sync.rejectedEvents()).toMatchObject([{ eventId: 'bad-1', code: 'INVALID_EVENT' }]);
+    const result = await sync.flush();
     expect(result).toMatchObject({ status: 'idle', pending: 0, rejected: 1 });
     expect(sent).toHaveLength(1);
     expect(sent[0]!.body.events.map((event) => event.eventId)).toEqual([
       valid1.eventId,
       valid2.eventId,
     ]);
-    first.dispose();
   });
 
   it('avisa o estado honesto: pendente, enviando e parado, com contagem', async () => {
@@ -655,7 +645,6 @@ describe('correções da revisão do coordenador', () => {
     expect(server.sent).toHaveLength(1);
     expect(server.sent[0]!.body.guest).toBe(true);
     expect(server.sent[0]!.body.events.map((event) => event.eventId)).toEqual(oldIds);
-    expect(guest.syncBatches()).toEqual([]);
     expect(sync.getState().pending).toBe(2);
 
     sync.setAccount(null);
@@ -680,14 +669,17 @@ describe('correções da revisão do coordenador', () => {
     expect(server.sent[2]!.body.events.map((event) => event.eventId)).toEqual(oldIds);
   });
 
-  it('sem gravar a posse do visitante, não envia e mostra falha de armazenamento', async () => {
+  it.each([
+    ['a marca de posse', guestClaimPrefix],
+    ['a cópia na conta', syncEventPrefix],
+  ])('sem gravar %s do visitante, não envia e mostra falha', async (_, prefix) => {
     const storage = memoryStorage();
     const guest = createGuestStore(storage);
     guest.recordAnswer(answerEvent());
     const originalSet = storage.setItem.bind(storage);
     let full = false;
     storage.setItem = (key, value) => {
-      if (full && key.startsWith(syncEventPrefix)) throw new Error('QuotaExceededError');
+      if (full && key.startsWith(prefix)) throw new Error('QuotaExceededError');
       originalSet(key, value);
     };
     const server = fakeServer();
@@ -721,40 +713,34 @@ describe('correções da revisão do coordenador', () => {
     expect(guest.syncBatches()).toEqual([]);
   });
 
-  it('queda entre copiar e remover não perde nem deixa outra conta pegar o visitante', async () => {
+  it('queda entre marcar e copiar não deixa outra conta pegar o visitante', async () => {
     const storage = memoryStorage();
     const guest = createGuestStore(storage);
     guest.recordAnswer(answerEvent());
     const eventId = guest.syncBatches()[0]!.events[0]!.eventId;
     const originalSet = storage.setItem.bind(storage);
-    let failGuest = false;
+    let failCopy = true;
     storage.setItem = (key, value) => {
-      if (failGuest && key === guestStorageKey) throw new Error('QuotaExceededError');
+      if (failCopy && key.startsWith(syncEventPrefix)) throw new Error('QuotaExceededError');
       originalSet(key, value);
     };
-    const server = fakeServer((entry, call) => {
-      if (call === 1) throw new TypeError('resposta perdida');
-      return json(applied(entry.body.events));
-    });
-    const sync = makeSync(server.send, { storage, guestStore: guest });
-    sync.setAccount('user-a');
-    failGuest = true;
-    const lost = await sync.flush();
-    expect(lost).toMatchObject({ status: 'failed', pending: 1, failure: 'network' });
-    expect(server.sent).toHaveLength(1);
-    expect(guest.syncBatches()[0]!.events[0]!.eventId).toBe(eventId);
+    const server = fakeServer();
+    const first = makeSync(server.send, { storage, guestStore: guest });
+    first.setAccount('user-a');
+    await first.flush();
+    failCopy = false;
 
-    sync.setAccount('user-b');
-    const forB = await sync.flush();
-    expect(forB).toMatchObject({ status: 'idle', pending: 0 });
-    expect(server.sent).toHaveLength(1);
+    const other = makeSync(server.send, { storage });
+    other.setAccount('user-b');
+    expect(await other.flush()).toMatchObject({ status: 'idle', pending: 0 });
+    expect(server.sent).toHaveLength(0);
 
-    sync.setAccount('user-a');
-    expect(sync.getState().pending).toBe(1);
-    const forA = await sync.flush();
-    expect(forA).toMatchObject({ status: 'idle', pending: 0 });
-    expect(server.sent).toHaveLength(2);
-    expect(server.sent[1]!.body.events.map((event) => event.eventId)).toEqual([eventId]);
+    const again = makeSync(server.send, { storage });
+    again.setAccount('user-a');
+    expect(await again.flush()).toMatchObject({ status: 'idle', pending: 0 });
+    expect(server.sent.map((entry) => entry.body.events.map((event) => event.eventId))).toEqual([
+      [eventId],
+    ]);
   });
 
   it('troca de sessão em outra aba pausa com account-changed sem enviar nem perder', async () => {
@@ -989,43 +975,6 @@ describe('correções da revisão independente', () => {
     expect(server.sent).toHaveLength(1);
   });
 
-  it('dados do formato antigo migram em duas abas sem duplicar', async () => {
-    const storage = memoryStorage();
-    const first = doneEvent();
-    const second = doneEvent();
-    storage.setItem(
-      syncStorageKey,
-      JSON.stringify({
-        owners: [
-          {
-            ownerId: 'user-1',
-            events: [first, second],
-            guestEvents: [],
-            rejected: [],
-          },
-        ],
-        guestClaims: [],
-        guestDone: [],
-        confirmed: [],
-      }),
-    );
-    const server = fakeServer();
-    const locks = testLocks();
-    const tab1 = makeSync(server.send, { storage, locks });
-    const tab2 = makeSync(server.send, { storage, locks });
-    tab1.setAccount('user-1');
-    tab2.setAccount('user-1');
-    const results = await Promise.all([tab1.flush(), tab2.flush()]);
-    expect(results[0]).toMatchObject({ status: 'idle', pending: 0 });
-    expect(results[1]).toMatchObject({ status: 'idle', pending: 0 });
-    expect(server.sent).toHaveLength(1);
-    expect(server.sent[0]!.body.events.map((event) => event.eventId)).toEqual([
-      first.eventId,
-      second.eventId,
-    ]);
-    expect(storage.getItem(syncStorageKey)).toBeNull();
-  });
-
   it('prazo de uma conta não bloqueia o envio de outra', async () => {
     const storage = memoryStorage();
     const current = Date.now();
@@ -1166,7 +1115,7 @@ describe('correções da revisão independente', () => {
     expect(server.sent).toHaveLength(2);
   });
 
-  it('confere a sessão depois da migração e imediatamente antes do POST', async () => {
+  it('confere a sessão imediatamente antes do POST, depois de gravar a posse', async () => {
     const storage = memoryStorage();
     const guest = createGuestStore(storage);
     guest.recordAnswer(answerEvent());
@@ -1192,7 +1141,7 @@ describe('correções da revisão independente', () => {
     expect(done).toMatchObject({ status: 'idle', pending: 0 });
     const lastSession = order.lastIndexOf('session');
     const post = order.indexOf('post');
-    const lastWrite = order.findLastIndex((item) => item.startsWith('write:'));
+    const lastWrite = order.slice(0, post).findLastIndex((item) => item.startsWith('write:'));
     expect(lastWrite).toBeGreaterThanOrEqual(0);
     expect(lastWrite).toBeLessThan(lastSession);
     expect(lastSession).toBeLessThan(post);

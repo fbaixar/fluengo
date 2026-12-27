@@ -12,7 +12,12 @@ import {
 } from '@fluengo/contracts';
 import { recordStudy, totals, type StudyContext } from '@fluengo/learning';
 
-const key = 'fluengo.guest.v1';
+export const guestStorageKey = 'fluengo.guest.v1';
+/**
+ * Marca de posse de um evento de visitante, uma chave por evento: `{ owner, done }`. Quem marca é o
+ * envio (`sync/`), que nunca regrava o registro do visitante. A marca não é apagada.
+ */
+export const guestClaimPrefix = 'fluengo.sync.claim.v1.';
 /** Limite de eventos por lote no contrato. */
 const batchSize = 200;
 
@@ -81,6 +86,16 @@ export function createGuestStore(storage: Storage | undefined = deviceStorage())
   /** Último conteúdo lido ou gravado: é o que se mostra enquanto a leitura falha. */
   let known: string | null = null;
 
+  /** Sem conseguir ler a marca, o evento fica. */
+  function settled(eventId: string): boolean {
+    try {
+      const raw = storage!.getItem(guestClaimPrefix + eventId);
+      return raw !== null && (JSON.parse(raw) as { done?: unknown }).done === true;
+    } catch {
+      return false;
+    }
+  }
+
   /**
    * Lê o aparelho, aplica o pendente por cima e tenta gravar. Sem conseguir ler, não grava:
    * escrever sobre um conteúdo desconhecido apagaria o histórico.
@@ -88,16 +103,18 @@ export function createGuestStore(storage: Storage | undefined = deviceStorage())
   function sync(): { data: Data; saved: boolean } {
     let readable = true;
     try {
-      known = storage!.getItem(key);
+      known = storage!.getItem(guestStorageKey);
     } catch {
       readable = false;
     }
     const data = parse(known);
     for (const change of pending) change(data);
+    // O que a conta já confirmou ou recusou sai daqui, e do aparelho na próxima gravação.
+    data.events = data.events.filter((event) => !settled(event.eventId));
     if (readable && pending.length > 0) {
       try {
         const next = JSON.stringify(data);
-        storage!.setItem(key, next);
+        storage!.setItem(guestStorageKey, next);
         known = next;
         pending = [];
       } catch {

@@ -3,21 +3,20 @@
 import { syncEventSchema, type ErrorCode, type SyncEvent } from '@fluengo/contracts';
 import {
   createGuestStore,
+  guestClaimPrefix,
+  guestStorageKey,
   guestStore as defaultGuestStore,
   timeZone as deviceTimeZone,
   type GuestStore,
 } from '../storage/guest.ts';
-import { guestStorageKey, removeGuestEvent } from './guest-ack.ts';
 import { createLock, LockUnavailableError, type SyncLocks } from './lock.ts';
 import { createSender, type SessionOutcome, type SyncRequest } from './send.ts';
 import {
   createSyncStore,
   maxSharedRetryMs,
-  syncDonePrefix,
   syncEventPrefix,
   syncRejectedPrefix,
   syncRetryPrefix,
-  syncStorageKey,
   type RejectedEvent,
   type RejectCode,
 } from './storage.ts';
@@ -143,9 +142,9 @@ function sameState(a: SyncState, b: SyncState): boolean {
 export function createSync(options: SyncOptions = {}): Sync {
   const rawStorage = options.storage ?? browserStorage();
   const locks = options.locks === null ? undefined : (options.locks ?? browserLocks());
-  const guestStorage = options.guestStorage ?? rawStorage;
+  const guestStorage = options.guestStorage ?? options.storage;
   const guest =
-    options.guestStore ?? (options.storage ? createGuestStore(options.storage) : defaultGuestStore);
+    options.guestStore ?? (guestStorage ? createGuestStore(guestStorage) : defaultGuestStore);
   const now = options.now ?? (() => Date.now());
   const store = createSyncStore(rawStorage, now);
   const zone = options.timeZone ?? deviceTimeZone;
@@ -202,10 +201,6 @@ export function createSync(options: SyncOptions = {}): Sync {
     return guest.syncBatches(zone()).flatMap((batch) => batch.events);
   }
 
-  function guestIsFree(eventId: string): boolean {
-    return !store.findEventOwner(eventId) && !store.isDoneEvent(eventId);
-  }
-
   function loadSharedRetry(
     ownerId: string,
   ): { failure: SyncFailure; until: number; attempts: number } | null {
@@ -221,7 +216,7 @@ export function createSync(options: SyncOptions = {}): Sync {
 
   function buildState(): SyncState {
     const queueEvents = owner ? store.listEvents(owner) : [];
-    const waitingGuest = owner ? guestEvents().length : 0;
+    const waitingGuest = owner ? store.waitingGuest(owner, readGuestEvents()).length : 0;
     const pending = owner ? queueEvents.length + waitingGuest : 0;
     const rejected = owner ? store.listRejected(owner).length : 0;
     const status: SyncStatus = sending
@@ -240,10 +235,6 @@ export function createSync(options: SyncOptions = {}): Sync {
       failure: owner ? failure : null,
       retryAt: owner ? retryAt : null,
     };
-  }
-
-  function guestEvents(): SyncEvent[] {
-    return readGuestEvents().filter((event) => guestIsFree(event.eventId));
   }
 
   let state: SyncState = buildState();
@@ -317,38 +308,17 @@ export function createSync(options: SyncOptions = {}): Sync {
     await startRun();
   }
 
-  /** Antes do primeiro envio, grava e confere a cópia na conta e só depois tira a original. */
-  function claimGuestEvents(ownerId: string): boolean {
-    const guestEvents = readGuestEvents();
-    for (const event of guestEvents) {
-      const copy = store.copyGuestEvent(ownerId, event);
-      if (copy === 'failed') return false;
-      if (copy === 'owned-other') continue;
-      removeGuestEvent(guestStorage, event.eventId);
-    }
-    emit();
-    return true;
-  }
-
-  function cleanupGuestAfterOwnerEvent(eventId: string): void {
-    if (!removeGuestEvent(guestStorage, eventId)) store.markDone(eventId);
-  }
-
   const failed = (
     failure: SyncFailure,
     pause: boolean,
     retryAfterMs: number | null = null,
   ): BatchOutcome => ({ kind: 'fail', failure, retryAfterMs, pause });
 
-  async function confirmOwner(passOwner: string): Promise<BatchOutcome | undefined> {
-    const controller = new AbortController();
-    abortController = controller;
-    let session: SessionOutcome;
-    try {
-      session = await checkSession(controller.signal);
-    } finally {
-      if (abortController === controller) abortController = null;
-    }
+  async function confirmOwner(
+    passOwner: string,
+    signal: AbortSignal,
+  ): Promise<BatchOutcome | undefined> {
+    const session: SessionOutcome = await checkSession(signal);
     if (disposed || owner !== passOwner) return { kind: 'stop' };
     if (session.kind === 'user') {
       return session.userId === passOwner ? undefined : failed('account-changed', true);
@@ -383,185 +353,146 @@ export function createSync(options: SyncOptions = {}): Sync {
       if (result.status === 'rejected') {
         const code: RejectCode = result.code ?? 'VALIDATION_FAILED';
         const rejectedAt = new Date(now()).toISOString();
-        store.rejectEvent(targetOwner, event, code, rejectedAt);
-        if (fromGuest) cleanupGuestAfterOwnerEvent(event.eventId);
+        const stored = store.rejectEvent(targetOwner, event, code, rejectedAt);
+        if (stored && fromGuest) store.finishGuestEvent(targetOwner, event.eventId);
         emit();
         continue;
       }
       // Um por um: só sai do aparelho o evento que o servidor confirmou.
+      if (fromGuest) store.finishGuestEvent(targetOwner, event.eventId);
       store.removeEvent(targetOwner, event.eventId);
-      if (fromGuest) cleanupGuestAfterOwnerEvent(event.eventId);
       emit();
     }
     return complete;
   }
 
+  /** Um lote. Só é chamada com a trava. */
+  async function attempt(passOwner: string): Promise<BatchOutcome> {
+    if (disposed || owner !== passOwner || paused || !isOnline()) return { kind: 'stop' };
+    const shared = loadSharedRetry(passOwner);
+    if (shared) return { kind: 'wait', ...shared };
+    if (serverRetry && failure !== null && retryAt !== null && retryAt > now()) {
+      return { kind: 'wait', failure, until: retryAt, attempts };
+    }
+    // Com a trava não há prazo válido de outra aba: o que sobrou na chave está vencido.
+    store.clearRetry(passOwner);
+    if (failure !== null && retryAt !== null) {
+      failure = null;
+      retryAt = null;
+      serverRetry = false;
+      cancelTimer();
+    }
+
+    const controller = new AbortController();
+    abortController = controller;
+    try {
+      const waiting = store.waitingGuest(passOwner, readGuestEvents());
+      if (waiting.length > 0) {
+        const denied = await confirmOwner(passOwner, controller.signal);
+        if (denied) return denied;
+        if (!store.claimGuestEvents(passOwner, waiting)) return failed('storage', false);
+        emit();
+      }
+
+      const queued = store.listEvents(passOwner);
+      if (queued.length === 0) return { kind: 'done' };
+      const guestQueue = queued.filter((item) => item.guest);
+      const fromGuest = guestQueue.length > 0;
+      const sent = (fromGuest ? guestQueue : queued).slice(0, maxBatch).map((item) => item.event);
+      const request: SyncRequest = {
+        ...(fromGuest && { guest: true }),
+        timeZone: zone(),
+        events: sent,
+      };
+      sending = true;
+      emit();
+
+      // Entre a resposta da sessão e o POST não há nada além do próprio envio.
+      const denied = await confirmOwner(passOwner, controller.signal);
+      if (denied) return denied;
+      const result = await sender(request, controller.signal);
+      if (result.kind === 'aborted' || disposed || owner !== passOwner) return { kind: 'stop' };
+      if (result.kind === 'ok') {
+        const complete = applyResults(passOwner, sent, result.results, fromGuest);
+        return complete ? { kind: 'again' } : failed('invalid-response', false);
+      }
+      if (result.kind === 'auth') return failed('auth', true);
+      if (result.kind === 'rate-limit') return failed('rate-limit', false, result.retryAfterMs);
+      if (result.kind === 'server') return failed('server', false, result.retryAfterMs);
+      if (result.kind === 'invalid') return failed('invalid', true);
+      if (result.kind === 'invalid-response') return failed('invalid-response', false);
+      return failed(isOnline() ? 'network' : 'offline', false);
+    } finally {
+      if (abortController === controller) abortController = null;
+      sending = false;
+      emit();
+    }
+  }
+
+  /**
+   * Aplica o resultado do lote ainda com a trava, para o prazo do servidor estar gravado antes de
+   * outra aba entrar. Devolve `true` se há outro lote a tentar.
+   */
+  function settle(passOwner: string, outcome: BatchOutcome): boolean {
+    if (outcome.kind === 'stop' || owner !== passOwner) return false;
+    if (outcome.kind === 'wait') {
+      failure = outcome.failure;
+      retryAt = outcome.until;
+      attempts = outcome.attempts;
+      serverRetry = outcome.failure === 'rate-limit' || outcome.failure === 'server';
+      cancelTimer();
+      emit();
+      if (autoSync && retryAt > now()) armTimer(retryAt);
+      return false;
+    }
+    cancelTimer();
+    if (outcome.kind === 'again' || outcome.kind === 'done') {
+      attempts = 0;
+      failure = null;
+      retryAt = null;
+      serverRetry = false;
+      emit();
+      return outcome.kind === 'again';
+    }
+    failure = outcome.failure;
+    if (outcome.pause) {
+      if (outcome.failure === 'auth' || outcome.failure === 'account-changed') paused = true;
+      retryAt = null;
+      serverRetry = false;
+      emit();
+      return false;
+    }
+    attempts += 1;
+    retryAt =
+      now() + Math.min(maxSharedRetryMs, Math.max(backoff(attempts), outcome.retryAfterMs ?? 0));
+    serverRetry =
+      (outcome.failure === 'rate-limit' || outcome.failure === 'server') &&
+      outcome.retryAfterMs !== null;
+    if (serverRetry) {
+      store.saveRetry(passOwner, { until: retryAt, failure: outcome.failure, attempts });
+    }
+    emit();
+    if (autoSync) armTimer(retryAt);
+    return false;
+  }
+
   async function runPass(passOwner: string): Promise<SyncState> {
-    for (;;) {
+    let more = true;
+    while (more) {
       if (disposed || owner !== passOwner || paused) break;
       if (!isOnline()) {
         emit();
         break;
       }
-
-      let outcome: BatchOutcome;
       try {
-        outcome = await withLock<BatchOutcome>(async () => {
-          if (disposed || owner !== passOwner || paused || !isOnline()) {
-            return { kind: 'stop' };
-          }
-          const shared = loadSharedRetry(passOwner);
-          if (shared) {
-            return {
-              kind: 'wait',
-              failure: shared.failure,
-              until: shared.until,
-              attempts: shared.attempts,
-            };
-          }
-          if (serverRetry && failure !== null && retryAt !== null && retryAt > now()) {
-            return { kind: 'wait', failure, until: retryAt, attempts };
-          }
-          if (failure !== null && retryAt !== null) {
-            failure = null;
-            retryAt = null;
-            serverRetry = false;
-            cancelTimer();
-            store.clearRetry(passOwner);
-          }
-          if (!store.migrateLegacy()) return failed('storage', true);
-
-          const storedGuest = readGuestEvents();
-          const needsGuest = storedGuest.some((event) => {
-            const existing = store.findEventOwner(event.eventId);
-            return existing === undefined || existing.ownerId === passOwner;
-          });
-          if (store.listEvents(passOwner).length === 0 && !needsGuest) {
-            return { kind: 'done' };
-          }
-          if (needsGuest) {
-            const denied = await confirmOwner(passOwner);
-            if (denied) return denied;
-            if (!claimGuestEvents(passOwner)) return failed('storage', true);
-          }
-
-          const queued = store.listEvents(passOwner);
-          if (queued.length === 0) return { kind: 'done' };
-          const guestQueue = queued.filter((item) => item.guest);
-          const accountQueue = queued.filter((item) => !item.guest);
-          let sent: SyncEvent[];
-          let request: SyncRequest;
-          let fromGuest: boolean;
-          if (guestQueue.length > 0) {
-            sent = guestQueue.slice(0, maxBatch).map((item) => item.event);
-            request = { guest: true, timeZone: zone(), events: sent };
-            fromGuest = true;
-          } else {
-            sent = accountQueue.slice(0, maxBatch).map((item) => item.event);
-            request = { timeZone: zone(), events: sent };
-            fromGuest = false;
-          }
-
-          // A verificação de sessão fica logo antes do POST, depois de toda migração.
-          const denied = await confirmOwner(passOwner);
-          if (denied) return denied;
-
-          sending = true;
-          emit();
-          const controller = new AbortController();
-          abortController = controller;
-          try {
-            const result = await sender(request, controller.signal);
-            if (result.kind === 'aborted' || disposed || owner !== passOwner) {
-              return { kind: 'stop' };
-            }
-            if (result.kind === 'ok') {
-              const complete = applyResults(passOwner, sent, result.results, fromGuest);
-              return complete ? { kind: 'again' } : failed('invalid-response', false);
-            }
-            if (result.kind === 'auth') return failed('auth', true);
-            if (result.kind === 'rate-limit') {
-              return failed('rate-limit', false, result.retryAfterMs);
-            }
-            if (result.kind === 'server') return failed('server', false, result.retryAfterMs);
-            if (result.kind === 'invalid') return failed('invalid', true);
-            if (result.kind === 'invalid-response') return failed('invalid-response', false);
-            return failed(isOnline() ? 'network' : 'offline', false);
-          } finally {
-            if (abortController === controller) abortController = null;
-            sending = false;
-            emit();
-          }
-        });
+        more = await withLock(async () => settle(passOwner, await attempt(passOwner)));
       } catch (error) {
-        if (error instanceof LockUnavailableError) outcome = failed('storage', false);
-        else throw error;
+        if (!(error instanceof LockUnavailableError)) throw error;
+        more = settle(passOwner, failed('storage', false));
       }
-
-      if (outcome.kind === 'wait') {
-        failure = outcome.failure;
-        retryAt = outcome.until;
-        attempts = outcome.attempts;
-        serverRetry = outcome.failure === 'rate-limit' || outcome.failure === 'server';
-        cancelTimer();
-        emit();
-        if (autoSync && retryAt > now()) armTimer(retryAt);
-        break;
-      }
-      if (outcome.kind === 'again') {
-        attempts = 0;
-        failure = null;
-        retryAt = null;
-        serverRetry = false;
-        cancelTimer();
-        store.clearRetry(passOwner);
-        emit();
-        continue;
-      }
-      if (outcome.kind === 'done') {
-        attempts = 0;
-        failure = null;
-        retryAt = null;
-        serverRetry = false;
-        cancelTimer();
-        store.clearRetry(passOwner);
-        emit();
-        break;
-      }
-      if (outcome.kind === 'stop') break;
-
-      cancelTimer();
-      failure = outcome.failure;
-      if (outcome.pause) {
-        if (outcome.failure === 'auth' || outcome.failure === 'account-changed') paused = true;
-        retryAt = null;
-        serverRetry = false;
-        store.clearRetry(passOwner);
-        emit();
-        break;
-      }
-      attempts += 1;
-      const delay = Math.min(
-        maxSharedRetryMs,
-        Math.max(backoff(attempts), outcome.retryAfterMs ?? 0),
-      );
-      retryAt = now() + delay;
-      const serverDeadline =
-        (outcome.failure === 'rate-limit' || outcome.failure === 'server') &&
-        outcome.retryAfterMs !== null;
-      serverRetry = serverDeadline;
-      if (serverDeadline) {
-        store.saveRetry(passOwner, { until: retryAt, failure: outcome.failure, attempts });
-      } else {
-        store.clearRetry(passOwner);
-      }
-      emit();
-      if (autoSync) armTimer(retryAt);
-      break;
     }
     return state;
   }
-
   function startRun(): Promise<SyncState> {
     const startedOwner = owner;
     if (!startedOwner || disposed) return Promise.resolve(state);
@@ -575,7 +506,6 @@ export function createSync(options: SyncOptions = {}): Sync {
         failure = 'server';
         serverRetry = false;
         retryAt = now() + backoff(attempts);
-        store.clearRetry(startedOwner);
         emit();
         if (autoSync) armTimer(retryAt);
       } finally {
@@ -647,7 +577,6 @@ export function createSync(options: SyncOptions = {}): Sync {
       retryAt = null;
       attempts = 0;
       serverRetry = false;
-      store.clearRetry(myOwner);
     }
     emit();
     if (!isOnline()) return state;
@@ -664,7 +593,6 @@ export function createSync(options: SyncOptions = {}): Sync {
         attempts = 0;
         serverRetry = false;
         cancelTimer();
-        store.clearRetry(next);
         emit();
         requestAuto(0);
       } else if (next !== null) {
@@ -746,7 +674,6 @@ export function createSync(options: SyncOptions = {}): Sync {
       retryAt = null;
       attempts = 0;
       serverRetry = false;
-      store.clearRetry(owner);
       emit();
     }
     if (failure !== null && retryAt === null) return;
@@ -780,12 +707,11 @@ export function createSync(options: SyncOptions = {}): Sync {
     const key = (raw as StorageEvent).key;
     const ours =
       key === null ||
-      key === syncStorageKey ||
       key === guestStorageKey ||
       key.startsWith(syncEventPrefix) ||
       key.startsWith(syncRejectedPrefix) ||
       key.startsWith(syncRetryPrefix) ||
-      key.startsWith(syncDonePrefix);
+      key.startsWith(guestClaimPrefix);
     if (!ours) return;
     if (owner !== null) {
       const shared = loadSharedRetry(owner);
@@ -794,7 +720,7 @@ export function createSync(options: SyncOptions = {}): Sync {
         retryAt = shared.until;
         attempts = shared.attempts;
         serverRetry = true;
-      } else if (failure !== null && retryAt !== null) {
+      } else if (serverRetry) {
         failure = null;
         retryAt = null;
         attempts = 0;
