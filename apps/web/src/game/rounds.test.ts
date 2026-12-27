@@ -10,6 +10,17 @@ import {
 
 const word = (id: string, target: string, pt: string): GameWord => ({ id, target, pt });
 
+const lessonFiles = import.meta.glob('../../../../content/*/**/lesson-*.json', {
+  eager: true,
+  import: 'default',
+}) as Record<string, { vocabulary?: GameWord[] }>;
+
+const realVocabulary = (course: 'en' | 'es-CO'): GameWord[] =>
+  Object.entries(lessonFiles)
+    .filter(([path]) => path.includes(`/content/${course}/`))
+    .flatMap(([, lesson]) => lesson.vocabulary ?? [])
+    .map(({ id, target, pt }) => ({ id, target, pt }));
+
 const TEN_WORDS: GameWord[] = [
   word('w1', 'hello', 'olá'),
   word('w2', 'bye', 'tchau'),
@@ -129,8 +140,78 @@ describe('embaralhamento do jogo', () => {
       for (const round of result.rounds) {
         expect(round.pairs).toHaveLength(ROUND_SIZE);
         const keys = round.pairs.map((pair) => translationKey(pair.pt));
+        const targets = round.pairs.map((pair) => translationKey(pair.target));
         expect(new Set(keys).size).toBe(keys.length);
+        expect(new Set(targets).size).toBe(targets.length);
       }
     }
+  });
+
+  it('separa palavras com o mesmo target e traduções diferentes', () => {
+    const words = [
+      word('read-verb', 'read', 'ler'),
+      word('read-past', 'read', 'lido'),
+      word('hello', 'hello', 'olá'),
+      word('hi', 'hi', 'olá'),
+      word('bye', 'bye', 'tchau'),
+      word('thanks', 'thanks', 'obrigado'),
+      word('water', 'water', 'água'),
+      word('coffee', 'coffee', 'café'),
+      word('bread', 'bread', 'pão'),
+      word('house', 'house', 'casa'),
+    ];
+    for (let seed = 0; seed < 20; seed++) {
+      const result = buildRounds(words, seed);
+      expect(result.status).toBe('ready');
+      if (result.status !== 'ready') continue;
+      expect(result.rounds).toHaveLength(2);
+      for (const round of result.rounds) {
+        expect(round.pairs).toHaveLength(ROUND_SIZE);
+        const targets = round.pairs.map((pair) => translationKey(pair.target));
+        const translations = round.pairs.map((pair) => translationKey(pair.pt));
+        expect(new Set(targets).size).toBe(targets.length);
+        expect(new Set(translations).size).toBe(translations.length);
+      }
+      const used = result.rounds.flatMap((round) => round.pairs.map((pair) => pair.id));
+      expect(new Set(used).size).toBe(10);
+      const firstRead = result.rounds.findIndex((round) =>
+        round.pairs.some((pair) => pair.id === 'read-verb'),
+      );
+      const secondRead = result.rounds.findIndex((round) =>
+        round.pairs.some((pair) => pair.id === 'read-past'),
+      );
+      expect(firstRead).not.toBe(secondRead);
+    }
+  });
+
+  it('não cai em few por causa de target repetido', () => {
+    const words = [
+      word('read-verb', 'read', 'ler'),
+      word('read-past', 'read', 'lido'),
+      word('bye', 'bye', 'tchau'),
+      word('thanks', 'thanks', 'obrigado'),
+      word('water', 'water', 'água'),
+    ];
+    expect(buildRounds(words, 1)).toEqual({ status: 'too-few', have: 4, need: ROUND_SIZE });
+  });
+
+  describe.each(['en', 'es-CO'] as const)('vocabulário real de %s', (course) => {
+    it('monta rodadas sem repetir target nem tradução', () => {
+      const words = realVocabulary(course);
+      expect(words.length).toBeGreaterThanOrEqual(ROUND_SIZE);
+      for (const seed of [1, 7, 42]) {
+        const result = buildRounds(words, seed);
+        expect(result.status).toBe('ready');
+        if (result.status !== 'ready') continue;
+        expect(result.rounds.length).toBeGreaterThan(0);
+        for (const round of result.rounds) {
+          expect(round.pairs).toHaveLength(ROUND_SIZE);
+          const targets = round.pairs.map((pair) => translationKey(pair.target));
+          const translations = round.pairs.map((pair) => translationKey(pair.pt));
+          expect(new Set(targets).size).toBe(targets.length);
+          expect(new Set(translations).size).toBe(translations.length);
+        }
+      }
+    });
   });
 });

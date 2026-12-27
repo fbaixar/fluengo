@@ -75,9 +75,49 @@ export function shuffle<T>(items: readonly T[], random: () => number): T[] {
   return result;
 }
 
+function compatibleCount(words: readonly GameWord[]): number {
+  const targets = new Set<string>();
+  const translations = new Set<string>();
+  let count = 0;
+  for (const word of words) {
+    const targetKey = translationKey(word.target);
+    const ptKey = translationKey(word.pt);
+    if (targets.has(targetKey) || translations.has(ptKey)) continue;
+    targets.add(targetKey);
+    translations.add(ptKey);
+    count++;
+  }
+  return count;
+}
+
+function attemptRounds(words: readonly GameWord[], roundCount: number): GameWord[][] | null {
+  const rounds: GameWord[][] = Array.from({ length: roundCount }, () => []);
+  const targets = Array.from({ length: roundCount }, () => new Set<string>());
+  const translations = Array.from({ length: roundCount }, () => new Set<string>());
+
+  for (const word of words) {
+    const targetKey = translationKey(word.target);
+    const ptKey = translationKey(word.pt);
+    let best = -1;
+    for (let index = 0; index < roundCount; index++) {
+      if (rounds[index]!.length >= ROUND_SIZE) continue;
+      if (targets[index]!.has(targetKey) || translations[index]!.has(ptKey)) continue;
+      if (best === -1 || rounds[index]!.length < rounds[best]!.length) best = index;
+    }
+    if (best === -1) continue;
+    rounds[best]!.push(word);
+    targets[best]!.add(targetKey);
+    translations[best]!.add(ptKey);
+  }
+
+  return rounds.every((round) => round.length === ROUND_SIZE) ? rounds : null;
+}
+
 /**
- * Monta rodadas completas de 5 pares. Palavras com a mesma tradução normalizada nunca
- * ficam na mesma rodada. Se não houver 5 traduções diferentes, devolve `too-few`.
+ * Monta rodadas completas de 5 pares. Numa mesma rodada não repetem nem o target nem a
+ * tradução normalizados. Tenta o maior número de rodadas possível, distribuindo as
+ * palavras de forma equilibrada entre elas. Se não houver 5 palavras compatíveis,
+ * devolve `too-few`.
  */
 export function buildRounds(words: readonly GameWord[], seed: number): RoundsResult {
   const seen = new Set<string>();
@@ -90,66 +130,35 @@ export function buildRounds(words: readonly GameWord[], seed: number): RoundsRes
 
   const random = seededRandom(seed);
   const shuffled = shuffle(unique, random);
-
-  const groups = new Map<string, GameWord[]>();
+  const targetFrequency = new Map<string, number>();
+  const ptFrequency = new Map<string, number>();
   for (const word of shuffled) {
-    const key = translationKey(word.pt);
-    const list = groups.get(key);
-    if (list) list.push(word);
-    else groups.set(key, [word]);
+    const targetKey = translationKey(word.target);
+    const ptKey = translationKey(word.pt);
+    targetFrequency.set(targetKey, (targetFrequency.get(targetKey) ?? 0) + 1);
+    ptFrequency.set(ptKey, (ptFrequency.get(ptKey) ?? 0) + 1);
   }
-  const keys = shuffle([...groups.keys()], random);
-  const groupList = keys.map((key) => groups.get(key)!);
+  // Palavras com chaves repetidas vêm primeiro para não sobrarem no fim sem rodada compatível.
+  const degree = (word: GameWord) =>
+    targetFrequency.get(translationKey(word.target))! + ptFrequency.get(translationKey(word.pt))!;
+  const ordered = [...shuffled].sort((a, b) => degree(b) - degree(a));
 
-  const maxRounds = Math.floor(shuffled.length / ROUND_SIZE);
-  let roundCount = 0;
-  for (let candidate = maxRounds; candidate >= 1; candidate--) {
-    let capacity = 0;
-    for (const list of groupList) capacity += Math.min(list.length, candidate);
-    if (capacity >= candidate * ROUND_SIZE) {
-      roundCount = candidate;
-      break;
-    }
+  let layout: GameWord[][] | null = null;
+  for (let count = Math.floor(ordered.length / ROUND_SIZE); count >= 1; count--) {
+    layout = attemptRounds(ordered, count);
+    if (layout) break;
   }
-
-  if (roundCount === 0) {
-    return { status: 'too-few', have: groupList.length, need: ROUND_SIZE };
+  if (!layout) {
+    return { status: 'too-few', have: compatibleCount(unique), need: ROUND_SIZE };
   }
 
-  // Cada grupo pode contribuir no máximo uma vez por rodada. Sobra além de 5 por rodada sai.
-  const take = groupList.map((list) => Math.min(list.length, roundCount));
-  let excess = take.reduce((sum, count) => sum + count, 0) - roundCount * ROUND_SIZE;
-  while (excess > 0) {
-    let largest = -1;
-    for (let index = 0; index < take.length; index++) {
-      const count = take[index]!;
-      if (count > 0 && (largest === -1 || count > take[largest]!)) largest = index;
-    }
-    if (largest === -1) break;
-    take[largest] = take[largest]! - 1;
-    excess -= 1;
-  }
-
-  const used = groupList.map(() => 0);
-  const rounds: GameRound[] = [];
-  for (let round = 0; round < roundCount; round++) {
-    const chosen = groupList
-      .map((_, index) => index)
-      .filter((index) => take[index]! > 0)
-      .sort((a, b) => take[b]! - take[a]! || a - b)
-      .slice(0, ROUND_SIZE);
-
-    const pairs: GamePair[] = chosen.map((index) => {
-      const word = groupList[index]![used[index]!]!;
-      used[index] = used[index]! + 1;
-      take[index] = take[index]! - 1;
-      return { id: word.id, target: word.target, pt: word.pt };
-    });
-
-    const ordered = shuffle(pairs, random);
-    const ids = ordered.map((pair) => pair.id);
-    rounds.push({ pairs: ordered, left: shuffle(ids, random), right: shuffle(ids, random) });
-  }
-
+  const rounds: GameRound[] = layout.map((chosen) => {
+    const pairs: GamePair[] = shuffle(
+      chosen.map((word) => ({ id: word.id, target: word.target, pt: word.pt })),
+      random,
+    );
+    const ids = pairs.map((pair) => pair.id);
+    return { pairs, left: shuffle(ids, random), right: shuffle(ids, random) };
+  });
   return { status: 'ready', rounds };
 }

@@ -118,8 +118,12 @@ describe('PairGame', () => {
     render(<PairGame words={words} seed={5} />);
 
     const translations = screen.getByRole('group', { name: /português/i });
-    expect(within(translations).getAllByRole('button', { name: 'olá' })).toHaveLength(1);
+    const shown = within(translations)
+      .getAllByRole('button')
+      .map((button) => button.textContent?.trim());
+    expect(shown).toHaveLength(5);
+    expect(new Set(shown).size).toBe(5);
     const targets = screen.getByRole('group', { name: /inglês/i });
-    expect(within(targets).getAllByRole('button').length).toBe(5);
+    expect(within(targets).getAllByRole('button')).toHaveLength(5);
   });
 });
