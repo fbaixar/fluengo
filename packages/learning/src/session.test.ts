@@ -101,6 +101,29 @@ describe('sessão de lição', () => {
     });
   });
 
+  it.each<[string, Grade[]]>([
+    ['depois da pista', ['seen', 'correct', 'incorrect', 'skipped', 'correct']],
+    [
+      'na volta, depois de dois erros',
+      ['seen', 'correct', 'incorrect', 'incorrect', 'correct', 'skipped'],
+    ],
+    [
+      'na volta, depois de corrigido',
+      ['seen', 'correct', 'incorrect', 'correct', 'correct', 'skipped'],
+    ],
+  ])('pular a fala %s nunca conta como erro', (_label, grades) => {
+    const { session } = play(...grades);
+    expect(lessonResult(lesson, session)).toMatchObject({
+      completed: true,
+      firstTry: 2,
+      corrected: 0,
+      missed: 0,
+      skipped: 1,
+      accuracy: 1,
+      reviewStepIds: [],
+    });
+  });
+
   it('só a fala pode ser pulada e só teach avança sem resposta', () => {
     const start = startSession(lesson, version);
     expect(() => submit(lesson, start, 's01', 'correct')).toThrow();

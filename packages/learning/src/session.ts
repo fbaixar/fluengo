@@ -80,7 +80,8 @@ export function submit(
     const attempts = session.attempts + 1;
     if (attempts < learningConfig.lesson.attempts) return save(session.queue, attempts, 'hint');
   } else if (grade === 'skipped') {
-    record.skipped = true;
+    // Pular nunca pesa, mesmo depois de tentativas: microfone ruim é quando mais se pula.
+    Object.assign(record, { errors: 0, solved: false, skipped: true });
     return save(rest, 0, 'skipped');
   } else {
     record.solved = true;
@@ -107,12 +108,15 @@ export function lessonResult(lesson: Lesson, session: LessonSession) {
   for (const { id } of exercises) {
     const record = session.records[id];
     if (!record) continue;
+    if (record.skipped) {
+      skipped += 1;
+      continue;
+    }
     if (record.errors > 0) reviewStepIds.push(id);
     if (record.solved) {
       if (record.errors === 0) firstTry += 1;
       else corrected += 1;
     } else if (record.errors > 0) missed += 1;
-    else if (record.skipped) skipped += 1;
   }
   const answered = firstTry + corrected + missed;
   return {
