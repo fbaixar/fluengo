@@ -1,0 +1,363 @@
+.flu-account,
+.flu-account *,
+.flu-account *::before,
+.flu-account *::after {
+  box-sizing: border-box;
+}
+
+.flu-account {
+  --flu-danger: #b42318;
+  --flu-danger-soft: #fff1ef;
+  --flu-danger-solid: #b42318;
+  --flu-danger-ink: #ffffff;
+  --flu-success: #0b5a41;
+  --flu-success-soft: #eaf8f2;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: var(--xl, 32px) 20px;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: Nunito, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+:root[data-theme='dark'] .flu-account,
+[data-theme='dark'] .flu-account {
+  --flu-danger: #ffb4ad;
+  --flu-danger-soft: #3b1717;
+  --flu-danger-solid: #ffb4ad;
+  --flu-danger-ink: #3b1717;
+  --flu-success: #8ff0c8;
+  --flu-success-soft: #0e3328;
+}
+
+.flu-account h1,
+.flu-account p {
+  margin: 0;
+}
+
+.flu-account > * + * {
+  margin-top: var(--m, 16px);
+}
+
+.flu-account-title {
+  font-size: clamp(28px, 7vw, 32px);
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.flu-account-title:focus {
+  outline: none;
+}
+
+.flu-account-step {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.flu-account-lead {
+  color: var(--muted);
+}
+
+.flu-account-note {
+  color: var(--ink);
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: var(--radius, 16px);
+  padding: 12px 16px;
+}
+
+.flu-account-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--m, 16px);
+  margin-top: var(--m, 16px);
+}
+
+.flu-account-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.flu-account-label {
+  font-weight: 700;
+}
+
+.flu-account-input {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 12px 16px;
+  border: 2px solid var(--edge);
+  border-radius: var(--radius, 16px);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.flu-account-input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.flu-account-input[aria-invalid='true'] {
+  border-color: var(--flu-danger);
+}
+
+.flu-account-input:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.flu-account-password {
+  display: flex;
+  align-items: stretch;
+  gap: var(--s, 8px);
+}
+
+.flu-account-password .flu-account-input {
+  flex: 1 1 auto;
+}
+
+.flu-account-toggle {
+  flex: 0 0 auto;
+  min-width: 44px;
+  min-height: 48px;
+  padding: 0 12px;
+  border: 2px solid var(--edge);
+  border-radius: var(--radius, 16px);
+  background: var(--soft);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: transform var(--motion, 180ms ease-out);
+}
+
+.flu-account-toggle:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.flu-account-hint {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.flu-account-field-error {
+  color: var(--flu-danger);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.flu-account-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s, 8px);
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  border: 2px solid transparent;
+  border-radius: var(--radius, 16px);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+  cursor: pointer;
+  transition:
+    transform var(--motion, 180ms ease-out),
+    background-color var(--motion, 180ms ease-out);
+}
+
+.flu-account-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.flu-account-button:active:not(:disabled) {
+  transform: translateY(2px);
+}
+
+.flu-account-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.flu-account-button--primary {
+  background: var(--blue);
+  color: #ffffff;
+  box-shadow: var(--lift);
+}
+
+.flu-account-button--secondary {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--edge);
+}
+
+.flu-account-button--danger {
+  background: var(--flu-danger-solid);
+  color: var(--flu-danger-ink);
+  border-color: transparent;
+}
+
+.flu-account-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: var(--m, 16px);
+}
+
+.flu-account-alert {
+  border: 2px solid currentColor;
+  border-radius: var(--radius, 16px);
+  padding: 12px 16px;
+  font-weight: 600;
+}
+
+.flu-account-alert:focus {
+  outline: 3px dashed var(--ink);
+  outline-offset: 2px;
+}
+
+.flu-account-alert--error {
+  color: var(--flu-danger);
+  background: var(--flu-danger-soft);
+}
+
+.flu-account-alert--success {
+  color: var(--flu-success);
+  background: var(--flu-success-soft);
+}
+
+.flu-account-alert--info {
+  color: var(--ink);
+  background: var(--soft);
+}
+
+.flu-account-validity {
+  color: var(--ink);
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-size: 14px;
+}
+
+.flu-account-validity--expired {
+  color: var(--flu-danger);
+  background: var(--flu-danger-soft);
+  border-color: var(--flu-danger);
+  font-weight: 600;
+}
+
+.flu-account-links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s, 8px);
+  margin-top: var(--m, 16px);
+  color: var(--muted);
+}
+
+.flu-account-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.flu-account-warning {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s, 8px);
+  padding: 12px 16px;
+  border: 2px solid var(--flu-danger);
+  border-radius: var(--radius, 16px);
+  background: var(--flu-danger-soft);
+  color: var(--flu-danger);
+}
+
+.flu-account-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 44px;
+  padding: 8px 0;
+  cursor: pointer;
+  font-weight: 400;
+}
+
+.flu-account-checkbox input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--blue);
+  cursor: pointer;
+}
+
+.flu-account-checkbox input:disabled {
+  cursor: not-allowed;
+}
+
+.flu-account :focus-visible,
+.flu-account-input:focus-visible,
+.flu-account-toggle:focus-visible,
+.flu-account-button:focus-visible,
+.flu-account-link:focus-visible,
+.flu-account-checkbox input:focus-visible {
+  outline: 3px dashed var(--ink);
+  outline-offset: 3px;
+}
+
+.flu-account .flu-account-title:focus,
+.flu-account .flu-account-title:focus-visible {
+  outline: none;
+}
+
+@media (min-width: 640px) {
+  .flu-account {
+    padding: var(--xl, 32px) var(--l, 24px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flu-account *,
+  .flu-account *::before,
+  .flu-account *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .flu-account-button:hover:not(:disabled),
+  .flu-account-button:active:not(:disabled) {
+    transform: none;
+  }
+}
