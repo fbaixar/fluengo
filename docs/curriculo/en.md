@@ -81,7 +81,7 @@ Objetivo: pedir comida e bebida e pagar a conta.
 |---|---|---|---|---|---|
 | 1. No café | Pedir uma bebida e um lanche | coffee, tea, water, juice, sandwich, can I have…?, sure | Pedido com *Can I have* | *t* de *water* no sotaque americano | Pedir com *I want*, que soa seco |
 | 2. O que você gosta de comer? | Falar de preferências | like, chicken, fish, rice, beans, salad, don't like | *like* + substantivo; *do* e *don't* | *i* curto em *chicken* e *fish* | Dizer "I like of"; confundir *chicken* e *kitchen* |
-| 3. A conta, por favor | Fazer o pedido no restaurante e pagar | menu, I'd like, would you like…?, anything else?, check, card, cash | *would like* como pedido educado | *l* mudo em *would* | Ler *would* pronunciando o *l* |
+| 3. A conta, por favor | Fazer o pedido no restaurante e pagar | menu, I'd like, would you like…?, anything else?, check, card, cash, or | *would like* como pedido educado | *l* mudo em *would* | Ler *would* pronunciando o *l* |
 | 4. Revisão | Almoçar com um colega | Sem itens novos | Recombinação | Vogais curtas | Alternar *like* e *would like* |
 
 ### Unidade 4: Compras
