@@ -74,7 +74,7 @@ function header(publicPage) {
     ? link("entrar", "Entrar")
     : link("idiomas", (es ? "Espanhol" : "Inglês") + icon("down"), "");
   return (
-    `<header><div class="bar"><a class="logo" href="#${publicPage ? "ola" : "inicio"}"><img src="../assets/logo.webp" alt="Fluengo"></a><div class="row">${right}${theme()}</div></div></header>` +
+    `<header><div class="bar"><a class="logo" href="#${publicPage ? "ola" : "inicio"}"><img src="../assets/logo.svg" alt="Fluengo"><img src="../assets/logo-escuro.svg" alt="Fluengo"></a><div class="row">${right}${theme()}</div></div></header>` +
     (publicPage
       ? ""
       : "<nav>" +
@@ -90,14 +90,18 @@ function header(publicPage) {
   );
 }
 function scene(home) {
-  return `<section class="scene"><div class="copy"><span class="tag">${home ? "Pré-A1 · Unidade 1" : "100% gratuito"}</span>${title(home ? "Primeiras conversas" : "Um novo idioma começa com um oi.")}<p>${home ? "Lição 1 de 4 · Oi e tchau · 4 min" : "Inglês e espanhol colombiano em lições curtas. Vem praticar com o Flui!"}</p>${go(home ? course.next : "idiomas", home ? (course.next > 1 ? "Retomar lição" : course.done ? "Praticar de novo" : "Começar lição") : "Começar sem conta")}</div><div class="art">${flui(home && course.done ? "comemorando" : "acenando")}<b>${home && es ? "¡Hola!" : "Hello!"}</b><b>${home ? "Oi!" : "¡Hola!"}</b></div></section>`;
+  return `<section class="scene"><div class="copy"><span class="tag">${home ? "Pré-A1 · Unidade 1" : "100% gratuito"}</span>${title(home ? "Primeiras conversas" : "Um novo idioma começa com um oi.")}<p>${home ? "Lição 1 de 4 · Oi e tchau · 4 min" : "Inglês e espanhol colombiano em lições curtas. Vem praticar com o Flui!"}</p>${go(home ? course.next : "idiomas", home ? (course.next !== 1 ? "Retomar lição" : course.done ? "Praticar de novo" : "Começar lição") : "Começar sem conta")}</div><div class="art">${flui(home && course.done ? "comemorando" : "acenando")}<b>${home && es ? "¡Hola!" : "Hello!"}</b><b>${home ? "Oi!" : "¡Hola!"}</b></div></section>`;
 }
-const read = (text, i) => button("audio" + i, icon("voz") + text, "link");
+const read = (label, text) =>
+  button("audio", icon("voz") + label, "link").replace(
+    "<button",
+    '<button data-phrase="' + text + '"',
+  );
 function lines(rows) {
   return rows
     .map(
-      ([name, t, p], i) =>
-        `<details><summary>${name} · <span lang="${es ? "es-CO" : "en"}">${t}</span></summary><p>${p}</p></details>${read("Ouvir " + name, i)}`,
+      ([name, t, p, phrase = t]) =>
+        `<details><summary>${name} · <span lang="${es ? "es-CO" : "en"}">${t}</span></summary><p>${p}</p></details>${read("Ouvir " + name, phrase)}`,
     )
     .join("");
 }
@@ -164,7 +168,6 @@ function screen() {
         ])
       );
     case "historia":
-      words = story;
       return (
         "<small>História · 2 min</small>" +
         title("Um café para dois") +
@@ -185,7 +188,7 @@ function screen() {
           "pensando",
           "Como você diria isso? Pense e abra para conferir.",
         ) +
-        lines(words.slice(0, 3).map((w, i) => ["0" + (i + 1), pt[i], w])) +
+        lines(words.slice(0, 3).map((w, i) => ["0" + (i + 1), pt[i], w, w])) +
         go("vazio", "Terminar revisão")
       );
     case "progresso":
@@ -323,15 +326,29 @@ const options = () =>
       ).replace("<button", '<button aria-pressed="' + (choice === n) + '"'),
     )
     .join("");
+const sequence = [1, 2, "tip", 3, 4, 5, 6, 7, 8, 9, 10];
+const tip = {
+  kind: "cultura",
+  title: "Uma pausa antes do nome",
+  body: "Ao entrar em sala de manhã, você pode cumprimentar o grupo todo de uma vez. Se quiser falar com alguém em especial, acrescente o nome da pessoa depois da saudação. Faça uma pausa curta antes do nome e repare como a frase soa quando você troca Ana por Leo. Agora tente em voz alta!",
+};
 function exercise() {
   switch (step) {
+    case "tip":
+      return (
+        speech("pensando", "Dica de " + tip.kind) +
+        '<p class="tip">' +
+        tip.body +
+        "</p>"
+      );
     case 1:
     case 2:
       return (
         speech("acenando", words[step - 1] + "!<p>" + pt[step - 1] + "</p>") +
-        read("Ouvir", step - 1) +
+        read("Ouvir", words[step - 1]) +
         (step === 2
-          ? speech("lendo", words[2] + "!<p>Bom dia</p>") + read("Ouvir", 2)
+          ? speech("lendo", words[2] + "!<p>Bom dia</p>") +
+            read("Ouvir", words[2])
           : "")
       );
     case 3:
@@ -343,7 +360,7 @@ function exercise() {
         ) + options()
       );
     case 4:
-      return read("Ouvir a frase", 1) + options();
+      return read("Ouvir a frase", words[1]) + options();
     case 5: {
       const tokens = [words[0], "Ana"];
       const chip = (i) => button("token" + i, tokens[i]);
@@ -387,7 +404,7 @@ function exercise() {
     case 8:
       return (
         speech("acenando", words[3]) +
-        read("Ouvir exemplo", 3) +
+        read("Ouvir exemplo", words[3]) +
         "<p>O reconhecimento pode usar o serviço de voz do aparelho ou navegador. Vamos comparar as palavras, sem avaliar sotaque. Pode pular sem perder pontos.</p>"
       );
     case 9:
@@ -401,7 +418,7 @@ function exercise() {
   }
 }
 function lesson() {
-  const info = [1, 2, 9].includes(step);
+  const info = [1, 2, "tip", 9].includes(step);
   let content = exercise(),
     action = info
       ? button("next", "Continuar", "btn primary")
@@ -431,8 +448,8 @@ function lesson() {
       retry ? "Tentar de novo" : "Continuar",
       "btn primary",
     );
-  } else content = title(prompts[step]) + content;
-  return `<header><div class="bar lesson"><a aria-label="Sair e retomar depois" href="#inicio">${icon("close")}</a><progress aria-label="Lição" max="10" value="${step}"></progress><strong>${course.review ? "Reforço" : step + " / 10"}</strong>${theme()}</div></header><main class="narrow"><small>${es ? "Espanhol" : "Inglês"} · Oi e tchau</small>${content}<p role="status"></p></main><footer><div class="bar">${action}</div></footer>`;
+  } else content = title(step === "tip" ? tip.title : prompts[step]) + content;
+  return `<header><div class="bar lesson"><a aria-label="Sair e retomar depois" href="#inicio">${icon("close")}</a><progress aria-label="Lição" max="${sequence.length}" value="${sequence.indexOf(step) + 1}"></progress><strong>${course.review ? "Reforço" : sequence.indexOf(step) + 1 + " / " + sequence.length}</strong>${theme()}</div></header><main class="narrow"><small>${es ? "Espanhol" : "Inglês"} · Oi e tchau</small>${content}<p role="status"></p></main><footer><div class="bar">${action}</div></footer>`;
 }
 function reset() {
   choice = null;
@@ -467,7 +484,7 @@ function openPage() {
   recognizer?.abort();
   window.speechSynthesis?.cancel();
   route = location.hash.slice(1) || "ola";
-  step = /^(10|[1-9])$/.test(route) ? Number(route) : 0;
+  step = sequence.find((id) => String(id) === route) ?? 0;
   course = courses[Number(es)];
   if (step) course.next = step;
   words = es
@@ -485,8 +502,8 @@ function openPage() {
 function statusMessage(s) {
   document.querySelector("[role=status]").textContent = s;
 }
-function audio(i) {
-  const text = words[i],
+function audio(control) {
+  const text = control.dataset.phrase,
     synth = window.speechSynthesis;
   const fallback = () =>
     statusMessage("Áudio indisponível. Leia a frase: " + text);
@@ -499,7 +516,7 @@ function audio(i) {
   u.lang = voice.lang;
   u.voice = voice;
   u.onerror = () => {
-    if (words[i] === text) fallback();
+    if (control.isConnected) fallback();
   };
   synth.speak(u);
 }
@@ -550,7 +567,7 @@ function next() {
     course.done = true;
     course.next = 1;
     location.hash = "fim";
-  } else location.hash = step + 1;
+  } else location.hash = sequence[sequence.indexOf(step) + 1];
 }
 document.onclick = (e) => {
   const b = e.target.closest("button[data-action]");
@@ -572,7 +589,7 @@ document.onclick = (e) => {
     location.hash = "inicio";
     return;
   }
-  if (a.startsWith("audio")) return audio(i);
+  if (a === "audio") return audio(b);
   if (a === "coffee" || a === "water")
     return statusMessage(
       a === "coffee"

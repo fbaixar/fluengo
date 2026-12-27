@@ -68,10 +68,14 @@ h1:focus {
   box-shadow: none;
 }
 .logo {
-  background: white;
-  border-radius: 12px;
-  padding: 0 12px;
-  margin-left: -8px;
+  margin-left: -6px;
+}
+.logo img + img,
+[data-theme="dark"] .logo img:first-child {
+  display: none;
+}
+[data-theme="dark"] .logo img + img {
+  display: block;
 }
 .logo img {
   width: 134px;
@@ -177,7 +181,7 @@ input {
   background: var(--mint);
   color: var(--navy);
   border-radius: var(--round);
-  padding: 24px;
+  padding: 36px 24px 24px;
   display: flex;
   flex-direction: column-reverse;
   align-items: center;
@@ -214,7 +218,7 @@ input {
 }
 .art b {
   position: absolute;
-  top: 12%;
+  bottom: 81%;
   left: -15%;
   background: white;
   border-radius: 24px 24px 4px;
@@ -226,6 +230,7 @@ input {
   left: auto;
   right: -16%;
   top: 55%;
+  bottom: auto;
   background: var(--gold);
   transform: rotate(9deg);
   border-radius: 24px 24px 24px 4px;
@@ -517,10 +522,7 @@ main:has(+ footer) .bubble:before {
   .bar .row {
     gap: 0;
   }
-  .logo {
-    padding: 0 6px;
-    margin: 0;
-  }
+
   .art {
     width: 170px;
   }
