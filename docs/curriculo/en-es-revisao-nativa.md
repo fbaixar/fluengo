@@ -11,3 +11,7 @@
 - U4, lecciones 1 y 2. Evaluar si «madre» y «padre» son adecuados en los ejemplos o si suenan demasiado formales frente a «mamá» y «papá». Confirmar «esposo» frente a «marido» y si «su nombre es…» se entiende bien como traducción de *His name is…* y *Her name is…*.
 - U4, lección 3. Traducimos *a bag* como «un bolso» (el que se carga) y explicamos que «bolsa» es la de compras. Confirmar si ese sentido es el adecuado o si conviene usar «bolsa» para otro tipo de bolsa. Confirmar «celular» y «teléfono» como equivalencias de *phone* y si «en la mesa» basta para *on the table* sin decir «sobre la mesa».
 - U4, lección 4. Revisar la naturalidad de «esta es mi hermana y su esposo» y de las presentaciones con «su nombre es».
+- A1, U1. Confirmar «despertarse/levantarse», «ducharse», «desayunar», «¿Qué hora es?», «son las siete y quince / y media» y «a las siete en punto»; y que «Sí» sea respuesta natural a *Yes, I do*.
+- A1, U2, lecciones 2 y 3. Confirmar «paradero» frente a «parada de bus», «Sí, hay» / «Sí, hay una/uno», «disculpa», «sigue derecho», «gira a la izquierda/derecha» y «enfrente del banco» con tú.
+- A1, U3, lecciones 1 y 2. Confirmar «¿Me da un agua/un jugo/un té?», «claro, con gusto», «me gusta el pollo» / «me gustan el arroz y los frijoles», «a ella no le gusta…» y «pescado» como comida.
+- A1, U3, lección 3. Confirmar «Quisiera…», «¿Quieres un café?» para *Would you like a coffee?*, «¿Tarjeta o efectivo?» y «En efectivo, por favor».
