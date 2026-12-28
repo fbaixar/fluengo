@@ -1,0 +1,250 @@
+{
+  "id": "pt-BR-a1-u08-l01",
+  "unitId": "pt-BR-a1-u08",
+  "order": 1,
+  "title": "Hacer un pedido",
+  "goal": "Pide una porción de papas y cervezas y aclara si es para llevar.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-BR-v243",
+      "target": "Fazer um pedido",
+      "pt": "Hacer un pedido",
+      "example": "Vamos fazer um pedido no balcão?",
+      "examplePt": "¿Hacemos un pedido en el mostrador?"
+    },
+    {
+      "id": "pt-BR-v244",
+      "target": "Eu queria",
+      "pt": "Quisiera",
+      "example": "Eu queria uma porção de batata, por favor.",
+      "examplePt": "Quisiera una porción de papas, por favor."
+    },
+    {
+      "id": "pt-BR-v245",
+      "target": "Uma porção de batata",
+      "pt": "Una porción de papas",
+      "example": "Uma porção de batata para dividir, por favor.",
+      "examplePt": "Una porción de papas para compartir, por favor."
+    },
+    {
+      "id": "pt-BR-v246",
+      "target": "Duas cervejas",
+      "pt": "Dos cervezas",
+      "example": "Duas cervejas, por favor.",
+      "examplePt": "Dos cervezas, por favor."
+    },
+    {
+      "id": "pt-BR-v247",
+      "target": "Sem cebola",
+      "pt": "Sin cebolla",
+      "example": "Eu queria uma porção de batata sem cebola.",
+      "examplePt": "Quisiera una porción de papas sin cebolla."
+    },
+    {
+      "id": "pt-BR-v248",
+      "target": "Para viagem",
+      "pt": "Para llevar",
+      "example": "É para viagem ou para comer aqui?",
+      "examplePt": "¿Es para llevar o para comer aquí?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Fazer um pedido",
+      "pt": "Hacer un pedido",
+      "note": "«Fazer um pedido» es hacer un pedido; «pedido» es masculino: o pedido."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Eu queria",
+      "pt": "Quisiera",
+      "note": "«Eu queria» es una manera amable de pedir en un restaurante o una tienda."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "Uma porção de batata",
+      "pt": "Una porción de papas",
+      "note": "«Porção» es porción; «batata» es papa. Se usa «uma porção de…» para pedir para compartir."
+    },
+    {
+      "id": "s04",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Garçom",
+          "target": "Boa noite! Já fizeram o pedido?",
+          "pt": "¡Buenas noches! ¿Ya hicieron el pedido?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Ainda não. Eu queria uma porção de batata e duas cervejas.",
+          "pt": "Todavía no. Quisiera una porción de papas y dos cervezas."
+        },
+        {
+          "speaker": "Garçom",
+          "target": "As cervejas são grandes ou pequenas?",
+          "pt": "¿Las cervezas son grandes o pequeñas?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Pequenas, por favor. E a batata sem cebola.",
+          "pt": "Pequeñas, por favor. Y las papas sin cebolla."
+        },
+        {
+          "speaker": "Garçom",
+          "target": "Certo. Para viagem?",
+          "pt": "Bien. ¿Para llevar?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Não, para comer aqui.",
+          "pt": "No, para comer aquí."
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "type": "listen",
+      "target": "Eu queria uma porção de batata sem cebola.",
+      "prompt": "¿Qué pidió la persona?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Una porción de papas sin cebolla."
+        },
+        {
+          "id": "b",
+          "text": "Una porción de papas con cebolla."
+        },
+        {
+          "id": "c",
+          "text": "Dos porciones de papas sin cebolla."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha después de «porção de batata»: ¿qué ingrediente no quiere?",
+      "explain": "«Sem cebola» es sin cebolla; «uma porção» es una porción. La persona pidió una porción sin cebolla."
+    },
+    {
+      "id": "s06",
+      "type": "choose",
+      "prompt": "Quieres pedir una porción de papas y dos cervezas. ¿Qué dices?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Eu queria uma porção de batata e duas cervejas."
+        },
+        {
+          "id": "b",
+          "text": "Eu queria duas porções de batata e uma cerveja."
+        },
+        {
+          "id": "c",
+          "text": "Eu queria uma cerveja e uma batata."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Fíjate en la cantidad: una porción de papas y dos cervezas.",
+      "explain": "«Eu queria uma porção de batata e duas cervejas» es quisiera una porción de papas y dos cervezas; las otras opciones cambian las cantidades."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "Duas cervejas",
+      "pt": "Dos cervezas",
+      "note": "«Cerveja» es femenino: uma cerveja, duas cervejas."
+    },
+    {
+      "id": "s08",
+      "type": "order",
+      "pt": "Quisiera una porción de papas sin cebolla.",
+      "tokens": [
+        "porção",
+        "sem",
+        "queria",
+        "batata",
+        "Eu",
+        "cebola",
+        "uma",
+        "de"
+      ],
+      "answers": [
+        [
+          "Eu",
+          "queria",
+          "uma",
+          "porção",
+          "de",
+          "batata",
+          "sem",
+          "cebola"
+        ]
+      ],
+      "hint": "Empieza por «Eu queria» y termina por «sem cebola».",
+      "explain": "«Eu queria uma porção de batata sem cebola» es quisiera una porción de papas sin cebolla; «sem» es sin."
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "Sem cebola",
+      "pt": "Sin cebolla",
+      "note": "«Sem» es sin; «cebola» es cebolla."
+    },
+    {
+      "id": "s10",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Fazer um pedido",
+          "pt": "Hacer un pedido"
+        },
+        {
+          "target": "Eu queria",
+          "pt": "Quisiera"
+        },
+        {
+          "target": "Uma porção de batata",
+          "pt": "Una porción de papas"
+        },
+        {
+          "target": "Sem cebola",
+          "pt": "Sin cebolla"
+        },
+        {
+          "target": "Para viagem",
+          "pt": "Para llevar"
+        }
+      ],
+      "hint": "Relaciona cada expresión con su significado.",
+      "explain": "«Eu queria» es quisiera, una forma amable de pedir; «para viagem» es para llevar."
+    },
+    {
+      "id": "s11",
+      "type": "teach",
+      "target": "Para viagem",
+      "pt": "Para llevar",
+      "note": "«Para viagem» se usa cuando la comida no se come en el local."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "«Eu queria» para pedir con cortesía",
+      "body": "«Eu queria» es una forma amable de pedir: eu queria uma porção de batata. «Eu quero» también se usa, pero suena más directo. «Para viagem» es para llevar y «sem cebola» es sin cebolla."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Boa noite! Eu queria uma porção de batata sem cebola, por favor.",
+      "pt": "¡Buenas noches! Quisiera una porción de papas sin cebolla, por favor.",
+      "hint": "Haz que la o final de «queria» y «porção» suene como u y pronuncia la ç de «porção» como una s clara.",
+      "explain": "La ç de «porção» suena como una s clara; las o finales de «queria» y «porção» suenan como u."
+    }
+  ]
+}
