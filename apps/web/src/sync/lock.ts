@@ -13,6 +13,8 @@ export interface LockOptions {
   settleMs?: number;
   pollMs?: number;
   leaseMs?: number;
+  /** Outra trava que não a do envio. */
+  name?: string;
 }
 
 /** Sem exclusão compartilhada garantida: quem chamou não pode enviar agora. */
@@ -44,8 +46,10 @@ interface Claim {
 
 export function createLock(options: LockOptions) {
   const { locks, now } = options;
+  const name = options.name ?? lockName;
+  const prefix = options.name ? `${options.name}.lock.` : claimPrefix;
   if (locks) {
-    return <T>(task: () => Promise<T>): Promise<T> => locks.request(lockName, task);
+    return <T>(task: () => Promise<T>): Promise<T> => locks.request(name, task);
   }
 
   const settleMs = options.settleMs ?? 8;
@@ -59,7 +63,7 @@ export function createLock(options: LockOptions) {
     const keys: string[] = [];
     for (let index = 0; index < storage.length; index++) {
       const key = storage.key(index);
-      if (key?.startsWith(claimPrefix)) keys.push(key);
+      if (key?.startsWith(prefix)) keys.push(key);
     }
     for (const key of keys) {
       const raw = storage.getItem(key);
@@ -92,7 +96,7 @@ export function createLock(options: LockOptions) {
 
   async function acquire(): Promise<string> {
     if (!storage) throw new LockUnavailableError();
-    const key = claimPrefix + randomToken();
+    const key = prefix + randomToken();
     let ticket: number | undefined;
     let wrote = false;
     try {
