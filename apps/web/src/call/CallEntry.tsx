@@ -1,15 +1,20 @@
 // Entrada em Praticar: só existe quando o servidor diz que a chamada está ligada.
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
+import { copy } from '../language/messages/call.ts';
 import { Icon } from '../ui/Icon.tsx';
 import { conversation } from './api.ts';
 
 /** Destino e textos da entrada, para quem a desenhar de outro jeito (como um ponto de mapa). */
 export const callLink = {
   to: '/conversa',
-  title: 'Conversar com o Flui',
-  description: 'Uma chamada de voz, com o assunto que você quiser.',
-} as const;
+  get title() {
+    return copy().entradaTitulo;
+  },
+  get description() {
+    return copy().entradaDescricao;
+  },
+};
 
 export function useCallEnabled() {
   const [enabled, setEnabled] = useState(false);
@@ -31,7 +36,7 @@ export function CallEntry() {
         <Icon name="voz" />
       </div>
       <span>
-        {callLink.title} <small>Teste</small>
+        {callLink.title} <small>{copy().teste}</small>
         <p>{callLink.description}</p>
       </span>
       <Icon name="arrow" />

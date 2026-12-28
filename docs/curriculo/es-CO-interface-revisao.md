@@ -15,3 +15,5 @@ Pontos para revisão por uma pessoa colombiana. A interface usa tú e fala com a
 | Ninho | Dar cariño | O botão comunica bem o gesto de fazer carinho no Flui? |
 | Loja | ✓ Tuyo | “Tuyo” concorda com “artículo” mesmo em itens de gênero diferente? “Ya lo tienes” soaria mais natural? |
 | Loja | Meta de estudio | “Meta” comunica bem o marco (hito) de dias de estudo? |
+| Chamada | Entendido, llamar | O botão de início soa natural e curto em espanhol? |
+| Chamada | Colgar / Silenciar / Subtítulos | São os termos naturais na Colômbia para encerrar, silenciar o microfone e a legenda da chamada? |

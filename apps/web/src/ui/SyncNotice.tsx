@@ -7,13 +7,12 @@ import type { SyncState } from '../sync/index.ts';
 import { useOnline } from './useOnline.ts';
 
 function message({ status, pending, failure }: SyncState, online: boolean) {
-  const count = copy().registros(pending);
   if (failure === 'account-changed' || failure === 'auth')
-    return copy().aContaDesteNavegadorMudouOu(count);
-  if (!online) return copy().semConexaoFaltaEnviarGuardadoNeste(count);
-  if (status === 'failed') return copy().naoDeuParaEnviarAgoraFalta(count);
-  if (status === 'sending') return copy().enviando(count);
-  return copy().esperandoEnvio(count);
+    return copy().aContaDesteNavegadorMudouOu(pending);
+  if (!online) return copy().semConexaoFaltaEnviarGuardadoNeste(pending);
+  if (status === 'failed') return copy().naoDeuParaEnviarAgoraFalta(pending);
+  if (status === 'sending') return copy().enviando(pending);
+  return copy().esperandoEnvio(pending);
 }
 
 export function SyncNotice({ done }: { done?: string }) {

@@ -6,6 +6,7 @@ import {
   type ConversationStatus,
 } from '@fluengo/contracts';
 import type { z } from 'zod';
+import { languageHeaders } from '../language/locale.ts';
 
 export class CallFailure extends Error {
   readonly kind: 'offline' | 'limit' | 'unavailable';
@@ -29,10 +30,11 @@ export function conversationApi(send: typeof fetch = (...args) => fetch(...args)
         method: route.method,
         credentials: 'same-origin',
         signal: init.signal,
-        ...(init.body !== undefined && {
-          body: JSON.stringify(init.body),
-          headers: { 'content-type': 'application/json' },
-        }),
+        ...(init.body !== undefined && { body: JSON.stringify(init.body) }),
+        headers: {
+          ...languageHeaders(),
+          ...(init.body !== undefined && { 'content-type': 'application/json' }),
+        },
       });
     } catch {
       // Cancelado por tempo conta como IA que não respondeu; o resto é rede.

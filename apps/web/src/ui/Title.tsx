@@ -1,4 +1,5 @@
 import { copy } from '../language/messages/ui.ts';
+import { useLanguage } from '../language/LanguageProvider.tsx';
 import { useEffect, useRef, type ReactNode } from 'react';
 import { useLocation } from 'react-router';
 
@@ -13,11 +14,14 @@ export function Title({
   /** Título provisório ("carregando"): não vira o título da aba. */
   passing?: boolean;
 }) {
+  const { locale } = useLanguage();
   const ref = useRef<HTMLHeadingElement>(null);
   const initial = useLocation().key === 'default';
   const wanted = focus ?? !initial;
   useEffect(() => {
     if (!passing) document.title = `${ref.current?.textContent ?? ''} · ${copy().fluengo}`;
+  }, [locale, passing]);
+  useEffect(() => {
     if (!wanted) return;
     ref.current?.focus({ preventScroll: true });
     document.documentElement.scrollTop = 0;

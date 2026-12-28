@@ -1,10 +1,14 @@
 // O que a chamada pede a mais da voz e do reconhecimento, e o cliente das rotas.
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { speak } from '../audio/voice.ts';
+import { applyLocale } from '../language/locale.ts';
 import { canListen, listen } from '../lesson/recognition.ts';
 import { conversationApi } from './api.ts';
 
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  vi.unstubAllGlobals();
+  applyLocale('pt-BR');
+});
 
 class Utterance {
   lang = '';
@@ -92,6 +96,17 @@ describe('cliente da chamada', () => {
     ]) {
       await expect(conversationApi(send).status()).resolves.toMatchObject({ enabled: false });
     }
+  });
+
+  it('manda Accept-Language conforme a escolha', async () => {
+    applyLocale('es-CO');
+    const seen: HeadersInit[] = [];
+    const send = vi.fn(async (_url: RequestInfo | URL, init?: RequestInit) => {
+      seen.push(init?.headers ?? {});
+      return json({ enabled: true, maxTurns: 20, maxSeconds: 300 });
+    });
+    await conversationApi(send).status();
+    expect(seen[0]).toMatchObject({ 'Accept-Language': 'es-CO' });
   });
 
   it('classifica as falhas', async () => {

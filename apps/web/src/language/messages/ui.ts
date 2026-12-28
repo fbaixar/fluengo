@@ -1,4 +1,5 @@
 import { uiLocale, formatValue, plural } from '../locale.ts';
+const registros = (n: number) => `${formatValue(n)} ${plural(n, 'registro', 'registros')}`;
 const pt = {
   carregando: 'Carregando…',
   trocarSenha: 'Trocar senha',
@@ -50,19 +51,18 @@ const pt = {
   oServidorNaoRespondeuVamosTentar: 'O servidor não respondeu. Vamos tentar de novo?',
   aRespostaVeioDiferenteDoEsperado: 'A resposta veio diferente do esperado. Vamos tentar de novo?',
   voltarAoInicio: 'Voltar ao início',
-  aContaDesteNavegadorMudouOu: (v0: string | number) =>
-    `A conta deste navegador mudou ou a sessão terminou. Falta enviar ${formatValue(v0)}, guardado neste aparelho.`,
-  semConexaoFaltaEnviarGuardadoNeste: (v0: string | number) =>
-    `Sem conexão. Falta enviar ${formatValue(v0)}, guardado neste aparelho.`,
-  naoDeuParaEnviarAgoraFalta: (v0: string | number) =>
-    `Não deu para enviar agora. Falta enviar ${formatValue(v0)}.`,
-  enviando: (v0: string | number) => `Enviando ${formatValue(v0)}…`,
-  esperandoEnvio: (v0: string | number) => `${formatValue(v0)} esperando envio.`,
+  aContaDesteNavegadorMudouOu: (n: number) =>
+    `A conta deste navegador mudou ou a sessão terminou. Falta enviar ${registros(n)}, guardado neste aparelho.`,
+  semConexaoFaltaEnviarGuardadoNeste: (n: number) =>
+    `Sem conexão. Falta enviar ${registros(n)}, guardado neste aparelho.`,
+  naoDeuParaEnviarAgoraFalta: (n: number) =>
+    `Não deu para enviar agora. Falta enviar ${registros(n)}.`,
+  enviando: (n: number) => `Enviando ${registros(n)}…`,
+  esperandoEnvio: (n: number) => `${registros(n)} esperando envio.`,
   oAparelhoNaoDeixouGuardarO:
     'O aparelho não deixou guardar: o que falta enviar se perde se você fechar a página.',
-  registros: (n: number) => `${formatValue(n)} ${plural(n, 'registro', 'registros')}`,
-  contaRecusou: (n: number) =>
-    `A conta recusou ${formatValue(n)} ${plural(n, 'registro', 'registros')}.`,
+  registros,
+  contaRecusou: (n: number) => `A conta recusou ${registros(n)}.`,
   entrarDeNovo: 'Entrar de novo',
   idiomas: 'Idiomas',
   licao: 'Lição',
@@ -77,7 +77,7 @@ const es: typeof pt = {
   criarConta: 'Crear cuenta',
   recuperarSenha: 'Recuperar contraseña',
   continuar: 'Continuar',
-  sair: 'Salir',
+  sair: 'Cerrar sesión',
   escolhaONomeDoFlui: 'Elige el nombre de Flui',
   salvarNome: 'Guardar nombre',
   loja: 'Tienda',
@@ -121,19 +121,23 @@ const es: typeof pt = {
   aRespostaVeioDiferenteDoEsperado:
     'La respuesta fue diferente a la esperada. ¿Intentamos de nuevo?',
   voltarAoInicio: 'Volver al inicio',
-  aContaDesteNavegadorMudouOu: (v0: string | number) =>
-    `La cuenta de este navegador cambió o se cerró la sesión. Falta enviar ${formatValue(v0)}. Está guardado en este dispositivo.`,
-  semConexaoFaltaEnviarGuardadoNeste: (v0: string | number) =>
-    `Sin conexión. Falta enviar ${formatValue(v0)}. Está guardado en este dispositivo.`,
-  naoDeuParaEnviarAgoraFalta: (v0: string | number) =>
-    `No pudimos enviar los datos. Falta enviar ${formatValue(v0)}.`,
-  enviando: (v0: string | number) => `Enviando ${formatValue(v0)}…`,
-  esperandoEnvio: (v0: string | number) => `${formatValue(v0)} pendiente de envío.`,
+  aContaDesteNavegadorMudouOu: (n: number) => {
+    const one = n === 1;
+    return `La cuenta de este navegador cambió o se cerró la sesión. ${one ? 'Falta' : 'Faltan'} por enviar ${registros(n)}. ${one ? 'Está guardado' : 'Están guardados'} en este dispositivo.`;
+  },
+  semConexaoFaltaEnviarGuardadoNeste: (n: number) => {
+    const one = n === 1;
+    return `Sin conexión. ${one ? 'Falta' : 'Faltan'} por enviar ${registros(n)}. ${one ? 'Está guardado' : 'Están guardados'} en este dispositivo.`;
+  },
+  naoDeuParaEnviarAgoraFalta: (n: number) =>
+    `No pudimos enviar los datos. ${n === 1 ? 'Falta' : 'Faltan'} por enviar ${registros(n)}.`,
+  enviando: (n: number) => `Enviando ${registros(n)}…`,
+  esperandoEnvio: (n: number) =>
+    `${registros(n)} ${n === 1 ? 'pendiente' : 'pendientes'} de envío.`,
   oAparelhoNaoDeixouGuardarO:
     'El dispositivo no permitió guardar los datos. Si cierras la página, perderás lo que falta por enviar.',
-  registros: (n: number) => `${formatValue(n)} ${plural(n, 'registro', 'registros')}`,
-  contaRecusou: (n: number) =>
-    `La cuenta rechazó ${formatValue(n)} ${plural(n, 'registro', 'registros')}.`,
+  registros,
+  contaRecusou: (n: number) => `La cuenta rechazó ${registros(n)}.`,
   entrarDeNovo: 'Volver a iniciar sesión',
   idiomas: 'Idiomas',
   licao: 'Lección',

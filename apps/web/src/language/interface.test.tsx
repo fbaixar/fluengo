@@ -101,6 +101,9 @@ function mockApi() {
     if (list) return json({ stories: summaries(list[1] as CourseId) });
     const detail = url.match(/\/api\/courses\/([^/?]+)$/);
     if (detail) return json(details[detail[1] as CourseId]!);
+    if (url.endsWith('/conversation/status')) {
+      return json({ enabled: true, maxTurns: 20, maxSeconds: 300 });
+    }
     if (url.endsWith('/session')) return json({ user: null });
     return json({ courses: [] });
   });
@@ -127,6 +130,7 @@ it.each([
   '/praticar/revisao',
   '/praticar/jogo',
   '/praticar',
+  '/conversa',
   '/historias',
   '/historias/en-es-story-good-night-samira',
   '/nao-existe',

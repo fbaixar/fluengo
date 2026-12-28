@@ -220,9 +220,9 @@ describe('curso e público', () => {
       const mics = recognition();
       vi.useFakeTimers({ shouldAdvanceTime: true });
       open('/conversa');
-      fireEvent.click(await screen.findByRole('button', { name: 'Entendi, ligar' }));
+      fireEvent.click(await screen.findByRole('button', { name: 'Entendido, llamar' }));
       expect(screen.getByText(hello)).toBeTruthy();
-      fireEvent.click(screen.getByRole('button', { name: 'Tradução' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Traducción' }));
       expect(screen.getByText(translation)).toBeTruthy();
       await vi.advanceTimersByTimeAsync(8000);
       expect(mics[0]!.lang).toBe(lang);
@@ -231,6 +231,19 @@ describe('curso e público', () => {
       expect(screen.getByText(nudge)).toBeTruthy();
     },
   );
+
+  it('entrada e aviso da chamada aparecem em espanhol', async () => {
+    as('en-es', 'es-CO');
+    open('/praticar');
+    const link = await screen.findByRole('link', { name: /Conversar con Flui/ });
+    expect(link.textContent).toContain('Prueba');
+    expect(link.textContent).toContain('Una llamada de voz');
+    cleanup();
+    open('/conversa');
+    expect(await screen.findByText('Antes de llamar')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Entendido, llamar' })).toBeTruthy();
+    expect(screen.getByText(/puede usarlo para mejorar/)).toBeTruthy();
+  });
 
   it('curso de outro público mostra o aviso, sem microfone nem pedido à conversa', async () => {
     as('en-es', 'pt-BR');

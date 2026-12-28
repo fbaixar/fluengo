@@ -65,8 +65,9 @@ function ProfileWithCourse({ course, detail }: { course: CourseId; detail: Cours
   const { source } = useSession();
   const navigate = useNavigate();
   const { locale, setLocale } = useLanguage();
-  const { resource, retry, refresh } = useResource(`profile:${source.owner}:${course}`, () =>
-    source.summary(detail),
+  const { resource, retry, refresh } = useResource(
+    `profile:${source.owner}:${course}:${locale ?? 'pt-BR'}`,
+    () => source.summary(detail),
   );
   useSynced(() => void refresh());
 

@@ -1,9 +1,11 @@
-import { applyLocale, uiLocale } from './locale.ts';
-import { useLayoutEffect } from 'react';
+import { applyLocale } from './locale.ts';
 // Um lugar só guarda o idioma escolhido e o informa ao site. Outra aba acompanha a troca.
 import type { LearnerLocale } from '@fluengo/contracts';
 import {
+  Children,
+  cloneElement,
   createContext,
+  isValidElement,
   useCallback,
   useContext,
   useEffect,
@@ -133,9 +135,10 @@ export function LanguageProvider({
   useEffect(() => {
     if (state.stored !== null) return;
     if (!source.signedIn && !hasGuestProgress()) return;
-    writeStoredLanguage('pt-BR');
-    setState((current) => ({ ...current, stored: 'pt-BR' }));
-  }, [source.signedIn, state.stored]);
+    const chosen = state.suggested ?? 'pt-BR';
+    writeStoredLanguage(chosen);
+    setState((current) => (current.stored === null ? { ...current, stored: chosen } : current));
+  }, [source.signedIn, state.stored, state.suggested]);
 
   // Ao trocar de conta (ou entrar numa conta), o curso salvo por quem estava antes não vale.
   useEffect(() => {
@@ -208,14 +211,9 @@ export function LanguageProvider({
   }, []);
 
   const temporary = temporaryLocale(state, pathname);
-  const locale = state.stored ?? temporary;
-
-  const effective = locale ?? 'pt-BR';
-  const [active, setActive] = useState(uiLocale);
-  useLayoutEffect(() => {
-    applyLocale(effective);
-    setActive(effective);
-  }, [effective]);
+  const locale =
+    state.stored ?? temporary ?? (source.signedIn ? (state.suggested ?? 'pt-BR') : null);
+  applyLocale(locale);
 
   const apply = useCallback((locale: LearnerLocale) => {
     applyLocale(locale);
@@ -233,18 +231,23 @@ export function LanguageProvider({
     }),
     [locale, state.stored, state.suggested, apply, courseRevision],
   );
-
-  if (active !== effective) return null;
-  return (
-    <Context.Provider key={active} value={value}>
-      {children}
-    </Context.Provider>
+  // Nova identidade só para os elementos imediatos: a tela é redesenhada no idioma novo,
+  // mas continua montada e guarda o estado do fluxo em andamento.
+  const content = useMemo(
+    () => Children.map(children, (child) => (isValidElement(child) ? cloneElement(child) : child)),
+    [children, locale],
   );
+
+  return <Context.Provider value={value}>{content}</Context.Provider>;
 }
 
 /** Antes da apresentação, pergunta o idioma e guarda a única escolha da pessoa. */
 export function LanguageGate({ children }: { children: ReactNode }) {
   const { locale, suggested, choose } = useLanguage();
+  const content = useMemo(
+    () => Children.map(children, (child) => (isValidElement(child) ? cloneElement(child) : child)),
+    [children, locale],
+  );
   if (!locale) {
     return (
       <main className="lang-gate">
@@ -252,5 +255,5 @@ export function LanguageGate({ children }: { children: ReactNode }) {
       </main>
     );
   }
-  return <>{children}</>;
+  return <>{content}</>;
 }

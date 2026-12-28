@@ -84,6 +84,18 @@ describe('PairGame', () => {
     expect(screen.getByText(/Par certo!/)).toBeTruthy();
   });
 
+  it('usa zero no plural em português e mantém o cartão do jogo', () => {
+    const { container } = render(
+      <PairGame words={[]} seed={7} suggestedLesson="Oi e tchau" onOpenLesson={() => {}} />,
+    );
+
+    expect(screen.getByText(/Você tem 0 traduções diferentes e precisa de 5/)).toBeTruthy();
+    const card = container.querySelector('.fg-empty');
+    expect(card).toBeTruthy();
+    expect(card?.textContent).toContain('Você tem 0 traduções diferentes e precisa de 5');
+    expect(card?.querySelector('button')?.textContent).toBe('Ir para a lição');
+  });
+
   it('explica quando há poucas palavras e sugere uma lição', () => {
     const onOpenLesson = vi.fn();
     render(

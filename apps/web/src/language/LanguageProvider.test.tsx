@@ -1,9 +1,11 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { useState } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { SessionProvider } from '../data/session.tsx';
 import { guestStore } from '../storage/guest.ts';
 import { LanguageGate, LanguageProvider, useLanguage } from './LanguageProvider.tsx';
+import { copy } from './messages/ui.ts';
 
 function LocaleView() {
   const { locale, saved } = useLanguage();
@@ -114,6 +116,41 @@ describe('idioma escolhido no site', () => {
     });
     expect(locale()).toBe('es-CO');
     expect(saved()).toBe('es-CO');
+  });
+
+  it('trocar o idioma redesenha os textos sem remontar a tela', () => {
+    localStorage.setItem('fluengo.language', 'pt-BR');
+    function Stateful() {
+      const { locale } = useLanguage();
+      const [count, setCount] = useState(0);
+      return (
+        <>
+          <button type="button" onClick={() => setCount((value) => value + 1)}>
+            contar
+          </button>
+          <output data-testid="count">{count}</output>
+          <output data-testid="greeting">
+            {locale}: {copy().oi}
+          </output>
+        </>
+      );
+    }
+    render(
+      <LanguageProvider pathname="/">
+        <LanguageGate>
+          <Stateful />
+        </LanguageGate>
+      </LanguageProvider>,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'contar' }));
+    expect(screen.getByTestId('count').textContent).toBe('1');
+    act(() => {
+      window.dispatchEvent(
+        new StorageEvent('storage', { key: 'fluengo.language', newValue: 'es-CO' }),
+      );
+    });
+    expect(screen.getByTestId('count').textContent).toBe('1');
+    expect(screen.getByTestId('greeting').textContent).toBe('es-CO: ¡Hola!');
   });
 
   it.each([

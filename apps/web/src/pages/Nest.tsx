@@ -6,6 +6,7 @@ import { useSession } from '../data/session.tsx';
 import { useSynced } from '../data/useSync.ts';
 import { Nest } from '../flui/Nest.tsx';
 import { Shop } from '../flui/Shop.tsx';
+import { uiLocale } from '../language/locale.ts';
 import { guestStore } from '../storage/guest.ts';
 import { Page } from '../ui/Page.tsx';
 import { useOnline } from '../ui/useOnline.ts';
@@ -15,7 +16,9 @@ import { OptionalCourseGate } from './useCourse.tsx';
 function NestInner() {
   const { source } = useSession();
   const navigate = useNavigate();
-  const { resource, retry, refresh } = useResource(`nest:${source.owner}`, () => source.flui());
+  const { resource, retry, refresh } = useResource(`nest:${source.owner}:${uiLocale()}`, () =>
+    source.flui(),
+  );
   useSynced(() => void refresh());
   const then = async (action: Promise<void>) => {
     try {
@@ -62,7 +65,7 @@ function ShopInner() {
   const navigate = useNavigate();
   const online = useOnline();
   const load = () => Promise.all([source.flui(), source.shop()]);
-  const { resource, retry, refresh } = useResource(`shop:${source.owner}`, load);
+  const { resource, retry, refresh } = useResource(`shop:${source.owner}:${uiLocale()}`, load);
   useSynced(() => void refresh());
   const [, setNamed] = useState(0);
   const then = async (action: Promise<void>) => {

@@ -4,7 +4,7 @@ import { copy } from './language/messages/ui.ts';
 import { lazy, Suspense, type ComponentType } from 'react';
 import { Route, Routes, useLocation } from 'react-router';
 import { SessionProvider } from './data/session.tsx';
-import { LanguageGate, LanguageProvider } from './language/LanguageProvider.tsx';
+import { LanguageGate, LanguageProvider, useLanguage } from './language/LanguageProvider.tsx';
 import { Page } from './ui/Page.tsx';
 import { useTheme } from './ui/preferences.ts';
 import { ScreenBoundary } from './ui/ScreenBoundary.tsx';
@@ -56,48 +56,58 @@ export function App() {
   return (
     <SessionProvider>
       <LanguageProvider pathname={pathname}>
-        <ScreenEffects />
-        <Update />
-        <LanguageGate>
-          <ScreenBoundary path={pathname}>
-            <Suspense fallback={<Waiting />}>
-              <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/idiomas" element={<Languages />} />
-                <Route path="/curso/:courseId" element={<Course key={pathname} />} />
-                <Route
-                  path="/curso/:courseId/licao/:lessonId"
-                  element={<LessonPage key={pathname} />}
-                />
-                <Route path="/licao/:lessonId" element={<LessonAliasPage key={pathname} />} />
-                <Route path="/nivel/:courseId" element={<Placement key={pathname} />} />
-                <Route path="/praticar" element={<Practice />} />
-                <Route path="/praticar/revisao" element={<Review />} />
-                <Route path="/praticar/jogo" element={<Game />} />
-                <Route path="/conversa" element={<Call />} />
-                <Route path="/historias" element={<StoriesPage />} />
-                <Route path="/historias/:storyId" element={<StoryPage key={pathname} />} />
-                <Route path="/ninho" element={<NestPage />} />
-                <Route path="/ninho/loja" element={<ShopPage />} />
-                <Route path="/perfil" element={<ProfilePage />} />
-                <Route path="/perfil/:section" element={<AccountPage key={pathname} />} />
-                <Route path="/entrar" element={<LoginPage />} />
-                <Route path="/criar-conta" element={<RegisterPage />} />
-                <Route path="/recuperar-senha" element={<ResetPage />} />
-                <Route
-                  path="*"
-                  element={
-                    <Page narrow nav={false}>
-                      <Failure kind="not-found" />
-                    </Page>
-                  }
-                />
-              </Routes>
-            </Suspense>
-          </ScreenBoundary>
-        </LanguageGate>
+        <AppContent pathname={pathname} />
       </LanguageProvider>
     </SessionProvider>
+  );
+}
+
+/** Desenha a tela de novo quando o idioma muda, sem remontar o fluxo aberto. */
+function AppContent({ pathname }: { pathname: string }) {
+  useLanguage();
+  return (
+    <>
+      <ScreenEffects />
+      <Update />
+      <LanguageGate>
+        <ScreenBoundary path={pathname}>
+          <Suspense fallback={<Waiting />}>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/idiomas" element={<Languages />} />
+              <Route path="/curso/:courseId" element={<Course key={pathname} />} />
+              <Route
+                path="/curso/:courseId/licao/:lessonId"
+                element={<LessonPage key={pathname} />}
+              />
+              <Route path="/licao/:lessonId" element={<LessonAliasPage key={pathname} />} />
+              <Route path="/nivel/:courseId" element={<Placement key={pathname} />} />
+              <Route path="/praticar" element={<Practice />} />
+              <Route path="/praticar/revisao" element={<Review />} />
+              <Route path="/praticar/jogo" element={<Game />} />
+              <Route path="/conversa" element={<Call />} />
+              <Route path="/historias" element={<StoriesPage />} />
+              <Route path="/historias/:storyId" element={<StoryPage key={pathname} />} />
+              <Route path="/ninho" element={<NestPage />} />
+              <Route path="/ninho/loja" element={<ShopPage />} />
+              <Route path="/perfil" element={<ProfilePage />} />
+              <Route path="/perfil/:section" element={<AccountPage key={pathname} />} />
+              <Route path="/entrar" element={<LoginPage />} />
+              <Route path="/criar-conta" element={<RegisterPage />} />
+              <Route path="/recuperar-senha" element={<ResetPage />} />
+              <Route
+                path="*"
+                element={
+                  <Page narrow nav={false}>
+                    <Failure kind="not-found" />
+                  </Page>
+                }
+              />
+            </Routes>
+          </Suspense>
+        </ScreenBoundary>
+      </LanguageGate>
+    </>
   );
 }
 

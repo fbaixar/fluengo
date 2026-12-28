@@ -222,6 +222,8 @@ export function PairGame({
             {copy().aindaFaltamPalavras}
           </h2>
           <p className="fg-note">{copy().rodadaMinima(ROUND_SIZE)}</p>
+        </div>
+        <div className="fg-empty">
           <p>{copy().faltam(result.have, result.need)}</p>
           <p>{copy().facaUmaLicaoParaAprenderMais}</p>
           {suggestedLesson !== undefined && (

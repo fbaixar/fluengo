@@ -1,4 +1,5 @@
 import { copy } from '../language/messages/ui.ts';
+import { useLanguage } from '../language/LanguageProvider.tsx';
 // Título da aba e foco ao trocar de tela. Telas com `Title` trocam o título pelo do próprio
 // cabeçalho; as outras ficam com o daqui.
 import { useEffect, useLayoutEffect } from 'react';
@@ -27,12 +28,13 @@ const titles = (): [RegExp, string][] => [
 ];
 
 export function useScreen(pathname: string) {
+  const { locale } = useLanguage();
   const first = useLocation().key === 'default';
   // Antes dos efeitos da tela, para o título dela valer mais.
   useLayoutEffect(() => {
     const title = titles().find(([path]) => path.test(pathname))?.[1];
     document.title = title ? `${title} · ${copy().fluengo}` : copy().fluengo;
-  }, [pathname]);
+  }, [pathname, locale]);
   // Se o foco se perder (o "carregando" saiu, a tela chegou depois), vai para a tela nova.
   useEffect(() => {
     if (first) return;
