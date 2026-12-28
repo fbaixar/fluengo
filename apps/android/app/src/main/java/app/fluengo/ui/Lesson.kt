@@ -17,6 +17,15 @@ import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.text.drawText
+import androidx.compose.material3.Icon
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -144,7 +153,8 @@ fun LessonScreen(
 
 @Composable
 private fun TopBar(state: LessonState, exit: () -> Unit) {
-    val progress by animateFloatAsState(state.done.toFloat() / state.total.coerceAtLeast(1), label = "progresso")
+    val target = state.done.toFloat() / state.total.coerceAtLeast(1)
+    val progress = if (LocalReducedMotion.current) null else animateFloatAsState(target, label = "progresso")
     val exitLabel = stringResource(R.string.lesson_exit)
     val progressLabel = stringResource(R.string.lesson_progress)
     Row(
@@ -153,10 +163,10 @@ private fun TopBar(state: LessonState, exit: () -> Unit) {
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         TextButton(exit, Modifier.size(56.dp).testTag("exit").semantics { contentDescription = exitLabel }) {
-            Text("✕", style = MaterialTheme.typography.titleLarge)
+            Icon(Glyph.close, null)
         }
         LinearProgressIndicator(
-            progress = { progress },
+            progress = { progress?.value ?: target },
             modifier = Modifier.weight(1f).heightIn(min = 10.dp).semantics { contentDescription = progressLabel },
         )
         Text(
@@ -180,10 +190,13 @@ private fun Kicker(course: Course, lessonTitle: String) {
 private fun ListenButton(label: String, text: String, language: String, listen: (String, (Boolean) -> Unit) -> Unit) {
     var failed by remember(text) { mutableStateOf(false) }
     Column {
-        LinkButton("🔊 $label", {
+        TextButton(onClick = {
             failed = false
             listen(text) { ok -> failed = !ok }
-        })
+        }) {
+            Icon(Glyph.speaker, null)
+            Text(label, Modifier.padding(start = 8.dp))
+        }
         if (failed) Status(stringResource(R.string.voice_failed, language, text))
     }
 }
@@ -198,14 +211,28 @@ private fun Pick(
     onClick: () -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
+    val still = LocalReducedMotion.current
+    val pulse = remember { Animatable(0f) }
+    LaunchedEffect(selected, enabled, still) {
+        if (!still && (selected || !enabled)) {
+            pulse.snapTo(1f)
+            pulse.animateTo(0f, tween(330))
+        }
+    }
     Surface(
         shape = RoundedCornerShape(16.dp),
         color = if (selected) colors.primaryContainer else colors.surface,
         border = BorderStroke(2.dp, if (selected) colors.primary else colors.outline),
-        modifier = modifier.selectable(selected = selected, enabled = enabled, role = Role.RadioButton, onClick = onClick),
+        modifier = modifier.graphicsLayer {
+            translationY = -pulse.value * 12.dp.toPx()
+            rotationZ = pulse.value * 6f
+        }.selectable(selected = selected, enabled = enabled, role = Role.RadioButton, onClick = onClick),
     ) {
         Box(Modifier.heightIn(min = 56.dp).padding(12.dp), contentAlignment = Alignment.Center) {
-            Text(text, textAlign = TextAlign.Center)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                if (!enabled) Icon(Glyph.check, null, Modifier.size(20.dp))
+                Text(text, textAlign = TextAlign.Center)
+            }
         }
     }
 }
@@ -330,7 +357,7 @@ private fun StepPage(
                         Modifier
                             .fillMaxWidth()
                             .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(16.dp))
-                            .animateContentSize()
+                            .then(if (LocalReducedMotion.current) Modifier else Modifier.animateContentSize())
                             .padding(12.dp),
                     ) {
                         Column(Modifier.fillMaxWidth().clickable { open = !open }.heightIn(min = 48.dp)) {
@@ -369,28 +396,53 @@ private fun StepPage(
                 Speech(R.drawable.flui_pensando) { Text(step.pt) }
                 val builtLabel = stringResource(R.string.order_built)
                 val bankLabel = stringResource(R.string.order_bank)
+                val places = remember { mutableMapOf<Int, Rect>() }
                 @Composable
-                fun chips(indices: List<Int>, label: String) {
+                fun chips(indices: List<Int>, label: String, sentence: Boolean = false) {
+                    val zone = if (sentence) -1 else -2
                     FlowRow(
-                        Modifier
-                            .fillMaxWidth()
-                            .heightIn(min = 56.dp)
-                            .animateContentSize()
+                        Modifier.fillMaxWidth().heightIn(min = 64.dp)
+                            .testTag(if (sentence) "sentence" else "bank")
+                            .onGloballyPositioned { places[zone] = it.boundsInRoot() }
+                            .background(
+                                if (sentence) MaterialTheme.colorScheme.surfaceVariant
+                                else MaterialTheme.colorScheme.surface,
+                                RoundedCornerShape(16.dp),
+                            )
+                            .padding(8.dp)
                             .semantics { contentDescription = label },
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
                         indices.forEach { index ->
-                            OutlinedButton(
-                                onClick = {
-                                    warning = null
-                                    built = if (index in built) built - index else built + index
-                                },
-                                modifier = Modifier.heightIn(min = 48.dp),
-                            ) { Text(step.tokens[index]) }
+                            key(index) {
+                                Piece(index, places, drop = { point ->
+                                    val rest = built - index
+                                    if (places[-1]?.contains(point) == true) {
+                                        val slots = rest.mapNotNull { places[it] }.map {
+                                            Slot(it.left, it.top, it.width, it.height)
+                                        }
+                                        built = rest.toMutableList().apply {
+                                            add(dropIndex(point.x, point.y, slots), index)
+                                        }
+                                        warning = null
+                                    } else if (places[-2]?.contains(point) == true) {
+                                        built = rest
+                                    }
+                                }) {
+                                    OutlinedButton(
+                                        onClick = {
+                                            warning = null
+                                            built = if (sentence) built - index else built + index
+                                        },
+                                        modifier = Modifier.heightIn(min = 48.dp)
+                                            .testTag(if (sentence) "built-$index" else "bank-$index"),
+                                    ) { Text(step.tokens[index]) }
+                                }
+                            }
                         }
                     }
                 }
-                chips(built, builtLabel)
+                chips(built, builtLabel, true)
                 chips(step.tokens.indices.filter { it !in built }, bankLabel)
                 Text(stringResource(R.string.order_hint), color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
@@ -416,28 +468,36 @@ private fun StepPage(
             is Step.Match -> {
                 Text(stringResource(R.string.match_hint))
                 val linked = stringResource(R.string.matched)
+                val places = remember { mutableMapOf<Int, Rect>() }
+                val count = step.pairs.size
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                        step.pairs.indices.forEach { index ->
-                            val done = index in matched
-                            Pick(
-                                (if (done) "✓ " else "") + step.pairs[index].target,
-                                pickedTarget == index,
-                                Modifier.fillMaxWidth().semantics { if (done) stateDescription = linked },
-                                enabled = !done,
-                            ) { match(index, pickedPt) }
-                        }
-                    }
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                        // Girada uma posição, para os pares não ficarem lado a lado.
-                        step.pairs.indices.map { (it + 1) % step.pairs.size }.forEach { index ->
-                            val done = index in matched
-                            Pick(
-                                (if (done) "✓ " else "") + step.pairs[index].pt,
-                                pickedPt == index,
-                                Modifier.fillMaxWidth().semantics { if (done) stateDescription = linked },
-                                enabled = !done,
-                            ) { match(pickedTarget, index) }
+                    for (left in listOf(true, false)) {
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                            repeat(count) { i ->
+                                val index = if (left) i else (i + 1) % count
+                                val id = if (left) index else index + count
+                                val done = index in matched
+                                Piece(id, places, !done, drop = { point ->
+                                    val other = (0 until count).firstOrNull {
+                                        it !in matched && places[if (left) it + count else it]?.contains(point) == true
+                                    }
+                                    if (other != null) {
+                                        if (left) match(index, other) else match(other, index)
+                                    }
+                                }) {
+                                    val pair = step.pairs[index]
+                                    Pick(
+                                        if (left) pair.target else pair.pt,
+                                        (if (left) pickedTarget else pickedPt) == index,
+                                        Modifier.fillMaxWidth().testTag(
+                                            if (!left) "pair-pt-$index" else if (done) "linked-$index" else "pair-$index",
+                                        ).semantics { if (done) stateDescription = linked },
+                                        enabled = !done,
+                                    ) {
+                                        if (left) match(index, pickedPt) else match(pickedTarget, index)
+                                    }
+                                }
+                            }
                         }
                     }
                 }
@@ -526,6 +586,7 @@ private fun FeedbackPage(
                 .padding(16.dp),
         ) {
             val ink = if (right) colors.onPrimaryContainer else colors.onErrorContainer
+            Icon(if (right) Glyph.check else Glyph.close, null, tint = ink)
             Text(
                 stringResource(if (right) R.string.verdict_right else R.string.verdict_wrong),
                 style = MaterialTheme.typography.titleMedium,
@@ -543,7 +604,7 @@ private fun Confetti() {
     val fall = remember { Animatable(0f) }
     LaunchedEffect(Unit) { fall.animateTo(1f, tween(1800, easing = LinearEasing)) }
     val colors = listOf(Brand.gold, Brand.mint, Brand.blue)
-    Canvas(Modifier.fillMaxWidth().heightIn(min = 96.dp)) {
+    Canvas(Modifier.fillMaxSize()) {
         val t = fall.value
         if (t >= 1f) return@Canvas
         for (i in 0 until 28) {
@@ -560,35 +621,53 @@ private fun Confetti() {
 @Composable
 private fun Done(goal: String, xp: Int?, outcome: Outcome, actions: LessonActions) {
     val view = LocalView.current
-    var shown by remember { mutableStateOf(0) }
-    val counted by animateIntAsState(shown, tween(if (LocalReducedMotion.current) 0 else 720), label = "xp")
+    val still = LocalReducedMotion.current
+    var played by rememberSaveable { mutableStateOf(false) }
+    var skip by remember { mutableStateOf(played) }
+    val playing = !still && !skip
+    val progress = remember { Animatable(0f) }
     LaunchedEffect(Unit) {
-        view.buzz(true)
-        shown = xp ?: 0
+        if (!played) {
+            played = true
+            view.buzz(true)
+        }
     }
-    Page(
-        footer = {
-            PrimaryButton(stringResource(R.string.back_to_trail), actions.exit)
-            if (!outcome.signedIn) LinkButton(stringResource(R.string.sign_up), actions.account)
-            if (outcome.expired) LinkButton(stringResource(R.string.sign_in), actions.account)
-        },
-    ) {
-        Confetti()
-        if (xp != null) {
-            val total = stringResource(R.string.done_xp, xp)
-            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+    LaunchedEffect(playing) {
+        if (playing) {
+            progress.animateTo(1f, tween(2050, easing = LinearEasing))
+            skip = true
+        }
+    }
+    SceneScreen(
+        hero = {
+            Flui(R.drawable.flui_comemorando, 206.dp)
+            if (xp != null) {
+                val total = stringResource(R.string.done_xp, xp)
+                val pattern = stringResource(R.string.xp_counter)
+                val frames = remember(xp, pattern) {
+                    Array(41) { pattern.format((xp * it / 40f).toInt()) }
+                }
+                val style = MaterialTheme.typography.titleLarge.copy(color = Brand.navy)
+                val measurer = androidx.compose.ui.text.rememberTextMeasurer()
                 Text(
-                    "+$counted XP",
-                    Modifier
-                        .background(Brand.gold, CircleShape)
+                    frames.last(),
+                    Modifier.background(Brand.gold, CircleShape)
                         .padding(horizontal = 24.dp, vertical = 8.dp)
-                        .semantics { contentDescription = total },
-                    style = MaterialTheme.typography.titleLarge,
-                    color = Brand.navy,
+                        .clearAndSetSemantics { contentDescription = total }
+                        .drawWithCache {
+                            val labels = frames.map { measurer.measure(it, style) }
+                            onDrawWithContent {
+                                val label = labels[if (playing) (progress.value * 80).toInt().coerceAtMost(40) else 40]
+                                drawText(label, topLeft = Offset((size.width - label.size.width) / 2, 0f))
+                            }
+                        },
+                    style = style,
                 )
             }
-        }
-        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { Flui(R.drawable.flui_comemorando, 200.dp) }
+        },
+        scene = sceneFor("es-co-a1-u05"),
+        overlay = { if (playing) Confetti() },
+    ) {
         Title(stringResource(R.string.done_title), centered = true)
         Text(goal, Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
         Status(
@@ -601,5 +680,9 @@ private fun Done(goal: String, xp: Int?, outcome: Outcome, actions: LessonAction
                 },
             ),
         )
+        PrimaryButton(stringResource(R.string.back_to_trail), actions.exit)
+        if (!outcome.signedIn) LinkButton(stringResource(R.string.sign_up), actions.account, Modifier.fillMaxWidth())
+        if (outcome.expired) LinkButton(stringResource(R.string.sign_in), actions.account, Modifier.fillMaxWidth())
+        if (playing) LinkButton(stringResource(R.string.skip_party), { skip = true }, Modifier.fillMaxWidth())
     }
 }

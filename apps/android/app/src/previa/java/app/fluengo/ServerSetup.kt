@@ -33,7 +33,7 @@ import app.fluengo.data.serverAnswers
 import app.fluengo.data.serverScope
 import app.fluengo.ui.Flui
 import app.fluengo.ui.LinkButton
-import app.fluengo.ui.Page
+import app.fluengo.ui.SceneScreen
 import app.fluengo.ui.PrimaryButton
 import app.fluengo.ui.Status
 import app.fluengo.ui.Title
@@ -103,15 +103,7 @@ private fun ServerScreen(app: FluengoApp, activity: Activity, current: String?, 
     }
 
     if (current != null) BackHandler(onBack = cancel)
-    Page(
-        footer = {
-            PrimaryButton(stringResource(R.string.server_connect), ::connect, enabled = !busy)
-            if (current != null) LinkButton(stringResource(R.string.back), cancel)
-        },
-    ) {
-        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-            Flui(R.drawable.flui_acenando, 120.dp)
-        }
+    SceneScreen(hero = { Flui(R.drawable.flui_acenando, 180.dp) }, heroShare = 0.30f) {
         Title(stringResource(R.string.server_title), centered = true)
         Text(stringResource(R.string.server_hint))
         OutlinedTextField(
@@ -133,5 +125,7 @@ private fun ServerScreen(app: FluengoApp, activity: Activity, current: String?, 
         if (current != null) Text(stringResource(R.string.server_switch_warning))
         if (busy) Status(stringResource(R.string.checking))
         error?.let { Status(stringResource(it)) }
+        PrimaryButton(stringResource(R.string.server_connect), ::connect, enabled = !busy)
+        if (current != null) LinkButton(stringResource(R.string.back), cancel)
     }
 }

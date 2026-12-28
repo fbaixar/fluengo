@@ -104,10 +104,9 @@ fun FluengoTheme(
     reducedMotion: Boolean? = null,
     content: @Composable () -> Unit,
 ) {
-    val resolver = LocalContext.current.contentResolver
-    val still = reducedMotion ?: remember(resolver) {
-        Settings.Global.getFloat(resolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
-    }
+    val scale = androidx.compose.runtime.rememberCoroutineScope().coroutineContext[androidx.compose.ui.MotionDurationScale]
+    val still = (reducedMotion ?: (scale?.scaleFactor == 0f)) ||
+        !androidx.compose.ui.platform.LocalWindowInfo.current.isWindowFocused
     MaterialTheme(colorScheme = if (isSystemInDarkTheme()) dark else light, typography = typography) {
         // Sem isto o texto fica preto no escuro: as telas pintam o fundo sem `Surface`.
         CompositionLocalProvider(

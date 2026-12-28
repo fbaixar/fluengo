@@ -62,7 +62,7 @@ Todo passo tem `id` (`s01`, `s02`...) e `type`. Exercícios têm `hint` (uma pis
 ## Regras
 - De 10 a 14 passos por lição: no máximo 2 `tip`, ao menos 1 `listen`, 1 `speak`, 1 `order` ou `type`, e 1 `dialogue`.
 - De 5 a 8 palavras ou expressões novas. Nada é cobrado antes de ser ensinado na lição ou em anterior.
-- Uma única resposta correta em `choose` e `listen`; posição da correta variada; alternativas plausíveis. Em `order` e `type`, liste todas as respostas naturais, com e sem contração.
+- Uma única resposta correta em `choose` e `listen`; posição da correta variada; alternativas plausíveis. Em `order` e `type`, liste todas as respostas naturais. Em `type`, a correção já aceita sozinha a contração inglesa (`I'm` por `I am`) e o `yo` ou `eu` a mais ou a menos no começo da oração, antes das formas de primeira pessoa mais comuns.
 - A correção ignora maiúsculas, pontuação e espaços extras. Acentos e `ñ` importam para o ensino, mas a falta deles gera aviso, não erro.
 - A última lição de cada unidade é revisão e não traz conteúdo novo.
 - O título da unidade não se repete no curso: ele nomeia a parada na trilha e no leitor de tela.
@@ -126,7 +126,7 @@ Para autores: use o que as lições até `fromUnitId` ensinam e deixe o resto no
 ```
 
 - Faixas em ordem de estudo, da mais fácil à mais difícil. `startLessonId` é onde o aluno começa se aquela for a primeira faixa que ele não domina; a primeira faixa começa na primeira lição do curso.
-- Ao menos uma faixa por nível e no máximo 15 (o teste tem até 12 perguntas). Hoje há uma faixa por unidade.
+- Ao menos uma faixa por nível e no máximo 15 (o teste tem até 12 perguntas). Com mais unidades que faixas, cada faixa cobre unidades vizinhas do mesmo nível.
 - Ao menos 6 perguntas por faixa: o teste gasta até 3 e um reteste pode ser todo novo.
 - Cada unidade tem ao menos uma pergunta, na faixa que a cobre (`unitId`).
 - `questionId` começa com o curso e nunca é reaproveitado. Enunciados não se repetem.
@@ -135,7 +135,7 @@ Para autores: use o que as lições até `fromUnitId` ensinam e deixe o resto no
 - Não escreva a opção de "não sei" nas alternativas (`Não sei` para quem fala português; `No se` ou `No sé` para quem fala espanhol). A tela mostra essa escolha sempre, separada das alternativas e sem texto que desanime; o cliente envia `{ "dontKnow": true }` no lugar de `optionId`, e conta como erro.
 - **Reteste:** a API evita as perguntas da tentativa anterior da pessoa no curso, enquanto houver outras na faixa. Retira-as das faixas antes de chamar `nextPlacement`; se a faixa ficar com menos de 3, devolve algumas.
 
-Para autores: o enunciado não pode trazer a resposta nem a tradução dela, e saudação tem de combinar com a hora da cena. O enunciado se entende sozinho, no idioma do aluno (`from`), e cobra só o que a unidade ensina. Alternativas plausíveis, mas nenhuma que um falante também aceitaria. Ao criar uma unidade, crie a faixa dela no mesmo PR.
+Para autores: o enunciado não pode trazer a resposta nem a tradução dela, e saudação tem de combinar com a hora da cena. O enunciado se entende sozinho, no idioma do aluno (`from`), e cobra só o que a unidade ensina. Alternativas plausíveis, mas nenhuma que um falante também aceitaria. Ao criar uma unidade, inclua no mesmo PR ao menos uma pergunta dela, na faixa que a cobre.
 
 ## Espanhol colombiano
 - `usted` e `tú` desde o início, explicando que variam por região e relação; `vos` só como reconhecimento (Medellín, Cali).
