@@ -1,0 +1,300 @@
+{
+  "id": "pt-BR-b1-u03-l04",
+  "unitId": "pt-BR-b1-u03",
+  "order": 4,
+  "title": "Misión · Boletín del barrio",
+  "goal": "Arma un boletín de noticias del barrio: cuenta tres noticias con la voz pasiva y con «se», cita tus fuentes y reacciona a lo que pasó.",
+  "minutes": 5,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "pt-BR-v1043",
+      "target": "sair uma notícia",
+      "pt": "salir una noticia",
+      "example": "Saiu uma notícia importante no noticiário da manhã.",
+      "examplePt": "Salió una noticia importante en el noticiero de la mañana."
+    },
+    {
+      "id": "pt-BR-v1045",
+      "target": "ser anunciado",
+      "pt": "ser anunciado",
+      "example": "O novo horário do ônibus foi anunciado ontem.",
+      "examplePt": "El nuevo horario del bus fue anunciado ayer."
+    },
+    {
+      "id": "pt-BR-v1046",
+      "target": "interditar a rua",
+      "pt": "cerrar la calle",
+      "example": "A prefeitura interditou a rua por causa da obra.",
+      "examplePt": "La alcaldía cerró la calle por causa de la obra."
+    },
+    {
+      "id": "pt-BR-v1048",
+      "target": "abrir novas vagas",
+      "pt": "abrir nuevas vacantes",
+      "example": "Foram abertas novas vagas para professores.",
+      "examplePt": "Se abrieron nuevas vacantes para profesores."
+    },
+    {
+      "id": "pt-BR-v1051",
+      "target": "anunciar uma medida",
+      "pt": "anunciar una medida",
+      "example": "Anunciou-se uma nova medida para reduzir o trânsito no centro.",
+      "examplePt": "Se anunció una nueva medida para reducir el tráfico en el centro."
+    },
+    {
+      "id": "pt-BR-v1054",
+      "target": "reformar a escola",
+      "pt": "remodelar la escuela",
+      "example": "A escola foi reformada no ano passado e reabriu em março.",
+      "examplePt": "La escuela fue remodelada el año pasado y reabrió en marzo."
+    },
+    {
+      "id": "pt-BR-v1061",
+      "target": "ver a notícia no celular",
+      "pt": "ver la noticia en el celular",
+      "example": "Vi essa notícia no celular e não acreditei.",
+      "examplePt": "Vi esa noticia en el celular y no lo podía creer."
+    },
+    {
+      "id": "pt-BR-v1062",
+      "target": "confirmar a notícia",
+      "pt": "confirmar la noticia",
+      "example": "A notícia foi confirmada pela empresa durante a tarde.",
+      "examplePt": "La noticia fue confirmada por la empresa durante la tarde."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Editor",
+          "target": "Equipe, vamos fechar o boletim do bairro de amanhã. Quais são as notícias do dia?",
+          "pt": "Equipo, vamos a cerrar el boletín del barrio de mañana. ¿Cuáles son las noticias del día?"
+        },
+        {
+          "speaker": "Repórter 1",
+          "target": "A prefeitura interditou a rua da feira por causa de uma reforma na rede de água.",
+          "pt": "La alcaldía cerró la calle de la feria por causa de una obra en la red de agua."
+        },
+        {
+          "speaker": "Editor",
+          "target": "Certo. Como vamos anunciar isso?",
+          "pt": "Bien. ¿Cómo vamos a anunciar eso?"
+        },
+        {
+          "speaker": "Repórter 1",
+          "target": "«A rua da feira foi interditada para a reforma». Fica claro e direto.",
+          "pt": "«La calle de la feria fue cerrada para la reforma». Queda claro y directo."
+        },
+        {
+          "speaker": "Repórter 2",
+          "target": "Também foram abertas novas vagas para o centro comunitário. Saiu uma notícia importante sobre isso ontem.",
+          "pt": "También se abrieron nuevas vacantes para el centro comunitario. Ayer salió una noticia importante sobre eso."
+        },
+        {
+          "speaker": "Editor",
+          "target": "Boa. E aquela história da escola do bairro?",
+          "pt": "Bien. ¿Y la historia de la escuela del barrio?"
+        },
+        {
+          "speaker": "Repórter 2",
+          "target": "A escola foi reformada no ano passado e vai reabrir na segunda-feira. A notícia foi confirmada pela secretaria.",
+          "pt": "La escuela fue remodelada el año pasado y va a reabrir el lunes. La noticia fue confirmada por la secretaría."
+        },
+        {
+          "speaker": "Editor",
+          "target": "Ótimo. E o festival de música?",
+          "pt": "Excelente. ¿Y el festival de música?"
+        },
+        {
+          "speaker": "Repórter 1",
+          "target": "Anunciou-se uma nova data para setembro. Vi essa notícia no celular e confirmei com a organização.",
+          "pt": "Se anunció una nueva fecha para septiembre. Vi esa noticia en el celular y lo confirmé con la organización."
+        },
+        {
+          "speaker": "Editor",
+          "target": "Perfeito. Vamos ao ar com essas três notícias e depois abrimos espaço para as reações dos moradores.",
+          "pt": "Perfecto. Vamos al aire con estas tres noticias y después abrimos espacio para las reacciones de los vecinos."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Boa noite! A rua da feira foi interditada para uma reforma na rede de água. Também foram abertas novas vagas para o centro comunitário. A escola do bairro foi reformada no ano passado e vai reabrir na segunda-feira. Anunciou-se uma nova data para o festival de música, em setembro.",
+      "prompt": "¿Cuál noticia es sobre la escuela del barrio?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Que será interditada para una reforma."
+        },
+        {
+          "id": "b",
+          "text": "Que fue reformada y reabrirá el lunes."
+        },
+        {
+          "id": "c",
+          "text": "Que abrió nuevas vacantes para el centro comunitario."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Escucha la parte que habla de la escuela y el día de la reapertura.",
+      "explain": "El boletín dice que la escuela del barrio fue remodelada el año pasado y va a reabrir el lunes. La calle de la feria fue cerrada para la reforma y las nuevas vacantes son para el centro comunitario."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "¿Cuál frase está en voz pasiva con la concordancia correcta?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Foi aberta novas vagas para o centro comunitário."
+        },
+        {
+          "id": "b",
+          "text": "Foram abertas novas vagas para o centro comunitário."
+        },
+        {
+          "id": "c",
+          "text": "Foram aberto novas vagas para o centro comunitário."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Fíjate en la concordancia del verbo y del participio con «vagas», que es femenino plural.",
+      "explain": "En «Foram abertas novas vagas para o centro comunitário», el verbo «foram» y el participio «abertas» concuerdan con «vagas», femenino plural. «Foi aberta» está en singular y «foram aberto» deja el participio sin concordancia."
+    },
+    {
+      "id": "s04",
+      "type": "order",
+      "pt": "Se anunció una nueva fecha para el festival.",
+      "tokens": [
+        "data",
+        "festival",
+        "Anunciou-se",
+        "uma",
+        "para",
+        "nova",
+        "o"
+      ],
+      "answers": [
+        [
+          "Anunciou-se",
+          "uma",
+          "nova",
+          "data",
+          "para",
+          "o",
+          "festival"
+        ],
+        [
+          "para",
+          "o",
+          "festival",
+          "Anunciou-se",
+          "uma",
+          "nova",
+          "data"
+        ]
+      ],
+      "hint": "Empieza por «Anunciou-se uma nova data» o por «Para o festival».",
+      "explain": "«Anunciou-se uma nova data para o festival» es se anunció una nueva fecha para el festival; también es natural «para o festival, anunciou-se uma nova data»."
+    },
+    {
+      "id": "s05",
+      "type": "type",
+      "pt": "Escribe en portugués: «La escuela fue reformada el año pasado».",
+      "accepted": [
+        "A escola foi reformada no ano passado.",
+        "A escola foi reformada ano passado.",
+        "Escola foi reformada no ano passado.",
+        "Reformaram a escola no ano passado.",
+        "Reformaram a escola ano passado.",
+        "A escola passou por uma reforma no ano passado."
+      ],
+      "hint": "Usa la voz pasiva con «ser» + participio, con la concordancia femenina, o el verbo activo en tercera persona del plural.",
+      "explain": "«A escola foi reformada no ano passado» traduce la frase con la voz pasiva: «foi» y «reformada» concuerdan con «escola». «Reformaram a escola no ano passado» también es natural, en voz activa."
+    },
+    {
+      "id": "s06",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "sair uma notícia",
+          "pt": "salir una noticia"
+        },
+        {
+          "target": "interditar a rua",
+          "pt": "cerrar la calle"
+        },
+        {
+          "target": "abrir novas vagas",
+          "pt": "abrir nuevas vacantes"
+        },
+        {
+          "target": "anunciar uma medida",
+          "pt": "anunciar una medida"
+        },
+        {
+          "target": "confirmar a notícia",
+          "pt": "confirmar la noticia"
+        }
+      ],
+      "hint": "Relaciona cada expresión con su significado en español.",
+      "explain": "«Sair uma notícia» es salir una noticia y «interditar a rua» es cerrar la calle; «abrir novas vagas» es abrir nuevas vacantes."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "O novo horário do ônibus foi anunciado ontem.",
+      "pt": "El nuevo horario del bus fue anunciado ayer.",
+      "note": "Repaso: «ser anunciado» es ser anunciado; aquí el participio va después del verbo «ser»."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "Que notícia boa! Pelo visto, tudo vai ficar bem.",
+      "pt": "¡Qué buena noticia! Al parecer, todo va a estar bien.",
+      "note": "Repaso: «que notícia boa» es qué buena noticia; «pelo visto» es al parecer."
+    },
+    {
+      "id": "s09",
+      "type": "speak",
+      "target": "Houve um acidente na avenida e a prefeitura interditou a rua até sexta-feira. Foram abertas novas vagas para a obra e a notícia foi confirmada pela empresa.",
+      "pt": "Hubo un accidente en la avenida y la alcaldía cerró la calle hasta el viernes. Se abrieron nuevas vacantes para la obra y la noticia fue confirmada por la empresa.",
+      "hint": "En «interditou», la sílaba fuerte es «tou»; en «confirmada», la sílaba fuerte es «ma».",
+      "explain": "En «interditou», la sílaba fuerte es «tou»; en «confirmada», la sílaba fuerte es «ma»."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Un amigo te cuenta: «Foram abertas novas vagas na escola do bairro». ¿Cuál es la mejor reacción?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Que notícia boa! Vou avisar a minha irmã."
+        },
+        {
+          "id": "b",
+          "text": "Que susto! Eu não acredito em nada disso."
+        },
+        {
+          "id": "c",
+          "text": "Isso é preocupante para os moradores do bairro."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Busca la reacción que celebra la noticia y piensa en avisar a alguien.",
+      "explain": "La noticia de que se abrieron nuevas vacantes es positiva, así que «Que notícia boa!» es la reacción adecuada. «Que susto!» expresa miedo y «Isso é preocupante» expresa preocupación."
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Repaso: contar y reaccionar a una noticia",
+      "body": "Para contar una noticia: pasiva con «ser» («A escola foi reformada»), pasiva con «se» («Anunciou-se uma nova data») o pretérito («A prefeitura interditou a rua»). Reacciona con «Que notícia boa!», «Que susto!», «Ainda bem!» o «Isso é preocupante»."
+    }
+  ]
+}
