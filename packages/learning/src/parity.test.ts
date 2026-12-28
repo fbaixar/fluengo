@@ -105,7 +105,7 @@ const contractions: [CourseId, string, string, 'correct' | 'incorrect'][] = [
   ['en', "Ana'll come", 'Ana will come', 'correct'],
   ['en', "Where's he?", 'where is he', 'correct'],
   ['en', "I'd go", 'I would go', 'correct'],
-  ['en', 'They’d gone', 'they had gone', 'incorrect'],
+  ['en', 'They’d gone', 'they had gone', 'correct'],
   ['en', "He's sure I would go", "He is sure I'd go", 'correct'],
   ['en', 'it is', 'it has', 'incorrect'],
   ['en', 'I would', 'I had', 'incorrect'],
