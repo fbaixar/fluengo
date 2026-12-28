@@ -140,6 +140,8 @@ const firstPerson = new Map([
   ],
 ]);
 
+// "No, yo puedo ir" é o contrário de "No puedo ir": depois de negação o pronome sempre conta.
+const negation = words('no não nao nunca jamás jamas jamais tampoco nem ni');
 const clauseStart = words(
   'y e mas pero porque que então entonces cuando quando si aunque embora hoy hoje ayer ontem mañana amanhã ahora agora después depois luego também también siempre sempre ya já',
 );
@@ -161,6 +163,7 @@ function dropFirstPerson(value: string, course?: CourseId): string {
     .filter((word, i) => {
       if (word !== pronoun) return true;
       const previous = found[i - 1];
+      if (previous && negation.has(previous[0])) return true;
       if (previous && !clauseStart.has(previous[0])) {
         const gap = text.slice(previous.index + previous[0].length, found[i]!.index);
         if (!/[.,;:!?]/.test(gap)) return true;

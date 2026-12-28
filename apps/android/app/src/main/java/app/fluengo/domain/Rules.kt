@@ -162,6 +162,8 @@ private val firstPerson = mapOf(
     ),
 )
 
+// "No, yo puedo ir" é o contrário de "No puedo ir": depois de negação o pronome sempre conta.
+private val negation = setOf("no", "não", "nao", "nunca", "jamás", "jamas", "jamais", "tampoco", "nem", "ni")
 private val clauseStart = setOf(
     "y", "e", "mas", "pero", "porque", "que", "então", "entonces", "cuando", "quando", "si",
     "aunque", "embora", "hoy", "hoje", "ayer", "ontem", "mañana", "amanhã", "ahora",
@@ -182,6 +184,7 @@ private fun dropFirstPerson(value: String, course: String): String {
     return words.filterIndexed { i, word ->
         if (word != rule.pronoun) return@filterIndexed true
         val previous = found.getOrNull(i - 1)
+        if (previous != null && previous.value in negation) return@filterIndexed true
         if (previous != null && previous.value !in clauseStart) {
             val gap = text.substring(previous.range.last + 1, found[i].range.first)
             if (!pause.containsMatchIn(gap)) return@filterIndexed true
