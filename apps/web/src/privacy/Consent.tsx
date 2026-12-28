@@ -182,7 +182,7 @@ export function PrivacyScreen({ api = siteApi, device = thisDevice }: Props) {
   };
 
   return (
-    <section className="flu-account" aria-labelledby="privacy-title">
+    <section className="flu-account privacy-screen" aria-labelledby="privacy-title">
       <h1 id="privacy-title" className="flu-account-title">
         {copy().privacidade}
       </h1>
