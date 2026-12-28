@@ -1,0 +1,253 @@
+{
+  "id": "pt-BR-a1-u09-l01",
+  "unitId": "pt-BR-a1-u09",
+  "order": 1,
+  "title": "Buscar un servicio",
+  "goal": "Pregunta dónde hay un servicio cerca y entiende la respuesta.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-BR-v261",
+      "target": "A praça",
+      "pt": "La plaza",
+      "example": "O café fica na praça.",
+      "examplePt": "El café queda en la plaza."
+    },
+    {
+      "id": "pt-BR-v262",
+      "target": "O centro comercial",
+      "pt": "El centro comercial",
+      "example": "A biblioteca fica no centro comercial.",
+      "examplePt": "La biblioteca queda en el centro comercial."
+    },
+    {
+      "id": "pt-BR-v263",
+      "target": "A estação",
+      "pt": "La estación",
+      "example": "A estação fica ao lado da praça.",
+      "examplePt": "La estación queda al lado de la plaza."
+    },
+    {
+      "id": "pt-BR-v264",
+      "target": "A rodoviária",
+      "pt": "La terminal de buses",
+      "example": "A rodoviária fica perto do centro.",
+      "examplePt": "La terminal de buses queda cerca del centro."
+    },
+    {
+      "id": "pt-BR-v265",
+      "target": "A lavanderia",
+      "pt": "La lavandería",
+      "example": "Tem uma lavanderia na minha rua.",
+      "examplePt": "Hay una lavandería en mi calle."
+    },
+    {
+      "id": "pt-BR-v266",
+      "target": "A clínica",
+      "pt": "La clínica",
+      "example": "A clínica abre às sete.",
+      "examplePt": "La clínica abre a las siete."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "A praça",
+      "pt": "La plaza",
+      "note": "«A praça» es femenino: a praça, na praça."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "O centro comercial",
+      "pt": "El centro comercial",
+      "note": "«O centro comercial» es el centro comercial o el mall."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "A estação",
+      "pt": "La estación",
+      "note": "«A estação» es la estación de tren o de metro."
+    },
+    {
+      "id": "s04",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Lívia",
+          "target": "Com licença, onde tem uma lavanderia perto daqui?",
+          "pt": "Disculpe, ¿dónde hay una lavandería cerca de aquí?"
+        },
+        {
+          "speaker": "Atendente",
+          "target": "Tem uma na rua da praça, ao lado do centro comercial.",
+          "pt": "Hay una en la calle de la plaza, al lado del centro comercial."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "E a estação de metrô? Fica longe?",
+          "pt": "¿Y la estación de metro? ¿Queda lejos?"
+        },
+        {
+          "speaker": "Atendente",
+          "target": "Não, fica bem perto. Siga reto e vire à esquerda no semáforo.",
+          "pt": "No, queda bien cerca. Siga recto y gire a la izquierda en el semáforo."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Tem uma clínica perto daqui?",
+          "pt": "¿Hay una clínica cerca de aquí?"
+        },
+        {
+          "speaker": "Atendente",
+          "target": "Tem, sim. Fica ao lado da rodoviária, em frente à praça.",
+          "pt": "Sí, hay. Queda al lado de la terminal de buses, frente a la plaza."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Perfeito, muito obrigada!",
+          "pt": "Perfecto, ¡muchas gracias!"
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "type": "listen",
+      "target": "A estação fica ao lado da praça, perto do centro comercial.",
+      "prompt": "¿Dónde está la estación?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Al lado de la plaza, cerca del centro comercial."
+        },
+        {
+          "id": "b",
+          "text": "Al lado del centro comercial, lejos de la plaza."
+        },
+        {
+          "id": "c",
+          "text": "Frente a la clínica, cerca de la plaza."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha después de «ao lado» y después de «perto».",
+      "explain": "«Ao lado da praça» es al lado de la plaza y «perto do centro comercial» es cerca del centro comercial."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "A rodoviária",
+      "pt": "La terminal de buses",
+      "note": "«A rodoviária» es el terminal de buses de larga distancia."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "A lavanderia",
+      "pt": "La lavandería",
+      "note": "«A lavanderia» es el lugar donde se lava la ropa."
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "Quieres saber si hay una clínica cerca. ¿Qué pregunta tiene sentido?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Onde fica a estação?"
+        },
+        {
+          "id": "b",
+          "text": "A praça fica longe?"
+        },
+        {
+          "id": "c",
+          "text": "Tem uma clínica perto daqui?"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Pregunta por una clínica cerca de donde estás.",
+      "explain": "«Tem uma clínica perto daqui?» pregunta si hay una clínica cerca; las otras opciones preguntan por la estación o por la plaza."
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "A clínica",
+      "pt": "La clínica",
+      "note": "«A clínica» es el centro médico donde se atiende a los pacientes."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "La estación queda al lado de la plaza.",
+      "tokens": [
+        "fica",
+        "praça",
+        "estação",
+        "A",
+        "lado",
+        "ao",
+        "da"
+      ],
+      "answers": [
+        [
+          "A",
+          "estação",
+          "fica",
+          "ao",
+          "lado",
+          "da",
+          "praça"
+        ]
+      ],
+      "hint": "Empieza por «A estação» y usa «ao lado da» para decir al lado de.",
+      "explain": "«A estação fica ao lado da praça» es la estación queda al lado de la plaza; «ao lado da» = al lado de la (con sustantivo femenino)."
+    },
+    {
+      "id": "s11",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "A praça",
+          "pt": "La plaza"
+        },
+        {
+          "target": "O centro comercial",
+          "pt": "El centro comercial"
+        },
+        {
+          "target": "A estação",
+          "pt": "La estación"
+        },
+        {
+          "target": "A rodoviária",
+          "pt": "La terminal de buses"
+        },
+        {
+          "target": "A lavanderia",
+          "pt": "La lavandería"
+        }
+      ],
+      "hint": "Relaciona cada lugar con su significado.",
+      "explain": "«A rodoviária» es la terminal de buses y «a lavanderia» es la lavandería; fíjate en el artículo femenino «a»."
+    },
+    {
+      "id": "s12",
+      "type": "speak",
+      "target": "Com licença, onde tem uma lavanderia perto daqui?",
+      "pt": "Disculpe, ¿dónde hay una lavandería cerca de aquí?",
+      "hint": "Pronuncia «lavanderia» con la sílaba tónica en «ri»: la-van-de-RI-a, y marca bien la nasal de «tem» y «uma».",
+      "explain": "En Brasil «lavanderia» se pronuncia la-van-de-RI-a; «tem» y «uma» tienen vocal nasal."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "«Onde tem…?» para preguntar por servicios",
+      "body": "«Onde tem…?» es una forma muy común en Brasil para preguntar dónde hay algo: onde tem uma farmácia? onde tem um caixa eletrônico? También sirve «onde fica…?», para un lugar específico: onde fica a estação?"
+    }
+  ]
+}

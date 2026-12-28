@@ -1,0 +1,260 @@
+{
+  "id": "pt-BR-a1-u09-l03",
+  "unitId": "pt-BR-a1-u09",
+  "order": 3,
+  "title": "Pedir que repitan",
+  "goal": "Pide ayuda para localizar un servicio, repite la instrucción y confirma.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-BR-v274",
+      "target": "Pode repetir?",
+      "pt": "¿Puede repetir?",
+      "example": "Pode repetir? Não entendi.",
+      "examplePt": "¿Puede repetir? No entendí."
+    },
+    {
+      "id": "pt-BR-v275",
+      "target": "Mais devagar, por favor",
+      "pt": "Más despacio, por favor",
+      "example": "Fale mais devagar, por favor.",
+      "examplePt": "Hable más despacio, por favor."
+    },
+    {
+      "id": "pt-BR-v276",
+      "target": "Não entendi",
+      "pt": "No entendí",
+      "example": "Desculpa, não entendi.",
+      "examplePt": "Perdón, no entendí."
+    },
+    {
+      "id": "pt-BR-v277",
+      "target": "É aqui mesmo?",
+      "pt": "¿Es aquí mismo?",
+      "example": "O correio é aqui mesmo?",
+      "examplePt": "¿El correo es aquí mismo?"
+    },
+    {
+      "id": "pt-BR-v278",
+      "target": "Fica a duas quadras",
+      "pt": "Queda a dos cuadras",
+      "example": "A biblioteca fica a duas quadras.",
+      "examplePt": "La biblioteca queda a dos cuadras."
+    },
+    {
+      "id": "pt-BR-v279",
+      "target": "Do outro lado da rua",
+      "pt": "Del otro lado de la calle",
+      "example": "O correio fica do outro lado da rua.",
+      "examplePt": "El correo queda del otro lado de la calle."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Pode repetir?",
+      "pt": "¿Puede repetir?",
+      "note": "Es una forma corta y educada de pedir que repitan una instrucción."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Mais devagar, por favor",
+      "pt": "Más despacio, por favor",
+      "note": "«Devagar» es despacio; «mais devagar» es más despacio."
+    },
+    {
+      "id": "s03",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Mateo",
+          "target": "Com licença, não entendi. O correio fica aqui mesmo?",
+          "pt": "Disculpe, no entendí. ¿El correo queda aquí mismo?"
+        },
+        {
+          "speaker": "Atendente",
+          "target": "Não, fica a duas quadras. Siga reto e dobre à esquerda.",
+          "pt": "No, queda a dos cuadras. Siga recto y doble a la izquierda."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Pode repetir? Mais devagar, por favor.",
+          "pt": "¿Puede repetir? Más despacio, por favor."
+        },
+        {
+          "speaker": "Atendente",
+          "target": "Claro. Siga reto, dobre à esquerda. O correio fica do outro lado da rua, em frente à praça.",
+          "pt": "Claro. Siga recto, doble a la izquierda. El correo queda del otro lado de la calle, frente a la plaza."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Ah, entendi! Do outro lado da rua. Obrigado!",
+          "pt": "¡Ah, entendí! Del otro lado de la calle. ¡Gracias!"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "type": "listen",
+      "target": "Não entendi. Pode repetir mais devagar, por favor?",
+      "prompt": "¿Qué está pidiendo la persona?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Que repita más despacio."
+        },
+        {
+          "id": "b",
+          "text": "Que diga el precio."
+        },
+        {
+          "id": "c",
+          "text": "Que espere cinco minutos."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha el verbo que sigue a «pode» y el adverbio que sigue a «mais».",
+      "explain": "«Pode repetir mais devagar» es ¿puede repetir más despacio?; no pide precio ni tiempo de espera."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Não entendi",
+      "pt": "No entendí",
+      "note": "«Entendi» es entendí; «não entendi» es no entendí."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "É aqui mesmo?",
+      "pt": "¿Es aquí mismo?",
+      "note": "«Mesmo» refuerza la pregunta: ¿de verdad es aquí?"
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "Fica a duas quadras",
+      "pt": "Queda a dos cuadras",
+      "note": "«Quadra» es manzana; «a duas quadras» es a dos cuadras."
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "La empleada habla rápido y no entendiste. ¿Qué dices?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fica a duas quadras."
+        },
+        {
+          "id": "b",
+          "text": "Pode repetir mais devagar, por favor?"
+        },
+        {
+          "id": "c",
+          "text": "É aqui mesmo?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Pide que repitan hablando más despacio.",
+      "explain": "«Pode repetir mais devagar, por favor?» pide repetición y más lentitud; las otras frases afirman una distancia o preguntan si es allí."
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "Do outro lado da rua",
+      "pt": "Del otro lado de la calle",
+      "note": "«Do outro lado» es del otro lado; «da rua» es de la calle."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "Está del otro lado de la calle, cerca de la plaza.",
+      "tokens": [
+        "lado",
+        "da",
+        "Fica",
+        "rua",
+        "outro",
+        "do",
+        "perto",
+        "praça",
+        "da"
+      ],
+      "answers": [
+        [
+          "Fica",
+          "do",
+          "outro",
+          "lado",
+          "da",
+          "rua",
+          "perto",
+          "da",
+          "praça"
+        ]
+      ],
+      "hint": "Empieza por «Fica» y termina por el lugar.",
+      "explain": "«Fica do outro lado da rua, perto da praça» es está del otro lado de la calle, cerca de la plaza; «do» = de + o y «da» = de + a."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "Escribe en portugués: «¿Puede repetir más despacio, por favor?».",
+      "accepted": [
+        "Pode repetir mais devagar, por favor?",
+        "Pode repetir mais devagar por favor?",
+        "Você pode repetir mais devagar, por favor?",
+        "Você pode repetir mais devagar por favor?"
+      ],
+      "hint": "Usa «pode repetir» + «mais devagar, por favor».",
+      "explain": "«Pode repetir mais devagar, por favor?» es ¿puede repetir más despacio, por favor?; «mais» con s es más."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "«Do» y «da»: de + o, de + a",
+      "body": "En portugués, «de» se une con el artículo: de + o = do, de + a = da. Por eso decimos «do outro lado da rua» (del otro lado de la calle) y «da praça» (de la plaza). También «no» = em + o y «na» = em + a."
+    },
+    {
+      "id": "s13",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Pode repetir?",
+          "pt": "¿Puede repetir?"
+        },
+        {
+          "target": "Mais devagar",
+          "pt": "Más despacio"
+        },
+        {
+          "target": "Não entendi",
+          "pt": "No entendí"
+        },
+        {
+          "target": "É aqui mesmo?",
+          "pt": "¿Es aquí mismo?"
+        },
+        {
+          "target": "Fica a duas quadras",
+          "pt": "Queda a dos cuadras"
+        }
+      ],
+      "hint": "Relaciona cada expresión con su significado.",
+      "explain": "«Não entendi» es no entendí y «fica a duas quadras» es queda a dos cuadras; «mesmo» refuerza la pregunta."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Com licença, não entendi. O correio é aqui mesmo? Pode repetir mais devagar, por favor?",
+      "pt": "Disculpe, no entendí. ¿El correo es aquí mismo? ¿Puede repetir más despacio, por favor?",
+      "hint": "Haz que la o final de «entendi» suene como u y pronuncia la nasal de «com» y «sim».",
+      "explain": "La o final de «entendi» suena como u; «com» termina en vocal nasal y «sim» tiene la i nasal."
+    }
+  ]
+}
