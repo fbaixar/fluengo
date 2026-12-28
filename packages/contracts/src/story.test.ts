@@ -50,10 +50,10 @@ describe('história', () => {
     expect(storySchema.parse(story)).toEqual(story);
   });
 
-  it('aceita história de A2 e recusa B1', () => {
+  it('aceita história de A2 e recusa C2', () => {
     const a2 = { ...story, id: 'en-story-key-a2', level: 'a2', fromUnitId: 'en-a2-u01' };
     expect(storySchema.parse(a2)).toEqual(a2);
-    expect(storySchema.safeParse({ ...a2, level: 'b1' }).success).toBe(false);
+    expect(storySchema.safeParse({ ...a2, level: 'c2' }).success).toBe(false);
   });
 
   it('recusa campo visual, texto vazio e pergunta que não é de escolha', () => {
@@ -124,12 +124,12 @@ describe('banco do teste de nível', () => {
     expect(placementQuestionSchema.safeParse(bankQuestion).success).toBe(false);
   });
 
-  it('aceita faixa de A2 e recusa B1', () => {
+  it('aceita faixa de A2 e recusa C2', () => {
     const a2Band = { ...bank.bands[0], level: 'a2', startLessonId: 'en-a2-u01-l01' };
     const a2Bank = { ...bank, bands: [a2Band] };
     expect(placementBankSchema.parse(a2Bank)).toEqual(a2Bank);
     expect(
-      placementBankSchema.safeParse({ ...a2Bank, bands: [{ ...a2Band, level: 'b1' }] }).success,
+      placementBankSchema.safeParse({ ...a2Bank, bands: [{ ...a2Band, level: 'c2' }] }).success,
     ).toBe(false);
   });
 

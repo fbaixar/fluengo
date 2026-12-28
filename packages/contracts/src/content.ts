@@ -8,7 +8,7 @@ const positiveInt = z.number().int().positive();
 
 export const courseIdSchema = z.enum(['en', 'es-CO', 'en-es', 'pt-BR']);
 export const learnerLocaleSchema = z.enum(['pt-BR', 'es-CO']);
-export const levelSchema = z.enum(['pre-a1', 'a1', 'a2']);
+export const levelSchema = z.enum(['pre-a1', 'a1', 'a2', 'b1', 'b2', 'c1']);
 export const reviewStatusSchema = z.enum(['draft', 'ai-reviewed', 'native-reviewed']);
 
 export const courseLocales = {

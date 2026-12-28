@@ -10,6 +10,9 @@ export const storyLimits: Record<
   'pre-a1': { lines: 24, words: 150, wordsPerLine: 12, minutes: 5 },
   a1: { lines: 40, words: 350, wordsPerLine: 20, minutes: 8 },
   a2: { lines: 56, words: 500, wordsPerLine: 24, minutes: 10 },
+  b1: { lines: 64, words: 750, wordsPerLine: 32, minutes: 12 },
+  b2: { lines: 72, words: 1000, wordsPerLine: 40, minutes: 15 },
+  c1: { lines: 80, words: 1300, wordsPerLine: 48, minutes: 18 },
 };
 const maxGlossary = 10;
 

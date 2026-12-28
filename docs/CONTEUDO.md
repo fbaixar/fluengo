@@ -17,7 +17,7 @@ Cada par de idiomas é um curso próprio:
 | `en-es` | `es-CO` | `en-US` |
 | `pt-BR` | `es-CO` | `pt-BR` |
 
-`<curso>` é um desses ids. `<nivel>` é `pre-a1`, `a1` ou `a2`. UTF-8, 2 espaços, sem campos extras.
+`<curso>` é um desses ids. `<nivel>` é `pre-a1`, `a1`, `a2`, `b1`, `b2` ou `c1`. UTF-8, 2 espaços, sem campos extras.
 
 Um curso novo pode ficar em construção só com `course.json`, ou com unidades ainda sem `stories/` e sem `placement.json`: histórias e banco de nível são validados quando existem, e os cursos publicados seguem com todas as regras abaixo.
 
@@ -105,6 +105,9 @@ Limites por nível (conta as palavras de `target`):
 | `pre-a1` | 24 | 150 | 12 | 5 |
 | `a1` | 40 | 350 | 20 | 8 |
 | `a2` | 56 | 500 | 24 | 10 |
+| `b1` | 64 | 750 | 32 | 12 |
+| `b2` | 72 | 1000 | 40 | 15 |
+| `c1` | 80 | 1300 | 48 | 18 |
 
 Para autores: use o que as lições até `fromUnitId` ensinam e deixe o resto no glossário (cognatos evidentes podem ficar de fora). Situação cotidiana de adulto, humor leve, um problema e um final. A pergunta cobra o que acabou de ser lido, não conhecimento de fora. `ai-reviewed` só depois de reler como aluno e como professor.
 

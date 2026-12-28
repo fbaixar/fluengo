@@ -872,21 +872,21 @@ describe('content:check de A2', () => {
     expect(check(files)).toEqual({ files: 7, errors: [] });
   });
 
-  it('recusa B1 em arquivo, curso, história e teste de nível', () => {
-    const b1Path = { ...a2Files(), 'en/b1/unit-01/unit.json': {} };
-    expect(check(b1Path).errors).toContainEqual({
-      file: 'en/b1/unit-01/unit.json',
+  it('recusa C2 em arquivo, curso, história e teste de nível', () => {
+    const c2Path = { ...a2Files(), 'en/c2/unit-01/unit.json': {} };
+    expect(check(c2Path).errors).toContainEqual({
+      file: 'en/c2/unit-01/unit.json',
       reason: expect.stringContaining('caminho'),
     });
 
-    const b1Course = a2Files(['pre-a1', 'a1', 'a2', 'b1']);
+    const c2Course = a2Files(['pre-a1', 'a1', 'a2', 'c2']);
     expect(
-      check(b1Course).errors.some((e) => e.file === 'en/course.json' && /levels/.test(e.reason)),
+      check(c2Course).errors.some((e) => e.file === 'en/course.json' && /levels/.test(e.reason)),
     ).toBe(true);
 
     const files = a2Files(['a2']);
     const story = a2Story();
-    story.level = 'b1';
+    story.level = 'c2';
     files['en/stories/mudanca.json'] = story;
     expect(check(files).errors).toContainEqual({
       file: 'en/stories/mudanca.json',
@@ -895,7 +895,7 @@ describe('content:check de A2', () => {
 
     const bankFiles = a2Files(['a2']);
     const bank = a2Bank();
-    ((bank.bands as Json[])[0] as Json).level = 'b1';
+    ((bank.bands as Json[])[0] as Json).level = 'c2';
     bankFiles['en/placement.json'] = bank;
     expect(check(bankFiles).errors).toContainEqual({
       file: 'en/placement.json',

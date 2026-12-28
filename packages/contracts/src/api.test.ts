@@ -98,10 +98,10 @@ describe('teste de nível', () => {
     expect(placementAnswerResponseSchema.safeParse({ ...next, number: 13 }).success).toBe(false);
   });
 
-  it('aceita resultado A2 no teste de nível e recusa B1', () => {
+  it('aceita resultado A2 no teste de nível e recusa C2', () => {
     const done = { done: true, level: 'a2', suggestedLessonId: 'en-a2-u01-l01' };
     expect(placementAnswerResponseSchema.parse(done)).toEqual(done);
-    expect(placementAnswerResponseSchema.safeParse({ ...done, level: 'b1' }).success).toBe(false);
+    expect(placementAnswerResponseSchema.safeParse({ ...done, level: 'c2' }).success).toBe(false);
   });
 });
 
