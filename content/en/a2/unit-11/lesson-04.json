@@ -1,0 +1,342 @@
+{
+  "id": "en-a2-u11-l04",
+  "unitId": "en-a2-u11",
+  "order": 4,
+  "title": "Revisão: o aniversário de casamento",
+  "goal": "Narrar um evento de família em sequência, revendo viagem e mudança de planos.",
+  "minutes": 7,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "en-wedding",
+      "target": "wedding",
+      "pt": "casamento (cerimônia)",
+      "example": "My sister's wedding was on Saturday.",
+      "examplePt": "O casamento da minha irmã foi no sábado."
+    },
+    {
+      "id": "en-surprise-party",
+      "target": "surprise party",
+      "pt": "festa surpresa",
+      "example": "We planned a surprise party for my father.",
+      "examplePt": "Planejamos uma festa surpresa para o meu pai."
+    },
+    {
+      "id": "en-relatives",
+      "target": "relatives",
+      "pt": "parentes",
+      "example": "All our relatives came to the party.",
+      "examplePt": "Todos os nossos parentes vieram à festa."
+    },
+    {
+      "id": "en-after-that",
+      "target": "after that",
+      "pt": "depois disso",
+      "example": "After that, we cut the cake.",
+      "examplePt": "Depois disso, cortamos o bolo."
+    },
+    {
+      "id": "en-first",
+      "target": "first",
+      "pt": "primeiro",
+      "example": "First, we had lunch in the garden.",
+      "examplePt": "Primeiro, almoçamos no jardim."
+    },
+    {
+      "id": "en-reservation",
+      "target": "reservation",
+      "pt": "reserva (hotel, restaurante, viagem)",
+      "example": "I have a reservation for three nights.",
+      "examplePt": "Tenho uma reserva para três noites."
+    },
+    {
+      "id": "en-double-room",
+      "target": "double room",
+      "pt": "quarto de casal",
+      "example": "I booked a double room for three nights.",
+      "examplePt": "Reservei um quarto de casal para três noites."
+    },
+    {
+      "id": "en-breakfast-included",
+      "target": "breakfast included",
+      "pt": "café da manhã incluso",
+      "example": "Is breakfast included?",
+      "examplePt": "O café da manhã está incluso?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Júlia",
+          "target": "Did your family celebrate your parents' anniversary?",
+          "pt": "A sua família comemorou o aniversário de casamento dos seus pais?"
+        },
+        {
+          "speaker": "Pedro",
+          "target": "Yes! We planned a surprise party at a hotel.",
+          "pt": "Sim! Planejamos uma festa surpresa num hotel."
+        },
+        {
+          "speaker": "Júlia",
+          "target": "A hotel? How did you do that?",
+          "pt": "Um hotel? Como vocês fizeram isso?"
+        },
+        {
+          "speaker": "Pedro",
+          "target": "First, my sister made a reservation for two nights and a double room with breakfast included.",
+          "pt": "Primeiro, minha irmã fez uma reserva para duas noites e um quarto de casal com café da manhã incluso."
+        },
+        {
+          "speaker": "Júlia",
+          "target": "Did they know?",
+          "pt": "Eles sabiam?"
+        },
+        {
+          "speaker": "Pedro",
+          "target": "No! My father thought it was a work trip. Then, when they arrived, all our relatives were at the front desk.",
+          "pt": "Não! Meu pai achou que era uma viagem de trabalho. Depois, quando eles chegaram, todos os nossos parentes estavam na recepção."
+        },
+        {
+          "speaker": "Júlia",
+          "target": "That's a great surprise! What happened after that?",
+          "pt": "Que surpresa ótima! E o que aconteceu depois disso?"
+        },
+        {
+          "speaker": "Pedro",
+          "target": "After that, they had dinner, and my father told the story of their wedding. Finally, we showed a video and everyone danced.",
+          "pt": "Depois disso, eles jantaram, e meu pai contou a história do casamento deles. Por fim, mostramos um vídeo e todo mundo dançou."
+        },
+        {
+          "speaker": "Júlia",
+          "target": "What a beautiful party!",
+          "pt": "Que festa linda!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "First, my sister made a reservation at a small hotel. Then, my parents arrived, and all our relatives were in the garden. After that, we had dinner and my father told the story of their wedding. Finally, everyone took photos and went home at midnight.",
+      "prompt": "Qual é a ordem do relato?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reserva no hotel, chegada dos pais com os parentes, jantar e história do casamento, fotos e despedida."
+        },
+        {
+          "id": "b",
+          "text": "Chegada dos pais, reserva no hotel, história do casamento, jantar."
+        },
+        {
+          "id": "c",
+          "text": "Reserva no hotel, jantar, chegada dos pais, fotos e despedida."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Siga os conectores e associe cada etapa a quem fez o quê.",
+      "explain": "A sequência é: reserva (“first”), chegada (“then”), jantar e história (“after that”), fotos e despedida (“finally”)."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Complete: “First, my sister ___ a reservation at a small hotel.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "make"
+        },
+        {
+          "id": "b",
+          "text": "made"
+        },
+        {
+          "id": "c",
+          "text": "maked"
+        }
+      ],
+      "answerId": "b",
+      "hint": "O relato está no passado.",
+      "explain": "“Make” no passado é “made”; “maked” não existe."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Complete: “After that, we had dinner and my father ___ a funny story.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "tell"
+        },
+        {
+          "id": "b",
+          "text": "tells"
+        },
+        {
+          "id": "c",
+          "text": "told"
+        }
+      ],
+      "answerId": "c",
+      "hint": "A história aconteceu no passado, dentro da sequência.",
+      "explain": "“Told” é o passado de “tell”; “tell” e “tells” ficariam no presente."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Meus pais celebraram o aniversário de casamento num hotel pequeno.",
+      "tokens": [
+        "small",
+        "parents",
+        "celebrated",
+        "a",
+        "my",
+        "hotel",
+        "anniversary",
+        "their",
+        "at"
+      ],
+      "answers": [
+        [
+          "my",
+          "parents",
+          "celebrated",
+          "their",
+          "anniversary",
+          "at",
+          "a",
+          "small",
+          "hotel"
+        ]
+      ],
+      "hint": "Comece pelo sujeito e use “at” antes do lugar.",
+      "explain": "A ordem é “My parents celebrated their anniversary at a small hotel”."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "Minha irmã fez uma reserva para duas noites.",
+      "tokens": [
+        "nights",
+        "a",
+        "my",
+        "two",
+        "sister",
+        "reservation",
+        "for",
+        "made"
+      ],
+      "answers": [
+        [
+          "my",
+          "sister",
+          "made",
+          "a",
+          "reservation",
+          "for",
+          "two",
+          "nights"
+        ]
+      ],
+      "hint": "Comece pelo sujeito e use o passado de “make”.",
+      "explain": "A ordem é “My sister made a reservation for two nights”."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Primeiro, todos os nossos parentes chegaram ao hotel.",
+      "accepted": [
+        "First, all our relatives arrived at the hotel.",
+        "First, all of our relatives arrived at the hotel."
+      ],
+      "hint": "Use o marcador de início e o passado de “arrive”.",
+      "explain": "“First” abre a sequência e “arrived” é o passado regular de “arrive”."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "Depois disso, meu pai contou a história do casamento deles.",
+      "accepted": [
+        "After that, my father told the story of their wedding.",
+        "After that, my dad told the story of their wedding.",
+        "After that, my father told the story of their wedding"
+      ],
+      "hint": "Use o conector que vem depois de “then” e o passado de “tell”.",
+      "explain": "“After that” marca a etapa seguinte; “told” é o passado de “tell”."
+    },
+    {
+      "id": "s09",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "wedding",
+          "pt": "casamento"
+        },
+        {
+          "target": "anniversary",
+          "pt": "aniversário de casamento"
+        },
+        {
+          "target": "relatives",
+          "pt": "parentes"
+        },
+        {
+          "target": "surprise party",
+          "pt": "festa surpresa"
+        },
+        {
+          "target": "finally",
+          "pt": "por fim"
+        }
+      ],
+      "hint": "Ligue cada termo de família e tempo ao sentido.",
+      "explain": "Essas palavras aparecem ao contar um evento de família em ordem."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Você quer dizer que seus parentes chegaram antes do jantar. Qual frase usa a sequência certa?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Finally, my relatives arrived, and after that we had dinner."
+        },
+        {
+          "id": "b",
+          "text": "First, my relatives arrived, and after that we had dinner."
+        },
+        {
+          "id": "c",
+          "text": "After that, my relatives arrived, and first we had dinner."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Veja qual conector abre a história e qual continua o relato.",
+      "explain": "“First” abre a sequência e “after that” liga o jantar; “finally” deixaria a chegada para o fim."
+    },
+    {
+      "id": "s11",
+      "type": "speak",
+      "target": "First, my sister made a reservation at a small hotel. Then, my parents arrived, and all our relatives were there. After that, we had dinner and my father told the story of their wedding. Finally, everyone took photos.",
+      "pt": "Primeiro, minha irmã fez uma reserva num hotel pequeno. Depois, meus pais chegaram, e todos os nossos parentes estavam lá. Depois disso, jantamos e meu pai contou a história do casamento deles. Por fim, todo mundo tirou fotos.",
+      "hint": "Conte a história completa em ordem, com pausa depois de cada conector.",
+      "explain": "Você recupera a reserva da viagem e narra a festa em sequência."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Narrar em ordem",
+      "body": "Abra com “First” ou “Last Saturday”, encadeie com “Then” e “After that” e feche com “Finally”. Mantenha os verbos no passado (“made”, “told”, “arrived”, “took”) e use “was/were” para descrever: “It was a beautiful party”."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Sons do relato",
+      "body": "Repita “reservation”, “relatives”, “wedding” e “anniversary”. Lembre: “relatives” tem força em “REL”; “wedding” tem “e” curto; “anniversary” tem força em “VER”; “reservation” tem força em “VA”."
+    }
+  ]
+}
