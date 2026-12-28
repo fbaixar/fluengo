@@ -180,7 +180,7 @@
         },
         {
           "id": "b",
-          "text": "ran / were announcing"
+          "text": "was run / announced"
         },
         {
           "id": "c",
@@ -189,7 +189,7 @@
       ],
       "answerId": "a",
       "hint": "Primero va la acción en progreso con “while” y luego la acción corta.",
-      "explain": "“While I was running” es la acción en progreso y “they announced” la acción corta que ocurrió en ese momento. “I” lleva “was”, no “were”, y “ran” no marca la acción en progreso."
+      "explain": "“While I was running” es la acción en progreso y “they announced” la acción corta que ocurrió en ese momento. “I” lleva “was”, no “were”, y el pasado continuo se forma con “was running”, no con “was run”."
     },
     {
       "id": "s10",
@@ -218,7 +218,10 @@
       "type": "order",
       "pt": "Estaba esperando en la puerta A4 cuando anunciaron un cambio de puerta.",
       "tokens": ["waiting", "gate", "was", "I", "A4", "announced", "at", "when", "they", "a", "change", "gate"],
-      "answers": [["I", "was", "waiting", "at", "gate", "A4", "when", "they", "announced", "a", "gate", "change"]],
+      "answers": [
+        ["I", "was", "waiting", "at", "gate", "A4", "when", "they", "announced", "a", "gate", "change"],
+        ["when", "they", "announced", "a", "gate", "change", "I", "was", "waiting", "at", "gate", "A4"]
+      ],
       "hint": "Empieza con “I was” y usa “when” antes de la acción corta.",
       "explain": "“I was waiting at gate A4 when they announced a gate change” une la acción en progreso con la acción que la interrumpió."
     },
@@ -260,7 +263,12 @@
         "While I was waiting at the gate, they announced a delay due to the weather.",
         "While I was waiting at the gate, they announced a delay because of bad weather.",
         "While I was waiting at the gate, they announced a delay due to bad weather.",
-        "While I was waiting at the gate, they announced a weather delay."
+        "While I was waiting at the gate, they announced a weather delay.",
+        "They announced a delay because of the weather while I was waiting at the gate.",
+        "They announced a delay due to the weather while I was waiting at the gate.",
+        "They announced a delay because of bad weather while I was waiting at the gate.",
+        "They announced a delay due to bad weather while I was waiting at the gate.",
+        "They announced a weather delay while I was waiting at the gate."
       ],
       "hint": "Usa “while” con pasado continuo, luego pasado simple y la causa con “because of”.",
       "explain": "“While I was waiting” describe la acción en progreso; “they announced a delay because of the weather” da la acción corta y la causa. Un error típico es usar “because” con sustantivo: después de “because of” va “the weather”."

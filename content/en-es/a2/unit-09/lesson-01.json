@@ -211,7 +211,11 @@
       "type": "order",
       "pt": "Hay un concierto en el parque el viernes.",
       "tokens": ["in", "there", "park", "Friday", "concert", "a", "the", "on", "is"],
-      "answers": [["there", "is", "a", "concert", "in", "the", "park", "on", "Friday"]],
+      "answers": [
+        ["there", "is", "a", "concert", "in", "the", "park", "on", "Friday"],
+        ["there", "is", "a", "concert", "on", "Friday", "in", "the", "park"],
+        ["on", "Friday", "there", "is", "a", "concert", "in", "the", "park"]
+      ],
       "hint": "Empieza con “There is a…” y usa “on” con el día.",
       "explain": "“There is a concert in the park on Friday” anuncia un concierto con lugar y día."
     },
@@ -257,7 +261,9 @@
         "The art exhibit has free admission, but it's crowded on Saturdays.",
         "The art exhibit has free admission, but it is crowded on Saturdays.",
         "The art exhibition is free, but it's crowded on Saturday.",
-        "The art exhibition has free admission, but it's crowded on Saturday."
+        "The art exhibition has free admission, but it's crowded on Saturday.",
+        "The art exhibition is free, but it is crowded on Saturday.",
+        "The art exhibition has free admission, but it is crowded on Saturday."
       ],
       "hint": "Usa “art exhibit”, “free” o “free admission” y “crowded”.",
       "explain": "“Art exhibit” es exposición de arte; “free admission” o “free” indican que no se paga y “crowded” que hay mucha gente."

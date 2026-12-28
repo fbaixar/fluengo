@@ -184,7 +184,7 @@
     {
       "id": "s04",
       "type": "choose",
-      "prompt": "Diana pregunta si el menú vegetariano es “dairy-free”. ¿Qué significa?",
+      "prompt": "El mesero dice que el menú vegetariano es “dairy-free”. ¿Qué significa?",
       "options": [
         {
           "id": "a",
@@ -208,7 +208,10 @@
       "type": "order",
       "pt": "¿Podemos pasar la reserva al sábado a las ocho?",
       "tokens": ["eight", "reservation", "we", "to", "at", "Saturday", "can", "the", "push", "back"],
-      "answers": [["can", "we", "push", "the", "reservation", "back", "to", "Saturday", "at", "eight"]],
+      "answers": [
+        ["can", "we", "push", "the", "reservation", "back", "to", "Saturday", "at", "eight"],
+        ["can", "we", "push", "back", "the", "reservation", "to", "Saturday", "at", "eight"]
+      ],
       "hint": "Empieza con la pregunta con “we” y pon día y hora al final.",
       "explain": "“Can we push the reservation back to Saturday at eight?” pide cambiar la reserva al sábado a las ocho."
     },
@@ -251,7 +254,13 @@
         "The vegetarian menu is cheaper and doesn't have dairy.",
         "The vegetarian menu is cheaper and it doesn't have dairy.",
         "The vegetarian menu is cheaper and it has no dairy.",
-        "The vegetarian menu is cheaper and has no dairy."
+        "The vegetarian menu is cheaper and has no dairy.",
+        "The vegetarian menu is cheaper and doesn't contain dairy.",
+        "The vegetarian menu is cheaper and it doesn't contain dairy.",
+        "The vegetarian menu is cheaper and does not have dairy.",
+        "The vegetarian menu is cheaper and it does not have dairy.",
+        "The vegetarian menu is cheaper and does not contain dairy.",
+        "The vegetarian menu is cheaper and it does not contain dairy."
       ],
       "hint": "Usa un comparativo de precio y la expresión para los lácteos.",
       "explain": "“Cheaper” compara el precio y “dairy-free” o “doesn't have dairy” indican que no tiene lácteos."

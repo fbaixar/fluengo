@@ -216,7 +216,10 @@
       "type": "order",
       "pt": "Tengo una reserva por dos noches a nombre de Gómez.",
       "tokens": ["two", "a", "nights", "have", "Gómez", "reservation", "I", "for", "under", "the", "name"],
-      "answers": [["I", "have", "a", "reservation", "for", "two", "nights", "under", "the", "name", "Gómez"]],
+      "answers": [
+        ["I", "have", "a", "reservation", "for", "two", "nights", "under", "the", "name", "Gómez"],
+        ["I", "have", "a", "reservation", "under", "the", "name", "Gómez", "for", "two", "nights"]
+      ],
       "hint": "Empieza con “I have a reservation” y usa “under the name”.",
       "explain": "“I have a reservation for two nights under the name Gómez” dice la duración y el nombre de la reserva."
     },
@@ -260,7 +263,11 @@
         "The booking is under the name Gómez, and check-in starts at three.",
         "The booking is under the name Gómez and check-in starts at three.",
         "Check-in starts at three, and the reservation is under the name Gómez.",
-        "Check-in starts at three and the reservation is under the name Gómez."
+        "Check-in starts at three and the reservation is under the name Gómez.",
+        "The reservation is under the name Gómez, and check-in starts at 3.",
+        "The reservation is under the name Gomez, and check-in starts at 3.",
+        "The booking is under the name Gómez, and check-in starts at 3.",
+        "Check-in starts at 3, and the reservation is under the name Gómez."
       ],
       "hint": "Usa “under the name”, “check-in” y “starts at three”.",
       "explain": "“Under the name Gómez” dice el nombre de la reserva y “check-in starts at three” dice cuándo empieza el registro de entrada."

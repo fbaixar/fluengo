@@ -223,7 +223,10 @@
       "type": "order",
       "pt": "Nuestro vuelo sale el jueves a las diez de la noche.",
       "tokens": ["night", "our", "Thursday", "ten", "leaves", "at", "on", "flight", "at"],
-      "answers": [["our", "flight", "leaves", "on", "Thursday", "at", "ten", "at", "night"]],
+      "answers": [
+        ["our", "flight", "leaves", "on", "Thursday", "at", "ten", "at", "night"],
+        ["our", "flight", "leaves", "at", "ten", "at", "night", "on", "Thursday"]
+      ],
       "hint": "Empieza con “Our flight” y pon el día y la hora.",
       "explain": "“Our flight leaves on Thursday at ten at night” dice el día y la hora nuevos del vuelo."
     },
@@ -269,7 +272,15 @@
         "Our flight leaves on Thursday at ten at night and the total is twenty dollars over budget.",
         "The flight is on Thursday at ten at night and the total is twenty dollars over budget.",
         "The flight leaves on Thursday at ten at night and we go over budget by twenty dollars.",
-        "The flight leaves on Thursday at ten at night and the total goes twenty dollars over budget."
+        "The flight leaves on Thursday at ten at night and the total goes twenty dollars over budget.",
+        "The flight leaves on Thursday at 10 p.m. and the total is $20 over budget.",
+        "The flight leaves on Thursday at 10 p.m. and the total is twenty dollars over budget.",
+        "The flight leaves on Thursday at ten p.m. and the total is $20 over budget.",
+        "The flight leaves on Thursday at ten p.m. and the total is 20 dollars over budget.",
+        "The flight leaves on Thursday at 10 at night and the total is $20 over budget.",
+        "The flight leaves on Thursday at 10 at night and the total is twenty dollars over budget.",
+        "The flight leaves on Thursday at ten at night and the total is $20 over budget.",
+        "The flight leaves on Thursday at ten at night and the total is 20 dollars over budget."
       ],
       "hint": "Di el día y la hora con “leaves” y usa “over budget” para el total.",
       "explain": "“Leaves on Thursday at ten at night” da el horario nuevo y “twenty dollars over budget” dice cuánto se pasan del presupuesto."
