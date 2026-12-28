@@ -1,5 +1,6 @@
 package app.fluengo
 
+import android.view.ViewConfiguration
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -17,6 +18,7 @@ import androidx.compose.ui.test.then
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipe
 import androidx.compose.ui.test.swipeUp
@@ -41,6 +43,7 @@ import app.fluengo.ui.Problem
 import app.fluengo.ui.SpeechUi
 import app.fluengo.ui.TrailScreen
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
@@ -133,7 +136,12 @@ class ScreensTest {
         fun drag(from: String, to: String) {
             val start = compose.onNodeWithText(from).fetchSemanticsNode().boundsInRoot.center
             val end = compose.onNodeWithTag(to).fetchSemanticsNode().boundsInRoot.center
-            compose.onNodeWithText(from).performTouchInput { swipe(center, center + (end - start), 500) }
+            compose.onNodeWithText(from).performTouchInput {
+                down(center)
+                advanceEventTime(ViewConfiguration.getLongPressTimeout().toLong() + 100)
+                moveTo(center + (end - start))
+                up()
+            }
         }
         drag("I", "sentence")
         compose.onNodeWithTag("built-2").assertIsDisplayed().performClick()
@@ -141,6 +149,20 @@ class ScreensTest {
         compose.runOnIdle { index = 7 }
         drag("hello", "pair-pt-0")
         compose.onNodeWithTag("linked-0").assertIsDisplayed()
+    }
+
+    @Test
+    fun rolaAPaginaAPartirDeUmaPeca() {
+        compose.setContent {
+            DeviceConfigurationOverride(DeviceConfigurationOverride.ForcedSize(DpSize(360.dp, 320.dp))) {
+                FluengoTheme(reducedMotion = true) { Lesson(state(7)) }
+            }
+        }
+        val piece = compose.onNodeWithTag("pair-pt-0").performScrollTo()
+        val other = compose.onNodeWithTag("pair-0")
+        val before = other.fetchSemanticsNode().positionInRoot.y
+        piece.performTouchInput { swipe(center, center.copy(y = center.y + height), 200) }
+        assertTrue(other.fetchSemanticsNode().positionInRoot.y > before)
     }
 
     @Test

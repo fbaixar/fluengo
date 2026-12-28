@@ -3,7 +3,7 @@ package app.fluengo.ui
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.VectorConverter
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
@@ -23,8 +23,8 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.zIndex
 import kotlinx.coroutines.launch
 
-/** A caixa guarda o lugar de origem. Só a peça segue o dedo. A rolagem ainda pode
- * começar nos intervalos, e um toque continua indo para o botão nativo. */
+/** A caixa guarda o lugar de origem. A peça só segue o dedo após pressão prolongada.
+ * Antes disso, o gesto pode rolar a página e o toque vai para o botão nativo. */
 @Composable
 fun Piece(
     id: Int,
@@ -55,7 +55,7 @@ fun Piece(
             }
             .pointerInput(id, enabled) {
                 if (!enabled) return@pointerInput
-                detectDragGestures(
+                detectDragGesturesAfterLongPress(
                     onDragCancel = { drag = Offset.Zero },
                     onDragEnd = {
                         places[id]?.let { onDrop(it.center + drag) }

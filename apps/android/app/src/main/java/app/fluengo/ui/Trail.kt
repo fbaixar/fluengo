@@ -337,7 +337,7 @@ private fun UnitHead(row: TrailRow.Head) {
     val p = palette()
     val scene = sceneFor(unit.id)
     val before = row.previous?.let { sceneFor(it.id) } ?: scene
-    val level = if (unit.level == "pre-a1") "Pré-A1" else unit.level.uppercase()
+    val level = if (unit.level == "pre-a1") stringResource(R.string.level_pre_a1) else unit.level.uppercase()
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         val reach = reach(maxWidth)
         Layer(Modifier.matchParentSize(), p, scene, before, reach) {

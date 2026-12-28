@@ -622,10 +622,16 @@ private fun Confetti() {
 private fun Done(goal: String, xp: Int?, outcome: Outcome, actions: LessonActions) {
     val view = LocalView.current
     val still = LocalReducedMotion.current
-    var skip by rememberSaveable { mutableStateOf(false) }
+    var played by rememberSaveable { mutableStateOf(false) }
+    var skip by remember { mutableStateOf(played) }
     val playing = !still && !skip
     val progress = remember { Animatable(0f) }
-    LaunchedEffect(Unit) { view.buzz(true) }
+    LaunchedEffect(Unit) {
+        if (!played) {
+            played = true
+            view.buzz(true)
+        }
+    }
     LaunchedEffect(playing) {
         if (playing) {
             progress.animateTo(1f, tween(2050, easing = LinearEasing))
