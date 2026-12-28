@@ -10,6 +10,12 @@ import { courseIdSchema, learnerLocaleSchema, text } from './content.ts';
 export const installationHeader = 'x-fluengo-installation';
 export const installationTokenSchema = z.string().regex(/^dev_[\w-]{43}$/);
 
+/**
+ * Visita: o período de visitante do aparelho entre duas entradas. O registro devolve a atual, o
+ * cliente a guarda em cada evento feito como visitante e a manda de volta neste cabeçalho.
+ */
+export const visitHeader = 'x-fluengo-visit';
+
 const isoDateTime = z.iso.datetime({ offset: true });
 const platform = z.enum(['web', 'android']);
 
@@ -22,6 +28,7 @@ export const deviceRegistrationRequestSchema = z.strictObject({
 export const deviceRegistrationResponseSchema = z.strictObject({
   deviceId: z.uuid(),
   token: installationTokenSchema.optional(),
+  visit: z.uuid(),
 });
 /** Na web a resposta é um objeto vazio e o token novo vai no cookie. */
 export const deviceTokenResponseSchema = z.strictObject({
