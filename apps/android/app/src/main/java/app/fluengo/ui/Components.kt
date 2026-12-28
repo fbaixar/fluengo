@@ -171,12 +171,20 @@ fun Loading(modifier: Modifier = Modifier) {
 }
 
 @Composable
-fun Problem(title: String, text: String, retry: () -> Unit, modifier: Modifier = Modifier, back: (() -> Unit)? = null) {
+fun Problem(
+    title: String,
+    text: String,
+    retry: () -> Unit,
+    modifier: Modifier = Modifier,
+    back: (() -> Unit)? = null,
+    retryLabel: String = stringResource(R.string.retry),
+    backLabel: String = stringResource(R.string.back),
+) {
     Page(
         modifier,
         footer = {
-            PrimaryButton(stringResource(R.string.retry), retry)
-            if (back != null) LinkButton(stringResource(R.string.back), back)
+            PrimaryButton(retryLabel, retry)
+            if (back != null) LinkButton(backLabel, back)
         },
     ) {
         Title(title, centered = true)

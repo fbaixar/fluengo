@@ -11,11 +11,6 @@ on:
   pull_request:
     paths: *paths
   workflow_dispatch:
-    inputs:
-      api_url:
-        description: Endereço https da API que entra no APK
-        required: false
-        type: string
 
 permissions:
   contents: read
@@ -53,13 +48,6 @@ jobs:
           cache-provider: basic
       # No repositório o Gradle usa pouca memória, para o computador de desenvolvimento.
       - run: mkdir -p ~/.gradle && echo 'org.gradle.jvmargs=-Xmx3g' >>~/.gradle/gradle.properties
-      # O endereço vem do parâmetro da execução manual e é mascarado antes de qualquer uso.
-      - name: Endereço da API do APK
-        if: github.event_name == 'workflow_dispatch'
-        run: |
-          url=$(jq -r '.inputs.api_url // empty' "$GITHUB_EVENT_PATH" | tr -d '\r\n')
-          if [ -n "$url" ]; then echo "::add-mask::$url"; fi
-          echo "RELEASE_API_URL=$url" >> "$GITHUB_ENV"
       - run: npm ci
       - name: Sobe a API de desenvolvimento
         run: sh apps/android/ci/api.sh
@@ -73,17 +61,30 @@ jobs:
           result=apps/android/app/build/test-results/testDebugUnitTest/TEST-app.fluengo.LiveApiTest.xml
           head -n 2 "$result"
           grep -q 'tests="1" skipped="0" failures="0" errors="0"' "$result"
-      - name: APK otimizado
-        run: FLUENGO_API_URL="${RELEASE_API_URL:-}" gradle -p apps/android --no-daemon --no-build-cache :app:assembleRelease
+      # Nenhum endereço de servidor entra aqui: a versão de teste pede no aparelho.
+      - name: APKs otimizados (teste e publicação)
+        run: gradle -p apps/android --no-daemon :app:assembleTeste :app:assembleRelease
+      - name: A tela do servidor só existe na versão de teste
+        run: |
+          out=apps/android/app/build/outputs/apk
+          aapt=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -n 1)
+          has() { "$aapt" dump resources "$1" | grep -q 'string/server_title'; }
+          code() { unzip -p "$1" 'classes*.dex' | grep -aq "$2"; }
+          has $out/teste/app-teste.apk
+          code $out/teste/app-teste.apk '/health'
+          code $out/teste/app-teste.apk 'server.url'
+          if has $out/release/app-release.apk; then exit 1; fi
+          if code $out/release/app-release.apk '/health'; then exit 1; fi
+          if code $out/release/app-release.apk 'server.url'; then exit 1; fi
       - name: Tamanho do APK (limite de 15 MB)
         run: |
-          size=$(stat -c %s apps/android/app/build/outputs/apk/release/app-release.apk)
-          echo "APK otimizado: $size bytes" | tee -a "$GITHUB_STEP_SUMMARY"
+          size=$(stat -c %s apps/android/app/build/outputs/apk/teste/app-teste.apk)
+          echo "APK de teste: $size bytes" | tee -a "$GITHUB_STEP_SUMMARY"
           test "$size" -lt 15728640
       - uses: actions/upload-artifact@v7
         with:
           name: fluengo-apk
-          path: apps/android/app/build/outputs/apk/release/app-release.apk
+          path: apps/android/app/build/outputs/apk/teste/app-teste.apk
           if-no-files-found: error
           retention-days: 5
       - uses: actions/upload-artifact@v7
@@ -96,7 +97,7 @@ jobs:
   # Testes de tela com capturas e medidas. Números de emulador só servem para comparar versões.
   emulador:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v7
         with:
@@ -140,6 +141,8 @@ jobs:
             apps/android/benchmark/build/outputs/connected_android_test_additional_output/
             apps/android/build/medidas.txt
             apps/android/build/logcat.txt
+            apps/android/build/teste-servidor.png
+            apps/android/build/comparacao/
           retention-days: 5
       - uses: actions/upload-artifact@v7
         if: failure()

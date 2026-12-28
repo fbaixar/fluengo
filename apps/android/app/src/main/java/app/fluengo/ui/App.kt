@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -111,6 +112,8 @@ class LessonModel(
         if (next.finished) send()
     }
 
+    val owner get() = run.owner
+
     init {
         state = run.state
     }
@@ -155,6 +158,8 @@ private fun LessonRoute(
     account: () -> Unit,
 ) {
     val model = viewModel(key = content.version) { LessonModel(app, course.id, content) }
+    // Outra conta no aparelho: esta execução não grava mais nada, então volta para a trilha.
+    LaunchedEffect(app.owner) { if (model.owner != app.owner) exit() }
     val context = LocalContext.current
     val recognizer = remember { Recognizer(context) }
     fun silence() {
@@ -212,7 +217,7 @@ private fun LessonRoute(
         lesson.goal,
         state,
         model.speech,
-        Outcome(app.userId != null, model.sent),
+        Outcome(app.userId != null, model.sent, app.expired),
         LessonActions(
             exit = exit,
             seen = model::seen,
@@ -245,10 +250,16 @@ private fun LessonRoute(
 }
 
 @Composable
-private fun AccountRoute(app: Fluengo, back: () -> Unit) {
+private fun AccountRoute(app: Fluengo, extra: @Composable () -> Unit, back: () -> Unit) {
     // O pedido de código sobrevive à troca de tema ou rotação; senha e código, não.
     var request by rememberSaveable { mutableStateOf<String?>(null) }
-    var state by remember { mutableStateOf(AccountUi(email = app.email, requestId = request)) }
+    fun signed(requestId: String? = null) = AccountUi(
+        email = app.email.takeIf { app.signedIn },
+        requestId = requestId,
+        expired = app.expired,
+        known = app.email,
+    )
+    var state by remember { mutableStateOf(signed(request)) }
     val scope = rememberCoroutineScope()
     val offline = stringResource(R.string.offline_text)
     val serverError = stringResource(R.string.error_server)
@@ -291,20 +302,21 @@ private fun AccountRoute(app: Fluengo, back: () -> Unit) {
             },
             restart = {
                 request = null
-                state = AccountUi(email = app.email)
+                state = signed()
             },
             logout = {
                 act {
                     app.logout()
-                    state = AccountUi()
+                    state = signed()
                 }
             },
         ),
+        extra,
     )
 }
 
 @Composable
-fun FluengoRoot(app: Fluengo) {
+fun FluengoRoot(app: Fluengo, accountExtra: @Composable () -> Unit = {}) {
     val context = LocalContext.current
     val activity = LocalActivity.current as ComponentActivity
     val navigation = rememberNavController()
@@ -340,6 +352,8 @@ fun FluengoRoot(app: Fluengo) {
     }
 
     Box(Modifier.fillMaxSize()) {
+        // Coberta pela tela sem internet, nada se mexe por baixo.
+        CompositionLocalProvider(LocalReducedMotion provides (LocalReducedMotion.current || !online)) {
         NavHost(
             navigation,
             startDestination = start,
@@ -381,7 +395,23 @@ fun FluengoRoot(app: Fluengo) {
                     }
                     detail to progress
                 }
-                Loaded(load, back = { navigation.navigate("courses") }) { (detail, progress) ->
+                val failed = load.first as? Load.Failed
+                if (failed?.error?.code == "UNAUTHENTICATED" && app.expired) {
+                    // O que foi feito continua em nome da conta: entrar de novo envia; sair guarda.
+                    Problem(
+                        stringResource(R.string.expired_title),
+                        stringResource(R.string.expired_text),
+                        retry = { navigation.navigate("account") },
+                        back = {
+                            scope.launch {
+                                app.logout()
+                                load.second()
+                            }
+                        },
+                        retryLabel = stringResource(R.string.sign_in),
+                        backLabel = stringResource(R.string.sign_out),
+                    )
+                } else Loaded(load, back = { navigation.navigate("courses") }) { (detail, progress) ->
                     TrailScreen(
                         detail,
                         progress,
@@ -400,7 +430,8 @@ fun FluengoRoot(app: Fluengo) {
                     LessonRoute(app, voice, course, content, ::home, account = { navigation.navigate("account") })
                 }
             }
-            composable("account") { AccountRoute(app) { navigation.popBackStack() } }
+            composable("account") { AccountRoute(app, accountExtra) { navigation.popBackStack() } }
+        }
         }
         if (!online) {
             LaunchedEffect(Unit) { focus.clearFocus(force = true) }

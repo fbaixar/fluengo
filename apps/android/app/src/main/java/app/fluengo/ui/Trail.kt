@@ -2,10 +2,9 @@
 // está na tela, então o movimento de fora dela para sozinho.
 package app.fluengo.ui
 
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -28,6 +27,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
@@ -35,9 +35,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.State
-import androidx.compose.runtime.getValue
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -71,6 +71,7 @@ import app.fluengo.data.CourseUnit
 import app.fluengo.data.LessonSummary
 import kotlin.math.PI
 import kotlin.math.sin
+import kotlinx.coroutines.flow.collectLatest
 
 /** Matiz, água e palmeiras de cada unidade, como as cenas do site. */
 private data class Scene(val hue: Float, val water: Boolean = false, val palm: Boolean = false)
@@ -123,16 +124,9 @@ fun TrailScreen(
     val current = rows.filterIsInstance<TrailRow.Stone>().firstOrNull { it.lesson.id !in progress.completed }?.lesson?.id
     val start = (rows.indexOfFirst { it.key == current } - 2).coerceAtLeast(0)
     val list = rememberLazyListState(initialFirstVisibleItemIndex = start)
-    val wind = ambient()
-    // O vento para enquanto a lista rola: ali cada quadro é da rolagem.
-    val breeze = remember(wind, list) {
-        var held = 0f
-        {
-            if (wind != null && !list.isScrollInProgress) held = wind.value
-            held
-        }
-    }
-    Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+    val wind = ambient(list)
+    // Sem fundo na tela toda: a janela já tem a mesma cor, e pintar duas vezes custa a cada quadro.
+    Column(Modifier.fillMaxSize()) {
         TrailHeader(detail, progress, onCourses, onAccount)
         LazyColumn(
             Modifier.fillMaxSize().testTag("trail"),
@@ -142,7 +136,7 @@ fun TrailScreen(
             items(rows, key = { it.key }, contentType = { it is TrailRow.Head }) { row ->
                 when (row) {
                     is TrailRow.Head -> UnitHead(row.unit)
-                    is TrailRow.Stone -> StoneRow(row, row.lesson.id in progress.completed, row.lesson.id == current, breeze, onLesson)
+                    is TrailRow.Stone -> StoneRow(row, row.lesson.id in progress.completed, row.lesson.id == current, wind, onLesson)
                 }
             }
         }
@@ -160,7 +154,8 @@ private fun TrailHeader(detail: CourseDetail, progress: CourseProgress, onCourse
             else -> R.string.stage_ovo
         },
     )
-    Column(Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 12.dp)) {
+    val paper = MaterialTheme.colorScheme.background
+    Column(Modifier.fillMaxWidth().background(paper).statusBarsPadding().padding(horizontal = 12.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             LinkButton(detail.course.title, onCourses, Modifier.semantics { contentDescription = detail.course.title })
             Box(Modifier.weight(1f))
@@ -181,15 +176,26 @@ private fun sky(hue: Float, dark: Boolean) =
 private fun leaf(hue: Float, dark: Boolean) =
     if (dark) Color.hsl((hue + 10f) % 360f, 0.40f, 0.30f) else Color.hsl((hue + 10f) % 360f, 0.48f, 0.38f)
 
+/**
+ * Fase do vento. A animação é cancelada enquanto a lista rola (ali cada quadro é da rolagem) e
+ * continua de onde parou; com menos movimento, não começa.
+ */
 @Composable
-private fun ambient(): State<Float>? {
-    if (LocalReducedMotion.current) return null
-    return rememberInfiniteTransition(label = "floresta").animateFloat(
-        0f,
-        (2 * PI).toFloat(),
-        infiniteRepeatable(tween(5000, easing = LinearEasing)),
-        label = "vento",
-    )
+private fun ambient(list: LazyListState): () -> Float {
+    val wind = remember { Animatable(0f) }
+    val still = LocalReducedMotion.current
+    LaunchedEffect(still, list) {
+        if (still) return@LaunchedEffect
+        snapshotFlow { list.isScrollInProgress }.collectLatest { scrolling ->
+            if (!scrolling) {
+                wind.animateTo(
+                    wind.value + (2 * PI).toFloat(),
+                    infiniteRepeatable(tween(5000, easing = LinearEasing)),
+                )
+            }
+        }
+    }
+    return remember(wind) { { wind.value } }
 }
 
 @Composable

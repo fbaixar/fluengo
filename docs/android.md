@@ -35,6 +35,20 @@ Idioma de quem fala → curso → trilha da floresta → lição (os nove tipos 
 
 `client: "android"` devolve o token Bearer. Ele e o identificador de aparelho conhecido ficam cifrados com uma chave AES do Android Keystore, e o aplicativo não participa do backup. `data/AppIdentity.kt` é o ponto único de plataforma, versão e token de registro do aparelho. A API já tem o registro (`docs/dispositivos.md`, `POST /device/registration`), mas o aplicativo ainda não o chama.
 
+## De quem é o progresso
+
+Cada lição aberta pertence a quem a abriu, mesmo que a sessão vença no meio: o que for feito fica em nome dessa conta e sobe quando ela entrar de novo (`x-fluengo-expected-user`, a regra do site). Entrar com outra conta não leva nada dela. O que foi feito sem conta passa, numa gravação só, para a primeira conta que entrar, como a visita de `docs/dispositivos.md`.
+
+Resposta, conclusão, XP de visitante e andamento da lição são gravados numa edição só, antes de qualquer envio; o `eventId` sai do que está gravado, então repetir depois de o processo morrer usa o mesmo identificador.
+
+## Servidor na versão de teste
+
+A variante `teste` (o APK que o CI publica) pede o endereço na primeira abertura, aceita só `https`, confere `/health`, guarda no aparelho e permite trocar em Conta. Cada servidor tem conta, token e fila separados. A tela e os textos existem só em `app/src/teste`; a versão de publicação usa o endereço da compilação e o CI confere que a tela não vai nela.
+
+## Rolagem da trilha
+
+Nos rastros do emulador, a linha principal (composição, medida e gravação do desenho) usa cerca de 1,2 ms de CPU por quadro; o resto do tempo é o RenderThread esperando a GPU emulada. Medida de fluidez só vale em aparelho real.
+
 ## Rede
 
 Sem rede validada, a tela "Sem internet" cobre o que estiver aberto e sai sozinha quando a rede volta. O que já foi respondido fica guardado e sobe uma vez: o `eventId` é criado junto com a resposta e o servidor ignora repetição.

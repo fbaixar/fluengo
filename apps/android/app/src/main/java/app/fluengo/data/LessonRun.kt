@@ -34,13 +34,25 @@ class LessonRun(
     private val changed: (LessonState) -> Unit = {},
 ) {
     private val lesson = content.lesson
-    private var session = resumeSession(lesson, content.version, app.savedSession(lesson.id))
+
+    /** Quem abriu a lição é o dono de tudo o que ela gravar, mesmo que a sessão vença no meio. */
+    val owner = app.owner
+    private var saved = open()
     private var feedback: Pair<Step, Feedback>? = null
     private var xp: Int? = null
     private var screen = 0
 
     var state = snapshot()
         private set
+
+    private fun open(): SavedRun {
+        val kept = app.savedRun(owner, lesson.id)
+        val session = resumeSession(lesson, content.version, kept?.session)
+        if (kept != null && session === kept.session) return kept
+        return SavedRun(app.newRun(), 0, session).also { app.startRun(owner, it) }
+    }
+
+    private val session get() = saved.session
 
     private fun snapshot(): LessonState {
         val step = feedback?.first ?: currentStep(lesson, session)
@@ -52,7 +64,7 @@ class LessonRun(
             reviewing = step != null && (session.records[step.id]?.returns ?: 0) > 0,
             finished = feedback == null && step == null,
             xp = xp,
-            heard = step?.takeIf { it is Step.Speak && feedback == null }?.let { app.heard(lesson.id) },
+            heard = step?.takeIf { it is Step.Speak && feedback == null }?.let { app.heard(owner, lesson.id) },
             screen = screen,
         )
     }
@@ -62,8 +74,11 @@ class LessonRun(
         changed(state)
     }
 
-    /** O passo que espera resposta; `null` enquanto a correção está na tela. */
-    private fun waiting() = if (feedback == null) currentStep(lesson, session) else null
+    /**
+     * O passo que espera resposta; `null` enquanto a correção está na tela ou depois que outra
+     * conta assumiu o aparelho.
+     */
+    private fun waiting() = if (feedback == null && app.owner == owner) currentStep(lesson, session) else null
 
     fun seen() {
         val step = waiting() ?: return
@@ -79,7 +94,6 @@ class LessonRun(
 
     fun skipSpeech() {
         val step = waiting() as? Step.Speak ?: return
-        app.keepHeard(lesson.id, null)
         advance(step, Submission.SKIPPED, Answer.Speak(skipped = true))
     }
 
@@ -88,11 +102,10 @@ class LessonRun(
         val step = waiting() as? Step.Speak ?: return
         val said = transcript.take(500)
         if (said.isBlank()) return
-        app.keepHeard(lesson.id, said)
+        app.keepHeard(owner, lesson.id, said)
         publish()
         val result = app.api.speech(SpeechRequest(lesson.id, content.version, step.id, said))
         if (waiting() !== step) return
-        app.keepHeard(lesson.id, null)
         val grade = if (result == Grade.CORRECT.wire) Submission.CORRECT else Submission.INCORRECT
         advance(step, grade, Answer.Speak(transcript = said))
     }
@@ -107,19 +120,14 @@ class LessonRun(
     private fun advance(step: Step, grade: Submission, answer: Answer?) {
         val turn = submit(lesson, session, step.id, grade)
         if (turn.feedback == Feedback.IGNORED) return
-        if (answer != null) {
-            app.enqueue(
-                SyncEvent.Answered(app.eventId(), lesson.id, content.version, step.id, answer, app.now()),
-            )
+        val event = answer?.let {
+            val id = app.eventId("${saved.run}/${saved.turn}")
+            SyncEvent.Answered(id, lesson.id, content.version, step.id, it, app.now())
         }
-        session = turn.session
-        if (session.queue.isEmpty()) {
-            // Registra já: sair na última correção não perde a conclusão.
-            xp = app.completeLesson(courseId, lesson.id, content.version)
-            app.clearSession(lesson.id)
-        } else {
-            app.saveSession(session)
-        }
+        val next = SavedRun(saved.run, saved.turn + 1, turn.session)
+        // Grava já: sair na última correção não perde a conclusão.
+        app.record(owner, courseId, next, content.version, event)?.let { xp = it }
+        saved = next
         if (turn.feedback == Feedback.SEEN || turn.feedback == Feedback.SKIPPED) screen++
         else feedback = step to turn.feedback
         publish()

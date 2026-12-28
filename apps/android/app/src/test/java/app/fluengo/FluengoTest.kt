@@ -204,7 +204,7 @@ class FluengoTest {
     }
 
     @Test
-    fun sessaoRecusadaSaiSemPerderAFila() = runBlocking {
+    fun sessaoRecusadaPedeSenhaSemPerderAFilaNemODono() = runBlocking {
         val app = app()
         app.login("ana@example.com", "senha-segura-1")
         val run = LessonRun(app, "en", lesson)
@@ -212,8 +212,9 @@ class FluengoTest {
         run.answer(Answer.Choose("a"))
         server.syncStatus = 401
         app.flush()
-        assertNull(app.userId)
         assertNull(app.token)
+        assertEquals("u1", app.userId)
+        assertTrue(app.expired)
         server.syncStatus = 200
         app.login("ana@example.com", "senha-segura-1")
         app.flush()

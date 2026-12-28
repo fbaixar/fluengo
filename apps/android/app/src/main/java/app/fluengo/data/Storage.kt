@@ -17,8 +17,8 @@ interface KeyValue {
     fun put(key: String, value: String?)
     fun keys(prefix: String): List<String>
 
-    /** Várias mudanças; `null` apaga. */
-    fun commit(changes: Map<String, String?>) = changes.forEach { (key, value) -> put(key, value) }
+    /** Várias mudanças numa edição só (`null` apaga): entram todas ou nenhuma. */
+    fun commit(changes: Map<String, String?>)
 }
 
 class MemoryKeyValue(initial: Map<String, String> = emptyMap()) : KeyValue {
@@ -28,6 +28,7 @@ class MemoryKeyValue(initial: Map<String, String> = emptyMap()) : KeyValue {
     override fun put(key: String, value: String?) {
         if (value == null) map.remove(key) else map[key] = value
     }
+    override fun commit(changes: Map<String, String?>) = changes.forEach { (key, value) -> put(key, value) }
     override fun keys(prefix: String) = map.keys.filter { it.startsWith(prefix) }
 }
 
@@ -35,6 +36,13 @@ class PrefsKeyValue(private val prefs: SharedPreferences) : KeyValue {
     override fun get(key: String) = prefs.getString(key, null)
     override fun put(key: String, value: String?) {
         prefs.edit().apply { if (value == null) remove(key) else putString(key, value) }.apply()
+    }
+
+    /** Só volta com o arquivo no disco: o que vai à rede já está gravado. */
+    override fun commit(changes: Map<String, String?>) {
+        val editor = prefs.edit()
+        changes.forEach { (key, value) -> if (value == null) editor.remove(key) else editor.putString(key, value) }
+        check(editor.commit()) { "Não foi possível gravar no aparelho." }
     }
     override fun keys(prefix: String) = prefs.all.keys.filter { it.startsWith(prefix) }.sorted()
 }
@@ -85,6 +93,8 @@ class KeystoreKeyValue(private val prefs: SharedPreferences, private val alias: 
         val bytes = cipher.iv + cipher.doFinal(value.toByteArray())
         prefs.edit().putString(key, Base64.encodeToString(bytes, Base64.NO_WRAP)).apply()
     }
+
+    override fun commit(changes: Map<String, String?>) = changes.forEach { (key, value) -> put(key, value) }
 
     override fun keys(prefix: String) = prefs.all.keys.filter { it.startsWith(prefix) }.sorted()
 }

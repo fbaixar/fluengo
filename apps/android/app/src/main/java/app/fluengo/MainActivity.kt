@@ -11,6 +11,7 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import app.fluengo.data.Api
 import app.fluengo.data.AppIdentity
 import app.fluengo.data.Fluengo
+import app.fluengo.data.KeyValue
 import app.fluengo.data.KeystoreKeyValue
 import app.fluengo.data.OkHttpTransport
 import app.fluengo.data.PrefsKeyValue
@@ -20,24 +21,36 @@ import java.util.Locale
 
 private const val PREFS = "fluengo"
 
+/** Onde está a API e onde se guarda o que é dela. */
+data class Connection(val base: String, val store: KeyValue, val vault: KeyValue)
+
 class FluengoApp : Application() {
     val identity = AppIdentity(BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE)
 
-    val fluengo: Fluengo by lazy {
+    /** O armazenamento sem recorte, para o que vale em qualquer servidor. */
+    val store by lazy { PrefsKeyValue(getSharedPreferences(PREFS, MODE_PRIVATE)) }
+
+    private var built: Fluengo? = null
+    val fluengo: Fluengo get() = built ?: build().also { built = it }
+
+    /** Depois de trocar o servidor. */
+    fun rebuild() {
+        built = null
+    }
+
+    private fun build(): Fluengo {
         lateinit var app: Fluengo
+        val connection =
+            ServerSetup.connection(store, KeystoreKeyValue(getSharedPreferences("vault", MODE_PRIVATE)))
         val api = Api(
-            BuildConfig.API_URL,
+            connection.base,
             OkHttpTransport(),
             { app.language ?: "pt-BR" },
             { app.token },
             { app.knownDevice },
         )
-        app = Fluengo(
-            api,
-            PrefsKeyValue(getSharedPreferences(PREFS, MODE_PRIVATE)),
-            KeystoreKeyValue(getSharedPreferences("vault", MODE_PRIVATE)),
-        )
-        app
+        app = Fluengo(api, connection.store, connection.vault)
+        return app
     }
 }
 
@@ -55,7 +68,7 @@ class MainActivity : ComponentActivity() {
         installSplashScreen()
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        val app = (application as FluengoApp).fluengo
-        setContent { FluengoTheme { FluengoRoot(app) } }
+        val app = application as FluengoApp
+        setContent { FluengoTheme { ServerSetup.Gate { extra -> FluengoRoot(app.fluengo, extra) } } }
     }
 }

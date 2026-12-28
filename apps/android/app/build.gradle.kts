@@ -43,6 +43,11 @@ android {
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
             signingConfig = signingConfigs.getByName("debug")
         }
+        // Igual à de publicação, para quem vai testar no celular com o próprio servidor.
+        create("teste") {
+            initWith(getByName("release"))
+            matchingFallbacks += "release"
+        }
         // Igual à de publicação, mas falando com a API local do CI. Só para medir.
         create("benchmark") {
             initWith(getByName("release"))
@@ -55,6 +60,11 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+    }
+    // A tela que pede o endereço do servidor existe só em `teste` (src/teste); as outras versões
+    // usam o endereço da compilação.
+    for (type in listOf("debug", "release", "benchmark")) {
+        sourceSets.getByName(type).kotlin.directories.add("src/semServidor/java")
     }
     // Os testes de tela usam os mesmos casos de paridade como dados de exemplo.
     sourceSets.getByName("androidTest").assets.srcDir("../parity")

@@ -6,22 +6,19 @@ Desenho e decisões em [docs/android.md](../../docs/android.md). Projeto Gradle 
 
 O workflow **Android** (`.github/workflows/android.yml`) roda em cada PR que mexe aqui, nos contratos ou nas regras.
 
-Para um APK que fale com um servidor seu, rode o workflow à mão (aba _Actions_ → _Android_ → _Run workflow_) e informe `api_url` com um endereço `https`. O botão só aparece depois que o workflow chega à `main`. Pela linha de comando: `gh workflow run Android -f api_url=https://...`.
-
-O endereço é mascarado no registro, mas **fica dentro do APK**, e artefato de repositório público pode ser baixado por quem estiver conectado ao GitHub. Não use um endereço que precise ficar em segredo.
-
-Sem `api_url`, o APK usa `https://api.invalid`: instala e abre, mas não conecta.
+O artefato `fluengo-apk` é a **versão de teste** (`app-teste.apk`): otimizada como a de publicação, mas pede o endereço do seu servidor na primeira abertura. Nenhum endereço passa pelo GitHub.
 
 ## Instalar no celular
 
-1. Na página da execução, baixe o artefato `fluengo-apk` (dura 5 dias) e extraia o `app-release.apk`.
-2. No celular (Android 8 ou mais novo), abra o arquivo e autorize a instalação dessa origem; ou, com depuração USB, `adb install -r app-release.apk`.
+1. Na página da execução, baixe o artefato `fluengo-apk` (dura 5 dias) e extraia o `app-teste.apk`.
+2. No celular (Android 8 ou mais novo), abra o arquivo e autorize a instalação dessa origem; ou, com depuração USB, `adb install -r app-teste.apk`.
+3. Informe o endereço `https` do servidor. O aplicativo confere `/health` antes de guardar. O certificado precisa ser de uma autoridade que o Android já aceita; certificado próprio não funciona. Para trocar depois, use Conta → Trocar o servidor.
 
-O APK é assinado com a chave de depuração da máquina que o gerou, que muda a cada execução: para instalar por cima de outro, desinstale antes. Não serve para a Play Store.
+O APK é assinado com a chave de depuração da máquina que o gerou, que muda a cada execução: para instalar por cima de outro, desinstale antes (o que não foi enviado se perde). Não serve para a Play Store.
 
-## Trocar o endereço da API
+## Endereço nas outras versões
 
-Ele entra na compilação, pela propriedade `fluengoApiUrl` ou pela variável `FLUENGO_API_URL`. A versão de publicação só aceita `https`. A de depuração usa `http://10.0.2.2:3000` (o computador visto do emulador) e é a única que aceita HTTP, além da de medição do CI.
+A de publicação usa o endereço da compilação (propriedade `fluengoApiUrl` ou variável `FLUENGO_API_URL`), só `https`, e não tem a tela do servidor. A de depuração usa `http://10.0.2.2:3000` (o computador visto do emulador) e é a única que aceita HTTP, além da de medição do CI.
 
 ## Compilar em outro computador
 

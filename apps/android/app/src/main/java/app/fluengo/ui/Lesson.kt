@@ -78,7 +78,7 @@ import app.fluengo.domain.Step
 /** Situação da fala: conferindo, ouvindo ou um recado. */
 data class SpeechUi(val listening: Boolean = false, val checking: Boolean = false, val message: String? = null)
 
-data class Outcome(val signedIn: Boolean, val sent: Boolean)
+data class Outcome(val signedIn: Boolean, val sent: Boolean, val expired: Boolean = false)
 
 class LessonActions(
     val exit: () -> Unit,
@@ -570,6 +570,7 @@ private fun Done(goal: String, xp: Int?, outcome: Outcome, actions: LessonAction
         footer = {
             PrimaryButton(stringResource(R.string.back_to_trail), actions.exit)
             if (!outcome.signedIn) LinkButton(stringResource(R.string.sign_up), actions.account)
+            if (outcome.expired) LinkButton(stringResource(R.string.sign_in), actions.account)
         },
     ) {
         Confetti()
@@ -594,6 +595,7 @@ private fun Done(goal: String, xp: Int?, outcome: Outcome, actions: LessonAction
             stringResource(
                 when {
                     !outcome.signedIn -> R.string.done_guest
+                    outcome.expired -> R.string.expired_text
                     outcome.sent -> R.string.done_sent
                     else -> R.string.done_waiting
                 },

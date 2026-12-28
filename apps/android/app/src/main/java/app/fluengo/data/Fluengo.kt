@@ -16,6 +16,13 @@ import kotlinx.serialization.builtins.ListSerializer
 @Serializable
 private data class Queued(val guest: Boolean, val event: SyncEvent)
 
+/**
+ * Lição aberta. `run` e `turn` dão o `eventId` de cada resposta: retomar do que está gravado
+ * repete os mesmos identificadores.
+ */
+@Serializable
+data class SavedRun(val run: String, val turn: Int, val session: Session)
+
 data class CourseProgress(
     val xp: Int,
     val stage: String,
@@ -55,42 +62,89 @@ class Fluengo(
         get() = store.get("account.email")
         private set(value) = store.put("account.email", value)
 
+    // Lido do Keystore uma vez: decifrar custa caro na linha principal.
+    private var cached: Lazy<String?> = lazy { vault.get("session.token") }
+
     var token: String?
-        get() = vault.get("session.token")
-        private set(value) = vault.put("session.token", value)
+        get() = cached.value
+        private set(value) {
+            vault.put("session.token", value)
+            cached = lazyOf(value)
+        }
+
+    val signedIn get() = token != null
+
+    /** A sessão venceu: a conta continua dona do que fez, até entrar de novo ou sair. */
+    val expired get() = userId != null && token == null
 
     val knownDevice get() = device.knownDevice
 
-    private val owner get() = userId ?: GUEST
+    /** De quem é o que for feito agora. */
+    val owner get() = userId ?: GUEST
 
     fun now(): String = clock().toString()
-    fun eventId() = newId()
+    fun newRun() = newId()
 
-    // Lição em andamento, de quem estuda.
+    /** O mesmo passo da mesma execução tem sempre o mesmo identificador. */
+    fun eventId(seed: String) = java.util.UUID.nameUUIDFromBytes(seed.toByteArray()).toString()
 
-    private fun sessionKey(lessonId: String, who: String = owner) = "lesson.$who.$lessonId"
+    // Lição em andamento. Quem chama diz de quem ela é: a conta pode mudar no meio.
 
-    fun savedSession(lessonId: String): Session? = store.get(sessionKey(lessonId))?.let {
-        runCatching { wireJson.decodeFromString(Session.serializer(), it) }.getOrNull()
+    private fun sessionKey(who: String, lessonId: String) = "lesson.$who.$lessonId"
+    private fun speechKey(who: String, lessonId: String) = "speech.$who.$lessonId"
+
+    fun savedRun(who: String, lessonId: String): SavedRun? = store.get(sessionKey(who, lessonId))?.let {
+        runCatching { wireJson.decodeFromString(SavedRun.serializer(), it) }.getOrNull()
     }
 
-    fun saveSession(session: Session) =
-        store.put(sessionKey(session.lessonId), wireJson.encodeToString(Session.serializer(), session))
+    fun startRun(who: String, saved: SavedRun) =
+        store.commit(mapOf(sessionKey(who, saved.session.lessonId) to encode(saved)))
 
-    fun clearSession(lessonId: String) = store.put(sessionKey(lessonId), null)
+    private fun encode(saved: SavedRun) = wireJson.encodeToString(SavedRun.serializer(), saved)
 
     /** Fala já dita que ainda não foi corrigida. */
-    fun heard(lessonId: String): String? = store.get("speech.$owner.$lessonId")
+    fun heard(who: String, lessonId: String): String? = store.get(speechKey(who, lessonId))
 
-    fun keepHeard(lessonId: String, transcript: String?) = store.put("speech.$owner.$lessonId", transcript)
+    fun keepHeard(who: String, lessonId: String, transcript: String?) =
+        store.put(speechKey(who, lessonId), transcript)
+
+    /** Grava a chave em ordem de hora e de chegada. */
+    private fun queued(who: String, event: SyncEvent): Pair<String, String> {
+        val key = "queue.$who.%013d-%06d-%s".format(clock().toEpochMilli(), sequence++, event.eventId)
+        return key to wireJson.encodeToString(Queued.serializer(), Queued(who == GUEST, event))
+    }
+
+    /**
+     * Tudo o que um passo muda, numa gravação só: a resposta, a conclusão, o XP de visitante e o
+     * andamento (ou o fim) da lição. Devolve o XP quando a lição termina sem conta.
+     */
+    fun record(who: String, courseId: String, next: SavedRun, version: String, answer: SyncEvent?): Int? {
+        val lessonId = next.session.lessonId
+        val changes = mutableMapOf<String, String?>(speechKey(who, lessonId) to null)
+        answer?.let { changes += queued(who, it) }
+        var xp: Int? = null
+        if (next.session.queue.isEmpty()) {
+            val occurredAt = now()
+            changes += queued(
+                who,
+                SyncEvent.LessonCompleted(eventId("${next.run}/completed"), lessonId, version, occurredAt),
+            )
+            if (who == GUEST) {
+                val day = Instant.parse(occurredAt).atZone(zone()).toLocalDate().toString()
+                val done = history()
+                xp = lessonXp(done, lessonId, day)
+                changes["guest.history"] =
+                    wireJson.encodeToString(historySerializer, done + GuestLesson(lessonId, courseId, day, xp))
+            }
+            changes[sessionKey(who, lessonId)] = null
+        } else {
+            changes[sessionKey(who, lessonId)] = encode(next)
+        }
+        store.commit(changes)
+        return xp
+    }
 
     // Fila de envio.
-
-    /** Grava antes de qualquer envio; a chave ordena por hora e ordem de chegada. */
-    fun enqueue(event: SyncEvent) {
-        val key = "queue.$owner.%013d-%06d-%s".format(clock().toEpochMilli(), sequence++, event.eventId)
-        store.put(key, wireJson.encodeToString(Queued.serializer(), Queued(owner == GUEST, event)))
-    }
 
     private fun queue(who: String) = store.keys("queue.$who.").sorted().mapNotNull { key ->
         store.get(key)?.let { saved ->
@@ -104,7 +158,7 @@ class Fluengo(
     suspend fun flush(): Boolean = sending.withLock {
         while (true) {
             val account = userId ?: return@withLock false
-            if (token == null) return@withLock false
+            val sent = token ?: return@withLock false
             val waiting = queue(account)
             if (waiting.isEmpty()) return@withLock true
             val guest = waiting.first().second.guest
@@ -118,12 +172,12 @@ class Fluengo(
                 api.sync(account, request)
             } catch (e: ApiException) {
                 // A fila fica: o mesmo eventId vai de novo, e o servidor não conta duas vezes.
-                if (e.code == "UNAUTHENTICATED") forgetSession()
+                if (e.code == "UNAUTHENTICATED") expire(sent)
                 return@withLock false
             }
             if (results.isEmpty()) return@withLock false
             // Na ordem do pedido; aplicado, repetido ou recusado, a resposta é definitiva.
-            batch.zip(results).forEach { (item, _) -> store.put(item.first, null) }
+            store.commit(batch.zip(results).associate { (item, _) -> item.first to null })
         }
         @Suppress("UNREACHABLE_CODE") false
     }
@@ -136,20 +190,9 @@ class Fluengo(
         runCatching { wireJson.decodeFromString(historySerializer, it) }.getOrNull()
     }.orEmpty()
 
-    /** XP de quem estuda sem conta; com conta, `null`: quem calcula é o servidor. */
-    fun completeLesson(courseId: String, lessonId: String, version: String): Int? {
-        val occurredAt = now()
-        enqueue(SyncEvent.LessonCompleted(eventId(), lessonId, version, occurredAt))
-        if (userId != null) return null
-        val day = Instant.parse(occurredAt).atZone(zone()).toLocalDate().toString()
-        val done = history()
-        val xp = lessonXp(done, lessonId, day)
-        store.put("guest.history", wireJson.encodeToString(historySerializer, done + GuestLesson(lessonId, courseId, day, xp)))
-        return xp
-    }
-
     suspend fun progress(courseId: String): CourseProgress {
         val account = userId
+        if (expired) throw ApiException(ApiException.Kind.SERVER, "UNAUTHENTICATED")
         if (account == null) {
             val done = history()
             val own = done.filter { it.courseId == courseId }
@@ -176,27 +219,30 @@ class Fluengo(
     suspend fun confirm(requestId: String, email: String, code: String, password: String) =
         adopt(api.confirm(requestId, email, code, password))
 
-    /** O que foi feito sem conta passa a ser desta, uma vez só. */
+    /** O que foi feito sem conta passa a ser desta, uma vez só e numa gravação só. */
     private fun adopt(response: SessionResponse) {
         val id = response.user.id
-        val wasGuest = userId == null
-        token = response.token ?: throw ApiException(ApiException.Kind.INVALID)
-        response.deviceToken?.let { device.knownDevice = it }
-        userId = id
-        email = response.user.email
-        if (!wasGuest) return
-        for (key in store.keys("queue.$GUEST.")) {
-            store.put("queue.$id." + key.removePrefix("queue.$GUEST."), store.get(key))
-            store.put(key, null)
-        }
-        for (prefix in listOf("lesson", "speech")) {
-            for (key in store.keys("$prefix.$GUEST.")) {
-                val mine = "$prefix.$id." + key.removePrefix("$prefix.$GUEST.")
-                if (store.get(mine) == null) store.put(mine, store.get(key))
-                store.put(key, null)
+        val fresh = response.token ?: throw ApiException(ApiException.Kind.INVALID)
+        val changes = mutableMapOf<String, String?>("account.id" to id, "account.email" to response.user.email)
+        if (userId == null) {
+            for (prefix in listOf("queue", "lesson", "speech")) {
+                for (key in store.keys("$prefix.$GUEST.")) {
+                    val mine = "$prefix.$id." + key.removePrefix("$prefix.$GUEST.")
+                    if (store.get(mine) == null) changes[mine] = store.get(key)
+                    changes[key] = null
+                }
             }
+            changes["guest.history"] = null
         }
-        store.put("guest.history", null)
+        store.commit(changes)
+        response.deviceToken?.let { device.knownDevice = it }
+        // Se o processo morrer antes daqui, a conta fica como sessão vencida e pede a senha.
+        token = fresh
+    }
+
+    /** Só a sessão que foi recusada; uma entrada nova no meio do caminho fica. */
+    private fun expire(refused: String) {
+        if (token == refused) token = null
     }
 
     private fun forgetSession() {
@@ -207,19 +253,19 @@ class Fluengo(
 
     /** Confere na abertura se a sessão guardada ainda vale. Sem rede, continua como está. */
     suspend fun validateSession() {
-        if (token == null) {
-            if (userId != null) forgetSession()
-            return
-        }
-        if (api.currentSession().user?.id != userId) forgetSession()
+        val sent = token ?: return
+        if (api.currentSession().user?.id != userId) expire(sent)
     }
 
+    /** Sair é escolha da pessoa: o que não subiu continua guardado em nome dela. */
     suspend fun logout() {
-        flush()
-        try {
-            api.logout()
-        } catch (e: ApiException) {
-            // O aparelho esquece a sessão mesmo sem resposta.
+        if (signedIn) {
+            flush()
+            try {
+                api.logout()
+            } catch (e: ApiException) {
+                // O aparelho esquece a sessão mesmo sem resposta.
+            }
         }
         forgetSession()
     }

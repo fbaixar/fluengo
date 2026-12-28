@@ -32,6 +32,9 @@ data class AccountUi(
     val error: String? = null,
     /** Pedido de cadastro à espera do código. */
     val requestId: String? = null,
+    /** A sessão venceu; `known` é o e-mail de quem estava. */
+    val expired: Boolean = false,
+    val known: String? = null,
 )
 
 class AccountActions(
@@ -64,9 +67,9 @@ private fun Field(
 }
 
 @Composable
-fun AccountScreen(state: AccountUi, actions: AccountActions) {
+fun AccountScreen(state: AccountUi, actions: AccountActions, extra: @Composable () -> Unit = {}) {
     var creating by rememberSaveable { mutableStateOf(false) }
-    var email by rememberSaveable { mutableStateOf("") }
+    var email by rememberSaveable { mutableStateOf(state.known.orEmpty()) }
     // Senha e código não vão para o estado salvo.
     var password by remember { mutableStateOf("") }
     var code by remember { mutableStateOf("") }
@@ -76,6 +79,7 @@ fun AccountScreen(state: AccountUi, actions: AccountActions) {
             Title(stringResource(R.string.account), centered = true)
             Text(stringResource(R.string.signed_as, state.email))
             PrimaryButton(stringResource(R.string.sign_out), actions.logout, enabled = !state.busy)
+            extra()
             return@Page
         }
         Title(stringResource(if (creating) R.string.sign_up else R.string.sign_in), centered = true)
@@ -96,6 +100,7 @@ fun AccountScreen(state: AccountUi, actions: AccountActions) {
                 "password",
             )
         }
+        if (state.expired) Status(stringResource(R.string.expired_text))
         state.error?.let { Status(it) }
         when {
             !creating -> PrimaryButton(
@@ -121,5 +126,7 @@ fun AccountScreen(state: AccountUi, actions: AccountActions) {
             creating = !creating
             actions.restart()
         })
+        if (state.expired) LinkButton(stringResource(R.string.sign_out), actions.logout)
+        extra()
     }
 }
