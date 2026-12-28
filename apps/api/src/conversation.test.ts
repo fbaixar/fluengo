@@ -304,6 +304,29 @@ describe('limites', () => {
     expect((await from('198.51.100.1', 4)).status).toBe(200);
   });
 
+  it('o resumo pedido com o turno ainda no ar espera o turno acabar', async () => {
+    let release = () => {};
+    const gate = new Promise<void>((resolve) => (release = resolve));
+    const fake = fakeProvider();
+    let calls = 0;
+    const app = await up({
+      conversation: {
+        ...fake,
+        turn: async (input, signal) => {
+          calls++;
+          await gate;
+          return fake.turn(input, signal);
+        },
+      },
+    });
+    const first = turn(app, body());
+    await vi.waitFor(() => expect(calls).toBe(1));
+    const end = summary(app, body());
+    setTimeout(release, 200);
+    expect((await end).status).toBe(200);
+    expect((await first).status).toBe(200);
+  });
+
   it('um pedido por vez na mesma chamada', async () => {
     let release = () => {};
     const gate = new Promise<void>((resolve) => (release = resolve));
