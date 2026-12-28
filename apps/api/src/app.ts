@@ -9,6 +9,10 @@ import { accountRoutes, bearerToken, cookieName, parseBody } from './account/rou
 import { createStore } from './account/store.ts';
 import type { Catalog, Entry } from './catalog.ts';
 import type { Config } from './config.ts';
+import { fakeProvider } from './conversation/fake.ts';
+import { geminiProvider } from './conversation/gemini.ts';
+import type { ConversationProvider } from './conversation/provider.ts';
+import { conversationRoutes } from './conversation/routes.ts';
 import type { Database } from './db/client.ts';
 import { HttpError } from './errors.ts';
 import type { Mail, Mailer } from './mail.ts';
@@ -31,6 +35,8 @@ export interface AppOptions {
   mailer: Mailer;
   catalog: Catalog;
   now?: () => Date;
+  /** Só os testes trocam; em uso normal sai da configuração. */
+  conversation?: ConversationProvider;
   logger?: FastifyServerOptions['logger'];
 }
 
@@ -166,6 +172,18 @@ export function buildApp(options: AppOptions) {
   });
   app.register(async (scope) => {
     progressRoutes(scope, { config, store, progress });
+  });
+
+  const { provider, apiKey, model } = config.conversation;
+  const ai =
+    options.conversation ??
+    (provider === 'fake'
+      ? fakeProvider()
+      : provider === 'gemini'
+        ? geminiProvider({ key: apiKey!, model })
+        : undefined);
+  app.register(async (scope) => {
+    conversationRoutes(scope, { config, catalog, provider: ai, now });
   });
 
   function cached<T>(request: FastifyRequest, reply: FastifyReply, found: Entry<T> | undefined) {

@@ -261,6 +261,7 @@ describe('contratos da API', () => {
       'NOT_OWNED',
       'WRONG_CATEGORY',
       'NAME_REFUSED',
+      'UNAVAILABLE',
     ]);
     const error = { error: { code: 'NOT_FOUND', message: 'Lição não encontrada.' } };
     expect(apiErrorSchema.parse(error)).toEqual(error);

@@ -1,6 +1,7 @@
 // Toda a configuração vem do ambiente e é conferida na partida.
 import { isIP } from 'node:net';
 import { join } from 'node:path';
+import { conversationPolicy } from '@fluengo/contracts';
 
 export interface SmtpConfig {
   host: string;
@@ -11,7 +12,19 @@ export interface SmtpConfig {
   auth?: { user: string; pass: string };
 }
 
+export interface ConversationConfig {
+  /** Sem provedor a chamada de voz fica desligada. */
+  provider: 'gemini' | 'fake' | undefined;
+  apiKey: string | undefined;
+  model: string;
+  dailyLimit: number;
+  ipLimit: number;
+  maxTurns: number;
+  timeoutMs: number;
+}
+
 export interface Config {
+  conversation: ConversationConfig;
   production: boolean;
   host: string;
   port: number;
@@ -74,6 +87,31 @@ function databaseUrl(value: string): string {
   return value;
 }
 
+function positive(env: Env, name: string, fallback: number, max: number): number {
+  const value = Number(env[name] || fallback);
+  if (!Number.isInteger(value) || value < 1 || value > max) {
+    fail(name, `deve ser um inteiro de 1 a ${max}`);
+  }
+  return value;
+}
+
+/** A chave nunca entra em mensagem de erro. O provedor falso é só para desenvolver. */
+function conversation(env: Env, production: boolean): ConversationConfig {
+  const asked = env.CONVERSATION_PROVIDER;
+  if (asked && asked !== 'fake') fail('CONVERSATION_PROVIDER', 'aceita só "fake"');
+  if (asked && production) fail('CONVERSATION_PROVIDER', 'não vale em produção');
+  const apiKey = env.GEMINI_API_KEY?.trim() || undefined;
+  return {
+    provider: asked ? 'fake' : apiKey ? 'gemini' : undefined,
+    apiKey,
+    model: env.GEMINI_MODEL || 'gemini-3.1-flash-lite',
+    dailyLimit: positive(env, 'CONVERSATION_DAILY_LIMIT', 200, 100_000),
+    ipLimit: positive(env, 'CONVERSATION_IP_LIMIT', 60, 100_000),
+    maxTurns: positive(env, 'CONVERSATION_MAX_TURNS', 20, conversationPolicy.maxTurns),
+    timeoutMs: positive(env, 'CONVERSATION_TIMEOUT_MS', 12_000, 60_000),
+  };
+}
+
 export function loadConfig(env: Env): Config {
   const production = env.NODE_ENV === 'production';
   const required = (name: string) => env[name] || fail(name, 'é obrigatória em produção');
@@ -107,5 +145,6 @@ export function loadConfig(env: Env): Config {
     origins: origins(env.APP_ORIGIN || devOrigins, production),
     trustProxy: trustProxy(env.TRUST_PROXY || 'false'),
     smtp,
+    conversation: conversation(env, production),
   };
 }

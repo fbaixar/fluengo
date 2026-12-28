@@ -23,6 +23,8 @@ export const errorCodeSchema = z.enum([
   'NOT_OWNED',
   'WRONG_CATEGORY',
   'NAME_REFUSED',
+  // Função desligada ou IA fora do ar (chamada de voz).
+  'UNAVAILABLE',
 ]);
 
 export const apiErrorSchema = z.strictObject({

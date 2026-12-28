@@ -1,0 +1,67 @@
+// Limites em memória, por processo: reiniciar a API zera. Basta para o protótipo.
+import { conversationPolicy } from '@fluengo/contracts';
+import type { ConversationConfig } from '../config.ts';
+import { HttpError } from '../errors.ts';
+
+/** Folga para a rede no fim dos cinco minutos. */
+const graceSeconds = 30;
+/** Depois disso a chamada é esquecida. */
+const forgetMs = 15 * 60 * 1000;
+const hourMs = 60 * 60 * 1000;
+
+interface Call {
+  started: number;
+  turns: number;
+  busy: boolean;
+  summaries: number;
+  summarized: boolean;
+}
+
+export type Kind = 'turn' | 'summary';
+
+const refuse = (message: string) => new HttpError('RATE_LIMITED', { message });
+
+export function createLimits(config: ConversationConfig, now: () => Date) {
+  const calls = new Map<string, Call>();
+  const ips = new Map<string, { since: number; count: number }>();
+  let day = '';
+  let today = 0;
+
+  /** Reserva um pedido à IA; `done(ok)` libera a chamada. */
+  return function reserve(kind: Kind, callId: string, ip: string) {
+    const time = now().getTime();
+    for (const [id, call] of calls) if (time - call.started > forgetMs) calls.delete(id);
+    for (const [id, window] of ips) if (time - window.since >= hourMs) ips.delete(id);
+    const date = now().toISOString().slice(0, 10);
+    if (date !== day) [day, today] = [date, 0];
+
+    const known = calls.get(callId);
+    const call = known ?? { started: time, turns: 0, busy: false, summaries: 0, summarized: false };
+    if (call.busy) throw refuse('Espere o Flui responder.');
+    if (kind === 'turn') {
+      const late = time - call.started > (conversationPolicy.maxSeconds + graceSeconds) * 1000;
+      if (late || call.summarized) throw refuse('O tempo desta chamada acabou.');
+      if (call.turns >= config.maxTurns) throw refuse('Esta chamada chegou ao fim.');
+    } else if (!known || call.summarized || call.summaries >= 3) {
+      throw refuse('Não há resumo a fazer para esta chamada.');
+    }
+    if (today >= config.dailyLimit) throw refuse('O Flui já conversou muito hoje. Volte amanhã.');
+    const window = ips.get(ip) ?? { since: time, count: 0 };
+    if (window.count >= config.ipLimit) throw refuse('Muitas conversas seguidas. Espere um pouco.');
+
+    today++;
+    window.count++;
+    ips.set(ip, window);
+    if (kind === 'turn') call.turns++;
+    else call.summaries++;
+    call.busy = true;
+    calls.set(callId, call);
+    return {
+      turnsLeft: config.maxTurns - call.turns,
+      done(ok: boolean) {
+        call.busy = false;
+        if (ok && kind === 'summary') call.summarized = true;
+      },
+    };
+  };
+}

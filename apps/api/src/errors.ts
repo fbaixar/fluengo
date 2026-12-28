@@ -18,6 +18,7 @@ const errors = {
   WRONG_CATEGORY: [409, 'Este item não serve para isso.'],
   NAME_REFUSED: [400, 'Que tal outro nome para o seu filhote?'],
   RATE_LIMITED: [429, 'Muitas tentativas. Espere um pouco e tente de novo.'],
+  UNAVAILABLE: [503, 'O Flui não consegue conversar agora. Tente de novo daqui a pouco.'],
   INTERNAL_ERROR: [500, 'Algo deu errado do nosso lado. Tente de novo.'],
 } as const satisfies Partial<Record<ErrorCode, readonly [number, string]>>;
 
