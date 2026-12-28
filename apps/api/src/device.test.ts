@@ -51,6 +51,7 @@ async function browser() {
     body: { client: 'web', ...info },
   });
   expect(reply.status).toBe(200);
+  visits.set(reply.cookie!, reply.body.visit);
   return { install: reply.cookie!, id: reply.body.deviceId as string };
 }
 async function android() {
@@ -59,9 +60,16 @@ async function android() {
     origin: null,
   });
   expect(reply.status).toBe(200);
-  return { token: reply.body.token as string, id: reply.body.deviceId as string };
+  const { token, deviceId, visit } = reply.body;
+  return { token: token as string, id: deviceId as string, visit: visit as string };
 }
 const asGuest = { 'x-fluengo-expected-user': 'guest' };
+/** A visita que cada navegador recebeu no último registro. */
+const visits = new Map<string, string>();
+const writingAsGuest = (install: string) => ({
+  ...asGuest,
+  'x-fluengo-visit': visits.get(install)!,
+});
 
 const done = (lessonId: string, eventId: string = randomUUID()) => ({
   eventId,
@@ -70,7 +78,11 @@ const done = (lessonId: string, eventId: string = randomUUID()) => ({
   occurredAt: new Date().toISOString(),
 });
 const guestLesson = (install: string, body = done(first)) =>
-  t.request('POST', '/progress/lessons', { body, cookie: install, headers: asGuest });
+  t.request('POST', '/progress/lessons', {
+    body,
+    cookie: install,
+    headers: writingAsGuest(install),
+  });
 const guestSummary = async (install: string) => {
   const reply = await t.request('GET', '/progress/summary', { cookie: install, headers: asGuest });
   expect(reply.status).toBe(200);
@@ -102,6 +114,7 @@ it('registra com id e token aleatórios e guarda só o hash, sem IP', async () =
   });
   expect(deviceRegistrationResponseSchema.parse(web.body)).toEqual({
     deviceId: web.body.deviceId,
+    visit: web.body.visit,
   });
   const set = web.headers.getSetCookie()[0]!;
   expect(set).toMatch(/^fluengo_install=dev_[\w-]{43};/);
@@ -201,7 +214,7 @@ it('ao criar a conta o progresso do visitante passa uma única vez', async () =>
   await t.request('PUT', '/flui/name', {
     body: { eventId: randomUUID(), occurredAt: new Date().toISOString(), name: 'Pipoca' },
     cookie: web.install,
-    headers: asGuest,
+    headers: writingAsGuest(web.install),
   });
   const asked = await t.request('POST', '/account/registration', {
     body: { email: 'ana@example.com' },
@@ -245,7 +258,14 @@ it('duas contas no mesmo aparelho não se misturam, e sair não devolve nada', a
   await t.request('DELETE', '/session', { cookie: `${ana}; ${web.install}` });
   expect((await guestSummary(web.install)).xp).toBe(0);
   // O reenvio do evento antigo como visitante não volta a valer.
-  await guestLesson(web.install, lesson);
+  expect(code(await guestLesson(web.install, lesson))).toEqual([409, 'ACCOUNT_CHANGED']);
+  // Nem com a visita nova: o identificador do evento já passou.
+  const reopened = await t.request('POST', '/device/registration', {
+    body: { client: 'web', ...info },
+    cookie: web.install,
+  });
+  visits.set(web.install, reopened.body.visit);
+  expect((await guestLesson(web.install, lesson)).status).toBe(200);
   expect((await guestSummary(web.install)).xp).toBe(0);
 
   const bia = await login('bia@example.com', web.install);
@@ -306,7 +326,7 @@ it('no Android o token vai como Bearer e, com conta, no cabeçalho próprio', as
     body: done(first),
     token: phone.token,
     origin: null,
-    headers: asGuest,
+    headers: { ...asGuest, 'x-fluengo-visit': phone.visit },
   });
   expect(guest.status).toBe(200);
   await account('ana@example.com');

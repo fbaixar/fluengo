@@ -2,14 +2,15 @@
 //
 // Todo pedido que grava trava a linha do usuário: os da mesma pessoa entram em fila, e o livro
 // lido depois da trava já tem o que o anterior gravou.
-import type {
-  CourseId,
-  LearnerLocale,
-  LedgerEntry,
-  Lesson,
-  Level,
-  SyncEvent,
-  Vocabulary,
+import {
+  visitHeader,
+  type CourseId,
+  type LearnerLocale,
+  type LedgerEntry,
+  type Lesson,
+  type Level,
+  type SyncEvent,
+  type Vocabulary,
 } from '@fluengo/contracts';
 import {
   buy,
@@ -42,6 +43,8 @@ import { and, asc, eq } from 'drizzle-orm';
 import type { Catalog } from '../catalog.ts';
 import type { Orm } from '../db/client.ts';
 import {
+  claimedVisits,
+  devices,
   events,
   lessonVersions,
   reviewCards,
@@ -78,6 +81,12 @@ export interface Outcome {
   receipt: Receipt;
   /** Só quando o evento rendeu estudo agora: alimenta a estatística. */
   studied?: { course: CourseId; lesson: boolean };
+}
+
+/** De que visita o pedido diz ser o que ele grava. */
+export interface Visit {
+  id: string | undefined;
+  guest: boolean;
 }
 
 interface Person {
@@ -445,7 +454,28 @@ export function createProgress(db: Orm, catalog: Catalog, now: () => Date) {
       .onConflictDoUpdate({ target: studyProfiles.userId, set: { timeZone } });
   }
 
-  function locked<T>(userId: string, work: (tx: Orm) => Promise<T>) {
+  /**
+   * Visitante só grava na visita em curso. Conta aceita a visita que passou para ela ou que não
+   * passou para ninguém, e recusa a de outra: o horário do aparelho não entra nesta conta.
+   */
+  async function checkVisit(tx: Orm, userId: string, { id, guest }: Visit) {
+    if (guest) {
+      if (!id) throw new HttpError('VALIDATION_FAILED', { fields: [visitHeader] });
+      const [device] = await tx
+        .select({ visit: devices.visitId })
+        .from(devices)
+        .where(eq(devices.guestId, userId));
+      if (device?.visit !== id) throw new HttpError('ACCOUNT_CHANGED');
+    } else if (id) {
+      const [claimed] = await tx
+        .select({ userId: claimedVisits.userId })
+        .from(claimedVisits)
+        .where(eq(claimedVisits.visitId, id));
+      if (claimed && claimed.userId !== userId) throw new HttpError('ACCOUNT_CHANGED');
+    }
+  }
+
+  function locked<T>(userId: string, visit: Visit, work: (tx: Orm) => Promise<T>) {
     return db.transaction(async (tx) => {
       const found = await tx
         .select({ id: users.id })
@@ -454,6 +484,8 @@ export function createProgress(db: Orm, catalog: Catalog, now: () => Date) {
         .for('update');
       // A conta foi excluída enquanto o pedido esperava.
       if (found.length === 0) throw new HttpError('UNAUTHENTICATED');
+      // Depois da trava: uma entrada em curso já terminou, e a visita nova está à vista.
+      await checkVisit(tx, userId, visit);
       return work(tx);
     });
   }
@@ -508,8 +540,8 @@ export function createProgress(db: Orm, catalog: Catalog, now: () => Date) {
     },
 
     /** Um evento; a recusa vira o erro da resposta. */
-    one(userId: string, event: SyncEvent, locale: LearnerLocale = 'pt-BR') {
-      return locked(userId, async (tx) => {
+    one(userId: string, visit: Visit, event: SyncEvent, locale: LearnerLocale = 'pt-BR') {
+      return locked(userId, visit, async (tx) => {
         const person = await load(tx, userId);
         const outcome = await apply(person, event, false);
         return { ...outcome, flui: fluiState(person.ledger, learningConfig, locale) };
@@ -522,10 +554,11 @@ export function createProgress(db: Orm, catalog: Catalog, now: () => Date) {
      */
     batch(
       userId: string,
+      visit: Visit,
       items: readonly (SyncEvent | undefined)[],
       options: { guest?: boolean | undefined; timeZone?: string | undefined },
     ) {
-      return locked(userId, async (tx) => {
+      return locked(userId, visit, async (tx) => {
         if (options.timeZone !== undefined) await setTimeZone(tx, userId, options.timeZone);
         const person = await load(tx, userId);
         const keepName = options.guest === true && fluiState(person.ledger).name !== null;
@@ -547,11 +580,11 @@ export function createProgress(db: Orm, catalog: Catalog, now: () => Date) {
       });
     },
 
-    setTimeZone: (userId: string, timeZone: string) =>
-      locked(userId, (tx) => setTimeZone(tx, userId, timeZone)),
+    setTimeZone: (userId: string, visit: Visit, timeZone: string) =>
+      locked(userId, visit, (tx) => setTimeZone(tx, userId, timeZone)),
 
-    setWeeklyGoal(userId: string, course: CourseId, days: number) {
-      return locked(userId, async (tx) => {
+    setWeeklyGoal(userId: string, visit: Visit, course: CourseId, days: number) {
+      return locked(userId, visit, async (tx) => {
         await tx
           .insert(weeklyGoals)
           .values({ userId, course, days })
