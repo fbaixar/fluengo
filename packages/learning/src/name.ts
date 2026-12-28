@@ -16,7 +16,7 @@ const messages: Record<NameProblem, string> = {
 
 const spanish: Record<NameProblem, string> = {
   length: 'Elige un nombre de 2 a 12 letras.',
-  characters: 'Usa solo letras y sepáralas con un espacio o un guion.',
+  characters: 'Usa solo letras. Entre ellas puede ir un espacio o un guion.',
   offensive: '¿Qué tal otro nombre para tu polluelo?',
   suffix: 'Escribe un nombre antes de "-Flui".',
 };
@@ -38,7 +38,11 @@ const offensive = new Set(
     'mierda pendejo pendeja cabron cabrona verga joder marica maricon gonorrea hijueputa hpta',
     'mierdas pendejos pendejas cabrones cabronas maricas maricones gonorreas hijueputas',
     'hijoputa hijaputa hijodeputa hijadeputa malparidos malparidas culeros culeras',
-    'malparido malparida culero coño chingar',
+    'hijoputas hijaputas hijosdeputa hijasdeputa',
+    'malparido malparida culero culera coño coños chingar vergas culo culos',
+    'guevon guevona guevones guevonas huevon huevona huevones huevonas',
+    'pirobo piroba pirobos pirobas mamaguevo mamaguevos mamahuevo mamahuevos',
+    'carechimba carechimbas',
   ]
     .join(' ')
     .split(' '),
@@ -69,8 +73,9 @@ export function parseFluiName(input: string, locale: LearnerLocale = 'pt-BR'): N
   const { min, max } = learningConfig.name;
   if (length < min || length > max) return refuse('length');
   const lower = name.toLowerCase();
-  // Com e sem acento: "coño" e "Cabrón" precisam bater, sempre por palavra inteira.
-  const words = [lower, stripAccents(lower)].flatMap((text) => {
+  // Preserve o ñ mesmo com vogais acentuadas: "cóño" é impróprio, "cono" é comida.
+  const withEnye = lower.split('ñ').map(stripAccents).join('ñ');
+  const words = [withEnye, stripAccents(lower)].flatMap((text) => {
     const parts = text.split(/[ -]/);
     return [...parts, parts.join('')];
   });
