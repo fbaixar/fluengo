@@ -1,0 +1,257 @@
+{
+  "id": "pt-BR-a1-u10-l03",
+  "unitId": "pt-BR-a1-u10",
+  "order": 3,
+  "title": "Responder a una invitación",
+  "goal": "Responde a una invitación, acepta o pide disculpa y confirma los detalles.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-BR-v292",
+      "target": "Adoraria",
+      "pt": "Me encantaría",
+      "example": "Adoraria ir ao cinema com você.",
+      "examplePt": "Me encantaría ir al cine contigo."
+    },
+    {
+      "id": "pt-BR-v293",
+      "target": "Mas não vou poder",
+      "pt": "Pero no voy a poder",
+      "example": "Adoraria ir, mas não vou poder.",
+      "examplePt": "Me encantaría ir, pero no voy a poder."
+    },
+    {
+      "id": "pt-BR-v294",
+      "target": "Posso levar alguém?",
+      "pt": "¿Puedo llevar a alguien?",
+      "example": "Posso levar alguém ao parque?",
+      "examplePt": "¿Puedo llevar a alguien al parque?"
+    },
+    {
+      "id": "pt-BR-v295",
+      "target": "Fico feliz",
+      "pt": "Me alegro",
+      "example": "Fico feliz que você vai!",
+      "examplePt": "¡Me alegro de que vayas!"
+    },
+    {
+      "id": "pt-BR-v296",
+      "target": "Conta comigo",
+      "pt": "Cuenta conmigo",
+      "example": "Pode contar comigo!",
+      "examplePt": "¡Puedes contar conmigo!"
+    },
+    {
+      "id": "pt-BR-v297",
+      "target": "Vou confirmar até quinta",
+      "pt": "Confirmo hasta el jueves",
+      "example": "Vou confirmar até quinta, pode ser?",
+      "examplePt": "Confirmo hasta el jueves, ¿puede ser?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Adoraria",
+      "pt": "Me encantaría",
+      "note": "«Adoraria» es me encantaría; suaviza la respuesta, sea para aceptar o para dar una mala noticia."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Mas não vou poder",
+      "pt": "Pero no voy a poder",
+      "note": "«Mas» es pero; «mas não vou poder» anuncia que no podrás ir."
+    },
+    {
+      "id": "s03",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Lívia",
+          "target": "Oi, Mateo! Você recebeu o meu convite?",
+          "pt": "¡Hola, Mateo! ¿Recibiste mi invitación?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Recebi, sim! Adoraria ir. Conta comigo!",
+          "pt": "¡Sí, la recibí! Me encantaría ir. ¡Cuenta conmigo!"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Que bom! Fico feliz. Você pode levar alguém?",
+          "pt": "¡Qué bien! Me alegro. ¿Puedes llevar a alguien?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Posso levar minha irmã? Ela adora parques.",
+          "pt": "¿Puedo llevar a mi hermana? A ella le encantan los parques."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Claro! Me confirma até quinta, pode ser?",
+          "pt": "¡Claro! Confírmame hasta el jueves, ¿puede ser?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Pode ser. Vou confirmar até quinta. Até lá!",
+          "pt": "Puede ser. Confirmo hasta el jueves. ¡Hasta entonces!"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "type": "listen",
+      "target": "Adoraria ir ao seu aniversário, mas não vou poder. Sinto muito.",
+      "prompt": "¿Qué tipo de respuesta es?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Acepta con entusiasmo."
+        },
+        {
+          "id": "b",
+          "text": "Rechaza con cortesía."
+        },
+        {
+          "id": "c",
+          "text": "Pide cambiar la hora."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Escucha la frase que va después de «mas».",
+      "explain": "«Mas não vou poder» muestra que no podrá ir; «adoraria» suaviza el rechazo y «sinto muito» lo hace con cortesía."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Posso levar alguém?",
+      "pt": "¿Puedo llevar a alguien?",
+      "note": "«Levar» es llevar; «alguém» es alguien."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Fico feliz",
+      "pt": "Me alegro",
+      "note": "«Fico feliz» es me alegro; se usa al recibir una buena noticia."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "Conta comigo",
+      "pt": "Cuenta conmigo",
+      "note": "«Conta comigo» es cuenta conmigo; confirma que la persona puede contar contigo."
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "Recibiste una invitación, quieres aceptar y confirmar tu presencia. ¿Qué dices?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mas não vou poder. Sinto muito."
+        },
+        {
+          "id": "b",
+          "text": "Fica para a próxima."
+        },
+        {
+          "id": "c",
+          "text": "Adoraria ir! Conta comigo!"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Acepta con entusiasmo y confirma que puedes ir.",
+      "explain": "«Adoraria ir! Conta comigo!» acepta y confirma la presencia; las otras opciones rechazan o dejan el plan para otra ocasión."
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "Vou confirmar até quinta",
+      "pt": "Confirmo hasta el jueves",
+      "note": "«Até quinta» es hasta el jueves; sirve para marcar un plazo para confirmar."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "Me encantaría ir. ¿Puedo llevar a alguien?",
+      "tokens": [
+        "alguém",
+        "Adoraria",
+        "levar",
+        "ir",
+        "Posso"
+      ],
+      "answers": [
+        [
+          "Adoraria",
+          "ir",
+          "Posso",
+          "levar",
+          "alguém"
+        ]
+      ],
+      "hint": "Empieza por «Adoraria ir» y termina preguntando si puedes llevar a alguien.",
+      "explain": "«Adoraria ir. Posso levar alguém?» es me encantaría ir, ¿puedo llevar a alguien?; «adoraria» suaviza la respuesta."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "Escribe en portugués: «Me encantaría ir, pero no voy a poder».",
+      "accepted": [
+        "Adoraria ir, mas não vou poder.",
+        "Eu adoraria ir, mas não vou poder.",
+        "Adoraria ir, mas não vou poder ir.",
+        "Eu adoraria ir, mas não vou poder ir."
+      ],
+      "hint": "Usa «adoraria ir» + «mas não vou poder».",
+      "explain": "«Adoraria ir, mas não vou poder» es me encantaría ir, pero no voy a poder; «mas» es pero."
+    },
+    {
+      "id": "s12",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Adoraria",
+          "pt": "Me encantaría"
+        },
+        {
+          "target": "Mas não vou poder",
+          "pt": "Pero no voy a poder"
+        },
+        {
+          "target": "Posso levar alguém?",
+          "pt": "¿Puedo llevar a alguien?"
+        },
+        {
+          "target": "Fico feliz",
+          "pt": "Me alegro"
+        },
+        {
+          "target": "Conta comigo",
+          "pt": "Cuenta conmigo"
+        }
+      ],
+      "hint": "Relaciona cada expresión con su significado.",
+      "explain": "«Adoraria» es me encantaría y «conta comigo» es cuenta conmigo; úsalas para aceptar o suavizar una respuesta."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Invitar y responder por mensaje en Brasil",
+      "body": "En mensajes es común responder «adoraria ir!», «conta comigo!» o «mas não vou poder, sinto muito». «Me avisa» y «me confirma até quinta» piden confirmación; «até quinta» marca el plazo para confirmar."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Adoraria ir ao seu aniversário. Posso levar alguém? Conta comigo!",
+      "pt": "Me encantaría ir a tu cumpleaños. ¿Puedo llevar a alguien? ¡Cuenta conmigo!",
+      "hint": "Haz que la o final de «adoraria» y «conta» suene como u; la nasal de «alguém» cae al final.",
+      "explain": "Las o finales suenan como u; en «alguém» la vocal nasal es el diptongo final «ém», pronunciado con la boca nasal."
+    }
+  ]
+}

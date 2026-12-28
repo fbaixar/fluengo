@@ -1,0 +1,235 @@
+{
+  "id": "pt-BR-a1-u10-l02",
+  "unitId": "pt-BR-a1-u10",
+  "order": 2,
+  "title": "Reagendar",
+  "goal": "Lee una invitación, entiende una disculpa y propone otra fecha.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-BR-v286",
+      "target": "Não vou poder ir",
+      "pt": "No voy a poder ir",
+      "example": "Desculpa, não vou poder ir.",
+      "examplePt": "Perdón, no voy a poder ir."
+    },
+    {
+      "id": "pt-BR-v287",
+      "target": "Sinto muito",
+      "pt": "Lo siento mucho",
+      "example": "Sinto muito, tive um imprevisto.",
+      "examplePt": "Lo siento mucho, tuve un imprevisto."
+    },
+    {
+      "id": "pt-BR-v288",
+      "target": "Tive um imprevisto",
+      "pt": "Tuve un imprevisto",
+      "example": "Não vou poder ir: tive um imprevisto.",
+      "examplePt": "No voy a poder ir: tuve un imprevisto."
+    },
+    {
+      "id": "pt-BR-v289",
+      "target": "A gente remarca?",
+      "pt": "¿Lo reprogramamos?",
+      "example": "A gente remarca para domingo?",
+      "examplePt": "¿Lo reprogramamos para el domingo?"
+    },
+    {
+      "id": "pt-BR-v290",
+      "target": "Pode ser no domingo?",
+      "pt": "¿Puede ser el domingo?",
+      "example": "Pode ser no domingo à tarde?",
+      "examplePt": "¿Puede ser el domingo por la tarde?"
+    },
+    {
+      "id": "pt-BR-v291",
+      "target": "Fica para a próxima",
+      "pt": "Queda para la próxima",
+      "example": "Hoje não dá. Fica para a próxima.",
+      "examplePt": "Hoy no se puede. Queda para la próxima."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Não vou poder ir",
+      "pt": "No voy a poder ir",
+      "note": "«Vou poder» es voy a poder; «não vou poder ir» es no voy a poder ir."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Sinto muito",
+      "pt": "Lo siento mucho",
+      "note": "«Sinto muito» es lo siento mucho; sirve para disculparse."
+    },
+    {
+      "id": "s03",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Mateo",
+          "target": "Lívia, desculpa. Não vou poder ir no sábado. Tive um imprevisto.",
+          "pt": "Lívia, perdón. No voy a poder ir el sábado. Tuve un imprevisto."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Tudo bem, Mateo.",
+          "pt": "Está bien, Mateo."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Sinto muito. A gente remarca? Pode ser no domingo à tarde?",
+          "pt": "Lo siento mucho. ¿Lo reprogramamos? ¿Puede ser el domingo por la tarde?"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Pode ser! No domingo eu estou livre. Fica para o domingo, então?",
+          "pt": "¡Puede ser! El domingo estoy libre. ¿Queda para el domingo, entonces?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Fica! Muito obrigado.",
+          "pt": "¡Queda! Muchas gracias."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "De nada. Até domingo!",
+          "pt": "De nada. ¡Hasta el domingo!"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "type": "listen",
+      "target": "Não vou poder ir no sábado. Tive um imprevisto.",
+      "prompt": "¿Por qué no puede ir la persona?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Porque tuvo un imprevisto."
+        },
+        {
+          "id": "b",
+          "text": "Porque va a llover el sábado."
+        },
+        {
+          "id": "c",
+          "text": "Porque se mudó de casa."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha la frase que va después de «tive».",
+      "explain": "«Tive um imprevisto» es tuve un imprevisto; no se habla de lluvia ni de mudanza."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Tive um imprevisto",
+      "pt": "Tuve un imprevisto",
+      "note": "«Tive» es tuve; «imprevisto» es imprevisto."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "A gente remarca?",
+      "pt": "¿Lo reprogramamos?",
+      "note": "En Brasil «a gente remarca?» es una forma informal de proponer cambiar la fecha."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "«Não vou poder» y «a gente remarca?»",
+      "body": "Para avisar que no podrás ir: «não vou poder ir». «A gente remarca?» es ¿lo reprogramamos? (informal); con «nós» sería «nós remarcamos?». «Pode ser no domingo?» propone otro día; «fica para a próxima» deja el plan para otra ocasión."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "Pode ser no domingo?",
+      "pt": "¿Puede ser el domingo?",
+      "note": "Propone el domingo como nueva fecha."
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "Fica para a próxima",
+      "pt": "Queda para la próxima",
+      "note": "Se usa cuando un plan no se puede hacer y se deja para otra vez."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "No vas a poder ir al cumpleaños. ¿Qué mensaje es más natural?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fica para a próxima. Pode ser?"
+        },
+        {
+          "id": "b",
+          "text": "Desculpa, não vou poder ir. Tive um imprevisto. Sinto muito."
+        },
+        {
+          "id": "c",
+          "text": "Tudo bem, eu vou!"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Disculpa, explica el motivo y no pide que la otra persona vaya por ti.",
+      "explain": "«Desculpa, não vou poder ir. Tive um imprevisto. Sinto muito» se disculpa, explica el motivo y expresa pesar; las otras opciones no piden disculpas o dicen lo contrario."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "Lo siento, no voy a poder ir. ¿Lo reprogramamos?",
+      "tokens": [
+        "vou",
+        "A",
+        "Sinto",
+        "ir",
+        "poder",
+        "gente",
+        "muito",
+        "não",
+        "remarca"
+      ],
+      "answers": [
+        [
+          "Sinto",
+          "muito",
+          "não",
+          "vou",
+          "poder",
+          "ir",
+          "A",
+          "gente",
+          "remarca"
+        ]
+      ],
+      "hint": "Empieza por la disculpa y termina con la propuesta de cambiar la fecha.",
+      "explain": "«Sinto muito, não vou poder ir. A gente remarca?» es lo siento, no voy a poder ir, ¿lo reprogramamos?"
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Escribe en portugués: «¿Puede ser el domingo?».",
+      "accepted": [
+        "Pode ser no domingo?",
+        "Pode ser domingo?"
+      ],
+      "hint": "Usa «pode ser» + «no domingo».",
+      "explain": "«Pode ser no domingo?» es ¿puede ser el domingo?; con días de la semana usamos «no» o «na»: no domingo, na sexta."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Desculpa, não vou poder ir no sábado. Tive um imprevisto. A gente remarca?",
+      "pt": "Perdón, no voy a poder ir el sábado. Tuve un imprevisto. ¿Lo reprogramamos?",
+      "hint": "Haz que la o final de «vou» e «imprevisto» suene como u y pronuncia «imprevisto» con la sílaba tónica en «vis».",
+      "explain": "«Imprevisto» lleva la sílaba tónica en «vis»: im-pre-VIS-to; la o final de «vou» e «imprevisto» suena como u."
+    }
+  ]
+}
