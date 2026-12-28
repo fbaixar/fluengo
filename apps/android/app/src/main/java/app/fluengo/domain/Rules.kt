@@ -30,7 +30,18 @@ private fun verdict(ok: Boolean) = if (ok) Grade.CORRECT else Grade.INCORRECT
 private val englishWord = Regex("""[\p{L}\p{M}\p{N}]+(?:'[\p{L}\p{M}\p{N}]+)*""")
 private val sSubjects = setOf("it", "he", "she", "that", "there", "here", "what", "where", "who", "how")
 private val dSubjects = setOf("i", "you", "he", "she", "it", "we", "they")
-private val suffixes = mapOf("'m" to "am", "'re" to "are", "'ve" to "have", "'ll" to "will", "n't" to "not")
+private val suffixes = mapOf("'m" to "am", "'re" to "are", "'ve" to "have", "'ll" to "will")
+
+// Só contrações que existem: "I cann't", "he'm" e "she've" continuam erradas.
+private val bases = mapOf(
+    "'m" to setOf("i"),
+    "'re" to setOf("you", "we", "they", "there", "what", "where", "who", "how"),
+    "'ve" to setOf("i", "you", "we", "they", "who", "would", "could", "should", "might", "must"),
+)
+private val negatives = listOf(
+    "do", "does", "did", "is", "are", "was", "were", "have", "has", "had",
+    "would", "could", "should", "must", "might", "need",
+).associateBy { "${it}n't" } + mapOf("can't" to "can", "won't" to "will")
 
 private val skipped = setOf(
     "not", "already", "just", "never", "ever", "always", "also", "recently",
@@ -57,17 +68,16 @@ private fun expandEnglish(value: String): List<String> {
                 suffix == "'d" && base in dSubjects -> tail.add(0, suffix)
                 word == "let's" -> tail.add(0, "us")
                 else -> {
-                    val negative = word.endsWith("n't")
-                    val auxiliary = suffixes[if (negative) "n't" else suffix] ?: break
-                    tail.add(0, auxiliary)
-                    if (negative) {
-                        word = when (word) {
-                            "can't" -> "can"
-                            "won't" -> "will"
-                            else -> word.dropLast(3)
-                        }
+                    val verb = negatives[word]
+                    if (verb != null) {
+                        tail.add(0, "not")
+                        word = verb
                         break
                     }
+                    val auxiliary = suffixes[suffix] ?: break
+                    val allowed = bases[suffix]
+                    if (allowed != null && base !in allowed && base !in negatives) break
+                    tail.add(0, auxiliary)
                 }
             }
             word = base
@@ -81,10 +91,10 @@ private fun expandEnglish(value: String): List<String> {
         expanded.addAll(tail)
     }
     return expanded.mapIndexed { i, word ->
-        val next = expanded.drop(i + 1).firstOrNull { it !in skipped }
+        fun next() = expanded.drop(i + 1).firstOrNull { it !in skipped }
         when (word) {
-            "'s" -> if (next in hasBefore) "has" else "is"
-            "'d" -> if (next in hadBefore) "had" else "would"
+            "'s" -> if (next() in hasBefore) "has" else "is"
+            "'d" -> if (next() in hadBefore) "had" else "would"
             else -> word
         }
     }

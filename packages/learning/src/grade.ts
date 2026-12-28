@@ -12,7 +12,19 @@ const suffixes = new Map([
   ["'re", 'are'],
   ["'ve", 'have'],
   ["'ll", 'will'],
-  ["n't", 'not'],
+]);
+// Só contrações que existem: "I cann't", "he'm" e "she've" continuam erradas.
+const bases = new Map([
+  ["'m", new Set(['i'])],
+  ["'re", new Set('you we they there what where who how'.split(' '))],
+  ["'ve", new Set('i you we they who would could should might must'.split(' '))],
+]);
+const negatives = new Map([
+  ...'do does did is are was were have has had would could should must might need'
+    .split(' ')
+    .map((verb): [string, string] => [`${verb}n't`, verb]),
+  ["can't", 'can'],
+  ["won't", 'will'],
 ]);
 
 const skipped = new Set(
@@ -41,14 +53,16 @@ function expandEnglish(value: string): string[] {
       else if (suffix === "'d" && dSubjects.has(base)) tail.unshift(suffix);
       else if (word === "let's") tail.unshift('us');
       else {
-        const negative = word.endsWith("n't");
-        const auxiliary = suffixes.get(negative ? "n't" : suffix);
-        if (!auxiliary) break;
-        tail.unshift(auxiliary);
-        if (negative) {
-          word = word === "can't" ? 'can' : word === "won't" ? 'will' : word.slice(0, -3);
+        const verb = negatives.get(word);
+        if (verb) {
+          tail.unshift('not');
+          word = verb;
           break;
         }
+        const auxiliary = suffixes.get(suffix);
+        const allowed = bases.get(suffix);
+        if (!auxiliary || (allowed && !allowed.has(base) && !negatives.has(base))) break;
+        tail.unshift(auxiliary);
       }
       word = base;
     }
