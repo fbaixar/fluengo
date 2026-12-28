@@ -2,6 +2,7 @@ import { z } from 'zod';
 import * as account from './account.ts';
 import * as catalog from './catalog.ts';
 import * as conversation from './conversation.ts';
+import * as device from './device.ts';
 import * as progress from './progress.ts';
 import * as placement from './placement.ts';
 import * as story from './story.ts';
@@ -74,6 +75,49 @@ const routes = {
   },
   logout: { method: 'DELETE', path: '/session', request: null, response: null },
   logoutAll: { method: 'DELETE', path: '/sessions', request: null, response: null },
+  registerDevice: {
+    method: 'POST',
+    path: '/device/registration',
+    request: device.deviceRegistrationRequestSchema,
+    response: device.deviceRegistrationResponseSchema,
+  },
+  rotateDeviceToken: {
+    method: 'POST',
+    path: '/device/token',
+    request: null,
+    response: device.deviceTokenResponseSchema,
+  },
+  forgetDevice: { method: 'DELETE', path: '/device', request: null, response: null },
+  exportDevice: {
+    method: 'GET',
+    path: '/device/export',
+    request: null,
+    response: device.deviceExportResponseSchema,
+  },
+  deviceConsent: {
+    method: 'GET',
+    path: '/device/consent',
+    request: null,
+    response: device.deviceConsentResponseSchema,
+  },
+  setDeviceConsent: {
+    method: 'PUT',
+    path: '/device/consent',
+    request: device.deviceConsentRequestSchema,
+    response: device.deviceConsentResponseSchema,
+  },
+  accountDevices: {
+    method: 'GET',
+    path: '/account/devices',
+    request: null,
+    response: device.accountDevicesResponseSchema,
+  },
+  disconnectDevice: {
+    method: 'DELETE',
+    path: '/account/devices/:deviceId',
+    request: null,
+    response: null,
+  },
   courses: {
     method: 'GET',
     path: '/courses',
