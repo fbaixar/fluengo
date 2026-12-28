@@ -1,0 +1,349 @@
+// Casos de paridade com o aplicativo Android (apps/android). O que ele repete em Kotlin é provado
+// contra este arquivo, gerado daqui: se a regra ou o formato mudar em TypeScript, este teste falha;
+// se o arquivo for regerado sem o Kotlin acompanhar, o teste do Kotlin falha.
+// Para regerar: UPDATE_PARITY=1 npx vitest run packages/learning/src/parity.test.ts
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import {
+  apiErrorSchema,
+  apiRoutes,
+  lessonSchema,
+  type Answer,
+  type Step,
+} from '@fluengo/contracts';
+import { sampleSteps } from '@fluengo/contracts/fixtures';
+import { expect, it } from 'vitest';
+import { learningConfig } from './config.ts';
+import { gradeStep } from './grade.ts';
+import { recordStudy, type StudyEvent } from './progress.ts';
+import { resumeSession, startSession, submit, type Submission } from './session.ts';
+import { stageFor } from './stage.ts';
+import { normalize, stripAccents } from './text.ts';
+
+const file = join(import.meta.dirname, '../../../apps/android/parity/cases.json');
+const version = 'a'.repeat(64);
+const uuid = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
+const at = '2026-03-10T12:00:00.000Z';
+
+const texts = [
+  '',
+  '   ',
+  'Hello!',
+  "I'm Ana.",
+  'I’m ‘Ana’ `ok´',
+  '  Good   morning, Ana?! ',
+  'Ça vai? São João',
+  'Cafe\u0301 com leite',
+  '¿Cómo estás?',
+  'ÀÉÎÕÜ Ñ ç',
+  'e-mail / twenty-one',
+  '7:30 p.m. — R$ 2,50',
+  'İstanbul ΣΟΦΟΣ',
+  'emoji 😀 fim',
+  '½ ² Ⅻ ３',
+  'tab\there\nnew line',
+];
+
+const s = sampleSteps;
+const step = (value: unknown) => value as Step;
+const typed = { ...s.type, accepted: ['São Paulo', 'good morning'] };
+const ordered = {
+  ...s.order,
+  tokens: ['Está', 'bien', 'muy', 'muy', 'Sí,'],
+  answers: [['Sí,', 'está', 'muy', 'bien']],
+};
+
+const grades: [course: 'en' | 'es-CO' | 'pt-BR', step: Step, answer: Answer][] = [
+  ['en', step(s.choose), { type: 'choose', optionId: 'a' }],
+  ['en', step(s.choose), { type: 'choose', optionId: 'b' }],
+  ['en', step(s.listen), { type: 'listen', optionId: 'b' }],
+  ['en', step(s.listen), { type: 'listen', optionId: 'a' }],
+  ['en', step(s.order), { type: 'order', tokens: ['I', 'am', 'Ana'] }],
+  ['en', step(s.order), { type: 'order', tokens: ["I'm", 'Ana'] }],
+  ['en', step(s.order), { type: 'order', tokens: ['Ana', 'am', 'I'] }],
+  ['en', step(s.order), { type: 'order', tokens: ['I', 'am', 'Ana', 'Ana'] }],
+  ['en', step(s.order), { type: 'order', tokens: ['I', 'am', 'Bia'] }],
+  ['es-CO', step(ordered), { type: 'order', tokens: ['Sí,', 'Está', 'muy', 'bien'] }],
+  ['es-CO', step(ordered), { type: 'order', tokens: ['Sí,', 'Está', 'bien'] }],
+  ['es-CO', step(ordered), { type: 'order', tokens: ['Sí,', 'Está', 'muy', 'muy', 'bien'] }],
+  ['en', step(s.type), { type: 'type', text: 'Hello.' }],
+  ['en', step(s.type), { type: 'type', text: ' HI ' }],
+  ['en', step(s.type), { type: 'type', text: 'héllo' }],
+  ['en', step(s.type), { type: 'type', text: 'hell o' }],
+  ['en', step(s.type), { type: 'type', text: '?!' }],
+  ['pt-BR', step(typed), { type: 'type', text: 'sao paulo' }],
+  ['pt-BR', step(typed), { type: 'type', text: 'São  Paulo!' }],
+  ['en', step(s.match), { type: 'match', pairs: s.match.pairs }],
+  ['en', step(s.match), { type: 'match', pairs: [...s.match.pairs].reverse() }],
+  ['en', step(s.match), { type: 'match', pairs: s.match.pairs.slice(0, 2) }],
+  [
+    'en',
+    step(s.match),
+    { type: 'match', pairs: [...s.match.pairs.slice(0, 2), { target: 'thanks', pt: 'olá' }] },
+  ],
+  ['en', step(s.speak), { type: 'speak', skipped: true }],
+];
+
+const lesson = lessonSchema.parse({
+  id: 'en-pre-a1-u01-l01',
+  unitId: 'en-pre-a1-u01',
+  order: 1,
+  title: 'Cumprimentos',
+  goal: 'Dizer olá.',
+  minutes: 4,
+  review: 'ai-reviewed',
+  vocabulary: [
+    { id: 'hello', target: 'hello', pt: 'olá', example: 'Hello!', examplePt: 'Olá!' },
+  ],
+  steps: Object.values(sampleSteps),
+});
+
+/** Cada roteiro diz o que o aluno fez; o resto é o que as regras respondem. */
+const scripts: Record<string, Submission[]> = {
+  'tudo certo de primeira': [
+    'seen',
+    'seen',
+    'seen',
+    'correct',
+    'correct',
+    'accent',
+    'correct',
+    'correct',
+    'correct',
+  ],
+  'pista, acerto e volta no fim': [
+    'seen',
+    'seen',
+    'seen',
+    'incorrect',
+    'correct',
+    'correct',
+    'correct',
+    'correct',
+    'correct',
+    'correct',
+    'correct',
+  ],
+  'duas erradas mostram a explicação e o item volta uma vez': [
+    'seen',
+    'seen',
+    'seen',
+    'incorrect',
+    'incorrect',
+    'correct',
+    'correct',
+    'correct',
+    'correct',
+    'skipped',
+    'incorrect',
+    'incorrect',
+  ],
+  'pular a fala depois de errar não pesa': [
+    'seen',
+    'seen',
+    'seen',
+    'correct',
+    'correct',
+    'correct',
+    'correct',
+    'correct',
+    'incorrect',
+    'skipped',
+  ],
+};
+
+function session(submissions: Submission[]) {
+  let current = startSession(lesson, version);
+  return submissions.map((grade) => {
+    const stepId = current.queue[0]!;
+    const next = submit(lesson, current, stepId, grade);
+    current = next.session;
+    return { stepId, grade, feedback: next.feedback, session: current };
+  });
+}
+
+const resumes = [
+  { name: 'salva e válida', saved: { ...startSession(lesson, version), queue: ['s04', 's05'] } },
+  { name: 'outra versão', saved: { ...startSession(lesson, 'b'.repeat(64)), queue: ['s04'] } },
+  { name: 'outra lição', saved: { ...startSession(lesson, version), lessonId: 'x', queue: [] } },
+  { name: 'passo que não existe', saved: { ...startSession(lesson, version), queue: ['s99'] } },
+].map((item) => ({ ...item, queue: resumeSession(lesson, version, item.saved).queue }));
+
+/** XP de quem estuda sem conta: primeira vez, repetição e o limite de repetições por dia. */
+function guestXp() {
+  const plan = [
+    ['l1', '2026-03-10'],
+    ['l1', '2026-03-10'],
+    ['l1', '2026-03-10'],
+    ['l2', '2026-03-10'],
+    ['l1', '2026-03-10'],
+    ['l1', '2026-03-10'],
+    ['l2', '2026-03-10'],
+    ['l1', '2026-03-11'],
+  ] as const;
+  let ledger: Parameters<typeof recordStudy>[0] = [];
+  return plan.map(([lessonId, day], index) => {
+    const event: StudyEvent = {
+      kind: 'lesson',
+      eventId: uuid(index),
+      occurredAt: `${day}T12:00:00.000Z`,
+      course: 'en',
+      lessonId,
+    };
+    const result = recordStudy(ledger, event, { timeZone: 'UTC', units: [], items: [] });
+    if (!result.ok) throw new Error('conflito');
+    ledger = result.ledger;
+    return { lessonId, day, xp: 'xp' in result.entry ? result.entry.xp : 0 };
+  });
+}
+
+const stages = [0, 19, 20, 299, 300, 899, 900, 1999, 2000, 9999].flatMap((xp) =>
+  [false, true].map((hatched) => ({ xp, hatched, stage: stageFor(xp, hatched) })),
+);
+
+const user = { id: 'u1', email: 'ana@example.com', role: 'user' };
+const course = { id: 'en', title: 'Inglês', from: 'pt-BR', locale: 'en-US', levels: ['pre-a1'] };
+const summary = {
+  id: lesson.id,
+  order: 1,
+  title: lesson.title,
+  goal: lesson.goal,
+  minutes: 4,
+  review: 'ai-reviewed',
+};
+const answers = grades.filter(([name]) => name === 'en').map(([, , answer]) => answer);
+const syncRequest = {
+  guest: true,
+  timeZone: 'America/Sao_Paulo',
+  events: [
+    ...[...answers, { type: 'speak', transcript: 'Nice to meet you' }].map((answer, n) => ({
+      kind: 'answer',
+      eventId: uuid(n),
+      lessonId: lesson.id,
+      lessonVersion: version,
+      stepId: 's04',
+      answer,
+      occurredAt: at,
+    })),
+    {
+      kind: 'lessonCompleted',
+      eventId: uuid(99),
+      lessonId: lesson.id,
+      lessonVersion: version,
+      occurredAt: at,
+    },
+  ],
+};
+
+/** O que passa pelo fio: cada amostra é conferida pelo contrato antes de ir para o arquivo. */
+function wire() {
+  const r = apiRoutes;
+  return {
+    courses: r.courses.response.parse({ courses: [course] }),
+    course: r.course.response.parse({
+      course,
+      units: [
+        {
+          id: lesson.unitId,
+          course: 'en',
+          level: 'pre-a1',
+          order: 1,
+          title: 'Boas-vindas',
+          goal: 'Cumprimentar.',
+          lessons: [summary],
+        },
+      ],
+    }),
+    lesson: r.lesson.response.parse({ lesson, version }),
+    session: r.login.response.parse({ user, token: 't'.repeat(43), deviceToken: 'd'.repeat(43) }),
+    currentSession: r.currentSession.response.parse({ user: null }),
+    codeRequested: r.requestRegistration.response.parse({
+      expiresInSeconds: 900,
+      requestId: 'r'.repeat(43),
+    }),
+    progress: r.progress.response.parse({
+      course: 'en',
+      level: 'pre-a1',
+      xp: 20,
+      studyDays: 1,
+      weeklyGoal: 3,
+      daysThisWeek: 1,
+      completedLessonIds: [lesson.id],
+      nextAchievements: [{ id: 'cinco-licoes', title: '5 lições', current: 1, target: 5 }],
+    }),
+    flui: r.flui.response.parse({
+      xp: 20,
+      seeds: 10,
+      stage: 'filhote',
+      name: null,
+      displayName: 'Meu-Flui',
+      affection: 0,
+      reactions: [],
+      owned: [],
+      food: {},
+      wearing: {},
+    }),
+    syncResponse: r.sync.response.parse({
+      results: [
+        { eventId: uuid(1), status: 'applied' },
+        { eventId: uuid(2), status: 'duplicate' },
+        { eventId: '', status: 'rejected', code: 'LESSON_CHANGED' },
+      ],
+    }),
+    error: apiErrorSchema.parse({
+      error: { code: 'INVALID_CREDENTIALS', message: 'E-mail ou senha não conferem.' },
+    }),
+    loginRequest: r.login.request.parse({
+      email: 'ana@example.com',
+      password: 'senha-segura-1',
+      client: 'android',
+    }),
+    codeRequest: r.requestRegistration.request.parse({ email: 'ana@example.com' }),
+    confirmRequest: r.confirmRegistration.request.parse({
+      requestId: 'r'.repeat(43),
+      email: 'ana@example.com',
+      code: '012345',
+      password: 'senha-segura-1',
+      client: 'android',
+    }),
+    speechRequest: r.gradeSpeech.request.parse({
+      lessonId: lesson.id,
+      lessonVersion: version,
+      stepId: 's09',
+      transcript: 'Nice to meet you',
+    }),
+    speechResponse: r.gradeSpeech.response.parse({ result: 'correct' }),
+    syncRequest: r.sync.request.parse(syncRequest),
+  };
+}
+
+const cases = () => ({
+  attempts: learningConfig.lesson.attempts,
+  text: texts.map((input) => ({
+    input,
+    normalize: normalize(input),
+    stripAccents: stripAccents(input),
+  })),
+  grades: grades.map(([name, item, answer]) => ({
+    step: item,
+    answer,
+    result: gradeStep(item, answer, name),
+  })),
+  sessions: Object.entries(scripts).map(([name, submissions]) => ({
+    name,
+    steps: session(submissions),
+  })),
+  resumes,
+  guestXp: guestXp(),
+  stages,
+  wire: wire(),
+});
+
+it('os casos do aplicativo Android batem com as regras e os contratos de hoje', () => {
+  const current = `${JSON.stringify(cases(), null, 2)}\n`;
+  if (process.env.UPDATE_PARITY) {
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, current);
+  }
+  expect(readFileSync(file, 'utf8').replaceAll('\r\n', '\n')).toBe(current);
+});

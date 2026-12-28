@@ -1,0 +1,3025 @@
+{
+  "attempts": 2,
+  "text": [
+    {
+      "input": "",
+      "normalize": "",
+      "stripAccents": ""
+    },
+    {
+      "input": "   ",
+      "normalize": "",
+      "stripAccents": "   "
+    },
+    {
+      "input": "Hello!",
+      "normalize": "hello",
+      "stripAccents": "Hello!"
+    },
+    {
+      "input": "I'm Ana.",
+      "normalize": "im ana",
+      "stripAccents": "I'm Ana."
+    },
+    {
+      "input": "I’m ‘Ana’ `ok´",
+      "normalize": "im ana ok",
+      "stripAccents": "I’m ‘Ana’ `ok´"
+    },
+    {
+      "input": "  Good   morning, Ana?! ",
+      "normalize": "good morning ana",
+      "stripAccents": "  Good   morning, Ana?! "
+    },
+    {
+      "input": "Ça vai? São João",
+      "normalize": "ça vai são joão",
+      "stripAccents": "Ca vai? Sao Joao"
+    },
+    {
+      "input": "Café com leite",
+      "normalize": "café com leite",
+      "stripAccents": "Cafe com leite"
+    },
+    {
+      "input": "¿Cómo estás?",
+      "normalize": "cómo estás",
+      "stripAccents": "¿Como estas?"
+    },
+    {
+      "input": "ÀÉÎÕÜ Ñ ç",
+      "normalize": "àéîõü ñ ç",
+      "stripAccents": "AEIOU N c"
+    },
+    {
+      "input": "e-mail / twenty-one",
+      "normalize": "e mail twenty one",
+      "stripAccents": "e-mail / twenty-one"
+    },
+    {
+      "input": "7:30 p.m. — R$ 2,50",
+      "normalize": "7 30 p m r 2 50",
+      "stripAccents": "7:30 p.m. — R$ 2,50"
+    },
+    {
+      "input": "İstanbul ΣΟΦΟΣ",
+      "normalize": "i̇stanbul σοφος",
+      "stripAccents": "Istanbul ΣΟΦΟΣ"
+    },
+    {
+      "input": "emoji 😀 fim",
+      "normalize": "emoji fim",
+      "stripAccents": "emoji 😀 fim"
+    },
+    {
+      "input": "½ ² Ⅻ ３",
+      "normalize": "½ ² ⅻ ３",
+      "stripAccents": "½ ² Ⅻ ３"
+    },
+    {
+      "input": "tab\there\nnew line",
+      "normalize": "tab here new line",
+      "stripAccents": "tab\there\nnew line"
+    }
+  ],
+  "grades": [
+    {
+      "step": {
+        "id": "s04",
+        "type": "choose",
+        "prompt": "Como se diz olá?",
+        "options": [
+          {
+            "id": "a",
+            "text": "hello"
+          },
+          {
+            "id": "b",
+            "text": "bye"
+          }
+        ],
+        "answerId": "a",
+        "hint": "Pense no cumprimento.",
+        "explain": "É a forma usual."
+      },
+      "answer": {
+        "type": "choose",
+        "optionId": "a"
+      },
+      "result": "correct"
+    },
+    {
+      "step": {
+        "id": "s04",
+        "type": "choose",
+        "prompt": "Como se diz olá?",
+        "options": [
+          {
+            "id": "a",
+            "text": "hello"
+          },
+          {
+            "id": "b",
+            "text": "bye"
+          }
+        ],
+        "answerId": "a",
+        "hint": "Pense no cumprimento.",
+        "explain": "É a forma usual."
+      },
+      "answer": {
+        "type": "choose",
+        "optionId": "b"
+      },
+      "result": "incorrect"
+    },
+    {
+      "step": {
+        "id": "s05",
+        "type": "listen",
+        "target": "bye",
+        "prompt": "O que você ouviu?",
+        "options": [
+          {
+            "id": "a",
+            "text": "olá"
+          },
+          {
+            "id": "b",
+            "text": "tchau"
+          }
+        ],
+        "answerId": "b",
+        "hint": "Pense no cumprimento.",
+        "explain": "É a forma usual."
+      },
+      "answer": {
+        "type": "listen",
+        "optionId": "b"
+      },
+      "result": "correct"
+    },
+    {
+      "step": {
+        "id": "s05",
+        "type": "listen",
+        "target": "bye",
+        "prompt": "O que você ouviu?",
+        "options": [
+          {
+            "id": "a",
+            "text": "olá"
+          },
+          {
+            "id": "b",
+            "text": "tchau"
+          }
+        ],
+        "answerId": "b",
+        "hint": "Pense no cumprimento.",
+        "explain": "É a forma usual."
+      },
+      "answer": {
+        "type": "listen",
+        "optionId": "a"
+      },
+      "result": "incorrect"
+    },
+    {
+      "step": {
+        "id": "s06",
+        "type": "order",
+        "pt": "Eu sou a Ana.",
+        "tokens": [
+          "Ana",
+          "am",
+          "I",
+          "I'm"
+        ],
+        "answers": [
+          [
+            "I",
+            "am",
+            "Ana"
+          ],
+          [
+            "I'm",
+            "Ana"
+          ]
+        ],
+        "hint": "Pense no cumprimento.",
+        "explain": "É a forma usual."
+      },
+      "answer": {
+        "type": "order",
+        "tokens": [
+          "I",
+          "am",
+          "Ana"
+        ]
+      },
+      "result": "correct"
+    },
+    {
+      "step": {
+        "id": "s06",
+        "type": "order",
+        "pt": "Eu sou a Ana.",
+        "tokens": [
+          "Ana",
+          "am",
+          "I",
+          "I'm"
+        ],
+        "answers": [
+          [
+            "I",
+            "am",
+            "Ana"
+          ],
+          [
+            "I'm",
+            "Ana"
+          ]
+        ],
+        "hint": "Pense no cumprimento.",
+        "explain": "É a forma usual."
+      },
+      "answer": {
+        "type": "order",
+        "tokens": [
+          "I'm",
+          "Ana"
+        ]
+      },
+      "result": "correct"
+    },
+    {
+      "step": {
+        "id": "s06",
+        "type": "order",
+        "pt": "Eu sou a Ana.",
+        "tokens": [
+          "Ana",
+          "am",
+          "I",
+          "I'm"
+        ],
+        "answers": [
+          [
+            "I",
+            "am",
+            "Ana"
+          ],
+          [
+            "I'm",
+            "Ana"
+          ]
+        ],
+        "hint": "Pense no cumprimento.",
+        "explain": "É a forma usual."
+      },
+      "answer": {
+        "type": "order",
+        "tokens": [
+          "Ana",
+          "am",
+          "I"
+        ]
+      },
+      "result": "incorrect"
+    },
+    {
+      "step": {
+        "id": "s06",
+        "type": "order",
+        "pt": "Eu sou a Ana.",
+        "tokens": [
+          "Ana",
+          "am",
+          "I",
+          "I'm"
+        ],
+        "answers": [
+          [
+            "I",
+            "am",
+            "Ana"
+          ],
+          [
+            "I'm",
+            "Ana"
+          ]
+        ],
+        "hint": "Pense no cumprimento.",
+        "explain": "É a forma usual."
+      },
+      "answer": {
+        "type": "order",
+        "tokens": [
+          "I",
+          "am",
+          "Ana",
+          "Ana"
+        ]
+      },
+      "result": "incorrect"
+    },
+    {
+      "step": {
+        "id": "s06",
+        "type": "order",
+        "pt": "Eu sou a Ana.",
+        "tokens": [
+          "Ana",
+          "am",
+          "I",
+          "I'm"
+        ],
+        "answers": [
+          [
+            "I",
+            "am",
+            "Ana"
+          ],
+          [
+            "I'm",
+            "Ana"
+          ]
+        ],
+        "hint": "Pense no cumprimento.",
+        "explain": "É a forma usual."
+      },
+      "answer": {
+        "type": "order",
+        "tokens": [
+          "I",
+          "am",
+          "Bia"
+        ]
+      },
+      "result": "incorrect"
+    },
+    {
+      "step": {
+        "id": "s06",
+        "type": "order",
+        "pt": "Eu sou a Ana.",
+        "tokens": [
+          "Está",
+          "bien",
+          "muy",
+          "muy",
+          "Sí,"
+        ],
+        "answers": [
+          [
+            "Sí,",
+            "está",
+            "muy",
+            "bien"
+          ]
+        ],
+        "hint": "Pense no cumprimento.",
+        "explain": "É a forma usual."
+      },
+      "answer": {
+        "type": "order",
+        "tokens": [
+          "Sí,",
+          "Está",
+          "muy",
+          "bien"
+        ]
+      },
+      "result": "correct"
+    },
+    {
+      "step": {
+        "id": "s06",
+        "type": "order",
+        "pt": "Eu sou a Ana.",
+        "tokens": [
+          "Está",
+          "bien",
+          "muy",
+          "muy",
+          "Sí,"
+        ],
+        "answers": [
+          [
+            "Sí,",
+            "está",
+            "muy",
+            "bien"
+          ]
+        ],
+        "hint": "Pense no cumprimento.",
+        "explain": "É a forma usual."
+      },
+      "answer": {
+        "type": "order",
+        "tokens": [
+          "Sí,",
+          "Está",
+          "bien"
+        ]
+      },
+      "result": "incorrect"
+    },
+    {
+      "step": {
+        "id": "s06",
+        "type": "order",
+        "pt": "Eu sou a Ana.",
+        "tokens": [
+          "Está",
+          "bien",
+          "muy",
+          "muy",
+          "Sí,"
+        ],
+        "answers": [
+          [
+            "Sí,",
+            "está",
+            "muy",
+            "bien"
+          ]
+        ],
+        "hint": "Pense no cumprimento.",
+        "explain": "É a forma usual."
+      },
+      "answer": {
+        "type": "order",
+        "tokens": [
+          "Sí,",
+          "Está",
+          "muy",
+          "muy",
+          "bien"
+        ]
+      },
+      "result": "incorrect"
+    },
+    {
+      "step": {
+        "id": "s07",
+        "type": "type",
+        "pt": "olá",
+        "accepted": [
+          "hello",
+          "hi"
+        ],
+        "hint": "Pense no cumprimento.",
+        "explain": "É a forma usual."
+      },
+      "answer": {
+        "type": "type",
+        "text": "Hello."
+      },
+      "result": "correct"
+    },
+    {
+      "step": {
+        "id": "s07",
+        "type": "type",
+        "pt": "olá",
+        "accepted": [
+          "hello",
+          "hi"
+        ],
+        "hint": "Pense no cumprimento.",
+        "explain": "É a forma usual."
+      },
+      "answer": {
+        "type": "type",
+        "text": " HI "
+      },
+      "result": "correct"
+    },
+    {
+      "step": {
+        "id": "s07",
+        "type": "type",
+        "pt": "olá",
+        "accepted": [
+          "hello",
+          "hi"
+        ],
+        "hint": "Pense no cumprimento.",
+        "explain": "É a forma usual."
+      },
+      "answer": {
+        "type": "type",
+        "text": "héllo"
+      },
+      "result": "accent"
+    },
+    {
+      "step": {
+        "id": "s07",
+        "type": "type",
+        "pt": "olá",
+        "accepted": [
+          "hello",
+          "hi"
+        ],
+        "hint": "Pense no cumprimento.",
+        "explain": "É a forma usual."
+      },
+      "answer": {
+        "type": "type",
+        "text": "hell o"
+      },
+      "result": "incorrect"
+    },
+    {
+      "step": {
+        "id": "s07",
+        "type": "type",
+        "pt": "olá",
+        "accepted": [
+          "hello",
+          "hi"
+        ],
+        "hint": "Pense no cumprimento.",
+        "explain": "É a forma usual."
+      },
+      "answer": {
+        "type": "type",
+        "text": "?!"
+      },
+      "result": "incorrect"
+    },
+    {
+      "step": {
+        "id": "s07",
+        "type": "type",
+        "pt": "olá",
+        "accepted": [
+          "São Paulo",
+          "good morning"
+        ],
+        "hint": "Pense no cumprimento.",
+        "explain": "É a forma usual."
+      },
+      "answer": {
+        "type": "type",
+        "text": "sao paulo"
+      },
+      "result": "accent"
+    },
+    {
+      "step": {
+        "id": "s07",
+        "type": "type",
+        "pt": "olá",
+        "accepted": [
+          "São Paulo",
+          "good morning"
+        ],
+        "hint": "Pense no cumprimento.",
+        "explain": "É a forma usual."
+      },
+      "answer": {
+        "type": "type",
+        "text": "São  Paulo!"
+      },
+      "result": "correct"
+    },
+    {
+      "step": {
+        "id": "s08",
+        "type": "match",
+        "pairs": [
+          {
+            "target": "hello",
+            "pt": "olá"
+          },
+          {
+            "target": "bye",
+            "pt": "tchau"
+          },
+          {
+            "target": "thanks",
+            "pt": "obrigado"
+          }
+        ],
+        "hint": "Pense no cumprimento.",
+        "explain": "É a forma usual."
+      },
+      "answer": {
+        "type": "match",
+        "pairs": [
+          {
+            "target": "hello",
+            "pt": "olá"
+          },
+          {
+            "target": "bye",
+            "pt": "tchau"
+          },
+          {
+            "target": "thanks",
+            "pt": "obrigado"
+          }
+        ]
+      },
+      "result": "correct"
+    },
+    {
+      "step": {
+        "id": "s08",
+        "type": "match",
+        "pairs": [
+          {
+            "target": "hello",
+            "pt": "olá"
+          },
+          {
+            "target": "bye",
+            "pt": "tchau"
+          },
+          {
+            "target": "thanks",
+            "pt": "obrigado"
+          }
+        ],
+        "hint": "Pense no cumprimento.",
+        "explain": "É a forma usual."
+      },
+      "answer": {
+        "type": "match",
+        "pairs": [
+          {
+            "target": "thanks",
+            "pt": "obrigado"
+          },
+          {
+            "target": "bye",
+            "pt": "tchau"
+          },
+          {
+            "target": "hello",
+            "pt": "olá"
+          }
+        ]
+      },
+      "result": "correct"
+    },
+    {
+      "step": {
+        "id": "s08",
+        "type": "match",
+        "pairs": [
+          {
+            "target": "hello",
+            "pt": "olá"
+          },
+          {
+            "target": "bye",
+            "pt": "tchau"
+          },
+          {
+            "target": "thanks",
+            "pt": "obrigado"
+          }
+        ],
+        "hint": "Pense no cumprimento.",
+        "explain": "É a forma usual."
+      },
+      "answer": {
+        "type": "match",
+        "pairs": [
+          {
+            "target": "hello",
+            "pt": "olá"
+          },
+          {
+            "target": "bye",
+            "pt": "tchau"
+          }
+        ]
+      },
+      "result": "incorrect"
+    },
+    {
+      "step": {
+        "id": "s08",
+        "type": "match",
+        "pairs": [
+          {
+            "target": "hello",
+            "pt": "olá"
+          },
+          {
+            "target": "bye",
+            "pt": "tchau"
+          },
+          {
+            "target": "thanks",
+            "pt": "obrigado"
+          }
+        ],
+        "hint": "Pense no cumprimento.",
+        "explain": "É a forma usual."
+      },
+      "answer": {
+        "type": "match",
+        "pairs": [
+          {
+            "target": "hello",
+            "pt": "olá"
+          },
+          {
+            "target": "bye",
+            "pt": "tchau"
+          },
+          {
+            "target": "thanks",
+            "pt": "olá"
+          }
+        ]
+      },
+      "result": "incorrect"
+    },
+    {
+      "step": {
+        "id": "s09",
+        "type": "speak",
+        "target": "Nice to meet you",
+        "pt": "Prazer",
+        "hint": "Pense no cumprimento.",
+        "explain": "É a forma usual."
+      },
+      "answer": {
+        "type": "speak",
+        "skipped": true
+      },
+      "result": "skipped"
+    }
+  ],
+  "sessions": [
+    {
+      "name": "tudo certo de primeira",
+      "steps": [
+        {
+          "stepId": "s01",
+          "grade": "seen",
+          "feedback": "seen",
+          "session": {
+            "lessonId": "en-pre-a1-u01-l01",
+            "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "queue": [
+              "s02",
+              "s03",
+              "s04",
+              "s05",
+              "s06",
+              "s07",
+              "s08",
+              "s09"
+            ],
+            "attempts": 0,
+            "records": {}
+          }
+        },
+        {
+          "stepId": "s02",
+          "grade": "seen",
+          "feedback": "seen",
+          "session": {
+            "lessonId": "en-pre-a1-u01-l01",
+            "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "queue": [
+              "s03",
+              "s04",
+              "s05",
+              "s06",
+              "s07",
+              "s08",
+              "s09"
+            ],
+            "attempts": 0,
+            "records": {}
+          }
+        },
+        {
+          "stepId": "s03",
+          "grade": "seen",
+          "feedback": "seen",
+          "session": {
+            "lessonId": "en-pre-a1-u01-l01",
+            "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "queue": [
+              "s04",
+              "s05",
+              "s06",
+              "s07",
+              "s08",
+              "s09"
+            ],
+            "attempts": 0,
+            "records": {}
+          }
+        },
+        {
+          "stepId": "s04",
+          "grade": "correct",
+          "feedback": "correct",
+          "session": {
+            "lessonId": "en-pre-a1-u01-l01",
+            "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "queue": [
+              "s05",
+              "s06",
+              "s07",
+              "s08",
+              "s09"
+            ],
+            "attempts": 0,
+            "records": {
+              "s04": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s05",
+          "grade": "correct",
+          "feedback": "correct",
+          "session": {
+            "lessonId": "en-pre-a1-u01-l01",
+            "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "queue": [
+              "s06",
+              "s07",
+              "s08",
+              "s09"
+            ],
+            "attempts": 0,
+            "records": {
+              "s04": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s05": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s06",
+          "grade": "accent",
+          "feedback": "accent",
+          "session": {
+            "lessonId": "en-pre-a1-u01-l01",
+            "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "queue": [
+              "s07",
+              "s08",
+              "s09"
+            ],
+            "attempts": 0,
+            "records": {
+              "s04": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s05": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s06": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s07",
+          "grade": "correct",
+          "feedback": "correct",
+          "session": {
+            "lessonId": "en-pre-a1-u01-l01",
+            "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "queue": [
+              "s08",
+              "s09"
+            ],
+            "attempts": 0,
+            "records": {
+              "s04": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s05": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s06": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s07": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s08",
+          "grade": "correct",
+          "feedback": "correct",
+          "session": {
+            "lessonId": "en-pre-a1-u01-l01",
+            "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "queue": [
+              "s09"
+            ],
+            "attempts": 0,
+            "records": {
+              "s04": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s05": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s06": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s07": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s08": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s09",
+          "grade": "correct",
+          "feedback": "correct",
+          "session": {
+            "lessonId": "en-pre-a1-u01-l01",
+            "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "queue": [],
+            "attempts": 0,
+            "records": {
+              "s04": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s05": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s06": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s07": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s08": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s09": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "pista, acerto e volta no fim",
+      "steps": [
+        {
+          "stepId": "s01",
+          "grade": "seen",
+          "feedback": "seen",
+          "session": {
+            "lessonId": "en-pre-a1-u01-l01",
+            "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "queue": [
+              "s02",
+              "s03",
+              "s04",
+              "s05",
+              "s06",
+              "s07",
+              "s08",
+              "s09"
+            ],
+            "attempts": 0,
+            "records": {}
+          }
+        },
+        {
+          "stepId": "s02",
+          "grade": "seen",
+          "feedback": "seen",
+          "session": {
+            "lessonId": "en-pre-a1-u01-l01",
+            "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "queue": [
+              "s03",
+              "s04",
+              "s05",
+              "s06",
+              "s07",
+              "s08",
+              "s09"
+            ],
+            "attempts": 0,
+            "records": {}
+          }
+        },
+        {
+          "stepId": "s03",
+          "grade": "seen",
+          "feedback": "seen",
+          "session": {
+            "lessonId": "en-pre-a1-u01-l01",
+            "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "queue": [
+              "s04",
+              "s05",
+              "s06",
+              "s07",
+              "s08",
+              "s09"
+            ],
+            "attempts": 0,
+            "records": {}
+          }
+        },
+        {
+          "stepId": "s04",
+          "grade": "incorrect",
+          "feedback": "hint",
+          "session": {
+            "lessonId": "en-pre-a1-u01-l01",
+            "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "queue": [
+              "s04",
+              "s05",
+              "s06",
+              "s07",
+              "s08",
+              "s09"
+            ],
+            "attempts": 1,
+            "records": {
+              "s04": {
+                "errors": 1,
+                "returns": 0,
+                "solved": false,
+                "skipped": false
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s04",
+          "grade": "correct",
+          "feedback": "correct",
+          "session": {
+            "lessonId": "en-pre-a1-u01-l01",
+            "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "queue": [
+              "s05",
+              "s06",
+              "s07",
+              "s08",
+              "s09",
+              "s04"
+            ],
+            "attempts": 0,
+            "records": {
+              "s04": {
+                "errors": 1,
+                "returns": 1,
+                "solved": true,
+                "skipped": false
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s05",
+          "grade": "correct",
+          "feedback": "correct",
+          "session": {
+            "lessonId": "en-pre-a1-u01-l01",
+            "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "queue": [
+              "s06",
+              "s07",
+              "s08",
+              "s09",
+              "s04"
+            ],
+            "attempts": 0,
+            "records": {
+              "s04": {
+                "errors": 1,
+                "returns": 1,
+                "solved": true,
+                "skipped": false
+              },
+              "s05": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s06",
+          "grade": "correct",
+          "feedback": "correct",
+          "session": {
+            "lessonId": "en-pre-a1-u01-l01",
+            "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "queue": [
+              "s07",
+              "s08",
+              "s09",
+              "s04"
+            ],
+            "attempts": 0,
+            "records": {
+              "s04": {
+                "errors": 1,
+                "returns": 1,
+                "solved": true,
+                "skipped": false
+              },
+              "s05": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s06": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s07",
+          "grade": "correct",
+          "feedback": "correct",
+          "session": {
+            "lessonId": "en-pre-a1-u01-l01",
+            "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "queue": [
+              "s08",
+              "s09",
+              "s04"
+            ],
+            "attempts": 0,
+            "records": {
+              "s04": {
+                "errors": 1,
+                "returns": 1,
+                "solved": true,
+                "skipped": false
+              },
+              "s05": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s06": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s07": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s08",
+          "grade": "correct",
+          "feedback": "correct",
+          "session": {
+            "lessonId": "en-pre-a1-u01-l01",
+            "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "queue": [
+              "s09",
+              "s04"
+            ],
+            "attempts": 0,
+            "records": {
+              "s04": {
+                "errors": 1,
+                "returns": 1,
+                "solved": true,
+                "skipped": false
+              },
+              "s05": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s06": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s07": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s08": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s09",
+          "grade": "correct",
+          "feedback": "correct",
+          "session": {
+            "lessonId": "en-pre-a1-u01-l01",
+            "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "queue": [
+              "s04"
+            ],
+            "attempts": 0,
+            "records": {
+              "s04": {
+                "errors": 1,
+                "returns": 1,
+                "solved": true,
+                "skipped": false
+              },
+              "s05": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s06": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s07": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s08": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s09": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s04",
+          "grade": "correct",
+          "feedback": "correct",
+          "session": {
+            "lessonId": "en-pre-a1-u01-l01",
+            "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "queue": [],
+            "attempts": 0,
+            "records": {
+              "s04": {
+                "errors": 1,
+                "returns": 1,
+                "solved": true,
+                "skipped": false
+              },
+              "s05": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s06": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s07": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s08": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s09": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "duas erradas mostram a explicação e o item volta uma vez",
+      "steps": [
+        {
+          "stepId": "s01",
+          "grade": "seen",
+          "feedback": "seen",
+          "session": {
+            "lessonId": "en-pre-a1-u01-l01",
+            "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "queue": [
+              "s02",
+              "s03",
+              "s04",
+              "s05",
+              "s06",
+              "s07",
+              "s08",
+              "s09"
+            ],
+            "attempts": 0,
+            "records": {}
+          }
+        },
+        {
+          "stepId": "s02",
+          "grade": "seen",
+          "feedback": "seen",
+          "session": {
+            "lessonId": "en-pre-a1-u01-l01",
+            "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "queue": [
+              "s03",
+              "s04",
+              "s05",
+              "s06",
+              "s07",
+              "s08",
+              "s09"
+            ],
+            "attempts": 0,
+            "records": {}
+          }
+        },
+        {
+          "stepId": "s03",
+          "grade": "seen",
+          "feedback": "seen",
+          "session": {
+            "lessonId": "en-pre-a1-u01-l01",
+            "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "queue": [
+              "s04",
+              "s05",
+              "s06",
+              "s07",
+              "s08",
+              "s09"
+            ],
+            "attempts": 0,
+            "records": {}
+          }
+        },
+        {
+          "stepId": "s04",
+          "grade": "incorrect",
+          "feedback": "hint",
+          "session": {
+            "lessonId": "en-pre-a1-u01-l01",
+            "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "queue": [
+              "s04",
+              "s05",
+              "s06",
+              "s07",
+              "s08",
+              "s09"
+            ],
+            "attempts": 1,
+            "records": {
+              "s04": {
+                "errors": 1,
+                "returns": 0,
+                "solved": false,
+                "skipped": false
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s04",
+          "grade": "incorrect",
+          "feedback": "explain",
+          "session": {
+            "lessonId": "en-pre-a1-u01-l01",
+            "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "queue": [
+              "s05",
+              "s06",
+              "s07",
+              "s08",
+              "s09",
+              "s04"
+            ],
+            "attempts": 0,
+            "records": {
+              "s04": {
+                "errors": 2,
+                "returns": 1,
+                "solved": false,
+                "skipped": false
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s05",
+          "grade": "correct",
+          "feedback": "correct",
+          "session": {
+            "lessonId": "en-pre-a1-u01-l01",
+            "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "queue": [
+              "s06",
+              "s07",
+              "s08",
+              "s09",
+              "s04"
+            ],
+            "attempts": 0,
+            "records": {
+              "s04": {
+                "errors": 2,
+                "returns": 1,
+                "solved": false,
+                "skipped": false
+              },
+              "s05": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s06",
+          "grade": "correct",
+          "feedback": "correct",
+          "session": {
+            "lessonId": "en-pre-a1-u01-l01",
+            "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "queue": [
+              "s07",
+              "s08",
+              "s09",
+              "s04"
+            ],
+            "attempts": 0,
+            "records": {
+              "s04": {
+                "errors": 2,
+                "returns": 1,
+                "solved": false,
+                "skipped": false
+              },
+              "s05": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s06": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s07",
+          "grade": "correct",
+          "feedback": "correct",
+          "session": {
+            "lessonId": "en-pre-a1-u01-l01",
+            "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "queue": [
+              "s08",
+              "s09",
+              "s04"
+            ],
+            "attempts": 0,
+            "records": {
+              "s04": {
+                "errors": 2,
+                "returns": 1,
+                "solved": false,
+                "skipped": false
+              },
+              "s05": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s06": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s07": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s08",
+          "grade": "correct",
+          "feedback": "correct",
+          "session": {
+            "lessonId": "en-pre-a1-u01-l01",
+            "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "queue": [
+              "s09",
+              "s04"
+            ],
+            "attempts": 0,
+            "records": {
+              "s04": {
+                "errors": 2,
+                "returns": 1,
+                "solved": false,
+                "skipped": false
+              },
+              "s05": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s06": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s07": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s08": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s09",
+          "grade": "skipped",
+          "feedback": "skipped",
+          "session": {
+            "lessonId": "en-pre-a1-u01-l01",
+            "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "queue": [
+              "s04"
+            ],
+            "attempts": 0,
+            "records": {
+              "s04": {
+                "errors": 2,
+                "returns": 1,
+                "solved": false,
+                "skipped": false
+              },
+              "s05": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s06": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s07": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s08": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s09": {
+                "errors": 0,
+                "returns": 0,
+                "solved": false,
+                "skipped": true
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s04",
+          "grade": "incorrect",
+          "feedback": "hint",
+          "session": {
+            "lessonId": "en-pre-a1-u01-l01",
+            "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "queue": [
+              "s04"
+            ],
+            "attempts": 1,
+            "records": {
+              "s04": {
+                "errors": 3,
+                "returns": 1,
+                "solved": false,
+                "skipped": false
+              },
+              "s05": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s06": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s07": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s08": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s09": {
+                "errors": 0,
+                "returns": 0,
+                "solved": false,
+                "skipped": true
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s04",
+          "grade": "incorrect",
+          "feedback": "explain",
+          "session": {
+            "lessonId": "en-pre-a1-u01-l01",
+            "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "queue": [],
+            "attempts": 0,
+            "records": {
+              "s04": {
+                "errors": 4,
+                "returns": 1,
+                "solved": false,
+                "skipped": false
+              },
+              "s05": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s06": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s07": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s08": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s09": {
+                "errors": 0,
+                "returns": 0,
+                "solved": false,
+                "skipped": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "pular a fala depois de errar não pesa",
+      "steps": [
+        {
+          "stepId": "s01",
+          "grade": "seen",
+          "feedback": "seen",
+          "session": {
+            "lessonId": "en-pre-a1-u01-l01",
+            "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "queue": [
+              "s02",
+              "s03",
+              "s04",
+              "s05",
+              "s06",
+              "s07",
+              "s08",
+              "s09"
+            ],
+            "attempts": 0,
+            "records": {}
+          }
+        },
+        {
+          "stepId": "s02",
+          "grade": "seen",
+          "feedback": "seen",
+          "session": {
+            "lessonId": "en-pre-a1-u01-l01",
+            "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "queue": [
+              "s03",
+              "s04",
+              "s05",
+              "s06",
+              "s07",
+              "s08",
+              "s09"
+            ],
+            "attempts": 0,
+            "records": {}
+          }
+        },
+        {
+          "stepId": "s03",
+          "grade": "seen",
+          "feedback": "seen",
+          "session": {
+            "lessonId": "en-pre-a1-u01-l01",
+            "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "queue": [
+              "s04",
+              "s05",
+              "s06",
+              "s07",
+              "s08",
+              "s09"
+            ],
+            "attempts": 0,
+            "records": {}
+          }
+        },
+        {
+          "stepId": "s04",
+          "grade": "correct",
+          "feedback": "correct",
+          "session": {
+            "lessonId": "en-pre-a1-u01-l01",
+            "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "queue": [
+              "s05",
+              "s06",
+              "s07",
+              "s08",
+              "s09"
+            ],
+            "attempts": 0,
+            "records": {
+              "s04": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s05",
+          "grade": "correct",
+          "feedback": "correct",
+          "session": {
+            "lessonId": "en-pre-a1-u01-l01",
+            "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "queue": [
+              "s06",
+              "s07",
+              "s08",
+              "s09"
+            ],
+            "attempts": 0,
+            "records": {
+              "s04": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s05": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s06",
+          "grade": "correct",
+          "feedback": "correct",
+          "session": {
+            "lessonId": "en-pre-a1-u01-l01",
+            "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "queue": [
+              "s07",
+              "s08",
+              "s09"
+            ],
+            "attempts": 0,
+            "records": {
+              "s04": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s05": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s06": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s07",
+          "grade": "correct",
+          "feedback": "correct",
+          "session": {
+            "lessonId": "en-pre-a1-u01-l01",
+            "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "queue": [
+              "s08",
+              "s09"
+            ],
+            "attempts": 0,
+            "records": {
+              "s04": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s05": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s06": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s07": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s08",
+          "grade": "correct",
+          "feedback": "correct",
+          "session": {
+            "lessonId": "en-pre-a1-u01-l01",
+            "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "queue": [
+              "s09"
+            ],
+            "attempts": 0,
+            "records": {
+              "s04": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s05": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s06": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s07": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s08": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s09",
+          "grade": "incorrect",
+          "feedback": "hint",
+          "session": {
+            "lessonId": "en-pre-a1-u01-l01",
+            "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "queue": [
+              "s09"
+            ],
+            "attempts": 1,
+            "records": {
+              "s04": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s05": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s06": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s07": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s08": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s09": {
+                "errors": 1,
+                "returns": 0,
+                "solved": false,
+                "skipped": false
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s09",
+          "grade": "skipped",
+          "feedback": "skipped",
+          "session": {
+            "lessonId": "en-pre-a1-u01-l01",
+            "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "queue": [],
+            "attempts": 0,
+            "records": {
+              "s04": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s05": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s06": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s07": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s08": {
+                "errors": 0,
+                "returns": 0,
+                "solved": true,
+                "skipped": false
+              },
+              "s09": {
+                "errors": 0,
+                "returns": 0,
+                "solved": false,
+                "skipped": true
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "resumes": [
+    {
+      "name": "salva e válida",
+      "saved": {
+        "lessonId": "en-pre-a1-u01-l01",
+        "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "queue": [
+          "s04",
+          "s05"
+        ],
+        "attempts": 0,
+        "records": {}
+      },
+      "queue": [
+        "s04",
+        "s05"
+      ]
+    },
+    {
+      "name": "outra versão",
+      "saved": {
+        "lessonId": "en-pre-a1-u01-l01",
+        "lessonVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "queue": [
+          "s04"
+        ],
+        "attempts": 0,
+        "records": {}
+      },
+      "queue": [
+        "s01",
+        "s02",
+        "s03",
+        "s04",
+        "s05",
+        "s06",
+        "s07",
+        "s08",
+        "s09"
+      ]
+    },
+    {
+      "name": "outra lição",
+      "saved": {
+        "lessonId": "x",
+        "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "queue": [],
+        "attempts": 0,
+        "records": {}
+      },
+      "queue": [
+        "s01",
+        "s02",
+        "s03",
+        "s04",
+        "s05",
+        "s06",
+        "s07",
+        "s08",
+        "s09"
+      ]
+    },
+    {
+      "name": "passo que não existe",
+      "saved": {
+        "lessonId": "en-pre-a1-u01-l01",
+        "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "queue": [
+          "s99"
+        ],
+        "attempts": 0,
+        "records": {}
+      },
+      "queue": [
+        "s01",
+        "s02",
+        "s03",
+        "s04",
+        "s05",
+        "s06",
+        "s07",
+        "s08",
+        "s09"
+      ]
+    }
+  ],
+  "guestXp": [
+    {
+      "lessonId": "l1",
+      "day": "2026-03-10",
+      "xp": 20
+    },
+    {
+      "lessonId": "l1",
+      "day": "2026-03-10",
+      "xp": 5
+    },
+    {
+      "lessonId": "l1",
+      "day": "2026-03-10",
+      "xp": 5
+    },
+    {
+      "lessonId": "l2",
+      "day": "2026-03-10",
+      "xp": 20
+    },
+    {
+      "lessonId": "l1",
+      "day": "2026-03-10",
+      "xp": 5
+    },
+    {
+      "lessonId": "l1",
+      "day": "2026-03-10",
+      "xp": 0
+    },
+    {
+      "lessonId": "l2",
+      "day": "2026-03-10",
+      "xp": 0
+    },
+    {
+      "lessonId": "l1",
+      "day": "2026-03-11",
+      "xp": 5
+    }
+  ],
+  "stages": [
+    {
+      "xp": 0,
+      "hatched": false,
+      "stage": "ovo"
+    },
+    {
+      "xp": 0,
+      "hatched": true,
+      "stage": "ovo"
+    },
+    {
+      "xp": 19,
+      "hatched": false,
+      "stage": "ovo"
+    },
+    {
+      "xp": 19,
+      "hatched": true,
+      "stage": "ovo"
+    },
+    {
+      "xp": 20,
+      "hatched": false,
+      "stage": "ovo"
+    },
+    {
+      "xp": 20,
+      "hatched": true,
+      "stage": "filhote"
+    },
+    {
+      "xp": 299,
+      "hatched": false,
+      "stage": "ovo"
+    },
+    {
+      "xp": 299,
+      "hatched": true,
+      "stage": "filhote"
+    },
+    {
+      "xp": 300,
+      "hatched": false,
+      "stage": "ovo"
+    },
+    {
+      "xp": 300,
+      "hatched": true,
+      "stage": "jovem"
+    },
+    {
+      "xp": 899,
+      "hatched": false,
+      "stage": "ovo"
+    },
+    {
+      "xp": 899,
+      "hatched": true,
+      "stage": "jovem"
+    },
+    {
+      "xp": 900,
+      "hatched": false,
+      "stage": "ovo"
+    },
+    {
+      "xp": 900,
+      "hatched": true,
+      "stage": "adulto"
+    },
+    {
+      "xp": 1999,
+      "hatched": false,
+      "stage": "ovo"
+    },
+    {
+      "xp": 1999,
+      "hatched": true,
+      "stage": "adulto"
+    },
+    {
+      "xp": 2000,
+      "hatched": false,
+      "stage": "ovo"
+    },
+    {
+      "xp": 2000,
+      "hatched": true,
+      "stage": "guardiao"
+    },
+    {
+      "xp": 9999,
+      "hatched": false,
+      "stage": "ovo"
+    },
+    {
+      "xp": 9999,
+      "hatched": true,
+      "stage": "guardiao"
+    }
+  ],
+  "wire": {
+    "courses": {
+      "courses": [
+        {
+          "id": "en",
+          "title": "Inglês",
+          "from": "pt-BR",
+          "locale": "en-US",
+          "levels": [
+            "pre-a1"
+          ]
+        }
+      ]
+    },
+    "course": {
+      "course": {
+        "id": "en",
+        "title": "Inglês",
+        "from": "pt-BR",
+        "locale": "en-US",
+        "levels": [
+          "pre-a1"
+        ]
+      },
+      "units": [
+        {
+          "id": "en-pre-a1-u01",
+          "course": "en",
+          "level": "pre-a1",
+          "order": 1,
+          "title": "Boas-vindas",
+          "goal": "Cumprimentar.",
+          "lessons": [
+            {
+              "id": "en-pre-a1-u01-l01",
+              "order": 1,
+              "title": "Cumprimentos",
+              "goal": "Dizer olá.",
+              "minutes": 4,
+              "review": "ai-reviewed"
+            }
+          ]
+        }
+      ]
+    },
+    "lesson": {
+      "lesson": {
+        "id": "en-pre-a1-u01-l01",
+        "unitId": "en-pre-a1-u01",
+        "order": 1,
+        "title": "Cumprimentos",
+        "goal": "Dizer olá.",
+        "minutes": 4,
+        "review": "ai-reviewed",
+        "vocabulary": [
+          {
+            "id": "hello",
+            "target": "hello",
+            "pt": "olá",
+            "example": "Hello!",
+            "examplePt": "Olá!"
+          }
+        ],
+        "steps": [
+          {
+            "id": "s01",
+            "type": "teach",
+            "target": "hello",
+            "pt": "olá"
+          },
+          {
+            "id": "s02",
+            "type": "tip",
+            "kind": "cultura",
+            "title": "Sorria",
+            "body": "Cumprimente sorrindo."
+          },
+          {
+            "id": "s03",
+            "type": "dialogue",
+            "lines": [
+              {
+                "speaker": "Ana",
+                "target": "Hello!",
+                "pt": "Olá!"
+              }
+            ]
+          },
+          {
+            "id": "s04",
+            "type": "choose",
+            "prompt": "Como se diz olá?",
+            "options": [
+              {
+                "id": "a",
+                "text": "hello"
+              },
+              {
+                "id": "b",
+                "text": "bye"
+              }
+            ],
+            "answerId": "a",
+            "hint": "Pense no cumprimento.",
+            "explain": "É a forma usual."
+          },
+          {
+            "id": "s05",
+            "type": "listen",
+            "target": "bye",
+            "prompt": "O que você ouviu?",
+            "options": [
+              {
+                "id": "a",
+                "text": "olá"
+              },
+              {
+                "id": "b",
+                "text": "tchau"
+              }
+            ],
+            "answerId": "b",
+            "hint": "Pense no cumprimento.",
+            "explain": "É a forma usual."
+          },
+          {
+            "id": "s06",
+            "type": "order",
+            "pt": "Eu sou a Ana.",
+            "tokens": [
+              "Ana",
+              "am",
+              "I",
+              "I'm"
+            ],
+            "answers": [
+              [
+                "I",
+                "am",
+                "Ana"
+              ],
+              [
+                "I'm",
+                "Ana"
+              ]
+            ],
+            "hint": "Pense no cumprimento.",
+            "explain": "É a forma usual."
+          },
+          {
+            "id": "s07",
+            "type": "type",
+            "pt": "olá",
+            "accepted": [
+              "hello",
+              "hi"
+            ],
+            "hint": "Pense no cumprimento.",
+            "explain": "É a forma usual."
+          },
+          {
+            "id": "s08",
+            "type": "match",
+            "pairs": [
+              {
+                "target": "hello",
+                "pt": "olá"
+              },
+              {
+                "target": "bye",
+                "pt": "tchau"
+              },
+              {
+                "target": "thanks",
+                "pt": "obrigado"
+              }
+            ],
+            "hint": "Pense no cumprimento.",
+            "explain": "É a forma usual."
+          },
+          {
+            "id": "s09",
+            "type": "speak",
+            "target": "Nice to meet you",
+            "pt": "Prazer",
+            "hint": "Pense no cumprimento.",
+            "explain": "É a forma usual."
+          }
+        ]
+      },
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "session": {
+      "user": {
+        "id": "u1",
+        "email": "ana@example.com",
+        "role": "user"
+      },
+      "token": "ttttttttttttttttttttttttttttttttttttttttttt",
+      "deviceToken": "ddddddddddddddddddddddddddddddddddddddddddd"
+    },
+    "currentSession": {
+      "user": null
+    },
+    "codeRequested": {
+      "expiresInSeconds": 900,
+      "requestId": "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr"
+    },
+    "progress": {
+      "course": "en",
+      "level": "pre-a1",
+      "xp": 20,
+      "studyDays": 1,
+      "weeklyGoal": 3,
+      "daysThisWeek": 1,
+      "completedLessonIds": [
+        "en-pre-a1-u01-l01"
+      ],
+      "nextAchievements": [
+        {
+          "id": "cinco-licoes",
+          "title": "5 lições",
+          "current": 1,
+          "target": 5
+        }
+      ]
+    },
+    "flui": {
+      "xp": 20,
+      "seeds": 10,
+      "stage": "filhote",
+      "name": null,
+      "displayName": "Meu-Flui",
+      "affection": 0,
+      "reactions": [],
+      "owned": [],
+      "food": {},
+      "wearing": {}
+    },
+    "syncResponse": {
+      "results": [
+        {
+          "eventId": "00000000-0000-4000-8000-000000000001",
+          "status": "applied"
+        },
+        {
+          "eventId": "00000000-0000-4000-8000-000000000002",
+          "status": "duplicate"
+        },
+        {
+          "eventId": "",
+          "status": "rejected",
+          "code": "LESSON_CHANGED"
+        }
+      ]
+    },
+    "error": {
+      "error": {
+        "code": "INVALID_CREDENTIALS",
+        "message": "E-mail ou senha não conferem."
+      }
+    },
+    "loginRequest": {
+      "email": "ana@example.com",
+      "password": "senha-segura-1",
+      "client": "android"
+    },
+    "codeRequest": {
+      "email": "ana@example.com"
+    },
+    "confirmRequest": {
+      "requestId": "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+      "email": "ana@example.com",
+      "code": "012345",
+      "password": "senha-segura-1",
+      "client": "android"
+    },
+    "speechRequest": {
+      "lessonId": "en-pre-a1-u01-l01",
+      "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "stepId": "s09",
+      "transcript": "Nice to meet you"
+    },
+    "speechResponse": {
+      "result": "correct"
+    },
+    "syncRequest": {
+      "guest": true,
+      "timeZone": "America/Sao_Paulo",
+      "events": [
+        {
+          "eventId": "00000000-0000-4000-8000-000000000000",
+          "lessonId": "en-pre-a1-u01-l01",
+          "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "stepId": "s04",
+          "answer": {
+            "type": "choose",
+            "optionId": "a"
+          },
+          "occurredAt": "2026-03-10T12:00:00.000Z",
+          "kind": "answer"
+        },
+        {
+          "eventId": "00000000-0000-4000-8000-000000000001",
+          "lessonId": "en-pre-a1-u01-l01",
+          "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "stepId": "s04",
+          "answer": {
+            "type": "choose",
+            "optionId": "b"
+          },
+          "occurredAt": "2026-03-10T12:00:00.000Z",
+          "kind": "answer"
+        },
+        {
+          "eventId": "00000000-0000-4000-8000-000000000002",
+          "lessonId": "en-pre-a1-u01-l01",
+          "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "stepId": "s04",
+          "answer": {
+            "type": "listen",
+            "optionId": "b"
+          },
+          "occurredAt": "2026-03-10T12:00:00.000Z",
+          "kind": "answer"
+        },
+        {
+          "eventId": "00000000-0000-4000-8000-000000000003",
+          "lessonId": "en-pre-a1-u01-l01",
+          "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "stepId": "s04",
+          "answer": {
+            "type": "listen",
+            "optionId": "a"
+          },
+          "occurredAt": "2026-03-10T12:00:00.000Z",
+          "kind": "answer"
+        },
+        {
+          "eventId": "00000000-0000-4000-8000-000000000004",
+          "lessonId": "en-pre-a1-u01-l01",
+          "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "stepId": "s04",
+          "answer": {
+            "type": "order",
+            "tokens": [
+              "I",
+              "am",
+              "Ana"
+            ]
+          },
+          "occurredAt": "2026-03-10T12:00:00.000Z",
+          "kind": "answer"
+        },
+        {
+          "eventId": "00000000-0000-4000-8000-000000000005",
+          "lessonId": "en-pre-a1-u01-l01",
+          "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "stepId": "s04",
+          "answer": {
+            "type": "order",
+            "tokens": [
+              "I'm",
+              "Ana"
+            ]
+          },
+          "occurredAt": "2026-03-10T12:00:00.000Z",
+          "kind": "answer"
+        },
+        {
+          "eventId": "00000000-0000-4000-8000-000000000006",
+          "lessonId": "en-pre-a1-u01-l01",
+          "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "stepId": "s04",
+          "answer": {
+            "type": "order",
+            "tokens": [
+              "Ana",
+              "am",
+              "I"
+            ]
+          },
+          "occurredAt": "2026-03-10T12:00:00.000Z",
+          "kind": "answer"
+        },
+        {
+          "eventId": "00000000-0000-4000-8000-000000000007",
+          "lessonId": "en-pre-a1-u01-l01",
+          "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "stepId": "s04",
+          "answer": {
+            "type": "order",
+            "tokens": [
+              "I",
+              "am",
+              "Ana",
+              "Ana"
+            ]
+          },
+          "occurredAt": "2026-03-10T12:00:00.000Z",
+          "kind": "answer"
+        },
+        {
+          "eventId": "00000000-0000-4000-8000-000000000008",
+          "lessonId": "en-pre-a1-u01-l01",
+          "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "stepId": "s04",
+          "answer": {
+            "type": "order",
+            "tokens": [
+              "I",
+              "am",
+              "Bia"
+            ]
+          },
+          "occurredAt": "2026-03-10T12:00:00.000Z",
+          "kind": "answer"
+        },
+        {
+          "eventId": "00000000-0000-4000-8000-000000000009",
+          "lessonId": "en-pre-a1-u01-l01",
+          "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "stepId": "s04",
+          "answer": {
+            "type": "type",
+            "text": "Hello."
+          },
+          "occurredAt": "2026-03-10T12:00:00.000Z",
+          "kind": "answer"
+        },
+        {
+          "eventId": "00000000-0000-4000-8000-000000000010",
+          "lessonId": "en-pre-a1-u01-l01",
+          "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "stepId": "s04",
+          "answer": {
+            "type": "type",
+            "text": " HI "
+          },
+          "occurredAt": "2026-03-10T12:00:00.000Z",
+          "kind": "answer"
+        },
+        {
+          "eventId": "00000000-0000-4000-8000-000000000011",
+          "lessonId": "en-pre-a1-u01-l01",
+          "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "stepId": "s04",
+          "answer": {
+            "type": "type",
+            "text": "héllo"
+          },
+          "occurredAt": "2026-03-10T12:00:00.000Z",
+          "kind": "answer"
+        },
+        {
+          "eventId": "00000000-0000-4000-8000-000000000012",
+          "lessonId": "en-pre-a1-u01-l01",
+          "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "stepId": "s04",
+          "answer": {
+            "type": "type",
+            "text": "hell o"
+          },
+          "occurredAt": "2026-03-10T12:00:00.000Z",
+          "kind": "answer"
+        },
+        {
+          "eventId": "00000000-0000-4000-8000-000000000013",
+          "lessonId": "en-pre-a1-u01-l01",
+          "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "stepId": "s04",
+          "answer": {
+            "type": "type",
+            "text": "?!"
+          },
+          "occurredAt": "2026-03-10T12:00:00.000Z",
+          "kind": "answer"
+        },
+        {
+          "eventId": "00000000-0000-4000-8000-000000000014",
+          "lessonId": "en-pre-a1-u01-l01",
+          "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "stepId": "s04",
+          "answer": {
+            "type": "match",
+            "pairs": [
+              {
+                "target": "hello",
+                "pt": "olá"
+              },
+              {
+                "target": "bye",
+                "pt": "tchau"
+              },
+              {
+                "target": "thanks",
+                "pt": "obrigado"
+              }
+            ]
+          },
+          "occurredAt": "2026-03-10T12:00:00.000Z",
+          "kind": "answer"
+        },
+        {
+          "eventId": "00000000-0000-4000-8000-000000000015",
+          "lessonId": "en-pre-a1-u01-l01",
+          "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "stepId": "s04",
+          "answer": {
+            "type": "match",
+            "pairs": [
+              {
+                "target": "thanks",
+                "pt": "obrigado"
+              },
+              {
+                "target": "bye",
+                "pt": "tchau"
+              },
+              {
+                "target": "hello",
+                "pt": "olá"
+              }
+            ]
+          },
+          "occurredAt": "2026-03-10T12:00:00.000Z",
+          "kind": "answer"
+        },
+        {
+          "eventId": "00000000-0000-4000-8000-000000000016",
+          "lessonId": "en-pre-a1-u01-l01",
+          "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "stepId": "s04",
+          "answer": {
+            "type": "match",
+            "pairs": [
+              {
+                "target": "hello",
+                "pt": "olá"
+              },
+              {
+                "target": "bye",
+                "pt": "tchau"
+              }
+            ]
+          },
+          "occurredAt": "2026-03-10T12:00:00.000Z",
+          "kind": "answer"
+        },
+        {
+          "eventId": "00000000-0000-4000-8000-000000000017",
+          "lessonId": "en-pre-a1-u01-l01",
+          "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "stepId": "s04",
+          "answer": {
+            "type": "match",
+            "pairs": [
+              {
+                "target": "hello",
+                "pt": "olá"
+              },
+              {
+                "target": "bye",
+                "pt": "tchau"
+              },
+              {
+                "target": "thanks",
+                "pt": "olá"
+              }
+            ]
+          },
+          "occurredAt": "2026-03-10T12:00:00.000Z",
+          "kind": "answer"
+        },
+        {
+          "eventId": "00000000-0000-4000-8000-000000000018",
+          "lessonId": "en-pre-a1-u01-l01",
+          "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "stepId": "s04",
+          "answer": {
+            "type": "speak",
+            "skipped": true
+          },
+          "occurredAt": "2026-03-10T12:00:00.000Z",
+          "kind": "answer"
+        },
+        {
+          "eventId": "00000000-0000-4000-8000-000000000019",
+          "lessonId": "en-pre-a1-u01-l01",
+          "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "stepId": "s04",
+          "answer": {
+            "type": "speak",
+            "transcript": "Nice to meet you"
+          },
+          "occurredAt": "2026-03-10T12:00:00.000Z",
+          "kind": "answer"
+        },
+        {
+          "eventId": "00000000-0000-4000-8000-000000000099",
+          "lessonId": "en-pre-a1-u01-l01",
+          "lessonVersion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "occurredAt": "2026-03-10T12:00:00.000Z",
+          "kind": "lessonCompleted"
+        }
+      ]
+    }
+  }
+}
