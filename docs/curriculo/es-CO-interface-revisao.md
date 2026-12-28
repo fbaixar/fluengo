@@ -10,4 +10,4 @@ Pontos para revisão por uma pessoa colombiana. A interface usa tú e fala com a
 | Assinatura dos e-mails | Nos vemos pronto, Flui, de Fluengo | Conferir se a despedida combina com a voz do mascote. |
 | Loja | Pancake de avena · Un desayuno calientico. | Preferem “pancake” ou “panqueque”? O diminutivo soa natural em diferentes regiões? |
 | Loja | Plumas de guayacán amarillo | A referência é à cor das flores do ipê-amarelo brasileiro. Conferir o nome local. |
-| Loja | Biblioteca de cuentos | O desenho é uma estante. “Biblioteca” identifica bem esse móvel? Conferir também o termo usado para histórias no site. |
+| Loja | Biblioteca de historias | O desenho é uma estante. “Biblioteca” identifica bem esse móvel? Conferir também o termo usado para histórias no site. |
