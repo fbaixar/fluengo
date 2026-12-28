@@ -5,6 +5,7 @@ import {
   courseSchema,
   learnerLocaleSchema,
   lessonSchema,
+  levelSchema,
   stepSchema,
   unitSchema,
 } from './index.ts';
@@ -81,6 +82,30 @@ describe('contratos de conteúdo', () => {
     expect(learnerLocaleSchema.options).toEqual(['pt-BR', 'es-CO']);
   });
 
+  it('define os níveis até A2 sem avançar para B1', () => {
+    expect(levelSchema.options).toEqual(['pre-a1', 'a1', 'a2']);
+    expect(levelSchema.safeParse('a2').success).toBe(true);
+    expect(levelSchema.safeParse('b1').success).toBe(false);
+  });
+
+  it('aceita curso, unidade e lição de A2 sem mudar os atuais', () => {
+    const full = { ...course, levels: ['pre-a1', 'a1', 'a2'] };
+    expect(courseSchema.parse(full)).toEqual(full);
+    const unit = {
+      id: 'en-a2-u15',
+      course: 'en',
+      level: 'a2',
+      order: 15,
+      title: 'Missão final',
+      goal: 'Reorganizar uma viagem.',
+      lessons: ['en-a2-u15-l04'],
+    };
+    expect(unitSchema.parse(unit)).toEqual(unit);
+    const a2Lesson = { ...lesson, id: 'en-a2-u15-l04', unitId: 'en-a2-u15', order: 4 };
+    expect(lessonSchema.parse(a2Lesson)).toEqual(a2Lesson);
+    expect(unitSchema.safeParse({ ...unit, level: 'b1' }).success).toBe(false);
+  });
+
   it.each(courses)('aceita o curso %s: de %s, voz %s', (id, from, locale) => {
     const value = { ...course, id, from, locale, levels: ['a1'] as const };
     expect(courseSchema.parse(value)).toEqual(value);
@@ -98,6 +123,9 @@ describe('contratos de conteúdo', () => {
     ['from desconhecido', { from: 'en-US' }],
     ['nível repetido', { levels: ['a1', 'pre-a1', 'a1'] }],
     ['níveis invertidos', { levels: ['a1', 'pre-a1'] }],
+    ['A2 antes de A1', { levels: ['pre-a1', 'a2', 'a1'] }],
+    ['A2 repetido', { levels: ['a1', 'a2', 'a2'] }],
+    ['B1 no curso', { levels: ['pre-a1', 'a1', 'a2', 'b1'] }],
   ])('rejeita curso com %s', (_name, change) => {
     expect(courseSchema.safeParse({ ...course, ...change }).success).toBe(false);
   });
