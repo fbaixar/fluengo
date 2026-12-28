@@ -26,6 +26,7 @@ const Practice = lazy(() => import('./pages/Practice.tsx'));
 const Review = lazy(() => import('./pages/Review.tsx'));
 const Game = lazy(() => import('./pages/Game.tsx'));
 const Placement = lazy(() => import('./pages/Placement.tsx'));
+const Call = lazy(() => import('./pages/Call.tsx'));
 const stories = () => import('./pages/Stories.tsx');
 const StoriesPage = screen(stories, 'StoriesPage');
 const StoryPage = screen(stories, 'StoryPage');
@@ -69,6 +70,7 @@ export function App() {
                 <Route path="/praticar" element={<Practice />} />
                 <Route path="/praticar/revisao" element={<Review />} />
                 <Route path="/praticar/jogo" element={<Game />} />
+                <Route path="/conversa" element={<Call />} />
                 <Route path="/historias" element={<StoriesPage />} />
                 <Route path="/historias/:storyId" element={<StoryPage key={pathname} />} />
                 <Route path="/ninho" element={<NestPage />} />

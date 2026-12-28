@@ -1,0 +1,276 @@
+{
+  "id": "en-es-a1-u04-l04",
+  "unitId": "en-es-a1-u04",
+  "order": 4,
+  "title": "Repaso: un regalo",
+  "goal": "Elegir un regalo por talla, color y precio.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-es-looking-for",
+      "target": "I'm looking for",
+      "pt": "estoy buscando",
+      "example": "I'm looking for the bus stop.",
+      "examplePt": "Estoy buscando el paradero."
+    },
+    {
+      "id": "en-es-jacket",
+      "target": "jacket",
+      "pt": "chaqueta",
+      "example": "Where's my jacket?",
+      "examplePt": "¿Dónde está mi chaqueta?"
+    },
+    {
+      "id": "en-es-white",
+      "target": "white",
+      "pt": "blanco, blanca",
+      "example": "The kitchen is white.",
+      "examplePt": "La cocina es blanca."
+    },
+    {
+      "id": "en-es-how-much-is-it",
+      "target": "how much is it?",
+      "pt": "¿cuánto cuesta?",
+      "example": "It's a great bag. How much is it?",
+      "examplePt": "Es un bolso genial. ¿Cuánto cuesta?"
+    },
+    {
+      "id": "en-es-fifty",
+      "target": "fifty",
+      "pt": "cincuenta",
+      "example": "My mother is fifty years old.",
+      "examplePt": "Mi madre tiene cincuenta años."
+    },
+    {
+      "id": "en-es-expensive",
+      "target": "expensive",
+      "pt": "caro, cara",
+      "example": "The phone is expensive.",
+      "examplePt": "El celular es caro."
+    },
+    {
+      "id": "en-es-too",
+      "target": "too",
+      "pt": "demasiado (antes de una cualidad)",
+      "example": "The bag is too expensive.",
+      "examplePt": "El bolso es demasiado caro."
+    },
+    {
+      "id": "en-es-ill-take-it",
+      "target": "I'll take it",
+      "pt": "me lo llevo",
+      "example": "It's cheap. I'll take it!",
+      "examplePt": "Es barato. ¡Me lo llevo!"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Mateo",
+          "target": "Hi! I'm looking for a jacket. My daughter likes blue.",
+          "pt": "¡Hola! Estoy buscando una chaqueta. A mi hija le gusta el azul."
+        },
+        {
+          "speaker": "Vendedora",
+          "target": "Sure! What's her size?",
+          "pt": "¡Claro! ¿Cuál es su talla?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Small. How much is the blue jacket?",
+          "pt": "S. ¿Cuánto cuesta la chaqueta azul?"
+        },
+        {
+          "speaker": "Vendedora",
+          "target": "It's fifty dollars.",
+          "pt": "Cuesta cincuenta dólares."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "It's too expensive. And the white jacket?",
+          "pt": "Es demasiado cara. ¿Y la chaqueta blanca?"
+        },
+        {
+          "speaker": "Vendedora",
+          "target": "It's thirty dollars.",
+          "pt": "Cuesta treinta dólares."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Great! I'll take it.",
+          "pt": "¡Genial! Me la llevo."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "The white shirt is forty dollars.",
+      "prompt": "¿Qué escuchaste?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La camisa blanca cuesta 50 dólares."
+        },
+        {
+          "id": "b",
+          "text": "La camisa blanca cuesta 40 dólares."
+        },
+        {
+          "id": "c",
+          "text": "La camisa negra cuesta 40 dólares."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Escucha el color y después el número.",
+      "explain": "“White” es blanca, y “forty” es 40."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Tienes 40 dólares y el bolso cuesta 50. ¿Qué comentas del precio?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It's too cheap."
+        },
+        {
+          "id": "b",
+          "text": "It's too big."
+        },
+        {
+          "id": "c",
+          "text": "It's too expensive."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Compara el precio con el dinero que tienes.",
+      "explain": "“Too expensive” es «demasiado caro»."
+    },
+    {
+      "id": "s04",
+      "type": "order",
+      "pt": "¿Cuánto cuesta la chaqueta negra?",
+      "tokens": [
+        "jacket",
+        "much",
+        "the",
+        "is",
+        "black",
+        "how"
+      ],
+      "answers": [
+        ["how", "much", "is", "the", "black", "jacket"]
+      ],
+      "hint": "Empieza por la pregunta de precio. Después piensa en la posición del color.",
+      "explain": "“How much is” pregunta el precio, y “black” va antes de “jacket”."
+    },
+    {
+      "id": "s05",
+      "type": "choose",
+      "prompt": "El regalo es para tu esposa, que usa M. La vendedora pregunta “What's her size?”. ¿Qué respondes?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Medium."
+        },
+        {
+          "id": "b",
+          "text": "Large."
+        },
+        {
+          "id": "c",
+          "text": "It's blue."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ella quiere saber la talla. Recuerda las tres palabras de las etiquetas.",
+      "explain": "“Medium” es la M. “Large” sería la L."
+    },
+    {
+      "id": "s06",
+      "type": "type",
+      "pt": "Estoy buscando una camisa azul.",
+      "accepted": [
+        "I'm looking for a blue shirt.",
+        "I am looking for a blue shirt.",
+        "I'm searching for a blue shirt.",
+        "I am searching for a blue shirt.",
+        "I'm trying to find a blue shirt.",
+        "I am trying to find a blue shirt."
+      ],
+      "hint": "Usa la frase de quien entra a una tienda a buscar un producto. Cuidado con el lugar del color.",
+      "explain": "“I'm looking for” es «estoy buscando», y el color va antes de la prenda."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "El precio de la etiqueta",
+      "body": "En buena parte de Estados Unidos, el impuesto sobre la venta no aparece en la etiqueta. En la caja, el total puede quedar un poco más alto que el precio que viste."
+    },
+    {
+      "id": "s08",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "I'm looking for",
+          "pt": "estoy buscando"
+        },
+        {
+          "target": "how much is it?",
+          "pt": "¿cuánto cuesta?"
+        },
+        {
+          "target": "can I try it on?",
+          "pt": "¿puedo probármelo?"
+        },
+        {
+          "target": "it's too big",
+          "pt": "está demasiado grande"
+        },
+        {
+          "target": "I'll take it",
+          "pt": "me lo llevo"
+        }
+      ],
+      "hint": "Imagina la compra de principio a fin.",
+      "explain": "Son las frases de una compra, desde buscar hasta decidir."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "The shoes are too small.",
+      "prompt": "¿Cuál es el problema?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Los zapatos están demasiado grandes."
+        },
+        {
+          "id": "b",
+          "text": "El pantalón está demasiado pequeño."
+        },
+        {
+          "id": "c",
+          "text": "Los zapatos están demasiado pequeños."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Escucha la prenda al principio y la cualidad al final.",
+      "explain": "“Shoes” son zapatos, y “too small” es demasiado pequeños."
+    },
+    {
+      "id": "s10",
+      "type": "speak",
+      "target": "I like the blue jacket. How much is it?",
+      "pt": "Me gusta la chaqueta azul. ¿Cuánto cuesta?",
+      "hint": "Mantén el color antes de la prenda y haz una pausa entre las frases.",
+      "explain": "Muestras interés y ya preguntas el precio."
+    }
+  ]
+}

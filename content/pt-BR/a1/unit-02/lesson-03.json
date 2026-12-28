@@ -1,0 +1,239 @@
+{
+  "id": "pt-BR-a1-u02-l03",
+  "unitId": "pt-BR-a1-u02",
+  "order": 3,
+  "title": "Pagar la cuenta",
+  "goal": "Paga la cuenta y confirma el vuelto.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-BR-v129",
+      "target": "O caixa",
+      "pt": "La caja",
+      "example": "No caixa, por favor.",
+      "examplePt": "En la caja, por favor."
+    },
+    {
+      "id": "pt-BR-v130",
+      "target": "O cartão",
+      "pt": "La tarjeta",
+      "example": "O cartão, por favor.",
+      "examplePt": "La tarjeta, por favor."
+    },
+    {
+      "id": "pt-BR-v131",
+      "target": "O troco",
+      "pt": "El vuelto",
+      "example": "O troco está certo?",
+      "examplePt": "¿El vuelto está bien?"
+    },
+    {
+      "id": "pt-BR-v132",
+      "target": "No débito",
+      "pt": "En débito",
+      "example": "No débito, por favor.",
+      "examplePt": "En débito, por favor."
+    },
+    {
+      "id": "pt-BR-v133",
+      "target": "No crédito",
+      "pt": "En crédito",
+      "example": "No crédito, por favor.",
+      "examplePt": "En crédito, por favor."
+    },
+    {
+      "id": "pt-BR-v134",
+      "target": "Em duas vezes",
+      "pt": "En dos cuotas",
+      "example": "Em duas vezes, por favor.",
+      "examplePt": "En dos cuotas, por favor."
+    },
+    {
+      "id": "pt-BR-v135",
+      "target": "Está certo",
+      "pt": "Está bien",
+      "example": "Está certo. Obrigado!",
+      "examplePt": "Está bien. ¡Gracias!"
+    },
+    {
+      "id": "pt-BR-v136",
+      "target": "Faltou",
+      "pt": "Faltó",
+      "example": "Faltou dinheiro no troco.",
+      "examplePt": "Faltó dinero en el vuelto."
+    },
+    {
+      "id": "pt-BR-v035",
+      "target": "Em dinheiro",
+      "pt": "En efectivo",
+      "example": "Em dinheiro, por favor.",
+      "examplePt": "En efectivo, por favor."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "O caixa",
+      "pt": "La caja",
+      "note": "«O caixa» es la caja donde se paga; «a caixa» es la caja o embalaje. «Aqui está» significa aquí está."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "O cartão",
+      "pt": "La tarjeta"
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "No débito",
+      "pt": "En débito"
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "No crédito",
+      "pt": "En crédito"
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "En crédito, por favor.",
+      "tokens": [
+        "crédito",
+        "No",
+        "por",
+        "favor"
+      ],
+      "answers": [
+        [
+          "No",
+          "crédito",
+          "por",
+          "favor"
+        ],
+        [
+          "por",
+          "favor",
+          "No",
+          "crédito"
+        ]
+      ],
+      "hint": "Empieza por la forma de pago; «por favor» puede ir al inicio o al final.",
+      "explain": "«No crédito, por favor» pide pagar con tarjeta de crédito."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Em duas vezes",
+      "pt": "En dos cuotas"
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "O troco",
+      "pt": "El vuelto"
+    },
+    {
+      "id": "s08",
+      "type": "tip",
+      "kind": "falso-cognato",
+      "title": "Cartão, caixa, troco y «vezes»",
+      "body": "«Cartão» es tarjeta, no cartón. «Caixa» es caja y su x suena como la «sh» inglesa de «shoe»: «caisha». «Troco» es el cambio o el vuelto. En «vezes», la z se pronuncia en la misma posición que la s española, pero con la voz encendida, como un zumbido de abeja (zzz)."
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "Em dinheiro",
+      "pt": "En efectivo",
+      "note": "Solo hay vuelto cuando se paga en efectivo; con tarjeta no hay vuelto."
+    },
+    {
+      "id": "s10",
+      "type": "teach",
+      "target": "Está certo",
+      "pt": "Está bien"
+    },
+    {
+      "id": "s11",
+      "type": "teach",
+      "target": "Faltou",
+      "pt": "Faltó",
+      "note": "Para un vuelto incompleto: «faltou dinheiro no troco» o «faltaram dois reais». «Faltou o troco» significa que no devolvieron nada."
+    },
+    {
+      "id": "s12",
+      "type": "listen",
+      "target": "Em dinheiro, por favor.",
+      "prompt": "¿Cómo va a pagar el cliente?",
+      "options": [
+        {
+          "id": "a",
+          "text": "En efectivo"
+        },
+        {
+          "id": "b",
+          "text": "En dos cuotas"
+        },
+        {
+          "id": "c",
+          "text": "Con tarjeta"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha la forma de pago que aparece después de «em».",
+      "explain": "«Em dinheiro» es en efectivo; el cliente va a pagar en efectivo."
+    },
+    {
+      "id": "s13",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Rita",
+          "target": "Bom dia! Em dinheiro ou no cartão?",
+          "pt": "¡Buenos días! ¿En efectivo o con tarjeta?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Em dinheiro, por favor.",
+          "pt": "En efectivo, por favor."
+        },
+        {
+          "speaker": "Rita",
+          "target": "O troco está certo?",
+          "pt": "¿El vuelto está bien?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Não. Faltaram dois reais.",
+          "pt": "No. Faltaron dos reales."
+        },
+        {
+          "speaker": "Rita",
+          "target": "Desculpa! Aqui está.",
+          "pt": "¡Perdón! Aquí está."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Está certo. Obrigado!",
+          "pt": "Está bien. ¡Gracias!"
+        },
+        {
+          "speaker": "Rita",
+          "target": "De nada!",
+          "pt": "¡De nada!"
+        }
+      ]
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Em dinheiro, por favor.",
+      "pt": "En efectivo, por favor.",
+      "hint": "Haz que la nh de «dinheiro» suene como ñ y di la o final de «dinheiro» como u.",
+      "explain": "En «dinheiro», la nh suena como ñ; la o final de «dinheiro» suena como u; «em dinheiro» es en efectivo."
+    }
+  ]
+}

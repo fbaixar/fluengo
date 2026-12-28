@@ -68,6 +68,11 @@ const errors = {
     'Muitas tentativas. Espere um pouco e tente de novo.',
     'Demasiados intentos. Espera un poco e inténtalo de nuevo.',
   ],
+  UNAVAILABLE: [
+    503,
+    'O Flui não consegue conversar agora. Tente de novo daqui a pouco.',
+    'Flui no puede conversar ahora. Inténtalo de nuevo en un momento.',
+  ],
   INTERNAL_ERROR: [
     500,
     'Algo deu errado do nosso lado. Tente de novo.',
@@ -75,15 +80,25 @@ const errors = {
   ],
 } as const satisfies Partial<Record<ErrorCode, readonly [number, string, string]>>;
 
+/** Mensagem própria de uma recusa: português e espanhol. */
+export type Message = readonly [pt: string, es: string];
+
 export class HttpError extends Error {
   readonly status: number;
   readonly retryAfter: number | undefined;
   readonly code: keyof typeof errors;
   private readonly fields: string[] | undefined;
   private readonly reason: NameProblem | undefined;
+  private readonly custom: Message | undefined;
   constructor(
     code: keyof typeof errors,
-    options: { status?: number; fields?: string[]; retryAfter?: number; reason?: NameProblem } = {},
+    options: {
+      status?: number;
+      fields?: string[];
+      retryAfter?: number;
+      reason?: NameProblem;
+      message?: Message;
+    } = {},
   ) {
     super(code);
     this.code = code;
@@ -91,11 +106,13 @@ export class HttpError extends Error {
     this.retryAfter = options.retryAfter;
     this.fields = options.fields;
     this.reason = options.reason;
+    this.custom = options.message;
   }
   body(locale: LearnerLocale): ApiError {
+    const spanish = locale === 'es-CO';
     const message = this.reason
       ? nameMessage(this.reason, locale)
-      : errors[this.code][locale === 'es-CO' ? 2 : 1];
+      : (this.custom?.[spanish ? 1 : 0] ?? errors[this.code][spanish ? 2 : 1]);
     return { error: { code: this.code, message, ...(this.fields ? { fields: this.fields } : {}) } };
   }
 }

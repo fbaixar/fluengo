@@ -1,0 +1,246 @@
+{
+  "id": "en-es-a1-u01-l01",
+  "unitId": "en-es-a1-u01",
+  "order": 1,
+  "title": "Por la mañana",
+  "goal": "Contar cómo empieza tu día.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-es-wake-up",
+      "target": "wake up",
+      "pt": "despertarse",
+      "example": "I wake up and get up.",
+      "examplePt": "Me despierto y me levanto."
+    },
+    {
+      "id": "en-es-get-up",
+      "target": "get up",
+      "pt": "levantarse (de la cama)",
+      "example": "I get up and take a shower.",
+      "examplePt": "Me levanto y me ducho."
+    },
+    {
+      "id": "en-es-take-a-shower",
+      "target": "take a shower",
+      "pt": "ducharse",
+      "example": "I take a shower at home.",
+      "examplePt": "Me ducho en casa."
+    },
+    {
+      "id": "en-es-have-breakfast",
+      "target": "have breakfast",
+      "pt": "desayunar",
+      "example": "I have breakfast at home.",
+      "examplePt": "Desayuno en casa."
+    },
+    {
+      "id": "en-es-go-to-work",
+      "target": "go to work",
+      "pt": "ir al trabajo",
+      "example": "I have breakfast and go to work.",
+      "examplePt": "Desayuno y voy al trabajo."
+    },
+    {
+      "id": "en-es-every-day",
+      "target": "every day",
+      "pt": "todos los días",
+      "example": "I work every day.",
+      "examplePt": "Trabajo todos los días."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "I wake up.",
+      "pt": "Me despierto.",
+      "note": "“Wake up” es despertarse, abrir los ojos."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "I get up.",
+      "pt": "Me levanto.",
+      "note": "“Get up” es salir de la cama. En inglés no se usa pronombre reflexivo aquí: se dice “I get up”."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "I take a shower.",
+      "pt": "Me ducho."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "I have breakfast.",
+      "pt": "Desayuno.",
+      "note": "En español decimos «desayunar»; en inglés se usa la expresión “have breakfast”."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "I go to work.",
+      "pt": "Voy al trabajo.",
+      "note": "En inglés “work” va sin artículo: “go to work”."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "You work every day.",
+      "pt": "Trabajas todos los días.",
+      "note": "Con “I” y “you”, el verbo queda igual: “I work”, “you work”."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "La k final",
+      "body": "En “wake” y “take”, la “e” final es muda y la palabra acaba en un “k” claro. Haz sonar ese “k” final: no lo debilites ni lo elimines, porque “wake” no debe sonar como “uei” ni “take” como “tei”."
+    },
+    {
+      "id": "s08",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Valentina",
+          "target": "Good morning, Mateo! Are you tired?",
+          "pt": "¡Buenos días, Mateo! ¿Estás cansado?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Yes, I am. I wake up and go to work. I have breakfast here.",
+          "pt": "Sí, estoy cansado. Me despierto y voy al trabajo. Desayuno aquí."
+        },
+        {
+          "speaker": "Valentina",
+          "target": "Every day?",
+          "pt": "¿Todos los días?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Yes, every day. And you?",
+          "pt": "Sí, todos los días. ¿Y tú?"
+        },
+        {
+          "speaker": "Valentina",
+          "target": "I get up, take a shower and have breakfast at home. I'm not tired!",
+          "pt": "Me levanto, me ducho y desayuno en casa. ¡No estoy cansada!"
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "Todos los días, cuando suena la alarma, abres los ojos, pero sigues en la cama. ¿Cómo describes ese momento?",
+      "options": [
+        {
+          "id": "a",
+          "text": "I get up."
+        },
+        {
+          "id": "b",
+          "text": "I wake up."
+        },
+        {
+          "id": "c",
+          "text": "I go to work."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Piensa en el orden de las acciones de una mañana.",
+      "explain": "“Wake up” es despertarse. “Get up” es levantarse de la cama."
+    },
+    {
+      "id": "s10",
+      "type": "listen",
+      "target": "I take a shower.",
+      "prompt": "¿Qué dijo la persona?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Desayuno."
+        },
+        {
+          "id": "b",
+          "text": "Voy al trabajo."
+        },
+        {
+          "id": "c",
+          "text": "Me ducho."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Fíjate en la última palabra.",
+      "explain": "“Take a shower” es ducharse."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "Desayuno todos los días.",
+      "tokens": [
+        "every",
+        "have",
+        "I",
+        "day",
+        "breakfast"
+      ],
+      "answers": [
+        ["I", "have", "breakfast", "every", "day"],
+        ["every", "day", "I", "have", "breakfast"]
+      ],
+      "hint": "Di quién hace y qué. La frecuencia queda en uno de los extremos de la frase.",
+      "explain": "“Every day” suele ir al final, pero también puede abrir la frase."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Me despierto y me levanto.",
+      "accepted": [
+        "I wake up and get up.",
+        "I wake up and I get up.",
+        "I wake up and then get up.",
+        "I wake up and then I get up."
+      ],
+      "hint": "Son dos acciones unidas por “and”. En la forma que aprendiste, las dos terminan en “up”.",
+      "explain": "“Wake up” es despertarse y “get up” es levantarse. El “I” del comienzo puede valer para los dos verbos."
+    },
+    {
+      "id": "s13",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "wake up",
+          "pt": "despertarse"
+        },
+        {
+          "target": "get up",
+          "pt": "levantarse"
+        },
+        {
+          "target": "take a shower",
+          "pt": "ducharse"
+        },
+        {
+          "target": "have breakfast",
+          "pt": "desayunar"
+        },
+        {
+          "target": "go to work",
+          "pt": "ir al trabajo"
+        }
+      ],
+      "hint": "Empieza por las expresiones que tienen una comida o el trabajo.",
+      "explain": "Es una mañana común, desde despertar hasta salir al trabajo."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "I wake up and take a shower.",
+      "pt": "Me despierto y me ducho.",
+      "hint": "Haz sonar bien la “k” final de “wake” y de “take”.",
+      "explain": "Unir dos acciones con “and” hace más natural el relato."
+    }
+  ]
+}

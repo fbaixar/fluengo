@@ -1,0 +1,240 @@
+{
+  "id": "en-es-a1-u02-l03",
+  "unitId": "en-es-a1-u02",
+  "order": 3,
+  "title": "¿Cómo llego?",
+  "goal": "Pedir y dar indicaciones cortas.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-es-excuse-me",
+      "target": "excuse me",
+      "pt": "disculpa, con permiso",
+      "example": "Excuse me, what time is it?",
+      "examplePt": "Disculpa, ¿qué hora es?"
+    },
+    {
+      "id": "en-es-go-straight",
+      "target": "go straight",
+      "pt": "sigue derecho, sigue de frente",
+      "example": "Go straight, please.",
+      "examplePt": "Sigue derecho, por favor."
+    },
+    {
+      "id": "en-es-turn-left",
+      "target": "turn left",
+      "pt": "gira a la izquierda",
+      "example": "Turn left at the bank.",
+      "examplePt": "Gira a la izquierda en el banco."
+    },
+    {
+      "id": "en-es-turn-right",
+      "target": "turn right",
+      "pt": "gira a la derecha",
+      "example": "Turn right at the pharmacy.",
+      "examplePt": "Gira a la derecha en la farmacia."
+    },
+    {
+      "id": "en-es-corner",
+      "target": "corner",
+      "pt": "esquina",
+      "example": "The supermarket is on the corner.",
+      "examplePt": "El supermercado está en la esquina."
+    },
+    {
+      "id": "en-es-across-from",
+      "target": "across from",
+      "pt": "enfrente de, al frente de",
+      "example": "I live across from the bank.",
+      "examplePt": "Vivo enfrente del banco."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Excuse me. Where's the bank?",
+      "pt": "Disculpa. ¿Dónde está el banco?",
+      "note": "“Excuse me” sirve para llamar la atención con educación."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Go straight.",
+      "pt": "Sigue derecho.",
+      "note": "“Straight” empieza con “s” + consonante: di “straight”, no “estraight”."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "Turn left.",
+      "pt": "Gira a la izquierda."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "Turn right at the corner.",
+      "pt": "Gira a la derecha en la esquina."
+    },
+    {
+      "id": "s05",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Indicaciones y la esquina",
+      "body": "Para dar una indicación, empieza por el verbo, sin “you”: “Go straight.” “Turn left.” Y para la esquina de la calle di “on the corner”, no “in the corner”; en español decimos «en la esquina»."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "The pharmacy is across from the supermarket.",
+      "pt": "La farmacia está enfrente del supermercado.",
+      "note": "“Across from” es enfrente, del otro lado. “Next to” es al lado."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Right no es light",
+      "body": "En “right” y “straight”, la “gh” no se pronuncia. “Right” empieza con la r del inglés, sin que la lengua toque el paladar. Con “l”, suena “light” (luz)."
+    },
+    {
+      "id": "s08",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Valeria",
+          "target": "Excuse me. Is there a pharmacy near here?",
+          "pt": "Disculpa. ¿Hay una farmacia cerca de aquí?"
+        },
+        {
+          "speaker": "Guardia",
+          "target": "Yes, there is. Go straight and turn left at the corner.",
+          "pt": "Sí, hay una. Sigue derecho y gira a la izquierda en la esquina."
+        },
+        {
+          "speaker": "Valeria",
+          "target": "Left at the corner?",
+          "pt": "¿A la izquierda en la esquina?"
+        },
+        {
+          "speaker": "Guardia",
+          "target": "Yes. The pharmacy is across from the bank.",
+          "pt": "Sí. La farmacia está enfrente del banco."
+        },
+        {
+          "speaker": "Valeria",
+          "target": "Thank you!",
+          "pt": "¡Gracias!"
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Turn right at the corner.",
+      "prompt": "¿Qué dirección escuchaste?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Gira a la izquierda en la esquina."
+        },
+        {
+          "id": "b",
+          "text": "Gira a la derecha en la esquina."
+        },
+        {
+          "id": "c",
+          "text": "Sigue derecho hasta la esquina."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Fíjate en las dos primeras palabras.",
+      "explain": "“Turn right” es gira a la derecha."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Quieres detener a una persona en la calle para pedir una información. ¿Cómo empiezas?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Excuse me."
+        },
+        {
+          "id": "b",
+          "text": "Goodbye."
+        },
+        {
+          "id": "c",
+          "text": "Nice to meet you."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Todavía vas a empezar a hablar y no quieres ser descortés.",
+      "explain": "“Excuse me” llama la atención con educación."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "La farmacia queda del otro lado de la calle, frente al banco. Completa: “The pharmacy is ___ the bank.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "next to"
+        },
+        {
+          "id": "b",
+          "text": "on"
+        },
+        {
+          "id": "c",
+          "text": "across from"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Entre los dos lugares pasa la calle.",
+      "explain": "“Across from” es enfrente, del otro lado. “Next to” sería al lado."
+    },
+    {
+      "id": "s12",
+      "type": "order",
+      "pt": "Sigue derecho y gira a la derecha.",
+      "tokens": [
+        "right",
+        "straight",
+        "turn",
+        "and",
+        "go"
+      ],
+      "answers": [
+        ["go", "straight", "and", "turn", "right"]
+      ],
+      "hint": "Arma las dos indicaciones en el orden en que caminas.",
+      "explain": "Cada indicación empieza por el verbo: “go” y “turn”."
+    },
+    {
+      "id": "s13",
+      "type": "type",
+      "pt": "Disculpa. ¿Dónde está el paradero?",
+      "accepted": [
+        "Excuse me. Where's the bus stop?",
+        "Excuse me. Where is the bus stop?",
+        "Excuse me. Where's the bus stop, please?",
+        "Excuse me. Where is the bus stop, please?",
+        "Excuse me. Please, where is the bus stop?",
+        "Excuse me. Please, where's the bus stop?"
+      ],
+      "hint": "Primero llama a la persona; después pregunta por el lugar.",
+      "explain": "“Excuse me” abre la conversación y “where's” pregunta dónde queda."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Go straight and turn left.",
+      "pt": "Sigue derecho y gira a la izquierda.",
+      "hint": "No pronuncies la “gh” de “straight”.",
+      "explain": "Dos indicaciones cortas unidas por “and”."
+    }
+  ]
+}

@@ -20,6 +20,10 @@ it('deixa a API, HEAD do ScreenBoundary e POST fora do worker e espera o toque',
   const respondWith = vi.fn();
   [
     ['GET', '/api/session'],
+    // A conversa nunca entra no cache.
+    ['GET', '/api/conversation/status'],
+    ['POST', '/api/conversation/turns'],
+    ['POST', '/api/conversation/summary'],
     ['POST', '/'],
     ['HEAD', '/curso/en'],
   ].forEach(([method, path]) =>

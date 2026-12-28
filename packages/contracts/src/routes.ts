@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import * as account from './account.ts';
 import * as catalog from './catalog.ts';
+import * as conversation from './conversation.ts';
 import * as progress from './progress.ts';
 import * as placement from './placement.ts';
 import * as story from './story.ts';
@@ -102,6 +103,24 @@ const routes = {
     path: '/stories/:storyId',
     request: null,
     response: story.storyResponseSchema,
+  },
+  conversationStatus: {
+    method: 'GET',
+    path: '/conversation/status',
+    request: null,
+    response: conversation.conversationStatusSchema,
+  },
+  conversationTurn: {
+    method: 'POST',
+    path: '/conversation/turns',
+    request: conversation.conversationRequestSchema,
+    response: conversation.conversationTurnResponseSchema,
+  },
+  conversationSummary: {
+    method: 'POST',
+    path: '/conversation/summary',
+    request: conversation.conversationSummaryRequestSchema,
+    response: conversation.conversationSummaryResponseSchema,
   },
   startPlacement: {
     method: 'POST',

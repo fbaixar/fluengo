@@ -1,0 +1,257 @@
+{
+  "id": "en-es-pre-a1-u04-l04",
+  "unitId": "en-es-pre-a1-u04",
+  "order": 4,
+  "title": "Repaso: fotos y llaves",
+  "goal": "Mostrar fotos y encontrar cosas en casa.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-es-mother",
+      "target": "mother",
+      "pt": "madre",
+      "example": "This is my mother.",
+      "examplePt": "Esta es mi madre."
+    },
+    {
+      "id": "en-es-friend",
+      "target": "friend",
+      "pt": "amigo, amiga",
+      "example": "This is my friend.",
+      "examplePt": "Este es mi amigo."
+    },
+    {
+      "id": "en-es-his",
+      "target": "his",
+      "pt": "su (de él)",
+      "example": "His name is Andrés.",
+      "examplePt": "Su nombre es Andrés."
+    },
+    {
+      "id": "en-es-her",
+      "target": "her",
+      "pt": "su (de ella)",
+      "example": "Her name is Valentina.",
+      "examplePt": "Su nombre es Valentina."
+    },
+    {
+      "id": "en-es-its",
+      "target": "it's",
+      "pt": "es, está (para cosas)",
+      "example": "It's new.",
+      "examplePt": "Es nuevo."
+    },
+    {
+      "id": "en-es-key",
+      "target": "a key",
+      "pt": "una llave",
+      "example": "It's a key.",
+      "examplePt": "Es una llave."
+    },
+    {
+      "id": "en-es-wheres",
+      "target": "where's…?",
+      "pt": "¿dónde está…?",
+      "example": "Where's my bag?",
+      "examplePt": "¿Dónde está mi bolso?"
+    },
+    {
+      "id": "en-es-on-the-table",
+      "target": "on the table",
+      "pt": "en la mesa, sobre la mesa",
+      "example": "It's on the table.",
+      "examplePt": "Está en la mesa."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Lucas",
+          "target": "Where's my phone?",
+          "pt": "¿Dónde está mi celular?"
+        },
+        {
+          "speaker": "Daniela",
+          "target": "It's on the table.",
+          "pt": "Está en la mesa."
+        },
+        {
+          "speaker": "Lucas",
+          "target": "Thanks. This is my mother. Her name is Vera.",
+          "pt": "Gracias. Esta es mi madre. Su nombre es Vera."
+        },
+        {
+          "speaker": "Daniela",
+          "target": "And your sister?",
+          "pt": "¿Y tu hermana?"
+        },
+        {
+          "speaker": "Lucas",
+          "target": "This is my sister and her husband. His name is Hugo.",
+          "pt": "Esta es mi hermana y su esposo. Su nombre es Hugo."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "It's on the table.",
+      "prompt": "¿Qué escuchaste?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Está en la mesa."
+        },
+        {
+          "id": "b",
+          "text": "Es un libro."
+        },
+        {
+          "id": "c",
+          "text": "Es un bolso."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha el final de la frase.",
+      "explain": "“On the table” es “en la mesa”."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "En una foto muestras a tu madre. Completa: “This is my mother. ___ a teacher.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "He's"
+        },
+        {
+          "id": "b",
+          "text": "She's"
+        },
+        {
+          "id": "c",
+          "text": "It's"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Piensa en quién describe la segunda frase.",
+      "explain": "La madre es mujer: “She's”."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Quieres encontrar tu llave. ¿Qué preguntas?",
+      "options": [
+        {
+          "id": "a",
+          "text": "What's this?"
+        },
+        {
+          "id": "b",
+          "text": "It's my key."
+        },
+        {
+          "id": "c",
+          "text": "Where's my key?"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Piensa en lo que todavía no sabes sobre la llave.",
+      "explain": "“Where's” pregunta dónde está algo."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "¿Dónde está mi libro?",
+      "tokens": [
+        "book",
+        "my",
+        "where's"
+      ],
+      "answers": [
+        ["where's", "my", "book"]
+      ],
+      "hint": "Empieza por la palabra de lugar.",
+      "explain": "El orden es “where's”, después “my book”."
+    },
+    {
+      "id": "s06",
+      "type": "type",
+      "pt": "Este es mi hermano. Su nombre es Rafael.",
+      "accepted": [
+        "This is my brother. His name is Rafael.",
+        "This is my brother. His name's Rafael.",
+        "This is my brother. Rafael is his name.",
+        "This is my brother and his name is Rafael.",
+        "This is my brother and his name's Rafael."
+      ],
+      "hint": "Son dos frases: la presentación y el nombre.",
+      "explain": "“This is” presenta y “his name” es “su nombre” de él."
+    },
+    {
+      "id": "s07",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "daughter",
+          "pt": "hija"
+        },
+        {
+          "target": "wife",
+          "pt": "esposa"
+        },
+        {
+          "target": "a bag",
+          "pt": "un bolso"
+        },
+        {
+          "target": "a phone",
+          "pt": "un teléfono"
+        }
+      ],
+      "hint": "Separa las personas de las cosas.",
+      "explain": "“Daughter” y “wife” son personas; “bag” y “phone” son cosas."
+    },
+    {
+      "id": "s08",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "¿He, she o it?",
+      "body": "Antes de escoger, mira de qué se habla. “He's my son.” (hombre) “She's my daughter.” (mujer) “It's my bag.” (cosa)"
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "Alguien señala un bolso y pregunta “What's this?”. ¿Qué respondes?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It's a bag."
+        },
+        {
+          "id": "b",
+          "text": "She's a bag."
+        },
+        {
+          "id": "c",
+          "text": "It's a book."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Mira bien lo que la persona está señalando.",
+      "explain": "“Bag” es bolso, y para cosas se usa “it”."
+    },
+    {
+      "id": "s10",
+      "type": "speak",
+      "target": "This is my friend. Her name is Carla.",
+      "pt": "Esta es mi amiga. Su nombre es Carla.",
+      "hint": "Haz vibrar el th de “this” y suelta el aire en la h de “her”.",
+      "explain": "Es una buena frase para mostrar una foto."
+    }
+  ]
+}
