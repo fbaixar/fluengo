@@ -172,7 +172,7 @@ class ScreensTest {
         // Amostra a janela do app no AVD, sem incluir janelas do sistema. Cada
         // quadro representa quatro pulsos do relógio Compose (64 ms).
         var frame = 0
-        fun pause(ms: Long) {
+        fun pause(ms: Int) {
             repeat((ms + 32) / 64) {
                 waitForWindow()
                 compose.mainClock.advanceTimeBy(64)
