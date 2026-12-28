@@ -9,7 +9,12 @@ trap 'adb logcat -d -s AndroidRuntime:E ActivityManager:I >$project/build/logcat
 gradle -p $project --no-daemon :app:connectedDebugAndroidTest \
   -Pandroid.testInstrumentationRunnerArguments.fluengoSmoke=true \
   -Pandroid.testInstrumentationRunnerArguments.fluengoVideo=true
-adb pull /sdcard/fluengo.mp4 "$project/build/fluengo.mp4"
+frames=$(find "$project/app/build/outputs/connected_android_test_additional_output" -name filme-0000.png -print -quit)
+test -n "$frames"
+folder=$(dirname "$frames")
+ffmpeg -loglevel error -y -framerate 1000/64 -i "$folder/filme-%04d.png" \
+  -vf scale=540:-2 -c:v libx264 -pix_fmt yuv420p -movflags +faststart "$project/build/fluengo.mp4"
+rm "$folder"/filme-*.png
 test -s "$project/build/fluengo.mp4"
 
 # Mesmo dispositivo, API, gestos e modo de compilação para a base e o PR.

@@ -22,8 +22,6 @@ import androidx.compose.ui.test.swipe
 import androidx.compose.ui.test.swipeUp
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.test.platform.app.InstrumentationRegistry
-import android.os.ParcelFileDescriptor
-import android.os.SystemClock
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import app.fluengo.data.CourseProgress
@@ -171,18 +169,15 @@ class ScreensTest {
         }
         compose.mainClock.advanceTimeBy(96)
         waitForWindow()
-        val pipe = shell.executeShellCommand("screenrecord --size 540x1200 --time-limit 60 /sdcard/fluengo.mp4")
-        // O avanço automático esgota a animação antes de gravar os quadros intermediários.
+        // Amostra a janela do app no AVD, sem incluir janelas do sistema. Cada
+        // quadro representa quatro pulsos do rel?gio Compose (64 ms).
+        var frame = 0
         fun pause(ms: Long) {
-            val start = SystemClock.uptimeMillis()
-            val initial = compose.mainClock.currentTime
-            while (SystemClock.uptimeMillis() - start < ms) {
-                val elapsed = SystemClock.uptimeMillis() - start
-                val delta = elapsed - (compose.mainClock.currentTime - initial)
-                if (delta >= 16) compose.mainClock.advanceTimeBy(delta)
-                SystemClock.sleep(12)
+            repeat((ms + 32) / 64) {
+                waitForWindow()
+                compose.mainClock.advanceTimeBy(64)
+                compose.shot("filme-" + (frame++).toString().padStart(4, '0'))
             }
-            compose.waitForIdle()
         }
         try {
             pause(1800)
@@ -207,16 +202,8 @@ class ScreensTest {
             pause(2600)
             waitForWindow()
             compose.onNodeWithText(text(R.string.done_title)).assertIsDisplayed()
-            // O gravador só inclui o intervalo final se receber mais um quadro.
-            compose.runOnIdle { index = -1 }
-            pause(650)
         } finally {
             compose.mainClock.autoAdvance = true
-            fun command(cmd: String) = ParcelFileDescriptor.AutoCloseInputStream(shell.executeShellCommand(cmd))
-                .bufferedReader().use { it.readText().trim() }
-            val pid = command("pidof screenrecord").toIntOrNull()
-            if (pid != null) command("kill -2 $pid")
-            ParcelFileDescriptor.AutoCloseInputStream(pipe).use { it.readBytes() }
         }
     }
 

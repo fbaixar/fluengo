@@ -125,6 +125,8 @@ jobs:
           ref: ${{ github.event.pull_request.base.sha }}
           path: antes
           persist-credentials: false
+      - name: Codificador do v?deo do emulador
+        run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
       - name: Libera o KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
