@@ -1,7 +1,7 @@
 // Uma história do começo ao fim. Sem rede: o áudio e a gravação da conclusão vêm por props.
 import type { Story } from '@fluengo/contracts';
 import { useRef, useState } from 'react';
-import flui from '../../../../design/assets/flui-lendo.webp';
+import flui from '../assets/flui-lendo.webp';
 import { SceneView } from './Scene.tsx';
 import { useTapGuard } from './tapGuard.ts';
 import { Title } from './Title.tsx';
