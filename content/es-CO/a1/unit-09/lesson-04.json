@@ -1,0 +1,388 @@
+{
+  "id": "es-co-a1-u09-l04",
+  "unitId": "es-co-a1-u09",
+  "order": 4,
+  "title": "Revisão · Serviço no centro",
+  "goal": "Localize o serviço, siga as instruções e confira o preço.",
+  "minutes": 6,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "es-co-v203",
+      "target": "la oficina de correos",
+      "pt": "a agência de correios",
+      "example": "¿Dónde queda la oficina de correos?",
+      "examplePt": "Onde fica a agência de correios?"
+    },
+    {
+      "id": "es-co-v207",
+      "target": "la ventanilla",
+      "pt": "o guichê",
+      "example": "El turno es para la ventanilla tres.",
+      "examplePt": "A senha é para o guichê três."
+    },
+    {
+      "id": "es-co-v211",
+      "target": "llene este formulario",
+      "pt": "preencha este formulário",
+      "example": "Llene este formulario, por favor.",
+      "examplePt": "Preencha este formulário, por favor."
+    },
+    {
+      "id": "es-co-v213",
+      "target": "la cédula",
+      "pt": "a cédula (documento de identidade)",
+      "example": "¿Me da su cédula, por favor?",
+      "examplePt": "Você me dá sua cédula, por favor?"
+    },
+    {
+      "id": "es-co-v219",
+      "target": "la estampilla",
+      "pt": "o selo",
+      "example": "¿Cuánto cuesta la estampilla?",
+      "examplePt": "Quanto custa o selo?"
+    },
+    {
+      "id": "es-co-v220",
+      "target": "al fondo",
+      "pt": "no fundo",
+      "example": "La ventanilla está al fondo, a la derecha.",
+      "examplePt": "O guichê fica no fundo, à direita."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Diego",
+          "target": "Buenos días. ¿Dónde queda la oficina de correos?",
+          "pt": "Bom dia. Onde fica a agência de correios?"
+        },
+        {
+          "speaker": "Vigilante",
+          "target": "Está al fondo, al lado del banco.",
+          "pt": "Fica no fundo, ao lado do banco."
+        },
+        {
+          "speaker": "Diego",
+          "target": "Gracias. Necesito enviar un paquete.",
+          "pt": "Obrigado. Preciso enviar um pacote."
+        },
+        {
+          "speaker": "Empleada",
+          "target": "Buenos días. Pase a la ventanilla uno, por favor.",
+          "pt": "Bom dia. Passe para o guichê um, por favor."
+        },
+        {
+          "speaker": "Diego",
+          "target": "¿Tengo que hacer la fila?",
+          "pt": "Tenho que fazer a fila?"
+        },
+        {
+          "speaker": "Empleada",
+          "target": "No, ya es su turno. ¿Me da su cédula, por favor?",
+          "pt": "Não, já é a sua vez. Você me dá sua cédula, por favor?"
+        },
+        {
+          "speaker": "Diego",
+          "target": "Sí, aquí está. También necesito dos estampillas.",
+          "pt": "Sim, aqui está. Também preciso de dois selos."
+        },
+        {
+          "speaker": "Empleada",
+          "target": "Muy bien. Llene este formulario y firme aquí.",
+          "pt": "Muito bem. Preencha este formulário e assine aqui."
+        },
+        {
+          "speaker": "Diego",
+          "target": "Listo. ¿Cuánto cuesta todo?",
+          "pt": "Pronto. Quanto custa tudo?"
+        },
+        {
+          "speaker": "Empleada",
+          "target": "Son diez mil pesos.",
+          "pt": "São dez mil pesos."
+        },
+        {
+          "speaker": "Diego",
+          "target": "Disculpe, ¿me cobra diez mil? La etiqueta dice ocho mil.",
+          "pt": "Desculpe, está me cobrando dez mil? A etiqueta diz oito mil."
+        },
+        {
+          "speaker": "Empleada",
+          "target": "Tiene razón, está mal. Son ocho mil pesos.",
+          "pt": "Você tem razão, está errado. São oito mil pesos."
+        },
+        {
+          "speaker": "Diego",
+          "target": "Perfecto. ¿Me da el comprobante, por favor?",
+          "pt": "Perfeito. Você me dá o comprovante, por favor?"
+        },
+        {
+          "speaker": "Empleada",
+          "target": "Con gusto. Aquí está.",
+          "pt": "Com prazer. Aqui está."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "la oficina de correos",
+          "pt": "a agência de correios"
+        },
+        {
+          "target": "la ventanilla",
+          "pt": "o guichê"
+        },
+        {
+          "target": "la cédula",
+          "pt": "o documento de identidade"
+        },
+        {
+          "target": "la estampilla",
+          "pt": "o selo"
+        },
+        {
+          "target": "al fondo",
+          "pt": "no fundo"
+        }
+      ],
+      "hint": "Pense no lugar e nos objetos usados no atendimento.",
+      "explain": "La ventanilla é onde você é atendido, la cédula é o documento, la estampilla é o selo e al fondo indica a posição."
+    },
+    {
+      "id": "s03",
+      "type": "listen",
+      "target": "Primero llene este formulario y firme aquí. Después pase a la ventanilla tres, al fondo.",
+      "prompt": "Qual é a ordem das instruções?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Preencher e assinar; depois ir ao guichê três no fundo"
+        },
+        {
+          "id": "b",
+          "text": "Ir ao guichê três; depois preencher e assinar"
+        },
+        {
+          "id": "c",
+          "text": "Preencher e assinar; depois ir ao guichê três na entrada"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Primero anuncia a primeira ação; después anuncia a seguinte.",
+      "explain": "Primero llene este formulario y firme aquí vem antes de después pase a la ventanilla tres, al fondo."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Você quer saber quanto custa o selo. O que pergunta?",
+      "options": [
+        {
+          "id": "a",
+          "text": "¿Dónde está el sobre?"
+        },
+        {
+          "id": "b",
+          "text": "¿Cuánto cuesta la estampilla?"
+        },
+        {
+          "id": "c",
+          "text": "¿Me da su cédula?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Use el precio e o nome colombiano do selo.",
+      "explain": "¿Cuánto cuesta? pergunta o preço, e la estampilla é o selo na Colômbia. As outras opções perguntam lugar ou pedem documento."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Preencha este formulário e assine aqui, por favor.",
+      "tokens": [
+        "aquí",
+        "este",
+        "favor",
+        "firme",
+        "formulario",
+        "llene",
+        "y",
+        "por"
+      ],
+      "answers": [
+        [
+          "llene",
+          "este",
+          "formulario",
+          "y",
+          "firme",
+          "aquí",
+          "por",
+          "favor"
+        ],
+        [
+          "por",
+          "favor",
+          "llene",
+          "este",
+          "formulario",
+          "y",
+          "firme",
+          "aquí"
+        ]
+      ],
+      "hint": "Por favor pode vir no começo ou no fim.",
+      "explain": "Llene este formulario y firme aquí, por favor é a ordem mais comum. Também é natural começar com por favor."
+    },
+    {
+      "id": "s06",
+      "type": "type",
+      "pt": "Preencha este formulário, por favor.",
+      "accepted": [
+        "Llene este formulario, por favor.",
+        "Llene este formulario.",
+        "Por favor, llene este formulario."
+      ],
+      "hint": "Use o verbo na forma de instrução com usted.",
+      "explain": "Llene este formulario é a instrução para preencher. Por favor pode vir no começo ou no fim."
+    },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Diego",
+          "target": "Disculpe, ¿el cajero está cerrado?",
+          "pt": "Desculpe, o caixa eletrônico está fechado?"
+        },
+        {
+          "speaker": "Vigilante",
+          "target": "Sí, pero puede usar la ventanilla.",
+          "pt": "Sim, mas você pode usar o guichê."
+        },
+        {
+          "speaker": "Diego",
+          "target": "¿Tengo que hacer la fila?",
+          "pt": "Tenho que fazer a fila?"
+        },
+        {
+          "speaker": "Vigilante",
+          "target": "No, espere un momento y pase.",
+          "pt": "Não, espere um momento e passe."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "El cajero está cerrado. Use la ventanilla dos, al fondo. Espere un momento.",
+      "prompt": "Onde fica a ventanilla que a pessoa deve usar?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Na entrada"
+        },
+        {
+          "id": "b",
+          "text": "No fundo"
+        },
+        {
+          "id": "c",
+          "text": "Ao lado do parque"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Depois de ventanilla dos vem a indicação de lugar.",
+      "explain": "Use la ventanilla dos, al fondo indica que o guichê fica no fundo. Na entrada seria a la entrada."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "O atendente pergunta \"¿Me da su cédula?\". Qual é a resposta adequada?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No, gracias."
+        },
+        {
+          "id": "b",
+          "text": "Sí, aquí está."
+        },
+        {
+          "id": "c",
+          "text": "Al fondo, a la derecha."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Você precisa entregar o documento pedido.",
+      "explain": "Sí, aquí está entrega a cédula. No, gracias recusaria o pedido, e al fondo, a la derecha indica lugar."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Um serviço passo a passo",
+      "body": "Em um serviço, as instruções costumam vir em três partes: onde ir (pase a la ventanilla tres, al fondo), o que fazer (llene este formulario, firme aquí) e o que mostrar (¿me da su cédula?). Use por favor para suavizar."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "Quanto custa o selo?",
+      "tokens": [
+        "cuesta",
+        "estampilla",
+        "cuánto",
+        "la"
+      ],
+      "answers": [
+        [
+          "cuánto",
+          "cuesta",
+          "la",
+          "estampilla"
+        ],
+        [
+          "la",
+          "estampilla",
+          "cuánto",
+          "cuesta"
+        ]
+      ],
+      "hint": "La estampilla pode abrir a pergunta ou ficar no fim.",
+      "explain": "¿Cuánto cuesta la estampilla? é a pergunta mais comum. Também se ouve la estampilla, ¿cuánto cuesta?."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Desculpe, a etiqueta diz oito mil e você me cobra dez mil.",
+      "accepted": [
+        "Disculpe, la etiqueta dice ocho mil y me cobra diez mil.",
+        "Disculpe, la etiqueta dice ocho mil, pero me cobra diez mil.",
+        "Disculpe, la etiqueta dice ocho mil y usted me cobra diez mil.",
+        "Disculpe, la etiqueta dice ocho mil, pero usted me cobra diez mil."
+      ],
+      "hint": "Compare os dois valores com la etiqueta dice... e me cobra...",
+      "explain": "Disculpe suaviza a reclamação; la etiqueta dice ocho mil y me cobra diez mil mostra a diferença de preço."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Filas e turnos na Colômbia",
+      "body": "Em banco, correio e clínica, é comum receber un turno (uma senha com número) e esperar ser chamado. Quando há muita gente, a fila pode ser fora do prédio. Fique atento ao número na tela ou ao aviso da atendente."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Disculpe, ¿dónde queda la ventanilla tres? Necesito enviar este paquete y comprar dos estampillas.",
+      "pt": "Desculpe, onde fica o guichê três? Preciso enviar este pacote e comprar dois selos.",
+      "hint": "Faça a pergunta primeiro e depois diga o que precisa.",
+      "explain": "¿Dónde queda...? localiza o guichê, e necesito enviar... diz o serviço que você quer resolver."
+    }
+  ]
+}
