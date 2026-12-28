@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { makeDetail } from '../progress/testing.ts';
 import { PairGame, LINE_ANIMATION_MS } from './PairGame.tsx';
 import type { GameWord } from './rounds.ts';
 
@@ -100,6 +101,36 @@ describe('PairGame', () => {
     fireEvent.click(screen.getByRole('button', { name: /lição/i }));
     expect(onOpenLesson).toHaveBeenCalledTimes(1);
     expect(screen.queryByRole('button', { name: 'hello' })).toBeNull();
+  });
+
+  it('usa o idioma do curso nos quatro cursos, sem supor dois cursos', () => {
+    const cases = [
+      ['en', 'en', 'pt-BR', /inglês/i, /português/i],
+      ['es-CO', 'es-CO', 'pt-BR', /espanhol/i, /português/i],
+      ['en-es', 'en', 'es-CO', /inglês/i, /espanhol/i],
+      ['pt-BR', 'pt-BR', 'es-CO', /português/i, /espanhol/i],
+    ] as const;
+    for (const [id, targetLang, translationLang, targetName, translationName] of cases) {
+      const course = makeDetail(id).course;
+      const { unmount } = render(
+        <PairGame
+          words={[
+            { id: 'a', target: 'Oi', pt: 'Hola' },
+            { id: 'b', target: 'Tchau', pt: 'Adiós' },
+            { id: 'c', target: 'Água', pt: 'Agua' },
+            { id: 'd', target: 'Café', pt: 'Café' },
+            { id: 'e', target: 'Pão', pt: 'Pan' },
+          ]}
+          seed={7}
+          course={course}
+        />,
+      );
+      const targets = screen.getByRole('group', { name: targetName });
+      const translations = screen.getByRole('group', { name: translationName });
+      expect(targets.querySelector('button')?.getAttribute('lang')).toBe(targetLang);
+      expect(translations.querySelector('button')?.getAttribute('lang')).toBe(translationLang);
+      unmount();
+    }
   });
 
   it('não coloca traduções repetidas na mesma rodada', () => {

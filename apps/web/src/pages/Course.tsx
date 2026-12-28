@@ -1,8 +1,12 @@
 // A Trilha: a floresta do curso, com o filhote de quem estuda na lição atual.
-import { courseIdSchema, lessonSessionSchema, type CourseId } from '@fluengo/contracts';
+import {
+  courseIdSchema,
+  lessonSessionSchema,
+  type CourseDetail,
+  type CourseId,
+} from '@fluengo/contracts';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router';
-import { api } from '../api/client.ts';
 import { useResource } from '../api/useResource.ts';
 import { useSession } from '../data/session.tsx';
 import type { Source } from '../data/source.ts';
@@ -13,21 +17,28 @@ import { guestStore } from '../storage/guest.ts';
 import { Page } from '../ui/Page.tsx';
 import { Failure, Loading } from '../ui/States.tsx';
 import { Title } from '../ui/Title.tsx';
-import { CourseSwitch } from './useCourse.tsx';
+import { CourseSwitch, useCourseAccess, WrongAudienceNotice } from './useCourse.tsx';
 
-/** Curso, progresso e filhote juntos. O que da conta não vier fica `undefined`. */
-async function load(source: Source, id: CourseId) {
-  const [detail, done, flui] = await Promise.all([
-    api.course(id),
+/** Progresso e filhote juntos. O que da conta não vier fica `undefined`. */
+async function loadProgress(source: Source, id: CourseId) {
+  const [done, flui] = await Promise.all([
     source.completedLessonIds(id).catch(() => undefined),
     source.flui().catch(() => undefined),
   ]);
-  return { detail, done, flui };
+  return { done, flui };
 }
 
-type Data = Awaited<ReturnType<typeof load>>;
+type ProgressData = Awaited<ReturnType<typeof loadProgress>>;
 
-function Trail({ detail, done, flui }: Data & { done: string[] }) {
+function Trail({
+  detail,
+  done,
+  flui,
+}: {
+  detail: CourseDetail;
+  done: string[];
+  flui: ProgressData['flui'];
+}) {
   const { source } = useSession();
   const navigate = useNavigate();
   const arrived = useLocation().key !== 'default';
@@ -75,36 +86,30 @@ function Trail({ detail, done, flui }: Data & { done: string[] }) {
   );
 }
 
-export function Course() {
-  const id = courseIdSchema.safeParse(useParams().courseId).data;
+function CourseContent({ detail, onNamed }: { detail: CourseDetail; onNamed: () => void }) {
   const { source } = useSession();
-  const [, setNamed] = useState(0);
-  const { resource, retry, refresh } = useResource(`course:${id}:${source.owner}`, () =>
-    id ? load(source, id) : Promise.resolve(undefined),
+  const id = detail.course.id;
+  const { resource, retry, refresh } = useResource(`course-content:${id}:${source.owner}`, () =>
+    loadProgress(source, id),
   );
   useSynced(() => void refresh());
   /** O último que veio de cada curso e conta: uma falha não apaga o que já aparecia. */
-  const kept = useRef<{ key: string; done?: string[]; flui?: Data['flui'] }>({ key: '' });
+  const kept = useRef<{ key: string; done?: string[]; flui?: ProgressData['flui'] }>({ key: '' });
   const data = resource.status === 'ready' ? resource.data : undefined;
   const key = `${id}:${source.owner}`;
   if (kept.current.key !== key) kept.current = { key };
   if (data?.done) kept.current.done = data.done;
   if (data?.flui) kept.current.flui = data.flui;
   useEffect(() => {
-    if (id) guestStore.setCourse(id);
+    guestStore.setCourse(id);
   }, [id]);
   return (
     <Page
       className="forest-page"
-      onNamed={() => {
-        setNamed((n) => n + 1);
-        void refresh();
-      }}
-      action={<CourseSwitch course={id} />}
+      onNamed={onNamed}
+      action={<CourseSwitch course={id} title={detail.course.title} />}
     >
-      {!id ? (
-        <Failure kind="not-found" />
-      ) : resource.status === 'loading' ? (
+      {resource.status === 'loading' ? (
         <Loading />
       ) : resource.status === 'failed' ? (
         <Failure kind={resource.kind} retry={retry} />
@@ -119,12 +124,39 @@ export function Course() {
             </p>
           )}
           <Trail
-            detail={data!.detail}
+            detail={detail}
             done={kept.current.done ?? []}
             flui={data!.flui ?? kept.current.flui}
           />
         </>
       )}
+    </Page>
+  );
+}
+
+export function Course() {
+  const id = courseIdSchema.safeParse(useParams().courseId).data;
+  const access = useCourseAccess(id);
+  const [, setNamed] = useState(0);
+  if (access.status === 'wrong' && id) {
+    return (
+      <Page className="forest-page" action={<CourseSwitch course={id} />}>
+        <WrongAudienceNotice access={access} />
+      </Page>
+    );
+  }
+  if (access.status === 'ready') {
+    return <CourseContent detail={access.detail} onNamed={() => setNamed((n) => n + 1)} />;
+  }
+  return (
+    <Page className="forest-page" action={<CourseSwitch course={id} />}>
+      {!id ? (
+        <Failure kind="not-found" />
+      ) : access.status === 'loading' ? (
+        <Loading />
+      ) : access.status === 'failed' ? (
+        <Failure kind={access.kind} retry={access.retry} />
+      ) : null}
     </Page>
   );
 }

@@ -1,6 +1,5 @@
-import type { CourseId } from '@fluengo/contracts';
+import type { CourseDetail, CourseId } from '@fluengo/contracts';
 import { useNavigate } from 'react-router';
-import { api } from '../api/client.ts';
 import { useResource } from '../api/useResource.ts';
 import { useSession } from '../data/session.tsx';
 import { PairGame } from '../game/PairGame.tsx';
@@ -8,17 +7,15 @@ import { Page } from '../ui/Page.tsx';
 import { Loaded } from './Loaded.tsx';
 import { WithCourse } from './useCourse.tsx';
 
-function Game({ course }: { course: CourseId }) {
+function Game({ course, detail }: { course: CourseId; detail: CourseDetail }) {
   const { source } = useSession();
   const navigate = useNavigate();
   const { resource, retry } = useResource(`game:${source.owner}:${course}`, async () => {
-    const [words, detail, done] = await Promise.all([
+    const [words, done] = await Promise.all([
       source.words(course),
-      // A sugestão de lição é um extra: sem ela, o jogo abre assim mesmo.
-      api.course(course).catch(() => undefined),
       source.completedLessonIds(course),
     ]);
-    const next = detail?.units.flatMap((u) => u.lessons).find((l) => !done.includes(l.id));
+    const next = detail.units.flatMap((u) => u.lessons).find((l) => !done.includes(l.id));
     return { words, next };
   });
   return (
@@ -28,7 +25,7 @@ function Game({ course }: { course: CourseId }) {
         {({ words, next }) => (
           <PairGame
             words={words}
-            course={course}
+            course={detail.course}
             {...(next && {
               suggestedLesson: next.title,
               onOpenLesson: () => void navigate(`/curso/${course}/licao/${next.id}`),
@@ -41,5 +38,11 @@ function Game({ course }: { course: CourseId }) {
 }
 
 export default function GamePage() {
-  return <WithCourse>{(course) => <Game course={course} />}</WithCourse>;
+  return (
+    <WithCourse>
+      {(course, detail) => (
+        <Game key={`${course}:${detail.course.id}`} course={course} detail={detail} />
+      )}
+    </WithCourse>
+  );
 }

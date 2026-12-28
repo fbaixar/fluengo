@@ -1,5 +1,6 @@
 // Voz do aparelho, na ordem de idiomas do DESIGN.md. Ainda não há áudio gravado no conteúdo.
 import type { CourseId } from '@fluengo/contracts';
+import { courseTargetLocale, voiceLocales, type CourseLike } from '../language/course.ts';
 
 export const locales: Record<CourseId, string[]> = {
   en: ['en-US'],
@@ -10,17 +11,17 @@ export const locales: Record<CourseId, string[]> = {
 
 const normalize = (lang: string) => lang.replaceAll('_', '-').toLowerCase();
 
-export function pickVoice(voices: readonly SpeechSynthesisVoice[], course: CourseId) {
-  for (const tag of locales[course]) {
+export function pickVoice(voices: readonly SpeechSynthesisVoice[], course: CourseLike) {
+  for (const tag of voiceLocales(course)) {
     const voice = voices.find((item) => normalize(item.lang) === normalize(tag));
     if (voice) return voice;
   }
-  const language = course.split('-')[0];
+  const language = courseTargetLocale(course).split('-')[0]!;
   return voices.find((item) => normalize(item.lang).split('-')[0] === language);
 }
 
 /** `done(false)` quando não há como falar. Devolve o cancelamento. */
-export function speak(text: string, course: CourseId, done: (spoken: boolean) => void) {
+export function speak(text: string, course: CourseLike, done: (spoken: boolean) => void) {
   const synth = globalThis.speechSynthesis;
   const voices = synth?.getVoices() ?? [];
   const voice = pickVoice(voices, course);
@@ -30,7 +31,7 @@ export function speak(text: string, course: CourseId, done: (spoken: boolean) =>
   }
   // O Android pode só publicar a lista depois do primeiro toque: aí vai só o idioma.
   const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = voice ? voice.lang.replaceAll('_', '-') : locales[course][0]!;
+  utterance.lang = voice ? voice.lang.replaceAll('_', '-') : voiceLocales(course)[0]!;
   if (voice) utterance.voice = voice;
   let started = false;
   let over = false;

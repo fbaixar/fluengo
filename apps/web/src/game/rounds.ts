@@ -1,5 +1,6 @@
 // Rodadas do jogo de ligar pares. Tudo puro para testar com semente fixa.
-import type { CourseId, Vocabulary } from '@fluengo/contracts';
+import type { Vocabulary } from '@fluengo/contracts';
+import { courseTargetLocale, type CourseLike } from '../language/course.ts';
 import { SYNONYM_GROUPS } from './synonyms.ts';
 
 export type GameWord = Pick<Vocabulary, 'id' | 'target' | 'pt'>;
@@ -106,10 +107,15 @@ function acceptedTranslations(words: readonly GameWord[]): Map<string, Set<strin
   return acceptedByTarget;
 }
 
+const targetLanguageKey = (course: CourseLike): 'en' | 'es' | 'pt' => {
+  const locale = courseTargetLocale(course);
+  return locale === 'en-US' ? 'en' : locale === 'es-CO' ? 'es' : 'pt';
+};
+
 /** Para cada palavra-alvo, os sinônimos dela na língua estudada pelo curso. */
-function synonymsByTarget(course: CourseId): Map<string, Set<string>> {
+function synonymsByTarget(course: CourseLike): Map<string, Set<string>> {
   const synonyms = new Map<string, Set<string>>();
-  for (const group of SYNONYM_GROUPS[course.startsWith('es') ? 'es' : 'en']) {
+  for (const group of SYNONYM_GROUPS[targetLanguageKey(course)]) {
     const keys = group.map(translationKey);
     for (const key of keys) synonyms.set(key, new Set([...(synonyms.get(key) ?? []), ...keys]));
   }
@@ -123,7 +129,7 @@ function synonymsByTarget(course: CourseId): Map<string, Set<string>> {
  */
 function compatibilityGraph(
   words: readonly GameWord[],
-  course: CourseId,
+  course: CourseLike,
 ): {
   compatible: ReadonlyArray<ReadonlySet<number>>;
   order: number[];
@@ -213,7 +219,7 @@ function bestGroup(
 export function buildRounds(
   words: readonly GameWord[],
   seed: number,
-  course: CourseId = 'en',
+  course: CourseLike = 'en',
 ): RoundsResult {
   const seen = new Set<string>();
   const unique: GameWord[] = [];

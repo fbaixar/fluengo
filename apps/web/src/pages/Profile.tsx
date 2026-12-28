@@ -1,3 +1,4 @@
+import type { CourseDetail, CourseId, LearnerLocale } from '@fluengo/contracts';
 import { useState } from 'react';
 import { useResource } from '../api/useResource.ts';
 import { ProgressScreen } from '../progress/ProgressScreen.tsx';
@@ -12,6 +13,9 @@ import { SessionActions } from '../account/SessionActions.tsx';
 import { api } from '../api/client.ts';
 import { useSession } from '../data/session.tsx';
 import { useSynced, useSyncState } from '../data/useSync.ts';
+import { isCourseForAudience } from '../language/language.ts';
+import { useLanguage } from '../language/LanguageProvider.tsx';
+import { LanguageSwitch } from '../language/LanguageSwitch.tsx';
 import { codeRequest } from '../storage/codeRequest.ts';
 import { guestStore } from '../storage/guest.ts';
 import { Icon } from '../ui/Icon.tsx';
@@ -19,6 +23,7 @@ import { Page } from '../ui/Page.tsx';
 import { Loading } from '../ui/States.tsx';
 import { Title } from '../ui/Title.tsx';
 import { useOnline } from '../ui/useOnline.ts';
+import { useCourseAccess, WrongAudienceNotice } from './useCourse.tsx';
 
 function Row({ to, title, text }: { to: string; title: string; text: string }) {
   return (
@@ -55,29 +60,52 @@ function Account() {
   );
 }
 
-/** O progresso do curso escolhido (tarefa 029); a conta fica abaixo. */
-export function ProfilePage() {
+function ProfileWithCourse({ course, detail }: { course: CourseId; detail: CourseDetail }) {
   const { source } = useSession();
   const navigate = useNavigate();
-  const course = guestStore.course();
-  const { resource, retry, refresh } = useResource(
-    `profile:${source.owner}:${course}`,
-    async () => {
-      if (!course) return undefined;
-      const detail = await api.course(course);
-      return { detail, summary: await source.summary(detail) };
-    },
+  const { locale, setLocale } = useLanguage();
+  const { resource, retry, refresh } = useResource(`profile:${source.owner}:${course}`, () =>
+    source.summary(detail),
   );
   useSynced(() => void refresh());
+
+  const chooseCourseForNewAudience = async (next: LearnerLocale) => {
+    if (!isCourseForAudience(detail.course, next)) {
+      try {
+        const { courses } = await api.courses(next);
+        const mine = courses.filter((item) => isCourseForAudience(item, next));
+        for (const item of mine) {
+          try {
+            const done = await source.completedLessonIds(item.id);
+            if (done.length > 0) {
+              guestStore.setCourse(item.id);
+              break;
+            }
+          } catch {
+            // Sem resposta de um curso, tenta o próximo.
+          }
+        }
+      } catch {
+        // Sem a lista nova, fica o caminho para /idiomas.
+      }
+    }
+  };
+
+  const changeLanguage = (next: LearnerLocale) => {
+    setLocale(next);
+    void chooseCourseForNewAudience(next);
+    void navigate('/idiomas');
+  };
+
   const data = resource.status === 'ready' ? resource.data : undefined;
   return (
     <Page onNamed={() => void refresh()}>
-      {data && course ? (
+      {data ? (
         <>
           <ProgressScreen
-            summary={data.summary}
+            summary={data}
             course={course}
-            detail={data.detail}
+            detail={detail}
             guest={!source.signedIn}
             onSaveWeeklyGoal={async (target, days) => {
               await source.saveWeeklyGoal(target, days);
@@ -85,6 +113,7 @@ export function ProfilePage() {
             }}
             onCreateAccount={() => void navigate('/criar-conta')}
           />
+          <LanguageSwitch current={locale ?? 'pt-BR'} onChange={changeLanguage} />
           <h2>Conta</h2>
         </>
       ) : resource.status === 'loading' ? (
@@ -92,20 +121,72 @@ export function ProfilePage() {
       ) : (
         <>
           <Title>Perfil</Title>
-          {resource.status === 'failed' && (
-            <p role="alert">
-              Não deu para carregar o progresso agora.{' '}
-              <button type="button" className="link" onClick={retry}>
-                Tentar de novo
-              </button>
-            </p>
-          )}
+          <p role="alert">
+            Não deu para carregar o progresso agora.{' '}
+            <button type="button" className="link" onClick={retry}>
+              Tentar de novo
+            </button>
+          </p>
+          <LanguageSwitch current={locale ?? 'pt-BR'} onChange={changeLanguage} />
         </>
       )}
       <Account />
     </Page>
   );
 }
+
+/** O progresso do curso escolhido (tarefa 029); a conta fica abaixo. */
+export function ProfilePage() {
+  const { locale, setLocale } = useLanguage();
+  const course = guestStore.course();
+  const access = useCourseAccess(course);
+  const navigate = useNavigate();
+
+  const changeLanguage = (next: LearnerLocale) => {
+    setLocale(next);
+    void navigate('/idiomas');
+  };
+
+  if (course && access.status === 'loading') {
+    return (
+      <Page>
+        <Loading />
+      </Page>
+    );
+  }
+  if (course && access.status === 'failed') {
+    return (
+      <Page>
+        <Title>Perfil</Title>
+        <p role="alert">
+          Não deu para carregar o progresso agora.{' '}
+          <button type="button" className="link" onClick={access.retry}>
+            Tentar de novo
+          </button>
+        </p>
+        <Account />
+      </Page>
+    );
+  }
+  if (course && access.status === 'wrong') {
+    return (
+      <Page>
+        <WrongAudienceNotice access={access} />
+      </Page>
+    );
+  }
+  if (course && access.status === 'ready') {
+    return <ProfileWithCourse course={course} detail={access.detail} />;
+  }
+  return (
+    <Page>
+      <Title>Perfil</Title>
+      <LanguageSwitch current={locale ?? 'pt-BR'} onChange={changeLanguage} />
+      <Account />
+    </Page>
+  );
+}
+
 export function LoginPage() {
   const { signIn } = useSession();
   const navigate = useNavigate();
