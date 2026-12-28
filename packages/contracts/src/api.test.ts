@@ -7,7 +7,9 @@ import {
   apiErrorSchema,
   apiRoutes,
   codeRequestedResponseSchema,
+  coursesQuerySchema,
   deviceHeader,
+  expectedUserHeader,
   errorCodeSchema,
   lessonCompletedRequestSchema,
   lessonResponseSchema,
@@ -228,6 +230,20 @@ describe('contratos da API', () => {
     expect(reviewQueueResponseSchema.safeParse({ items }).success).toBe(false);
   });
 
+  it('filtra a lista de cursos pelo idioma de quem fala, opcionalmente', () => {
+    expect(coursesQuerySchema.parse({})).toEqual({});
+    expect(coursesQuerySchema.parse({ from: 'pt-BR' })).toEqual({ from: 'pt-BR' });
+    expect(coursesQuerySchema.parse({ from: 'es-CO' })).toEqual({ from: 'es-CO' });
+    expect(apiRoutes.courses.request).toBe(coursesQuerySchema);
+    for (const from of ['', 'pt', 'PT-BR', 'es', 'en-US', null]) {
+      expect(coursesQuerySchema.safeParse({ from }).success).toBe(false);
+    }
+    expect(coursesQuerySchema.safeParse({ from: 'pt-BR', extra: 'x' }).success).toBe(false);
+  });
+
+  it('define o cabeçalho da conta esperada', () => {
+    expect(expectedUserHeader).toBe('x-fluengo-expected-user');
+  });
   it('mantém os códigos de erro estáveis', () => {
     expect(errorCodeSchema.options).toEqual([
       'VALIDATION_FAILED',
@@ -249,6 +265,7 @@ describe('contratos da API', () => {
       'NOT_OWNED',
       'WRONG_CATEGORY',
       'NAME_REFUSED',
+      'ACCOUNT_CHANGED',
     ]);
     const error = { error: { code: 'NOT_FOUND', message: 'Lição não encontrada.' } };
     expect(apiErrorSchema.parse(error)).toEqual(error);

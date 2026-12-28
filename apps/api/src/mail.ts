@@ -1,3 +1,4 @@
+import type { LearnerLocale } from '@fluengo/contracts';
 import { randomBytes } from 'node:crypto';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -74,3 +75,41 @@ ${several}
 Se você não pediu, pode ignorar: sua senha continua a mesma.${sign}`,
   }),
 };
+
+const severalEs =
+  '¿Recibiste más de un código? Si uno no funciona, prueba con el otro o pide uno nuevo.';
+const signEs = '\n\nNos vemos pronto,\nFlui, de Fluengo';
+const spanish: typeof messages = {
+  registrationCode: (to, code) => ({
+    to,
+    subject: 'Tu código para entrar a Fluengo',
+    text: `¡Hola! Qué alegría tenerte por aquí.
+
+Tu código de registro es ${code}. Es válido por 15 minutos y solo puedes usarlo una vez.
+${severalEs}
+
+Si no pediste este código, puedes ignorar este mensaje.${signEs}`,
+  }),
+  alreadyRegistered: (to) => ({
+    to,
+    subject: 'Ya tienes una cuenta en Fluengo',
+    text: `¡Hola! Alguien intentó registrarse con este correo, pero ya tienes una cuenta.
+
+Inicia sesión con tu correo y tu contraseña. Si no recuerdas la contraseña, toca "Olvidé mi contraseña" en la pantalla de inicio de sesión.
+
+Si no fuiste tú, puedes ignorar este mensaje. Nada cambió.${signEs}`,
+  }),
+  passwordResetCode: (to, code) => ({
+    to,
+    subject: 'Tu código para crear una contraseña nueva',
+    text: `¡Hola! Vamos a crear una contraseña nueva.
+
+Tu código es ${code}. Es válido por 15 minutos y solo puedes usarlo una vez.
+${severalEs}
+
+Si no lo pediste, puedes ignorar este mensaje. Tu contraseña sigue siendo la misma.${signEs}`,
+  }),
+};
+export function messagesFor(locale: LearnerLocale = 'pt-BR') {
+  return locale === 'es-CO' ? spanish : messages;
+}

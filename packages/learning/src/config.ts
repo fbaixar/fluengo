@@ -82,3 +82,18 @@ type Widen<T> = T extends number
   : T extends string
     ? T
     : { [Key in keyof T]: Widen<T[Key]> };
+
+export const achievementTitlesEs = {
+  'primeira-licao': 'Primera lección',
+  'cinco-licoes': '5 lecciones',
+  'vinte-licoes': '20 lecciones',
+  'primeira-unidade': 'Primera unidad',
+  'cinco-unidades': '5 unidades',
+  'tres-dias': '3 días de estudio',
+  'sete-dias': '7 días de estudio',
+  'trinta-dias': '30 días de estudio',
+  'cem-revisoes': '100 repasos',
+  'primeira-historia': 'Primera historia',
+  'cinco-historias': '5 historias',
+  'mil-xp': '1000 XP',
+} satisfies Record<(typeof learningConfig.achievements)[number]['id'], string>;

@@ -161,7 +161,7 @@ async function lessonEvent(t: TestApp, courseId: string) {
 }
 
 describe('catálogo e conteúdo dos quatro cursos', () => {
-  it('lista os quatro cursos com from e serve detalhe, lição, história e teste de nível', async () => {
+  it('lista os quatro cursos por público, com from no detalhe, lição, história e teste de nível', async () => {
     const t = await startTestApp({ catalog: loadCatalog(allRoot) });
     try {
       const listed = coursesResponseSchema.parse((await t.request('GET', '/courses')).body);
@@ -170,14 +170,66 @@ describe('catálogo e conteúdo dos quatro cursos', () => {
           .map(({ id, from, locale }) => ({ id, from, locale }))
           .sort((a, b) => a.id.localeCompare(b.id, 'en'));
       expect(summary(listed.courses)).toEqual(
-        summary(courses.map(({ id, from, locale }) => ({ id, from, locale }))),
+        summary([
+          { id: 'en', from: 'pt-BR', locale: 'en-US' },
+          { id: 'es-CO', from: 'pt-BR', locale: 'es-CO' },
+        ]),
       );
+      for (const from of ['pt-BR', 'es-CO'] as const) {
+        const filtered = coursesResponseSchema.parse(
+          (await t.request('GET', `/courses?from=${from}`)).body,
+        );
+        expect(summary(filtered.courses)).toEqual(
+          summary(courses.filter((course) => course.from === from)),
+        );
+      }
+      const defaultList = await t.request('GET', '/courses');
+      const portuguese = await t.request('GET', '/courses?from=pt-BR');
+      expect(portuguese.body).toEqual(defaultList.body);
+      expect(portuguese.headers.get('etag')).toBe(defaultList.headers.get('etag'));
+      expect(portuguese.headers.get('cache-control')).toBe('public, max-age=60, must-revalidate');
+
+      const spanish = await t.request('GET', '/courses?from=es-CO');
+      expect(spanish.headers.get('etag')).toMatch(/^"[0-9a-f]{64}"$/);
+      expect(spanish.headers.get('etag')).not.toBe(defaultList.headers.get('etag'));
+      const esCache = spanish.headers.get('etag')!;
+      expect(
+        (await t.request('GET', '/courses?from=es-CO', { headers: { 'if-none-match': esCache } }))
+          .status,
+      ).toBe(304);
+      // O cache de um público não vale para o outro.
+      expect(
+        (await t.request('GET', '/courses?from=pt-BR', { headers: { 'if-none-match': esCache } }))
+          .status,
+      ).toBe(200);
+
+      for (const from of ['fr', '', 'pt', 'PT-BR', 'en-US']) {
+        const reply = await t.request('GET', `/courses?from=${from}`);
+        expect(errorOf(reply)).toEqual([400, 'VALIDATION_FAILED']);
+        expect(apiErrorSchema.parse(reply.body).error.fields).toContain('from');
+      }
+      expect(errorOf(await t.request('GET', '/courses?from=es-CO&x=1'))).toEqual([
+        400,
+        'VALIDATION_FAILED',
+      ]);
+      expect(errorOf(await t.request('GET', '/courses?from=pt-BR&from=es-CO'))).toEqual([
+        400,
+        'VALIDATION_FAILED',
+      ]);
+      expect(
+        apiErrorSchema.parse((await t.request('GET', '/courses?from=pt-BR&from=pt-BR')).body).error
+          .fields,
+      ).toContain('from');
 
       const detail = courseDetailResponseSchema.parse(
         (await t.request('GET', '/courses/en-es')).body,
       );
       expect(detail.course).toMatchObject({ id: 'en-es', from: 'es-CO', locale: 'en-US' });
       expect(detail.units[0]!.lessons[0]!.id).toBe('en-es-pre-a1-u01-l01');
+      const portugueseDetail = courseDetailResponseSchema.parse(
+        (await t.request('GET', '/courses/en')).body,
+      );
+      expect(portugueseDetail.course).toMatchObject({ id: 'en', from: 'pt-BR' });
 
       const lesson = lessonResponseSchema.parse(
         (await t.request('GET', '/lessons/en-es-pre-a1-u01-l01')).body,
