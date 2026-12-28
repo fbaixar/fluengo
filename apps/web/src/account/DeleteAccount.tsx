@@ -149,7 +149,7 @@ export function DeleteAccount({ onDelete, onDeleted }: DeleteAccountProps) {
             </p>
           )}
         </div>
-        <PrimaryButton tone="danger" pending={pending} pendingLabel="Excluindo conta...">
+        <PrimaryButton tone="danger" pending={pending} pendingLabel={copy().excluindoConta}>
           {copy().excluirMinhaConta}
         </PrimaryButton>
       </form>

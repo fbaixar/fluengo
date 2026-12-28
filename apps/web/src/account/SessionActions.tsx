@@ -50,7 +50,7 @@ export function SessionActions({ onLogout, onLogoutAll, onSignedOut }: SessionAc
       <div className="flu-account-actions">
         <SecondaryButton
           pending={busy === 'current'}
-          pendingLabel="Saindo..."
+          pendingLabel={copy().saindo}
           disabled={busy !== null}
           onClick={() => {
             void signOut('current');
@@ -60,7 +60,7 @@ export function SessionActions({ onLogout, onLogoutAll, onSignedOut }: SessionAc
         </SecondaryButton>
         <SecondaryButton
           pending={busy === 'all'}
-          pendingLabel="Saindo de todos..."
+          pendingLabel={copy().saindoDeTodos}
           disabled={busy !== null}
           onClick={() => {
             void signOut('all');

@@ -1,4 +1,4 @@
-import { uiLocale, formatValue } from '../locale.ts';
+import { uiLocale, formatValue, plural } from '../locale.ts';
 const pt = {
   carregando: 'Carregando…',
   trocarSenha: 'Trocar senha',
@@ -34,6 +34,7 @@ const pt = {
   usarTemaClaro: 'Usar tema claro',
   usarTemaEscuro: 'Usar tema escuro',
   aindaSemConexaoTenteDeNovo: 'Ainda sem conexão. Tente de novo quando ela voltar.',
+  semResposta: 'sem resposta',
   pularParaOConteudo: 'Pular para o conteúdo',
   fluengo: 'Fluengo',
   principal: 'Principal',
@@ -59,7 +60,9 @@ const pt = {
   esperandoEnvio: (v0: string | number) => `${formatValue(v0)} esperando envio.`,
   oAparelhoNaoDeixouGuardarO:
     'O aparelho não deixou guardar: o que falta enviar se perde se você fechar a página.',
-  aContaRecusou: 'A conta recusou',
+  registros: (n: number) => `${formatValue(n)} ${plural(n, 'registro', 'registros')}`,
+  contaRecusou: (n: number) =>
+    `A conta recusou ${formatValue(n)} ${plural(n, 'registro', 'registros')}.`,
   entrarDeNovo: 'Entrar de novo',
   idiomas: 'Idiomas',
   licao: 'Lição',
@@ -100,6 +103,7 @@ const es: typeof pt = {
   usarTemaClaro: 'Usar tema claro',
   usarTemaEscuro: 'Usar tema oscuro',
   aindaSemConexaoTenteDeNovo: 'Sigues sin conexión. Inténtalo cuando vuelva.',
+  semResposta: 'sin respuesta',
   pularParaOConteudo: 'Saltar al contenido',
   fluengo: 'Fluengo',
   principal: 'Principal',
@@ -127,7 +131,9 @@ const es: typeof pt = {
   esperandoEnvio: (v0: string | number) => `${formatValue(v0)} pendiente de envío.`,
   oAparelhoNaoDeixouGuardarO:
     'El dispositivo no permitió guardar los datos. Si cierras la página, perderás lo que falta por enviar.',
-  aContaRecusou: 'La cuenta rechazó',
+  registros: (n: number) => `${formatValue(n)} ${plural(n, 'registro', 'registros')}`,
+  contaRecusou: (n: number) =>
+    `La cuenta rechazó ${formatValue(n)} ${plural(n, 'registro', 'registros')}.`,
   entrarDeNovo: 'Volver a iniciar sesión',
   idiomas: 'Idiomas',
   licao: 'Lección',

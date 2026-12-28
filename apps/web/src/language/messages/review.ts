@@ -9,6 +9,8 @@ const pt = {
   revisaoDoDia: 'Revisão do dia',
   acerto: 'Acerto!',
   quase: 'Quase!',
+  significa: (v0: string | number, v1: string | number) =>
+    `“${formatValue(v0)}” significa “${formatValue(v1)}”.`,
   soFaltouOAcentoSignifica: (v0: string | number, v1: string | number, v2: string | number) =>
     `Só faltou o acento: “${formatValue(v0)}”. “${formatValue(v1)}” significa “${formatValue(v2)}”.`,
   aindaNao: 'Ainda não',
@@ -31,6 +33,7 @@ const pt = {
   voltar: 'Voltar',
   revisaoConcluida: 'Revisão concluída',
   voceRevisou: (n: number) => `Você revisou ${formatValue(n)} ${plural(n, 'palavra', 'palavras')}.`,
+  letras: (n: number) => `${formatValue(n)} ${plural(n, 'letra', 'letras')}`,
   acertos: 'Acertos:',
   paraRever: 'Para rever:',
   xpRecebido: 'XP recebido:',
@@ -60,6 +63,8 @@ const es: typeof pt = {
   revisaoDoDia: 'Repaso del día',
   acerto: '¡Acertaste!',
   quase: '¡Casi!',
+  significa: (v0: string | number, v1: string | number) =>
+    `“${formatValue(v0)}” significa “${formatValue(v1)}”.`,
   soFaltouOAcentoSignifica: (v0: string | number, v1: string | number, v2: string | number) =>
     `Solo faltó la tilde: “${formatValue(v0)}”. “${formatValue(v1)}” significa “${formatValue(v2)}”.`,
   aindaNao: 'Todavía no',
@@ -82,6 +87,7 @@ const es: typeof pt = {
   voltar: 'Volver',
   revisaoConcluida: 'Repaso completado',
   voceRevisou: (n: number) => `Repasaste ${formatValue(n)} ${plural(n, 'palabra', 'palabras')}.`,
+  letras: (n: number) => `${formatValue(n)} ${plural(n, 'letra', 'letras')}`,
   acertos: 'Aciertos:',
   paraRever: 'Para repasar:',
   xpRecebido: 'XP recibidos:',

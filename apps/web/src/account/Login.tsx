@@ -135,7 +135,7 @@ export function Login({
             fields.current.password = node;
           }}
         />
-        <PrimaryButton pending={pending} pendingLabel="Entrando...">
+        <PrimaryButton pending={pending} pendingLabel={copy().entrando}>
           {copy().entrar}
         </PrimaryButton>
       </form>

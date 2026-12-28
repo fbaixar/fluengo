@@ -219,11 +219,7 @@ export function Shop({ flui, shop, onBuy, onFeed, onWear, onOpenNest, offline }:
           ? copy().decorar
           : copy().vestir;
       if (!onWear) {
-        return (
-          <strong className="flui-shop__blocked">
-            {label} {copy().acaoIndisponivel}
-          </strong>
-        );
+        return <strong className="flui-shop__blocked">{copy().acaoIndisponivel(label)}</strong>;
       }
       return (
         <button
@@ -245,7 +241,7 @@ export function Shop({ flui, shop, onBuy, onFeed, onWear, onOpenNest, offline }:
     const current = entry.item;
     const count = flui.food[current.id] ?? 0;
     if (current.category === 'comida' && count > 0) return copy().quantidadeNaCesta(count);
-    if (isOwned(entry)) return '✓ Seu';
+    if (isOwned(entry)) return copy().seu;
     if (current.unlock) return copy().porEstudo;
     if (entry.cost !== null) return copy().custo(entry.cost);
     return '';

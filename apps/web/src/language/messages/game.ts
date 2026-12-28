@@ -5,9 +5,9 @@ const pt = {
   aindaNaoTenteDeNovo: 'Ainda não. Tente de novo.',
   aindaFaltamPalavras: 'Ainda faltam palavras',
   rodadaMinima: (n: number) =>
-    `Para uma rodada de ${n} pares, você precisa de ${n} palavras com traduções diferentes.`,
+    `Para uma rodada de ${formatValue(n)} pares, você precisa de ${formatValue(n)} palavras com traduções diferentes.`,
   faltam: (have: number, need: number) =>
-    `Você tem ${have} ${plural(have, 'tradução diferente', 'traduções diferentes')} e precisa de ${need}.`,
+    `Você tem ${formatValue(have)} ${plural(have, 'tradução diferente', 'traduções diferentes')} e precisa de ${formatValue(need)}.`,
   facaUmaLicaoParaAprenderMais: 'Faça uma lição para aprender mais palavras e volte para jogar.',
   sugestaoDeLicao: 'Sugestão de lição:',
   irParaALicao: 'Ir para a lição',
@@ -32,9 +32,9 @@ const es: typeof pt = {
   aindaNaoTenteDeNovo: 'Todavía no. Inténtalo de nuevo.',
   aindaFaltamPalavras: 'Aún te faltan palabras',
   rodadaMinima: (n: number) =>
-    `Para una ronda de ${n} pares, necesitas ${n} palabras con traducciones diferentes.`,
+    `Para una ronda de ${formatValue(n)} pares, necesitas ${formatValue(n)} palabras con traducciones diferentes.`,
   faltam: (have: number, need: number) =>
-    `Tienes ${have} ${plural(have, 'traducción diferente', 'traducciones diferentes')} y necesitas ${need}.`,
+    `Tienes ${formatValue(have)} ${plural(have, 'traducción diferente', 'traducciones diferentes')} y necesitas ${formatValue(need)}.`,
   facaUmaLicaoParaAprenderMais: 'Haz una lección para aprender más palabras y vuelve a jugar.',
   sugestaoDeLicao: 'Lección sugerida:',
   irParaALicao: 'Ir a la lección',

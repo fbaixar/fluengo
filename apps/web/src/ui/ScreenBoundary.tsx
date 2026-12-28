@@ -31,7 +31,7 @@ export class ScreenBoundary extends Component<Props, State> {
     this.setState({ stillOffline: false });
     try {
       const response = await fetch(window.location.href, { method: 'HEAD', cache: 'no-store' });
-      if (!response.ok) throw new Error('sem resposta');
+      if (!response.ok) throw new Error(copy().semResposta);
     } catch {
       return this.setState({ stillOffline: true });
     }

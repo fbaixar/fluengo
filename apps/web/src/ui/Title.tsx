@@ -1,3 +1,4 @@
+import { copy } from '../language/messages/ui.ts';
 import { useEffect, useRef, type ReactNode } from 'react';
 import { useLocation } from 'react-router';
 
@@ -16,7 +17,7 @@ export function Title({
   const initial = useLocation().key === 'default';
   const wanted = focus ?? !initial;
   useEffect(() => {
-    if (!passing) document.title = `${ref.current?.textContent ?? ''} · Fluengo`;
+    if (!passing) document.title = `${ref.current?.textContent ?? ''} · ${copy().fluengo}`;
     if (!wanted) return;
     ref.current?.focus({ preventScroll: true });
     document.documentElement.scrollTop = 0;

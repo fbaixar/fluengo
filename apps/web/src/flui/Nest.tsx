@@ -57,9 +57,9 @@ function renameErrorMessage(error: unknown): string {
     const refused =
       body.code === 'NAME_REFUSED' ||
       message.toUpperCase() === 'NAME_REFUSED' ||
-      (/nome/i.test(message) && /outro|escolh/i.test(message));
+      (/nome|nombre/i.test(message) && /outro|escolh|otro|elige/i.test(message));
     if (refused) {
-      return /nome|letras/i.test(message) && !/^name_refused$/i.test(message)
+      return /nome|nombre|letras/i.test(message) && !/^name_refused$/i.test(message)
         ? message
         : nameRefused();
     }
@@ -76,7 +76,7 @@ export function Nest({
   onOpenShop,
   onStart,
   onExit,
-  exitLabel = '← Trilha',
+  exitLabel = copy().voltarTrilha,
   accountLabel,
 }: NestProps) {
   const titleId = useId();
@@ -103,7 +103,11 @@ export function Nest({
 
   const displayName = fluiDisplayName(savedName, uiLocale());
   const parsed = parseFluiName(draft, uiLocale());
-  const preview = dirty ? (parsed.ok ? fluiDisplayName(parsed.name) : parsed.message) : displayName;
+  const preview = dirty
+    ? parsed.ok
+      ? fluiDisplayName(parsed.name, uiLocale())
+      : parsed.message
+    : displayName;
   const stage = flui.stage;
   const heading = stage === 'ovo' ? copy().ovoDoFlui : displayName;
   const following = stage === 'ovo' ? null : nextStage(stage);

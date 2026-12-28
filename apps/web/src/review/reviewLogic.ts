@@ -24,7 +24,7 @@ export function hintFor(target: string, locale = 'pt-BR'): string {
   const words = trimmed.split(/\s+/).filter(Boolean).length;
   const letters = [...trimmed].filter((char) => /[\p{L}\p{N}]/u.test(char)).length;
   const first = [...trimmed][0]?.toLocaleLowerCase(locale) ?? '';
-  const count = letters === 1 ? '1 letra' : `${letters} letras`;
+  const count = copy().letras(letters);
   const parts = words > 1 ? copy().palavrasE(words, count) : count;
   return copy().comecaComETem(first, parts);
 }

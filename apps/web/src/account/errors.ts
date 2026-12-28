@@ -109,7 +109,7 @@ function formatWait(seconds: number): string {
 }
 
 /**
- * Mensagens curtas em português. Nenhuma delas muda conforme a conta exista ou
+ * Mensagens curtas do idioma da interface. Nenhuma delas muda conforme a conta exista ou
  * não: pedidos de código e credenciais inválidas usam sempre o mesmo texto.
  */
 export function accountErrorMessage(

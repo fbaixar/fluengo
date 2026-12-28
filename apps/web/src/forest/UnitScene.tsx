@@ -88,9 +88,7 @@ export function UnitScene({
       <Road />
       <span className="ff-spark" aria-hidden="true" />
       <div className="ff-sign">
-        <small>
-          {levelName[unit.level]} {copy().unidade} {unit.order} · {scene.place}
-        </small>
+        <small>{copy().seletor(levelName[unit.level], unit.order, scene.place)}</small>
         <h2 id={headingId}>{unit.title}</h2>
         {bloom && <small>{copy().unidadeConcluida}</small>}
       </div>

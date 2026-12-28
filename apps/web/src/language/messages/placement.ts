@@ -1,4 +1,4 @@
-import { uiLocale } from '../locale.ts';
+import { uiLocale, formatValue } from '../locale.ts';
 const pt = {
   continuar: 'Continuar',
   algoDeuErradoDoNossoLado: 'Algo deu errado do nosso lado. Tente de novo.',
@@ -12,7 +12,7 @@ const pt = {
   recomecarOTeste: 'Recomeçar o teste',
   enviarDeNovo: 'Enviar de novo',
   introducao: (value: number) =>
-    `É opcional: você pode pular e começar do início. São até ${value} perguntas, uma por vez, para sugerir por onde começar. Não vale nota.`,
+    `É opcional: você pode pular e começar do início. São até ${formatValue(value)} perguntas, uma por vez, para sugerir por onde começar. Não vale nota.`,
   preparandoOTeste: 'Preparando o teste…',
   fazerOTeste: 'Fazer o teste',
   pularEComecarDoInicio: 'Pular e começar do início',
@@ -41,13 +41,13 @@ const es: typeof pt = {
   recomecarOTeste: 'Reiniciar la prueba',
   enviarDeNovo: 'Volver a enviar',
   introducao: (value: number) =>
-    `Es opcional. Puedes saltarla y empezar desde cero. Son hasta ${value} preguntas, una a la vez, para sugerirte por dónde empezar. No tiene nota.`,
+    `Es opcional. Puedes saltarla y empezar desde cero. Son hasta ${formatValue(value)} preguntas, una a la vez, para sugerirte por dónde empezar. No tiene nota.`,
   preparandoOTeste: 'Preparando la prueba…',
   fazerOTeste: 'Hacer la prueba',
   pularEComecarDoInicio: 'Saltar y empezar desde cero',
   pularOTeste: 'Saltar la prueba',
   pergunta: 'Pregunta',
-  deAte: 'de máximo',
+  deAte: 'de',
   naoSei: 'No sé',
   escolhaUmaAlternativaOuToqueEm: 'Elige una opción o toca “No sé”.',
   enviando: 'Enviando…',

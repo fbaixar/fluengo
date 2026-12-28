@@ -59,7 +59,7 @@ const es: typeof pt = {
   ocultarTraducao: 'Ocultar traducción',
   verTraducao: 'Ver traducción',
   ouvirFala: (v0: string | number, v1: string | number) =>
-    `Escuchar frase ${formatValue(v0)}, ${formatValue(v1)}`,
+    `Escuchar la frase ${formatValue(v0)}, ${formatValue(v1)}`,
   glossario: 'Glosario',
   escolhaUmaRespostaParaConferir: 'Elige una respuesta para comprobarla.',
   quaseLaPista: '¡Casi! Pista:',

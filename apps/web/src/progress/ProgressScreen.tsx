@@ -319,7 +319,7 @@ function ProgressView({
           icon="sprout"
           value={summary.seeds}
           label={copy().sementes}
-          note="Para cuidar do Flui."
+          note={copy().cuidarDoFlui}
           spoken={copy().sementesParaCuidarDoFlui(summary.seeds)}
         />
       </div>

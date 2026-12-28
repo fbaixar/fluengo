@@ -66,7 +66,7 @@ const es: typeof pt = {
   baixarMeusDados: 'Descargar mis datos',
   entrar: 'Iniciar sesión',
   criarConta: 'Crear cuenta',
-  sair: 'Salir',
+  sair: 'Cerrar sesión',
   preA: 'Pre-A1',
   ingles: 'inglés',
   portugues: 'portugués',

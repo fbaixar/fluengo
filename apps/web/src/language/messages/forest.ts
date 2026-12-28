@@ -1,10 +1,9 @@
-import { uiLocale } from '../locale.ts';
+import { uiLocale, formatValue } from '../locale.ts';
 const pt = {
   seletor: (level: string, order: number, title: string) =>
-    `${level} · Unidade ${order} · ${title}`,
+    `${level} · Unidade ${formatValue(order)} · ${title}`,
   trilha: 'Trilha',
   irAUnidade: 'Ir à unidade',
-  unidade: '· Unidade',
   trilhaCompletaToqueEmUmaLicao: 'Trilha completa! Toque em uma lição para praticar de novo.',
   florestaDasLicoesSubaParaExplorar: 'Floresta das lições: suba para explorar',
   aindaNaoHaLicoesNesteCurso: 'Ainda não há lições neste curso. Volte daqui a pouco.',
@@ -37,10 +36,10 @@ const pt = {
   baiaDeSantaMarta: 'Baía de Santa Marta',
 };
 const es: typeof pt = {
-  seletor: (level: string, order: number, title: string) => `${level} · ${order} · ${title}`,
+  seletor: (level: string, order: number, title: string) =>
+    `${level} · Unidad ${formatValue(order)} · ${title}`,
   trilha: 'Ruta',
   irAUnidade: 'Ir a la unidad',
-  unidade: '· Unidad',
   trilhaCompletaToqueEmUmaLicao: '¡Completaste la ruta! Toca una lección para practicar de nuevo.',
   florestaDasLicoesSubaParaExplorar: 'Bosque de lecciones: sube para explorar',
   aindaNaoHaLicoesNesteCurso: 'Aún no hay lecciones en este curso. Vuelve en un rato.',

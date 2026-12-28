@@ -218,6 +218,7 @@ export function LanguageProvider({
   }, [effective]);
 
   const apply = useCallback((locale: LearnerLocale) => {
+    applyLocale(locale);
     writeStoredLanguage(locale);
     setState((current) => ({ ...current, stored: locale }));
   }, []);

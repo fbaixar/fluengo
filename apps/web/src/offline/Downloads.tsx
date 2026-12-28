@@ -79,7 +79,7 @@ function UnitFiles({ unit, course }: { unit: Unit; course: string }) {
       </span>{' '}
       {saved.length < unit.lessons.length && (
         <button className="link" disabled={busy} onClick={() => void change(false)}>
-          {copy().baixarUnidade} {unit.order}
+          {copy().baixarUnidade(unit.order)}
         </button>
       )}{' '}
       {!!saved.length && (

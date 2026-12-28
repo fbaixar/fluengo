@@ -82,7 +82,7 @@ export function ExportData({ onExport, download = downloadAccountExport }: Expor
         noValidate
         aria-busy={pending || undefined}
       >
-        <PrimaryButton pending={pending} pendingLabel="Preparando download...">
+        <PrimaryButton pending={pending} pendingLabel={copy().preparandoDownload}>
           {copy().baixarMeusDados}
         </PrimaryButton>
       </form>

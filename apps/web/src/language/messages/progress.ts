@@ -27,6 +27,7 @@ const pt = {
   xpNesteCursoNaoSeGasta: (v0: string | number) =>
     `XP neste curso: ${formatValue(v0)}. Não se gasta.`,
   sementes: 'Sementes',
+  cuidarDoFlui: 'Para cuidar do Flui.',
   sementesParaCuidarDoFlui: (v0: string | number) =>
     `Sementes: ${formatValue(v0)}. Para cuidar do Flui.`,
   progressoConquista: (title: string, current: number, target: number) =>
@@ -55,7 +56,8 @@ const pt = {
     v3: string | number,
   ) => `${formatValue(v0)}: ${formatValue(v1)} de ${formatValue(v2)} ${formatValue(v3)} concluídas`,
   proximasConquistas: 'Próximas conquistas',
-  todasConquistas: (n: number) => `Você já conquistou todas as ${n} conquistas disponíveis.`,
+  todasConquistas: (n: number) =>
+    `Você já conquistou todas as ${formatValue(n)} conquistas disponíveis.`,
   faltaSoConquistaParaCompletarAs: (v0: string | number) =>
     `Falta só 1 conquista para completar as ${formatValue(v0)}.`,
   faltamSoConquistasParaCompletarAs: (v0: string | number) =>
@@ -89,6 +91,7 @@ const es: typeof pt = {
   xpNesteCursoNaoSeGasta: (v0: string | number) =>
     `XP en este curso: ${formatValue(v0)}. No se gastan.`,
   sementes: 'Semillas',
+  cuidarDoFlui: 'Para cuidar a Flui.',
   sementesParaCuidarDoFlui: (v0: string | number) =>
     `Semillas: ${formatValue(v0)}. Para cuidar a Flui.`,
   progressoConquista: (title: string, current: number, target: number) =>
@@ -118,7 +121,7 @@ const es: typeof pt = {
   ) =>
     `${formatValue(v0)}: ${formatValue(v1)} de ${formatValue(v2)} ${formatValue(v3)} ${v2 === 1 ? 'completada' : 'completadas'}`,
   proximasConquistas: 'Próximos logros',
-  todasConquistas: (n: number) => `Ya conseguiste los ${n} logros disponibles.`,
+  todasConquistas: (n: number) => `Ya conseguiste los ${formatValue(n)} logros disponibles.`,
   faltaSoConquistaParaCompletarAs: (v0: string | number) =>
     `Solo te falta 1 logro para completar los ${formatValue(v0)}.`,
   faltamSoConquistasParaCompletarAs: (v0: string | number) =>

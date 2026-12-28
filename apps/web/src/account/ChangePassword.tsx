@@ -140,7 +140,7 @@ export function ChangePassword({ onChangePassword, onSuccess }: ChangePasswordPr
             fields.current.newPassword = node;
           }}
         />
-        <PrimaryButton pending={pending} pendingLabel="Trocando senha...">
+        <PrimaryButton pending={pending} pendingLabel={copy().trocandoSenha}>
           {copy().trocarSenha}
         </PrimaryButton>
       </form>

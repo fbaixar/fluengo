@@ -31,7 +31,7 @@ export function useScreen(pathname: string) {
   // Antes dos efeitos da tela, para o título dela valer mais.
   useLayoutEffect(() => {
     const title = titles().find(([path]) => path.test(pathname))?.[1];
-    document.title = title ? `${title} · Fluengo` : copy().fluengo;
+    document.title = title ? `${title} · ${copy().fluengo}` : copy().fluengo;
   }, [pathname]);
   // Se o foco se perder (o "carregando" saiu, a tela chegou depois), vai para a tela nova.
   useEffect(() => {

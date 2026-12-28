@@ -6,15 +6,14 @@ import { useSyncState } from '../data/useSync.ts';
 import type { SyncState } from '../sync/index.ts';
 import { useOnline } from './useOnline.ts';
 
-const count = (n: number) => (n === 1 ? '1 registro' : `${n} registros`);
-
 function message({ status, pending, failure }: SyncState, online: boolean) {
+  const count = copy().registros(pending);
   if (failure === 'account-changed' || failure === 'auth')
-    return copy().aContaDesteNavegadorMudouOu(count(pending));
-  if (!online) return copy().semConexaoFaltaEnviarGuardadoNeste(count(pending));
-  if (status === 'failed') return copy().naoDeuParaEnviarAgoraFalta(count(pending));
-  if (status === 'sending') return copy().enviando(count(pending));
-  return copy().esperandoEnvio(count(pending));
+    return copy().aContaDesteNavegadorMudouOu(count);
+  if (!online) return copy().semConexaoFaltaEnviarGuardadoNeste(count);
+  if (status === 'failed') return copy().naoDeuParaEnviarAgoraFalta(count);
+  if (status === 'sending') return copy().enviando(count);
+  return copy().esperandoEnvio(count);
 }
 
 export function SyncNotice({ done }: { done?: string }) {
@@ -34,11 +33,7 @@ export function SyncNotice({ done }: { done?: string }) {
     <div className="note sync" role="status">
       {pending > 0 && <p>{message(state, online)}</p>}
       {!saved && <p>{copy().oAparelhoNaoDeixouGuardarO}</p>}
-      {rejected > 0 && (
-        <p>
-          {copy().aContaRecusou} {count(rejected)}.
-        </p>
-      )}
+      {rejected > 0 && <p>{copy().contaRecusou(rejected)}</p>}
       {session ? (
         <Link className="link" to="/entrar">
           {copy().entrarDeNovo}

@@ -9,7 +9,7 @@ const pt = {
   semConexaoLicoesKB: (v0: string | number, v1: string | number) =>
     `Sem conexão: lições ${formatValue(v0)} · ≈ ${formatValue(v1)} KB`,
   estudeSemConexao: 'Estude sem conexão',
-  baixarUnidade: 'Baixar unidade',
+  baixarUnidade: (order: number) => `Baixar unidade ${formatValue(order)}`,
   apagarDownloads: 'Apagar downloads',
   novaVersaoDisponivel: 'Nova versão disponível.',
   atualizarAgora: 'Atualizar agora',
@@ -24,7 +24,7 @@ const es: typeof pt = {
   semConexaoLicoesKB: (v0: string | number, v1: string | number) =>
     `Sin conexión: lecciones ${formatValue(v0)} · ≈ ${formatValue(v1)} KB`,
   estudeSemConexao: 'Estudia sin conexión',
-  baixarUnidade: 'Descargar unidad',
+  baixarUnidade: (order: number) => `Descargar unidad ${formatValue(order)}`,
   apagarDownloads: 'Borrar descargas',
   novaVersaoDisponivel: 'Hay una nueva versión.',
   atualizarAgora: 'Actualizar ahora',

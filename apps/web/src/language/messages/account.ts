@@ -6,6 +6,7 @@ const pt = {
   senhaAlteradaSeusOutrosAparelhosForam:
     'Senha alterada. Seus outros aparelhos foram desconectados.',
   trocarSenha: 'Trocar senha',
+  trocandoSenha: 'Trocando senha...',
   aoTrocarASenhaOsOutros: 'Ao trocar a senha, os outros aparelhos conectados serão desconectados.',
   senhaAtual: 'Senha atual',
   novaSenha: 'Nova senha',
@@ -73,6 +74,11 @@ const pt = {
   voceSaiuDaConta: 'Você saiu da conta.',
   voceSaiuDeTodosOsAparelhos: 'Você saiu de todos os aparelhos.',
   sairDaConta: 'Sair da conta',
+  saindo: 'Saindo...',
+  saindoDeTodos: 'Saindo de todos...',
+  excluindoConta: 'Excluindo conta...',
+  preparandoDownload: 'Preparando download...',
+  entrando: 'Entrando...',
   sairEncerraASessaoNesteAparelho:
     'Sair encerra a sessão neste aparelho. Sair de todos encerra também nos outros celulares e computadores.',
   sair: 'Sair',
@@ -109,6 +115,7 @@ const es: typeof pt = {
   senhaAlteradaSeusOutrosAparelhosForam:
     'Cambiaste tu contraseña. Cerramos tu sesión en los demás dispositivos.',
   trocarSenha: 'Cambiar contraseña',
+  trocandoSenha: 'Cambiando contraseña...',
   aoTrocarASenhaOsOutros:
     'Al cambiar tu contraseña, se cerrará tu sesión en los demás dispositivos.',
   senhaAtual: 'Contraseña actual',
@@ -176,9 +183,14 @@ const es: typeof pt = {
   voceSaiuDaConta: 'Cerraste sesión.',
   voceSaiuDeTodosOsAparelhos: 'Cerraste sesión en todos los dispositivos.',
   sairDaConta: 'Cerrar sesión',
+  saindo: 'Cerrando sesión...',
+  saindoDeTodos: 'Cerrando sesión en todos...',
+  excluindoConta: 'Eliminando cuenta...',
+  preparandoDownload: 'Preparando descarga...',
+  entrando: 'Iniciando sesión...',
   sairEncerraASessaoNesteAparelho:
-    'Puedes cerrar sesión en este dispositivo o también en los demás celulares y computadores.',
-  sair: 'Salir',
+    'Cerrar sesión en este dispositivo cierra la sesión aquí. Cerrar sesión en todos la cierra también en los demás celulares y computadores.',
+  sair: 'Cerrar sesión',
   sairDeTodosOsAparelhos: 'Cerrar sesión en todos los dispositivos',
   semConexaoConfiraAInternetE: 'Sin conexión. Revisa tu conexión a internet e inténtalo de nuevo.',
   muitasTentativasTenteDeNovoEm: (v0: string | number) =>

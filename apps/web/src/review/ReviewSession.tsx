@@ -134,7 +134,7 @@ function resultCopy(item: ReviewItem, outcome: ReviewGrade) {
       className: 'fr-right',
       icon: '✓',
       title: copy().acerto,
-      text: `“${item.target}” significa “${item.pt}”.`,
+      text: copy().significa(item.target, item.pt),
     };
   }
   if (outcome === 'accent') {
