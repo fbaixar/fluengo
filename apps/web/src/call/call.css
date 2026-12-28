@@ -1,5 +1,7 @@
 /* Chamada com o Flui. As cores saem dos tokens, para os dois temas. */
-.call > * + *,
+.call > * + * {
+  margin-top: 10px;
+}
 .call-intro > * + *,
 .call-summary > * + * {
   margin-top: 16px;
@@ -36,7 +38,7 @@
 }
 .call-scene {
   position: relative;
-  height: clamp(200px, 36vh, 300px);
+  height: clamp(150px, 26vh, 300px);
   overflow: hidden;
   border-radius: var(--round);
   background: linear-gradient(#bfefff, #e4fff7);
@@ -75,8 +77,8 @@
 .call-rings {
   position: absolute;
   left: 50%;
-  bottom: 10%;
-  width: 190px;
+  bottom: 5%;
+  height: 86%;
   aspect-ratio: 1;
   translate: -50% 0;
   border-radius: 50%;
@@ -124,12 +126,10 @@
   border: 2px solid var(--edge);
   border-radius: var(--radius);
 }
-.call-toggle[aria-pressed='true'] {
+.call-controls .call-toggle[aria-pressed='true'] {
+  justify-content: center;
   border-color: var(--accent);
   background: var(--soft);
-}
-.call-toggle[aria-pressed='true']::before {
-  content: '●';
 }
 .call-controls button:disabled {
   cursor: default;

@@ -159,7 +159,6 @@ export function CallView({ call }: { call: Call }) {
           {translated && <span> ({suggestion.translation})</span>}
         </p>
       )}
-      {state.heard && <p className="call-heard">Você: {state.heard}</p>}
 
       {typing && (
         <form
@@ -208,6 +207,7 @@ export function CallView({ call }: { call: Call }) {
           Encerrar
         </button>
       </div>
+      {state.heard && <p className="call-heard">Você: {state.heard}</p>}
       {import.meta.env.DEV && state.latencyMs !== null && (
         <p className="call-latency">Espera até a voz: {state.latencyMs} ms</p>
       )}
