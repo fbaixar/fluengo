@@ -150,16 +150,29 @@ class ScreensTest {
         if (InstrumentationRegistry.getArguments().getString("fluengoVideo") != "true") return
         val shell = InstrumentationRegistry.getInstrumentation().uiAutomation
         var index by mutableIntStateOf(-1)
+        // Em alguns AVDs o launcher demora a iniciar. Só responde ao aviso do
+        // próprio launcher, nunca a um erro do aplicativo em teste.
+        fun waitForWindow() {
+            compose.waitUntil(20_000) {
+                val root = shell.rootInActiveWindow ?: return@waitUntil false
+                if (root.findAccessibilityNodeInfosByText("Pixel Launcher").isNotEmpty()) {
+                    root.findAccessibilityNodeInfosByText("Wait").firstOrNull { it.isClickable }
+                        ?.performAction(android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK)
+                    false
+                } else root.packageName == InstrumentationRegistry.getInstrumentation().targetContext.packageName
+            }
+        }
+        compose.mainClock.autoAdvance = false
         compose.setContent {
             FluengoTheme(reducedMotion = false) {
                 if (index < 0) TrailScreen(journey, progress, { index = 5 }, {}, {})
                 else Lesson(state(index.takeIf { it < 9 }, xp = 20))
             }
         }
-        compose.waitForIdle()
-        val pipe = shell.executeShellCommand("screenrecord --size 540x1200 --time-limit 35 /sdcard/fluengo.mp4")
+        compose.mainClock.advanceTimeBy(96)
+        waitForWindow()
+        val pipe = shell.executeShellCommand("screenrecord --size 540x1200 --time-limit 60 /sdcard/fluengo.mp4")
         // O avanço automático esgota a animação antes de gravar os quadros intermediários.
-        compose.mainClock.autoAdvance = false
         fun pause(ms: Long) {
             val start = SystemClock.uptimeMillis()
             val initial = compose.mainClock.currentTime
@@ -191,7 +204,12 @@ class ScreensTest {
                 pause(600)
             }
             compose.runOnIdle { index = 9 }
-            pause(2500)
+            pause(2600)
+            waitForWindow()
+            compose.onNodeWithText(text(R.string.done_title)).assertIsDisplayed()
+            // O gravador só inclui o intervalo final se receber mais um quadro.
+            compose.runOnIdle { index = -1 }
+            pause(650)
         } finally {
             compose.mainClock.autoAdvance = true
             fun command(cmd: String) = ParcelFileDescriptor.AutoCloseInputStream(shell.executeShellCommand(cmd))
