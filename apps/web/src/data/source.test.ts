@@ -82,7 +82,7 @@ describe('conta: usa a API', () => {
       stepId: lesson.steps[0]!.id,
       answer: { type: 'type', text: 'hello' },
     });
-    expect(source.completeLesson(done)).toEqual({ saved: true });
+    expect(source.completeLesson(done).saved).toBe(true);
     await source.completeStory({
       eventId: crypto.randomUUID(),
       course: 'en',

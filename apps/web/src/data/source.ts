@@ -26,6 +26,8 @@ export interface LessonEvent {
   lessonId: string;
   lessonVersion: string;
 }
+/** O XP que o servidor deu; `undefined` quando ele não confirmou o envio. */
+export type Awarded = { xp: Promise<number | undefined> };
 export interface Source {
   /** `guest` ou o id da conta: separa o que cada um já viu neste aparelho. */
   owner: string;
@@ -49,8 +51,8 @@ export interface Source {
   recordAnswer(event: LessonEvent & { stepId: string; answer: Answer }): void;
   /** Sem `xpAwarded`, o XP é o que a conta calcular quando o envio chegar. */
   /** Quem calcula o XP é o servidor, quando o envio chegar. */
-  completeLesson(lesson: LessonEvent): { saved: boolean };
-  completeStory(event: StoryDone): Promise<void>;
+  completeLesson(lesson: LessonEvent): { saved: boolean } & Partial<Awarded>;
+  completeStory(event: StoryDone): Promise<Awarded>;
 }
 
 function remoteSource(
@@ -74,11 +76,44 @@ function remoteSource(
   const command = () => ({ eventId: uuid(), occurredAt: new Date().toISOString() });
   /** Alvo de cada item da fila, para corrigir a resposta mesmo sem rede. */
   const targets = new Map<string, string>();
+  const occurred = new Map<string, string>();
   const courses = new Map<string, CourseId>();
   const held = pendingReviews(sync, userId, storage);
   const commands = pendingCommands(userId, storage);
   function check() {
     if (!mine()) throw new Error(copy().aContaDesteNavegadorMudou);
+  }
+  const owner = signedIn ? userId : undefined;
+
+  /** Envia a fila e diz se este evento foi aceito, e em que visita ele foi feito. */
+  async function deliver(eventId: string) {
+    let visit: string | undefined;
+    if (visitor) {
+      await visitor.ready();
+      // Lida antes do envio: depois de confirmado, o evento sai do aparelho.
+      visit = sync.visitOf(eventId);
+    }
+    // Pedido para esperar (429) é respeitado; a fila sai sozinha depois.
+    const before = sync.getState();
+    const state = (before.retryAt ?? 0) > Date.now() ? before : await sync.flush();
+    if (state.pending > 0 || sync.rejectedEvents().some((event) => event.eventId === eventId))
+      return undefined;
+    return { ...(visit && { visit }) };
+  }
+
+  /** Repete o evento já aceito na rota própria: o recibo guardado traz o XP. */
+  async function awarded(
+    eventId: string,
+    ask: (made: { visit?: string }) => Promise<{ xpAwarded: number }>,
+  ) {
+    try {
+      const sent = await deliver(eventId);
+      // Sem a visita em que foi feito, o visitante não pergunta: poderia contar para outro.
+      if (!sent || !mine() || (visitor && !sent.visit)) return undefined;
+      return (await ask(sent)).xpAwarded;
+    } catch {
+      return undefined;
+    }
   }
   return {
     owner: userId,
@@ -131,36 +166,46 @@ function remoteSource(
     holdReview(request) {
       check();
       const saved = sync.enqueue({ kind: 'review', ...request });
+      occurred.set(request.eventId, request.occurredAt);
       const course = courses.get(request.itemId);
       if (course) held.add(request.eventId, { course, itemId: request.itemId });
       if (saved === 'memory') throw new Error(copy().oAparelhoNaoDeixouGuardar);
     },
     async submitReview({ eventId, itemId, text }) {
       check();
-      // Pedido para esperar (429) é respeitado; a fila sai sozinha depois.
-      const before = sync.getState();
-      const state = (before.retryAt ?? 0) > Date.now() ? before : await sync.flush();
-      if (state.pending > 0 || sync.rejectedEvents().some((event) => event.eventId === eventId))
-        throw new Error(copy().aRespostaAindaNaoFoiAceita);
-      return { eventId, result: gradeText(text, [targets.get(itemId) ?? '']).result, xpAwarded: 0 };
+      const sent = await deliver(eventId);
+      if (!sent) throw new Error(copy().aRespostaAindaNaoFoiAceita);
+      const local = () => ({
+        eventId,
+        result: gradeText(text, [targets.get(itemId) ?? '']).result,
+        xpAwarded: 0,
+      });
+      if (visitor && !sent.visit) return local();
+      const occurredAt = occurred.get(eventId) ?? new Date().toISOString();
+      // Já aceita: sem este recibo, vale a correção daqui, sem número de XP.
+      try {
+        return await api.reviewAnswer({ eventId, itemId, text, occurredAt, ...sent }, owner);
+      } catch {
+        return local();
+      }
     },
     recordAnswer(event) {
       if (mine()) sync.enqueue({ kind: 'answer', ...command(), ...event });
     },
     completeLesson({ lessonId, lessonVersion }) {
-      if (!mine()) return { saved: false };
-      const result = sync.enqueue({
-        kind: 'lessonCompleted',
-        ...command(),
-        lessonId,
-        lessonVersion,
-      });
-      return { saved: result === 'saved' };
+      if (!mine()) return { saved: false, xp: Promise.resolve(undefined) };
+      const event = { ...command(), lessonId, lessonVersion };
+      const result = sync.enqueue({ kind: 'lessonCompleted', ...event });
+      const xp = awarded(event.eventId, (made) =>
+        api.completeLesson({ ...event, ...made }, owner),
+      );
+      return { saved: result === 'saved', xp };
     },
     async completeStory(event) {
       check();
       if (sync.enqueue({ kind: 'story', ...event }) === 'memory')
         throw new Error(copy().oAparelhoNaoDeixouGuardar);
+      return { xp: awarded(event.eventId, (made) => api.completeStory({ ...event, ...made }, owner)) };
     },
   };
 }

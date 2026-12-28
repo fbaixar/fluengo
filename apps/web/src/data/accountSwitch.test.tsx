@@ -184,9 +184,9 @@ describe('troca de conta em outra aba', () => {
         stepId: 's',
         answer: { type: 'type', text: 'x' },
       });
-      expect(old.completeLesson({ lessonId: 'l', lessonVersion: version } as never)).toEqual({
-        saved: false,
-      });
+      expect(old.completeLesson({ lessonId: 'l', lessonVersion: version } as never).saved).toBe(
+        false,
+      );
       expect(sync.enqueue).not.toHaveBeenCalled();
       expect(fetch).not.toHaveBeenCalled();
     },

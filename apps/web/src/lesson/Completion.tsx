@@ -9,6 +9,7 @@ import { Flui } from '../ui/Flui.tsx';
 import { Growth } from '../ui/Growth.tsx';
 import { SyncNotice } from '../ui/SyncNotice.tsx';
 import { Title } from '../ui/Title.tsx';
+import { XpTag } from '../ui/XpTag.tsx';
 import { Footer } from './Footer.tsx';
 
 export const unsavedWarning = () => copy().oProgressoAindaNaoFoiGuardado;
@@ -16,17 +17,19 @@ export const unsavedWarning = () => copy().oProgressoAindaNaoFoiGuardado;
 interface Props {
   lesson: Lesson;
   saved: boolean;
+  xp?: Promise<number | undefined> | undefined;
   courseHref: string;
   nextHref: string | undefined;
   guard: (act: () => void) => (event: MouseEvent) => void;
 }
 
-export function Completion({ lesson, saved, courseHref, nextHref, guard }: Props) {
+export function Completion({ lesson, saved, xp, courseHref, nextHref, guard }: Props) {
   const { source } = useSession();
   return (
     <>
       <main className="narrow activity enter">
         <div className="center finish">
+          <XpTag xp={xp} />
           <div className="confetti" aria-hidden="true">
             {Array.from({ length: 22 }, (_, i) => (
               <i

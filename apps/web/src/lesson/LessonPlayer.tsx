@@ -40,7 +40,7 @@ export function LessonPlayer({ lesson, version, detail, store, record }: Props) 
     resumeSession(lesson, version, record.lessons.session(lesson.id)),
   );
   const [feedback, setFeedback] = useState<{ stepId: string; kind: Feedback }>();
-  const [reward, setReward] = useState<{ saved: boolean }>();
+  const [reward, setReward] = useState<ReturnType<Source['completeLesson']>>();
   /** Muda a cada tela: recomeça o passo e leva o foco ao título. */
   const [screen, setScreen] = useState(0);
   const arrived = useLocation().key !== 'default';
@@ -120,6 +120,7 @@ export function LessonPlayer({ lesson, version, detail, store, record }: Props) 
         <Completion
           lesson={lesson}
           saved={saved && queued}
+          xp={reward?.xp}
           courseHref={courseHref}
           nextHref={following && `${courseHref}/licao/${following.id}`}
           guard={guard}

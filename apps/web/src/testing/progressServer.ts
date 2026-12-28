@@ -70,6 +70,10 @@ export function progressServer(initial: State = { completed: {} }) {
       const visit = '11111111-1111-4111-8111-111111111111';
       return Response.json({ deviceId: visit, visit });
     }
+    if (path === '/progress/lessons' || path === '/progress/stories')
+      return Response.json({ eventId: body!.eventId, xpAwarded: 10 });
+    if (path === '/review/answers')
+      return Response.json({ eventId: body!.eventId, result: 'correct', xpAwarded: 1 });
     if (path === '/progress/sync') {
       const events = (body as unknown as { events: { eventId: string }[] }).events;
       return Response.json({

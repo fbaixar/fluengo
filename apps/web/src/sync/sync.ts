@@ -97,6 +97,8 @@ export interface Sync {
   enqueue(event: SyncEvent): QueueResult;
   /** Envia agora até esvaziar ou até a primeira falha; a promessa resolve só no fim. */
   flush(): Promise<SyncState>;
+  /** A visita em que um evento do visitante, ainda na fila, foi feito. */
+  visitOf(eventId: string): string | undefined;
   getState(): SyncState;
   rejectedEvents(): RejectedEvent[];
   subscribe(listener: () => void): () => void;
@@ -892,6 +894,7 @@ export function createSync(options: SyncOptions = {}): Sync {
     stamp,
     enqueue,
     flush,
+    visitOf: (eventId) => guest.visitOf(eventId),
     getState: () => state,
     rejectedEvents,
     subscribe,

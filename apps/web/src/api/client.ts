@@ -192,10 +192,15 @@ export function createApi(
     weeklyGoal: (body: { course: CourseId; days: number }, owner: string) =>
       call(r.weeklyGoal, { body, owner, progress: true }),
     reviewQueue: (course: CourseId) => call(r.reviewQueue, { query: { course }, progress: true }),
-    reviewAnswer: (body: Command & { itemId: string; text: string }) =>
-      call(r.reviewAnswer, { body, progress: true }),
-    completeStory: (body: Command & { course: CourseId; storyId: string }) =>
-      call(r.completeStory, { body, progress: true }),
+    // Repetidas com o mesmo `eventId` da fila, devolvem o recibo: é dali que vem o XP do fim.
+    completeLesson: (
+      body: Command & { lessonId: string; lessonVersion: string },
+      owner?: string,
+    ) => call(r.completeLesson, { body, progress: true, ...(owner && { owner }) }),
+    reviewAnswer: (body: Command & { itemId: string; text: string }, owner?: string) =>
+      call(r.reviewAnswer, { body, progress: true, ...(owner && { owner }) }),
+    completeStory: (body: Command & { course: CourseId; storyId: string }, owner?: string) =>
+      call(r.completeStory, { body, progress: true, ...(owner && { owner }) }),
 
     flui: () => call(r.flui, { progress: true }),
     shop: () => call(r.shop, { progress: true }),
