@@ -74,10 +74,11 @@ export function conversationRoutes(
     kind: Kind,
     request: FastifyRequest,
     reply: FastifyReply,
+    schema: z.ZodType<ConversationRequest>,
     read: (raw: unknown, input: ConversationInput) => T,
   ) {
     if (!provider) throw new HttpError('UNAVAILABLE');
-    const body: ConversationRequest = parseBody(apiRoutes.conversationTurn.request, request.body);
+    const body: ConversationRequest = parseBody(schema, request.body);
     const { from, locale } = courseLocales[body.course];
     const input: ConversationInput = {
       target: locale,
@@ -120,13 +121,15 @@ export function conversationRoutes(
   }
 
   app.post(apiRoutes.conversationTurn.path, route, async (request, reply) => {
-    const { result, turnsLeft } = await ask('turn', request, reply, (raw) =>
+    const schema = apiRoutes.conversationTurn.request;
+    const { result, turnsLeft } = await ask('turn', request, reply, schema, (raw) =>
       conversationAnswerSchema.parse(raw),
     );
     return { ...result, turnsLeft };
   });
 
   app.post(apiRoutes.conversationSummary.path, route, async (request, reply) => {
-    return (await ask('summary', request, reply, summaryFrom)).result;
+    const schema = apiRoutes.conversationSummary.request;
+    return (await ask('summary', request, reply, schema, summaryFrom)).result;
   });
 }

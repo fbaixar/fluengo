@@ -115,7 +115,7 @@ const routes = {
   conversationSummary: {
     method: 'POST',
     path: '/conversation/summary',
-    request: conversation.conversationRequestSchema,
+    request: conversation.conversationSummaryRequestSchema,
     response: conversation.conversationSummaryResponseSchema,
   },
   startPlacement: {

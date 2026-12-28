@@ -94,6 +94,15 @@ describe('um turno e o resumo', () => {
     });
   });
 
+  it('o resumo aceita a conversa que termina na fala do Flui, se o aluno falou', async () => {
+    const app = await up({ conversation: fakeProvider() });
+    await turn(app, body());
+    const spoken = [...body().messages, { from: 'flui', text: 'Nice!' }];
+    expect((await summary(app, { ...body(), messages: spoken })).status).toBe(200);
+    const silent = [{ from: 'flui', text: 'Hi' }];
+    expect((await summary(app, { ...body(), messages: silent })).status).toBe(400);
+  });
+
   it('recusam corpo fora do contrato', async () => {
     const app = await up({ conversation: fakeProvider() });
     for (const bad of [

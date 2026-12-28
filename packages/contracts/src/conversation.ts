@@ -20,16 +20,19 @@ export const conversationMessageSchema = z.strictObject({
   text: line(conversationPolicy.maxText),
 });
 
-/** `callId` é sorteado pelo aparelho: serve aos limites da chamada e não vai à IA. */
-export const conversationRequestSchema = z.strictObject({
-  callId: z.uuid(),
-  course: courseIdSchema,
-  messages: z
-    .array(conversationMessageSchema)
-    .min(1)
-    .max(conversationPolicy.maxMessages)
-    .refine((list) => list.at(-1)?.from === 'student', 'a última fala é do aluno'),
-});
+const history = z.array(conversationMessageSchema).min(1).max(conversationPolicy.maxMessages);
+const call = (messages: typeof history) =>
+  // `callId` é sorteado pelo aparelho: serve aos limites da chamada e não vai à IA.
+  z.strictObject({ callId: z.uuid(), course: courseIdSchema, messages });
+
+/** Um turno responde à fala do aluno. */
+export const conversationRequestSchema = call(
+  history.refine((list) => list.at(-1)?.from === 'student', 'a última fala é do aluno'),
+);
+/** O resumo vem no fim, quando a última fala costuma ser do Flui. */
+export const conversationSummaryRequestSchema = call(
+  history.refine((list) => list.some((item) => item.from === 'student'), 'sem fala do aluno'),
+);
 
 export const conversationStatusSchema = z.strictObject({
   enabled: z.boolean(),
