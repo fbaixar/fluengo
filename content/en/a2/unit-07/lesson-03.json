@@ -22,11 +22,11 @@
       "examplePt": "Você pode chegar mais cedo na segunda?"
     },
     {
-      "id": "en-available",
-      "target": "available",
-      "pt": "disponível",
-      "example": "Are you available on Saturday morning?",
-      "examplePt": "Você está disponível no sábado de manhã?"
+      "id": "en-pick-up-a-shift",
+      "target": "pick up a shift",
+      "pt": "pegar um turno (extra ou de um colega)",
+      "example": "Can you pick up a shift on Saturday morning?",
+      "examplePt": "Você pode pegar um turno no sábado de manhã?"
     },
     {
       "id": "en-confirm",
@@ -75,9 +75,9 @@
     {
       "id": "s03",
       "type": "teach",
-      "target": "Are you available on Saturday morning?",
-      "pt": "Você está disponível no sábado de manhã?",
-      "note": "“Available” é disponível, livre para trabalhar ou receber alguém."
+      "target": "Can you pick up a shift on Saturday morning?",
+      "pt": "Você pode pegar um turno no sábado de manhã?",
+      "note": "“Pick up a shift” é pegar um turno extra ou de um colega."
     },
     {
       "id": "s04",
@@ -104,8 +104,8 @@
       "id": "s07",
       "type": "tip",
       "kind": "pronuncia",
-      "title": "Available, confirm e deal",
-      "body": "Em “available”, a força fica em “VA”: e-VEI-le-bol. Em “confirm”, a força fica no fim: con-FIRM. Em “deal”, o “ea” tem som de i longo: “díil”. Em “late”, o “a” é o mesmo de “wait”."
+      "title": "Pick up, confirm e deal",
+      "body": "Em “pick up”, o “ck” soa como “k”: “PIK-ap”. Em “confirm”, a força fica no fim: con-FIRM. Em “deal”, o “ea” tem som de i longo: “díil”. Em “late”, o “a” é o mesmo de “wait”."
     },
     {
       "id": "s08",
@@ -138,8 +138,8 @@
         },
         {
           "speaker": "Roberto",
-          "target": "Great. Are you available on Saturday morning?",
-          "pt": "Ótimo. Você está disponível no sábado de manhã?"
+          "target": "Great. Can you pick up a shift on Saturday morning?",
+          "pt": "Ótimo. Você pode pegar um turno no sábado de manhã?"
         },
         {
           "speaker": "Camila",
@@ -161,12 +161,12 @@
     {
       "id": "s09",
       "type": "listen",
-      "target": "Hi, Camila. This is Roberto. I need to confirm your schedule for Thursday. You can come in early at seven, and you don't need to work late. Are you available on Saturday morning? Please call me back by Wednesday.",
+      "target": "Hi, Camila. This is Roberto. I need to confirm your schedule for Thursday. You can come in early at seven, and you don't need to work late. Can you pick up a shift on Saturday morning? Please call me back by Wednesday.",
       "prompt": "O que Roberto confirma na mensagem?",
       "options": [
         {
           "id": "a",
-          "text": "Na quinta, Camila entra às sete e não trabalha até tarde; ele pergunta se ela pode sábado de manhã e pede resposta até quarta."
+          "text": "Na quinta, Camila entra às sete e não trabalha até tarde; ele pergunta se ela pode pegar um turno no sábado de manhã e pede resposta até quarta."
         },
         {
           "id": "b",
@@ -179,7 +179,7 @@
       ],
       "answerId": "a",
       "hint": "Ouça o horário de quinta, o dia da pergunta e o prazo para responder.",
-      "explain": "“Come in early at seven”, “don't need to work late”, “available on Saturday morning” e “by Wednesday”."
+      "explain": "“Come in early at seven”, “don't need to work late”, “pick up a shift on Saturday morning” e “by Wednesday”."
     },
     {
       "id": "s10",
@@ -228,27 +228,33 @@
     {
       "id": "s12",
       "type": "order",
-      "pt": "Você está disponível no sábado de manhã?",
+      "pt": "Você pode pegar um turno no sábado de manhã?",
       "tokens": [
-        "saturday",
+        "morning",
+        "pick",
         "you",
         "on",
-        "available",
-        "morning",
-        "are"
+        "shift",
+        "can",
+        "a",
+        "saturday",
+        "up"
       ],
       "answers": [
         [
-          "are",
+          "can",
           "you",
-          "available",
+          "pick",
+          "up",
+          "a",
+          "shift",
           "on",
           "saturday",
           "morning"
         ]
       ],
-      "hint": "Comece com uma pergunta com “are you” e use o dia com “on”.",
-      "explain": "A ordem é “Are you available” + “on Saturday morning?”."
+      "hint": "Comece com uma pergunta com “can you” e use o dia com “on”.",
+      "explain": "A ordem é “Can you pick up a shift” + “on Saturday morning?”."
     },
     {
       "id": "s13",
