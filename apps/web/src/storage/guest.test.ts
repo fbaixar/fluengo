@@ -1,7 +1,7 @@
 import { syncRequestSchema } from '@fluengo/contracts';
 import { startSession } from '@fluengo/learning';
 import { describe, expect, it } from 'vitest';
-import { createGuestStore } from './guest.ts';
+import { testGuest } from '../testing/guest.ts';
 import { lesson, version } from '../testing/lesson.ts';
 import { memoryStorage } from '../testing/memory.ts';
 
@@ -16,7 +16,7 @@ const answer = {
 
 describe('armazenamento do visitante', () => {
   it('guarda eventos no formato do POST /progress/sync, com id único e versão', () => {
-    const store = createGuestStore(memoryStorage());
+    const store = testGuest(memoryStorage());
     store.recordAnswer(answer);
     store.recordAnswer(answer);
     store.completeLesson(done);
@@ -36,49 +36,39 @@ describe('armazenamento do visitante', () => {
   });
 
   it('separa a fila em lotes de até 200', () => {
-    const store = createGuestStore(memoryStorage());
+    const store = testGuest(memoryStorage());
     for (let i = 0; i < 201; i++) store.recordAnswer(answer);
     expect(store.syncBatches().map((batch) => batch.events.length)).toEqual([200, 1]);
-  });
-
-  it('soma o XP pelas regras de learning e lembra as lições concluídas', () => {
-    const store = createGuestStore(memoryStorage());
-    const first = store.completeLesson(done);
-    const again = store.completeLesson(done);
-    expect(first.xpAwarded).toBeGreaterThan(again.xpAwarded);
-    expect(again.totalXp).toBe(first.xpAwarded + again.xpAwarded);
-    expect(store.xp()).toBe(again.totalXp);
-    expect(store.completedLessonIds()).toEqual([lesson.id]);
   });
 
   it('sobrevive a recarregar a página e guarda a sessão da lição', () => {
     const storage = memoryStorage();
     const session = startSession(lesson, version);
-    createGuestStore(storage).saveSession(session);
-    createGuestStore(storage).setCourse('es-CO');
-    const reopened = createGuestStore(storage);
+    testGuest(storage).saveSession(session);
+    testGuest(storage).setCourse('es-CO');
+    const reopened = testGuest(storage);
     expect(reopened.session(lesson.id)).toEqual(session);
     expect(reopened.course()).toBe('es-CO');
     reopened.clearSession(lesson.id);
-    expect(createGuestStore(storage).session(lesson.id)).toBeUndefined();
+    expect(testGuest(storage).session(lesson.id)).toBeUndefined();
   });
 
   it('ignora dado corrompido sem perder os eventos válidos', () => {
     const storage = memoryStorage();
-    createGuestStore(storage).recordAnswer(answer);
-    createGuestStore(storage).recordAnswer(answer);
+    testGuest(storage).recordAnswer(answer);
+    testGuest(storage).recordAnswer(answer);
     const [first, second] = [storage.key(0)!, storage.key(1)!];
     storage.setItem(first, '{"order":"0","event":{"kind":"answer","eventId":"x"}}');
-    expect(createGuestStore(storage).syncBatches()[0]!.events).toHaveLength(1);
+    expect(testGuest(storage).syncBatches()[0]!.events).toHaveLength(1);
     storage.setItem(second, '{quebrado');
-    expect(createGuestStore(storage).syncBatches()).toEqual([]);
+    expect(testGuest(storage).syncBatches()).toEqual([]);
   });
   it('continua em memória quando o aparelho não deixa gravar', () => {
     const storage = memoryStorage();
     storage.setItem = () => {
       throw new Error('QuotaExceededError');
     };
-    const store = createGuestStore(storage);
+    const store = testGuest(storage);
     store.recordAnswer(answer);
     expect(store.syncBatches()[0]!.events).toHaveLength(1);
     expect(store.saved()).toBe(false);
@@ -104,20 +94,20 @@ function flakyStorage() {
 /** Histórico anterior: uma resposta, uma lição concluída e uma sessão aberta. */
 function withHistory() {
   const flaky = flakyStorage();
-  const store = createGuestStore(flaky.storage);
+  const store = testGuest(flaky.storage);
   store.recordAnswer(answer);
   store.completeLesson(done);
   store.saveSession({ ...startSession(lesson, version), lessonId: 'outra' });
   return flaky;
 }
 
-const kinds = (store: ReturnType<typeof createGuestStore>) =>
+const kinds = (store: ReturnType<typeof testGuest>) =>
   store.syncBatches().flatMap((batch) => batch.events.map((event) => event.kind));
 
 describe('leitura ou gravação que falha por um tempo', () => {
   it('não grava por cima do que não conseguiu ler e junta tudo quando a leitura volta', () => {
     const { storage, broken } = withHistory();
-    const store = createGuestStore(storage);
+    const store = testGuest(storage);
     broken.read = true;
     expect(store.course()).toBeUndefined();
     store.setCourse('en');
@@ -126,10 +116,9 @@ describe('leitura ou gravação que falha por um tempo', () => {
     expect(kinds(store)).toEqual(['answer']);
     broken.read = false;
     expect(store.saved()).toBe(true);
-    const reopened = createGuestStore(storage);
+    const reopened = testGuest(storage);
     expect(kinds(reopened)).toEqual(['answer', 'lessonCompleted', 'answer']);
     expect(reopened.course()).toBe('en');
-    expect(reopened.completedLessonIds()).toEqual([lesson.id]);
     expect(reopened.session('outra')).toBeDefined();
   });
 
@@ -140,26 +129,26 @@ describe('leitura ou gravação que falha por um tempo', () => {
       storage.getItem = getItem;
       throw new Error(`SecurityError ${name}`);
     };
-    const store = createGuestStore(storage);
+    const store = testGuest(storage);
     store.course();
     store.setCourse('en');
-    expect(kinds(createGuestStore(storage))).toEqual(['answer', 'lessonCompleted']);
+    expect(kinds(testGuest(storage))).toEqual(['answer', 'lessonCompleted']);
   });
 
   it('junta com o que outra aba gravou enquanto a gravação falhava', () => {
     const { storage, broken } = withHistory();
-    const first = createGuestStore(storage);
+    const first = testGuest(storage);
     broken.write = true;
     first.recordAnswer(answer);
     first.completeLesson(done);
     expect(first.saved()).toBe(false);
     broken.write = false;
-    const second = createGuestStore(storage);
+    const second = testGuest(storage);
     second.recordAnswer(answer);
     second.completeLesson({ ...done, lessonId: 'outra' });
     first.clearSession('outra');
     expect(first.saved()).toBe(true);
-    const reopened = createGuestStore(storage);
+    const reopened = testGuest(storage);
     expect(kinds(reopened)).toEqual([
       'answer',
       'lessonCompleted',
@@ -168,8 +157,6 @@ describe('leitura ou gravação que falha por um tempo', () => {
       'answer',
       'lessonCompleted',
     ]);
-    expect(reopened.completedLessonIds().sort()).toEqual([lesson.id, 'outra'].sort());
-    expect(reopened.xp()).toBe(first.xp());
     expect(reopened.session('outra')).toBeUndefined();
   });
 });

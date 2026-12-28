@@ -62,7 +62,7 @@ export function pendingReviews(sync: Sync, userId: string, storage: Storage | un
     /** Itens do curso que têm resposta esperando envio. */
     items(course: CourseId): Set<string> {
       // Logo depois de recarregar, o envio ainda não sabe de quem é a conta e contaria zero.
-      sync.setAccount(userId);
+      sync.setAccount(userId === 'guest' ? null : userId);
       const drained = sync.getState().pending === 0;
       const rejected = new Set(sync.rejectedEvents().map((event) => event.eventId));
       const items = new Set<string>();

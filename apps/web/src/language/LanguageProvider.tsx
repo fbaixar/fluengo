@@ -80,9 +80,7 @@ function hasGuestProgress(): boolean {
   } catch {
     // Sem listar o armazenamento, vale o que o visitante ainda lembra neste aparelho.
   }
-  return (
-    guestStore.course() !== undefined || guestStore.unsent() > 0 || guestStore.ledger().length > 0
-  );
+  return guestStore.course() !== undefined || guestStore.unsent() > 0;
 }
 
 interface State {

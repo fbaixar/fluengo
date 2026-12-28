@@ -1,4 +1,5 @@
 import { copy } from '../language/messages/pages.ts';
+import { copy as privacyCopy } from '../language/messages/privacy.ts';
 import type { CourseDetail, CourseId, LearnerLocale } from '@fluengo/contracts';
 import { useState } from 'react';
 import { useResource } from '../api/useResource.ts';
@@ -18,6 +19,8 @@ import { isCourseForAudience } from '../language/language.ts';
 import { useLanguage } from '../language/LanguageProvider.tsx';
 import { LanguageSwitch } from '../language/LanguageSwitch.tsx';
 import { codeRequest } from '../storage/codeRequest.ts';
+import { PrivacyScreen } from '../privacy/Consent.tsx';
+import { DevicesScreen } from '../privacy/Devices.tsx';
 import { guestStore } from '../storage/guest.ts';
 import { Icon } from '../ui/Icon.tsx';
 import { Page } from '../ui/Page.tsx';
@@ -39,7 +42,14 @@ function Row({ to, title, text }: { to: string; title: string; text: string }) {
 }
 
 function Account() {
-  const { source, user } = useSession();
+  const { source, user, kept } = useSession();
+  const privacy = (
+    <Row
+      to="/perfil/privacidade"
+      title={privacyCopy().privacidade}
+      text={privacyCopy().privacidadeResumo}
+    />
+  );
   return source.signedIn ? (
     <>
       <p>{user ? copy().voceEntrouComo(user.email) : copy().voceEstaNaSuaConta}</p>
@@ -47,15 +57,24 @@ function Account() {
         <Row to="/perfil/senha" title={copy().trocarSenha} text={copy().comASenhaAtual} />
         <Row to="/perfil/dados" title={copy().baixarMeusDados} text={copy().umArquivoComTudo} />
         <Row to="/perfil/sessao" title={copy().sair} text={copy().desteAparelhoOuDeTodos} />
+        <Row
+          to="/perfil/aparelhos"
+          title={privacyCopy().aparelhos}
+          text={privacyCopy().aparelhosResumo}
+        />
+        {privacy}
         <Row to="/perfil/excluir" title={copy().excluirConta} text={copy().apagaTudoSemVolta} />
       </div>
     </>
   ) : (
     <>
-      <p>{copy().seuProgressoEstaGuardadoNesteAparelho}</p>
+      <p>
+        {kept === 'kept' ? copy().seuProgressoEstaGuardadoNesteAparelho : copy().voceEstaSemConta}
+      </p>
       <div className="list">
         <Row to="/criar-conta" title={copy().criarConta} text={copy().paraGuardarSeuProgresso} />
         <Row to="/entrar" title={copy().entrar} text={copy().jaTenhoUmaConta} />
+        {privacy}
       </div>
     </>
   );
@@ -259,7 +278,7 @@ export function ResetPage() {
   );
 }
 
-const sections = ['senha', 'dados', 'sessao', 'excluir'];
+const sections = ['senha', 'dados', 'sessao', 'excluir', 'aparelhos'];
 
 export function AccountPage() {
   const section = useParams().section!;
@@ -267,6 +286,19 @@ export function AccountPage() {
   const navigate = useNavigate();
   /** Sair troca a fonte na hora; sem isto, a tela redirecionaria antes de ir ao início. */
   const [leaving, setLeaving] = useState(false);
+  const back = (
+    <Link className="link" to="/perfil">
+      {copy().voltarAoPerfil}
+    </Link>
+  );
+  // A privacidade vale por navegador: com ou sem conta.
+  if (section === 'privacidade')
+    return (
+      <Page narrow>
+        <PrivacyScreen />
+        {back}
+      </Page>
+    );
   if (!sections.includes(section)) return <Navigate to="/perfil" replace />;
   if (!source.signedIn && !leaving) return <Navigate to="/entrar" replace />;
   const leave = () => {
@@ -280,14 +312,14 @@ export function AccountPage() {
         <ChangePassword onChangePassword={api.changePassword} />
       ) : section === 'dados' ? (
         <ExportData onExport={api.exportAccount} />
+      ) : section === 'aparelhos' ? (
+        <DevicesScreen onLeft={leave} />
       ) : section === 'sessao' ? (
         <SessionActions onLogout={api.logout} onLogoutAll={api.logoutAll} onSignedOut={leave} />
       ) : (
         <DeleteAccount onDelete={api.deleteAccount} onDeleted={leave} />
       )}
-      <Link className="link" to="/perfil">
-        {copy().voltarAoPerfil}
-      </Link>
+      {back}
     </Page>
   );
 }

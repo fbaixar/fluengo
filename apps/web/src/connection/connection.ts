@@ -2,7 +2,8 @@
 import { networkEvent } from './network.ts';
 
 export type ConnectionStatus = 'checking' | 'online' | 'offline' | 'server';
-export type ProbeOutcome = 'ok' | 'offline' | 'server';
+/** `silent`: ninguém respondeu nem recusou dentro do prazo. */
+export type ProbeOutcome = 'ok' | 'offline' | 'server' | 'silent';
 export type ProbeResult = boolean | ProbeOutcome;
 
 export interface ConnectionState {
@@ -27,6 +28,9 @@ export interface ConnectionOptions {
   now?: () => number;
   minProbeGapMs?: number;
   heartbeatMs?: number;
+  /** Há atividade aberta? Sem ela, a consulta periódica é a de `idleHeartbeatMs`. */
+  activity?: () => boolean;
+  idleHeartbeatMs?: number;
   /** Espera entre a primeira falha estando online e a consulta que confirma a queda. */
   confirmDelayMs?: number;
   retryDelaysMs?: readonly number[];
@@ -39,23 +43,49 @@ const defaultRetryDelays = [3000, 6000, 12000, 20000, 30000] as const;
 const apiBase = import.meta.env?.VITE_API_URL ?? '/api';
 /** A mesma tolerância do cliente da API: rede lenta não é queda. */
 export const healthTimeoutMs = 15_000;
+/** Sem resposta até aqui, vai uma segunda consulta junto: um pedido perdido não vira queda. */
+const hedgeDelayMs = 1000;
 
-export async function pingServer(
+export function pingServer(
   send: typeof fetch = (...args) => fetch(...args),
   timeoutMs = healthTimeoutMs,
 ): Promise<ProbeOutcome> {
-  try {
-    const response = await send(`${apiBase}/health`, {
-      method: 'GET',
-      credentials: 'omit',
-      cache: 'no-store',
-      headers: { accept: 'application/json' },
-      signal: AbortSignal.timeout(timeoutMs),
-    });
-    return response.ok ? 'ok' : 'server';
-  } catch {
-    return 'offline';
-  }
+  const once = async (): Promise<ProbeOutcome> => {
+    const signal = AbortSignal.timeout(timeoutMs);
+    try {
+      const response = await send(`${apiBase}/health`, {
+        method: 'GET',
+        credentials: 'omit',
+        cache: 'no-store',
+        headers: { accept: 'application/json' },
+        signal,
+      });
+      return response.ok ? 'ok' : 'server';
+    } catch {
+      return signal.aborted ? 'silent' : 'offline';
+    }
+  };
+  return new Promise((resolve) => {
+    let waiting = 0;
+    const failures: ProbeOutcome[] = [];
+    const settle = (outcome: ProbeOutcome) => {
+      clearTimeout(second);
+      resolve(outcome);
+    };
+    const ask = () => {
+      waiting += 1;
+      void once().then((outcome) => {
+        waiting -= 1;
+        if (outcome === 'ok') return settle('ok');
+        failures.push(outcome);
+        if (waiting > 0) return;
+        if (failures.includes('server')) settle('server');
+        else settle(failures.every((failure) => failure === 'silent') ? 'silent' : 'offline');
+      });
+    };
+    const second = setTimeout(ask, hedgeDelayMs);
+    ask();
+  });
 }
 
 function normalize(value: ProbeResult): ProbeOutcome {
@@ -69,7 +99,10 @@ export function createConnection(options: ConnectionOptions = {}): Connection {
   const probeOnStart = options.probeOnStart ?? false;
   const now = options.now ?? (() => Date.now());
   const minGap = options.minProbeGapMs ?? 1000;
-  const heartbeatMs = options.heartbeatMs ?? 20_000;
+  // Com a consulta de 15 s e a segunda 1 s depois, uma queda muda aparece em cerca de 20 s.
+  const heartbeatMs = options.heartbeatMs ?? 5_000;
+  const idleHeartbeatMs = options.idleHeartbeatMs ?? Math.max(20_000, heartbeatMs);
+  const activity = options.activity ?? (() => true);
   const confirmDelayMs = options.confirmDelayMs ?? 1000;
   const retryDelays = options.retryDelaysMs ?? defaultRetryDelays;
   const events =
@@ -93,6 +126,8 @@ export function createConnection(options: ConnectionOptions = {}): Connection {
   let pendingFailure: 'offline' | 'server' | null = null;
   let inFlight: Promise<boolean> | null = null;
   let lastProbeAt = 0;
+  /** Última resposta do servidor, por qualquer pedido: dispensa a consulta por um tempo. */
+  let lastAnswerAt = 0;
   let retryIndex = 0;
   let retryTimer: ReturnType<typeof setTimeout> | undefined;
   let confirmTimer: ReturnType<typeof setTimeout> | undefined;
@@ -123,10 +158,15 @@ export function createConnection(options: ConnectionOptions = {}): Connection {
   }
   function startHeartbeat(): void {
     if (!running || heartbeatTimer !== undefined || visibility() === 'hidden') return;
-    heartbeatTimer = setInterval(() => {
-      if (!running || status !== 'online' || visibility() === 'hidden') return;
-      void checkNow(false, true);
-    }, heartbeatMs);
+    lastAnswerAt = now();
+    heartbeatTimer = setInterval(
+      () => {
+        if (!running || status !== 'online' || visibility() === 'hidden') return;
+        if (now() - lastAnswerAt < (activity() ? heartbeatMs : idleHeartbeatMs)) return;
+        void checkNow(false, true);
+      },
+      Math.min(heartbeatMs, 1000),
+    );
   }
   function scheduleRetry(advance: boolean): void {
     if (!running || visibility() === 'hidden' || retryTimer !== undefined) return;
@@ -170,6 +210,7 @@ export function createConnection(options: ConnectionOptions = {}): Connection {
       if (!running) return outcome === 'ok';
       probing = false;
       if (outcome === 'ok') {
+        lastAnswerAt = now();
         pendingFailure = null;
         clearConfirm();
         clearRetry();
@@ -179,7 +220,8 @@ export function createConnection(options: ConnectionOptions = {}): Connection {
         return true;
       }
       if (status === 'online') {
-        if (pendingFailure === null) {
+        // O silêncio já veio de duas consultas com o prazo inteiro: não precisa de outra rodada.
+        if (pendingFailure === null && outcome !== 'silent') {
           pendingFailure = outcome;
           scheduleConfirm();
         } else {
@@ -230,6 +272,7 @@ export function createConnection(options: ConnectionOptions = {}): Connection {
   function report(ok: boolean): void {
     if (!running) return;
     if (ok) {
+      lastAnswerAt = now();
       pendingFailure = null;
       clearConfirm();
       clearRetry();

@@ -1,11 +1,12 @@
 import { uiLocale, formatValue } from '../locale.ts';
 const pt = {
-  xpGanho: (xp: number) => `${formatValue(xp)} XP ganhos`,
   continuar: 'Continuar',
   oProgressoAindaNaoFoiGuardado:
     'O progresso ainda não foi guardado neste aparelho. Se fechar ou recarregar a página, ele se perde.',
   licaoConcluida: 'Lição concluída!',
   licaoEnviadaParaASuaConta: 'Lição enviada para a sua conta.',
+  licaoGuardada: 'Lição guardada.',
+  xpGanho: (xp: number) => `${formatValue(xp)} XP ganhos`,
   voltarAoCurso: 'Voltar ao curso',
   proximaLicao: 'Próxima lição',
   acertou: 'Acertou!',
@@ -54,12 +55,13 @@ const pt = {
   conferir: 'Conferir',
 };
 const es: typeof pt = {
-  xpGanho: (xp: number) => `${formatValue(xp)} XP ganados`,
   continuar: 'Continuar',
   oProgressoAindaNaoFoiGuardado:
     'Tu progreso aún no se ha guardado en este dispositivo. Si cierras o recargas la página, se perderá.',
   licaoConcluida: '¡Lección completada!',
   licaoEnviadaParaASuaConta: 'Enviamos la lección a tu cuenta.',
+  licaoGuardada: 'Lección guardada.',
+  xpGanho: (xp: number) => `${formatValue(xp)} XP ganados`,
   voltarAoCurso: 'Volver al curso',
   proximaLicao: 'Siguiente lección',
   acertou: '¡Acertaste!',

@@ -1,7 +1,5 @@
 // Marca de leitura das histórias neste aparelho, separada por dono (visitante ou conta) e por
 // curso. Não substitui a conclusão enviada à API: é só o estado visual de nova, em andamento e lida.
-import { guestStore } from '../storage/guest.ts';
-
 export type StoryState = 'new' | 'reading' | 'read';
 
 const key = 'fluengo.stories.v1';
@@ -31,15 +29,13 @@ function save(journal: Journal) {
   }
 }
 
-function doneForGuest(course: string, storyId: string) {
+/** Uma aba que ainda se acha visitante, depois de alguém entrar, marca para quem entrou. */
+function current(owner: string) {
+  if (owner !== 'guest') return owner;
   try {
-    return guestStore
-      .ledger()
-      .some(
-        (entry) => entry.kind === 'story' && entry.course === course && entry.storyId === storyId,
-      );
+    return localStorage.getItem('fluengo.user') ?? owner;
   } catch {
-    return false;
+    return owner;
   }
 }
 
@@ -64,17 +60,18 @@ export function storyState(owner: string, course: string, storyId: string): Stor
   const value = mine(owner, course)[storyId];
   if (value === 'read') return 'read';
   if (value === 'reading') return 'reading';
-  if (owner === 'guest' && doneForGuest(course, storyId)) return 'read';
   return 'new';
 }
 
-export function markStoryOpened(owner: string, course: string, storyId: string) {
+export function markStoryOpened(who: string, course: string, storyId: string) {
+  const owner = current(who);
   const stories = mine(owner, course);
   if (stories[storyId] === 'read') return;
   store(owner, course, { ...stories, [storyId]: 'reading' });
 }
 
-export function markStoryRead(owner: string, course: string, storyId: string) {
+export function markStoryRead(who: string, course: string, storyId: string) {
+  const owner = current(who);
   store(owner, course, { ...mine(owner, course), [storyId]: 'read' });
 }
 

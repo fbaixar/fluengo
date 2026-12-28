@@ -2,7 +2,9 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter, useLocation } from 'react-router';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createGuestStore } from '../storage/guest.ts';
+import type { Source } from '../data/source.ts';
+import type { GuestStore } from '../storage/guest.ts';
+import { completeLesson, recordAnswer, testGuest } from '../testing/guest.ts';
 import { courseDetail, makeLesson, version } from '../testing/lesson.ts';
 import { memoryStorage } from '../testing/memory.ts';
 import { LessonPlayer } from './LessonPlayer.tsx';
@@ -11,7 +13,19 @@ type Names = Parameters<typeof makeLesson>;
 
 const Where = () => <span data-testid="where">{useLocation().pathname}</span>;
 
-function setup(names: Names = [], store = createGuestStore(memoryStorage())) {
+/** O que a fonte faz com a lição, direto na fila do aparelho. */
+const recordOn = (
+  store: GuestStore,
+): Pick<Source, 'recordAnswer' | 'completeLesson' | 'lessons'> => ({
+  lessons: store.lessons(null),
+  recordAnswer: (event) => void recordAnswer(store, event),
+  completeLesson(lesson) {
+    completeLesson(store, lesson);
+    return { saved: store.saved() };
+  },
+});
+
+function setup(names: Names = [], store = testGuest(memoryStorage())) {
   const view = render(
     <MemoryRouter>
       <Where />
@@ -20,6 +34,7 @@ function setup(names: Names = [], store = createGuestStore(memoryStorage())) {
         version={version}
         detail={courseDetail}
         store={store}
+        record={recordOn(store)}
       />
     </MemoryRouter>,
   );
@@ -28,7 +43,7 @@ function setup(names: Names = [], store = createGuestStore(memoryStorage())) {
 const press = (name: string | RegExp, init?: object) =>
   fireEvent.click(screen.getByRole('button', { name }), init);
 const heading = () => screen.getByRole('heading', { level: 1 }).textContent;
-const events = (store: ReturnType<typeof createGuestStore>) =>
+const events = (store: ReturnType<typeof testGuest>) =>
   store.syncBatches().flatMap((batch) => batch.events);
 
 afterEach(() => {
@@ -49,7 +64,7 @@ describe('gravação que falha', () => {
       if (broken.write) throw new Error('QuotaExceededError');
       setItem(name, value);
     };
-    return { broken, store: createGuestStore(storage) };
+    return { broken, store: testGuest(storage) };
   }
   const connection = (onLine: boolean) => {
     vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(onLine);
@@ -224,10 +239,10 @@ describe('exercícios', () => {
 describe('sair, retomar e concluir', () => {
   it('retoma no passo em que parou', () => {
     const storage = memoryStorage();
-    const first = setup(['teach', 'tip'], createGuestStore(storage));
+    const first = setup(['teach', 'tip'], testGuest(storage));
     press('Continuar');
     first.unmount();
-    setup(['teach', 'tip'], createGuestStore(storage));
+    setup(['teach', 'tip'], testGuest(storage));
     expect(heading()).toBe('Sorria');
     expect(screen.getByRole('link', { name: 'Sair e retomar depois' }).getAttribute('href')).toBe(
       '/curso/en',
@@ -241,12 +256,10 @@ describe('sair, retomar e concluir', () => {
     expect(screen.getByTestId('where').textContent).toBe('/');
   });
 
-  it('conclui com XP, guarda o evento e apaga a sessão', () => {
+  it('conclui, guarda o evento para o envio e apaga a sessão', () => {
     const { store } = setup(['teach']);
     press('Continuar');
     expect(heading()).toBe('Lição concluída!');
-    expect(screen.getByLabelText(`${store.xp()} XP ganhos`)).toBeTruthy();
-    expect(store.xp()).toBeGreaterThan(0);
     expect(store.session('en-pre-a1-u01-l01')).toBeUndefined();
     expect(events(store).map((e) => e.kind)).toEqual(['lessonCompleted']);
   });

@@ -12,7 +12,7 @@ import { learningConfig } from '@fluengo/learning';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { loadCatalog } from '../../../api/src/catalog.ts';
 import { origin, startTestApp, type TestApp } from '../../../api/src/testing.ts';
-import { createGuestStore } from '../storage/guest.ts';
+import { testGuest } from '../testing/guest.ts';
 import { memoryStorage } from '../testing/memory.ts';
 import { createSync } from './index.ts';
 
@@ -22,11 +22,6 @@ const catalog = loadCatalog(join(import.meta.dirname, '../../../../content'));
 const course = catalog.course('en')!.body;
 const firstLesson = course.units[0]!.lessons[0]!.id;
 const firstVersion = catalog.lesson(firstLesson)!.body.version;
-const units = course.units.map((unit) => ({
-  id: unit.id,
-  course: 'en' as const,
-  lessons: unit.lessons.map((item) => item.id),
-}));
 
 let t: TestApp;
 
@@ -79,13 +74,8 @@ describe('reenvio contra a API real em PGlite', () => {
     const a = await t.register('a@example.com');
     const b = await t.register('b@example.com');
     const storage = memoryStorage();
-    const guest = createGuestStore(storage);
-    guest.completeLesson({
-      course: 'en',
-      lessonId: firstLesson,
-      lessonVersion: firstVersion,
-      units,
-    });
+    const guest = testGuest(storage);
+    guest.completeLesson({ lessonId: firstLesson, lessonVersion: firstVersion });
     const original = guest.syncBatches()[0]!.events;
     const first = apiSender(a.cookie!, false);
     const second = apiSender(b.cookie!, false);
@@ -103,7 +93,7 @@ describe('reenvio contra a API real em PGlite', () => {
     expect(tab.rejectedEvents()).toEqual([]);
     const other = createSync({
       storage,
-      guestStore: createGuestStore(storage),
+      guestStore: testGuest(storage),
       send: second.send,
       autoSync: false,
     });
@@ -116,7 +106,7 @@ describe('reenvio contra a API real em PGlite', () => {
     tab.dispose();
     const back = createSync({
       storage,
-      guestStore: createGuestStore(storage),
+      guestStore: testGuest(storage),
       send: first.send,
       autoSync: false,
     });
@@ -165,13 +155,8 @@ describe('reenvio contra a API real em PGlite', () => {
     const cookie = registered.cookie!;
     const userId = registered.body.user.id as string;
     const storage = memoryStorage();
-    const guest = createGuestStore(storage);
-    guest.completeLesson({
-      course: 'en',
-      lessonId: firstLesson,
-      lessonVersion: firstVersion,
-      units,
-    });
+    const guest = testGuest(storage);
+    guest.completeLesson({ lessonId: firstLesson, lessonVersion: firstVersion });
     const guestEventId = guest.syncBatches()[0]!.events[0]!.eventId;
     const { send, bodies } = apiSender(cookie, true);
     const sync = createSync({

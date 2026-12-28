@@ -14,7 +14,7 @@ import {
 } from '@fluengo/learning';
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router';
-import { guestSource, type Source } from '../data/source.ts';
+import type { Source } from '../data/source.ts';
 import type { GuestStore } from '../storage/guest.ts';
 import { HeaderControls } from '../ui/HeaderControls.tsx';
 import { Icon } from '../ui/Icon.tsx';
@@ -29,24 +29,18 @@ interface Props {
   version: string;
   detail: CourseDetail;
   store: GuestStore;
-  /** Para onde vão respostas e conclusão; sem ela, o registro do visitante. */
-  record?: Pick<Source, 'recordAnswer' | 'completeLesson' | 'lessons'>;
+  /** Para onde vão respostas e conclusão. */
+  record: Pick<Source, 'recordAnswer' | 'completeLesson' | 'lessons'>;
 }
 
-export function LessonPlayer({
-  lesson,
-  version,
-  detail,
-  store,
-  record = guestSource(store),
-}: Props) {
+export function LessonPlayer({ lesson, version, detail, store, record }: Props) {
   const course = detail.course.id;
   const courseInfo = detail.course;
   const [session, setSession] = useState(() =>
     resumeSession(lesson, version, record.lessons.session(lesson.id)),
   );
   const [feedback, setFeedback] = useState<{ stepId: string; kind: Feedback }>();
-  const [reward, setReward] = useState<{ xpAwarded?: number; saved: boolean }>();
+  const [reward, setReward] = useState<ReturnType<Source['completeLesson']>>();
   /** Muda a cada tela: recomeça o passo e leva o foco ao título. */
   const [screen, setScreen] = useState(0);
   const arrived = useLocation().key !== 'default';
@@ -73,20 +67,7 @@ export function LessonPlayer({
     }
     if (next.session.queue.length === 0) {
       // Registra já: sair na última correção não perde a conclusão.
-      const units = detail.units.map((unit) => ({
-        id: unit.id,
-        course: unit.course,
-        lessons: unit.lessons.map((item) => item.id),
-      }));
-      setReward(
-        record.completeLesson({
-          course,
-          units,
-          lessonId: lesson.id,
-          lessonVersion: version,
-          vocabulary: lesson.vocabulary,
-        }),
-      );
+      setReward(record.completeLesson({ lessonId: lesson.id, lessonVersion: version }));
       record.lessons.clearSession(lesson.id);
     } else record.lessons.saveSession(next.session);
     setSession(next.session);
@@ -113,8 +94,8 @@ export function LessonPlayer({
   const finished = !feedback && !step;
   // Lido a cada tela: a gravação que falhou acabou de redesenhar a lição.
   const saved = store.saved();
-  // Com conta, a conclusão vai para a fila de envio, que pode não ter conseguido gravar.
-  const accountSaved = reward && reward.xpAwarded === undefined ? reward.saved : true;
+  // A conclusão vai para a fila de envio, que pode não ter conseguido gravar.
+  const queued = reward?.saved ?? true;
 
   return (
     <>
@@ -138,8 +119,8 @@ export function LessonPlayer({
       {finished ? (
         <Completion
           lesson={lesson}
-          xp={reward ? reward.xpAwarded : 0}
-          saved={saved && accountSaved}
+          saved={saved && queued}
+          xp={reward?.xp}
           courseHref={courseHref}
           nextHref={following && `${courseHref}/licao/${following.id}`}
           guard={guard}

@@ -36,6 +36,9 @@ const fallback: ConnectionValue = {
 
 const Context = createContext<ConnectionValue>(fallback);
 
+/** Lição, nivelamento, prática e história abertas: é onde a queda precisa aparecer logo. */
+const activityPath = /\/(licao|nivel|praticar|historias)\/[^/]/;
+
 export function useConnection(): ConnectionValue {
   return useContext(Context);
 }
@@ -61,6 +64,7 @@ export function ConnectionProvider({
       createConnection({
         probe: () => pingServer(),
         probeOnStart: import.meta.env.PROD,
+        activity: () => activityPath.test(window.location.pathname),
       }),
   );
   useEffect(() => {

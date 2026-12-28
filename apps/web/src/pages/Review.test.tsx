@@ -4,6 +4,7 @@ import { MemoryRouter } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { guestStore } from '../storage/guest.ts';
 import { courseDetail } from '../testing/lesson.ts';
+import { fakeApi } from '../testing/server.ts';
 import ReviewPage from './Review.tsx';
 
 const item = (itemId: string, pt: string, dueOn: string) => ({
@@ -27,23 +28,14 @@ beforeEach(() => {
   vi.stubGlobal(
     'fetch',
     vi.fn(
-      async () =>
-        new Response(JSON.stringify(courseDetail), {
-          status: 200,
-          headers: { 'content-type': 'application/json' },
-        }),
+      fakeApi((path) => {
+        if (path !== '/review') return courseDetail;
+        if (broken) throw new Error('sem rede');
+        return { items: queue };
+      }),
     ),
   );
   guestStore.setCourse('en');
-  vi.spyOn(guestStore, 'reviewQueue').mockImplementation(() => {
-    if (broken) throw new Error('sem rede');
-    return queue;
-  });
-  vi.spyOn(guestStore, 'answerReview').mockImplementation(({ eventId }) => ({
-    eventId,
-    result: 'correct',
-    xpAwarded: 1,
-  }));
 });
 afterEach(() => {
   cleanup();

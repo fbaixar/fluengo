@@ -1,7 +1,7 @@
 // Cada teste reproduz um defeito dos pareceres do PR 30, no ponto exato apontado.
 import { syncRequestSchema, type SyncEvent } from '@fluengo/contracts';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createGuestStore } from '../storage/guest.ts';
+import { testGuest } from '../testing/guest.ts';
 import { lesson, version } from '../testing/lesson.ts';
 import { memoryStorage } from '../testing/memory.ts';
 import { createSync, type Sync, type SyncOptions } from './index.ts';
@@ -81,7 +81,7 @@ function make(options: SyncOptions): Sync {
 /** A resposta do visitante fica só na memória: o registro dele não cabe mais no aparelho. */
 function memoryOnlyAnswer() {
   const storage = memoryStorage();
-  const guest = createGuestStore(storage);
+  const guest = testGuest(storage);
   const setItem = storage.setItem;
   storage.setItem = (key, value) => {
     if (key.startsWith(guestKey)) throw new Error('QuotaExceededError');
@@ -135,7 +135,7 @@ describe('1: visitante só em memória não chega a duas contas nem é reenviado
     first.setAccount('user-a');
     await first.flush();
     api.state.userId = 'user-b';
-    const other = make({ storage, guestStore: createGuestStore(storage), send: api.send });
+    const other = make({ storage, guestStore: testGuest(storage), send: api.send });
     other.setAccount('user-b');
     await other.flush();
     first.setAccount('user-b');
@@ -147,8 +147,8 @@ describe('1: visitante só em memória não chega a duas contas nem é reenviado
 describe('2: o envio não regrava o registro do visitante a partir de leitura antiga', () => {
   it('a resposta que outra aba salva no meio do envio não some', async () => {
     const storage = memoryStorage();
-    const guest = createGuestStore(storage);
-    const otherTab = createGuestStore(storage);
+    const guest = testGuest(storage);
+    const otherTab = testGuest(storage);
     guest.recordAnswer(answer);
     const api = server();
     const sync = make({ storage, guestStore: guest, send: api.send });
@@ -219,7 +219,7 @@ describe('4: falha de armazenamento volta a tentar sozinha', () => {
   it('com espera crescente, depois que o espaço é liberado', async () => {
     vi.useFakeTimers();
     const storage = memoryStorage();
-    const guest = createGuestStore(storage);
+    const guest = testGuest(storage);
     guest.recordAnswer(answer);
     const setItem = storage.setItem;
     let full = true;

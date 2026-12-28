@@ -14,6 +14,7 @@ import { markStoryRead } from './reading.ts';
 import { SceneView } from './Scene.tsx';
 import { useTapGuard } from './tapGuard.ts';
 import { Title } from './Title.tsx';
+import { XpTag } from '../ui/XpTag.tsx';
 import type { StoryCompletedRequest } from './types.ts';
 import type { Speak } from './useNarration.ts';
 import './stories.css';
@@ -63,6 +64,7 @@ function Reader({
   const courseId = courseIdFromPrefix(story.id) ?? story.course;
   const [scene, setScene] = useState(0);
   const [delivery, setDelivery] = useState<Delivery>();
+  const [xp, setXp] = useState<Promise<number | undefined>>();
   /** Criado uma única vez: todo reenvio leva o mesmo `eventId`. */
   const event = useRef<StoryCompletedRequest>(undefined);
   const { guard, arm } = useTapGuard();
@@ -75,7 +77,9 @@ function Reader({
     }
     setDelivery('sending');
     try {
-      await onComplete(event.current!);
+      const done = (await onComplete(event.current!)) as
+        { xp?: Promise<number | undefined> } | undefined;
+      setXp(done?.xp);
       markStoryRead(source.owner, courseId, story.id);
       setDelivery('saved');
     } catch {
@@ -123,6 +127,7 @@ function Reader({
         <div className="st-done">
           <img src={flui} alt="" />
           <Title key={delivery}>{titles[delivery]}</Title>
+          {delivery === 'saved' && <XpTag xp={xp} />}
           <p lang={audienceHtmlLang(course)}>{story.title.pt}</p>
           {delivery === 'failed' ? (
             <>

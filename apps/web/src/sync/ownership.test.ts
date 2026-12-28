@@ -2,7 +2,8 @@
 // outra aba gravando entre cada acesso ao armazenamento, uma vez por execução.
 import { syncRequestSchema } from '@fluengo/contracts';
 import { afterEach, describe, expect, it } from 'vitest';
-import { createGuestStore, type GuestStore } from '../storage/guest.ts';
+import type { GuestStore } from '../storage/guest.ts';
+import { testGuest } from '../testing/guest.ts';
 import { lesson, version } from '../testing/lesson.ts';
 import { memoryStorage } from '../testing/memory.ts';
 import { createSync, type Sync, type SyncOptions } from './index.ts';
@@ -103,7 +104,7 @@ describe('falta de espaço em cada gravação, do login em A até o fim', () => 
   ])('%s: cada evento chega a uma conta e o conjunto inicial não se divide', async (_, stays) => {
     for (let failAt = 1; ; failAt++) {
       const { storage, hook } = hooked();
-      const guest = createGuestStore(storage);
+      const guest = testGuest(storage);
       guest.recordAnswer(answer);
       guest.recordAnswer(answer);
       guest.completeLesson(completion);
@@ -148,8 +149,8 @@ describe('outra aba grava uma resposta entre cada acesso desta', () => {
   it('nada some e nada é enviado duas vezes', async () => {
     for (let at = 1; ; at++) {
       const { storage, hook } = hooked();
-      const guest = createGuestStore(storage);
-      const otherTab = createGuestStore(storage);
+      const guest = testGuest(storage);
+      const otherTab = testGuest(storage);
       guest.recordAnswer(answer);
       const api = server();
       const sync = make({ storage, guestStore: guest, send: api.send });
@@ -184,8 +185,8 @@ describe('outra aba grava uma resposta entre cada acesso desta', () => {
 
   it('a gravação que tinha falhado e volta não apaga a resposta da outra aba', async () => {
     const { storage, hook } = hooked();
-    const guest = createGuestStore(storage);
-    const otherTab = createGuestStore(storage);
+    const guest = testGuest(storage);
+    const otherTab = testGuest(storage);
     hook.before = (op, key) => {
       if (op === 'write' && key.startsWith('fluengo.guest.')) quota();
     };
@@ -214,7 +215,7 @@ describe('outra aba grava uma resposta entre cada acesso desta', () => {
 describe('posse do visitante', () => {
   it('falta de espaço no meio da posse não divide o progresso entre duas contas', async () => {
     const { storage, hook } = hooked();
-    const guest = createGuestStore(storage);
+    const guest = testGuest(storage);
     for (let i = 0; i < 3; i++) guest.recordAnswer(answer);
     const initial = ids(guest);
     const api = server();
@@ -233,25 +234,21 @@ describe('posse do visitante', () => {
 
   it('depois de tudo resolvido não sobra chave de posse nem de evento', async () => {
     const storage = memoryStorage();
-    const guest = createGuestStore(storage);
+    const guest = testGuest(storage);
     guest.recordAnswer(answer);
     guest.completeLesson(completion);
-    const xp = guest.xp();
     const api = server();
     const sync = make({ storage, guestStore: guest, send: api.send });
     await signIn(sync, api, 'user-a');
     const keys = Array.from({ length: storage.length }, (_, i) => storage.key(i)!);
     expect(keys.filter((key) => key.startsWith('fluengo.sync.'))).toEqual([]);
     expect(guest.syncBatches()).toEqual([]);
-    const reopened = createGuestStore(storage);
-    expect(reopened.xp()).toBe(xp);
-    expect(reopened.completedLessonIds()).toEqual([lesson.id]);
   });
 });
 
 describe('armazenamento ausente, ilegível ou corrompido', () => {
   it('sem armazenamento o visitante fica só na memória e nada é enviado', async () => {
-    const guest = createGuestStore(undefined);
+    const guest = testGuest(undefined);
     guest.recordAnswer(answer);
     expect(guest.saved()).toBe(false);
     const api = server();
@@ -264,7 +261,7 @@ describe('armazenamento ausente, ilegível ou corrompido', () => {
 
   it('sem conseguir ler a posse não envia o visitante e tenta depois', async () => {
     const { storage, hook } = hooked();
-    const guest = createGuestStore(storage);
+    const guest = testGuest(storage);
     guest.recordAnswer(answer);
     const api = server();
     const sync = make({ storage, guestStore: guest, send: api.send });
@@ -284,7 +281,7 @@ describe('armazenamento ausente, ilegível ou corrompido', () => {
 
   it('um valor corrompido não leva os outros', async () => {
     const storage = memoryStorage();
-    const guest = createGuestStore(storage);
+    const guest = testGuest(storage);
     guest.setCourse('en');
     guest.recordAnswer(answer);
     guest.completeLesson(completion);
@@ -295,32 +292,13 @@ describe('armazenamento ausente, ilegível ou corrompido', () => {
     ]) {
       storage.setItem(key, '{quebrado');
     }
-    const reopened = createGuestStore(storage);
+    const reopened = testGuest(storage);
     expect(reopened.course()).toBe('en');
     expect(reopened.session('estragada')).toBeUndefined();
     expect(ids(reopened)).toHaveLength(2);
-    expect(reopened.completedLessonIds()).toEqual([lesson.id]);
     const api = server();
     const sync = make({ storage, guestStore: reopened, send: api.send });
     await signIn(sync, api, 'user-a');
     expect(api.posts.flatMap((p) => p.ids)).toHaveLength(2);
-  });
-
-  it('a mesma lição feita em duas abas ao mesmo tempo vale a primeira vez só uma vez', () => {
-    const { storage, hook } = hooked();
-    const tab1 = createGuestStore(storage);
-    const tab2 = createGuestStore(storage);
-    let done = false;
-    let other = 0;
-    hook.before = (op) => {
-      if (op !== 'write' || done) return;
-      done = true;
-      other = tab2.completeLesson(completion).xpAwarded;
-    };
-    const mine = tab1.completeLesson(completion).xpAwarded;
-    delete hook.before;
-    const total = createGuestStore(storage).xp();
-    expect(total).toBeLessThan(mine + other);
-    expect(total).toBeGreaterThanOrEqual(Math.max(mine, other));
   });
 });

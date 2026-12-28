@@ -44,7 +44,9 @@ const pt = {
   umArquivoComTudo: 'Um arquivo com tudo.',
   desteAparelhoOuDeTodos: 'Deste aparelho ou de todos.',
   apagaTudoSemVolta: 'Apaga tudo, sem volta.',
-  seuProgressoEstaGuardadoNesteAparelho: 'Seu progresso está guardado neste aparelho.',
+  voceEstaSemConta: 'Você está usando o Fluengo sem conta.',
+  seuProgressoEstaGuardadoNesteAparelho:
+    'Seu progresso fica guardado no Fluengo, ligado a este navegador. Com uma conta, ele vai junto para outros aparelhos.',
   paraGuardarSeuProgresso: 'Para guardar seu progresso.',
   jaTenhoUmaConta: 'Já tenho uma conta.',
   conta: 'Conta',
@@ -103,7 +105,9 @@ const es: typeof pt = {
   umArquivoComTudo: 'Todo en un archivo.',
   desteAparelhoOuDeTodos: 'En este dispositivo o en todos.',
   apagaTudoSemVolta: 'Borra todo para siempre.',
-  seuProgressoEstaGuardadoNesteAparelho: 'Tu progreso está guardado en este dispositivo.',
+  voceEstaSemConta: 'Estás usando Fluengo sin cuenta.',
+  seuProgressoEstaGuardadoNesteAparelho:
+    'Tu progreso se guarda en Fluengo, vinculado a este navegador. Con una cuenta, te acompaña en otros dispositivos.',
   paraGuardarSeuProgresso: 'Para guardar tu progreso.',
   jaTenhoUmaConta: 'Ya tengo una cuenta.',
   conta: 'Cuenta',

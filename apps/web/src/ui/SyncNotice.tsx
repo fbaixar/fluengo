@@ -3,6 +3,7 @@ import { copy } from '../language/messages/ui.ts';
 import { Link } from 'react-router';
 import { useSession } from '../data/session.tsx';
 import { useSyncState } from '../data/useSync.ts';
+import { guestStore } from '../storage/guest.ts';
 import type { SyncState } from '../sync/index.ts';
 import { useOnline } from './useOnline.ts';
 
@@ -16,13 +17,14 @@ function message({ status, pending, failure }: SyncState, online: boolean) {
 }
 
 export function SyncNotice({ done }: { done?: string }) {
-  const { source, sync } = useSession();
+  const { source, sync, kept } = useSession();
   const state = useSyncState();
   const online = useOnline();
-  if (!source.signedIn) return null;
   const { pending, rejected, saved, failure } = state;
   const session = failure === 'account-changed' || failure === 'auth';
-  if (!pending && !rejected && saved)
+  const refused = !source.signedIn && kept === 'refused';
+  const stuck = guestStore.stuck();
+  if (!pending && !rejected && saved && !refused && !stuck)
     return done ? (
       <p className="note sync" role="status">
         {done}
@@ -30,9 +32,13 @@ export function SyncNotice({ done }: { done?: string }) {
     ) : null;
   return (
     <div className="note sync" role="status">
-      {pending > 0 && <p>{message(state, online)}</p>}
+      {refused && <p>{copy().oNavegadorNaoGuardaOCookie}</p>}
+      {stuck > 0 && <p>{copy().registrosParados(stuck)}</p>}
+      {pending > 0 && !refused && <p>{message(state, online)}</p>}
       {!saved && <p>{copy().oAparelhoNaoDeixouGuardarO}</p>}
-      {rejected > 0 && <p>{copy().contaRecusou(rejected)}</p>}
+      {rejected > 0 && (
+        <p>{source.signedIn ? copy().contaRecusou(rejected) : copy().servidorRecusou(rejected)}</p>
+      )}
       {session ? (
         <Link className="link" to="/entrar">
           {copy().entrarDeNovo}

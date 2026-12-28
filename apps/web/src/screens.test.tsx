@@ -4,9 +4,11 @@ import { cleanup, configure, fireEvent, render, screen, waitFor } from '@testing
 import { Link, MemoryRouter } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from './App.tsx';
+import { createApi } from './api/client.ts';
 import { guestSource } from './data/source.ts';
 import { deviceSync } from './data/sync.ts';
-import { createGuestStore, guestStore } from './storage/guest.ts';
+import { guestStore } from './storage/guest.ts';
+import { progressServer } from './testing/progressServer.ts';
 import { courseDetail, lesson, version } from './testing/lesson.ts';
 import { memoryStorage } from './testing/memory.ts';
 import { ScreenBoundary } from './ui/ScreenBoundary.tsx';
@@ -30,8 +32,10 @@ beforeEach(() => {
   localStorage.clear();
   vi.stubGlobal(
     'fetch',
-    vi.fn(async (url: string) =>
-      url.includes('/stories') ? json({ stories: [] }) : json(courseDetail),
+    vi.fn(
+      async (url: string, init?: RequestInit) =>
+        progressServer().handle(url, init) ??
+        (url.includes('/stories') ? json({ stories: [] }) : json(courseDetail)),
     ),
   );
 });
@@ -160,12 +164,15 @@ describe('título e foco ao trocar de tela', () => {
 });
 
 describe('meta semanal do visitante', () => {
-  it('só diz salva se gravou', async () => {
-    const storage = memoryStorage();
-    storage.setItem = () => {
-      throw new DOMException('cheio', 'QuotaExceededError');
+  it('só diz salva se o servidor confirmar', async () => {
+    const device = {
+      visit: () => '11111111-1111-4111-8111-111111111111',
+      ready: async () => true,
+      renew: async () => true,
+      recover: async () => true,
     };
-    const source = guestSource(createGuestStore(storage));
+    const api = createApi(async () => json({}, 500), device);
+    const source = guestSource(api, deviceSync, device, memoryStorage());
     await expect(source.saveWeeklyGoal('en', 5)).rejects.toThrow();
   });
 });
