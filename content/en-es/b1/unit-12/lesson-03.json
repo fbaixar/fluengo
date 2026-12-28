@@ -98,7 +98,7 @@
       "type": "tip",
       "kind": "gramatica",
       "title": "Pedidos, avisos y planes en estilo indirecto",
-      "body": "Para contar pedidos: «She asked me to call you». Para avisos: «He warned me not to be late». Para promesas y planes: «She promised to help», «He said he would send it». «Fill in», «sort out» y «clear up» resumen una conversación; «keep in mind» recuerda algo importante."
+      "body": "Para pedidos: «She asked me to pass on a message». Para avisos: «She warned us that there is no parking». Para promesas y planes: «She promised to send us the new address». «Fill in», «sort out» y «clear up» resumen una conversación; «keep in mind» recuerda algo importante."
     },
     {
       "id": "s06",
@@ -159,7 +159,7 @@
     {
       "id": "s07",
       "type": "listen",
-      "target": "Rocío said she was moving to a new apartment on Saturday and asked us to help her. She gave me a heads-up about the parking, and she asked me to fill you in on the plan. I'll pass it on to the others too.",
+      "target": "Rocío said she was moving to a new apartment on Saturday and asked us to help her. She gave me a heads-up that there is no parking near the building, and she asked me to fill you in on the plan. I'll pass it on to the others too.",
       "prompt": "¿Qué recado le dejó Rocío a Inés para Fabián?",
       "options": [
         {
@@ -176,8 +176,8 @@
         }
       ],
       "answerId": "c",
-      "hint": "Escucha el día de la mudanza, el aviso sobre el edificio y el favor que pide.",
-      "explain": "«Moving to a new apartment on Saturday» es la mudanza del sábado, «heads-up about the parking» es el aviso sobre el parqueadero y «asked us to help her» es el favor."
+      "hint": "Escucha el día de la mudanza, el aviso sobre el parqueadero y el favor que pide.",
+      "explain": "«Moving to a new apartment on Saturday» es la mudanza del sábado, «heads-up that there is no parking near the building» es el aviso sobre el parqueadero y «asked us to help her» es el favor."
     },
     {
       "id": "s08",
@@ -230,9 +230,13 @@
       "tokens": ["I", "yesterday", "into", "supermarket", "my", "ran", "at", "the", "cousin"],
       "answers": [
         ["I", "ran", "into", "my", "cousin", "at", "the", "supermarket", "yesterday"],
-        ["yesterday", "I", "ran", "into", "my", "cousin", "at", "the", "supermarket"]
+        ["yesterday", "I", "ran", "into", "my", "cousin", "at", "the", "supermarket"],
+        ["I", "ran", "into", "my", "cousin", "yesterday", "at", "the", "supermarket"],
+        ["yesterday", "at", "the", "supermarket", "I", "ran", "into", "my", "cousin"],
+        ["at", "the", "supermarket", "I", "ran", "into", "my", "cousin", "yesterday"],
+        ["at", "the", "supermarket", "yesterday", "I", "ran", "into", "my", "cousin"]
       ],
-      "hint": "Puedes empezar con «I ran into» o con el día; el lugar va al final.",
+      "hint": "Puedes empezar con «I», con «yesterday» o con «at the supermarket»; la expresión de tiempo puede ir al principio, en medio o al final.",
       "explain": "«I ran into my cousin at the supermarket yesterday» usa «run into» para un encuentro casual."
     },
     {
@@ -276,8 +280,22 @@
         "Thanks for the heads-up; could you tell me what happened?",
         "Thanks for the heads-up; can you fill me in about what happened?",
         "Thanks for the heads-up; can you update me on what happened?",
-        "Thanks for the heads-up; please fill me in on what happened?",
-        "Thanks for the warning; can you fill me in on what happened?"
+        "Thanks for the heads-up; please fill me in on what happened.",
+        "Thanks for the warning; can you fill me in on what happened?",
+        "Thanks for the heads-up; could you fill me in about what happened?",
+        "Thank you for the heads-up; can you fill me in about what happened?",
+        "Thank you for the heads-up; could you fill me in about what happened?",
+        "Thanks for the heads-up; could you update me on what happened?",
+        "Thanks for the heads-up; can you update me about what happened?",
+        "Thanks for the heads-up; could you update me about what happened?",
+        "Thanks for the heads-up; can you let me know what happened?",
+        "Thanks for the heads-up; could you let me know what happened?",
+        "Thanks for the heads-up; please tell me what happened.",
+        "Thank you for the heads-up; can you tell me what happened?",
+        "Thank you for the heads-up; could you tell me what happened?",
+        "Thanks for the warning; could you fill me in on what happened?",
+        "Thanks for the warning; can you tell me what happened?",
+        "Thanks for the warning; could you tell me what happened?"
       ],
       "hint": "Usa la expresión de agradecer el aviso y la de pedir que te pongan al tanto.",
       "explain": "«Thanks for the heads-up» es gracias por el aviso y «fill me in on what happened» es ponerme al tanto de lo que pasó."
