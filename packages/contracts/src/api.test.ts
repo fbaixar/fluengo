@@ -265,6 +265,7 @@ describe('contratos da API', () => {
       'NOT_OWNED',
       'WRONG_CATEGORY',
       'NAME_REFUSED',
+      'UNAVAILABLE',
       'ACCOUNT_CHANGED',
     ]);
     const error = { error: { code: 'NOT_FOUND', message: 'Lição não encontrada.' } };

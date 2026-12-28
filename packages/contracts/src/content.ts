@@ -11,7 +11,7 @@ export const learnerLocaleSchema = z.enum(['pt-BR', 'es-CO']);
 export const levelSchema = z.enum(['pre-a1', 'a1']);
 export const reviewStatusSchema = z.enum(['draft', 'ai-reviewed', 'native-reviewed']);
 
-const courseLocales = {
+export const courseLocales = {
   en: { from: 'pt-BR', locale: 'en-US' },
   'es-CO': { from: 'pt-BR', locale: 'es-CO' },
   'en-es': { from: 'es-CO', locale: 'en-US' },
