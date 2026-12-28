@@ -2,6 +2,8 @@
 import type { Story } from '@fluengo/contracts';
 import { useRef, useState } from 'react';
 import flui from '../assets/flui-lendo.webp';
+import { useSession } from '../data/session.tsx';
+import { markStoryRead } from './reading.ts';
 import { SceneView } from './Scene.tsx';
 import { useTapGuard } from './tapGuard.ts';
 import { Title } from './Title.tsx';
@@ -41,6 +43,7 @@ function Reader({
   now = () => new Date(),
   newId = () => crypto.randomUUID(),
 }: Props) {
+  const { source } = useSession();
   const [scene, setScene] = useState(0);
   const [delivery, setDelivery] = useState<Delivery>();
   /** Criado uma única vez: todo reenvio leva o mesmo `eventId`. */
@@ -56,6 +59,7 @@ function Reader({
     setDelivery('sending');
     try {
       await onComplete(event.current!);
+      markStoryRead(source.owner, story.id);
       setDelivery('saved');
     } catch {
       setDelivery('failed');
