@@ -7,6 +7,9 @@ const levels = [
   ['pre-a1', 4],
   ['a1', 10],
   ['a2', 15],
+  ['b1', 15],
+  ['b2', 15],
+  ['c1', 15],
 ] as const;
 
 const unitIds = (course: string) =>
@@ -20,10 +23,7 @@ const unitIds = (course: string) =>
 const newIds = (course: 'en' | 'es-co') => [
   `${course}-a1-u06`,
   ...Array.from({ length: 4 }, (_, index) => `${course}-a1-u${String(index + 7).padStart(2, '0')}`),
-  ...Array.from(
-    { length: 15 },
-    (_, index) => `${course}-a2-u${String(index + 1).padStart(2, '0')}`,
-  ),
+  ...unitIds(course).filter((id) => !/-(pre-a1|a1)-/.test(id)),
 ];
 
 const hueGap = (a: number, b: number) => Math.min(Math.abs(a - b), 360 - Math.abs(a - b));
@@ -85,7 +85,7 @@ describe('cenas do app Android', () => {
     (id.startsWith('en-es-') ? entries.get(`en-${id.slice('en-es-'.length)}`) : undefined);
 
   it('acompanha as cenas do site em matiz, marco, água e palmeira', () => {
-    expect(entries.size).toBeGreaterThanOrEqual(29 * 3);
+    expect(entries.size).toBeGreaterThanOrEqual(74 * 3);
     for (const course of courses) {
       for (const id of unitIds(course)) {
         const site = sceneFor(id);
