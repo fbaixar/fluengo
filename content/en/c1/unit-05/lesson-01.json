@@ -105,7 +105,7 @@
       "type": "tip",
       "kind": "pronuncia",
       "title": "Sample, bias e outlier",
-      "body": "Em “sample”, a força fica em “SAM” e o “a” é curto, como em “cat”: SAM-pol. Em “bias”, o “i” soa como em “bay”: BAI-as, em duas sílabas. Em “outlier”, a força fica em “OUT”: OUT-lai-er. Em “baseline”, em “BASE”: BEIS-lain."
+      "body": "Em “sample”, a força fica em “SAM” e o “a” é curto, como em “cat”: SAM-pol. Em “bias”, o “i” soa como o “ai” de “my”: BAI-as, em duas sílabas. Em “outlier”, a força fica em “OUT”: OUT-lai-er. Em “baseline”, em “BASE”: BEIS-lain."
     },
     {
       "id": "s07",
@@ -201,7 +201,7 @@
     {
       "id": "s10",
       "type": "choose",
-      "prompt": "Qual frase descreve um valor atípico que distorce a média?",
+      "prompt": "Qual frase usa o termo certo para um caso isolado, fora da curva, que influencia o resultado?",
       "options": [
         {
           "id": "a",
@@ -254,10 +254,25 @@
           "a",
           "broad",
           "claim"
+        ],
+        [
+          "for",
+          "such",
+          "a",
+          "broad",
+          "claim",
+          "a",
+          "sample",
+          "size",
+          "of",
+          "forty",
+          "people",
+          "is",
+          "small"
         ]
       ],
-      "hint": "Comece por “a sample size of” e deixe o adjetivo antes de cada substantivo.",
-      "explain": "A ordem é “A sample size of forty people is small for such a broad claim”."
+      "hint": "Monte o sujeito com “a sample size of forty people” e deixe os adjetivos antes dos substantivos.",
+      "explain": "São naturais “A sample size of forty people is small for such a broad claim” e “For such a broad claim, a sample size of forty people is small”."
     },
     {
       "id": "s12",
@@ -279,7 +294,15 @@
         "Without any baseline, the result can be misleading. The sample size is too small.",
         "Without any baseline, the result may be misleading. The sample size is too small.",
         "Without any baseline, the result could be misleading. The sample size is too small.",
-        "Without any baseline, the result might be misleading. The sample size is too small."
+        "Without any baseline, the result might be misleading. The sample size is too small.",
+        "The sample size is too small. The result can be misleading without a baseline.",
+        "The sample size is too small. The result may be misleading without a baseline.",
+        "The sample size is too small. The result could be misleading without a baseline.",
+        "The sample size is too small. The result might be misleading without a baseline.",
+        "The sample size is too small. The result can be misleading without any baseline.",
+        "The sample size is too small. The result may be misleading without any baseline.",
+        "The sample size is too small. The result could be misleading without any baseline.",
+        "The sample size is too small. The result might be misleading without any baseline."
       ],
       "hint": "Na primeira frase, fale do tamanho da amostra; na segunda, comece pela condição negativa.",
       "explain": "“Too small” é pequeno demais; “without a baseline” é sem uma linha de base; “can/may be misleading” é pode ser enganoso."
