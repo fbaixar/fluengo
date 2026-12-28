@@ -1,0 +1,343 @@
+{
+  "id": "en-es-b1-u04-l04",
+  "unitId": "en-es-b1-u04",
+  "order": 4,
+  "title": "Repaso: reclamo en el banco",
+  "goal": "Usar preguntas indirectas para abrir una cuenta y reclamar un cobro con datos claros.",
+  "minutes": 8,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "en-es-b1u04-savings-account",
+      "target": "savings account",
+      "pt": "cuenta de ahorros",
+      "example": "I want to open a savings account for my emergency fund.",
+      "examplePt": "Quiero abrir una cuenta de ahorros para mi fondo de emergencia."
+    },
+    {
+      "id": "en-es-b1u04-checking-account",
+      "target": "checking account",
+      "pt": "cuenta corriente",
+      "example": "A checking account is better for paying bills every month.",
+      "examplePt": "Una cuenta corriente es mejor para pagar las cuentas cada mes."
+    },
+    {
+      "id": "en-es-b1u04-monthly-fee",
+      "target": "monthly fee",
+      "pt": "cargo mensual",
+      "example": "The checking account has a monthly fee of six dollars.",
+      "examplePt": "La cuenta corriente tiene un cargo mensual de seis dólares."
+    },
+    {
+      "id": "en-es-b1u04-unauthorized-charge",
+      "target": "unauthorized charge",
+      "pt": "cargo no autorizado",
+      "example": "I found an unauthorized charge on my billing statement.",
+      "examplePt": "Encontré un cargo no autorizado en mi estado de cuenta."
+    },
+    {
+      "id": "en-es-b1u04-billing-statement",
+      "target": "billing statement",
+      "pt": "estado de cuenta",
+      "example": "Your billing statement arrives on the first of each month.",
+      "examplePt": "Tu estado de cuenta llega el primero de cada mes."
+    },
+    {
+      "id": "en-es-b1u04-overdraft-fee",
+      "target": "overdraft fee",
+      "pt": "cargo por sobregiro",
+      "example": "The bank charged an overdraft fee of thirty dollars.",
+      "examplePt": "El banco cobró un cargo por sobregiro de treinta dólares."
+    },
+    {
+      "id": "en-es-b1u04-waive-a-fee",
+      "target": "waive a fee",
+      "pt": "exonerar un cargo",
+      "example": "The bank agreed to waive a fee of twelve dollars.",
+      "examplePt": "El banco aceptó exonerar un cargo de doce dólares."
+    },
+    {
+      "id": "en-es-b1u04-reference-number",
+      "target": "reference number",
+      "pt": "número de referencia",
+      "example": "Please give me the reference number for my case.",
+      "examplePt": "Por favor, dame el número de referencia de mi caso."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Nicolás",
+          "target": "Good morning, Sofía. I see you want to open a checking account with us.",
+          "pt": "Buenos días, Sofía. Veo que quieres abrir una cuenta corriente con nosotros."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Yes. I already have a savings account here, and I'd like to move my salary to the new account.",
+          "pt": "Sí. Ya tengo una cuenta de ahorros aquí y quisiera pasar mi salario a la cuenta nueva."
+        },
+        {
+          "speaker": "Nicolás",
+          "target": "Great. With direct deposit, the monthly fee is waived. Do you have your ID with you?",
+          "pt": "Genial. Con el depósito directo, el cargo mensual queda exonerado. ¿Tienes tu documento de identidad contigo?"
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Yes, I do. Could you tell me when the card will arrive?",
+          "pt": "Sí. ¿Me podrías decir cuándo llega la tarjeta?"
+        },
+        {
+          "speaker": "Nicolás",
+          "target": "In five days. I also see an unauthorized charge of eighty dollars on your billing statement from last month.",
+          "pt": "En cinco días. También veo un cargo no autorizado de ochenta dólares en tu estado de cuenta del mes pasado."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "I'd like to dispute that charge. The bank also charged an overdraft fee because of it.",
+          "pt": "Quisiera reclamar ese cargo. El banco también cobró un cargo por sobregiro por eso."
+        },
+        {
+          "speaker": "Nicolás",
+          "target": "It looks like a billing error, so we can waive the overdraft fee and put the charge on hold.",
+          "pt": "Parece un error de facturación, así que podemos exonerar el cargo por sobregiro y dejar el cargo en revisión."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Thank you. Could you tell me how long the review takes and give me a reference number?",
+          "pt": "Gracias. ¿Me podrías decir cuánto tarda la revisión y darme un número de referencia?"
+        },
+        {
+          "speaker": "Nicolás",
+          "target": "Three days. Your reference number is 51204, and you can check your balance with mobile banking.",
+          "pt": "Tres días. Tu número de referencia es 51204 y puedes consultar tu saldo con la banca móvil."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Perfect. And could you tell me if I can withdraw cash at any branch?",
+          "pt": "Perfecto. ¿Y me podrías decir si puedo retirar efectivo en cualquier sucursal?"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "We can waive the overdraft fee and put the unauthorized charge of eighty dollars on hold, but it takes three days to resolve the case. Could you tell me if you still have the billing statement?",
+      "prompt": "¿Qué hará el banco y qué pregunta Nicolás al final?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Exonerar el cargo por sobregiro, dejar el cargo en revisión y preguntar si Sofía todavía tiene el estado de cuenta."
+        },
+        {
+          "id": "b",
+          "text": "Cobrar los ochenta dólares y cerrar la cuenta de ahorros."
+        },
+        {
+          "id": "c",
+          "text": "Cambiar la cuenta corriente por una cuenta de ahorros y subir el cargo mensual."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha lo que harán con el cargo por sobregiro, con el cargo no autorizado y la pregunta final.",
+      "explain": "«Waive the overdraft fee» es exonerar el cargo por sobregiro, «put the unauthorized charge of eighty dollars on hold» es dejarlo en revisión y al final pregunta por el «billing statement»."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Quieres saber cuándo llega la tarjeta. ¿Qué preguntas con cortesía?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Could you tell me when the card will arrive?"
+        },
+        {
+          "id": "b",
+          "text": "Do you know if the card is free?"
+        },
+        {
+          "id": "c",
+          "text": "Could you tell me when will the card arrive?"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Busca la pregunta indirecta con el sujeto antes del verbo conjugado.",
+      "explain": "«Could you tell me when the card will arrive?» usa el orden de pregunta indirecta: el sujeto va antes del verbo. La forma con el auxiliar antes del sujeto se usa en la pregunta directa, pero no después de «Could you tell me»."
+    },
+    {
+      "id": "s04",
+      "type": "order",
+      "pt": "Quiero abrir una cuenta corriente y reclamar un cargo no autorizado.",
+      "tokens": ["dispute", "checking", "to", "an", "account", "like", "unauthorized", "open", "I'd", "and", "charge", "a"],
+      "answers": [
+        ["I'd", "like", "to", "open", "a", "checking", "account", "and", "dispute", "an", "unauthorized", "charge"],
+        ["I'd", "like", "to", "dispute", "an", "unauthorized", "charge", "and", "open", "a", "checking", "account"]
+      ],
+      "hint": "Empieza por la expresión de cortesía y la primera acción; une la segunda acción con «and».",
+      "explain": "«I'd like to open a checking account and dispute an unauthorized charge» presenta las dos acciones que quieres hacer."
+    },
+    {
+      "id": "s05",
+      "type": "type",
+      "pt": "¿Podrías decirme si el cargo no autorizado aparece en mi estado de cuenta?",
+      "accepted": [
+        "Could you tell me if the unauthorized charge appears on my billing statement?",
+        "Can you tell me if the unauthorized charge appears on my billing statement?",
+        "Could you tell me if the unauthorized charge is on my billing statement?",
+        "Could you tell me if the unauthorized charge shows up on my billing statement?",
+        "Could you tell me whether the unauthorized charge appears on my billing statement?",
+        "Could you tell me if the unauthorized charge appears on my statement?",
+        "Can you tell me if the unauthorized charge is on my billing statement?",
+        "Could you tell me if the unauthorized charge appears on the billing statement?",
+        "Could you tell me if the unauthorized charge shows up on my statement?",
+        "Could you tell me if there's an unauthorized charge on my billing statement?",
+        "Could you tell me if there is an unauthorized charge on my billing statement?",
+        "Can you tell me if there's an unauthorized charge on my billing statement?"
+      ],
+      "hint": "Haz una pregunta indirecta de sí o no, con cortesía, para confirmar un dato de tu estado de cuenta.",
+      "explain": "«Could you tell me if» pregunta con cortesía y «billing statement» es el estado de cuenta."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Repaso: preguntas indirectas y reclamos",
+      "body": "Después de «Could you tell me…?» o «Do you know…?» el verbo va al final: «how long the review takes». Usa «if» para preguntas de sí o no: «Do you know if I can withdraw cash?». Para reclamar: «I'd like to dispute a charge» y «Could you put it on hold?»."
+    },
+    {
+      "id": "s07",
+      "type": "listen",
+      "target": "Hello, this is Sofía. Could you tell me if the reference number for my dispute is 51204? I also want to know when the bank will waive the overdraft fee and return the amount in full.",
+      "prompt": "¿Qué quiere confirmar Sofía y qué quiere saber?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Si puede abrir una cuenta de ahorros y cuál es el depósito mínimo."
+        },
+        {
+          "id": "b",
+          "text": "Si su número de referencia es 51204 y cuándo exonerarán el cargo por sobregiro y devolverán el monto completo."
+        },
+        {
+          "id": "c",
+          "text": "Si el cargo mensual subió y cuándo llega su tarjeta nueva."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Escucha el número que menciona y las dos cosas que pregunta.",
+      "explain": "«Reference number for my dispute is 51204» es el número de referencia, y «when the bank will waive the overdraft fee and return the amount in full» es el plazo para exonerarlo y devolver todo."
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "El banco te escribe: «We'll return the amount in full». ¿Qué significa?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Que devolverán solo la mitad del monto."
+        },
+        {
+          "id": "b",
+          "text": "Que devolverán el monto completo."
+        },
+        {
+          "id": "c",
+          "text": "Que devolverán el monto en cuotas."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Piensa en el significado de la expresión sobre la cantidad devuelta.",
+      "explain": "«In full» significa en su totalidad: «return the amount in full» es devolver el monto completo, no una parte ni en cuotas."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "Completa: «Do you know ___ I can withdraw cash at any branch?»",
+      "options": [
+        {
+          "id": "a",
+          "text": "that"
+        },
+        {
+          "id": "b",
+          "text": "what"
+        },
+        {
+          "id": "c",
+          "text": "if"
+        }
+      ],
+      "answerId": "c",
+      "hint": "La palabra que falta introduce una pregunta de sí o no.",
+      "explain": "«If» introduce una pregunta indirecta de sí o no y completa «Do you know ___ I can withdraw cash at any branch?». «That» no introduce preguntas y «what» pide información específica."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "¿Podrías decirme cuánto tarda la revisión?",
+      "tokens": ["takes", "you", "long", "tell", "how", "Could", "the", "me", "review"],
+      "answers": [
+        ["Could", "you", "tell", "me", "how", "long", "the", "review", "takes"]
+      ],
+      "hint": "Empieza por la fórmula de cortesía y deja el verbo conjugado al final.",
+      "explain": "«Could you tell me how long the review takes?» pregunta el plazo con el orden de pregunta indirecta."
+    },
+    {
+      "id": "s11",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "unauthorized charge",
+          "pt": "cargo no autorizado"
+        },
+        {
+          "target": "billing statement",
+          "pt": "estado de cuenta"
+        },
+        {
+          "target": "waive a fee",
+          "pt": "exonerar un cargo"
+        },
+        {
+          "target": "overdraft fee",
+          "pt": "cargo por sobregiro"
+        },
+        {
+          "target": "reference number",
+          "pt": "número de referencia"
+        }
+      ],
+      "hint": "Relaciona las palabras del reclamo en el banco con su significado.",
+      "explain": "El repaso mezcla los datos de la cuenta, el cargo no autorizado y el número de referencia."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "El banco aceptó exonerar el cargo y devolver el monto en su totalidad.",
+      "accepted": [
+        "The bank agreed to waive the charge and return the amount in full.",
+        "The bank agreed to waive the fee and return the amount in full.",
+        "The bank agreed to waive the charge and refund the full amount.",
+        "The bank agreed to waive the fee and refund the full amount.",
+        "The bank agreed to waive the charge and give back the full amount.",
+        "The bank agreed to waive the fee and return the full amount.",
+        "The bank agreed to waive the charge and refund the amount in full.",
+        "The bank agreed to waive the fee and refund the amount in full.",
+        "The bank agreed to waive the charge and return the full amount.",
+        "The bank agreed to waive the fee and give back the full amount."
+      ],
+      "hint": "Usa el verbo de aceptar, el de exonerar y la expresión de totalidad.",
+      "explain": "«Waive the charge» es exonerar el cargo y «return the amount in full» es devolverlo en su totalidad."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "I'd like to dispute an unauthorized charge of eighty dollars on my billing statement. Could you put it on hold and waive the overdraft fee? Please give me a reference number and tell me how long the review takes.",
+      "pt": "Quisiera reclamar un cargo no autorizado de ochenta dólares de mi estado de cuenta. ¿Podría dejarlo en revisión y exonerar el cargo por sobregiro? Por favor, deme un número de referencia y dígame cuánto tarda la revisión.",
+      "hint": "Reclama el cargo, pide una pausa y la exoneración del otro cobro, y solicita el número y el plazo.",
+      "explain": "Integras «dispute an unauthorized charge», «put it on hold», «waive the overdraft fee» y «reference number» en una llamada de reclamo."
+    }
+  ]
+}

@@ -1,0 +1,407 @@
+{
+  "id": "en-b2-u07-l04",
+  "unitId": "en-b2-u07",
+  "order": 4,
+  "title": "Missão: a rua sem carros",
+  "goal": "Mediar uma audiência sobre uma rua sem carros, retomando proposta, objeção e concessão.",
+  "minutes": 8,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "en-b2u07-public-transport",
+      "target": "public transport",
+      "pt": "transporte público",
+      "example": "Public transport is cheaper than driving to work.",
+      "examplePt": "O transporte público é mais barato do que ir de carro ao trabalho."
+    },
+    {
+      "id": "en-b2u07-proposal",
+      "target": "proposal",
+      "pt": "proposta",
+      "example": "The city has a new proposal for the main street.",
+      "examplePt": "A cidade tem uma nova proposta para a rua principal."
+    },
+    {
+      "id": "en-b2u07-bike-lane",
+      "target": "bike lane",
+      "pt": "ciclovia",
+      "example": "They plan to build a bike lane on our street.",
+      "examplePt": "Eles planejam construir uma ciclovia na nossa rua."
+    },
+    {
+      "id": "en-b2u07-traffic-jam",
+      "target": "traffic jam",
+      "pt": "engarrafamento",
+      "example": "There is a long traffic jam on the bridge every morning.",
+      "examplePt": "Há um longo engarrafamento na ponte todas as manhãs."
+    },
+    {
+      "id": "en-b2u07-objection",
+      "target": "objection",
+      "pt": "objeção",
+      "example": "The shop owners had one main objection to the plan.",
+      "examplePt": "Os donos das lojas tinham uma objeção principal ao plano."
+    },
+    {
+      "id": "en-b2u07-trial-period",
+      "target": "trial period",
+      "pt": "período de teste",
+      "example": "The city will test the bike lane for a six-month trial period.",
+      "examplePt": "A cidade vai testar a ciclovia por um período de teste de seis meses."
+    },
+    {
+      "id": "en-b2u07-take-into-account",
+      "target": "take into account",
+      "pt": "levar em conta",
+      "example": "The city must take into account the residents' objections.",
+      "examplePt": "A cidade precisa levar em conta as objeções dos moradores."
+    },
+    {
+      "id": "en-b2u07-hearing",
+      "target": "hearing",
+      "pt": "audiência (pública)",
+      "example": "The public hearing about the bike lane is on Thursday.",
+      "examplePt": "A audiência pública sobre a ciclovia é na quinta-feira."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Rita",
+          "target": "Welcome to the public hearing about the car-free Sunday proposal.",
+          "pt": "Bem-vindos à audiência pública sobre a proposta do domingo sem carros."
+        },
+        {
+          "speaker": "Helena",
+          "target": "I support the proposal, even though I know some shops may lose customers.",
+          "pt": "Eu apoio a proposta, embora saiba que algumas lojas podem perder clientes."
+        },
+        {
+          "speaker": "Otávio",
+          "target": "I have a serious objection. Even though there is a trial period, my shop needs deliveries on Sundays.",
+          "pt": "Eu tenho uma objeção séria. Embora haja um período de teste, minha loja precisa de entregas aos domingos."
+        },
+        {
+          "speaker": "Rita",
+          "target": "Otávio, what do you suggest so we can take both sides into account?",
+          "pt": "Otávio, o que você sugere para levarmos os dois lados em conta?"
+        },
+        {
+          "speaker": "Otávio",
+          "target": "We could allow cars only before 10 a.m. for deliveries, even if the street closes later.",
+          "pt": "Poderíamos permitir carros só antes das 10h para entregas, mesmo que a rua feche depois."
+        },
+        {
+          "speaker": "Helena",
+          "target": "Even though that helps the shops, noise is a problem for residents on Sunday mornings.",
+          "pt": "Embora isso ajude as lojas, o barulho é um problema para os moradores nas manhãs de domingo."
+        },
+        {
+          "speaker": "Rita",
+          "target": "Helena, do you have a suggestion about the noise?",
+          "pt": "Helena, você tem uma sugestão sobre o barulho?"
+        },
+        {
+          "speaker": "Helena",
+          "target": "Yes. I wish the city would limit deliveries to one hour, and I still support the car-free street.",
+          "pt": "Sim. Eu gostaria que a cidade limitasse as entregas a uma hora, e ainda apoio a rua sem carros."
+        },
+        {
+          "speaker": "Otávio",
+          "target": "In spite of my objection, I accept a six-month trial period if the council takes our proposal into account.",
+          "pt": "Apesar da minha objeção, eu aceito um período de teste de seis meses se a câmara levar a nossa proposta em conta."
+        },
+        {
+          "speaker": "Rita",
+          "target": "Thank you. Despite our differences, we have a clear proposal to present to the city council on Thursday.",
+          "pt": "Obrigada. Apesar das nossas diferenças, temos uma proposta clara para apresentar à câmara municipal na quinta-feira."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "At the public hearing, Helena supported the car-free Sunday proposal. Even though she worries about noise, she thinks the trial period will show if the idea works. Otávio, a shop owner, had an objection: his shop needs deliveries on Sundays. He suggested allowing cars before 10 a.m., and Helena proposed limiting deliveries to one hour.",
+      "prompt": "Qual sugestão de Otávio tenta resolver a objeção da loja dele?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fechar a rua para entregas durante o período de teste."
+        },
+        {
+          "id": "b",
+          "text": "Permitir carros só antes das 10h para entregas."
+        },
+        {
+          "id": "c",
+          "text": "Cancelar a audiência pública até quinta-feira."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Ouça o horário que Otávio menciona.",
+      "explain": "“He suggested allowing cars before 10 a.m.” é a sugestão para as entregas."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "O que Helena propõe para resolver o problema do barulho?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Limitar as entregas a uma hora e manter a rua sem carros."
+        },
+        {
+          "id": "b",
+          "text": "Cancelar o período de teste e ouvir os moradores de novo."
+        },
+        {
+          "id": "c",
+          "text": "Permitir carros durante todo o domingo na rua."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Releia a última fala de Helena.",
+      "explain": "“I wish the city would limit deliveries to one hour, and I still support the car-free street” traz a sugestão dela."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Complete: “___ the noise, most residents support the car-free Sunday.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "Even though"
+        },
+        {
+          "id": "b",
+          "text": "Despite of"
+        },
+        {
+          "id": "c",
+          "text": "Despite"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Depois da lacuna vem apenas um substantivo, “the noise”.",
+      "explain": "“Despite” vem antes do substantivo “the noise”; “even though” pediria uma oração com sujeito e verbo, e “despite of” não existe."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Embora a loja tenha uma objeção, ela aceita o período de teste.",
+      "tokens": [
+        "objection",
+        "the",
+        "accepts",
+        "though",
+        "shop",
+        "period",
+        "even",
+        "has",
+        "an",
+        "trial",
+        "it",
+        "the"
+      ],
+      "answers": [
+        [
+          "even",
+          "though",
+          "the",
+          "shop",
+          "has",
+          "an",
+          "objection",
+          "it",
+          "accepts",
+          "the",
+          "trial",
+          "period"
+        ],
+        [
+          "the",
+          "shop",
+          "accepts",
+          "the",
+          "trial",
+          "period",
+          "even",
+          "though",
+          "it",
+          "has",
+          "an",
+          "objection"
+        ]
+      ],
+      "hint": "A concessão pode começar a frase ou vir depois da ideia principal.",
+      "explain": "A ordem é “Even though the shop has an objection, it accepts the trial period”; a concessão também pode vir no fim."
+    },
+    {
+      "id": "s06",
+      "type": "type",
+      "pt": "Embora o barulho seja um problema, os moradores apoiam a proposta. Eles querem o período de teste.",
+      "accepted": [
+        "Even though the noise is a problem, residents support the proposal. They want the trial period.",
+        "Even though the noise is a problem, the residents support the proposal. They want the trial period.",
+        "Although the noise is a problem, residents support the proposal. They want the trial period.",
+        "Although the noise is a problem, the residents support the proposal. They want the trial period.",
+        "Though the noise is a problem, residents support the proposal. They want the trial period.",
+        "Though the noise is a problem, the residents support the proposal. They want the trial period.",
+        "Residents support the proposal even though the noise is a problem. They want the trial period.",
+        "The residents support the proposal even though the noise is a problem. They want the trial period.",
+        "Residents support the proposal although the noise is a problem. They want the trial period.",
+        "The residents support the proposal although the noise is a problem. They want the trial period.",
+        "Residents support the proposal though the noise is a problem. They want the trial period.",
+        "The residents support the proposal though the noise is a problem. They want the trial period."
+      ],
+      "hint": "Ligue o fato contrário à opinião na primeira frase e diga o que os moradores querem na segunda.",
+      "explain": "“Even though the noise is a problem, residents support the proposal” liga o fato contrário à opinião principal; “although” e “though” também funcionam."
+    },
+    {
+      "id": "s07",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "bike lane",
+          "pt": "ciclovia"
+        },
+        {
+          "target": "objection",
+          "pt": "objeção"
+        },
+        {
+          "target": "trial period",
+          "pt": "período de teste"
+        },
+        {
+          "target": "take into account",
+          "pt": "levar em conta"
+        },
+        {
+          "target": "hearing",
+          "pt": "audiência (pública)"
+        }
+      ],
+      "hint": "Ligue cada expressão do debate público ao sentido em português.",
+      "explain": "Esses termos aparecem nas três lições anteriores e ajudam a participar de uma audiência pública."
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "O que Otávio aceita no fim da conversa?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Aceitar a rua sem carros sem pedir nenhuma mudança no plano."
+        },
+        {
+          "id": "b",
+          "text": "Aceitar o período de teste se a proposta das lojas for levada em conta."
+        },
+        {
+          "id": "c",
+          "text": "Aceitar o período de teste só se as entregas de domingo acabarem."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Releia a última fala de Otávio antes do agradecimento de Rita.",
+      "explain": "“I accept a six-month trial period if the council takes our proposal into account” mostra a condição dele."
+    },
+    {
+      "id": "s09",
+      "type": "type",
+      "pt": "Embora o custo seja alto, a câmara municipal apoia a proposta. O período de teste vai durar seis meses.",
+      "accepted": [
+        "Even though the cost is high, the city council supports the proposal. The trial period will last six months.",
+        "Even though the cost is high, the city council supports the proposal. The trial period will last for six months.",
+        "Even though the cost is high, the city council supports the proposal. The trial period is going to last six months.",
+        "Even though the cost is high, the city council supports the proposal. The trial period is going to last for six months.",
+        "Although the cost is high, the city council supports the proposal. The trial period will last six months.",
+        "Although the cost is high, the city council supports the proposal. The trial period will last for six months.",
+        "Although the cost is high, the city council supports the proposal. The trial period is going to last six months.",
+        "Although the cost is high, the city council supports the proposal. The trial period is going to last for six months.",
+        "Though the cost is high, the city council supports the proposal. The trial period will last six months.",
+        "Though the cost is high, the city council supports the proposal. The trial period will last for six months.",
+        "Though the cost is high, the city council supports the proposal. The trial period is going to last six months.",
+        "Though the cost is high, the city council supports the proposal. The trial period is going to last for six months.",
+        "The city council supports the proposal even though the cost is high. The trial period will last six months.",
+        "The city council supports the proposal even though the cost is high. The trial period will last for six months.",
+        "The city council supports the proposal even though the cost is high. The trial period is going to last six months.",
+        "The city council supports the proposal even though the cost is high. The trial period is going to last for six months.",
+        "The city council supports the proposal although the cost is high. The trial period will last six months.",
+        "The city council supports the proposal although the cost is high. The trial period will last for six months.",
+        "The city council supports the proposal although the cost is high. The trial period is going to last six months.",
+        "The city council supports the proposal although the cost is high. The trial period is going to last for six months.",
+        "The city council supports the proposal though the cost is high. The trial period will last six months.",
+        "The city council supports the proposal though the cost is high. The trial period will last for six months.",
+        "The city council supports the proposal though the cost is high. The trial period is going to last six months.",
+        "The city council supports the proposal though the cost is high. The trial period is going to last for six months."
+      ],
+      "hint": "Use uma conjunção de concessão na primeira frase e o futuro na segunda.",
+      "explain": "“Even though”, “although” e “though” introduzem a concessão; “will last” e “is going to last” falam dos seis meses."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "Apesar das objeções, a câmara municipal aprovou o período de teste.",
+      "tokens": [
+        "the",
+        "approved",
+        "objections",
+        "city",
+        "period",
+        "despite",
+        "council",
+        "trial",
+        "the",
+        "the"
+      ],
+      "answers": [
+        [
+          "despite",
+          "the",
+          "objections",
+          "the",
+          "city",
+          "council",
+          "approved",
+          "the",
+          "trial",
+          "period"
+        ],
+        [
+          "the",
+          "city",
+          "council",
+          "approved",
+          "the",
+          "trial",
+          "period",
+          "despite",
+          "the",
+          "objections"
+        ]
+      ],
+      "hint": "Você pode começar por “despite” ou pela ideia principal.",
+      "explain": "A ordem é “Despite the objections, the city council approved the trial period”; com “despite” + substantivo, a concessão também pode vir no fim."
+    },
+    {
+      "id": "s11",
+      "type": "speak",
+      "target": "Even though some shops have objections, I support the car-free Sunday trial period. The city council should take the noise and the deliveries into account, despite the cost.",
+      "pt": "Embora algumas lojas tenham objeções, eu apoio o período de teste do domingo sem carros. A câmara municipal deve levar em conta o barulho e as entregas, apesar do custo.",
+      "hint": "Resuma o acordo da audiência com uma concessão em cada frase.",
+      "explain": "Você apresenta sua posição, reconhece as objeções e pede que a câmara leve os dois lados em conta."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Sons do debate",
+      "body": "Em “proposal”, a força fica em “PO”: pro-POU-zol. Em “residents”, a força fica em “RES”: RES-i-dents. Em “traffic”, a força fica em “TRA”: TRA-fic. Em “car-free”, a primeira parte soa como “car” e a força fica em “CAR”: KAR-fri."
+    }
+  ]
+}
