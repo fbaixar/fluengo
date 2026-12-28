@@ -211,6 +211,7 @@ private fun LessonRoute(
 
     val state = model.state ?: return
     val lesson = content.lesson
+    CompositionLocalProvider(LocalScene provides sceneFor(lesson.unitId)) {
     LessonScreen(
         course,
         lesson.title,
@@ -247,6 +248,7 @@ private fun LessonRoute(
             account = account,
         ),
     )
+    }
 }
 
 @Composable
@@ -437,7 +439,7 @@ fun FluengoRoot(app: Fluengo, accountExtra: @Composable () -> Unit = {}) {
             LaunchedEffect(Unit) { focus.clearFocus(force = true) }
             // Cobre a tela sem desmontá-la: a lição continua onde estava.
             BackHandler { activity.moveTaskToBack(true) }
-            Surface(Modifier.fillMaxSize()) {
+            CompositionLocalProvider(LocalReducedMotion provides true) {
                 Problem(
                     stringResource(R.string.offline_title),
                     stringResource(R.string.offline_text),
