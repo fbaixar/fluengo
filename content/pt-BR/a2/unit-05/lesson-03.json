@@ -1,0 +1,279 @@
+{
+  "id": "pt-BR-a2-u05-l03",
+  "unitId": "pt-BR-a2-u05",
+  "order": 3,
+  "title": "Una opción sin carne",
+  "goal": "Pide opciones sin carne o vegetarianas, propone una sustitución con «sugiro trocar… por…» y pide la salsa aparte.",
+  "minutes": 5,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "pt-BR-v713",
+      "target": "Tem opção sem carne?",
+      "pt": "¿Hay alguna opción sin carne?",
+      "example": "Boa tarde! Tem opção sem carne?",
+      "examplePt": "¡Buenas tardes! ¿Hay alguna opción sin carne?"
+    },
+    {
+      "id": "pt-BR-v714",
+      "target": "Prato vegetariano",
+      "pt": "Plato vegetariano",
+      "example": "O risoto de cogumelos é um prato vegetariano.",
+      "examplePt": "El risoto de champiñones es un plato vegetariano."
+    },
+    {
+      "id": "pt-BR-v715",
+      "target": "Cogumelos",
+      "pt": "Champiñones",
+      "example": "O risoto leva cogumelos frescos.",
+      "examplePt": "El risoto lleva champiñones frescos."
+    },
+    {
+      "id": "pt-BR-v716",
+      "target": "Berinjela",
+      "pt": "Berenjena",
+      "example": "Prefiro berinjela grelhada em vez de frango.",
+      "examplePt": "Prefiero berenjena a la plancha en vez de pollo."
+    },
+    {
+      "id": "pt-BR-v717",
+      "target": "Molho à parte",
+      "pt": "Salsa aparte",
+      "example": "Pode mandar o molho à parte, por favor?",
+      "examplePt": "¿Puedes mandar la salsa aparte, por favor?"
+    },
+    {
+      "id": "pt-BR-v718",
+      "target": "Sugiro",
+      "pt": "Sugiero",
+      "example": "Sugiro trocar o frango por berinjela grelhada.",
+      "examplePt": "Sugiero cambiar el pollo por berenjena a la plancha."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Tem opção sem carne?",
+      "pt": "¿Hay alguna opción sin carne?",
+      "note": "«Opção» es opción; «sem carne» es sin carne. Esta pregunta sirve para pedir alternativas vegetarianas en un restaurante."
+    },
+    {
+      "id": "s02",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Garçom Caio",
+          "target": "Boa tarde! O prato do dia é frango ao molho de cogumelos, com arroz e legumes.",
+          "pt": "¡Buenas tardes! El plato del día es pollo en salsa de champiñones, con arroz y vegetales."
+        },
+        {
+          "speaker": "Daniel",
+          "target": "Boa tarde! Tem opção sem carne? Eu prefiro um prato vegetariano.",
+          "pt": "¡Buenas tardes! ¿Hay alguna opción sin carne? Prefiero un plato vegetariano."
+        },
+        {
+          "speaker": "Caio",
+          "target": "Temos sim. Sugiro trocar o frango por berinjela grelhada. O molho de cogumelos pode ir à parte, se você preferir.",
+          "pt": "Sí tenemos. Sugiero cambiar el pollo por berenjena a la plancha. La salsa de champiñones puede ir aparte, si prefieres."
+        },
+        {
+          "speaker": "Daniel",
+          "target": "Pode mandar o molho à parte, por favor. Então fico com a berinjela grelhada com arroz e legumes. Quanto fica?",
+          "pt": "¿Puedes mandar la salsa aparte, por favor? Entonces quiero la berenjena a la plancha con arroz y vegetales. ¿Cuánto cuesta?"
+        },
+        {
+          "speaker": "Caio",
+          "target": "Fica 32 reais, o mesmo preço do prato do dia.",
+          "pt": "Cuesta 32 reales, el mismo precio del plato del día."
+        },
+        {
+          "speaker": "Daniel",
+          "target": "Perfeito, obrigado!",
+          "pt": "¡Perfecto, gracias!"
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "type": "listen",
+      "target": "Sugiro trocar o frango por berinjela grelhada. O molho de cogumelos pode ir à parte.",
+      "prompt": "¿Qué sustitución sugiere el mesero?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cambiar la berenjena por pollo."
+        },
+        {
+          "id": "b",
+          "text": "Servir el pollo sin salsa."
+        },
+        {
+          "id": "c",
+          "text": "Cambiar el pollo por berenjena a la plancha."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Escucha lo que va después de «trocar o frango por».",
+      "explain": "«Sugiro trocar o frango por berinjela grelhada» es sugiero cambiar el pollo por berenjena a la plancha; «molho à parte» es salsa aparte. Error típico: confundir «berinjela grelhada» (berenjena a la plancha) con «berinjela frita» o creer que el pollo se queda."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "Prato vegetariano",
+      "pt": "Plato vegetariano",
+      "note": "«Prato vegetariano» es un plato sin carne. «Vegetariano» no cambia: o prato é vegetariano."
+    },
+    {
+      "id": "s05",
+      "type": "choose",
+      "prompt": "Estás en un restaurante y no comes carne. ¿Cuál frase es la más natural para pedir una opción?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tem opção sem carne?"
+        },
+        {
+          "id": "b",
+          "text": "Tem carne?"
+        },
+        {
+          "id": "c",
+          "text": "Você come carne?"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Busca la pregunta que pide una alternativa sin carne.",
+      "explain": "«Tem opção sem carne?» pide una opción sin carne; la b pregunta lo contrario y la c es una pregunta personal. Error típico: usar «não como carne» para preguntar al mesero; esa frase habla de ti, no pregunta qué opciones hay."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Cogumelos",
+      "pt": "Champiñones",
+      "note": "«Cogumelo» es champiñón; se usa mucho en plural: cogumelos. La g tiene sonido fuerte, como en «gato»."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "Berinjela",
+      "pt": "Berenjena",
+      "note": "«Berinjela» es berenjena. La j suena como la y de «playa» en Colombia, parecida a la «j» del francés."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "Molho à parte",
+      "pt": "Salsa aparte",
+      "note": "«Molho» es salsa; «à parte» es aparte. «Pode mandar o molho à parte?» es una forma cortés de pedirlo."
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "Sugiro",
+      "pt": "Sugiero",
+      "note": "«Sugiro» es sugiero. Se usa con infinitivo: «sugiro trocar… por…»; también «sugiro pedir…»."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "Sugiero cambiar el pollo por berenjena a la plancha.",
+      "tokens": [
+        "por",
+        "grelhada",
+        "Sugiro",
+        "frango",
+        "o",
+        "berinjela",
+        "trocar",
+        "pela"
+      ],
+      "answers": [
+        [
+          "Sugiro",
+          "trocar",
+          "o",
+          "frango",
+          "por",
+          "berinjela",
+          "grelhada"
+        ],
+        [
+          "Sugiro",
+          "trocar",
+          "o",
+          "frango",
+          "pela",
+          "berinjela",
+          "grelhada"
+        ]
+      ],
+      "hint": "Empieza con «sugiro trocar» y termina con «grelhada».",
+      "explain": "«Sugiro trocar o frango por berinjela grelhada» también se dice «pela berinjela grelhada» (por + a). Error típico: decir «sugiro trocar o frango com berinjela»; la preposición es «por» o «pela»."
+    },
+    {
+      "id": "s11",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Tem opção sem carne?",
+          "pt": "¿Hay alguna opción sin carne?"
+        },
+        {
+          "target": "Prato vegetariano",
+          "pt": "Plato vegetariano"
+        },
+        {
+          "target": "Cogumelos",
+          "pt": "Champiñones"
+        },
+        {
+          "target": "Berinjela",
+          "pt": "Berenjena"
+        },
+        {
+          "target": "Molho à parte",
+          "pt": "Salsa aparte"
+        }
+      ],
+      "hint": "Relaciona cada expresión con su significado en español.",
+      "explain": "«Tem opção sem carne?» pide una opción vegetariana; «cogumelos» son champiñones, «berinjela» es berenjena y «molho à parte» es salsa aparte."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Escribe en portugués: «¿Hay alguna opción sin carne? Prefiero un plato vegetariano.»",
+      "accepted": [
+        "Tem opção sem carne? Prefiro um prato vegetariano.",
+        "Tem opção sem carne? Eu prefiro um prato vegetariano.",
+        "Tem alguma opção sem carne? Prefiro um prato vegetariano.",
+        "Tem alguma opção sem carne? Eu prefiro um prato vegetariano.",
+        "Você tem opção sem carne? Prefiro um prato vegetariano.",
+        "Você tem opção sem carne? Eu prefiro um prato vegetariano.",
+        "Você tem alguma opção sem carne? Prefiro um prato vegetariano.",
+        "Você tem alguma opção sem carne? Eu prefiro um prato vegetariano.",
+        "Tem opção sem carne? Queria um prato vegetariano.",
+        "Tem alguma opção sem carne? Queria um prato vegetariano.",
+        "Você tem opção sem carne? Queria um prato vegetariano.",
+        "Você tem alguma opção sem carne? Queria um prato vegetariano."
+      ],
+      "hint": "Empieza preguntando si hay opción sin carne y termina diciendo qué prefieres.",
+      "explain": "«Tem opção sem carne? Prefiro um prato vegetariano» es la traducción natural; «alguma» y «você» son opcionales y suenan naturales. Error típico: decir «prefiro de um prato vegetariano»; «prefiro» no lleva preposición."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Boa tarde! Tem opção sem carne? Pode mandar o molho à parte?",
+      "pt": "¡Buenas tardes! ¿Hay alguna opción sin carne? ¿Puedes mandar la salsa aparte?",
+      "hint": "La «lh» de «molho» suena como la «ll» de «lluvia» y la o final suena como u.",
+      "explain": "En «molho», la «lh» suena como la «ll» de «lluvia»; la o final de «molho» se pronuncia como u."
+    },
+    {
+      "id": "s14",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Proponer un cambio sin carne",
+      "body": "«Sugiro trocar X por Y» propone un cambio: sugiro trocar o frango por berinjela grelhada. «Prato vegetariano» es sin carne. Pide la salsa con «pode mandar o molho à parte?». «Cogumelos» son champiñones y «berinjela» es berenjena."
+    }
+  ]
+}
