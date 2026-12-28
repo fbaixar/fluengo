@@ -19,6 +19,6 @@ Componentes visuais por props e integração nas rotas: `LanguageProvider` guard
 1. `LanguageProvider` lê `fluengo.language` em `try/catch` (sem armazenamento, a escolha vale na memória), acompanha `storage` de outra aba e grava a escolha. Visitante com progresso ou sessão sem idioma salvo vira `pt-BR` sem pergunta.
 2. Na primeira visita, `LanguageGate` mostra `LanguageChooser` com a sugestão do navegador e mantém o destino do link direto. Conta e senha usam a sugestão temporária (ou `pt-BR`) sem gravar.
 3. A lista de cursos chama `GET /courses?from=<idioma>` com cache por idioma.
-4. Telas com curso na URL ou em estado buscam o curso, esperam a decisão e mostram `WrongAudience` antes de qualquer conteúdo do outro público. Curso em cache permite abrir sem conexão.
+4. Telas com curso na URL ou em estado buscam o curso na API, esperam a decisão e mostram `WrongAudience` antes de qualquer conteúdo do outro público. Sem conexão o curso não abre: a trava de público exige a rede.
 5. `course.ts` traduz `from` e `locale` do curso em tags de `lang`, nome do idioma e ordem de voz; as telas usam esses dados em vez de comparar ids.
 6. No perfil, `LanguageSwitch` troca o idioma salvo, leva para `/idiomas` e, se o curso atual era do outro público, escolhe o primeiro curso já começado do novo público.

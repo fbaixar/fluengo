@@ -3,6 +3,7 @@ import { localDay } from '@fluengo/learning';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useResource } from '../api/useResource.ts';
+import { useConnection } from '../connection/ConnectionProvider.tsx';
 import { useSession } from '../data/session.tsx';
 import { ReviewSession } from '../review/ReviewSession.tsx';
 import { timeZone } from '../storage/guest.ts';
@@ -70,6 +71,7 @@ function useDailyRenewal(load: () => Promise<ReviewItem[]>) {
 
 function Review({ course, detail }: { course: CourseId; detail: CourseDetail }) {
   const { source } = useSession();
+  const { online } = useConnection();
   const navigate = useNavigate();
   const load = () => source.reviewQueue(course);
   const { resource, retry } = useResource(`review:${source.owner}:${course}`, load);
@@ -88,8 +90,7 @@ function Review({ course, detail }: { course: CourseId; detail: CourseDetail }) 
               onHold={source.holdReview}
               // Quem tira da fila é o próprio envio.
               onSettled={() => {}}
-              // Sem conta a resposta é corrigida e guardada no aparelho, com ou sem rede.
-              {...(!source.signedIn && { online: true })}
+              online={online}
               onExit={() => void navigate('/praticar')}
             />
           </div>

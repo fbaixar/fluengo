@@ -8,7 +8,6 @@ import { Nest } from '../flui/Nest.tsx';
 import { Shop } from '../flui/Shop.tsx';
 import { guestStore } from '../storage/guest.ts';
 import { Page } from '../ui/Page.tsx';
-import { useOnline } from '../ui/useOnline.ts';
 import { Loaded } from './Loaded.tsx';
 import { OptionalCourseGate } from './useCourse.tsx';
 
@@ -60,7 +59,6 @@ export function NestPage() {
 function ShopInner() {
   const { source } = useSession();
   const navigate = useNavigate();
-  const online = useOnline();
   const load = () => Promise.all([source.flui(), source.shop()]);
   const { resource, retry, refresh } = useResource(`shop:${source.owner}`, load);
   useSynced(() => void refresh());
@@ -82,7 +80,6 @@ function ShopInner() {
           <Shop
             flui={flui}
             shop={shop}
-            offline={source.signedIn && !online}
             onBuy={(id) => then(source.buy(id))}
             onFeed={(id) => then(source.feed(id))}
             onWear={(category, id) => then(source.wear(category, id))}
