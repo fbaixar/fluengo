@@ -9,6 +9,7 @@ import {
   apiRoutes,
   lessonSchema,
   type Answer,
+  type CourseId,
   type Step,
 } from '@fluengo/contracts';
 import { sampleSteps } from '@fluengo/contracts/fixtures';
@@ -53,7 +54,75 @@ const ordered = {
   answers: [['Sí,', 'está', 'muy', 'bien']],
 };
 
-const grades: [course: 'en' | 'es-CO' | 'pt-BR', step: Step, answer: Answer][] = [
+const contractions: [CourseId, string, string, 'correct' | 'incorrect'][] = [
+  ['en', 'I am feeling dizzy', "I'm feeling dizzy", 'correct'],
+  ['en-es', 'I’m feeling dizzy!', 'I am feeling dizzy', 'correct'],
+  ['en', "We’re sure they'll come", 'We are sure they will come', 'correct'],
+  ['en', "I've tried", 'I have tried', 'correct'],
+  ['en', "Let's go", 'let us go', 'correct'],
+  ['en', "can't", 'cannot', 'correct'],
+  ['en', 'can not', 'can’t', 'correct'],
+  ['en', "I shouldn't've gone", 'I should not have gone', 'correct'],
+  ['en', 'cannot', 'can not', 'correct'],
+  ['en', "won’t do, don't try", 'will not do do not try', 'correct'],
+  ['en', "isn't", 'is not', 'correct'],
+  ['en', 'It’s here', 'it is here', 'correct'],
+  ['en', "She's left", 'she has left', 'incorrect'],
+  ['en', 'She has 20 years old', "She's 20 years old", 'incorrect'],
+  ['en', "She's 20", 'She has 20', 'incorrect'],
+  ['en-es', 'I had like a coffee', "I'd like a coffee", 'incorrect'],
+  ['en', 'It has cold', "It's cold", 'incorrect'],
+  ['en', 'She has been here', "She's been here", 'correct'],
+  ['en', 'She is been here', "She's been here", 'incorrect'],
+  ['en', 'He has already got it', "He's already got it", 'correct'],
+  ['en', 'What has he got', "What's he got", 'correct'],
+  ['en', "You'd better go", 'You had better go', 'correct'],
+  ['en', 'You would better go', "You'd better go", 'incorrect'],
+  ['en', "I'd like", 'I would like', 'correct'],
+  ['en', "I cann't drive", 'I can not drive', 'incorrect'],
+  ['en', "I willn't go", 'I will not go', 'incorrect'],
+  ['en', "Can I've a sandwich, please?", 'Can I have a sandwich, please?', 'incorrect'],
+  ['en', "I've breakfast at seven", 'I have breakfast at seven', 'incorrect'],
+  ['en', "I've already visited Cali", 'I have already visited Cali', 'correct'],
+  ['en', "We've both run a mile", 'We have both run a mile', 'correct'],
+  ['en', 'They would gone', "They'd gone", 'incorrect'],
+  ['en', "They'd need help", 'They would need help', 'correct'],
+  ['en', "Yes, Ana'll.", 'Yes, Ana will.', 'incorrect'],
+  ['en', "I don't've a car", 'I do not have a car', 'incorrect'],
+  ['en', "I don't'll go", 'I do not will go', 'incorrect'],
+  ['en', "Yes, I'm.", 'Yes, I am.', 'incorrect'],
+  ['en', "Yes, it's", 'Yes, it is.', 'incorrect'],
+  ['en', "Yes, they're, thanks.", 'Yes, they are, thanks.', 'incorrect'],
+  ['en', "No, I'm not.", 'No, I am not.', 'correct'],
+  ['en', "No, it isn't.", 'No, it is not.', 'correct'],
+  ['en', "Yes, I should've.", 'Yes, I should have.', 'correct'],
+  ['en', 'I´m tired', 'I am tired', 'correct'],
+  ['en', 'I`m tired', 'I am tired', 'correct'],
+  ['en', "He'm here", 'He am here', 'incorrect'],
+  ['en', "She've left", 'She have left', 'incorrect'],
+  ['en', "I amn't sure", 'I am not sure', 'incorrect'],
+  ['en', "They haven't called", 'They have not called', 'correct'],
+  ['en', "Ana'll come", 'Ana will come', 'correct'],
+  ['en', "Where's he?", 'where is he', 'correct'],
+  ['en', "I'd go", 'I would go', 'correct'],
+  ['en', 'They’d gone', 'they had gone', 'correct'],
+  ['en', "He's sure I would go", "He is sure I'd go", 'correct'],
+  ['en', 'it is', 'it has', 'incorrect'],
+  ['en', 'I would', 'I had', 'incorrect'],
+  ['en', "I'm sure it is", 'I am sure it has', 'incorrect'],
+  ['en', "I'm sure we’re ready", 'I am sure were ready', 'incorrect'],
+  ['en', "Ana's", 'Ana is', 'incorrect'],
+  ['en', "the city's", 'the city has', 'incorrect'],
+  ['en', "Ana'd", 'Ana had', 'incorrect'],
+  ['en', 'were', 'we are', 'incorrect'],
+  ['en', 'well', 'we will', 'incorrect'],
+  ['en', 'ill', 'I will', 'incorrect'],
+  ['en', "we're", 'were', 'correct'],
+  ['es-CO', "I'm", 'I am', 'incorrect'],
+  ['pt-BR', "I'm", 'I am', 'incorrect'],
+];
+
+const grades: [course: CourseId, step: Step, answer: Answer][] = [
   ['en', step(s.choose), { type: 'choose', optionId: 'a' }],
   ['en', step(s.choose), { type: 'choose', optionId: 'b' }],
   ['en', step(s.listen), { type: 'listen', optionId: 'b' }],
@@ -83,6 +152,16 @@ const grades: [course: 'en' | 'es-CO' | 'pt-BR', step: Step, answer: Answer][] =
   ],
   ['en', step(s.speak), { type: 'speak', skipped: true }],
 ];
+
+const contractionGrades: typeof grades = [];
+for (const [courseId, text, accepted, result] of contractions) {
+  const typing = step({ ...s.type, accepted: [accepted] });
+  const answer: Answer = { type: 'type', text };
+  contractionGrades.push([courseId, typing, answer]);
+  it(`${courseId} compara ${text} com ${accepted}`, () => {
+    expect(gradeStep(typing, answer, courseId)).toBe(result);
+  });
+}
 
 const lesson = lessonSchema.parse({
   id: 'en-pre-a1-u01-l01',
@@ -322,7 +401,8 @@ const cases = () => ({
     normalize: normalize(input),
     stripAccents: stripAccents(input),
   })),
-  grades: grades.map(([name, item, answer]) => ({
+  grades: [...grades, ...contractionGrades].map(([name, item, answer]) => ({
+    course: name,
     step: item,
     answer,
     result: gradeStep(item, answer, name),

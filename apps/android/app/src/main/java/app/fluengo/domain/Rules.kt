@@ -27,10 +27,112 @@ enum class Grade {
 
 private fun verdict(ok: Boolean) = if (ok) Grade.CORRECT else Grade.INCORRECT
 
-private fun gradeText(answer: String, accepted: List<String>): Grade {
+private val englishWord = Regex("""[\p{L}\p{M}\p{N}]+(?:'[\p{L}\p{M}\p{N}]+)*""")
+private val sSubjects = setOf("it", "he", "she", "that", "there", "here", "what", "where", "who", "how")
+private val dSubjects = setOf("i", "you", "he", "she", "it", "we", "they")
+private val suffixes = mapOf("'m" to "am", "'re" to "are", "'ve" to "'ve", "'ll" to "will")
+
+// Só contrações que existem: "I cann't", "I don't've" e "she've" continuam erradas.
+private val bases = mapOf(
+    "'m" to setOf("i"),
+    "'re" to setOf("you", "we", "they", "there", "what", "where", "who", "how"),
+    "'ve" to setOf(
+        "i", "you", "we", "they", "who", "would", "could", "should", "might", "must",
+        "wouldn't", "couldn't", "shouldn't", "mightn't", "mustn't",
+    ),
+)
+private val negatives = listOf(
+    "do", "does", "did", "is", "are", "was", "were", "have", "has", "had",
+    "would", "could", "should", "must", "might", "need",
+).associateBy { "${it}n't" } + mapOf("can't" to "can", "won't" to "will")
+
+private val skipped = setOf(
+    "not", "already", "just", "never", "ever", "always", "also", "recently", "really",
+    "finally", "only", "still", "both", "all", "i", "you", "he", "she", "it", "we", "they",
+)
+private val hasBefore = setOf("been", "got")
+
+// Particípios que não se confundem com o verbo na forma base, e os que se confundem.
+private val participles = setOf(
+    "been", "got", "gotten", "done", "gone", "made", "had", "seen", "said", "told", "found", "left",
+    "lost", "met", "bought", "brought", "thought", "taught", "caught", "built", "sent", "spent",
+    "paid", "felt", "kept", "slept", "heard", "held", "stood", "understood", "won", "begun",
+    "drunk", "sung", "swum", "known", "grown", "shown", "flown", "thrown", "drawn", "worn", "eaten",
+    "written", "taken", "given", "driven", "broken", "chosen", "spoken", "forgotten", "fallen",
+    "hidden", "ridden", "woken", "stolen", "beaten", "sold", "sat", "led", "meant", "dreamt",
+    "learnt", "agreed",
+)
+private val samePast = setOf("come", "become", "run", "put", "cut", "read", "hit", "hurt", "let", "set", "cost", "shut")
+private val notPast = setOf("bed", "red", "wed", "shed", "sled", "hundred")
+private val regularPast = Regex("[^e]ed$")
+private fun isPast(word: String) =
+    word in participles || (regularPast.containsMatchIn(word) && word !in notPast)
+
+// Fim da frase ou da oração: "Yes, I'm." não vale por "Yes, I am.".
+private val clauseEnd = Regex("""^(?:[^\p{L}\p{M}\p{N}]*$|["'”»)]* *[.,;:!?…])""")
+
+// "'s" e "'d" viram uma só palavra: is e would, salvo antes de been, got, better ou particípio.
+// Aceitar as duas leituras aprovaria "She has 20 years old" no lugar de "She's 20 years old".
+// "'ve" só é have como auxiliar: "Can I've a sandwich?" continua errado.
+private fun expandEnglish(value: String): List<String> {
+    val text = Normalizer.normalize(value, Normalizer.Form.NFC).lowercase()
+        .replace(apostrophes, "'")
+    val expanded = mutableListOf<String>()
+    for (match in englishWord.findAll(text)) {
+        var word = match.value
+        val last = clauseEnd.containsMatchIn(text.substring(match.range.last + 1))
+        val tail = mutableListOf<String>()
+        while ('\'' in word) {
+            val at = word.lastIndexOf('\'')
+            val base = word.substring(0, at)
+            val suffix = word.substring(at)
+            if (last && (suffix == "'ll" || base in sSubjects || base in dSubjects)) break
+            when {
+                suffix == "'s" && base in sSubjects -> tail.add(0, suffix)
+                suffix == "'d" && base in dSubjects -> tail.add(0, suffix)
+                word == "let's" -> tail.add(0, "us")
+                else -> {
+                    val verb = negatives[word]
+                    if (verb != null) {
+                        tail.add(0, "not")
+                        word = verb
+                        break
+                    }
+                    val auxiliary = suffixes[suffix] ?: break
+                    val allowed = bases[suffix]
+                    if (if (allowed != null) base !in allowed else '\'' in base) break
+                    tail.add(0, auxiliary)
+                }
+            }
+            word = base
+        }
+        if (word == "cannot") {
+            expanded.add("can")
+            expanded.add("not")
+        } else {
+            expanded.add(normalize(word))
+        }
+        expanded.addAll(tail)
+    }
+    return expanded.mapIndexed { i, word ->
+        fun next() = expanded.drop(i + 1).firstOrNull { it !in skipped }.orEmpty()
+        when (word) {
+            "'s" -> if (next() in hasBefore) "has" else "is"
+            "'d" -> next().let { if (it == "better" || isPast(it)) "had" else "would" }
+            "'ve" -> next().let { if (it.isEmpty() || isPast(it) || it in samePast) "have" else word }
+            else -> word
+        }
+    }
+}
+
+private fun gradeText(answer: String, accepted: List<String>, course: String): Grade {
     val given = normalize(answer)
     if (given.isEmpty()) return Grade.INCORRECT
     if (accepted.any { normalize(it) == given }) return Grade.CORRECT
+    if (course == "en" || course == "en-es") {
+        val expanded = expandEnglish(answer)
+        if (accepted.any { expandEnglish(it) == expanded }) return Grade.CORRECT
+    }
     val plain = stripAccents(given)
     return if (accepted.any { stripAccents(normalize(it)) == plain }) Grade.ACCENT else Grade.INCORRECT
 }
@@ -49,11 +151,11 @@ private fun gradeOrder(step: Step.Order, given: List<String>): Grade {
  * A fala com transcrição não é corrigida aqui: quem decide é a API (`POST /grade/speech`),
  * que sabe ler números, horas e preços.
  */
-fun gradeStep(step: Step, answer: Answer): Grade = when {
+fun gradeStep(step: Step, answer: Answer, course: String): Grade = when {
     step is Step.Choose && answer is Answer.Choose -> verdict(answer.optionId == step.answerId)
     step is Step.Listen && answer is Answer.Listen -> verdict(answer.optionId == step.answerId)
     step is Step.Order && answer is Answer.Order -> gradeOrder(step, answer.tokens)
-    step is Step.Typing && answer is Answer.Typing -> gradeText(answer.text, step.accepted)
+    step is Step.Typing && answer is Answer.Typing -> gradeText(answer.text, step.accepted, course)
     step is Step.Match && answer is Answer.Match ->
         verdict(answer.pairs.size == step.pairs.size && answer.pairs.toSet().containsAll(step.pairs))
     step is Step.Speak && answer is Answer.Speak && answer.skipped == true -> Grade.SKIPPED

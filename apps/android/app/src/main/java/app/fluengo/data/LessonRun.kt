@@ -89,7 +89,7 @@ class LessonRun(
     fun answer(answer: Answer) {
         val step = waiting() ?: return
         if (!step.isExercise) return
-        advance(step, Submission.of(gradeStep(step, answer)), answer)
+        advance(step, Submission.of(gradeStep(step, answer, courseId)), answer)
     }
 
     fun skipSpeech() {
