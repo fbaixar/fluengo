@@ -317,20 +317,24 @@ test('voz', async ({ p, es }) => {
 });
 test('flui', async ({ p }) => {
   let initial;
+  let status;
   let finished = false;
-  p.on('requestfinished', (r) => {
-    if (r === initial?.request()) finished = true;
-  });
   let failed;
-  p.on('requestfailed', (r) => {
-    if (r === initial?.request()) failed = r.failure()?.errorText ?? 'falhou';
+  p.on('request', (r) => {
+    if (r.url().endsWith('/api/flui')) initial ??= r;
   });
   p.on('response', (r) => {
-    if (r.url().endsWith('/api/flui')) initial ??= r;
+    if (r.request() === initial) status = r.status();
+  });
+  p.on('requestfinished', (r) => {
+    if (r === initial) finished = true;
+  });
+  p.on('requestfailed', (r) => {
+    if (r === initial) failed = r.failure()?.errorText ?? 'falhou';
   });
   await p.goto('/');
   await visible(p, 'Falo português');
-  await expect.poll(() => initial?.status()).toBe(200);
+  await expect.poll(() => status).toBe(200);
   // O controle consome JSON na mesma tela, sem mudar de idioma.
   const firstDone = await expect
     .poll(() => finished, { timeout: 2000 })
@@ -340,14 +344,14 @@ test('flui', async ({ p }) => {
       () => false,
     );
   const complete = p.waitForEvent('requestfinished', (r) => r.url().endsWith('/api/flui?controle'));
-  const status = await p.evaluate(async () => {
+  const control = await p.evaluate(async () => {
     const response = await fetch('/api/flui?controle', {
       headers: { 'x-fluengo-expected-user': 'guest' },
     });
     await response.json();
     return response.status;
   });
-  assert.equal(status, 200);
+  assert.equal(control, 200);
   await complete;
   assert.equal(failed, undefined, 'A resposta inicial de /api/flui falhou');
   assert.equal(firstDone, false, 'Rever falha conhecida F1: resposta inicial terminou');
