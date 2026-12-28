@@ -1,0 +1,355 @@
+{
+  "id": "en-a2-u15-l04",
+  "unitId": "en-a2-u15",
+  "order": 4,
+  "title": "Missão final: a viagem reorganizada",
+  "goal": "Reorganizar a viagem com orçamento e horário alterados, responder por mensagem e confirmar oralmente.",
+  "minutes": 8,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "en-quote",
+      "target": "quote",
+      "pt": "orçamento, cotação",
+      "example": "Can you send me a quote for two tickets?",
+      "examplePt": "Você pode me mandar um orçamento para duas passagens?"
+    },
+    {
+      "id": "en-round-trip",
+      "target": "round trip",
+      "pt": "ida e volta",
+      "example": "A round trip ticket is $220.",
+      "examplePt": "Uma passagem de ida e volta é US$ 220."
+    },
+    {
+      "id": "en-change-fee",
+      "target": "change fee",
+      "pt": "taxa de alteração",
+      "example": "The change fee is $50 per person.",
+      "examplePt": "A taxa de alteração é US$ 50 por pessoa."
+    },
+    {
+      "id": "en-total-cost",
+      "target": "total cost",
+      "pt": "custo total",
+      "example": "The total cost is $880.",
+      "examplePt": "O custo total é US$ 880."
+    },
+    {
+      "id": "en-afford",
+      "target": "afford",
+      "pt": "poder pagar",
+      "example": "We can't afford $880.",
+      "examplePt": "Não podemos pagar US$ 880."
+    },
+    {
+      "id": "en-early",
+      "target": "early",
+      "pt": "cedo",
+      "example": "The early flight leaves on Saturday morning.",
+      "examplePt": "O voo cedo sai no sábado de manhã."
+    },
+    {
+      "id": "en-switch",
+      "target": "switch",
+      "pt": "trocar, mudar",
+      "example": "Can we switch the reservation to Saturday?",
+      "examplePt": "Podemos mudar a reserva para sábado?"
+    },
+    {
+      "id": "en-confirmation-email",
+      "target": "confirmation email",
+      "pt": "e-mail de confirmação",
+      "example": "Please send the confirmation email today.",
+      "examplePt": "Por favor, envie o e-mail de confirmação hoje."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Bia",
+          "target": "Good news! The agency sent a new message. The early flight on Saturday now departs at 6:40 a.m., and the return is on Sunday at 9:30 p.m.",
+          "pt": "Boa notícia! A agência mandou uma mensagem nova. O voo cedo no sábado agora parte às 6h40 da manhã, e a volta é no domingo às 9h30 da noite."
+        },
+        {
+          "speaker": "Lia",
+          "target": "What about the total cost?",
+          "pt": "E o custo total?"
+        },
+        {
+          "speaker": "Bia",
+          "target": "Option B is still $750, including one night at the hotel and the change fee. Option A is $880.",
+          "pt": "A Opção B continua US$ 750, incluindo uma noite de hotel e a taxa de alteração. A Opção A é US$ 880."
+        },
+        {
+          "speaker": "Lia",
+          "target": "But our new budget is $760, right?",
+          "pt": "Mas o nosso novo orçamento é US$ 760, certo?"
+        },
+        {
+          "speaker": "Bia",
+          "target": "Yes. Option A is $120 over budget. We can't afford it.",
+          "pt": "Sim. A Opção A está US$ 120 acima do orçamento. Não podemos pagar."
+        },
+        {
+          "speaker": "Lia",
+          "target": "Then let's switch to Option B. Can we still get the early flight?",
+          "pt": "Então vamos trocar para a Opção B. Ainda conseguimos pegar o voo cedo?"
+        },
+        {
+          "speaker": "Bia",
+          "target": "Yes. I will reply to the agency's message now and ask for the confirmation email by Thursday at the latest.",
+          "pt": "Sim. Vou responder à mensagem da agência agora e pedir o e-mail de confirmação até quinta-feira, o mais tardar."
+        },
+        {
+          "speaker": "Lia",
+          "target": "Good. And I will call them to confirm by phone.",
+          "pt": "Bom. E eu vou ligar para eles para confirmar por telefone."
+        },
+        {
+          "speaker": "Bia",
+          "target": "Perfect. If everything goes as planned, we will arrive in time for the wedding.",
+          "pt": "Perfeito. Se tudo correr conforme planejado, vamos chegar a tempo do casamento."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Good morning, this is the travel agency with a new message for your trip. The early flight on Saturday now departs at 6:40 a.m., and the return is on Sunday at 9:30 p.m. Option B is $750 in total, including one night at the hotel and the change fee. Option A is $880. Please reply to our message by Thursday at the latest.",
+      "prompt": "Qual opção cabe no novo orçamento de $760 e quais são os horários novos?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Opção A, $880, partida às 6h10 e volta às 21h30."
+        },
+        {
+          "id": "b",
+          "text": "Opção B, $750, partida às 6h40 e volta no domingo às 21h30."
+        },
+        {
+          "id": "c",
+          "text": "Opção B, $750, partida às 9h30 e volta no domingo às 18h40."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Compare os dois totais com $760 e ouça os dois horários.",
+      "explain": "A Opção B custa $750, abaixo de $760, com partida às 6h40 e volta no domingo às 9h30 da noite."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "O orçamento novo é de $760 e a Opção A custa $880. O que você diz?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Option A is $120 over budget, so we can't afford it."
+        },
+        {
+          "id": "b",
+          "text": "Option A is $120 under budget, so we can afford it."
+        },
+        {
+          "id": "c",
+          "text": "Option A is on budget, so we will save $120."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Calcule a diferença e veja se passa do limite.",
+      "explain": "Como $880 é maior que $760, a Opção A está $120 acima do orçamento e não dá para pagar."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Você quer pedir a confirmação por e-mail até quinta-feira. Qual frase diz isso?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Please send the quote by Thursday at the latest."
+        },
+        {
+          "id": "b",
+          "text": "Please send the confirmation email by Thursday at the latest."
+        },
+        {
+          "id": "c",
+          "text": "Please look forward to the confirmation email on Thursday."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Peça o e-mail certo, com o prazo no fim.",
+      "explain": "“Send the confirmation email by Thursday at the latest” pede o e-mail de confirmação até quinta."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Por favor, envie o e-mail de confirmação até quinta-feira, o mais tardar.",
+      "tokens": [
+        "the",
+        "email",
+        "please",
+        "by",
+        "confirmation",
+        "thursday",
+        "send",
+        "at",
+        "latest",
+        "the"
+      ],
+      "answers": [
+        [
+          "please",
+          "send",
+          "the",
+          "confirmation",
+          "email",
+          "by",
+          "thursday",
+          "at",
+          "the",
+          "latest"
+        ]
+      ],
+      "hint": "Comece com o pedido educado e termine com a expressão de prazo.",
+      "explain": "A ordem é “Please send the confirmation email by Thursday at the latest”."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "Se tudo correr conforme planejado, vamos trocar para o voo cedo.",
+      "tokens": [
+        "goes",
+        "switch",
+        "if",
+        "planned",
+        "will",
+        "we",
+        "everything",
+        "to",
+        "as",
+        "the",
+        "early",
+        "flight"
+      ],
+      "answers": [
+        [
+          "if",
+          "everything",
+          "goes",
+          "as",
+          "planned",
+          "we",
+          "will",
+          "switch",
+          "to",
+          "the",
+          "early",
+          "flight"
+        ]
+      ],
+      "hint": "Comece pela condição com “if” e deixe a decisão para a segunda parte.",
+      "explain": "A ordem é “If everything goes as planned, we will switch to the early flight”."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "A Opção B custa 750 dólares, incluindo uma noite de hotel.",
+      "accepted": [
+        "Option B is $750, including one night at the hotel.",
+        "Option B costs $750, including one night at the hotel.",
+        "Option B is $750 including one night at the hotel.",
+        "Option B costs $750 including one night at the hotel."
+      ],
+      "hint": "Diga o preço da opção e o que está incluso.",
+      "explain": "“Option B is $750, including one night at the hotel” informa o total e o que inclui."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "Não podemos pagar a Opção A, então vamos trocar para a Opção B.",
+      "accepted": [
+        "We can't afford Option A, so we will switch to Option B.",
+        "We cannot afford Option A, so we will switch to Option B.",
+        "We can't afford Option A, so we'll switch to Option B.",
+        "We cannot afford Option A, so we'll switch to Option B."
+      ],
+      "hint": "Diga o que não cabe no bolso e a decisão que vocês tomam.",
+      "explain": "“Can't afford” mostra o limite do orçamento; “so” liga a decisão de trocar."
+    },
+    {
+      "id": "s09",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "quote",
+          "pt": "orçamento"
+        },
+        {
+          "target": "change fee",
+          "pt": "taxa de alteração"
+        },
+        {
+          "target": "round trip",
+          "pt": "ida e volta"
+        },
+        {
+          "target": "afford",
+          "pt": "poder pagar"
+        },
+        {
+          "target": "confirmation email",
+          "pt": "e-mail de confirmação"
+        }
+      ],
+      "hint": "Ligue cada termo da viagem ao sentido.",
+      "explain": "Esses termos aparecem ao reorganizar a viagem com o novo orçamento."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Qual mensagem confirma a nova viagem de forma completa?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hi, we can't afford Option A. Please switch us to Option B, the early flight at 6:40 a.m. Please send the confirmation email by Thursday at the latest."
+        },
+        {
+          "id": "b",
+          "text": "Hi, we can afford Option A. Please switch us to the $880 quote and cancel the early flight."
+        },
+        {
+          "id": "c",
+          "text": "Hi, the confirmation email is $750, so please send the early flight by Thursday."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Procure a mensagem que escolhe a opção dentro do orçamento e pede o e-mail.",
+      "explain": "A mensagem escolhe a Opção B, com o horário novo, e pede a confirmação por e-mail até quinta."
+    },
+    {
+      "id": "s11",
+      "type": "speak",
+      "target": "Hello, this is Lia. We can't afford Option A because it is $120 over our $760 budget. Please switch us to Option B, the early flight on Saturday at 6:40 a.m., with the return on Sunday at 9:30 p.m. Please send the confirmation email by Thursday at the latest. I look forward to your reply.",
+      "pt": "Olá, aqui é a Lia. Não podemos pagar a Opção A porque ela está US$ 120 acima do nosso orçamento de US$ 760. Por favor, mudem a nossa reserva para a Opção B, o voo cedo no sábado às 6h40 da manhã, com a volta no domingo às 9h30 da noite. Por favor, enviem o e-mail de confirmação até quinta-feira, o mais tardar. Aguardo a sua resposta.",
+      "hint": "Confirme a opção escolhida, os horários, o prazo e encerre com educação.",
+      "explain": "Você reorganiza a viagem, responde à mensagem e confirma os detalhes oralmente."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Missão final: reorganizar e confirmar",
+      "body": "Junte o motivo (“Option A is $120 over budget”), a escolha (“We will switch to Option B”), os horários (“departure at 6:40 a.m., return on Sunday at 9:30 p.m.”) e o pedido (“Please send the confirmation email by Thursday at the latest”)."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Sons da viagem",
+      "body": "Repita “quote”, “afford”, “switch” e “confirmation email”. Em “quote”, o “qu” soa como “k”: KOUT. Em “afford”, a força fica em “FORD”: a-FORD. Em “switch”, o “tch” é um som único: SUITCH."
+    }
+  ]
+}
