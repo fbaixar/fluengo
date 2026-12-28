@@ -1,4 +1,5 @@
 // Cliente da API: caminhos, métodos e formatos vêm dos contratos; nada entra sem validação.
+import { publicGet, readPublic } from '../offline/cache.ts';
 import {
   apiErrorSchema,
   apiRoutes,
@@ -76,7 +77,12 @@ export function createApi(send: typeof fetch = (...args) => fetch(...args)) {
     const search = query ? `?${new URLSearchParams(query)}` : '';
     let response: Response;
     try {
-      response = await send(`${base}${path}${search}`, {
+      const url = `${base}${path}${search}`;
+      const request =
+        publicGet(url, route.method) && typeof caches !== 'undefined'
+          ? (url: string, options: RequestInit) => readPublic(url, options, send)
+          : send;
+      response = await request(url, {
         method: route.method,
         credentials: 'same-origin',
         signal: AbortSignal.timeout(timeout),
