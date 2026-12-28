@@ -5,7 +5,8 @@ plugins {
 
 android {
     namespace = "app.fluengo.benchmark"
-    compileSdk = 37
+    // O Compose atual pede a revisão 37.1.
+    compileSdk { version = release(37) { minorApiLevel = 1 } }
     targetProjectPath = ":app"
     experimentalProperties["android.experimental.self-instrumenting"] = true
 

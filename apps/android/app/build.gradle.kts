@@ -16,7 +16,8 @@ fun quoted(value: String) = "\"" + value.replace("\\", "\\\\").replace("\"", "\\
 
 android {
     namespace = "app.fluengo"
-    compileSdk = 37
+    // O Compose atual pede a revisão 37.1.
+    compileSdk { version = release(37) { minorApiLevel = 1 } }
 
     defaultConfig {
         applicationId = "app.fluengo"
