@@ -140,17 +140,31 @@ const firstPerson = new Map([
   ],
 ]);
 
-// Em espanhol e português, "yo" e "eu" são opcionais antes de verbo na primeira pessoa: "Yo quiero ir"
-// vale por "Quiero ir". Nos outros casos o pronome conta: "Eu pode ir" e "Ana y vamos" são erros.
+const clauseStart = words(
+  'y e mas pero porque que então entonces cuando quando si aunque embora hoy hoje ayer ontem mañana amanhã ahora agora después depois luego também también siempre sempre ya já',
+);
+
+// Em espanhol e português, "yo" e "eu" são opcionais antes de verbo na primeira pessoa: "Yo quiero
+// ir" vale por "Quiero ir". Só no começo da oração: "Eu pode ir", "No yo puedo" e "Ana y vamos"
+// são erros.
 function dropFirstPerson(value: string, course?: CourseId): string {
-  const text = normalize(value);
   const rule = firstPerson.get(course ?? '');
-  if (!rule) return text;
+  if (!rule) return normalize(value);
   const { pronoun, ending, verbs, others } = rule;
-  return text
-    .split(' ')
-    .filter((word, i, all) => {
+  const text = value
+    .normalize('NFC')
+    .toLowerCase()
+    .replace(/['’‘`´]/g, '');
+  const found = [...text.matchAll(/[\p{L}\p{M}\p{N}]+/gu)];
+  const all = found.map((match) => match[0]);
+  return all
+    .filter((word, i) => {
       if (word !== pronoun) return true;
+      const previous = found[i - 1];
+      if (previous && !clauseStart.has(previous[0])) {
+        const gap = text.slice(previous.index + previous[0].length, found[i]!.index);
+        if (!/[.,;:!?]/.test(gap)) return true;
+      }
       const verb = all.slice(i + 1).find((item) => !beforeVerb.has(item)) ?? '';
       return !verbs.has(verb) && (others.has(verb) || !ending.test(verb));
     })

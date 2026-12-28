@@ -162,14 +162,30 @@ private val firstPerson = mapOf(
     ),
 )
 
-// Em espanhol e português, "yo" e "eu" são opcionais antes de verbo na primeira pessoa: "Yo quiero ir"
-// vale por "Quiero ir". Nos outros casos o pronome conta: "Eu pode ir" e "Ana y vamos" são erros.
+private val clauseStart = setOf(
+    "y", "e", "mas", "pero", "porque", "que", "então", "entonces", "cuando", "quando", "si",
+    "aunque", "embora", "hoy", "hoje", "ayer", "ontem", "mañana", "amanhã", "ahora",
+    "agora", "después", "depois", "luego", "também", "también", "siempre", "sempre", "ya",
+    "já",
+)
+private val anyWord = Regex("""[\p{L}\p{M}\p{N}]+""")
+private val pause = Regex("[.,;:!?]")
+
+// Em espanhol e português, "yo" e "eu" são opcionais antes de verbo na primeira pessoa: "Yo quiero
+// ir" vale por "Quiero ir". Só no começo da oração: "Eu pode ir", "No yo puedo" e "Ana y vamos"
+// são erros.
 private fun dropFirstPerson(value: String, course: String): String {
-    val text = normalize(value)
-    val rule = firstPerson[course] ?: return text
-    val words = text.split(" ")
+    val rule = firstPerson[course] ?: return normalize(value)
+    val text = Normalizer.normalize(value, Normalizer.Form.NFC).lowercase().replace(apostrophes, "")
+    val found = anyWord.findAll(text).toList()
+    val words = found.map { it.value }
     return words.filterIndexed { i, word ->
         if (word != rule.pronoun) return@filterIndexed true
+        val previous = found.getOrNull(i - 1)
+        if (previous != null && previous.value !in clauseStart) {
+            val gap = text.substring(previous.range.last + 1, found[i].range.first)
+            if (!pause.containsMatchIn(gap)) return@filterIndexed true
+        }
         val verb = words.drop(i + 1).firstOrNull { it !in beforeVerb }.orEmpty()
         verb !in rule.verbs && (verb in rule.others || !rule.ending.containsMatchIn(verb))
     }.joinToString(" ")
