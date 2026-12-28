@@ -1,6 +1,7 @@
 // Fila de envio do progresso do aparelho para POST /progress/sync.
 // Sem tela: a tela observa `getState`/`subscribe` e informa com honestidade o que está guardado.
 import { syncEventSchema, type ErrorCode, type SyncEvent } from '@fluengo/contracts';
+import { carryGuestStories } from '../stories/reading.ts';
 import {
   createGuestStore,
   guestStorageKey,
@@ -396,11 +397,14 @@ export function createSync(options: SyncOptions = {}): Sync {
         if (ids.length > 0 && !store.claim(passOwner, ids, volatile)) {
           return failed('storage', false);
         }
+        if (ids.length > 0) carryGuestStories(passOwner);
         emit();
         visitor = queueGuest(passOwner);
         if (!visitor.readable) return failed('storage', false);
       }
       store.releaseClaims(guest.onDevice);
+      // A conta que já tem a posse dos eventos do visitante é a dona das marcas também.
+      if (visitor.mine.length > 0) carryGuestStories(passOwner);
 
       const fromGuest = visitor.mine.length > 0;
       let sent = (

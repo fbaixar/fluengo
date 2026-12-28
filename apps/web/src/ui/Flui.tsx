@@ -30,6 +30,7 @@ export function Flui({ pose, greeting = 'Oi!', src = poses[pose] }: Props) {
       aria-label="Interagir com o Flui"
       onClick={(event) => {
         setHello(true);
+        if (event.currentTarget.closest('.still')) return;
         gesture(
           event.currentTarget,
           [

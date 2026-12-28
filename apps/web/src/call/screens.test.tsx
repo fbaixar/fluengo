@@ -158,6 +158,19 @@ describe('tela da chamada', () => {
     online.mockRestore();
   });
 
+  it('toque duplo em Ligar de novo não encerra a chamada nova', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    open('/conversa');
+    await talkAndHangUp();
+    fireEvent.click(screen.getByRole('button', { name: 'Ligar de novo' }));
+    // No celular, o segundo toque cai em Encerrar, que ocupa o mesmo lugar.
+    fireEvent.click(screen.getByRole('button', { name: 'Encerrar' }));
+    expect(screen.queryByRole('button', { name: 'Ligar de novo' })).toBeNull();
+    await vi.advanceTimersByTimeAsync(1000);
+    fireEvent.click(screen.getByRole('button', { name: 'Encerrar' }));
+    expect(screen.getByRole('button', { name: 'Ligar de novo' })).toBeTruthy();
+  });
+
   it('sem internet avisa antes de ligar e libera quando a rede volta', async () => {
     const online = vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
     open('/conversa');

@@ -1,0 +1,12 @@
+/* Entrada curta entre telas: só transform e opacity, e sem atrasar o toque. */
+@media (prefers-reduced-motion: no-preference) {
+  main {
+    animation: screen-enter 170ms ease-out both;
+  }
+}
+@keyframes screen-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}

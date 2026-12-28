@@ -90,7 +90,9 @@ export function conversationRoutes(
 ) {
   const { config, catalog, provider, now } = options;
   const settings = config.conversation;
-  const reserve = createLimits(settings, now);
+  const { reserve, settled } = createLimits(settings, now);
+  /** Quanto o resumo espera o turno que foi cancelado ao encerrar. */
+  const cancelWaitMs = 5000;
   const route = { bodyLimit: 64 * 1024 };
 
   app.addHook('onRequest', async (_request, reply) => {
@@ -119,6 +121,11 @@ export function conversationRoutes(
       levels: catalog.course(body.course)?.body.course.levels ?? ['pre-a1', 'a1'],
       messages: body.messages,
     };
+    // Encerrar enquanto o Flui pensa: o resumo pode chegar antes de o turno cancelado liberar a
+    // chamada. Espera uma vez, com prazo.
+    if (kind === 'summary') await settled(body.callId, cancelWaitMs);
+    // Quem pediu já foi embora: não gasta o resumo da chamada.
+    if (reply.raw.destroyed) throw new HttpError('UNAVAILABLE');
     const slot = reserve(kind, body.callId, ipKey(request.ip));
 
     // Desiste por tempo, ou quando quem pediu fecha a conexão.

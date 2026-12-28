@@ -91,6 +91,11 @@ export function CallView({ call }: { call: Call }) {
   const { phase, caption, suggestion, notice } = state;
   const typing = phase === 'typing';
   useScreenAwake(phase !== 'ended');
+  // No celular Encerrar fica onde estava Ligar de novo: o segundo toque de um toque duplo não vale.
+  const [openedAt] = useState(Date.now);
+  const hangUp = () => {
+    if (Date.now() - openedAt >= 600) call.hangUp();
+  };
   const text = useRef<HTMLDivElement>(null);
   // Fala nova começa a ser lida do começo.
   useEffect(() => {
@@ -222,7 +227,7 @@ export function CallView({ call }: { call: Call }) {
         {toggle('Mais devagar', state.slow, call.toggleSlow)}
         {toggle('Tradução', translated, () => setTranslated(!translated))}
         {toggle('Mudo', state.muted, call.toggleMute)}
-        <button type="button" className="call-end" onClick={call.hangUp}>
+        <button type="button" className="call-end" onClick={hangUp}>
           Encerrar
         </button>
       </div>
