@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { CourseDetail } from '@fluengo/contracts';
 import { api } from '../api/client.ts';
 import { catalog } from './cache.ts';
@@ -6,11 +6,19 @@ import { catalog } from './cache.ts';
 type Unit = CourseDetail['units'][number];
 const path = (id: string) => '/api/lessons/' + encodeURIComponent(id);
 export function Downloads({ unit, course }: { unit: Unit | undefined; course: string }) {
-  if (!unit || !('caches' in window) || !('serviceWorker' in navigator)) return null;
+  if (!import.meta.env.PROD || !unit || !('caches' in window) || !('serviceWorker' in navigator))
+    return null;
   return <UnitFiles key={unit.id} unit={unit} course={course} />;
 }
 
 function UnitFiles({ unit, course }: { unit: Unit; course: string }) {
+  const [controlled, setControlled] = useState(!!navigator.serviceWorker.controller);
+  useEffect(() => {
+    const check = () => setControlled(!!navigator.serviceWorker.controller);
+    navigator.serviceWorker.addEventListener('controllerchange', check);
+    check();
+    return () => navigator.serviceWorker.removeEventListener('controllerchange', check);
+  }, []);
   const [saved, setSaved] = useState<number[]>([]);
   const [bytes, setBytes] = useState(0);
   const [busy, setBusy] = useState(false);
@@ -32,6 +40,12 @@ function UnitFiles({ unit, course }: { unit: Unit; course: string }) {
   useEffect(() => {
     void inspect().catch(() => setNotice('Armazenamento indisponível.'));
   }, [unit]);
+  if (!controlled)
+    return (
+      <p className="ff-note" role="status">
+        Downloads indisponíveis até a instalação terminar. Confira a conexão e o espaço livre.
+      </p>
+    );
   async function change(remove: boolean) {
     setBusy(true);
     setNotice('');
