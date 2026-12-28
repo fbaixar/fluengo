@@ -321,6 +321,10 @@ test('flui', async ({ p }) => {
   p.on('requestfinished', (r) => {
     if (r === initial?.request()) finished = true;
   });
+  let failed;
+  p.on('requestfailed', (r) => {
+    if (r === initial?.request()) failed = r.failure()?.errorText ?? 'falhou';
+  });
   p.on('response', (r) => {
     if (r.url().endsWith('/api/flui')) initial ??= r;
   });
@@ -336,12 +340,16 @@ test('flui', async ({ p }) => {
       () => false,
     );
   const complete = p.waitForEvent('requestfinished', (r) => r.url().endsWith('/api/flui?controle'));
-  await p.evaluate(async () => {
-    await (
-      await fetch('/api/flui?controle', { headers: { 'x-fluengo-expected-user': 'guest' } })
-    ).json();
+  const status = await p.evaluate(async () => {
+    const response = await fetch('/api/flui?controle', {
+      headers: { 'x-fluengo-expected-user': 'guest' },
+    });
+    await response.json();
+    return response.status;
   });
+  assert.equal(status, 200);
   await complete;
+  assert.equal(failed, undefined, 'A resposta inicial de /api/flui falhou');
   assert.equal(firstDone, false, 'Rever falha conhecida F1: resposta inicial terminou');
   console.log('XFAIL F1: GET /api/flui sem requestfinished');
 });
