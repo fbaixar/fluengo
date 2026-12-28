@@ -23,9 +23,9 @@ cat $report
 cat $report >>"$GITHUB_STEP_SUMMARY"
 
 # A versão de teste abre pedindo o servidor.
-gradle -p $project --no-daemon :app:assembleTeste
+gradle -p $project --no-daemon :app:assemblePrevia
 adb uninstall app.fluengo >/dev/null || true
-adb install $project/app/build/outputs/apk/teste/app-teste.apk
+adb install $project/app/build/outputs/apk/previa/app-previa.apk
 adb shell am start -W -n app.fluengo/.MainActivity >/dev/null
 sleep 5
 adb shell uiautomator dump /sdcard/tela.xml >/dev/null

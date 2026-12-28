@@ -43,7 +43,7 @@ Resposta, conclusão, XP de visitante e andamento da lição são gravados numa 
 
 ## Servidor na versão de teste
 
-A variante `teste` (o APK que o CI publica) pede o endereço na primeira abertura, aceita só `https`, confere `/health`, guarda no aparelho e permite trocar em Conta. Cada servidor tem conta, token e fila separados. A tela e os textos existem só em `app/src/teste`; a versão de publicação usa o endereço da compilação e o CI confere que a tela não vai nela.
+A variante `previa` (o APK que o CI publica) pede o endereço na primeira abertura, aceita só `https`, confere `/health`, guarda no aparelho e permite trocar em Conta. Cada servidor tem conta, token e fila separados. A tela e os textos existem só em `app/src/previa`; a versão de publicação usa o endereço da compilação e o CI confere que a tela não vai nela.
 
 ## Rolagem da trilha
 

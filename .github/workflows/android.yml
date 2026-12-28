@@ -63,28 +63,28 @@ jobs:
           grep -q 'tests="1" skipped="0" failures="0" errors="0"' "$result"
       # Nenhum endereço de servidor entra aqui: a versão de teste pede no aparelho.
       - name: APKs otimizados (teste e publicação)
-        run: gradle -p apps/android --no-daemon :app:assembleTeste :app:assembleRelease
+        run: gradle -p apps/android --no-daemon :app:assemblePrevia :app:assembleRelease
       - name: A tela do servidor só existe na versão de teste
         run: |
           out=apps/android/app/build/outputs/apk
           aapt=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -n 1)
           has() { "$aapt" dump resources "$1" | grep -q 'string/server_title'; }
           code() { unzip -p "$1" 'classes*.dex' | grep -aq "$2"; }
-          has $out/teste/app-teste.apk
-          code $out/teste/app-teste.apk '/health'
-          code $out/teste/app-teste.apk 'server.url'
+          has $out/previa/app-previa.apk
+          code $out/previa/app-previa.apk '/health'
+          code $out/previa/app-previa.apk 'server.url'
           if has $out/release/app-release.apk; then exit 1; fi
           if code $out/release/app-release.apk '/health'; then exit 1; fi
           if code $out/release/app-release.apk 'server.url'; then exit 1; fi
       - name: Tamanho do APK (limite de 15 MB)
         run: |
-          size=$(stat -c %s apps/android/app/build/outputs/apk/teste/app-teste.apk)
+          size=$(stat -c %s apps/android/app/build/outputs/apk/previa/app-previa.apk)
           echo "APK de teste: $size bytes" | tee -a "$GITHUB_STEP_SUMMARY"
           test "$size" -lt 15728640
       - uses: actions/upload-artifact@v7
         with:
           name: fluengo-apk
-          path: apps/android/app/build/outputs/apk/teste/app-teste.apk
+          path: apps/android/app/build/outputs/apk/previa/app-previa.apk
           if-no-files-found: error
           retention-days: 5
       - uses: actions/upload-artifact@v7

@@ -6,12 +6,12 @@ Desenho e decisões em [docs/android.md](../../docs/android.md). Projeto Gradle 
 
 O workflow **Android** (`.github/workflows/android.yml`) roda em cada PR que mexe aqui, nos contratos ou nas regras.
 
-O artefato `fluengo-apk` é a **versão de teste** (`app-teste.apk`): otimizada como a de publicação, mas pede o endereço do seu servidor na primeira abertura. Nenhum endereço passa pelo GitHub.
+O artefato `fluengo-apk` é a **versão de teste** (`app-previa.apk`): otimizada como a de publicação, mas pede o endereço do seu servidor na primeira abertura. Nenhum endereço passa pelo GitHub.
 
 ## Instalar no celular
 
-1. Na página da execução, baixe o artefato `fluengo-apk` (dura 5 dias) e extraia o `app-teste.apk`.
-2. No celular (Android 8 ou mais novo), abra o arquivo e autorize a instalação dessa origem; ou, com depuração USB, `adb install -r app-teste.apk`.
+1. Na página da execução, baixe o artefato `fluengo-apk` (dura 5 dias) e extraia o `app-previa.apk`.
+2. No celular (Android 8 ou mais novo), abra o arquivo e autorize a instalação dessa origem; ou, com depuração USB, `adb install -r app-previa.apk`.
 3. Informe o endereço `https` do servidor. O aplicativo confere `/health` antes de guardar. O certificado precisa ser de uma autoridade que o Android já aceita; certificado próprio não funciona. Para trocar depois, use Conta → Trocar o servidor.
 
 O APK é assinado com a chave de depuração da máquina que o gerou, que muda a cada execução: para instalar por cima de outro, desinstale antes (o que não foi enviado se perde). Não serve para a Play Store.
