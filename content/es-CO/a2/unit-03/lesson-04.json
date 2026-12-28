@@ -62,13 +62,13 @@
         },
         {
           "speaker": "Empleado",
-          "target": "Lo siento. ¿Ya salió el próximo bus?",
-          "pt": "Sinto muito. O próximo ônibus já saiu?"
+          "target": "Lo siento. El bus a Pasto ya salió hace diez minutos.",
+          "pt": "Sinto muito. O ônibus para Pasto já saiu há dez minutos."
         },
         {
           "speaker": "Marta",
-          "target": "Sí, ya salió hace diez minutos. Me quedé varada.",
-          "pt": "Sim, já saiu há dez minutos. Fiquei presa."
+          "target": "¿Y ahora qué hago? Me quedé varada.",
+          "pt": "E agora o que eu faço? Fiquei presa."
         },
         {
           "speaker": "Empleado",
@@ -137,18 +137,18 @@
           "pt": "a plataforma"
         }
       ],
-      "hint": "Pense no que Marta perdeu e no que o atendente consulta.",
+      "hint": "Pense no que Marta perdeu, no horário do ônibus e no que ela precisa para embarcar.",
       "explain": "Perdí la conexión é o problema; el próximo bus e ya salió falam do horário; el pasaje é o documento da viagem; la plataforma é o ponto de embarque."
     },
     {
       "id": "s03",
       "type": "listen",
-      "target": "Perdí la conexión porque el próximo bus ya salió hace diez minutos. ¿Me puede conseguir un lugar? El cambio es sin costo.",
+      "target": "Perdí la conexión porque mi bus ya salió hace diez minutos. ¿Me puede conseguir un lugar? El cambio es sin costo.",
       "prompt": "O que aconteceu e qual é a condição da troca?",
       "options": [
         {
           "id": "a",
-          "text": "Perdeu a conexão porque o próximo ônibus já saiu; a troca é sem custo"
+          "text": "Perdeu a conexão porque o meu ônibus já saiu; a troca é sem custo"
         },
         {
           "id": "b",
@@ -161,7 +161,7 @@
       ],
       "answerId": "a",
       "hint": "Ya salió hace diez minutos explica o motivo; sin costo diz a condição.",
-      "explain": "El próximo bus ya salió hace diez minutos explica a conexão perdida, e el cambio es sin costo diz que a troca não tem custo."
+      "explain": "Mi bus ya salió hace diez minutos explica a conexão perdida, e el cambio es sin costo diz que a troca não tem custo."
     },
     {
       "id": "s04",
@@ -188,21 +188,19 @@
     {
       "id": "s05",
       "type": "order",
-      "pt": "O próximo ônibus já saiu há dez minutos.",
+      "pt": "Meu ônibus já saiu há dez minutos.",
       "tokens": [
         "diez",
         "bus",
         "salió",
-        "próximo",
+        "mi",
         "hace",
         "ya",
-        "el",
         "minutos"
       ],
       "answers": [
         [
-          "el",
-          "próximo",
+          "mi",
           "bus",
           "ya",
           "salió",
@@ -216,26 +214,25 @@
           "hace",
           "diez",
           "minutos",
-          "el",
-          "próximo",
+          "mi",
           "bus"
         ]
       ],
-      "hint": "Ya salió pode abrir a frase ou completar o sujeito el próximo bus.",
-      "explain": "El próximo bus ya salió hace diez minutos é a ordem mais comum. Também é natural começar por ya salió hace diez minutos."
+      "hint": "Ya salió pode abrir a frase ou completar o sujeito mi bus.",
+      "explain": "Mi bus ya salió hace diez minutos é a ordem mais comum. Também é natural começar por ya salió hace diez minutos."
     },
     {
       "id": "s06",
       "type": "type",
-      "pt": "Desculpe, o próximo ônibus já saiu. Tem outro?",
+      "pt": "Desculpe, meu ônibus já saiu. Tem outro?",
       "accepted": [
-        "Disculpe, el próximo bus ya salió. ¿Hay otro?",
-        "Disculpe, el próximo bus ya salió. ¿Hay otro bus?",
-        "Perdón, el próximo bus ya salió. ¿Hay otro?",
-        "Perdón, el próximo bus ya salió. ¿Hay otro bus?"
+        "Disculpe, mi bus ya salió. ¿Hay otro?",
+        "Disculpe, mi bus ya salió. ¿Hay otro bus?",
+        "Perdón, mi bus ya salió. ¿Hay otro?",
+        "Perdón, mi bus ya salió. ¿Hay otro bus?"
       ],
-      "hint": "Use disculpe, el próximo bus ya salió e ¿hay otro...?",
-      "explain": "El próximo bus ya salió conta o problema; ¿Hay otro? pergunta pela alternativa."
+      "hint": "Use disculpe, mi bus ya salió e ¿hay otro...?",
+      "explain": "Mi bus ya salió conta o problema; ¿Hay otro? pergunta pela alternativa."
     },
     {
       "id": "s07",
@@ -320,13 +317,11 @@
       "type": "type",
       "pt": "Se eu preferir, posso pedir o reembolso, mas tenho que esperar cinco dias.",
       "accepted": [
-        "Si prefiero, puedo pedir el reembolso, pero tengo que esperar cinco días.",
         "Si lo prefiero, puedo pedir el reembolso, pero tengo que esperar cinco días.",
-        "Si prefiero, puedo pedir el reembolso, aunque tengo que esperar cinco días.",
         "Si lo prefiero, puedo pedir el reembolso, aunque tengo que esperar cinco días."
       ],
-      "hint": "Use si prefiero, puedo pedir el reembolso e pero tengo que esperar.",
-      "explain": "Si prefiero... apresenta a condição; puedo pedir el reembolso é a opção, e pero tengo que esperar cinco días aponta o prazo."
+      "hint": "Use si lo prefiero, puedo pedir el reembolso e pero tengo que esperar.",
+      "explain": "Si lo prefiero... apresenta a condição; puedo pedir el reembolso é a opção, e pero tengo que esperar cinco días aponta o prazo."
     },
     {
       "id": "s12",
@@ -338,8 +333,8 @@
     {
       "id": "s13",
       "type": "speak",
-      "target": "Disculpe, perdí la conexión porque el próximo bus ya salió. ¿Me puede conseguir un lugar en otro bus? ¿El cambio es sin costo?",
-      "pt": "Desculpe, perdi a conexão porque o próximo ônibus já saiu. Você pode me conseguir um lugar em outro ônibus? A troca é sem custo?",
+      "target": "Disculpe, perdí la conexión porque mi bus ya salió. ¿Me puede conseguir un lugar en otro bus? ¿El cambio es sin costo?",
+      "pt": "Desculpe, perdi a conexão porque meu ônibus já saiu. Você pode me conseguir um lugar em outro ônibus? A troca é sem custo?",
       "hint": "Conte o problema com calma e faça as duas perguntas finais.",
       "explain": "Perdí la conexión porque... explica o problema, ¿Me puede conseguir un lugar...? pede a alternativa e ¿El cambio es sin costo? confirma o custo."
     }
