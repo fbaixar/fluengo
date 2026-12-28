@@ -9,6 +9,7 @@ import { createStore } from './account/store.ts';
 import { buildApp } from './app.ts';
 import { emptyCatalog, type Catalog } from './catalog.ts';
 import { loadConfig } from './config.ts';
+import type { ConversationProvider } from './conversation/provider.ts';
 import { openDatabase, type Database } from './db/client.ts';
 import type { Mail } from './mail.ts';
 
@@ -107,6 +108,7 @@ export interface TestAppOptions {
   env?: Record<string, string>;
   database?: TestDatabase;
   catalog?: Catalog;
+  conversation?: ConversationProvider;
   logStream?: { write(line: string): void };
 }
 
@@ -121,6 +123,7 @@ export async function startTestApp(options: TestAppOptions = {}) {
     db,
     mailer: { send: async (mail) => void mails.push(mail) },
     catalog: options.catalog ?? emptyCatalog(),
+    ...(options.conversation ? { conversation: options.conversation } : {}),
     now: () => new Date(Date.now() + offset),
     ...(options.logStream ? { logger: { level: 'trace', stream: options.logStream } } : {}),
   });
