@@ -16,10 +16,14 @@ interface KeyValue {
     fun get(key: String): String?
     fun put(key: String, value: String?)
     fun keys(prefix: String): List<String>
+
+    /** Várias mudanças; `null` apaga. */
+    fun commit(changes: Map<String, String?>) = changes.forEach { (key, value) -> put(key, value) }
 }
 
-class MemoryKeyValue : KeyValue {
-    private val map = sortedMapOf<String, String>()
+class MemoryKeyValue(initial: Map<String, String> = emptyMap()) : KeyValue {
+    private val map = initial.toSortedMap()
+    fun snapshot(): Map<String, String> = map.toMap()
     override fun get(key: String) = map[key]
     override fun put(key: String, value: String?) {
         if (value == null) map.remove(key) else map[key] = value

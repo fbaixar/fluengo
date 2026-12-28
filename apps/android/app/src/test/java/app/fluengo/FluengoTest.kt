@@ -27,7 +27,9 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** A API de mentira: guarda os pedidos e responde o que o teste mandar. */
-private class FakeServer : Transport {
+internal class FakeServer : Transport {
+    var account = "u1"
+    private fun user() = """{"id":"$account","email":"$account@example.com","role":"user"}"""
     val requests = mutableListOf<HttpRequest>()
     var offline = false
     var syncStatus = 200
@@ -38,8 +40,8 @@ private class FakeServer : Transport {
         if (offline) throw IOException("sem rede")
         val path = request.url.removePrefix("https://api.test").substringBefore('?')
         return when ("${request.method} $path") {
-            "POST /session" -> HttpResponse(200, """{"user":$USER,"token":"tok","deviceToken":"dev"}""")
-            "GET /session" -> HttpResponse(200, """{"user":${if (userAlive) USER else "null"}}""")
+            "POST /session" -> HttpResponse(200, """{"user":${user()},"token":"tok-$account","deviceToken":"dev"}""")
+            "GET /session" -> HttpResponse(200, """{"user":${if (userAlive) user() else "null"}}""")
             "DELETE /session" -> HttpResponse(204, "")
             "POST /grade/speech" -> HttpResponse(200, """{"result":"correct"}""")
             "POST /progress/sync" -> if (syncStatus != 200) {
@@ -57,7 +59,6 @@ private class FakeServer : Transport {
     fun syncs() = requests.filter { it.url.endsWith("/progress/sync") }
 
     companion object {
-        const val USER = """{"id":"u1","email":"ana@example.com","role":"user"}"""
         fun body(request: HttpRequest): JsonObject = Json.parseToJsonElement(request.body!!).jsonObject
         fun events(request: HttpRequest) = body(request).getValue("events").jsonArray.map { it.jsonObject }
     }
@@ -127,7 +128,7 @@ class FluengoTest {
 
         val sync = server.syncs().single()
         assertEquals("u1", sync.headers["x-fluengo-expected-user"])
-        assertEquals("Bearer tok", sync.headers["Authorization"])
+        assertEquals("Bearer tok-u1", sync.headers["Authorization"])
         val body = FakeServer.body(sync)
         assertTrue(body.getValue("guest").jsonPrimitive.boolean)
         assertEquals("America/Sao_Paulo", body.getValue("timeZone").jsonPrimitive.content)
