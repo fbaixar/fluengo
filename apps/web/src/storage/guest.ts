@@ -371,7 +371,41 @@ export function createGuestStore(
     add(event, { command: event });
     if (pending.delete(eventPrefix + event.eventId)) throw new Refused('NOT_SAVED');
   }
+  /** Lição em andamento de quem estuda; `null` é o visitante. Ninguém vê a de outra conta. */
+  function lessons(owner: string | null) {
+    const prefix = owner ? `${sessionPrefix}@${encodeURIComponent(owner)}.` : sessionPrefix;
+    return {
+      session(lessonId: string): unknown {
+        flush();
+        try {
+          return JSON.parse(get(prefix + lessonId) ?? 'null') ?? undefined;
+        } catch {
+          return undefined;
+        }
+      },
+      saveSession: (session: LessonSession) =>
+        put(prefix + session.lessonId, JSON.stringify(session)),
+      clearSession: (lessonId: string) => put(prefix + lessonId, null),
+    };
+  }
+  const guestSessionKeys = () =>
+    keys(sessionPrefix).filter((key) => !key.startsWith(`${sessionPrefix}@`));
+
   return {
+    lessons,
+
+    /** A lição começada como visitante passa à conta que entra; a que ela já tinha vale mais. */
+    adoptLessons(owner: string) {
+      const mine = lessons(owner);
+      for (const key of guestSessionKeys()) {
+        const value = get(key);
+        const lessonId = key.slice(sessionPrefix.length);
+        if (value !== null && mine.session(lessonId) === undefined)
+          put(`${sessionPrefix}@${encodeURIComponent(owner)}.${lessonId}`, value);
+        put(key, null);
+      }
+    },
+
     /** `false` quando o progresso só existe enquanto a página estiver aberta. */
     saved() {
       flush();
@@ -388,17 +422,7 @@ export function createGuestStore(
     },
     setCourse: (course: CourseId) => put(guestStorageKey, JSON.stringify({ course })),
 
-    session(lessonId: string): unknown {
-      flush();
-      try {
-        return JSON.parse(get(sessionPrefix + lessonId) ?? 'null') ?? undefined;
-      } catch {
-        return undefined;
-      }
-    },
-    saveSession: (session: LessonSession) =>
-      put(sessionPrefix + session.lessonId, JSON.stringify(session)),
-    clearSession: (lessonId: string) => put(sessionPrefix + lessonId, null),
+    ...lessons(null),
 
     recordAnswer(event: LessonEvent & { stepId: string; answer: Answer }) {
       add({ kind: 'answer', ...stamp(), ...event });
@@ -535,7 +559,7 @@ export function createGuestStore(
         const record = parseRecord(get(key));
         if (record && !record.event) put(key, null);
       }
-      for (const key of [...keys(sessionPrefix), ...keys(goalPrefix)]) put(key, null);
+      for (const key of [...guestSessionKeys(), ...keys(goalPrefix)]) put(key, null);
     },
     syncBatches(zone: string = timeZone()) {
       const all = events();

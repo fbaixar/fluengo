@@ -17,7 +17,13 @@ export function NestPage() {
   const { resource, retry, refresh } = useResource(`nest:${source.owner}`, () => source.flui());
   useSynced(() => void refresh());
   const then = async (action: Promise<void>) => {
-    await action;
+    try {
+      await action;
+    } catch (error) {
+      // Sem resposta, pode ter valido: busca o estado antes de a pessoa tentar de novo.
+      void refresh();
+      throw error;
+    }
     await refresh();
   };
   const course = guestStore.course();
@@ -50,7 +56,13 @@ export function ShopPage() {
   useSynced(() => void refresh());
   const [, setNamed] = useState(0);
   const then = async (action: Promise<void>) => {
-    await action;
+    try {
+      await action;
+    } catch (error) {
+      // Sem resposta, pode ter valido: busca o estado antes de a pessoa tentar de novo.
+      void refresh();
+      throw error;
+    }
     await refresh();
   };
   return (

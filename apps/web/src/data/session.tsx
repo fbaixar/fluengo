@@ -1,7 +1,16 @@
 // Quem está usando. O cookie de sessão é `HttpOnly`; no aparelho fica só o id, para o visitante
 // não precisar perguntar nada à API e para quem tem conta continuar sendo reconhecido sem rede.
 import type { User } from '@fluengo/contracts';
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import {
+  createContext,
+  Fragment,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react';
 import { api } from '../api/client.ts';
 import { guestStore } from '../storage/guest.ts';
 import type { Sync } from '../sync/index.ts';
@@ -10,12 +19,15 @@ import { deviceSync } from './sync.ts';
 
 const key = 'fluengo.user';
 
+/** `true` quando ficou gravado: é o que as outras abas passam a ver. */
 function remember(id: string | null) {
   try {
     if (id) localStorage.setItem(key, id);
     else localStorage.removeItem(key);
+    return true;
   } catch {
     // Sem armazenamento, a conta vale só nesta página.
+    return false;
   }
 }
 function remembered() {
@@ -77,14 +89,22 @@ export function SessionProvider({
 }) {
   const [userId, setUserId] = useState(remembered);
   const [user, setUser] = useState<User>();
+  /** Muda quando outra aba troca a conta: as telas são montadas de novo. */
+  const [switched, setSwitched] = useState(0);
+  /** A conta desta aba agora, mesmo antes de a tela redesenhar. */
+  const owner = useRef(userId);
+  const stored = useRef(userId !== null);
   const signIn = (next: User) => {
     carryStage(next.id);
+    if (owner.current === null) guestStore.adoptLessons(next.id);
+    owner.current = next.id;
     sync.setAccount(next.id);
-    remember(next.id);
+    stored.current = remember(next.id);
     setUserId(next.id);
     setUser(next);
   };
   const signOut = () => {
+    owner.current = null;
     sync.setAccount(null);
     forgetSent();
     remember(null);
@@ -98,16 +118,47 @@ export function SessionProvider({
     if (!id) return;
     // Sem resposta (sem rede), continua como estava.
     api.session().then(
-      (current) => (current.user ? signIn(current.user) : signOut()),
+      (current) => {
+        if (owner.current !== id) return;
+        if (current.user) signIn(current.user);
+        else signOut();
+      },
       () => {},
     );
     // Só na abertura do site.
   }, []);
-  const source = useMemo(
-    () => (userId ? accountSource(api, sync, userId) : guestSource(guestStore)),
-    [userId, sync],
-  );
+  useEffect(() => {
+    function changed(event: StorageEvent) {
+      if (event.key !== key && event.key !== null) return;
+      const next = remembered();
+      if (next === owner.current) return;
+      owner.current = next;
+      stored.current = next !== null;
+      sync.setAccount(next);
+      setUserId(next);
+      setUser(undefined);
+      setSwitched((n) => n + 1);
+      if (next) {
+        api.session().then(
+          (current) => {
+            if (current.user && current.user.id === owner.current) setUser(current.user);
+          },
+          () => {},
+        );
+      }
+    }
+    window.addEventListener('storage', changed);
+    return () => window.removeEventListener('storage', changed);
+  }, [sync]);
+  const source = useMemo(() => {
+    if (!userId) return guestSource(guestStore);
+    // A gravação da outra aba já vale antes de o aviso chegar aqui.
+    const mine = () => owner.current === userId && (!stored.current || remembered() === userId);
+    return accountSource(api, sync, userId, undefined, mine);
+  }, [userId, sync]);
   return (
-    <Context.Provider value={{ source, user, sync, signIn, signOut }}>{children}</Context.Provider>
+    <Context.Provider value={{ source, user, sync, signIn, signOut }}>
+      <Fragment key={switched}>{children}</Fragment>
+    </Context.Provider>
   );
 }

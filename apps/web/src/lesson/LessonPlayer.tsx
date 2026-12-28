@@ -29,7 +29,7 @@ interface Props {
   detail: CourseDetail;
   store: GuestStore;
   /** Para onde vão respostas e conclusão; sem ela, o registro do visitante. */
-  record?: Pick<Source, 'recordAnswer' | 'completeLesson'>;
+  record?: Pick<Source, 'recordAnswer' | 'completeLesson' | 'lessons'>;
 }
 
 export function LessonPlayer({
@@ -41,7 +41,7 @@ export function LessonPlayer({
 }: Props) {
   const course = detail.course.id;
   const [session, setSession] = useState(() =>
-    resumeSession(lesson, version, store.session(lesson.id)),
+    resumeSession(lesson, version, record.lessons.session(lesson.id)),
   );
   const [feedback, setFeedback] = useState<{ stepId: string; kind: Feedback }>();
   const [reward, setReward] = useState<{ xpAwarded?: number; saved: boolean }>();
@@ -86,8 +86,8 @@ export function LessonPlayer({
           vocabulary: lesson.vocabulary,
         }),
       );
-      store.clearSession(lesson.id);
-    } else store.saveSession(next.session);
+      record.lessons.clearSession(lesson.id);
+    } else record.lessons.saveSession(next.session);
     setSession(next.session);
     if (next.feedback === 'seen' || next.feedback === 'skipped') setScreen((n) => n + 1);
     else {
