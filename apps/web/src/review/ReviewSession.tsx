@@ -1,3 +1,4 @@
+import { copy } from '../language/messages/review.ts';
 import {
   useCallback,
   useEffect,
@@ -132,7 +133,7 @@ function resultCopy(item: ReviewItem, outcome: ReviewGrade) {
     return {
       className: 'fr-right',
       icon: '✓',
-      title: 'Acerto!',
+      title: copy().acerto,
       text: `“${item.target}” significa “${item.pt}”.`,
     };
   }
@@ -140,27 +141,25 @@ function resultCopy(item: ReviewItem, outcome: ReviewGrade) {
     return {
       className: 'fr-accent',
       icon: '!',
-      title: 'Quase!',
-      text: `Só faltou o acento: “${item.target}”. “${item.target}” significa “${item.pt}”.`,
+      title: copy().quase,
+      text: copy().soFaltouOAcentoSignifica(item.target, item.target, item.pt),
     };
   }
   return {
     className: 'fr-wrong',
     icon: '×',
-    title: 'Ainda não',
-    text: `A resposta certa é “${item.target}”. “${item.target}” significa “${item.pt}”.`,
+    title: copy().aindaNao,
+    text: copy().aRespostaCertaESignifica(item.target, item.target, item.pt),
   };
 }
 
 function failureCopy(entry: PendingEntry): string {
   if (entry.failure === 'offline') {
     return entry.held
-      ? 'Sua resposta está guardada para enviar depois.'
-      : 'Não foi possível salvar sua resposta no aparelho. Tente de novo quando a conexão voltar.';
+      ? copy().suaRespostaEstaGuardadaParaEnviar
+      : copy().naoFoiPossivelSalvarSuaResposta;
   }
-  return entry.held
-    ? 'Não deu para enviar agora. Sua resposta está guardada.'
-    : 'Não deu para enviar nem salvar sua resposta no aparelho. Tente de novo.';
+  return entry.held ? copy().naoDeuParaEnviarAgoraSua : copy().naoDeuParaEnviarNemSalvar;
 }
 
 export function ReviewSession({
@@ -459,7 +458,10 @@ export function ReviewSession({
     if (!item || phase === 'result' || answeredRef.current.has(item.itemId)) return;
     const text = draft.input;
     if (text.trim() === '') {
-      setState((current) => ({ ...current, draft: { ...draft, notice: 'Digite uma resposta.' } }));
+      setState((current) => ({
+        ...current,
+        draft: { ...draft, notice: copy().digiteUmaResposta },
+      }));
       return;
     }
     const outcome = gradeReview(text, item);
@@ -499,7 +501,7 @@ export function ReviewSession({
   };
   const offlineNotice = !isOnline ? (
     <p className="fr-offline" role="status">
-      Você está sem conexão. Pode responder e tentar enviar depois.
+      {copy().voceEstaSemConexaoPodeResponder}
     </p>
   ) : null;
 
@@ -518,23 +520,21 @@ export function ReviewSession({
       <section className="fr-review" aria-labelledby={titleId}>
         {offlineNotice}
         <div className="fr-head">
-          <p className="fr-kicker">Revisão do dia</p>
+          <p className="fr-kicker">{copy().revisaoDoDia}</p>
           <h2 id={titleId} ref={headingRef} tabIndex={-1} className="fr-title">
-            {pendingCount === 0 ? 'Nada para revisar hoje' : 'Respostas aguardando envio'}
+            {pendingCount === 0 ? copy().nadaParaRevisarHoje : copy().respostasAguardandoEnvio}
           </h2>
         </div>
         {pendingCount === 0 ? (
-          <p className="fr-text">
-            Você está em dia. Volte amanhã ou faça uma lição para continuar praticando.
-          </p>
+          <p className="fr-text">{copy().voceEstaEmDiaVolteAmanha}</p>
         ) : (
           <div className="fr-pending" role="status">
             <p>
               {pendingCount === 1
-                ? '1 resposta aguardando envio.'
-                : `${pendingCount} respostas aguardando envio.`}
+                ? copy().respostaAguardandoEnvio
+                : copy().totalPendente(pendingCount)}
             </p>
-            {pendingBusy && <p>Enviando sua resposta...</p>}
+            {pendingBusy && <p>{copy().enviandoSuaResposta}</p>}
             {!pendingBusy && failedMessages.map((message) => <p key={message}>{message}</p>)}
             <button
               type="button"
@@ -542,14 +542,14 @@ export function ReviewSession({
               onClick={retryAll}
               disabled={pendingBusy}
             >
-              {pendingBusy ? 'Enviando...' : 'Tentar de novo'}
+              {pendingBusy ? copy().enviando : copy().tentarDeNovo}
             </button>
           </div>
         )}
         {onExit && (
           <div className="fr-actions">
             <button type="button" className="fr-secondary" onClick={onExit}>
-              Voltar
+              {copy().voltar}
             </button>
           </div>
         )}
@@ -576,31 +576,37 @@ export function ReviewSession({
       <section className="fr-review" aria-labelledby={titleId}>
         {offlineNotice}
         <div className="fr-head">
-          <p className="fr-kicker">Revisão do dia</p>
+          <p className="fr-kicker">{copy().revisaoDoDia}</p>
           <h2 id={titleId} ref={headingRef} tabIndex={-1} className="fr-title">
-            Revisão concluída
+            {copy().revisaoConcluida}
           </h2>
         </div>
-        <p className="fr-text">
-          Você revisou {visible.length} {visible.length === 1 ? 'palavra' : 'palavras'}.
-        </p>
+        <p className="fr-text">{copy().voceRevisou(visible.length)}</p>
         <ul className="fr-summary">
-          <li>Acertos: {correct}</li>
-          <li>Para rever: {incorrect}</li>
-          {xpAwarded > 0 && <li>XP recebido: {xpAwarded}</li>}
+          <li>
+            {copy().acertos} {correct}
+          </li>
+          <li>
+            {copy().paraRever} {incorrect}
+          </li>
+          {xpAwarded > 0 && (
+            <li>
+              {copy().xpRecebido} {xpAwarded}
+            </li>
+          )}
         </ul>
         {pendingCount > 0 && (
           <div className="fr-pending" role="status">
             <p>
               {pendingCount === 1
-                ? '1 resposta aguardando envio.'
-                : `${pendingCount} respostas aguardando envio.`}
+                ? copy().respostaAguardandoEnvio
+                : copy().totalPendente(pendingCount)}
             </p>
             {!isOnline && (
               <p>
                 {pendingUnheld
-                  ? 'Sem conexão. Parte das respostas não foi salva no aparelho.'
-                  : 'Sem conexão. Elas serão enviadas quando a conexão voltar.'}
+                  ? copy().semConexaoParteDasRespostasNao
+                  : copy().semConexaoElasSeraoEnviadasQuando}
               </p>
             )}
             <button
@@ -609,14 +615,14 @@ export function ReviewSession({
               onClick={retryAll}
               disabled={pendingBusy || !isOnline}
             >
-              {pendingBusy ? 'Enviando...' : 'Tentar enviar de novo'}
+              {pendingBusy ? copy().enviando : copy().tentarEnviarDeNovo}
             </button>
           </div>
         )}
         <div className="fr-actions">
           {onExit && (
             <button type="button" className="fr-primary" onClick={onExit}>
-              Voltar
+              {copy().voltar}
             </button>
           )}
         </div>
@@ -627,32 +633,34 @@ export function ReviewSession({
   const given = state.resultId ? state.answers[item.itemId] : undefined;
   const pending = given ? state.pending[given.eventId] : undefined;
   const response = state.responses[item.itemId];
-  const copy = given ? resultCopy(item, given.outcome) : null;
+  const feedback = given ? resultCopy(item, given.outcome) : null;
   const position = visible.indexOf(item);
   return (
     <section className="fr-review" aria-labelledby={titleId}>
       {offlineNotice}
       <div className="fr-head">
-        <p className="fr-kicker">Revisão do dia</p>
+        <p className="fr-kicker">{copy().revisaoDoDia}</p>
         <h2 id={titleId} ref={headingRef} tabIndex={-1} className="fr-title">
-          Como se diz <span lang={audienceLang}>“{item.pt}”</span>?
+          {copy().comoSeDiz} <span lang={audienceLang}>“{item.pt}”</span>?
         </h2>
         <p className="fr-meta">
-          {position + 1} de {visible.length}
+          {position + 1} {copy().de} {visible.length}
         </p>
         <progress
           className="fr-progress"
           max={visible.length}
           value={position}
-          aria-label="Progresso da revisão"
+          aria-label={copy().progressoDaRevisao}
         />
       </div>
 
       {phase !== 'result' && (
         <form className="fr-form" onSubmit={handleSubmit} noValidate>
-          <p className="fr-text">Escreva em {languageName}.</p>
+          <p className="fr-text">
+            {copy().escrevaEm} {languageName}.
+          </p>
           <label className="fr-label" htmlFor={inputId}>
-            Sua resposta em {languageName}
+            {copy().suaRespostaEm} {languageName}
           </label>
           <input
             id={inputId}
@@ -681,42 +689,45 @@ export function ReviewSession({
           )}
           {phase === 'hint' && (
             <div className="fr-feedback fr-hint" role="status">
-              <strong>Dica</strong>
+              <strong>{copy().dica}</strong>
               <p>{hintFor(item.target, audienceLang)}</p>
             </div>
           )}
           <div className="fr-actions">
             <button type="submit" className="fr-primary" onClick={handleCheckClick}>
-              {phase === 'hint' ? 'Tentar de novo' : 'Conferir'}
+              {phase === 'hint' ? copy().tentarDeNovo : copy().conferir}
             </button>
           </div>
         </form>
       )}
 
-      {phase === 'result' && copy && (
+      {phase === 'result' && feedback && (
         <>
           <div
             ref={resultRef}
             tabIndex={-1}
-            className={`fr-feedback ${copy.className}`}
+            className={`fr-feedback ${feedback.className}`}
             role="status"
           >
             <strong>
-              <span aria-hidden="true">{copy.icon} </span>
-              {copy.title}
+              <span aria-hidden="true">{feedback.icon} </span>
+              {feedback.title}
             </strong>
-            <p>{copy.text}</p>
-            <p className="fr-answer">Sua resposta: “{draft.input}”.</p>
+            <p>{feedback.text}</p>
+            <p className="fr-answer">
+              {copy().suaResposta}
+              {draft.input}”.
+            </p>
           </div>
 
           {pending?.holding && (
             <p className="fr-sending" role="status">
-              Preparando sua resposta...
+              {copy().preparandoSuaResposta}
             </p>
           )}
           {pending && !pending.holding && pending.sending && (
             <p className="fr-sending" role="status">
-              Enviando sua resposta...
+              {copy().enviandoSuaResposta}
             </p>
           )}
           {pending && !pending.holding && !pending.sending && pending.failure && (
@@ -727,19 +738,19 @@ export function ReviewSession({
                 className="fr-secondary"
                 onClick={() => send(pending.request.eventId, pending.request)}
               >
-                Tentar de novo
+                {copy().tentarDeNovo}
               </button>
             </div>
           )}
           {!pending && response && (
             <p className="fr-sent" role="status">
-              Resposta enviada.
+              {copy().respostaEnviada}
             </p>
           )}
 
           <div className="fr-actions">
             <button type="button" className="fr-primary" onClick={handleContinue}>
-              Continuar
+              {copy().continuar}
             </button>
           </div>
         </>

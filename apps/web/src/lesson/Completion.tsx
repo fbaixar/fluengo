@@ -1,3 +1,4 @@
+import { copy } from '../language/messages/lesson.ts';
 import type { Lesson } from '@fluengo/contracts';
 import { useEffect, useState, type MouseEvent } from 'react';
 import { Link } from 'react-router';
@@ -10,8 +11,7 @@ import { SyncNotice } from '../ui/SyncNotice.tsx';
 import { Title } from '../ui/Title.tsx';
 import { Footer } from './Footer.tsx';
 
-export const unsavedWarning =
-  'O progresso ainda não foi guardado neste aparelho. Se fechar ou recarregar a página, ele se perde.';
+export const unsavedWarning = () => copy().oProgressoAindaNaoFoiGuardado;
 
 /** O contador sobe com o quadro; o leitor de tela já recebe o total no rótulo. */
 function useCount(total: number) {
@@ -50,7 +50,7 @@ export function Completion({ lesson, xp, saved, courseHref, nextHref, guard }: P
       <main className="narrow activity enter">
         <div className="center finish">
           {xp !== undefined && (
-            <span className="tag" role="img" aria-label={`${xp} XP ganhos`}>
+            <span className="tag" role="img" aria-label={copy().xpGanho(xp)}>
               +{shown} XP
             </span>
           )}
@@ -75,20 +75,20 @@ export function Completion({ lesson, xp, saved, courseHref, nextHref, guard }: P
             <i />
             <i />
           </div>
-          <Title focus>Lição concluída!</Title>
+          <Title focus>{copy().licaoConcluida}</Title>
           <p>{lesson.goal}</p>
-          {xp === undefined && <SyncNotice done="Lição enviada para a sua conta." />}
-          {!saved && <p role="alert">{unsavedWarning}</p>}
+          {xp === undefined && <SyncNotice done={copy().licaoEnviadaParaASuaConta} />}
+          {!saved && <p role="alert">{unsavedWarning()}</p>}
         </div>
       </main>
       <Footer>
         {nextHref && (
           <Link className="link" to={courseHref} onClick={guard(() => {})}>
-            Voltar ao curso
+            {copy().voltarAoCurso}
           </Link>
         )}
         <Link className="btn primary" to={nextHref ?? courseHref} onClick={guard(() => {})}>
-          {nextHref ? 'Próxima lição' : 'Voltar ao curso'}
+          {nextHref ? copy().proximaLicao : copy().voltarAoCurso}
         </Link>
       </Footer>
       <Growth />

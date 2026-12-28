@@ -1,3 +1,4 @@
+import { copy } from '../language/messages/stories.ts';
 import type { StorySummary } from '@fluengo/contracts';
 import {
   audienceHtmlLang,
@@ -20,9 +21,9 @@ interface Props {
 export function StoryList({ stories, course, onOpen }: Props) {
   return (
     <main className="st-screen">
-      <Title focus={false}>Histórias</Title>
+      <Title focus={false}>{copy().historias}</Title>
       {stories.length === 0 ? (
-        <p>Ainda não há histórias neste curso. Volte em breve!</p>
+        <p>{copy().aindaNaoHaHistoriasNesteCurso}</p>
       ) : (
         <ul className="st-list">
           {stories.map((story) => {

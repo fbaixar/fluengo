@@ -1,3 +1,4 @@
+import { copy } from '../language/messages/stories.ts';
 // Uma história do começo ao fim. Sem rede: o áudio e a gravação da conclusão vêm por props.
 import type { Story } from '@fluengo/contracts';
 import { useRef, useState } from 'react';
@@ -30,9 +31,15 @@ type Delivery = 'sending' | 'saved' | 'failed';
 
 /** O sucesso só aparece depois que o envio resolve. */
 const titles: Record<Delivery, string> = {
-  sending: 'Enviando a conclusão',
-  saved: 'História concluída!',
-  failed: 'Conclusão não guardada',
+  get sending() {
+    return copy().enviandoAConclusao;
+  },
+  get saved() {
+    return copy().historiaConcluida;
+  },
+  get failed() {
+    return copy().conclusaoNaoGuardada;
+  },
 };
 
 function Reader({
@@ -84,7 +91,7 @@ function Reader({
     <main className="st-screen">
       <div className="st-top">
         <button type="button" className="st-link" onClick={onExit}>
-          Sair da história
+          {copy().sairDaHistoria}
         </button>
         <span className="st-meta" lang={targetHtmlLang(course)}>
           {story.title.target}
@@ -92,14 +99,14 @@ function Reader({
       </div>
       <progress
         className="st-progress"
-        aria-label="Cenas lidas"
+        aria-label={copy().cenasLidas}
         max={story.scenes.length}
         value={delivery ? story.scenes.length : scene}
       />
       {scene === 0 && !delivery && (
         <div className="st-intro">
           <img src={flui} alt="" />
-          <p>Toque em uma frase para ver a tradução.</p>
+          <p>{copy().toqueEmUmaFraseParaVer}</p>
         </div>
       )}
       {delivery ? (
@@ -110,20 +117,20 @@ function Reader({
           {delivery === 'failed' ? (
             <>
               <p className="st-warning" role="alert">
-                Não foi possível guardar a conclusão. Confira a conexão e envie de novo.
+                {copy().naoFoiPossivelGuardarAConclusao}
               </p>
               <button type="button" className="st-button" onClick={guard(() => void send())}>
-                Enviar de novo
+                {copy().enviarDeNovo}
               </button>
             </>
           ) : (
             <p role="status">
-              {delivery === 'sending' ? 'Guardando a conclusão…' : 'Conclusão guardada.'}
+              {delivery === 'sending' ? copy().guardandoAConclusao : copy().conclusaoGuardada}
             </p>
           )}
           <div className="st-actions">
             <button type="button" className="st-button st-primary" onClick={guard(onExit)}>
-              Voltar às histórias
+              {copy().voltarAsHistorias}
             </button>
           </div>
         </div>

@@ -1,3 +1,4 @@
+import { copy } from '../language/messages/lesson.ts';
 import type { Step } from '@fluengo/contracts';
 import type { Feedback } from '@fluengo/learning';
 import type { ReactNode, MouseEvent } from 'react';
@@ -58,7 +59,7 @@ export function FeedbackScreen({ step, course, feedback, kicker, guard, onNext }
       <main className={`narrow activity enter ${right ? 'ok' : hint ? 'hint' : 'explain'}`}>
         {kicker}
         <Title focus>
-          {right ? 'Acertou!' : hint ? 'Quase lá! Veja a pista' : 'Vamos conferir?'}
+          {right ? copy().acertou : hint ? copy().quaseLaVejaAPista : copy().vamosConferir}
         </Title>
         <div className="speech">
           <Flui pose={right ? 'comemorando' : 'pensando'} />
@@ -67,14 +68,14 @@ export function FeedbackScreen({ step, course, feedback, kicker, guard, onNext }
           </div>
         </div>
         <div className={`verdict ${right ? 'right' : 'wrong'}`}>
-          <strong>{right ? '✓ Resposta certa' : '× Resposta incorreta'}</strong>
-          {feedback === 'accent' && <span>Atenção aos acentos.</span>}
+          <strong>{right ? copy().respostaCerta : copy().respostaIncorreta}</strong>
+          {feedback === 'accent' && <span>{copy().atencaoAosAcentos}</span>}
         </div>
         {!hint && <p lang={audienceHtmlLang(course)}>{step.explain}</p>}
       </main>
       <Footer>
         <button type="button" className="btn primary" onClick={guard(onNext)}>
-          {hint ? 'Tentar de novo' : 'Continuar'}
+          {hint ? copy().tentarDeNovo : copy().continuar}
         </button>
       </Footer>
     </>
