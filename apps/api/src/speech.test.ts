@@ -23,8 +23,7 @@ beforeAll(async () => {
 afterAll(() => api.close());
 
 /** Como o aplicativo manda: sem cookie, sem token e sem `Origin`. */
-const grade = (body: object) =>
-  api.request('POST', '/grade/speech', { body, origin: null });
+const grade = (body: object) => api.request('POST', '/grade/speech', { body, origin: null });
 const spoken = { lessonId, lessonVersion: version, stepId: speak.id, transcript: speak.target };
 
 describe('POST /grade/speech', () => {

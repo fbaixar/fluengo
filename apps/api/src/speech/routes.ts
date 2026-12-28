@@ -11,10 +11,7 @@ import { ipKey } from '../security.ts';
 const perMinute = 60;
 const minuteMs = 60 * 1000;
 
-export function speechRoutes(
-  app: FastifyInstance,
-  options: { catalog: Catalog; now: () => Date },
-) {
+export function speechRoutes(app: FastifyInstance, options: { catalog: Catalog; now: () => Date }) {
   const { catalog, now } = options;
   const courseOf = new Map<string, CourseId>();
   for (const { id } of catalog.allCourses().body.courses) {

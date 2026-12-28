@@ -92,9 +92,7 @@ const lesson = lessonSchema.parse({
   goal: 'Dizer olá.',
   minutes: 4,
   review: 'ai-reviewed',
-  vocabulary: [
-    { id: 'hello', target: 'hello', pt: 'olá', example: 'Hello!', examplePt: 'Olá!' },
-  ],
+  vocabulary: [{ id: 'hello', target: 'hello', pt: 'olá', example: 'Hello!', examplePt: 'Olá!' }],
   steps: Object.values(sampleSteps),
 });
 
