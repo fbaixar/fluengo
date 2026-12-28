@@ -466,6 +466,8 @@ test('pessoas', async ({ p, es, course, context, mail, db }) => {
   const aId = (await db.dump()).sessions[0].user_id;
   assert.ok(aId);
   await db.orm.execute("update sessions set expires_at = now() - interval '1 day'");
+  const session = await p.evaluate(async () => (await fetch('/api/session')).json());
+  assert.equal(session.user, null, 'GET /api/session deveria recusar a sessão expirada de A');
   const b = await context.newPage();
   b.setDefaultTimeout(5000);
   await register(b, mail, 'b@example.invalid', randomUUID());
@@ -493,6 +495,7 @@ test('pessoas', async ({ p, es, course, context, mail, db }) => {
   } finally {
     delayed.resolve();
   }
+  await visible(b, /Não deu para salvar a meta|No pudimos guardar la meta/);
   await b.reload();
   await visible(b, /0 de 3/);
   await b.goto('/curso/' + course + '/licao/' + course + '-a1-u01-l01');
