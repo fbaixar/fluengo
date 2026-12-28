@@ -141,6 +141,18 @@ const contractions: [CourseId, string, string, 'correct' | 'accent' | 'incorrect
   ['es-CO', 'Ana y vamos al cine', 'Ana y yo vamos al cine', 'incorrect'],
   ['es-CO', 'Yo quiere un tinto', 'Quiero un tinto', 'incorrect'],
   ['en', 'yo want it', 'want it', 'incorrect'],
+  ['pt-BR', 'Eu pode olhar o carro?', 'Pode olhar o carro?', 'incorrect'],
+  ['pt-BR', 'Eu vai sair', 'Vai sair', 'incorrect'],
+  ['pt-BR', 'Eu falei com ela', 'Falei com ela', 'correct'],
+  ['pt-BR', 'Eu não o vi', 'Não o vi', 'correct'],
+  ['pt-BR', 'Estão aqui', 'Eu estão aqui', 'incorrect'],
+  ['es-CO', '¿Yo me da una libra de papa?', '¿Me da una libra de papa?', 'incorrect'],
+  ['es-CO', 'Yo son las dos en punto.', 'Son las dos en punto.', 'incorrect'],
+  ['es-CO', 'Yo hizo la tarea', 'Hizo la tarea', 'incorrect'],
+  ['es-CO', 'Yo me llamo Ana', 'Me llamo Ana', 'correct'],
+  ['es-CO', 'Yo ya se lo dije', 'Ya se lo dije', 'correct'],
+  ['es-CO', 'Yo no había comido', 'No había comido', 'correct'],
+  ['es-CO', 'Yó trabajo en una oficina.', 'Yo trabajo en una oficina.', 'accent'],
 ];
 
 const grades: [course: CourseId, step: Step, answer: Answer][] = [

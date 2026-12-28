@@ -128,19 +128,50 @@ private fun expandEnglish(value: String, nouns: Boolean = false): List<String> {
     }
 }
 
-private val firstPerson = mapOf("es-CO" to "yo", "pt-BR" to "eu")
-private val beforeVerb = setOf("não", "no", "nao", "também", "también", "tambien", "já", "ya", "nunca", "siempre", "sempre", "nos")
+private class FirstPerson(val pronoun: String, val ending: Regex, val verbs: Set<String>, val others: Set<String>)
 
-// Em espanhol e português, "yo" e "eu" são opcionais: "Yo quiero ir" vale por "Quiero ir". Ficam
-// quando fazem falta: sujeito composto ("Ana y yo vamos") e fim de frase ("más alto que yo").
-private fun dropFirstPerson(value: String, pronoun: String): String {
-    val words = normalize(value).split(" ")
+private val beforeVerb = setOf(
+    "não", "no", "nao", "também", "también", "tambien", "já", "ya", "nunca", "siempre",
+    "sempre", "nos", "me", "te", "se", "lo", "la", "los", "las", "le", "les", "lhe",
+    "o", "a", "os", "as", "solo", "sólo", "só", "ainda", "aún", "aun", "todavía",
+    "realmente",
+)
+private val firstPerson = mapOf(
+    "es-CO" to FirstPerson(
+        "yo",
+        Regex("""(o|é|í|aba|ía)$"""),
+        verbs = setOf(
+            "soy", "estoy", "voy", "doy", "fui", "vi", "di", "he", "sé", "hice", "dije", "tuve",
+            "estuve", "puse", "quise", "pude", "supe", "vine", "traje", "anduve", "era", "iba",
+        ),
+        others = setOf(
+            "hizo", "dijo", "tuvo", "estuvo", "puso", "quiso", "pudo", "supo", "vino", "trajo",
+            "anduvo", "esté", "dé", "qué", "cuánto", "cuándo", "cómo",
+        ),
+    ),
+    "pt-BR" to FirstPerson(
+        "eu",
+        Regex("""([^ã]o|i|ava|ia)$"""),
+        verbs = setOf(
+            "sou", "estou", "vou", "dou", "fiz", "tive", "estive", "pude", "pus", "quis",
+            "soube", "trouxe", "disse", "vim", "era",
+        ),
+        others = setOf(
+            "foi", "vai", "sai", "cai", "dói", "veio", "quando", "quanto", "aqui", "ali",
+        ),
+    ),
+)
+
+// Em espanhol e português, "yo" e "eu" são opcionais antes de verbo na primeira pessoa: "Yo quiero ir"
+// vale por "Quiero ir". Nos outros casos o pronome conta: "Eu pode ir" e "Ana y vamos" são erros.
+private fun dropFirstPerson(value: String, course: String): String {
+    val text = normalize(value)
+    val rule = firstPerson[course] ?: return text
+    val words = text.split(" ")
     return words.filterIndexed { i, word ->
-        if (word != pronoun) return@filterIndexed true
-        val next = words.drop(i + 1).firstOrNull { it !in beforeVerb }
-        if (next == null || next == "y" || next == "e") return@filterIndexed true
-        val joined = i > 0 && (words[i - 1] == "y" || words[i - 1] == "e")
-        joined && next.endsWith("mos")
+        if (word != rule.pronoun) return@filterIndexed true
+        val verb = words.drop(i + 1).firstOrNull { it !in beforeVerb }.orEmpty()
+        verb !in rule.verbs && (verb in rule.others || !rule.ending.containsMatchIn(verb))
     }.joinToString(" ")
 }
 
@@ -152,12 +183,14 @@ private fun gradeText(answer: String, accepted: List<String>, course: String): G
         val expanded = listOf(expandEnglish(answer), expandEnglish(answer, nouns = true))
         if (accepted.any { expandEnglish(it) in expanded }) return Grade.CORRECT
     }
-    val pronoun = firstPerson[course]
-    val reduce = { value: String -> if (pronoun == null) normalize(value) else dropFirstPerson(value, pronoun) }
-    val reduced = reduce(answer)
-    if (accepted.any { reduce(it) == reduced }) return Grade.CORRECT
-    val plain = stripAccents(reduced)
-    return if (accepted.any { stripAccents(reduce(it)) == plain }) Grade.ACCENT else Grade.INCORRECT
+    val reduced = dropFirstPerson(answer, course)
+    if (accepted.any { dropFirstPerson(it, course) == reduced }) return Grade.CORRECT
+    val plain = stripAccents(given)
+    val plainReduced = stripAccents(reduced)
+    val close = accepted.any {
+        stripAccents(normalize(it)) == plain || stripAccents(dropFirstPerson(it, course)) == plainReduced
+    }
+    return if (close) Grade.ACCENT else Grade.INCORRECT
 }
 
 /** Cada peça só pode ser usada quantas vezes aparece; a sequência é comparada peça a peça. */

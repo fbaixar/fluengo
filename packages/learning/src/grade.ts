@@ -111,25 +111,48 @@ function expandEnglish(value: string, nouns = false): string[] {
   });
 }
 
-const firstPerson = new Map<CourseId | undefined, string>([
-  ['es-CO', 'yo'],
-  ['pt-BR', 'eu'],
-]);
-const beforeVerb = new Set(
-  'não no nao também también tambien já ya nunca siempre sempre nos'.split(' '),
+const words = (list: string) => new Set(list.split(' '));
+const beforeVerb = words(
+  'não no nao também también tambien já ya nunca siempre sempre nos me te se lo la los las le les lhe o a os as solo sólo só ainda aún aun todavía realmente',
 );
+const firstPerson = new Map([
+  [
+    'es-CO',
+    {
+      pronoun: 'yo',
+      ending: /(o|é|í|aba|ía)$/,
+      verbs: words(
+        'soy estoy voy doy fui vi di he sé hice dije tuve estuve puse quise pude supe vine traje anduve era iba',
+      ),
+      others: words(
+        'hizo dijo tuvo estuvo puso quiso pudo supo vino trajo anduvo esté dé qué cuánto cuándo cómo',
+      ),
+    },
+  ],
+  [
+    'pt-BR',
+    {
+      pronoun: 'eu',
+      ending: /([^ã]o|i|ava|ia)$/,
+      verbs: words('sou estou vou dou fiz tive estive pude pus quis soube trouxe disse vim era'),
+      others: words('foi vai sai cai dói veio quando quanto aqui ali'),
+    },
+  ],
+]);
 
-// Em espanhol e português, "yo" e "eu" são opcionais: "Yo quiero ir" vale por "Quiero ir". Ficam
-// quando fazem falta: sujeito composto ("Ana y yo vamos") e fim de frase ("más alto que yo").
-function dropFirstPerson(value: string, pronoun: string): string {
-  const words = normalize(value).split(' ');
-  return words
-    .filter((word, i) => {
+// Em espanhol e português, "yo" e "eu" são opcionais antes de verbo na primeira pessoa: "Yo quiero ir"
+// vale por "Quiero ir". Nos outros casos o pronome conta: "Eu pode ir" e "Ana y vamos" são erros.
+function dropFirstPerson(value: string, course?: CourseId): string {
+  const text = normalize(value);
+  const rule = firstPerson.get(course ?? '');
+  if (!rule) return text;
+  const { pronoun, ending, verbs, others } = rule;
+  return text
+    .split(' ')
+    .filter((word, i, all) => {
       if (word !== pronoun) return true;
-      const next = words.slice(i + 1).find((item) => !beforeVerb.has(item));
-      if (next === undefined || next === 'y' || next === 'e') return true;
-      const joined = i > 0 && (words[i - 1] === 'y' || words[i - 1] === 'e');
-      return joined && next.endsWith('mos');
+      const verb = all.slice(i + 1).find((item) => !beforeVerb.has(item)) ?? '';
+      return !verbs.has(verb) && (others.has(verb) || !ending.test(verb));
     })
     .join(' ');
 }
@@ -148,14 +171,16 @@ export function gradeText(
       const matched = accepted.find((item) => expanded.includes(expandEnglish(item).join(' ')));
       if (matched !== undefined) return { result: 'correct', matched };
     }
-    const pronoun = firstPerson.get(course);
-    const reduce = (value: string) =>
-      pronoun === undefined ? normalize(value) : dropFirstPerson(value, pronoun);
-    const reduced = reduce(answer);
-    const matched = accepted.find((item) => reduce(item) === reduced);
+    const reduced = dropFirstPerson(answer, course);
+    const matched = accepted.find((item) => dropFirstPerson(item, course) === reduced);
     if (matched !== undefined) return { result: 'correct', matched };
-    const plain = stripAccents(reduced);
-    const close = accepted.find((item) => stripAccents(reduce(item)) === plain);
+    const plain = stripAccents(given);
+    const plainReduced = stripAccents(reduced);
+    const close = accepted.find(
+      (item) =>
+        stripAccents(normalize(item)) === plain ||
+        stripAccents(dropFirstPerson(item, course)) === plainReduced,
+    );
     if (close !== undefined) return { result: 'accent', matched: close };
   }
   return { result: 'incorrect' };
