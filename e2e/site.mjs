@@ -260,6 +260,7 @@ test('nivel', async ({ p, course, es }) => {
   await click(p, /Fazer o teste|Hacer la prueba/);
   const unknown = button(p, /Não sei|No sé/);
   const result = p.getByText(/Sugestão de começo|Punto de partida sugerido/);
+  let answered = false;
   for (let i = 0; i < 12; i++) {
     const question = p.getByRole('heading', {
       name: new RegExp('^(Pregunta|Pergunta) ' + (i + 1) + ' '),
@@ -267,11 +268,15 @@ test('nivel', async ({ p, course, es }) => {
     await question.or(result).first().waitFor();
     if (await result.isVisible()) break;
     const [response] = await Promise.all([
-      p.waitForResponse('**/placement/answers'),
+      p.waitForResponse(
+        (r) => r.request().method() === 'POST' && r.url().endsWith('/placement/answers'),
+      ),
       unknown.press('Enter'),
     ]);
     assert.ok(response.ok());
+    answered = true;
   }
+  assert.ok(answered, 'O nivelamento terminou sem aceitar nenhuma resposta');
   await result.waitFor();
 });
 test('voz', async ({ p, es }) => {
@@ -311,20 +316,21 @@ test('voz', async ({ p, es }) => {
   }
 });
 test('flui', async ({ p }) => {
-  const events = [];
+  let initial;
+  let finished = false;
   p.on('requestfinished', (r) => {
-    if (r.url().endsWith('/api/flui')) events.push('fim');
+    if (r === initial?.request()) finished = true;
   });
   p.on('response', (r) => {
-    if (r.url().endsWith('/api/flui')) events.push(r.status());
+    if (r.url().endsWith('/api/flui')) initial ??= r;
   });
   await p.goto('/');
   await visible(p, 'Falo português');
-  await expect.poll(() => events[0]).toBe(200);
+  await expect.poll(() => initial?.status()).toBe(200);
   // O controle consome JSON na mesma tela, sem mudar de idioma.
   const firstDone = await expect
-    .poll(() => events[1], { timeout: 2000 })
-    .toBe('fim')
+    .poll(() => finished, { timeout: 2000 })
+    .toBe(true)
     .then(
       () => true,
       () => false,
@@ -518,6 +524,7 @@ test('limite', async ({ p, es }) => {
   await click(p, /Entendi, ligar|Entendido, llamar/);
   await visible(p, /5:00|4:59/);
   await p.clock.fastForward(301000);
+  await visible(p, es ? 'Se acabaron los cinco minutos.' : 'Os cinco minutos acabaram.');
   await visible(p, /Ligar de novo|Llamar de nuevo/);
 });
 console.time('suíte');
