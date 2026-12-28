@@ -54,7 +54,7 @@ const ordered = {
   answers: [['Sí,', 'está', 'muy', 'bien']],
 };
 
-const contractions: [CourseId, string, string, 'correct' | 'incorrect'][] = [
+const contractions: [CourseId, string, string, 'correct' | 'accent' | 'incorrect'][] = [
   ['en', 'I am feeling dizzy', "I'm feeling dizzy", 'correct'],
   ['en-es', 'I’m feeling dizzy!', 'I am feeling dizzy', 'correct'],
   ['en', "We’re sure they'll come", 'We are sure they will come', 'correct'],
@@ -118,8 +118,29 @@ const contractions: [CourseId, string, string, 'correct' | 'incorrect'][] = [
   ['en', 'well', 'we will', 'incorrect'],
   ['en', 'ill', 'I will', 'incorrect'],
   ['en', "we're", 'were', 'correct'],
-  ['es-CO', "I'm", 'I am', 'incorrect'],
-  ['pt-BR', "I'm", 'I am', 'incorrect'],
+  ['es-CO', "I'm here", 'I am here', 'incorrect'],
+  ['pt-BR', "I'm here", 'I am here', 'incorrect'],
+  ['en', "Do you've it?", 'Do you have it?', 'incorrect'],
+  ['en', "The show's sold out.", 'The show is sold out.', 'correct'],
+  ['en-es', "My brother's been sick", 'My brother has been sick', 'correct'],
+  ['en', 'My brother is car', "My brother's car", 'incorrect'],
+  ['en', "Yes, my brother's.", 'Yes, my brother is.', 'incorrect'],
+  [
+    'pt-BR',
+    'Surgiu um imprevisto e eu não vou poder ir',
+    'Surgiu um imprevisto e não vou poder ir',
+    'correct',
+  ],
+  ['pt-BR', 'Preciso de ajuda', 'Eu preciso de ajuda', 'correct'],
+  ['pt-BR', 'eu nao posso ir', 'Não posso ir', 'accent'],
+  ['pt-BR', 'Minha irmã e não vamos', 'Minha irmã e eu não vamos', 'incorrect'],
+  ['pt-BR', 'Ele é mais alto que', 'Ele é mais alto que eu', 'incorrect'],
+  ['pt-BR', 'Ele preciso de ajuda', 'Eu preciso de ajuda', 'incorrect'],
+  ['es-CO', 'Yo quiero un tinto, por favor.', 'Quiero un tinto, por favor.', 'correct'],
+  ['es-CO', 'Trabajo en Cali y yo vivo en Palmira', 'Trabajo en Cali y vivo en Palmira', 'correct'],
+  ['es-CO', 'Ana y vamos al cine', 'Ana y yo vamos al cine', 'incorrect'],
+  ['es-CO', 'Yo quiere un tinto', 'Quiero un tinto', 'incorrect'],
+  ['en', 'yo want it', 'want it', 'incorrect'],
 ];
 
 const grades: [course: CourseId, step: Step, answer: Answer][] = [

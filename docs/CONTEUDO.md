@@ -62,7 +62,7 @@ Todo passo tem `id` (`s01`, `s02`...) e `type`. Exercícios têm `hint` (uma pis
 ## Regras
 - De 10 a 14 passos por lição: no máximo 2 `tip`, ao menos 1 `listen`, 1 `speak`, 1 `order` ou `type`, e 1 `dialogue`.
 - De 5 a 8 palavras ou expressões novas. Nada é cobrado antes de ser ensinado na lição ou em anterior.
-- Uma única resposta correta em `choose` e `listen`; posição da correta variada; alternativas plausíveis. Em `order` e `type`, liste todas as respostas naturais, com e sem contração.
+- Uma única resposta correta em `choose` e `listen`; posição da correta variada; alternativas plausíveis. Em `order` e `type`, liste todas as respostas naturais. Em `type`, a correção já aceita sozinha a contração inglesa (`I'm` por `I am`) e o `yo` ou `eu` a mais ou a menos.
 - A correção ignora maiúsculas, pontuação e espaços extras. Acentos e `ñ` importam para o ensino, mas a falta deles gera aviso, não erro.
 - A última lição de cada unidade é revisão e não traz conteúdo novo.
 - Texto de apoio no idioma do aluno, natural, situações adultas do dia a dia, sem estereótipos. Tudo original.
