@@ -177,11 +177,11 @@
       "id": "s08",
       "type": "listen",
       "target": "El equipo revisó el ruido de la calle durante dos semanas. Los resultados muestran una relación clara entre el ruido y los errores en las tareas de concentración. Como consecuencia, proponen mover esas tareas a la mañana y cerrar la ventana en las horas de más tráfico. Sin embargo, la muestra era de una sola oficina; por lo tanto, el efecto exacto todavía se discute.",
-      "prompt": "O que o áudio apresenta como causa provável e o que ainda está em discussão?",
+      "prompt": "Que relação o áudio apresenta e o que ainda está em discussão?",
       "options": [
         {
           "id": "a",
-          "text": "O ruído parece causar erros nas tarefas de concentração; o tamanho exato do efeito ainda é discutido."
+          "text": "Há uma relação entre o ruído e os erros nas tarefas de concentração, mas o efeito exato ainda é discutido."
         },
         {
           "id": "b",
@@ -189,11 +189,11 @@
         },
         {
           "id": "c",
-          "text": "A janela fechada causa o ruído; o que se discute é se a amostra tinha uma oficina."
+          "text": "A janela fechada causa o ruído; o que se discute é se a amostra tinha um escritório."
         }
       ],
       "answerId": "a",
-      "hint": "Ouça a frase que começa com “Como consecuencia” e a conclusão depois de “Sin embargo”.",
+      "hint": "Ouça a frase que começa com “Los resultados muestran” e a conclusão depois de “Sin embargo”.",
       "explain": "O áudio fala de “una relación clara entre el ruido y los errores”, mas “la muestra era de una sola oficina”; “por lo tanto, el efecto exacto todavía se discute”."
     },
     {
@@ -216,7 +216,7 @@
       ],
       "answerId": "b",
       "hint": "Lembre que “debido a” vem antes de substantivo e não precisa de outro conector na mesma frase.",
-      "explain": "“Debido al ruido de la calle” é um grupo nominal (artigo contraído “al” + substantivo) e a oração principal é “el equipo propone mover las tareas difíciles”. Em a, “debido a que” pede oração com verbo; em c, “por lo tanto” deixa a frase sem verbo principal ligado ao grupo inicial."
+      "explain": "“Debido a” introduz a causa expressa pelo grupo nominal “el ruido de la calle”. A preposição “a” se contrai com o artigo “el”, formando “al”. Em a, “debido a que” exige uma oração com verbo. Em c, “por lo tanto” é redundante e prejudica a construção da frase."
     },
     {
       "id": "s10",
@@ -291,15 +291,75 @@
           "encontró",
           "una",
           "relación"
+        ],
+        [
+          "el",
+          "estudio",
+          "encontró",
+          "una",
+          "relación",
+          "entre",
+          "el",
+          "rendimiento",
+          "del",
+          "equipo",
+          "y",
+          "el",
+          "ruido"
+        ],
+        [
+          "entre",
+          "el",
+          "rendimiento",
+          "del",
+          "equipo",
+          "y",
+          "el",
+          "ruido",
+          "el",
+          "estudio",
+          "encontró",
+          "una",
+          "relación"
+        ],
+        [
+          "el",
+          "estudio",
+          "encontró",
+          "entre",
+          "el",
+          "ruido",
+          "y",
+          "el",
+          "rendimiento",
+          "del",
+          "equipo",
+          "una",
+          "relación"
+        ],
+        [
+          "el",
+          "estudio",
+          "encontró",
+          "entre",
+          "el",
+          "rendimiento",
+          "del",
+          "equipo",
+          "y",
+          "el",
+          "ruido",
+          "una",
+          "relación"
         ]
       ],
-      "hint": "O estudo é o sujeito; primeiro vem a relação, depois os dois elementos ligados por “y”. Cuide da contração de “de” + “el”.",
-      "explain": "“El estudio encontró una relación entre el ruido y el rendimiento del equipo” usa “entre… y…” para os dois elementos relacionados. Antepor “Entre el ruido…” também é natural."
+      "hint": "O estudo é o sujeito; os dois elementos da relação vêm ligados por “y”, em qualquer ordem. Cuide da contração de “de” + “el”.",
+      "explain": "“El estudio encontró una relación entre el ruido y el rendimiento del equipo” usa “entre… y…” para os dois elementos relacionados. Os dois elementos podem trocar de ordem, e a expressão pode abrir a frase ou vir entre o verbo e o objeto."
     },
     {
       "id": "s12",
       "type": "type",
-      "pt": "Já que a amostra era de uma oficina, o efeito ainda se discute. Devido a que o ruído interrompe a concentração, a equipe propõe mudanças.",
+      "pt": "Já que a amostra era de um único escritório, o efeito ainda se discute. Como o ruído interrompe a concentração, a equipe propõe mudanças.",
       "accepted": [
         "Ya que la muestra era de una oficina, el efecto todavía se discute. Debido a que el ruido interrumpe la concentración, el equipo propone cambios.",
         "Como la muestra era de una oficina, el efecto todavía se discute. Debido a que el ruido interrumpe la concentración, el equipo propone cambios.",
@@ -316,17 +376,20 @@
         "El efecto todavía se discute porque la muestra era de una oficina. El equipo propone cambios porque el ruido interrumpe la concentración.",
         "Ya que la muestra era de una oficina, el efecto aún se discute. Debido a que el ruido interrumpe la concentración, el equipo propone cambios.",
         "Como la muestra era de una oficina, el efecto todavía se discute. El equipo propone cambios porque el ruido interrumpe la concentración.",
-        "Porque la muestra era de una oficina, el efecto todavía se discute. Debido a que el ruido interrumpe la concentración, el equipo propone cambios."
+        "Porque la muestra era de una oficina, el efecto todavía se discute. Debido a que el ruido interrumpe la concentración, el equipo propone cambios.",
+        "Ya que la muestra era de una sola oficina, el efecto todavía se discute. Debido a que el ruido interrumpe la concentración, el equipo propone cambios.",
+        "Puesto que la muestra era de una oficina, el efecto todavía se discute. Como el ruido interrumpe la concentración, el equipo propone cambios.",
+        "Dado que la muestra era de una oficina, el efecto todavía se discute. Debido a que el ruido interrumpe la concentración, el equipo propone cambios."
       ],
       "hint": "Apresente na primeira frase a causa que limita o resultado e, na segunda, a causa da proposta da equipe, usando conectores de causa.",
-      "explain": "“Ya que la muestra era de una oficina” apresenta a causa que limita o resultado; “Debido a que el ruido interrumpe la concentración” apresenta a causa da proposta do equipo."
+      "explain": "“Ya que la muestra era de una oficina” apresenta a causa que limita o resultado; “Debido a que el ruido interrumpe la concentración” apresenta a causa da proposta da equipe."
     },
     {
       "id": "s13",
       "type": "speak",
-      "target": "Debido al ruido de la calle, el equipo revisó la oficina durante dos semanas. Los resultados muestran una relación clara con los errores, pero, ya que la muestra era de una sola oficina, el efecto exacto todavía se discute.",
-      "pt": "Devido ao ruído da rua, a equipe revisou o escritório durante duas semanas. Os resultados mostram uma relação clara com os erros, mas, já que a amostra era de um único escritório, o efeito exato ainda se discute.",
-      "hint": "Diga o que a equipe revisou, por quanto tempo, e por que o efeito exato ainda está em discussão.",
+      "target": "Debido al ruido de la calle, el equipo hizo mediciones durante dos semanas. Los resultados muestran una relación clara con los errores, pero, ya que la muestra era de una sola oficina, el efecto exacto todavía se discute.",
+      "pt": "Devido ao ruído da rua, a equipe fez medições durante duas semanas. Os resultados mostram uma relação clara com os erros, mas, já que a amostra era de um único escritório, o efeito exato ainda se discute.",
+      "hint": "Diga o que a equipe fez, por quanto tempo, e por que o efeito exato ainda está em discussão.",
       "explain": "“Debido al ruido de la calle” abre com a causa; “ya que la muestra era de una sola oficina” explica por que “el efecto exacto todavía se discute”."
     }
   ]
