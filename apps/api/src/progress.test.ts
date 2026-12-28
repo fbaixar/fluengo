@@ -30,6 +30,7 @@ const lessonOf = (id: string) => catalog.lesson(id)!.body;
 let database: TestDatabase;
 let t: TestApp;
 let cookie: string;
+let owner: string;
 
 beforeAll(async () => {
   database = await createTestDatabase();
@@ -41,7 +42,9 @@ afterAll(async () => {
 });
 beforeEach(async () => {
   await t.reset();
-  cookie = (await t.register('ana@example.com')).cookie!;
+  const a = await t.register('ana@example.com');
+  cookie = a.cookie!;
+  owner = a.body.user.id;
 });
 
 /** Outra API sobre o mesmo banco: outra versão do conteúdo, ou outro registro de log. */
@@ -86,8 +89,39 @@ const command = (body: Record<string, unknown> = {}) => ({
   ...body,
 });
 const buy = (itemId: string, body = command({ itemId })) => post('/shop/purchases', body);
+
+it('recusa o lote inteiro sem a conta esperada ou com cookie de outra conta', async () => {
+  const b = await t.register('outra@example.com');
+  const body = {
+    guest: true,
+    timeZone: 'America/Bogota',
+    events: [
+      { kind: 'lessonCompleted', ...done(first) },
+      { kind: 'name', ...command({ name: 'Pipoca' }) },
+    ],
+  };
+  expect(code(await post('/progress/sync', body))).toEqual([400, 'VALIDATION_FAILED']);
+  const headers = { 'x-fluengo-expected-user': owner };
+  for (const [method, path, payload] of [
+    ['POST', '/progress/sync', body],
+    ['PUT', '/progress/weekly-goal', { course: 'en', days: 3 }],
+    ['PUT', '/flui/name', command({ name: 'Lili' })],
+    ['POST', '/placement', { course: 'en' }],
+  ] as const) {
+    expect(
+      code(await t.request(method, path, { body: payload, cookie: b.cookie, headers })),
+    ).toEqual([409, 'ACCOUNT_CHANGED']);
+  }
+  for (const table of ['events', 'study_profiles', 'weekly_goals', 'placement_attempts'])
+    expect(await rows(table)).toHaveLength(0);
+});
+
 const sync = async (events: unknown[], extra: Record<string, unknown> = {}, as = cookie) => {
-  const reply = await post('/progress/sync', { ...extra, events }, as);
+  const reply = await t.request('POST', '/progress/sync', {
+    body: { ...extra, events },
+    cookie: as,
+    headers: { 'x-fluengo-expected-user': owner },
+  });
   expect(reply.status).toBe(200);
   return syncResponseSchema.parse(reply.body).results;
 };

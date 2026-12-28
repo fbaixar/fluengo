@@ -139,7 +139,7 @@ export function accountSource(
     summary: () => api.progressSummary(),
     async saveWeeklyGoal(course, days) {
       check();
-      await api.weeklyGoal({ course, days });
+      await api.weeklyGoal({ course, days }, userId);
     },
     async words(course) {
       const { completedLessonIds } = await api.progress(course);

@@ -16,7 +16,7 @@ describe('cliente da API', () => {
         'retry-after': '120',
       }),
     );
-    const error = await failure(createApi(send).startPlacement({ course: 'en' }));
+    const error = await failure(createApi(send).startPlacement({ course: 'en' }, 'guest'));
     expect(error).toBeInstanceOf(ApiFailure);
     expect(error).toMatchObject({
       code: 'RATE_LIMITED',
@@ -25,6 +25,25 @@ describe('cliente da API', () => {
     });
   });
 
+  it('envia a conta esperada nas escritas e distingue o visitante', async () => {
+    const owners: string[] = [];
+    const api = createApi(async (_input, init) => {
+      owners.push(new Headers(init?.headers).get('x-fluengo-expected-user') ?? '');
+      return reply({ error: { code: 'ACCOUNT_CHANGED', message: 'A conta mudou.' } }, 409);
+    });
+    const command = { eventId: 'id', occurredAt: 'agora', itemId: 'item' };
+    for (const request of [
+      () => api.buy(command, 'a'),
+      () => api.feed(command, 'a'),
+      () => api.wear({ ...command, category: 'chapeu' }, 'a'),
+      () => api.fluiName({ ...command, name: 'Bia' }, 'a'),
+      () => api.weeklyGoal({ course: 'en', days: 3 }, 'a'),
+      () => api.startPlacement({ course: 'en' }, 'guest'),
+    ]) {
+      expect(await failure(request())).toMatchObject({ code: 'ACCOUNT_CHANGED' });
+    }
+    expect(owners).toEqual(['a', 'a', 'a', 'a', 'a', 'guest']);
+  });
   it('manda corpo em JSON com o método do contrato e aceita resposta sem corpo', async () => {
     const send = vi.fn(async () => reply(undefined, 204));
     await createApi(send).deleteAccount({ password: 'segredo-123' });

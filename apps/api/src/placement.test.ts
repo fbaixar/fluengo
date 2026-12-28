@@ -291,3 +291,19 @@ describe('limites', () => {
     await start('en');
   }, 120_000);
 });
+it('pede nova sessão antes de trocar de dono no nível', async () => {
+  const { cookie } = await t.register('nivel@example.com');
+  const stale = { headers: { 'x-fluengo-expected-user': '11111111-1111-4111-8111-111111111111' } };
+  const guest = { headers: { 'x-fluengo-expected-user': 'guest' } };
+  const begin = (init: RequestOptions) =>
+    t.request('POST', '/placement', { ...init, body: { course: 'en' } });
+  expect(errorOf(await begin(stale))).toEqual([401, 'UNAUTHENTICATED']);
+  expect(errorOf(await begin({ ...guest, cookie }))).toEqual([409, 'ACCOUNT_CHANGED']);
+  expect((await t.db.dump()).placement_attempts).toEqual([]);
+  const first = await start('en', { cookie });
+  const body = answerFor('en', first.attemptId, first.question, 'right');
+  expect(errorOf(await answer(body, stale))).toEqual([401, 'UNAUTHENTICATED']);
+  expect(errorOf(await answer(body, { ...guest, cookie }))).toEqual([409, 'ACCOUNT_CHANGED']);
+  expect(errorOf(await answer(body, guest))).toEqual([404, 'NOT_FOUND']);
+  await start('en', guest);
+});

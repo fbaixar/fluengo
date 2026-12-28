@@ -2,6 +2,7 @@ import type { ApiError, ErrorCode } from '@fluengo/contracts';
 
 const errors = {
   VALIDATION_FAILED: [400, 'Confira os dados e tente de novo.'],
+  ACCOUNT_CHANGED: [409, 'A conta deste navegador mudou.'],
   UNAUTHENTICATED: [401, 'Entre na sua conta para continuar.'],
   INVALID_CREDENTIALS: [401, 'E-mail ou senha não conferem.'],
   INVALID_CODE: [400, 'Código inválido ou vencido. Peça um novo código.'],
