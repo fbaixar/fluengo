@@ -97,7 +97,7 @@ jobs:
   # Testes de tela com capturas e medidas. Números de emulador só servem para comparar versões.
   emulador:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v7
         with:
@@ -142,7 +142,6 @@ jobs:
             apps/android/build/medidas.txt
             apps/android/build/logcat.txt
             apps/android/build/teste-servidor.png
-            apps/android/build/comparacao/
           retention-days: 5
       - uses: actions/upload-artifact@v7
         if: failure()

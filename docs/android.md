@@ -47,7 +47,7 @@ A variante `previa` (o APK que o CI publica) pede o endereço na primeira abertu
 
 ## Rolagem da trilha
 
-Nos rastros do emulador, a linha principal (composição, medida e gravação do desenho) usa cerca de 1,2 ms de CPU por quadro; o resto do tempo é o RenderThread esperando a GPU emulada. Medida de fluidez só vale em aparelho real.
+Nos rastros do emulador, a linha principal (composição, medida e gravação do desenho) usa cerca de 1,2 ms de CPU por quadro; o resto do tempo é o RenderThread esperando a GPU emulada. Parar o vento na rolagem e tirar uma pintura de tela inteira não mudaram o resultado numa comparação alternada na mesma máquina (CPU por quadro, mediana: 65 ms antes, 64 ms depois). Medida de fluidez só vale em aparelho real.
 
 ## Rede
 

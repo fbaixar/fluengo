@@ -31,22 +31,3 @@ sleep 5
 adb shell uiautomator dump /sdcard/tela.xml >/dev/null
 adb shell cat /sdcard/tela.xml | grep -q 'Qual é o servidor?'
 adb exec-out screencap -p >$project/build/teste-servidor.png
-
-# TEMPORÁRIO (sai no próximo commit): rolagem antes e depois, alternadas na mesma máquina.
-before=645ada5ffc27c563bc6dd367952a431949a91960
-git fetch -q --depth 1 origin $before
-git worktree add -q /tmp/antes $before
-adb uninstall app.fluengo >/dev/null || true
-for round in 1 2; do
-  for side in antes depois; do
-    root=.
-    if [ $side = antes ]; then root=/tmp/antes; fi
-    gradle -p $root/$project --no-daemon :benchmark:connectedBenchmarkAndroidTest \
-      -Pandroid.testInstrumentationRunnerArguments.class=app.fluengo.benchmark.ScrollBenchmark
-    mkdir -p $project/build/comparacao/$side-$round
-    find $root/$project/benchmark/build/outputs/connected_android_test_additional_output \
-      \( -name '*benchmarkData.json' -o -name '*.perfetto-trace' \) \
-      -exec cp {} $project/build/comparacao/$side-$round/ \;
-    adb uninstall app.fluengo >/dev/null || true
-  done
-done
