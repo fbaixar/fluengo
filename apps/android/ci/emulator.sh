@@ -1,0 +1,21 @@
+#!/bin/sh
+# Só no CI, com o emulador ligado: testes de tela, Macrobenchmark e tempo de abertura.
+set -eu
+project=apps/android
+
+gradle -p $project --no-daemon :app:connectedDebugAndroidTest \
+  -Pandroid.testInstrumentationRunnerArguments.fluengoSmoke=true
+
+gradle -p $project --no-daemon :benchmark:connectedBenchmarkAndroidTest
+
+# Abertura a frio da versão otimizada, medida pelo próprio Android.
+adb install -r $project/app/build/outputs/apk/benchmark/app-benchmark.apk
+mkdir -p $project/build
+report=$project/build/medidas.txt
+echo "Emulador (API 34, x86_64): serve para comparar versões, não vale como aparelho real." >$report
+for run in 1 2 3 4 5; do
+  adb shell am force-stop app.fluengo
+  adb shell am start -W -n app.fluengo/.MainActivity | grep TotalTime | sed "s/^/abertura $run /" >>$report
+done
+cat $report
+cat $report >>"$GITHUB_STEP_SUMMARY"
