@@ -51,9 +51,9 @@ class ScreensTest {
 
     private val detail = Fixtures.course
     private val journey = detail.copy(units = listOf(
-        "Boas-vindas" to listOf("Cumprimentos", "Meu nome", "Até logo"),
-        "Em casa" to listOf("A sala", "Minha família", "Nossa cozinha"),
-        "Na cidade" to listOf("Onde fica?", "Na praça", "A estação"),
+        "Boas-vindas" to listOf("Cumprimentos", "Meu nome", "AtÃ© logo"),
+        "Em casa" to listOf("A sala", "Minha famÃ­lia", "Nossa cozinha"),
+        "Na cidade" to listOf("Onde fica?", "Na praÃ§a", "A estaÃ§Ã£o"),
     ).mapIndexed { i, (title, lessons) ->
         val unit = detail.units.first()
         val id = "en-pre-a1-u0${i + 1}"
@@ -148,8 +148,8 @@ class ScreensTest {
         if (InstrumentationRegistry.getArguments().getString("fluengoVideo") != "true") return
         val shell = InstrumentationRegistry.getInstrumentation().uiAutomation
         var index by mutableIntStateOf(-1)
-        // Em alguns AVDs o launcher demora a iniciar. Só responde ao aviso do
-        // próprio launcher, nunca a um erro do aplicativo em teste.
+        // Em alguns AVDs o launcher demora a iniciar. SÃ³ responde ao aviso do
+        // prÃ³prio launcher, nunca a um erro do aplicativo em teste.
         fun waitForWindow() {
             compose.waitUntil(20_000) {
                 val root = shell.rootInActiveWindow ?: return@waitUntil false
@@ -170,7 +170,7 @@ class ScreensTest {
         compose.mainClock.advanceTimeBy(96)
         waitForWindow()
         // Amostra a janela do app no AVD, sem incluir janelas do sistema. Cada
-        // quadro representa quatro pulsos do rel?gio Compose (64 ms).
+        // quadro representa quatro pulsos do relógio Compose (64 ms).
         var frame = 0
         fun pause(ms: Long) {
             repeat((ms + 32) / 64) {
@@ -194,7 +194,7 @@ class ScreensTest {
             }
             compose.runOnIdle { index = 7 }
             pause(900)
-            for (word in listOf("hello", "olá")) {
+            for (word in listOf("hello", "olÃ¡")) {
                 compose.onNodeWithText(word).performClick()
                 pause(600)
             }

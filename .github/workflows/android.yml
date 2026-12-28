@@ -21,7 +21,7 @@ concurrency:
 
 env:
   GRADLE_VERSION: '9.6.0'
-  # API de desenvolvimento, descartável, para os testes. O emulador a vê em 10.0.2.2.
+  # API de desenvolvimento, descartÃ¡vel, para os testes. O emulador a vÃª em 10.0.2.2.
   FLUENGO_TEST_API: http://127.0.0.1:3000
 
 jobs:
@@ -44,9 +44,9 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
         with:
           gradle-version: ${{ env.GRADLE_VERSION }}
-          # A implementação aberta (MIT) do cache.
+          # A implementaÃ§Ã£o aberta (MIT) do cache.
           cache-provider: basic
-      # No repositório o Gradle usa pouca memória, para o computador de desenvolvimento.
+      # No repositÃ³rio o Gradle usa pouca memÃ³ria, para o computador de desenvolvimento.
       - run: mkdir -p ~/.gradle && echo 'org.gradle.jvmargs=-Xmx3g' >>~/.gradle/gradle.properties
       - run: npm ci
       - name: Sobe a API de desenvolvimento
@@ -55,16 +55,16 @@ jobs:
         run: gradle -p apps/android --no-daemon :app:lintDebug :app:testDebugUnitTest
         env:
           FLUENGO_TEST_MAIL_DIR: ${{ runner.temp }}/api-data/emails
-      # Sem a API o teste se pula sozinho; aqui isso é falha.
+      # Sem a API o teste se pula sozinho; aqui isso Ã© falha.
       - name: O teste contra a API de verdade rodou
         run: |
           result=apps/android/app/build/test-results/testDebugUnitTest/TEST-app.fluengo.LiveApiTest.xml
           head -n 2 "$result"
           grep -q 'tests="1" skipped="0" failures="0" errors="0"' "$result"
-      # Nenhum endereço de servidor entra aqui: a versão de teste pede no aparelho.
-      - name: APKs otimizados (teste e publicação)
+      # Nenhum endereÃ§o de servidor entra aqui: a versÃ£o de teste pede no aparelho.
+      - name: APKs otimizados (teste e publicaÃ§Ã£o)
         run: gradle -p apps/android --no-daemon :app:assemblePrevia :app:assembleRelease
-      - name: A tela do servidor só existe na versão de teste
+      - name: A tela do servidor sÃ³ existe na versÃ£o de teste
         run: |
           out=apps/android/app/build/outputs/apk
           aapt=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -n 1)
@@ -94,7 +94,7 @@ jobs:
           path: apps/android/app/build/reports/
           retention-days: 5
 
-  # Testes de tela com capturas e medidas. Números de emulador só servem para comparar versões.
+  # Testes de tela com capturas e medidas. NÃºmeros de emulador sÃ³ servem para comparar versÃµes.
   emulador:
     runs-on: ubuntu-latest
     timeout-minutes: 50
@@ -114,7 +114,7 @@ jobs:
         with:
           gradle-version: ${{ env.GRADLE_VERSION }}
           cache-provider: basic
-      # No repositório o Gradle usa pouca memória, para o computador de desenvolvimento.
+      # No repositÃ³rio o Gradle usa pouca memÃ³ria, para o computador de desenvolvimento.
       - run: mkdir -p ~/.gradle && echo 'org.gradle.jvmargs=-Xmx3g' >>~/.gradle/gradle.properties
       - run: npm ci
       - name: Sobe a API de desenvolvimento
@@ -125,7 +125,7 @@ jobs:
           ref: ${{ github.event.pull_request.base.sha }}
           path: antes
           persist-credentials: false
-      - name: Codificador do v?deo do emulador
+      - name: Codificador do vídeo do emulador
         run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
       - name: Libera o KVM
         run: |
