@@ -12,7 +12,7 @@ export function placementRoutes(
 ) {
   const { config, store, placement } = options;
 
-  /** Sessão vencida ou inválida vale como visitante, em vez de barrar o teste. */
+  /** Sem sessão, o cliente que esperava uma conta deve confirmar o recomeço como visitante. */
   async function visitor(request: FastifyRequest) {
     const token = sessionToken(request, config);
     const userId = token ? (await store.userByToken(token))?.id : undefined;

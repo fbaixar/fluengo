@@ -42,6 +42,7 @@ export function checkExpectedUser(request: FastifyRequest, userId: string | unde
       throw new HttpError('VALIDATION_FAILED', { fields: [expectedUserHeader] });
     return;
   }
+  if (!userId && expected !== 'guest') throw new HttpError('UNAUTHENTICATED');
   if (expected !== (userId ?? 'guest')) throw new HttpError('ACCOUNT_CHANGED');
 }
 
