@@ -105,7 +105,7 @@
       "type": "tip",
       "kind": "gramatica",
       "title": "Correlación no es causa",
-      "body": "En inglés, «correlation» no significa causa: «There is a correlation between cafés and sales» solo dice que dos cosas cambian juntas. Para hablar de causa usa «causal link» o «stem from»; un «outlier» o un «confounding factor» puede explicar la diferencia."
+      "body": "«Correlation» no significa causa: «There is a correlation between cafés and sales» solo dice que dos cosas cambian juntas. Para hablar de causa usa «causal link»; para el origen de una diferencia, «stem from». Un «outlier» o un «confounding factor» pueden explicar la diferencia."
     },
     {
       "id": "s07",
@@ -177,7 +177,7 @@
       "id": "s08",
       "type": "listen",
       "target": "The report's conclusion has several weak spots. There is a correlation between having a café and selling more books, yet the study does not prove a causal link. Most of those stores are in the city center, so foot traffic is a confounding factor. The sample also has selection bias because the stores came from the firm's client network. One university branch is an outlier: without it, the sales difference falls from twenty-five to eight percent. The story from Medellín is anecdotal evidence, not a trend. My counterargument is simple: the difference may stem from location.",
-      "prompt": "¿Cuál es el contraargumento principal de Esteban?",
+      "prompt": "¿Cuál es el contraargumento principal de quien habla?",
       "options": [
         {
           "id": "a",
@@ -225,10 +225,11 @@
       "tokens": ["correlation", "sales", "there", "causal", "between", "not", "a", "and", "cafés", "is", "link", "a", "but"],
       "answers": [
         ["there", "is", "a", "correlation", "between", "cafés", "and", "sales", "but", "not", "a", "causal", "link"],
-        ["between", "cafés", "and", "sales", "there", "is", "a", "correlation", "but", "not", "a", "causal", "link"]
+        ["between", "cafés", "and", "sales", "there", "is", "a", "correlation", "but", "not", "a", "causal", "link"],
+        ["there", "is", "a", "correlation", "but", "not", "a", "causal", "link", "between", "cafés", "and", "sales"]
       ],
-      "hint": "La primera parte puede ir al principio o después de la expresión que introduce la relación entre dos cosas.",
-      "explain": "«There is a correlation between cafés and sales» presenta la relación observada y «but not a causal link» aclara que no prueba causa."
+      "hint": "La relación observada puede abrir la oración o seguir a «between cafés and sales»; «but not a causal link» puede cerrar o entrar antes de «between…».",
+      "explain": "«There is a correlation» presenta la relación observada y «but not a causal link» aclara que no prueba causa; «between cafés and sales» puede ir al principio, después de «correlation» o al final."
     },
     {
       "id": "s11",
@@ -278,7 +279,10 @@
         "The study does not prove a causal link. The difference may come from the location, not the café.",
         "The study does not prove a causal link. The difference might stem from the location, not from the café.",
         "The study doesn't prove a causal link. The difference might stem from the location, not from the café.",
-        "The study does not prove a causal link. The difference could be due to the location, not the café."
+        "The study does not prove a causal link. The difference could be due to the location, not the café.",
+        "The study does not prove a causal link. The difference may stem from the location and not from the café.",
+        "The study doesn't prove a causal link. The difference could be due to the location, not the café.",
+        "The study does not prove a causal link. The difference may be due to the location and not to the café."
       ],
       "hint": "Usa una expresión para negar la causa y otra para sugerir el origen real de la diferencia.",
       "explain": "«does not prove a causal link» niega la causa; «may stem from» indica de dónde puede venir la diferencia."
@@ -286,8 +290,8 @@
     {
       "id": "s13",
       "type": "speak",
-      "target": "The study does not prove a causal link between cafés and higher sales. There is a confounding factor: most of those stores are in busier neighborhoods, and one university branch is an outlier that pushes the average up. My counterargument is that the difference may stem from location, and one success story is only anecdotal evidence.",
-      "pt": "El estudio no prueba una relación causal entre las cafeterías y las ventas más altas. Hay un factor que distorsiona: la mayoría de esas tiendas están en barrios más concurridos y una sucursal universitaria es un caso atípico que sube el promedio. Mi contraargumento es que la diferencia puede deberse a la ubicación, y una historia de éxito es solo prueba anecdótica.",
+      "target": "The study does not prove a causal link between cafés and higher sales. There is a confounding factor: most of those stores are in the city center, and one university branch is an outlier that pushes the average up. My counterargument is that the difference may stem from location, and one success story is only anecdotal evidence.",
+      "pt": "El estudio no prueba una relación causal entre las cafeterías y las ventas más altas. Hay un factor que distorsiona: la mayoría de esas tiendas están en el centro de la ciudad y una sucursal universitaria es un caso atípico que sube el promedio. Mi contraargumento es que la diferencia puede deberse a la ubicación, y una historia de éxito es solo prueba anecdótica.",
       "hint": "Nombra el problema de causa, explica el factor que distorsiona y cierra con tu contraargumento.",
       "explain": "La intervención usa «causal link», «confounding factor», «outlier», «stem from», «counterargument» y «anecdotal evidence»."
     }
