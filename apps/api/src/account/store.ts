@@ -347,6 +347,27 @@ export function createStore(db: Orm, now: () => Date, adopt?: Adopt) {
       return user && asUser(user);
     },
 
+    /**
+     * Sessão apresentada junto com o aparelho fora de uma entrada: vale como entrada, e o progresso
+     * de visitante passa para a conta, para não sobrar para a próxima que usar o aparelho.
+     */
+    async linkDevice(userId: string, token: string, installation: string | undefined) {
+      if (!installation) return;
+      const session = eq(sessions.tokenHash, sha256(token));
+      // Já ligado, o caso de quase todo pedido: nada a travar.
+      const linked = await db
+        .select({ id: devices.id })
+        .from(sessions)
+        .innerJoin(devices, eq(devices.id, sessions.deviceId))
+        .where(and(session, eq(devices.tokenHash, sha256(installation))));
+      if (linked.length > 0) return;
+      await db.transaction(async (tx) => {
+        await tx.select({ id: users.id }).from(users).where(eq(users.id, userId)).for('update');
+        const deviceId = await claimDevice(tx, userId, installation);
+        if (deviceId) await tx.update(sessions).set({ deviceId }).where(session);
+      });
+    },
+
     async logout(token: string) {
       await db.delete(sessions).where(eq(sessions.tokenHash, sha256(token)));
     },

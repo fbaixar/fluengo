@@ -46,6 +46,11 @@ export function progressRoutes(
     const { user } = await authenticate(request, config, store);
     return { id: user.id, limitKey: user.email, device, guest: false };
   }
+  /** A estatística é opcional: o progresso já foi gravado, e a falha dela não vira erro. */
+  const count = (request: FastifyRequest, ...[device, studied]: Parameters<Devices['count']>) =>
+    devices.count(device, studied).catch((error: unknown) => {
+      request.log.warn({ name: (error as Error).name }, 'estatística não registrada');
+    });
   const reader = async (request: FastifyRequest) => (await principal(request)).id;
   async function writer(request: FastifyRequest) {
     const who = await principal(request);
@@ -89,7 +94,7 @@ export function progressRoutes(
     const { id: userId, device } = await writer(request);
     const body = parseBody(apiRoutes.reviewAnswer.request, request.body);
     const { receipt, studied } = await progress.one(userId, { ...body, kind: 'review' });
-    await devices.count(device, [studied]);
+    await count(request, device, [studied]);
     return { eventId: body.eventId, result: receipt.result, xpAwarded: receipt.xpAwarded };
   });
 
@@ -103,7 +108,7 @@ export function progressRoutes(
       const body = parseBody<object>(route.request, request.body);
       const event = { ...body, kind } as SyncEvent;
       const { receipt, studied } = await progress.one(userId, event);
-      await devices.count(device, [studied]);
+      await count(request, device, [studied]);
       return { eventId: (body as { eventId: string }).eventId, xpAwarded: receipt.xpAwarded };
     });
   }
@@ -132,7 +137,8 @@ export function progressRoutes(
     const body = parseBody(syncEnvelopeSchema, request.body);
     const parsed = body.events.map((item) => syncEventSchema.safeParse(item).data);
     const results = await progress.batch(userId, parsed, body);
-    await devices.count(
+    await count(
+      request,
       device,
       results.map((result) => (result instanceof Error ? undefined : result.studied)),
     );

@@ -7,6 +7,7 @@ import {
   installationCookieName,
   installationToken,
   parseBody,
+  refuseCookiesFromAndroid,
   sessionToken,
 } from '../account/routes.ts';
 import type { Store } from '../account/store.ts';
@@ -51,14 +52,15 @@ export function deviceRoutes(
 
   app.post(apiRoutes.registerDevice.path, async (request, reply) => {
     const body = parseBody(apiRoutes.registerDevice.request, request.body);
-    const session = sessionToken(request, config);
-    const valid = session && (await store.userByToken(session)) ? session : undefined;
+    refuseCookiesFromAndroid(request, body.client, config);
     const { deviceId, token } = await devices.register(
       body,
       installationToken(request, config),
-      valid,
       () => store.limitIp('device-register', request.ip),
     );
+    const session = sessionToken(request, config);
+    const user = session ? await store.userByToken(session) : undefined;
+    if (user) await store.linkDevice(user.id, session!, token);
     if (body.client === 'android') return { deviceId, token };
     remember(reply, token);
     return { deviceId };
@@ -84,7 +86,7 @@ export function deviceRoutes(
     const { row } = await device(request);
     return {
       exportedAt: now().toISOString(),
-      device: { ...publicDevice(row), consent: consentOf(row) },
+      device: await devices.dataOf(row),
       ...(await progress.export(row.guestId)),
     };
   });
@@ -100,7 +102,9 @@ export function deviceRoutes(
     const { user } = await authenticate(request, config, store);
     const current = await devices.seen(installationToken(request, config));
     const list = await devices.listFor(user.id);
-    return { devices: list.map((item) => ({ ...item, current: item.id === current?.id })) };
+    return {
+      devices: list.map((row) => ({ ...publicDevice(row), current: row.id === current?.id })),
+    };
   });
 
   app.delete<{ Params: { deviceId: string } }>(

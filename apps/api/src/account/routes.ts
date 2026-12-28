@@ -60,6 +60,22 @@ export function sessionToken(request: FastifyRequest, config: Config): string | 
   return bearerToken(request) ?? request.cookies[cookieName(config)];
 }
 
+/**
+ * Resposta para `android` leva tokens no corpo, e um que veio em cookie `HttpOnly` nunca pode
+ * sair assim. O app não tem cookies: quem os manda e se diz `android` é recusado.
+ */
+export function refuseCookiesFromAndroid(
+  request: FastifyRequest,
+  client: 'web' | 'android',
+  config: Config,
+) {
+  if (client !== 'android') return;
+  const names = [cookieName(config), deviceCookieName(config), installationCookieName(config)];
+  if (names.some((name) => request.cookies[name] !== undefined)) {
+    throw new HttpError('VALIDATION_FAILED', { fields: ['client'] });
+  }
+}
+
 export function checkExpectedUser(request: FastifyRequest, userId: string | undefined) {
   const expected = request.headers[expectedUserHeader];
   if (expected === undefined) {
@@ -164,6 +180,7 @@ export function accountRoutes(
   for (const [purpose, route] of confirmations) {
     app.post(route.path, async (request, reply) => {
       const body = parseBody(route.request, request.body);
+      refuseCookiesFromAndroid(request, body.client, config);
       const email = normalized(body.email);
       const from = requester(request);
       await store.limit('code-confirm', from, email);
@@ -174,6 +191,7 @@ export function accountRoutes(
 
   app.post(apiRoutes.login.path, async (request, reply) => {
     const body = parseBody(apiRoutes.login.request, request.body);
+    refuseCookiesFromAndroid(request, body.client, config);
     const email = normalized(body.email);
     const from = requester(request);
     const reserved = await store.limit('login', from, email);
@@ -183,7 +201,9 @@ export function accountRoutes(
   app.get(apiRoutes.currentSession.path, async (request) => {
     const token = sessionToken(request, config);
     const user = token ? await store.userByToken(token) : undefined;
-    await devices.seen(installationToken(request, config), user ? token : undefined);
+    const installation = installationToken(request, config);
+    await devices.seen(installation);
+    if (user) await store.linkDevice(user.id, token!, installation);
     return { user: user ?? null };
   });
 
@@ -210,7 +230,7 @@ export function accountRoutes(
   app.get(apiRoutes.exportAccount.path, async (request) => {
     const { user } = await authenticated(request);
     const { events, ...study } = await progress.export(user.id);
-    const linked = await devices.listFor(user.id);
+    const linked = await Promise.all((await devices.listFor(user.id)).map(devices.dataOf));
     return {
       exportedAt: now().toISOString(),
       user,

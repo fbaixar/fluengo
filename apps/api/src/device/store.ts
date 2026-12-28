@@ -5,9 +5,10 @@ import type {
   Device,
   DeviceConsent,
   DeviceConsentRequest,
+  DeviceData,
   DeviceRegistrationRequest,
 } from '@fluengo/contracts';
-import { and, asc, eq, gt, isNull, lt, ne, or, sql } from 'drizzle-orm';
+import { and, asc, eq, gt, lt, sql } from 'drizzle-orm';
 import { deleteDevices } from '../account/store.ts';
 import type { Orm } from '../db/client.ts';
 import { dailyLessons, deviceDays, devices, sessions, users } from '../db/schema.ts';
@@ -62,29 +63,19 @@ export function createDevices(db: Orm, now: () => Date) {
     const at = now();
     const day = serverDay(at);
     if (row.lastSeenDay >= day) return;
-    const changed = await db
-      .update(devices)
-      .set({
-        lastSeenAt: at,
-        lastSeenDay: day,
-        ...(info && { appVersion: info.appVersion, locale: info.locale }),
-      })
-      .where(and(eq(devices.id, row.id), lt(devices.lastSeenDay, day)))
-      .returning({ consent: devices.statisticsConsent });
-    if (changed[0]?.consent) await mark(db, row.id, '');
-  }
-
-  /** A sessão apresentada junto passa a ser a do aparelho; só uma por aparelho. */
-  async function link(session: string, deviceId: string) {
-    const mine = eq(sessions.tokenHash, sha256(session));
-    await db
-      .update(sessions)
-      .set({ deviceId: null })
-      .where(and(eq(sessions.deviceId, deviceId), ne(sessions.tokenHash, sha256(session))));
-    await db
-      .update(sessions)
-      .set({ deviceId })
-      .where(and(mine, or(isNull(sessions.deviceId), ne(sessions.deviceId, deviceId))));
+    // Na mesma transação: a linha travada segura uma retirada do consentimento até gravarmos.
+    await db.transaction(async (tx) => {
+      const changed = await tx
+        .update(devices)
+        .set({
+          lastSeenAt: at,
+          lastSeenDay: day,
+          ...(info && { appVersion: info.appVersion, locale: info.locale }),
+        })
+        .where(and(eq(devices.id, row.id), lt(devices.lastSeenDay, day)))
+        .returning({ consent: devices.statisticsConsent });
+      if (changed[0]?.consent) await mark(tx, row.id, '');
+    });
   }
 
   /** Aparelhos com sessão válida da conta: sair, vencer ou trocar a senha já os tira daqui. */
@@ -96,15 +87,28 @@ export function createDevices(db: Orm, now: () => Date) {
       .where(and(eq(sessions.userId, userId), gt(sessions.expiresAt, now())))
       .orderBy(asc(devices.id));
 
+  /** Tudo o que se guarda do aparelho, para exportar. */
+  async function dataOf(row: DeviceRow): Promise<DeviceData> {
+    const marks = await db
+      .select({ day: deviceDays.day, course: deviceDays.course })
+      .from(deviceDays)
+      .where(eq(deviceDays.deviceId, row.id))
+      .orderBy(asc(deviceDays.day), asc(deviceDays.course));
+    return {
+      ...publicDevice(row),
+      consent: consentOf(row),
+      activity: marks.map(({ day, course }) => ({ day, ...(course && { course }) })),
+    };
+  }
+
   return {
     byToken,
 
     /** O aparelho do token, se valer, já com a atividade do dia. */
-    async seen(token: string | undefined, session?: string) {
+    async seen(token: string | undefined) {
       const row = token ? await byToken(token) : undefined;
       if (!row) return undefined;
       await touch(row);
-      if (session) await link(session, row.id);
       return row;
     },
 
@@ -112,7 +116,6 @@ export function createDevices(db: Orm, now: () => Date) {
     async register(
       info: DeviceRegistrationRequest,
       presented: string | undefined,
-      session: string | undefined,
       limit: () => Promise<void>,
     ) {
       let token = presented;
@@ -145,7 +148,6 @@ export function createDevices(db: Orm, now: () => Date) {
           return created!;
         });
       }
-      if (session) await link(session, row.id);
       return { deviceId: row.id, token: token! };
     },
 
@@ -192,23 +194,35 @@ export function createDevices(db: Orm, now: () => Date) {
     async count(row: DeviceRow | undefined, studied: readonly Studied[]) {
       if (!row?.statisticsConsent) return;
       const done = studied.filter((item) => item !== undefined);
-      for (const course of new Set(done.map((item) => item.course))) {
-        await mark(db, row.id, '');
-        await mark(db, row.id, course);
-        const completed = done.filter((item) => item.course === course && item.lesson).length;
-        if (completed === 0) continue;
-        await db
-          .insert(dailyLessons)
-          .values({ day: serverDay(now()), course, completed })
-          .onConflictDoUpdate({
-            target: [dailyLessons.day, dailyLessons.course],
-            set: { completed: sql`${dailyLessons.completed} + ${completed}` },
-          });
-      }
+      if (done.length === 0) return;
+      await db.transaction(async (tx) => {
+        // Relido com trava: a retirada feita depois do começo do pedido vale.
+        const [current] = await tx
+          .select({ consent: devices.statisticsConsent })
+          .from(devices)
+          .where(eq(devices.id, row.id))
+          .for('update');
+        if (!current?.consent) return;
+        await mark(tx, row.id, '');
+        for (const course of new Set(done.map((item) => item.course))) {
+          await mark(tx, row.id, course);
+          const completed = done.filter((item) => item.course === course && item.lesson).length;
+          if (completed === 0) continue;
+          await tx
+            .insert(dailyLessons)
+            .values({ day: serverDay(now()), course, completed })
+            .onConflictDoUpdate({
+              target: [dailyLessons.day, dailyLessons.course],
+              set: { completed: sql`${dailyLessons.completed} + ${completed}` },
+            });
+        }
+      });
     },
 
+    dataOf,
+
     async listFor(userId: string) {
-      return (await linkedTo(userId)).map(({ device }) => publicDevice(device));
+      return (await linkedTo(userId)).map(({ device }) => device);
     },
 
     /** Encerra as sessões do aparelho e revoga o token dele. */

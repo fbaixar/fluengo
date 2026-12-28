@@ -53,13 +53,19 @@ export const deviceSchema = z.strictObject({
   firstSeenAt: isoDateTime,
   lastSeenAt: isoDateTime,
 });
+/** O que se guarda do aparelho, para exportar. */
+export const deviceDataSchema = deviceSchema.extend({
+  consent: deviceConsentResponseSchema,
+  /** Só existe com a estatística aceita; sem `course` é a presença no dia. */
+  activity: z.array(z.strictObject({ day: z.iso.date(), course: courseIdSchema.optional() })),
+});
 export const accountDevicesResponseSchema = z.strictObject({
   devices: z.array(deviceSchema.extend({ current: z.boolean() })),
 });
 
 export const deviceExportResponseSchema = z.strictObject({
   exportedAt: isoDateTime,
-  device: deviceSchema.extend({ consent: deviceConsentResponseSchema }),
+  device: deviceDataSchema,
   events: z.array(z.record(z.string(), z.unknown())),
   studyDays: z.array(z.iso.date()),
   weeklyGoals: z.array(
@@ -78,6 +84,7 @@ export const deviceExportResponseSchema = z.strictObject({
 });
 
 export type Device = z.infer<typeof deviceSchema>;
+export type DeviceData = z.infer<typeof deviceDataSchema>;
 export type DevicePlatform = z.infer<typeof platform>;
 export type DeviceRegistrationRequest = z.infer<typeof deviceRegistrationRequestSchema>;
 export type DeviceConsent = z.infer<typeof deviceConsentResponseSchema>;

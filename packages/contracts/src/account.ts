@@ -1,7 +1,7 @@
 // Conta e sessão.
 import { z } from 'zod';
 import { courseIdSchema, text } from './content.ts';
-import { deviceSchema } from './device.ts';
+import { deviceDataSchema } from './device.ts';
 
 const email = z.email().max(254);
 const password = z.string().min(8).max(128);
@@ -97,7 +97,7 @@ export const accountExportResponseSchema = z.strictObject({
   ),
   timeZone: text,
   /** Aparelhos ligados à conta; ausente quando não há nenhum. */
-  devices: z.array(deviceSchema).optional(),
+  devices: z.array(deviceDataSchema).optional(),
 });
 
 export type User = z.infer<typeof userSchema>;

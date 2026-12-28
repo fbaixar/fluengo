@@ -8,9 +8,12 @@ import {
   progressSummaryResponseSchema,
   syncResponseSchema,
 } from '@fluengo/contracts';
+import { sql } from 'drizzle-orm';
 import { afterAll, beforeAll, beforeEach, expect, it, vi } from 'vitest';
 import { loadCatalog } from './catalog.ts';
+import { devices as deviceTable } from './db/schema.ts';
 import { deviceStats } from './device/stats.ts';
+import { createDevices } from './device/store.ts';
 import { sha256 } from './security.ts';
 import { createTestDatabase, startTestApp, type TestApp, type TestDatabase } from './testing.ts';
 
@@ -471,4 +474,107 @@ it('a limpeza apaga o visitante parado há muito tempo, e só ele', async () => 
   expect((await rows('devices')).map((d) => d.id)).toEqual([recent.id]);
   expect(await rows('users')).toHaveLength(2);
   expect(await rows('events')).toHaveLength(0);
+});
+
+it('um token que veio em cookie nunca sai no corpo: pedido android com cookie é recusado', async () => {
+  await account('ana@example.com');
+  const web = await browser();
+  const credentials = { email: 'ana@example.com', password: 'senha-segura-1' };
+  const entered = await t.request('POST', '/session', {
+    body: { ...credentials, client: 'web' },
+    cookie: web.install,
+  });
+  // Todos os cookies que um navegador teria: sessão, aparelho conhecido e aparelho registrado.
+  const jar = [...entered.headers.getSetCookie().map((value) => value.split(';')[0]!), web.install];
+  const secrets = jar.map((value) => value.split('=')[1]!);
+  const asked = await t.request('POST', '/account/registration', {
+    body: { email: 'bia@example.com' },
+  });
+  const confirmation = {
+    requestId: asked.body.requestId,
+    email: 'bia@example.com',
+    code: await t.codeFor('bia@example.com'),
+    password: 'senha-segura-1',
+  };
+  for (const cookie of [...jar, jar.join('; ')]) {
+    for (const [path, body] of [
+      ['/device/registration', { ...info, client: 'android' }],
+      ['/session', { ...credentials, client: 'android' }],
+      ['/account/registration/confirm', { ...confirmation, client: 'android' }],
+    ] as const) {
+      const reply = await t.request('POST', path, { body, cookie });
+      expect(code(reply)).toEqual([400, 'VALIDATION_FAILED']);
+      for (const secret of secrets) expect(reply.text).not.toContain(secret);
+    }
+  }
+  // Na rotação, quem veio por cookie recebe cookie.
+  const rotated = await t.request('POST', '/device/token', { cookie: web.install });
+  expect([rotated.status, rotated.body]).toEqual([200, {}]);
+  // A recusa não gastou o código.
+  const confirmed = await t.request('POST', '/account/registration/confirm', {
+    body: { ...confirmation, client: 'web' },
+  });
+  expect(confirmed.status).toBe(200);
+});
+
+it('ligar pela sessão também passa o progresso, que não vai para outra conta', async () => {
+  const ana = await account('ana@example.com');
+  await account('bia@example.com');
+  const web = await browser();
+  await guestLesson(web.install);
+  // Um cliente que entrou sem mandar o aparelho e só depois o apresenta.
+  await t.request('GET', '/session', { cookie: `${ana}; ${web.install}` });
+  expect((await accountSummary(ana)).xp).toBe(20);
+  const bia = await login('bia@example.com', web.install);
+  expect((await accountSummary(bia)).xp).toBe(0);
+});
+
+const consentOn = (install: string) =>
+  t.request('PUT', '/device/consent', {
+    body: { statistics: { granted: true, textVersion: '1' } },
+    cookie: install,
+  });
+
+it('retirar o consentimento com um pedido em curso não recria linhas', async () => {
+  const web = await browser();
+  await consentOn(web.install);
+  const devices = createDevices(t.db.orm, () => new Date());
+  const [stale] = await t.db.orm.select().from(deviceTable);
+  await t.request('PUT', '/device/consent', {
+    body: { statistics: { granted: false, textVersion: '1' } },
+    cookie: web.install,
+  });
+  await devices.count(stale, [{ course: 'en', lesson: true }]);
+  expect(await rows('device_days')).toHaveLength(0);
+  expect(await rows('daily_lessons')).toHaveLength(0);
+});
+
+it('falha na estatística opcional não derruba a resposta do progresso', async () => {
+  const web = await browser();
+  await consentOn(web.install);
+  await t.db.orm.execute(sql`alter table daily_lessons rename to daily_lessons_fora`);
+  try {
+    const reply = await guestLesson(web.install);
+    expect([reply.status, reply.body.xpAwarded]).toEqual([200, 20]);
+  } finally {
+    await t.db.orm.execute(sql`alter table daily_lessons_fora rename to daily_lessons`);
+  }
+});
+
+it('as exportações trazem o consentimento e a atividade guardada', async () => {
+  await account('ana@example.com');
+  const web = await browser();
+  await consentOn(web.install);
+  await guestLesson(web.install);
+  const guest = deviceExportResponseSchema.parse(
+    (await t.request('GET', '/device/export', { cookie: web.install })).body,
+  );
+  expect(guest.device.consent.statistics.granted).toBe(true);
+  expect(guest.device.activity.map((a) => a.course)).toEqual([undefined, 'en']);
+  const session = await login('ana@example.com', web.install);
+  const exported = accountExportResponseSchema.parse(
+    (await t.request('GET', '/account/export', { cookie: session })).body,
+  );
+  expect(exported.devices![0]!.consent.statistics.granted).toBe(true);
+  expect(exported.devices![0]!.activity).toHaveLength(2);
 });
