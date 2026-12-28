@@ -1,17 +1,117 @@
 // @vitest-environment jsdom
-import { makeDetail } from '../progress/testing.ts';
+import type {
+  Course,
+  CourseDetail,
+  CourseId,
+  Lesson,
+  Story,
+  StorySummary,
+  Unit,
+} from '@fluengo/contracts';
 import { guestStore } from '../storage/guest.ts';
-import { makeLesson, version } from '../testing/lesson.ts';
 
 import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { it, afterEach, vi, expect } from 'vitest';
 import { App } from '../App.tsx';
+
+const courses = import.meta.glob('../../../../content/*/course.json', {
+  eager: true,
+  import: 'default',
+}) as Record<string, Course>;
+const units = import.meta.glob('../../../../content/*/*/*/unit.json', {
+  eager: true,
+  import: 'default',
+}) as Record<string, Unit>;
+const lessons = import.meta.glob('../../../../content/*/*/*/lesson-*.json', {
+  eager: true,
+  import: 'default',
+}) as Record<string, Lesson>;
+const stories = import.meta.glob('../../../../content/*/stories/*.json', {
+  eager: true,
+  import: 'default',
+}) as Record<string, Story>;
+const allCourses = Object.values(courses);
+const allUnits = Object.values(units);
+const allLessons = Object.values(lessons);
+const allStories = Object.values(stories);
+const lessonsById = new Map(allLessons.map((lesson) => [lesson.id, lesson]));
+const storiesById = new Map(allStories.map((story) => [story.id, story]));
+const unitOrder = new Map(allUnits.map((unit) => [unit.id, unit.order]));
+const courseById = new Map(allCourses.map((course) => [course.id, course]));
+const details = Object.fromEntries(
+  allCourses.map((course) => [
+    course.id,
+    {
+      course,
+      units: allUnits
+        .filter((unit) => unit.course === course.id)
+        .sort(
+          (a, b) =>
+            course.levels.indexOf(a.level) - course.levels.indexOf(b.level) || a.order - b.order,
+        )
+        .map((unit) => ({
+          ...unit,
+          lessons: unit.lessons.map((id) => {
+            const lesson = lessonsById.get(id)!;
+            const { order, title, goal, minutes, review } = lesson;
+            return { id, order, title, goal, minutes, review };
+          }),
+        })),
+    } satisfies CourseDetail,
+  ]),
+) as Record<CourseId, CourseDetail>;
+const summaries = (courseId: CourseId): StorySummary[] => {
+  const course = courseById.get(courseId)!;
+  return allStories
+    .filter((story) => story.course === courseId)
+    .sort(
+      (a, b) =>
+        course.levels.indexOf(a.level) - course.levels.indexOf(b.level) ||
+        (unitOrder.get(a.fromUnitId) ?? 0) - (unitOrder.get(b.fromUnitId) ?? 0) ||
+        a.id.localeCompare(b.id, 'en'),
+    )
+    .map(({ id, level, fromUnitId, title, summary, minutes, review }) => ({
+      id,
+      level,
+      fromUnitId,
+      title,
+      summary,
+      minutes,
+      review,
+    }));
+};
+const version = 'a'.repeat(64);
+const json = (body: unknown) => Response.json(body);
+const portuguese =
+  /você|senha|criar|ninho|loja|praticar|histórias|começar|tentar de novo|carregando|não|voltar|escolha|trilha|lição|inglês|revisão|história|carinho|semente|expressão|próxima|estudo|ovo do Flui|concluída|concluído|disponível|língua|usuário|dúvida|também|obrigado/i;
+
+function mockApi() {
+  return vi.fn(async (input: string) => {
+    const url = String(input);
+    const lesson = url.match(/\/api\/lessons\/([^/?]+)/);
+    if (lesson) return json({ lesson: lessonsById.get(lesson[1]!)!, version });
+    const story = url.match(/\/api\/stories\/([^/?]+)/);
+    if (story) return json({ story: storiesById.get(story[1]!)!, version });
+    if (url.startsWith('/api/courses?from=')) {
+      const from = new URL(url, 'http://x').searchParams.get('from');
+      return json({ courses: allCourses.filter((course) => course.from === from) });
+    }
+    const list = url.match(/\/api\/courses\/([^/?]+)\/stories/);
+    if (list) return json({ stories: summaries(list[1] as CourseId) });
+    const detail = url.match(/\/api\/courses\/([^/?]+)$/);
+    if (detail) return json(details[detail[1] as CourseId]!);
+    if (url.endsWith('/session')) return json({ user: null });
+    return json({ courses: [] });
+  });
+}
+
 afterEach(() => {
   cleanup();
   localStorage.clear();
   vi.unstubAllGlobals();
 });
+
 it.each([
   '/',
   '/idiomas',
@@ -28,41 +128,12 @@ it.each([
   '/praticar/jogo',
   '/praticar',
   '/historias',
+  '/historias/en-es-story-good-night-samira',
   '/nao-existe',
 ])('interface em espanhol %s', async (path) => {
   localStorage.setItem('fluengo.language', 'es-CO');
   guestStore.setCourse('en-es');
-  const detail = makeDetail('en-es');
-  for (const unit of detail.units) {
-    unit.title = 'Saludos';
-    unit.goal = 'Saludar';
-    for (const lesson of unit.lessons) {
-      lesson.title = 'Hola';
-      lesson.goal = 'Saludar';
-    }
-  }
-  const lesson = {
-    ...makeLesson('teach'),
-    id: 'en-es-pre-a1-u01-l01',
-    unitId: 'en-es-pre-a1-u01',
-    title: 'Hola',
-    goal: 'Saludar',
-    steps: [{ id: 's01', type: 'teach', target: 'Hello', pt: 'Hola' }],
-  };
-  vi.stubGlobal(
-    'fetch',
-    vi.fn(async (url: string) =>
-      Response.json(
-        url.includes('/lessons/')
-          ? { lesson, version }
-          : url.endsWith('/stories')
-            ? { stories: [] }
-            : url.endsWith('/courses/en-es')
-              ? detail
-              : { courses: [detail.course] },
-      ),
-    ),
-  );
+  vi.stubGlobal('fetch', mockApi());
   render(
     <MemoryRouter initialEntries={[path]}>
       <App />
@@ -86,9 +157,36 @@ it.each([
   const labels = Array.from(document.querySelectorAll('[aria-label],[alt],[title]'), (node) =>
     ['aria-label', 'alt', 'title'].map((key) => node.getAttribute(key)).join(' '),
   );
-  expect([document.title, document.body.textContent, ...labels].join(' ')).not.toMatch(
-    /você|senha|criar|ninho|loja|praticar|histórias|começar|tentar de novo|carregando|não|voltar|escolha|trilha|lição|inglês|revisão|história|carinho|semente|expressão|próxima|estudo|ovo do Flui/i,
+  expect([document.title, document.body.textContent, ...labels].join(' ')).not.toMatch(portuguese);
+});
+
+it.each([
+  '/curso/pt-BR',
+  '/curso/pt-BR/licao/pt-BR-pre-a1-u01-l01',
+  '/historias',
+  '/historias/pt-BR-story-a-consulta-e-amanha',
+])('curso real de português só mostra português no conteúdo em %s', async (path) => {
+  localStorage.setItem('fluengo.language', 'es-CO');
+  guestStore.setCourse('pt-BR');
+  vi.stubGlobal('fetch', mockApi());
+  render(
+    <MemoryRouter initialEntries={[path]}>
+      <App />
+    </MemoryRouter>,
   );
+  await waitFor(
+    () => {
+      expect(document.querySelector('h1,main button,main a')).toBeTruthy();
+      expect(document.body.textContent).not.toMatch(/Preparando…|Cargando…/);
+    },
+    { timeout: 5000 },
+  );
+  const chrome = document.body.cloneNode(true) as HTMLElement;
+  for (const content of chrome.querySelectorAll('[lang="pt-BR"]')) content.remove();
+  const labels = Array.from(chrome.querySelectorAll('[aria-label],[alt],[title]'), (node) =>
+    ['aria-label', 'alt', 'title'].map((key) => node.getAttribute(key)).join(' '),
+  );
+  expect([document.title, chrome.textContent, ...labels].join(' ')).not.toMatch(portuguese);
 });
 
 it('troca texto, título, idioma e cabeçalho da API na mesma aba', async () => {
@@ -113,6 +211,6 @@ it('troca texto, título, idioma e cabeçalho da API na mesma aba', async () => 
   );
   expect(send).toHaveBeenCalledWith(
     '/api/courses?from=es-CO',
-    expect.objectContaining({ headers: { 'Accept-Language': 'es-CO' } }),
+    expect.objectContaining({ headers: expect.objectContaining({ 'Accept-Language': 'es-CO' }) }),
   );
 });
