@@ -1,0 +1,361 @@
+{
+  "id": "es-co-a2-u03-l04",
+  "unitId": "es-co-a2-u03",
+  "order": 4,
+  "title": "Revisão · Conexão perdida em Cali",
+  "goal": "Peça uma alternativa depois de perder a conexão e confirme os detalhes.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-co-v277",
+      "target": "perdí la conexión",
+      "pt": "perdi a conexão",
+      "example": "Perdí la conexión en Bogotá.",
+      "examplePt": "Perdi a conexão em Bogotá."
+    },
+    {
+      "id": "es-co-v278",
+      "target": "el próximo bus",
+      "pt": "o próximo ônibus",
+      "example": "¿A qué hora sale el próximo bus?",
+      "examplePt": "A que horas sai o próximo ônibus?"
+    },
+    {
+      "id": "es-co-v282",
+      "target": "el pasaje",
+      "pt": "a passagem",
+      "example": "¿Me da su pasaje, por favor?",
+      "examplePt": "Você me dá sua passagem, por favor?"
+    },
+    {
+      "id": "es-co-v283",
+      "target": "ya salió",
+      "pt": "já saiu",
+      "example": "El bus de las dos ya salió.",
+      "examplePt": "O ônibus das duas já saiu."
+    },
+    {
+      "id": "es-co-v287",
+      "target": "la plataforma",
+      "pt": "a plataforma",
+      "example": "El bus sale de la plataforma cuatro.",
+      "examplePt": "O ônibus sai da plataforma quatro."
+    },
+    {
+      "id": "es-co-v294",
+      "target": "el reembolso",
+      "pt": "o reembolso",
+      "example": "Quiero pedir el reembolso del pasaje.",
+      "examplePt": "Quero pedir o reembolso da passagem."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Marta",
+          "target": "Disculpe, perdí la conexión a Pasto por el retraso del bus.",
+          "pt": "Desculpe, perdi a conexão para Pasto por causa do atraso do ônibus."
+        },
+        {
+          "speaker": "Empleado",
+          "target": "Lo siento. El bus a Pasto ya salió hace diez minutos.",
+          "pt": "Sinto muito. O ônibus para Pasto já saiu há dez minutos."
+        },
+        {
+          "speaker": "Marta",
+          "target": "¿Y ahora qué hago? Me quedé varada.",
+          "pt": "E agora o que eu faço? Fiquei presa."
+        },
+        {
+          "speaker": "Empleado",
+          "target": "La empresa tiene una alternativa: hay otro bus a las siete de la noche.",
+          "pt": "A empresa tem uma alternativa: tem outro ônibus às sete da noite."
+        },
+        {
+          "speaker": "Marta",
+          "target": "¿Me puede conseguir un lugar con el mismo pasaje?",
+          "pt": "Você pode me conseguir um lugar com a mesma passagem?"
+        },
+        {
+          "speaker": "Empleado",
+          "target": "Sí, el cambio es sin costo. Sale de la plataforma dos.",
+          "pt": "Sim, a troca é sem custo. Sai da plataforma dois."
+        },
+        {
+          "speaker": "Marta",
+          "target": "¿Y si prefiero el reembolso?",
+          "pt": "E se eu preferir o reembolso?"
+        },
+        {
+          "speaker": "Empleado",
+          "target": "También es posible, pero tiene que esperar cinco días.",
+          "pt": "Também é possível, mas tem que esperar cinco dias."
+        },
+        {
+          "speaker": "Marta",
+          "target": "Entonces prefiero el bus de las siete. ¿Dónde espero?",
+          "pt": "Então prefiro o ônibus das sete. Onde eu espero?"
+        },
+        {
+          "speaker": "Empleado",
+          "target": "En la sala de espera, cerca de la plataforma dos.",
+          "pt": "Na sala de espera, perto da plataforma dois."
+        },
+        {
+          "speaker": "Marta",
+          "target": "Listo. Gracias.",
+          "pt": "Certo. Obrigada."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "perdí la conexión",
+          "pt": "perdi a conexão"
+        },
+        {
+          "target": "el próximo bus",
+          "pt": "o próximo ônibus"
+        },
+        {
+          "target": "el pasaje",
+          "pt": "a passagem"
+        },
+        {
+          "target": "ya salió",
+          "pt": "já saiu"
+        },
+        {
+          "target": "la plataforma",
+          "pt": "a plataforma"
+        }
+      ],
+      "hint": "Pense no que Marta perdeu, no horário do ônibus e no que ela precisa para embarcar.",
+      "explain": "Perdí la conexión é o problema; el próximo bus e ya salió falam do horário; el pasaje é o documento da viagem; la plataforma é o ponto de embarque."
+    },
+    {
+      "id": "s03",
+      "type": "listen",
+      "target": "Perdí la conexión porque mi bus ya salió hace diez minutos. ¿Me puede conseguir un lugar? El cambio es sin costo.",
+      "prompt": "O que aconteceu e qual é a condição da troca?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Perdeu a conexão porque o ônibus dela já saiu; a troca é sem custo"
+        },
+        {
+          "id": "b",
+          "text": "Perdeu a conexão; a troca custa mais caro"
+        },
+        {
+          "id": "c",
+          "text": "O ônibus ainda não saiu; a troca é sem custo"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ya salió hace diez minutos explica o motivo; sin costo diz a condição.",
+      "explain": "Mi bus ya salió hace diez minutos explica a conexão perdida, e el cambio es sin costo diz que a troca não tem custo."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Você quer pedir uma alternativa sem pagar de novo. Qual pergunta pede isso?",
+      "options": [
+        {
+          "id": "a",
+          "text": "¿Me puede conseguir un lugar sin costo?"
+        },
+        {
+          "id": "b",
+          "text": "¿Ya salió el próximo bus?"
+        },
+        {
+          "id": "c",
+          "text": "¿Dónde está la sala de espera?"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Procure a pergunta que pede um lugar sem custo.",
+      "explain": "¿Me puede conseguir un lugar sin costo? pede um lugar e deixa claro que não quer pagar de novo."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Meu ônibus já saiu há dez minutos.",
+      "tokens": [
+        "diez",
+        "bus",
+        "salió",
+        "mi",
+        "hace",
+        "ya",
+        "minutos"
+      ],
+      "answers": [
+        [
+          "mi",
+          "bus",
+          "ya",
+          "salió",
+          "hace",
+          "diez",
+          "minutos"
+        ],
+        [
+          "ya",
+          "salió",
+          "hace",
+          "diez",
+          "minutos",
+          "mi",
+          "bus"
+        ],
+        [
+          "ya",
+          "salió",
+          "mi",
+          "bus",
+          "hace",
+          "diez",
+          "minutos"
+        ]
+      ],
+      "hint": "Ya salió pode abrir a frase ou completar o sujeito mi bus.",
+      "explain": "Mi bus ya salió hace diez minutos é a ordem mais comum. Também é natural começar por ya salió hace diez minutos."
+    },
+    {
+      "id": "s06",
+      "type": "type",
+      "pt": "Desculpe, meu ônibus já saiu. Tem outro?",
+      "accepted": [
+        "Disculpe, mi bus ya salió. ¿Hay otro?",
+        "Disculpe, mi bus ya salió. ¿Hay otro bus?",
+        "Perdón, mi bus ya salió. ¿Hay otro?",
+        "Perdón, mi bus ya salió. ¿Hay otro bus?",
+        "Disculpe, ya salió mi bus. ¿Hay otro?",
+        "Disculpe, ya salió mi bus. ¿Hay otro bus?",
+        "Perdón, ya salió mi bus. ¿Hay otro?",
+        "Perdón, ya salió mi bus. ¿Hay otro bus?"
+      ],
+      "hint": "Use disculpe, mi bus ya salió e ¿hay otro...?",
+      "explain": "Mi bus ya salió conta o problema; ¿Hay otro? pergunta pela alternativa."
+    },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Marta",
+          "target": "¿El bus de las siete sale de la plataforma dos?",
+          "pt": "O ônibus das sete sai da plataforma dois?"
+        },
+        {
+          "speaker": "Empleado",
+          "target": "Sí, pero todavía no. Espere en la sala de espera.",
+          "pt": "Sim, mas ainda não. Espere na sala de espera."
+        },
+        {
+          "speaker": "Marta",
+          "target": "Gracias. ¿Me avisa cuando salga?",
+          "pt": "Obrigada. Você me avisa quando sair?"
+        },
+        {
+          "speaker": "Empleado",
+          "target": "Claro.",
+          "pt": "Claro."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "El bus de las siete todavía no sale. Espere en la sala de espera; sale de la plataforma dos.",
+      "prompt": "Onde Marta deve esperar e de qual plataforma sai o ônibus?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Na sala de espera, da plataforma dois"
+        },
+        {
+          "id": "b",
+          "text": "Na plataforma dois, da sala de espera"
+        },
+        {
+          "id": "c",
+          "text": "Na entrada, da plataforma três"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Espere en indica onde aguardar; sale de indica o embarque.",
+      "explain": "Espere en la sala de espera diz onde esperar, e sale de la plataforma dos diz de onde o ônibus parte."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "O atendente oferece reembolso, mas você prefere o próximo ônibus. O que diz?",
+      "options": [
+        {
+          "id": "a",
+          "text": "¿Dónde está la sala de espera?"
+        },
+        {
+          "id": "b",
+          "text": "¿Ya salió el próximo bus?"
+        },
+        {
+          "id": "c",
+          "text": "Prefiero el próximo bus. ¿Me puede conseguir un lugar?"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Diga sua preferência e peça o lugar.",
+      "explain": "Prefiero el próximo bus escolhe a viagem, e ¿Me puede conseguir un lugar? pede a vaga no novo ônibus."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Resolver uma conexão perdida",
+      "body": "Ao perder uma conexão, conte o motivo (perdí la conexión por el retraso), pergunte pela alternativa (¿hay otro bus? ¿me puede conseguir un lugar?) e confirme custo e horário: El cambio es sin costo y sale a las siete de la plataforma dos."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "Se eu preferir, posso pedir o reembolso, mas tenho que esperar cinco dias.",
+      "accepted": [
+        "Si lo prefiero, puedo pedir el reembolso, pero tengo que esperar cinco días.",
+        "Si lo prefiero, puedo pedir el reembolso, aunque tengo que esperar cinco días.",
+        "Si lo prefiero, puedo solicitar el reembolso, pero tengo que esperar cinco días.",
+        "Si lo prefiero, puedo solicitar el reembolso, aunque tengo que esperar cinco días.",
+        "Si lo prefiero, puedo pedir el reembolso, pero me toca esperar cinco días.",
+        "Si lo prefiero, puedo pedir el reembolso, aunque me toca esperar cinco días.",
+        "Si lo prefiero, puedo solicitar el reembolso, pero me toca esperar cinco días.",
+        "Si lo prefiero, puedo solicitar el reembolso, aunque me toca esperar cinco días."
+      ],
+      "hint": "Use si lo prefiero, puedo pedir el reembolso, pero tengo que esperar.",
+      "explain": "Si lo prefiero... apresenta a condição; puedo pedir el reembolso é a opção, e pero tengo que esperar cinco días aponta o prazo."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Terminais na Colômbia",
+      "body": "Em terminais de ônibus na Colômbia, a plataforma é o ponto de embarque, e a sala de espera é onde se aguarda. Quando o atraso faz você perder a conexão, procure a empresa com a passagem e pergunte pela alternativa antes de pedir reembolso."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Disculpe, perdí la conexión porque mi bus ya salió. ¿Me puede conseguir un lugar en otro bus? ¿El cambio es sin costo?",
+      "pt": "Desculpe, perdi a conexão porque meu ônibus já saiu. Você pode me conseguir um lugar em outro ônibus? A troca é sem custo?",
+      "hint": "Conte o problema com calma e faça as duas perguntas finais.",
+      "explain": "Perdí la conexión porque... explica o problema, ¿Me puede conseguir un lugar...? pede a alternativa e ¿El cambio es sin costo? confirma o custo."
+    }
+  ]
+}

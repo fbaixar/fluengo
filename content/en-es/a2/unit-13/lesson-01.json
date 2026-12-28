@@ -1,0 +1,275 @@
+{
+  "id": "en-es-a2-u13-l01",
+  "unitId": "en-es-a2-u13",
+  "order": 1,
+  "title": "Hay un problema en el edificio",
+  "goal": "Entender un problema del barrio o del edificio y describirlo con claridad.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-es-neighbor",
+      "target": "neighbor",
+      "pt": "vecino, vecina",
+      "example": "My neighbor called the building manager.",
+      "examplePt": "Mi vecina llamó al administrador del edificio."
+    },
+    {
+      "id": "en-es-building",
+      "target": "building",
+      "pt": "edificio",
+      "example": "The building is next to the park.",
+      "examplePt": "El edificio está al lado del parque."
+    },
+    {
+      "id": "en-es-leak",
+      "target": "leak",
+      "pt": "fuga, gotera",
+      "example": "There's a leak in the hallway.",
+      "examplePt": "Hay una gotera en el pasillo."
+    },
+    {
+      "id": "en-es-pothole",
+      "target": "pothole",
+      "pt": "hueco en la calle",
+      "example": "There's a pothole on the corner.",
+      "examplePt": "Hay un hueco en la esquina."
+    },
+    {
+      "id": "en-es-garbage",
+      "target": "garbage",
+      "pt": "basura",
+      "example": "The garbage is on the corner.",
+      "examplePt": "La basura está en la esquina."
+    },
+    {
+      "id": "en-es-streetlight",
+      "target": "streetlight",
+      "pt": "luz de la calle, farola",
+      "example": "The streetlight doesn't work at night.",
+      "examplePt": "La luz de la calle no funciona en la noche."
+    },
+    {
+      "id": "en-es-noisy",
+      "target": "noisy",
+      "pt": "ruidoso",
+      "example": "The street is noisy at night.",
+      "examplePt": "La calle es ruidosa en la noche."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "My neighbor called the building manager because there's a leak in the hallway.",
+      "pt": "Mi vecina llamó al administrador del edificio porque hay una gotera en el pasillo.",
+      "note": "“Neighbor” es vecino o vecina; “building” es edificio y “leak” es gotera."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "The streetlight is broken, and there's a pothole on the corner.",
+      "pt": "La luz de la calle está dañada y hay un hueco en la esquina.",
+      "note": "“Streetlight” es la luz de la calle; “broken” es dañado o roto y “pothole” es un hueco en la calle."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "The garbage is on the corner every morning.",
+      "pt": "La basura está en la esquina todas las mañanas.",
+      "note": "“Garbage” es la basura."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "Excuse me, I live in this building. The street is noisy at night, and there's a problem in the hallway.",
+      "pt": "Disculpe, vivo en este edificio. La calle es ruidosa en la noche y hay un problema en el pasillo.",
+      "note": "“Noisy” es ruidoso; “Excuse me” abre una conversación con un vecino o con el administrador."
+    },
+    {
+      "id": "s05",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Describir un problema del barrio",
+      "body": "Di dónde y qué pasa: “There's a leak in the hallway”, “the streetlight is broken”, “the garbage is on the corner”. Suma cuándo ocurre: “every night”, “on weekends”. Si hablas con un vecino, empieza con “Excuse me” y pregunta “Do you see it too?”."
+    },
+    {
+      "id": "s06",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Marta",
+          "target": "Excuse me, Luis. Do you see this leak in the hallway?",
+          "pt": "Disculpa, Luis. ¿Ves esta gotera en el pasillo?"
+        },
+        {
+          "speaker": "Luis",
+          "target": "Oh no. Yes, there's a big leak. When did it start?",
+          "pt": "Ay, no. Sí, hay una gotera grande. ¿Cuándo empezó?"
+        },
+        {
+          "speaker": "Marta",
+          "target": "Last night. Also, the streetlight in front of the building is broken.",
+          "pt": "Anoche. Además, la luz de la calle frente al edificio está dañada."
+        },
+        {
+          "speaker": "Luis",
+          "target": "You're right. And the garbage is on the corner every morning. There's a pothole in front of the building, and the street is noisy at night.",
+          "pt": "Tienes razón. Y la basura está en la esquina todas las mañanas. Hay un hueco frente al edificio y la calle es ruidosa en la noche."
+        },
+        {
+          "speaker": "Marta",
+          "target": "We should call the building manager.",
+          "pt": "Deberíamos llamar al administrador del edificio."
+        },
+        {
+          "speaker": "Luis",
+          "target": "I'll call him right now. He can come tomorrow at nine.",
+          "pt": "Lo llamo ahora mismo. Puede venir mañana a las nueve."
+        },
+        {
+          "speaker": "Marta",
+          "target": "Good. Ask him to fix the leak first.",
+          "pt": "Bien. Pídele que arregle la gotera primero."
+        },
+        {
+          "speaker": "Luis",
+          "target": "Sure. And I'll call the city about the streetlight and the garbage.",
+          "pt": "Claro. Y llamaré a la alcaldía por la luz de la calle y la basura."
+        },
+        {
+          "speaker": "Marta",
+          "target": "Perfect. Thank you, Luis!",
+          "pt": "Perfecto. ¡Gracias, Luis!"
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "type": "listen",
+      "target": "The streetlight in front of the building is broken, and the garbage is on the corner every morning.",
+      "prompt": "¿Qué problemas del barrio menciona?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La luz de la calle está dañada y la basura está en la esquina todas las mañanas."
+        },
+        {
+          "id": "b",
+          "text": "La luz de la calle está dañada y la basura está en la esquina todas las noches."
+        },
+        {
+          "id": "c",
+          "text": "El edificio está al lado de la basura y no hay luz en la esquina."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha “broken” y “every morning”.",
+      "explain": "“Streetlight is broken” es la luz dañada y “garbage is on the corner every morning” es la basura en la esquina todas las mañanas."
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "Quieres avisar que hay una gotera en el pasillo. ¿Qué dices?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The streetlight is noisy."
+        },
+        {
+          "id": "b",
+          "text": "There's a leak in the hallway."
+        },
+        {
+          "id": "c",
+          "text": "I live in a building."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Busca “leak” y “hallway”.",
+      "explain": "“There's a leak in the hallway” es hay una gotera en el pasillo."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "Completa: “There's a ___ on the corner.” (hay un hueco en la calle)",
+      "options": [
+        {
+          "id": "a",
+          "text": "leak"
+        },
+        {
+          "id": "b",
+          "text": "neighbor"
+        },
+        {
+          "id": "c",
+          "text": "pothole"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Busca la palabra para un hueco en la calle.",
+      "explain": "“Pothole” es un hueco en la calle; “leak” es gotera y “neighbor” es vecino."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "Hay una gotera en el pasillo del edificio.",
+      "tokens": ["building", "leak", "in", "there's", "hallway", "a", "the", "of", "the"],
+      "answers": [["there's", "a", "leak", "in", "the", "hallway", "of", "the", "building"]],
+      "hint": "Empieza con “There's a leak” y termina con “of the building”.",
+      "explain": "“There's a leak in the hallway of the building” dice dónde está la gotera."
+    },
+    {
+      "id": "s11",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "neighbor",
+          "pt": "vecino"
+        },
+        {
+          "target": "leak",
+          "pt": "gotera"
+        },
+        {
+          "target": "pothole",
+          "pt": "hueco en la calle"
+        },
+        {
+          "target": "garbage",
+          "pt": "basura"
+        },
+        {
+          "target": "streetlight",
+          "pt": "luz de la calle"
+        }
+      ],
+      "hint": "Relaciona las palabras para describir problemas del barrio.",
+      "explain": "Estas palabras aparecen al hablar de problemas del edificio y la calle."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "La luz de la calle está dañada y la basura está en la esquina.",
+      "accepted": [
+        "The streetlight is broken and the garbage is on the corner.",
+        "The streetlight is broken, and the garbage is on the corner.",
+        "The street light is broken and the garbage is on the corner.",
+        "The light in the street is broken and the garbage is on the corner.",
+        "The streetlight is broken and the trash is on the corner.",
+        "The streetlight is broken and the garbage is at the corner."
+      ],
+      "hint": "Usa “streetlight”, “broken” y “garbage on the corner”.",
+      "explain": "“The streetlight is broken” describe la luz dañada y “the garbage is on the corner” dice dónde está la basura."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Excuse me, there's a leak in the hallway. There's a pothole on the corner and the streetlight is broken. We should call the building manager.",
+      "pt": "Disculpa, hay una gotera en el pasillo. Hay un hueco en la esquina y la luz de la calle está dañada. Deberíamos llamar al administrador del edificio.",
+      "hint": "Presenta los problemas en orden y cierra con la propuesta de llamar al administrador.",
+      "explain": "Describes la gotera, el hueco y la luz dañada, y propones una acción."
+    }
+  ]
+}

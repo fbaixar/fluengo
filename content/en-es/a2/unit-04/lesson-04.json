@@ -1,0 +1,371 @@
+{
+  "id": "en-es-a2-u04-l04",
+  "unitId": "en-es-a2-u04",
+  "order": 4,
+  "title": "Repaso: el cambio que se movió",
+  "goal": "Cambiar la hora de una visita a la tienda, explicar un defecto y comparar dos sucursales para el cambio.",
+  "minutes": 7,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-es-reschedule",
+      "target": "reschedule",
+      "pt": "reprogramar, cambiar la fecha o la hora",
+      "example": "I need to reschedule our meeting.",
+      "examplePt": "Necesito reprogramar nuestra reunión."
+    },
+    {
+      "id": "en-es-something-came-up",
+      "target": "something came up",
+      "pt": "me surgió algo",
+      "example": "Sorry, something came up.",
+      "examplePt": "Lo siento, me surgió algo."
+    },
+    {
+      "id": "en-es-push-it-back",
+      "target": "push it back",
+      "pt": "pasarlo para más tarde, aplazarlo",
+      "example": "Can we push it back to five?",
+      "examplePt": "¿Podemos pasarla a las cinco?"
+    },
+    {
+      "id": "en-es-does-that-work",
+      "target": "does that work",
+      "pt": "¿te sirve eso?, ¿le sirve eso?, ¿te queda bien eso?, ¿le queda bien eso?",
+      "example": "Friday at four. Does that work?",
+      "examplePt": "Viernes a las cuatro. ¿Está bien?"
+    },
+    {
+      "id": "en-es-more-expensive",
+      "target": "more expensive",
+      "pt": "más caro, más costoso",
+      "example": "The apartment downtown is more expensive.",
+      "examplePt": "El apartamento del centro es más caro."
+    },
+    {
+      "id": "en-es-closer-to",
+      "target": "closer to",
+      "pt": "más cerca de",
+      "example": "It's closer to the subway.",
+      "examplePt": "Está más cerca del metro."
+    },
+    {
+      "id": "en-es-cracked",
+      "target": "cracked",
+      "pt": "agrietado, estrellado",
+      "example": "The screen is cracked.",
+      "examplePt": "La pantalla está agrietada."
+    },
+    {
+      "id": "en-es-out-of-stock",
+      "target": "out of stock",
+      "pt": "agotado, sin existencias",
+      "example": "That model is out of stock.",
+      "examplePt": "Ese modelo está agotado."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Empleado",
+          "target": "Tech Plus, good morning. How can I help you?",
+          "pt": "Tech Plus, buenos días. ¿En qué puedo ayudarle?"
+        },
+        {
+          "speaker": "Felipe",
+          "target": "Hi. I bought a tablet at your store on Monday, and the screen is cracked. I have the receipt and the original packaging. I'd like to exchange it.",
+          "pt": "Hola. Compré una tableta en su tienda el lunes y la pantalla está agrietada. Tengo el recibo y el empaque original. Quisiera cambiarla."
+        },
+        {
+          "speaker": "Empleado",
+          "target": "Of course. Our return policy allows exchanges within thirty days. When can you come to the store?",
+          "pt": "Por supuesto. Nuestra política de devoluciones permite cambios dentro de treinta días. ¿Cuándo puede venir a la tienda?"
+        },
+        {
+          "speaker": "Felipe",
+          "target": "I had an appointment on Saturday at ten, but something came up at work. Can we push it back to Sunday at eleven?",
+          "pt": "Tenía una cita el sábado a las diez, pero me surgió algo en el trabajo. ¿Podemos pasarla al domingo a las once?"
+        },
+        {
+          "speaker": "Empleado",
+          "target": "Sunday at eleven works for us. Do you want the same model?",
+          "pt": "El domingo a las once nos sirve. ¿Quiere el mismo modelo?"
+        },
+        {
+          "speaker": "Felipe",
+          "target": "Yes. I checked online, and the same model is out of stock at the Main Street store, but it's in stock at the River Mall store.",
+          "pt": "Sí. Revisé en internet y el mismo modelo está agotado en la tienda de Main Street, pero está disponible en la de River Mall."
+        },
+        {
+          "speaker": "Empleado",
+          "target": "That's right. River Mall is closer to you, and it isn't more expensive. Both stores sell it for $180. Which one do you prefer?",
+          "pt": "Así es. River Mall está más cerca de usted y no es más caro. Las dos tiendas lo venden a 180 dólares. ¿Cuál prefiere?"
+        },
+        {
+          "speaker": "Felipe",
+          "target": "River Mall, then. Sunday at eleven at River Mall. Does that work?",
+          "pt": "River Mall, entonces. Domingo a las once en River Mall. ¿Le sirve?"
+        },
+        {
+          "speaker": "Empleado",
+          "target": "Yes, that works. Please bring the tablet, the receipt, and the original packaging.",
+          "pt": "Sí, me sirve. Por favor traiga la tableta, el recibo y el empaque original."
+        },
+        {
+          "speaker": "Felipe",
+          "target": "Great. Thank you!",
+          "pt": "Genial. ¡Gracias!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Hi, it's Felipe. I'm sorry, something came up at work, so I can't go to the store on Saturday at ten. Can we push the appointment back to Sunday at eleven? I'll bring the tablet, the receipt, and the original packaging.",
+      "prompt": "¿Qué cambia Felipe?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cambia la cita del sábado a las diez al domingo a las once."
+        },
+        {
+          "id": "b",
+          "text": "Cambia la cita del domingo a las once al sábado a las diez."
+        },
+        {
+          "id": "c",
+          "text": "Cancela la cita porque no encuentra el empaque."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha el día y la hora originales y los nuevos después de “push”.",
+      "explain": "“Something came up” explica el motivo y “push the appointment back to Sunday at eleven” da el cambio: del sábado a las diez al domingo a las once. La b invierte el cambio y la c no aparece en el audio."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "¿Qué necesita llevar Felipe a la tienda para el cambio?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Solo la tableta."
+        },
+        {
+          "id": "b",
+          "text": "La tableta y el recibo, pero no el empaque."
+        },
+        {
+          "id": "c",
+          "text": "La tableta, el recibo y el empaque original."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Escucha la lista que menciona al final del audio.",
+      "explain": "Felipe dice “the tablet, the receipt, and the original packaging”; la política pide los tres elementos."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "River Mall cuesta $180 y está más cerca; Main Street cuesta $180, pero está más lejos. ¿Qué frase es correcta?",
+      "options": [
+        {
+          "id": "a",
+          "text": "River Mall is more expensive than Main Street."
+        },
+        {
+          "id": "b",
+          "text": "River Mall isn't more expensive than Main Street, and it's closer to Felipe."
+        },
+        {
+          "id": "c",
+          "text": "Main Street is cheaper than River Mall and closer to Felipe."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Compara los precios iguales y la distancia de cada tienda.",
+      "explain": "Las dos cuestan $180: River Mall no es más caro (“isn't more expensive”) y además está más cerca de Felipe. La a contradice el precio igual y la c invierte la distancia."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "¿Podemos pasar la cita al domingo a las once?",
+      "tokens": [
+        "eleven",
+        "appointment",
+        "we",
+        "to",
+        "at",
+        "the",
+        "can",
+        "push",
+        "back",
+        "Sunday"
+      ],
+      "answers": [
+        ["can", "we", "push", "the", "appointment", "back", "to", "Sunday", "at", "eleven"],
+        ["can", "we", "push", "back", "the", "appointment", "to", "Sunday", "at", "eleven"]
+      ],
+      "hint": "Empieza con la pregunta con “we” y pon día y hora al final.",
+      "explain": "“Can we push the appointment back to Sunday at eleven?” pide mover la cita al domingo a las once."
+    },
+    {
+      "id": "s06",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "reschedule",
+          "pt": "reprogramar"
+        },
+        {
+          "target": "something came up",
+          "pt": "me surgió algo"
+        },
+        {
+          "target": "does that work",
+          "pt": "¿te sirve eso?"
+        },
+        {
+          "target": "more expensive",
+          "pt": "más caro"
+        },
+        {
+          "target": "closer to",
+          "pt": "más cerca de"
+        }
+      ],
+      "hint": "Relaciona expresiones de cambio de planes y de comparación.",
+      "explain": "Repasas las unidades 1 y 2 antes de cerrar la misión de compras."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "La pantalla está agrietada y el modelo está agotado.",
+      "accepted": [
+        "The screen is cracked and the model is out of stock.",
+        "The screen is cracked, and the model is out of stock.",
+        "The screen's cracked and the model is out of stock.",
+        "The screen is cracked and the model is sold out.",
+        "The screen is cracked, and that model is out of stock.",
+        "The screen is cracked and that model is out of stock."
+      ],
+      "hint": "Usa el adjetivo para la pantalla y la expresión para un modelo sin existencias.",
+      "explain": "“The screen is cracked and the model is out of stock” describe las dos fallas; “sold out” también puede usarse para decir agotado."
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "¿Qué pregunta hace Felipe para saber si puede cambiar la tableta por el mismo modelo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Can I exchange it for the same model?"
+        },
+        {
+          "id": "b",
+          "text": "Can I try it on?"
+        },
+        {
+          "id": "c",
+          "text": "Is it under warranty?"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Busca la pregunta que pide cambiar el producto por el mismo modelo.",
+      "explain": "“Can I exchange it for the same model?” pide el cambio; “try it on” es para ropa y “under warranty” pregunta por la garantía, no por el modelo."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "The River Mall store has the same model in stock for $180. The Main Street store doesn't have it, but it can order it in five days.",
+      "prompt": "¿Qué opción es mejor para Felipe si quiere el cambio el domingo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "River Mall, porque tiene el mismo modelo disponible."
+        },
+        {
+          "id": "b",
+          "text": "Main Street, porque lo puede pedir en cinco días."
+        },
+        {
+          "id": "c",
+          "text": "Ninguna, porque el modelo está agotado en las dos tiendas."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Fíjate en la tienda que ya tiene el modelo disponible para el domingo.",
+      "explain": "River Mall tiene el mismo modelo “in stock” por $180; Main Street no lo tiene y necesita cinco días. La b ofrece esperar y la c ignora que River Mall sí tiene existencias."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Misión: cambio y visita",
+      "body": "Repasa la unidad 1 (mover una cita: “something came up”, “push it back”) y la unidad 2 (comparar: “more expensive than”, “closer to”). Para el cambio lleva tableta, recibo y empaque original. No digas “At eleven works for me”; di “Sunday at eleven works for me”."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "Lo siento, me surgió algo. ¿Podemos pasar la cita al domingo a las once?",
+      "accepted": [
+        "Sorry, something came up. Can we push the appointment back to Sunday at eleven?",
+        "I'm sorry, something came up. Can we push the appointment back to Sunday at eleven?",
+        "Sorry, something came up. Can we push it back to Sunday at eleven?",
+        "Sorry, something came up. Can we push the appointment to Sunday at eleven?",
+        "Sorry, something came up. Can we move the appointment to Sunday at eleven?",
+        "Sorry, something came up. Can we reschedule the appointment for Sunday at eleven?",
+        "Sorry, something came up. Can we reschedule the appointment to Sunday at eleven?",
+        "Sorry, something came up. Can we push back the appointment to Sunday at eleven?",
+        "I'm sorry, something came up. Can we push back the appointment to Sunday at eleven?",
+        "Sorry, something came up. Can we push the appointment back to Sunday at 11?",
+        "I'm sorry, something came up. Can we push the appointment back to Sunday at 11?",
+        "Sorry, something came up. Can we push it back to Sunday at 11?",
+        "Sorry, something came up. Can we push the appointment to Sunday at 11?",
+        "Sorry, something came up. Can we move the appointment to Sunday at 11?",
+        "Sorry, something came up. Can we reschedule the appointment for Sunday at 11?",
+        "Sorry, something came up. Can we reschedule the appointment to Sunday at 11?",
+        "Sorry, something came up. Can we push back the appointment to Sunday at 11?",
+        "I'm sorry, something came up. Can we push back the appointment to Sunday at 11?",
+        "I am sorry, something came up. Can we push the appointment back to Sunday at eleven?",
+        "I am sorry, something came up. Can we push back the appointment to Sunday at eleven?",
+        "I am sorry, something came up. Can we push the appointment back to Sunday at 11?",
+        "I am sorry, something came up. Can we push back the appointment to Sunday at 11?"
+      ],
+      "hint": "Disculpa, explica el imprevisto y pide mover la cita con día y hora.",
+      "explain": "“Something came up” explica el motivo y “push the appointment back to Sunday at eleven” pide el cambio; “reschedule” también es natural."
+    },
+    {
+      "id": "s12",
+      "type": "choose",
+      "prompt": "¿Cuál frase confirma correctamente el nuevo horario?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sunday at eleven works for me."
+        },
+        {
+          "id": "b",
+          "text": "I work for Sunday at eleven."
+        },
+        {
+          "id": "c",
+          "text": "Sunday at eleven work for me."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Elige la frase con el día como sujeto y el verbo con -s.",
+      "explain": "“Sunday at eleven works for me” dice que ese horario te sirve. “I work for…” significa trabajar para alguien, y “Sunday at eleven” pide “works”, con -s."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Hi. I bought this tablet on Monday, and the screen is cracked. I'd like to exchange it for the same model. I had an appointment on Saturday at ten, but something came up. Can we push it back to Sunday at eleven? I'll bring the tablet, the receipt, and the original packaging.",
+      "pt": "Hola. Compré esta tableta el lunes y la pantalla está agrietada. Quisiera cambiarla por el mismo modelo. Tenía una cita el sábado a las diez, pero me surgió algo. ¿Podemos pasarla al domingo a las once? Llevaré la tableta, el recibo y el empaque original.",
+      "hint": "Explica el defecto, pide el cambio, cambia la cita y di qué vas a llevar.",
+      "explain": "Cumples la misión: explicas el defecto, pides el cambio por el mismo modelo, reagendas la cita y confirmas los documentos."
+    }
+  ]
+}

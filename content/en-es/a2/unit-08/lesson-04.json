@@ -1,0 +1,355 @@
+{
+  "id": "en-es-a2-u08-l04",
+  "unitId": "en-es-a2-u08",
+  "order": 4,
+  "title": "Repaso: entrega entre amigos",
+  "goal": "Organizar una sesión de estudio, confirmar un plazo y resolver dudas sobre una entrega.",
+  "minutes": 7,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-es-deadline",
+      "target": "deadline",
+      "pt": "fecha límite, plazo",
+      "example": "The deadline for the assignment is Friday.",
+      "examplePt": "La fecha límite de la tarea es el viernes."
+    },
+    {
+      "id": "en-es-assignment",
+      "target": "assignment",
+      "pt": "tarea, trabajo asignado",
+      "example": "Read the handout before you start the assignment.",
+      "examplePt": "Lee la hoja antes de empezar la tarea."
+    },
+    {
+      "id": "en-es-due-date",
+      "target": "due date",
+      "pt": "fecha de entrega",
+      "example": "The due date is on the syllabus.",
+      "examplePt": "La fecha de entrega está en el programa del curso."
+    },
+    {
+      "id": "en-es-policy",
+      "target": "policy",
+      "pt": "norma, política",
+      "example": "The late submission policy is on the website.",
+      "examplePt": "La norma de entregas tardías está en el sitio web."
+    },
+    {
+      "id": "en-es-have-to",
+      "target": "have to",
+      "pt": "tener que",
+      "example": "You have to attend the lab.",
+      "examplePt": "Tienes que asistir al laboratorio."
+    },
+    {
+      "id": "en-es-dont-have-to",
+      "target": "don't have to",
+      "pt": "no tener que (no es obligatorio)",
+      "example": "You don't have to buy the book.",
+      "examplePt": "No tienes que comprar el libro."
+    },
+    {
+      "id": "en-es-just-to-confirm",
+      "target": "just to confirm",
+      "pt": "solo para confirmar",
+      "example": "Just to confirm, the deadline is Friday, right?",
+      "examplePt": "Solo para confirmar, la fecha límite es el viernes, ¿cierto?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Valentina",
+          "target": "Hi, Mateo! Are we still meeting at the library at four to work on the assignment?",
+          "pt": "¡Hola, Mateo! ¿Seguimos viéndonos en la biblioteca a las cuatro para trabajar en la tarea?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Hi, Valentina! I have a problem. I can't meet at four because I have a doctor's appointment.",
+          "pt": "¡Hola, Valentina! Tengo un problema. No puedo a las cuatro porque tengo cita con el médico."
+        },
+        {
+          "speaker": "Valentina",
+          "target": "No worries. How about we meet at seven? The library closes at eight.",
+          "pt": "No te preocupes. ¿Qué tal si nos vemos a las siete? La biblioteca cierra a las ocho."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Seven works for me. Wait, do you know when the assignment is due?",
+          "pt": "A las siete me sirve. Espera, ¿sabes cuándo se entrega la tarea?"
+        },
+        {
+          "speaker": "Valentina",
+          "target": "According to the syllabus, it's due on Friday at noon. But I have a question about the policy.",
+          "pt": "Según el programa, se entrega el viernes al mediodía. Pero tengo una pregunta sobre la norma."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Let's ask the teacher before we start. Maybe she can give us an extension for the lab.",
+          "pt": "Preguntémosle a la profesora antes de empezar. Quizás nos dé una prórroga por el laboratorio."
+        },
+        {
+          "speaker": "Valentina",
+          "target": "Good idea. I'll send her a message now. Let's meet at seven at the library entrance.",
+          "pt": "Buena idea. Le escribo ahora. Nos vemos a las siete en la entrada de la biblioteca."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Perfect. I'll be there at seven with my laptop.",
+          "pt": "Perfecto. Allí estaré a las siete con mi computador."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Just to confirm, we're meeting at seven at the library entrance, and the assignment is due on Friday at noon.",
+      "prompt": "¿Qué confirma Valentina sobre el encuentro y la tarea?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Se ven a las cuatro en la biblioteca y la tarea vence el jueves al mediodía."
+        },
+        {
+          "id": "b",
+          "text": "Se ven a las siete en la entrada de la biblioteca y la tarea vence el viernes al mediodía."
+        },
+        {
+          "id": "c",
+          "text": "Se ven a las siete en la cafetería y la tarea vence el viernes en la noche."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Escucha la hora, el lugar y el día de entrega.",
+      "explain": "“At seven at the library entrance” es a las siete en la entrada de la biblioteca y “due on Friday at noon” es el viernes al mediodía."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Mateo no puede a las cuatro. ¿Qué responde Valentina para cambiar la hora con amabilidad?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No worries. How about we meet at seven?"
+        },
+        {
+          "id": "b",
+          "text": "You don't have to come."
+        },
+        {
+          "id": "c",
+          "text": "Turn in the assignment by Friday."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Busca una disculpa tranquila y una nueva hora.",
+      "explain": "“No worries” quita importancia al cambio y “How about we meet at seven?” propone otra hora."
+    },
+    {
+      "id": "s04",
+      "type": "order",
+      "pt": "¿Qué tal si nos vemos a las siete en la biblioteca?",
+      "tokens": [
+        "library",
+        "we",
+        "seven",
+        "about",
+        "the",
+        "at",
+        "meet",
+        "how",
+        "at"
+      ],
+      "answers": [
+        ["how", "about", "we", "meet", "at", "seven", "at", "the", "library"],
+        ["how", "about", "we", "meet", "at", "the", "library", "at", "seven"]
+      ],
+      "hint": "Empieza con “How about we” y termina con el lugar.",
+      "explain": "“How about we meet at seven at the library?” propone una nueva hora y lugar."
+    },
+    {
+      "id": "s05",
+      "type": "type",
+      "pt": "Solo para confirmar, ¿la tarea se entrega el viernes al mediodía?",
+      "accepted": [
+        "Just to confirm, is the assignment due on Friday at noon?",
+        "Just to confirm, the assignment is due on Friday at noon?",
+        "Just to confirm, the assignment is due Friday at noon?",
+        "Just to confirm, is the assignment due Friday at noon?",
+        "Just to confirm, the assignment is due on Friday at noon, right?",
+        "Just to confirm, the assignment is due Friday at noon, right?"
+      ],
+      "hint": "Usa “Just to confirm” y “due on Friday at noon”.",
+      "explain": "“Just to confirm” pide confirmar y “due on Friday at noon” indica el día y la hora de entrega."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Repaso: avisos y planes",
+      "body": "Para entender un aviso busca la acción (“turn in the assignment”), el plazo (“by Friday”, “due on Friday”) y la obligación (“have to” o “don't have to”). Para cambiar un plan usa “How about we…?” y para confirmar repite el dato clave con “Just to confirm, … right?”."
+    },
+    {
+      "id": "s07",
+      "type": "choose",
+      "prompt": "La tarea vence el viernes al mediodía y hoy es jueves. ¿Qué dices para confirmar el plazo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "You don't have to turn it in."
+        },
+        {
+          "id": "b",
+          "text": "Just to confirm, the deadline is Friday at noon, right?"
+        },
+        {
+          "id": "c",
+          "text": "How much are they?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Repite el día y la hora, y pide confirmación.",
+      "explain": "“Just to confirm, the deadline is Friday at noon, right?” confirma el plazo exacto."
+    },
+    {
+      "id": "s08",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "deadline",
+          "pt": "fecha límite"
+        },
+        {
+          "target": "due date",
+          "pt": "fecha de entrega"
+        },
+        {
+          "target": "have to",
+          "pt": "tener que"
+        },
+        {
+          "target": "don't have to",
+          "pt": "no tener que"
+        },
+        {
+          "target": "assignment",
+          "pt": "tarea"
+        }
+      ],
+      "hint": "Relaciona las palabras del aviso y de la obligación.",
+      "explain": "La unidad mezcló fechas de entrega, obligaciones y tareas."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "You don't have to buy the book for the course, but you have to turn in the assignment by Friday.",
+      "prompt": "¿Qué obligación tiene el estudiante?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tiene que comprar el libro y entregar la tarea a más tardar el viernes."
+        },
+        {
+          "id": "b",
+          "text": "No tiene que comprar el libro ni entregar la tarea."
+        },
+        {
+          "id": "c",
+          "text": "No tiene que comprar el libro, pero sí entregar la tarea a más tardar el viernes."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Escucha “don't have to” y “have to”.",
+      "explain": "“Don't have to buy the book” quita la obligación de comprarlo y “have to turn in the assignment by Friday” pone el plazo: a más tardar el viernes."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Quieres pedir una prórroga porque te enfermaste. ¿Qué dices al profesor?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Could I ask for an extension? I was sick yesterday."
+        },
+        {
+          "id": "b",
+          "text": "How about we meet at seven at the library?"
+        },
+        {
+          "id": "c",
+          "text": "The book is too expensive."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Busca la frase que pide más tiempo y da una razón.",
+      "explain": "“Could I ask for an extension?” pide una prórroga y “I was sick yesterday” explica el motivo."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "Tienes que entregar la tarea el viernes a más tardar.",
+      "tokens": [
+        "assignment",
+        "by",
+        "have",
+        "Friday",
+        "you",
+        "turn",
+        "the",
+        "to",
+        "in"
+      ],
+      "answers": [
+        ["you", "have", "to", "turn", "in", "the", "assignment", "by", "Friday"],
+        ["you", "have", "to", "turn", "the", "assignment", "in", "by", "Friday"]
+      ],
+      "hint": "Usa “have to turn in… by…”.",
+      "explain": "“You have to turn in the assignment by Friday” dice la obligación y el plazo máximo."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "No tienes que traer el libro, pero tienes que entregar la tarea a más tardar el viernes.",
+      "accepted": [
+        "You don't have to bring the book, but you have to turn in the assignment by Friday.",
+        "You don't have to bring the book, but you have to hand in the assignment by Friday.",
+        "You don't have to bring the book, but you have to submit the assignment by Friday.",
+        "You don't need to bring the book, but you have to turn in the assignment by Friday.",
+        "You don't have to bring the book, but you must turn in the assignment by Friday.",
+        "You don't need to bring the book, but you have to hand in the assignment by Friday.",
+        "You don't need to bring the book, but you have to submit the assignment by Friday.",
+        "You don't have to bring the book, but you have to turn the assignment in by Friday.",
+        "You don't have to bring the book, but you have to hand the assignment in by Friday.",
+        "You don't need to bring the book, but you have to turn the assignment in by Friday.",
+        "You don't have to bring the book, but you must turn the assignment in by Friday.",
+        "You don't need to bring the book, but you have to hand the assignment in by Friday.",
+        "You do not have to bring the book, but you have to turn in the assignment by Friday.",
+        "You do not have to bring the book, but you have to hand in the assignment by Friday.",
+        "You do not have to bring the book, but you have to submit the assignment by Friday.",
+        "You do not need to bring the book, but you have to turn in the assignment by Friday.",
+        "You do not have to bring the book, but you must turn in the assignment by Friday.",
+        "You do not need to bring the book, but you have to hand in the assignment by Friday.",
+        "You do not need to bring the book, but you have to submit the assignment by Friday.",
+        "You do not have to bring the book, but you have to turn the assignment in by Friday.",
+        "You do not have to bring the book, but you have to hand the assignment in by Friday.",
+        "You do not need to bring the book, but you have to turn the assignment in by Friday.",
+        "You do not have to bring the book, but you must turn the assignment in by Friday.",
+        "You do not need to bring the book, but you have to hand the assignment in by Friday."
+      ],
+      "hint": "Usa “don't have to bring” y “have to turn in… by Friday”.",
+      "explain": "“Don't have to” dice que el libro no es obligatorio; “have to turn in… by Friday” pone el plazo: a más tardar el viernes."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Hi, Mateo! Seven works for me. We're meeting at seven at the library entrance. Just to confirm, the assignment is due on Friday at noon. I'll send the teacher a message about the deadline.",
+      "pt": "¡Hola, Mateo! A las siete me sirve. Nos vemos a las siete en la entrada de la biblioteca. Solo para confirmar, la tarea se entrega el viernes al mediodía. Le escribo a la profesora sobre la fecha límite.",
+      "hint": "Confirma la hora, el lugar y el plazo con calma.",
+      "explain": "Reorganizas el encuentro, confirmas el lugar y el plazo, y avisas qué harás después."
+    }
+  ]
+}

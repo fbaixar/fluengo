@@ -1,0 +1,269 @@
+{
+  "id": "en-es-a1-u10-l01",
+  "unitId": "en-es-a1-u10",
+  "order": 1,
+  "title": "Estás invitado",
+  "goal": "Hacer una invitación sencilla por mensaje y comprender los detalles.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-es-invite",
+      "target": "invite",
+      "pt": "invitar",
+      "example": "Can I invite a friend?",
+      "examplePt": "¿Puedo invitar a una amiga?"
+    },
+    {
+      "id": "en-es-party",
+      "target": "party",
+      "pt": "fiesta",
+      "example": "We're having a party on Saturday.",
+      "examplePt": "Vamos a hacer una fiesta el sábado."
+    },
+    {
+      "id": "en-es-birthday",
+      "target": "birthday",
+      "pt": "cumpleaños",
+      "example": "Happy birthday!",
+      "examplePt": "¡Feliz cumpleaños!"
+    },
+    {
+      "id": "en-es-at-my-place",
+      "target": "at my place",
+      "pt": "en mi casa",
+      "example": "Let's have dinner at my place.",
+      "examplePt": "Cenemos en mi casa."
+    },
+    {
+      "id": "en-es-bring",
+      "target": "bring",
+      "pt": "traer, llevar",
+      "example": "Can you bring a friend?",
+      "examplePt": "¿Puedes traer a un amigo?"
+    },
+    {
+      "id": "en-es-i-hope-you-can-come",
+      "target": "I hope you can come",
+      "pt": "espero que puedas venir",
+      "example": "I hope you can come to the party.",
+      "examplePt": "Espero que puedas venir a la fiesta."
+    },
+    {
+      "id": "en-es-let-me-know",
+      "target": "let me know",
+      "pt": "avísame, hazme saber",
+      "example": "Let me know if you can come.",
+      "examplePt": "Avísame si puedes venir."
+    },
+    {
+      "id": "en-es-ill-be-there",
+      "target": "I'll be there",
+      "pt": "allá estaré, ahí estaré",
+      "example": "Don't worry, I'll be there!",
+      "examplePt": "No te preocupes, ¡allá estaré!"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Can I invite a friend?",
+      "pt": "¿Puedo invitar a una amiga?",
+      "note": "“Invite” es invitar; “a friend” es una amiga o un amigo."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "We're having a party at my place on Saturday.",
+      "pt": "Vamos a hacer una fiesta en mi casa el sábado.",
+      "note": "“At my place” es en mi casa; “party” es fiesta."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "It's my birthday! I hope you can come.",
+      "pt": "¡Es mi cumpleaños! Espero que puedas venir.",
+      "note": "“I hope you can come” es una forma cálida de invitar."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "Can you bring a friend? Let me know.",
+      "pt": "¿Puedes traer a un amigo? Avísame.",
+      "note": "“Bring” es traer o llevar según quién habla: “traer” si habla el anfitrión y “llevar” si hablas tú, que vas. “Let me know” es avísame."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Don't worry, I'll be there!",
+      "pt": "No te preocupes, ¡allá estaré!",
+      "note": "“I'll be there” confirma que vas a asistir."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Una invitación por mensaje",
+      "body": "Un mensaje de invitación suele tener: qué es (“a birthday party”), cuándo (“on Saturday at seven”), dónde (“at my place”) y una frase para responder (“Let me know if you can come!”)."
+    },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Paula",
+          "target": "Hi, Daniel! I'm having a birthday party at my place on Saturday at seven. I hope you can come!",
+          "pt": "¡Hola, Daniel! Voy a hacer una fiesta de cumpleaños en mi casa el sábado a las siete. ¡Espero que puedas venir!"
+        },
+        {
+          "speaker": "Daniel",
+          "target": "Happy birthday, Paula! Sounds good. Can I bring a friend?",
+          "pt": "¡Feliz cumpleaños, Paula! Suena bien. ¿Puedo llevar a un amigo?"
+        },
+        {
+          "speaker": "Paula",
+          "target": "Of course! Let me know if your friend can come.",
+          "pt": "¡Por supuesto! Avísame si tu amigo puede venir."
+        },
+        {
+          "speaker": "Daniel",
+          "target": "Sure. I'll be there at seven.",
+          "pt": "Claro. Allá estaré a las siete."
+        },
+        {
+          "speaker": "Paula",
+          "target": "Great! See you on Saturday!",
+          "pt": "¡Genial! ¡Nos vemos el sábado!"
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "I'm having a birthday party at my place on Saturday at seven.",
+      "prompt": "¿Qué datos da la invitación?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fiesta de cumpleaños en su casa el sábado a las siete."
+        },
+        {
+          "id": "b",
+          "text": "Fiesta de cumpleaños en su casa el domingo a las siete."
+        },
+        {
+          "id": "c",
+          "text": "Fiesta de cumpleaños en la cafetería el sábado a las seis."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha el tipo de fiesta, el lugar, el día y la hora.",
+      "explain": "“Birthday party” es fiesta de cumpleaños, “at my place” es en mi casa y “on Saturday at seven” es el sábado a las siete."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "Quieres invitar a tu amiga a una fiesta en tu casa. ¿Qué mensaje envías?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sorry, I'm late."
+        },
+        {
+          "id": "b",
+          "text": "I'm having a party at my place on Friday. I hope you can come!"
+        },
+        {
+          "id": "c",
+          "text": "Is my order ready?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Busca el mensaje que dice qué, dónde y cuándo.",
+      "explain": "“I'm having a party at my place on Friday” invita con lugar y día; “I hope you can come” cierra la invitación."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Tu amiga te invita a su cumpleaños y quieres confirmar que vas. ¿Qué dices?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It's closed."
+        },
+        {
+          "id": "b",
+          "text": "Let me check the receipt."
+        },
+        {
+          "id": "c",
+          "text": "I'll be there!"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Confirma tu asistencia con entusiasmo.",
+      "explain": "“I'll be there!” confirma que vas a ir."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "¿Puedes traer a un amigo?",
+      "tokens": ["friend", "bring", "you", "a", "can"],
+      "answers": [["can", "you", "bring", "a", "friend"]],
+      "hint": "Empieza con “Can you” y deja el verbo antes de la persona.",
+      "explain": "“Can you bring a friend?” pregunta si puedes traer a alguien."
+    },
+    {
+      "id": "s12",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "invite",
+          "pt": "invitar"
+        },
+        {
+          "target": "party",
+          "pt": "fiesta"
+        },
+        {
+          "target": "birthday",
+          "pt": "cumpleaños"
+        },
+        {
+          "target": "bring",
+          "pt": "traer, llevar"
+        },
+        {
+          "target": "let me know",
+          "pt": "avísame"
+        }
+      ],
+      "hint": "Relaciona las palabras de la invitación con su significado.",
+      "explain": "Estas palabras aparecen en una invitación sencilla."
+    },
+    {
+      "id": "s13",
+      "type": "type",
+      "pt": "Espero que puedas venir a la fiesta.",
+      "accepted": [
+        "I hope you can come to the party.",
+        "I hope you can come to my party.",
+        "I hope you can come to the party!",
+        "I hope that you can come to the party.",
+        "I hope that you can come to my party.",
+        "I hope you can come to the birthday party."
+      ],
+      "hint": "Usa “I hope you can come” y “party”.",
+      "explain": "“I hope you can come to the party” es una invitación cálida."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Hi! I'm having a birthday party at my place on Saturday at seven. I hope you can come! Let me know.",
+      "pt": "¡Hola! Voy a hacer una fiesta de cumpleaños en mi casa el sábado a las siete. ¡Espero que puedas venir! Avísame.",
+      "hint": "Marca la invitación y haz una pausa antes de “Let me know”.",
+      "explain": "Envías una invitación completa con qué, día, hora y lugar."
+    }
+  ]
+}

@@ -1,0 +1,294 @@
+{
+  "id": "en-a2-u02-l01",
+  "unitId": "en-a2-u02",
+  "order": 1,
+  "title": "Dois anúncios",
+  "goal": "Entender anúncios de apartamento e identificar características do imóvel.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-apartment",
+      "target": "apartment",
+      "pt": "apartamento",
+      "example": "The apartment has two bedrooms.",
+      "examplePt": "O apartamento tem dois quartos."
+    },
+    {
+      "id": "en-for-rent",
+      "target": "for rent",
+      "pt": "para alugar",
+      "example": "There is an apartment for rent near the bank.",
+      "examplePt": "Tem um apartamento para alugar perto do banco."
+    },
+    {
+      "id": "en-rent",
+      "target": "rent",
+      "pt": "aluguel",
+      "example": "The rent is not expensive.",
+      "examplePt": "O aluguel não é caro."
+    },
+    {
+      "id": "en-furnished",
+      "target": "furnished",
+      "pt": "mobiliado",
+      "example": "The apartment is furnished.",
+      "examplePt": "O apartamento é mobiliado."
+    },
+    {
+      "id": "en-balcony",
+      "target": "balcony",
+      "pt": "varanda, sacada",
+      "example": "There is a small balcony.",
+      "examplePt": "Tem uma varanda pequena."
+    },
+    {
+      "id": "en-garage",
+      "target": "garage",
+      "pt": "garagem",
+      "example": "The apartment has a garage.",
+      "examplePt": "O apartamento tem garagem."
+    },
+    {
+      "id": "en-neighborhood",
+      "target": "neighborhood",
+      "pt": "bairro, vizinhança",
+      "example": "I like this neighborhood.",
+      "examplePt": "Eu gosto deste bairro."
+    },
+    {
+      "id": "en-close-to",
+      "target": "close to",
+      "pt": "perto de",
+      "example": "The apartment is close to the bus stop.",
+      "examplePt": "O apartamento fica perto do ponto de ônibus."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "There is an apartment for rent near the bank.",
+      "pt": "Tem um apartamento para alugar perto do banco.",
+      "note": "“For rent” é para alugar; “rent” é o aluguel."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "The apartment is furnished and has a small balcony.",
+      "pt": "O apartamento é mobiliado e tem uma varanda pequena.",
+      "note": "“Furnished” é mobiliado. “Balcony” é varanda ou sacada."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "The rent is expensive, but the apartment has a garage.",
+      "pt": "O aluguel é caro, mas o apartamento tem garagem.",
+      "note": "“Garage” é garagem."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "The apartment is close to the bus stop.",
+      "pt": "O apartamento fica perto do ponto de ônibus.",
+      "note": "“Close to” é perto de, assim como “near”."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "I'm looking for an apartment in this neighborhood.",
+      "pt": "Estou procurando um apartamento neste bairro.",
+      "note": "“Neighborhood” é bairro ou vizinhança."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "For rent e furnished",
+      "body": "“For rent” aparece em anúncios de imóveis: “an apartment for rent”. “Furnished” diz que o imóvel já vem com móveis; “garage” e “balcony” são espaços da casa. Use “has” para o que o lugar tem: “The apartment has a garage”."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Apartment e balcony",
+      "body": "Em “apartment”, a força fica em “PART”: a-PART-ment. Em “balcony”, a força fica na primeira sílaba: BAL-co-ni. O “l” de “balcony” não é mudo."
+    },
+    {
+      "id": "s08",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Clara",
+          "target": "Look at these two apartments for rent.",
+          "pt": "Olhe estes dois apartamentos para alugar."
+        },
+        {
+          "speaker": "Bruno",
+          "target": "The first one is furnished and has a small balcony.",
+          "pt": "O primeiro é mobiliado e tem uma varanda pequena."
+        },
+        {
+          "speaker": "Clara",
+          "target": "Yes, but it doesn't have a garage.",
+          "pt": "Sim, mas não tem garagem."
+        },
+        {
+          "speaker": "Bruno",
+          "target": "This one has a garage, and it is close to the bus stop.",
+          "pt": "Este tem garagem e fica perto do ponto de ônibus."
+        },
+        {
+          "speaker": "Clara",
+          "target": "What about the neighborhood?",
+          "pt": "E o bairro?"
+        },
+        {
+          "speaker": "Bruno",
+          "target": "The two apartments are near the mall and the supermarket.",
+          "pt": "Os dois apartamentos ficam perto do shopping e do supermercado."
+        },
+        {
+          "speaker": "Clara",
+          "target": "Nice. Let's call about the rent.",
+          "pt": "Legal. Vamos ligar para perguntar sobre o aluguel."
+        },
+        {
+          "speaker": "Bruno",
+          "target": "OK. Let's visit the apartment with the garage first.",
+          "pt": "Tudo bem. Vamos visitar primeiro o apartamento com garagem."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "The apartment is furnished and has a garage, but it doesn't have a balcony.",
+      "prompt": "O que o anúncio do apartamento diz?",
+      "options": [
+        {
+          "id": "a",
+          "text": "É mobiliado, tem varanda e não tem garagem."
+        },
+        {
+          "id": "b",
+          "text": "É mobiliado, tem garagem e não tem varanda."
+        },
+        {
+          "id": "c",
+          "text": "Não é mobiliado, tem garagem e não tem varanda."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Ouça o que o apartamento tem e o que não tem.",
+      "explain": "“Furnished” é mobiliado, “garage” é garagem e “doesn't have a balcony” é não tem varanda."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Você está procurando um apartamento para alugar. Qual palavra aparece no anúncio?",
+      "options": [
+        {
+          "id": "a",
+          "text": "For rent"
+        },
+        {
+          "id": "b",
+          "text": "For here"
+        },
+        {
+          "id": "c",
+          "text": "To go"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Procure a expressão de aluguel.",
+      "explain": "“For rent” é para alugar."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "Complete: “The apartment is ___ the bus stop.” (perto do)",
+      "options": [
+        {
+          "id": "a",
+          "text": "across"
+        },
+        {
+          "id": "b",
+          "text": "next"
+        },
+        {
+          "id": "c",
+          "text": "close to"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Use a expressão que significa perto de.",
+      "explain": "“Close to” é perto de."
+    },
+    {
+      "id": "s12",
+      "type": "order",
+      "pt": "Tem um apartamento para alugar perto do banco.",
+      "tokens": [
+        "for",
+        "apartment",
+        "near",
+        "is",
+        "rent",
+        "there",
+        "bank",
+        "an",
+        "the"
+      ],
+      "answers": [
+        [
+          "there",
+          "is",
+          "an",
+          "apartment",
+          "for",
+          "rent",
+          "near",
+          "the",
+          "bank"
+        ],
+        [
+          "there",
+          "is",
+          "an",
+          "apartment",
+          "near",
+          "the",
+          "bank",
+          "for",
+          "rent"
+        ]
+      ],
+      "hint": "Comece com “there is” e use “for rent”.",
+      "explain": "A ordem é “There is an apartment for rent” + “near the bank”."
+    },
+    {
+      "id": "s13",
+      "type": "type",
+      "pt": "O apartamento é mobiliado e tem uma varanda pequena.",
+      "accepted": [
+        "The apartment is furnished and has a small balcony.",
+        "The apartment is furnished and it has a small balcony.",
+        "The apartment's furnished and it has a small balcony.",
+        "The apartment's furnished and has a small balcony."
+      ],
+      "hint": "Use “furnished” e “balcony”.",
+      "explain": "“Furnished” é mobiliado; “has a small balcony” é tem uma varanda pequena."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "There is an apartment for rent near the bank. It is furnished and has a garage.",
+      "pt": "Tem um apartamento para alugar perto do banco. É mobiliado e tem garagem.",
+      "hint": "Leia o anúncio com calma e dê força a “furnished” e a “garage”.",
+      "explain": "Você apresenta um imóvel com duas características."
+    }
+  ]
+}

@@ -1,0 +1,266 @@
+{
+  "id": "en-es-a1-u09-l02",
+  "unitId": "en-es-a1-u09",
+  "order": 2,
+  "title": "Sigue las instrucciones",
+  "goal": "Leer y seguir instrucciones cortas dentro de un edificio.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-es-take-the-elevator",
+      "target": "take the elevator",
+      "pt": "toma el ascensor, sube en el ascensor",
+      "example": "Take the elevator to the second floor.",
+      "examplePt": "Toma el ascensor hasta el segundo piso."
+    },
+    {
+      "id": "en-es-go-past",
+      "target": "go past",
+      "pt": "pasa por delante de, pasa de largo",
+      "example": "Go past the coffee shop and turn left.",
+      "examplePt": "Pasa por delante de la cafetería y gira a la izquierda."
+    },
+    {
+      "id": "en-es-between",
+      "target": "between",
+      "pt": "entre",
+      "example": "The bank is between the pharmacy and the post office.",
+      "examplePt": "El banco está entre la farmacia y el correo."
+    },
+    {
+      "id": "en-es-behind",
+      "target": "behind",
+      "pt": "detrás de, detrás",
+      "example": "The restroom is behind the information desk.",
+      "examplePt": "El baño está detrás del punto de información."
+    },
+    {
+      "id": "en-es-upstairs",
+      "target": "upstairs",
+      "pt": "arriba, en el piso de arriba",
+      "example": "The post office is upstairs.",
+      "examplePt": "El correo está arriba."
+    },
+    {
+      "id": "en-es-downstairs",
+      "target": "downstairs",
+      "pt": "abajo, en el piso de abajo",
+      "example": "The café is downstairs.",
+      "examplePt": "La cafetería está abajo."
+    },
+    {
+      "id": "en-es-look-for",
+      "target": "look for",
+      "pt": "buscar",
+      "example": "Look for the information desk.",
+      "examplePt": "Busca el punto de información."
+    },
+    {
+      "id": "en-es-sign",
+      "target": "sign",
+      "pt": "letrero, señal",
+      "example": "Look for the blue sign.",
+      "examplePt": "Busca el letrero azul."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Daniel",
+          "target": "Excuse me, I'm looking for the post office.",
+          "pt": "Disculpe, estoy buscando el correo."
+        },
+        {
+          "speaker": "Empleada",
+          "target": "Go straight and go past the coffee shop. Take the elevator to the second floor.",
+          "pt": "Siga derecho y pase por delante de la cafetería. Tome el ascensor hasta el segundo piso."
+        },
+        {
+          "speaker": "Daniel",
+          "target": "Is it next to the elevator?",
+          "pt": "¿Está al lado del ascensor?"
+        },
+        {
+          "speaker": "Empleada",
+          "target": "No, it's behind the information desk, between the bank and the bookstore.",
+          "pt": "No, está detrás del punto de información, entre el banco y la librería."
+        },
+        {
+          "speaker": "Daniel",
+          "target": "And where is the restroom?",
+          "pt": "¿Y dónde está el baño?"
+        },
+        {
+          "speaker": "Empleada",
+          "target": "It's downstairs, next to the pharmacy. Look for the blue sign.",
+          "pt": "Está abajo, al lado de la farmacia. Busque el letrero azul."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Go straight and go past the coffee shop.",
+      "pt": "Sigue derecho y pasa por delante de la cafetería.",
+      "note": "“Go past” es pasar por delante de un lugar y seguir adelante."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "Take the elevator to the second floor.",
+      "pt": "Toma el ascensor hasta el segundo piso.",
+      "note": "El imperativo usa el verbo solo, sin sujeto: “Take”, “Go”, “Look”."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "It's behind the information desk, between the bank and the bookstore.",
+      "pt": "Está detrás del punto de información, entre el banco y la librería.",
+      "note": "“Behind” es detrás de; “between X and Y” es entre X y Y."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "The restroom is downstairs. The post office is upstairs.",
+      "pt": "El baño está abajo. El correo está arriba.",
+      "note": "“Downstairs” es en el piso de abajo; “upstairs” es en el piso de arriba."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Look for the blue sign.",
+      "pt": "Busca el letrero azul.",
+      "note": "“Look for” es buscar; “sign” es letrero o señal."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Instrucciones cortas",
+      "body": "Para dar instrucciones cortas usas el verbo solo: “Go past…”, “Take the elevator…”, “Turn left…”, “Look for…”. Después de “go past” va el lugar que pasas: “Go past the bank”."
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "Go past the bank, take the elevator to the second floor, and look for the blue sign.",
+      "prompt": "¿Qué instrucciones escuchaste?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pasar la farmacia, tomar el ascensor al primer piso y buscar el letrero azul."
+        },
+        {
+          "id": "b",
+          "text": "Pasar el banco, tomar el ascensor al segundo piso y buscar el letrero azul."
+        },
+        {
+          "id": "c",
+          "text": "Pasar el banco, subir por las escaleras y buscar el letrero blanco."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Escucha el primer lugar, el piso y el color.",
+      "explain": "“Go past the bank” es pasar el banco, “second floor” es segundo piso y “blue sign” es letrero azul."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "Estás en el primer piso y el servicio está en el segundo. ¿Qué instrucción entiendes?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Take the elevator to the second floor."
+        },
+        {
+          "id": "b",
+          "text": "Take the elevator to the first floor."
+        },
+        {
+          "id": "c",
+          "text": "Go downstairs to the second floor."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Busca la instrucción que sube un piso.",
+      "explain": "“Second floor” es el segundo piso; “take the elevator” es tomar el ascensor."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "El banco tiene la farmacia a un lado y el correo al otro. Completa: “The bank is ___ the pharmacy and the post office.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "behind"
+        },
+        {
+          "id": "b",
+          "text": "between"
+        },
+        {
+          "id": "c",
+          "text": "upstairs"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Hay dos lugares a los lados del banco.",
+      "explain": "“Between X and Y” es entre X y Y."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "El baño está en el piso de abajo. ¿Cómo lo dices?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The restroom is upstairs."
+        },
+        {
+          "id": "b",
+          "text": "The restroom is behind the elevator."
+        },
+        {
+          "id": "c",
+          "text": "The restroom is downstairs."
+        }
+      ],
+      "answerId": "c",
+      "hint": "La palabra lleva “down”.",
+      "explain": "“Downstairs” es en el piso de abajo; “upstairs” es arriba."
+    },
+    {
+      "id": "s12",
+      "type": "order",
+      "pt": "Pasa por delante del banco y gira a la izquierda.",
+      "tokens": ["and", "past", "left", "go", "the", "turn", "bank"],
+      "answers": [["go", "past", "the", "bank", "and", "turn", "left"]],
+      "hint": "Empieza con el verbo de movimiento y usa “and” para unir.",
+      "explain": "“Go past the bank” y “turn left” son dos instrucciones cortas unidas por “and”."
+    },
+    {
+      "id": "s13",
+      "type": "type",
+      "pt": "El baño está detrás del punto de información.",
+      "accepted": [
+        "The restroom is behind the information desk.",
+        "The bathroom is behind the information desk.",
+        "The restroom's behind the information desk.",
+        "The bathroom's behind the information desk."
+      ],
+      "hint": "Usa “behind” y “information desk”.",
+      "explain": "“Behind” es detrás de; “restroom” y “bathroom” sirven para baño."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Go past the bank and take the elevator to the second floor. The post office is behind the information desk.",
+      "pt": "Pasa por delante del banco y toma el ascensor hasta el segundo piso. El correo está detrás del punto de información.",
+      "hint": "Da cada instrucción con una pausa y marca “behind”.",
+      "explain": "Das dos instrucciones seguidas y ubicas el servicio."
+    }
+  ]
+}

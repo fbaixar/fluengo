@@ -1,0 +1,368 @@
+{
+  "id": "en-es-a2-u07-l04",
+  "unitId": "en-es-a2-u07",
+  "order": 4,
+  "title": "Repaso: el sábado que cambió",
+  "goal": "Reorganizar el turno del sábado, cubrir la mañana y confirmar las tareas de apertura y cierre.",
+  "minutes": 7,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-es-shift",
+      "target": "shift",
+      "pt": "turno",
+      "example": "I have a problem with my shift this Thursday.",
+      "examplePt": "Tengo un problema con mi turno este jueves."
+    },
+    {
+      "id": "en-es-morning-shift",
+      "target": "morning shift",
+      "pt": "turno de la mañana",
+      "example": "I work the morning shift from seven to three.",
+      "examplePt": "Trabajo el turno de la mañana de siete a tres."
+    },
+    {
+      "id": "en-es-night-shift",
+      "target": "night shift",
+      "pt": "turno de la noche",
+      "example": "Julián works the night shift from three to eleven.",
+      "examplePt": "Julián trabaja el turno de la noche de tres a once."
+    },
+    {
+      "id": "en-es-cover-a-shift",
+      "target": "cover a shift",
+      "pt": "cubrir un turno",
+      "example": "Can you cover a shift for me?",
+      "examplePt": "¿Puedes cubrir un turno por mí?"
+    },
+    {
+      "id": "en-es-pick-up-the-shift",
+      "target": "pick up the shift",
+      "pt": "cubrir el turno, tomar el turno",
+      "example": "I can pick up the Saturday night shift.",
+      "examplePt": "Puedo cubrir el turno de la noche del sábado."
+    },
+    {
+      "id": "en-es-day-off",
+      "target": "day off",
+      "pt": "día libre",
+      "example": "I have a day off on Tuesday.",
+      "examplePt": "El martes tengo día libre."
+    },
+    {
+      "id": "en-es-restock-the-shelves",
+      "target": "restock the shelves",
+      "pt": "surtir los estantes",
+      "example": "The person who closes has to restock the shelves.",
+      "examplePt": "Quien cierra tiene que surtir los estantes."
+    },
+    {
+      "id": "en-es-lock-up",
+      "target": "lock up",
+      "pt": "cerrar con llave",
+      "example": "Please lock up before you leave.",
+      "examplePt": "Por favor, cierra con llave antes de irte."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Marcela",
+          "target": "Valentina, Andrés, I need to change the schedule for this Saturday. Valentina, you usually work the morning shift from seven to three, but I need you to close this Saturday.",
+          "pt": "Valentina, Andrés, necesito cambiar el horario de este sábado. Valentina, normalmente trabajas el turno de la mañana de siete a tres, pero este sábado necesito que cierres."
+        },
+        {
+          "speaker": "Valentina",
+          "target": "Close? What time is the night shift?",
+          "pt": "¿Cerrar? ¿A qué hora es el turno de la noche?"
+        },
+        {
+          "speaker": "Marcela",
+          "target": "From three to eleven.",
+          "pt": "De tres a once."
+        },
+        {
+          "speaker": "Valentina",
+          "target": "That works for me! I have a dentist appointment at noon, so the morning shift is a problem. Would it be okay if I work the night shift?",
+          "pt": "¡Eso me sirve! Tengo cita con el dentista al mediodía, así que el turno de la mañana es un problema. ¿Te parece bien si trabajo el turno de la noche?"
+        },
+        {
+          "speaker": "Marcela",
+          "target": "Yes, that's what I need. Andrés, do you have a day off on Saturday?",
+          "pt": "Sí, eso es lo que necesito. Andrés, ¿tienes día libre el sábado?"
+        },
+        {
+          "speaker": "Andrés",
+          "target": "Yes, I have a day off on Saturday, but I can pick up the morning shift. What do I need to do?",
+          "pt": "Sí, tengo día libre el sábado, pero puedo cubrir el turno de la mañana. ¿Qué necesito hacer?"
+        },
+        {
+          "speaker": "Marcela",
+          "target": "You open at seven. First thing, check the inventory and restock the shelves. Valentina, you finish at eleven; before you leave, lock up.",
+          "pt": "Abres a las siete. Lo primero, revisa el inventario y surte los estantes. Valentina, terminas a las once; antes de irte, cierra con llave."
+        },
+        {
+          "speaker": "Valentina",
+          "target": "Count on me. I'll take care of it.",
+          "pt": "Cuenta conmigo. Yo me encargo."
+        },
+        {
+          "speaker": "Andrés",
+          "target": "And I'll take care of the inventory and the shelves first thing.",
+          "pt": "Y yo me encargo del inventario y de los estantes a primera hora."
+        },
+        {
+          "speaker": "Marcela",
+          "target": "Perfect. See you both on Saturday.",
+          "pt": "Perfecto. Los veo a los dos el sábado."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Valentina usually works the morning shift from seven to three, but this Saturday she's working the night shift from three to eleven. Andrés has a day off on Saturday, but he can pick up the morning shift.",
+      "prompt": "¿Qué acuerdo hacen para el sábado?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Valentina trabaja de siete a tres y Andrés de tres a once."
+        },
+        {
+          "id": "b",
+          "text": "Valentina trabaja de tres a once y Andrés cubre el turno de la mañana de siete a tres."
+        },
+        {
+          "id": "c",
+          "text": "Valentina y Andrés tienen el sábado libre."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Escucha quién trabaja de mañana y quién de noche.",
+      "explain": "“Valentina… this Saturday she's working the night shift from three to eleven” y “Andrés… can pick up the morning shift” dan el acuerdo; las otras opciones cambian un horario."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Andrés tiene el día libre, pero acepta cubrir el turno del sábado. ¿Qué dice?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Count on me. What do I need to do?"
+        },
+        {
+          "id": "b",
+          "text": "I have a favor to ask. Would it be okay if I have a day off?"
+        },
+        {
+          "id": "c",
+          "text": "Before you leave, lock up."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Confirma que acepta y pregunta por sus tareas.",
+      "explain": "“Count on me” confirma que acepta y “What do I need to do?” pregunta qué tareas tendrá; las otras opciones no responden al sábado."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Valentina tiene cita con el dentista al mediodía y quiere cambiar su turno del sábado. ¿Qué le dice a Marcela?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Can I take a break at noon?"
+        },
+        {
+          "id": "b",
+          "text": "Do I have to check the inventory?"
+        },
+        {
+          "id": "c",
+          "text": "Would it be okay if I change the time of my shift this Saturday? I have a dentist appointment at noon."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Pide el cambio de horario con cortesía y menciona el motivo.",
+      "explain": "“Would it be okay if…?” pide permiso con cortesía para cambiar el horario del sábado; las otras opciones preguntan por un descanso o por una tarea."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Tengo que revisar el inventario y surtir los estantes a primera hora.",
+      "tokens": ["thing", "I", "shelves", "first", "to", "check", "restock", "have", "and", "the", "inventory", "the"],
+      "answers": [
+        ["I", "have", "to", "check", "the", "inventory", "and", "restock", "the", "shelves", "first", "thing"],
+        ["first", "thing", "I", "have", "to", "check", "the", "inventory", "and", "restock", "the", "shelves"]
+      ],
+      "hint": "Empieza con “I have to” y termina con la expresión de tiempo.",
+      "explain": "“I have to check the inventory and restock the shelves first thing” dice que hará las dos tareas a primera hora."
+    },
+    {
+      "id": "s06",
+      "type": "type",
+      "pt": "Andrés tiene el día libre el sábado, pero puede cubrir el turno de la mañana.",
+      "accepted": [
+        "Andrés has a day off on Saturday, but he can cover the morning shift.",
+        "Andres has a day off on Saturday, but he can cover the morning shift.",
+        "Andrés has a day off on Saturday, but he can pick up the morning shift.",
+        "Andres has a day off on Saturday, but he can pick up the morning shift.",
+        "Andrés has Saturday off, but he can cover the morning shift.",
+        "Andrés has Saturday off, but he can pick up the morning shift.",
+        "Andrés is off on Saturday, but he can cover the morning shift.",
+        "Andrés has a day off on Saturday, but he can work the morning shift.",
+        "Andrés has the day off on Saturday, but he can cover the morning shift.",
+        "Andres has the day off on Saturday, but he can cover the morning shift.",
+        "Andrés has the day off on Saturday, but he can pick up the morning shift.",
+        "Andres has the day off on Saturday, but he can pick up the morning shift.",
+        "Andrés has the day off on Saturday, but he can work the morning shift."
+      ],
+      "hint": "Contrasta el día libre de Andrés con lo que acepta hacer el sábado.",
+      "explain": "“Has a day off on Saturday” dice que tiene el día libre y “but he can cover the morning shift” dice que aun así cubre el turno de la mañana."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Repaso: cambiar un turno y confirmar tareas",
+      "body": "Di tu rutina y el cambio temporal: “I usually work the morning shift, but this Saturday I'm working the night shift”. Pide el cambio con “I have a favor to ask” y “Would it be okay if…?”. Confirma con “First thing…”, “Before you leave…” y “Count on me”."
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "Andrés, you open at seven: first thing, check the inventory and restock the shelves. Valentina, you finish at eleven: before you leave, lock up.",
+      "prompt": "¿Qué tareas tiene cada persona el sábado?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Andrés revisa el inventario y surte los estantes a primera hora; Valentina cierra con llave antes de irse."
+        },
+        {
+          "id": "b",
+          "text": "Andrés cierra con llave antes de irse; Valentina revisa el inventario y surte los estantes."
+        },
+        {
+          "id": "c",
+          "text": "Andrés abre a las siete; Valentina revisa el inventario y surte los estantes al final del día."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha quién hace cada tarea después de “First thing” y “Before you leave”.",
+      "explain": "“First thing, check the inventory and restock the shelves” es la tarea de Andrés al abrir y “before you leave, lock up” es la de Valentina al terminar."
+    },
+    {
+      "id": "s09",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "shift",
+          "pt": "turno"
+        },
+        {
+          "target": "cover a shift",
+          "pt": "cubrir un turno"
+        },
+        {
+          "target": "pick up the shift",
+          "pt": "tomar el turno de otra persona"
+        },
+        {
+          "target": "day off",
+          "pt": "día libre"
+        },
+        {
+          "target": "count on me",
+          "pt": "cuenta conmigo"
+        }
+      ],
+      "hint": "Relaciona las palabras del turno, el día libre y el compromiso.",
+      "explain": "El repaso mezcla turnos, un día libre y frases para confirmar tareas."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Marcela le recuerda a Valentina que debe cerrar con llave. ¿Qué responde Valentina para confirmar que se encarga?",
+      "options": [
+        {
+          "id": "a",
+          "text": "I have a favor to ask."
+        },
+        {
+          "id": "b",
+          "text": "Would it be okay if I open at seven?"
+        },
+        {
+          "id": "c",
+          "text": "Count on me. I'll lock up before I leave."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Responde con compromiso y repite la tarea de cierre.",
+      "explain": "“Count on me. I'll lock up before I leave” confirma que se encarga de cerrar con llave; las otras opciones piden un favor o preguntan por la apertura."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "¿Podemos cambiar mi turno del sábado?",
+      "tokens": ["Saturday", "my", "can", "shift", "we", "on", "change"],
+      "answers": [["can", "we", "change", "my", "shift", "on", "Saturday"]],
+      "hint": "Empieza con “Can we” y di qué quieres cambiar y qué día.",
+      "explain": "“Can we change my shift on Saturday?” pide cambiar el turno del sábado."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Hola, Marcela. Necesito hablar contigo. ¿Te parece bien si cambio mi turno del sábado? Tengo una cita con el dentista al mediodía.",
+      "accepted": [
+        "Hi, Marcela. I need to talk to you. Would it be okay if I change my shift on Saturday? I have a dentist appointment at noon.",
+        "Hello, Marcela. I need to talk to you. Would it be okay if I change my shift on Saturday? I have a dentist appointment at noon.",
+        "Hi, Marcela. I need to talk to you. Would it be okay if I change my shift this Saturday? I have a dentist appointment at noon.",
+        "Hi, Marcela. I need to talk to you. Would it be okay if I change my Saturday shift? I have a dentist appointment at noon.",
+        "Hi, Marcela. I need to speak to you. Would it be okay if I change my shift on Saturday? I have a dentist appointment at noon.",
+        "Hi, Marcela. I need to talk to you. Would it be okay if I change my shift on Saturday? I have a dentist's appointment at noon.",
+        "Hi, Marcela. I need to talk to you. Is it okay if I change my shift on Saturday? I have a dentist appointment at noon.",
+        "Hi, Marcela. I need to talk to you. Would it be okay if I switch my shift on Saturday? I have a dentist appointment at noon.",
+        "Hi, Marcela. I need to talk to you. Would it be okay if I changed my shift on Saturday? I have a dentist appointment at noon.",
+        "Hello, Marcela. I need to talk to you. Would it be okay if I changed my shift on Saturday? I have a dentist appointment at noon.",
+        "Hi, Marcela. I need to talk to you. Would it be okay if I changed my shift this Saturday? I have a dentist appointment at noon.",
+        "Hi, Marcela. I need to talk to you. Would it be okay if I changed my Saturday shift? I have a dentist appointment at noon.",
+        "Hi, Marcela. I need to speak to you. Would it be okay if I changed my shift on Saturday? I have a dentist appointment at noon.",
+        "Hi, Marcela. I need to talk to you. Would it be okay if I changed my shift on Saturday? I have a dentist's appointment at noon."
+      ],
+      "hint": "Escribe un mensaje breve: saluda, pide hablar, pide el cambio con cortesía y da el motivo.",
+      "explain": "El mensaje abre con un saludo, pide el cambio con “Would it be okay if…?” y explica la cita con el dentista."
+    },
+    {
+      "id": "s13",
+      "type": "choose",
+      "prompt": "Andrés abre a las siete y Marcela le dice: “First thing, check the inventory.” ¿Qué significa “first thing”?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Antes de irse."
+        },
+        {
+          "id": "b",
+          "text": "A primera hora."
+        },
+        {
+          "id": "c",
+          "text": "Al final del turno."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Fíjate si la tarea se hace al empezar o al terminar el turno.",
+      "explain": "“First thing” es a primera hora o lo primero que haces; “before you leave” es antes de irse."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Hi, Marcela. I have a favor to ask. Would it be okay if I work the night shift this Saturday? I usually work the morning shift, but I have a dentist appointment at noon. Andrés can cover the morning shift. I'll lock up before I leave. Count on me.",
+      "pt": "Hola, Marcela. Necesito pedirte un favor. ¿Te parece bien si trabajo el turno de la noche este sábado? Normalmente trabajo el turno de la mañana, pero tengo cita con el dentista al mediodía. Andrés puede cubrir el turno de la mañana. Cierro con llave antes de irme. Cuenta conmigo.",
+      "hint": "Explica el cambio, pide el turno de la noche, di quién cubre la mañana y confirma tu tarea de cierre.",
+      "explain": "Reorganizas el sábado, pides el cambio con cortesía y confirmas la tarea de cierre."
+    }
+  ]
+}

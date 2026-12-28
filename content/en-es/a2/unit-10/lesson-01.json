@@ -1,0 +1,284 @@
+{
+  "id": "en-es-a2-u10-l01",
+  "unitId": "en-es-a2-u10",
+  "order": 1,
+  "title": "Su reserva está a nombre de...",
+  "goal": "Presentarse en la recepción, confirmar una reserva y entender sus datos clave.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-es-reservation",
+      "target": "reservation",
+      "pt": "reserva",
+      "example": "I have a reservation for two nights.",
+      "examplePt": "Tengo una reserva por dos noches."
+    },
+    {
+      "id": "en-es-booking",
+      "target": "booking",
+      "pt": "reserva, compra",
+      "example": "I made the booking online last week.",
+      "examplePt": "Hice la reserva en línea la semana pasada."
+    },
+    {
+      "id": "en-es-confirmation-number",
+      "target": "confirmation number",
+      "pt": "número de confirmación",
+      "example": "Here's my confirmation number.",
+      "examplePt": "Aquí está mi número de confirmación."
+    },
+    {
+      "id": "en-es-under-the-name",
+      "target": "under the name",
+      "pt": "a nombre de",
+      "example": "The reservation is under the name Gómez.",
+      "examplePt": "La reserva está a nombre de Gómez."
+    },
+    {
+      "id": "en-es-check-in",
+      "target": "check-in",
+      "pt": "registro de entrada, llegada",
+      "example": "Check-in starts at three in the afternoon.",
+      "examplePt": "El registro de entrada empieza a las tres de la tarde."
+    },
+    {
+      "id": "en-es-check-out",
+      "target": "check-out",
+      "pt": "salida",
+      "example": "Check-out is at noon.",
+      "examplePt": "La salida es al mediodía."
+    },
+    {
+      "id": "en-es-front-desk",
+      "target": "front desk",
+      "pt": "recepción",
+      "example": "Please ask at the front desk.",
+      "examplePt": "Por favor pregunta en la recepción."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "I have a reservation under the name Gómez.",
+      "pt": "Tengo una reserva a nombre de Gómez.",
+      "note": "“Under the name…” dice a nombre de quién está la reserva."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "I made the booking online. Here's my confirmation number.",
+      "pt": "Hice la reserva en línea. Aquí está mi número de confirmación.",
+      "note": "“Booking” también es reserva; “confirmation number” es el número de confirmación."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "Check-in starts at three in the afternoon and check-out is at noon.",
+      "pt": "El registro de entrada empieza a las tres de la tarde y la salida es al mediodía.",
+      "note": "“Check-in” es la entrada al alojamiento; “check-out” es la salida."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "Excuse me, is this the front desk?",
+      "pt": "Disculpe, ¿esta es la recepción?",
+      "note": "“Front desk” es el mostrador de recepción de un hotel."
+    },
+    {
+      "id": "s05",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "En la recepción del hotel",
+      "body": "Al llegar, acércate al “front desk” y di: “I have a reservation under the name…”. Ten a mano el “confirmation number” y tu documento de identidad. Pregunta a qué hora es el “check-in” y el “check-out”, y si el desayuno está incluido o hay un cargo adicional."
+    },
+    {
+      "id": "s06",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Andrés",
+          "target": "Good afternoon. I have a reservation under the name Gómez.",
+          "pt": "Buenas tardes. Tengo una reserva a nombre de Gómez."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Welcome! Do you have your confirmation number?",
+          "pt": "¡Bienvenido! ¿Tiene su número de confirmación?"
+        },
+        {
+          "speaker": "Andrés",
+          "target": "Yes, here it is. I made the booking online for two nights.",
+          "pt": "Sí, aquí está. Hice la reserva en línea por dos noches."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Thank you. I see the reservation: check-in today and check-out on Sunday.",
+          "pt": "Gracias. Veo la reserva: entrada hoy y salida el domingo."
+        },
+        {
+          "speaker": "Andrés",
+          "target": "Great. Is check-in now? It's one o'clock.",
+          "pt": "Genial. ¿Ya puedo hacer el registro de entrada? Es la una."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Check-in starts at three, but you can leave your bags here at the front desk.",
+          "pt": "El registro de entrada empieza a las tres, pero puede dejar sus maletas aquí en la recepción."
+        },
+        {
+          "speaker": "Andrés",
+          "target": "Perfect. And what time is check-out on Sunday?",
+          "pt": "Perfecto. ¿Y a qué hora es la salida el domingo?"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Check-out is at noon. You can leave your bags at the front desk and wait in the lobby until three.",
+          "pt": "La salida es al mediodía. Puede dejar sus maletas en la recepción y esperar en el lobby hasta las tres."
+        },
+        {
+          "speaker": "Andrés",
+          "target": "Thank you very much!",
+          "pt": "¡Muchas gracias!"
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "type": "listen",
+      "target": "Check-in starts at three in the afternoon, and check-out is at noon on Sunday.",
+      "prompt": "¿Qué horarios da la recepcionista?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Entrada a las tres de la tarde y salida al mediodía del domingo."
+        },
+        {
+          "id": "b",
+          "text": "Entrada a la una de la tarde y salida a las tres del domingo."
+        },
+        {
+          "id": "c",
+          "text": "Entrada a las tres de la tarde y salida a las once del domingo."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha la hora de entrada y la de salida.",
+      "explain": "“Check-in starts at three in the afternoon” es entrada a las tres de la tarde y “check-out is at noon” es salida al mediodía."
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "Llegas al hotel y quieres confirmar tu reserva. ¿Qué dices?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Check-out is at noon."
+        },
+        {
+          "id": "b",
+          "text": "I have a reservation under the name Gómez."
+        },
+        {
+          "id": "c",
+          "text": "Can I have the menu, please?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Busca la frase que presenta la reserva y el nombre.",
+      "explain": "“I have a reservation under the name Gómez” presenta la reserva a nombre del huésped."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "Completa: “Here's my ___ number.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "front desk"
+        },
+        {
+          "id": "b",
+          "text": "check-out"
+        },
+        {
+          "id": "c",
+          "text": "confirmation"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Es el número que aparece en el correo de la reserva.",
+      "explain": "“Confirmation number” es el número de confirmación de la reserva."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "Tengo una reserva por dos noches a nombre de Gómez.",
+      "tokens": ["two", "a", "nights", "have", "Gómez", "reservation", "I", "for", "under", "the", "name"],
+      "answers": [
+        ["I", "have", "a", "reservation", "for", "two", "nights", "under", "the", "name", "Gómez"],
+        ["I", "have", "a", "reservation", "under", "the", "name", "Gómez", "for", "two", "nights"]
+      ],
+      "hint": "Empieza con “I have a reservation” y usa “under the name”.",
+      "explain": "“I have a reservation for two nights under the name Gómez” dice la duración y el nombre de la reserva."
+    },
+    {
+      "id": "s11",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "reservation",
+          "pt": "reserva"
+        },
+        {
+          "target": "check-out",
+          "pt": "salida"
+        },
+        {
+          "target": "confirmation number",
+          "pt": "número de confirmación"
+        },
+        {
+          "target": "check-in",
+          "pt": "registro de entrada"
+        },
+        {
+          "target": "front desk",
+          "pt": "recepción"
+        }
+      ],
+      "hint": "Relaciona las palabras de la reserva y la recepción.",
+      "explain": "Estas palabras aparecen al confirmar una reserva en un hotel."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "La reserva está a nombre de Gómez y el registro de entrada empieza a las tres.",
+      "accepted": [
+        "The reservation is under the name Gómez, and check-in starts at three.",
+        "The reservation is under the name Gómez and check-in starts at three.",
+        "The reservation is under the name Gomez, and check-in starts at three.",
+        "The reservation is under the name Gomez and check-in starts at three.",
+        "The booking is under the name Gómez, and check-in starts at three.",
+        "The booking is under the name Gómez and check-in starts at three.",
+        "Check-in starts at three, and the reservation is under the name Gómez.",
+        "Check-in starts at three and the reservation is under the name Gómez.",
+        "The reservation is under the name Gómez, and check-in starts at 3.",
+        "The reservation is under the name Gomez, and check-in starts at 3.",
+        "The booking is under the name Gómez, and check-in starts at 3.",
+        "Check-in starts at 3, and the reservation is under the name Gómez."
+      ],
+      "hint": "Usa “under the name”, “check-in” y “starts at three”.",
+      "explain": "“Under the name Gómez” dice el nombre de la reserva y “check-in starts at three” dice cuándo empieza el registro de entrada."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Good afternoon. I have a reservation under the name Gómez. Here's my confirmation number. Check-in starts at three, right?",
+      "pt": "Buenas tardes. Tengo una reserva a nombre de Gómez. Aquí está mi número de confirmación. El registro de entrada empieza a las tres, ¿cierto?",
+      "hint": "Preséntate con calma y confirma la hora con una pregunta final.",
+      "explain": "Confirmas la reserva con tu nombre, el número de confirmación y la hora de entrada."
+    }
+  ]
+}

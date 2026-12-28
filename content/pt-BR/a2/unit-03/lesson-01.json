@@ -1,0 +1,243 @@
+{
+  "id": "pt-BR-a2-u03-l01",
+  "unitId": "pt-BR-a2-u03",
+  "order": 1,
+  "title": "Perdí la conexión",
+  "goal": "Entiende un anuncio de aeropuerto, identifica el próximo vuelo y entiende la alternativa que te ofrecen.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-BR-v341",
+      "target": "Perdi a conexão",
+      "pt": "Perdí la conexión",
+      "example": "Perdi a conexão porque o primeiro voo atrasou.",
+      "examplePt": "Perdí la conexión porque el primer vuelo se retrasó."
+    },
+    {
+      "id": "pt-BR-v342",
+      "target": "Pegar a conexão",
+      "pt": "Tomar la conexión",
+      "example": "Preciso pegar a conexão para Recife.",
+      "examplePt": "Necesito tomar la conexión para Recife."
+    },
+    {
+      "id": "pt-BR-v343",
+      "target": "O próximo voo",
+      "pt": "El próximo vuelo",
+      "example": "Qual é o próximo voo para Recife?",
+      "examplePt": "¿Cuál es el próximo vuelo para Recife?"
+    },
+    {
+      "id": "pt-BR-v344",
+      "target": "Daqui a duas horas",
+      "pt": "En dos horas",
+      "example": "O próximo voo sai daqui a duas horas.",
+      "examplePt": "El próximo vuelo sale en dos horas."
+    },
+    {
+      "id": "pt-BR-v345",
+      "target": "A escala",
+      "pt": "La escala",
+      "example": "A escala é em Brasília.",
+      "examplePt": "La escala es en Brasilia."
+    },
+    {
+      "id": "pt-BR-v346",
+      "target": "O portão de embarque",
+      "pt": "La puerta de embarque",
+      "example": "A conexão sai do portão de embarque 24.",
+      "examplePt": "La conexión sale de la puerta de embarque 24."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Perdi a conexão",
+      "pt": "Perdí la conexión",
+      "note": "«Perder a conexão» es perder el vuelo de enlace. «Conexão» es conexión y termina en el diptongo nasal «ão»."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Pegar a conexão",
+      "pt": "Tomar la conexión",
+      "note": "«Pegar» aquí es tomar el vuelo de enlace: «pegar a conexão em Brasília». También se usa para transporte: «pegar o ônibus», «pegar um táxi»."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "O próximo voo",
+      "pt": "El próximo vuelo",
+      "note": "«Próximo» es próximo; «o próximo voo» es el próximo vuelo. Se usa para el siguiente vuelo o el siguiente horario disponible."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "Daqui a duas horas",
+      "pt": "En dos horas",
+      "note": "«Daqui a» indica tiempo que falta desde ahora: «daqui a duas horas» es en dos horas. Para una fecha se usa «daqui a dois dias»."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "A escala",
+      "pt": "La escala",
+      "note": "«Escala» es la parada técnica de un vuelo: «fazer escala em Brasília». No confundir con «conexão», que es el enlace que tomas."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "O portão de embarque",
+      "pt": "La puerta de embarque",
+      "note": "«Portão de embarque» es la puerta de embarque; «embarque» es el abordaje. En el aeropuerto verás «portão» en carteles y pantallas."
+    },
+    {
+      "id": "s07",
+      "type": "listen",
+      "target": "O próximo voo para Recife sai daqui a duas horas, às dezesseis e trinta, com uma escala em Brasília.",
+      "prompt": "¿Qué información da la empleada sobre el próximo vuelo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sale en dos horas, a las cuatro y media, con escala en Brasilia."
+        },
+        {
+          "id": "b",
+          "text": "Sale en dos horas, a las seis y media, con escala en Recife."
+        },
+        {
+          "id": "c",
+          "text": "Sale dentro de diez horas y media, directo a Brasilia."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha la hora que sigue a «às» y la ciudad que va después de «escala em».",
+      "explain": "«Daqui a duas horas, às dezesseis e trinta» son dos horas y las cuatro y media de la tarde; la escala es en Brasilia, no en Recife."
+    },
+    {
+      "id": "s08",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Mateo",
+          "target": "Boa tarde! Perdi a conexão para Recife porque o voo de Bogotá atrasou. O que eu faço?",
+          "pt": "¡Buenas tardes! Perdí la conexión para Recife porque el vuelo de Bogotá se retrasó. ¿Qué hago?"
+        },
+        {
+          "speaker": "Bianca",
+          "target": "Calma! Qual era o seu voo?",
+          "pt": "¡Calma! ¿Cuál era tu vuelo?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Era o voo das quatorze e dez para Recife.",
+          "pt": "Era el vuelo de las dos y diez para Recife."
+        },
+        {
+          "speaker": "Bianca",
+          "target": "Já consegui ver aqui. O próximo voo para Recife sai daqui a duas horas, às dezesseis e trinta, com uma escala em Brasília. Ou tem outro às dezenove, direto.",
+          "pt": "Ya pude ver aquí. El próximo vuelo para Recife sale en dos horas, a las cuatro y media, con una escala en Brasilia. O hay otro a las siete de la noche, directo."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "O direto chega mais cedo ou mais tarde?",
+          "pt": "¿El directo llega más temprano o más tarde?"
+        },
+        {
+          "speaker": "Bianca",
+          "target": "O com escala chega às dezenove e cinquenta em Recife. O direto chega às vinte e três e dez.",
+          "pt": "El de escala llega a las siete y cincuenta de la noche a Recife. El directo llega a las once y diez de la noche."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Então prefiro o com escala, se chega mais cedo. Pode remarcar para as dezesseis e trinta?",
+          "pt": "Entonces prefiero el de escala, si llega más temprano. ¿Puede reprogramar para las cuatro y media?"
+        },
+        {
+          "speaker": "Bianca",
+          "target": "Pode ser. Vou remarcar o voo. O portão de embarque é o 24 e a escala é em Brasília, com uma hora de espera.",
+          "pt": "Puede ser. Voy a reprogramar el vuelo. La puerta de embarque es la 24 y la escala es en Brasilia, con una hora de espera."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Perfeito, obrigado!",
+          "pt": "Perfecto, ¡gracias!"
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "Mateo prefiere el vuelo con escala. ¿Por qué?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Porque es más barato."
+        },
+        {
+          "id": "b",
+          "text": "Porque llega a Recife más temprano que el vuelo directo."
+        },
+        {
+          "id": "c",
+          "text": "Porque sale más temprano de Brasilia."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Compara la hora de llegada que dice Bianca para los dos vuelos.",
+      "explain": "El vuelo con escala llega a las diecinueve y cincuenta, más temprano que el directo, que llega a las veintitrés y diez; por eso Mateo lo prefiere."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "Perdí la conexión porque el primer vuelo se retrasó.",
+      "tokens": [
+        "a",
+        "Perdi",
+        "primeiro",
+        "porque",
+        "conexão",
+        "atrasou",
+        "voo",
+        "o"
+      ],
+      "answers": [
+        [
+          "Perdi",
+          "a",
+          "conexão",
+          "porque",
+          "o",
+          "primeiro",
+          "voo",
+          "atrasou"
+        ]
+      ],
+      "hint": "Empieza por la acción que ocurrió y usa el conector de causa.",
+      "explain": "«Perdi a conexão» es perdí la conexión y «o primeiro voo atrasou» es el primer vuelo se retrasó; en portugués «atrasar» no necesita pronombre."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "Escribe en portugués: «¿Cuál es el próximo vuelo para Recife?»",
+      "accepted": [
+        "Qual é o próximo voo para Recife?",
+        "Qual é o próximo voo pra Recife?",
+        "Qual o próximo voo para Recife?",
+        "Qual o próximo voo pra Recife?"
+      ],
+      "hint": "Usa el interrogativo «qual» con el verbo «ser» y la expresión de la lección para el vuelo siguiente.",
+      "explain": "En Brasil se dice «qual é o próximo voo...?» o, más coloquial, «qual o próximo voo...?»; «pra» es la forma hablada de «para»."
+    },
+    {
+      "id": "s12",
+      "type": "speak",
+      "target": "Perdi a conexão para Recife. Qual é o próximo voo? Pode remarcar para as dezesseis e trinta?",
+      "pt": "Perdí la conexión para Recife. ¿Cuál es el próximo vuelo? ¿Puede reprogramar para las cuatro y media?",
+      "hint": "Marca la nasal de «conexão» y de «trinta», y haz pausas breves entre las tres frases.",
+      "explain": "«Perdi a conexão» explica el problema, «qual é o próximo voo?» pide la alternativa y «pode remarcar» solicita el cambio."
+    }
+  ]
+}

@@ -7,6 +7,7 @@ import {
   doneSummary,
   enDetail,
   esDetail,
+  makeDetail,
   makeProgress,
   makeSummary,
   midProgress,
@@ -89,6 +90,49 @@ describe('aluno novo', () => {
 
     expect(screen.getByText(/visitante/i).textContent).toMatch(/quiser/i);
     expect(screen.queryByText(/ranking|vidas|sequência|perd|desist|atrasad/i)).toBeNull();
+  });
+});
+
+describe('nível A2', () => {
+  it('aparece na lista de níveis do progresso', () => {
+    const detail = makeDetail('en');
+    detail.course.levels = ['pre-a1', 'a1', 'a2'];
+    detail.units.push({
+      id: 'en-a2-u01',
+      course: 'en',
+      level: 'a2',
+      order: 4,
+      title: 'Unidade 1 de a2',
+      goal: 'Praticar.',
+      lessons: [
+        {
+          id: 'en-a2-u01-l01',
+          order: 1,
+          title: 'Lição 1.1',
+          goal: 'Praticar.',
+          minutes: 4,
+          review: 'draft',
+        },
+        {
+          id: 'en-a2-u01-l02',
+          order: 2,
+          title: 'Lição 1.2',
+          goal: 'Praticar.',
+          minutes: 4,
+          review: 'draft',
+        },
+      ],
+    });
+    setup({
+      detail,
+      summary: makeSummary([makeProgress({ level: 'a2' })]),
+    });
+
+    const a2 = screen.getAllByRole('listitem').find((item) => item.textContent?.includes('A2'));
+    expect(a2?.textContent).toContain('A2');
+    expect(a2?.textContent).toContain('0 de 2 lições');
+    expect(a2?.textContent).toContain('Nível atual');
+    expect(screen.getByRole('progressbar', { name: 'A2: 0 de 2 lições concluídas' })).toBeTruthy();
   });
 });
 

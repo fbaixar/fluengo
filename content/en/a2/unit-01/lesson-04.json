@@ -1,0 +1,334 @@
+{
+  "id": "en-a2-u01-l04",
+  "unitId": "en-a2-u01",
+  "order": 4,
+  "title": "Revisão: o recado de domingo",
+  "goal": "Extrair data, motivo e novo horário de um recado e combinar a mudança, revendo encontro e reagendamento.",
+  "minutes": 7,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-voicemail",
+      "target": "voicemail",
+      "pt": "mensagem de voz, caixa postal",
+      "example": "I have a voicemail from my sister.",
+      "examplePt": "Tenho uma mensagem de voz da minha irmã."
+    },
+    {
+      "id": "en-change-of-plans",
+      "target": "change of plans",
+      "pt": "mudança de planos",
+      "example": "There is a change of plans for Saturday.",
+      "examplePt": "Houve uma mudança de planos para sábado."
+    },
+    {
+      "id": "en-cant-come",
+      "target": "can't come",
+      "pt": "não pode vir, não vai conseguir ir",
+      "example": "I'm sorry, I can't come to dinner.",
+      "examplePt": "Desculpe, não vou conseguir ir ao jantar."
+    },
+    {
+      "id": "en-new-time",
+      "target": "new time",
+      "pt": "novo horário",
+      "example": "The new time is seven thirty.",
+      "examplePt": "O novo horário é sete e meia."
+    },
+    {
+      "id": "en-rescheduled",
+      "target": "rescheduled",
+      "pt": "remarcado, reagendado",
+      "example": "The dinner is rescheduled to Sunday.",
+      "examplePt": "O jantar foi remarcado para domingo."
+    },
+    {
+      "id": "en-sick",
+      "target": "sick",
+      "pt": "doente",
+      "example": "My son is sick, so I can't go.",
+      "examplePt": "Meu filho está doente, então não posso ir."
+    },
+    {
+      "id": "en-because",
+      "target": "because",
+      "pt": "porque",
+      "example": "I can't go because I have to work.",
+      "examplePt": "Não posso ir porque tenho que trabalhar."
+    },
+    {
+      "id": "en-let-me-know",
+      "target": "let me know",
+      "pt": "me avise, me deixe saber",
+      "example": "Please let me know by Friday.",
+      "examplePt": "Por favor, me avise até sexta."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Marta",
+          "target": "Did you listen to the voicemail from Paulo?",
+          "pt": "Você ouviu a mensagem de voz do Paulo?"
+        },
+        {
+          "speaker": "Ivo",
+          "target": "Yes. There is a change of plans. He can't come on Saturday because his daughter is sick.",
+          "pt": "Sim. Houve uma mudança de planos. Ele não vai conseguir ir no sábado porque a filha dele está doente."
+        },
+        {
+          "speaker": "Marta",
+          "target": "So the dinner is rescheduled to Sunday?",
+          "pt": "Então o jantar foi remarcado para domingo?"
+        },
+        {
+          "speaker": "Ivo",
+          "target": "Yes. The new time is seven thirty, at the coffee shop.",
+          "pt": "Sim. O novo horário é sete e meia, na cafeteria."
+        },
+        {
+          "speaker": "Marta",
+          "target": "Does that work for you?",
+          "pt": "Isso fica bom para você?"
+        },
+        {
+          "speaker": "Ivo",
+          "target": "Yes, Sunday works for me. I'll text Paulo to confirm.",
+          "pt": "Sim, domingo fica bom para mim. Vou mandar uma mensagem para o Paulo para confirmar."
+        },
+        {
+          "speaker": "Marta",
+          "target": "Great. I'll reply by Friday too.",
+          "pt": "Ótimo. Eu também respondo até sexta."
+        },
+        {
+          "speaker": "Ivo",
+          "target": "Perfect. See you on Sunday!",
+          "pt": "Perfeito. Até domingo!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Hi, this is Paulo. I'm sorry, but I can't come on Saturday because my daughter is sick. The dinner is rescheduled to Sunday at seven thirty. Please let me know by Friday.",
+      "prompt": "Por que e para quando o jantar foi remarcado?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Porque ele tem que trabalhar; para domingo às oito e meia."
+        },
+        {
+          "id": "b",
+          "text": "Porque a filha dele está doente; para domingo às sete e meia."
+        },
+        {
+          "id": "c",
+          "text": "Porque a filha dele está doente; para sábado às sete e meia."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Ouça o motivo com “sick” e o dia com a hora no fim.",
+      "explain": "“My daughter is sick” é o motivo; “Sunday at seven thirty” é o novo horário."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Você recebeu um recado: “Something came up. Can we move the dinner to Monday?” O que a pessoa quer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Remarcar o jantar para segunda."
+        },
+        {
+          "id": "b",
+          "text": "Cancelar o jantar."
+        },
+        {
+          "id": "c",
+          "text": "Pedir um jantar diferente."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Lembre “move to” e o dia.",
+      "explain": "“Move the dinner to Monday” é mudar o jantar para segunda."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Complete o recado: “I can't come ___ my son is sick.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "so"
+        },
+        {
+          "id": "b",
+          "text": "but"
+        },
+        {
+          "id": "c",
+          "text": "because"
+        }
+      ],
+      "answerId": "c",
+      "hint": "A segunda parte explica o motivo.",
+      "explain": "“Because” introduz o motivo."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "O jantar foi remarcado para domingo às sete e meia.",
+      "tokens": [
+        "rescheduled",
+        "dinner",
+        "seven",
+        "sunday",
+        "the",
+        "to",
+        "at",
+        "is",
+        "thirty"
+      ],
+      "answers": [
+        [
+          "the",
+          "dinner",
+          "is",
+          "rescheduled",
+          "to",
+          "sunday",
+          "at",
+          "seven",
+          "thirty"
+        ]
+      ],
+      "hint": "Use “is rescheduled to” + dia + “at” + hora.",
+      "explain": "A ordem é “The dinner is rescheduled to Sunday” + “at seven thirty”."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "Por favor, me avise até sexta.",
+      "tokens": [
+        "know",
+        "friday",
+        "let",
+        "by",
+        "me",
+        "please"
+      ],
+      "answers": [
+        [
+          "please",
+          "let",
+          "me",
+          "know",
+          "by",
+          "friday"
+        ],
+        [
+          "let",
+          "me",
+          "know",
+          "by",
+          "friday",
+          "please"
+        ]
+      ],
+      "hint": "Comece com “please” e use “let me know”.",
+      "explain": "A ordem é “Please let me know by Friday”."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Sinto muito, mas não vou conseguir ir.",
+      "accepted": [
+        "I'm sorry, but I can't come.",
+        "Sorry, but I can't come.",
+        "I'm sorry, but I can't make it.",
+        "Sorry, but I can't make it.",
+        "I'm sorry, but I can't go.",
+        "I'm sorry, but I cannot come.",
+        "I'm sorry, but I cannot go.",
+        "I'm sorry, but I cannot make it.",
+        "I am sorry, but I can't come.",
+        "I am sorry, but I can't go.",
+        "I am sorry, but I can't make it.",
+        "I am sorry, but I cannot come.",
+        "I am sorry, but I cannot go.",
+        "I am sorry, but I cannot make it.",
+        "Sorry, but I can't go.",
+        "Sorry, but I cannot come.",
+        "Sorry, but I cannot go.",
+        "Sorry, but I cannot make it."
+      ],
+      "hint": "Use “sorry, but” e “can't come”.",
+      "explain": "“I'm sorry, but I can't come” avisa a mudança com gentileza."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "Qual é o novo horário?",
+      "accepted": [
+        "What's the new time?",
+        "What is the new time?"
+      ],
+      "hint": "Pergunte com “what's the new time”.",
+      "explain": "“What's the new time?” pergunta o horário novo."
+    },
+    {
+      "id": "s09",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "change of plans",
+          "pt": "mudança de planos"
+        },
+        {
+          "target": "voicemail",
+          "pt": "mensagem de voz"
+        },
+        {
+          "target": "sick",
+          "pt": "doente"
+        },
+        {
+          "target": "rescheduled",
+          "pt": "remarcado"
+        },
+        {
+          "target": "let me know",
+          "pt": "me avise"
+        }
+      ],
+      "hint": "Ligue cada expressão ao sentido no recado.",
+      "explain": "Essas expressões aparecem ao avisar uma mudança de planos."
+    },
+    {
+      "id": "s10",
+      "type": "speak",
+      "target": "I'm sorry, but I can't come because my son is sick. The new time is Sunday at seven thirty.",
+      "pt": "Desculpe, mas não vou conseguir ir porque meu filho está doente. O novo horário é domingo às sete e meia.",
+      "hint": "Ligue motivo e consequência com calma e dê força aos horários.",
+      "explain": "Você explica o motivo e confirma o novo horário."
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Um recado completo",
+      "body": "Um recado de mudança tem quatro partes: o motivo (“My son is sick”), o aviso (“I can't come”), o novo horário (“The dinner is rescheduled to Sunday at seven thirty”) e o pedido (“Please let me know by Friday”)."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Sons do recado",
+      "body": "Repita “voicemail”, “rescheduled” e “Sunday at seven thirty”. Em “voicemail”, a força fica em “voice”; em “rescheduled”, o “ch” soa como “k”. Ligue “seven thirty” numa expressão só."
+    }
+  ]
+}

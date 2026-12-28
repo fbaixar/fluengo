@@ -1,0 +1,287 @@
+{
+  "id": "en-a2-u03-l01",
+  "unitId": "en-a2-u03",
+  "order": 1,
+  "title": "Perdi a conexão",
+  "goal": "Entender um problema de conexão e perguntar pelo próximo voo.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-missed",
+      "target": "missed",
+      "pt": "perdi, perdeu (transporte, oportunidade)",
+      "example": "I missed the bus.",
+      "examplePt": "Perdi o ônibus."
+    },
+    {
+      "id": "en-connection",
+      "target": "connection",
+      "pt": "conexão (de transporte)",
+      "example": "I missed my connection in Miami.",
+      "examplePt": "Perdi minha conexão em Miami."
+    },
+    {
+      "id": "en-next-flight",
+      "target": "next flight",
+      "pt": "próximo voo",
+      "example": "When is the next flight?",
+      "examplePt": "Quando é o próximo voo?"
+    },
+    {
+      "id": "en-delayed",
+      "target": "delayed",
+      "pt": "atrasado (voo, ônibus, trem)",
+      "example": "The first flight was delayed.",
+      "examplePt": "O primeiro voo atrasou."
+    },
+    {
+      "id": "en-gate",
+      "target": "gate",
+      "pt": "portão de embarque",
+      "example": "The gate is number twelve.",
+      "examplePt": "O portão é o número doze."
+    },
+    {
+      "id": "en-boarding-pass",
+      "target": "boarding pass",
+      "pt": "cartão de embarque",
+      "example": "Can I see your boarding pass?",
+      "examplePt": "Posso ver o seu cartão de embarque?"
+    },
+    {
+      "id": "en-luggage",
+      "target": "luggage",
+      "pt": "bagagem",
+      "example": "Where is my luggage?",
+      "examplePt": "Onde está a minha bagagem?"
+    },
+    {
+      "id": "en-catch",
+      "target": "catch",
+      "pt": "pegar (transporte)",
+      "example": "Can I catch the next flight?",
+      "examplePt": "Posso pegar o próximo voo?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "I missed my connection in Miami.",
+      "pt": "Perdi a minha conexão em Miami.",
+      "note": "“Missed” é perdi, passado de “miss”. “Connection” é a conexão entre dois voos ou ônibus."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "The first flight was delayed.",
+      "pt": "O primeiro voo atrasou.",
+      "note": "“Delayed” é atrasado, para voos, ônibus e trens. “Was” mostra que foi no passado."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "When is the next flight?",
+      "pt": "Quando é o próximo voo?",
+      "note": "“Next flight” é o próximo voo. “When is” pergunta quando."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "Can I catch the next flight?",
+      "pt": "Posso pegar o próximo voo?",
+      "note": "“Catch” aqui é pegar um voo, ônibus ou trem."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Here is my boarding pass. Where is gate twelve?",
+      "pt": "Aqui está o meu cartão de embarque. Onde fica o portão doze?",
+      "note": "“Boarding pass” é cartão de embarque; “gate” é o portão de embarque."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Was delayed e missed",
+      "body": "Para contar o que deu errado na viagem, use o passado: “The flight was delayed”, “I missed my connection”. “Was” + adjetivo descreve o voo; “missed” é uma ação terminada."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Flight e connection",
+      "body": "Em “flight”, o “gh” é mudo e o “i” é longo, como em “time”: FLAIT. Em “connection”, a força fica em “NEC”: co-NEC-shen. Em “gate”, o “a” é o mesmo de “wait”."
+    },
+    {
+      "id": "s08",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Vera",
+          "target": "Excuse me, I missed my connection to Chicago.",
+          "pt": "Com licença, perdi a minha conexão para Chicago."
+        },
+        {
+          "speaker": "Atendente",
+          "target": "I'm sorry. The first flight was delayed, right?",
+          "pt": "Sinto muito. O primeiro voo atrasou, certo?"
+        },
+        {
+          "speaker": "Vera",
+          "target": "Yes. When is the next flight?",
+          "pt": "Sim. Quando é o próximo voo?"
+        },
+        {
+          "speaker": "Atendente",
+          "target": "The next flight is at four thirty, gate twelve.",
+          "pt": "O próximo voo é às quatro e meia, portão doze."
+        },
+        {
+          "speaker": "Vera",
+          "target": "Can I catch the next flight? Here is my boarding pass.",
+          "pt": "Posso pegar o próximo voo? Aqui está o meu cartão de embarque."
+        },
+        {
+          "speaker": "Atendente",
+          "target": "Yes. Here is your new boarding pass.",
+          "pt": "Sim. Aqui está o seu novo cartão de embarque."
+        },
+        {
+          "speaker": "Vera",
+          "target": "Thank you! What about my luggage?",
+          "pt": "Obrigada! E a minha bagagem?"
+        },
+        {
+          "speaker": "Atendente",
+          "target": "Your luggage is on the next flight.",
+          "pt": "Sua bagagem vai no próximo voo."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "I'm sorry, but your flight is delayed. The next flight is at four thirty at gate twelve.",
+      "prompt": "O que o aviso informa?",
+      "options": [
+        {
+          "id": "a",
+          "text": "O voo saiu na hora; o próximo sai às quatro e meia no portão vinte."
+        },
+        {
+          "id": "b",
+          "text": "O voo atrasou; o próximo sai às quatro e meia no portão doze."
+        },
+        {
+          "id": "c",
+          "text": "O voo atrasou; o próximo sai às cinco e meia no portão doze."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Ouça a situação do voo, a hora e o portão.",
+      "explain": "“Is delayed” é atrasou; “four thirty” é quatro e meia; “gate twelve” é portão doze."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Você perdeu a conexão e quer saber quando sai o próximo voo. O que pergunta?",
+      "options": [
+        {
+          "id": "a",
+          "text": "When is the next flight?"
+        },
+        {
+          "id": "b",
+          "text": "Where is my boarding pass?"
+        },
+        {
+          "id": "c",
+          "text": "How much is the luggage?"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Pergunte pelo horário do próximo voo.",
+      "explain": "“When is the next flight?” pergunta quando é o próximo voo."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "Complete: “I ___ my connection because the first flight was delayed.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "miss"
+        },
+        {
+          "id": "b",
+          "text": "missing"
+        },
+        {
+          "id": "c",
+          "text": "missed"
+        }
+      ],
+      "answerId": "c",
+      "hint": "A ação já aconteceu no passado.",
+      "explain": "“Missed” é o passado de “miss”."
+    },
+    {
+      "id": "s12",
+      "type": "order",
+      "pt": "Perdi a minha conexão em Miami.",
+      "tokens": [
+        "connection",
+        "miami",
+        "my",
+        "i",
+        "in",
+        "missed"
+      ],
+      "answers": [
+        [
+          "i",
+          "missed",
+          "my",
+          "connection",
+          "in",
+          "miami"
+        ],
+        [
+          "in",
+          "miami",
+          "i",
+          "missed",
+          "my",
+          "connection"
+        ]
+      ],
+      "hint": "Comece com “I missed”.",
+      "explain": "A ordem é “I missed my connection” + “in Miami”."
+    },
+    {
+      "id": "s13",
+      "type": "type",
+      "pt": "Quando é o próximo voo?",
+      "accepted": [
+        "When is the next flight?",
+        "When's the next flight?",
+        "What time is the next flight?",
+        "What time's the next flight?",
+        "When does the next flight leave?",
+        "What time does the next flight leave?"
+      ],
+      "hint": "Use “when is” ou “when's”.",
+      "explain": "“When is the next flight?” pergunta o horário do próximo voo."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Excuse me, I missed my connection. When is the next flight?",
+      "pt": "Com licença, perdi a minha conexão. Quando é o próximo voo?",
+      "hint": "Diga a situação com calma e faça a pergunta com entonação.",
+      "explain": "Você avisa o problema e pede o próximo voo."
+    }
+  ]
+}

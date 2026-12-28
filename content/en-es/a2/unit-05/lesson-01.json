@@ -1,0 +1,306 @@
+{
+  "id": "en-es-a2-u05-l01",
+  "unitId": "en-es-a2-u05",
+  "order": 1,
+  "title": "¿Qué lleva este plato?",
+  "goal": "Preguntar qué lleva un plato, avisar de una alergia y entender la preparación de la comida.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-es-ingredients",
+      "target": "ingredients",
+      "pt": "ingredientes",
+      "example": "What are the ingredients in this soup?",
+      "examplePt": "¿Cuáles son los ingredientes de esta sopa?"
+    },
+    {
+      "id": "en-es-whats-in-it",
+      "target": "What's in it?",
+      "pt": "¿Qué lleva?",
+      "example": "What's in it? Does it have cheese?",
+      "examplePt": "¿Qué lleva? ¿Tiene queso?"
+    },
+    {
+      "id": "en-es-spicy",
+      "target": "spicy",
+      "pt": "picante",
+      "example": "Is the sauce spicy?",
+      "examplePt": "¿La salsa es picante?"
+    },
+    {
+      "id": "en-es-dairy",
+      "target": "dairy",
+      "pt": "lácteos",
+      "example": "Does the sauce have dairy?",
+      "examplePt": "¿La salsa tiene lácteos?"
+    },
+    {
+      "id": "en-es-nuts",
+      "target": "nuts",
+      "pt": "nueces, frutos secos",
+      "example": "I'm allergic to nuts.",
+      "examplePt": "Soy alérgica a los frutos secos."
+    },
+    {
+      "id": "en-es-allergic-to",
+      "target": "allergic to",
+      "pt": "alérgico/a a",
+      "example": "I'm allergic to peanuts.",
+      "examplePt": "Soy alérgico al maní."
+    },
+    {
+      "id": "en-es-grilled",
+      "target": "grilled",
+      "pt": "a la parrilla, asado",
+      "example": "I'd like the chicken grilled.",
+      "examplePt": "Quisiera el pollo a la parrilla."
+    },
+    {
+      "id": "en-es-steamed",
+      "target": "steamed",
+      "pt": "al vapor",
+      "example": "Could I have the vegetables steamed?",
+      "examplePt": "¿Me podría dar las verduras al vapor?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "What's in the house salad? I need to know the ingredients.",
+      "pt": "¿Qué lleva la ensalada de la casa? Necesito saber los ingredientes.",
+      "note": "“What's in it?” es ¿qué lleva?; “ingredients” es ingredientes."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "I'm allergic to nuts. Does the salad have nuts?",
+      "pt": "Soy alérgica a los frutos secos. ¿La ensalada tiene nueces?",
+      "note": "“Allergic to” es alérgico o alérgica a; “nuts” son nueces o frutos secos."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "Does the sauce have dairy? Is it spicy?",
+      "pt": "¿La salsa tiene lácteos? ¿Es picante?",
+      "note": "“Dairy” son los lácteos; “spicy” es picante."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "Is the chicken grilled or steamed?",
+      "pt": "¿El pollo es a la parrilla o al vapor?",
+      "note": "“Grilled” es a la parrilla o asado; “steamed” es al vapor."
+    },
+    {
+      "id": "s05",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Preguntar por los ingredientes",
+      "body": "Antes de pedir, pregunta por los ingredientes: “What's in the soup?” o “Does it have dairy?”. Si tienes una alergia, dilo claro: “I'm allergic to nuts.” Pide la salsa aparte: “Can I have it on the side?”. Aclara la preparación: “grilled” es a la parrilla y “steamed”, al vapor."
+    },
+    {
+      "id": "s06",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Mesero",
+          "target": "Good evening. Are you ready to order?",
+          "pt": "Buenas noches. ¿Está lista para ordenar?"
+        },
+        {
+          "speaker": "Teresa",
+          "target": "Almost. What's in the house salad?",
+          "pt": "Casi. ¿Qué lleva la ensalada de la casa?"
+        },
+        {
+          "speaker": "Mesero",
+          "target": "It has lettuce, tomatoes, avocado, nuts, and a lemon dressing.",
+          "pt": "Tiene lechuga, tomates, aguacate, nueces y un aderezo de limón."
+        },
+        {
+          "speaker": "Teresa",
+          "target": "I'm allergic to nuts. Does the dressing have nuts?",
+          "pt": "Soy alérgica a los frutos secos. ¿El aderezo tiene nueces?"
+        },
+        {
+          "speaker": "Mesero",
+          "target": "No, the dressing doesn't have nuts, but the salad has walnuts on top.",
+          "pt": "No, el aderezo no tiene nueces, pero la ensalada tiene nueces encima."
+        },
+        {
+          "speaker": "Teresa",
+          "target": "Can I have the salad without nuts?",
+          "pt": "¿Puedo pedir la ensalada sin nueces?"
+        },
+        {
+          "speaker": "Mesero",
+          "target": "Of course. What about your main dish?",
+          "pt": "Por supuesto. ¿Y su plato principal?"
+        },
+        {
+          "speaker": "Teresa",
+          "target": "Is the chicken spicy?",
+          "pt": "¿El pollo es picante?"
+        },
+        {
+          "speaker": "Mesero",
+          "target": "It's grilled chicken with a spicy sauce on the side.",
+          "pt": "Es pollo a la parrilla con una salsa picante aparte."
+        },
+        {
+          "speaker": "Teresa",
+          "target": "Does the sauce have dairy?",
+          "pt": "¿La salsa tiene lácteos?"
+        },
+        {
+          "speaker": "Mesero",
+          "target": "It has a little butter, so it has dairy. We can serve the chicken steamed or grilled without sauce.",
+          "pt": "Tiene un poco de mantequilla, así que tiene lácteos. Podemos servir el pollo al vapor o a la parrilla sin salsa."
+        },
+        {
+          "speaker": "Teresa",
+          "target": "Please, grilled chicken without sauce, and the salad without nuts.",
+          "pt": "Por favor, pollo a la parrilla sin salsa y la ensalada sin nueces."
+        },
+        {
+          "speaker": "Mesero",
+          "target": "Perfect. I'll be right back with your order.",
+          "pt": "Perfecto. Vuelvo enseguida con su pedido."
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "type": "listen",
+      "target": "The house salad has lettuce, tomatoes, avocado, and nuts. It doesn't have dairy. The chicken is grilled, and the sauce is spicy.",
+      "prompt": "¿Qué información da el audio sobre la ensalada y el pollo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La ensalada no tiene lácteos y el pollo es a la parrilla con salsa picante."
+        },
+        {
+          "id": "b",
+          "text": "La ensalada tiene lácteos y el pollo es al vapor."
+        },
+        {
+          "id": "c",
+          "text": "La ensalada no tiene nueces y el pollo no es picante."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha si la ensalada tiene lácteos y cómo es el pollo.",
+      "explain": "El audio dice “It doesn't have dairy” y “The chicken is grilled, and the sauce is spicy”; la b cambia la ensalada y la preparación del pollo, y la c dice lo contrario sobre las nueces y el picante."
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "Teresa es alérgica a los frutos secos. ¿Qué le dice al mesero?",
+      "options": [
+        {
+          "id": "a",
+          "text": "I'd like the chicken with extra nuts."
+        },
+        {
+          "id": "b",
+          "text": "Is the chicken spicy?"
+        },
+        {
+          "id": "c",
+          "text": "I'm allergic to nuts. Does the salad have nuts?"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Avisa de la alergia y pregunta si el plato contiene frutos secos.",
+      "explain": "“I'm allergic to nuts. Does the salad have nuts?” informa la alergia y pregunta; la a ofrece lo que le hace daño y la b no menciona la alergia."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "Quieres saber qué lleva la sopa del día. ¿Qué preguntas?",
+      "options": [
+        {
+          "id": "a",
+          "text": "How much is the soup?"
+        },
+        {
+          "id": "b",
+          "text": "What's in the soup?"
+        },
+        {
+          "id": "c",
+          "text": "Is the soup grilled?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Pregunta por los ingredientes, no por el precio ni la preparación.",
+      "explain": "“What's in the soup?” pregunta qué lleva; “How much” pregunta el precio y “grilled” no se usa para una sopa."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "¿Qué lleva la ensalada de la casa?",
+      "tokens": ["salad", "what's", "the", "in", "house"],
+      "answers": [["what's", "in", "the", "house", "salad"]],
+      "hint": "Empieza con la contracción de “what is”, usa “in” y termina con el plato.",
+      "explain": "“What's in the house salad?” pregunta qué lleva la ensalada de la casa."
+    },
+    {
+      "id": "s11",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "ingredients",
+          "pt": "ingredientes"
+        },
+        {
+          "target": "spicy",
+          "pt": "picante"
+        },
+        {
+          "target": "dairy",
+          "pt": "lácteos"
+        },
+        {
+          "target": "allergic to",
+          "pt": "alérgico a"
+        },
+        {
+          "target": "grilled",
+          "pt": "a la parrilla"
+        }
+      ],
+      "hint": "Relaciona las palabras para hablar de ingredientes y preparación.",
+      "explain": "Estas palabras te ayudan a pedir un plato sin sorpresas."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "¿La salsa tiene lácteos? ¿Es picante?",
+      "accepted": [
+        "Does the sauce have dairy? Is it spicy?",
+        "Does the sauce have any dairy? Is it spicy?",
+        "Does the sauce contain dairy? Is it spicy?",
+        "Does the sauce have dairy? Is the sauce spicy?",
+        "Does the sauce contain any dairy? Is it spicy?",
+        "Does the sauce have dairy in it? Is it spicy?",
+        "Is there any dairy in the sauce? Is it spicy?",
+        "Is there any dairy in the sauce? Is the sauce spicy?",
+        "Is there dairy in the sauce? Is it spicy?",
+        "Is there dairy in the sauce? Is the sauce spicy?"
+      ],
+      "hint": "Pregunta con “does” por los lácteos y luego por lo picante.",
+      "explain": "“Does the sauce have dairy? Is it spicy?” pregunta por los lácteos y el picante; recuerda que con “does” el verbo va en forma base: “have”, no “has”."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Excuse me, what's in the house salad? I'm allergic to nuts. Does it have nuts? Is the chicken spicy? Is the chicken grilled or steamed?",
+      "pt": "Disculpe, ¿qué lleva la ensalada de la casa? Soy alérgica a los frutos secos. ¿Tiene nueces? ¿El pollo es picante? ¿El pollo es a la parrilla o al vapor?",
+      "hint": "Pregunta qué lleva, avisa de tu alergia y pregunta por el picante y la preparación.",
+      "explain": "Pides los ingredientes, informas la alergia y aclaras el picante y la forma de preparación."
+    }
+  ]
+}

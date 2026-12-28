@@ -6,9 +6,12 @@ package app.fluengo.ui
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -410,6 +413,8 @@ private fun StoneRow(
     val p = palette()
     val scene = sceneFor(row.unit.id)
     val number = row.number
+    val touch = remember { MutableInteractionSource() }
+    val focused by touch.collectIsFocusedAsState()
     val label = stringResource(
         when {
             done -> R.string.lesson_done
@@ -469,7 +474,7 @@ private fun StoneRow(
                 .heightIn(min = 164.dp)
                 .padding(top = 14.dp, bottom = 10.dp)
                 .testTag("lesson-$number")
-                .clickable(remember { MutableInteractionSource() }, indication = null) { onLesson(row.lesson.id) }
+                .clickable(touch, indication = null) { onLesson(row.lesson.id) }
                 .clearAndSetSemantics {
                     contentDescription = label
                     role = Role.Button
@@ -483,6 +488,7 @@ private fun StoneRow(
                 color = if (current) Brand.blue else MaterialTheme.colorScheme.surface,
                 contentColor = if (current) Color.White else MaterialTheme.colorScheme.onSurface,
                 shadowElevation = 3.dp,
+                border = if (focused) BorderStroke(3.dp, MaterialTheme.colorScheme.onSurface) else null,
                 modifier = Modifier.padding(top = 4.dp),
             ) {
                 Text(
@@ -530,8 +536,6 @@ private fun Stepping(number: Int, done: Boolean, current: Boolean, time: FloatSt
         Box(Modifier.padding(top = 14.dp).size(64.dp, 56.dp), contentAlignment = Alignment.Center) {
             if (done) {
                 Icon(Glyph.check, null, Modifier.size(38.dp), tint = Brand.navy)
-            } else if (!current) {
-                Icon(Glyph.lock, null, Modifier.size(28.dp), tint = if (p.night) Color.White else Brand.navy)
             } else {
                 Text(
                     number.toString(),
@@ -609,6 +613,8 @@ private fun TouchableFlui(modifier: Modifier) {
     val view = LocalView.current
     val scope = rememberCoroutineScope()
     val label = stringResource(R.string.flui_tap)
+    val touch = remember { MutableInteractionSource() }
+    val focused by touch.collectIsFocusedAsState()
     LaunchedEffect(taps) {
         if (taps == 0) return@LaunchedEffect
         talking = true
@@ -641,7 +647,8 @@ private fun TouchableFlui(modifier: Modifier) {
                     translationY = -sin(t * PI).toFloat() * 30.dp.toPx()
                     rotationZ = sin(t * 2 * PI).toFloat() * 14f
                 }
-                .clickable(remember { MutableInteractionSource() }, indication = null, onClickLabel = label) {
+                .then(if (focused) Modifier.border(3.dp, MaterialTheme.colorScheme.onSurface, CircleShape) else Modifier)
+                .clickable(touch, indication = null, onClickLabel = label) {
                     view.buzz(true)
                     taps++
                     if (!still) {

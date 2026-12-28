@@ -1,0 +1,298 @@
+{
+  "id": "es-co-a1-u07-l02",
+  "unitId": "es-co-a1-u07",
+  "order": 2,
+  "title": "Hora certa em Bogotá",
+  "goal": "Confirme horário e local e pergunte se o plano continua.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-co-v170",
+      "target": "¿a qué hora?",
+      "pt": "a que horas?",
+      "example": "¿A qué hora es la cena?",
+      "examplePt": "A que horas é o jantar?"
+    },
+    {
+      "id": "es-co-v171",
+      "target": "y cuarto",
+      "pt": "e quinze",
+      "example": "La reunión es a las siete y cuarto.",
+      "examplePt": "A reunião é às sete e quinze."
+    },
+    {
+      "id": "es-co-v172",
+      "target": "un cuarto para las ocho",
+      "pt": "quinze para as oito",
+      "example": "Llego a un cuarto para las ocho.",
+      "examplePt": "Chego quinze para as oito."
+    },
+    {
+      "id": "es-co-v173",
+      "target": "en la noche",
+      "pt": "à noite",
+      "example": "La cena es en la noche.",
+      "examplePt": "O jantar é à noite."
+    },
+    {
+      "id": "es-co-v174",
+      "target": "¿sigue en pie?",
+      "pt": "ainda vale?",
+      "example": "¿La cena del viernes sigue en pie?",
+      "examplePt": "O jantar de sexta ainda vale?"
+    },
+    {
+      "id": "es-co-v175",
+      "target": "te espero",
+      "pt": "eu te espero",
+      "example": "Te espero en la entrada del restaurante.",
+      "examplePt": "Eu te espero na entrada do restaurante."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Valentina",
+          "target": "Hola, Julián. ¿La cena del viernes sigue en pie?",
+          "pt": "Oi, Julián. O jantar de sexta ainda vale?"
+        },
+        {
+          "speaker": "Julián",
+          "target": "¡Claro! ¿A qué hora te parece?",
+          "pt": "Claro! Que horário fica bom para você?"
+        },
+        {
+          "speaker": "Valentina",
+          "target": "¿A las siete y cuarto? Salgo del trabajo a las seis.",
+          "pt": "Às sete e quinze? Saio do trabalho às seis."
+        },
+        {
+          "speaker": "Julián",
+          "target": "Mejor a un cuarto para las ocho. Así no corremos.",
+          "pt": "Melhor quinze para as oito. Assim a gente não corre."
+        },
+        {
+          "speaker": "Valentina",
+          "target": "Listo. ¿Dónde nos vemos?",
+          "pt": "Combinado. Onde a gente se vê?"
+        },
+        {
+          "speaker": "Julián",
+          "target": "En la entrada del restaurante, frente al parque. Te espero allí.",
+          "pt": "Na entrada do restaurante, em frente ao parque. Eu te espero lá."
+        },
+        {
+          "speaker": "Valentina",
+          "target": "Perfecto. En la noche te confirmo si salgo a tiempo.",
+          "pt": "Perfeito. À noite eu te confirmo se saio a tempo."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "¿a qué hora?",
+      "pt": "a que horas?",
+      "note": "¿A qué hora es la cena? — A que horas é o jantar? A preposição a vem antes de qué."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "y cuarto",
+      "pt": "e quinze",
+      "note": "La reunión es a las siete y cuarto. — A reunião é às sete e quinze."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "un cuarto para las ocho",
+      "pt": "quinze para as oito",
+      "note": "Llego a un cuarto para las ocho. — Chego quinze para as oito."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "en la noche",
+      "pt": "à noite",
+      "note": "La cena es en la noche. — O jantar é à noite."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "¿sigue en pie?",
+      "pt": "ainda vale?",
+      "note": "¿La cena del viernes sigue en pie? — O jantar de sexta ainda vale? Serve para confirmar se um plano continua de pé."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "te espero",
+      "pt": "eu te espero",
+      "note": "Te espero en la entrada del restaurante. — Eu te espero na entrada do restaurante."
+    },
+    {
+      "id": "s08",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Y cuarto e un cuarto para",
+      "body": "Use y cuarto para quinze minutos depois. Para quinze minutos antes, use un cuarto para + a hora: a un cuarto para las ocho (7h45). Também se diz faltan quince para las ocho ou siete y cuarenta y cinco. Com la una: a la una y cuarto, a un cuarto para la una."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "La cena sigue en pie. Nos vemos a un cuarto para las ocho en la entrada del restaurante.",
+      "prompt": "A que horas e onde as pessoas vão se encontrar?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Às sete e quinze, na entrada do restaurante"
+        },
+        {
+          "id": "b",
+          "text": "Quinze para as oito, na entrada do restaurante"
+        },
+        {
+          "id": "c",
+          "text": "Às sete e quarenta e cinco, dentro do restaurante"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Un cuarto para las ocho são quinze minutos antes das oito.",
+      "explain": "A un cuarto para las ocho são 7h45, ou quinze para as oito. En la entrada del restaurante diz que o encontro é na entrada, não dentro."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Você quer propor 7h45 para o encontro. O que diz?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A un cuarto para las ocho."
+        },
+        {
+          "id": "b",
+          "text": "A las ocho y cuarto."
+        },
+        {
+          "id": "c",
+          "text": "A un cuarto para las siete."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Quinze para as oito fica antes das oito.",
+      "explain": "A un cuarto para las ocho é 7h45. A las ocho y cuarto é 8h15, e a un cuarto para las siete é 6h45."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "Eu te espero quinze para as oito na entrada.",
+      "tokens": [
+        "ocho",
+        "espero",
+        "entrada",
+        "te",
+        "cuarto",
+        "en",
+        "un",
+        "las",
+        "para",
+        "a",
+        "la"
+      ],
+      "answers": [
+        [
+          "te",
+          "espero",
+          "a",
+          "un",
+          "cuarto",
+          "para",
+          "las",
+          "ocho",
+          "en",
+          "la",
+          "entrada"
+        ],
+        [
+          "a",
+          "un",
+          "cuarto",
+          "para",
+          "las",
+          "ocho",
+          "te",
+          "espero",
+          "en",
+          "la",
+          "entrada"
+        ],
+        [
+          "en",
+          "la",
+          "entrada",
+          "te",
+          "espero",
+          "a",
+          "un",
+          "cuarto",
+          "para",
+          "las",
+          "ocho"
+        ],
+        [
+          "te",
+          "espero",
+          "en",
+          "la",
+          "entrada",
+          "a",
+          "un",
+          "cuarto",
+          "para",
+          "las",
+          "ocho"
+        ]
+      ],
+      "hint": "Te espero pode abrir a frase, e o lugar pode ir para o fim.",
+      "explain": "A un cuarto para las ocho indica 7h45. Te espero en la entrada diz onde você espera."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Que horário fica bom para você?",
+      "accepted": [
+        "¿A qué hora te parece?",
+        "¿A qué hora te parece bien?",
+        "¿A qué hora te queda bien?",
+        "¿A qué hora le parece?",
+        "¿A qué hora le parece bien?",
+        "¿A qué hora le queda bien?",
+        "¿Qué hora te queda bien?",
+        "¿Qué hora le queda bien?",
+        "¿Qué horario te queda bien?",
+        "¿Qué horario le queda bien?"
+      ],
+      "hint": "Comece com a preposição a e use te queda bien, te parece ou le parece.",
+      "explain": "¿A qué hora? pergunta o horário, e te queda bien, te parece ou le parece pergunta se combina com a pessoa."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Sigue en pie",
+      "body": "Seguir en pie quer dizer literalmente seguir em pé. Na conversa, é ótimo para confirmar um plano: ¿La cena sigue en pie? A resposta natural é Sí, sigue en pie ou ¡Claro!"
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "¿La cena sigue en pie? Te espero a un cuarto para las ocho en la entrada.",
+      "pt": "O jantar ainda vale? Eu te espero quinze para as oito na entrada.",
+      "hint": "Faça a pergunta com entonação de confirmação.",
+      "explain": "¿Sigue en pie? confirma o plano, e te espero a un cuarto para las ocho confirma o horário e o lugar."
+    }
+  ]
+}

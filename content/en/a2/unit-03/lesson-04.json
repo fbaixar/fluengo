@@ -1,0 +1,331 @@
+{
+  "id": "en-a2-u03-l04",
+  "unitId": "en-a2-u03",
+  "order": 4,
+  "title": "Revisão: resolvendo a conexão",
+  "goal": "Pedir uma alternativa depois de perder a conexão, revendo transporte, comparação e horários.",
+  "minutes": 7,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-missed",
+      "target": "missed",
+      "pt": "perdi, perdeu (transporte, oportunidade)",
+      "example": "I missed the bus.",
+      "examplePt": "Perdi o ônibus."
+    },
+    {
+      "id": "en-connection",
+      "target": "connection",
+      "pt": "conexão (de transporte)",
+      "example": "I missed my connection in Miami.",
+      "examplePt": "Perdi minha conexão em Miami."
+    },
+    {
+      "id": "en-could-you-put-me-on",
+      "target": "could you put me on…?",
+      "pt": "você poderia me colocar em…?",
+      "example": "Could you put me on the next flight?",
+      "examplePt": "Você poderia me colocar no próximo voo?"
+    },
+    {
+      "id": "en-waiting-list",
+      "target": "waiting list",
+      "pt": "lista de espera",
+      "example": "Can you put me on the waiting list?",
+      "examplePt": "Você pode me colocar na lista de espera?"
+    },
+    {
+      "id": "en-rebook",
+      "target": "rebook",
+      "pt": "remarcar (passagem)",
+      "example": "Can you rebook me on the next flight?",
+      "examplePt": "Você pode me remarcar no próximo voo?"
+    },
+    {
+      "id": "en-connecting-flight",
+      "target": "connecting flight",
+      "pt": "voo de conexão",
+      "example": "My connecting flight is at six.",
+      "examplePt": "Meu voo de conexão é às seis."
+    },
+    {
+      "id": "en-layover",
+      "target": "layover",
+      "pt": "escala (parada entre voos)",
+      "example": "I have a layover in Panama.",
+      "examplePt": "Tenho uma escala no Panamá."
+    },
+    {
+      "id": "en-train",
+      "target": "train",
+      "pt": "trem",
+      "example": "Is there a train at eight?",
+      "examplePt": "Tem um trem às oito?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Tom",
+          "target": "Excuse me, I missed my connection because the first flight was delayed.",
+          "pt": "Com licença, perdi a minha conexão porque o primeiro voo atrasou."
+        },
+        {
+          "speaker": "Atendente",
+          "target": "I'm sorry. The next flight is at six, and it's full. I can put you on the waiting list for it.",
+          "pt": "Sinto muito. O próximo voo é às seis e está lotado. Posso colocá-lo na lista de espera desse voo."
+        },
+        {
+          "speaker": "Tom",
+          "target": "Is there any alternative?",
+          "pt": "Tem alguma alternativa?"
+        },
+        {
+          "speaker": "Atendente",
+          "target": "There is a train at five, and I can rebook you on the flight at eight.",
+          "pt": "Tem um trem às cinco, e posso remarcar você no voo das oito."
+        },
+        {
+          "speaker": "Tom",
+          "target": "Could you rebook me on the flight at eight? I prefer an aisle seat.",
+          "pt": "Você poderia me remarcar no voo das oito? Eu prefiro um assento no corredor."
+        },
+        {
+          "speaker": "Atendente",
+          "target": "Sure. Here is your new boarding pass. Do you have any luggage?",
+          "pt": "Claro. Aqui está o seu novo cartão de embarque. Você tem alguma bagagem?"
+        },
+        {
+          "speaker": "Tom",
+          "target": "I have one carry-on bag.",
+          "pt": "Tenho uma bagagem de mão."
+        },
+        {
+          "speaker": "Atendente",
+          "target": "Great. Your connecting flight is at eight at gate twelve.",
+          "pt": "Ótimo. O seu voo de conexão é às oito, no portão doze."
+        },
+        {
+          "speaker": "Tom",
+          "target": "Thank you!",
+          "pt": "Obrigado!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "I'm sorry, but the next flight is full. I can put you on the waiting list for the flight at six, or rebook you on the flight at eight.",
+      "prompt": "Quais alternativas o atendente oferece?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lista de espera para o voo das oito ou remarcar no voo das seis."
+        },
+        {
+          "id": "b",
+          "text": "Lista de espera para o voo das seis ou remarcar no voo das oito."
+        },
+        {
+          "id": "c",
+          "text": "Remarcar no voo das cinco ou pegar um ônibus às oito."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Ouça qual voo tem lista de espera e qual tem lugar.",
+      "explain": "“Waiting list for the flight at six” e “rebook you on the flight at eight” são as alternativas."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Complete o pedido educado: “___ put me on the waiting list?”",
+      "options": [
+        {
+          "id": "a",
+          "text": "Could you"
+        },
+        {
+          "id": "b",
+          "text": "You could"
+        },
+        {
+          "id": "c",
+          "text": "Are you"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Comece com “could you”.",
+      "explain": "“Could you put me on the waiting list?” é um pedido educado."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "O trem é mais barato, mas o voo é mais rápido. Você escolhe o mais rápido. Qual frase justifica?",
+      "options": [
+        {
+          "id": "a",
+          "text": "I prefer the cheaper option because it is faster."
+        },
+        {
+          "id": "b",
+          "text": "The train is more expensive than the flight."
+        },
+        {
+          "id": "c",
+          "text": "I prefer the next flight because it is faster than the train."
+        }
+      ],
+      "answerId": "c",
+      "hint": "A escolha é pela rapidez.",
+      "explain": "A frase escolhe o voo e justifica com “faster than the train”."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Perdi a minha conexão porque o primeiro voo atrasou.",
+      "tokens": [
+        "flight",
+        "connection",
+        "my",
+        "because",
+        "missed",
+        "the",
+        "i",
+        "first",
+        "was",
+        "delayed"
+      ],
+      "answers": [
+        [
+          "i",
+          "missed",
+          "my",
+          "connection",
+          "because",
+          "the",
+          "first",
+          "flight",
+          "was",
+          "delayed"
+        ]
+      ],
+      "hint": "Use “because” para ligar o problema ao motivo.",
+      "explain": "A ordem é “I missed my connection” + “because the first flight was delayed”."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "Você poderia me remarcar no voo das oito?",
+      "tokens": [
+        "rebook",
+        "the",
+        "you",
+        "on",
+        "me",
+        "could",
+        "eight",
+        "flight",
+        "at"
+      ],
+      "answers": [
+        [
+          "could",
+          "you",
+          "rebook",
+          "me",
+          "on",
+          "the",
+          "flight",
+          "at",
+          "eight"
+        ]
+      ],
+      "hint": "Use “could you rebook me on” e a hora com “at”.",
+      "explain": "A ordem é “Could you rebook me on the flight at eight?”."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Tem algum jeito de pegar o trem?",
+      "accepted": [
+        "Is there any way to catch the train?",
+        "Is there any way I can catch the train?",
+        "Is there a way to catch the train?",
+        "Is there a way I can catch the train?",
+        "Is there any way to take the train?",
+        "Is there any way I can take the train?",
+        "Is there a way to take the train?",
+        "Is there a way I can take the train?"
+      ],
+      "hint": "Use “is there any way to” + verbo.",
+      "explain": "“Is there any way to catch the train?” pergunta se há uma alternativa."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "Tenho uma escala em Miami.",
+      "accepted": [
+        "I have a layover in Miami.",
+        "I have a stopover in Miami.",
+        "I've got a layover in Miami.",
+        "I've got a stopover in Miami."
+      ],
+      "hint": "Use “layover” e “in”.",
+      "explain": "“I have a layover in Miami” diz que a escala é em Miami."
+    },
+    {
+      "id": "s09",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "missed connection",
+          "pt": "conexão perdida"
+        },
+        {
+          "target": "waiting list",
+          "pt": "lista de espera"
+        },
+        {
+          "target": "rebook",
+          "pt": "remarcar"
+        },
+        {
+          "target": "layover",
+          "pt": "escala"
+        },
+        {
+          "target": "aisle seat",
+          "pt": "assento no corredor"
+        }
+      ],
+      "hint": "Ligue cada expressão ao sentido na viagem.",
+      "explain": "Essas expressões aparecem ao resolver uma conexão perdida."
+    },
+    {
+      "id": "s10",
+      "type": "speak",
+      "target": "Excuse me, I missed my connection. Could you put me on the waiting list or rebook me on the next flight?",
+      "pt": "Com licença, perdi a minha conexão. Você poderia me colocar na lista de espera ou me remarcar no próximo voo?",
+      "hint": "Diga o problema e faça as duas opções com “could you”.",
+      "explain": "Você explica o problema e pede uma alternativa educadamente."
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Resolver uma conexão perdida",
+      "body": "Avise o problema (“I missed my connection”), explique o motivo (“because the first flight was delayed”) e peça uma alternativa (“Is there any way to catch the next flight?”). Depois escolha: “Could you rebook me on the next flight?” ou “Can you put me on the waiting list?”."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Sons da conexão",
+      "body": "Repita “missed my connection”, “aisle seat” e “layover”. Em “aisle”, o “s” é mudo: soa como “I'll”. Em “connection”, a força fica em “NEC”. Em “layover”, a força fica em “LAY”."
+    }
+  ]
+}

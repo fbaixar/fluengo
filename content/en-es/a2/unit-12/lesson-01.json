@@ -1,0 +1,288 @@
+{
+  "id": "en-es-a2-u12-l01",
+  "unitId": "en-es-a2-u12",
+  "order": 1,
+  "title": "No me carga la app",
+  "goal": "Describir una falla de una aplicación y entender el primer paso para resolverla.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-es-app",
+      "target": "app",
+      "pt": "aplicación (app)",
+      "example": "The app doesn't open on my phone.",
+      "examplePt": "La aplicación no abre en mi celular."
+    },
+    {
+      "id": "en-es-log-in",
+      "target": "log in",
+      "pt": "iniciar sesión, entrar",
+      "example": "I can't log in to my account.",
+      "examplePt": "No puedo iniciar sesión en mi cuenta."
+    },
+    {
+      "id": "en-es-password",
+      "target": "password",
+      "pt": "contraseña",
+      "example": "I forgot my password.",
+      "examplePt": "Olvidé mi contraseña."
+    },
+    {
+      "id": "en-es-reset",
+      "target": "reset",
+      "pt": "restablecer, reiniciar",
+      "example": "You can reset your password by email.",
+      "examplePt": "Puedes restablecer tu contraseña por correo."
+    },
+    {
+      "id": "en-es-crash",
+      "target": "crash",
+      "pt": "caerse, cerrarse inesperadamente",
+      "example": "The app crashes when I open it.",
+      "examplePt": "La aplicación se cae cuando la abro."
+    },
+    {
+      "id": "en-es-load",
+      "target": "load",
+      "pt": "cargar",
+      "example": "The page doesn't load.",
+      "examplePt": "La página no carga."
+    },
+    {
+      "id": "en-es-error-message",
+      "target": "error message",
+      "pt": "mensaje de error",
+      "example": "I see an error message on the screen.",
+      "examplePt": "Veo un mensaje de error en la pantalla."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "I can't log in to the app. I forgot my password.",
+      "pt": "No puedo iniciar sesión en la aplicación. Olvidé mi contraseña.",
+      "note": "“Log in” es iniciar sesión y “password” es la contraseña."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "I see an error message on the screen.",
+      "pt": "Veo un mensaje de error en la pantalla.",
+      "note": "“Error message” es el mensaje de error que muestra la aplicación."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "The app crashes when I open it, and the page doesn't load.",
+      "pt": "La aplicación se cae cuando la abro y la página no carga.",
+      "note": "“Crash” es cerrarse de golpe; “load” es cargar."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "You can reset your password by email.",
+      "pt": "Puedes restablecer tu contraseña por correo.",
+      "note": "“Reset” es restablecer o reiniciar algo, como la contraseña."
+    },
+    {
+      "id": "s05",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Cuando una app no funciona",
+      "body": "Antes de llamar a soporte, fíjate en lo que ves: “It crashes”, “it doesn't load” o un “error message”. Si no puedes “log in”, prueba “reset your password”. Anota el mensaje de error y el paso donde falla; así te ayudan más rápido."
+    },
+    {
+      "id": "s06",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Laura",
+          "target": "Daniela, can you help me? I can't log in to the bank app.",
+          "pt": "Daniela, ¿me puedes ayudar? No puedo iniciar sesión en la aplicación del banco."
+        },
+        {
+          "speaker": "Daniela",
+          "target": "Sure. What do you see on the screen?",
+          "pt": "Claro. ¿Qué ves en la pantalla?"
+        },
+        {
+          "speaker": "Laura",
+          "target": "I see an error message. It says my password is wrong, but I'm sure it's correct.",
+          "pt": "Veo un mensaje de error. Dice que mi contraseña está mal, pero estoy segura de que es correcta."
+        },
+        {
+          "speaker": "Daniela",
+          "target": "Did you try to reset your password?",
+          "pt": "¿Intentaste restablecer tu contraseña?"
+        },
+        {
+          "speaker": "Laura",
+          "target": "No. How do I do that?",
+          "pt": "No. ¿Cómo lo hago?"
+        },
+        {
+          "speaker": "Daniela",
+          "target": "Choose “Forgot password.” The app sends a code to your email.",
+          "pt": "Elige “Olvidé mi contraseña”. La aplicación envía un código a tu correo."
+        },
+        {
+          "speaker": "Laura",
+          "target": "Okay, I got the code. Now the app crashes when I open the next page.",
+          "pt": "Bien, ya tengo el código. Ahora la aplicación se cae cuando abro la página siguiente."
+        },
+        {
+          "speaker": "Daniela",
+          "target": "Close the app and open it again. Sometimes it doesn't load the first time.",
+          "pt": "Cierra la aplicación y ábrela otra vez. A veces no carga la primera vez."
+        },
+        {
+          "speaker": "Laura",
+          "target": "It's working now! Thank you so much.",
+          "pt": "¡Ya funciona! Muchísimas gracias."
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "type": "listen",
+      "target": "I can't log in to the app. I see an error message and the app crashes when I open it.",
+      "prompt": "¿Qué problemas tiene Laura?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No puede iniciar sesión, ve un mensaje de error y la aplicación se cae."
+        },
+        {
+          "id": "b",
+          "text": "Olvidó su correo y la aplicación no carga la página."
+        },
+        {
+          "id": "c",
+          "text": "No tiene la aplicación y el celular no carga."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha “log in”, “error message” y “crashes”.",
+      "explain": "“Can't log in” es no puede iniciar sesión, “error message” es mensaje de error y “crashes” es que se cae."
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "Quieres decir que no puedes entrar a tu cuenta. ¿Qué dices?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The app is sold out."
+        },
+        {
+          "id": "b",
+          "text": "I have a reservation."
+        },
+        {
+          "id": "c",
+          "text": "I can't log in to my account."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Busca el verbo para entrar a la cuenta.",
+      "explain": "“I can't log in to my account” dice que no puedes iniciar sesión en tu cuenta."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "La aplicación se cierra inesperadamente cuando la abres. Completa: “The app ___ when I open it.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "loads"
+        },
+        {
+          "id": "b",
+          "text": "crashes"
+        },
+        {
+          "id": "c",
+          "text": "resets"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Significa que se cierra inesperadamente.",
+      "explain": "“Crashes” es que se cae o se cierra de golpe; “loads” es carga y “resets” es restablece."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "La página no carga y veo un mensaje de error.",
+      "tokens": ["load", "message", "page", "error", "doesn't", "see", "an", "the", "I", "and"],
+      "answers": [["the", "page", "doesn't", "load", "and", "I", "see", "an", "error", "message"]],
+      "hint": "Empieza con “The page doesn't load” y une con “and”.",
+      "explain": "“The page doesn't load and I see an error message” describe dos síntomas de la falla."
+    },
+    {
+      "id": "s11",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "app",
+          "pt": "aplicación"
+        },
+        {
+          "target": "log in",
+          "pt": "iniciar sesión"
+        },
+        {
+          "target": "password",
+          "pt": "contraseña"
+        },
+        {
+          "target": "reset",
+          "pt": "restablecer"
+        },
+        {
+          "target": "error message",
+          "pt": "mensaje de error"
+        }
+      ],
+      "hint": "Relaciona las palabras para describir una falla de la aplicación.",
+      "explain": "Estas palabras aparecen cuando no puedes entrar a una aplicación."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "No puedo iniciar sesión en la aplicación y no sé mi contraseña.",
+      "accepted": [
+        "I can't log in to the app and I don't know my password.",
+        "I can't log in to the app, and I don't know my password.",
+        "I can't log into the app and I don't know my password.",
+        "I can't log in to the app and I don't know the password.",
+        "I cannot log in to the app and I don't know my password.",
+        "I can't log in to my app and I don't know my password.",
+        "I can't log in to the app, and I don't know the password.",
+        "I can't log into the app, and I don't know my password.",
+        "I cannot log into the app and I don't know my password.",
+        "I cannot log in to the app and I don't know the password.",
+        "I cannot log in to my app and I don't know my password.",
+        "I can't log in to the app and I do not know my password.",
+        "I can't log into the app and I do not know my password.",
+        "I can't log in to the app and I do not know the password.",
+        "I cannot log in to the app and I do not know my password.",
+        "I can't log in to my app and I do not know my password.",
+        "I cannot log into the app and I do not know my password.",
+        "I cannot log in to the app and I do not know the password.",
+        "I cannot log in to my app and I do not know my password."
+      ],
+      "hint": "Usa “can't log in” y “I don't know my password”.",
+      "explain": "“Can't log in” dice que no puedes entrar y “I don't know my password” explica por qué."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "I can't log in to the app. I see an error message, and the app crashes when I open it. Can you help me reset my password?",
+      "pt": "No puedo iniciar sesión en la aplicación. Veo un mensaje de error y la aplicación se cae cuando la abro. ¿Puedes ayudarme a restablecer mi contraseña?",
+      "hint": "Describe el problema en orden y termina con la petición de ayuda.",
+      "explain": "Describes tres síntomas de la falla y pides ayuda para restablecer la contraseña."
+    }
+  ]
+}

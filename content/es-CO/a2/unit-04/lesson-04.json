@@ -1,0 +1,335 @@
+{
+  "id": "es-co-a2-u04-l04",
+  "unitId": "es-co-a2-u04",
+  "order": 4,
+  "title": "Revisão · Troca de tênis em Medellín",
+  "goal": "Resolva uma troca com defeito, confira preços e reagende um encontro.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-co-v301",
+      "target": "el defecto",
+      "pt": "o defeito",
+      "example": "La camisa tiene un defecto en la costura.",
+      "examplePt": "A camisa tem um defeito na costura."
+    },
+    {
+      "id": "es-co-v305",
+      "target": "la talla",
+      "pt": "o tamanho (de roupa ou calçado)",
+      "example": "Pedí la talla mediana.",
+      "examplePt": "Pedi o tamanho médio."
+    },
+    {
+      "id": "es-co-v307",
+      "target": "la política de cambios",
+      "pt": "a política de trocas",
+      "example": "La política de cambios está en la factura.",
+      "examplePt": "A política de trocas está na nota fiscal."
+    },
+    {
+      "id": "es-co-v309",
+      "target": "la marquilla",
+      "pt": "a etiqueta da roupa",
+      "example": "La marquilla todavía está puesta.",
+      "examplePt": "A etiqueta ainda está presa."
+    },
+    {
+      "id": "es-co-v314",
+      "target": "la garantía",
+      "pt": "a garantia",
+      "example": "La licuadora todavía está en garantía.",
+      "examplePt": "O liquidificador ainda está na garantia."
+    },
+    {
+      "id": "es-co-v317",
+      "target": "el arreglo",
+      "pt": "o conserto",
+      "example": "El arreglo tarda quince días.",
+      "examplePt": "O conserto demora quinze dias."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Sofía",
+          "target": "Buenas tardes. Hace diez días compré estos tenis y se descosió la costura del lado. Tengo la factura y la marquilla.",
+          "pt": "Boa tarde. Há dez dias comprei estes tênis e a costura da lateral descosiu. Estou com a nota fiscal e a etiqueta."
+        },
+        {
+          "speaker": "Marco",
+          "target": "Lo siento. Según la política de cambios, puede hacer el cambio dentro de los treinta días siguientes a la compra. ¿Quiere el mismo modelo?",
+          "pt": "Sinto muito. Conforme a política de trocas, você pode fazer a troca dentro dos trinta dias seguintes à compra. Quer o mesmo modelo?"
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Sí, son talla treinta y ocho.",
+          "pt": "Sim, são tamanho trinta e oito."
+        },
+        {
+          "speaker": "Marco",
+          "target": "La treinta y ocho está agotada. Puedo enviarlos al taller para que los arreglen en cinco días o cambiarlos por otro modelo.",
+          "pt": "O trinta e oito está esgotado. Posso enviá-los à oficina para que os consertem em cinco dias ou trocá-los por outro modelo."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "El viernes viajo y necesito unos tenis. ¿Qué otro modelo tienen en treinta y ocho?",
+          "pt": "Na sexta-feira eu viajo e preciso de um tênis. Que outro modelo vocês têm no trinta e oito?"
+        },
+        {
+          "speaker": "Marco",
+          "target": "Este gris cuesta ciento veinte mil pesos. Los suyos costaron cien mil.",
+          "pt": "Este cinza custa cento e vinte mil pesos. Os seus custaram cem mil."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Entonces pago la diferencia de veinte mil pesos y me los llevo.",
+          "pt": "Então pago a diferença de vinte mil pesos e levo."
+        },
+        {
+          "speaker": "Marco",
+          "target": "Perfecto. ¿Me firma aquí, por favor?",
+          "pt": "Perfeito. Você assina aqui, por favor?"
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Claro. Gracias.",
+          "pt": "Claro. Obrigada."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "el defecto",
+          "pt": "o defeito"
+        },
+        {
+          "target": "la talla",
+          "pt": "o tamanho"
+        },
+        {
+          "target": "la política de cambios",
+          "pt": "a política de trocas"
+        },
+        {
+          "target": "la marquilla",
+          "pt": "a etiqueta da roupa"
+        },
+        {
+          "target": "la garantía",
+          "pt": "a garantia"
+        }
+      ],
+      "hint": "Pense no que Sofía apresenta na loja e nas regras da troca.",
+      "explain": "El defecto, la talla, la política de cambios e la marquilla estão ligados à troca de Sofía. La garantía é a garantia do produto."
+    },
+    {
+      "id": "s03",
+      "type": "listen",
+      "target": "La tienda permite el cambio dentro de los treinta días siguientes a la compra. Si el modelo nuevo cuesta veinte mil pesos más, la clienta paga la diferencia; si cuesta menos, la tienda le da un vale.",
+      "prompt": "O que acontece se o modelo novo custar mais caro ou mais barato?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mais caro: a loja dá um vale; mais barato: a cliente paga a diferença"
+        },
+        {
+          "id": "b",
+          "text": "Mais caro: a cliente paga a diferença; mais barato: a loja dá um vale"
+        },
+        {
+          "id": "c",
+          "text": "Nos dois casos a cliente paga a diferença"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Ouça o que acontece depois de cuesta más e de cuesta menos.",
+      "explain": "Si cuesta más, la clienta paga la diferencia; si cuesta menos, la tienda le da un vale. A opção A inverte as duas situações, e a C ignora o vale quando o modelo é mais barato."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Você quer explicar que comprou os tênis há dez dias, que a costura abriu e que deseja fazer a troca. Qual frase está completa e natural?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hace diez días compré estos tenis y se descosió la costura. Quiero hacer el cambio."
+        },
+        {
+          "id": "b",
+          "text": "Dentro de diez días compré estos tenis y se descosió la costura. Quiero hacer el cambio."
+        },
+        {
+          "id": "c",
+          "text": "Hace diez días compré estos tenis y se descosió la costura. Quiero hacer la devolución."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Confira a marca temporal da compra e o que ela quer da loja.",
+      "explain": "Hace diez días indica a compra no passado, e quiero hacer el cambio pede a troca. Dentro de diez días colocaria a compra no futuro, e a devolução pediria o dinheiro de volta."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Os tênis descoseram, mas ainda estão na garantia.",
+      "tokens": [
+        "descosieron",
+        "garantía",
+        "están",
+        "tenis",
+        "pero",
+        "en",
+        "los",
+        "todavía",
+        "se"
+      ],
+      "answers": [
+        [
+          "los",
+          "tenis",
+          "se",
+          "descosieron",
+          "pero",
+          "todavía",
+          "están",
+          "en",
+          "garantía"
+        ],
+        [
+          "los",
+          "tenis",
+          "se",
+          "descosieron",
+          "pero",
+          "están",
+          "todavía",
+          "en",
+          "garantía"
+        ]
+      ],
+      "hint": "Comece com los tenis se descosieron e contraponha com pero.",
+      "explain": "Los tenis se descosieron, pero todavía están en garantía liga o defeito à garantia que ainda cobre o produto. Todavía pode vir antes ou depois de están."
+    },
+    {
+      "id": "s06",
+      "type": "type",
+      "pt": "Aqui estão a nota fiscal e a etiqueta; quero a troca por outro modelo.",
+      "accepted": [
+        "Aquí están la factura y la marquilla; quiero el cambio por otro modelo.",
+        "Aquí están la factura y la marquilla; quiero hacer el cambio por otro modelo.",
+        "Aquí tengo la factura y la marquilla; quiero el cambio por otro modelo.",
+        "Aquí tengo la factura y la marquilla; quiero hacer el cambio por otro modelo.",
+        "Aquí están la factura y la marquilla; quiero cambiarlos por otro modelo.",
+        "Aquí tengo la factura y la marquilla; quiero cambiarlos por otro modelo."
+      ],
+      "hint": "Use aquí están la factura y la marquilla; quiero el cambio por...",
+      "explain": "Aquí están la factura y la marquilla são os documentos; quiero hacer el cambio por otro modelo pede a troca por um modelo diferente. Também serve «aquí tengo»."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Fechar uma troca",
+      "body": "Ao apresentar o defeito, diga quando comprou e o que aconteceu: Hace diez días compré estos tenis y se descosió la costura. Depois, use la política de cambios, la talla e la diferencia para combinar a troca. Para encerrar, assine o comprovante."
+    },
+    {
+      "id": "s08",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Sofía",
+          "target": "Hola, Andrés. Se me complicó el viaje del viernes. ¿Lo pasamos para el domingo?",
+          "pt": "Oi, Andrés. A viagem de sexta-feira ficou complicada para mim. Passamos para domingo?"
+        },
+        {
+          "speaker": "Andrés",
+          "target": "Claro, no hay problema. ¿A qué hora?",
+          "pt": "Claro, sem problema. A que horas?"
+        },
+        {
+          "speaker": "Sofía",
+          "target": "¿Te parece a las nueve y media? Nos vemos en la terminal.",
+          "pt": "Que tal às nove e meia? A gente se vê na rodoviária."
+        },
+        {
+          "speaker": "Andrés",
+          "target": "Me queda bien. El domingo a las nueve y media nos vemos allá.",
+          "pt": "Fica bom para mim. Domingo às nove e meia a gente se vê lá."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Hola, Andrés. Se me complicó el viaje del viernes. ¿Lo pasamos para el domingo a las nueve y media? Nos vemos en la terminal.",
+      "prompt": "Quando e a que horas fica o novo encontro na rodoviária?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sexta-feira às nove e meia"
+        },
+        {
+          "id": "b",
+          "text": "Domingo às nove"
+        },
+        {
+          "id": "c",
+          "text": "Domingo às nove e meia"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Ouça o dia depois de para e a hora depois de las nueve.",
+      "explain": "El domingo a las nueve y media é o novo dia e horário; nos vemos en la terminal indica o lugar. Sexta-feira é o dia antigo, e às nove seria a hora cheia, sem y media."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Andrés confirma o encontro de domingo às nove e meia na rodoviária. Qual resposta confirma sem mudar nada?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Perfecto. Nos vemos el domingo a las nueve y media en la terminal."
+        },
+        {
+          "id": "b",
+          "text": "Perfecto. Nos vemos el viernes a las nueve y media en la terminal."
+        },
+        {
+          "id": "c",
+          "text": "Perfecto. Nos vemos el domingo a las diez y media en la terminal."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Confira o dia e a hora propostos por Sofía.",
+      "explain": "Sofía propôs el domingo a las nueve y media en la terminal. A opção B mantém o dia antigo, e a C troca a hora por dez e meia."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "Desculpe, a viagem de sexta ficou complicada. Passamos para domingo?",
+      "accepted": [
+        "Lo siento, se me complicó el viaje del viernes. ¿Lo pasamos para el domingo?",
+        "Lo siento, se me complicó el viaje del viernes. ¿Lo dejamos para el domingo?",
+        "Perdón, se me complicó el viaje del viernes. ¿Lo pasamos para el domingo?",
+        "Perdón, se me complicó el viaje del viernes. ¿Lo dejamos para el domingo?"
+      ],
+      "hint": "Use se me complicó el viaje del viernes e ¿lo pasamos para...?",
+      "explain": "Se me complicó el viaje del viernes explica o imprevisto, e ¿Lo pasamos para el domingo? propõe o novo dia. Lo dejamos para... também é natural."
+    },
+    {
+      "id": "s12",
+      "type": "speak",
+      "target": "Hace diez días compré estos tenis y se descosió la costura. Tengo la factura y la marquilla. Prefiero cambiar por otro modelo en talla treinta y ocho; pago la diferencia de veinte mil pesos.",
+      "pt": "Há dez dias comprei estes tênis e a costura descosiu. Estou com a nota fiscal e a etiqueta. Prefiro trocar por outro modelo no tamanho trinta e oito; pago a diferença de vinte mil pesos.",
+      "hint": "Resolva a troca na loja: diga o defeito, mostre que tem os documentos, escolha o modelo e fale da diferença.",
+      "explain": "Hace diez días... se descosió la costura explica o defeito; la factura y la marquilla são os documentos; pago la diferencia de veinte mil pesos fecha a troca pelo modelo novo."
+    }
+  ]
+}

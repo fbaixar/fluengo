@@ -1,0 +1,277 @@
+{
+  "id": "en-es-a2-u04-l01",
+  "unitId": "en-es-a2-u04",
+  "order": 1,
+  "title": "Llegó con un defecto",
+  "goal": "Entender un reclamo por un producto con fallas y describir el defecto con precisión.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-es-defective",
+      "target": "defective",
+      "pt": "defectuoso, con falla",
+      "example": "I think the product is defective.",
+      "examplePt": "Creo que el producto está defectuoso."
+    },
+    {
+      "id": "en-es-broken",
+      "target": "broken",
+      "pt": "roto, rota",
+      "example": "One strap is broken.",
+      "examplePt": "Una correa está rota."
+    },
+    {
+      "id": "en-es-scratch",
+      "target": "scratch",
+      "pt": "rayón, rasguño",
+      "example": "There's a scratch on the front.",
+      "examplePt": "Hay un rayón en la parte de adelante."
+    },
+    {
+      "id": "en-es-doesnt-work",
+      "target": "doesn't work",
+      "pt": "no funciona",
+      "example": "The charger doesn't work.",
+      "examplePt": "El cargador no funciona."
+    },
+    {
+      "id": "en-es-damaged",
+      "target": "damaged",
+      "pt": "dañado, dañada",
+      "example": "The backpack arrived damaged.",
+      "examplePt": "La mochila llegó dañada."
+    },
+    {
+      "id": "en-es-cracked",
+      "target": "cracked",
+      "pt": "agrietado, estrellado",
+      "example": "The screen is cracked.",
+      "examplePt": "La pantalla está agrietada."
+    },
+    {
+      "id": "en-es-strap",
+      "target": "strap",
+      "pt": "correa, tira",
+      "example": "The strap on my bag is broken.",
+      "examplePt": "La correa de mi bolso está rota."
+    },
+    {
+      "id": "en-es-exchange",
+      "target": "exchange",
+      "pt": "cambio, canjear",
+      "example": "I'd like to exchange this backpack.",
+      "examplePt": "Quisiera cambiar esta mochila."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "The backpack arrived damaged.",
+      "pt": "La mochila llegó dañada.",
+      "note": "“Damaged” es dañada; “arrived” es llegó."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "One strap is broken, and there's a scratch on the front.",
+      "pt": "Una correa está rota y hay un rayón en la parte de adelante.",
+      "note": "“Strap” es correa o tira; “broken” es roto; “scratch” es rayón o rasguño."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "The screen is cracked, and the charger doesn't work.",
+      "pt": "La pantalla está agrietada y el cargador no funciona.",
+      "note": "“Cracked” es agrietado o estrellado; “doesn't work” es no funciona."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "I think the product is defective. Can I exchange it?",
+      "pt": "Creo que el producto está defectuoso. ¿Puedo cambiarlo?",
+      "note": "“Defective” es defectuoso, con una falla de fábrica; “exchange” es cambiar por otro."
+    },
+    {
+      "id": "s05",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Reclamar un producto defectuoso",
+      "body": "Cuando un producto llega mal, describe la falla con precisión: qué parte (“one strap”, “the screen”), qué tiene (“broken”, “cracked”, “a scratch”) y cómo llegó (“It arrived damaged”). Guarda la caja y el recibo: la tienda casi siempre los pide para hacer el cambio."
+    },
+    {
+      "id": "s06",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Agente",
+          "target": "City Store customer service, good morning. How can I help you?",
+          "pt": "Servicio al cliente de City Store, buenos días. ¿En qué puedo ayudarle?"
+        },
+        {
+          "speaker": "Ana",
+          "target": "Hi. I ordered a backpack online, and it arrived damaged. One strap is broken, and there's a scratch on the front.",
+          "pt": "Hola. Pedí una mochila por internet y llegó dañada. Una correa está rota y hay un rayón en la parte de adelante."
+        },
+        {
+          "speaker": "Agente",
+          "target": "I'm sorry to hear that. Can you send me a photo of the backpack?",
+          "pt": "Lamento mucho eso. ¿Puede enviarme una foto de la mochila?"
+        },
+        {
+          "speaker": "Ana",
+          "target": "Sure. The backpack is defective, right? Can I exchange it?",
+          "pt": "Claro. La mochila está defectuosa, ¿cierto? ¿Puedo cambiarla?"
+        },
+        {
+          "speaker": "Agente",
+          "target": "Yes, of course. I can send you a new backpack at no extra cost.",
+          "pt": "Sí, por supuesto. Puedo enviarle una mochila nueva sin costo adicional."
+        },
+        {
+          "speaker": "Ana",
+          "target": "Great. When will it arrive?",
+          "pt": "Genial. ¿Cuándo llegará?"
+        },
+        {
+          "speaker": "Agente",
+          "target": "It should arrive in three business days. Please keep the box for the return.",
+          "pt": "Debe llegar en tres días hábiles. Por favor conserve la caja para la devolución."
+        },
+        {
+          "speaker": "Ana",
+          "target": "Perfect. Thank you for your help!",
+          "pt": "Perfecto. ¡Gracias por su ayuda!"
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "type": "listen",
+      "target": "Hi, I'm calling about my new tablet. The screen is cracked, and the charger doesn't work. I think it's defective. Can I exchange it at the store?",
+      "prompt": "¿Qué problemas tiene la tableta?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La pantalla no enciende y la correa está rota."
+        },
+        {
+          "id": "b",
+          "text": "La pantalla está agrietada y el cargador no funciona."
+        },
+        {
+          "id": "c",
+          "text": "La tableta llegó bien, pero la caja está rayada."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Escucha los dos problemas que menciona la persona.",
+      "explain": "La persona dice “the screen is cracked” y “the charger doesn't work”; la a mezcla la correa de la mochila y la c dice lo contrario."
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "Ana abre la caja y ve que la mochila tiene una correa rota y un rayón. ¿Cómo lo describe?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The backpack is defective: one strap is broken and there's a scratch on the front."
+        },
+        {
+          "id": "b",
+          "text": "The backpack is fine, but the box is cracked."
+        },
+        {
+          "id": "c",
+          "text": "The backpack doesn't work and the strap is damaged."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Describe las dos fallas concretas que ve en la mochila.",
+      "explain": "“One strap is broken and there's a scratch on the front” describe las dos fallas; “cracked” se usa para pantallas o vidrios, no para una mochila, y “doesn't work” suena raro para una mochila."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "¿Cuál de estos objetos está “cracked”?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Una mochila negra."
+        },
+        {
+          "id": "b",
+          "text": "Un cargador nuevo."
+        },
+        {
+          "id": "c",
+          "text": "La pantalla de una tableta con una grieta."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Piensa en un objeto que puede agrietarse como el vidrio.",
+      "explain": "“Cracked” significa agrietado. Solo la descripción de la pantalla menciona una grieta."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "Una correa de mi mochila está rota.",
+      "tokens": ["backpack", "strap", "broken", "one", "my", "of", "is"],
+      "answers": [["one", "strap", "of", "my", "backpack", "is", "broken"]],
+      "hint": "Empieza con “one strap” y usa “of” para indicar de qué objeto forma parte la correa.",
+      "explain": "“One strap of my backpack is broken” indica qué parte está rota."
+    },
+    {
+      "id": "s11",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "defective",
+          "pt": "defectuoso"
+        },
+        {
+          "target": "broken",
+          "pt": "roto"
+        },
+        {
+          "target": "scratch",
+          "pt": "rayón"
+        },
+        {
+          "target": "doesn't work",
+          "pt": "no funciona"
+        },
+        {
+          "target": "damaged",
+          "pt": "dañado"
+        }
+      ],
+      "hint": "Relaciona las palabras para describir un producto con fallas.",
+      "explain": "Estas palabras te sirven para explicar un defecto en una tienda."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "La pantalla está agrietada y el cargador no funciona.",
+      "accepted": [
+        "The screen is cracked and the charger doesn't work.",
+        "The screen is cracked, and the charger doesn't work.",
+        "The screen's cracked and the charger doesn't work.",
+        "The screen is cracked and the charger does not work.",
+        "The screen is cracked and the charger isn't working.",
+        "The screen is cracked and my charger doesn't work."
+      ],
+      "hint": "Usa el adjetivo para la pantalla y el verbo para el cargador.",
+      "explain": "“The screen is cracked and the charger doesn't work” describe las dos fallas; “cracked” para la pantalla y “doesn't work” para el cargador."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Hi, I ordered a backpack online, and it arrived damaged. One strap is broken, and there's a scratch on the front. I think it's defective. Can I exchange it?",
+      "pt": "Hola, pedí una mochila por internet y llegó dañada. Una correa está rota y hay un rayón en la parte de adelante. Creo que está defectuosa. ¿Puedo cambiarla?",
+      "hint": "Di qué compraste, cómo llegó y qué fallas tiene; luego pide el cambio.",
+      "explain": "Describes la compra, las dos fallas concretas y pides el cambio con una pregunta clara."
+    }
+  ]
+}

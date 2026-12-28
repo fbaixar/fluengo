@@ -1,0 +1,277 @@
+{
+  "id": "en-es-a1-u09-l03",
+  "unitId": "en-es-a1-u09",
+  "order": 3,
+  "title": "¿A qué hora abre?",
+  "goal": "Preguntar por servicios, horarios y si necesitas cita.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-es-where-is-the-nearest",
+      "target": "Where is the nearest…?",
+      "pt": "¿Dónde queda el/la … más cercano/a?",
+      "example": "Where is the nearest post office?",
+      "examplePt": "¿Dónde queda la oficina de correos más cercana?"
+    },
+    {
+      "id": "en-es-what-time-does-it-open",
+      "target": "What time does it open?",
+      "pt": "¿A qué hora abre?",
+      "example": "What time does it open?",
+      "examplePt": "¿A qué hora abre?"
+    },
+    {
+      "id": "en-es-what-time-does-it-close",
+      "target": "What time does it close?",
+      "pt": "¿A qué hora cierra?",
+      "example": "What time does it close on Saturday?",
+      "examplePt": "¿A qué hora cierra el sábado?"
+    },
+    {
+      "id": "en-es-appointment",
+      "target": "appointment",
+      "pt": "cita (con un médico o servicio)",
+      "example": "I have an appointment at ten.",
+      "examplePt": "Tengo una cita a las diez."
+    },
+    {
+      "id": "en-es-do-i-need",
+      "target": "Do I need…?",
+      "pt": "¿Necesito…?",
+      "example": "Do I need an appointment?",
+      "examplePt": "¿Necesito cita?"
+    },
+    {
+      "id": "en-es-wait-in-line",
+      "target": "wait in line",
+      "pt": "hacer fila, esperar en la fila",
+      "example": "Do I need to wait in line?",
+      "examplePt": "¿Tengo que hacer fila?"
+    },
+    {
+      "id": "en-es-just-a-moment",
+      "target": "Just a moment",
+      "pt": "solo un momento, un momento",
+      "example": "Just a moment, please.",
+      "examplePt": "Un momento, por favor."
+    },
+    {
+      "id": "en-es-take-a-number",
+      "target": "take a number",
+      "pt": "tomar un turno, sacar un número",
+      "example": "Please take a number and wait.",
+      "examplePt": "Por favor, tome un turno y espere."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Where is the nearest post office?",
+      "pt": "¿Dónde queda la oficina de correos más cercana?",
+      "note": "“Nearest” es el más cercano o la más cercana."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "What time does it open? What time does it close?",
+      "pt": "¿A qué hora abre? ¿A qué hora cierra?",
+      "note": "Para horarios usas “does it open” y “does it close” con el verbo en forma básica."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "Do I need an appointment?",
+      "pt": "¿Necesito cita?",
+      "note": "“Do I need…?” pregunta si algo es necesario."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "Do I need to wait in line?",
+      "pt": "¿Tengo que hacer fila?",
+      "note": "“Wait in line” es esperar en la fila."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Please take a number. Just a moment, please.",
+      "pt": "Por favor, tome un turno. Un momento, por favor.",
+      "note": "“Take a number” es tomar un número para que te atiendan en orden."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Preguntas con does",
+      "body": "Para preguntar por el horario de un servicio usas “What time does it open?” y “What time does it close?”. El verbo va en forma básica después de “does”, sin -s: “does it open”, no “does it opens”."
+    },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Luis",
+          "target": "Excuse me, where is the nearest post office?",
+          "pt": "Disculpe, ¿dónde queda la oficina de correos más cercana?"
+        },
+        {
+          "speaker": "Empleada",
+          "target": "It's on the second floor, next to the bank. But it's closed now.",
+          "pt": "Está en el segundo piso, al lado del banco. Pero está cerrada ahora."
+        },
+        {
+          "speaker": "Luis",
+          "target": "What time does it open tomorrow?",
+          "pt": "¿A qué hora abre mañana?"
+        },
+        {
+          "speaker": "Empleada",
+          "target": "It opens at eight, and it closes at six.",
+          "pt": "Abre a las ocho y cierra a las seis."
+        },
+        {
+          "speaker": "Luis",
+          "target": "Do I need an appointment?",
+          "pt": "¿Necesito cita?"
+        },
+        {
+          "speaker": "Empleada",
+          "target": "No, you don't. Just take a number and wait in line.",
+          "pt": "No. Solo tome un turno y haga fila."
+        },
+        {
+          "speaker": "Luis",
+          "target": "Great. Thank you!",
+          "pt": "Genial. ¡Gracias!"
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "The post office opens at eight and closes at six.",
+      "prompt": "¿Cuál es el horario del correo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Abre a las siete y cierra a las seis."
+        },
+        {
+          "id": "b",
+          "text": "Abre a las ocho y cierra a las siete."
+        },
+        {
+          "id": "c",
+          "text": "Abre a las ocho y cierra a las seis."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Escucha la hora después de “opens” y después de “closes”.",
+      "explain": "“Opens at eight” es abre a las ocho y “closes at six” es cierra a las seis."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "Llegas a un servicio y hay una fila con una máquina de turnos. ¿Qué haces?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Take a number and wait in line."
+        },
+        {
+          "id": "b",
+          "text": "Take the elevator to the second floor."
+        },
+        {
+          "id": "c",
+          "text": "Ask for the receipt."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Busca la instrucción para esperar tu turno.",
+      "explain": "“Take a number and wait in line” es tomar un turno y hacer fila."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Quieres saber a qué hora cierra el correo. ¿Qué preguntas?",
+      "options": [
+        {
+          "id": "a",
+          "text": "What time does it open?"
+        },
+        {
+          "id": "b",
+          "text": "What time does it close?"
+        },
+        {
+          "id": "c",
+          "text": "Where is the nearest post office?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Pregunta por el final del horario.",
+      "explain": "“What time does it close?” pregunta a qué hora cierra."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "¿Necesito hacer fila?",
+      "tokens": ["wait", "I", "line", "in", "do", "need", "to"],
+      "answers": [["do", "I", "need", "to", "wait", "in", "line"]],
+      "hint": "Empieza con “Do I need” y luego la acción.",
+      "explain": "“Do I need to wait in line?” pregunta si tienes que hacer fila."
+    },
+    {
+      "id": "s12",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "appointment",
+          "pt": "cita"
+        },
+        {
+          "target": "wait in line",
+          "pt": "hacer fila"
+        },
+        {
+          "target": "take a number",
+          "pt": "tomar un turno"
+        },
+        {
+          "target": "Just a moment",
+          "pt": "un momento"
+        },
+        {
+          "target": "post office",
+          "pt": "oficina de correos"
+        }
+      ],
+      "hint": "Relaciona las palabras de servicios con su significado.",
+      "explain": "Estas expresiones aparecen al pedir información en un servicio."
+    },
+    {
+      "id": "s13",
+      "type": "type",
+      "pt": "¿A qué hora abre el correo mañana?",
+      "accepted": [
+        "What time does the post office open tomorrow?",
+        "When does the post office open tomorrow?",
+        "Tomorrow, what time does the post office open?",
+        "Tomorrow, when does the post office open?"
+      ],
+      "hint": "Usa “What time does…” o “When does…” y pon “tomorrow” al final.",
+      "explain": "“What time does…?” o “When does…?” preguntan la hora de apertura; “the post office” dice cuál servicio."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Excuse me, where is the nearest post office? What time does it close? Do I need an appointment?",
+      "pt": "Disculpe, ¿dónde queda la oficina de correos más cercana? ¿A qué hora cierra? ¿Necesito cita?",
+      "hint": "Haz las tres preguntas con pausas cortas y sube el tono al final.",
+      "explain": "Preguntas ubicación, horario y si necesitas cita."
+    }
+  ]
+}

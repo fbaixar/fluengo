@@ -74,7 +74,9 @@ private val clauseEnd = Regex("""^(?:[^\p{L}\p{M}\p{N}]*$|["'”»)]* *[.,;:!?�
 // "'s" e "'d" viram uma só palavra: is e would, salvo antes de been, got, better ou particípio.
 // Aceitar as duas leituras aprovaria "She has 20 years old" no lugar de "She's 20 years old".
 // "'ve" só é have como auxiliar: "Can I've a sandwich?" continua errado.
-private fun expandEnglish(value: String): List<String> {
+// Com `nouns`, "'s" depois de qualquer nome é verbo ("The show's sold out"). Só vale para o texto
+// do aluno: no gabarito, "my brother's car" aprovaria "my brother is car".
+private fun expandEnglish(value: String, nouns: Boolean = false): List<String> {
     val text = Normalizer.normalize(value, Normalizer.Form.NFC).lowercase()
         .replace(apostrophes, "'")
     val expanded = mutableListOf<String>()
@@ -86,9 +88,10 @@ private fun expandEnglish(value: String): List<String> {
             val at = word.lastIndexOf('\'')
             val base = word.substring(0, at)
             val suffix = word.substring(at)
-            if (last && (suffix == "'ll" || base in sSubjects || base in dSubjects)) break
+            val isNoun = nouns && suffix == "'s" && word != "let's" && '\'' !in base
+            if (last && (suffix == "'ll" || isNoun || base in sSubjects || base in dSubjects)) break
             when {
-                suffix == "'s" && base in sSubjects -> tail.add(0, suffix)
+                isNoun || (suffix == "'s" && base in sSubjects) -> tail.add(0, suffix)
                 suffix == "'d" && base in dSubjects -> tail.add(0, suffix)
                 word == "let's" -> tail.add(0, "us")
                 else -> {
@@ -119,10 +122,76 @@ private fun expandEnglish(value: String): List<String> {
         when (word) {
             "'s" -> if (next() in hasBefore) "has" else "is"
             "'d" -> next().let { if (it == "better" || isPast(it)) "had" else "would" }
-            "'ve" -> next().let { if (it.isEmpty() || isPast(it) || it in samePast) "have" else word }
+            "'ve" -> next().let { if (i == expanded.lastIndex || isPast(it) || it in samePast) "have" else word }
             else -> word
         }
     }
+}
+
+private class FirstPerson(val pronoun: String, val ending: Regex, val verbs: Set<String>, val others: Set<String>)
+
+private val beforeVerb = setOf(
+    "não", "no", "nao", "também", "también", "tambien", "já", "ya", "nunca", "siempre",
+    "sempre", "nos", "me", "te", "se", "lo", "la", "los", "las", "le", "les", "lhe",
+    "o", "a", "os", "as", "solo", "sólo", "só", "ainda", "aún", "aun", "todavía",
+    "realmente",
+)
+private val firstPerson = mapOf(
+    "es-CO" to FirstPerson(
+        "yo",
+        Regex("""(o|é|í|aba|ía)$"""),
+        verbs = setOf(
+            "soy", "estoy", "voy", "doy", "fui", "vi", "di", "he", "sé", "hice", "dije", "tuve",
+            "estuve", "puse", "quise", "pude", "supe", "vine", "traje", "anduve", "era", "iba",
+        ),
+        others = setOf(
+            "hizo", "dijo", "tuvo", "estuvo", "puso", "quiso", "pudo", "supo", "vino", "trajo",
+            "anduvo", "esté", "dé", "qué", "cuánto", "cuándo", "cómo", "yo", "mí",
+        ),
+    ),
+    "pt-BR" to FirstPerson(
+        "eu",
+        Regex("""([^ã]o|i|ava|ia)$"""),
+        verbs = setOf(
+            "sou", "estou", "vou", "dou", "fiz", "tive", "estive", "pude", "pus", "quis",
+            "soube", "trouxe", "disse", "vim", "era",
+        ),
+        others = setOf(
+            "foi", "vai", "sai", "cai", "dói", "veio", "quando", "quanto", "aqui", "ali",
+        ),
+    ),
+)
+
+// "No, yo puedo ir" é o contrário de "No puedo ir": depois de negação o pronome sempre conta.
+private val negation = setOf("no", "não", "nao", "nunca", "jamás", "jamas", "jamais", "tampoco", "nem", "ni")
+private val clauseStart = setOf(
+    "y", "e", "mas", "pero", "porque", "que", "então", "entonces", "cuando", "quando", "si",
+    "aunque", "embora", "hoy", "hoje", "ayer", "ontem", "mañana", "amanhã", "ahora",
+    "agora", "después", "depois", "luego", "também", "también", "siempre", "sempre", "ya",
+    "já",
+)
+private val anyWord = Regex("""[\p{L}\p{M}\p{N}]+""")
+private val pause = Regex("[.,;:!?]")
+
+// Em espanhol e português, "yo" e "eu" são opcionais antes de verbo na primeira pessoa: "Yo quiero
+// ir" vale por "Quiero ir". Só no começo da oração: "Eu pode ir", "No yo puedo" e "Ana y vamos"
+// são erros.
+private fun dropFirstPerson(value: String, course: String): String {
+    val rule = firstPerson[course] ?: return normalize(value)
+    val text = Normalizer.normalize(value, Normalizer.Form.NFC).lowercase().replace(apostrophes, "")
+    val found = anyWord.findAll(text).toList()
+    val words = found.map { it.value }
+    return words.filterIndexed { i, word ->
+        if (word != rule.pronoun) return@filterIndexed true
+        val previous = found.getOrNull(i - 1)
+        if (previous != null && previous.value in negation) return@filterIndexed true
+        if (previous != null && previous.value !in clauseStart) {
+            val gap = text.substring(previous.range.last + 1, found[i].range.first)
+            if (!pause.containsMatchIn(gap)) return@filterIndexed true
+        }
+        val verb = words.drop(i + 1).firstOrNull { it !in beforeVerb }.orEmpty()
+        verb !in rule.verbs && (verb in rule.others || !rule.ending.containsMatchIn(verb))
+    }.joinToString(" ")
 }
 
 private fun gradeText(answer: String, accepted: List<String>, course: String): Grade {
@@ -130,11 +199,17 @@ private fun gradeText(answer: String, accepted: List<String>, course: String): G
     if (given.isEmpty()) return Grade.INCORRECT
     if (accepted.any { normalize(it) == given }) return Grade.CORRECT
     if (course == "en" || course == "en-es") {
-        val expanded = expandEnglish(answer)
-        if (accepted.any { expandEnglish(it) == expanded }) return Grade.CORRECT
+        val expanded = listOf(expandEnglish(answer), expandEnglish(answer, nouns = true))
+        if (accepted.any { expandEnglish(it) in expanded }) return Grade.CORRECT
     }
+    val reduced = dropFirstPerson(answer, course)
+    if (accepted.any { dropFirstPerson(it, course) == reduced }) return Grade.CORRECT
     val plain = stripAccents(given)
-    return if (accepted.any { stripAccents(normalize(it)) == plain }) Grade.ACCENT else Grade.INCORRECT
+    val plainReduced = stripAccents(reduced)
+    val close = accepted.any {
+        stripAccents(normalize(it)) == plain || stripAccents(dropFirstPerson(it, course)) == plainReduced
+    }
+    return if (close) Grade.ACCENT else Grade.INCORRECT
 }
 
 /** Cada peça só pode ser usada quantas vezes aparece; a sequência é comparada peça a peça. */

@@ -50,6 +50,12 @@ describe('história', () => {
     expect(storySchema.parse(story)).toEqual(story);
   });
 
+  it('aceita história de A2 e recusa B1', () => {
+    const a2 = { ...story, id: 'en-story-key-a2', level: 'a2', fromUnitId: 'en-a2-u01' };
+    expect(storySchema.parse(a2)).toEqual(a2);
+    expect(storySchema.safeParse({ ...a2, level: 'b1' }).success).toBe(false);
+  });
+
   it('recusa campo visual, texto vazio e pergunta que não é de escolha', () => {
     expect(storySchema.safeParse({ ...story, html: '<b>' }).success).toBe(false);
     expect(storySchema.safeParse({ ...story, summary: '  ' }).success).toBe(false);
@@ -116,6 +122,15 @@ describe('banco do teste de nível', () => {
   it('aceita o arquivo, só no servidor', () => {
     expect(placementBankSchema.parse(bank)).toEqual(bank);
     expect(placementQuestionSchema.safeParse(bankQuestion).success).toBe(false);
+  });
+
+  it('aceita faixa de A2 e recusa B1', () => {
+    const a2Band = { ...bank.bands[0], level: 'a2', startLessonId: 'en-a2-u01-l01' };
+    const a2Bank = { ...bank, bands: [a2Band] };
+    expect(placementBankSchema.parse(a2Bank)).toEqual(a2Bank);
+    expect(
+      placementBankSchema.safeParse({ ...a2Bank, bands: [{ ...a2Band, level: 'b1' }] }).success,
+    ).toBe(false);
   });
 
   it('a conversão para o cliente não vaza resposta nem unidade', () => {

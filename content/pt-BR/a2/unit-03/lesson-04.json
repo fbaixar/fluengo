@@ -1,0 +1,318 @@
+{
+  "id": "pt-BR-a2-u03-l04",
+  "unitId": "pt-BR-a2-u03",
+  "order": 4,
+  "title": "Misión: resolver una conexión perdida",
+  "goal": "Resuelve una conexión perdida: entiende las opciones, compara llegada y salida, justifica tu elección y confirma el cambio.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-BR-v341",
+      "target": "Perdi a conexão",
+      "pt": "Perdí la conexión",
+      "example": "Perdi a conexão porque o primeiro voo atrasou.",
+      "examplePt": "Perdí la conexión porque el primer vuelo se retrasó."
+    },
+    {
+      "id": "pt-BR-v354",
+      "target": "Tem outra opção?",
+      "pt": "¿Hay otra opción?",
+      "example": "Tem outra opção que não seja tão cara?",
+      "examplePt": "¿Hay otra opción que no sea tan cara?"
+    },
+    {
+      "id": "pt-BR-v358",
+      "target": "O embarque",
+      "pt": "El embarque",
+      "example": "O embarque começa às dezesseis.",
+      "examplePt": "El embarque empieza a las cuatro de la tarde."
+    },
+    {
+      "id": "pt-BR-v360",
+      "target": "Sem custo adicional",
+      "pt": "Sin costo adicional",
+      "example": "A troca é sem custo adicional.",
+      "examplePt": "El cambio es sin costo adicional."
+    },
+    {
+      "id": "pt-BR-v334",
+      "target": "Prefiro",
+      "pt": "Prefiero",
+      "example": "Prefiro o apartamento mais perto do trabalho.",
+      "examplePt": "Prefiero el apartamento más cerca del trabajo."
+    },
+    {
+      "id": "pt-BR-v336",
+      "target": "Apesar de",
+      "pt": "A pesar de",
+      "example": "Apesar de ser mais caro, ele fica perto do trabalho.",
+      "examplePt": "A pesar de ser más caro, queda cerca del trabajo."
+    },
+    {
+      "id": "pt-BR-v301",
+      "target": "Surgiu um imprevisto",
+      "pt": "Surgió un imprevisto",
+      "example": "Surgiu um imprevisto no trabalho.",
+      "examplePt": "Surgió un imprevisto en el trabajo."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Paula",
+          "target": "Boa noite! Surgiu um imprevisto: o primeiro voo atrasou por causa da chuva e perdi a conexão para Goiânia. Tem outra opção?",
+          "pt": "¡Buenas noches! Surgió un imprevisto: el primer vuelo se retrasó por la lluvia y perdí la conexión para Goiânia. ¿Hay otra opción?"
+        },
+        {
+          "speaker": "Rogério",
+          "target": "Boa noite! Tem um voo com escala em Brasília que sai daqui a duas horas e chega por volta da meia-noite e meia. E tem um direto às vinte e uma e trinta, que chega às vinte e três e vinte.",
+          "pt": "¡Buenas noches! Hay un vuelo con escala en Brasilia que sale en dos horas y llega alrededor de las doce y media de la noche. Y hay un directo a las nueve y media de la noche, que llega a las once y veinte."
+        },
+        {
+          "speaker": "Paula",
+          "target": "O direto chega antes? Quanto tempo leva?",
+          "pt": "¿El directo llega antes? ¿Cuánto tiempo toma?"
+        },
+        {
+          "speaker": "Rogério",
+          "target": "O direto leva uma hora e cinquenta. O com escala leva quatro horas e meia.",
+          "pt": "El directo toma una hora y cincuenta. El de escala toma cuatro horas y media."
+        },
+        {
+          "speaker": "Paula",
+          "target": "Então prefiro o direto, apesar de sair mais tarde. Tem custo adicional?",
+          "pt": "Entonces prefiero el directo, a pesar de salir más tarde. ¿Tiene costo adicional?"
+        },
+        {
+          "speaker": "Rogério",
+          "target": "Não, a troca é sem custo adicional. Mas o embarque é daqui a três horas, no portão 8. Você consegue chegar a tempo?",
+          "pt": "No, el cambio es sin costo adicional. Pero el embarque es en tres horas, en la puerta 8. ¿Puedes llegar a tiempo?"
+        },
+        {
+          "speaker": "Paula",
+          "target": "Consigo, sim. Pode remarcar para o direto, por favor?",
+          "pt": "Sí, puedo. ¿Puede reprogramar para el directo, por favor?"
+        },
+        {
+          "speaker": "Rogério",
+          "target": "Remarcado! Vou te mandar o novo cartão de embarque por mensagem.",
+          "pt": "¡Reprogramado! Voy a mandarte la nueva tarjeta de embarque por mensaje."
+        },
+        {
+          "speaker": "Paula",
+          "target": "Perfeito, obrigada!",
+          "pt": "Perfecto, ¡gracias!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Tem um direto às vinte e uma e trinta, que chega às vinte e três e vinte.",
+      "prompt": "¿Qué opción ofrece el empleado?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Un vuelo directo que sale a las nueve y media y llega a las once y veinte."
+        },
+        {
+          "id": "b",
+          "text": "Un vuelo directo que sale a las once y media y llega a las nueve y veinte."
+        },
+        {
+          "id": "c",
+          "text": "Un vuelo con escala que sale a las nueve y media."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Presta atención a la palabra que indica que no hay escala y a las dos horas que se mencionan.",
+      "explain": "«Direto» descarta la opción con escala; «vinte e uma e trinta» son las nueve y media de la noche y «vinte e três e vinte» son las once y veinte."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "Tem outra opção?",
+      "pt": "¿Hay otra opción?",
+      "note": "Repaso de la unidad: se usa para pedir una alternativa cuando el plan original falla."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Paula prefiere el vuelo directo. ¿Cuál es la razón?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Es más barato y sale antes."
+        },
+        {
+          "id": "b",
+          "text": "Llega antes, aunque salga más tarde."
+        },
+        {
+          "id": "c",
+          "text": "No tiene costo adicional y sale antes."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Compara los horarios de salida y de llegada de los dos vuelos.",
+      "explain": "El directo sale más tarde (a las nueve y media frente a las ocho) pero llega antes (a las once y veinte frente a las doce y media de la noche); por eso Paula lo prefiere «apesar de sair mais tarde»."
+    },
+    {
+      "id": "s05",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Perdi a conexão",
+          "pt": "Perdí la conexión"
+        },
+        {
+          "target": "Tem outra opção?",
+          "pt": "¿Hay otra opción?"
+        },
+        {
+          "target": "Quanto tempo leva?",
+          "pt": "¿Cuánto tiempo toma?"
+        },
+        {
+          "target": "Sem custo adicional",
+          "pt": "Sin costo adicional"
+        },
+        {
+          "target": "O embarque",
+          "pt": "El embarque"
+        }
+      ],
+      "hint": "Relaciona cada expresión con su significado en español.",
+      "explain": "Repaso de la unidad: «tem outra opção?» pide una alternativa y «sem custo adicional» dice que no hay cobro extra."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Sem custo adicional",
+      "pt": "Sin costo adicional",
+      "note": "Repaso: se usa cuando el cambio o el servicio no tiene cobro extra."
+    },
+    {
+      "id": "s07",
+      "type": "order",
+      "pt": "Prefiero el vuelo directo, aunque salga más tarde.",
+      "tokens": [
+        "voo",
+        "Prefiro",
+        "sair",
+        "apesar",
+        "direto",
+        "o",
+        "mais",
+        "de",
+        "tarde"
+      ],
+      "answers": [
+        [
+          "Prefiro",
+          "o",
+          "voo",
+          "direto",
+          "apesar",
+          "de",
+          "sair",
+          "mais",
+          "tarde"
+        ]
+      ],
+      "hint": "Empieza por la elección y usa la expresión concesiva con el verbo en infinitivo.",
+      "explain": "«Apesar de sair mais tarde» es aunque salga más tarde; «prefiro o voo direto» expresa la elección."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "Apesar de",
+      "pt": "A pesar de",
+      "note": "Repaso de la unidad 2: «apesar de» reconoce una desventaja antes de la opinión principal."
+    },
+    {
+      "id": "s09",
+      "type": "type",
+      "pt": "Escribe en portugués: «Perdí la conexión y necesito otra opción sin costo adicional».",
+      "accepted": [
+        "Perdi a conexão e preciso de outra opção sem custo adicional.",
+        "Perdi a conexão e preciso de uma outra opção sem custo adicional.",
+        "Eu perdi a conexão e preciso de outra opção sem custo adicional.",
+        "Perdi a conexão e preciso de outra alternativa sem custo adicional."
+      ],
+      "hint": "Usa las expresiones de la lección para perder la conexión, pedir otra opción y decir que no hay cobro extra.",
+      "explain": "«Preciso de outra opção» es necesito otra opción; «sem custo adicional» significa sin costo adicional."
+    },
+    {
+      "id": "s10",
+      "type": "teach",
+      "target": "Perdi a conexão",
+      "pt": "Perdí la conexión",
+      "note": "Repaso: «perder a conexão» es no alcanzar el vuelo de enlace por un retraso o un cambio."
+    },
+    {
+      "id": "s11",
+      "type": "listen",
+      "target": "A troca é sem custo adicional, mas o embarque é daqui a três horas, no portão 8.",
+      "prompt": "¿Qué información importante da el empleado?",
+      "options": [
+        {
+          "id": "a",
+          "text": "El cambio cuesta un adicional y el embarque es en cuatro horas."
+        },
+        {
+          "id": "b",
+          "text": "El cambio es gratis, pero el embarque es en tres horas."
+        },
+        {
+          "id": "c",
+          "text": "El cambio es gratis y el embarque es mañana."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Escucha lo que va después del conector de contraste: el tiempo que falta y la puerta de embarque.",
+      "explain": "«Sem custo adicional» dice que el cambio es gratis; «daqui a três horas» indica que el embarque es en tres horas."
+    },
+    {
+      "id": "s12",
+      "type": "choose",
+      "prompt": "¿Qué alternativa ofrece primero el empleado?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Un vuelo directo que sale en veinte minutos."
+        },
+        {
+          "id": "b",
+          "text": "Un autobús hasta Brasilia."
+        },
+        {
+          "id": "c",
+          "text": "Un vuelo con escala en Brasilia que sale en dos horas."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Lee la primera opción que menciona Rogério antes de hablar del vuelo directo.",
+      "explain": "Rogério ofrece primero el vuelo con escala en Brasilia, que sale en dos horas; después menciona el directo de las veintiuna y treinta."
+    },
+    {
+      "id": "s13",
+      "type": "teach",
+      "target": "Prefiro",
+      "pt": "Prefiero",
+      "note": "Repaso de la unidad 2: «prefiro» expresa una elección y suele ir con «porque» o «apesar de» para justificarla."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Perdi a conexão, mas tem outra opção? Quanto tempo leva o voo direto? Pode remarcar sem custo adicional?",
+      "pt": "Perdí la conexión, pero ¿hay otra opción? ¿Cuánto tiempo toma el vuelo directo? ¿Puede reprogramar sin costo adicional?",
+      "hint": "Haz las tres preguntas con entonación clara y pronuncia la nasal final de «conexão» y «opção».",
+      "explain": "La frase combina «perdi a conexão», «tem outra opção?» y «pode remarcar»: pide alternativa, duración y confirmación del cambio."
+    }
+  ]
+}

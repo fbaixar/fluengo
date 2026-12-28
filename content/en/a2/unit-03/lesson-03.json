@@ -1,0 +1,275 @@
+{
+  "id": "en-a2-u03-l03",
+  "unitId": "en-a2-u03",
+  "order": 3,
+  "title": "Pedindo uma alternativa",
+  "goal": "Pedir para remarcar o voo e escolher assento e bagagem.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-rebook",
+      "target": "rebook",
+      "pt": "remarcar (passagem)",
+      "example": "Can you rebook me on the next flight?",
+      "examplePt": "Você pode me remarcar no próximo voo?"
+    },
+    {
+      "id": "en-connecting-flight",
+      "target": "connecting flight",
+      "pt": "voo de conexão",
+      "example": "My connecting flight is at six.",
+      "examplePt": "Meu voo de conexão é às seis."
+    },
+    {
+      "id": "en-layover",
+      "target": "layover",
+      "pt": "escala (parada entre voos)",
+      "example": "I have a layover in Panama.",
+      "examplePt": "Tenho uma escala no Panamá."
+    },
+    {
+      "id": "en-aisle-seat",
+      "target": "aisle seat",
+      "pt": "assento no corredor",
+      "example": "Can I have an aisle seat?",
+      "examplePt": "Posso ficar num assento no corredor?"
+    },
+    {
+      "id": "en-window-seat",
+      "target": "window seat",
+      "pt": "assento na janela",
+      "example": "I prefer a window seat.",
+      "examplePt": "Eu prefiro um assento na janela."
+    },
+    {
+      "id": "en-carry-on-bag",
+      "target": "carry-on bag",
+      "pt": "bagagem de mão",
+      "example": "I have one carry-on bag.",
+      "examplePt": "Tenho uma bagagem de mão."
+    },
+    {
+      "id": "en-final-destination",
+      "target": "final destination",
+      "pt": "destino final",
+      "example": "What is your final destination?",
+      "examplePt": "Qual é o seu destino final?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Can you rebook me on the next flight?",
+      "pt": "Você pode me remarcar no próximo voo?",
+      "note": "“Rebook” é remarcar a passagem para outro voo."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "My connecting flight is at six, and I have a layover in Panama.",
+      "pt": "Meu voo de conexão é às seis, e tenho uma escala no Panamá.",
+      "note": "“Connecting flight” é o voo de conexão; “layover” é a escala."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "Can I have an aisle seat or a window seat?",
+      "pt": "Posso ficar num assento no corredor ou na janela?",
+      "note": "“Aisle seat” é assento no corredor; “window seat” é assento na janela."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "I have one carry-on bag.",
+      "pt": "Tenho uma bagagem de mão.",
+      "note": "“Carry-on bag” é a bagagem de mão que vai com você na cabine."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "What is your final destination?",
+      "pt": "Qual é o seu destino final?",
+      "note": "“Final destination” é o último aeroporto ou cidade da viagem."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Rebook, bagagem e assento",
+      "body": "“Rebook me on…” pede para remarcar: “Can you rebook me on the next flight?”. “Have” fala do que você leva: “I have a carry-on bag”. Para escolher assento, use “Can I have an aisle seat?” ou “I prefer a window seat”."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Aisle e window",
+      "body": "Em “aisle”, o “s” é mudo: soa “ail”, como “I'll”. Em “window”, a força fica na primeira sílaba: UIN-dou. “Layover” tem a força em “LAY”: LEI-ou-ver."
+    },
+    {
+      "id": "s08",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Vera",
+          "target": "I have a layover in Panama, and I missed my connecting flight. Can you rebook me?",
+          "pt": "Tenho uma escala no Panamá e perdi o meu voo de conexão. Você pode me remarcar?"
+        },
+        {
+          "speaker": "Atendente",
+          "target": "Sure. What is your final destination?",
+          "pt": "Claro. Qual é o seu destino final?"
+        },
+        {
+          "speaker": "Vera",
+          "target": "Chicago. The next flight is at eight, right?",
+          "pt": "Chicago. O próximo voo é às oito, certo?"
+        },
+        {
+          "speaker": "Atendente",
+          "target": "Yes. Do you want an aisle seat or a window seat?",
+          "pt": "Sim. Você quer um assento no corredor ou na janela?"
+        },
+        {
+          "speaker": "Vera",
+          "target": "A window seat, please. I have one carry-on bag.",
+          "pt": "Um assento na janela, por favor. Tenho uma bagagem de mão."
+        },
+        {
+          "speaker": "Atendente",
+          "target": "That's fine. Here is your new boarding pass.",
+          "pt": "Tudo bem. Aqui está o seu novo cartão de embarque."
+        },
+        {
+          "speaker": "Vera",
+          "target": "Thank you!",
+          "pt": "Obrigada!"
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Your connecting flight is at six. Please go to gate twelve.",
+      "prompt": "Qual é o horário e o portão do voo de conexão?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Às oito, portão doze."
+        },
+        {
+          "id": "b",
+          "text": "Às seis, portão doze."
+        },
+        {
+          "id": "c",
+          "text": "Às seis, portão dois."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Ouça a hora e o número do portão.",
+      "explain": "“At six” é às seis, e “gate twelve” é portão doze."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "No balcão, você quer um assento no corredor. O que diz?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Can I have an aisle seat?"
+        },
+        {
+          "id": "b",
+          "text": "Can I have a window seat?"
+        },
+        {
+          "id": "c",
+          "text": "Can I have a carry-on bag?"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Procure a palavra cujo “s” é mudo e significa corredor.",
+      "explain": "“Aisle seat” é assento no corredor."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "Complete: “I have a layover ___ Panama.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "at"
+        },
+        {
+          "id": "b",
+          "text": "on"
+        },
+        {
+          "id": "c",
+          "text": "in"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Use “in” antes de cidade ou país.",
+      "explain": "“In Panama” é no Panamá, onde fica a escala."
+    },
+    {
+      "id": "s12",
+      "type": "order",
+      "pt": "Você pode me remarcar no próximo voo?",
+      "tokens": [
+        "rebook",
+        "you",
+        "on",
+        "the",
+        "can",
+        "me",
+        "next",
+        "flight"
+      ],
+      "answers": [
+        [
+          "can",
+          "you",
+          "rebook",
+          "me",
+          "on",
+          "the",
+          "next",
+          "flight"
+        ]
+      ],
+      "hint": "Comece com “can you rebook me on”.",
+      "explain": "A ordem é “Can you rebook me on the next flight?”."
+    },
+    {
+      "id": "s13",
+      "type": "type",
+      "pt": "Tenho uma bagagem de mão.",
+      "accepted": [
+        "I have one carry-on bag.",
+        "I have a carry-on bag.",
+        "I have one carry-on.",
+        "I have a carry-on.",
+        "I've got a carry-on bag.",
+        "I've got a carry-on.",
+        "I've got one carry-on bag.",
+        "I've got one carry-on.",
+        "I have one piece of carry-on luggage.",
+        "I've got one piece of carry-on luggage."
+      ],
+      "hint": "Use “carry-on bag”.",
+      "explain": "“I have a carry-on bag” diz que você leva uma bagagem de mão."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Can you rebook me on the next flight? I have a layover and one carry-on bag.",
+      "pt": "Você pode me remarcar no próximo voo? Tenho uma escala e uma bagagem de mão.",
+      "hint": "Faça o pedido com “can you” e dê força a “rebook” e “carry-on”.",
+      "explain": "Você pede a remarcação e informa escala e bagagem."
+    }
+  ]
+}

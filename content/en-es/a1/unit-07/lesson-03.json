@@ -1,0 +1,276 @@
+{
+  "id": "en-es-a1-u07-l03",
+  "unitId": "en-es-a1-u07",
+  "order": 3,
+  "title": "Confirmar la hora y el lugar",
+  "goal": "Confirmar un encuentro, cambiar la hora o el lugar y avisar si llegas tarde.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-es-meeting-word",
+      "target": "meeting",
+      "pt": "reunión, encuentro",
+      "example": "Our meeting is at six.",
+      "examplePt": "Nuestra reunión es a las seis."
+    },
+    {
+      "id": "en-es-confirm",
+      "target": "confirm",
+      "pt": "confirmar",
+      "example": "Can you confirm the time?",
+      "examplePt": "¿Puedes confirmar la hora?"
+    },
+    {
+      "id": "en-es-perfect",
+      "target": "perfect",
+      "pt": "perfecto, perfecta",
+      "example": "Six at the entrance? Perfect!",
+      "examplePt": "¿A las seis en la entrada? ¡Perfecto!"
+    },
+    {
+      "id": "en-es-in-front-of",
+      "target": "in front of",
+      "pt": "delante de, frente a",
+      "example": "I'll wait in front of the coffee shop.",
+      "examplePt": "Te espero delante de la cafetería."
+    },
+    {
+      "id": "en-es-at-the-corner-of",
+      "target": "at the corner of",
+      "pt": "en la esquina de",
+      "example": "The coffee shop is at the corner of the park.",
+      "examplePt": "La cafetería está en la esquina del parque."
+    },
+    {
+      "id": "en-es-on-time",
+      "target": "on time",
+      "pt": "a tiempo, puntual",
+      "example": "Please be on time.",
+      "examplePt": "Por favor, llega a tiempo."
+    },
+    {
+      "id": "en-es-late",
+      "target": "late",
+      "pt": "tarde (llegar tarde)",
+      "example": "Sorry, I'm late.",
+      "examplePt": "Lo siento, llego tarde."
+    },
+    {
+      "id": "en-es-change-the-time",
+      "target": "change the time",
+      "pt": "cambiar la hora",
+      "example": "Can we change the time to seven?",
+      "examplePt": "¿Podemos cambiar la hora a las siete?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Can you confirm the meeting for Friday?",
+      "pt": "¿Puedes confirmar la reunión para el viernes?",
+      "note": "“Confirm” es confirmar; “meeting” es reunión o encuentro."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Six at the entrance? Perfect!",
+      "pt": "¿A las seis en la entrada? ¡Perfecto!",
+      "note": "Respuesta corta para aceptar una propuesta ya concreta."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "I'll wait in front of the coffee shop, at the corner of the park.",
+      "pt": "Te espero delante de la cafetería, en la esquina del parque.",
+      "note": "“In front of” es delante de; “at the corner of” es en la esquina de."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "Please be on time. Don't be late!",
+      "pt": "Por favor, llega a tiempo. ¡No llegues tarde!",
+      "note": "“On time” es a tiempo; “late” es tarde, con retraso."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Can we change the time to seven?",
+      "pt": "¿Podemos cambiar la hora a las siete?",
+      "note": "“Change the time to…” sirve para proponer otra hora."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "At para horas y lugares",
+      "body": "Con horas y lugares concretos usas “at”: “at six”, “at the entrance”, “at the coffee shop”. Para la esquina completa: “at the corner of the park”. “In front of” dice delante de algo."
+    },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Elena",
+          "target": "Hi, Tomás. Can you confirm our meeting for Friday?",
+          "pt": "Hola, Tomás. ¿Puedes confirmar nuestra reunión para el viernes?"
+        },
+        {
+          "speaker": "Tomás",
+          "target": "Yes! Six at the coffee shop on the corner, right?",
+          "pt": "¡Sí! A las seis en la cafetería de la esquina, ¿cierto?"
+        },
+        {
+          "speaker": "Elena",
+          "target": "Actually, can we change the time to seven? I work until six.",
+          "pt": "En realidad, ¿podemos cambiar la hora a las siete? Trabajo hasta las seis."
+        },
+        {
+          "speaker": "Tomás",
+          "target": "Seven works for me. I'll wait in front of the coffee shop.",
+          "pt": "A las siete me viene bien. Te espero delante de la cafetería."
+        },
+        {
+          "speaker": "Elena",
+          "target": "Perfect. See you there at seven. Please be on time!",
+          "pt": "Perfecto. Nos vemos allá a las siete. ¡Por favor, llega a tiempo!"
+        },
+        {
+          "speaker": "Tomás",
+          "target": "I'm always on time! Well, maybe not today.",
+          "pt": "¡Siempre llego a tiempo! Bueno, tal vez no hoy."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "The meeting is at seven in front of the coffee shop.",
+      "prompt": "¿Qué datos del encuentro confirma?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A las siete delante de la cafetería."
+        },
+        {
+          "id": "b",
+          "text": "A las seis delante de la cafetería."
+        },
+        {
+          "id": "c",
+          "text": "A las siete en la esquina del parque."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha la hora y lo que va después de “in front of”.",
+      "explain": "“At seven” es a las siete e “in front of” es delante de."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "Llegas diez minutos después de la hora acordada. ¿Qué dices?",
+      "options": [
+        {
+          "id": "a",
+          "text": "I'm on time."
+        },
+        {
+          "id": "b",
+          "text": "Sorry, I'm late."
+        },
+        {
+          "id": "c",
+          "text": "See you there."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Piensa en cómo se pide disculpa por el retraso.",
+      "explain": "“I'm late” dice que llegas tarde; “sorry” suaviza la disculpa."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Completa: “The coffee shop is ___ the corner ___ the park.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "in / at"
+        },
+        {
+          "id": "b",
+          "text": "at / of"
+        },
+        {
+          "id": "c",
+          "text": "at / on"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Fíjate en la preposición que acompaña a “corner” y en la que une “corner” con “park”.",
+      "explain": "“At the corner of the park” es en la esquina del parque."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "¿Podemos cambiar la hora a las siete?",
+      "tokens": ["seven", "change", "we", "to", "the", "can", "time"],
+      "answers": [["can", "we", "change", "the", "time", "to", "seven"]],
+      "hint": "Empieza con “Can we” y usa “change… to…”.",
+      "explain": "“Can we change the time to seven?” propone otra hora con educación."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Lo siento, llego tarde.",
+      "accepted": [
+        "Sorry, I'm late.",
+        "Sorry, I am late.",
+        "I'm sorry, I'm late.",
+        "I'm sorry, I am late.",
+        "Sorry, I'm running late.",
+        "Sorry, I am running late.",
+        "I'm late, sorry.",
+        "I am late, sorry."
+      ],
+      "hint": "Usa “sorry” y el adjetivo para llegar tarde.",
+      "explain": "“Sorry, I'm late” es la forma más directa de disculparse por el retraso."
+    },
+    {
+      "id": "s13",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "meeting",
+          "pt": "reunión"
+        },
+        {
+          "target": "confirm",
+          "pt": "confirmar"
+        },
+        {
+          "target": "on time",
+          "pt": "a tiempo"
+        },
+        {
+          "target": "late",
+          "pt": "tarde"
+        },
+        {
+          "target": "in front of",
+          "pt": "delante de"
+        }
+      ],
+      "hint": "Relaciona las palabras del encuentro con su significado.",
+      "explain": "Estos términos aparecen al confirmar hora y lugar."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Can you confirm the meeting? Seven at the coffee shop, in front of the park. Please be on time!",
+      "pt": "¿Puedes confirmar la reunión? A las siete en la cafetería, delante del parque. ¡Por favor, llega a tiempo!",
+      "hint": "Marca la pregunta al inicio y haz una pausa antes de “Please”.",
+      "explain": "Confirmas hora y lugar y pides puntualidad."
+    }
+  ]
+}

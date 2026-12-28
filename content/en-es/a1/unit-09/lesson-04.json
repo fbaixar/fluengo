@@ -1,0 +1,343 @@
+{
+  "id": "en-es-a1-u09-l04",
+  "unitId": "en-es-a1-u09",
+  "order": 4,
+  "title": "Repaso: un trámite en el centro",
+  "goal": "Localizar un servicio, seguir instrucciones y preguntar por el horario.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-es-post-office",
+      "target": "post office",
+      "pt": "oficina de correos, correo",
+      "example": "The post office is next to the bank.",
+      "examplePt": "El correo está al lado del banco."
+    },
+    {
+      "id": "en-es-restroom",
+      "target": "restroom",
+      "pt": "baño, servicios",
+      "example": "Excuse me, where is the restroom?",
+      "examplePt": "Disculpe, ¿dónde está el baño?"
+    },
+    {
+      "id": "en-es-elevator",
+      "target": "elevator",
+      "pt": "ascensor, elevador",
+      "example": "The elevator is next to the restroom.",
+      "examplePt": "El ascensor está al lado del baño."
+    },
+    {
+      "id": "en-es-hours",
+      "target": "hours",
+      "pt": "horario, horas de atención",
+      "example": "What are the hours?",
+      "examplePt": "¿Cuál es el horario?"
+    },
+    {
+      "id": "en-es-take-the-elevator",
+      "target": "take the elevator",
+      "pt": "toma el ascensor, sube en el ascensor",
+      "example": "Take the elevator to the second floor.",
+      "examplePt": "Toma el ascensor hasta el segundo piso."
+    },
+    {
+      "id": "en-es-between",
+      "target": "between",
+      "pt": "entre",
+      "example": "The bank is between the pharmacy and the post office.",
+      "examplePt": "El banco está entre la farmacia y el correo."
+    },
+    {
+      "id": "en-es-behind",
+      "target": "behind",
+      "pt": "detrás de, detrás",
+      "example": "The restroom is behind the information desk.",
+      "examplePt": "El baño está detrás del punto de información."
+    },
+    {
+      "id": "en-es-wait-in-line",
+      "target": "wait in line",
+      "pt": "hacer fila, esperar en la fila",
+      "example": "Do I need to wait in line?",
+      "examplePt": "¿Tengo que hacer fila?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Marta",
+          "target": "Excuse me, I'm looking for the post office.",
+          "pt": "Disculpe, estoy buscando el correo."
+        },
+        {
+          "speaker": "Guardia",
+          "target": "Go straight and go past the bank. Then take the elevator to the second floor.",
+          "pt": "Siga derecho y pase por delante del banco. Luego tome el ascensor hasta el segundo piso."
+        },
+        {
+          "speaker": "Marta",
+          "target": "Is it open now?",
+          "pt": "¿Está abierto ahora?"
+        },
+        {
+          "speaker": "Guardia",
+          "target": "Yes, it's open now. It closes at six.",
+          "pt": "Sí, está abierto ahora. Cierra a las seis."
+        },
+        {
+          "speaker": "Marta",
+          "target": "Is it near the elevator?",
+          "pt": "¿Está cerca del ascensor?"
+        },
+        {
+          "speaker": "Guardia",
+          "target": "No, it's behind the information desk, between the restroom and the coffee shop.",
+          "pt": "No, está detrás del punto de información, entre el baño y la cafetería."
+        },
+        {
+          "speaker": "Marta",
+          "target": "Do I need to wait in line?",
+          "pt": "¿Tengo que hacer fila?"
+        },
+        {
+          "speaker": "Guardia",
+          "target": "Yes, take a number and wait in line.",
+          "pt": "Sí, tome un turno y haga fila."
+        },
+        {
+          "speaker": "Marta",
+          "target": "Perfect, thank you!",
+          "pt": "Perfecto, ¡gracias!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Go past the bank, take the elevator, and look for the post office behind the information desk.",
+      "prompt": "¿Qué instrucciones dio el guardia?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pasar el banco, tomar el ascensor y buscar el correo detrás del punto de información."
+        },
+        {
+          "id": "b",
+          "text": "Pasar la farmacia, tomar el ascensor y buscar el baño detrás del punto de información."
+        },
+        {
+          "id": "c",
+          "text": "Pasar el banco, tomar el ascensor y buscar el correo al lado del ascensor."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha el lugar que pasas y dónde queda el correo.",
+      "explain": "“Go past the bank” es pasar el banco y “behind the information desk” es detrás del punto de información."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Buscas la oficina de correos más cercana. ¿Qué preguntas?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Do I need an appointment?"
+        },
+        {
+          "id": "b",
+          "text": "Where is the nearest post office?"
+        },
+        {
+          "id": "c",
+          "text": "What time does it open?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Pide la ubicación del servicio.",
+      "explain": "“Where is the nearest post office?” pregunta dónde queda la oficina más cercana."
+    },
+    {
+      "id": "s04",
+      "type": "order",
+      "pt": "¿A qué hora cierra el correo?",
+      "tokens": ["close", "post", "time", "does", "the", "what", "office"],
+      "answers": [["what", "time", "does", "the", "post", "office", "close"]],
+      "hint": "Empieza con “What time does” y termina con el verbo.",
+      "explain": "“What time does the post office close?” pregunta la hora de cierre."
+    },
+    {
+      "id": "s05",
+      "type": "type",
+      "pt": "El baño está abajo, entre la farmacia y el ascensor.",
+      "accepted": [
+        "The restroom is downstairs, between the pharmacy and the elevator.",
+        "The bathroom is downstairs, between the pharmacy and the elevator.",
+        "The restroom is downstairs between the pharmacy and the elevator.",
+        "The restroom is downstairs, between the elevator and the pharmacy.",
+        "The bathroom is downstairs, between the elevator and the pharmacy.",
+        "The restroom's downstairs, between the pharmacy and the elevator.",
+        "The bathroom's downstairs, between the pharmacy and the elevator."
+      ],
+      "hint": "Usa “downstairs” y “between… and…”.",
+      "explain": "“Downstairs” es abajo y “between” es entre dos lugares."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Tres pasos para llegar",
+      "body": "Ubica el servicio con “Where is…?”. Sigue instrucciones cortas con “Go straight”, “Go past…”, “Turn left/right” y “Take the elevator”. Confirma el horario con “Is it open?” y “What time does it close?”."
+    },
+    {
+      "id": "s07",
+      "type": "choose",
+      "prompt": "Llegas al servicio y hay una máquina con números. ¿Qué haces?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Take a number and wait in line."
+        },
+        {
+          "id": "b",
+          "text": "Take the elevator to the second floor."
+        },
+        {
+          "id": "c",
+          "text": "Go past the bank."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Busca la instrucción para esperar tu turno.",
+      "explain": "“Take a number and wait in line” es tomar un turno y hacer fila."
+    },
+    {
+      "id": "s08",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "restroom",
+          "pt": "baño"
+        },
+        {
+          "target": "elevator",
+          "pt": "ascensor"
+        },
+        {
+          "target": "between",
+          "pt": "entre"
+        },
+        {
+          "target": "behind",
+          "pt": "detrás de"
+        },
+        {
+          "target": "wait in line",
+          "pt": "hacer fila"
+        }
+      ],
+      "hint": "Relaciona los lugares y expresiones del trámite.",
+      "explain": "Repaso de palabras para localizar un servicio y seguir instrucciones."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "The elevator is behind the bank and the restroom is upstairs.",
+      "prompt": "¿Dónde están el ascensor y el baño?",
+      "options": [
+        {
+          "id": "a",
+          "text": "El ascensor está detrás del banco y el baño está arriba."
+        },
+        {
+          "id": "b",
+          "text": "El ascensor está al lado del banco y el baño está abajo."
+        },
+        {
+          "id": "c",
+          "text": "El ascensor está delante del banco y el baño está arriba."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha “behind” y “upstairs”.",
+      "explain": "“Behind the bank” es detrás del banco y “upstairs” es arriba."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Quieres saber si el correo está abierto el sábado. ¿Qué preguntas?",
+      "options": [
+        {
+          "id": "a",
+          "text": "What time does it open on Sunday?"
+        },
+        {
+          "id": "b",
+          "text": "Is the post office open on Saturday?"
+        },
+        {
+          "id": "c",
+          "text": "Is the post office behind the elevator?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Pregunta si está abierto y menciona el día correcto.",
+      "explain": "“Is the post office open on Saturday?” pregunta si el correo abre el sábado."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "Toma el ascensor hasta el segundo piso.",
+      "tokens": ["floor", "the", "to", "elevator", "take", "second", "the"],
+      "answers": [["take", "the", "elevator", "to", "the", "second", "floor"]],
+      "hint": "Empieza con la instrucción y usa “to” para el destino.",
+      "explain": "“Take the elevator to the second floor” es toma el ascensor hasta el segundo piso."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "¿Necesito cita para el correo?",
+      "accepted": [
+        "Do I need an appointment for the post office?",
+        "Do I need to make an appointment for the post office?",
+        "Do I need an appointment at the post office?"
+      ],
+      "hint": "Usa “Do I need” y “appointment”.",
+      "explain": "“Do I need an appointment…?” pregunta si hace falta cita."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Go straight and go past the bank. Take the elevator to the second floor. The post office is behind the information desk.",
+      "pt": "Sigue derecho y pasa por delante del banco. Toma el ascensor hasta el segundo piso. El correo está detrás del punto de información.",
+      "hint": "Da las instrucciones en orden y haz una pausa en cada paso.",
+      "explain": "Retomas instrucciones cortas para llegar al servicio."
+    },
+    {
+      "id": "s14",
+      "type": "choose",
+      "prompt": "Estás en el segundo piso, pero el baño está en el primer piso. ¿Qué instrucción entiendes?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Go upstairs to the restroom."
+        },
+        {
+          "id": "b",
+          "text": "Go downstairs to the restroom."
+        },
+        {
+          "id": "c",
+          "text": "Go past the restroom."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Tienes que bajar un piso.",
+      "explain": "“Downstairs” es abajo: el baño está en el piso de abajo."
+    }
+  ]
+}

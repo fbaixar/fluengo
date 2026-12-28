@@ -1,0 +1,282 @@
+{
+  "id": "en-es-a2-u06-l01",
+  "unitId": "en-es-a2-u06",
+  "order": 1,
+  "title": "Quiero pedir una cita",
+  "goal": "Describir síntomas comunes y entender una llamada para pedir una cita médica.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-es-symptoms",
+      "target": "symptoms",
+      "pt": "síntomas",
+      "example": "What are your symptoms?",
+      "examplePt": "¿Cuáles son sus síntomas?"
+    },
+    {
+      "id": "en-es-sore-throat",
+      "target": "sore throat",
+      "pt": "dolor de garganta",
+      "example": "I have a sore throat.",
+      "examplePt": "Tengo dolor de garganta."
+    },
+    {
+      "id": "en-es-headache",
+      "target": "headache",
+      "pt": "dolor de cabeza",
+      "example": "I have a headache.",
+      "examplePt": "Tengo dolor de cabeza."
+    },
+    {
+      "id": "en-es-fever",
+      "target": "fever",
+      "pt": "fiebre",
+      "example": "She has a fever.",
+      "examplePt": "Ella tiene fiebre."
+    },
+    {
+      "id": "en-es-cough",
+      "target": "cough",
+      "pt": "tos",
+      "example": "I have a bad cough.",
+      "examplePt": "Tengo mucha tos."
+    },
+    {
+      "id": "en-es-stomachache",
+      "target": "stomachache",
+      "pt": "dolor de estómago",
+      "example": "The child has a stomachache.",
+      "examplePt": "El niño tiene dolor de estómago."
+    },
+    {
+      "id": "en-es-dizzy",
+      "target": "dizzy",
+      "pt": "mareado, mareada",
+      "example": "I feel dizzy.",
+      "examplePt": "Me siento mareada."
+    },
+    {
+      "id": "en-es-prescription",
+      "target": "prescription",
+      "pt": "receta médica",
+      "example": "Do I need a prescription for this medicine?",
+      "examplePt": "¿Necesito receta médica para esta medicina?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "What are your symptoms? I have a sore throat.",
+      "pt": "¿Cuáles son sus síntomas? Tengo dolor de garganta.",
+      "note": "“Symptoms” es síntomas; “sore throat” es dolor de garganta."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "I have a headache and a fever.",
+      "pt": "Tengo dolor de cabeza y fiebre.",
+      "note": "“Headache” es dolor de cabeza; “fever” es fiebre."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "I have a cough and a stomachache.",
+      "pt": "Tengo tos y dolor de estómago.",
+      "note": "“Cough” es tos; “stomachache” es dolor de estómago."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "I feel dizzy. Do I need a prescription?",
+      "pt": "Me siento mareada. ¿Necesito una receta médica?",
+      "note": "“Dizzy” es mareado o mareada; “prescription” es receta médica."
+    },
+    {
+      "id": "s05",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Describir síntomas en la clínica",
+      "body": "En la clínica, describe primero los síntomas principales: “I have a sore throat, a headache, and a fever.” Luego agrega otros: “I also have a cough.” Si no tienes un síntoma, dilo: “I don't have a stomachache.” Al final pregunta: “Do I need a prescription?”."
+    },
+    {
+      "id": "s06",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Recepcionista",
+          "target": "Westside Clinic, good morning. How can I help you?",
+          "pt": "Clínica Westside, buenos días. ¿En qué puedo ayudarle?"
+        },
+        {
+          "speaker": "Rosa",
+          "target": "Hi. I'd like to make an appointment. I have a sore throat, a headache, and a fever.",
+          "pt": "Hola. Quisiera pedir una cita. Tengo dolor de garganta, dolor de cabeza y fiebre."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "I'm sorry to hear that. Do you have any other symptoms?",
+          "pt": "Lamento mucho eso. ¿Tiene otros síntomas?"
+        },
+        {
+          "speaker": "Rosa",
+          "target": "Yes, I have a cough and I feel dizzy. I don't have a stomachache.",
+          "pt": "Sí, tengo tos y me siento mareada. No tengo dolor de estómago."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Thank you. We have an appointment on Wednesday at ten with Dr. Ruiz.",
+          "pt": "Gracias. Tenemos una cita el miércoles a las diez con el doctor Ruiz."
+        },
+        {
+          "speaker": "Rosa",
+          "target": "Wednesday at ten works for me. Do I need a prescription for medicine?",
+          "pt": "El miércoles a las diez me sirve. ¿Necesito receta médica para una medicina?"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "The doctor will tell you during the visit. Please arrive ten minutes early.",
+          "pt": "El doctor se lo dirá durante la consulta. Por favor llegue diez minutos antes."
+        },
+        {
+          "speaker": "Rosa",
+          "target": "Perfect. Thank you!",
+          "pt": "Perfecto. ¡Gracias!"
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "type": "listen",
+      "target": "Hi, I'm calling because I have a sore throat and a cough. I don't have a fever, but I feel dizzy and I have a stomachache. Can I see a doctor today?",
+      "prompt": "¿Qué síntomas tiene la persona?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dolor de garganta, tos, mareo y dolor de estómago."
+        },
+        {
+          "id": "b",
+          "text": "Dolor de garganta, fiebre, tos y dolor de cabeza."
+        },
+        {
+          "id": "c",
+          "text": "Dolor de cabeza, fiebre y dolor de estómago."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha los síntomas que menciona y cuál dice que no tiene.",
+      "explain": "La persona dice “sore throat”, “cough”, “dizzy” y “stomachache”, y aclara que no tiene fiebre; las otras opciones incluyen fiebre o dolor de cabeza que no menciona."
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "Rosa tiene dolor de garganta, dolor de cabeza y fiebre. ¿Qué le dice a la recepcionista?",
+      "options": [
+        {
+          "id": "a",
+          "text": "I have a cough and I feel dizzy."
+        },
+        {
+          "id": "b",
+          "text": "I have a stomachache and a cough."
+        },
+        {
+          "id": "c",
+          "text": "I have a sore throat, a headache, and a fever."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Busca la frase con los tres síntomas que tiene Rosa.",
+      "explain": "“I have a sore throat, a headache, and a fever” describe los síntomas de Rosa; la a y la b cambian los síntomas por otros."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "La recepcionista pregunta: “Do you have any other symptoms?” ¿Qué quiere saber?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Si tienes seguro médico."
+        },
+        {
+          "id": "b",
+          "text": "Si tienes otros síntomas."
+        },
+        {
+          "id": "c",
+          "text": "Si necesitas una receta médica."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Fíjate en la palabra “symptoms”.",
+      "explain": "“Any other symptoms” pregunta si hay otros síntomas; el seguro y la receta son otros temas."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "Tengo dolor de garganta y fiebre.",
+      "tokens": ["fever", "have", "a", "I", "throat", "sore", "and", "a"],
+      "answers": [
+        ["I", "have", "a", "sore", "throat", "and", "a", "fever"],
+        ["I", "have", "a", "fever", "and", "a", "sore", "throat"]
+      ],
+      "hint": "Empieza con “I have” y une los dos síntomas con “and”.",
+      "explain": "“I have a sore throat and a fever” describe los dos síntomas."
+    },
+    {
+      "id": "s11",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "symptoms",
+          "pt": "síntomas"
+        },
+        {
+          "target": "sore throat",
+          "pt": "dolor de garganta"
+        },
+        {
+          "target": "headache",
+          "pt": "dolor de cabeza"
+        },
+        {
+          "target": "fever",
+          "pt": "fiebre"
+        },
+        {
+          "target": "prescription",
+          "pt": "receta médica"
+        }
+      ],
+      "hint": "Relaciona los síntomas y palabras de la consulta.",
+      "explain": "Estas palabras aparecen al pedir una cita médica."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Tengo tos y me siento mareado.",
+      "accepted": [
+        "I have a cough and I feel dizzy.",
+        "I have a cough, and I feel dizzy.",
+        "I've got a cough and I feel dizzy.",
+        "I have a cough and feel dizzy.",
+        "I have a cough and I'm feeling dizzy.",
+        "I have a cough and I am dizzy.",
+        "I have a cough and I'm dizzy.",
+        "I have a cough and I am feeling dizzy."
+      ],
+      "hint": "Usa “have a cough” y “feel” o “be” con “dizzy”.",
+      "explain": "“I have a cough and I feel dizzy” describe dos síntomas; recuerda que “dizzy” va con “feel” o “be”, nunca con “have”: “I feel dizzy” o “I am dizzy”, no “I have dizzy”."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Hi. I'd like to make an appointment. I have a sore throat, a headache, and a fever. I also have a cough and I feel dizzy. Can I see a doctor on Wednesday?",
+      "pt": "Hola. Quisiera pedir una cita. Tengo dolor de garganta, dolor de cabeza y fiebre. También tengo tos y me siento mareada. ¿Puedo ver a un doctor el miércoles?",
+      "hint": "Pide una cita, describe tus síntomas y propón un día.",
+      "explain": "Pides cita, enumeras los síntomas principales y los adicionales, y propones un día para la consulta."
+    }
+  ]
+}

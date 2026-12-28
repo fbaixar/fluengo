@@ -1,0 +1,366 @@
+{
+  "id": "en-es-a2-u05-l04",
+  "unitId": "en-es-a2-u05",
+  "order": 4,
+  "title": "Repaso: la reserva sin lácteos",
+  "goal": "Cambiar una reserva, comparar dos menús y pedir un plato sin alérgenos para una celebración.",
+  "minutes": 7,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-es-something-came-up",
+      "target": "something came up",
+      "pt": "me surgió algo",
+      "example": "Sorry, something came up.",
+      "examplePt": "Lo siento, me surgió algo."
+    },
+    {
+      "id": "en-es-push-it-back",
+      "target": "push it back",
+      "pt": "pasarlo para más tarde, aplazarlo",
+      "example": "Can we push it back to five?",
+      "examplePt": "¿Podemos pasarla a las cinco?"
+    },
+    {
+      "id": "en-es-cheaper",
+      "target": "cheaper",
+      "pt": "más barato",
+      "example": "The studio is cheaper than the one-bedroom apartment.",
+      "examplePt": "El apartaestudio es más barato que el apartamento de un dormitorio."
+    },
+    {
+      "id": "en-es-more-expensive",
+      "target": "more expensive",
+      "pt": "más caro, más costoso",
+      "example": "The apartment downtown is more expensive.",
+      "examplePt": "El apartamento del centro es más caro."
+    },
+    {
+      "id": "en-es-dairy-free",
+      "target": "dairy-free",
+      "pt": "sin lácteos",
+      "example": "Is the soup dairy-free?",
+      "examplePt": "¿La sopa es sin lácteos?"
+    },
+    {
+      "id": "en-es-gluten-free",
+      "target": "gluten-free",
+      "pt": "sin gluten",
+      "example": "Is the bread gluten-free?",
+      "examplePt": "¿El pan es sin gluten?"
+    },
+    {
+      "id": "en-es-substitute",
+      "target": "substitute",
+      "pt": "sustituir, cambiar",
+      "example": "Can I substitute rice for the potatoes?",
+      "examplePt": "¿Puedo cambiar las papas por arroz?"
+    },
+    {
+      "id": "en-es-nuts",
+      "target": "nuts",
+      "pt": "nueces, frutos secos",
+      "example": "I'm allergic to nuts.",
+      "examplePt": "Soy alérgica a los frutos secos."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Mesero",
+          "target": "Casa Verde, good afternoon. How can I help you?",
+          "pt": "Casa Verde, buenas tardes. ¿En qué puedo ayudarle?"
+        },
+        {
+          "speaker": "Diana",
+          "target": "Hi. I have a reservation for Friday at seven thirty for four people. I'm afraid I need to change it. Something came up at work.",
+          "pt": "Hola. Tengo una reserva para el viernes a las siete y media para cuatro personas. Me temo que necesito cambiarla. Me surgió algo en el trabajo."
+        },
+        {
+          "speaker": "Mesero",
+          "target": "No problem. When would you like to come?",
+          "pt": "No hay problema. ¿Cuándo le gustaría venir?"
+        },
+        {
+          "speaker": "Diana",
+          "target": "Can we push it back to Saturday at eight?",
+          "pt": "¿Podemos pasarla al sábado a las ocho?"
+        },
+        {
+          "speaker": "Mesero",
+          "target": "Saturday at eight works. We have two menus that night: the regular menu for $32 and the vegetarian menu for $26.",
+          "pt": "El sábado a las ocho sirve. Esa noche tenemos dos menús: el menú regular por 32 dólares y el menú vegetariano por 26 dólares."
+        },
+        {
+          "speaker": "Diana",
+          "target": "Is the vegetarian menu cheaper than the regular one?",
+          "pt": "¿El menú vegetariano es más barato que el regular?"
+        },
+        {
+          "speaker": "Mesero",
+          "target": "Yes, it's $6 cheaper, and it's dairy-free.",
+          "pt": "Sí, es 6 dólares más barato y es sin lácteos."
+        },
+        {
+          "speaker": "Diana",
+          "target": "Perfect. My sister can't have dairy. Is the vegetarian menu gluten-free too?",
+          "pt": "Perfecto. Mi hermana no puede comer lácteos. ¿El menú vegetariano es sin gluten también?"
+        },
+        {
+          "speaker": "Mesero",
+          "target": "The main dish is gluten-free, but the bread isn't. We can substitute fruit for the bread.",
+          "pt": "El plato principal es sin gluten, pero el pan no. Podemos cambiar el pan por fruta."
+        },
+        {
+          "speaker": "Diana",
+          "target": "Great. Please make sure there are no nuts in the dessert.",
+          "pt": "Genial. Por favor asegúrese de que no haya nueces en el postre."
+        },
+        {
+          "speaker": "Mesero",
+          "target": "Of course. I'll make sure the kitchen knows.",
+          "pt": "Por supuesto. Me aseguraré de que la cocina lo sepa."
+        },
+        {
+          "speaker": "Diana",
+          "target": "Thank you. So Saturday at eight for four people, one vegetarian menu, and no nuts in the dessert.",
+          "pt": "Gracias. Entonces, sábado a las ocho para cuatro personas, un menú vegetariano y nada de nueces en el postre."
+        },
+        {
+          "speaker": "Mesero",
+          "target": "That's right. See you on Saturday!",
+          "pt": "Así es. ¡Nos vemos el sábado!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Hi, this is Diana. I'm afraid I can't come on Friday at seven thirty. Something came up at work. Can we push the reservation back to Saturday at eight? Also, is the vegetarian menu cheaper than the regular menu?",
+      "prompt": "¿Qué pide Diana en el mensaje?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cambiar la reserva al sábado a las ocho y saber si el menú vegetariano es más barato."
+        },
+        {
+          "id": "b",
+          "text": "Cambiar la reserva al viernes a las siete y media y pedir un menú regular."
+        },
+        {
+          "id": "c",
+          "text": "Cancelar la reserva porque el menú vegetariano es más caro."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha el día, la hora y la pregunta sobre los menús.",
+      "explain": "“Something came up” y “push the reservation back to Saturday at eight” dan el cambio, y “is the vegetarian menu cheaper than the regular menu?” pide comparar precios. La b repite el plan viejo y la c habla de cancelar."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "El menú regular cuesta $32 y el vegetariano cuesta $26. ¿Cuál frase es correcta?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The vegetarian menu is more expensive than the regular menu."
+        },
+        {
+          "id": "b",
+          "text": "The regular menu is cheaper than the vegetarian menu."
+        },
+        {
+          "id": "c",
+          "text": "The vegetarian menu is $6 cheaper than the regular menu."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Compara 32 con 26 y mira la diferencia de precio.",
+      "explain": "El menú vegetariano cuesta 6 dólares menos: “is $6 cheaper than”. La a invierte la comparación y la b también."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "El mesero dice que el menú vegetariano es “dairy-free”. ¿Qué significa?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Que no tiene carne."
+        },
+        {
+          "id": "b",
+          "text": "Que no tiene lácteos."
+        },
+        {
+          "id": "c",
+          "text": "Que no tiene gluten."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Piensa en el grupo de alimentos al que pertenecen la leche y el queso.",
+      "explain": "“Dairy-free” significa sin lácteos; sin carne sería “meat-free” o “vegetarian”, y sin gluten es “gluten-free”."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "¿Podemos pasar la reserva al sábado a las ocho?",
+      "tokens": ["eight", "reservation", "we", "to", "at", "Saturday", "can", "the", "push", "back"],
+      "answers": [
+        ["can", "we", "push", "the", "reservation", "back", "to", "Saturday", "at", "eight"],
+        ["can", "we", "push", "back", "the", "reservation", "to", "Saturday", "at", "eight"]
+      ],
+      "hint": "Empieza con la pregunta con “we” y pon día y hora al final.",
+      "explain": "“Can we push the reservation back to Saturday at eight?” pide cambiar la reserva al sábado a las ocho."
+    },
+    {
+      "id": "s06",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "something came up",
+          "pt": "me surgió algo"
+        },
+        {
+          "target": "push it back",
+          "pt": "aplazarlo"
+        },
+        {
+          "target": "cheaper",
+          "pt": "más barato"
+        },
+        {
+          "target": "dairy-free",
+          "pt": "sin lácteos"
+        },
+        {
+          "target": "substitute",
+          "pt": "sustituir"
+        }
+      ],
+      "hint": "Relaciona expresiones de cambio de planes, comparación y comida.",
+      "explain": "Repasas las unidades 1 y 2 junto con el vocabulario de alimentación."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "El menú vegetariano es más barato y no tiene lácteos.",
+      "accepted": [
+        "The vegetarian menu is cheaper and it's dairy-free.",
+        "The vegetarian menu is cheaper and is dairy-free.",
+        "The vegetarian menu is cheaper and dairy-free.",
+        "The vegetarian menu is cheaper and doesn't have dairy.",
+        "The vegetarian menu is cheaper and it doesn't have dairy.",
+        "The vegetarian menu is cheaper and it has no dairy.",
+        "The vegetarian menu is cheaper and has no dairy.",
+        "The vegetarian menu is cheaper and doesn't contain dairy.",
+        "The vegetarian menu is cheaper and it doesn't contain dairy.",
+        "The vegetarian menu is cheaper and does not have dairy.",
+        "The vegetarian menu is cheaper and it does not have dairy.",
+        "The vegetarian menu is cheaper and does not contain dairy.",
+        "The vegetarian menu is cheaper and it does not contain dairy."
+      ],
+      "hint": "Usa un comparativo de precio y la expresión para los lácteos.",
+      "explain": "“Cheaper” compara el precio y “dairy-free” o “doesn't have dairy” indican que no tiene lácteos."
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "El mesero dice que el pan del menú vegetariano no es sin gluten, pero puede cambiarlo por fruta. ¿Qué dice?",
+      "options": [
+        {
+          "id": "a",
+          "text": "We can substitute fruit for the bread."
+        },
+        {
+          "id": "b",
+          "text": "We can substitute the bread for fruit."
+        },
+        {
+          "id": "c",
+          "text": "We can make sure the bread has gluten."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Usa “substitute” con primero lo que quieres y luego lo que quitas.",
+      "explain": "“Substitute fruit for the bread” es cambiar el pan por fruta. La b invierte el orden y pide pan en lugar de fruta."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "The vegetarian menu is $26, and the regular menu is $32. The main dish is gluten-free, but the bread isn't. We can substitute fruit for the bread and make sure there are no nuts.",
+      "prompt": "¿Qué problema tiene el pan del menú vegetariano?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cuesta 6 dólares más que el menú regular."
+        },
+        {
+          "id": "b",
+          "text": "No es sin gluten."
+        },
+        {
+          "id": "c",
+          "text": "Contiene mariscos."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Escucha lo que dice el audio después de “but”.",
+      "explain": "“The main dish is gluten-free, but the bread isn't” dice que el pan no es sin gluten; el precio es del menú, no del pan, y no se mencionan mariscos."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Misión: reserva y menú",
+      "body": "Repasa la unidad 1 (mover una reserva: “something came up”, “push it back”) y la unidad 2 (comparar: “cheaper than”, “more expensive than”). En la unidad 5 pide claridad: “dairy-free”, “gluten-free”, “substitute fruit for the bread”. Confirma día, hora y personas."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "¿El menú vegetariano es más barato que el menú regular?",
+      "accepted": [
+        "Is the vegetarian menu cheaper than the regular menu?",
+        "Is the vegetarian menu cheaper than the regular one?",
+        "Is the vegetarian menu less expensive than the regular menu?",
+        "Is the vegetarian menu less expensive than the regular one?",
+        "Is the vegetarian option cheaper than the regular menu?",
+        "Is the vegetarian option cheaper than the regular one?"
+      ],
+      "hint": "Usa el comparativo de precio y “than”.",
+      "explain": "“Is the vegetarian menu cheaper than the regular menu?” compara los dos menús; “less expensive than” también es natural."
+    },
+    {
+      "id": "s12",
+      "type": "choose",
+      "prompt": "Quieres confirmar que el postre no tenga nueces. ¿Qué dices al mesero?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Please make sure there are no nuts in the dessert."
+        },
+        {
+          "id": "b",
+          "text": "Could I have the dessert fried?"
+        },
+        {
+          "id": "c",
+          "text": "Is the dessert more expensive than the regular menu?"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Pide que verifiquen un ingrediente en el postre.",
+      "explain": "“Make sure there are no nuts in the dessert” pide confirmar que el postre no tenga nueces; las otras opciones preguntan por la preparación o el precio."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Hi. I have a reservation for Friday at seven thirty for four people. I'm afraid I need to change it because something came up at work. Can we push it back to Saturday at eight? Is the vegetarian menu cheaper than the regular menu? Is it dairy-free and gluten-free? Please make sure there are no nuts in the dessert.",
+      "pt": "Hola. Tengo una reserva para el viernes a las siete y media para cuatro personas. Me temo que necesito cambiarla porque me surgió algo en el trabajo. ¿Podemos pasarla al sábado a las ocho? ¿El menú vegetariano es más barato que el regular? ¿Es sin lácteos y sin gluten? Por favor asegúrese de que no haya nueces en el postre.",
+      "hint": "Cambia la reserva, compara los menús y aclara los ingredientes que necesita tu hermana.",
+      "explain": "Cumples la misión: reagendas la reserva, comparas precios y pides claridad sobre lácteos, gluten y nueces."
+    }
+  ]
+}

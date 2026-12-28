@@ -1,0 +1,331 @@
+{
+  "id": "en-a1-u08-l04",
+  "unitId": "en-a1-u08",
+  "order": 4,
+  "title": "Revisão: o pedido trocado",
+  "goal": "Fazer, conferir e corrigir um pedido, revendo comida e preços.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-id-like-to-order",
+      "target": "I'd like to order",
+      "pt": "eu gostaria de fazer um pedido",
+      "example": "Hello! I'd like to order a sandwich.",
+      "examplePt": "Olá! Eu gostaria de pedir um sanduíche."
+    },
+    {
+      "id": "en-to-go",
+      "target": "to go",
+      "pt": "para viagem",
+      "example": "A coffee to go, please.",
+      "examplePt": "Um café para viagem, por favor."
+    },
+    {
+      "id": "en-extra",
+      "target": "extra",
+      "pt": "a mais, extra",
+      "example": "An extra coffee, please.",
+      "examplePt": "Um café a mais, por favor."
+    },
+    {
+      "id": "en-anything-to-drink",
+      "target": "anything to drink?",
+      "pt": "algo para beber?",
+      "example": "Anything to drink?",
+      "examplePt": "Algo para beber?"
+    },
+    {
+      "id": "en-total",
+      "target": "total",
+      "pt": "total",
+      "example": "What's the total?",
+      "examplePt": "Qual é o total?"
+    },
+    {
+      "id": "en-receipt",
+      "target": "receipt",
+      "pt": "recibo, comprovante",
+      "example": "Can I have the receipt?",
+      "examplePt": "Posso ter o recibo?"
+    },
+    {
+      "id": "en-instead-of",
+      "target": "instead of",
+      "pt": "em vez de",
+      "example": "Can I have tea instead of coffee?",
+      "examplePt": "Pode ser chá em vez de café?"
+    },
+    {
+      "id": "en-right-away",
+      "target": "right away",
+      "pt": "agora mesmo, na hora",
+      "example": "I'll bring it right away.",
+      "examplePt": "Eu trago agora mesmo."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Atendente",
+          "target": "Hi! What would you like?",
+          "pt": "Oi! O que você gostaria?"
+        },
+        {
+          "speaker": "Bia",
+          "target": "Hi! I'd like to order a sandwich to go.",
+          "pt": "Oi! Eu gostaria de pedir um sanduíche para viagem."
+        },
+        {
+          "speaker": "Atendente",
+          "target": "Anything to drink?",
+          "pt": "Algo para beber?"
+        },
+        {
+          "speaker": "Bia",
+          "target": "Yes. A coffee, no sugar, please. And an extra water.",
+          "pt": "Sim. Um café, sem açúcar, por favor. E uma água a mais."
+        },
+        {
+          "speaker": "Atendente",
+          "target": "That's twelve dollars.",
+          "pt": "São doze dólares."
+        },
+        {
+          "speaker": "Bia",
+          "target": "Here you are. Can I have the receipt?",
+          "pt": "Aqui está. Posso ter o recibo?"
+        },
+        {
+          "speaker": "Atendente",
+          "target": "Sure. Here is your receipt and your change.",
+          "pt": "Claro. Aqui está o seu recibo e o seu troco."
+        },
+        {
+          "speaker": "Bia",
+          "target": "Wait, there is a mistake. I ordered a coffee, no sugar.",
+          "pt": "Espere, tem um erro. Eu pedi um café sem açúcar."
+        },
+        {
+          "speaker": "Atendente",
+          "target": "Sorry! I'll bring the right coffee right away.",
+          "pt": "Desculpe! Eu trago o café certo agora mesmo."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "I ordered a salad instead of the sandwich.",
+      "prompt": "O que a cliente quer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Quer um sanduíche em vez da salada."
+        },
+        {
+          "id": "b",
+          "text": "Quer uma salada em vez do sanduíche."
+        },
+        {
+          "id": "c",
+          "text": "Não quer comer nada."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Ouça qual item vem depois de “instead of”.",
+      "explain": "“Instead of the sandwich” diz que o sanduíche é o item que ela não quer."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Você quer um café para viagem sem açúcar. Qual pedido está certo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A coffee to go, no sugar, please."
+        },
+        {
+          "id": "b",
+          "text": "A coffee for here, no sugar, please."
+        },
+        {
+          "id": "c",
+          "text": "An extra sugar to go, please."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Confira onde será tomado e que não tem açúcar.",
+      "explain": "“To go” é para viagem, e “no sugar” é sem açúcar."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "A conta veio vinte dólares, mas o sanduíche e o café custam doze. O que você diz?",
+      "options": [
+        {
+          "id": "a",
+          "text": "That's too much. I think there is a mistake."
+        },
+        {
+          "id": "b",
+          "text": "No problem. Here is your change."
+        },
+        {
+          "id": "c",
+          "text": "Twenty dollars? That's cheap."
+        }
+      ],
+      "answerId": "a",
+      "hint": "O valor está maior do que deveria.",
+      "explain": "“That's too much” estranha o valor, e “there is a mistake” aponta o erro."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Eu gostaria de pedir um sanduíche para viagem.",
+      "tokens": [
+        "sandwich",
+        "to",
+        "order",
+        "like",
+        "i'd",
+        "a",
+        "go",
+        "to"
+      ],
+      "answers": [
+        [
+          "i'd",
+          "like",
+          "to",
+          "order",
+          "a",
+          "sandwich",
+          "to",
+          "go"
+        ]
+      ],
+      "hint": "Comece com “I'd like to order” e diga como levar.",
+      "explain": "“I'd like to order” abre o pedido, e “to go” diz que é para viagem."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "Qual é o total?",
+      "tokens": [
+        "the",
+        "what's",
+        "total"
+      ],
+      "answers": [
+        [
+          "what's",
+          "the",
+          "total"
+        ]
+      ],
+      "hint": "Use a contração de “what is”.",
+      "explain": "A pergunta é “What's the total?”."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Posso ter o recibo, por favor?",
+      "accepted": [
+        "Can I have the receipt, please?",
+        "Could I have the receipt, please?",
+        "May I have the receipt, please?",
+        "Can I have the receipt?",
+        "Could I have the receipt?",
+        "May I have the receipt?",
+        "Can I get a receipt, please?",
+        "Can I get a receipt?",
+        "Can I get the receipt, please?",
+        "Can I get the receipt?",
+        "Can I have a receipt, please?",
+        "Can I have a receipt?",
+        "Could I get a receipt, please?",
+        "Could I get a receipt?",
+        "Could I get the receipt, please?",
+        "Could I get the receipt?",
+        "Could I have a receipt, please?",
+        "Could I have a receipt?",
+        "May I get a receipt, please?",
+        "May I get a receipt?",
+        "May I get the receipt, please?",
+        "May I get the receipt?",
+        "May I have a receipt, please?",
+        "May I have a receipt?"
+      ],
+      "hint": "Peça o recibo com “can I have”.",
+      "explain": "“Can I have the receipt?” é um pedido educado."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "Eu pedi um chá, não um café.",
+      "accepted": [
+        "I ordered a tea, not a coffee.",
+        "I ordered tea, not coffee.",
+        "I ordered a tea, not coffee.",
+        "I ordered tea, not a coffee."
+      ],
+      "hint": "Use o passado de “order” e contraste os dois itens.",
+      "explain": "“Ordered” é pedi; “not” destaca o que não foi pedido."
+    },
+    {
+      "id": "s09",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "to go",
+          "pt": "para viagem"
+        },
+        {
+          "target": "receipt",
+          "pt": "recibo"
+        },
+        {
+          "target": "change",
+          "pt": "troco"
+        },
+        {
+          "target": "instead of",
+          "pt": "em vez de"
+        },
+        {
+          "target": "right away",
+          "pt": "agora mesmo"
+        }
+      ],
+      "hint": "Ligue cada palavra à sua função no pedido.",
+      "explain": "Essas palavras aparecem ao pedir, pagar e corrigir um pedido."
+    },
+    {
+      "id": "s10",
+      "type": "speak",
+      "target": "Excuse me, I didn't order this. Can I have a salad instead of the sandwich?",
+      "pt": "Com licença, eu não pedi isto. Pode ser uma salada em vez do sanduíche?",
+      "hint": "Faça uma pausa antes de pedir a troca e dê força a “instead of”.",
+      "explain": "Você corrige o pedido e pede a troca com educação."
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Conferir antes de pagar",
+      "body": "Pergunte “How much is that?”, confira “What's the total?” e peça “Can I have the receipt?”. Se algo veio diferente, diga “I think there is a mistake” e peça a troca com “Could I change my order?”."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Sons do pedido",
+      "body": "Treine “order”, “receipt”, “change” e “sugar”. Em “receipt”, o “p” é mudo; em “sugar”, o “s” soa como “sh”. “Right away” sai junto, com a força em “way”."
+    }
+  ]
+}

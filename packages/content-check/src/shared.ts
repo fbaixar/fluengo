@@ -28,6 +28,15 @@ export interface CourseInfo {
   units: UnitInfo[];
 }
 
+/** Estrutura prevista em docs/ATE-A2.md: 4 unidades por nível Pré-A1, 10 em A1 e 15 em A2. */
+export const maxUnitsPerLevel: Record<Level, number> = {
+  'pre-a1': 4,
+  a1: 10,
+  a2: 15,
+};
+/** Somente quatro lições por unidade. */
+export const maxLessonsPerUnit = 4;
+
 export const two = (n: number) => String(n).padStart(2, '0');
 /** Compara texto sem maiúsculas nem pontuação. */
 export const plain = (value: string) =>

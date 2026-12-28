@@ -1,0 +1,275 @@
+{
+  "id": "pt-BR-a2-u09-l03",
+  "unitId": "pt-BR-a2-u09",
+  "order": 3,
+  "title": "Rechazar con gentileza",
+  "goal": "Rechaza un plan con amabilidad, agradece la invitación y propone otra ocasión.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-BR-v531",
+      "target": "Que pena",
+      "pt": "Qué lástima",
+      "example": "Que pena, não vou poder ir.",
+      "examplePt": "Qué lástima, no voy a poder ir."
+    },
+    {
+      "id": "pt-BR-v532",
+      "target": "Da próxima vez eu vou",
+      "pt": "La próxima vez sí voy",
+      "example": "Da próxima vez eu vou, com certeza!",
+      "examplePt": "¡La próxima vez sí voy, sin falta!"
+    },
+    {
+      "id": "pt-BR-v533",
+      "target": "Obrigado pelo convite",
+      "pt": "Gracias por la invitación",
+      "example": "Obrigado pelo convite! Mas já tenho outro compromisso.",
+      "examplePt": "¡Gracias por la invitación! Pero ya tengo otro compromiso."
+    },
+    {
+      "id": "pt-BR-v534",
+      "target": "Já tenho outro compromisso",
+      "pt": "Ya tengo otro compromiso",
+      "example": "Sábado à noite já tenho outro compromisso.",
+      "examplePt": "El sábado en la noche ya tengo otro compromiso."
+    },
+    {
+      "id": "pt-BR-v535",
+      "target": "Se mudar de ideia, me avisa",
+      "pt": "Si cambias de idea, avísame",
+      "example": "Se mudar de ideia, me avisa!",
+      "examplePt": "¡Si cambias de idea, avísame!"
+    },
+    {
+      "id": "pt-BR-v536",
+      "target": "A gente se vê na próxima",
+      "pt": "Nos vemos la próxima",
+      "example": "A gente se vê na próxima, pode ser?",
+      "examplePt": "Nos vemos la próxima, ¿te parece?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Que pena",
+      "pt": "Qué lástima",
+      "note": "«Que pena» es qué lástima; se usa para mostrar pena por un plan que no se puede hacer."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Da próxima vez eu vou",
+      "pt": "La próxima vez sí voy",
+      "note": "«Da próxima vez eu vou» es la próxima vez sí voy; «próxima» es próxima."
+    },
+    {
+      "id": "s03",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Mateo",
+          "target": "Oi, Camila! Tem show na Praça da Estação no sábado, às nove da noite. A entrada custa quarenta reais, mas eu tenho um desconto: fica vinte. Você quer ir comigo?",
+          "pt": "¡Hola, Camila! Hay un concierto en la Plaza de la Estación el sábado, a las nueve de la noche. La entrada cuesta cuarenta reales, pero tengo un descuento: queda en veinte. ¿Quieres ir conmigo?"
+        },
+        {
+          "speaker": "Camila",
+          "target": "Oi, Mateo! Obrigada pelo convite! Que pena, mas sábado à noite já tenho outro compromisso: é o aniversário da minha irmã, às oito.",
+          "pt": "¡Hola, Mateo! ¡Gracias por la invitación! Qué lástima, pero el sábado en la noche ya tengo otro compromiso: es el cumpleaños de mi hermana, a las ocho."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Ah, tudo bem! Se mudar de ideia, me avisa! O show começa às nove.",
+          "pt": "¡Ah, está bien! ¡Si cambias de idea, avísame! El concierto empieza a las nueve."
+        },
+        {
+          "speaker": "Camila",
+          "target": "Combinado! Da próxima vez eu vou, com certeza!",
+          "pt": "¡Listo! ¡La próxima vez sí voy, sin falta!"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Ótimo! Então eu te aviso do próximo show.",
+          "pt": "¡Genial! Entonces te aviso del próximo concierto."
+        },
+        {
+          "speaker": "Camila",
+          "target": "Pode ser! A gente se vê na próxima. Divirta-se no sábado!",
+          "pt": "¡Listo! Nos vemos la próxima. ¡Diviértete el sábado!"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Obrigado! Até mais!",
+          "pt": "¡Gracias! ¡Hasta luego!"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "type": "listen",
+      "target": "Que pena, sábado à noite já tenho outro compromisso. Obrigada pelo convite!",
+      "prompt": "¿Por qué no puede ir Camila al concierto?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Porque ya tiene otro compromiso el sábado en la noche."
+        },
+        {
+          "id": "b",
+          "text": "Porque no le gustan los conciertos."
+        },
+        {
+          "id": "c",
+          "text": "Porque la entrada es muy cara."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha lo que dice después de «sábado à noite».",
+      "explain": "«Já tenho outro compromisso» explica que ya tiene otro compromiso; no dice que no le gusten los conciertos ni que la entrada sea cara. Error típico: confundir una disculpa educada con falta de interés."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Obrigado pelo convite",
+      "pt": "Gracias por la invitación",
+      "note": "«Obrigado pelo convite» es gracias por la invitación; las mujeres dicen «obrigada»."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Já tenho outro compromisso",
+      "pt": "Ya tengo otro compromiso",
+      "note": "«Já tenho outro compromisso» es ya tengo otro compromiso; «já» refuerza que el plan ya está ocupado."
+    },
+    {
+      "id": "s07",
+      "type": "choose",
+      "prompt": "Mateo te invita a un concierto, pero ya tienes una cena familiar. ¿Qué respuesta rechaza con amabilidad?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Não vou. Tchau."
+        },
+        {
+          "id": "b",
+          "text": "Que pena, mas já tenho outro compromisso. Obrigado pelo convite! Da próxima vez eu vou."
+        },
+        {
+          "id": "c",
+          "text": "Prefiro cinema. O show é chato."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Busca la respuesta que agradece, da una razón y deja la puerta abierta para otro plan.",
+      "explain": "La opción b agradece, explica el compromiso y propone ir la próxima vez; las otras dos son bruscas o critican el plan. Error típico: decir solo «não posso» sin agradecer, que suena seco en un mensaje."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "Se mudar de ideia, me avisa",
+      "pt": "Si cambias de idea, avísame",
+      "note": "«Se mudar de ideia, me avisa» es si cambias de idea, avísame."
+    },
+    {
+      "id": "s09",
+      "type": "order",
+      "pt": "Si cambias de idea, avísame.",
+      "tokens": [
+        "ideia",
+        "Se",
+        "avisa",
+        "mudar",
+        "me",
+        "de"
+      ],
+      "answers": [
+        [
+          "Se",
+          "mudar",
+          "de",
+          "ideia",
+          "me",
+          "avisa"
+        ]
+      ],
+      "hint": "Empieza por «Se» y termina pidiendo que te avisen.",
+      "explain": "«Se mudar de ideia, me avisa» es si cambias de idea, avísame; «mudar de ideia» es cambiar de idea."
+    },
+    {
+      "id": "s10",
+      "type": "teach",
+      "target": "A gente se vê na próxima",
+      "pt": "Nos vemos la próxima",
+      "note": "«A gente se vê na próxima» es nos vemos la próxima; se usa para despedirse dejando otro encuentro para después."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "Escribe en portugués: «La próxima vez sí voy».",
+      "accepted": [
+        "Da próxima vez eu vou.",
+        "Da próxima vez eu vou!",
+        "Da próxima vez, eu vou.",
+        "Da próxima vez, eu vou!",
+        "Da próxima vez eu vou, com certeza.",
+        "Da próxima vez eu vou sim.",
+        "Da próxima vez eu vou, sim.",
+        "Na próxima vez eu vou.",
+        "Na próxima vez eu vou!",
+        "Na próxima vez, eu vou.",
+        "Da próxima vez vou, sim.",
+        "Na próxima vez vou, sim.",
+        "Na próxima vez eu vou, sim.",
+        "Da próxima vez vou.",
+        "Na próxima vez vou.",
+        "Eu vou da próxima vez.",
+        "Eu vou na próxima vez.",
+        "Eu vou sim da próxima vez.",
+        "Eu vou sim na próxima vez.",
+        "Da próxima eu vou.",
+        "Da próxima eu vou, sim."
+      ],
+      "hint": "Empieza con «Da próxima vez» y usa el futuro con «vou».",
+      "explain": "«Da próxima vez eu vou» es la próxima vez sí voy; en Brasil también se dice «na próxima vez eu vou». Error típico: decir solo «próxima vez vou», que suena incompleto sin el artículo."
+    },
+    {
+      "id": "s12",
+      "type": "choose",
+      "prompt": "Tu amigo acaba de cancelar el plan. Quieres sonar comprensivo y dejar claro que otro día sí puedes. ¿Qué dices?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Que pena, mas tudo bem. Da próxima vez eu vou!"
+        },
+        {
+          "id": "b",
+          "text": "Não acredito. Você sempre cancela."
+        },
+        {
+          "id": "c",
+          "text": "Tudo bem. Nunca mais me chama."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Elige la frase que muestra comprensión y deja otro momento para verse.",
+      "explain": "La opción a muestra pena, acepta la cancelación y se muestra dispuesto para la próxima; las otras dos son reclamos. Error típico: contestar con reproche cuando la otra persona cancela con aviso."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Obrigada pelo convite! Que pena, mas já tenho outro compromisso. Da próxima vez eu vou!",
+      "pt": "¡Gracias por la invitación! Qué lástima, pero ya tengo otro compromiso. ¡La próxima vez sí voy!",
+      "hint": "Marca la sílaba tónica de «compromisso» en «mis» y haz abierta la o de «próxima»; el «on» de «convite» es nasal.",
+      "explain": "«Compromisso» se acentúa en «mis»; la «o» de «próxima» es abierta y en «convite» el «on» es nasal."
+    },
+    {
+      "id": "s14",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Rechazar un plan con amabilidad",
+      "body": "Para rechazar: «que pena», «obrigado pelo convite» y una razón, «já tenho outro compromisso». Deja la puerta abierta: «da próxima vez eu vou», «a gente se vê na próxima», «se mudar de ideia, me avisa». Así quedas amable sin dar largas."
+    }
+  ]
+}

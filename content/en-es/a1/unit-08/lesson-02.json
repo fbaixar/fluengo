@@ -1,0 +1,269 @@
+{
+  "id": "en-es-a1-u08-l02",
+  "unitId": "en-es-a1-u08",
+  "order": 2,
+  "title": "¿Cuánto cuestan?",
+  "goal": "Leer un recibo, preguntar precios en plural y usar this, that, these y those.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-es-how-much-are-they",
+      "target": "How much are they?",
+      "pt": "¿Cuánto cuestan?",
+      "example": "How much are the two juices?",
+      "examplePt": "¿Cuánto cuestan los dos jugos?"
+    },
+    {
+      "id": "en-es-these",
+      "target": "these",
+      "pt": "estos, estas",
+      "example": "These are my sandwiches.",
+      "examplePt": "Estos son mis sándwiches."
+    },
+    {
+      "id": "en-es-those",
+      "target": "those",
+      "pt": "esos, esas",
+      "example": "Those coffees are for my friends.",
+      "examplePt": "Esos cafés son para mis amigas."
+    },
+    {
+      "id": "en-es-the-fish-one",
+      "target": "the fish one",
+      "pt": "el de pescado",
+      "example": "I'd like the fish one.",
+      "examplePt": "Quisiera el de pescado."
+    },
+    {
+      "id": "en-es-let-me-check",
+      "target": "Let me check",
+      "pt": "déjame revisar, permíteme comprobar",
+      "example": "Let me check the price.",
+      "examplePt": "Déjame revisar el precio."
+    },
+    {
+      "id": "en-es-here-you-go",
+      "target": "Here you go",
+      "pt": "aquí tienes, aquí tiene",
+      "example": "Here you go, two coffees.",
+      "examplePt": "Aquí tienes, dos cafés."
+    },
+    {
+      "id": "en-es-both",
+      "target": "both",
+      "pt": "los dos, las dos, ambos",
+      "example": "I'd like both, please.",
+      "examplePt": "Quisiera los dos, por favor."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Camila",
+          "target": "Excuse me, how much are these two sandwiches?",
+          "pt": "Disculpe, ¿cuánto cuestan estos dos sándwiches?"
+        },
+        {
+          "speaker": "Empleado",
+          "target": "Let me check. The chicken one is eight dollars, and the fish one is nine.",
+          "pt": "Déjeme revisar. El de pollo cuesta ocho dólares y el de pescado, nueve."
+        },
+        {
+          "speaker": "Camila",
+          "target": "And how much are those juices?",
+          "pt": "¿Y cuánto cuestan esos jugos?"
+        },
+        {
+          "speaker": "Empleado",
+          "target": "Those two juices are six dollars. So the total is twenty-three dollars.",
+          "pt": "Esos dos jugos cuestan seis dólares. Entonces el total es veintitrés dólares."
+        },
+        {
+          "speaker": "Camila",
+          "target": "Here you go. I'd like both sandwiches, please.",
+          "pt": "Aquí tiene. Quisiera los dos sándwiches, por favor."
+        },
+        {
+          "speaker": "Empleado",
+          "target": "Here you go, your sandwiches and your receipt.",
+          "pt": "Aquí tiene, sus sándwiches y su recibo."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "How much are these sandwiches?",
+      "pt": "¿Cuánto cuestan estos sándwiches?",
+      "note": "“These” es estos o estas, para cosas que tienes cerca."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "How much are those juices?",
+      "pt": "¿Cuánto cuestan esos jugos?",
+      "note": "“Those” es esos o esas, para cosas más lejos."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "The chicken sandwich or the fish one?",
+      "pt": "¿El sándwich de pollo o el de pescado?",
+      "note": "“One” reemplaza al sustantivo cuando no quieres repetirlo: “the fish one”."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Let me check. Here you go.",
+      "pt": "Déjame revisar. Aquí tienes.",
+      "note": "“Let me check” pide un momento para verificar; “Here you go” entrega algo."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "I'd like both, please.",
+      "pt": "Quisiera los dos, por favor.",
+      "note": "“Both” es los dos o las dos."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "This, that, these, those",
+      "body": "Cerca: “this” (uno) y “these” (varios). Lejos: “that” (uno) y “those” (varios). Pregunta el precio con “How much is it?” para uno y “How much are they?” para varios."
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "How much are those two juices?",
+      "prompt": "¿Qué pregunta la clienta?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cuánto cuestan esos dos jugos."
+        },
+        {
+          "id": "b",
+          "text": "Cuánto cuesta ese sándwich."
+        },
+        {
+          "id": "c",
+          "text": "Cuánto cuestan estos dos jugos."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha la palabra que señala la distancia y el plural.",
+      "explain": "“Those” señala algo lejos, “two juices” es dos jugos y “How much are…” pregunta el precio en plural."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "Señalas un sándwich que está lejos de ti y quieres saber su precio. ¿Qué preguntas?",
+      "options": [
+        {
+          "id": "a",
+          "text": "How much is this sandwich?"
+        },
+        {
+          "id": "b",
+          "text": "How much are these sandwiches?"
+        },
+        {
+          "id": "c",
+          "text": "How much is that sandwich?"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Está lejos y es solo uno.",
+      "explain": "Para un objeto lejos usas “that”; para uno solo, “How much is…?”."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "No quieres repetir “sandwich”. Completa: “I'd like the fish ___.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "one"
+        },
+        {
+          "id": "b",
+          "text": "it"
+        },
+        {
+          "id": "c",
+          "text": "that"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Usa la palabra que reemplaza a un sustantivo contado.",
+      "explain": "“The fish one” evita repetir “sandwich”: “one” reemplaza al sustantivo."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "¿Cuánto cuestan esos dos jugos?",
+      "tokens": ["juices", "those", "much", "two", "how", "are"],
+      "answers": [["how", "much", "are", "those", "two", "juices"]],
+      "hint": "Empieza con la pregunta de precio en plural.",
+      "explain": "“How much are…” pregunta el precio de varios objetos; “those two juices” dice cuáles."
+    },
+    {
+      "id": "s12",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "these",
+          "pt": "estos, estas"
+        },
+        {
+          "target": "those",
+          "pt": "esos, esas"
+        },
+        {
+          "target": "both",
+          "pt": "los dos"
+        },
+        {
+          "target": "Let me check",
+          "pt": "déjame revisar"
+        },
+        {
+          "target": "Here you go",
+          "pt": "aquí tienes"
+        }
+      ],
+      "hint": "Relaciona las palabras para preguntar y señalar productos.",
+      "explain": "Estas expresiones te ayudan a entender precios y objetos."
+    },
+    {
+      "id": "s13",
+      "type": "type",
+      "pt": "¿Cuánto cuestan estas dos aguas?",
+      "accepted": [
+        "How much are these two waters?",
+        "How much are these two bottles of water?",
+        "How much are these two glasses of water?",
+        "How much do these two waters cost?",
+        "How much do these two bottles of water cost?",
+        "How much do these two glasses of water cost?",
+        "How much are these waters?",
+        "How much are the two waters?"
+      ],
+      "hint": "Usa “these” porque están cerca y “are” por el plural.",
+      "explain": "“These two waters” es estas dos aguas; “How much are…?” pregunta el precio en plural."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "How much are these two sandwiches? And how much are those juices? Let me check.",
+      "pt": "¿Cuánto cuestan estos dos sándwiches? ¿Y cuánto cuestan esos jugos? Déjame revisar.",
+      "hint": "Señala con la voz: “these” cerca y “those” lejos.",
+      "explain": "Practicas precios en plural, la diferencia entre these y those y la frase para verificar."
+    }
+  ]
+}

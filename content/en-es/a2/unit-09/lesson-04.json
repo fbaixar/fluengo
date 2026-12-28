@@ -1,0 +1,371 @@
+{
+  "id": "en-es-a2-u09-l04",
+  "unitId": "en-es-a2-u09",
+  "order": 4,
+  "title": "Repaso: planes de viernes",
+  "goal": "Comparar planes, cambiar de idea con cortesía y cumplir un plazo de estudio.",
+  "minutes": 7,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-es-hang-out",
+      "target": "hang out",
+      "pt": "salir con amigos, pasar el rato",
+      "example": "Do you want to hang out on Saturday?",
+      "examplePt": "¿Quieres salir el sábado?"
+    },
+    {
+      "id": "en-es-art-exhibit",
+      "target": "art exhibit",
+      "pt": "exposición de arte",
+      "example": "The art exhibit is free on Sundays.",
+      "examplePt": "La exposición de arte es gratis los domingos."
+    },
+    {
+      "id": "en-es-free-admission",
+      "target": "free admission",
+      "pt": "entrada gratis",
+      "example": "The museum has free admission on Friday.",
+      "examplePt": "El museo tiene entrada gratis el viernes."
+    },
+    {
+      "id": "en-es-sold-out",
+      "target": "sold out",
+      "pt": "agotado, sin entradas",
+      "example": "The concert is sold out.",
+      "examplePt": "El concierto está agotado."
+    },
+    {
+      "id": "en-es-stay-in",
+      "target": "stay in",
+      "pt": "quedarse en casa",
+      "example": "Let's stay in and watch a movie.",
+      "examplePt": "Quedémonos en casa y veamos una película."
+    },
+    {
+      "id": "en-es-what-if-we",
+      "target": "what if we",
+      "pt": "¿y si...?",
+      "example": "What if we go to the art exhibit instead?",
+      "examplePt": "¿Y si vamos a la exposición de arte mejor?"
+    },
+    {
+      "id": "en-es-it-depends-on",
+      "target": "it depends on",
+      "pt": "depende de",
+      "example": "It depends on the price and the time.",
+      "examplePt": "Depende del precio y de la hora."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Camila",
+          "target": "Hey, everyone! Do you want to hang out on Friday night? There's a concert at the park at eight.",
+          "pt": "¡Hola a todos! ¿Quieren salir el viernes en la noche? Hay un concierto en el parque a las ocho."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "I'd love to, but the concert is sold out. I checked this morning.",
+          "pt": "Me encantaría, pero el concierto está agotado. Lo revisé esta mañana."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "And I have an assignment due on Friday at 11:59 p.m. I can't stay out late.",
+          "pt": "Y tengo una tarea que se entrega el viernes a las 11:59 p.m. No puedo quedarme hasta tarde."
+        },
+        {
+          "speaker": "Camila",
+          "target": "What if we go to the art exhibit first? It has free admission on Fridays and it's open until seven.",
+          "pt": "¿Y si vamos primero a la exposición de arte? Tiene entrada gratis los viernes y está abierta hasta las siete."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "I'm up for that. What time do we meet?",
+          "pt": "Me apunto. ¿A qué hora nos vemos?"
+        },
+        {
+          "speaker": "Camila",
+          "target": "What if we meet at the museum at five? Then we can have pizza at six thirty.",
+          "pt": "¿Y si nos vemos en el museo a las cinco? Luego podemos comer pizza a las seis y media."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "It depends on the time. I have to be home by eight to turn in the assignment.",
+          "pt": "Depende de la hora. Tengo que estar en casa a más tardar a las ocho para entregar la tarea."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Perfect, we'll finish at seven thirty. See you at five at the museum.",
+          "pt": "Perfecto, terminamos a las siete y media. Nos vemos a las cinco en el museo."
+        },
+        {
+          "speaker": "Camila",
+          "target": "Great! I'd rather walk there than pay for parking.",
+          "pt": "¡Genial! Preferiría ir caminando que pagar por parqueadero."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "The art exhibit has free admission on Fridays, and we're meeting at five at the museum.",
+      "prompt": "¿Qué dato confirma Camila?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La exposición es gratis y se ven a las cinco en el museo."
+        },
+        {
+          "id": "b",
+          "text": "El concierto es gratis y se ven a las ocho en el parque."
+        },
+        {
+          "id": "c",
+          "text": "La exposición es gratis y se ven a las seis y media en la pizzería."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha “free admission” y la hora del encuentro.",
+      "explain": "“Free admission on Fridays” es entrada gratis los viernes y “meeting at five at the museum” es verse a las cinco en el museo."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "El concierto está agotado. ¿Qué alternativa propone Camila?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Let's stay in and watch a movie."
+        },
+        {
+          "id": "b",
+          "text": "What if we go to the art exhibit with free admission?"
+        },
+        {
+          "id": "c",
+          "text": "Let's buy tickets for the concert."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Busca la propuesta con el plan gratis.",
+      "explain": "“What if we go to the art exhibit with free admission?” propone la exposición gratuita porque el concierto está agotado."
+    },
+    {
+      "id": "s04",
+      "type": "order",
+      "pt": "Preferiría ver la exposición que ir a un concierto.",
+      "tokens": [
+        "exhibit",
+        "than",
+        "rather",
+        "the",
+        "I'd",
+        "to",
+        "go",
+        "see",
+        "concert",
+        "a",
+        "to"
+      ],
+      "answers": [
+        [
+          "I'd",
+          "rather",
+          "see",
+          "the",
+          "exhibit",
+          "than",
+          "go",
+          "to",
+          "a",
+          "concert"
+        ]
+      ],
+      "hint": "Usa “I'd rather… than…”.",
+      "explain": "“I'd rather see the exhibit than go to a concert” compara los dos planes y elige la exposición."
+    },
+    {
+      "id": "s05",
+      "type": "type",
+      "pt": "¿Y si nos vemos en el museo a las cinco y comemos pizza a las seis y media?",
+      "accepted": [
+        "What if we meet at the museum at five and have pizza at six thirty?",
+        "What if we meet at the museum at five and eat pizza at six thirty?",
+        "What if we meet at the museum at five and have pizza at six-thirty?",
+        "What if we meet at the museum at five and eat pizza at six-thirty?",
+        "What if we meet at the museum at five, and have pizza at six thirty?",
+        "What if we meet at the museum at five and get pizza at six thirty?",
+        "What if we meet at the museum at five and have pizza at six thirty p.m.?",
+        "What if we meet at the museum at five and have pizza at six thirty pm?",
+        "What if we meet at the museum at 5 and have pizza at six thirty?",
+        "What if we meet at the museum at 5 and eat pizza at six thirty?",
+        "What if we meet at the museum at 5 and get pizza at six thirty?",
+        "What if we meet at the museum at 5 and have pizza at six thirty p.m.?",
+        "What if we meet at the museum at 5 and have pizza at six thirty pm?",
+        "What if we meet at the museum at five and have pizza at 6:30?",
+        "What if we meet at the museum at five and eat pizza at 6:30?",
+        "What if we meet at the museum at five and get pizza at 6:30?",
+        "What if we meet at the museum at five and have pizza at 6:30 p.m.?",
+        "What if we meet at the museum at five and have pizza at 6:30 pm?",
+        "What if we meet at the museum at 5 and have pizza at 6:30?",
+        "What if we meet at the museum at 5 and eat pizza at 6:30?",
+        "What if we meet at the museum at 5 and get pizza at 6:30?",
+        "What if we meet at the museum at 5 and have pizza at 6:30 p.m.?",
+        "What if we meet at the museum at 5 and have pizza at 6:30 pm?"
+      ],
+      "hint": "Usa “What if we meet…?” y “have pizza at six thirty”.",
+      "explain": "“What if we meet at the museum at five…?” propone la hora y el lugar, y “have pizza at six thirty” añade el plan de la cena."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Repaso: comparar y cambiar planes",
+      "body": "Para comparar usa “better than” y “as fun as”; para rechazar con amabilidad, “I'd rather…” o “Maybe another time”. Si el plan cambia, propón “What if we…?” y confirma con “Let's meet at…”. Antes de salir, revisa el plazo de tu tarea: “due on Friday at noon”."
+    },
+    {
+      "id": "s07",
+      "type": "choose",
+      "prompt": "Quieres rechazar el concierto con amabilidad, explicar por qué y dejar abierta la posibilidad de salir en otra ocasión. ¿Qué dices?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No, thanks."
+        },
+        {
+          "id": "b",
+          "text": "I'd love to go, but I'm not really into loud concerts. Maybe another time?"
+        },
+        {
+          "id": "c",
+          "text": "I'm up for that."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Suaviza el rechazo, da una razón y deja la puerta abierta.",
+      "explain": "“I'd love to go, but…” suaviza el rechazo, “not really into loud concerts” da la razón y “Maybe another time?” deja la puerta abierta."
+    },
+    {
+      "id": "s08",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "hang out",
+          "pt": "salir"
+        },
+        {
+          "target": "art exhibit",
+          "pt": "exposición de arte"
+        },
+        {
+          "target": "sold out",
+          "pt": "agotado"
+        },
+        {
+          "target": "free admission",
+          "pt": "entrada gratis"
+        },
+        {
+          "target": "stay in",
+          "pt": "quedarse en casa"
+        }
+      ],
+      "hint": "Relaciona las palabras de los planes de tiempo libre.",
+      "explain": "El repaso mezcla planes gratuitos, entradas agotadas y preferencias."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "I have to turn in the assignment by 11:59 p.m. on Friday, so I'd rather meet at five.",
+      "prompt": "¿Por qué propone Sofía verse a las cinco?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Porque tiene que entregar una tarea a más tardar a las 11:59 p.m. y no quiere volver tarde."
+        },
+        {
+          "id": "b",
+          "text": "Porque el museo cierra a las cinco."
+        },
+        {
+          "id": "c",
+          "text": "Porque el concierto empieza a las cinco."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha la tarea y la hora de entrega.",
+      "explain": "“Turn in the assignment by 11:59 p.m. on Friday” es la razón: tiene que entregar la tarea esa noche y preferiría salir temprano."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "El amigo dice: “The thing is, I have to study.” ¿Qué significa?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No puede salir temprano porque el museo cierra."
+        },
+        {
+          "id": "b",
+          "text": "Le encanta estudiar."
+        },
+        {
+          "id": "c",
+          "text": "Lo que pasa es que tiene que estudiar."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Busca la traducción de la expresión “the thing is”.",
+      "explain": "“The thing is” introduce una dificultad: lo que pasa es que tiene que estudiar."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "La exposición de arte tiene entrada gratis los viernes.",
+      "tokens": [
+        "free",
+        "has",
+        "exhibit",
+        "admission",
+        "the",
+        "on",
+        "Fridays",
+        "art"
+      ],
+      "answers": [
+        ["the", "art", "exhibit", "has", "free", "admission", "on", "Fridays"],
+        ["on", "Fridays", "the", "art", "exhibit", "has", "free", "admission"]
+      ],
+      "hint": "Empieza con “The art exhibit” y usa “has free admission”.",
+      "explain": "“The art exhibit has free admission on Fridays” dice cuándo es gratis la exposición."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Solo para confirmar, la exposición es gratis y el concierto está agotado.",
+      "accepted": [
+        "Just to confirm, the exhibit is free and the concert is sold out.",
+        "Just to confirm, the art exhibit is free and the concert is sold out.",
+        "Just to confirm, the art exhibit has free admission and the concert is sold out.",
+        "Just to confirm, the exhibit has free admission and the concert is sold out.",
+        "Just to confirm, the exhibit is free and the concert is sold out?",
+        "Just to confirm, the art exhibit is free and the concert is sold out?",
+        "Just to confirm, the art exhibit is free and the concert is sold out, right?"
+      ],
+      "hint": "Usa “Just to confirm”, “free” o “free admission” y “sold out”.",
+      "explain": "“Just to confirm” pide confirmar los dos datos: la exposición gratis y el concierto agotado."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Do you want to hang out on Friday? The concert is sold out, so what if we go to the art exhibit? It has free admission, and I'd rather meet at five.",
+      "pt": "¿Quieres salir el viernes? El concierto está agotado, así que ¿y si vamos a la exposición de arte? Tiene entrada gratis y preferiría vernos a las cinco.",
+      "hint": "Explica el problema, propón la alternativa y di la hora que prefieres.",
+      "explain": "Integras una invitación, un problema, una alternativa gratuita y tu preferencia de hora."
+    }
+  ]
+}

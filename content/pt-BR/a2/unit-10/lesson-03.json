@@ -1,0 +1,325 @@
+{
+  "id": "pt-BR-a2-u10-l03",
+  "unitId": "pt-BR-a2-u10",
+  "order": 3,
+  "title": "Resolver la divergencia",
+  "goal": "Llama para reclamar un cobro doble, pide verificación y confirma la solución por teléfono.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-BR-v549",
+      "target": "Gostaria de resolver",
+      "pt": "Me gustaría resolver",
+      "example": "Gostaria de resolver um problema com a minha reserva.",
+      "examplePt": "Me gustaría resolver un problema con mi reserva."
+    },
+    {
+      "id": "pt-BR-v550",
+      "target": "Pelo telefone",
+      "pt": "Por teléfono",
+      "example": "Prefiro falar pelo telefone.",
+      "examplePt": "Prefiero hablar por teléfono."
+    },
+    {
+      "id": "pt-BR-v551",
+      "target": "Pode verificar?",
+      "pt": "¿Puedes verificar?",
+      "example": "Pode verificar a minha reserva, por favor?",
+      "examplePt": "¿Puedes verificar mi reserva, por favor?"
+    },
+    {
+      "id": "pt-BR-v552",
+      "target": "O código da reserva",
+      "pt": "El código de la reserva",
+      "example": "Qual é o código da reserva?",
+      "examplePt": "¿Cuál es el código de la reserva?"
+    },
+    {
+      "id": "pt-BR-v553",
+      "target": "Cobraram duas vezes",
+      "pt": "Cobraron dos veces",
+      "example": "Cobraram duas vezes no cartão.",
+      "examplePt": "Cobraron dos veces en la tarjeta."
+    },
+    {
+      "id": "pt-BR-v554",
+      "target": "O estorno",
+      "pt": "La devolución",
+      "example": "Quando vai sair o estorno?",
+      "examplePt": "¿Cuándo va a salir la devolución?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Gostaria de resolver",
+      "pt": "Me gustaría resolver",
+      "note": "«Gostaria de resolver» es me gustaría resolver; «gostaria» suaviza el pedido."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Pelo telefone",
+      "pt": "Por teléfono",
+      "note": "«Pelo telefone» es por teléfono; «pelo» es por + o."
+    },
+    {
+      "id": "s03",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Bruno",
+          "target": "Pousada Mar Azul, boa tarde!",
+          "pt": "¡Posada Mar Azul, buenas tardes!"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Boa tarde. Gostaria de resolver um problema com a minha reserva. Vi na fatura do cartão que cobraram duas vezes.",
+          "pt": "Buenas tardes. Me gustaría resolver un problema con mi reserva. Vi en el extracto de la tarjeta que cobraron dos veces."
+        },
+        {
+          "speaker": "Bruno",
+          "target": "Pode me passar o código da reserva, por favor?",
+          "pt": "¿Puedes darme el código de la reserva, por favor?"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Claro. O código é 4827.",
+          "pt": "Claro. El código es 4827."
+        },
+        {
+          "speaker": "Bruno",
+          "target": "Obrigado. Vou verificar... Aqui está: cobraram duas vezes, sim. Desculpa pelo erro!",
+          "pt": "Gracias. Voy a verificar... Aquí está: cobraron dos veces, sí. ¡Perdón por el error!"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Tudo bem. E quando vai sair o estorno?",
+          "pt": "Está bien. ¿Y cuándo va a salir la devolución?"
+        },
+        {
+          "speaker": "Bruno",
+          "target": "O estorno sai em no máximo cinco dias úteis. Vou mandar o comprovante atualizado por e-mail hoje.",
+          "pt": "La devolución sale en un máximo de cinco días hábiles. Voy a mandar el comprobante actualizado por correo electrónico hoy."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Ótimo! Pode verificar se o quarto com duas camas de solteiro já aparece no comprovante?",
+          "pt": "¡Genial! ¿Puedes verificar si la habitación con dos camas sencillas ya aparece en el comprobante?"
+        },
+        {
+          "speaker": "Bruno",
+          "target": "Pode deixar! Já está trocado. Prefere falar pelo telefone amanhã para confirmar?",
+          "pt": "¡Listo! Ya está cambiado. ¿Prefieres hablar por teléfono mañana para confirmar?"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Pode ser! Prefiro resolver pelo telefone. Obrigada!",
+          "pt": "¡Listo! Prefiero resolver por teléfono. ¡Gracias!"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "type": "listen",
+      "target": "Cobraram duas vezes no cartão. O estorno sai em no máximo cinco dias úteis.",
+      "prompt": "¿Qué problema tiene Lívia y cuándo recibe la devolución?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Le cobraron dos veces y la devolución sale en un máximo de cinco días hábiles."
+        },
+        {
+          "id": "b",
+          "text": "Le cobraron dos veces y la devolución sale el mismo día."
+        },
+        {
+          "id": "c",
+          "text": "Le cobraron solo una vez y no necesita devolución."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha el número de veces que aparece antes de «no cartão» y el plazo que sigue a «no máximo».",
+      "explain": "«Cobraram duas vezes» es le cobraron dos veces y «em no máximo cinco dias úteis» es en un máximo de cinco días hábiles; las otras opciones cambian la cantidad o el plazo. Error típico: confundir «dias úteis» (días hábiles) con días calendario."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Pode verificar?",
+      "pt": "¿Puedes verificar?",
+      "note": "«Pode verificar?» es ¿puedes verificar?; sirve para pedir que revisen un dato."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "O código da reserva",
+      "pt": "El código de la reserva",
+      "note": "«Código da reserva» es código de la reserva; es el número que identifica la reserva."
+    },
+    {
+      "id": "s07",
+      "type": "choose",
+      "prompt": "Llamas a la posada porque te cobraron dos veces. ¿Qué pedido es más claro y cortés?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Vocês cobraram errado. Manda o dinheiro!"
+        },
+        {
+          "id": "b",
+          "text": "Gostaria de resolver um problema: cobraram duas vezes no cartão. Pode verificar?"
+        },
+        {
+          "id": "c",
+          "text": "Quero cancelar tudo. Não quero mais falar com vocês."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Busca la frase que explica el problema y pide verificación con amabilidad.",
+      "explain": "La opción b explica el problema y pide que verifiquen; la a es agresiva y la c reacciona sin dar oportunidad de resolverlo. Error típico: usar el imperativo «manda» en un reclamo, que suena agresivo."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "Cobraram duas vezes",
+      "pt": "Cobraron dos veces",
+      "note": "«Cobraram duas vezes» es cobraron dos veces; «cobraram» es el pasado de cobrar."
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "O estorno",
+      "pt": "La devolución",
+      "note": "«Estorno» es la devolución del dinero al medio de pago; «sair» se usa para la fecha en que aparece."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "¿Cuándo va a salir la devolución?",
+      "tokens": [
+        "vai",
+        "Quando",
+        "sair",
+        "estorno",
+        "o"
+      ],
+      "answers": [
+        [
+          "Quando",
+          "vai",
+          "sair",
+          "o",
+          "estorno"
+        ],
+        [
+          "Quando",
+          "o",
+          "estorno",
+          "vai",
+          "sair"
+        ]
+      ],
+      "hint": "Empieza con «Quando» y usa «vai sair» para preguntar por el reembolso.",
+      "explain": "«Quando vai sair o estorno?» es ¿cuándo va a salir la devolución?; «vai sair» expresa futuro próximo."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "Escribe en portugués: «¿Puedes verificar mi reserva, por favor?».",
+      "accepted": [
+        "Pode verificar a minha reserva, por favor?",
+        "Você pode verificar a minha reserva, por favor?",
+        "Pode verificar minha reserva, por favor?",
+        "Você pode verificar minha reserva, por favor?",
+        "Pode verificar a minha reserva?",
+        "Você pode verificar a minha reserva?",
+        "Pode conferir a minha reserva, por favor?",
+        "Você pode conferir a minha reserva, por favor?",
+        "Pode conferir minha reserva, por favor?",
+        "Você pode conferir minha reserva, por favor?",
+        "Por favor, pode verificar a minha reserva?",
+        "Por favor, você pode verificar a minha reserva?",
+        "Por favor, pode verificar minha reserva?",
+        "Por favor, você pode verificar minha reserva?",
+        "Por favor, pode conferir a minha reserva?",
+        "Por favor, você pode conferir a minha reserva?",
+        "Por favor, pode conferir minha reserva?",
+        "Por favor, você pode conferir minha reserva?",
+        "Você pode, por favor, verificar a minha reserva?",
+        "Pode, por favor, verificar a minha reserva?",
+        "Você pode, por favor, conferir a minha reserva?",
+        "Pode, por favor, conferir a minha reserva?",
+        "Você verifica a minha reserva, por favor?",
+        "Você confere a minha reserva, por favor?",
+        "Você pode, por favor, verificar minha reserva?",
+        "Pode, por favor, verificar minha reserva?",
+        "Você pode, por favor, conferir minha reserva?",
+        "Pode, por favor, conferir minha reserva?",
+        "Você verifica minha reserva, por favor?",
+        "Você confere minha reserva, por favor?"
+      ],
+      "hint": "Usa «pode verificar» con «minha reserva» y termina con cortesía.",
+      "explain": "«Pode verificar a minha reserva, por favor?» es una petición cortés. También puedes usar «conferir» o preguntar «Você verifica minha reserva, por favor?»."
+    },
+    {
+      "id": "s12",
+      "type": "choose",
+      "prompt": "El empleado pregunta por el número de tu reserva. ¿Qué le respondes?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pode verificar o código da reserva?"
+        },
+        {
+          "id": "b",
+          "text": "O código da reserva é 4827."
+        },
+        {
+          "id": "c",
+          "text": "Prefiro falar pelo telefone."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Responde con el dato que te pidieron.",
+      "explain": "«O código da reserva é 4827» responde con el número solicitado. La opción a pide que verifiquen el código y la c cambia de tema. Error típico: confundir «código» con «comprovante»."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Boa tarde! Gostaria de resolver um problema com a minha reserva. Cobraram duas vezes no cartão. Pode verificar?",
+      "pt": "¡Buenas tardes! Me gustaría resolver un problema con mi reserva. Me cobraron dos veces en la tarjeta. ¿Puedes verificar?",
+      "hint": "Haz nasal el final de «cartão» y marca la sílaba tónica de «cobraram» en «bra».",
+      "explain": "«Cartão» termina en el diptongo nasal «ão»; «cobraram» se acentúa en «bra» y la terminación «-ram» suena nasal."
+    },
+    {
+      "id": "s14",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Gostaria de resolver",
+          "pt": "Me gustaría resolver"
+        },
+        {
+          "target": "Pode verificar?",
+          "pt": "¿Puedes verificar?"
+        },
+        {
+          "target": "O código da reserva",
+          "pt": "El código de la reserva"
+        },
+        {
+          "target": "Cobraram duas vezes",
+          "pt": "Cobraron dos veces"
+        },
+        {
+          "target": "O estorno",
+          "pt": "La devolución"
+        }
+      ],
+      "hint": "Relaciona cada expresión con su significado en español.",
+      "explain": "«Cobraram duas vezes» es cobraron dos veces y «o estorno» es la devolución; «gostaria de resolver» es me gustaría resolver."
+    }
+  ]
+}

@@ -1,0 +1,356 @@
+{
+  "id": "en-a2-u13-l04",
+  "unitId": "en-a2-u13",
+  "order": 4,
+  "title": "Revisão: a reclamação pelo aplicativo",
+  "goal": "Comunicar problemas do bairro e sugerir melhorias, revendo serviços digitais e sequência.",
+  "minutes": 7,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-streetlight",
+      "target": "streetlight",
+      "pt": "poste de luz",
+      "example": "The streetlight on our corner is broken.",
+      "examplePt": "O poste de luz da nossa esquina está quebrado."
+    },
+    {
+      "id": "en-crosswalk",
+      "target": "crosswalk",
+      "pt": "faixa de pedestres",
+      "example": "There is no crosswalk near the school.",
+      "examplePt": "Não tem faixa de pedestres perto da escola."
+    },
+    {
+      "id": "en-trash",
+      "target": "trash",
+      "pt": "lixo",
+      "example": "There is trash on the sidewalk.",
+      "examplePt": "Tem lixo na calçada."
+    },
+    {
+      "id": "en-sidewalk",
+      "target": "sidewalk",
+      "pt": "calçada",
+      "example": "The sidewalk is very dark at night.",
+      "examplePt": "A calçada fica muito escura à noite."
+    },
+    {
+      "id": "en-complaint",
+      "target": "complaint",
+      "pt": "reclamação",
+      "example": "I want to make a complaint about the streetlight.",
+      "examplePt": "Quero fazer uma reclamação sobre o poste de luz."
+    },
+    {
+      "id": "en-pothole",
+      "target": "pothole",
+      "pt": "buraco na rua",
+      "example": "There is a big pothole in front of our building.",
+      "examplePt": "Tem um buraco grande na frente do nosso prédio."
+    },
+    {
+      "id": "en-app",
+      "target": "app",
+      "pt": "aplicativo",
+      "example": "The app doesn't open on my phone.",
+      "examplePt": "O aplicativo não abre no meu celular."
+    },
+    {
+      "id": "en-error-message",
+      "target": "error message",
+      "pt": "mensagem de erro",
+      "example": "An error message appears when I try to log in.",
+      "examplePt": "Uma mensagem de erro aparece quando tento entrar."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Suporte",
+          "target": "Good morning, city app support.",
+          "pt": "Bom dia, suporte do aplicativo da prefeitura."
+        },
+        {
+          "speaker": "Ernesto",
+          "target": "Good morning. I want to make a complaint about my street, but the app shows an error message when I try to send it.",
+          "pt": "Bom dia. Quero fazer uma reclamação sobre a minha rua, mas o aplicativo mostra uma mensagem de erro quando tento enviá-la."
+        },
+        {
+          "speaker": "Suporte",
+          "target": "I'm sorry. First, tap “Settings” and update the app. Then, log in again.",
+          "pt": "Sinto muito. Primeiro, toque em “Configurações” e atualize o aplicativo. Depois, entre de novo."
+        },
+        {
+          "speaker": "Ernesto",
+          "target": "OK. Now the app works. I want to report a broken streetlight and a pothole in front of 45 Park Street.",
+          "pt": "Tudo bem. Agora o aplicativo funciona. Quero relatar um poste de luz quebrado e um buraco na frente do número 45 da Rua Park."
+        },
+        {
+          "speaker": "Suporte",
+          "target": "Great. You can also send a photo of the pothole.",
+          "pt": "Ótimo. Você também pode enviar uma foto do buraco."
+        },
+        {
+          "speaker": "Ernesto",
+          "target": "Done. And I want to suggest a trash can on the corner. There is a lot of trash on the sidewalk.",
+          "pt": "Feito. E quero sugerir uma lixeira na esquina. Tem muito lixo na calçada."
+        },
+        {
+          "speaker": "Suporte",
+          "target": "Good idea. Your complaint number is 3078. The city will send a response by Friday.",
+          "pt": "Boa ideia. O número da sua reclamação é 3078. A prefeitura vai enviar uma resposta até sexta-feira."
+        },
+        {
+          "speaker": "Ernesto",
+          "target": "Thank you. I'll tell my neighbor Marta too.",
+          "pt": "Obrigado. Vou contar para a minha vizinha Marta também."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "First, tap Settings on the screen and update the app. Then, log in again and send your complaint. If an error message appears, contact support. The city will send a response by Friday.",
+      "prompt": "Qual é a ordem correta para enviar a reclamação?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Falar com o suporte, atualizar o aplicativo, entrar de novo e enviar a reclamação."
+        },
+        {
+          "id": "b",
+          "text": "Atualizar o aplicativo, entrar de novo, enviar a reclamação e, se houver erro, falar com o suporte."
+        },
+        {
+          "id": "c",
+          "text": "Enviar a reclamação, atualizar o aplicativo e esperar até sexta."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Atenção aos conectores de ordem e à condição com “if”.",
+      "explain": "A sequência é “first” atualizar, “then” entrar e enviar, e “if” houver erro, falar com o suporte."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Complete: “The streetlight is ___, and there is trash on the sidewalk.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "broken"
+        },
+        {
+          "id": "b",
+          "text": "busy"
+        },
+        {
+          "id": "c",
+          "text": "scheduled"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Qual palavra descreve algo que não funciona?",
+      "explain": "“Broken” é quebrado; “busy” é movimentado e “scheduled” é agendado."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Qual é a forma mais educada de sugerir uma melhoria à prefeitura?",
+      "options": [
+        {
+          "id": "a",
+          "text": "You must add a trash can now."
+        },
+        {
+          "id": "b",
+          "text": "We suggest a traffic light near the school."
+        },
+        {
+          "id": "c",
+          "text": "The sidewalk is a trash can."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Procure a frase que propõe uma melhoria sem ordem.",
+      "explain": "“We suggest...” propõe uma melhoria com gentileza; “you must” é uma ordem."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Tem lixo na calçada e o poste de luz está quebrado.",
+      "tokens": [
+        "is",
+        "the",
+        "trash",
+        "broken",
+        "and",
+        "sidewalk",
+        "there",
+        "on",
+        "streetlight",
+        "the",
+        "is"
+      ],
+      "answers": [
+        [
+          "there",
+          "is",
+          "trash",
+          "on",
+          "the",
+          "sidewalk",
+          "and",
+          "the",
+          "streetlight",
+          "is",
+          "broken"
+        ],
+        [
+          "the",
+          "streetlight",
+          "is",
+          "broken",
+          "and",
+          "there",
+          "is",
+          "trash",
+          "on",
+          "the",
+          "sidewalk"
+        ]
+      ],
+      "hint": "Comece com “there is” para o lixo e depois fale do poste.",
+      "explain": "A ordem é “There is trash on the sidewalk and the streetlight is broken”."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "Quero fazer uma reclamação sobre o barulho.",
+      "tokens": [
+        "a",
+        "about",
+        "complaint",
+        "want",
+        "noise",
+        "i",
+        "make",
+        "to",
+        "the"
+      ],
+      "answers": [
+        [
+          "i",
+          "want",
+          "to",
+          "make",
+          "a",
+          "complaint",
+          "about",
+          "the",
+          "noise"
+        ]
+      ],
+      "hint": "Use “want to” + “make a complaint” + “about”.",
+      "explain": "A ordem é “I want to make a complaint about the noise”."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "O aplicativo mostra uma mensagem de erro quando eu tento enviá-la.",
+      "accepted": [
+        "The app shows an error message when I try to send it.",
+        "When I try to send it, the app shows an error message."
+      ],
+      "hint": "Diga o que aparece na tela e o momento com “when”; não deixe “send” sem objeto.",
+      "explain": "“An error message” é o que aparece; “when I try to send it” diz quando, com “it” retomando a reclamação."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "Eu sugiro uma lixeira nova na esquina.",
+      "accepted": [
+        "I suggest a new trash can on the corner.",
+        "I suggest a new trash can on the corner",
+        "I suggest a new trash can at the corner."
+      ],
+      "hint": "Apresente sua ideia para a esquina.",
+      "explain": "“I suggest a new trash can on the corner” apresenta a sugestão."
+    },
+    {
+      "id": "s09",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "streetlight",
+          "pt": "poste de luz"
+        },
+        {
+          "target": "crosswalk",
+          "pt": "faixa de pedestres"
+        },
+        {
+          "target": "sidewalk",
+          "pt": "calçada"
+        },
+        {
+          "target": "complaint",
+          "pt": "reclamação"
+        },
+        {
+          "target": "pothole",
+          "pt": "buraco na rua"
+        }
+      ],
+      "hint": "Ligue cada palavra do bairro ao sentido.",
+      "explain": "Essas palavras aparecem ao relatar problemas do bairro pelo aplicativo."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "O aplicativo não funciona e você não consegue enviar a reclamação. O que diz ao suporte?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The complaint shows an error message when I try to app."
+        },
+        {
+          "id": "b",
+          "text": "I suggest an error message on the sidewalk."
+        },
+        {
+          "id": "c",
+          "text": "The app shows an error message when I try to send my complaint."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Descreva quando a mensagem de erro aparece.",
+      "explain": "A frase liga a mensagem de erro ao momento de enviar a reclamação."
+    },
+    {
+      "id": "s11",
+      "type": "speak",
+      "target": "Hello, I want to make a complaint about my street. There is trash on the sidewalk, and the streetlight is broken. The app shows an error message, so I can't send the complaint. I suggest a new trash can on the corner.",
+      "pt": "Olá, quero fazer uma reclamação sobre a minha rua. Tem lixo na calçada, e o poste de luz está quebrado. O aplicativo mostra uma mensagem de erro, então não consigo enviar a reclamação. Eu sugiro uma lixeira nova na esquina.",
+      "hint": "Relate os problemas, conte a falha no aplicativo e faça sua sugestão.",
+      "explain": "Você reúne o relato do bairro, a falha digital e a sugestão."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Relatar e sugerir",
+      "body": "Para relatar, use “There is trash on the sidewalk” e “The streetlight is broken”. Para a falha no app, use “The app shows an error message when I try to send it” (“send” pede objeto). Para sugerir, prefira “We suggest...” ou “The city should fix...”."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Sons do bairro",
+      "body": "Repita “streetlight”, “sidewalk”, “neighbor” e “complaint”. Em “streetlight”, a força fica em “STREET”; em “sidewalk”, em “SIDE”; em “neighbor”, o “gh” é mudo; em “complaint”, o “ai” soa como “ei”."
+    }
+  ]
+}

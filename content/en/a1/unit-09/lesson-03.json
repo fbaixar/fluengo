@@ -1,0 +1,296 @@
+{
+  "id": "en-a1-u09-l03",
+  "unitId": "en-a1-u09",
+  "order": 3,
+  "title": "Instruções curtas",
+  "goal": "Seguir instruções de atendimento e pedir para repetir.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-fill-out",
+      "target": "fill out",
+      "pt": "preencher (formulário)",
+      "example": "Please fill out this form.",
+      "examplePt": "Por favor, preencha este formulário."
+    },
+    {
+      "id": "en-form",
+      "target": "form",
+      "pt": "formulário",
+      "example": "The form is on the table.",
+      "examplePt": "O formulário está na mesa."
+    },
+    {
+      "id": "en-press-the-button",
+      "target": "press the button",
+      "pt": "apertar o botão",
+      "example": "Press the button and wait.",
+      "examplePt": "Aperte o botão e espere."
+    },
+    {
+      "id": "en-take-a-number",
+      "target": "take a number",
+      "pt": "pegar uma senha, retirar uma senha",
+      "example": "Take a number and wait.",
+      "examplePt": "Pegue uma senha e espere."
+    },
+    {
+      "id": "en-next-window",
+      "target": "next window",
+      "pt": "próximo guichê",
+      "example": "Go to the next window.",
+      "examplePt": "Vá ao próximo guichê."
+    },
+    {
+      "id": "en-wait-a-minute",
+      "target": "wait a minute",
+      "pt": "espere um minuto",
+      "example": "Wait a minute, please.",
+      "examplePt": "Espere um minuto, por favor."
+    },
+    {
+      "id": "en-could-you-repeat-that",
+      "target": "could you repeat that?",
+      "pt": "você pode repetir isso?",
+      "example": "Sorry, could you repeat that?",
+      "examplePt": "Desculpe, você pode repetir isso?"
+    },
+    {
+      "id": "en-i-dont-understand",
+      "target": "I don't understand",
+      "pt": "eu não entendo",
+      "example": "Sorry, I don't understand.",
+      "examplePt": "Desculpe, eu não entendo."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Please fill out this form.",
+      "pt": "Por favor, preencha este formulário.",
+      "note": "“Fill out” é preencher um formulário ou cadastro. “Form” é formulário."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Take a number and wait.",
+      "pt": "Pegue uma senha e espere.",
+      "note": "“Take a number” é pegar uma senha para ser atendido."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "Press the button and wait a minute.",
+      "pt": "Aperte o botão e espere um minuto.",
+      "note": "“Press the button” é apertar o botão; “wait a minute” é espere um minuto."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "Go to the next window.",
+      "pt": "Vá ao próximo guichê.",
+      "note": "“Next window” é o próximo guichê ou balcão de atendimento."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Sorry, I don't understand. Could you repeat that?",
+      "pt": "Desculpe, eu não entendo. Você pode repetir isso?",
+      "note": "“I don't understand” é eu não entendo. “Could you repeat that?” pede para repetir com educação."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Imperativo curto",
+      "body": "Instruções de atendimento costumam começar pelo verbo: “Take a number”, “Fill out the form”, “Go to the next window”. Para pedir para repetir, use uma pergunta completa: “Could you repeat that?”"
+    },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Atendente",
+          "target": "Good morning! Take a number and wait.",
+          "pt": "Bom dia! Pegue uma senha e espere."
+        },
+        {
+          "speaker": "Rui",
+          "target": "Thank you. Where is the form?",
+          "pt": "Obrigado. Onde está o formulário?"
+        },
+        {
+          "speaker": "Atendente",
+          "target": "It's on the table. Please fill out this form.",
+          "pt": "Está na mesa. Por favor, preencha este formulário."
+        },
+        {
+          "speaker": "Rui",
+          "target": "Sorry, I don't understand. Could you repeat that?",
+          "pt": "Desculpe, eu não entendo. Você pode repetir isso?"
+        },
+        {
+          "speaker": "Atendente",
+          "target": "Sure. Fill out the form and go to the next window.",
+          "pt": "Claro. Preencha o formulário e vá ao próximo guichê."
+        },
+        {
+          "speaker": "Rui",
+          "target": "Thank you!",
+          "pt": "Obrigado!"
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "Press the button and wait a minute.",
+      "prompt": "O que o atendente pediu?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Esperar um minuto sem apertar nada."
+        },
+        {
+          "id": "b",
+          "text": "Apertar o botão e esperar um minuto."
+        },
+        {
+          "id": "c",
+          "text": "Apertar o botão e ir para o banheiro."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Ouça o primeiro verbo e o tempo de espera.",
+      "explain": "“Press the button” é aperte o botão, e “wait a minute” é espere um minuto."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "Você chegou a um atendimento e precisa pegar uma senha. O que o aviso diz?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Take a number and wait."
+        },
+        {
+          "id": "b",
+          "text": "Fill out the check and pay."
+        },
+        {
+          "id": "c",
+          "text": "Go up to the second floor."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Procure a instrução sobre senha.",
+      "explain": "“Take a number and wait” é pegue uma senha e espere."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Você não entendeu uma instrução. O que diz com educação?",
+      "options": [
+        {
+          "id": "a",
+          "text": "I'll take it, please."
+        },
+        {
+          "id": "b",
+          "text": "How much is that?"
+        },
+        {
+          "id": "c",
+          "text": "Sorry, could you repeat that?"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Peça para repetir com “could you”.",
+      "explain": "“Could you repeat that?” pede a repetição com educação."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "Preencha o formulário e vá ao próximo guichê.",
+      "tokens": [
+        "the",
+        "go",
+        "next",
+        "fill",
+        "the",
+        "form",
+        "to",
+        "out",
+        "window",
+        "and"
+      ],
+      "answers": [
+        [
+          "fill",
+          "out",
+          "the",
+          "form",
+          "and",
+          "go",
+          "to",
+          "the",
+          "next",
+          "window"
+        ],
+        [
+          "fill",
+          "the",
+          "form",
+          "out",
+          "and",
+          "go",
+          "to",
+          "the",
+          "next",
+          "window"
+        ]
+      ],
+      "hint": "Comece com “fill out” e junte as duas instruções com “and”.",
+      "explain": "A ordem é “Fill out the form” + “and go to the next window”."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Você pode repetir isso?",
+      "accepted": [
+        "Could you repeat that?",
+        "Can you repeat that?",
+        "Would you repeat that?",
+        "Could you repeat that, please?",
+        "Can you repeat that, please?",
+        "Could you please repeat that?",
+        "Can you please repeat that?",
+        "Can you repeat it, please?",
+        "Can you repeat it?",
+        "Can you say that again, please?",
+        "Can you say that again?",
+        "Could you repeat it, please?",
+        "Could you repeat it?",
+        "Could you say that again, please?",
+        "Could you say that again?",
+        "Would you repeat it, please?",
+        "Would you repeat it?",
+        "Would you repeat that, please?",
+        "Would you say that again, please?",
+        "Would you say that again?"
+      ],
+      "hint": "Peça com “could you” e use “that” para o que foi dito.",
+      "explain": "“Could you repeat that?” é o pedido educado de repetição."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Sorry, I don't understand. Could you repeat that?",
+      "pt": "Desculpe, eu não entendo. Você pode repetir isso?",
+      "hint": "Diga “I don't understand” com calma e suba o tom em “Could you repeat that?”.",
+      "explain": "Você avisa que não entendeu e pede a repetição."
+    }
+  ]
+}

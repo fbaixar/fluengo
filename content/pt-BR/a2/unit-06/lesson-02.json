@@ -1,0 +1,338 @@
+{
+  "id": "pt-BR-a2-u06-l02",
+  "unitId": "pt-BR-a2-u06",
+  "order": 2,
+  "title": "Agendar la consulta",
+  "goal": "Lee un aviso de la clínica, entiende opciones de día y hora por teléfono y confirma una cita con anticipación.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-BR-v725",
+      "target": "Tem horário?",
+      "pt": "¿Tienes disponibilidad?",
+      "example": "Boa tarde! Tem horário para sexta-feira?",
+      "examplePt": "¡Buenas tardes! ¿Tienes disponibilidad para el viernes?"
+    },
+    {
+      "id": "pt-BR-v726",
+      "target": "Pode ser na quinta?",
+      "pt": "¿Puede ser el jueves?",
+      "example": "Pode ser na quinta às dez?",
+      "examplePt": "¿Puede ser el jueves a las diez?"
+    },
+    {
+      "id": "pt-BR-v727",
+      "target": "Particular",
+      "pt": "Particular (sin seguro médico)",
+      "example": "A consulta particular custa 180 reais.",
+      "examplePt": "La consulta particular cuesta 180 reales."
+    },
+    {
+      "id": "pt-BR-v728",
+      "target": "Quanto tempo dura a consulta?",
+      "pt": "¿Cuánto dura la consulta?",
+      "example": "Quanto tempo dura a consulta? Uns vinte minutos.",
+      "examplePt": "¿Cuánto dura la consulta? Unos veinte minutos."
+    },
+    {
+      "id": "pt-BR-v729",
+      "target": "Com 15 minutos de antecedência",
+      "pt": "Con 15 minutos de anticipación",
+      "example": "Por favor, chegue com 15 minutos de antecedência.",
+      "examplePt": "Por favor, llega con 15 minutos de anticipación."
+    },
+    {
+      "id": "pt-BR-v730",
+      "target": "Marcar por telefone",
+      "pt": "Agendar por teléfono",
+      "example": "Você pode marcar a consulta por telefone.",
+      "examplePt": "Puedes agendar la cita por teléfono."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Tem horário?",
+      "pt": "¿Tienes disponibilidad?",
+      "note": "«Tem horário?» pregunta si hay cupo o disponibilidad: «tem horário para sexta?». En Colombia es natural «¿tienes disponibilidad?» o «¿tienes cupo?»."
+    },
+    {
+      "id": "s02",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Marta",
+          "target": "Clínica Vida Plena, bom dia! Marta falando.",
+          "pt": "Clínica Vida Plena, ¡buenos días! Habla Marta."
+        },
+        {
+          "speaker": "Rafael",
+          "target": "Bom dia! Eu queria marcar uma consulta. Estou com febre e dor de garganta desde terça-feira.",
+          "pt": "¡Buenos días! Quisiera agendar una consulta. Tengo fiebre y dolor de garganta desde el martes."
+        },
+        {
+          "speaker": "Marta",
+          "target": "Claro. Você quer consulta pelo convênio ou particular?",
+          "pt": "Claro. ¿Quieres la consulta con tu seguro médico o particular?"
+        },
+        {
+          "speaker": "Rafael",
+          "target": "Pelo convênio, por favor.",
+          "pt": "Con el seguro médico, por favor."
+        },
+        {
+          "speaker": "Marta",
+          "target": "A doutora Beatriz tem horário na quinta-feira às dez ou na sexta-feira às duas. Qual fica melhor?",
+          "pt": "La doctora Beatriz tiene disponibilidad el jueves a las diez o el viernes a las dos. ¿Cuál te queda mejor?"
+        },
+        {
+          "speaker": "Rafael",
+          "target": "Na quinta às dez eu tenho uma reunião. Pode ser na sexta às duas?",
+          "pt": "El jueves a las diez tengo una reunión. ¿Puede ser el viernes a las dos?"
+        },
+        {
+          "speaker": "Marta",
+          "target": "Pode, sim. A consulta dura uns vinte minutos. Pelo convênio, fica 40 reais.",
+          "pt": "Sí, se puede. La consulta dura unos veinte minutos. Con el seguro médico, cuesta 40 reales."
+        },
+        {
+          "speaker": "Rafael",
+          "target": "Perfeito. E preciso chegar antes?",
+          "pt": "Perfecto. ¿Y necesito llegar antes?"
+        },
+        {
+          "speaker": "Marta",
+          "target": "Sim, chegue com 15 minutos de antecedência, às 13h45. A consulta é na sala 3.",
+          "pt": "Sí, llega con 15 minutos de anticipación, a la 1:45. La consulta es en el consultorio 3."
+        },
+        {
+          "speaker": "Rafael",
+          "target": "Entendido. Obrigado, Marta!",
+          "pt": "Entendido. ¡Gracias, Marta!"
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Rafael lee el aviso de la clínica: «Consulta com convênio: R$ 40. Consulta particular: R$ 180. Duração: 20 minutos. Chegue com 15 minutos de antecedência.» Rafael tiene convenio y su cita es a las 14:00. ¿Cuánto paga y a qué hora debe llegar?",
+      "options": [
+        {
+          "id": "a",
+          "text": "R$ 180 y debe llegar a las 13:45."
+        },
+        {
+          "id": "b",
+          "text": "R$ 40 y debe llegar a las 13:45."
+        },
+        {
+          "id": "c",
+          "text": "R$ 40 y debe llegar a las 14:15."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Fíjate en el precio que corresponde al convenio y resta los 15 minutos de la hora de la cita.",
+      "explain": "Con convenio paga R$ 40 y debe llegar 15 minutos antes de las 14:00, o sea a las 13:45. Error típico: mezclar el precio particular (R$ 180) con el del convenio o sumar los 15 minutos en vez de restarlos."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "Particular",
+      "pt": "Particular (sin seguro médico)",
+      "note": "«Particular» es la consulta que se paga sin convenio; en Colombia se dice «particular» o «sin seguro». «Convênio» es el seguro médico."
+    },
+    {
+      "id": "s05",
+      "type": "listen",
+      "target": "A doutora Beatriz tem horário na quinta-feira às dez ou na sexta-feira às duas. Pelo convênio, a consulta fica 40 reais.",
+      "prompt": "¿Qué opciones ofrece Marta para la consulta de Rafael?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Jueves a las 14:00 o viernes a las 10:00."
+        },
+        {
+          "id": "b",
+          "text": "Solo viernes a las 14:00."
+        },
+        {
+          "id": "c",
+          "text": "Jueves a las 10:00 o viernes a las 14:00."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Escucha los dos días y las horas que van después de «tem horário».",
+      "explain": "Marta ofrece «quinta-feira às dez» (jueves a las 10:00) o «sexta-feira às duas» (viernes a las 14:00). Error típico: intercambiar los días o las horas; «quinta» es jueves y «sexta» es viernes."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Pode ser na quinta?",
+      "pt": "¿Puede ser el jueves?",
+      "note": "«Pode ser na quinta?» propone un día; «na» se usa con días de la semana: «na quinta», «na sexta»."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "Quanto tempo dura a consulta?",
+      "pt": "¿Cuánto dura la consulta?",
+      "note": "«Dura» viene de «durar»: «quanto tempo dura…?». «Uns vinte minutos» es unos veinte minutos."
+    },
+    {
+      "id": "s08",
+      "type": "order",
+      "pt": "¿Puede ser el viernes a las dos?",
+      "tokens": [
+        "duas",
+        "Pode",
+        "sexta",
+        "ser",
+        "na",
+        "às",
+        "sexta-feira"
+      ],
+      "answers": [
+        [
+          "Pode",
+          "ser",
+          "na",
+          "sexta",
+          "às",
+          "duas"
+        ],
+        [
+          "Pode",
+          "ser",
+          "sexta",
+          "às",
+          "duas"
+        ],
+        [
+          "Pode",
+          "ser",
+          "na",
+          "sexta-feira",
+          "às",
+          "duas"
+        ],
+        [
+          "Pode",
+          "ser",
+          "sexta-feira",
+          "às",
+          "duas"
+        ]
+      ],
+      "hint": "Empieza con «pode ser» y termina con «duas»; puedes decir «na sexta» o «sexta».",
+      "explain": "«Pode ser na sexta às duas?» es la forma más completa; «pode ser sexta às duas?» también es natural en Brasil. Error típico: decir «pode ser na sexta em duas»; la hora lleva «às»: «às duas»."
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "Com 15 minutos de antecedência",
+      "pt": "Con 15 minutos de anticipación",
+      "note": "«Antecedência» es anticipación; «chegar com 15 minutos de antecedência» es llegar 15 minutos antes."
+    },
+    {
+      "id": "s10",
+      "type": "teach",
+      "target": "Marcar por telefone",
+      "pt": "Agendar por teléfono",
+      "note": "«Marcar» aquí es agendar; «por telefone» es por teléfono. «Você pode marcar a consulta por telefone» es puedes agendar la cita por teléfono."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "Escribe en portugués: «¿Cuánto dura la consulta? Tengo que llegar con 15 minutos de anticipación.»",
+      "accepted": [
+        "Quanto tempo dura a consulta? Tenho que chegar com 15 minutos de antecedência.",
+        "Quanto tempo dura a consulta? Preciso chegar com 15 minutos de antecedência.",
+        "Quanto tempo dura a consulta? Tenho de chegar com 15 minutos de antecedência.",
+        "Quanto dura a consulta? Tenho que chegar com 15 minutos de antecedência.",
+        "Quanto dura a consulta? Preciso chegar com 15 minutos de antecedência.",
+        "Quanto dura a consulta? Tenho de chegar com 15 minutos de antecedência.",
+        "Quanto tempo dura a consulta? Tenho que chegar 15 minutos antes.",
+        "Quanto tempo dura a consulta? Preciso chegar 15 minutos antes.",
+        "Quanto tempo dura a consulta? Tenho de chegar 15 minutos antes.",
+        "Quanto dura a consulta? Tenho que chegar 15 minutos antes.",
+        "Quanto dura a consulta? Preciso chegar 15 minutos antes.",
+        "Quanto dura a consulta? Tenho de chegar 15 minutos antes.",
+        "Quanto tempo dura a consulta? Tenho que chegar com quinze minutos de antecedência.",
+        "Quanto tempo dura a consulta? Preciso chegar com quinze minutos de antecedência.",
+        "Quanto tempo dura a consulta? Tenho de chegar com quinze minutos de antecedência.",
+        "Quanto dura a consulta? Tenho que chegar com quinze minutos de antecedência.",
+        "Quanto dura a consulta? Preciso chegar com quinze minutos de antecedência.",
+        "Quanto dura a consulta? Tenho de chegar com quinze minutos de antecedência.",
+        "Quanto tempo dura a consulta? Tenho que chegar quinze minutos antes.",
+        "Quanto tempo dura a consulta? Preciso chegar quinze minutos antes.",
+        "Quanto tempo dura a consulta? Tenho de chegar quinze minutos antes.",
+        "Quanto dura a consulta? Tenho que chegar quinze minutos antes.",
+        "Quanto dura a consulta? Preciso chegar quinze minutos antes.",
+        "Quanto dura a consulta? Tenho de chegar quinze minutos antes.",
+        "Quanto tempo dura a consulta? Eu tenho que chegar com 15 minutos de antecedência.",
+        "Quanto tempo dura a consulta? Eu preciso chegar com 15 minutos de antecedência.",
+        "Quanto dura a consulta? Eu tenho que chegar com 15 minutos de antecedência.",
+        "Quanto dura a consulta? Eu preciso chegar com 15 minutos de antecedência.",
+        "Quanto tempo dura a consulta? Eu tenho que chegar 15 minutos antes.",
+        "Quanto tempo dura a consulta? Eu preciso chegar 15 minutos antes.",
+        "Quanto dura a consulta? Eu tenho que chegar 15 minutos antes.",
+        "Quanto dura a consulta? Eu preciso chegar 15 minutos antes.",
+        "Quanto tempo dura a consulta? Eu tenho que chegar com quinze minutos de antecedência.",
+        "Quanto tempo dura a consulta? Eu preciso chegar com quinze minutos de antecedência.",
+        "Quanto dura a consulta? Eu tenho que chegar com quinze minutos de antecedência.",
+        "Quanto dura a consulta? Eu preciso chegar com quinze minutos de antecedência.",
+        "Quanto tempo dura a consulta? Eu tenho que chegar quinze minutos antes.",
+        "Quanto tempo dura a consulta? Eu preciso chegar quinze minutos antes.",
+        "Quanto dura a consulta? Eu tenho que chegar quinze minutos antes.",
+        "Quanto dura a consulta? Eu preciso chegar quinze minutos antes."
+      ],
+      "hint": "Pregunta la duración con «quanto tempo dura…» y expresa la obligación de llegar antes con «tenho que».",
+      "explain": "«Quanto tempo dura a consulta? Tenho que chegar com 15 minutos de antecedência» es la forma natural; «quanto dura» y «preciso chegar» también se usan. Error típico: decir «15 minutos antes de antecedência»; «de antecedência» ya indica antes."
+    },
+    {
+      "id": "s12",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Tem horário?",
+          "pt": "¿Tienes disponibilidad?"
+        },
+        {
+          "target": "Pode ser na quinta?",
+          "pt": "¿Puede ser el jueves?"
+        },
+        {
+          "target": "Particular",
+          "pt": "Particular (sin seguro médico)"
+        },
+        {
+          "target": "Quanto tempo dura a consulta?",
+          "pt": "¿Cuánto dura la consulta?"
+        },
+        {
+          "target": "Marcar por telefone",
+          "pt": "Agendar por teléfono"
+        }
+      ],
+      "hint": "Relaciona cada expresión con su significado en español.",
+      "explain": "«Tem horário?» pregunta por disponibilidad; «particular» es sin convenio y «marcar por telefone» es agendar por teléfono."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Boa tarde! Queria marcar uma consulta pelo convênio. Tem horário na sexta às duas? Quanto tempo dura a consulta?",
+      "pt": "¡Buenas tardes! Quería agendar una consulta con el seguro médico. ¿Tienes disponibilidad el viernes a las dos? ¿Cuánto dura la consulta?",
+      "hint": "La «qu» de «queria» suena como k, sin la u; la r de «queria» es suave, como en «pero».",
+      "explain": "En «queria», la «qu» suena como k y la u no se pronuncia; la r es suave, como en «pero»."
+    },
+    {
+      "id": "s14",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Pedir cita por teléfono",
+      "body": "Para pedir cita: «tem horário?», «pode ser na quinta?», «pelo convênio» o «particular». Pregunta la duración con «quanto tempo dura a consulta?». Confirma la llegada con «com 15 minutos de antecedência». «Marcar por telefone» es agendar por teléfono."
+    }
+  ]
+}

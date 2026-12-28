@@ -63,7 +63,9 @@ const clauseEnd = /^(?:[^\p{L}\p{M}\p{N}]*$|["'”»)]* *[.,;:!?…])/u;
 // "'s" e "'d" viram uma só palavra: is e would, salvo antes de been, got, better ou particípio.
 // Aceitar as duas leituras aprovaria "She has 20 years old" no lugar de "She's 20 years old".
 // "'ve" só é have como auxiliar: "Can I've a sandwich?" continua errado.
-function expandEnglish(value: string): string[] {
+// Com `nouns`, "'s" depois de qualquer nome é verbo ("The show's sold out"). Só vale para o texto
+// do aluno: no gabarito, "my brother's car" aprovaria "my brother is car".
+function expandEnglish(value: string, nouns = false): string[] {
   const text = value
     .normalize('NFC')
     .toLowerCase()
@@ -77,8 +79,9 @@ function expandEnglish(value: string): string[] {
       const at = word.lastIndexOf("'");
       const base = word.slice(0, at);
       const suffix = word.slice(at);
-      if (last && (suffix === "'ll" || sSubjects.has(base) || dSubjects.has(base))) break;
-      if (suffix === "'s" && sSubjects.has(base)) tail.unshift(suffix);
+      const isNoun = nouns && suffix === "'s" && word !== "let's" && !base.includes("'");
+      if (last && (suffix === "'ll" || isNoun || sSubjects.has(base) || dSubjects.has(base))) break;
+      if (isNoun || (suffix === "'s" && sSubjects.has(base))) tail.unshift(suffix);
       else if (suffix === "'d" && dSubjects.has(base)) tail.unshift(suffix);
       else if (word === "let's") tail.unshift('us');
       else {
@@ -104,8 +107,71 @@ function expandEnglish(value: string): string[] {
     const next = expanded.slice(i + 1).find((item) => !skipped.has(item)) ?? '';
     if (word === "'s") return hasBefore.has(next) ? 'has' : 'is';
     if (word === "'d") return next === 'better' || isPast(next) ? 'had' : 'would';
-    return next === '' || isPast(next) || samePast.has(next) ? 'have' : word;
+    return i === expanded.length - 1 || isPast(next) || samePast.has(next) ? 'have' : word;
   });
+}
+
+const words = (list: string) => new Set(list.split(' '));
+const beforeVerb = words(
+  'não no nao também también tambien já ya nunca siempre sempre nos me te se lo la los las le les lhe o a os as solo sólo só ainda aún aun todavía realmente',
+);
+const firstPerson = new Map([
+  [
+    'es-CO',
+    {
+      pronoun: 'yo',
+      ending: /(o|é|í|aba|ía)$/,
+      verbs: words(
+        'soy estoy voy doy fui vi di he sé hice dije tuve estuve puse quise pude supe vine traje anduve era iba',
+      ),
+      others: words(
+        'hizo dijo tuvo estuvo puso quiso pudo supo vino trajo anduvo esté dé qué cuánto cuándo cómo yo mí',
+      ),
+    },
+  ],
+  [
+    'pt-BR',
+    {
+      pronoun: 'eu',
+      ending: /([^ã]o|i|ava|ia)$/,
+      verbs: words('sou estou vou dou fiz tive estive pude pus quis soube trouxe disse vim era'),
+      others: words('foi vai sai cai dói veio quando quanto aqui ali'),
+    },
+  ],
+]);
+
+// "No, yo puedo ir" é o contrário de "No puedo ir": depois de negação o pronome sempre conta.
+const negation = words('no não nao nunca jamás jamas jamais tampoco nem ni');
+const clauseStart = words(
+  'y e mas pero porque que então entonces cuando quando si aunque embora hoy hoje ayer ontem mañana amanhã ahora agora después depois luego também también siempre sempre ya já',
+);
+
+// Em espanhol e português, "yo" e "eu" são opcionais antes de verbo na primeira pessoa: "Yo quiero
+// ir" vale por "Quiero ir". Só no começo da oração: "Eu pode ir", "No yo puedo" e "Ana y vamos"
+// são erros.
+function dropFirstPerson(value: string, course?: CourseId): string {
+  const rule = firstPerson.get(course ?? '');
+  if (!rule) return normalize(value);
+  const { pronoun, ending, verbs, others } = rule;
+  const text = value
+    .normalize('NFC')
+    .toLowerCase()
+    .replace(/['’‘`´]/g, '');
+  const found = [...text.matchAll(/[\p{L}\p{M}\p{N}]+/gu)];
+  const all = found.map((match) => match[0]);
+  return all
+    .filter((word, i) => {
+      if (word !== pronoun) return true;
+      const previous = found[i - 1];
+      if (previous && negation.has(previous[0])) return true;
+      if (previous && !clauseStart.has(previous[0])) {
+        const gap = text.slice(previous.index + previous[0].length, found[i]!.index);
+        if (!/[.,;:!?]/.test(gap)) return true;
+      }
+      const verb = all.slice(i + 1).find((item) => !beforeVerb.has(item)) ?? '';
+      return !verbs.has(verb) && (others.has(verb) || !ending.test(verb));
+    })
+    .join(' ');
 }
 
 export function gradeText(
@@ -118,12 +184,20 @@ export function gradeText(
     const exact = accepted.find((item) => normalize(item) === given);
     if (exact !== undefined) return { result: 'correct', matched: exact };
     if (course === 'en' || course === 'en-es') {
-      const expanded = expandEnglish(answer).join(' ');
-      const matched = accepted.find((item) => expandEnglish(item).join(' ') === expanded);
+      const expanded = [expandEnglish(answer).join(' '), expandEnglish(answer, true).join(' ')];
+      const matched = accepted.find((item) => expanded.includes(expandEnglish(item).join(' ')));
       if (matched !== undefined) return { result: 'correct', matched };
     }
+    const reduced = dropFirstPerson(answer, course);
+    const matched = accepted.find((item) => dropFirstPerson(item, course) === reduced);
+    if (matched !== undefined) return { result: 'correct', matched };
     const plain = stripAccents(given);
-    const close = accepted.find((item) => stripAccents(normalize(item)) === plain);
+    const plainReduced = stripAccents(reduced);
+    const close = accepted.find(
+      (item) =>
+        stripAccents(normalize(item)) === plain ||
+        stripAccents(dropFirstPerson(item, course)) === plainReduced,
+    );
     if (close !== undefined) return { result: 'accent', matched: close };
   }
   return { result: 'incorrect' };

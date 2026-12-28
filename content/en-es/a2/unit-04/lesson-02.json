@@ -1,0 +1,280 @@
+{
+  "id": "en-es-a2-u04-l02",
+  "unitId": "en-es-a2-u04",
+  "order": 2,
+  "title": "Lo compré hace dos días y ya no funciona",
+  "goal": "Leer un reclamo de compra y contrastar el pasado simple con el presente perfecto.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-es-refund",
+      "target": "refund",
+      "pt": "reembolso, devolución del dinero",
+      "example": "Can I get a refund?",
+      "examplePt": "¿Puedo recibir un reembolso?"
+    },
+    {
+      "id": "en-es-store-credit",
+      "target": "store credit",
+      "pt": "saldo a favor, crédito en la tienda",
+      "example": "I can offer you store credit.",
+      "examplePt": "Puedo ofrecerle saldo a favor."
+    },
+    {
+      "id": "en-es-out-of-stock",
+      "target": "out of stock",
+      "pt": "agotado, sin existencias",
+      "example": "That model is out of stock.",
+      "examplePt": "Ese modelo está agotado."
+    },
+    {
+      "id": "en-es-warranty",
+      "target": "warranty",
+      "pt": "garantía",
+      "example": "It's still under warranty.",
+      "examplePt": "Todavía está en garantía."
+    },
+    {
+      "id": "en-es-already",
+      "target": "already",
+      "pt": "ya",
+      "example": "I've already checked the cable.",
+      "examplePt": "Ya revisé el cable."
+    },
+    {
+      "id": "en-es-yet",
+      "target": "yet",
+      "pt": "todavía, aún",
+      "example": "I haven't opened the box yet.",
+      "examplePt": "Todavía no he abierto la caja."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Empleado",
+          "target": "Hi, how can I help you?",
+          "pt": "Hola, ¿en qué puedo ayudarle?"
+        },
+        {
+          "speaker": "Claudia",
+          "target": "Hi. I bought this coffee maker two days ago, and it doesn't work. I've already checked the cable, but it doesn't turn on.",
+          "pt": "Hola. Compré esta cafetera hace dos días y no funciona. Ya revisé el cable, pero no enciende."
+        },
+        {
+          "speaker": "Empleado",
+          "target": "Do you have the receipt?",
+          "pt": "¿Tiene el recibo?"
+        },
+        {
+          "speaker": "Claudia",
+          "target": "Yes, here it is. It's still under warranty.",
+          "pt": "Sí, aquí está. Todavía está en garantía."
+        },
+        {
+          "speaker": "Empleado",
+          "target": "Let me see. We have the same model in black, but the white one is out of stock. I can exchange it for the black one.",
+          "pt": "Déjeme ver. Tenemos el mismo modelo en negro, pero el blanco está agotado. Puedo cambiarla por la negra."
+        },
+        {
+          "speaker": "Claudia",
+          "target": "I've already had a black one, and I didn't like it. Can I get a refund instead?",
+          "pt": "Ya tuve una negra y no me gustó. ¿Puedo recibir un reembolso mejor?"
+        },
+        {
+          "speaker": "Empleado",
+          "target": "Yes, of course. I haven't processed the refund yet, but it will go back to your card in five business days.",
+          "pt": "Sí, por supuesto. Todavía no he procesado el reembolso, pero volverá a su tarjeta en cinco días hábiles."
+        },
+        {
+          "speaker": "Claudia",
+          "target": "That's fine. Thank you.",
+          "pt": "Está bien. Gracias."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "I bought the coffee maker two days ago.",
+      "pt": "Compré la cafetera hace dos días.",
+      "note": "Con “ago” usas pasado simple: bought, two days ago. No digas “I have bought it two days ago”."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "I've already checked the cable, but it doesn't work.",
+      "pt": "Ya revisé el cable, pero no funciona.",
+      "note": "“Already” y “yet” suelen acompañar el presente perfecto: have/has + participio."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "I haven't opened the box yet. Is the white model out of stock?",
+      "pt": "Todavía no he abierto la caja. ¿El modelo blanco está agotado?",
+      "note": "“Yet” va al final en negativas e interrogativas: not … yet."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "It's still under warranty. I'd like a refund or store credit.",
+      "pt": "Todavía está en garantía. Quisiera un reembolso o saldo a favor.",
+      "note": "“Warranty” es garantía; “refund” es devolución del dinero; “store credit” es saldo a favor."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "I'd like to exchange it, but that model is out of stock.",
+      "pt": "Quisiera cambiarlo, pero ese modelo está agotado.",
+      "note": "“Exchange” es cambiar o canjear; “out of stock” es agotado."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Pasado simple y presente perfecto",
+      "body": "Usa el pasado simple para un momento terminado: “I bought it two days ago”. El presente perfecto destaca un resultado vigente: “I've already checked the cable”, “I haven't opened the box yet”. En inglés americano también se usa el pasado simple con “already” y “yet”."
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "I bought this coffee maker two days ago, and it has already stopped working. I've checked the cable, but it still doesn't turn on. Is it under warranty?",
+      "prompt": "¿Qué le pasa a la cafetera?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nunca ha funcionado desde que la compró."
+        },
+        {
+          "id": "b",
+          "text": "La compró hace dos días y ya dejó de funcionar."
+        },
+        {
+          "id": "c",
+          "text": "La compró hace dos semanas y el cable está roto."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Escucha el tiempo (“two days ago”) y lo que dice después de “already”.",
+      "explain": "La persona compró la cafetera hace dos días y dice que ya dejó de funcionar. No especifica cuánto tiempo funcionó."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "Completa: “I ___ the box ___.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "haven't opened / yet"
+        },
+        {
+          "id": "b",
+          "text": "didn't open / already"
+        },
+        {
+          "id": "c",
+          "text": "haven't opened / already"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Usa un resultado que sigue vigente y una negativa que indica hasta ahora.",
+      "explain": "“I haven't opened the box yet” usa presente perfecto con “yet” al final para decir que todavía no la has abierto; “already” va en afirmativas."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Escribe el empleado: “The white model is ___ right now, but we can order it.” ¿Qué palabra completa mejor?",
+      "options": [
+        {
+          "id": "a",
+          "text": "out of warranty"
+        },
+        {
+          "id": "b",
+          "text": "store credit"
+        },
+        {
+          "id": "c",
+          "text": "out of stock"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Piensa en un modelo que no está disponible en la tienda en este momento.",
+      "explain": "“Out of stock” es agotado, sin existencias; “out of warranty” sería fuera de garantía y “store credit” es saldo a favor."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "Compré la cafetera hace dos días.",
+      "tokens": ["coffee", "I", "days", "maker", "two", "bought", "the", "ago"],
+      "answers": [
+        ["I", "bought", "the", "coffee", "maker", "two", "days", "ago"],
+        ["two", "days", "ago", "I", "bought", "the", "coffee", "maker"]
+      ],
+      "hint": "Empieza con el pronombre y el verbo en pasado; deja el tiempo al final con “ago”.",
+      "explain": "“I bought the coffee maker two days ago” usa pasado simple con “ago”."
+    },
+    {
+      "id": "s12",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "refund",
+          "pt": "reembolso"
+        },
+        {
+          "target": "exchange",
+          "pt": "cambiar"
+        },
+        {
+          "target": "store credit",
+          "pt": "saldo a favor"
+        },
+        {
+          "target": "out of stock",
+          "pt": "agotado"
+        },
+        {
+          "target": "warranty",
+          "pt": "garantía"
+        }
+      ],
+      "hint": "Relaciona las palabras para pedir un cambio o la devolución del dinero.",
+      "explain": "Estas palabras aparecen cuando llevas un producto defectuoso a la tienda."
+    },
+    {
+      "id": "s13",
+      "type": "type",
+      "pt": "Ya revisé el cable y todavía no he abierto la caja.",
+      "accepted": [
+        "I've already checked the cable and I haven't opened the box yet.",
+        "I have already checked the cable and I haven't opened the box yet.",
+        "I've already checked the cable, and I haven't opened the box yet.",
+        "I've already checked the cable and haven't opened the box yet.",
+        "I have already checked the cable and haven't opened the box yet.",
+        "I already checked the cable and I haven't opened the box yet.",
+        "I already checked the cable and haven't opened the box yet.",
+        "I've already checked the cable and I have not opened the box yet.",
+        "I have already checked the cable and I have not opened the box yet.",
+        "I've already checked the cable and have not opened the box yet.",
+        "I have already checked the cable and have not opened the box yet.",
+        "I already checked the cable and I have not opened the box yet.",
+        "I already checked the cable and have not opened the box yet."
+      ],
+      "hint": "Usa presente perfecto con “already” en la primera parte y “yet” al final de la negativa.",
+      "explain": "“I've already checked the cable and I haven't opened the box yet” usa presente perfecto: “already” en la afirmativa y “yet” al final de la negativa. Un error típico es decir “I haven't already opened” o “I didn't opened”."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Hi. I bought this coffee maker two days ago, and it has already stopped working. I've checked the cable, but it doesn't turn on. Is it under warranty? Can I get a refund?",
+      "pt": "Hola. Compré esta cafetera hace dos días y ya dejó de funcionar. Revisé el cable, pero no enciende. ¿Está en garantía? ¿Puedo recibir un reembolso?",
+      "hint": "Di cuándo compraste, qué falla tiene y qué has hecho; luego pregunta por garantía y reembolso.",
+      "explain": "Usas pasado simple con “ago” para la compra, presente perfecto para lo que ya hiciste y preguntas por garantía y reembolso."
+    }
+  ]
+}

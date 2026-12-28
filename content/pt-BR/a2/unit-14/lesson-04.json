@@ -1,0 +1,318 @@
+{
+  "id": "pt-BR-a2-u14-l04",
+  "unitId": "pt-BR-a2-u14",
+  "order": 4,
+  "title": "Misión · Proyecto con plazo y condición",
+  "goal": "Presenta un proyecto nuevo, aclara su plazo y su condición y responde a las preguntas de tu socio.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-BR-v819",
+      "target": "Pretendo abrir uma cafeteria.",
+      "pt": "Pienso abrir una cafetería.",
+      "example": "Pretendo abrir uma cafeteria perto da praça.",
+      "examplePt": "Pienso abrir una cafetería cerca de la plaza."
+    },
+    {
+      "id": "pt-BR-v820",
+      "target": "A ideia é começar pequeno.",
+      "pt": "La idea es empezar pequeño.",
+      "example": "A ideia é começar pequeno e crescer depois.",
+      "examplePt": "La idea es empezar pequeño y crecer después."
+    },
+    {
+      "id": "pt-BR-v822",
+      "target": "Se tudo der certo...",
+      "pt": "Si todo sale bien...",
+      "example": "Se tudo der certo, abrimos em março.",
+      "examplePt": "Si todo sale bien, abrimos en marzo."
+    },
+    {
+      "id": "pt-BR-v825",
+      "target": "Cumprir o prazo",
+      "pt": "Cumplir el plazo",
+      "example": "Precisamos cumprir o prazo da obra.",
+      "examplePt": "Necesitamos cumplir el plazo de la obra."
+    },
+    {
+      "id": "pt-BR-v826",
+      "target": "A não ser que atrase a obra.",
+      "pt": "A menos que se atrase la obra.",
+      "example": "Vamos abrir em março, a não ser que atrase a obra.",
+      "examplePt": "Vamos a abrir en marzo, a menos que se atrase la obra."
+    },
+    {
+      "id": "pt-BR-v828",
+      "target": "Depende do banco aprovar o empréstimo.",
+      "pt": "Depende de que el banco apruebe el préstamo.",
+      "example": "Tudo depende do banco aprovar o empréstimo.",
+      "examplePt": "Todo depende de que el banco apruebe el préstamo."
+    },
+    {
+      "id": "pt-BR-v831",
+      "target": "Qual é o prazo?",
+      "pt": "¿Cuál es el plazo?",
+      "example": "Qual é o prazo para entregar a proposta?",
+      "examplePt": "¿Cuál es el plazo para entregar la propuesta?"
+    },
+    {
+      "id": "pt-BR-v835",
+      "target": "Só se o aluguel couber no orçamento.",
+      "pt": "Solo si el arriendo cabe en el presupuesto.",
+      "example": "Assinamos o contrato só se o aluguel couber no orçamento.",
+      "examplePt": "Firmamos el contrato solo si el arriendo cabe en el presupuesto."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Otávio",
+          "target": "Marina, como está o projeto da padaria?",
+          "pt": "Marina, ¿cómo va el proyecto de la panadería?"
+        },
+        {
+          "speaker": "Marina",
+          "target": "Pretendo abrir uma padaria no centro. A ideia é começar pequeno, com poucas mesas.",
+          "pt": "Pienso abrir una panadería en el centro. La idea es empezar pequeño, con pocas mesas."
+        },
+        {
+          "speaker": "Otávio",
+          "target": "Qual é o prazo?",
+          "pt": "¿Cuál es el plazo?"
+        },
+        {
+          "speaker": "Marina",
+          "target": "Tenho até outubro. Se tudo der certo, abrimos no começo de setembro.",
+          "pt": "Tengo que abrir a más tardar en octubre. Si todo sale bien, abrimos a principios de septiembre."
+        },
+        {
+          "speaker": "Otávio",
+          "target": "E o dinheiro? Vai depender do banco?",
+          "pt": "¿Y el dinero? ¿Va a depender del banco?"
+        },
+        {
+          "speaker": "Marina",
+          "target": "Vai depender do banco aprovar o empréstimo, sim. E preciso cumprir o prazo da reforma.",
+          "pt": "Va a depender de que el banco apruebe el préstamo, sí. Y necesito cumplir el plazo de la remodelación."
+        },
+        {
+          "speaker": "Otávio",
+          "target": "Tem uma condição importante: o banco só aprova se o aluguel couber no orçamento.",
+          "pt": "Hay una condición importante: el banco solo aprueba si el arriendo cabe en el presupuesto."
+        },
+        {
+          "speaker": "Marina",
+          "target": "Eu sei. Vou negociar o aluguel amanhã. A não ser que atrase a obra, abrimos em setembro.",
+          "pt": "Lo sé. Voy a negociar el arriendo mañana. A menos que se atrase la obra, abrimos en septiembre."
+        },
+        {
+          "speaker": "Otávio",
+          "target": "Perfeito. Me manda a proposta e eu reviso hoje.",
+          "pt": "Perfecto. Mándame la propuesta y yo la reviso hoy."
+        },
+        {
+          "speaker": "Marina",
+          "target": "Combinado. Obrigada!",
+          "pt": "De acuerdo. ¡Gracias!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Tenho até outubro. Se tudo der certo, abrimos no começo de setembro.",
+      "prompt": "¿Cuál es el plazo máximo de Marina?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Septiembre."
+        },
+        {
+          "id": "b",
+          "text": "Octubre."
+        },
+        {
+          "id": "c",
+          "text": "Noviembre."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Escucha el mes que va después de «tenho até».",
+      "explain": "«Tenho até outubro» marca el plazo máximo: octubre. Septiembre es cuando espera abrir si todo sale bien, no el plazo máximo."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Quieres explicar que tu proyecto solo sigue si el banco aprueba el préstamo. ¿Qué frase expresa la condición correctamente?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Vai depender do banco aprovar o empréstimo."
+        },
+        {
+          "id": "b",
+          "text": "Vai depender de o banco aprova o empréstimo."
+        },
+        {
+          "id": "c",
+          "text": "Vai depender que o banco aprove o empréstimo."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Fíjate en la preposición y en la forma del verbo después de «depender».",
+      "explain": "En portugués decimos «depender de + infinitivo»: «vai depender do banco aprovar». Las otras opciones mezclan la estructura del español o dejan mal la preposición."
+    },
+    {
+      "id": "s04",
+      "type": "order",
+      "pt": "Si todo sale bien, abrimos en septiembre.",
+      "tokens": [
+        "setembro",
+        "tudo",
+        "em",
+        "abrimos",
+        "Se",
+        "certo",
+        "der"
+      ],
+      "answers": [
+        [
+          "Se",
+          "tudo",
+          "der",
+          "certo",
+          "abrimos",
+          "em",
+          "setembro"
+        ],
+        [
+          "abrimos",
+          "em",
+          "setembro",
+          "Se",
+          "tudo",
+          "der",
+          "certo"
+        ]
+      ],
+      "hint": "Empieza por «Se tudo der certo» o por «abrimos em setembro» y termina con el mes o con la condición.",
+      "explain": "«Se tudo der certo, abrimos em setembro» es si todo sale bien, abrimos en septiembre; la condición también puede ir al final: «abrimos em setembro se tudo der certo»."
+    },
+    {
+      "id": "s05",
+      "type": "type",
+      "pt": "Escribe en portugués: «¿Cuál es el plazo para entregar la propuesta?»",
+      "accepted": [
+        "Qual é o prazo para entregar a proposta?",
+        "Qual o prazo para entregar a proposta?",
+        "Qual é o prazo pra entregar a proposta?",
+        "Qual o prazo pra entregar a proposta?",
+        "Qual é o prazo para a entrega da proposta?",
+        "Qual o prazo para a entrega da proposta?",
+        "Qual é o prazo de entrega da proposta?",
+        "Qual o prazo de entrega da proposta?"
+      ],
+      "hint": "Empieza por «Qual é o prazo» y usa «para entregar».",
+      "explain": "«Qual é o prazo para entregar a proposta?» pregunta el plazo; en portugués también se dice «qual o prazo» sin «é»."
+    },
+    {
+      "id": "s06",
+      "type": "listen",
+      "target": "A não ser que atrase a obra, abrimos em setembro.",
+      "prompt": "¿Qué puede cambiar la fecha de apertura?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Que el arriendo baje."
+        },
+        {
+          "id": "b",
+          "text": "Que el banco apruebe el préstamo."
+        },
+        {
+          "id": "c",
+          "text": "Que la obra se atrase."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Escucha lo que pasa en la oración que empieza con «A não ser que».",
+      "explain": "«A não ser que atrase a obra» es «a menos que se atrase la obra»: solo un atraso en la obra cambiaría la fecha; el arriendo y el préstamo no aparecen en esa frase."
+    },
+    {
+      "id": "s07",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Pretendo abrir uma cafeteria.",
+          "pt": "Pienso abrir una cafetería."
+        },
+        {
+          "target": "Se tudo der certo...",
+          "pt": "Si todo sale bien..."
+        },
+        {
+          "target": "Cumprir o prazo",
+          "pt": "Cumplir el plazo"
+        },
+        {
+          "target": "A não ser que atrase a obra.",
+          "pt": "A menos que se atrase la obra."
+        },
+        {
+          "target": "Só se o aluguel couber no orçamento.",
+          "pt": "Solo si el arriendo cabe en el presupuesto."
+        }
+      ],
+      "hint": "Relaciona cada expresión con su significado en español.",
+      "explain": "«Cumprir o prazo» es cumplir el plazo y «a não ser que atrase a obra» es a menos que se atrase la obra; «só se» marca una condición necesaria."
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "El banco te pide resumir el proyecto en una frase con intención, plazo y condición. ¿Cuál frase lo hace mejor?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pretendo abrir uma padaria em setembro e a ideia é começar pequeno."
+        },
+        {
+          "id": "b",
+          "text": "Pretendo abrir uma padaria até outubro, mas isso depende de o banco aprovar o empréstimo."
+        },
+        {
+          "id": "c",
+          "text": "Pretendo abrir uma padaria e a ideia é começar pequeno."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Busca la frase que trae la intención, la fecha límite y la condición del banco.",
+      "explain": "La segunda incluye la intención («pretendo abrir»), el plazo máximo («até outubro») y la condición («depende de o banco aprovar»). Septiembre es el mes previsto si todo sale bien, no el plazo."
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "Só se o aluguel couber no orçamento.",
+      "pt": "Solo si el arriendo cabe en el presupuesto.",
+      "note": "Repaso: «só se» marca una condición necesaria; «couber» es el futuro de subjuntivo de «caber»."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Repaso: intención, plazo y condición",
+      "body": "La intención va con «pretendo...», «a ideia é...» o «a nossa meta é...». El plazo, con «tenho até...» o «qual é o prazo?». La condición, con «se...», «só se...», «desde que...», «a não ser que...» o «vai depender de...». Recuerda: «depender de + infinitivo»."
+    },
+    {
+      "id": "s11",
+      "type": "speak",
+      "target": "Pretendo abrir uma padaria no centro. Tenho até outubro. Vai depender do banco aprovar o empréstimo.",
+      "pt": "Pienso abrir una panadería en el centro. Tengo que abrir a más tardar en octubre. Va a depender de que el banco apruebe el préstamo.",
+      "hint": "Haz que la o final de «pretendo» y «outubro» suene como u; la nasal de «empréstimo» sale por la nariz.",
+      "explain": "La o final de «pretendo» y «outubro» suena como u; en «empréstimo», la primera sílaba «em» es nasal y el aire sale por la nariz."
+    }
+  ]
+}

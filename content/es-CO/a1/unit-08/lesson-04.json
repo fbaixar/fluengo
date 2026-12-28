@@ -1,0 +1,398 @@
+{
+  "id": "es-co-a1-u08-l04",
+  "unitId": "es-co-a1-u08",
+  "order": 4,
+  "title": "Revisão · Encomenda em Pereira",
+  "goal": "Confira preço e pedido, corrija o que for preciso e combine a retirada.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-co-v185",
+      "target": "¿cuánto cuesta?",
+      "pt": "quanto custa?",
+      "example": "¿Cuánto cuesta este bolígrafo?",
+      "examplePt": "Quanto custa esta caneta?"
+    },
+    {
+      "id": "es-co-v186",
+      "target": "el precio",
+      "pt": "o preço",
+      "example": "¿Cuál es el precio de la agenda?",
+      "examplePt": "Qual é o preço da agenda?"
+    },
+    {
+      "id": "es-co-v191",
+      "target": "la etiqueta",
+      "pt": "a etiqueta",
+      "example": "El precio está en la etiqueta.",
+      "examplePt": "O preço está na etiqueta."
+    },
+    {
+      "id": "es-co-v192",
+      "target": "está mal",
+      "pt": "está errado",
+      "example": "El precio está mal.",
+      "examplePt": "O preço está errado."
+    },
+    {
+      "id": "es-co-v197",
+      "target": "el pedido",
+      "pt": "o pedido",
+      "example": "¿Puedo cambiar el pedido?",
+      "examplePt": "Posso mudar o pedido?"
+    },
+    {
+      "id": "es-co-v200",
+      "target": "¿me lo cambia?",
+      "pt": "você troca isso pra mim?",
+      "example": "¿Me lo cambia, por favor?",
+      "examplePt": "Você troca isso pra mim, por favor?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Vendedora",
+          "target": "Buenos días. ¿Qué le doy?",
+          "pt": "Bom dia. O que você vai querer?"
+        },
+        {
+          "speaker": "Clara",
+          "target": "Busco dos jugos de mora y una arepa sin queso.",
+          "pt": "Estou procurando dois sucos de amora e uma arepa sem queijo."
+        },
+        {
+          "speaker": "Vendedora",
+          "target": "Listo. ¿Algo más?",
+          "pt": "Certo. Mais alguma coisa?"
+        },
+        {
+          "speaker": "Clara",
+          "target": "No, solo eso. ¿Cuánto cuesta?",
+          "pt": "Não, só isso. Quanto custa?"
+        },
+        {
+          "speaker": "Vendedora",
+          "target": "Son seis mil pesos.",
+          "pt": "São seis mil pesos."
+        },
+        {
+          "speaker": "Clara",
+          "target": "Disculpe, la etiqueta dice dos mil por el jugo y mil por la arepa. ¿Me cobra seis mil?",
+          "pt": "Desculpe, a etiqueta diz dois mil pelo suco e mil pela arepa. Está me cobrando seis mil?"
+        },
+        {
+          "speaker": "Vendedora",
+          "target": "Déjeme revisar. Tiene razón, está mal. Son cinco mil pesos.",
+          "pt": "Deixe-me verificar. A senhora tem razão, está errado. São cinco mil pesos."
+        },
+        {
+          "speaker": "Clara",
+          "target": "Entonces la diferencia es de mil pesos. ¿Me puede dar el recibo, por favor?",
+          "pt": "Então a diferença é de mil pesos. Você pode me dar o recibo, por favor?"
+        },
+        {
+          "speaker": "Vendedora",
+          "target": "Con gusto. ¿A qué hora quiere el pedido?",
+          "pt": "Com prazer. A que horas você quer o pedido?"
+        },
+        {
+          "speaker": "Clara",
+          "target": "¿A las cinco y cuarto está listo?",
+          "pt": "Às cinco e quinze está pronto?"
+        },
+        {
+          "speaker": "Vendedora",
+          "target": "Sí, a las cinco y cuarto está listo.",
+          "pt": "Sim, às cinco e quinze está pronto."
+        },
+        {
+          "speaker": "Clara",
+          "target": "¿Puedo cambiar una cosa? En vez de la arepa, quiero un tinto.",
+          "pt": "Posso mudar uma coisa? Em vez da arepa, quero um café."
+        },
+        {
+          "speaker": "Vendedora",
+          "target": "Claro. Un tinto y dos jugos de mora. Son cinco mil pesos.",
+          "pt": "Claro. Um café e dois sucos de amora. São cinco mil pesos."
+        },
+        {
+          "speaker": "Clara",
+          "target": "De acuerdo. Le confirmo a las cuatro. ¡Gracias!",
+          "pt": "Combinado. Eu lhe confirmo às quatro. Obrigada!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "¿cuánto cuesta?",
+          "pt": "quanto custa?"
+        },
+        {
+          "target": "el precio",
+          "pt": "o preço"
+        },
+        {
+          "target": "la etiqueta",
+          "pt": "a etiqueta"
+        },
+        {
+          "target": "está mal",
+          "pt": "está errado"
+        },
+        {
+          "target": "en vez de",
+          "pt": "em vez de"
+        }
+      ],
+      "hint": "Pense no que Clara confere antes de pagar.",
+      "explain": "¿Cuánto cuesta? e el precio falam do valor, la etiqueta mostra o preço impresso, está mal aponta o erro e en vez de substitui um item."
+    },
+    {
+      "id": "s03",
+      "type": "listen",
+      "target": "Este jugo cuesta dos mil pesos. ¿Me cobra seis mil? La etiqueta dice dos mil.",
+      "prompt": "Qual é o problema no preço?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Estão cobrando seis mil pelo suco, mas a etiqueta diz dois mil"
+        },
+        {
+          "id": "b",
+          "text": "A etiqueta diz seis mil, mas estão cobrando dois mil"
+        },
+        {
+          "id": "c",
+          "text": "O suco custa dois mil e a etiqueta diz seis mil"
+        }
+      ],
+      "answerId": "a",
+      "hint": "O valor cobrado é maior que o da etiqueta.",
+      "explain": "¿Me cobra seis mil? mostra o valor na conta; la etiqueta dice dos mil mostra o preço correto."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Você quer trocar a arepa por um tinto. O que diz?",
+      "options": [
+        {
+          "id": "a",
+          "text": "En lugar la arepa, quiero un tinto."
+        },
+        {
+          "id": "b",
+          "text": "En vez de la arepa, quiero un tinto."
+        },
+        {
+          "id": "c",
+          "text": "En vez de la arepa, me cobra un tinto."
+        }
+      ],
+      "answerId": "b",
+      "hint": "A expressão em vez de precisa de de.",
+      "explain": "En vez de la arepa, quiero un tinto troca um item pelo outro. En lugar precisa de de, e me cobra fala de dinheiro."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Desculpe, o pedido está errado. Você troca isso pra mim?",
+      "tokens": [
+        "equivocado",
+        "pedido",
+        "disculpe",
+        "lo",
+        "está",
+        "me",
+        "el",
+        "cambia"
+      ],
+      "answers": [
+        [
+          "disculpe",
+          "el",
+          "pedido",
+          "está",
+          "equivocado",
+          "me",
+          "lo",
+          "cambia"
+        ]
+      ],
+      "hint": "A desculpa abre a frase, e o pedido de troca fica no final.",
+      "explain": "Disculpe, el pedido está equivocado. ¿Me lo cambia? é a ordem mais comum: primeiro a desculpa, depois o problema e, no fim, o pedido de troca."
+    },
+    {
+      "id": "s06",
+      "type": "type",
+      "pt": "A etiqueta diz quatro mil e você me cobra cinco mil.",
+      "accepted": [
+        "La etiqueta dice cuatro mil y me cobra cinco mil.",
+        "La etiqueta dice cuatro mil, pero me cobra cinco mil.",
+        "La etiqueta dice cuatro mil y usted me cobra cinco mil.",
+        "La etiqueta dice cuatro mil, pero usted me cobra cinco mil.",
+        "La etiqueta dice cuatro mil y me cobras cinco mil.",
+        "La etiqueta dice cuatro mil, pero me cobras cinco mil.",
+        "La etiqueta dice cuatro mil y tú me cobras cinco mil.",
+        "La etiqueta dice cuatro mil, pero tú me cobras cinco mil."
+      ],
+      "hint": "Use la etiqueta dice... e me cobra...",
+      "explain": "La etiqueta dice cuatro mil y me cobra cinco mil compara o preço impresso com o valor cobrado. Pero também cabe para contrastar."
+    },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Clara",
+          "target": "¿A qué hora está listo el pedido?",
+          "pt": "A que horas o pedido está pronto?"
+        },
+        {
+          "speaker": "Vendedora",
+          "target": "A las cinco y cuarto. ¿Sigue en pie?",
+          "pt": "Às cinco e quinze. Ainda vale?"
+        },
+        {
+          "speaker": "Clara",
+          "target": "Sí. ¿Nos vemos en la entrada del café?",
+          "pt": "Sim. A gente se vê na entrada do café?"
+        },
+        {
+          "speaker": "Vendedora",
+          "target": "De acuerdo.",
+          "pt": "Combinado."
+        },
+        {
+          "speaker": "Clara",
+          "target": "Le confirmo a las cuatro.",
+          "pt": "Eu lhe confirmo às quatro."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "¿A qué hora está listo el pedido? A las cinco y cuarto. Nos vemos en la entrada del café.",
+      "prompt": "A que horas o pedido fica pronto e onde será o encontro?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Às cinco e quinze, na entrada do café"
+        },
+        {
+          "id": "b",
+          "text": "Às cinco e quarenta e cinco, na entrada do café"
+        },
+        {
+          "id": "c",
+          "text": "Às cinco e quinze, dentro do café"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Y cuarto são quinze minutos depois da hora.",
+      "explain": "A las cinco y cuarto são 5h15, e en la entrada del café é o ponto de encontro."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "A vendedora entrega o pedido com gelo, mas você pediu sem gelo. O que diz?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Disculpe, el pedido está bien. ¿Me lo cambia?"
+        },
+        {
+          "id": "b",
+          "text": "Disculpe, la etiqueta está equivocada. ¿Me lo cambia?"
+        },
+        {
+          "id": "c",
+          "text": "Disculpe, el pedido está equivocado. ¿Me lo cambia, por favor?"
+        }
+      ],
+      "answerId": "c",
+      "hint": "O problema está no pedido entregue, não na etiqueta.",
+      "explain": "El pedido está equivocado aponta que o pedido veio errado, e ¿Me lo cambia, por favor? pede a troca."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Revisar preço e pedido",
+      "body": "Ao conferir a conta, compare a etiqueta com o que a pessoa cobra: La etiqueta dice cuatro mil y me cobra cinco mil. Se o item vier errado, diga el pedido está equivocado e peça ¿me lo cambia? Para trocar, use en vez de. Se o preço estiver errado, peça ¿me lo puede revisar?."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "A diferença é de mil pesos.",
+      "tokens": [
+        "de",
+        "pesos",
+        "la",
+        "es",
+        "mil",
+        "diferencia"
+      ],
+      "answers": [
+        [
+          "la",
+          "diferencia",
+          "es",
+          "de",
+          "mil",
+          "pesos"
+        ],
+        [
+          "es",
+          "de",
+          "mil",
+          "pesos",
+          "la",
+          "diferencia"
+        ]
+      ],
+      "hint": "La diferencia é o sujeito; es de mil pesos completa a frase.",
+      "explain": "La diferencia es de mil pesos é a ordem mais comum. Também é possível começar pelo valor: es de mil pesos la diferencia."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "O pedido está errado. Você troca isso pra mim, por favor?",
+      "accepted": [
+        "El pedido está equivocado. ¿Me lo cambia, por favor?",
+        "El pedido está mal. ¿Me lo cambia, por favor?",
+        "El pedido está equivocado. ¿Me lo cambia?",
+        "El pedido está mal. ¿Me lo cambia?",
+        "El pedido está equivocado. ¿Me lo cambias, por favor?",
+        "El pedido está mal. ¿Me lo cambias, por favor?",
+        "El pedido está equivocado. ¿Me lo cambias?",
+        "El pedido está mal. ¿Me lo cambias?"
+      ],
+      "hint": "Use está equivocado ou está mal e peça a troca.",
+      "explain": "El pedido está equivocado mostra o erro, e ¿Me lo cambia, por favor? pede a troca com cortesia."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Na loja ou na feira",
+      "body": "Na Colômbia, disculpe, perdón e con gusto aparecem o tempo todo em compras. Se o preço estiver errado, é natural apontar a etiqueta e pedir a revisão com calma: La etiqueta dice cuatro mil. Tiene razón soa bem para reconhecer o engano."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Disculpe, la etiqueta dice cuatro mil y me cobra cinco mil. ¿Me lo puede revisar?",
+      "pt": "Desculpe, a etiqueta diz quatro mil e você me cobra cinco mil. Você pode revisar isso pra mim?",
+      "hint": "Diga os dois valores com calma e peça a revisão no final.",
+      "explain": "La etiqueta dice... y me cobra... mostra a diferença de preço, e ¿Me lo puede revisar? pede que confiram a conta antes de pagar."
+    }
+  ]
+}

@@ -1,0 +1,275 @@
+{
+  "id": "en-a1-u08-l02",
+  "unitId": "en-a1-u08",
+  "order": 2,
+  "title": "Conferindo o preço",
+  "goal": "Perguntar o preço total, conferir o troco e entender a conta.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-how-much-is-that",
+      "target": "how much is that?",
+      "pt": "quanto custa isso? (apontando)",
+      "example": "How much is that coffee?",
+      "examplePt": "Quanto custa aquele café?"
+    },
+    {
+      "id": "en-total",
+      "target": "total",
+      "pt": "total",
+      "example": "What's the total?",
+      "examplePt": "Qual é o total?"
+    },
+    {
+      "id": "en-receipt",
+      "target": "receipt",
+      "pt": "recibo, comprovante",
+      "example": "Can I have the receipt?",
+      "examplePt": "Posso ter o recibo?"
+    },
+    {
+      "id": "en-change",
+      "target": "change",
+      "pt": "troco",
+      "example": "Here is your change.",
+      "examplePt": "Aqui está o seu troco."
+    },
+    {
+      "id": "en-thats-too-much",
+      "target": "that's too much",
+      "pt": "isso é caro demais, isso é demais",
+      "example": "Twenty dollars? That's too much.",
+      "examplePt": "Vinte dólares? Isso é demais."
+    },
+    {
+      "id": "en-there-is-a-mistake",
+      "target": "there is a mistake",
+      "pt": "há um erro, tem um erro",
+      "example": "Excuse me, there is a mistake on the check.",
+      "examplePt": "Com licença, tem um erro na conta."
+    },
+    {
+      "id": "en-i-think",
+      "target": "I think",
+      "pt": "eu acho que",
+      "example": "I think the total is fifteen dollars.",
+      "examplePt": "Eu acho que o total é quinze dólares."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "How much is that sandwich?",
+      "pt": "Quanto custa aquele sanduíche?",
+      "note": "“How much is that?” aponta para o item. Para algo já mencionado, use “How much is it?”."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "What's the total?",
+      "pt": "Qual é o total?",
+      "note": "“Total” é o valor de tudo junto."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "Twenty dollars? That's too much.",
+      "pt": "Vinte dólares? Isso é demais.",
+      "note": "Use “that's too much” quando o preço parece alto demais."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "I think there is a mistake on the check.",
+      "pt": "Eu acho que tem um erro na conta.",
+      "note": "“I think” suaviza a reclamação, e “there is a mistake” aponta o erro."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Can I have the receipt, please?",
+      "pt": "Posso ter o recibo, por favor?",
+      "note": "“Receipt” é recibo ou comprovante. O “p” não se pronuncia."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "This, that e it",
+      "body": "“How much is this?” aponta para algo perto; “How much is that?” aponta para algo mais longe; “How much is it?” pergunta de algo já conhecido. O preço se responde com “It's…” ou “That's…”"
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Receipt e change",
+      "body": "Em “receipt”, o “p” é mudo: soa “ri-SIT”. Em “change”, o final tem som de “j”, como em “jacket”: “tcheindj”. O “a” é o mesmo de “wait”."
+    },
+    {
+      "id": "s08",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Atendente",
+          "target": "That's fifteen dollars.",
+          "pt": "São quinze dólares."
+        },
+        {
+          "speaker": "Rui",
+          "target": "Fifteen? How much is the coffee?",
+          "pt": "Quinze? Quanto custa o café?"
+        },
+        {
+          "speaker": "Atendente",
+          "target": "The coffee is four dollars, and the sandwich is eleven.",
+          "pt": "O café é quatro dólares, e o sanduíche é onze."
+        },
+        {
+          "speaker": "Rui",
+          "target": "I think there is a mistake. I didn't order a sandwich.",
+          "pt": "Eu acho que tem um erro. Eu não pedi um sanduíche."
+        },
+        {
+          "speaker": "Atendente",
+          "target": "Sorry! The total is four dollars.",
+          "pt": "Desculpe! O total é quatro dólares."
+        },
+        {
+          "speaker": "Rui",
+          "target": "Here you are. Can I have the receipt, please?",
+          "pt": "Aqui está. Posso ter o recibo, por favor?"
+        },
+        {
+          "speaker": "Atendente",
+          "target": "Sure. Here is your change.",
+          "pt": "Claro. Aqui está o seu troco."
+        },
+        {
+          "speaker": "Rui",
+          "target": "Thank you.",
+          "pt": "Obrigado."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Here is your change: five dollars.",
+      "prompt": "O que o atendente entrega?",
+      "options": [
+        {
+          "id": "a",
+          "text": "O troco de cinco dólares."
+        },
+        {
+          "id": "b",
+          "text": "O recibo de cinco dólares."
+        },
+        {
+          "id": "c",
+          "text": "O troco de quinze dólares."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ouça o valor e a palavra “change”.",
+      "explain": "“Change” é troco, e “five dollars” é cinco dólares."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Você aponta para um sanduíche longe e quer saber o preço. O que pergunta?",
+      "options": [
+        {
+          "id": "a",
+          "text": "How much is this?"
+        },
+        {
+          "id": "b",
+          "text": "How much is that?"
+        },
+        {
+          "id": "c",
+          "text": "How many is that?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Para algo mais longe, use o demonstrativo “that”.",
+      "explain": "“How much is that?” pergunta o preço de algo que está mais longe."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "Você achou o preço alto demais. Complete a frase “Wait, this is twenty dollars. That's ___!”",
+      "options": [
+        {
+          "id": "a",
+          "text": "cheap"
+        },
+        {
+          "id": "b",
+          "text": "on time"
+        },
+        {
+          "id": "c",
+          "text": "too much"
+        }
+      ],
+      "answerId": "c",
+      "hint": "O preço parece alto demais.",
+      "explain": "“That's too much” diz que o valor é demais."
+    },
+    {
+      "id": "s12",
+      "type": "order",
+      "pt": "Eu acho que tem um erro na conta.",
+      "tokens": [
+        "think",
+        "check",
+        "a",
+        "there",
+        "on",
+        "i",
+        "is",
+        "mistake",
+        "the"
+      ],
+      "answers": [
+        [
+          "i",
+          "think",
+          "there",
+          "is",
+          "a",
+          "mistake",
+          "on",
+          "the",
+          "check"
+        ]
+      ],
+      "hint": "Comece com “I think” e use “there is” para apontar o erro.",
+      "explain": "A ordem é “I think there is a mistake on the check”."
+    },
+    {
+      "id": "s13",
+      "type": "type",
+      "pt": "Qual é o total?",
+      "accepted": [
+        "What's the total?",
+        "What is the total?",
+        "How much is the total?"
+      ],
+      "hint": "Pergunte pelo valor de tudo junto.",
+      "explain": "“What's the total?” pergunta o valor total e usa a contração de “what is”."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Excuse me, I think there is a mistake. What's the total?",
+      "pt": "Com licença, eu acho que tem um erro. Qual é o total?",
+      "hint": "Fale “Excuse me” com educação e dê força a “mistake” e a “total”.",
+      "explain": "Você chama a atenção e confere o valor com calma."
+    }
+  ]
+}

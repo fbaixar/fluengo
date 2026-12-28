@@ -1,6 +1,7 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { sampleSteps } from '@fluengo/contracts/fixtures';
 import type { Story as ContractStory } from '@fluengo/contracts';
 import type { PlacementBank } from '@fluengo/contracts/placement-bank';
@@ -106,6 +107,13 @@ describe('content:check', () => {
 
   it('passa com conteúdo válido', () => {
     expect(check(validFiles())).toEqual({ files: 3, errors: [] });
+  });
+
+  it('mantém os cursos atuais válidos', () => {
+    const root = fileURLToPath(new URL('../../../content', import.meta.url));
+    const report = checkContent(root);
+    expect(report.files).toBeGreaterThan(0);
+    expect(report.errors).toEqual([]);
   });
 
   it('passa com lição de revisão que só repete vocabulário', () => {
@@ -732,5 +740,185 @@ describe('content:check dependente do idioma do curso', () => {
     };
     checkPlacement(bank, course, (reason) => void errors.push(reason));
     expect(errors).toEqual([expect.stringContaining('a tela já mostra')]);
+  });
+});
+
+describe('content:check de A2', () => {
+  const twoDigits = (n: number) => String(n).padStart(2, '0');
+  const a2Words = (group: number) => Array.from({ length: 5 }, (_, i) => `a2word${group}${i}`);
+
+  function a2Files(
+    levels: string[] = ['pre-a1', 'a1', 'a2'],
+    unitNumber = 1,
+    lessonCount = 4,
+  ): Record<string, unknown> {
+    const code = twoDigits(unitNumber);
+    const unitId = `en-a2-u${code}`;
+    const dir = `en/a2/unit-${code}`;
+    const lessonIds = Array.from(
+      { length: lessonCount },
+      (_, i) => `${unitId}-l${twoDigits(i + 1)}`,
+    );
+    const files: Record<string, unknown> = {
+      'en/course.json': {
+        id: 'en',
+        title: 'Inglês',
+        from: 'pt-BR',
+        locale: 'en-US',
+        levels,
+      },
+      [`${dir}/unit.json`]: {
+        id: unitId,
+        course: 'en',
+        level: 'a2',
+        order: unitNumber,
+        title: 'Mudança de planos',
+        goal: 'Entender mudança de horário.',
+        lessons: lessonIds,
+      },
+    };
+    lessonIds.forEach((id, i) => {
+      const n = i + 1;
+      const isReview = lessonCount > 1 && n === lessonCount;
+      files[`${dir}/lesson-${twoDigits(n)}.json`] = lesson(n, {
+        id,
+        unitId,
+        order: n,
+        vocabulary: isReview ? [] : vocabulary(a2Words(i)),
+        steps: steps(),
+      });
+    });
+    return files;
+  }
+
+  const a2Story = (): Json => ({
+    id: 'en-story-mudanca',
+    course: 'en',
+    level: 'a2',
+    fromUnitId: 'en-a2-u01',
+    title: { target: 'The change', pt: 'A mudança' },
+    summary: 'Ana avisa que o encontro mudou.',
+    minutes: 10,
+    review: 'draft',
+    characters: [{ id: 'ana', name: 'Ana', role: 'Amiga' }],
+    glossary: [{ target: 'meeting', pt: 'encontro' }],
+    scenes: [
+      {
+        id: 'c01',
+        lines: [
+          {
+            speaker: 'narration',
+            target: 'Ana calls about the meeting.',
+            pt: 'Ana liga sobre o encontro.',
+          },
+          { speaker: 'ana', target: 'The meeting changed.', pt: 'O encontro mudou.' },
+        ],
+        question: { ...sampleSteps.choose, id: 's01' },
+      },
+    ],
+  });
+
+  const a2Bank = (): Json => ({
+    course: 'en',
+    review: 'draft',
+    bands: [
+      {
+        level: 'a2',
+        startLessonId: 'en-a2-u01-l01',
+        questions: [1, 2, 3, 4, 5, 6].map((n) => ({
+          questionId: `en-q${n}`,
+          unitId: 'en-a2-u01',
+          prompt: `Pergunta ${n}`,
+          options: [
+            { id: 'a', text: 'x' },
+            { id: 'b', text: 'y' },
+            { id: 'c', text: 'z' },
+          ],
+          answerId: ['a', 'b', 'c'][n % 3],
+        })),
+      },
+    ],
+  });
+
+  it('passa com unidade A2 de quatro lições e mantém Pré-A1 e A1', () => {
+    expect(check(a2Files())).toEqual({ files: 6, errors: [] });
+  });
+
+  it('recusa título de unidade repetido no curso', () => {
+    const files = { ...a2Files(), ...a2Files(undefined, 2) };
+    expect(check(files).errors).toContainEqual({
+      file: 'en/a2/unit-02/unit.json',
+      reason: 'title: "Mudança de planos" já é o título de en-a2-u01',
+    });
+  });
+
+  it('recusa unidade A2 quando o curso não declara A2', () => {
+    const { errors } = check(a2Files(['pre-a1', 'a1']));
+    expect(errors).toContainEqual({
+      file: 'en/a2/unit-01/unit.json',
+      reason: expect.stringContaining('não está em levels'),
+    });
+  });
+
+  it('aceita história de A2 e recusa tempo acima do limite', () => {
+    const files = a2Files(['a2']);
+    const story = a2Story();
+    files['en/stories/mudanca.json'] = story;
+    expect(check(files)).toEqual({ files: 7, errors: [] });
+    const late = structuredClone(story) as Json;
+    late.minutes = 11;
+    files['en/stories/mudanca.json'] = late;
+    expect(check(files).errors).toContainEqual({
+      file: 'en/stories/mudanca.json',
+      reason: expect.stringContaining('minutes'),
+    });
+  });
+
+  it('aceita faixa A2 no teste de nível', () => {
+    const files = a2Files(['a2']);
+    files['en/placement.json'] = a2Bank();
+    expect(check(files)).toEqual({ files: 7, errors: [] });
+  });
+
+  it('recusa B1 em arquivo, curso, história e teste de nível', () => {
+    const b1Path = { ...a2Files(), 'en/b1/unit-01/unit.json': {} };
+    expect(check(b1Path).errors).toContainEqual({
+      file: 'en/b1/unit-01/unit.json',
+      reason: expect.stringContaining('caminho'),
+    });
+
+    const b1Course = a2Files(['pre-a1', 'a1', 'a2', 'b1']);
+    expect(
+      check(b1Course).errors.some((e) => e.file === 'en/course.json' && /levels/.test(e.reason)),
+    ).toBe(true);
+
+    const files = a2Files(['a2']);
+    const story = a2Story();
+    story.level = 'b1';
+    files['en/stories/mudanca.json'] = story;
+    expect(check(files).errors).toContainEqual({
+      file: 'en/stories/mudanca.json',
+      reason: expect.stringContaining('level'),
+    });
+
+    const bankFiles = a2Files(['a2']);
+    const bank = a2Bank();
+    ((bank.bands as Json[])[0] as Json).level = 'b1';
+    bankFiles['en/placement.json'] = bank;
+    expect(check(bankFiles).errors).toContainEqual({
+      file: 'en/placement.json',
+      reason: expect.stringContaining('level'),
+    });
+  });
+
+  it('recusa mais de quatro lições por unidade e unidade além da 15ª', () => {
+    expect(check(a2Files(['pre-a1', 'a1', 'a2'], 1, 5)).errors).toContainEqual({
+      file: 'en/a2/unit-01/unit.json',
+      reason: expect.stringContaining('no máximo 4 lições'),
+    });
+    expect(check(a2Files(['pre-a1', 'a1', 'a2'], 16, 4)).errors).toContainEqual({
+      file: 'en/a2/unit-16/unit.json',
+      reason: expect.stringContaining('no máximo 15 unidades'),
+    });
   });
 });

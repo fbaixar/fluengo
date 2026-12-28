@@ -1,0 +1,330 @@
+{
+  "id": "en-a2-u08-l04",
+  "unitId": "en-a2-u08",
+  "order": 4,
+  "title": "Revisão: o aviso mudou",
+  "goal": "Entender um aviso com novo prazo, pedir esclarecimento e confirmar a entrega, revendo mudança de planos e comparação.",
+  "minutes": 7,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-notice",
+      "target": "notice",
+      "pt": "aviso, comunicado",
+      "example": "There is a notice on the classroom door.",
+      "examplePt": "Tem um aviso na porta da sala de aula."
+    },
+    {
+      "id": "en-deadline",
+      "target": "deadline",
+      "pt": "prazo (final)",
+      "example": "The deadline is Friday at noon.",
+      "examplePt": "O prazo é sexta ao meio-dia."
+    },
+    {
+      "id": "en-assignment",
+      "target": "assignment",
+      "pt": "trabalho, tarefa (de curso)",
+      "example": "The assignment is due on Monday.",
+      "examplePt": "O trabalho deve ser entregue na segunda."
+    },
+    {
+      "id": "en-due",
+      "target": "due",
+      "pt": "prazo de entrega, deve ser entregue",
+      "example": "The report is due on Friday.",
+      "examplePt": "O relatório deve ser entregue na sexta."
+    },
+    {
+      "id": "en-hand-in",
+      "target": "hand in",
+      "pt": "entregar (trabalho)",
+      "example": "You can hand in the assignment online.",
+      "examplePt": "Você pode entregar o trabalho on-line."
+    },
+    {
+      "id": "en-extension",
+      "target": "extension",
+      "pt": "prorrogação (de prazo)",
+      "example": "Can I ask for an extension?",
+      "examplePt": "Posso pedir uma prorrogação?"
+    },
+    {
+      "id": "en-sign-up",
+      "target": "sign up",
+      "pt": "inscrever-se",
+      "example": "You need to sign up for the course by Monday.",
+      "examplePt": "Você precisa se inscrever no curso até segunda."
+    },
+    {
+      "id": "en-instructions",
+      "target": "instructions",
+      "pt": "instruções",
+      "example": "The instructions are on the course website.",
+      "examplePt": "As instruções estão no site do curso."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Lara",
+          "target": "Professor Viana, I read the notice about the change of plans.",
+          "pt": "Professor Viana, li o aviso sobre a mudança de planos."
+        },
+        {
+          "speaker": "Professor Viana",
+          "target": "Great. The quiz is rescheduled to Monday at ten.",
+          "pt": "Ótimo. A prova curta foi remarcada para segunda às dez."
+        },
+        {
+          "speaker": "Lara",
+          "target": "I have a class on Monday morning. Is there any other time?",
+          "pt": "Tenho aula na segunda de manhã. Tem outro horário?"
+        },
+        {
+          "speaker": "Professor Viana",
+          "target": "You can take the quiz on Tuesday at two. Does that work for you?",
+          "pt": "Você pode fazer a prova curta na terça às duas. Fica bem para você?"
+        },
+        {
+          "speaker": "Lara",
+          "target": "Yes, Tuesday works for me. What do I need to do in advance?",
+          "pt": "Sim, terça fica bem para mim. O que eu preciso fazer com antecedência?"
+        },
+        {
+          "speaker": "Professor Viana",
+          "target": "Read the instructions on the website and sign up by Friday.",
+          "pt": "Leia as instruções no site e se inscreva até sexta."
+        },
+        {
+          "speaker": "Lara",
+          "target": "OK. And when is the assignment due?",
+          "pt": "Tudo bem. E quando o trabalho deve ser entregue?"
+        },
+        {
+          "speaker": "Professor Viana",
+          "target": "The assignment is due on Wednesday at noon. You can hand it in online.",
+          "pt": "O trabalho deve ser entregue na quarta ao meio-dia. Você pode entregá-lo on-line."
+        },
+        {
+          "speaker": "Lara",
+          "target": "Great. Thank you!",
+          "pt": "Ótimo. Obrigada!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Attention, students. There is a change of plans. The quiz is rescheduled to Monday at ten. If you can't come, send a message by Friday and sign up for the quiz on Tuesday at two. The assignment is still due on Wednesday at noon.",
+      "prompt": "O que mudou no aviso?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A prova foi remarcada para segunda às dez; quem não puder deve avisar até sexta e se inscrever para terça às duas; o trabalho continua para quarta ao meio-dia."
+        },
+        {
+          "id": "b",
+          "text": "A prova foi remarcada para terça às duas; quem não puder deve avisar até sexta; o trabalho passou para segunda ao meio-dia."
+        },
+        {
+          "id": "c",
+          "text": "A prova foi remarcada para segunda às dez; quem não puder deve avisar até quarta; o trabalho continua para terça ao meio-dia."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ouça o novo horário da prova e o prazo do trabalho.",
+      "explain": "“Rescheduled to Monday at ten”, “send a message by Friday” e “due on Wednesday at noon”."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Há duas turmas: a da manhã é mais barata; a da noite fica mais perto do seu trabalho. Você prefere a da noite. Qual frase justifica a escolha?",
+      "options": [
+        {
+          "id": "a",
+          "text": "I prefer the morning class because it is cheaper."
+        },
+        {
+          "id": "b",
+          "text": "I prefer the night class because it is closer to my work."
+        },
+        {
+          "id": "c",
+          "text": "The night class is more expensive than the morning class."
+        }
+      ],
+      "answerId": "b",
+      "hint": "A escolha é a turma da noite e o motivo é a proximidade do trabalho.",
+      "explain": "“I prefer the night class because it is closer to my work” justifica com o comparativo “closer”."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Complete: “The assignment is due ___ Wednesday ___ noon.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "on / at"
+        },
+        {
+          "id": "b",
+          "text": "at / on"
+        },
+        {
+          "id": "c",
+          "text": "in / at"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Dia da semana pede uma preposição; hora pede outra.",
+      "explain": "“On” vai com dias da semana (“on Wednesday”) e “at” com horas (“at noon”)."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "A prova curta foi remarcada para segunda às dez.",
+      "tokens": [
+        "quiz",
+        "ten",
+        "is",
+        "rescheduled",
+        "monday",
+        "to",
+        "the",
+        "at"
+      ],
+      "answers": [
+        [
+          "the",
+          "quiz",
+          "is",
+          "rescheduled",
+          "to",
+          "monday",
+          "at",
+          "ten"
+        ]
+      ],
+      "hint": "Use “is rescheduled to” + dia + “at” + hora.",
+      "explain": "A ordem é “The quiz is rescheduled to Monday” + “at ten”."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "Por favor, envie suas perguntas com antecedência.",
+      "tokens": [
+        "questions",
+        "advance",
+        "please",
+        "your",
+        "in",
+        "send"
+      ],
+      "answers": [
+        [
+          "please",
+          "send",
+          "your",
+          "questions",
+          "in",
+          "advance"
+        ],
+        [
+          "send",
+          "your",
+          "questions",
+          "in",
+          "advance",
+          "please"
+        ]
+      ],
+      "hint": "Use “in advance” no fim da frase.",
+      "explain": "A ordem é “Please send your questions” + “in advance”."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "O trabalho deve ser entregue na quarta-feira ao meio-dia.",
+      "accepted": [
+        "The assignment is due on Wednesday at noon.",
+        "The assignment is due Wednesday at noon.",
+        "The assignment is due at noon on Wednesday.",
+        "The assignment must be handed in on Wednesday at noon.",
+        "The assignment must be handed in Wednesday at noon.",
+        "The assignment must be handed in at noon on Wednesday.",
+        "The assignment has to be handed in on Wednesday at noon.",
+        "The assignment has to be handed in Wednesday at noon.",
+        "The assignment has to be handed in at noon on Wednesday."
+      ],
+      "hint": "Use “is due” e a data completa com dia e hora.",
+      "explain": "“The assignment is due on Wednesday at noon” diz a data de entrega."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "Você precisa se inscrever até sexta.",
+      "accepted": [
+        "You need to sign up by Friday.",
+        "You have to sign up by Friday.",
+        "You need to register by Friday.",
+        "You have to register by Friday."
+      ],
+      "hint": "Use o verbo de inscrição e “by” com o dia.",
+      "explain": "“You need to sign up by Friday” usa “by” para o prazo."
+    },
+    {
+      "id": "s09",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "notice",
+          "pt": "aviso"
+        },
+        {
+          "target": "deadline",
+          "pt": "prazo"
+        },
+        {
+          "target": "hand in",
+          "pt": "entregar"
+        },
+        {
+          "target": "extension",
+          "pt": "prorrogação"
+        },
+        {
+          "target": "sign up",
+          "pt": "inscrever-se"
+        }
+      ],
+      "hint": "Ligue cada palavra ao sentido no aviso.",
+      "explain": "Essas palavras aparecem ao entender um aviso e pedir esclarecimento."
+    },
+    {
+      "id": "s10",
+      "type": "speak",
+      "target": "There is a change of plans. The quiz is rescheduled to Monday at ten. Could you clarify the due date for the assignment?",
+      "pt": "Houve uma mudança de planos. A prova curta foi remarcada para segunda às dez. Você poderia esclarecer a data de entrega do trabalho?",
+      "hint": "Diga a mudança e faça o pedido de esclarecimento com educação.",
+      "explain": "Você anuncia a mudança e pede esclarecimento sobre o prazo."
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Entender o aviso e perguntar",
+      "body": "Procure no aviso o prazo (“due on Friday”), o que entregar (“hand in the assignment”) e o que fazer antes (“sign up by Monday”). Se algo não ficar claro, pergunte: “Could you clarify the due date?” ou “Does that mean the quiz is on Monday?”."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Sons do aviso",
+      "body": "Repita “deadline”, “due date” e “assignment”. Em “deadline”, a força fica em “DED”: DED-lain. Em “due date”, “due” soa como “du” ou “dju”; “date” rima com “late”. Em “assignment”, a força fica em “SAIN”: e-SSAIN-ment."
+    }
+  ]
+}

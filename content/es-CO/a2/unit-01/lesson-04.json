@@ -1,0 +1,375 @@
+{
+  "id": "es-co-a2-u01-l04",
+  "unitId": "es-co-a2-u01",
+  "order": 4,
+  "title": "Revisão · Reunião remarcada",
+  "goal": "Extraia motivo e novo horário de um áudio e confirme a mudança.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-co-v241",
+      "target": "se me dañó el carro",
+      "pt": "meu carro deu problema",
+      "example": "Se me dañó el carro y no puedo salir.",
+      "examplePt": "Meu carro deu problema e não posso sair."
+    },
+    {
+      "id": "es-co-v242",
+      "target": "me toca trabajar",
+      "pt": "tenho que trabalhar",
+      "example": "Me toca trabajar el sábado.",
+      "examplePt": "Tenho que trabalhar no sábado."
+    },
+    {
+      "id": "es-co-v243",
+      "target": "un imprevisto",
+      "pt": "um imprevisto",
+      "example": "No puedo ir por un imprevisto.",
+      "examplePt": "Não posso ir por um imprevisto."
+    },
+    {
+      "id": "es-co-v244",
+      "target": "¿lo pasamos para…?",
+      "pt": "passamos para…?",
+      "example": "¿Lo pasamos para el domingo?",
+      "examplePt": "Passamos para domingo?"
+    },
+    {
+      "id": "es-co-v245",
+      "target": "de la tarde",
+      "pt": "da tarde",
+      "example": "Nos vemos a las cuatro de la tarde.",
+      "examplePt": "A gente se vê às quatro da tarde."
+    },
+    {
+      "id": "es-co-v256",
+      "target": "disculpa las molestias",
+      "pt": "desculpa o incômodo",
+      "example": "Disculpa las molestias, no puedo ir.",
+      "examplePt": "Desculpa o incômodo, não posso ir."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Rosa",
+          "target": "Hola, Pedro. ¿Sigue en pie la reunión del sábado a las nueve en la oficina?",
+          "pt": "Oi, Pedro. A reunião de sábado às nove no escritório ainda vale?"
+        },
+        {
+          "speaker": "Pedro",
+          "target": "Hola, Rosa. Lo siento, se me dañó el carro y me toca trabajar hasta las once. Es un imprevisto. Disculpa las molestias.",
+          "pt": "Oi, Rosa. Sinto muito, meu carro deu problema e tenho que trabalhar até as onze. É um imprevisto. Desculpa o incômodo."
+        },
+        {
+          "speaker": "Rosa",
+          "target": "Entiendo. ¿Lo pasamos para el domingo?",
+          "pt": "Entendo. Passamos para domingo?"
+        },
+        {
+          "speaker": "Pedro",
+          "target": "Sí, ¿te sirve el domingo a las dos de la tarde?",
+          "pt": "Sim, domingo às duas da tarde fica bem para você?"
+        },
+        {
+          "speaker": "Rosa",
+          "target": "Me sirve, pero primero tengo que ir a la casa de mi mamá. ¿Lo pasamos para las tres de la tarde?",
+          "pt": "Fica bem para mim, mas primeiro tenho que ir à casa da minha mãe. Passamos para as três da tarde?"
+        },
+        {
+          "speaker": "Pedro",
+          "target": "Perfecto. Así que nos vemos el domingo a las tres de la tarde en la oficina.",
+          "pt": "Perfeito. Então a gente se vê domingo às três da tarde no escritório."
+        },
+        {
+          "speaker": "Rosa",
+          "target": "Listo. Te confirmo mañana. ¡Gracias!",
+          "pt": "Certo. Eu te confirmo amanhã. Obrigada!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "se me dañó el carro",
+          "pt": "meu carro deu problema"
+        },
+        {
+          "target": "me toca trabajar",
+          "pt": "tenho que trabalhar"
+        },
+        {
+          "target": "un imprevisto",
+          "pt": "um imprevisto"
+        },
+        {
+          "target": "de la tarde",
+          "pt": "da tarde"
+        },
+        {
+          "target": "disculpa las molestias",
+          "pt": "desculpa o incômodo"
+        }
+      ],
+      "hint": "Pense nos motivos de Pedro e na nova proposta de Rosa.",
+      "explain": "Se me dañó el carro y me toca trabajar são os motivos; um imprevisto resume a situação; de la tarde marca a hora; disculpa las molestias pede desculpas."
+    },
+    {
+      "id": "s03",
+      "type": "listen",
+      "target": "Hola, Rosa. Se me dañó el carro y me toca trabajar hasta las once. Es un imprevisto. ¿Lo pasamos para el domingo a las tres de la tarde?",
+      "prompt": "Qual é o motivo da mudança e o novo horário proposto?",
+      "options": [
+        {
+          "id": "a",
+          "text": "O carro deu problema e ele tem que trabalhar até as onze; domingo às três da tarde"
+        },
+        {
+          "id": "b",
+          "text": "O carro deu problema e ele tem que trabalhar até as onze; domingo às duas da tarde"
+        },
+        {
+          "id": "c",
+          "text": "Surgiu uma viagem de trabalho; domingo às três da tarde"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Confira o horário depois de a las tres e o motivo após se me dañó.",
+      "explain": "Se me dañó el carro y me toca trabajar hasta las once são os motivos, e el domingo a las tres de la tarde é o novo horário."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Você precisa pedir desculpas pelo incômodo e propor domingo às três da tarde. Qual frase mantém esses detalhes?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Disculpa las molestias. ¿Lo pasamos para el sábado a las tres de la tarde?"
+        },
+        {
+          "id": "b",
+          "text": "Disculpa las molestias. ¿Lo pasamos para el domingo a las tres de la tarde?"
+        },
+        {
+          "id": "c",
+          "text": "Disculpa las molestias. ¿Lo pasamos para el domingo a las once de la mañana?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Confira o dia e a hora na proposta.",
+      "explain": "El domingo a las tres de la tarde é a proposta correta. As outras opções trocam o dia ou a hora."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Desculpe o incômodo. Tenho que trabalhar e o carro deu problema.",
+      "tokens": [
+        "dañó",
+        "molestias",
+        "toca",
+        "las",
+        "se",
+        "trabajar",
+        "me",
+        "el",
+        "disculpa",
+        "carro",
+        "me",
+        "y"
+      ],
+      "answers": [
+        [
+          "disculpa",
+          "las",
+          "molestias",
+          "me",
+          "toca",
+          "trabajar",
+          "y",
+          "se",
+          "me",
+          "dañó",
+          "el",
+          "carro"
+        ],
+        [
+          "se",
+          "me",
+          "dañó",
+          "el",
+          "carro",
+          "y",
+          "me",
+          "toca",
+          "trabajar",
+          "disculpa",
+          "las",
+          "molestias"
+        ]
+      ],
+      "hint": "Disculpa las molestias pode abrir ou fechar; os dois verbos têm me.",
+      "explain": "Disculpa las molestias abre a desculpa, seguida de me toca trabajar y se me dañó el carro. Também é natural inverter as duas frases."
+    },
+    {
+      "id": "s06",
+      "type": "type",
+      "pt": "Não posso no sábado porque tenho que trabalhar. Então passamos para domingo?",
+      "accepted": [
+        "No puedo el sábado porque me toca trabajar. ¿Lo pasamos para el domingo?",
+        "No puedo el sábado porque me toca trabajar, así que ¿lo pasamos para el domingo?",
+        "No puedo el sábado porque me toca trabajar. Así que ¿lo pasamos para el domingo?",
+        "No puedo el sábado porque me toca trabajar; así que, ¿lo pasamos para el domingo?",
+        "No puedo el sábado porque me toca trabajar. Entonces, ¿lo pasamos para el domingo?",
+        "No puedo el sábado porque tengo que trabajar. ¿Lo pasamos para el domingo?",
+        "No puedo el sábado porque tengo que trabajar, así que ¿lo pasamos para el domingo?",
+        "No puedo el sábado porque tengo que trabajar. Entonces, ¿lo pasamos para el domingo?"
+      ],
+      "hint": "Comece com no puedo, explique com porque e proponha com ¿lo pasamos para...?",
+      "explain": "Porque me toca trabajar explica o motivo; ¿Lo pasamos para el domingo? faz a proposta de mudança."
+    },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Rosa",
+          "target": "Pedro, ¿el domingo a las tres sigue en pie?",
+          "pt": "Pedro, domingo às três ainda vale?"
+        },
+        {
+          "speaker": "Pedro",
+          "target": "Sí. Primero voy al taller y después paso por la oficina.",
+          "pt": "Sim. Primeiro vou à oficina e depois passo no escritório."
+        },
+        {
+          "speaker": "Rosa",
+          "target": "Perfecto. Te espero en la entrada a las tres de la tarde.",
+          "pt": "Perfeito. Eu te espero na entrada às três da tarde."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "Sí. Primero voy al taller y después paso por la oficina.",
+      "prompt": "Em que ordem Pedro vai fazer as coisas?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Primeiro a oficina, depois o escritório"
+        },
+        {
+          "id": "b",
+          "text": "Primeiro o escritório, depois a oficina"
+        },
+        {
+          "id": "c",
+          "text": "Só vai ao escritório de manhã"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Primero marca a primeira ação; después marca a seguinte.",
+      "explain": "Primero voy al taller y después paso por la oficina mostram a ordem: primeiro a oficina, depois o escritório."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "Você quer confirmar a reunião de domingo às três da tarde. O que diz?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Perfecto. Nos vemos el sábado a las tres de la tarde."
+        },
+        {
+          "id": "b",
+          "text": "Perfecto. Nos vemos el domingo a las once de la mañana."
+        },
+        {
+          "id": "c",
+          "text": "Perfecto. Nos vemos el domingo a las tres de la tarde."
+        }
+      ],
+      "answerId": "c",
+      "hint": "O combinado final é domingo às três da tarde.",
+      "explain": "El domingo a las tres de la tarde mantém o dia e a hora do combinado final."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Reagendar em uma mensagem",
+      "body": "Uma mensagem para mudar um plano tem quatro partes: o pedido (te escribo para cambiar la fecha), o motivo (porque se me dañó el carro), a desculpa (disculpa las molestias) e a nova proposta (¿lo pasamos para el domingo?)."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "Primeiro falo com minha mãe e depois confirmo domingo.",
+      "tokens": [
+        "domingo",
+        "después",
+        "mamá",
+        "hablo",
+        "primero",
+        "confirmo",
+        "con",
+        "mi",
+        "el",
+        "y"
+      ],
+      "answers": [
+        [
+          "primero",
+          "hablo",
+          "con",
+          "mi",
+          "mamá",
+          "y",
+          "después",
+          "confirmo",
+          "el",
+          "domingo"
+        ]
+      ],
+      "hint": "Comece com primero e deixe después para a segunda ação.",
+      "explain": "Primero hablo con mi mamá y después confirmo el domingo ordena as duas etapas."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Primeiro tenho que trabalhar; além disso, o carro deu problema. Por isso não posso.",
+      "accepted": [
+        "Primero me toca trabajar; además, se me dañó el carro. Así que no puedo.",
+        "Primero tengo que trabajar; además, se me dañó el carro. Así que no puedo.",
+        "Primero me toca trabajar y además se me dañó el carro. Así que no puedo.",
+        "Primero tengo que trabajar y además se me dañó el carro. Así que no puedo.",
+        "Primero me toca trabajar; además, se me dañó el carro. Por eso no puedo.",
+        "Primero tengo que trabajar; además, se me dañó el carro. Por eso no puedo.",
+        "Primero me toca trabajar y además se me dañó el carro. Por eso no puedo.",
+        "Primero tengo que trabajar y además se me dañó el carro. Por eso no puedo."
+      ],
+      "hint": "Use primero, además e así que.",
+      "explain": "Primero e además juntam os dois problemas, e así que no puedo mostra a consequência."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Responder a um áudio",
+      "body": "Ao responder a um áudio que muda um plano, repita a data, a hora e o lugar para evitar dúvidas: Entonces nos vemos el domingo a las tres de la tarde en la oficina. Assim, se houver um mal-entendido, ele aparece logo."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Disculpa las molestias. Se me dañó el carro y me toca trabajar. ¿Lo pasamos para el domingo a las tres de la tarde?",
+      "pt": "Desculpa o incômodo. Meu carro deu problema e tenho que trabalhar. Passamos para domingo às três da tarde?",
+      "hint": "Peça desculpas no começo, explique o motivo e proponha o novo horário.",
+      "explain": "Disculpa las molestias suaviza a mudança, os motivos vêm antes e ¿Lo pasamos para...? propõe o novo combinado."
+    }
+  ]
+}

@@ -1,0 +1,386 @@
+{
+  "id": "pt-BR-a2-u06-l04",
+  "unitId": "pt-BR-a2-u06",
+  "order": 4,
+  "title": "Misión · La cita de doña Lúcia",
+  "goal": "Llama a la clínica para agendar una cita para otra persona: narra sus síntomas, avisa una alergia y confirma día, hora y anticipación.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-BR-v719",
+      "target": "Há três dias",
+      "pt": "Desde hace tres días",
+      "example": "Estou com tosse seca há três dias.",
+      "examplePt": "Tengo tos seca desde hace tres días."
+    },
+    {
+      "id": "pt-BR-v720",
+      "target": "Tosse seca",
+      "pt": "Tos seca",
+      "example": "Comecei com tosse seca na segunda-feira.",
+      "examplePt": "Empecé con tos seca el lunes."
+    },
+    {
+      "id": "pt-BR-v724",
+      "target": "Piora à noite",
+      "pt": "Empeora en la noche",
+      "example": "A tosse piora à noite.",
+      "examplePt": "La tos empeora en la noche."
+    },
+    {
+      "id": "pt-BR-v725",
+      "target": "Tem horário?",
+      "pt": "¿Tienes disponibilidad?",
+      "example": "Boa tarde! Tem horário para sexta-feira?",
+      "examplePt": "¡Buenas tardes! ¿Tienes disponibilidad para el viernes?"
+    },
+    {
+      "id": "pt-BR-v726",
+      "target": "Pode ser na quinta?",
+      "pt": "¿Puede ser el jueves?",
+      "example": "Pode ser na quinta às dez?",
+      "examplePt": "¿Puede ser el jueves a las diez?"
+    },
+    {
+      "id": "pt-BR-v728",
+      "target": "Quanto tempo dura a consulta?",
+      "pt": "¿Cuánto dura la consulta?",
+      "example": "Quanto tempo dura a consulta? Uns vinte minutos.",
+      "examplePt": "¿Cuánto dura la consulta? Unos veinte minutos."
+    },
+    {
+      "id": "pt-BR-v729",
+      "target": "Com 15 minutos de antecedência",
+      "pt": "Con 15 minutos de anticipación",
+      "example": "Por favor, chegue com 15 minutos de antecedência.",
+      "examplePt": "Por favor, llega con 15 minutos de anticipación."
+    },
+    {
+      "id": "pt-BR-v730",
+      "target": "Marcar por telefone",
+      "pt": "Agendar por teléfono",
+      "example": "Você pode marcar a consulta por telefone.",
+      "examplePt": "Puedes agendar la cita por teléfono."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Paulo",
+          "target": "Clínica Vida Plena, bom dia! Paulo falando.",
+          "pt": "Clínica Vida Plena, ¡buenos días! Habla Paulo."
+        },
+        {
+          "speaker": "Camila",
+          "target": "Bom dia! Eu queria marcar uma consulta para a minha mãe. Ela está com tosse seca e dor de garganta há três dias, e a tosse piora à noite.",
+          "pt": "¡Buenos días! Quisiera agendar una consulta para mi mamá. Ella tiene tos seca y dolor de garganta desde hace tres días, y la tos empeora en la noche."
+        },
+        {
+          "speaker": "Paulo",
+          "target": "Entendi. A doutora Beatriz tem horário na quinta-feira às três da tarde ou na sexta-feira às nove da manhã. Qual fica melhor?",
+          "pt": "Entendido. La doctora Beatriz tiene disponibilidad el jueves a las tres de la tarde o el viernes a las nueve de la mañana. ¿Cuál te queda mejor?"
+        },
+        {
+          "speaker": "Camila",
+          "target": "Na quinta às três eu trabalho. Pode ser na sexta às nove?",
+          "pt": "El jueves a las tres estoy trabajando. ¿Puede ser el viernes a las nueve?"
+        },
+        {
+          "speaker": "Paulo",
+          "target": "Pode, sim. Pelo convênio, a consulta fica 40 reais. E qual é o nome completo da sua mãe?",
+          "pt": "Sí, se puede. Con el seguro médico, la consulta cuesta 40 reales. ¿Y cuál es el nombre completo de tu mamá?"
+        },
+        {
+          "speaker": "Camila",
+          "target": "Lúcia Ferreira. Só uma coisa importante: ela tem alergia a dipirona.",
+          "pt": "Lúcia Ferreira. Solo algo importante: ella tiene alergia a la dipirona."
+        },
+        {
+          "speaker": "Paulo",
+          "target": "Vou anotar aqui: alergia a medicamento, dipirona. A consulta dura uns vinte minutos e ela precisa chegar com 15 minutos de antecedência, às 8h45.",
+          "pt": "Lo voy a anotar aquí: alergia a medicamentos, dipirona. La consulta dura unos veinte minutos y ella debe llegar con 15 minutos de anticipación, a las 8:45."
+        },
+        {
+          "speaker": "Camila",
+          "target": "Perfeito. Então fica sexta-feira às nove, com chegada às 8h45, pelo convênio, certo?",
+          "pt": "Perfecto. Entonces queda el viernes a las nueve, con llegada a las 8:45 y con el seguro médico, ¿cierto?"
+        },
+        {
+          "speaker": "Paulo",
+          "target": "Isso mesmo. Fica confirmado. Até sexta!",
+          "pt": "Así es. Queda confirmado. ¡Hasta el viernes!"
+        },
+        {
+          "speaker": "Camila",
+          "target": "Obrigada, Paulo!",
+          "pt": "¡Gracias, Paulo!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Ela está com tosse seca e dor de garganta há três dias, e a tosse piora à noite.",
+      "prompt": "¿Qué síntomas tiene la madre de Camila?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tos seca y dolor de garganta desde hace tres días; empeora en la noche."
+        },
+        {
+          "id": "b",
+          "text": "Fiebre y falta de aire desde ayer."
+        },
+        {
+          "id": "c",
+          "text": "Dolor de cabeza desde hace una semana."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha los síntomas y el tiempo que va después de «há».",
+      "explain": "Camila dice «tosse seca e dor de garganta há três dias» y que «piora à noite»; no menciona fiebre ni falta de aire. Error típico: confundir «dor de garganta» con «dor de cabeça» (dolor de cabeza)."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "Há três dias",
+      "pt": "Desde hace tres días",
+      "note": "Repaso: «há três dias» indica la duración; «desde terça-feira» indica el punto de inicio."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Lúcia tiene alergia a la dipirona. ¿Qué frase avisa esto a la recepcionista?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ela não gosta de dipirona."
+        },
+        {
+          "id": "b",
+          "text": "Ela tem alergia a dipirona."
+        },
+        {
+          "id": "c",
+          "text": "Ela toma dipirona todo dia."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Busca la frase que dice que la dipirona le hace daño a Lúcia.",
+      "explain": "«Ela tem alergia a dipirona» avisa una alergia real; «não gosta» solo habla de preferencia y «toma todo dia» sería peligroso y no avisa nada. Error típico: usar «ela não gosta» cuando hay una alergia a medicamento."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "¿Puede ser el viernes a las nueve de la mañana? Tengo que llegar con 15 minutos de anticipación.",
+      "tokens": [
+        "antecedência",
+        "Pode",
+        "nove",
+        "ser",
+        "Tenho",
+        "manhã",
+        "na",
+        "às",
+        "com",
+        "chegar",
+        "sexta",
+        "da",
+        "que",
+        "15",
+        "minutos",
+        "de"
+      ],
+      "answers": [
+        [
+          "Pode",
+          "ser",
+          "na",
+          "sexta",
+          "às",
+          "nove",
+          "da",
+          "manhã",
+          "Tenho",
+          "que",
+          "chegar",
+          "com",
+          "15",
+          "minutos",
+          "de",
+          "antecedência"
+        ],
+        [
+          "Pode",
+          "ser",
+          "sexta",
+          "às",
+          "nove",
+          "da",
+          "manhã",
+          "Tenho",
+          "que",
+          "chegar",
+          "com",
+          "15",
+          "minutos",
+          "de",
+          "antecedência"
+        ]
+      ],
+      "hint": "Empieza con «pode ser» y termina con «antecedência».",
+      "explain": "«Pode ser na sexta às nove da manhã? Tenho que chegar com 15 minutos de antecedência» es la forma natural; «pode ser sexta» también se oye. Error típico: decir «pode ser na sexta em nove»; la hora lleva «às»."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Com 15 minutos de antecedência",
+      "pt": "Con 15 minutos de anticipación",
+      "note": "Repaso: «com 15 minutos de antecedência» es con 15 minutos de anticipación; llegar antes de la hora."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Escribe en portugués: «¿Cuánto dura la consulta? Prefiero agendar por teléfono.»",
+      "accepted": [
+        "Quanto tempo dura a consulta? Prefiro marcar por telefone.",
+        "Quanto tempo dura a consulta? Prefiro agendar por telefone.",
+        "Quanto tempo dura a consulta? Prefiro marcar pelo telefone.",
+        "Quanto tempo dura a consulta? Prefiro agendar pelo telefone.",
+        "Quanto tempo dura a consulta? Prefiro marcar a consulta por telefone.",
+        "Quanto tempo dura a consulta? Prefiro agendar a consulta por telefone.",
+        "Quanto tempo dura a consulta? Prefiro marcar a consulta pelo telefone.",
+        "Quanto tempo dura a consulta? Prefiro agendar a consulta pelo telefone.",
+        "Quanto tempo dura a consulta? Eu prefiro marcar por telefone.",
+        "Quanto tempo dura a consulta? Eu prefiro agendar por telefone.",
+        "Quanto tempo dura a consulta? Eu prefiro marcar pelo telefone.",
+        "Quanto tempo dura a consulta? Eu prefiro agendar pelo telefone.",
+        "Quanto tempo dura a consulta? Eu prefiro marcar a consulta por telefone.",
+        "Quanto tempo dura a consulta? Eu prefiro agendar a consulta por telefone.",
+        "Quanto tempo dura a consulta? Eu prefiro marcar a consulta pelo telefone.",
+        "Quanto tempo dura a consulta? Eu prefiro agendar a consulta pelo telefone.",
+        "Quanto dura a consulta? Prefiro marcar por telefone.",
+        "Quanto dura a consulta? Prefiro agendar por telefone.",
+        "Quanto dura a consulta? Prefiro marcar pelo telefone.",
+        "Quanto dura a consulta? Prefiro agendar pelo telefone.",
+        "Quanto dura a consulta? Prefiro marcar a consulta por telefone.",
+        "Quanto dura a consulta? Prefiro agendar a consulta por telefone.",
+        "Quanto dura a consulta? Prefiro marcar a consulta pelo telefone.",
+        "Quanto dura a consulta? Prefiro agendar a consulta pelo telefone.",
+        "Quanto dura a consulta? Eu prefiro marcar por telefone.",
+        "Quanto dura a consulta? Eu prefiro agendar por telefone.",
+        "Quanto dura a consulta? Eu prefiro marcar pelo telefone.",
+        "Quanto dura a consulta? Eu prefiro agendar pelo telefone.",
+        "Quanto dura a consulta? Eu prefiro marcar a consulta por telefone.",
+        "Quanto dura a consulta? Eu prefiro agendar a consulta por telefone.",
+        "Quanto dura a consulta? Eu prefiro marcar a consulta pelo telefone.",
+        "Quanto dura a consulta? Eu prefiro agendar a consulta pelo telefone.",
+        "Quanto tempo a consulta dura? Prefiro marcar por telefone.",
+        "Quanto tempo a consulta dura? Prefiro agendar por telefone.",
+        "Quanto tempo a consulta dura? Eu prefiro marcar por telefone.",
+        "Quanto tempo a consulta dura? Eu prefiro agendar por telefone."
+      ],
+      "hint": "Pregunta la duración y luego di que prefieres agendar por teléfono; puedes usar «prefiro» + infinitivo.",
+      "explain": "«Quanto tempo dura a consulta? Prefiro marcar por telefone» es lo más natural; «agendar por telefone» también es correcto en Brasil. Error típico: decir «prefiro de marcar»; «prefiro» va directo con el infinitivo."
+    },
+    {
+      "id": "s08",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Tosse seca",
+          "pt": "Tos seca"
+        },
+        {
+          "target": "Piora à noite",
+          "pt": "Empeora en la noche"
+        },
+        {
+          "target": "Tem horário?",
+          "pt": "¿Tienes disponibilidad?"
+        },
+        {
+          "target": "Quanto tempo dura a consulta?",
+          "pt": "¿Cuánto dura la consulta?"
+        },
+        {
+          "target": "Se piorar, volte",
+          "pt": "Si empeora, regresa"
+        }
+      ],
+      "hint": "Relaciona cada expresión con su significado en español.",
+      "explain": "«Tosse seca» es tos seca; «tem horário?» pregunta por disponibilidad y «se piorar, volte» es si empeora, regresa."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "A consulta dura uns vinte minutos e ela precisa chegar com 15 minutos de antecedência, às 8h45. Pelo convênio, fica 40 reais.",
+      "prompt": "¿Cuánto dura, cuándo debe llegar y cuánto cuesta la consulta?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dura 20 minutos, debe llegar a las 9:00 y cuesta R$ 40."
+        },
+        {
+          "id": "b",
+          "text": "Dura 15 minutos, debe llegar a las 8:45 y cuesta R$ 180."
+        },
+        {
+          "id": "c",
+          "text": "Dura 20 minutos, debe llegar a las 8:45 y cuesta R$ 40."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Escucha los minutos de duración, la hora de llegada y el precio que va después de «pelo convênio».",
+      "explain": "La consulta dura unos veinte minutos, llega 15 minutos antes de las 9:00 (8:45) y cuesta R$ 40 con el convenio. Error típico: confundir la duración (20 minutos) con la anticipación (15 minutos) o mezclar el precio particular con el del convenio."
+    },
+    {
+      "id": "s10",
+      "type": "teach",
+      "target": "Particular",
+      "pt": "Particular (sin seguro médico)",
+      "note": "Repaso: «particular» es sin convenio; con convenio la consulta cuesta menos."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "Al final de la llamada, Camila repite los datos para confirmar. ¿Cuál frase confirma todo correctamente?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Então fica na sexta às nove da manhã, pelo convênio. Ela chega às 8h45, certo?"
+        },
+        {
+          "id": "b",
+          "text": "Então fica na quinta às três da tarde, pelo convênio. Ela chega às 14h45, certo?"
+        },
+        {
+          "id": "c",
+          "text": "Então fica na sexta às nove da manhã, particular, e custa 180 reais, certo?"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Verifica día, hora, tipo de consulta y hora de llegada antes de elegir.",
+      "explain": "La cita es el viernes a las 9:00, con convenio y llegada de la madre a las 8:45; la b cambia el día (jueves a las 3) y la c confunde convenio con particular y el precio. Error típico: confirmar de memoria sin revisar día, hora, seguro y precio."
+    },
+    {
+      "id": "s12",
+      "type": "speak",
+      "target": "Boa tarde! Queria marcar uma consulta para a minha mãe. Ela está com tosse seca e dor de garganta há três dias. Pode ser na sexta às nove?",
+      "pt": "¡Buenas tardes! Quería agendar una consulta para mi mamá. Ella tiene tos seca y dolor de garganta desde hace tres días. ¿Puede ser el viernes a las nueve?",
+      "hint": "Haz suave la r de «queria» como en «pero»; pronuncia la «x» de «sexta» como una s y haz nasal el diptongo final de «mãe».",
+      "explain": "La r de «queria» es suave como en «pero»; la «x» de «sexta» suena como s y «mãe» termina en un diptongo nasal."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Repaso: síntomas y cita",
+      "body": "Para narrar: «estou com tosse seca há três dias», «dói quando engulo», «piora à noite». Para agendar: «tem horário?», «pode ser na quinta?», «quanto tempo dura a consulta?». «Pelo convênio» es con el seguro; «com 15 minutos de antecedência» es llegar antes."
+    }
+  ]
+}

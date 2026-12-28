@@ -1,0 +1,347 @@
+{
+  "id": "en-a2-u09-l04",
+  "unitId": "en-a2-u09",
+  "order": 4,
+  "title": "Revisão: o programa de sábado",
+  "goal": "Comparar planos de lazer e recusar um convite com gentileza, revendo mudança de planos e comparação.",
+  "minutes": 7,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-plans",
+      "target": "plans",
+      "pt": "planos",
+      "example": "Do you have plans for Saturday?",
+      "examplePt": "Você tem planos para sábado?"
+    },
+    {
+      "id": "en-hang-out",
+      "target": "hang out",
+      "pt": "sair, passar um tempo (juntos)",
+      "example": "Do you want to hang out at the park?",
+      "examplePt": "Você quer passar um tempo no parque?"
+    },
+    {
+      "id": "en-concert",
+      "target": "concert",
+      "pt": "show, concerto",
+      "example": "There is a concert in the park on Sunday.",
+      "examplePt": "Tem um show no parque no domingo."
+    },
+    {
+      "id": "en-museum",
+      "target": "museum",
+      "pt": "museu",
+      "example": "The museum is free on Sundays.",
+      "examplePt": "O museu é grátis aos domingos."
+    },
+    {
+      "id": "en-crowded",
+      "target": "crowded",
+      "pt": "cheio, lotado",
+      "example": "The mall is crowded on Saturdays.",
+      "examplePt": "O shopping fica cheio aos sábados."
+    },
+    {
+      "id": "en-sold-out",
+      "target": "sold out",
+      "pt": "esgotado",
+      "example": "The concert is sold out.",
+      "examplePt": "O show está esgotado."
+    },
+    {
+      "id": "en-get-together",
+      "target": "get together",
+      "pt": "se reunir, combinar de se ver",
+      "example": "Do you want to get together on Saturday?",
+      "examplePt": "Você quer combinar de se ver no sábado?"
+    },
+    {
+      "id": "en-stay-in",
+      "target": "stay in",
+      "pt": "ficar em casa",
+      "example": "I prefer to stay in on Friday.",
+      "examplePt": "Prefiro ficar em casa na sexta."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Cacá",
+          "target": "Heitor, there is a change of plans for Saturday.",
+          "pt": "Heitor, tem uma mudança de planos para sábado."
+        },
+        {
+          "speaker": "Heitor",
+          "target": "What happened?",
+          "pt": "O que aconteceu?"
+        },
+        {
+          "speaker": "Cacá",
+          "target": "The concert in the park is rescheduled to Sunday at five.",
+          "pt": "O show no parque foi remarcado para domingo às cinco."
+        },
+        {
+          "speaker": "Heitor",
+          "target": "OK. And what can we do on Saturday?",
+          "pt": "Tudo bem. E o que podemos fazer no sábado?"
+        },
+        {
+          "speaker": "Cacá",
+          "target": "There is a free event at the museum at six, but it is more crowded than the concert.",
+          "pt": "Tem um evento grátis no museu às seis, mas fica mais cheio do que o show."
+        },
+        {
+          "speaker": "Heitor",
+          "target": "I prefer the concert because it is outdoors and relaxing. On Saturday, let's take a walk in the park and stay in at night.",
+          "pt": "Eu prefiro o show porque é ao ar livre e relaxante. No sábado, vamos dar um passeio no parque e ficar em casa à noite."
+        },
+        {
+          "speaker": "Cacá",
+          "target": "Great idea. The park is quiet on Saturday morning.",
+          "pt": "Boa ideia. O parque fica tranquilo no sábado de manhã."
+        },
+        {
+          "speaker": "Heitor",
+          "target": "Perfect. Let's meet at ten at the park entrance.",
+          "pt": "Perfeito. Vamos nos encontrar às dez na entrada do parque."
+        },
+        {
+          "speaker": "Cacá",
+          "target": "See you on Saturday!",
+          "pt": "Até sábado!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Hi, Heitor. This is Cacá. There is a change of plans. The concert in the park is rescheduled to Sunday at five. On Saturday, there is a free event at the museum at six, but it is more crowded than the park. I prefer to take a walk in the park at ten and stay in at night. Please let me know by Friday.",
+      "prompt": "O que mudou e qual é o plano para sábado?",
+      "options": [
+        {
+          "id": "a",
+          "text": "O show foi remarcado para domingo às cinco; no sábado, eles vão caminhar no parque às dez e ficar em casa à noite."
+        },
+        {
+          "id": "b",
+          "text": "O show foi remarcado para sábado às cinco; no sábado, eles vão ao museu às dez e ficam em casa à noite."
+        },
+        {
+          "id": "c",
+          "text": "O show foi remarcado para domingo às dez; no sábado, eles vão caminhar no parque às cinco e ficar em casa."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ouça o novo dia e a hora do show, depois o plano de sábado.",
+      "explain": "“Concert is rescheduled to Sunday at five”, “take a walk in the park at ten” e “stay in at night”."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Você tem duas opções para sábado: o show é mais caro; o museu é mais barato, mas fica mais cheio. Você prefere o show. Qual frase justifica a escolha?",
+      "options": [
+        {
+          "id": "a",
+          "text": "I prefer the show because the museum is more crowded."
+        },
+        {
+          "id": "b",
+          "text": "I prefer the museum because it is cheaper."
+        },
+        {
+          "id": "c",
+          "text": "The show is cheaper than the museum."
+        }
+      ],
+      "answerId": "a",
+      "hint": "A escolha é o show e o motivo é o museu ser mais cheio.",
+      "explain": "“I prefer the show because the museum is more crowded” escolhe o show e justifica com o comparativo."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Complete o aviso: “The concert is rescheduled ___ Sunday ___ five.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "at / to"
+        },
+        {
+          "id": "b",
+          "text": "to / at"
+        },
+        {
+          "id": "c",
+          "text": "on / at"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Use “rescheduled to” para o novo dia e “at” para a hora.",
+      "explain": "“Rescheduled to Sunday at five” diz para quando o show foi remarcado."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "O show no parque foi remarcado para domingo às cinco.",
+      "tokens": [
+        "park",
+        "five",
+        "rescheduled",
+        "the",
+        "sunday",
+        "concert",
+        "to",
+        "at",
+        "in",
+        "is",
+        "the"
+      ],
+      "answers": [
+        [
+          "the",
+          "concert",
+          "in",
+          "the",
+          "park",
+          "is",
+          "rescheduled",
+          "to",
+          "sunday",
+          "at",
+          "five"
+        ]
+      ],
+      "hint": "Use “is rescheduled to” + dia + “at” + hora.",
+      "explain": "A ordem é “The concert in the park is rescheduled to Sunday” + “at five”."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "Eu adoraria, mas não curto lugares cheios.",
+      "tokens": [
+        "I'd",
+        "into",
+        "but",
+        "places",
+        "love",
+        "crowded",
+        "to",
+        "I'm",
+        "not"
+      ],
+      "answers": [
+        [
+          "I'd",
+          "love",
+          "to",
+          "but",
+          "I'm",
+          "not",
+          "into",
+          "crowded",
+          "places"
+        ]
+      ],
+      "hint": "Comece com “I'd love to, but” e use “not into”.",
+      "explain": "A ordem é “I'd love to, but I'm not into crowded places”."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Prefiro ficar em casa no sábado à noite.",
+      "accepted": [
+        "I prefer to stay in on Saturday night.",
+        "I prefer to stay in Saturday night.",
+        "I prefer staying in on Saturday night.",
+        "I prefer staying in Saturday night.",
+        "I prefer to stay home on Saturday night.",
+        "I prefer to stay home Saturday night.",
+        "I prefer to stay at home on Saturday night.",
+        "I prefer to stay at home Saturday night.",
+        "I prefer staying home on Saturday night.",
+        "I prefer staying home Saturday night.",
+        "I prefer staying at home on Saturday night.",
+        "I prefer staying at home Saturday night.",
+        "I'd rather stay in on Saturday night.",
+        "I'd rather stay in Saturday night.",
+        "I'd rather stay home on Saturday night.",
+        "I'd rather stay home Saturday night.",
+        "I'd rather stay at home on Saturday night.",
+        "I'd rather stay at home Saturday night.",
+        "I would rather stay in on Saturday night.",
+        "I would rather stay in Saturday night.",
+        "I would rather stay home on Saturday night.",
+        "I would rather stay home Saturday night.",
+        "I would rather stay at home on Saturday night.",
+        "I would rather stay at home Saturday night."
+      ],
+      "hint": "Use “stay in” com o dia e o período.",
+      "explain": "“I prefer to stay in on Saturday night” diz que você prefere ficar em casa."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "O show está esgotado.",
+      "accepted": [
+        "The concert is sold out.",
+        "The show is sold out."
+      ],
+      "hint": "Use a palavra para show e a expressão de esgotado.",
+      "explain": "“The concert is sold out” diz que não há mais ingressos."
+    },
+    {
+      "id": "s09",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "hang out",
+          "pt": "passar um tempo, sair"
+        },
+        {
+          "target": "sold out",
+          "pt": "esgotado"
+        },
+        {
+          "target": "get together",
+          "pt": "se reunir"
+        },
+        {
+          "target": "stay in",
+          "pt": "ficar em casa"
+        },
+        {
+          "target": "I'd love to, but…",
+          "pt": "eu adoraria, mas…"
+        }
+      ],
+      "hint": "Ligue cada expressão ao sentido no convite.",
+      "explain": "Essas expressões aparecem ao comparar planos e recusar com gentileza."
+    },
+    {
+      "id": "s10",
+      "type": "speak",
+      "target": "The concert is rescheduled to Sunday at five. I'd love to go, but I'm not into crowded places.",
+      "pt": "O show foi remarcado para domingo às cinco. Eu adoraria ir, mas não curto lugares cheios.",
+      "hint": "Diga a mudança de data e recuse com gentileza.",
+      "explain": "Você informa o novo horário e recusa o convite com gentileza."
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Comparar planos e recusar",
+      "body": "Para comparar programas, use “cheaper”, “more crowded than” e “I prefer… because…”. Para recusar com gentileza, diga “I'd love to, but…”, dê um motivo curto e proponha outra data: “Maybe next week?”. Para aceitar, “Count me in!”."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Sons do lazer",
+      "body": "Repita “rescheduled”, “crowded” e “museum”. Em “rescheduled”, a força fica em “SKE”: ri-SKÉ-djuld. Em “crowded”, o “ow” soa como em “now”: CRÁU-ded. Em “museum”, a força fica em “ZE”: miu-ZÍ-em."
+    }
+  ]
+}

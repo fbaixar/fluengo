@@ -1,0 +1,327 @@
+{
+  "id": "en-es-a1-u08-l04",
+  "unitId": "en-es-a1-u08",
+  "order": 4,
+  "title": "Repaso: un pedido para llevar",
+  "goal": "Recoger un pedido, revisar el precio y corregirlo con calma.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-es-order-item",
+      "target": "order",
+      "pt": "pedido; pedir",
+      "example": "I'd like to order a sandwich and two coffees.",
+      "examplePt": "Quisiera pedir un sándwich y dos cafés."
+    },
+    {
+      "id": "en-es-pick-up-order",
+      "target": "pick up",
+      "pt": "recoger, pasar a buscar",
+      "example": "I'm here to pick up my order.",
+      "examplePt": "Vengo a recoger mi pedido."
+    },
+    {
+      "id": "en-es-ready",
+      "target": "ready",
+      "pt": "listo, lista",
+      "example": "Is my order ready?",
+      "examplePt": "¿Mi pedido está listo?"
+    },
+    {
+      "id": "en-es-receipt",
+      "target": "receipt",
+      "pt": "recibo",
+      "example": "Here is your receipt.",
+      "examplePt": "Aquí está su recibo."
+    },
+    {
+      "id": "en-es-change-money",
+      "target": "change",
+      "pt": "cambio, vuelto",
+      "example": "Here's your change.",
+      "examplePt": "Aquí está su cambio."
+    },
+    {
+      "id": "en-es-how-much-are-they",
+      "target": "How much are they?",
+      "pt": "¿Cuánto cuestan?",
+      "example": "How much are the two juices?",
+      "examplePt": "¿Cuánto cuestan los dos jugos?"
+    },
+    {
+      "id": "en-es-not-what-i-ordered",
+      "target": "This is not what I ordered",
+      "pt": "Esto no es lo que pedí",
+      "example": "Excuse me, this is not what I ordered.",
+      "examplePt": "Disculpe, esto no es lo que pedí."
+    },
+    {
+      "id": "en-es-instead-of",
+      "target": "instead of",
+      "pt": "en vez de, en lugar de",
+      "example": "I ordered a coffee instead of a tea.",
+      "examplePt": "Pedí un café en vez de un té."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Carlos",
+          "target": "Hi, I'm here to pick up my order. It's for Carlos Mejía.",
+          "pt": "Hola, vengo a recoger mi pedido. Es para Carlos Mejía."
+        },
+        {
+          "speaker": "Empleada",
+          "target": "One moment... Here it is. A chicken sandwich and a coffee. The total is twelve dollars.",
+          "pt": "Un momento... Aquí está. Un sándwich de pollo y un café. El total es doce dólares."
+        },
+        {
+          "speaker": "Carlos",
+          "target": "Wait, the total is twelve? I ordered a chicken sandwich and a juice. And this is a coffee, not a juice.",
+          "pt": "Espere, ¿el total es doce? Pedí un sándwich de pollo y un jugo. Y esto es un café, no un jugo."
+        },
+        {
+          "speaker": "Empleada",
+          "target": "Oh, I'm sorry. There is a mistake. One chicken sandwich and one juice. The total is ten dollars.",
+          "pt": "Oh, lo siento. Hay un error. Un sándwich de pollo y un jugo. El total es diez dólares."
+        },
+        {
+          "speaker": "Carlos",
+          "target": "That's right. And I'd like the coffee too, to go. How much is it?",
+          "pt": "Así es. Y también quisiera el café, para llevar. ¿Cuánto cuesta?"
+        },
+        {
+          "speaker": "Empleada",
+          "target": "Three dollars. So the total is thirteen dollars. Here's your receipt and your change.",
+          "pt": "Tres dólares. Entonces el total es trece dólares. Aquí está su recibo y su cambio."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "I ordered a chicken sandwich instead of a fish one, and a juice to go.",
+      "prompt": "¿Qué pidió el cliente?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sándwich de pescado con un jugo para llevar."
+        },
+        {
+          "id": "b",
+          "text": "Sándwich de pollo con un jugo para llevar."
+        },
+        {
+          "id": "c",
+          "text": "Sándwich de pollo con un café para comer aquí."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Escucha de qué es el sándwich y cómo va el jugo.",
+      "explain": "“Chicken” es pollo, “instead of a fish one” descarta el pescado y “to go” es para llevar."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Recibes un café, pero pediste un jugo. ¿Qué dices?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Excuse me, this is not what I ordered. I ordered a juice."
+        },
+        {
+          "id": "b",
+          "text": "Thank you, here's your change."
+        },
+        {
+          "id": "c",
+          "text": "Is my order ready?"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Señala el error y di qué pediste.",
+      "explain": "“This is not what I ordered” señala el error y “I ordered a juice” dice lo correcto."
+    },
+    {
+      "id": "s04",
+      "type": "order",
+      "pt": "Pedí un café para llevar, no un té.",
+      "tokens": ["a", "ordered", "to", "coffee", "go", "i", "tea", "not", "a"],
+      "answers": [["i", "ordered", "a", "coffee", "to", "go", "not", "a", "tea"]],
+      "hint": "Empieza con “I ordered” y cierra con lo que no pediste.",
+      "explain": "“I ordered a coffee to go” y “not a tea” corrigen el pedido."
+    },
+    {
+      "id": "s05",
+      "type": "type",
+      "pt": "¿Cuánto cuestan estos dos sándwiches?",
+      "accepted": [
+        "How much are these two sandwiches?",
+        "How much are these sandwiches?",
+        "How much do these two sandwiches cost?",
+        "How much do these sandwiches cost?",
+        "How much are the two sandwiches?"
+      ],
+      "hint": "Usa “these” porque están cerca y “are” por el plural.",
+      "explain": "“These two sandwiches” es estos dos sándwiches; “How much are…?” pregunta el precio en plural."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Revisa antes de pagar",
+      "body": "Antes de pagar, confirma tres cosas: qué pediste (“I ordered…”), cómo lo quieres (“to go” o “for here”) y cuánto cuesta (“How much is it?” o “How much are they?”). Si algo no coincide, di: “Excuse me, this is not what I ordered.”"
+    },
+    {
+      "id": "s07",
+      "type": "choose",
+      "prompt": "El total que te dicen es quince dólares, pero el menú dice doce. ¿Qué preguntas con educación?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Here's your receipt, thank you."
+        },
+        {
+          "id": "b",
+          "text": "Excuse me, is the total twelve dollars? I think there is a mistake."
+        },
+        {
+          "id": "c",
+          "text": "Is my order ready?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Pregunta por la diferencia entre el total y el precio del menú.",
+      "explain": "“Is the total twelve dollars?” revisa el precio y “there is a mistake” señala el error con calma."
+    },
+    {
+      "id": "s08",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "pick up",
+          "pt": "recoger"
+        },
+        {
+          "target": "receipt",
+          "pt": "recibo"
+        },
+        {
+          "target": "change",
+          "pt": "cambio"
+        },
+        {
+          "target": "to go",
+          "pt": "para llevar"
+        },
+        {
+          "target": "for here",
+          "pt": "para comer aquí"
+        }
+      ],
+      "hint": "Relaciona cada palabra con su significado.",
+      "explain": "Repaso de palabras para recoger, pagar y corregir un pedido."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "The two sandwiches are twelve dollars and the coffees are to go.",
+      "prompt": "¿Qué dice el mesero sobre el pedido?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Los dos sándwiches cuestan doce dólares y los cafés son para llevar."
+        },
+        {
+          "id": "b",
+          "text": "Los dos sándwiches cuestan veinte dólares y los cafés son para comer aquí."
+        },
+        {
+          "id": "c",
+          "text": "Los dos jugos cuestan doce dólares y los cafés son para llevar."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha el precio y las dos últimas palabras.",
+      "explain": "“Twelve dollars” es doce dólares y “to go” es para llevar."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Pagas con veinte dólares un total de catorce. ¿Qué esperas recibir?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Un recibo de veinte dólares."
+        },
+        {
+          "id": "b",
+          "text": "Seis dólares de cambio."
+        },
+        {
+          "id": "c",
+          "text": "Un pedido extra."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Resta el total de lo que entregaste.",
+      "explain": "Veinte menos catorce son seis: seis dólares de cambio."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "¿Cuánto cuestan esos dos jugos?",
+      "tokens": ["those", "much", "two", "juices", "how", "are"],
+      "answers": [["how", "much", "are", "those", "two", "juices"]],
+      "hint": "Empieza por la pregunta de precio en plural.",
+      "explain": "“How much are…” pregunta el precio de varios objetos y “those two juices” dice cuáles."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Este es un sándwich de pollo, no de pescado.",
+      "accepted": [
+        "This is a chicken sandwich, not a fish one.",
+        "This is a chicken sandwich, not a fish sandwich.",
+        "This is a chicken sandwich, not fish.",
+        "This is a chicken sandwich, not the fish one."
+      ],
+      "hint": "Usa “one” para no repetir “sandwich”.",
+      "explain": "“Not a fish one” evita repetir “sandwich”: se entiende sándwich de pescado."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Hi, I'm here to pick up my order. I ordered a chicken sandwich to go and a juice. Is it ready?",
+      "pt": "Hola, vengo a recoger mi pedido. Pedí un sándwich de pollo para llevar y un jugo. ¿Está listo?",
+      "hint": "Di el pedido con calma y sube el tono al final.",
+      "explain": "Retomas lo que pediste y preguntas si está listo."
+    },
+    {
+      "id": "s14",
+      "type": "choose",
+      "prompt": "El empleado te entrega el pedido equivocado. Quieres corregirlo sin pelear. ¿Qué dices?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Excuse me, this is not what I ordered. I ordered a juice instead of a coffee."
+        },
+        {
+          "id": "b",
+          "text": "Here you go. Thank you very much."
+        },
+        {
+          "id": "c",
+          "text": "How much are these two sandwiches?"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Menciona lo que pediste y usa “instead of” para el error.",
+      "explain": "“This is not what I ordered” corrige con calma y “instead of” aclara la diferencia."
+    }
+  ]
+}

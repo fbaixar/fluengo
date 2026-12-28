@@ -1,0 +1,345 @@
+{
+  "id": "es-co-a2-u07-l04",
+  "unitId": "es-co-a2-u07",
+  "order": 4,
+  "title": "Revisão · Fechamento do mês",
+  "goal": "Negocie uma troca de turno, distribua tarefas e remarque a reunião.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-co-v355",
+      "target": "el turno",
+      "pt": "o turno de trabalho",
+      "example": "Me cambiaron el turno de la tarde.",
+      "examplePt": "Mudaram meu turno da tarde."
+    },
+    {
+      "id": "es-co-v356",
+      "target": "cubrir el turno",
+      "pt": "cobrir o turno",
+      "example": "¿Me cubres el turno del jueves?",
+      "examplePt": "Você cobre meu turno de quinta-feira?"
+    },
+    {
+      "id": "es-co-v361",
+      "target": "el horario",
+      "pt": "o horário",
+      "example": "El horario de la reunión cambió.",
+      "examplePt": "O horário da reunião mudou."
+    },
+    {
+      "id": "es-co-v364",
+      "target": "el informe",
+      "pt": "o relatório",
+      "example": "El informe tiene diez páginas.",
+      "examplePt": "O relatório tem dez páginas."
+    },
+    {
+      "id": "es-co-v365",
+      "target": "a cargo de",
+      "pt": "sob responsabilidade de",
+      "example": "El informe está a cargo de Lucía.",
+      "examplePt": "O relatório está sob responsabilidade de Lucía."
+    },
+    {
+      "id": "es-co-v367",
+      "target": "el pendiente",
+      "pt": "a pendência, o assunto pendente",
+      "example": "Tengo dos pendientes para hoy.",
+      "examplePt": "Tenho duas pendências para hoje."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Marta",
+          "target": "Luis, ¿me puedes cubrir el turno del sábado? Tengo que acompañar a mi mamá a una cita médica a las nueve.",
+          "pt": "Luis, você pode cobrir meu turno de sábado? Tenho que acompanhar minha mãe a uma consulta médica às nove."
+        },
+        {
+          "speaker": "Luis",
+          "target": "Sí, puedo cubrirlo. Pero tengo que entregar un informe el lunes. ¿Me ayudas con los pendientes del equipo?",
+          "pt": "Sim, posso cobri-lo. Mas tenho que entregar um relatório na segunda-feira. Você me ajuda com as pendências da equipe?"
+        },
+        {
+          "speaker": "Marta",
+          "target": "Claro. ¿Tú estás a cargo del informe?",
+          "pt": "Claro. Você está responsável pelo relatório?"
+        },
+        {
+          "speaker": "Luis",
+          "target": "Sí, yo estoy a cargo del informe del inventario. Tengo que terminar la primera parte antes del sábado.",
+          "pt": "Sim, eu estou responsável pelo relatório do inventário. Tenho que terminar a primeira parte antes de sábado."
+        },
+        {
+          "speaker": "Marta",
+          "target": "Yo te ayudo el jueves en la tarde. ¿Y el horario de la reunión del viernes?",
+          "pt": "Eu te ajudo na quinta-feira à tarde. E o horário da reunião de sexta-feira?"
+        },
+        {
+          "speaker": "Luis",
+          "target": "Se me complicó la reunión del viernes. ¿La pasamos para el lunes a las nueve?",
+          "pt": "A reunião de sexta-feira ficou complicada para mim. Passamos para segunda-feira às nove?"
+        },
+        {
+          "speaker": "Marta",
+          "target": "Mejor el lunes a las diez y media. Así terminamos el informe el lunes en la mañana.",
+          "pt": "Melhor segunda-feira às dez e meia. Assim terminamos o relatório na segunda de manhã."
+        },
+        {
+          "speaker": "Luis",
+          "target": "De acuerdo. Entonces confirmo el turno del sábado y la reunión del lunes a las diez y media.",
+          "pt": "Combinado. Então confirmo o turno de sábado e a reunião de segunda às dez e meia."
+        },
+        {
+          "speaker": "Marta",
+          "target": "Listo. Te mando la confirmación por escrito.",
+          "pt": "Certo. Mando a confirmação por escrito."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "el turno",
+          "pt": "o turno de trabalho"
+        },
+        {
+          "target": "cubrir el turno",
+          "pt": "cobrir o turno"
+        },
+        {
+          "target": "el horario",
+          "pt": "o horário"
+        },
+        {
+          "target": "el informe",
+          "pt": "o relatório"
+        },
+        {
+          "target": "a cargo de",
+          "pt": "sob responsabilidade de"
+        }
+      ],
+      "hint": "Pense na troca de turno, no relatório e na mudança de horário da reunião.",
+      "explain": "El turno, cubrir el turno, el horario, el informe e a cargo de aparecem no pedido de troca e na organização das tarefas."
+    },
+    {
+      "id": "s03",
+      "type": "listen",
+      "target": "Marta necesita que le cubran el turno del sábado por una cita médica a las nueve. Luis se lo cubre, pero el informe del inventario está a cargo de él y la entrega es el lunes. La reunión del viernes se pasa al lunes a las diez y media.",
+      "prompt": "O que Marta precisa, o que está sob responsabilidade de Luis e qual é o novo horário da reunião?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Marta precisa de cobertura para o turno de sábado; o relatório está sob responsabilidade de Marta; a reunião continua na sexta"
+        },
+        {
+          "id": "b",
+          "text": "Marta precisa de cobertura para o turno de sábado; o relatório está sob responsabilidade de Luis; a reunião passa para segunda às nove"
+        },
+        {
+          "id": "c",
+          "text": "Marta precisa de cobertura para o turno de sábado; o relatório está sob responsabilidade de Luis; a reunião passa para segunda às dez e meia"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Ouça quem precisa de cobertura para o turno, quem está responsável pelo relatório e o novo dia e horário da reunião.",
+      "explain": "La cita médica a las nueve hace que le cubran el turno del sábado a Marta; el informe está a cargo de Luis y la reunión del viernes se pasa al lunes a las diez y media. A opção A atribui o relatório a Marta e mantém a reunião na sexta; a B erra a hora da reunião."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Marta quer confirmar que Luis cobre o turno dela no sábado e que ela vai ajudar com as pendências. Qual frase está correta?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Entonces confirmado: yo te cubro el turno del sábado y tú me ayudas con los pendientes."
+        },
+        {
+          "id": "b",
+          "text": "Entonces confirmado: tú me cubres el turno del sábado y yo te ayudo con los pendientes."
+        },
+        {
+          "id": "c",
+          "text": "Entonces confirmado: tú me cubres el turno del sábado y yo te ayudo con la reunión del lunes a las nueve."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Confira os papéis de cada um e a tarefa que Marta oferece.",
+      "explain": "Tú me cubres el turno del sábado significa que Luis cobre o sábado de Marta; yo te ayudo con los pendientes é a ajuda que ela oferece. A opção A inverte os papéis, e a C troca a ajuda pela reunião e ainda erra a hora."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "A reunião de sexta-feira passou para segunda às dez e meia.",
+      "tokens": [
+        "viernes",
+        "lunes",
+        "pasó",
+        "la",
+        "a",
+        "reunión",
+        "las",
+        "del",
+        "se",
+        "diez",
+        "al",
+        "y",
+        "media"
+      ],
+      "answers": [
+        [
+          "la",
+          "reunión",
+          "del",
+          "viernes",
+          "se",
+          "pasó",
+          "al",
+          "lunes",
+          "a",
+          "las",
+          "diez",
+          "y",
+          "media"
+        ],
+        [
+          "la",
+          "reunión",
+          "se",
+          "pasó",
+          "del",
+          "viernes",
+          "al",
+          "lunes",
+          "a",
+          "las",
+          "diez",
+          "y",
+          "media"
+        ]
+      ],
+      "hint": "Use la reunión se pasó del viernes al lunes... e lembre-se de a las diez y media.",
+      "explain": "Se pasó indica a mudança; del viernes al lunes mostra de onde para onde; a las diez y media dá o novo horário."
+    },
+    {
+      "id": "s06",
+      "type": "type",
+      "pt": "Você me confirma por escrito se pode entregar o relatório na segunda?",
+      "accepted": [
+        "¿Me confirmas por escrito si puedes entregar el informe el lunes?",
+        "¿Me confirma por escrito si puede entregar el informe el lunes?",
+        "¿Me confirmas por escrito si puedes entregar el informe el lunes, por favor?",
+        "¿Me confirma por escrito si puede entregar el informe el lunes, por favor?",
+        "¿Me confirmas por escrito si puedes entregar el lunes el informe?",
+        "¿Me confirma por escrito si puede entregar el lunes el informe?",
+        "¿Me confirmas por escrito si puedes entregar el lunes el informe, por favor?",
+        "¿Me confirma por escrito si puede entregar el lunes el informe, por favor?",
+        "¿Me confirmas por escrito si el lunes puedes entregar el informe?",
+        "¿Me confirma por escrito si el lunes puede entregar el informe?",
+        "¿Me confirmas por escrito si el lunes puedes entregar el informe, por favor?",
+        "¿Me confirma por escrito si el lunes puede entregar el informe, por favor?"
+      ],
+      "hint": "Use ¿me confirmas...? com por escrito e el informe el lunes.",
+      "explain": "¿Me confirmas por escrito...? pede uma confirmação escrita; si puedes entregar el informe el lunes pergunta se a pessoa consegue entregar o relatório na segunda. Com usted, use confirma e puede."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Fechar uma troca e uma entrega",
+      "body": "Para confirmar uma troca, diga tú me cubres el sábado y yo te cubro el jueves. Para tarefas, use estar a cargo de e entregar: El informe está a cargo de Luis; hay que entregarlo el lunes. Para remarcar, use ¿la pasamos para...? com o novo dia e a hora."
+    },
+    {
+      "id": "s08",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Luis",
+          "target": "Hola, Marta. La reunión del viernes se pasó al lunes a las diez y media. ¿Te queda bien?",
+          "pt": "Oi, Marta. A reunião de sexta-feira passou para segunda às dez e meia. Fica bom para você?"
+        },
+        {
+          "speaker": "Marta",
+          "target": "Sí, me queda bien. ¿Ya avisaste al equipo?",
+          "pt": "Sim, fica bom para mim. Você já avisou a equipe?"
+        },
+        {
+          "speaker": "Luis",
+          "target": "Sí. Y el informe queda a cargo de los dos.",
+          "pt": "Sim. E o relatório fica sob responsabilidade de nós dois."
+        },
+        {
+          "speaker": "Marta",
+          "target": "Perfecto. Te mando la confirmación por escrito.",
+          "pt": "Perfeito. Mando a confirmação por escrito."
+        },
+        {
+          "speaker": "Luis",
+          "target": "Gracias.",
+          "pt": "Obrigado."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "La reunión del viernes se pasó al lunes a las diez y media. El informe del inventario queda a cargo de Marta y de Luis; hay que entregarlo el lunes antes de la reunión.",
+      "prompt": "Quando é a reunião, quem ficou responsável pelo relatório e qual é o prazo de entrega?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Segunda às nove; o relatório é de Marta e Luis e deve ser entregue segunda antes da reunião"
+        },
+        {
+          "id": "b",
+          "text": "Sexta às dez e meia; o relatório é de Marta e Luis e deve ser entregue segunda depois da reunião"
+        },
+        {
+          "id": "c",
+          "text": "Segunda às dez e meia; o relatório é de Marta e Luis e deve ser entregue segunda antes da reunião"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Ouça o novo dia e a hora da reunião e o prazo do informe.",
+      "explain": "La reunión del viernes se pasó al lunes a las diez y media; el informe queda a cargo de Marta y de Luis y hay que entregarlo el lunes antes de la reunión. A opção A erra a hora; a B mantém sexta e dá a entrega depois da reunião."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Marta quer confirmar que a reunião passou para segunda às dez e meia e que o relatório deve ficar pronto antes da reunião. Qual frase está correta?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La reunión se pasó al lunes a las diez y media; el informe es para antes de la reunión."
+        },
+        {
+          "id": "b",
+          "text": "La reunión se pasó al lunes a las nueve; el informe es para después de la reunión."
+        },
+        {
+          "id": "c",
+          "text": "La reunión se pasó al viernes a las diez y media; el informe es para antes de la reunión."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Confira o novo dia e a hora, e se o relatório vem antes ou depois da reunião.",
+      "explain": "La reunión se pasó al lunes a las diez y media; el informe es para antes de la reunión mantém o novo horário e o prazo combinado. A opção B erra a hora e inverte o prazo, e a C mantém sexta-feira."
+    },
+    {
+      "id": "s11",
+      "type": "speak",
+      "target": "Hola, equipo. La reunión del viernes se pasó al lunes a las diez y media. El informe del inventario está a cargo de Marta y de Luis y hay que entregarlo antes de la reunión.",
+      "pt": "Oi, equipe. A reunião de sexta-feira passou para segunda às dez e meia. O relatório do inventário está sob responsabilidade de Marta e de Luis e tem que ser entregue antes da reunião.",
+      "hint": "Avise a mudança da reunião, diga quem ficou responsável pelo relatório e qual é o prazo.",
+      "explain": "La reunión del viernes se pasó al lunes a las diez y media informa a mudança; el informe está a cargo de Marta y de Luis diz os responsáveis; hay que entregarlo antes de la reunión marca o prazo."
+    }
+  ]
+}

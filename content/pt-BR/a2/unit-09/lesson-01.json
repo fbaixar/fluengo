@@ -1,0 +1,255 @@
+{
+  "id": "pt-BR-a2-u09-l01",
+  "unitId": "pt-BR-a2-u09",
+  "order": 1,
+  "title": "Dos planes para el sábado",
+  "goal": "Entiende precios y horarios de dos planes y compara cuál conviene más.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-BR-v519",
+      "target": "Tem show no sábado",
+      "pt": "Hay un concierto el sábado",
+      "example": "Tem show no sábado à noite, na praça.",
+      "examplePt": "Hay un concierto el sábado en la noche, en la plaza."
+    },
+    {
+      "id": "pt-BR-v520",
+      "target": "A entrada custa",
+      "pt": "La entrada cuesta",
+      "example": "A entrada custa quarenta reais.",
+      "examplePt": "La entrada cuesta cuarenta reales."
+    },
+    {
+      "id": "pt-BR-v521",
+      "target": "Meia-entrada",
+      "pt": "Entrada a mitad de precio",
+      "example": "Estudante paga meia-entrada.",
+      "examplePt": "Los estudiantes pagan entrada a mitad de precio."
+    },
+    {
+      "id": "pt-BR-v522",
+      "target": "É mais barato que",
+      "pt": "Es más barato que",
+      "example": "O cinema é mais barato que o show.",
+      "examplePt": "El cine es más barato que el concierto."
+    },
+    {
+      "id": "pt-BR-v523",
+      "target": "Fica mais perto",
+      "pt": "Queda más cerca",
+      "example": "O parque fica mais perto do que o centro.",
+      "examplePt": "El parque queda más cerca que el centro."
+    },
+    {
+      "id": "pt-BR-v524",
+      "target": "Prefiro cinema",
+      "pt": "Prefiero el cine",
+      "example": "Prefiro cinema a show; é mais tranquilo.",
+      "examplePt": "Prefiero el cine al concierto; es más tranquilo."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Tem show no sábado",
+      "pt": "Hay un concierto el sábado",
+      "note": "«Show» se usa mucho en Brasil para concierto; «tem show» es hay concierto."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "A entrada custa",
+      "pt": "La entrada cuesta",
+      "note": "«Entrada» es la entrada o boleta; «a entrada custa» es la entrada cuesta."
+    },
+    {
+      "id": "s03",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Lívia",
+          "target": "Mateo, tem show no sábado à noite, às nove, na Praça da Estação. A entrada custa quarenta reais, mas estudante paga meia-entrada.",
+          "pt": "Mateo, hay un concierto el sábado en la noche, a las nueve, en la Plaza de la Estación. La entrada cuesta cuarenta reales, pero los estudiantes pagan entrada a mitad de precio."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "E o cinema? A sessão das sete e meia custa trinta reais, e estudante paga quinze.",
+          "pt": "¿Y el cine? La función de las siete y media cuesta treinta reales, y los estudiantes pagan quince."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Verdade. O cinema é mais barato que o show e fica mais perto da minha casa.",
+          "pt": "Es cierto. El cine es más barato que el concierto y queda más cerca de mi casa."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Eu prefiro o show, mas a gente pode ir ao cinema. Você prefere o quê?",
+          "pt": "Yo prefiero el concierto, pero podemos ir al cine. ¿Tú qué prefieres?"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Prefiro cinema, mas topo o show se você quiser.",
+          "pt": "Prefiero el cine, pero acepto el concierto si quieres."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Então vamos de cinema! A gente janta depois e economiza. Te espero às sete na porta do cinema.",
+          "pt": "¡Entonces vamos al cine! Cenamos después y ahorramos. Te espero a las siete en la puerta del cine."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Combinado! Até sábado!",
+          "pt": "¡Trato hecho! ¡Hasta el sábado!"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "type": "listen",
+      "target": "A entrada custa quarenta reais, mas estudante paga meia-entrada: vinte reais.",
+      "prompt": "¿Cuánto paga un estudiante en el concierto?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cuarenta reales."
+        },
+        {
+          "id": "b",
+          "text": "Veinte reales."
+        },
+        {
+          "id": "c",
+          "text": "Treinta reales."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Escucha el precio que va después de «meia-entrada».",
+      "explain": "«Meia-entrada» es entrada a mitad de precio; si la entrada cuesta cuarenta reales, el estudiante paga veinte. Error típico: quedarse con el primer precio que se menciona."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Meia-entrada",
+      "pt": "Entrada a mitad de precio",
+      "note": "«Meia-entrada» es entrada a mitad de precio; «meia» es media o mitad. En Brasil es común para estudiantes."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "É mais barato que",
+      "pt": "Es más barato que",
+      "note": "«Mais barato que» es más barato que; en comparativos también se dice «mais barato do que»."
+    },
+    {
+      "id": "s07",
+      "type": "choose",
+      "prompt": "Quieres decir que el cine cuesta menos que el concierto. ¿Qué frase es natural?",
+      "options": [
+        {
+          "id": "a",
+          "text": "O cinema é mais barato que o show."
+        },
+        {
+          "id": "b",
+          "text": "O cinema é mais caro que o show."
+        },
+        {
+          "id": "c",
+          "text": "O cinema é tão barato quanto o show."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Fíjate en cuál de los dos planes cuesta menos según la conversación.",
+      "explain": "«O cinema é mais barato que o show» dice que el cine cuesta menos; «mais caro» dice lo contrario y «tão barato quanto» dice que cuestan igual. Error típico: confundir «caro» con «barato»."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "Fica mais perto",
+      "pt": "Queda más cerca",
+      "note": "«Fica mais perto» es queda más cerca; «perto» es cerca y «longe» es lejos."
+    },
+    {
+      "id": "s09",
+      "type": "order",
+      "pt": "El cine es más barato que el concierto.",
+      "tokens": [
+        "mais",
+        "O",
+        "que",
+        "é",
+        "barato",
+        "cinema",
+        "o",
+        "show"
+      ],
+      "answers": [
+        [
+          "O",
+          "cinema",
+          "é",
+          "mais",
+          "barato",
+          "que",
+          "o",
+          "show"
+        ]
+      ],
+      "hint": "Empieza por «O cinema» y usa el comparativo con «que».",
+      "explain": "«O cinema é mais barato que o show» es el cine es más barato que el concierto; también se dice «mais barato do que o show»."
+    },
+    {
+      "id": "s10",
+      "type": "teach",
+      "target": "Prefiro cinema",
+      "pt": "Prefiero el cine",
+      "note": "«Prefiro cinema» es prefiero el cine; «prefiro cinema a show» es prefiero el cine al concierto."
+    },
+    {
+      "id": "s11",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Tem show no sábado",
+          "pt": "Hay un concierto el sábado"
+        },
+        {
+          "target": "A entrada custa",
+          "pt": "La entrada cuesta"
+        },
+        {
+          "target": "Meia-entrada",
+          "pt": "Entrada a mitad de precio"
+        },
+        {
+          "target": "É mais barato que",
+          "pt": "Es más barato que"
+        },
+        {
+          "target": "Fica mais perto",
+          "pt": "Queda más cerca"
+        }
+      ],
+      "hint": "Relaciona cada expresión con su significado en español.",
+      "explain": "«A entrada custa» es la entrada cuesta y «meia-entrada» es entrada a mitad de precio; «fica mais perto» es queda más cerca."
+    },
+    {
+      "id": "s12",
+      "type": "speak",
+      "target": "O cinema é mais barato que o show e fica mais perto da minha casa. Prefiro cinema.",
+      "pt": "El cine es más barato que el concierto y queda más cerca de mi casa. Prefiero el cine.",
+      "hint": "Marca la sílaba tónica de «cinema» en «ne» y haz abierta la e de «perto».",
+      "explain": "«Cinema» se acentúa en «ne»: ci-NE-ma; la «e» de «perto» es abierta."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Comparar planes: «mais barato que»",
+      "body": "Para comparar: «mais barato que», «mais caro que», «mais perto que» o «mais perto do que». «Prefiro cinema» es prefiero el cine; «prefiro cinema a show» es prefiero el cine al concierto. «Meia-entrada» es entrada a mitad de precio."
+    }
+  ]
+}

@@ -1,0 +1,284 @@
+{
+  "id": "en-a1-u08-l01",
+  "unitId": "en-a1-u08",
+  "order": 1,
+  "title": "Quero fazer um pedido",
+  "goal": "Fazer um pedido simples e dizer se é para viagem ou para comer aqui.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-id-like-to-order",
+      "target": "I'd like to order",
+      "pt": "eu gostaria de fazer um pedido",
+      "example": "Hello! I'd like to order a sandwich.",
+      "examplePt": "Olá! Eu gostaria de pedir um sanduíche."
+    },
+    {
+      "id": "en-to-go",
+      "target": "to go",
+      "pt": "para viagem",
+      "example": "A coffee to go, please.",
+      "examplePt": "Um café para viagem, por favor."
+    },
+    {
+      "id": "en-for-here",
+      "target": "for here",
+      "pt": "para comer aqui",
+      "example": "For here, please.",
+      "examplePt": "Para comer aqui, por favor."
+    },
+    {
+      "id": "en-without",
+      "target": "without",
+      "pt": "sem",
+      "example": "A coffee without sugar, please.",
+      "examplePt": "Um café sem açúcar, por favor."
+    },
+    {
+      "id": "en-extra",
+      "target": "extra",
+      "pt": "a mais, extra",
+      "example": "An extra coffee, please.",
+      "examplePt": "Um café a mais, por favor."
+    },
+    {
+      "id": "en-anything-to-drink",
+      "target": "anything to drink?",
+      "pt": "algo para beber?",
+      "example": "Anything to drink?",
+      "examplePt": "Algo para beber?"
+    },
+    {
+      "id": "en-no-sugar",
+      "target": "no sugar",
+      "pt": "sem açúcar",
+      "example": "A coffee, no sugar.",
+      "examplePt": "Um café, sem açúcar."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Hi! I'd like to order a sandwich.",
+      "pt": "Oi! Eu gostaria de pedir um sanduíche.",
+      "note": "“I'd like” já é educado. Com “to order”, você avisa que quer fazer um pedido."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "For here or to go?",
+      "pt": "Para comer aqui ou para viagem?",
+      "note": "“To go” é para levar. Para comer no lugar, diga “for here”."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "A coffee, no sugar, please.",
+      "pt": "Um café, sem açúcar, por favor.",
+      "note": "“No sugar” é sem açúcar. Para dizer sem algo, use também “without”: “without sugar”."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "Anything to drink?",
+      "pt": "Algo para beber?",
+      "note": "Pergunta do atendente depois do pedido. Responda com a bebida: “A water, please.”"
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "An extra coffee, please.",
+      "pt": "Um café a mais, por favor.",
+      "note": "“Extra” é a mais: um café a mais."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "For here ou to go?",
+      "body": "No balcão, o atendente pergunta “For here or to go?”. Use “to go” para levar e “for here” para comer no lugar. A expressão vem depois do item: “a sandwich to go”."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Order e sugar",
+      "body": "“Order” tem a força na primeira sílaba: ÓR-der. O “r” final não vira uma sílaba a mais. Em “sugar”, o “s” tem som de “sh”: SHU-gar."
+    },
+    {
+      "id": "s08",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Atendente",
+          "target": "Good morning! What would you like?",
+          "pt": "Bom dia! O que você gostaria?"
+        },
+        {
+          "speaker": "Marina",
+          "target": "Good morning! I'd like to order a sandwich.",
+          "pt": "Bom dia! Eu gostaria de pedir um sanduíche."
+        },
+        {
+          "speaker": "Atendente",
+          "target": "For here or to go?",
+          "pt": "Para comer aqui ou para viagem?"
+        },
+        {
+          "speaker": "Marina",
+          "target": "To go, please.",
+          "pt": "Para viagem, por favor."
+        },
+        {
+          "speaker": "Atendente",
+          "target": "Anything to drink?",
+          "pt": "Algo para beber?"
+        },
+        {
+          "speaker": "Marina",
+          "target": "Yes. Can I have a coffee, no sugar? And an extra water, please.",
+          "pt": "Sim. Pode ser um café, sem açúcar? E uma água a mais, por favor."
+        },
+        {
+          "speaker": "Atendente",
+          "target": "Sure. Anything else?",
+          "pt": "Claro. Algo mais?"
+        },
+        {
+          "speaker": "Marina",
+          "target": "No, thank you.",
+          "pt": "Não, obrigada."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "A coffee to go, no sugar, please.",
+      "prompt": "O que a cliente pediu?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Um café para viagem, sem açúcar."
+        },
+        {
+          "id": "b",
+          "text": "Um café para tomar aqui, com açúcar."
+        },
+        {
+          "id": "c",
+          "text": "Um café para viagem, com açúcar."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ouça como o café vai ser servido e se tem açúcar.",
+      "explain": "“To go” é para viagem, e “no sugar” é sem açúcar."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "O atendente pergunta “For here or to go?”. Você quer comer no lugar. O que responde?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To go, please."
+        },
+        {
+          "id": "b",
+          "text": "For here, please."
+        },
+        {
+          "id": "c",
+          "text": "No sugar, please."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Escolha a opção que fica no lugar.",
+      "explain": "“For here, please” diz que você vai comer ali."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "Complete o pedido: “I'd like to ___ a sandwich.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "ordering"
+        },
+        {
+          "id": "b",
+          "text": "to order"
+        },
+        {
+          "id": "c",
+          "text": "order"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Depois de “I'd like to”, o verbo fica na forma básica.",
+      "explain": "A forma certa é “I'd like to order”, sem outra partícula antes do verbo."
+    },
+    {
+      "id": "s12",
+      "type": "order",
+      "pt": "Um café para viagem, sem açúcar, por favor.",
+      "tokens": [
+        "to",
+        "coffee",
+        "sugar",
+        "a",
+        "please",
+        "no",
+        "go"
+      ],
+      "answers": [
+        [
+          "a",
+          "coffee",
+          "to",
+          "go",
+          "no",
+          "sugar",
+          "please"
+        ],
+        [
+          "a",
+          "coffee",
+          "no",
+          "sugar",
+          "to",
+          "go",
+          "please"
+        ]
+      ],
+      "hint": "Comece pelo item, diga como vai e termine com a quantidade de açúcar.",
+      "explain": "“A coffee to go” é o café para viagem; “no sugar” diz sem açúcar."
+    },
+    {
+      "id": "s13",
+      "type": "type",
+      "pt": "Algo para beber?",
+      "accepted": [
+        "Anything to drink?",
+        "Anything for you to drink?",
+        "Would you like anything to drink?",
+        "Would you like something to drink?",
+        "Do you want anything to drink?",
+        "Do you want something to drink?",
+        "Something to drink?"
+      ],
+      "hint": "Use a pergunta curta de balcão com “anything to drink”.",
+      "explain": "“Anything to drink?” é a pergunta curta e natural do atendente."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "I'd like to order a sandwich to go.",
+      "pt": "Eu gostaria de pedir um sanduíche para viagem.",
+      "hint": "Junte “I'd like” e “order” com naturalidade e dê força a “to go”.",
+      "explain": "É um pedido educado com o item e a forma de levar."
+    }
+  ]
+}

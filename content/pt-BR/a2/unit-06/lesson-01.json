@@ -1,0 +1,330 @@
+{
+  "id": "pt-BR-a2-u06-l01",
+  "unitId": "pt-BR-a2-u06",
+  "order": 1,
+  "title": "Contar lo que sientes",
+  "goal": "Narra síntomas, cuánto tiempo llevas con ellos y cuándo empeoran en una consulta.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-BR-v719",
+      "target": "Há três dias",
+      "pt": "Desde hace tres días",
+      "example": "Estou com tosse seca há três dias.",
+      "examplePt": "Tengo tos seca desde hace tres días."
+    },
+    {
+      "id": "pt-BR-v720",
+      "target": "Tosse seca",
+      "pt": "Tos seca",
+      "example": "Comecei com tosse seca na segunda-feira.",
+      "examplePt": "Empecé con tos seca el lunes."
+    },
+    {
+      "id": "pt-BR-v721",
+      "target": "Dor de garganta",
+      "pt": "Dolor de garganta",
+      "example": "Estou com dor de garganta e um pouco de febre.",
+      "examplePt": "Tengo dolor de garganta y un poco de fiebre."
+    },
+    {
+      "id": "pt-BR-v722",
+      "target": "Falta de ar",
+      "pt": "Falta de aire",
+      "example": "Quando subo a escada, sinto falta de ar.",
+      "examplePt": "Cuando subo las escaleras, siento falta de aire."
+    },
+    {
+      "id": "pt-BR-v723",
+      "target": "Estou com náusea",
+      "pt": "Tengo náuseas",
+      "example": "Estou com náusea desde ontem.",
+      "examplePt": "Tengo náuseas desde ayer."
+    },
+    {
+      "id": "pt-BR-v724",
+      "target": "Piora à noite",
+      "pt": "Empeora en la noche",
+      "example": "A tosse piora à noite.",
+      "examplePt": "La tos empeora en la noche."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Há três dias",
+      "pt": "Desde hace tres días",
+      "note": "«Há três dias» indica cuánto tiempo llevas con algo: «estou com tosse há três dias». Se usa con presente: «há três dias» es desde hace tres días."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Tosse seca",
+      "pt": "Tos seca",
+      "note": "«Tosse» es tos y «seca» es seca. «Tosse com catarro» es tos con flema."
+    },
+    {
+      "id": "s03",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "André",
+          "target": "Bom dia! Qual é o seu nome e o que você está sentindo?",
+          "pt": "¡Buenos días! ¿Cuál es tu nombre y qué sientes?"
+        },
+        {
+          "speaker": "Luísa",
+          "target": "Bom dia! Sou Luísa. Estou com tosse seca e dor de garganta há três dias.",
+          "pt": "¡Buenos días! Soy Luísa. Tengo tos seca y dolor de garganta desde hace tres días."
+        },
+        {
+          "speaker": "André",
+          "target": "E febre? Já mediu a temperatura?",
+          "pt": "¿Y fiebre? ¿Ya te mediste la temperatura?"
+        },
+        {
+          "speaker": "Luísa",
+          "target": "Ontem à tarde estava 37,8. E a tosse piora à noite.",
+          "pt": "Ayer en la tarde tenía 37,8. Y la tos empeora en la noche."
+        },
+        {
+          "speaker": "André",
+          "target": "Você está com falta de ar ou náusea?",
+          "pt": "¿Tienes falta de aire o náuseas?"
+        },
+        {
+          "speaker": "Luísa",
+          "target": "Falta de ar não. Só um pouco de náusea de manhã.",
+          "pt": "Falta de aire no. Solo un poco de náuseas en la mañana."
+        },
+        {
+          "speaker": "André",
+          "target": "Entendi. A doutora Beatriz pode te atender às dez horas. Enquanto isso, sente aqui, por favor.",
+          "pt": "Entendido. La doctora Beatriz puede atenderte a las diez. Mientras tanto, siéntate aquí, por favor."
+        },
+        {
+          "speaker": "Luísa",
+          "target": "Obrigada!",
+          "pt": "¡Gracias!"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "type": "listen",
+      "target": "Estou com tosse seca e dor de garganta há três dias. A tosse piora à noite.",
+      "prompt": "¿Qué síntomas tiene Luísa y desde cuándo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tos con flema y fiebre desde ayer."
+        },
+        {
+          "id": "b",
+          "text": "Tos seca y dolor de garganta desde hace tres días."
+        },
+        {
+          "id": "c",
+          "text": "Dolor de cabeza y falta de aire desde hace una semana."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Escucha el tipo de tos y la expresión que va después de «há».",
+      "explain": "«Tosse seca e dor de garganta há três dias» es tos seca y dolor de garganta desde hace tres días; no se mencionan fiebre ni falta de aire. Error típico: confundir «tosse seca» con tos con flema."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Dor de garganta",
+      "pt": "Dolor de garganta",
+      "note": "«Dor» es dolor; «de garganta» es de garganta. «Estou com dor de garganta» es tengo dolor de garganta."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Piora à noite",
+      "pt": "Empeora en la noche",
+      "note": "«Piorar» es empeorar; «à noite» es en la noche. En Colombia se dice «en la noche», como en «el viernes en la noche»."
+    },
+    {
+      "id": "s07",
+      "type": "choose",
+      "prompt": "El enfermero pregunta: «Quando os sintomas pioram?». Si tu tos empeora en la noche, ¿qué respondes?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Piora à tarde."
+        },
+        {
+          "id": "b",
+          "text": "Piora de manhã."
+        },
+        {
+          "id": "c",
+          "text": "Piora à noite."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Piensa en la parte del día que va después de «à».",
+      "explain": "«Piora à noite» significa empeora en la noche; «à tarde» es en la tarde y «de manhã» es en la mañana. Error típico: confundir «manhã» (mañana) con «mañana» («amanhã» en portugués)."
+    },
+    {
+      "id": "s08",
+      "type": "order",
+      "pt": "Tengo tos seca y dolor de garganta desde hace tres días.",
+      "tokens": [
+        "garganta",
+        "Estou",
+        "dias",
+        "seca",
+        "com",
+        "dor",
+        "há",
+        "tosse",
+        "três",
+        "de",
+        "e"
+      ],
+      "answers": [
+        [
+          "Estou",
+          "com",
+          "tosse",
+          "seca",
+          "e",
+          "dor",
+          "de",
+          "garganta",
+          "há",
+          "três",
+          "dias"
+        ],
+        [
+          "Estou",
+          "há",
+          "três",
+          "dias",
+          "com",
+          "tosse",
+          "seca",
+          "e",
+          "dor",
+          "de",
+          "garganta"
+        ],
+        [
+          "Estou",
+          "com",
+          "dor",
+          "de",
+          "garganta",
+          "e",
+          "tosse",
+          "seca",
+          "há",
+          "três",
+          "dias"
+        ],
+        [
+          "Estou",
+          "há",
+          "três",
+          "dias",
+          "com",
+          "dor",
+          "de",
+          "garganta",
+          "e",
+          "tosse",
+          "seca"
+        ]
+      ],
+      "hint": "Empieza con «estou» y usa «há três dias» al final o después de «estou».",
+      "explain": "«Estou com tosse seca e dor de garganta há três dias» es la forma más común; «estou há três dias com…» también es natural. Error típico: decir «estou com tosse desde três dias», calcado del español; lo natural es «há três dias» (o «desde ontem»)."
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "Falta de ar",
+      "pt": "Falta de aire",
+      "note": "«Falta de ar» es falta de aire o dificultad para respirar; «sinto falta de ar» es siento falta de aire."
+    },
+    {
+      "id": "s10",
+      "type": "teach",
+      "target": "Estou com náusea",
+      "pt": "Tengo náuseas",
+      "note": "En español se dice «tengo náuseas» en plural; en portugués lo usual es «estou com náusea» o «estou com náuseas»."
+    },
+    {
+      "id": "s11",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Há três dias",
+          "pt": "Desde hace tres días"
+        },
+        {
+          "target": "Tosse seca",
+          "pt": "Tos seca"
+        },
+        {
+          "target": "Dor de garganta",
+          "pt": "Dolor de garganta"
+        },
+        {
+          "target": "Falta de ar",
+          "pt": "Falta de aire"
+        },
+        {
+          "target": "Piora à noite",
+          "pt": "Empeora en la noche"
+        }
+      ],
+      "hint": "Relaciona cada expresión con su significado en español.",
+      "explain": "«Há três dias» marca la duración; «falta de ar» es falta de aire y «piora à noite» es empeora en la noche."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Escribe en portugués: «Tengo náuseas y falta de aire desde ayer.»",
+      "accepted": [
+        "Estou com náusea e falta de ar desde ontem.",
+        "Estou com náuseas e falta de ar desde ontem.",
+        "Tenho náusea e falta de ar desde ontem.",
+        "Tenho náuseas e falta de ar desde ontem.",
+        "Sinto náusea e falta de ar desde ontem.",
+        "Sinto náuseas e falta de ar desde ontem.",
+        "Eu estou com náusea e falta de ar desde ontem.",
+        "Eu estou com náuseas e falta de ar desde ontem.",
+        "Eu tenho náusea e falta de ar desde ontem.",
+        "Eu tenho náuseas e falta de ar desde ontem.",
+        "Eu sinto náusea e falta de ar desde ontem.",
+        "Eu sinto náuseas e falta de ar desde ontem.",
+        "Desde ontem estou com náusea e falta de ar.",
+        "Desde ontem estou com náuseas e falta de ar.",
+        "Desde ontem tenho náusea e falta de ar.",
+        "Desde ontem tenho náuseas e falta de ar."
+      ],
+      "hint": "Usa «estou com» o «tenho» para los síntomas y «desde ontem» para el inicio.",
+      "explain": "«Estou com náusea e falta de ar desde ontem» es la forma más natural; «tenho náuseas» también se entiende. Error típico: decir «estou com náusea faz ontem»; para el inicio en el pasado se usa «desde ontem»."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Boa tarde! Estou com tosse seca e dor de garganta há três dias. A tosse piora à noite.",
+      "pt": "¡Buenas tardes! Tengo tos seca y dolor de garganta desde hace tres días. La tos empeora en la noche.",
+      "hint": "Haz nasal la vocal de «com» y pronuncia la «e» final de «tosse» como una i corta; la «g» de «garganta» suena como en «gato».",
+      "explain": "La vocal de «com» es nasal; la e final de «tosse» suena como una i corta y la g de «garganta» suena como en «gato»."
+    },
+    {
+      "id": "s14",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Narrar síntomas con duración",
+      "body": "Para la duración: «estou com tosse há três dias»; «desde ontem» marca el inicio. «Tosse seca», «dor de garganta», «falta de ar» y «náusea» nombran los síntomas. «Piora à noite» dice cuándo empeoran. Error típico: decir «desde três dias»; lo natural es «há três dias»."
+    }
+  ]
+}
