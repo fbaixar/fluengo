@@ -1,3 +1,4 @@
+import { copy } from '../language/messages/placement.ts';
 // Teste de nível. A correção é só do servidor: a tela nunca sabe nem diz se acertou.
 import { type CourseDetail, type PlacementAnswerRequest } from '@fluengo/contracts';
 import { learningConfig } from '@fluengo/learning';
@@ -30,11 +31,21 @@ type View =
 type Failure = 'offline' | 'limit' | 'expired' | 'unavailable' | 'other';
 
 const messages: Record<Failure, string> = {
-  offline: 'Sem conexão. Quando a internet voltar, tente de novo.',
-  limit: 'Muitas tentativas seguidas. Espere alguns minutos e tente de novo.',
-  expired: 'Esta tentativa venceu. Recomece: é rapidinho.',
-  unavailable: 'O teste não está disponível agora. Você pode começar sem ele.',
-  other: 'Algo deu errado do nosso lado. Tente de novo.',
+  get offline() {
+    return copy().semConexaoQuandoAInternetVoltar;
+  },
+  get limit() {
+    return copy().muitasTentativasSeguidasEspereAlgunsMinutos;
+  },
+  get expired() {
+    return copy().estaTentativaVenceuRecomeceERapidinho;
+  },
+  get unavailable() {
+    return copy().oTesteNaoEstaDisponivelAgora;
+  },
+  get other() {
+    return copy().algoDeuErradoDoNossoLado;
+  },
 };
 
 function classify(error: unknown, answering: boolean): Failure {
@@ -127,7 +138,7 @@ export function PlacementTest({ detail, notice, onStart, onAnswer, onSkip, onCho
       <p>{messages[failure]}</p>
       {failure === 'expired' ? (
         <button type="button" className="pl-button" onClick={guard(start)}>
-          Recomeçar o teste
+          {copy().recomecarOTeste}
         </button>
       ) : (
         view.name === 'question' &&
@@ -138,7 +149,7 @@ export function PlacementTest({ detail, notice, onStart, onAnswer, onSkip, onCho
             className="pl-button"
             onClick={guard(() => (pending.current ? deliver(pending.current) : start()))}
           >
-            {pending.current ? 'Enviar de novo' : 'Tentar de novo'}
+            {pending.current ? copy().enviarDeNovo : copy().tentarDeNovo}
           </button>
         )
       )}
@@ -149,15 +160,11 @@ export function PlacementTest({ detail, notice, onStart, onAnswer, onSkip, onCho
     return (
       <main className="pl-screen">
         <img src={flui} alt="" />
-        <Title>Teste de nível</Title>
-        <p>
-          É opcional: você pode pular e começar do início. São até{' '}
-          {learningConfig.placement.maxQuestions} perguntas, uma por vez, para sugerir por onde
-          começar. Não vale nota.
-        </p>
+        <Title>{copy().testeDeNivel}</Title>
+        <p>{copy().introducao(learningConfig.placement.maxQuestions)}</p>
         {notice && !failure && <p role="alert">{notice}</p>}
         {alert}
-        <div role="status">{busy && <p>Preparando o teste…</p>}</div>
+        <div role="status">{busy && <p>{copy().preparandoOTeste}</p>}</div>
         {failure !== 'unavailable' && (
           <button
             type="button"
@@ -165,11 +172,11 @@ export function PlacementTest({ detail, notice, onStart, onAnswer, onSkip, onCho
             aria-disabled={busy}
             onClick={guard(start)}
           >
-            {failure ? 'Tentar de novo' : notice ? 'Recomeçar o teste' : 'Fazer o teste'}
+            {failure ? copy().tentarDeNovo : notice ? copy().recomecarOTeste : copy().fazerOTeste}
           </button>
         )}
         <button type="button" className="pl-button" onClick={guard(onSkip)}>
-          Pular e começar do início
+          {copy().pularEComecarDoInicio}
         </button>
       </main>
     );
@@ -181,11 +188,11 @@ export function PlacementTest({ detail, notice, onStart, onAnswer, onSkip, onCho
       <main className="pl-screen" key="question">
         <div className="pl-top">
           <button type="button" className="pl-link" onClick={guard(onSkip)}>
-            Pular o teste
+            {copy().pularOTeste}
           </button>
         </div>
         <Title key={`${view.attemptId}-${question.questionId}`}>
-          Pergunta {number} de até {learningConfig.placement.maxQuestions}
+          {copy().pergunta} {number} {copy().deAte} {learningConfig.placement.maxQuestions}
         </Title>
         <p id="pl-prompt" className="pl-prompt" lang={audienceLang}>
           {question.prompt}
@@ -216,12 +223,12 @@ export function PlacementTest({ detail, notice, onStart, onAnswer, onSkip, onCho
             aria-disabled={locked}
             onClick={guard(dontKnow)}
           >
-            Não sei
+            {copy().naoSei}
           </button>
         </div>
         <div role="status">
-          {asked && <p>Escolha uma alternativa ou toque em “Não sei”.</p>}
-          {busy && <p>{pending.current ? 'Enviando…' : 'Preparando o teste…'}</p>}
+          {asked && <p>{copy().escolhaUmaAlternativaOuToqueEm}</p>}
+          {busy && <p>{pending.current ? copy().enviando : copy().preparandoOTeste}</p>}
         </div>
         {alert}
         <button
@@ -230,7 +237,7 @@ export function PlacementTest({ detail, notice, onStart, onAnswer, onSkip, onCho
           aria-disabled={locked}
           onClick={guard(confirm)}
         >
-          Continuar
+          {copy().continuar}
         </button>
       </main>
     );
@@ -243,22 +250,22 @@ export function PlacementTest({ detail, notice, onStart, onAnswer, onSkip, onCho
   return (
     <main className="pl-screen" key="result">
       <img src={flui} alt="" />
-      <Title>Sugestão de começo</Title>
+      <Title>{copy().sugestaoDeComeco}</Title>
       <p>
-        Nível <strong>{levelName[view.level]}</strong>
+        {copy().nivel} <strong>{levelName[view.level]}</strong>
       </p>
       {suggested && (
         <p className="pl-suggestion" lang={audienceLang}>
           {suggested.unit.title}: {suggested.lesson.title}
         </p>
       )}
-      <p>É só uma sugestão. Você pode começar por onde quiser.</p>
+      <p>{copy().eSoUmaSugestaoVocePode}</p>
       <button
         type="button"
         className="pl-button pl-primary"
         onClick={guard(() => onChoose(view.suggestedLessonId))}
       >
-        Começar por aqui
+        {copy().comecarPorAqui}
       </button>
       <button
         type="button"
@@ -266,7 +273,7 @@ export function PlacementTest({ detail, notice, onStart, onAnswer, onSkip, onCho
         aria-expanded={others}
         onClick={guard(() => setOthers(!others))}
       >
-        Escolher outro ponto
+        {copy().escolherOutroPonto}
       </button>
       {others && (
         <ul className="pl-points">

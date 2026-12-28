@@ -1,4 +1,5 @@
-﻿import { useEffect, useState } from 'react';
+import { copy } from '../language/messages/offline.ts';
+import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router';
 
 function coversSpecialScreen() {
@@ -44,7 +45,7 @@ export function Update() {
   if (!waiting || hidden || pathname.includes('/licao/')) return null;
   return (
     <div className="banner update-banner" role="status">
-      Nova versão disponível.{' '}
+      {copy().novaVersaoDisponivel}{' '}
       <button
         className="link"
         onClick={() => {
@@ -56,7 +57,7 @@ export function Update() {
           waiting.postMessage('activate');
         }}
       >
-        Atualizar agora
+        {copy().atualizarAgora}
       </button>
     </div>
   );

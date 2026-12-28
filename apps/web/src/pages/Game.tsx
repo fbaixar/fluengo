@@ -1,3 +1,4 @@
+import { copy } from '../language/messages/pages.ts';
 import type { CourseDetail, CourseId } from '@fluengo/contracts';
 import { useNavigate } from 'react-router';
 import { useResource } from '../api/useResource.ts';
@@ -20,7 +21,7 @@ function Game({ course, detail }: { course: CourseId; detail: CourseDetail }) {
   });
   return (
     <Page narrow>
-      <h1 className="sr-only">Ligar pares</h1>
+      <h1 className="sr-only">{copy().ligarPares}</h1>
       <Loaded resource={resource} retry={retry}>
         {({ words, next }) => (
           <PairGame

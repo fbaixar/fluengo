@@ -2,28 +2,57 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import acenando from '../assets/flui-acenando.webp';
 import pensando from '../assets/flui-pensando.webp';
+import { copy } from '../language/messages/call.ts';
 import { Title } from '../ui/Title.tsx';
 import type { Call, CallState, Notice } from './machine.ts';
 
 const status: Record<CallState['phase'], string> = {
   idle: '',
-  calling: 'Chamando…',
-  speaking: 'O Flui está falando',
-  listening: 'Ouvindo você',
-  typing: 'Sua vez de escrever',
-  thinking: 'O Flui está pensando',
-  paused: 'Em pausa',
-  ended: 'Chamada encerrada',
+  get calling() {
+    return copy().chamando;
+  },
+  get speaking() {
+    return copy().fluiFalando;
+  },
+  get listening() {
+    return copy().ouvindoVoce;
+  },
+  get typing() {
+    return copy().suaVezDeEscrever;
+  },
+  get thinking() {
+    return copy().fluiPensando;
+  },
+  get paused() {
+    return copy().emPausa;
+  },
+  get ended() {
+    return copy().chamadaEncerrada;
+  },
 };
 
 const notices: Record<NonNullable<Notice>, string> = {
-  silence: 'Não ouvi nada. Toque quando quiser falar.',
-  denied: 'Sem acesso ao microfone. Escreva a sua resposta.',
-  unsupported: 'Este navegador não reconhece fala. Escreva a sua resposta.',
-  background: 'A chamada parou enquanto você estava fora.',
-  offline: 'Sem conexão. Confira a internet e tente de novo.',
-  limit: 'O Flui precisa descansar um pouco.',
-  unavailable: 'O Flui não conseguiu responder.',
+  get silence() {
+    return copy().avisoSilencio;
+  },
+  get denied() {
+    return copy().avisoMicrofoneNegado;
+  },
+  get unsupported() {
+    return copy().avisoFalaNaoSuportada;
+  },
+  get background() {
+    return copy().avisoSegundoPlano;
+  },
+  get offline() {
+    return copy().avisoSemConexao;
+  },
+  get limit() {
+    return copy().avisoLimite;
+  },
+  get unavailable() {
+    return copy().avisoIndisponivel;
+  },
 };
 
 /** O rosto muda por estado: pensativo, atento (inclinado, no CSS) ou falando com o bico. */
@@ -129,10 +158,10 @@ export function CallView({ call }: { call: Call }) {
     <div className="call">
       <div className="call-head">
         <Title focus>
-          Chamada com o Flui <small>Teste</small>
+          {copy().chamadaComFlui} <small>{copy().teste}</small>
         </Title>
         <p>
-          <span className="sr-only">Tempo restante: </span>
+          <span className="sr-only">{copy().tempoRestante}</span>
           {clock(state.secondsLeft)}
         </p>
       </div>
@@ -149,24 +178,22 @@ export function CallView({ call }: { call: Call }) {
           aria-pressed={still}
           onClick={() => setStill(!still)}
         >
-          Pausar movimento
+          {copy().pausarMovimento}
         </button>
       </div>
 
       <p className="call-status" role="status">
         {status[phase]}
-        {state.muted && ' · microfone desligado'}
+        {state.muted && copy().microfoneDesligado}
       </p>
       {/* Só este trecho rola: os botões ficam sempre à vista. */}
-      <div className="call-text" ref={text} tabIndex={0} role="region" aria-label="Legenda">
+      <div className="call-text" ref={text} tabIndex={0} role="region" aria-label={copy().legenda}>
         {notice && (
           <p className="call-notice" role="alert">
             {state.detail || notices[notice]}
           </p>
         )}
-        {state.noVoice && (
-          <p className="call-notice">Sem voz deste idioma no aparelho: acompanhe pela legenda.</p>
-        )}
+        {state.noVoice && <p className="call-notice">{copy().semVozNoAparelho}</p>}
 
         <div className="call-caption" aria-live="polite">
           {caption && <p className="big">{caption.text}</p>}
@@ -174,13 +201,22 @@ export function CallView({ call }: { call: Call }) {
         </div>
         {help && suggestion && (
           <p className="call-help">
-            Você pode responder: <strong>{suggestion.text}</strong>
+            {copy().podeResponder} <strong>{suggestion.text}</strong>
             {translated && <span> ({suggestion.translation})</span>}
           </p>
         )}
-        {state.heard && <p className="call-heard">Você: {state.heard}</p>}
+        {state.heard && (
+          <p className="call-heard">
+            {copy().voce}
+            {state.heard}
+          </p>
+        )}
         {import.meta.env.DEV && state.latencyMs !== null && (
-          <p className="call-latency">Espera até a voz: {state.latencyMs} ms</p>
+          <p className="call-latency">
+            {copy().esperaAteAVoz}
+            {state.latencyMs}
+            {copy().ms}
+          </p>
         )}
       </div>
 
@@ -192,7 +228,7 @@ export function CallView({ call }: { call: Call }) {
             setTyped('');
           }}
         >
-          <label htmlFor="call-typed">Sua resposta</label>
+          <label htmlFor="call-typed">{copy().suaResposta}</label>
           <input
             id="call-typed"
             value={typed}
@@ -201,7 +237,7 @@ export function CallView({ call }: { call: Call }) {
             onChange={(event) => setTyped(event.target.value)}
           />
           <button type="submit" className="btn primary">
-            Enviar
+            {copy().enviar}
           </button>
         </form>
       )}
@@ -209,7 +245,7 @@ export function CallView({ call }: { call: Call }) {
         <div className="call-resume">
           {state.canRetry && (
             <button type="button" className="btn primary" onClick={call.retry}>
-              Tentar enviar de novo
+              {copy().tentarEnviarDeNovo}
             </button>
           )}
           <button
@@ -217,18 +253,18 @@ export function CallView({ call }: { call: Call }) {
             className={state.canRetry ? 'btn' : 'btn primary'}
             onClick={call.resume}
           >
-            Tocar para falar
+            {copy().tocarParaFalar}
           </button>
         </div>
       )}
 
       <div className="call-controls">
-        {toggle('Me ajuda', help, () => setHelp(!help), !suggestion)}
-        {toggle('Mais devagar', state.slow, call.toggleSlow)}
-        {toggle('Tradução', translated, () => setTranslated(!translated))}
-        {toggle('Mudo', state.muted, call.toggleMute)}
+        {toggle(copy().ajuda, help, () => setHelp(!help), !suggestion)}
+        {toggle(copy().maisDevagar, state.slow, call.toggleSlow)}
+        {toggle(copy().traducao, translated, () => setTranslated(!translated))}
+        {toggle(copy().mudo, state.muted, call.toggleMute)}
         <button type="button" className="call-end" onClick={hangUp}>
-          Encerrar
+          {copy().encerrar}
         </button>
       </div>
     </div>

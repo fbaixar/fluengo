@@ -1,4 +1,5 @@
 import './living.css';
+import { copy } from '../language/messages/ui.ts';
 
 interface Props {
   paused: boolean;
@@ -10,7 +11,7 @@ interface Props {
 
 /** Botão único que pausa todo o movimento da tela (ciclos e gestos). */
 export function PauseButton({ paused, onToggle, iconOnly = false, className }: Props) {
-  const label = 'Pausar animações';
+  const label = copy().pausarAnimacoes;
   const classes = ['living-pause', iconOnly ? 'living-pause--icon' : '', className ?? '']
     .filter(Boolean)
     .join(' ');

@@ -75,6 +75,37 @@ describe('tela sem internet', () => {
     expect(screen.getByRole('button', { name: 'Intentar de nuevo' })).toBeTruthy();
   });
 
+  it('usa espanhol pela sugestão do navegador mesmo sem idioma salvo, antes de qualquer pedido', async () => {
+    vi.spyOn(window.navigator, 'languages', 'get').mockReturnValue(['es-CO', 'pt-BR']);
+    const store = createConnection({
+      probe: async () => false,
+      probeOnStart: true,
+      minProbeGapMs: 0,
+      retryDelaysMs: [60_000],
+      heartbeatMs: 60_000,
+    });
+    render(withProvider(store, <OfflineScreen />));
+    expect(await screen.findByRole('heading', { name: 'Sin internet' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Intentar de nuevo' })).toBeTruthy();
+    expect(screen.getByRole('main').getAttribute('lang')).toBe('es-CO');
+    expect(localStorage.getItem('fluengo.language')).toBeNull();
+  });
+
+  it('servidor fora do ar em espanhol sem idioma salvo', async () => {
+    vi.spyOn(window.navigator, 'languages', 'get').mockReturnValue(['es-CO']);
+    const store = createConnection({
+      probe: async () => 'server' as const,
+      probeOnStart: true,
+      confirmDelayMs: 0,
+      minProbeGapMs: 0,
+      retryDelaysMs: [60_000],
+      heartbeatMs: 60_000,
+    });
+    render(withProvider(store, <OfflineScreen />));
+    expect(await screen.findByRole('heading', { name: 'Servidor no disponible' })).toBeTruthy();
+    expect(screen.getByRole('main').getAttribute('lang')).toBe('es-CO');
+  });
+
   it.each([
     ['pt-BR', 'Servidor indisponível', /servidor do Fluengo não está respondendo/],
     ['es-CO', 'Servidor no disponible', /servidor de Fluengo no está respondiendo/],
@@ -129,6 +160,38 @@ describe('abertura lenta', () => {
       await screen.findByRole('heading', { name: 'Um novo idioma começa com um oi.' }),
     ).toBeTruthy();
   });
+
+  it('abre conectando em espanhol pela sugestão do navegador sem pedir sessão antes', async () => {
+    vi.stubEnv('PROD', true);
+    vi.spyOn(window.navigator, 'languages', 'get').mockReturnValue(['es-CO']);
+    const health = deferred<Response>();
+    const asked: string[] = [];
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (input: RequestInfo | URL) => {
+        asked.push(String(input));
+        if (String(input).endsWith('/api/health')) return health.promise;
+        return new Response(JSON.stringify({ user: null }), {
+          status: 200,
+          headers: { 'content-type': 'application/json' },
+        });
+      }),
+    );
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <App />
+      </MemoryRouter>,
+    );
+    expect(await screen.findByText('Conectando…')).toBeTruthy();
+    expect(screen.getByRole('main').getAttribute('lang')).toBe('es-CO');
+    expect(asked).toEqual(['/api/health']);
+    health.resolve(
+      new Response(JSON.stringify({ status: 'ok' }), {
+        status: 200,
+        headers: { 'content-type': 'application/json' },
+      }),
+    );
+  });
 });
 
 describe('abrir o site sem servidor', () => {
@@ -167,6 +230,29 @@ describe('abrir o site sem servidor', () => {
       await screen.findByRole('heading', { name: 'Um novo idioma começa com um oi.' }),
     ).toBeTruthy();
     expect(screen.queryByRole('heading', { name: 'Sem internet' })).toBeNull();
+  });
+
+  it('abre Sem internet em espanhol pela sugestão do navegador, sem pedir sessão', async () => {
+    vi.stubEnv('PROD', true);
+    vi.spyOn(window.navigator, 'languages', 'get').mockReturnValue(['es-CO']);
+    const asked: string[] = [];
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (input: RequestInfo | URL) => {
+        asked.push(String(input));
+        throw new TypeError('Failed to fetch');
+      }),
+    );
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <App />
+      </MemoryRouter>,
+    );
+    expect(await screen.findByRole('heading', { name: 'Sin internet' })).toBeTruthy();
+    expect(screen.getByRole('main').getAttribute('lang')).toBe('es-CO');
+    expect(screen.getByRole('button', { name: 'Intentar de nuevo' })).toBeTruthy();
+    expect(localStorage.getItem('fluengo.language')).toBeNull();
+    expect(asked).toEqual(['/api/health']);
   });
 });
 

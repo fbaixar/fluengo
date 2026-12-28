@@ -9,14 +9,15 @@ import {
   type ReactNode,
 } from 'react';
 import type { LearnerLocale } from '@fluengo/contracts';
+import { applyLocale, uiLocale } from '../language/locale.ts';
 import { useLanguage } from '../language/LanguageProvider.tsx';
+import { copy, type ConnectionText } from '../language/messages/connection.ts';
 import {
   createConnection,
   pingServer,
   type Connection,
   type ConnectionState,
 } from './connection.ts';
-import { connectionTexts, type ConnectionText } from './texts.ts';
 import './connection.css';
 
 export interface ConnectionValue {
@@ -40,9 +41,10 @@ export function useConnection(): ConnectionValue {
 }
 
 export function useConnectionText(): { locale: LearnerLocale; text: ConnectionText } {
-  const { locale } = useLanguage();
-  const resolved: LearnerLocale = locale ?? 'pt-BR';
-  return { locale: resolved, text: connectionTexts[resolved] };
+  const { locale, suggested } = useLanguage();
+  const resolved: LearnerLocale = locale ?? suggested ?? uiLocale();
+  applyLocale(resolved);
+  return { locale: resolved, text: copy() };
 }
 
 export function ConnectionProvider({

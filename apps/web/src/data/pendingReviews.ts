@@ -1,3 +1,4 @@
+import { copy } from '../language/messages/data.ts';
 // Que respostas de revisão da conta ainda não saíram do aparelho. A interface do envio só conta as
 // pendências, sem dizer quais são; então quem enfileira a resposta anota aqui o item.
 // A anotação vale até a fila da conta esvaziar ou o servidor recusar o evento. Enquanto outro
@@ -52,7 +53,7 @@ export function pendingReviews(sync: Sync, userId: string, storage: Storage | un
   return {
     add(eventId: string, held: Held) {
       try {
-        if (!storage) throw new Error('sem armazenamento');
+        if (!storage) throw new Error(copy().semArmazenamento);
         storage.setItem(owned + eventId, JSON.stringify(held));
       } catch {
         memory.set(eventId, held);

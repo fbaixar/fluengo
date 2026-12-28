@@ -1,3 +1,4 @@
+import { copy } from '../language/messages/pages.ts';
 // Telas que dependem do curso: esperam a decisão de público antes de buscar ou mostrar conteúdo.
 import type { CourseDetail, CourseId, LearnerLocale } from '@fluengo/contracts';
 import { useCallback, type ReactNode } from 'react';
@@ -22,9 +23,9 @@ export function CourseSwitch({
 }) {
   return (
     <Link className="link" to="/idiomas">
-      {title ?? (course ? courseName[course] : 'Idioma')}
+      {title ?? (course ? courseName[course] : copy().idioma)}
       <Icon name="down" />
-      <span className="sr-only">, trocar idioma</span>
+      <span className="sr-only">{copy().trocarIdioma}</span>
     </Link>
   );
 }

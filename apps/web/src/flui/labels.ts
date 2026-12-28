@@ -1,3 +1,4 @@
+import { copy } from '../language/messages/flui.ts';
 import { fluiStageSchema, type FluiStage, type ShopItem } from '@fluengo/contracts';
 import { learningConfig } from '@fluengo/learning';
 import { courseIdFromPrefix, targetLanguageName } from '../language/course.ts';
@@ -6,18 +7,36 @@ import { courseIdFromPrefix, targetLanguageName } from '../language/course.ts';
 export const stageIndex = (stage: FluiStage) => fluiStageSchema.options.indexOf(stage);
 
 export const stageLabels: Record<FluiStage, string> = {
-  ovo: 'Ovo',
-  filhote: 'Filhote',
-  jovem: 'Jovem',
-  adulto: 'Adulto',
-  guardiao: 'Guardião da Floresta',
+  get ovo() {
+    return copy().ovo;
+  },
+  get filhote() {
+    return copy().filhote;
+  },
+  get jovem() {
+    return copy().jovem;
+  },
+  get adulto() {
+    return copy().adulto;
+  },
+  get guardiao() {
+    return copy().guardiaoDaFloresta;
+  },
 };
 
 export const reactionLabels: Record<string, string> = {
-  piscadela: 'Piscadela',
-  danca: 'Dança',
-  abraco: 'Abraço',
-  cambalhota: 'Cambalhota',
+  get piscadela() {
+    return copy().piscadela;
+  },
+  get danca() {
+    return copy().danca;
+  },
+  get abraco() {
+    return copy().abraco;
+  },
+  get cambalhota() {
+    return copy().cambalhota;
+  },
 };
 
 export type UnlockReason = NonNullable<ShopItem['unlock']>;
@@ -28,13 +47,13 @@ export function unlockReason(unlock: UnlockReason): string {
     const days = learningConfig.milestones.find(
       (item) => item.id === unlock.milestoneId,
     )?.studyDays;
-    return days ? `${days} dias de estudo` : 'Marco de estudo';
+    return days ? copy().diasDeEstudo(days) : copy().marcoDeEstudo;
   }
   if (unlock.type === 'culture') {
-    return `${learningConfig.cultureLessons} lições de ${targetLanguageName(unlock.course)}`;
+    return copy().licoesDe(learningConfig.cultureLessons, targetLanguageName(unlock.course));
   }
   const course = courseIdFromPrefix(unlock.unitId) ?? 'en';
-  return `Primeira unidade de ${targetLanguageName(course)}`;
+  return copy().primeiraUnidadeDe(targetLanguageName(course));
 }
 
 export function nextStage(stage: FluiStage) {

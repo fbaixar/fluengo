@@ -11,3 +11,9 @@ Pontos para revisão por uma pessoa colombiana. A interface usa tú e fala com a
 | Loja | Pancake de avena · Un desayuno calientico. | Preferem “pancake” ou “panqueque”? O diminutivo soa natural em diferentes regiões? |
 | Loja | Plumas de guayacán amarillo | A referência é à cor das flores do ipê-amarelo brasileiro. Conferir o nome local. |
 | Loja | Biblioteca de historias | O desenho é uma estante. “Biblioteca” identifica bem esse móvel? Conferir também o termo usado para histórias no site. |
+| Trilha | Ruta | “Ruta” deixa claro que é o caminho de lições na floresta? |
+| Ninho | Dar cariño | O botão comunica bem o gesto de fazer carinho no Flui? |
+| Loja | ✓ Tuyo | “Tuyo” concorda com “artículo” mesmo em itens de gênero diferente? “Ya lo tienes” soaria mais natural? |
+| Loja | Meta de estudio | “Meta” comunica bem o marco (hito) de dias de estudo? |
+| Chamada | Entendido, llamar | O botão de início soa natural e curto em espanhol? |
+| Chamada | Colgar / Silenciar / Subtítulos | São os termos naturais na Colômbia para encerrar, silenciar o microfone e a legenda da chamada? |

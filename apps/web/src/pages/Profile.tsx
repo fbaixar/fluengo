@@ -1,3 +1,4 @@
+import { copy } from '../language/messages/pages.ts';
 import type { CourseDetail, CourseId, LearnerLocale } from '@fluengo/contracts';
 import { useState } from 'react';
 import { useResource } from '../api/useResource.ts';
@@ -41,20 +42,20 @@ function Account() {
   const { source, user } = useSession();
   return source.signedIn ? (
     <>
-      <p>{user ? `Você entrou como ${user.email}.` : 'Você está na sua conta.'}</p>
+      <p>{user ? copy().voceEntrouComo(user.email) : copy().voceEstaNaSuaConta}</p>
       <div className="list">
-        <Row to="/perfil/senha" title="Trocar senha" text="Com a senha atual." />
-        <Row to="/perfil/dados" title="Baixar meus dados" text="Um arquivo com tudo." />
-        <Row to="/perfil/sessao" title="Sair" text="Deste aparelho ou de todos." />
-        <Row to="/perfil/excluir" title="Excluir conta" text="Apaga tudo, sem volta." />
+        <Row to="/perfil/senha" title={copy().trocarSenha} text={copy().comASenhaAtual} />
+        <Row to="/perfil/dados" title={copy().baixarMeusDados} text={copy().umArquivoComTudo} />
+        <Row to="/perfil/sessao" title={copy().sair} text={copy().desteAparelhoOuDeTodos} />
+        <Row to="/perfil/excluir" title={copy().excluirConta} text={copy().apagaTudoSemVolta} />
       </div>
     </>
   ) : (
     <>
-      <p>Seu progresso está guardado neste aparelho.</p>
+      <p>{copy().seuProgressoEstaGuardadoNesteAparelho}</p>
       <div className="list">
-        <Row to="/criar-conta" title="Criar conta" text="Para guardar seu progresso." />
-        <Row to="/entrar" title="Entrar" text="Já tenho uma conta." />
+        <Row to="/criar-conta" title={copy().criarConta} text={copy().paraGuardarSeuProgresso} />
+        <Row to="/entrar" title={copy().entrar} text={copy().jaTenhoUmaConta} />
       </div>
     </>
   );
@@ -64,8 +65,9 @@ function ProfileWithCourse({ course, detail }: { course: CourseId; detail: Cours
   const { source } = useSession();
   const navigate = useNavigate();
   const { locale, setLocale } = useLanguage();
-  const { resource, retry, refresh } = useResource(`profile:${source.owner}:${course}`, () =>
-    source.summary(detail),
+  const { resource, retry, refresh } = useResource(
+    `profile:${source.owner}:${course}:${locale ?? 'pt-BR'}`,
+    () => source.summary(detail),
   );
   useSynced(() => void refresh());
 
@@ -114,17 +116,17 @@ function ProfileWithCourse({ course, detail }: { course: CourseId; detail: Cours
             onCreateAccount={() => void navigate('/criar-conta')}
           />
           <LanguageSwitch current={locale ?? 'pt-BR'} onChange={changeLanguage} />
-          <h2>Conta</h2>
+          <h2>{copy().conta}</h2>
         </>
       ) : resource.status === 'loading' ? (
         <Loading />
       ) : (
         <>
-          <Title>Perfil</Title>
+          <Title>{copy().perfil}</Title>
           <p role="alert">
-            Não deu para carregar o progresso agora.{' '}
+            {copy().naoDeuParaCarregarOProgresso}{' '}
             <button type="button" className="link" onClick={retry}>
-              Tentar de novo
+              {copy().tentarDeNovo}
             </button>
           </p>
           <LanguageSwitch current={locale ?? 'pt-BR'} onChange={changeLanguage} />
@@ -157,11 +159,11 @@ export function ProfilePage() {
   if (course && access.status === 'failed') {
     return (
       <Page>
-        <Title>Perfil</Title>
+        <Title>{copy().perfil}</Title>
         <p role="alert">
-          Não deu para carregar o progresso agora.{' '}
+          {copy().naoDeuParaCarregarOProgresso}{' '}
           <button type="button" className="link" onClick={access.retry}>
-            Tentar de novo
+            {copy().tentarDeNovo}
           </button>
         </p>
         <Account />
@@ -180,7 +182,7 @@ export function ProfilePage() {
   }
   return (
     <Page>
-      <Title>Perfil</Title>
+      <Title>{copy().perfil}</Title>
       <LanguageSwitch current={locale ?? 'pt-BR'} onChange={changeLanguage} />
       <Account />
     </Page>
@@ -284,7 +286,7 @@ export function AccountPage() {
         <DeleteAccount onDelete={api.deleteAccount} onDeleted={leave} />
       )}
       <Link className="link" to="/perfil">
-        Voltar ao perfil
+        {copy().voltarAoPerfil}
       </Link>
     </Page>
   );

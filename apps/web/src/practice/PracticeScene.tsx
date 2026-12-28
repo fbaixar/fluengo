@@ -2,6 +2,7 @@ import type { CourseId } from '@fluengo/contracts';
 import { useRef, useState, type ComponentType, type FocusEvent } from 'react';
 import { Link } from 'react-router';
 import { Tree } from '../forest/Landscape.tsx';
+import { copy } from '../language/messages/practice.ts';
 import { PauseButton } from '../living/PauseButton.tsx';
 import { useHiddenTab, useInView } from '../living/useAmbient.ts';
 import { Flui, type Pose } from '../ui/Flui.tsx';
@@ -33,38 +34,37 @@ export interface PracticeExtraSpot {
   touch?: string;
 }
 
-const DEFAULT_MESSAGE = 'Oi! Escolha um lugar da floresta para praticar.';
-
 function spotsFor(course: CourseId, extraSpot?: PracticeExtraSpot): Spot[] {
+  const text = copy();
   const base: Spot[] = [
     {
       id: 'review',
       to: '/praticar/revisao',
-      title: 'Revisão do dia',
-      text: 'Relembre as palavras na hora certa.',
+      title: text.revisaoTitulo,
+      text: text.revisaoTexto,
       pose: 'pensando',
-      focus: 'Vamos revisar o que você já aprendeu?',
-      touch: 'Boa! Revisar é lembrar na hora certa.',
+      focus: text.revisaoFoco,
+      touch: text.revisaoToque,
       icon: 'praticar',
     },
     {
       id: 'pairs',
       to: '/praticar/jogo',
-      title: 'Ligar pares',
-      text: 'Um jogo com o que você já estudou.',
+      title: text.paresTitulo,
+      text: text.paresTexto,
       pose: 'comemorando',
-      focus: 'Que tal ligar as palavras que combinam?',
-      touch: 'Vamos jogar!',
+      focus: text.paresFoco,
+      touch: text.paresToque,
       icon: 'voz',
     },
     {
       id: 'level',
       to: `/nivel/${course}`,
-      title: 'Teste de nível',
-      text: 'Opcional, para escolher por onde começar.',
+      title: text.nivelTitulo,
+      text: text.nivelTexto,
       pose: 'lendo',
-      focus: 'Quer descobrir por onde começar?',
-      touch: 'Pronto para descobrir seu nível?',
+      focus: text.nivelFoco,
+      touch: text.nivelToque,
       icon: 'trilha',
     },
   ];
@@ -77,8 +77,8 @@ function spotsFor(course: CourseId, extraSpot?: PracticeExtraSpot): Spot[] {
       title: extraSpot.title,
       text: extraSpot.text,
       pose: extraSpot.pose ?? 'acenando',
-      focus: extraSpot.focus ?? 'Vamos conversar um pouco?',
-      touch: extraSpot.touch ?? 'Vamos conversar!',
+      focus: extraSpot.focus ?? text.conversaFoco,
+      touch: extraSpot.touch ?? text.conversaToque,
       icon: 'historia',
     },
   ];
@@ -334,7 +334,7 @@ export interface PracticeSceneProps {
 export function PracticeScene({ course, due = 0, extraSpot }: PracticeSceneProps) {
   const [paused, setPaused] = useState(false);
   const [pose, setPose] = useState<Pose>('acenando');
-  const [message, setMessage] = useState(DEFAULT_MESSAGE);
+  const [speech, setSpeech] = useState<{ id: Kind; reaction: Reaction } | null>(null);
   const [active, setActive] = useState<Kind>();
   const fluiRef = useRef<HTMLDivElement>(null);
   const pointer = useRef(false);
@@ -342,6 +342,13 @@ export function PracticeScene({ course, due = 0, extraSpot }: PracticeSceneProps
   const { ref: sceneRef, near } = useInView<HTMLElement>();
   const hidden = useHiddenTab();
   const spots = spotsFor(course, extraSpot);
+  const speechSpot = speech ? spots.find((spot) => spot.id === speech.id) : undefined;
+  const message =
+    speech && speechSpot
+      ? speech.reaction === 'touch'
+        ? speechSpot.touch
+        : speechSpot.focus
+      : copy().mensagemInicial;
 
   const moveFlui = (reaction: Reaction) => {
     if (paused || reducedMotion() || document.hidden) return;
@@ -376,7 +383,7 @@ export function PracticeScene({ course, due = 0, extraSpot }: PracticeSceneProps
     lastReaction.current = { key, at: now };
     setActive(spot.id);
     setPose(spot.pose);
-    setMessage(reaction === 'touch' ? spot.touch : spot.focus);
+    setSpeech({ id: spot.id, reaction });
     moveFlui(reaction);
   };
 
@@ -388,11 +395,13 @@ export function PracticeScene({ course, due = 0, extraSpot }: PracticeSceneProps
     if (active === spot.id) {
       setActive(undefined);
       setPose('acenando');
-      setMessage(DEFAULT_MESSAGE);
+      setSpeech(null);
     }
   };
 
-  const classes = ['lp-scene', paused ? 'still living-still' : ''].filter(Boolean).join(' ');
+  const classes = ['lp-scene', paused ? 'still' : '', paused ? 'living-still' : '']
+    .filter(Boolean)
+    .join(' ');
 
   return (
     <section
@@ -401,7 +410,7 @@ export function PracticeScene({ course, due = 0, extraSpot }: PracticeSceneProps
       data-slots={spots.length}
       data-near={near ? '' : undefined}
       data-hidden={hidden ? '' : undefined}
-      aria-label="Clareira de prática na floresta"
+      aria-label={copy().cenaRotulo}
     >
       <Backdrop />
       <div className="lp-top">
@@ -423,11 +432,11 @@ export function PracticeScene({ course, due = 0, extraSpot }: PracticeSceneProps
       {due > 0 && (
         <p className="lp-due" role="status">
           <span className="lp-due__dot" aria-hidden="true" />
-          {due === 1 ? '1 revisão vencendo' : `${due} revisões vencendo`}
+          {copy().vencendo(due)}
         </p>
       )}
 
-      <ul className="lp-spots" data-slots={spots.length} aria-label="Lugares para praticar">
+      <ul className="lp-spots" data-slots={spots.length} aria-label={copy().lugaresRotulo}>
         {spots.map((spot) => {
           const Art = arts[spot.id];
           return (

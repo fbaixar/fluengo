@@ -1,3 +1,4 @@
+import { copy } from '../language/messages/data.ts';
 // Um envio por vez, inclusive com duas abas abertas. Usa Web Locks quando o navegador tem;
 // sem ele, uma reserva no próprio localStorage (ordem por senha e desempate pelo nome).
 // A reserva só vale enquanto a aba estiver viva e expira sozinha se a aba fechar no meio.
@@ -17,7 +18,7 @@ export interface LockOptions {
 /** Sem exclusão compartilhada garantida: quem chamou não pode enviar agora. */
 export class LockUnavailableError extends Error {
   constructor() {
-    super('Não foi possível reservar a trava entre abas');
+    super(copy().travaEntreAbas);
   }
 }
 

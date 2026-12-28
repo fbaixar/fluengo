@@ -1,3 +1,5 @@
+import { Update } from './offline/Update.tsx';
+import { copy } from './language/messages/ui.ts';
 // Rotas. Cada tela é carregada sob demanda, para o pacote inicial ficar pequeno.
 import { lazy, Suspense, useEffect, useState, type ComponentType } from 'react';
 import { Route, Routes, useLocation } from 'react-router';
@@ -5,7 +7,7 @@ import { ActivityGate } from './connection/ConnectionGate.tsx';
 import { ConnectionProvider, useConnection } from './connection/ConnectionProvider.tsx';
 import { ConnectingScreen, OfflineScreen } from './connection/ConnectionScreen.tsx';
 import { SessionProvider } from './data/session.tsx';
-import { LanguageGate, LanguageProvider } from './language/LanguageProvider.tsx';
+import { LanguageGate, LanguageProvider, useLanguage } from './language/LanguageProvider.tsx';
 import { Page } from './ui/Page.tsx';
 import { useTheme } from './ui/preferences.ts';
 import { ScreenBoundary } from './ui/ScreenBoundary.tsx';
@@ -45,7 +47,7 @@ const AccountPage = screen(profile, 'AccountPage');
 
 const Waiting = () => (
   <main className="narrow">
-    <p role="status">Carregando…</p>
+    <p role="status">{copy().carregando}</p>
   </main>
 );
 
@@ -64,97 +66,113 @@ function AppGate() {
 function AppRoutes() {
   // A chave por caminho monta a tela de novo: título, foco e estado recomeçam juntos.
   const { pathname } = useLocation();
-  useScreen(pathname);
   return (
     <SessionProvider>
       <LanguageProvider pathname={pathname}>
-        <LanguageGate>
-          <ScreenBoundary path={pathname}>
-            <Suspense fallback={<Waiting />}>
-              <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/idiomas" element={<Languages />} />
-                <Route path="/curso/:courseId" element={<Course key={pathname} />} />
-                <Route
-                  path="/curso/:courseId/licao/:lessonId"
-                  element={
-                    <ActivityGate>
-                      <LessonPage key={pathname} />
-                    </ActivityGate>
-                  }
-                />
-                <Route
-                  path="/licao/:lessonId"
-                  element={
-                    <ActivityGate>
-                      <LessonAliasPage key={pathname} />
-                    </ActivityGate>
-                  }
-                />
-                <Route
-                  path="/nivel/:courseId"
-                  element={
-                    <ActivityGate>
-                      <Placement key={pathname} />
-                    </ActivityGate>
-                  }
-                />
-                <Route path="/praticar" element={<Practice />} />
-                <Route
-                  path="/praticar/revisao"
-                  element={
-                    <ActivityGate>
-                      <Review />
-                    </ActivityGate>
-                  }
-                />
-                <Route
-                  path="/praticar/jogo"
-                  element={
-                    <ActivityGate>
-                      <Game />
-                    </ActivityGate>
-                  }
-                />
-                <Route path="/conversa" element={<Call />} />
-                <Route path="/historias" element={<StoriesPage />} />
-                <Route
-                  path="/historias/:storyId"
-                  element={
-                    <ActivityGate>
-                      <StoryPage key={pathname} />
-                    </ActivityGate>
-                  }
-                />
-                <Route path="/ninho" element={<NestPage />} />
-                <Route
-                  path="/ninho/loja"
-                  element={
-                    <ActivityGate>
-                      <ShopPage />
-                    </ActivityGate>
-                  }
-                />
-                <Route path="/perfil" element={<ProfilePage />} />
-                <Route path="/perfil/:section" element={<AccountPage key={pathname} />} />
-                <Route path="/entrar" element={<LoginPage />} />
-                <Route path="/criar-conta" element={<RegisterPage />} />
-                <Route path="/recuperar-senha" element={<ResetPage />} />
-                <Route
-                  path="*"
-                  element={
-                    <Page narrow nav={false}>
-                      <Failure kind="not-found" />
-                    </Page>
-                  }
-                />
-              </Routes>
-            </Suspense>
-          </ScreenBoundary>
-        </LanguageGate>
+        <AppContent pathname={pathname} />
       </LanguageProvider>
     </SessionProvider>
   );
+}
+
+/** Desenha a tela de novo quando o idioma muda, sem remontar o fluxo aberto. */
+function AppContent({ pathname }: { pathname: string }) {
+  useLanguage();
+  return (
+    <>
+      <ScreenEffects />
+      <Update />
+      <LanguageGate>
+        <ScreenBoundary path={pathname}>
+          <Suspense fallback={<Waiting />}>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/idiomas" element={<Languages />} />
+              <Route path="/curso/:courseId" element={<Course key={pathname} />} />
+              <Route
+                path="/curso/:courseId/licao/:lessonId"
+                element={
+                  <ActivityGate>
+                    <LessonPage key={pathname} />
+                  </ActivityGate>
+                }
+              />
+              <Route
+                path="/licao/:lessonId"
+                element={
+                  <ActivityGate>
+                    <LessonAliasPage key={pathname} />
+                  </ActivityGate>
+                }
+              />
+              <Route
+                path="/nivel/:courseId"
+                element={
+                  <ActivityGate>
+                    <Placement key={pathname} />
+                  </ActivityGate>
+                }
+              />
+              <Route path="/praticar" element={<Practice />} />
+              <Route
+                path="/praticar/revisao"
+                element={
+                  <ActivityGate>
+                    <Review />
+                  </ActivityGate>
+                }
+              />
+              <Route
+                path="/praticar/jogo"
+                element={
+                  <ActivityGate>
+                    <Game />
+                  </ActivityGate>
+                }
+              />
+              <Route path="/conversa" element={<Call />} />
+              <Route path="/historias" element={<StoriesPage />} />
+              <Route
+                path="/historias/:storyId"
+                element={
+                  <ActivityGate>
+                    <StoryPage key={pathname} />
+                  </ActivityGate>
+                }
+              />
+              <Route path="/ninho" element={<NestPage />} />
+              <Route
+                path="/ninho/loja"
+                element={
+                  <ActivityGate>
+                    <ShopPage />
+                  </ActivityGate>
+                }
+              />
+              <Route path="/perfil" element={<ProfilePage />} />
+              <Route path="/perfil/:section" element={<AccountPage key={pathname} />} />
+              <Route path="/entrar" element={<LoginPage />} />
+              <Route path="/criar-conta" element={<RegisterPage />} />
+              <Route path="/recuperar-senha" element={<ResetPage />} />
+              <Route
+                path="*"
+                element={
+                  <Page narrow nav={false}>
+                    <Failure kind="not-found" />
+                  </Page>
+                }
+              />
+            </Routes>
+          </Suspense>
+        </ScreenBoundary>
+      </LanguageGate>
+    </>
+  );
+}
+
+function ScreenEffects() {
+  useScreen(useLocation().pathname);
+  return null;
 }
 
 export function App() {

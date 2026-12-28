@@ -5,14 +5,21 @@ import {
   targetHtmlLang,
   type CourseLike,
 } from '../language/course.ts';
+import { copy } from '../language/messages/stories.ts';
 import { levelName } from './levels.ts';
 import { StoryCover } from './StoryCover.tsx';
 import type { StoryState } from './reading.ts';
 
 export const storyStateLabel: Record<StoryState, string> = {
-  new: 'Nova',
-  reading: 'Em andamento',
-  read: 'Lida',
+  get new() {
+    return copy().estadoNova;
+  },
+  get reading() {
+    return copy().estadoLendo;
+  },
+  get read() {
+    return copy().estadoLida;
+  },
 };
 
 interface Props {

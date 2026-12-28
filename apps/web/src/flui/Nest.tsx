@@ -1,5 +1,7 @@
+import { uiLocale } from '../language/locale.ts';
+import { copy } from '../language/messages/flui.ts';
 import type { FluiResponse, ShopCategory } from '@fluengo/contracts';
-import { fluiDisplayName, learningConfig, parseFluiName, shopCatalog } from '@fluengo/learning';
+import { fluiDisplayName, learningConfig, parseFluiName, shopCatalogFor } from '@fluengo/learning';
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import './flui.css';
 import { Companion } from './Companion.tsx';
@@ -28,7 +30,7 @@ type Notice =
   | { kind: 'wear'; removed: boolean }
   | { kind: 'saved' };
 
-const catalogById = new Map(shopCatalog.map((item) => [item.id, item]));
+const catalogItem = (id: string) => shopCatalogFor(uiLocale()).find((item) => item.id === id);
 
 const reactionPose: Record<string, string> = {
   piscadela: 'scaleY(.2)',
@@ -37,12 +39,12 @@ const reactionPose: Record<string, string> = {
   cambalhota: 'rotate(360deg)',
 };
 
-const nameRefused = 'Que tal outro nome para o seu filhote?';
-const nameRetry = 'Não deu para salvar o nome agora. Tente de novo.';
+const nameRefused = () => copy().queTalOutroNomeParaO;
+const nameRetry = () => copy().naoDeuParaSalvarONome;
 
 function renameErrorMessage(error: unknown): string {
   if (typeof error === 'string' && error.trim().toUpperCase() === 'NAME_REFUSED') {
-    return nameRefused;
+    return nameRefused();
   }
   if (error && typeof error === 'object') {
     const maybe = error as {
@@ -55,14 +57,14 @@ function renameErrorMessage(error: unknown): string {
     const refused =
       body.code === 'NAME_REFUSED' ||
       message.toUpperCase() === 'NAME_REFUSED' ||
-      (/nome/i.test(message) && /outro|escolh/i.test(message));
+      (/nome|nombre/i.test(message) && /outro|escolh|otro|elige/i.test(message));
     if (refused) {
-      return /nome|letras/i.test(message) && !/^name_refused$/i.test(message)
+      return /nome|nombre|letras/i.test(message) && !/^name_refused$/i.test(message)
         ? message
-        : nameRefused;
+        : nameRefused();
     }
   }
-  return nameRetry;
+  return nameRetry();
 }
 
 export function Nest({
@@ -74,7 +76,7 @@ export function Nest({
   onOpenShop,
   onStart,
   onExit,
-  exitLabel = '← Trilha',
+  exitLabel = copy().voltarTrilha,
   accountLabel,
 }: NestProps) {
   const titleId = useId();
@@ -99,42 +101,46 @@ export function Nest({
     if (!dirty) setDraft(flui.name ?? '');
   }, [flui.name]);
 
-  const displayName = fluiDisplayName(savedName);
-  const parsed = parseFluiName(draft);
-  const preview = dirty ? (parsed.ok ? fluiDisplayName(parsed.name) : parsed.message) : displayName;
+  const displayName = fluiDisplayName(savedName, uiLocale());
+  const parsed = parseFluiName(draft, uiLocale());
+  const preview = dirty
+    ? parsed.ok
+      ? fluiDisplayName(parsed.name, uiLocale())
+      : parsed.message
+    : displayName;
   const stage = flui.stage;
-  const heading = stage === 'ovo' ? 'Ovo do Flui' : displayName;
+  const heading = stage === 'ovo' ? copy().ovoDoFlui : displayName;
   const following = stage === 'ovo' ? null : nextStage(stage);
   const hint =
     stage === 'ovo'
-      ? 'Termine uma lição para o ovo abrir.'
+      ? copy().termineUmaLicaoParaOOvo
       : following
-        ? `${following.label} aos ${following.xp} XP`
-        : 'Você chegou à última fase!';
+        ? copy().proximaFase(following.label, following.xp)
+        : copy().voceChegouAUltimaFase;
   const status =
     notice === null
       ? ''
       : notice.kind === 'affection'
-        ? `♥ ${flui.affection} de carinho`
+        ? copy().deCarinho(flui.affection)
         : notice.kind === 'pat'
           ? stage === 'ovo'
-            ? 'Toc, toc! Tem alguém aqui.'
-            : `♥ ${displayName} gostou do carinho!`
+            ? copy().tocTocTemAlguemAqui
+            : copy().gostouDoCarinho(displayName)
           : notice.kind === 'wear'
             ? notice.removed
-              ? 'Item retirado.'
-              : 'Item em uso.'
+              ? copy().itemRetirado
+              : copy().itemEmUso
             : notice.kind === 'saved'
-              ? 'Nome salvo.'
+              ? copy().nomeSalvo
               : notice.text;
 
   const foodItems = Object.entries(flui.food).flatMap(([itemId, count]) => {
     if (count <= 0) return [];
-    const item = catalogById.get(itemId);
+    const item = catalogItem(itemId);
     if (!item || item.category !== 'comida' || !item.price) return [];
     return [{ item, count, gain: learningConfig.affection[item.price] }];
   });
-  const ownedItems = shopCatalog.filter(
+  const ownedItems = shopCatalogFor(uiLocale()).filter(
     (item) => item.category !== 'comida' && flui.owned.includes(item.id),
   );
 
@@ -153,12 +159,12 @@ export function Nest({
     void run(
       'pat',
       () => onPat(),
-      () => setNotice({ kind: 'pending', text: 'Um instante…' }),
+      () => setNotice({ kind: 'pending', text: copy().umInstante }),
       () => setNotice({ kind: 'pat' }),
       () =>
         setNotice({
           kind: 'message',
-          text: 'Não deu para fazer carinho agora. Tente de novo.',
+          text: copy().naoDeuParaFazerCarinhoAgora,
         }),
     );
   }
@@ -181,12 +187,12 @@ export function Nest({
     void run(
       `feed:${itemId}`,
       () => onFeed(itemId),
-      () => setNotice({ kind: 'pending', text: 'Um instante…' }),
+      () => setNotice({ kind: 'pending', text: copy().umInstante }),
       () => setNotice({ kind: 'affection' }),
       () =>
         setNotice({
           kind: 'message',
-          text: 'Não deu para oferecer agora. Tente de novo.',
+          text: copy().naoDeuParaOferecerAgoraTente,
         }),
     );
   }
@@ -197,12 +203,12 @@ export function Nest({
     void run(
       key,
       () => onWear(category, itemId),
-      () => setNotice({ kind: 'pending', text: 'Um instante…' }),
+      () => setNotice({ kind: 'pending', text: copy().umInstante }),
       () => setNotice({ kind: 'wear', removed: itemId === null }),
       () =>
         setNotice({
           kind: 'message',
-          text: 'Não deu para mudar o item agora. Tente de novo.',
+          text: copy().naoDeuParaMudarOItem,
         }),
     );
   }
@@ -210,7 +216,7 @@ export function Nest({
   function saveName(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!onRename) return;
-    const result = parseFluiName(draft);
+    const result = parseFluiName(draft, uiLocale());
     if (!result.ok) {
       setNotice(null);
       inputRef.current?.focus();
@@ -220,7 +226,7 @@ export function Nest({
     void run(
       'rename',
       () => onRename(name),
-      () => setNotice({ kind: 'pending', text: 'Salvando…' }),
+      () => setNotice({ kind: 'pending', text: copy().salvando }),
       () => {
         setSavedName(name);
         setDraft(name);
@@ -255,7 +261,7 @@ export function Nest({
             type="button"
             ref={touchRef}
             className="flui-nest__touch"
-            aria-label="Fazer carinho"
+            aria-label={copy().fazerCarinho}
             disabled={isPending('pat')}
             onClick={pat}
           >
@@ -276,16 +282,16 @@ export function Nest({
       <p className="flui-nest__hint">{hint}</p>
       {onOpenShop ? (
         <button type="button" className="flui-btn flui-btn--primary" onClick={onOpenShop}>
-          Loja · {flui.seeds} sementes
+          {copy().loja} {copy().custo(flui.seeds)}
         </button>
       ) : (
-        <p className="flui-nest__seeds">{flui.seeds} sementes</p>
+        <p className="flui-nest__seeds">{copy().custo(flui.seeds)}</p>
       )}
       <p className="flui-nest__note">
-        {flui.affection} de carinho · {learningConfig.seeds.xpPerSeed} XP rendem uma semente
+        {copy().saldo(flui.affection, learningConfig.seeds.xpPerSeed)}
       </p>
       {flui.reactions.length > 0 && (
-        <div className="flui-nest__reactions" role="group" aria-label="Reações do Flui">
+        <div className="flui-nest__reactions" role="group" aria-label={copy().reacoesDoFlui}>
           {flui.reactions.map((id) => (
             <button
               key={id}
@@ -304,12 +310,12 @@ export function Nest({
           onSubmit={saveName}
           aria-describedby={onRename ? undefined : nameReasonId}
         >
-          <label htmlFor={inputId}>Escolha o nome do Flui</label>
+          <label htmlFor={inputId}>{copy().escolhaONomeDoFlui}</label>
           <input
             id={inputId}
             ref={inputRef}
             autoComplete="off"
-            placeholder="Ex. Carlos"
+            placeholder={copy().exCarlos}
             value={draft}
             disabled={!onRename || isPending('rename')}
             onChange={(event) => {
@@ -322,7 +328,7 @@ export function Nest({
           </output>
           {!onRename && (
             <p id={nameReasonId} className="flui-nest__unavailable">
-              Salvar o nome não está disponível neste aparelho.
+              {copy().salvarONomeNaoEstaDisponivel}
             </p>
           )}
           <button
@@ -330,13 +336,13 @@ export function Nest({
             className="flui-btn flui-btn--primary"
             disabled={!onRename || isPending('rename')}
           >
-            Salvar nome
+            {copy().salvarNome}
           </button>
         </form>
       ) : (
         onStart && (
           <button type="button" className="flui-btn flui-btn--primary" onClick={onStart}>
-            Começar a estudar
+            {copy().comecarAEstudar}
           </button>
         )
       )}
@@ -344,22 +350,22 @@ export function Nest({
         <div className="flui-nest__care">
           {foodItems.length > 0 && (
             <section className="flui-nest__panel">
-              <h2 className="flui-nest__subtitle">Comida</h2>
+              <h2 className="flui-nest__subtitle">{copy().comida}</h2>
               <ul className="flui-nest__list">
                 {foodItems.map(({ item, count, gain }) => (
                   <li key={item.id} className="flui-nest__item">
                     <span>
-                      <strong>{item.name}</strong> <small>{count} na cesta</small>
+                      <strong>{item.name}</strong> <small>{copy().quantidadeNaCesta(count)}</small>
                     </span>
                     {onFeed && (
                       <button
                         type="button"
                         className="flui-btn flui-btn--small"
-                        aria-label={`Oferecer ${item.name} · +${gain} de carinho`}
+                        aria-label={copy().oferecerDeCarinho(item.name, gain)}
                         disabled={isPending(`feed:${item.id}`)}
                         onClick={() => feed(item.id)}
                       >
-                        Oferecer · +{gain} de carinho
+                        {copy().oferecer(gain)}
                       </button>
                     )}
                   </li>
@@ -369,12 +375,16 @@ export function Nest({
           )}
           {ownedItems.length > 0 && (
             <section className="flui-nest__panel">
-              <h2 className="flui-nest__subtitle">Seus itens</h2>
+              <h2 className="flui-nest__subtitle">{copy().seusItens}</h2>
               <ul className="flui-nest__list">
                 {ownedItems.map((item) => {
                   const worn = flui.wearing[item.category] === item.id;
                   const nextItem = worn ? null : item.id;
-                  const label = worn ? 'Retirar' : item.category === 'ninho' ? 'Decorar' : 'Vestir';
+                  const label = worn
+                    ? copy().retirar
+                    : item.category === 'ninho'
+                      ? copy().decorar
+                      : copy().vestir;
                   return (
                     <li key={item.id} className="flui-nest__item">
                       <span>{item.name}</span>

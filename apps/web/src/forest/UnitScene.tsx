@@ -1,3 +1,4 @@
+import { copy } from '../language/messages/forest.ts';
 import type { CourseDetail } from '@fluengo/contracts';
 import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
 import { Hummingbird, Landscape, Road, Seam } from './Landscape.tsx';
@@ -6,7 +7,12 @@ import { sceneFor, skyOf } from './scenes.ts';
 
 export type Unit = CourseDetail['units'][number];
 
-export const levelName: Record<Unit['level'], string> = { 'pre-a1': 'Pré-A1', a1: 'A1' };
+export const levelName: Record<Unit['level'], string> = {
+  get 'pre-a1'() {
+    return copy().preA;
+  },
+  a1: 'A1',
+};
 
 const offsets = [42, -47, 58, -66];
 const offset = (index: number) => offsets[index % offsets.length]!;
@@ -89,17 +95,19 @@ export function UnitScene({
       <Hummingbird />
       <span className="ff-spark" aria-hidden="true" />
       <div className="ff-sign">
-        <small>
-          {levelName[unit.level]} · Unidade {unit.order} · {scene.place}
-        </small>
+        <small>{copy().seletor(levelName[unit.level], unit.order, scene.place)}</small>
         <h2 id={headingId}>{unit.title}</h2>
-        {bloom && <small>Unidade concluída</small>}
+        {bloom && <small>{copy().unidadeConcluida}</small>}
       </div>
       <ol className="ff-trail">
         {unit.lessons.map((lesson, index) => {
           const done = completedLessonIds.has(lesson.id);
           const current = lesson.id === currentLessonId;
-          const state = current ? 'Atual · Continuar' : done ? 'Concluída' : 'Disponível';
+          const state = current
+            ? copy().atualContinuar
+            : done
+              ? copy().concluida
+              : copy().disponivel;
           const x = offset(index);
           return (
             <li
@@ -123,7 +131,7 @@ export function UnitScene({
                 <b aria-hidden="true">{done ? '✓' : index + 1}</b>
                 <span>
                   {lesson.title}
-                  {current && <small>Continuar →</small>}
+                  {current && <small>{copy().continuar}</small>}
                 </span>
               </button>
             </li>

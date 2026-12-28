@@ -1,5 +1,6 @@
+import { uiLocale } from '../language/locale.ts';
 import type { LedgerEntry, ShopResponse } from '@fluengo/contracts';
-import { buy, fluiState, learningConfig, shopCatalog, type Refusal } from '@fluengo/learning';
+import { buy, fluiState, learningConfig, shopCatalogFor, type Refusal } from '@fluengo/learning';
 
 type Blocked = NonNullable<ShopResponse['items'][number]['blocked']>;
 
@@ -21,10 +22,10 @@ const refusalCodes = {
  * preço, fase, conquista e saldo continuam vindo só de `@fluengo/learning`.
  */
 export function shopFromLedger(ledger: readonly LedgerEntry[], occurredAt: string): ShopResponse {
-  const { seeds, owned } = fluiState(ledger);
+  const { seeds, owned } = fluiState(ledger, undefined, uiLocale());
   return {
     seeds,
-    items: shopCatalog.map((item) => {
+    items: shopCatalogFor(uiLocale()).map((item) => {
       const trial = buy(ledger, {
         eventId: `preview-${item.id}`,
         occurredAt,

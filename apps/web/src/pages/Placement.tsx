@@ -1,3 +1,4 @@
+import { copy } from '../language/messages/pages.ts';
 import { courseIdSchema } from '@fluengo/contracts';
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
@@ -28,8 +29,8 @@ export default function Placement() {
           restart: (session?.restart ?? 0) + 1,
           owner: user?.id ?? 'guest',
           message: user
-            ? `A sessão mudou. Recomece o teste na conta ${user.email}.`
-            : 'Sua sessão terminou. Recomece o teste como visitante.',
+            ? copy().aSessaoMudouRecomeceOTeste(user.email)
+            : copy().suaSessaoTerminouRecomeceOTeste,
         });
       }
       throw error;

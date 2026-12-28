@@ -4,6 +4,7 @@ import { useSession } from '../data/session.tsx';
 import { courseIdFromPrefix, type CourseLike } from '../language/course.ts';
 import { PauseButton } from '../living/PauseButton.tsx';
 import { useHiddenTab, useNearChildren } from '../living/useAmbient.ts';
+import { copy } from '../language/messages/stories.ts';
 import { StoryCard } from './StoryCard.tsx';
 import { markStoryOpened, storyState } from './reading.ts';
 import './stories.css';
@@ -49,7 +50,12 @@ export function StoryShelf({ stories, course, onOpen }: Props) {
       clearTimeout(scrollTimer.current);
     };
   }, []);
-  const classes = ['st-screen', 'st-shelf-screen', paused ? 'still living-still' : '']
+  const classes = [
+    'st-screen',
+    'st-shelf-screen',
+    paused ? 'still' : '',
+    paused ? 'living-still' : '',
+  ]
     .filter(Boolean)
     .join(' ');
 
@@ -60,11 +66,11 @@ export function StoryShelf({ stories, course, onOpen }: Props) {
       data-scrolling={scrolling ? '' : undefined}
     >
       <div className="st-shelf__bar">
-        <Title focus={false}>Histórias</Title>
+        <Title focus={false}>{copy().historias}</Title>
         <PauseButton paused={paused} onToggle={() => setPaused((value) => !value)} />
       </div>
       {stories.length === 0 ? (
-        <p>Ainda não há histórias neste curso. Volte em breve!</p>
+        <p>{copy().aindaNaoHaHistoriasNesteCurso}</p>
       ) : (
         <ul ref={listRef} className="st-list st-shelf">
           {stories.map((story, index) => {

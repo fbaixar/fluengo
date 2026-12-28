@@ -1,10 +1,10 @@
 // Telas inteiras da falta de conexão: ao abrir sem internet e ao tentar começar algo novo.
 import { Link } from 'react-router';
 import { Flui } from '../ui/Flui.tsx';
+import { copy } from '../language/messages/connection.ts';
 import { useConnection, useConnectionText } from './ConnectionProvider.tsx';
-import type { ConnectionText } from './texts.ts';
 
-type CopyKey = keyof ConnectionText;
+type CopyKey = keyof ReturnType<typeof copy>;
 
 function ConnectionScreen({
   title,

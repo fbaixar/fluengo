@@ -1,7 +1,11 @@
+import { applyLocale } from './locale.ts';
 // Um lugar só guarda o idioma escolhido e o informa ao site. Outra aba acompanha a troca.
 import type { LearnerLocale } from '@fluengo/contracts';
 import {
+  Children,
+  cloneElement,
   createContext,
+  isValidElement,
   useCallback,
   useContext,
   useEffect,
@@ -42,13 +46,15 @@ export function useLanguage(): LanguageContextValue {
   const value = useContext(Context);
   const [fallback] = useState<LanguageContextValue>(() => {
     const saved = readStoredLanguage();
+    const decision = decideInitialLanguage({ saved, languages: browserLanguages() });
+    const suggested = decision.source === 'browser' ? decision.locale : null;
     const apply = (locale: LearnerLocale) => {
       writeStoredLanguage(locale);
     };
     return {
-      locale: saved ?? 'pt-BR',
+      locale: saved ?? suggested ?? 'pt-BR',
       saved,
-      suggested: null,
+      suggested,
       choose: apply,
       setLocale: apply,
     };
@@ -131,9 +137,10 @@ export function LanguageProvider({
   useEffect(() => {
     if (state.stored !== null) return;
     if (!source.signedIn && !hasGuestProgress()) return;
-    writeStoredLanguage('pt-BR');
-    setState((current) => ({ ...current, stored: 'pt-BR' }));
-  }, [source.signedIn, state.stored]);
+    const chosen = state.suggested ?? 'pt-BR';
+    writeStoredLanguage(chosen);
+    setState((current) => (current.stored === null ? { ...current, stored: chosen } : current));
+  }, [source.signedIn, state.stored, state.suggested]);
 
   // Ao trocar de conta (ou entrar numa conta), o curso salvo por quem estava antes não vale.
   useEffect(() => {
@@ -206,13 +213,12 @@ export function LanguageProvider({
   }, []);
 
   const temporary = temporaryLocale(state, pathname);
-  const locale = state.stored ?? temporary;
-
-  useEffect(() => {
-    if (locale) document.documentElement.lang = locale;
-  }, [locale]);
+  const locale =
+    state.stored ?? temporary ?? (source.signedIn ? (state.suggested ?? 'pt-BR') : null);
+  applyLocale(locale);
 
   const apply = useCallback((locale: LearnerLocale) => {
+    applyLocale(locale);
     writeStoredLanguage(locale);
     setState((current) => ({ ...current, stored: locale }));
   }, []);
@@ -227,13 +233,23 @@ export function LanguageProvider({
     }),
     [locale, state.stored, state.suggested, apply, courseRevision],
   );
+  // Nova identidade só para os elementos imediatos: a tela é redesenhada no idioma novo,
+  // mas continua montada e guarda o estado do fluxo em andamento.
+  const content = useMemo(
+    () => Children.map(children, (child) => (isValidElement(child) ? cloneElement(child) : child)),
+    [children, locale],
+  );
 
-  return <Context.Provider value={value}>{children}</Context.Provider>;
+  return <Context.Provider value={value}>{content}</Context.Provider>;
 }
 
 /** Antes da apresentação, pergunta o idioma e guarda a única escolha da pessoa. */
 export function LanguageGate({ children }: { children: ReactNode }) {
   const { locale, suggested, choose } = useLanguage();
+  const content = useMemo(
+    () => Children.map(children, (child) => (isValidElement(child) ? cloneElement(child) : child)),
+    [children, locale],
+  );
   if (!locale) {
     return (
       <main className="lang-gate">
@@ -241,5 +257,5 @@ export function LanguageGate({ children }: { children: ReactNode }) {
       </main>
     );
   }
-  return <>{children}</>;
+  return <>{content}</>;
 }

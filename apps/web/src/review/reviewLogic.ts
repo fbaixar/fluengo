@@ -1,3 +1,4 @@
+import { copy } from '../language/messages/review.ts';
 // Regras puras da tela de revisão: fila do dia, pista e proteção contra toque duplo.
 import type { ReviewItem } from '@fluengo/contracts';
 import { gradeText, learningConfig, type Grade } from '@fluengo/learning';
@@ -23,9 +24,9 @@ export function hintFor(target: string, locale = 'pt-BR'): string {
   const words = trimmed.split(/\s+/).filter(Boolean).length;
   const letters = [...trimmed].filter((char) => /[\p{L}\p{N}]/u.test(char)).length;
   const first = [...trimmed][0]?.toLocaleLowerCase(locale) ?? '';
-  const count = letters === 1 ? '1 letra' : `${letters} letras`;
-  const parts = words > 1 ? `${words} palavras e ${count}` : count;
-  return `Começa com “${first}” e tem ${parts}.`;
+  const count = copy().letras(letters);
+  const parts = words > 1 ? copy().palavrasE(words, count) : count;
+  return copy().comecaComETem(first, parts);
 }
 
 export interface TapPoint {
