@@ -1,0 +1,76 @@
+package app.fluengo.ui
+
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.VectorConverter
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.layout.Box
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.zIndex
+import kotlinx.coroutines.launch
+
+/** A caixa guarda o lugar de origem. Só a peça segue o dedo. A rolagem ainda pode
+ * começar nos intervalos, e um toque continua indo para o botão nativo. */
+@Composable
+fun Piece(
+    id: Int,
+    places: MutableMap<Int, Rect>,
+    enabled: Boolean = true,
+    drop: (Offset) -> Unit,
+    content: @Composable () -> Unit,
+) {
+    var drag by remember(id) { mutableStateOf(Offset.Zero) }
+    val move = remember(id) { Animatable(Offset.Zero, Offset.VectorConverter) }
+    val scope = rememberCoroutineScope()
+    val onDrop by rememberUpdatedState(drop)
+    val still = LocalReducedMotion.current
+    val first = remember(id) { booleanArrayOf(true) }
+    Box(
+        Modifier.zIndex(if (drag != Offset.Zero) 2f else 0f)
+            .onGloballyPositioned {
+                val now = it.boundsInRoot()
+                val old = places.put(id, now)
+                if (first[0] && old != null && !still && old.center != now.center) {
+                    scope.launch {
+                        move.snapTo(old.center - now.center)
+                        move.animateTo(Offset.Zero, tween(260))
+                    }
+                }
+                first[0] = false
+            }
+            .pointerInput(id, enabled) {
+                if (!enabled) return@pointerInput
+                detectDragGestures(
+                    onDragCancel = { drag = Offset.Zero },
+                    onDragEnd = {
+                        places[id]?.let { onDrop(it.center + drag) }
+                        drag = Offset.Zero
+                    },
+                ) { change, amount ->
+                    change.consume()
+                    drag += amount
+                }
+            },
+    ) {
+        Box(Modifier.graphicsLayer {
+            val shift = drag + if (still) Offset.Zero else move.value
+            translationX = shift.x
+            translationY = shift.y
+            scaleX = if (still || drag == Offset.Zero) 1f else 1.08f
+            scaleY = scaleX
+        }) { content() }
+    }
+}

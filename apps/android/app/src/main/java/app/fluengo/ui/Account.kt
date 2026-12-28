@@ -73,14 +73,18 @@ fun AccountScreen(state: AccountUi, actions: AccountActions, extra: @Composable 
     // Senha e código não vão para o estado salvo.
     var password by remember { mutableStateOf("") }
     var code by remember { mutableStateOf("") }
-    Page(footer = { LinkButton(stringResource(R.string.back), actions.back) }) {
-        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { Flui(R.drawable.flui_acenando, 120.dp) }
+    SceneScreen(
+        hero = { Flui(R.drawable.flui_acenando, 168.dp) },
+        scene = sceneFor("en-pre-a1-u02"),
+        heroShare = 0.28f,
+    ) {
+        LinkButton(stringResource(R.string.back), actions.back)
         if (state.email != null) {
             Title(stringResource(R.string.account), centered = true)
             Text(stringResource(R.string.signed_as, state.email))
             PrimaryButton(stringResource(R.string.sign_out), actions.logout, enabled = !state.busy)
             extra()
-            return@Page
+            return@SceneScreen
         }
         Title(stringResource(if (creating) R.string.sign_up else R.string.sign_in), centered = true)
         val waiting = creating && state.requestId != null
