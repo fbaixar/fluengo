@@ -1,0 +1,13 @@
+# Interface em espanhol da Colômbia
+
+Pontos para revisão por uma pessoa colombiana. A interface usa tú e fala com adultos.
+
+| Onde aparece | Texto proposto | O que conferir |
+| --- | --- | --- |
+| Nome recusado | ¿Qué tal otro nombre para tu polluelo? | “Polluelo” soa carinhoso para a ave do aluno? Usar o mesmo termo nas fases de crescimento. |
+| Nome antes de escolher | Mi-Flui | O hífen faz parte do formato do nome. A leitura soa natural? |
+| Conta existente | Olvidé mi contraseña | Conferir se o botão da tela de entrada terá exatamente esse texto. |
+| Assinatura dos e-mails | Nos vemos pronto, Flui, de Fluengo | Conferir se a despedida combina com a voz do mascote. |
+| Loja | Pancake de avena · Un desayuno calientico. | Preferem “pancake” ou “panqueque”? O diminutivo soa natural em diferentes regiões? |
+| Loja | Plumas de guayacán amarillo | A referência é à cor das flores do ipê-amarelo brasileiro. Conferir o nome local. |
+| Loja | Biblioteca de cuentos | O desenho é uma estante. “Biblioteca” identifica bem esse móvel? Conferir também o termo usado para histórias no site. |
