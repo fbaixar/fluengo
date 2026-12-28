@@ -7,8 +7,14 @@ import {
   type FormEvent,
   type MouseEvent as ReactMouseEvent,
 } from 'react';
-import type { AnswerResponse, CourseId, ReviewItem } from '@fluengo/contracts';
+import type { AnswerResponse, ReviewItem } from '@fluengo/contracts';
 import type { reviewAnswerRequestSchema } from '@fluengo/contracts';
+import {
+  audienceHtmlLang,
+  targetHtmlLang,
+  targetLanguageName,
+  type CourseLike,
+} from '../language/course.ts';
 import {
   defaultEventId,
   gradeReview,
@@ -54,7 +60,7 @@ export interface ReviewSessionProps {
    * pendência chegue.
    */
   pending?: readonly ReviewAnswerRequest[];
-  course?: CourseId;
+  course?: CourseLike;
   /** `false` simula sem conexão; sem a prop, acompanha `navigator.onLine`. */
   online?: boolean;
   now?: () => Date;
@@ -206,8 +212,9 @@ export function ReviewSession({
   const incomingQueue = limitQueue(items.filter(isOpen));
   const incomingKey = incomingQueue.map((item) => `${item.itemId}@${item.dueOn}`).join('\u0000');
   const isOnline = useIsOnline(online);
-  const targetLang = course === 'es-CO' ? 'es-CO' : 'en-US';
-  const languageName = course === 'es-CO' ? 'espanhol' : 'inglês';
+  const targetLang = targetHtmlLang(course);
+  const audienceLang = audienceHtmlLang(course);
+  const languageName = targetLanguageName(course);
 
   const [state, setState] = useState<SessionState>(() => newSession());
   const stateRef = useRef(state);
@@ -628,7 +635,7 @@ export function ReviewSession({
       <div className="fr-head">
         <p className="fr-kicker">Revisão do dia</p>
         <h2 id={titleId} ref={headingRef} tabIndex={-1} className="fr-title">
-          Como se diz <span lang="pt-BR">“{item.pt}”</span>?
+          Como se diz <span lang={audienceLang}>“{item.pt}”</span>?
         </h2>
         <p className="fr-meta">
           {position + 1} de {visible.length}
@@ -675,7 +682,7 @@ export function ReviewSession({
           {phase === 'hint' && (
             <div className="fr-feedback fr-hint" role="status">
               <strong>Dica</strong>
-              <p>{hintFor(item.target)}</p>
+              <p>{hintFor(item.target, audienceLang)}</p>
             </div>
           )}
           <div className="fr-actions">

@@ -1,8 +1,12 @@
 import type { Lesson } from '@fluengo/contracts';
 import { useEffect, useState, type MouseEvent } from 'react';
 import { Link } from 'react-router';
+// Embutida: a conexão pode ter caído depois que a lição abriu.
+import celebrating from '../assets/flui-comemorando.webp?inline';
 import { Flui } from '../ui/Flui.tsx';
+import { Growth } from '../ui/Growth.tsx';
 import { reducedMotion } from '../ui/motion.ts';
+import { SyncNotice } from '../ui/SyncNotice.tsx';
 import { Title } from '../ui/Title.tsx';
 import { Footer } from './Footer.tsx';
 
@@ -31,7 +35,8 @@ function useCount(total: number) {
 
 interface Props {
   lesson: Lesson;
-  xp: number;
+  /** Ausente com conta: quem calcula o XP é o servidor. */
+  xp: number | undefined;
   saved: boolean;
   courseHref: string;
   nextHref: string | undefined;
@@ -39,14 +44,16 @@ interface Props {
 }
 
 export function Completion({ lesson, xp, saved, courseHref, nextHref, guard }: Props) {
-  const shown = useCount(xp);
+  const shown = useCount(xp ?? 0);
   return (
     <>
       <main className="narrow activity enter">
         <div className="center finish">
-          <span className="tag" role="img" aria-label={`${xp} XP ganhos`}>
-            +{shown} XP
-          </span>
+          {xp !== undefined && (
+            <span className="tag" role="img" aria-label={`${xp} XP ganhos`}>
+              +{shown} XP
+            </span>
+          )}
           <div className="confetti" aria-hidden="true">
             {Array.from({ length: 22 }, (_, i) => (
               <i
@@ -61,7 +68,7 @@ export function Completion({ lesson, xp, saved, courseHref, nextHref, guard }: P
               />
             ))}
           </div>
-          <Flui pose="comemorando" />
+          <Flui pose="comemorando" src={celebrating} />
           <div className="path" aria-hidden="true">
             <i />
             <i />
@@ -70,6 +77,7 @@ export function Completion({ lesson, xp, saved, courseHref, nextHref, guard }: P
           </div>
           <Title focus>Lição concluída!</Title>
           <p>{lesson.goal}</p>
+          {xp === undefined && <SyncNotice done="Lição enviada para a sua conta." />}
           {!saved && <p role="alert">{unsavedWarning}</p>}
         </div>
       </main>
@@ -83,6 +91,7 @@ export function Completion({ lesson, xp, saved, courseHref, nextHref, guard }: P
           {nextHref ? 'Próxima lição' : 'Voltar ao curso'}
         </Link>
       </Footer>
+      <Growth />
     </>
   );
 }

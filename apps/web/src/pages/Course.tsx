@@ -1,101 +1,162 @@
-import { courseIdSchema, lessonSessionSchema, type CourseDetail } from '@fluengo/contracts';
-import { useEffect } from 'react';
-import { Link, useParams } from 'react-router';
-import { api } from '../api/client.ts';
+// A Trilha: a floresta do curso, com o filhote de quem estuda na lição atual.
+import {
+  courseIdSchema,
+  lessonSessionSchema,
+  type CourseDetail,
+  type CourseId,
+} from '@fluengo/contracts';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import { useResource } from '../api/useResource.ts';
+import { useSession } from '../data/session.tsx';
+import type { Source } from '../data/source.ts';
+import { useSynced } from '../data/useSync.ts';
+import { Companion } from '../flui/Companion.tsx';
+import { ForestMap } from '../forest/ForestMap.tsx';
 import { guestStore } from '../storage/guest.ts';
-import { Flui } from '../ui/Flui.tsx';
-import { Icon } from '../ui/Icon.tsx';
 import { Page } from '../ui/Page.tsx';
 import { Failure, Loading } from '../ui/States.tsx';
 import { Title } from '../ui/Title.tsx';
-import { LessonList } from './LessonList.tsx';
-import { courseName, levelName } from './levels.ts';
+import { CourseSwitch, useCourseAccess, WrongAudienceNotice } from './useCourse.tsx';
 
-/** A lição interrompida; senão a primeira que falta; senão a primeira, para praticar. */
-function pickLesson(units: CourseDetail['units'], done: readonly string[]) {
-  const all = units.flatMap((unit) => unit.lessons.map((lesson) => ({ unit, lesson })));
-  const saved = all.flatMap((item) => {
-    const session = lessonSessionSchema.safeParse(guestStore.session(item.lesson.id)).data;
-    return session ? [{ ...item, session }] : [];
-  })[0];
-  if (saved) return { ...saved, label: 'Retomar lição' };
-  const next = all.find(({ lesson }) => !done.includes(lesson.id));
-  if (next) return { ...next, session: undefined, label: 'Começar lição' };
-  return all[0] && { ...all[0], session: undefined, label: 'Praticar de novo' };
+/** Progresso e filhote juntos. O que da conta não vier fica `undefined`. */
+async function loadProgress(source: Source, id: CourseId) {
+  const [done, flui] = await Promise.all([
+    source.completedLessonIds(id).catch(() => undefined),
+    source.flui().catch(() => undefined),
+  ]);
+  return { done, flui };
 }
 
-function CourseHome({ detail }: { detail: CourseDetail }) {
-  const done = guestStore.completedLessonIds();
-  const picked = pickLesson(detail.units, done);
+type ProgressData = Awaited<ReturnType<typeof loadProgress>>;
+
+function Trail({
+  detail,
+  done,
+  flui,
+}: {
+  detail: CourseDetail;
+  done: string[];
+  flui: ProgressData['flui'];
+}) {
+  const { source } = useSession();
+  const navigate = useNavigate();
+  const arrived = useLocation().key !== 'default';
+  const course = detail.course.id;
+  // Referências estáveis: mudando a cada desenho, as cenas seriam refeitas na rolagem.
+  const open = useCallback(
+    (lessonId: string) => void navigate(`/curso/${course}/licao/${lessonId}`),
+    [course, navigate],
+  );
+  const stage = flui?.stage;
+  const wearing = JSON.stringify(flui?.wearing ?? {});
+  const companion = useMemo(
+    () => stage && <Companion stage={stage} wearing={JSON.parse(wearing)} />,
+    [stage, wearing],
+  );
+  /** A lição interrompida vale mais que a primeira que falta. */
+  const interrupted = useMemo(
+    () =>
+      detail.units
+        .flatMap((unit) => unit.lessons)
+        .find((l) => lessonSessionSchema.safeParse(source.lessons.session(l.id)).success)?.id,
+    [detail, source],
+  );
+  useEffect(() => {
+    document.title = 'Trilha · Fluengo';
+    if (arrived) document.querySelector<HTMLElement>('main h1')?.focus({ preventScroll: true });
+  }, []);
+
+  if (detail.units.length === 0) return <Title>Ainda não há lições neste curso</Title>;
   return (
     <>
-      <div className="row">
-        <strong className="greeting">Oi, visitante!</strong>
-        <span className="tag push">★ {guestStore.xp()} XP</span>
-      </div>
-      {picked ? (
-        <section className="journey">
-          <small>
-            {levelName[picked.unit.level]} · Unidade {picked.unit.order}
-          </small>
-          <Title>{picked.unit.title}</Title>
-          <div className="row">
-            <Flui pose="lendo" />
-            <div>
-              <h2>{picked.lesson.title}</h2>
-              <p>
-                Lição {picked.lesson.order} de {picked.unit.lessons.length} ·{' '}
-                {picked.lesson.minutes} min
-              </p>
-              {picked.session && <strong>Você parou no meio.</strong>}
-            </div>
-          </div>
-          <Link className="btn primary" to={`/curso/${detail.course.id}/licao/${picked.lesson.id}`}>
-            {picked.label}
-            <Icon name="arrow" />
-          </Link>
-        </section>
-      ) : (
-        <Title>Ainda não há lições neste curso</Title>
-      )}
-      <LessonList
-        courseId={detail.course.id}
-        units={detail.units}
-        completedIds={done}
-        currentId={picked?.lesson.id}
+      <ForestMap
+        detail={detail}
+        completedLessonIds={done}
+        currentLessonId={interrupted}
+        onOpenLesson={open}
+        companion={companion}
       />
+      <div className="after-forest">
+        <Link className="link" to={`/nivel/${course}`}>
+          Já sabe um pouco? Fazer o teste de nível
+        </Link>
+      </div>
     </>
+  );
+}
+
+function CourseContent({ detail, onNamed }: { detail: CourseDetail; onNamed: () => void }) {
+  const { source } = useSession();
+  const id = detail.course.id;
+  const { resource, retry, refresh } = useResource(`course-content:${id}:${source.owner}`, () =>
+    loadProgress(source, id),
+  );
+  useSynced(() => void refresh());
+  /** O último que veio de cada curso e conta: uma falha não apaga o que já aparecia. */
+  const kept = useRef<{ key: string; done?: string[]; flui?: ProgressData['flui'] }>({ key: '' });
+  const data = resource.status === 'ready' ? resource.data : undefined;
+  const key = `${id}:${source.owner}`;
+  if (kept.current.key !== key) kept.current = { key };
+  if (data?.done) kept.current.done = data.done;
+  if (data?.flui) kept.current.flui = data.flui;
+  useEffect(() => {
+    guestStore.setCourse(id);
+  }, [id]);
+  return (
+    <Page
+      className="forest-page"
+      onNamed={onNamed}
+      action={<CourseSwitch course={id} title={detail.course.title} />}
+    >
+      {resource.status === 'loading' ? (
+        <Loading />
+      ) : resource.status === 'failed' ? (
+        <Failure kind={resource.kind} retry={retry} />
+      ) : (
+        <>
+          {!data!.done && (
+            <p className="banner" role="alert">
+              Não deu para carregar o seu progresso.{' '}
+              <button type="button" className="link" onClick={() => void refresh()}>
+                Tentar de novo
+              </button>
+            </p>
+          )}
+          <Trail
+            detail={detail}
+            done={kept.current.done ?? []}
+            flui={data!.flui ?? kept.current.flui}
+          />
+        </>
+      )}
+    </Page>
   );
 }
 
 export function Course() {
   const id = courseIdSchema.safeParse(useParams().courseId).data;
-  const { resource, retry } = useResource(`course:${id}`, () =>
-    id ? api.course(id) : Promise.resolve(undefined),
-  );
-  useEffect(() => {
-    if (id) guestStore.setCourse(id);
-  }, [id]);
+  const access = useCourseAccess(id);
+  const [, setNamed] = useState(0);
+  if (access.status === 'wrong' && id) {
+    return (
+      <Page className="forest-page" action={<CourseSwitch course={id} />}>
+        <WrongAudienceNotice access={access} />
+      </Page>
+    );
+  }
+  if (access.status === 'ready') {
+    return <CourseContent detail={access.detail} onNamed={() => setNamed((n) => n + 1)} />;
+  }
   return (
-    <Page
-      action={
-        <Link className="link" to="/idiomas">
-          {id ? courseName[id] : 'Idioma'}
-          <Icon name="down" />
-          <span className="sr-only">, trocar idioma</span>
-        </Link>
-      }
-    >
+    <Page className="forest-page" action={<CourseSwitch course={id} />}>
       {!id ? (
         <Failure kind="not-found" />
-      ) : resource.status === 'loading' ? (
+      ) : access.status === 'loading' ? (
         <Loading />
-      ) : resource.status === 'failed' ? (
-        <Failure kind={resource.kind} retry={retry} />
-      ) : (
-        <CourseHome detail={resource.data!} />
-      )}
+      ) : access.status === 'failed' ? (
+        <Failure kind={access.kind} retry={access.retry} />
+      ) : null}
     </Page>
   );
 }

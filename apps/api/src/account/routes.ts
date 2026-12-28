@@ -1,9 +1,16 @@
-import { apiRoutes, deviceHeader, verificationCodePolicy, type User } from '@fluengo/contracts';
+import { requestLocale } from '../locale.ts';
+import {
+  apiRoutes,
+  expectedUserHeader,
+  deviceHeader,
+  verificationCodePolicy,
+  type User,
+} from '@fluengo/contracts';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import type { z } from 'zod';
 import type { Config } from '../config.ts';
 import { HttpError } from '../errors.ts';
-import { messages, type Mail } from '../mail.ts';
+import { messagesFor, type Mail } from '../mail.ts';
 import type { Placement } from '../placement/store.ts';
 import type { Progress } from '../progress/store.ts';
 import { deviceSeconds, sessionSeconds, type Requester, type Store } from './store.ts';
@@ -27,6 +34,17 @@ export const bearerToken = (request: FastifyRequest) =>
 /** O token vem do cabeçalho Bearer (Android) ou do cookie (web). */
 export function sessionToken(request: FastifyRequest, config: Config): string | undefined {
   return bearerToken(request) ?? request.cookies[cookieName(config)];
+}
+
+export function checkExpectedUser(request: FastifyRequest, userId: string | undefined) {
+  const expected = request.headers[expectedUserHeader];
+  if (expected === undefined) {
+    if (request.routeOptions.url === apiRoutes.sync.path)
+      throw new HttpError('VALIDATION_FAILED', { fields: [expectedUserHeader] });
+    return;
+  }
+  if (!userId && expected !== 'guest') throw new HttpError('UNAUTHENTICATED');
+  if (expected !== (userId ?? 'guest')) throw new HttpError('ACCOUNT_CHANGED');
 }
 
 export async function authenticate(request: FastifyRequest, config: Config, store: Store) {
@@ -101,6 +119,7 @@ export function accountRoutes(
       const usable = purpose === 'registration' ? !exists : exists;
       const { code, requestId } = await store.issueCode(email, purpose, usable);
       // O envio não é esperado: o tempo de resposta não pode depender do e-mail.
+      const messages = messagesFor(requestLocale(request));
       if (purpose === 'registration') {
         sendLater(
           exists ? messages.alreadyRegistered(email) : messages.registrationCode(email, code),

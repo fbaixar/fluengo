@@ -24,6 +24,7 @@ RUN npm ci --workspace=@fluengo/web --no-audit --no-fund
 COPY tsconfig.base.json ./
 COPY packages ./packages
 COPY apps/web ./apps/web
+ARG PWA_DISABLED=0
 RUN npm run build --workspace=@fluengo/web
 
 FROM ${NODE_IMAGE} AS api

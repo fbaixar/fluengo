@@ -1,20 +1,25 @@
-import type { CourseId, Step } from '@fluengo/contracts';
+import type { Step } from '@fluengo/contracts';
 import type { Feedback } from '@fluengo/learning';
 import type { ReactNode, MouseEvent } from 'react';
+import { audienceHtmlLang, targetHtmlLang, type CourseLike } from '../language/course.ts';
 import { Flui } from '../ui/Flui.tsx';
 import { Title } from '../ui/Title.tsx';
 import { Footer } from './Footer.tsx';
 
 /** A resposta que se esperava, mostrada depois da segunda falha. */
-function expected(step: Step, course: CourseId): ReactNode {
-  const foreign = (value: string) => <span lang={course}>{value}</span>;
+function expected(step: Step, course: CourseLike): ReactNode {
+  const target = targetHtmlLang(course);
+  const audience = audienceHtmlLang(course);
+  const foreign = (value: string) => <span lang={target}>{value}</span>;
+  const translated = (value: string) => <span lang={audience}>{value}</span>;
   switch (step.type) {
     case 'choose':
-      return step.options.find((o) => o.id === step.answerId)?.text;
+      return foreign(step.options.find((o) => o.id === step.answerId)?.text ?? '');
     case 'listen':
       return (
         <>
-          {foreign(step.target)} = {step.options.find((o) => o.id === step.answerId)?.text}
+          {foreign(step.target)} ={' '}
+          {translated(step.options.find((o) => o.id === step.answerId)?.text ?? '')}
         </>
       );
     case 'order':
@@ -24,7 +29,7 @@ function expected(step: Step, course: CourseId): ReactNode {
     case 'match':
       return step.pairs.map((pair) => (
         <span key={pair.target}>
-          {foreign(pair.target)} = {pair.pt}
+          {foreign(pair.target)} = {translated(pair.pt)}
           <br />
         </span>
       ));
@@ -37,7 +42,7 @@ function expected(step: Step, course: CourseId): ReactNode {
 
 interface Props {
   step: Step;
-  course: CourseId;
+  course: CourseLike;
   feedback: Feedback;
   kicker: ReactNode;
   guard: (act: () => void) => (event: MouseEvent) => void;
@@ -57,13 +62,15 @@ export function FeedbackScreen({ step, course, feedback, kicker, guard, onNext }
         </Title>
         <div className="speech">
           <Flui pose={right ? 'comemorando' : 'pensando'} />
-          <div className="bubble">{hint ? step.hint : expected(step, course)}</div>
+          <div className="bubble" lang={hint ? audienceHtmlLang(course) : undefined}>
+            {hint ? step.hint : expected(step, course)}
+          </div>
         </div>
         <div className={`verdict ${right ? 'right' : 'wrong'}`}>
           <strong>{right ? '✓ Resposta certa' : '× Resposta incorreta'}</strong>
           {feedback === 'accent' && <span>Atenção aos acentos.</span>}
         </div>
-        {!hint && <p>{step.explain}</p>}
+        {!hint && <p lang={audienceHtmlLang(course)}>{step.explain}</p>}
       </main>
       <Footer>
         <button type="button" className="btn primary" onClick={guard(onNext)}>

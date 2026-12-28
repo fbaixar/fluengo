@@ -1,3 +1,4 @@
+import { responseLocale } from './locale.ts';
 import cookies from '@fastify/cookie';
 import { apiRoutes } from '@fluengo/contracts';
 import Fastify, {
@@ -5,7 +6,7 @@ import Fastify, {
   type FastifyRequest,
   type FastifyServerOptions,
 } from 'fastify';
-import { accountRoutes, bearerToken, cookieName } from './account/routes.ts';
+import { accountRoutes, bearerToken, cookieName, parseBody } from './account/routes.ts';
 import { createStore } from './account/store.ts';
 import type { Catalog, Entry } from './catalog.ts';
 import type { Config } from './config.ts';
@@ -68,7 +69,7 @@ export function buildApp(options: AppOptions) {
       // O tipo genérico daqui não aceita o corpo; a resposta é a mesma de sempre.
       const reply = raw as unknown as FastifyReply;
       const status = error.statusCode ?? 400;
-      void reply.code(status).send(new HttpError('VALIDATION_FAILED', { status }).body);
+      void sendError(reply, new HttpError('VALIDATION_FAILED', { status }));
     },
   });
   // `Content-Type: application/json` sem corpo é um corpo vazio, não um erro.
@@ -134,7 +135,7 @@ export function buildApp(options: AppOptions) {
 
   function sendError(reply: FastifyReply, error: HttpError) {
     if (error.retryAfter) reply.header('retry-after', error.retryAfter);
-    return reply.code(error.status).send(error.body);
+    return reply.code(error.status).send(error.body(responseLocale(reply)));
   }
   app.setErrorHandler((error, request, reply) => {
     if (error instanceof HttpError) return sendError(reply, error);
@@ -178,9 +179,10 @@ export function buildApp(options: AppOptions) {
     }
     return reply.send(found.body);
   }
-  app.get(apiRoutes.courses.path, async (request, reply) =>
-    cached(request, reply, catalog.courses()),
-  );
+  app.get(apiRoutes.courses.path, async (request, reply) => {
+    const { from } = parseBody(apiRoutes.courses.request, request.query);
+    return cached(request, reply, catalog.courses(from));
+  });
   app.get<{ Params: { courseId: string } }>(apiRoutes.course.path, async (request, reply) =>
     cached(request, reply, catalog.course(request.params.courseId)),
   );

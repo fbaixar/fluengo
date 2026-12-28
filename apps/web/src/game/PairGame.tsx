@@ -7,7 +7,13 @@ import {
   useState,
   type KeyboardEvent as ReactKeyboardEvent,
 } from 'react';
-import type { CourseId } from '@fluengo/contracts';
+import {
+  audienceHtmlLang,
+  audienceLanguageName,
+  targetHtmlLang,
+  targetLanguageName,
+  type CourseLike,
+} from '../language/course.ts';
 import { buildRounds, randomSeed, ROUND_SIZE, type GamePair, type GameWord } from './rounds.ts';
 import './game.css';
 
@@ -31,7 +37,7 @@ export interface PairGameProps {
   words: readonly GameWord[];
   /** Semente injetável para testes; sem ela, sorteia uma por partida. */
   seed?: number;
-  course?: CourseId;
+  course?: CourseLike;
   /** Título da lição sugerida quando ainda faltam palavras. */
   suggestedLesson?: string;
   onOpenLesson?: () => void;
@@ -92,8 +98,10 @@ export function PairGame({
   const round = rounds[safeIndex];
   const complete = round !== undefined && matched.length === round.pairs.length;
 
-  const targetLang = course === 'es-CO' ? 'es-CO' : 'en-US';
-  const languageName = course === 'es-CO' ? 'espanhol' : 'inglês';
+  const targetLang = targetHtmlLang(course);
+  const translationLang = audienceHtmlLang(course);
+  const languageName = targetLanguageName(course);
+  const translationName = audienceLanguageName(course);
 
   const measureLines = useCallback(() => {
     const board = boardRef.current;
@@ -257,7 +265,7 @@ export function PairGame({
         }}
         type="button"
         className="fg-card"
-        lang={side === 'target' ? targetLang : 'pt-BR'}
+        lang={side === 'target' ? targetLang : translationLang}
         aria-pressed={isMatched || isSelected}
         data-state={state}
         disabled={isMatched}
@@ -326,7 +334,7 @@ export function PairGame({
         </div>
         <div className="fg-column" role="group" aria-labelledby={rightTitleId}>
           <h3 className="fg-column-title" id={rightTitleId}>
-            Em português
+            Em {translationName}
           </h3>
           {round.right.map((pairId) => {
             const pair = pairById.get(pairId);

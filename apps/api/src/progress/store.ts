@@ -4,6 +4,7 @@
 // lido depois da trava já tem o que o anterior gravou.
 import type {
   CourseId,
+  LearnerLocale,
   LedgerEntry,
   Lesson,
   Level,
@@ -26,6 +27,7 @@ import {
   rename,
   reviewCard,
   shopCatalog,
+  shopCatalogFor,
   studyDays,
   totals,
   wear,
@@ -89,7 +91,7 @@ const nothing: Receipt = { xpAwarded: 0 };
 
 /** O que o catálogo publicado diz sobre cursos, unidades e vocabulário. */
 function indexCatalog(catalog: Catalog) {
-  const courses = catalog.courses().body.courses.map(({ id }) => catalog.course(id)!.body);
+  const courses = catalog.allCourses().body.courses.map(({ id }) => catalog.course(id)!.body);
   const lessons = new Map<string, { course: CourseId; lesson: Lesson; version: string }>();
   const vocabulary = new Map<string, Vocabulary>();
   const units: StudyContext['units'][number][] = [];
@@ -326,7 +328,7 @@ export function createProgress(db: Orm, catalog: Catalog, now: () => Date) {
         const parsed = parseFluiName(event.name);
         const result = rename(person.ledger, { ...request, name: event.name });
         if (!result.ok && result.reason === 'name' && !parsed.ok) {
-          throw new HttpError('NAME_REFUSED', { message: parsed.message });
+          throw new HttpError('NAME_REFUSED', { reason: parsed.reason });
         }
         return command(person, eventId, 'name', result);
       }
@@ -366,7 +368,12 @@ export function createProgress(db: Orm, catalog: Catalog, now: () => Date) {
     return localDay(instant, zoneFor(instant, person.timeZone, person.studied));
   };
 
-  function courseProgress(person: Person, course: CourseId, goal = defaultWeeklyGoal) {
+  function courseProgress(
+    person: Person,
+    course: CourseId,
+    goal = defaultWeeklyGoal,
+    locale: LearnerLocale = 'pt-BR',
+  ) {
     const { ledger } = person;
     const own = ledger.filter((entry) => 'course' in entry && entry.course === course);
     const completed = new Set(own.flatMap((e) => (e.kind === 'lesson' ? [e.lessonId] : [])));
@@ -382,7 +389,7 @@ export function createProgress(db: Orm, catalog: Catalog, now: () => Date) {
       weeklyGoal: goal,
       daysThisWeek: weekProgress(days, today(person), goal).days,
       completedLessonIds: [...completed],
-      nextAchievements: nextAchievements(ledger),
+      nextAchievements: nextAchievements(ledger, locale),
     };
   }
 
@@ -398,11 +405,11 @@ export function createProgress(db: Orm, catalog: Catalog, now: () => Date) {
     },
 
     /** Um evento; a recusa vira o erro da resposta. */
-    one(userId: string, event: SyncEvent) {
+    one(userId: string, event: SyncEvent, locale: LearnerLocale = 'pt-BR') {
       return locked(userId, async (tx) => {
         const person = await load(tx, userId);
         const outcome = await apply(person, event, false);
-        return { ...outcome, flui: fluiState(person.ledger) };
+        return { ...outcome, flui: fluiState(person.ledger, learningConfig, locale) };
       });
     },
 
@@ -449,13 +456,13 @@ export function createProgress(db: Orm, catalog: Catalog, now: () => Date) {
       });
     },
 
-    async course(userId: string, course: CourseId) {
+    async course(userId: string, course: CourseId, locale: LearnerLocale = 'pt-BR') {
       const person = await load(db, userId);
       const goal = (await goalsOf(userId)).find((row) => row.course === course)?.days;
-      return courseProgress(person, course, goal);
+      return courseProgress(person, course, goal, locale);
     },
 
-    async summary(userId: string) {
+    async summary(userId: string, locale: LearnerLocale = 'pt-BR') {
       const person = await load(db, userId);
       const goals = new Map((await goalsOf(userId)).map((row) => [row.course, row.days]));
       const days = studyDays(person.ledger);
@@ -467,7 +474,7 @@ export function createProgress(db: Orm, catalog: Catalog, now: () => Date) {
         studyDays: days.length,
         daysThisWeek: weekProgress(days, today(person), defaultWeeklyGoal).days,
         courses: [...published.levels.keys()].map((course) =>
-          courseProgress(person, course, goals.get(course)),
+          courseProgress(person, course, goals.get(course), locale),
         ),
       };
     },
@@ -492,15 +499,15 @@ export function createProgress(db: Orm, catalog: Catalog, now: () => Date) {
       });
     },
 
-    async flui(userId: string) {
-      return fluiState((await load(db, userId)).ledger);
+    async flui(userId: string, locale: LearnerLocale = 'pt-BR') {
+      return fluiState((await load(db, userId)).ledger, learningConfig, locale);
     },
 
-    async shop(userId: string) {
+    async shop(userId: string, locale: LearnerLocale = 'pt-BR') {
       const { ledger } = await load(db, userId);
       const { seeds, owned } = fluiState(ledger);
       const occurredAt = now().toISOString();
-      const items = shopCatalog.map((item) => {
+      const items = shopCatalogFor(locale).map((item) => {
         // Ensaio da compra: o motivo é o mesmo que a compra daria, e nada é gravado.
         const trial = buy(ledger, { eventId: 'ensaio', occurredAt, itemId: item.id });
         return {

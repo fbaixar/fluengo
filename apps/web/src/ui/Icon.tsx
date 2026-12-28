@@ -6,6 +6,12 @@ const paths = {
   mudo: 'M3 9h4l5-5v16l-5-5H3Zm13 0 6 6m0-6-6 6',
   close: 'M5 5l14 14M5 19 19 5',
   down: 'M6 9l6 6 6-6',
+  trilha:
+    'M7 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0ZM7 7h10a3 3 0 0 1 0 6H7a3 3 0 0 0 0 6h10M21 19a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z',
+  praticar: 'M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v6l4 2',
+  historia: 'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+  ninho: 'M2 13h20c-1 5-5 8-10 8S3 18 2 13Zm6 0c0-6 2-9 4-9s4 3 4 9',
+  perfil: 'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21c1-5 4-7 8-7s7 2 8 7',
 };
 
 export function Icon({ name }: { name: keyof typeof paths }) {

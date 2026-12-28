@@ -56,7 +56,7 @@ export function Home() {
         ['¡Hola!', '¡Buenas!'],
       ];
   return (
-    <Page>
+    <Page nav={false}>
       <section ref={scene} className={`scene${paused ? ' still' : ''}`}>
         <button
           type="button"
