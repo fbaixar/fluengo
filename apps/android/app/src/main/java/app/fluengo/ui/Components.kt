@@ -56,10 +56,10 @@ fun Page(
     footer: (@Composable ColumnScope.() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    Column(
-        modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
+    Box(modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+        LessonBackdrop(LocalScene.current)
+        Column(
+            Modifier.fillMaxSize()
             .windowInsetsPadding(WindowInsets.safeDrawing),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
@@ -82,6 +82,7 @@ fun Page(
                 content = footer,
             )
         }
+    }
     }
 }
 
@@ -127,21 +128,16 @@ fun Status(text: String, modifier: Modifier = Modifier) {
 /** O Flui respira de leve; parado quando o sistema pede menos movimento. */
 @Composable
 fun Flui(@DrawableRes pose: Int, size: Dp, modifier: Modifier = Modifier) {
-    val phase = if (LocalReducedMotion.current) {
-        null
-    } else {
-        rememberInfiniteTransition(label = "flui").animateFloat(
-            0f,
-            1f,
-            infiniteRepeatable(tween(1600), RepeatMode.Reverse),
-            label = "flui",
-        )
-    }
+    val phase = rememberAmbient()
     Image(
         painterResource(pose),
         contentDescription = null,
         modifier = modifier.size(size).graphicsLayer {
-            translationY = (phase?.value ?: 0f) * -4.dp.toPx()
+            val t = phase.floatValue
+            val happy = pose == R.drawable.flui_comemorando
+            translationY = if (happy) -kotlin.math.abs(kotlin.math.sin(t * 5f)) * 14.dp.toPx()
+                else kotlin.math.sin(t * 2.5f) * 5.dp.toPx()
+            rotationZ = kotlin.math.sin(t * if (happy) 5f else 2f) * if (happy) 9f else 3f
         },
     )
 }
@@ -164,9 +160,8 @@ fun Speech(@DrawableRes pose: Int, modifier: Modifier = Modifier, content: @Comp
 
 @Composable
 fun Loading(modifier: Modifier = Modifier) {
-    Page(modifier) {
+    SceneScreen(hero = { Logo(); Flui(R.drawable.flui_pensando, 210.dp) }, modifier = modifier) {
         Title(stringResource(R.string.loading), centered = true)
-        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { Flui(R.drawable.flui_pensando, 160.dp) }
     }
 }
 
@@ -180,16 +175,15 @@ fun Problem(
     retryLabel: String = stringResource(R.string.retry),
     backLabel: String = stringResource(R.string.back),
 ) {
-    Page(
-        modifier,
-        footer = {
-            PrimaryButton(retryLabel, retry)
-            if (back != null) LinkButton(backLabel, back)
-        },
+    SceneScreen(
+        modifier = modifier,
+        scene = sceneFor("en-pre-a1-u03"),
+        hero = { Flui(R.drawable.flui_pensando, 240.dp) },
     ) {
         Title(title, centered = true)
-        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { Flui(R.drawable.flui_pensando, 160.dp) }
         Text(text, Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
+        PrimaryButton(retryLabel, retry)
+        if (back != null) LinkButton(backLabel, back, Modifier.fillMaxWidth())
     }
 }
 

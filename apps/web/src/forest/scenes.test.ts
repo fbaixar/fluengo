@@ -62,16 +62,20 @@ describe('cenas das unidades', () => {
 
 describe('cenas do app Android', () => {
   const source = readFileSync(
-    new URL('../../../android/app/src/main/java/app/fluengo/ui/Trail.kt', import.meta.url),
+    new URL('../../../android/app/src/main/java/app/fluengo/ui/Scenes.kt', import.meta.url),
     'utf8',
   );
-  const entries = new Map<string, { hue: number; water: boolean; palm: boolean }>();
+  const entries = new Map<
+    string,
+    { hue: number; landmark: string; water: boolean; palm: boolean }
+  >();
   for (const line of source.split('\n')) {
-    const match = line.match(/"([^"]+)" to Scene\((\d+)f([^)]*)\)/);
+    const match = line.match(/"([^"]+)" to Scene\((\d+)f, Landmark\.(\w+)([^)]*)\)/);
     if (!match) continue;
-    const flags = match[3]!;
+    const flags = match[4]!;
     entries.set(match[1]!, {
       hue: Number(match[2]),
+      landmark: match[3]!.toLowerCase(),
       water: flags.includes('water = true'),
       palm: flags.includes('palm = true'),
     });
@@ -80,13 +84,14 @@ describe('cenas do app Android', () => {
     entries.get(id) ??
     (id.startsWith('en-es-') ? entries.get(`en-${id.slice('en-es-'.length)}`) : undefined);
 
-  it('acompanha as cenas do site em hue, água e palmeira', () => {
+  it('acompanha as cenas do site em matiz, marco, água e palmeira', () => {
     expect(entries.size).toBeGreaterThanOrEqual(29 * 3);
     for (const course of courses) {
       for (const id of unitIds(course)) {
         const site = sceneFor(id);
         expect(sceneOf(id), id).toEqual({
           hue: site.hue,
+          landmark: site.landmark,
           water: Boolean(site.water),
           palm: Boolean(site.palm),
         });

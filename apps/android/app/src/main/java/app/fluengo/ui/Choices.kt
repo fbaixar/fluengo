@@ -22,7 +22,7 @@ import app.fluengo.R
 import app.fluengo.data.Course
 
 @Composable
-private fun Logo() {
+fun Logo() {
     Box(Modifier.fillMaxWidth().padding(vertical = 8.dp), contentAlignment = Alignment.Center) {
         Image(painterResource(R.drawable.logo), stringResource(R.string.app_name), Modifier.width(180.dp))
     }
@@ -37,9 +37,7 @@ private fun Choice(text: String, onClick: () -> Unit) {
 
 @Composable
 fun LanguageScreen(onChoose: (String) -> Unit) {
-    Page {
-        Logo()
-        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { Flui(R.drawable.flui_acenando, 180.dp) }
+    SceneScreen(hero = { Logo(); Flui(R.drawable.flui_acenando, 222.dp) }) {
         Title(stringResource(R.string.language_title), centered = true)
         Choice(stringResource(R.string.language_pt)) { onChoose("pt-BR") }
         Choice(stringResource(R.string.language_es)) { onChoose("es-CO") }
@@ -49,10 +47,12 @@ fun LanguageScreen(onChoose: (String) -> Unit) {
 
 @Composable
 fun CoursesScreen(courses: List<Course>, onChoose: (Course) -> Unit, onLanguage: () -> Unit) {
-    Page(footer = { LinkButton(stringResource(R.string.change_language), onLanguage) }) {
-        Logo()
+    SceneScreen(
+        hero = { Logo(); Flui(R.drawable.flui_lendo, 222.dp) },
+        scene = sceneFor("es-co-a1-u06"),
+    ) {
         Title(stringResource(R.string.courses_title), centered = true)
         courses.forEach { course -> Choice(course.title) { onChoose(course) } }
-        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { Flui(R.drawable.flui_lendo, 180.dp) }
+        LinkButton(stringResource(R.string.change_language), onLanguage, Modifier.fillMaxWidth())
     }
 }

@@ -76,11 +76,11 @@ jobs:
           if has $out/release/app-release.apk; then exit 1; fi
           if code $out/release/app-release.apk '/health'; then exit 1; fi
           if code $out/release/app-release.apk 'server.url'; then exit 1; fi
-      - name: Tamanho do APK (limite de 15 MB)
+      - name: Tamanho do APK (limite de 6 MB)
         run: |
           size=$(stat -c %s apps/android/app/build/outputs/apk/previa/app-previa.apk)
           echo "APK de teste: $size bytes" | tee -a "$GITHUB_STEP_SUMMARY"
-          test "$size" -lt 15728640
+          test "$size" -lt 6000000
       - uses: actions/upload-artifact@v7
         with:
           name: fluengo-apk
@@ -119,6 +119,14 @@ jobs:
       - run: npm ci
       - name: Sobe a API de desenvolvimento
         run: sh apps/android/ci/api.sh
+      - uses: actions/checkout@v7
+        if: github.event_name == 'pull_request'
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: antes
+          persist-credentials: false
+      - name: Codificador do vídeo do emulador
+        run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
       - name: Libera o KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -139,6 +147,8 @@ jobs:
           path: |
             apps/android/app/build/outputs/connected_android_test_additional_output/
             apps/android/benchmark/build/outputs/connected_android_test_additional_output/
+            antes/apps/android/benchmark/build/outputs/connected_android_test_additional_output/
+            apps/android/build/fluengo.mp4
             apps/android/build/medidas.txt
             apps/android/build/logcat.txt
             apps/android/build/teste-servidor.png
