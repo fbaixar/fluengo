@@ -1,7 +1,7 @@
 // Teste de nível: funciona sem conta. Com sessão, a tentativa fica presa à pessoa.
 import { apiRoutes } from '@fluengo/contracts';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
-import { parseBody, sessionToken } from '../account/routes.ts';
+import { checkExpectedUser, parseBody, sessionToken } from '../account/routes.ts';
 import type { Store } from '../account/store.ts';
 import type { Config } from '../config.ts';
 import type { Placement } from './store.ts';
@@ -15,7 +15,9 @@ export function placementRoutes(
   /** Sessão vencida ou inválida vale como visitante, em vez de barrar o teste. */
   async function visitor(request: FastifyRequest) {
     const token = sessionToken(request, config);
-    return token ? (await store.userByToken(token))?.id : undefined;
+    const userId = token ? (await store.userByToken(token))?.id : undefined;
+    checkExpectedUser(request, userId);
+    return userId;
   }
 
   app.addHook('onRequest', async (_request, reply) => {
