@@ -1,7 +1,8 @@
-// POST /progress/sync e GET /session com os formatos de @fluengo/contracts. O cliente da API
-// não é editado: esta tarefa só pode criar arquivos em apps/web/src/sync/.
+// POST /progress/sync e GET /session com os formatos de @fluengo/contracts.
 import {
   apiRoutes,
+  expectedUserHeader,
+  apiErrorSchema,
   currentSessionResponseSchema,
   syncResponseSchema,
   type SyncEvent,
@@ -15,6 +16,7 @@ export interface SyncRequest {
 }
 
 export type SendOutcome =
+  | { kind: 'account-changed' }
   | { kind: 'ok'; results: SyncResponse['results'] }
   | { kind: 'aborted' }
   | { kind: 'auth' }
@@ -103,6 +105,7 @@ export function createSender(options: {
   const { send, baseUrl, timeoutMs, now } = options;
 
   async function sendSync(
+    owner: string,
     request: SyncRequest,
     externalSignal?: AbortSignal,
   ): Promise<SendOutcome> {
@@ -115,7 +118,11 @@ export function createSender(options: {
           response = await send(`${baseUrl}${apiRoutes.sync.path}`, {
             method: 'POST',
             credentials: 'same-origin',
-            headers: { 'content-type': 'application/json', accept: 'application/json' },
+            headers: {
+              [expectedUserHeader]: owner,
+              'content-type': 'application/json',
+              accept: 'application/json',
+            },
             body: JSON.stringify(request),
             signal,
           });
@@ -126,6 +133,10 @@ export function createSender(options: {
         const retryAfterMs = parseRetryAfter(response.headers.get('retry-after'), now());
         if (response.status === 401) return { kind: 'auth' };
         if (response.status === 429) return { kind: 'rate-limit', retryAfterMs };
+        if (response.status === 409) {
+          const error = apiErrorSchema.safeParse(await response.json().catch(() => undefined));
+          if (error.data?.error.code === 'ACCOUNT_CHANGED') return { kind: 'account-changed' };
+        }
         if (!response.ok) {
           if (response.status === 408 || response.status >= 500) {
             return { kind: 'server', retryAfterMs };
