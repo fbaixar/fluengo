@@ -37,7 +37,6 @@ const pt = {
   decorar: 'Decorar',
   vestir: 'Vestir',
   colecaoCompleta: 'Coleção completa!',
-  semConexaoPreviaLocal: 'Sem conexão · prévia local',
   escolhaUmItemParaExperimentar: 'Escolha um item para experimentar.',
   compraFeitaSaldoDeSementes: (v0: string | number) =>
     `Compra feita. Saldo de ${formatValue(v0)} sementes.`,
@@ -115,7 +114,6 @@ const es: typeof pt = {
   decorar: 'Decorar',
   vestir: 'Vestir',
   colecaoCompleta: '¡Colección completa!',
-  semConexaoPreviaLocal: 'Sin conexión · vista previa local',
   escolhaUmItemParaExperimentar: 'Elige un artículo para probarlo.',
   compraFeitaSaldoDeSementes: (v0: string | number) =>
     v0 === 1

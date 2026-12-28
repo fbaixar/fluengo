@@ -22,7 +22,6 @@ export interface ShopProps {
   onFeed?: (itemId: string) => void | Promise<unknown>;
   onWear?: (category: ShopCategory, itemId: string | null) => void | Promise<unknown>;
   onOpenNest?: () => void;
-  offline?: boolean;
 }
 
 type ShopEntry = ShopResponse['items'][number];
@@ -33,7 +32,7 @@ type Notice =
   | { kind: 'bought' }
   | { kind: 'affection' };
 
-export function Shop({ flui, shop, onBuy, onFeed, onWear, onOpenNest, offline }: ShopProps) {
+export function Shop({ flui, shop, onBuy, onFeed, onWear, onOpenNest }: ShopProps) {
   const titleId = useId();
   const titleRef = useRef<HTMLHeadingElement>(null);
   const [selectedId, setSelectedId] = useState(
@@ -59,12 +58,9 @@ export function Shop({ flui, shop, onBuy, onFeed, onWear, onOpenNest, offline }:
   const allCollected = shop.items.every(
     (entry) => entry.item.category === 'comida' || isOwned(entry),
   );
-  const offlineNow = offline ?? (typeof navigator !== 'undefined' && navigator.onLine === false);
   const defaultNotice = allCollected
     ? copy().colecaoCompleta
-    : offlineNow
-      ? copy().semConexaoPreviaLocal
-      : copy().escolhaUmItemParaExperimentar;
+    : copy().escolhaUmItemParaExperimentar;
   const noticeText =
     notice === null
       ? defaultNotice

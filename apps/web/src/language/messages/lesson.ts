@@ -18,8 +18,6 @@ const pt = {
   sairERetomarDepois: 'Sair e retomar depois',
   passosConcluidosDaLicao: 'Passos concluídos da lição',
   reforco: 'Reforço',
-  semConexaoALicaoContinuaE:
-    'Sem conexão. A lição continua e o progresso fica guardado neste aparelho.',
   ouvir: 'Ouvir',
   audioIndisponivel: (value: string) =>
     `Não foi possível iniciar o áudio. Confira o volume de mídia e se há uma voz em ${value} instalada. Frase:`,
@@ -74,8 +72,6 @@ const es: typeof pt = {
   sairERetomarDepois: 'Salir y retomar después',
   passosConcluidosDaLicao: 'Pasos completados de la lección',
   reforco: 'Refuerzo',
-  semConexaoALicaoContinuaE:
-    'Sin conexión. Puedes seguir con la lección. Tu progreso se guarda en este dispositivo.',
   ouvir: 'Escuchar',
   audioIndisponivel: (value: string) =>
     `No pudimos reproducir el audio. Revisa el volumen multimedia y verifica si tienes una voz en ${value} instalada. Frase:`,

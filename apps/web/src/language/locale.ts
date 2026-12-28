@@ -1,14 +1,22 @@
 ﻿import type { LearnerLocale } from '@fluengo/contracts';
-import { readStoredLanguage } from './device.ts';
+import { browserLanguages, readStoredLanguage } from './device.ts';
+import { decideInitialLanguage } from './language.ts';
 let current = readStoredLanguage();
-export const uiLocale = () => current ?? 'pt-BR';
+const suggestedLocale = (): LearnerLocale | null => {
+  const saved = readStoredLanguage();
+  if (saved) return saved;
+  return decideInitialLanguage({ saved: null, languages: browserLanguages() }).locale;
+};
+export const uiLocale = () => current ?? suggestedLocale() ?? 'pt-BR';
 // Antes da escolha, o cliente deixa a negociação para o navegador.
 export function languageHeaders(): Record<string, string> {
   return current ? { 'Accept-Language': current } : {};
 }
 export function applyLocale(locale: LearnerLocale | null) {
   current = locale;
-  if (typeof document !== 'undefined') document.documentElement.lang = locale ?? 'pt-BR';
+  if (typeof document !== 'undefined') {
+    document.documentElement.lang = locale ?? suggestedLocale() ?? 'pt-BR';
+  }
 }
 export function formatValue(value: string | number) {
   return typeof value === 'number' ? new Intl.NumberFormat(uiLocale()).format(value) : value;

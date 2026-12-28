@@ -1,7 +1,7 @@
 import { copy } from '../language/messages/forest.ts';
 import type { CourseDetail } from '@fluengo/contracts';
 import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
-import { Landscape, Road, Seam } from './Landscape.tsx';
+import { Hummingbird, Landscape, Road, Seam } from './Landscape.tsx';
 import { reducedMotion } from './motion.ts';
 import { sceneFor, skyOf } from './scenes.ts';
 
@@ -20,17 +20,20 @@ const offset = (index: number) => offsets[index % offsets.length]!;
 const gap = 117;
 
 /** Posiciona o filhote recebido e o faz caminhar da pedra anterior até a atual. */
-function Pet({ index, children }: { index: number; children: ReactNode }) {
+function Pet({ index, paused, children }: { index: number; paused: boolean; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
+  const animated = useRef<number | null>(null);
   useEffect(() => {
-    if (reducedMotion() || document.hidden) return;
+    if (paused || reducedMotion() || document.hidden) return;
+    if (animated.current === index) return;
+    animated.current = index;
     const dx = index ? offset(index - 1) - offset(index) : 0;
     const walk = ref.current?.animate?.(
       [{ transform: `translate(${dx}px, ${gap}px)` }, { transform: 'translate(0, 0)' }],
       { duration: 740, easing: 'ease-in-out' },
     );
     return () => walk?.cancel();
-  }, [index]);
+  }, [index, paused]);
   return (
     <div ref={ref} className="ff-pet" aria-hidden="true">
       {children}
@@ -52,6 +55,8 @@ export interface UnitSceneProps {
   skyBelow?: string | undefined;
   /** Há um trecho acima: a mata continua pelo topo. */
   continues?: boolean;
+  /** Pausa também a caminhada do filhote (Web Animations). */
+  paused?: boolean;
 }
 
 export function UnitScene({
@@ -64,6 +69,7 @@ export function UnitScene({
   order = 0,
   skyBelow,
   continues = false,
+  paused = false,
 }: UnitSceneProps) {
   const scene = sceneFor(unit.id);
   const bloom =
@@ -86,6 +92,7 @@ export function UnitScene({
       {continues && <Seam edge="top" />}
       {skyBelow && <Seam edge="bottom" />}
       <Road />
+      <Hummingbird />
       <span className="ff-spark" aria-hidden="true" />
       <div className="ff-sign">
         <small>{copy().seletor(levelName[unit.level], unit.order, scene.place)}</small>
@@ -109,7 +116,9 @@ export function UnitScene({
               style={{ '--ff-x': `${x}px`, bottom: 49 + index * gap } as CSSProperties}
             >
               {lesson.id === petLessonId && companion != null && (
-                <Pet index={index}>{companion}</Pet>
+                <Pet index={index} paused={paused}>
+                  {companion}
+                </Pet>
               )}
               <button
                 type="button"

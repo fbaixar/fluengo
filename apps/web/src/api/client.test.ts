@@ -71,6 +71,15 @@ describe('cliente da API', () => {
     expect(send).toHaveBeenLastCalledWith('/api/courses', expect.anything());
   });
 
+  it('pede sem cache HTTP para não confirmar a rede com resposta guardada', async () => {
+    const send = vi.fn(async () => reply({ courses: [] }));
+    await createApi(send).courses('pt-BR');
+    expect(send).toHaveBeenCalledWith(
+      '/api/courses?from=pt-BR',
+      expect.objectContaining({ cache: 'no-store' }),
+    );
+  });
+
   it('separa falta de rede de resposta com erro', async () => {
     const offline = await failure(
       createApi(vi.fn(async () => Promise.reject(new TypeError('x')))).flui(),

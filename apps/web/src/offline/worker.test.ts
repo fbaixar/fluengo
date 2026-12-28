@@ -2,12 +2,15 @@
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { it, expect, vi } from 'vitest';
-it('deixa a API, HEAD do ScreenBoundary e POST fora do worker e espera o toque', () => {
+
+function loadWorker(overrides: { caches?: unknown; clients?: unknown; disabled?: boolean } = {}) {
   const events: Record<string, (e: unknown) => void> = {};
   const skipWaiting = vi.fn();
   const self = {
     location: { origin: 'https://example.org' },
     skipWaiting,
+    registration: { unregister: vi.fn(async () => true) },
+    clients: overrides.clients ?? { matchAll: vi.fn(async () => []), claim: vi.fn() },
     addEventListener: (key: string, handler: (e: unknown) => void) => (events[key] = handler),
   };
   runInNewContext(readFileSync(new URL('./worker.js', import.meta.url), 'utf8'), {
@@ -15,8 +18,19 @@ it('deixa a API, HEAD do ScreenBoundary e POST fora do worker e espera o toque',
     URL,
     FILES: ['/index.html'],
     VERSION: 'test',
-    DISABLED: false,
+    DISABLED: overrides.disabled ?? false,
+    caches: overrides.caches ?? {
+      keys: vi.fn(async () => []),
+      delete: vi.fn(async () => true),
+      open: vi.fn(),
+      match: vi.fn(),
+    },
   });
+  return { events, skipWaiting, self };
+}
+
+it('deixa a API, HEAD do ScreenBoundary e POST fora do worker e espera o toque', () => {
+  const { events, skipWaiting, self } = loadWorker();
   const respondWith = vi.fn();
   [
     ['GET', '/api/session'],
@@ -36,4 +50,25 @@ it('deixa a API, HEAD do ScreenBoundary e POST fora do worker e espera o toque',
   expect(skipWaiting).not.toHaveBeenCalled();
   events.message!({ data: 'activate' });
   expect(skipWaiting).toHaveBeenCalledOnce();
+});
+
+it('apaga a cópia pública antiga ao ativar, mesmo com outra aba aberta', async () => {
+  const remove = vi.fn(async () => true);
+  const caches = {
+    keys: vi.fn(async () => ['fluengo-public-v1', 'fluengo-shell-atual', 'fluengo-shell-antigo']),
+    delete: remove,
+  };
+  const clients = {
+    matchAll: vi.fn(async () => [{ id: 'outra-aba' }]),
+    claim: vi.fn(),
+  };
+  const { events } = loadWorker({ caches, clients });
+  events.message!({ data: 'activate' });
+  let work: Promise<unknown> | undefined;
+  events.activate!({ waitUntil: (promise: Promise<unknown>) => (work = promise) });
+  await work;
+  expect(remove).toHaveBeenCalledWith('fluengo-public-v1');
+  // A casca antiga fica para a outra aba até ela atualizar.
+  expect(remove).not.toHaveBeenCalledWith('fluengo-shell-antigo');
+  expect(remove).not.toHaveBeenCalledWith('fluengo-shell-atual');
 });

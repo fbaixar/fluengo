@@ -5,9 +5,10 @@ import {
   storySchema,
   type Story,
 } from '@fluengo/contracts';
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { StoryList } from './StoryList.tsx';
+import { storyState } from './reading.ts';
 import { StoryReader, type Speak } from './StoryReader.tsx';
 import type { StoryCompletedRequest } from './types.ts';
 
@@ -55,7 +56,7 @@ describe('lista de histórias', () => {
   it('mostra na ordem recebida, com nível e minutos, sem trancar nenhuma', () => {
     const onOpen = vi.fn();
     render(<StoryList stories={[coffee, tinto]} onOpen={onOpen} />);
-    const buttons = screen.getAllByRole('button');
+    const buttons = within(screen.getByRole('list')).getAllByRole('button');
     expect(buttons.map((b) => b.textContent)).toEqual([
       expect.stringContaining('Só um café'),
       expect.stringContaining('O tinto de dona Rosa'),
@@ -170,6 +171,16 @@ describe('leitura', () => {
     const { onExit } = read();
     press('Sair da história');
     expect(onExit).toHaveBeenCalled();
+  });
+
+  it('guarda como lida só depois que a conclusão é guardada', async () => {
+    localStorage.clear();
+    const { onComplete } = read();
+    finish(coffee);
+    await act(async () => {});
+    expect(onComplete).toHaveBeenCalledTimes(1);
+    expect(storyState('guest', 'en', coffee.id)).toBe('read');
+    expect(storyState('guest', 'es-CO', coffee.id)).toBe('new');
   });
 
   it('reenvia o mesmo evento, com o mesmo eventId', async () => {

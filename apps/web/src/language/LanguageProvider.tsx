@@ -46,13 +46,15 @@ export function useLanguage(): LanguageContextValue {
   const value = useContext(Context);
   const [fallback] = useState<LanguageContextValue>(() => {
     const saved = readStoredLanguage();
+    const decision = decideInitialLanguage({ saved, languages: browserLanguages() });
+    const suggested = decision.source === 'browser' ? decision.locale : null;
     const apply = (locale: LearnerLocale) => {
       writeStoredLanguage(locale);
     };
     return {
-      locale: saved ?? 'pt-BR',
+      locale: saved ?? suggested ?? 'pt-BR',
       saved,
-      suggested: null,
+      suggested,
       choose: apply,
       setLocale: apply,
     };

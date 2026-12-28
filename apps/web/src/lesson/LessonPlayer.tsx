@@ -19,7 +19,6 @@ import type { GuestStore } from '../storage/guest.ts';
 import { HeaderControls } from '../ui/HeaderControls.tsx';
 import { Icon } from '../ui/Icon.tsx';
 import { playEffect } from '../ui/preferences.ts';
-import { useOnline } from '../ui/useOnline.ts';
 import { Completion, unsavedWarning } from './Completion.tsx';
 import { FeedbackScreen } from './FeedbackScreen.tsx';
 import { useTapGuard } from './Footer.tsx';
@@ -52,7 +51,6 @@ export function LessonPlayer({
   const [screen, setScreen] = useState(0);
   const arrived = useLocation().key !== 'default';
   const guard = useTapGuard();
-  const online = useOnline();
 
   const step = feedback
     ? lesson.steps.find((item) => item.id === feedback.stepId)
@@ -130,18 +128,13 @@ export function LessonPlayer({
           <HeaderControls />
         </div>
       </header>
-      {!saved
-        ? // Na conclusão o aviso já está na própria tela.
-          !finished && (
-            <p className="banner" role="alert">
-              {unsavedWarning()}
-            </p>
-          )
-        : !online && (
-            <p className="banner" role="status">
-              {copy().semConexaoALicaoContinuaE}
-            </p>
-          )}
+      {!saved &&
+        // Na conclusão o aviso já está na própria tela.
+        !finished && (
+          <p className="banner" role="alert">
+            {unsavedWarning()}
+          </p>
+        )}
       {finished ? (
         <Completion
           lesson={lesson}

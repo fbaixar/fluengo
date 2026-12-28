@@ -1,7 +1,7 @@
 import { copy } from '../language/messages/forest.ts';
-import { Downloads } from '../offline/Downloads.tsx';
 import type { CourseDetail } from '@fluengo/contracts';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { PauseButton } from '../living/PauseButton.tsx';
 import './forest.css';
 import { reducedMotion } from './motion.ts';
 import { sceneFor, skyOf } from './scenes.ts';
@@ -45,6 +45,7 @@ function Trail({
     lessons.find(({ lesson }) => !done.has(lesson.id));
   const home = (current?.unit ?? units.at(-1))?.id ?? '';
   const [selected, setSelected] = useState(home);
+  const [paused, setPaused] = useState(false);
   const woodsRef = useRef<HTMLDivElement>(null);
   const frame = useRef(0);
 
@@ -114,7 +115,7 @@ function Trail({
     );
     const unit = units[index];
     if (unit) setSelected(unit.id);
-    if (reducedMotion() || document.hidden) return;
+    if (paused || reducedMotion() || document.hidden) return;
     // Primeiro todas as leituras, depois todas as escritas: o navegador calcula o layout uma vez.
     const top = woods.scrollTop;
     const moving = groves
@@ -131,9 +132,13 @@ function Trail({
 
   const onScroll = () => {
     if (frame.current) return;
-    const id = requestAnimationFrame(follow);
-    // Um quadro que já rodou (nos testes) zera a referência antes desta atribuição.
-    frame.current = frame.current || id;
+    let ran = false;
+    const id = requestAnimationFrame(() => {
+      ran = true;
+      follow();
+    });
+    // Um quadro que já rodou (nos testes) não deixa a referência presa.
+    if (!ran) frame.current = id;
   };
 
   // Mudar o seletor, inclusive ao rolar, não pode redesenhar as cenas.
@@ -153,13 +158,14 @@ function Trail({
           // Curso concluído: o filhote descansa na última lição, sem marcá-la como atual.
           petLessonId={current?.lesson.id ?? lessons.at(-1)?.lesson.id}
           companion={companion}
+          paused={paused}
         />
       )),
-    [units, doneKey, current?.lesson.id, onOpenLesson, companion],
+    [units, doneKey, current?.lesson.id, onOpenLesson, companion, paused],
   );
 
   return (
-    <div className="ff-map">
+    <div className={paused ? 'ff-map still living-still' : 'ff-map'}>
       <div className="ff-compass">
         <h1 tabIndex={-1}>{copy().trilha}</h1>
         <select
@@ -176,8 +182,13 @@ function Trail({
             </option>
           ))}
         </select>
+        <PauseButton
+          paused={paused}
+          onToggle={() => setPaused((value) => !value)}
+          iconOnly
+          className="ff-pause"
+        />
       </div>
-      <Downloads unit={units.find((unit) => unit.id === selected)} course={detail.course.id} />
       {!current && (
         <p className="ff-note" role="status">
           {copy().trilhaCompletaToqueEmUmaLicao}
