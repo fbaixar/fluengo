@@ -130,7 +130,9 @@ describe('visitante: progresso no servidor', () => {
       stepId: 's01',
       answer: { type: 'type', text: 'hello' },
     });
-    expect(source.completeLesson({ lessonId: 'l', lessonVersion: 'a'.repeat(64) }).saved).toBe(true);
+    expect(source.completeLesson({ lessonId: 'l', lessonVersion: 'a'.repeat(64) }).saved).toBe(
+      true,
+    );
     await source.completeStory({
       eventId: crypto.randomUUID(),
       course: 'en',

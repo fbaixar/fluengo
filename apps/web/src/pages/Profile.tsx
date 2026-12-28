@@ -69,9 +69,7 @@ function Account() {
   ) : (
     <>
       <p>
-        {kept === 'kept'
-          ? copy().seuProgressoEstaGuardadoNesteAparelho
-          : copy().voceEstaSemConta}
+        {kept === 'kept' ? copy().seuProgressoEstaGuardadoNesteAparelho : copy().voceEstaSemConta}
       </p>
       <div className="list">
         <Row to="/criar-conta" title={copy().criarConta} text={copy().paraGuardarSeuProgresso} />

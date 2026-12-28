@@ -48,7 +48,10 @@ function server(sync: 'applied' | 'rejected' | 'down' = 'applied') {
     asked.push({ path, eventId: body.eventId, headers: init!.headers as Record<string, string> });
     if (path === '/review/answers')
       return Response.json({ eventId: body.eventId, result: 'correct', xpAwarded: 1 });
-    return Response.json({ eventId: body.eventId, xpAwarded: path === '/progress/stories' ? 10 : 20 });
+    return Response.json({
+      eventId: body.eventId,
+      xpAwarded: path === '/progress/stories' ? 10 : 20,
+    });
   });
   return { send, asked, sent };
 }

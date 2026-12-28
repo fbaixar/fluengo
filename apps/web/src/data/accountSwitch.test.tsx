@@ -24,6 +24,7 @@ const sync = {
   setAccount: vi.fn(),
   adopt: vi.fn(),
   stamp: vi.fn(),
+  visitOf: vi.fn(),
   enqueue: vi.fn(() => 'saved' as const),
   flush: vi.fn(async () => idle),
   getState: () => idle,

@@ -198,16 +198,16 @@ function remoteSource(
       if (!mine()) return { saved: false, xp: Promise.resolve(undefined) };
       const event = { ...command(), lessonId, lessonVersion };
       const result = sync.enqueue({ kind: 'lessonCompleted', ...event });
-      const xp = awarded(event.eventId, (made) =>
-        api.completeLesson({ ...event, ...made }, owner),
-      );
+      const xp = awarded(event.eventId, (made) => api.completeLesson({ ...event, ...made }, owner));
       return { saved: result === 'saved', xp };
     },
     async completeStory(event) {
       check();
       if (sync.enqueue({ kind: 'story', ...event }) === 'memory')
         throw new Error(copy().oAparelhoNaoDeixouGuardar);
-      return { xp: awarded(event.eventId, (made) => api.completeStory({ ...event, ...made }, owner)) };
+      return {
+        xp: awarded(event.eventId, (made) => api.completeStory({ ...event, ...made }, owner)),
+      };
     },
   };
 }

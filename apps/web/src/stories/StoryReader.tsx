@@ -78,8 +78,7 @@ function Reader({
     setDelivery('sending');
     try {
       const done = (await onComplete(event.current!)) as
-        | { xp?: Promise<number | undefined> }
-        | undefined;
+        { xp?: Promise<number | undefined> } | undefined;
       setXp(done?.xp);
       markStoryRead(source.owner, courseId, story.id);
       setDelivery('saved');

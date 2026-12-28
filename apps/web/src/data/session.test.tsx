@@ -25,6 +25,7 @@ function fakeSync(state: Partial<SyncState> = {}) {
     setAccount: vi.fn(),
     adopt: vi.fn(),
     stamp: vi.fn(),
+    visitOf: vi.fn(),
     enqueue: vi.fn(),
     flush: vi.fn(async () => current),
     getState: () => current,
