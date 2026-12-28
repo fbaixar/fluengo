@@ -1,0 +1,330 @@
+{
+  "id": "en-es-a2-u13-l04",
+  "unitId": "en-es-a2-u13",
+  "order": 4,
+  "title": "Repaso: una propuesta para el barrio",
+  "goal": "Reportar un problema por la aplicación de la alcaldía, contar lo que pasó y proponer una mejora.",
+  "minutes": 7,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "en-es-neighbor",
+      "target": "neighbor",
+      "pt": "vecino, vecina",
+      "example": "My neighbor called the building manager.",
+      "examplePt": "Mi vecina llamó al administrador del edificio."
+    },
+    {
+      "id": "en-es-streetlight",
+      "target": "streetlight",
+      "pt": "luz de la calle, farola",
+      "example": "The streetlight doesn't work at night.",
+      "examplePt": "La luz de la calle no funciona en la noche."
+    },
+    {
+      "id": "en-es-pothole",
+      "target": "pothole",
+      "pt": "hueco en la calle",
+      "example": "There's a pothole on the corner.",
+      "examplePt": "Hay un hueco en la esquina."
+    },
+    {
+      "id": "en-es-garbage",
+      "target": "garbage",
+      "pt": "basura",
+      "example": "The garbage is on the corner.",
+      "examplePt": "La basura está en la esquina."
+    },
+    {
+      "id": "en-es-improve",
+      "target": "improve",
+      "pt": "mejorar",
+      "example": "We want to improve the park in our neighborhood.",
+      "examplePt": "Queremos mejorar el parque de nuestro barrio."
+    },
+    {
+      "id": "en-es-trash-can",
+      "target": "trash can",
+      "pt": "caneca de basura",
+      "example": "We need a trash can on every corner.",
+      "examplePt": "Necesitamos una caneca de basura en cada esquina."
+    },
+    {
+      "id": "en-es-app",
+      "target": "app",
+      "pt": "aplicación (app)",
+      "example": "The app doesn't open on my phone.",
+      "examplePt": "La aplicación no abre en mi celular."
+    },
+    {
+      "id": "en-es-case-number",
+      "target": "case number",
+      "pt": "número de caso",
+      "example": "My case number is 5820.",
+      "examplePt": "Mi número de caso es 5820."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Luis",
+          "target": "Hi, Marta! Did you report the broken streetlight?",
+          "pt": "¡Hola, Marta! ¿Reportaste la luz de la calle dañada?"
+        },
+        {
+          "speaker": "Marta",
+          "target": "Yes! First, I took a photo, and then I used the city app.",
+          "pt": "¡Sí! Primero tomé una foto y luego usé la aplicación de la alcaldía."
+        },
+        {
+          "speaker": "Luis",
+          "target": "Did the app work?",
+          "pt": "¿La aplicación funcionó?"
+        },
+        {
+          "speaker": "Marta",
+          "target": "The screen froze once, but I followed the steps: I logged in again and tapped “Report a problem.”",
+          "pt": "La pantalla se congeló una vez, pero seguí los pasos: inicié sesión otra vez y toqué “Reportar un problema”."
+        },
+        {
+          "speaker": "Luis",
+          "target": "Great. What happened next?",
+          "pt": "Genial. ¿Qué pasó después?"
+        },
+        {
+          "speaker": "Marta",
+          "target": "I got a case number, 3152. While I was waiting for the city, my neighbor Ana called me because the garbage was on the corner again.",
+          "pt": "Obtuve un número de caso, 3152. Mientras esperaba a la alcaldía, mi vecina Ana me llamó porque la basura estaba otra vez en la esquina."
+        },
+        {
+          "speaker": "Luis",
+          "target": "And the streetlight?",
+          "pt": "¿Y la luz de la calle?"
+        },
+        {
+          "speaker": "Marta",
+          "target": "They fixed it on Tuesday! Now we want to improve the corner with a trash can and a recycling program.",
+          "pt": "¡La arreglaron el martes! Ahora queremos mejorar la esquina con una caneca de basura y un programa de reciclaje."
+        },
+        {
+          "speaker": "Luis",
+          "target": "Good idea. Let's talk about it at the neighborhood meeting on Thursday at six.",
+          "pt": "Buena idea. Hablemos de eso en la reunión del barrio el jueves a las seis."
+        },
+        {
+          "speaker": "Marta",
+          "target": "Perfect. I'll put it on the agenda.",
+          "pt": "Perfecto. Lo pondré en el orden del día."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "First, I used the city app and got a case number. Then my neighbor called because the garbage was on the corner again.",
+      "prompt": "¿Qué hizo Marta primero y qué pasó después?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Primero usó la aplicación y obtuvo un número de caso; después su vecina la llamó por la basura."
+        },
+        {
+          "id": "b",
+          "text": "Primero llamó a su vecina y después usó la aplicación para reportar la basura."
+        },
+        {
+          "id": "c",
+          "text": "Primero arregló la luz y después pidió una caneca de basura."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha “first”, “then” y “because”.",
+      "explain": "“First, I used the city app and got a case number” es primero la aplicación y el número de caso; “then my neighbor called because the garbage was on the corner” es la llamada después."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "La app se congeló mientras Marta reportaba el problema. ¿Qué dice ella?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The app is sold out."
+        },
+        {
+          "id": "b",
+          "text": "The screen froze, so I followed the steps and logged in again."
+        },
+        {
+          "id": "c",
+          "text": "I have a reservation at the hotel."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Busca “screen froze” y “followed the steps”.",
+      "explain": "“The screen froze” es la pantalla se congeló y “followed the steps and logged in again” es que siguió los pasos e inició sesión otra vez."
+    },
+    {
+      "id": "s04",
+      "type": "order",
+      "pt": "Mientras caminaba a casa, vi que la luz de la calle estaba dañada.",
+      "tokens": ["home", "was", "the", "I", "broken", "streetlight", "walking", "while", "saw", "that", "I", "was"],
+      "answers": [["while", "I", "was", "walking", "home", "I", "saw", "that", "the", "streetlight", "was", "broken"]],
+      "hint": "Empieza con “While I was walking home” y usa el pasado simple “saw”.",
+      "explain": "“While I was walking home” marca la acción en curso y “I saw that the streetlight was broken” cuenta lo que descubrió."
+    },
+    {
+      "id": "s05",
+      "type": "type",
+      "pt": "Usé la aplicación, obtuve un número de caso y seguí los pasos.",
+      "accepted": [
+        "I used the app, got a case number, and followed the steps.",
+        "I used the app, got a case number and followed the steps.",
+        "I used the app and got a case number and followed the steps.",
+        "I used the application, got a case number, and followed the steps.",
+        "I used the app, got a case number, and followed the instructions.",
+        "I used the app, got a case number, then followed the steps.",
+        "I used the app, got a case number, and followed all the steps."
+      ],
+      "hint": "Usa “used the app”, “got a case number” y “followed the steps”.",
+      "explain": "La secuencia en pasado simple cuenta lo que hizo Marta para reportar el problema."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Repaso: del problema a la propuesta",
+      "body": "Para contar qué pasó usa pasado simple y continuo: “While I was walking home, I saw that the streetlight was broken”. Para reportar: “I used the city app”, “I followed the steps”, “I got a case number”. Para proponer: “We want to improve…” y “We need a trash can on every corner”."
+    },
+    {
+      "id": "s07",
+      "type": "choose",
+      "prompt": "Quieres proponer una mejora para la esquina. ¿Qué dices?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The streetlight is broken."
+        },
+        {
+          "id": "b",
+          "text": "I got a case number."
+        },
+        {
+          "id": "c",
+          "text": "We want to improve the corner with a trash can and recycling."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Busca la frase con “improve” y una acción concreta.",
+      "explain": "“We want to improve the corner with a trash can and recycling” presenta una propuesta de mejora."
+    },
+    {
+      "id": "s08",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "neighbor",
+          "pt": "vecino"
+        },
+        {
+          "target": "streetlight",
+          "pt": "luz de la calle"
+        },
+        {
+          "target": "pothole",
+          "pt": "hueco en la calle"
+        },
+        {
+          "target": "garbage",
+          "pt": "basura"
+        },
+        {
+          "target": "trash can",
+          "pt": "caneca de basura"
+        }
+      ],
+      "hint": "Relaciona las palabras del problema y de la mejora.",
+      "explain": "El repaso mezcla los problemas del barrio con la propuesta para mejorarlo."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "While I was waiting for the city, my neighbor called because the garbage was on the corner again.",
+      "prompt": "¿Por qué llamó la vecina?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Porque la basura estaba otra vez en la esquina."
+        },
+        {
+          "id": "b",
+          "text": "Porque la luz de la calle estaba dañada."
+        },
+        {
+          "id": "c",
+          "text": "Porque la aplicación no funcionaba."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha la razón que sigue a “because”.",
+      "explain": "“Because the garbage was on the corner again” es la razón de la llamada."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Quieres pedir que arreglen la luz lo antes posible. ¿Qué dices?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The streetlight is broken at night."
+        },
+        {
+          "id": "b",
+          "text": "The city called about the streetlight."
+        },
+        {
+          "id": "c",
+          "text": "Could you please fix the streetlight as soon as possible?"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Usa “Could you please” y “as soon as possible”.",
+      "explain": "“Could you please fix the streetlight as soon as possible?” pide arreglar la luz con cortesía y urgencia."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "La basura está otra vez en la esquina.",
+      "tokens": ["corner", "again", "garbage", "the", "on", "is", "the"],
+      "answers": [["the", "garbage", "is", "on", "the", "corner", "again"]],
+      "hint": "Empieza con “The garbage” y termina con “again”.",
+      "explain": "“The garbage is on the corner again” dice que la basura volvió a la esquina."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Primero llamé a la alcaldía y después seguí los pasos en la aplicación.",
+      "accepted": [
+        "First, I called the city and then I followed the steps in the app.",
+        "First, I called the city, and then I followed the steps in the app.",
+        "First I called the city and then I followed the steps in the app.",
+        "First, I called the city and then followed the steps in the app.",
+        "First, I called the city and after that I followed the steps in the app.",
+        "First, I called the city and then I followed the steps on the app.",
+        "First, I called the city and then I followed the steps in the application."
+      ],
+      "hint": "Usa “First”, “and then” y “followed the steps in the app”.",
+      "explain": "“First… and then…” ordena las dos acciones y “followed the steps in the app” dice dónde siguió los pasos."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "While I was walking home, I saw that the streetlight was broken and the garbage was on the corner. I used the city app, got a case number, and followed the steps. Now we want to improve the corner with a trash can.",
+      "pt": "Mientras caminaba a casa, vi que la luz de la calle estaba dañada y que la basura estaba en la esquina. Usé la aplicación de la alcaldía, obtuve un número de caso y seguí los pasos. Ahora queremos mejorar la esquina con una caneca de basura.",
+      "hint": "Cuenta qué viste, qué hiciste con la aplicación y qué propones ahora.",
+      "explain": "Integras un relato en pasado, el reporte por la aplicación y una propuesta de mejora para el barrio."
+    }
+  ]
+}

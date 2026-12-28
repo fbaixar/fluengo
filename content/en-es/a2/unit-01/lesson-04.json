@@ -1,0 +1,335 @@
+{
+  "id": "en-es-a2-u01-l04",
+  "unitId": "en-es-a2-u01",
+  "order": 4,
+  "title": "Repaso: la cena que cambió dos veces",
+  "goal": "Reorganizar una cena con dos cambios de planes y confirmar fecha, hora y lugar.",
+  "minutes": 7,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "en-es-reschedule",
+      "target": "reschedule",
+      "pt": "reprogramar, cambiar la fecha o la hora",
+      "example": "I need to reschedule our meeting.",
+      "examplePt": "Necesito reprogramar nuestra reunión."
+    },
+    {
+      "id": "en-es-something-came-up",
+      "target": "something came up",
+      "pt": "me surgió algo",
+      "example": "Sorry, something came up.",
+      "examplePt": "Lo siento, me surgió algo."
+    },
+    {
+      "id": "en-es-push-it-back",
+      "target": "push it back",
+      "pt": "pasarlo para más tarde, aplazarlo",
+      "example": "Can we push it back to five?",
+      "examplePt": "¿Podemos pasarla a las cinco?"
+    },
+    {
+      "id": "en-es-im-afraid",
+      "target": "I'm afraid",
+      "pt": "me temo que, lamento que",
+      "example": "I'm afraid I can't come on Monday.",
+      "examplePt": "Me temo que no puedo ir el lunes."
+    },
+    {
+      "id": "en-es-change-the-date",
+      "target": "change the date",
+      "pt": "cambiar la fecha",
+      "example": "Can we change the date?",
+      "examplePt": "¿Podemos cambiar la fecha?"
+    },
+    {
+      "id": "en-es-id-love-to",
+      "target": "I'd love to",
+      "pt": "me encantaría",
+      "example": "I'd love to go!",
+      "examplePt": "¡Me encantaría ir!"
+    },
+    {
+      "id": "en-es-another-day",
+      "target": "another day",
+      "pt": "otro día",
+      "example": "Maybe another day?",
+      "examplePt": "¿Tal vez otro día?"
+    },
+    {
+      "id": "en-es-because",
+      "target": "because",
+      "pt": "porque",
+      "example": "I can't go because I have an appointment.",
+      "examplePt": "No puedo ir porque tengo una cita."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Esteban",
+          "target": "Hi, Mariana. Are you free for dinner with the group on Saturday at seven?",
+          "pt": "Hola, Mariana. ¿Estás libre para cenar con el grupo el sábado a las siete?"
+        },
+        {
+          "speaker": "Mariana",
+          "target": "Hi, Esteban! Yes, Saturday at seven works for me. La Isla, right?",
+          "pt": "¡Hola, Esteban! Sí, el sábado a las siete me sirve. La Isla, ¿cierto?"
+        },
+        {
+          "speaker": "Esteban",
+          "target": "Actually, I'm sorry. Something came up at work, and I can't on Saturday. Can we change the date to Sunday?",
+          "pt": "En realidad, lo siento. Me surgió algo en el trabajo y no puedo el sábado. ¿Podemos cambiar la fecha al domingo?"
+        },
+        {
+          "speaker": "Mariana",
+          "target": "Sunday is fine, but seven doesn't work for me. I'm afraid I have a conflict with my family at seven.",
+          "pt": "El domingo está bien, pero las siete no me sirven. Me temo que tengo un choque de horario con mi familia a las siete."
+        },
+        {
+          "speaker": "Esteban",
+          "target": "How about Sunday at eight thirty? Does that work?",
+          "pt": "¿Qué tal el domingo a las ocho y media? ¿Te sirve?"
+        },
+        {
+          "speaker": "Mariana",
+          "target": "Sunday at eight thirty works for me. Let's meet at La Isla at eight thirty. I'd love to try their new menu.",
+          "pt": "El domingo a las ocho y media me sirve. Nos vemos en La Isla a las ocho y media. Me encantaría probar su menú nuevo."
+        },
+        {
+          "speaker": "Esteban",
+          "target": "Perfect. Please confirm no later than Friday.",
+          "pt": "Perfecto. Por favor confirma a más tardar el viernes."
+        },
+        {
+          "speaker": "Mariana",
+          "target": "Of course. See you on Sunday!",
+          "pt": "Claro. ¡Nos vemos el domingo!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Hi, Mariana. It's Esteban. I'm sorry, something came up on Saturday, so I need to reschedule our dinner. Let's say Sunday at eight thirty at La Isla. Does that work for you?",
+      "prompt": "¿Cuál es el plan nuevo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cenar el sábado a las siete en La Isla."
+        },
+        {
+          "id": "b",
+          "text": "Cenar el domingo a las ocho y media en La Isla."
+        },
+        {
+          "id": "c",
+          "text": "Cenar el domingo a las siete en La Isla."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Escucha el día y la hora que siguen a “Let's say”.",
+      "explain": "“Let's say Sunday at eight thirty at La Isla” da el plan nuevo. El sábado a las siete era el plan original; las siete del domingo cambiaron el horario."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "En el diálogo, Esteban dice que no puede el sábado. ¿Cuál fue el motivo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Un imprevisto en el trabajo."
+        },
+        {
+          "id": "b",
+          "text": "Una cena con su familia."
+        },
+        {
+          "id": "c",
+          "text": "El restaurante está cerrado."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Relee la explicación que da Esteban en el diálogo después de decir que lo siente.",
+      "explain": "“Something came up at work” explica el motivo. La cena familiar es el compromiso de Mariana y el restaurante no está cerrado."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Mariana tiene un problema el domingo a las siete. ¿Qué responde para cambiar solo la hora?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sorry, Sunday doesn't work for me."
+        },
+        {
+          "id": "b",
+          "text": "Saturday at seven works for me."
+        },
+        {
+          "id": "c",
+          "text": "Sunday is fine, but seven doesn't work for me. How about eight thirty?"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Acepta el domingo, rechaza solo esa hora y propón otra.",
+      "explain": "Mariana acepta el día pero cambia la hora: “Sunday is fine, but seven doesn't work for me”. La a rechaza todo el domingo y la b vuelve al plan viejo."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Me surgió algo. ¿Podemos pasarla al domingo a las ocho y media?",
+      "tokens": ["to", "Sunday", "something", "we", "came", "at", "can", "it", "up", "eight", "push", "back", "thirty"],
+      "answers": [["something", "came", "up", "can", "we", "push", "it", "back", "to", "Sunday", "at", "eight", "thirty"]],
+      "hint": "Empieza con lo que pasó y luego haz la pregunta con “we”.",
+      "explain": "“Something came up. Can we push it back to Sunday at eight thirty?” explica el imprevisto y propone el nuevo día y la nueva hora."
+    },
+    {
+      "id": "s06",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "reschedule",
+          "pt": "reprogramar"
+        },
+        {
+          "target": "I'm afraid",
+          "pt": "me temo que"
+        },
+        {
+          "target": "change the date",
+          "pt": "cambiar la fecha"
+        },
+        {
+          "target": "I'd love to",
+          "pt": "me encantaría"
+        },
+        {
+          "target": "push it back",
+          "pt": "aplazarlo"
+        }
+      ],
+      "hint": "Relaciona las expresiones de los dos cambios de planes.",
+      "explain": "Repasas vocabulario del audio y de la invitación de A1."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Lamentablemente, no puedo el sábado. ¿Podemos cambiar la fecha al domingo?",
+      "accepted": [
+        "Unfortunately, I can't on Saturday. Can we change the date to Sunday?",
+        "Unfortunately, I can't on Saturday. Could we change the date to Sunday?",
+        "Unfortunately, I can't on Saturday. Can we change it to Sunday?",
+        "I'm afraid I can't on Saturday. Can we change the date to Sunday?",
+        "Unfortunately, I can't make it on Saturday. Can we change the date to Sunday?",
+        "Unfortunately, I can't come on Saturday. Can we change the date to Sunday?",
+        "Sorry, I can't on Saturday. Can we change the date to Sunday?",
+        "Unfortunately, I can't on Saturday. Can we move the date to Sunday?",
+        "Unfortunately, I can't on Saturday. Can we reschedule for Sunday?"
+      ],
+      "hint": "Usa “unfortunately” o “I'm afraid”, di qué día no puedes y pregunta por el cambio de fecha.",
+      "explain": "“Unfortunately, I can't on Saturday” suaviza la negativa y “Can we change the date to Sunday?” propone el cambio; “to” marca la fecha nueva."
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "¿Qué pregunta de confirmación está bien formada en inglés?",
+      "options": [
+        {
+          "id": "a",
+          "text": "At eight thirty works for you?"
+        },
+        {
+          "id": "b",
+          "text": "Does eight thirty work for you?"
+        },
+        {
+          "id": "c",
+          "text": "Eight thirty works for me?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Fíjate en el orden de la pregunta y en el pronombre de la otra persona.",
+      "explain": "“Does eight thirty work for you?” pregunta correctamente por la otra persona. “Eight thirty works for me” afirma; y no se empieza una pregunta con “At eight thirty”."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Sunday at eight thirty works for me. Please confirm no later than Friday.",
+      "prompt": "¿Hasta cuándo pide confirmar?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hasta el viernes."
+        },
+        {
+          "id": "b",
+          "text": "Hasta el domingo."
+        },
+        {
+          "id": "c",
+          "text": "Hasta el sábado."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha la fecha que va después de “no later than”.",
+      "explain": "“No later than Friday” significa a más tardar el viernes; el domingo es el día de la cena."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Lo que debes confirmar",
+      "body": "Cuando un plan cambia dos veces, confirma siempre tres datos: fecha, hora y lugar. Usa “Sunday at eight thirty works for me” (el día como sujeto y sin “at” al inicio) y “Does that work for you?”. El motivo se menciona al principio, pero no cambia la hora ni el lugar."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "Al final de un cambio de planes, ¿qué tres datos debes confirmar?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Solo el motivo del cambio."
+        },
+        {
+          "id": "b",
+          "text": "La fecha, la hora y el lugar."
+        },
+        {
+          "id": "c",
+          "text": "Solo el nombre del restaurante."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Piensa en los tres datos que necesitas para llegar sin problemas.",
+      "explain": "Para llegar al plan nuevo necesitas fecha, hora y lugar. El motivo explica el cambio, pero no es un dato para llegar."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "El domingo a las ocho y media me sirve.",
+      "accepted": [
+        "Sunday at eight thirty works for me.",
+        "Sunday at 8:30 works for me.",
+        "Eight thirty on Sunday works for me.",
+        "Sunday at eight thirty is good for me.",
+        "Sunday at eight thirty is fine for me.",
+        "Sunday at eight thirty works.",
+        "Sunday works for me at eight thirty."
+      ],
+      "hint": "Pon el día como sujeto y usa la expresión “works for me” sin “at” al inicio.",
+      "explain": "El día es el sujeto: “Sunday at eight thirty works for me”. No digas “At eight thirty works for me”; si empiezas con la hora, di “Eight thirty works for me”."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Hi, Mariana. Something came up on Saturday, so I need to reschedule our dinner. Let's say Sunday at eight thirty at La Isla. Does that work for you? Please confirm no later than Friday.",
+      "pt": "Hola, Mariana. Me surgió algo el sábado, así que necesito reprogramar nuestra cena. Digamos el domingo a las ocho y media en La Isla. ¿Te sirve? Por favor confirma a más tardar el viernes.",
+      "hint": "Da el motivo, el plan nuevo con día, hora y lugar, y pide confirmación.",
+      "explain": "Mencionas el motivo, propones fecha, hora y lugar, y pides confirmación con plazo. Es la misión completa de un cambio de planes."
+    }
+  ]
+}

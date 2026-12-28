@@ -1,0 +1,343 @@
+{
+  "id": "en-es-a2-u06-l04",
+  "unitId": "en-es-a2-u06",
+  "order": 4,
+  "title": "Repaso: la cita y la farmacia",
+  "goal": "Cambiar una cita médica, narrar síntomas y comparar dos farmacias para elegir una.",
+  "minutes": 7,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "en-es-something-came-up",
+      "target": "something came up",
+      "pt": "me surgió algo",
+      "example": "Sorry, something came up.",
+      "examplePt": "Lo siento, me surgió algo."
+    },
+    {
+      "id": "en-es-push-it-back",
+      "target": "push it back",
+      "pt": "pasarlo para más tarde, aplazarlo",
+      "example": "Can we push it back to five?",
+      "examplePt": "¿Podemos pasarla a las cinco?"
+    },
+    {
+      "id": "en-es-cheaper",
+      "target": "cheaper",
+      "pt": "más barato",
+      "example": "The studio is cheaper than the one-bedroom apartment.",
+      "examplePt": "El apartaestudio es más barato que el apartamento de un dormitorio."
+    },
+    {
+      "id": "en-es-more-expensive",
+      "target": "more expensive",
+      "pt": "más caro, más costoso",
+      "example": "The apartment downtown is more expensive.",
+      "examplePt": "El apartamento del centro es más caro."
+    },
+    {
+      "id": "en-es-closer-to",
+      "target": "closer to",
+      "pt": "más cerca de",
+      "example": "It's closer to the subway.",
+      "examplePt": "Está más cerca del metro."
+    },
+    {
+      "id": "en-es-sore-throat",
+      "target": "sore throat",
+      "pt": "dolor de garganta",
+      "example": "I have a sore throat.",
+      "examplePt": "Tengo dolor de garganta."
+    },
+    {
+      "id": "en-es-fever",
+      "target": "fever",
+      "pt": "fiebre",
+      "example": "She has a fever.",
+      "examplePt": "Ella tiene fiebre."
+    },
+    {
+      "id": "en-es-painkiller",
+      "target": "painkiller",
+      "pt": "analgésico, calmante",
+      "example": "Take a painkiller for the headache.",
+      "examplePt": "Toma un analgésico para el dolor de cabeza."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Recepcionista",
+          "target": "Westside Clinic, good morning. How can I help you?",
+          "pt": "Clínica Westside, buenos días. ¿En qué puedo ayudarle?"
+        },
+        {
+          "speaker": "Gabriel",
+          "target": "Hi. I'd like to make an appointment. I've had a sore throat since Monday, and I have a fever today.",
+          "pt": "Hola. Quisiera pedir una cita. Tengo dolor de garganta desde el lunes y hoy tengo fiebre."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "We have an appointment on Wednesday at ten with Dr. Ruiz. Do you want it?",
+          "pt": "Tenemos una cita el miércoles a las diez con el doctor Ruiz. ¿La quiere?"
+        },
+        {
+          "speaker": "Gabriel",
+          "target": "Yes, but something came up at work on Wednesday. Can I push it back to Thursday at ten?",
+          "pt": "Sí, pero me surgió algo en el trabajo el miércoles. ¿Puedo pasarla al jueves a las diez?"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Thursday at ten works. Do you need a doctor's note for work?",
+          "pt": "El jueves a las diez sirve. ¿Necesita una constancia médica para el trabajo?"
+        },
+        {
+          "speaker": "Gabriel",
+          "target": "Yes, please. And do you accept my insurance?",
+          "pt": "Sí, por favor. ¿Y aceptan mi seguro médico?"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Yes, we do. There are two pharmacies near here. Main Street Pharmacy is cheaper than the hospital pharmacy. The hospital pharmacy is closer to the clinic, but it's more expensive.",
+          "pt": "Sí, lo aceptamos. Hay dos farmacias cerca de aquí. La farmacia de Main Street es más barata que la del hospital. La del hospital está más cerca de la clínica, pero es más cara."
+        },
+        {
+          "speaker": "Gabriel",
+          "target": "I feel dizzy, so I'd rather go to the hospital pharmacy because it's closer. I can ask the pharmacist about a painkiller.",
+          "pt": "Me siento mareado, así que prefiero ir a la farmacia del hospital porque está más cerca. Puedo preguntarle al farmacéutico por un analgésico."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Good idea. Bring your insurance card on Thursday.",
+          "pt": "Buena idea. Traiga su tarjeta del seguro el jueves."
+        },
+        {
+          "speaker": "Gabriel",
+          "target": "Perfect. Thank you!",
+          "pt": "Perfecto. ¡Gracias!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Hi, this is Gabriel. I have an appointment on Wednesday at ten, but something came up at work, so can I push it back to Thursday at ten? I've had a sore throat since Monday and a fever for two days.",
+      "prompt": "¿Qué pide Gabriel en el mensaje?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cambiar la cita del miércoles a las diez al jueves a las diez."
+        },
+        {
+          "id": "b",
+          "text": "Cambiar la cita del jueves a las diez al miércoles a las diez."
+        },
+        {
+          "id": "c",
+          "text": "Cancelar la cita porque ya no tiene fiebre."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha el día y la hora de la cita original y los nuevos después de “push it back”.",
+      "explain": "“Something came up at work” explica el motivo y “push it back to Thursday at ten” cambia la cita del miércoles a las diez al jueves a las diez. La b invierte el cambio y la c habla de cancelar."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "¿Qué síntomas tiene Gabriel?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dolor de estómago y tos."
+        },
+        {
+          "id": "b",
+          "text": "Dolor de cabeza y mareo."
+        },
+        {
+          "id": "c",
+          "text": "Dolor de garganta desde el lunes y fiebre."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Escucha los síntomas que menciona y cuándo empezaron.",
+      "explain": "Gabriel dice “sore throat since Monday” y “fever”; los otros síntomas no aparecen en el diálogo."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Gabriel se siente mareado y elige la farmacia del hospital. ¿Por qué?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Porque es más barata que la de Main Street."
+        },
+        {
+          "id": "b",
+          "text": "Porque está más cerca de la clínica, aunque es más cara."
+        },
+        {
+          "id": "c",
+          "text": "Porque la de Main Street no tiene analgésicos."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Escucha la razón que da después de “because” y el contraste con el precio.",
+      "explain": "Gabriel dice “I'd rather go to the hospital pharmacy because it's closer”; la recepcionista aclara que es más cara. La a invierte el precio y la c no aparece."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Me surgió algo. ¿Podemos pasar la cita al jueves a las diez?",
+      "tokens": ["ten", "something", "we", "to", "at", "Thursday", "came", "can", "the", "appointment", "push", "up", "back"],
+      "answers": [
+        ["something", "came", "up", "can", "we", "push", "the", "appointment", "back", "to", "Thursday", "at", "ten"],
+        ["something", "came", "up", "can", "we", "push", "back", "the", "appointment", "to", "Thursday", "at", "ten"]
+      ],
+      "hint": "Empieza por el imprevisto (“something came up”) y después haz la pregunta con “can we”.",
+      "explain": "“Something came up” explica el imprevisto y “Can we push the appointment back…?” pide pasar la cita a otro día. También es correcto “push back the appointment”."
+    },
+    {
+      "id": "s06",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "something came up",
+          "pt": "me surgió algo"
+        },
+        {
+          "target": "push it back",
+          "pt": "aplazarlo"
+        },
+        {
+          "target": "cheaper",
+          "pt": "más barato"
+        },
+        {
+          "target": "more expensive",
+          "pt": "más caro"
+        },
+        {
+          "target": "closer to",
+          "pt": "más cerca de"
+        }
+      ],
+      "hint": "Relaciona expresiones de cambio de planes y de comparación.",
+      "explain": "Repasas las unidades 1 y 2 dentro de la misión de salud."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Tengo dolor de garganta desde el lunes y fiebre desde hace dos días.",
+      "accepted": [
+        "I've had a sore throat since Monday and a fever for two days.",
+        "I have had a sore throat since Monday and a fever for two days.",
+        "I've had a sore throat since Monday, and a fever for two days.",
+        "I've had a sore throat since Monday and I've had a fever for two days.",
+        "I've had a sore throat since Monday and I have had a fever for two days."
+      ],
+      "hint": "Usa presente perfecto con “since” para el inicio y “for” para la duración.",
+      "explain": "“I've had a sore throat since Monday and a fever for two days” usa “since” con el día de inicio y “for” con la duración. Un error típico es “since two days” o “for Monday”."
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "La recepcionista dice: “The hospital pharmacy is closer to the clinic, but it's more expensive.” ¿Qué significa?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Está más cerca y es más cara."
+        },
+        {
+          "id": "b",
+          "text": "Está más lejos y es más barata."
+        },
+        {
+          "id": "c",
+          "text": "Está más cerca y es más barata."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Traduce “closer” y “more expensive”.",
+      "explain": "“Closer to” es más cerca de y “more expensive” es más cara; las otras opciones cambian uno o los dos datos."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Main Street Pharmacy is cheaper than the hospital pharmacy, but the hospital pharmacy is closer to the clinic and it has a pharmacist on site.",
+      "prompt": "¿Qué ventaja tiene la farmacia del hospital?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Es más barata que la de Main Street."
+        },
+        {
+          "id": "b",
+          "text": "Está más cerca de la clínica y tiene farmacéutico."
+        },
+        {
+          "id": "c",
+          "text": "Tiene más analgésicos que la de Main Street."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Escucha lo que dice después de “but”.",
+      "explain": "El audio dice que Main Street es más barata, pero la del hospital “is closer to the clinic” y “has a pharmacist on site”; la a invierte el precio y la c no aparece."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Misión: cita y farmacia",
+      "body": "Repasa la unidad 1 (mover una cita: “something came up”, “push it back”) y la unidad 2 (comparar: “cheaper than”, “more expensive”). Con la unidad 6 narra los síntomas: “I've had a sore throat since Monday”. Pide constancia y pregunta por el seguro."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "El jueves a las diez me sirve.",
+      "accepted": [
+        "Thursday at ten works for me.",
+        "Thursday at 10 works for me.",
+        "Ten on Thursday works for me.",
+        "Thursday at ten is good for me.",
+        "Thursday at ten is fine for me.",
+        "Thursday works for me at ten."
+      ],
+      "hint": "Pon el día como sujeto y usa “works for me”; la hora sola también puede ser sujeto.",
+      "explain": "“Thursday at ten works for me” es la forma natural. La hora sola también puede ser sujeto: “Ten works for me”."
+    },
+    {
+      "id": "s12",
+      "type": "choose",
+      "prompt": "Gabriel quiere una constancia médica para el trabajo. ¿Qué pide?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Can I get a doctor's note for work?"
+        },
+        {
+          "id": "b",
+          "text": "Can I get a refill for my medicine?"
+        },
+        {
+          "id": "c",
+          "text": "Do you accept my insurance?"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Pide el documento que el trabajo exige cuando estás enfermo.",
+      "explain": "“Can I get a doctor's note for work?” pide la constancia o incapacidad médica; “refill” es renovar la receta y “insurance” es el seguro."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Hi. I have an appointment on Wednesday at ten with Dr. Ruiz, but something came up at work. Can I push it back to Thursday at ten? I've had a sore throat since Monday and a fever for two days. Do you accept my insurance? Can I get a doctor's note for work?",
+      "pt": "Hola. Tengo una cita el miércoles a las diez con el doctor Ruiz, pero me surgió algo en el trabajo. ¿Puedo pasarla al jueves a las diez? Tengo dolor de garganta desde el lunes y fiebre desde hace dos días. ¿Aceptan mi seguro médico? ¿Puedo obtener una constancia médica para el trabajo?",
+      "hint": "Pide cita, explica síntomas y fechas, cambia la cita y pregunta por el seguro y la constancia.",
+      "explain": "Cumples la misión: narras los síntomas con “since” y “for”, reagendas la cita y resuelves seguro y constancia."
+    }
+  ]
+}

@@ -1,0 +1,288 @@
+{
+  "id": "en-es-a1-u09-l01",
+  "unitId": "en-es-a1-u09",
+  "order": 1,
+  "title": "¿Dónde queda el correo?",
+  "goal": "Pedir un servicio, preguntar dónde queda y si está abierto.",
+  "minutes": 5,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "en-es-post-office",
+      "target": "post office",
+      "pt": "oficina de correos, correo",
+      "example": "The post office is next to the bank.",
+      "examplePt": "El correo está al lado del banco."
+    },
+    {
+      "id": "en-es-restroom",
+      "target": "restroom",
+      "pt": "baño, servicios",
+      "example": "Excuse me, where is the restroom?",
+      "examplePt": "Disculpe, ¿dónde está el baño?"
+    },
+    {
+      "id": "en-es-elevator",
+      "target": "elevator",
+      "pt": "ascensor, elevador",
+      "example": "The elevator is next to the restroom.",
+      "examplePt": "El ascensor está al lado del baño."
+    },
+    {
+      "id": "en-es-floor",
+      "target": "floor",
+      "pt": "piso",
+      "example": "The post office is on the second floor.",
+      "examplePt": "El correo está en el segundo piso."
+    },
+    {
+      "id": "en-es-open",
+      "target": "open",
+      "pt": "abierto, abierta",
+      "example": "Is it open on Saturday?",
+      "examplePt": "¿Está abierto el sábado?"
+    },
+    {
+      "id": "en-es-closed",
+      "target": "closed",
+      "pt": "cerrado, cerrada",
+      "example": "The post office is closed now.",
+      "examplePt": "El correo está cerrado ahora."
+    },
+    {
+      "id": "en-es-hours",
+      "target": "hours",
+      "pt": "horario, horas de atención",
+      "example": "What are the hours?",
+      "examplePt": "¿Cuál es el horario?"
+    },
+    {
+      "id": "en-es-information-desk",
+      "target": "information desk",
+      "pt": "punto de información, ventanilla de información",
+      "example": "The information desk is near the entrance.",
+      "examplePt": "El punto de información está cerca de la entrada."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "The post office is on the second floor.",
+      "pt": "El correo está en el segundo piso.",
+      "note": "“Floor” es piso; “on the second floor” es en el segundo piso."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Excuse me, where is the restroom?",
+      "pt": "Disculpe, ¿dónde está el baño?",
+      "note": "“Restroom” es baño en lugares públicos; es más formal que “bathroom” en un centro comercial."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "The elevator is next to the information desk.",
+      "pt": "El ascensor está al lado del punto de información.",
+      "note": "“Next to” es al lado de; “information desk” es el punto de información."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "Is the post office open on Saturday? What are the hours?",
+      "pt": "¿El correo está abierto el sábado? ¿Cuál es el horario?",
+      "note": "“Open” es abierto y “closed” es cerrado; “hours” es el horario."
+    },
+    {
+      "id": "s05",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Pisos en Estados Unidos",
+      "body": "En Estados Unidos, el “first floor” está a nivel de la calle y el “second floor” es el piso de arriba. Si un lugar está “closed”, puedes preguntar: “When does it open?”."
+    },
+    {
+      "id": "s06",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Sofía",
+          "target": "Excuse me, where is the post office?",
+          "pt": "Disculpe, ¿dónde está el correo?"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "It's on the second floor, next to the elevator.",
+          "pt": "Está en el segundo piso, al lado del ascensor."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Is it open now?",
+          "pt": "¿Está abierto ahora?"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Yes, it's open now, and it closes at six. The restroom is on this floor, near the entrance.",
+          "pt": "Sí, está abierto ahora y cierra a las seis. El baño está en este piso, cerca de la entrada."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Great. And where is the elevator?",
+          "pt": "Genial. ¿Y dónde está el ascensor?"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "It's next to the coffee shop, across from the information desk.",
+          "pt": "Está al lado de la cafetería, enfrente del punto de información."
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "type": "listen",
+      "target": "The restroom is on the second floor, next to the elevator.",
+      "prompt": "¿Dónde está el baño?",
+      "options": [
+        {
+          "id": "a",
+          "text": "En el segundo piso, al lado del ascensor."
+        },
+        {
+          "id": "b",
+          "text": "En el primer piso, al lado del ascensor."
+        },
+        {
+          "id": "c",
+          "text": "En el segundo piso, al lado del correo."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha el piso y el lugar que va después de “next to”.",
+      "explain": "“Second floor” es el segundo piso y “next to the elevator” es al lado del ascensor."
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "Estás en la recepción de un centro comercial y buscas el baño. ¿Qué preguntas?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Where is the restroom, please?"
+        },
+        {
+          "id": "b",
+          "text": "What are the hours, please?"
+        },
+        {
+          "id": "c",
+          "text": "Is the post office closed?"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Pide el servicio que necesitas y usa “please”.",
+      "explain": "“Where is the restroom?” pregunta por el baño."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "Completa: “The post office is ___ the second floor.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "in"
+        },
+        {
+          "id": "b",
+          "text": "at"
+        },
+        {
+          "id": "c",
+          "text": "on"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Para pisos de un edificio se usa una preposición distinta de “in”.",
+      "explain": "Con piso se usa “on”: “on the second floor”."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Llegas a las siete de la noche y el cartel dice “CLOSED”. ¿Qué significa?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Está abierto."
+        },
+        {
+          "id": "b",
+          "text": "Está cerrado."
+        },
+        {
+          "id": "c",
+          "text": "Está en el segundo piso."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Mira la palabra en inglés del cartel.",
+      "explain": "“Closed” es cerrado; “open” es abierto."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "¿Dónde está el baño?",
+      "tokens": ["is", "the", "where", "restroom"],
+      "answers": [["where", "is", "the", "restroom"]],
+      "hint": "Empieza con la palabra de lugar.",
+      "explain": "“Where is…” pregunta dónde está algo; “the restroom” es el baño."
+    },
+    {
+      "id": "s12",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "post office",
+          "pt": "oficina de correos"
+        },
+        {
+          "target": "restroom",
+          "pt": "baño"
+        },
+        {
+          "target": "elevator",
+          "pt": "ascensor"
+        },
+        {
+          "target": "floor",
+          "pt": "piso"
+        },
+        {
+          "target": "open",
+          "pt": "abierto"
+        }
+      ],
+      "hint": "Relaciona los lugares y palabras del edificio.",
+      "explain": "Estas palabras aparecen al buscar un servicio."
+    },
+    {
+      "id": "s13",
+      "type": "type",
+      "pt": "¿El correo está abierto el sábado?",
+      "accepted": [
+        "Is the post office open on Saturday?",
+        "Is the post office open Saturday?",
+        "Is the post office open on Saturdays?",
+        "Does the post office open on Saturday?",
+        "Is the post office open this Saturday?"
+      ],
+      "hint": "Usa “Is… open” y el día con “on”.",
+      "explain": "“Is the post office open…?” pregunta si está abierto; el día lleva “on”."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Excuse me, where is the post office? Is it open now? What are the hours?",
+      "pt": "Disculpe, ¿dónde está el correo? ¿Está abierto ahora? ¿Cuál es el horario?",
+      "hint": "Haz tres preguntas cortas y sube el tono en cada una.",
+      "explain": "Pides la ubicación, si está abierto y el horario."
+    }
+  ]
+}
