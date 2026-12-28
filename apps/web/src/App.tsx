@@ -3,7 +3,9 @@ import { lazy, Suspense, type ComponentType } from 'react';
 import { Route, Routes, useLocation } from 'react-router';
 import { SessionProvider } from './data/session.tsx';
 import { Page } from './ui/Page.tsx';
+import { ScreenBoundary } from './ui/ScreenBoundary.tsx';
 import { Failure } from './ui/States.tsx';
+import { useScreen } from './ui/useScreen.ts';
 
 const screen = <K extends string, P extends object>(
   load: () => Promise<Record<K, ComponentType<P>>>,
@@ -43,37 +45,43 @@ const Waiting = () => (
 export function App() {
   // A chave por caminho monta a tela de novo: título, foco e estado recomeçam juntos.
   const { pathname } = useLocation();
+  useScreen(pathname);
   return (
     <SessionProvider>
-      <Suspense fallback={<Waiting />}>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/idiomas" element={<Languages />} />
-          <Route path="/curso/:courseId" element={<Course key={pathname} />} />
-          <Route path="/curso/:courseId/licao/:lessonId" element={<LessonPage key={pathname} />} />
-          <Route path="/nivel/:courseId" element={<Placement key={pathname} />} />
-          <Route path="/praticar" element={<Practice />} />
-          <Route path="/praticar/revisao" element={<Review />} />
-          <Route path="/praticar/jogo" element={<Game />} />
-          <Route path="/historias" element={<StoriesPage />} />
-          <Route path="/historias/:storyId" element={<StoryPage key={pathname} />} />
-          <Route path="/ninho" element={<NestPage />} />
-          <Route path="/ninho/loja" element={<ShopPage />} />
-          <Route path="/perfil" element={<ProfilePage />} />
-          <Route path="/perfil/:section" element={<AccountPage key={pathname} />} />
-          <Route path="/entrar" element={<LoginPage />} />
-          <Route path="/criar-conta" element={<RegisterPage />} />
-          <Route path="/recuperar-senha" element={<ResetPage />} />
-          <Route
-            path="*"
-            element={
-              <Page narrow nav={false}>
-                <Failure kind="not-found" />
-              </Page>
-            }
-          />
-        </Routes>
-      </Suspense>
+      <ScreenBoundary path={pathname}>
+        <Suspense fallback={<Waiting />}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/idiomas" element={<Languages />} />
+            <Route path="/curso/:courseId" element={<Course key={pathname} />} />
+            <Route
+              path="/curso/:courseId/licao/:lessonId"
+              element={<LessonPage key={pathname} />}
+            />
+            <Route path="/nivel/:courseId" element={<Placement key={pathname} />} />
+            <Route path="/praticar" element={<Practice />} />
+            <Route path="/praticar/revisao" element={<Review />} />
+            <Route path="/praticar/jogo" element={<Game />} />
+            <Route path="/historias" element={<StoriesPage />} />
+            <Route path="/historias/:storyId" element={<StoryPage key={pathname} />} />
+            <Route path="/ninho" element={<NestPage />} />
+            <Route path="/ninho/loja" element={<ShopPage />} />
+            <Route path="/perfil" element={<ProfilePage />} />
+            <Route path="/perfil/:section" element={<AccountPage key={pathname} />} />
+            <Route path="/entrar" element={<LoginPage />} />
+            <Route path="/criar-conta" element={<RegisterPage />} />
+            <Route path="/recuperar-senha" element={<ResetPage />} />
+            <Route
+              path="*"
+              element={
+                <Page narrow nav={false}>
+                  <Failure kind="not-found" />
+                </Page>
+              }
+            />
+          </Routes>
+        </Suspense>
+      </ScreenBoundary>
     </SessionProvider>
   );
 }

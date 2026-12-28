@@ -7,7 +7,7 @@ import { Title } from './Title.tsx';
 export function Loading() {
   return (
     <>
-      <Title>Preparando…</Title>
+      <Title passing>Preparando…</Title>
       <div className="speech" role="status">
         <Flui pose="pensando" />
         <div className="bubble">Já estamos chegando!</div>

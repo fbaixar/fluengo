@@ -1,6 +1,6 @@
 // A Trilha: a floresta do curso, com o filhote de quem estuda na lição atual.
 import { courseIdSchema, lessonSessionSchema, type CourseId } from '@fluengo/contracts';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import { api } from '../api/client.ts';
 import { useResource } from '../api/useResource.ts';
@@ -15,17 +15,20 @@ import { Failure, Loading } from '../ui/States.tsx';
 import { Title } from '../ui/Title.tsx';
 import { CourseSwitch } from './useCourse.tsx';
 
-/** Curso, progresso e filhote juntos. Se o progresso da conta falhar, a trilha abre sem ele. */
+/** Curso, progresso e filhote juntos. O que da conta não vier fica `undefined`. */
 async function load(source: Source, id: CourseId) {
   const [detail, done, flui] = await Promise.all([
     api.course(id),
-    source.completedLessonIds(id).catch((): string[] => []),
+    source.completedLessonIds(id).catch(() => undefined),
     source.flui().catch(() => undefined),
   ]);
   return { detail, done, flui };
 }
 
-function Trail({ detail, done, flui }: Awaited<ReturnType<typeof load>>) {
+type Data = Awaited<ReturnType<typeof load>>;
+
+function Trail({ detail, done, flui }: Data & { done: string[] }) {
+  const { source } = useSession();
   const navigate = useNavigate();
   const arrived = useLocation().key !== 'default';
   const course = detail.course.id;
@@ -45,8 +48,8 @@ function Trail({ detail, done, flui }: Awaited<ReturnType<typeof load>>) {
     () =>
       detail.units
         .flatMap((unit) => unit.lessons)
-        .find((l) => lessonSessionSchema.safeParse(guestStore.session(l.id)).success)?.id,
-    [detail],
+        .find((l) => lessonSessionSchema.safeParse(source.lessons.session(l.id)).success)?.id,
+    [detail, source],
   );
   useEffect(() => {
     document.title = 'Trilha · Fluengo';
@@ -80,6 +83,13 @@ export function Course() {
     id ? load(source, id) : Promise.resolve(undefined),
   );
   useSynced(() => void refresh());
+  /** O último que veio de cada curso e conta: uma falha não apaga o que já aparecia. */
+  const kept = useRef<{ key: string; done?: string[]; flui?: Data['flui'] }>({ key: '' });
+  const data = resource.status === 'ready' ? resource.data : undefined;
+  const key = `${id}:${source.owner}`;
+  if (kept.current.key !== key) kept.current = { key };
+  if (data?.done) kept.current.done = data.done;
+  if (data?.flui) kept.current.flui = data.flui;
   useEffect(() => {
     if (id) guestStore.setCourse(id);
   }, [id]);
@@ -99,7 +109,21 @@ export function Course() {
       ) : resource.status === 'failed' ? (
         <Failure kind={resource.kind} retry={retry} />
       ) : (
-        <Trail {...resource.data!} />
+        <>
+          {!data!.done && (
+            <p className="banner" role="alert">
+              Não deu para carregar o seu progresso.{' '}
+              <button type="button" className="link" onClick={() => void refresh()}>
+                Tentar de novo
+              </button>
+            </p>
+          )}
+          <Trail
+            detail={data!.detail}
+            done={kept.current.done ?? []}
+            flui={data!.flui ?? kept.current.flui}
+          />
+        </>
       )}
     </Page>
   );
