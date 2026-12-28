@@ -1,0 +1,358 @@
+{
+  "id": "pt-BR-a2-u07-l04",
+  "unitId": "pt-BR-a2-u07",
+  "order": 4,
+  "title": "Misión · El sábado de Lucas",
+  "goal": "Pide un día libre, negocia un cambio de turno con una compañera y confirma por mensaje las tareas y los horarios acordados.",
+  "minutes": 6,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "pt-BR-v737",
+      "target": "O turno",
+      "pt": "El turno",
+      "example": "Meu turno na farmácia começa às sete.",
+      "examplePt": "Mi turno en la farmacia empieza a las siete."
+    },
+    {
+      "id": "pt-BR-v739",
+      "target": "Cobrir o turno",
+      "pt": "Cubrir el turno",
+      "example": "Você pode cobrir o meu turno na sexta?",
+      "examplePt": "¿Puedes cubrir mi turno el viernes?"
+    },
+    {
+      "id": "pt-BR-v741",
+      "target": "A folga",
+      "pt": "El día libre",
+      "example": "Minha folga é na quarta-feira.",
+      "examplePt": "Mi día libre es el miércoles."
+    },
+    {
+      "id": "pt-BR-v743",
+      "target": "A escala de trabalho",
+      "pt": "La programación de turnos",
+      "example": "A escala de trabalho da semana que vem já saiu.",
+      "examplePt": "La programación de turnos de la próxima semana ya salió."
+    },
+    {
+      "id": "pt-BR-v744",
+      "target": "Fico responsável por",
+      "pt": "Me encargo de",
+      "example": "Na sexta, eu fico responsável por abrir a loja.",
+      "examplePt": "El viernes me encargo de abrir la tienda."
+    },
+    {
+      "id": "pt-BR-v745",
+      "target": "Abrir a loja",
+      "pt": "Abrir la tienda",
+      "example": "Amanhã eu abro a loja às oito.",
+      "examplePt": "Mañana abro la tienda a las ocho."
+    },
+    {
+      "id": "pt-BR-v747",
+      "target": "Fechar o caixa",
+      "pt": "Cerrar la caja",
+      "example": "Quem vai fechar o caixa hoje?",
+      "examplePt": "¿Quién va a cerrar la caja hoy?"
+    },
+    {
+      "id": "pt-BR-v753",
+      "target": "A troca de turno",
+      "pt": "El cambio de turno",
+      "example": "A troca de turno precisa ser aprovada pelo gerente.",
+      "examplePt": "El cambio de turno necesita ser aprobado por el gerente."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Sandra",
+          "target": "Oi, Lucas! Você queria falar comigo?",
+          "pt": "¡Hola, Lucas! ¿Querías hablar conmigo?"
+        },
+        {
+          "speaker": "Lucas",
+          "target": "Oi, Sandra! É sobre o sábado. Eu preciso de uma folga: é o casamento da minha irmã. Na escala, eu trabalho das nove às seis e fico responsável por abrir a loja.",
+          "pt": "¡Hola, Sandra! Es sobre el sábado. Necesito un día libre: es la boda de mi hermana. En la programación, trabajo de nueve a seis y me encargo de abrir la tienda."
+        },
+        {
+          "speaker": "Sandra",
+          "target": "Deixa eu ver a escala. É verdade. Você já pensou em alguém para cobrir o seu turno?",
+          "pt": "Déjame ver la programación. Es verdad. ¿Ya pensaste en alguien para cubrir tu turno?"
+        },
+        {
+          "speaker": "Lucas",
+          "target": "A Paula pode. Eu já falei com ela e ela disse que sim. Em troca, eu fico no lugar dela na sexta-feira, das dez às sete.",
+          "pt": "Paula puede. Ya hablé con ella y dijo que sí. A cambio, me quedo en su lugar el viernes, de diez a siete."
+        },
+        {
+          "speaker": "Sandra",
+          "target": "Então a troca de turno fica assim: você trabalha na sexta das dez às sete e a Paula trabalha no sábado, das nove às seis, no seu lugar.",
+          "pt": "Entonces el cambio de turno queda así: trabajas el viernes de diez a siete y Paula trabaja el sábado, de nueve a seis, en tu lugar."
+        },
+        {
+          "speaker": "Lucas",
+          "target": "Isso mesmo. E as tarefas do sábado? A Paula fica responsável por abrir a loja e fechar o caixa?",
+          "pt": "Así es. ¿Y las tareas del sábado? ¿Paula se encarga de abrir la tienda y cerrar la caja?"
+        },
+        {
+          "speaker": "Sandra",
+          "target": "Sim. E ela também precisa dar uma olhada no caixa antes de fechar. Você confirma isso com ela por mensagem?",
+          "pt": "Sí. Y ella también necesita revisar la caja antes de cerrar. ¿Confirmas eso con ella por mensaje?"
+        },
+        {
+          "speaker": "Lucas",
+          "target": "Confirmo agora mesmo. Obrigado, Sandra!",
+          "pt": "Lo confirmo ahora mismo. ¡Gracias, Sandra!"
+        },
+        {
+          "speaker": "Sandra",
+          "target": "De nada. Boa sorte no casamento!",
+          "pt": "De nada. ¡Buena suerte en la boda!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Oi, Paula! A Sandra aprovou a troca. Eu trabalho na sexta das dez às sete e você trabalha no sábado, das nove às seis, no meu lugar. No sábado, você abre a loja e fecha o caixa.",
+      "prompt": "¿Qué horario y tareas le confirma Lucas a Paula para el sábado?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sábado de 10 a 19; abrir la tienda y revisar el informe."
+        },
+        {
+          "id": "b",
+          "text": "Sábado de 9 a 18; abrir la tienda y cerrar la caja."
+        },
+        {
+          "id": "c",
+          "text": "Sábado de 9 a 18; solo cerrar la caja."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Escucha el día, el horario y las dos tareas que Lucas menciona para el sábado.",
+      "explain": "El sábado Paula trabaja de 9 a 18 (das nove às seis), abre la tienda y cierra la caja; el viernes de 10 a 19 es Lucas. Error típico: mezclar los horarios del viernes y del sábado."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "A folga",
+      "pt": "El día libre",
+      "note": "Repaso: «a folga» es el día libre; «preciso de uma folga no sábado» es necesito un día libre el sábado."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Lucas necesita pedirle a Paula que lo cubra el sábado. ¿Cuál mensaje lo pide de forma natural y clara?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Paula, você pode trocar o turno comigo no sábado? Eu fico no seu lugar na sexta."
+        },
+        {
+          "id": "b",
+          "text": "Paula, no sábado você tem que trabalhar no meu lugar, pronto."
+        },
+        {
+          "id": "c",
+          "text": "Paula, você gosta de trabalhar no sábado?"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Busca el mensaje que pide el cambio con cortesía y ofrece algo a cambio.",
+      "explain": "La opción a pide el cambio con «você pode trocar o turno comigo?» y ofrece «fico no seu lugar na sexta»; la b suena mandona y la c no pide nada. Error típico: pedir un cambio de turno sin ofrecer nada a cambio ni decir el día."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "El sábado Paula queda responsable de abrir la tienda y cerrar la caja.",
+      "tokens": [
+        "caixa",
+        "No",
+        "responsável",
+        "a",
+        "e",
+        "abrir",
+        "A",
+        "Paula",
+        "o",
+        "fica",
+        "sábado",
+        "fechar",
+        "por",
+        "loja",
+        "no",
+        "a"
+      ],
+      "answers": [
+        [
+          "No",
+          "sábado",
+          "a",
+          "Paula",
+          "fica",
+          "responsável",
+          "por",
+          "abrir",
+          "a",
+          "loja",
+          "e",
+          "fechar",
+          "o",
+          "caixa"
+        ],
+        [
+          "A",
+          "Paula",
+          "fica",
+          "responsável",
+          "por",
+          "abrir",
+          "a",
+          "loja",
+          "e",
+          "fechar",
+          "o",
+          "caixa",
+          "no",
+          "sábado"
+        ]
+      ],
+      "hint": "Empieza con «no sábado» o «a Paula» y usa «responsável por abrir… e fechar…».",
+      "explain": "«No sábado a Paula fica responsável por abrir a loja e fechar o caixa» es la forma natural; «a Paula fica responsável… no sábado» también. Error típico: decir «responsável de abrir»; la preposición correcta es «por»."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Fico responsável por",
+      "pt": "Me encargo de",
+      "note": "Repaso: «fico responsável por» + infinitivo: fico responsável por abrir a loja; con sustantivo: pelo caixa."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Escribe en portugués: «Necesito una folga el sábado. ¿Puedes cambiar el turno conmigo?»",
+      "accepted": [
+        "Preciso de uma folga no sábado. Você pode trocar o turno comigo?",
+        "Preciso de uma folga no sábado. Pode trocar o turno comigo?",
+        "Preciso de uma folga no sábado. Você pode trocar de turno comigo?",
+        "Preciso de uma folga no sábado. Pode trocar de turno comigo?",
+        "Preciso de folga no sábado. Você pode trocar o turno comigo?",
+        "Preciso de folga no sábado. Pode trocar o turno comigo?",
+        "Preciso de folga no sábado. Você pode trocar de turno comigo?",
+        "Preciso de folga no sábado. Pode trocar de turno comigo?",
+        "Eu preciso de uma folga no sábado. Você pode trocar o turno comigo?",
+        "Eu preciso de uma folga no sábado. Pode trocar o turno comigo?",
+        "Eu preciso de uma folga no sábado. Você pode trocar de turno comigo?",
+        "Eu preciso de uma folga no sábado. Pode trocar de turno comigo?",
+        "Eu preciso de folga no sábado. Você pode trocar o turno comigo?",
+        "Eu preciso de folga no sábado. Pode trocar o turno comigo?",
+        "Eu preciso de folga no sábado. Você pode trocar de turno comigo?",
+        "Eu preciso de folga no sábado. Pode trocar de turno comigo?"
+      ],
+      "hint": "Empieza diciendo que necesitas un día libre y luego pide el cambio de turno con una pregunta.",
+      "explain": "«Preciso de uma folga no sábado. Você pode trocar o turno comigo?» es la traducción natural; «pode» sin «você», «eu» al inicio y «trocar de turno» también son naturales. Error típico: decir «preciso uma folga» sin «de»; lo correcto es «preciso de uma folga»."
+    },
+    {
+      "id": "s08",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "O turno",
+          "pt": "El turno"
+        },
+        {
+          "target": "A folga",
+          "pt": "El día libre"
+        },
+        {
+          "target": "A escala de trabalho",
+          "pt": "La programación de turnos"
+        },
+        {
+          "target": "Abrir a loja",
+          "pt": "Abrir la tienda"
+        },
+        {
+          "target": "Fechar o caixa",
+          "pt": "Cerrar la caja"
+        }
+      ],
+      "hint": "Relaciona cada expresión con su significado en español.",
+      "explain": "«O turno» es el turno; «a folga» es el día libre y «a escala de trabalho» es la programación de turnos; «abrir a loja» y «fechar o caixa» son las tareas de la tienda."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Oi, Lucas! A Paula concordou com a troca. Na sexta você trabalha das dez às sete, e no sábado ela fica no seu lugar, das nove às seis.",
+      "prompt": "¿Cómo queda la troca según Sandra?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lucas trabaja el sábado de 10 a 19 y Paula el viernes de 9 a 18."
+        },
+        {
+          "id": "b",
+          "text": "Lucas trabaja el viernes de 9 a 18 y Paula el sábado de 10 a 19."
+        },
+        {
+          "id": "c",
+          "text": "Lucas trabaja el viernes de 10 a 19 y Paula el sábado de 9 a 18."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Escucha de qué día habla Sandra después de «na sexta» y de «no sábado».",
+      "explain": "Lucas trabaja el viernes de 10 a 19 y Paula cubre el sábado de 9 a 18. Error típico: invertir los días o los horarios; «das dez às sete» es de 10 a 19 y «das nove às seis» es de 9 a 18."
+    },
+    {
+      "id": "s10",
+      "type": "teach",
+      "target": "Me avisa até quarta",
+      "pt": "Avísame hasta el miércoles",
+      "note": "Repaso: «me avisa até quarta» es avísame hasta el miércoles; «até» marca el plazo."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "Lucas quiere confirmar las tareas por mensaje. ¿Cuál mensaje confirma de forma clara lo que Paula debe hacer el sábado?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Oi, Paula! Passando para confirmar o sábado: você abre a loja e fecha o caixa, das nove às seis. Qualquer coisa me avisa."
+        },
+        {
+          "id": "b",
+          "text": "Oi, Paula! No sábado eu abro a loja no seu lugar, das dez às sete."
+        },
+        {
+          "id": "c",
+          "text": "Oi, Paula! Obrigado pela troca. Bom descanso!"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Busca el mensaje que dice el día, las tareas y el horario correctos de Paula.",
+      "explain": "El mensaje a confirma que Paula abre la tienda y cierra la caja el sábado de 9 a 18; la b cambia el día y el horario, y la c no confirma ninguna tarea. Error típico: confirmar solo con «obrigado» sin repetir tareas y horarios."
+    },
+    {
+      "id": "s12",
+      "type": "speak",
+      "target": "Oi, Paula! No sábado você abre a loja e fecha o caixa, das nove às seis. Combinado?",
+      "pt": "¡Hola, Paula! El sábado abres la tienda y cierras la caja, de nueve a seis. ¿Acordado?",
+      "hint": "La j de «loja» suena como la y de «playa» en Colombia; la «x» de «caixa» suena como la «sh» del inglés «ship».",
+      "explain": "La j de «loja» suena como la y de «playa» en Colombia; la «x» de «caixa» suena como la «sh» del inglés «ship»."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Repaso: negociar y confirmar el turno",
+      "body": "Para pedir: «preciso de uma folga no sábado», «você pode trocar o turno comigo?». Para ofrecer: «fico no seu lugar». Para confirmar: «você fica responsável por abrir a loja e fechar o caixa». Cierra con «combinado» o «passando para confirmar»."
+    }
+  ]
+}
