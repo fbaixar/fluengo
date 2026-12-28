@@ -144,6 +144,8 @@ function remoteSource(
     async saveWeeklyGoal(course, days) {
       check();
       await api.weeklyGoal({ course, days }, userId);
+      // Escolha mais nova: a antiga, se ainda esperava o envio, não volta por cima.
+      guestStore.dropGoal(course, owner ?? null);
     },
     async words(course) {
       const { completedLessonIds } = await api.progress(course);

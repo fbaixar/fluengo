@@ -366,3 +366,27 @@ describe('estado de conexão', () => {
     expect(probe).toHaveBeenCalledTimes(3);
   });
 });
+
+describe('consulta periódica', () => {
+  const count = async (active: () => boolean, ms: number, answered = false) => {
+    vi.useFakeTimers();
+    const probe = vi.fn(async () => 'ok' as const);
+    const connection = createConnection({ probe, activity: active });
+    connection.start();
+    for (let passed = 0; passed < ms; passed += 1000) {
+      await vi.advanceTimersByTimeAsync(1000);
+      if (answered) connection.report(true);
+    }
+    connection.dispose();
+    return probe.mock.calls.length;
+  };
+
+  it('é de 5 em 5 segundos só com atividade aberta', async () => {
+    expect(await count(() => true, 20_000)).toBe(4);
+    expect(await count(() => false, 20_000)).toBe(1);
+  });
+
+  it('não acontece enquanto outros pedidos estão respondendo', async () => {
+    expect(await count(() => true, 20_000, true)).toBe(0);
+  });
+});
