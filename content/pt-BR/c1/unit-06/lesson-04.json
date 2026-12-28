@@ -61,7 +61,7 @@
       "target": "rescisão sem multa",
       "pt": "terminación sin multa",
       "example": "Com aviso de trinta dias, a rescisão sai sem multa.",
-      "examplePt": "Con aviso de treinta días, la terminación sale sin multa."
+      "examplePt": "Con aviso de treinta días, la terminación queda sin multa."
     }
   ],
   "steps": [
@@ -82,7 +82,7 @@
         {
           "speaker": "Rogério",
           "target": "Vinte e quatro mil não fecha para mim. Se tivesse mais duas noites livres no mês, até estudaria, mas só tenho essas duas.",
-          "pt": "Veinticuatro mil no me cierra. Si tuviera dos noches más libres en el mes, hasta lo estudiaría, pero solo tengo esas dos."
+          "pt": "Veinticuatro mil no me cuadra. Si tuviera dos noches libres más en el mes, hasta lo estudiaría, pero solo tengo esas dos."
         },
         {
           "speaker": "Camila",
@@ -97,7 +97,7 @@
         {
           "speaker": "Camila",
           "target": "Voltei. Nossa contraproposta é de vinte e sete mil reais, em três parcelas, com carência de trinta dias. E queremos uma cláusula de saída: se o festival for cancelado com sessenta dias de antecedência, a rescisão sai sem multa.",
-          "pt": "Ya volví. Nuestra contraoferta es de veintisiete mil reales, en tres cuotas, con un período de gracia de treinta días. Y queremos una cláusula de salida: si el festival se cancela con sesenta días de anticipación, la terminación sale sin multa."
+          "pt": "Ya volví. Nuestra contraoferta es de veintisiete mil reales, en tres cuotas, con un período de gracia de treinta días. Y queremos una cláusula de salida: si el festival se cancela con sesenta días de anticipación, la terminación queda sin multa."
         },
         {
           "speaker": "Rogério",
@@ -157,7 +157,7 @@
     {
       "id": "s03",
       "type": "choose",
-      "prompt": "Rogério dice que si tuviera dos noches más libres, lo estudiaría. ¿Qué significa esa frase en la negociación?",
+      "prompt": "Rogério dice que si tuviera dos noches libres más, lo estudiaría. ¿Qué significa esa frase en la negociación?",
       "options": [
         {
           "id": "a",
@@ -186,7 +186,7 @@
     {
       "id": "s05",
       "type": "order",
-      "pt": "En caso de que el festival se cancele, la terminación sale sin multa.",
+      "pt": "En caso de que el festival se cancele, la terminación queda sin multa.",
       "tokens": [
         "sem",
         "Caso",
@@ -223,10 +223,22 @@
           "festival",
           "seja",
           "cancelado"
+        ],
+        [
+          "a",
+          "rescisão",
+          "Caso",
+          "o",
+          "festival",
+          "seja",
+          "cancelado",
+          "sai",
+          "sem",
+          "multa"
         ]
       ],
-      "hint": "Empieza por «Caso o festival seja cancelado» o por «a rescisão sai sem multa» y deja la otra parte al final.",
-      "explain": "«Caso o festival seja cancelado, a rescisão sai sem multa» es en caso de que el festival se cancele, la terminación sale sin multa; la condición también puede ir al final: «A rescisão sai sem multa caso o festival seja cancelado»."
+      "hint": "Puedes empezar por «Caso o festival seja cancelado» o por «a rescisão»; la condición también puede ir en medio o al final.",
+      "explain": "«Caso o festival seja cancelado, a rescisão sai sem multa» es en caso de que el festival se cancele, la terminación queda sin multa; la condición también puede ir en medio o al final: «A rescisão, caso o festival seja cancelado, sai sem multa»."
     },
     {
       "id": "s06",
@@ -250,7 +262,13 @@
         "Se tivesse mais tempo, eu faria uma concessão no preço. Caso o festival seja cancelado, vamos avisar com sessenta dias.",
         "Se tivesse mais tempo, eu faria uma concessão no preço. Se o festival for cancelado, avisamos com sessenta dias.",
         "Se tivesse mais tempo, eu faria uma concessão no preço. Se o festival for cancelado, avisamos com 60 dias.",
-        "Se tivesse mais tempo, eu faria uma concessão no preço. Se o festival for cancelado, vamos avisar com sessenta dias."
+        "Se tivesse mais tempo, eu faria uma concessão no preço. Se o festival for cancelado, vamos avisar com sessenta dias.",
+        "Se tivesse mais tempo, faria uma concessão no preço. Caso o festival se cancele, vamos avisar com 60 dias.",
+        "Se tivesse mais tempo, faria uma concessão no preço. Caso o festival seja cancelado, vamos avisar com 60 dias.",
+        "Se tivesse mais tempo, faria uma concessão no preço. Se o festival for cancelado, vamos avisar com 60 dias.",
+        "Se tivesse mais tempo, eu faria uma concessão no preço. Caso o festival se cancele, vamos avisar com 60 dias.",
+        "Se tivesse mais tempo, eu faria uma concessão no preço. Caso o festival seja cancelado, vamos avisar com 60 dias.",
+        "Se tivesse mais tempo, eu faria uma concessão no preço. Se o festival for cancelado, vamos avisar com 60 dias."
       ],
       "hint": "Usa «se tivesse» para la hipótesis y «caso» con subjuntivo para la condición del festival.",
       "explain": "«Se tivesse mais tempo, faria uma concessão no preço» traduce la primera frase; «Caso o festival se cancele, avisamos com sessenta dias» traduce la segunda. También se dice «se o festival for cancelado»."
@@ -286,7 +304,7 @@
     {
       "id": "s08",
       "type": "choose",
-      "prompt": "Camila propone un límite para la cláusula de salida. ¿Cuál frase resume mejor el acuerdo final?",
+      "prompt": "Rogério propone un límite para la cláusula de salida y Camila lo acepta. ¿Cuál frase resume mejor el acuerdo final?",
       "options": [
         {
           "id": "a",
@@ -322,7 +340,7 @@
     {
       "id": "s11",
       "type": "type",
-      "pt": "Escribe en portugués: «La cláusula de salida vale hasta septiembre. Si el festival se cancela con sesenta días de anticipación, la rescisión sale sin multa».",
+      "pt": "Escribe en portugués: «La cláusula de salida vale hasta septiembre. Si el festival se cancela con sesenta días de anticipación, la terminación queda sin multa».",
       "accepted": [
         "A cláusula de saída vale até setembro. Se o festival for cancelado com sessenta dias de antecedência, a rescisão sai sem multa.",
         "A cláusula de saída vale até setembro. Se o festival for cancelado com 60 dias de antecedência, a rescisão sai sem multa.",
@@ -356,7 +374,7 @@
       "id": "s12",
       "type": "speak",
       "target": "Se tivesse mais duas noites livres, até estudaria o seu preço, mas só tenho essas duas. Para ganhar tempo, pedi um intervalo e voltei com uma contraproposta: vinte e sete mil reais em três parcelas, com prazo de carência de trinta dias. Caso o festival seja cancelado com sessenta dias de antecedência, a rescisão sai sem multa, e vamos deixar tudo por escrito.",
-      "pt": "Si tuviera dos noches más libres, hasta estudiaría tu precio, pero solo tengo esas dos. Para ganar tiempo, pedí un receso y volví con una contraoferta: veintisiete mil reales en tres cuotas, con un período de gracia de treinta días. En caso de que el festival se cancele con sesenta días de anticipación, la terminación sale sin multa, y vamos a dejar todo por escrito.",
+      "pt": "Si tuviera dos noches libres más, hasta estudiaría tu precio, pero solo tengo esas dos. Para ganar tiempo, pedí un receso y volví con una contraoferta: veintisiete mil reales en tres cuotas, con un período de gracia de treinta días. En caso de que el festival se cancele con sesenta días de anticipación, la terminación queda sin multa, y vamos a dejar todo por escrito.",
       "hint": "En «ganhar», la «nh» suena como la «ñ» del español: «gañar».",
       "explain": "La «nh» de «ganhar» se pronuncia como la «ñ» española, en una sola sílaba: «ga-ñar»."
     }
