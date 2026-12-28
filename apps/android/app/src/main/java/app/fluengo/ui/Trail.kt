@@ -7,7 +7,6 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -42,6 +41,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
@@ -50,6 +51,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -121,6 +123,15 @@ fun TrailScreen(
     val current = rows.filterIsInstance<TrailRow.Stone>().firstOrNull { it.lesson.id !in progress.completed }?.lesson?.id
     val start = (rows.indexOfFirst { it.key == current } - 2).coerceAtLeast(0)
     val list = rememberLazyListState(initialFirstVisibleItemIndex = start)
+    val wind = ambient()
+    // O vento para enquanto a lista rola: ali cada quadro é da rolagem.
+    val breeze = remember(wind, list) {
+        var held = 0f
+        {
+            if (wind != null && !list.isScrollInProgress) held = wind.value
+            held
+        }
+    }
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         TrailHeader(detail, progress, onCourses, onAccount)
         LazyColumn(
@@ -131,7 +142,7 @@ fun TrailScreen(
             items(rows, key = { it.key }, contentType = { it is TrailRow.Head }) { row ->
                 when (row) {
                     is TrailRow.Head -> UnitHead(row.unit)
-                    is TrailRow.Stone -> StoneRow(row, row.lesson.id in progress.completed, row.lesson.id == current, onLesson)
+                    is TrailRow.Stone -> StoneRow(row, row.lesson.id in progress.completed, row.lesson.id == current, breeze, onLesson)
                 }
             }
         }
@@ -202,36 +213,50 @@ private fun UnitHead(unit: CourseUnit) {
     }
 }
 
-private fun DrawScope.tree(at: Offset, height: Float, color: Color, palm: Boolean, lean: Float) {
-    val trunk = Color(0xFF7A4B22)
-    rotate(lean, pivot = at) {
-        val top = Offset(at.x, at.y - height)
-        drawLine(trunk, at, Offset(at.x, at.y - height * if (palm) 0.9f else 0.35f), height * 0.08f, StrokeCap.Round)
-        if (palm) {
-            for ((dx, dy) in listOf(-0.45f to 0.12f, 0.45f to 0.12f, -0.3f to -0.14f, 0.3f to -0.14f)) {
-                drawLine(color, top, Offset(top.x + dx * height, top.y + dy * height), height * 0.12f, StrokeCap.Round)
-            }
-        } else {
-            for (step in 0..1) {
-                val base = at.y - height * (0.25f + 0.28f * step)
-                val half = height * (0.34f - 0.08f * step)
-                val path = Path().apply {
-                    moveTo(at.x - half, base)
-                    lineTo(at.x + half, base)
-                    lineTo(at.x, base - height * 0.46f)
-                    close()
-                }
-                drawPath(path, color)
+/** As formas são montadas uma vez por tamanho; o vento só inclina. */
+private class Tree(private val at: Offset, private val height: Float, private val palm: Boolean) {
+    private val top = Offset(at.x, at.y - height)
+    private val crown = if (palm) {
+        emptyList()
+    } else {
+        (0..1).map { step ->
+            val base = at.y - height * (0.25f + 0.28f * step)
+            val half = height * (0.34f - 0.08f * step)
+            Path().apply {
+                moveTo(at.x - half, base)
+                lineTo(at.x + half, base)
+                lineTo(at.x, base - height * 0.46f)
+                close()
             }
         }
+    }
+
+    fun DrawScope.draw(color: Color, lean: Float) = rotate(lean, pivot = at) {
+        val trunk = Color(0xFF7A4B22)
+        drawLine(trunk, at, Offset(at.x, at.y - height * if (palm) 0.9f else 0.35f), height * 0.08f, StrokeCap.Round)
+        if (palm) {
+            for ((dx, dy) in LEAVES) {
+                drawLine(color, top, Offset(top.x + dx * height, top.y + dy * height), height * 0.12f, StrokeCap.Round)
+            }
+        }
+        crown.forEach { drawPath(it, color) }
+    }
+
+    private companion object {
+        val LEAVES = listOf(-0.45f to 0.12f, 0.45f to 0.12f, -0.3f to -0.14f, 0.3f to -0.14f)
     }
 }
 
 @Composable
-private fun StoneRow(row: TrailRow.Stone, done: Boolean, current: Boolean, onLesson: (String) -> Unit) {
+private fun StoneRow(
+    row: TrailRow.Stone,
+    done: Boolean,
+    current: Boolean,
+    breeze: () -> Float,
+    onLesson: (String) -> Unit,
+) {
     val scene = scenes[row.unit.id] ?: Scene(140f)
     val dark = isSystemInDarkTheme()
-    val wind = ambient()
     val number = row.number
     val label = stringResource(
         when {
@@ -246,37 +271,55 @@ private fun StoneRow(row: TrailRow.Stone, done: Boolean, current: Boolean, onLes
         // A pedra alarga com o texto grande, para não quebrar o título no meio da palavra.
         val width = minOf(180.dp * LocalDensity.current.fontScale.coerceIn(1f, 1.6f), maxWidth - 32.dp)
         val reach = (maxWidth - width - 20.dp).coerceAtLeast(0.dp) / 2
-        Canvas(Modifier.matchParentSize()) {
-            val move = wind?.value ?: 0f
-            val span = reach.toPx()
-            fun x(n: Float) = size.width / 2 + span * sin(n * PI / 2.5).toFloat()
-            val path = Path().apply {
-                moveTo(x(number - 0.5f), 0f)
-                quadraticTo(size.width / 2 + span * sway(number), size.height / 2, x(number + 0.5f), size.height)
-            }
-            drawPath(path, Color(0xFFD9B27C).copy(alpha = if (dark) 0.55f else 1f), style = Stroke(22.dp.toPx()))
-            // Árvores do lado oposto ao da pedra, para nunca cobrir o texto.
-            val side = if (sway(number) > 0) 0.10f else 0.90f
-            val lean = sin(move + number) * 2.5f
-            val color = leaf(scene.hue, dark)
-            tree(Offset(size.width * side, size.height * 0.82f), size.height * 0.62f, color, scene.palm, lean)
-            tree(Offset(size.width * (side + if (side < 0.5f) 0.09f else -0.09f), size.height * 0.97f), size.height * 0.38f, color, false, -lean)
-            if (scene.water) {
-                val water = Color.hsl(204f, 0.75f, if (dark) 0.34f else 0.62f)
-                val y = size.height * 0.12f
-                val left = size.width * (if (side < 0.5f) 0.02f else 0.74f) + sin(move) * 3.dp.toPx()
-                drawRoundRect(water, Offset(left, y), Size(size.width * 0.22f, 10.dp.toPx()), androidx.compose.ui.geometry.CornerRadius(8f, 8f))
-            }
-            if (dark) {
-                for (n in 0..3) {
-                    val at = Offset(
-                        size.width * ((n * 29 + number * 13) % 97) / 97f,
-                        size.height * ((n * 41 + number * 7) % 89) / 89f + sin(move + n) * 5.dp.toPx(),
-                    )
-                    drawCircle(Brand.gold.copy(alpha = 0.45f + 0.35f * sin(move * 2 + n)), 2.dp.toPx(), at)
+        // Duas camadas: o chão não é refeito quando as árvores balançam.
+        Box(
+            Modifier.matchParentSize().graphicsLayer().drawWithCache {
+                val span = reach.toPx()
+                fun x(n: Float) = size.width / 2 + span * sin(n * PI / 2.5).toFloat()
+                val path = Path().apply {
+                    moveTo(x(number - 0.5f), 0f)
+                    quadraticTo(size.width / 2 + span * sway(number), size.height / 2, x(number + 0.5f), size.height)
                 }
-            }
-        }
+                val sand = Color(0xFFD9B27C).copy(alpha = if (dark) 0.55f else 1f)
+                val stroke = Stroke(22.dp.toPx())
+                onDrawBehind { drawPath(path, sand, style = stroke) }
+            },
+        )
+        Box(
+            Modifier.matchParentSize().graphicsLayer().drawWithCache {
+                // Árvores do lado oposto ao da pedra, para nunca cobrir o texto.
+                val side = if (sway(number) > 0) 0.10f else 0.90f
+                val tall = Tree(Offset(size.width * side, size.height * 0.82f), size.height * 0.62f, scene.palm)
+                val near = side + if (side < 0.5f) 0.09f else -0.09f
+                val short = Tree(Offset(size.width * near, size.height * 0.97f), size.height * 0.38f, false)
+                val color = leaf(scene.hue, dark)
+                val water = Color.hsl(204f, 0.75f, if (dark) 0.34f else 0.62f)
+                onDrawBehind {
+                    val move = breeze()
+                    val lean = sin(move + number) * 2.5f
+                    with(tall) { draw(color, lean) }
+                    with(short) { draw(color, -lean) }
+                    if (scene.water) {
+                        val left = size.width * (if (side < 0.5f) 0.02f else 0.74f) + sin(move) * 3.dp.toPx()
+                        drawRoundRect(
+                            water,
+                            Offset(left, size.height * 0.12f),
+                            Size(size.width * 0.22f, 10.dp.toPx()),
+                            CornerRadius(8f, 8f),
+                        )
+                    }
+                    if (dark) {
+                        for (n in 0..3) {
+                            val at = Offset(
+                                size.width * ((n * 29 + number * 13) % 97) / 97f,
+                                size.height * ((n * 41 + number * 7) % 89) / 89f + sin(move + n) * 5.dp.toPx(),
+                            )
+                            drawCircle(Brand.gold.copy(alpha = 0.45f + 0.35f * sin(move * 2 + n)), 2.dp.toPx(), at)
+                        }
+                    }
+                }
+            },
+        )
         Column(
             Modifier
                 .align(Alignment.Center)

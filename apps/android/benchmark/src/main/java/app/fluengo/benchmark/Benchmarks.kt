@@ -92,7 +92,10 @@ class ScrollBenchmark {
     }
 }
 
-/** Gera o perfil que vai em `app/src/main/baseline-prof.txt`. */
+/**
+ * Percorre o caminho principal. Atenção: o perfil gerado sobre a versão com R8 sai com nomes
+ * ofuscados; para levá-lo a `app/src/main/baseline-prof.txt`, gere com o R8 desligado.
+ */
 @RunWith(AndroidJUnit4::class)
 class BaselineProfileGenerator {
     @get:Rule
