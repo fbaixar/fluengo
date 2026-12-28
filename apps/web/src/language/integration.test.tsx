@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../App.tsx';
 import { makeDetail } from '../progress/testing.ts';
 import { guestStore } from '../storage/guest.ts';
+import { memoryCaches } from '../testing/cacheStorage.ts';
 import { makeLesson, version } from '../testing/lesson.ts';
 
 configure({ asyncUtilTimeout: 5000 });
@@ -18,7 +19,13 @@ const details = Object.fromEntries(courses.map((id) => [id, makeDetail(id)])) as
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
     status,
-    headers: { 'content-type': 'application/json' },
+    headers: {
+      'content-type': 'application/json',
+      ...(status === 200 && {
+        etag: '"teste"',
+        'cache-control': 'public, max-age=60, must-revalidate',
+      }),
+    },
   });
 const pretty = (course: CourseId) => details[course].course.title;
 
@@ -112,6 +119,7 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   localStorage.clear();
+  vi.unstubAllEnvs();
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
 });
@@ -367,14 +375,56 @@ describe('WrongAudience em link direto', () => {
     expect(screen.getByTestId('where').textContent).toBe('/curso/pt-BR/licao/pt-BR-pre-a1-u01-l01');
   });
 
-  it('lição de outro curso no URL não é baixada antes de conferir se pertence ao curso', async () => {
+  it('lição de outro curso no URL não é baixada nem guardada antes de conferir se pertence ao curso', async () => {
     localStorage.setItem('fluengo.language', 'pt-BR');
+    const storage = memoryCaches();
+    vi.stubGlobal('caches', storage);
     const calls: string[] = [];
     vi.stubGlobal('fetch', apiMock({ onCall: (url) => calls.push(url) }));
     open('/curso/en/licao/en-es-pre-a1-u01-l01');
     expect(await screen.findByRole('heading', { name: 'Página não encontrada' })).toBeTruthy();
     expect(calls.some((url) => url.includes('/api/lessons/'))).toBe(false);
     expect(calls.some((url) => url.endsWith('/api/courses/en'))).toBe(true);
+    expect(storage.entries()).toEqual({ 'fluengo-public-v1': ['/api/courses/en'] });
+  });
+
+  it('lição certa guarda a atual e a próxima do mesmo curso automaticamente', async () => {
+    localStorage.setItem('fluengo.language', 'pt-BR');
+    const storage = memoryCaches();
+    vi.stubGlobal('caches', storage);
+    const calls: string[] = [];
+    vi.stubGlobal('fetch', apiMock({ onCall: (url) => calls.push(url) }));
+    open('/curso/en/licao/en-pre-a1-u01-l01');
+    expect(await screen.findByRole('heading', { name: 'Nova expressão' })).toBeTruthy();
+    await waitFor(() =>
+      expect(calls.filter((url) => url.includes('/api/lessons/')).sort()).toEqual([
+        '/api/lessons/en-pre-a1-u01-l01',
+        '/api/lessons/en-pre-a1-u01-l02',
+      ]),
+    );
+    expect(storage.entries()).toEqual({
+      'fluengo-public-v1': [
+        '/api/courses/en',
+        '/api/lessons/en-pre-a1-u01-l01',
+        '/api/lessons/en-pre-a1-u01-l02',
+      ].sort(),
+    });
+  });
+
+  it('curso do outro público não baixa nem guarda lição nem mostra Baixar unidade antes da decisão', async () => {
+    localStorage.setItem('fluengo.language', 'pt-BR');
+    vi.stubEnv('PROD', true);
+    const storage = memoryCaches();
+    vi.stubGlobal('caches', storage);
+    const calls: string[] = [];
+    vi.stubGlobal('fetch', apiMock({ onCall: (url) => calls.push(url) }));
+    open('/curso/en-es');
+    expect(
+      await screen.findByRole('heading', { name: 'Este curso é para quem fala espanhol' }),
+    ).toBeTruthy();
+    expect(calls.some((url) => url.includes('/api/lessons/'))).toBe(false);
+    expect(screen.queryByRole('button', { name: /Baixar unidade/ })).toBeNull();
+    expect(storage.entries()).toEqual({ 'fluengo-public-v1': ['/api/courses/en-es'] });
   });
 
   it('história com prefixo de curso permitido mas de outro curso não é exibida', async () => {
@@ -395,13 +445,19 @@ describe('WrongAudience em link direto', () => {
 });
 
 describe('sem conexão com curso em cache', () => {
-  it('continua abrindo a trilha do curso que já foi carregado', async () => {
+  it('continua abrindo a trilha do curso que já foi carregado pelo cache público', async () => {
     localStorage.setItem('fluengo.language', 'pt-BR');
+    const storage = memoryCaches();
+    vi.stubGlobal('caches', storage);
     vi.stubGlobal('fetch', apiMock());
     open('/curso/en');
     expect(
       await screen.findByRole('heading', { level: 2, name: details.en.units[0]!.title }),
     ).toBeTruthy();
+    expect(storage.entries()).toEqual({ 'fluengo-public-v1': ['/api/courses/en'] });
+    expect(Object.keys(localStorage).some((key) => key.startsWith('fluengo.course.v1.'))).toBe(
+      false,
+    );
     cleanup();
 
     vi.stubGlobal(
@@ -417,6 +473,7 @@ describe('sem conexão com curso em cache', () => {
 
   it('curso do outro público em cache continua bloqueado sem conexão', async () => {
     localStorage.setItem('fluengo.language', 'pt-BR');
+    vi.stubGlobal('caches', memoryCaches());
     vi.stubGlobal('fetch', apiMock());
     open('/curso/en');
     expect(
@@ -436,5 +493,70 @@ describe('sem conexão com curso em cache', () => {
     expect(
       screen.queryByRole('heading', { level: 2, name: details.en.units[0]!.title }),
     ).toBeNull();
+  });
+
+  it('sem conexão, lista de um público não é usada para o outro; mostra o aviso de sem rede', async () => {
+    localStorage.setItem('fluengo.language', 'pt-BR');
+    vi.stubGlobal('caches', memoryCaches());
+    vi.stubGlobal('fetch', apiMock());
+    open('/idiomas');
+    expect(await screen.findByRole('link', { name: pretty('en') })).toBeTruthy();
+    expect(screen.getByRole('link', { name: pretty('es-CO') })).toBeTruthy();
+    cleanup();
+
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => Promise.reject(new TypeError('Failed to fetch'))),
+    );
+    open('/idiomas');
+    expect(await screen.findByRole('link', { name: pretty('en') })).toBeTruthy();
+    fireEvent(
+      window,
+      new StorageEvent('storage', {
+        key: 'fluengo.language',
+        oldValue: 'pt-BR',
+        newValue: 'es-CO',
+      }),
+    );
+    expect(await screen.findByRole('heading', { name: 'Você está sem conexão' })).toBeTruthy();
+    expect(screen.queryByRole('link', { name: pretty('en') })).toBeNull();
+  });
+
+  it('sem conexão, a lista de cada público que está guardada continua separada', async () => {
+    localStorage.setItem('fluengo.language', 'pt-BR');
+    vi.stubGlobal('caches', memoryCaches());
+    vi.stubGlobal('fetch', apiMock());
+    open('/idiomas');
+    expect(await screen.findByRole('link', { name: pretty('en') })).toBeTruthy();
+    expect(screen.getByRole('link', { name: pretty('es-CO') })).toBeTruthy();
+    localStorage.setItem('fluengo.language', 'es-CO');
+    fireEvent(
+      window,
+      new StorageEvent('storage', {
+        key: 'fluengo.language',
+        oldValue: 'pt-BR',
+        newValue: 'es-CO',
+      }),
+    );
+    expect(await screen.findByRole('link', { name: pretty('en-es') })).toBeTruthy();
+    cleanup();
+
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => Promise.reject(new TypeError('Failed to fetch'))),
+    );
+    open('/idiomas');
+    expect(await screen.findByRole('link', { name: pretty('en-es') })).toBeTruthy();
+    localStorage.setItem('fluengo.language', 'pt-BR');
+    fireEvent(
+      window,
+      new StorageEvent('storage', {
+        key: 'fluengo.language',
+        oldValue: 'es-CO',
+        newValue: 'pt-BR',
+      }),
+    );
+    expect(await screen.findByRole('link', { name: pretty('en') })).toBeTruthy();
+    expect(screen.queryByRole('link', { name: pretty('en-es') })).toBeNull();
   });
 });

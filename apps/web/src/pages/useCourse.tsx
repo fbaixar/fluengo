@@ -2,7 +2,7 @@
 import type { CourseDetail, CourseId, LearnerLocale } from '@fluengo/contracts';
 import { useCallback, type ReactNode } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router';
-import { loadCourse } from '../api/courseCache.ts';
+import { api } from '../api/client.ts';
 import { useResource } from '../api/useResource.ts';
 import { isCourseForAudience } from '../language/language.ts';
 import { useLanguage } from '../language/LanguageProvider.tsx';
@@ -48,7 +48,7 @@ export function useCourseAccess(courseId: CourseId | undefined, enabled = true):
   const active = enabled ? courseId : undefined;
   const { resource, retry } = useResource<CourseDetail | undefined>(
     `course-access:${active ?? 'none'}`,
-    () => (active ? loadCourse(active) : Promise.resolve(undefined)),
+    () => (active ? api.course(active) : Promise.resolve(undefined)),
   );
   const switchLanguage = useCallback((next: LearnerLocale) => setLocale(next), [setLocale]);
   const seeCourses = useCallback(() => void navigate('/idiomas'), [navigate]);
