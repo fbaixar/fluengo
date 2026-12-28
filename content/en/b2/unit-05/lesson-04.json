@@ -1,0 +1,378 @@
+{
+  "id": "en-b2-u05-l04",
+  "unitId": "en-b2-u05",
+  "order": 4,
+  "title": "Missão: a reclamação da cadeira",
+  "goal": "Escrever uma reclamação formal com provas, revisando should have e registro formal.",
+  "minutes": 9,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "en-b2u05-file-a-complaint",
+      "target": "file a complaint",
+      "pt": "registrar uma reclamação",
+      "example": "I decided to file a complaint with the store.",
+      "examplePt": "Decidi registrar uma reclamação na loja."
+    },
+    {
+      "id": "en-b2u05-faulty",
+      "target": "faulty",
+      "pt": "com defeito",
+      "example": "The coffee maker arrived faulty.",
+      "examplePt": "A cafeteira chegou com defeito."
+    },
+    {
+      "id": "en-b2u05-warranty",
+      "target": "warranty",
+      "pt": "garantia",
+      "example": "The warranty covers parts and labor for one year.",
+      "examplePt": "A garantia cobre peças e mão de obra por um ano."
+    },
+    {
+      "id": "en-b2u05-acknowledge",
+      "target": "acknowledge",
+      "pt": "confirmar recebimento; reconhecer",
+      "example": "We acknowledge receipt of your complaint.",
+      "examplePt": "Confirmamos o recebimento da sua reclamação."
+    },
+    {
+      "id": "en-b2u05-inconvenience",
+      "target": "inconvenience",
+      "pt": "transtorno",
+      "example": "We apologize for the inconvenience caused by the delay.",
+      "examplePt": "Pedimos desculpas pelo transtorno causado pelo atraso."
+    },
+    {
+      "id": "en-b2u05-attach",
+      "target": "attach",
+      "pt": "anexar",
+      "example": "Please attach a photo of the damaged item.",
+      "examplePt": "Por favor, anexe uma foto do item danificado."
+    },
+    {
+      "id": "en-b2u05-enclosed",
+      "target": "enclosed",
+      "pt": "em anexo",
+      "example": "Please find the invoice enclosed.",
+      "examplePt": "Segue a nota fiscal em anexo."
+    },
+    {
+      "id": "en-b2u05-full-refund",
+      "target": "full refund",
+      "pt": "reembolso integral",
+      "example": "If the item cannot be repaired, I request a full refund.",
+      "examplePt": "Se o item não puder ser consertado, peço um reembolso integral."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Daniel",
+          "target": "Camila, did the retailer answer the complaint about the office chair?",
+          "pt": "Camila, a loja respondeu à reclamação sobre a cadeira de escritório?"
+        },
+        {
+          "speaker": "Camila",
+          "target": "Yes. They acknowledged receipt and said they regret the inconvenience.",
+          "pt": "Sim. Eles confirmaram o recebimento e disseram que lamentam o transtorno."
+        },
+        {
+          "speaker": "Daniel",
+          "target": "Did they offer a refund?",
+          "pt": "Eles ofereceram um reembolso?"
+        },
+        {
+          "speaker": "Camila",
+          "target": "No. They said that, in accordance with their terms and conditions, they will only repair the chair.",
+          "pt": "Não. Eles disseram que, de acordo com os termos e condições deles, vão apenas consertar a cadeira."
+        },
+        {
+          "speaker": "Daniel",
+          "target": "But the chair arrived faulty, and the back broke after one week. Did you keep a record of your calls?",
+          "pt": "Mas a cadeira chegou com defeito, e o encosto quebrou depois de uma semana. Você guardou um registro das ligações?"
+        },
+        {
+          "speaker": "Camila",
+          "target": "Yes, I called twice and wrote down the dates and the names. The order number is 73954, and the warranty is valid for one year.",
+          "pt": "Sim, liguei duas vezes e anotei as datas e os nomes. O número do pedido é 73954, e a garantia é válida por um ano."
+        },
+        {
+          "speaker": "Daniel",
+          "target": "Good. Now reply and state clearly that you want a full refund. The store should have checked the chair before delivery.",
+          "pt": "Ótimo. Agora responda e declare claramente que você quer um reembolso integral. A loja deveria ter conferido a cadeira antes da entrega."
+        },
+        {
+          "speaker": "Camila",
+          "target": "Should I attach the invoice and the photos again?",
+          "pt": "Devo anexar a nota fiscal e as fotos de novo?"
+        },
+        {
+          "speaker": "Daniel",
+          "target": "Yes, and say that they are enclosed. Ask the store to reply on receipt of the message.",
+          "pt": "Sim, e diga que estão em anexo. Peça à loja para responder ao receber a mensagem."
+        },
+        {
+          "speaker": "Camila",
+          "target": "If they say no again, I can escalate the complaint, right?",
+          "pt": "Se eles disserem não de novo, posso escalar a reclamação, certo?"
+        },
+        {
+          "speaker": "Daniel",
+          "target": "Exactly. Keep a copy of everything you send.",
+          "pt": "Exatamente. Guarde uma cópia de tudo o que você enviar."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Camila bought an office chair from Casa Forte, and it arrived on April 4 with a faulty base. One week later, the back broke. The warranty is valid for one year, and she has the invoice, photos and order number 73954. The retailer acknowledged the complaint but offered only a repair. Camila should reply, state the facts, attach the invoice and ask for a full refund.",
+      "prompt": "O que Camila deve fazer na resposta à loja?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Aceitar o conserto e encerrar a reclamação."
+        },
+        {
+          "id": "b",
+          "text": "Expor os fatos, anexar a nota fiscal e pedir o reembolso integral."
+        },
+        {
+          "id": "c",
+          "text": "Levar a cadeira à loja e trocar por outra sem documento."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Ouça a última frase, que começa com “Camila should reply”.",
+      "explain": "O áudio diz que ela deve “state the facts, attach the invoice and ask for a full refund”."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Qual frase está correta no registro formal?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The store should have checked the chair before delivery."
+        },
+        {
+          "id": "b",
+          "text": "The store should has checked the chair before delivery."
+        },
+        {
+          "id": "c",
+          "text": "The store should have check the chair before delivery."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Depois de “should have”, o verbo vem no particípio.",
+      "explain": "“Should have checked” usa o particípio; “should has” e “should have check” não seguem essa estrutura."
+    },
+    {
+      "id": "s04",
+      "type": "order",
+      "pt": "A loja deveria ter conferido a cadeira antes da entrega.",
+      "tokens": [
+        "checked",
+        "before",
+        "should",
+        "chair",
+        "the",
+        "have",
+        "the",
+        "store",
+        "delivery"
+      ],
+      "answers": [
+        [
+          "the",
+          "store",
+          "should",
+          "have",
+          "checked",
+          "the",
+          "chair",
+          "before",
+          "delivery"
+        ],
+        [
+          "before",
+          "delivery",
+          "the",
+          "store",
+          "should",
+          "have",
+          "checked",
+          "the",
+          "chair"
+        ]
+      ],
+      "hint": "Comece com “the store should have checked” ou com “before delivery”.",
+      "explain": "As duas ordens são naturais: “The store should have checked the chair before delivery” e “Before delivery, the store should have checked the chair”."
+    },
+    {
+      "id": "s05",
+      "type": "type",
+      "pt": "A cliente registrou uma reclamação e pediu um reembolso integral porque a cadeira chegou com defeito. (use “customer”, “filed a complaint”, “because”, “full refund” e “faulty”)",
+      "accepted": [
+        "The customer filed a complaint and asked for a full refund because the chair arrived faulty.",
+        "The customer filed a complaint and asked for a full refund because the chair was faulty.",
+        "The customer filed a complaint and requested a full refund because the chair arrived faulty.",
+        "The customer filed a complaint and requested a full refund because the chair was faulty.",
+        "The client filed a complaint and asked for a full refund because the chair arrived faulty.",
+        "The client filed a complaint and asked for a full refund because the chair was faulty.",
+        "The client filed a complaint and requested a full refund because the chair arrived faulty.",
+        "The client filed a complaint and requested a full refund because the chair was faulty.",
+        "Because the chair arrived faulty, the customer filed a complaint and asked for a full refund.",
+        "Because the chair was faulty, the customer filed a complaint and asked for a full refund.",
+        "Because the chair arrived faulty, the customer filed a complaint and requested a full refund.",
+        "Because the chair was faulty, the customer filed a complaint and requested a full refund.",
+        "Because the chair arrived faulty, the client filed a complaint and asked for a full refund.",
+        "Because the chair was faulty, the client filed a complaint and asked for a full refund.",
+        "Because the chair arrived faulty, the client filed a complaint and requested a full refund.",
+        "Because the chair was faulty, the client filed a complaint and requested a full refund."
+      ],
+      "hint": "Use “because” para a causa e ligue a reclamação ao pedido com “and”.",
+      "explain": "“The customer filed a complaint and asked for a full refund because the chair arrived faulty” resume os fatos e o pedido com uma oração subordinada."
+    },
+    {
+      "id": "s06",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "file a complaint",
+          "pt": "registrar uma reclamação"
+        },
+        {
+          "target": "faulty",
+          "pt": "com defeito"
+        },
+        {
+          "target": "warranty",
+          "pt": "garantia"
+        },
+        {
+          "target": "acknowledge",
+          "pt": "confirmar recebimento"
+        },
+        {
+          "target": "full refund",
+          "pt": "reembolso integral"
+        }
+      ],
+      "hint": "Ligue cada termo de consumo ao sentido em português.",
+      "explain": "Esses termos aparecem na reclamação e na resposta da loja."
+    },
+    {
+      "id": "s07",
+      "type": "choose",
+      "prompt": "Qual fecho é mais adequado para a reclamação formal?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Thanks a lot for your help, and I hope to hear from you soon!"
+        },
+        {
+          "id": "b",
+          "text": "I look forward to your answer on receipt of this message."
+        },
+        {
+          "id": "c",
+          "text": "Please answer me fast, because I need a solution right now."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Escolha o fecho cortês e adequado a uma mensagem formal.",
+      "explain": "“I look forward to your answer...” é um fecho formal; “Thanks a lot” e “answer me fast” são informais ou diretos demais."
+    },
+    {
+      "id": "s08",
+      "type": "order",
+      "pt": "Pedimos desculpas pelo transtorno e vamos responder em até dez dias úteis.",
+      "tokens": [
+        "for",
+        "will",
+        "we",
+        "inconvenience",
+        "apologize",
+        "ten",
+        "the",
+        "answer",
+        "within",
+        "business",
+        "days",
+        "and"
+      ],
+      "answers": [
+        [
+          "we",
+          "apologize",
+          "for",
+          "the",
+          "inconvenience",
+          "and",
+          "will",
+          "answer",
+          "within",
+          "ten",
+          "business",
+          "days"
+        ],
+        [
+          "we",
+          "will",
+          "answer",
+          "within",
+          "ten",
+          "business",
+          "days",
+          "and",
+          "apologize",
+          "for",
+          "the",
+          "inconvenience"
+        ]
+      ],
+      "hint": "Comece com “we apologize” ou com “we will answer”; use “and” para ligar as duas ideias.",
+      "explain": "As duas ordens são naturais: “We apologize for the inconvenience and will answer within ten business days” e “We will answer within ten business days and apologize for the inconvenience”."
+    },
+    {
+      "id": "s09",
+      "type": "type",
+      "pt": "A loja reconheceu a reclamação, embora não tenha oferecido um reembolso integral. (use “The store”, “acknowledged”, “complaint”, “although” e “full refund”)",
+      "accepted": [
+        "The store acknowledged the complaint, although it did not offer a full refund.",
+        "The store acknowledged the complaint, although it didn't offer a full refund.",
+        "Although the store acknowledged the complaint, it did not offer a full refund.",
+        "Although the store acknowledged the complaint, it didn't offer a full refund."
+      ],
+      "hint": "Use “although” para a concessão e “acknowledged” no passado.",
+      "explain": "“The store acknowledged the complaint, although it did not offer a full refund” liga o reconhecimento e a recusa numa frase com subordinação."
+    },
+    {
+      "id": "s10",
+      "type": "speak",
+      "target": "The store acknowledged the complaint and said it would repair the chair, but it did not offer a full refund. The office chair arrived faulty, and the warranty is valid for one year, so the invoice and photos are enclosed. The store should have checked the chair before delivery, and I ask that you resolve the matter on receipt of this message.",
+      "pt": "A loja reconheceu a reclamação e disse que consertaria a cadeira, mas não ofereceu um reembolso integral. A cadeira de escritório chegou com defeito, e a garantia é válida por um ano, então a nota fiscal e as fotos seguem em anexo. A loja deveria ter conferido a cadeira antes da entrega, e peço que vocês resolvam o assunto ao receber esta mensagem.",
+      "hint": "Escreva a resposta formal: fatos, documentos e pedido final.",
+      "explain": "Você reúne registro formal, should have e os pedidos da reclamação."
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Should have: particípio e had to",
+      "body": "Depois de “should have”, use o particípio: “checked”, “sent”, “bought”, “done”. O certo é “should have gone” e “should have done”, não “should have went” ou “should have did”. Para obrigação que aconteceu de fato no passado, use “had to”: “We had to pay for the return”."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Repita os sons da reclamação",
+      "body": "Pratique “warranty” (WOR-en-ti), “invoice” (IN-vois), “acknowledge” (ek-NAH-lij, com “w” mudo) e “receipt” (ri-SIT, com “p” mudo). Lembre que em “refund” (substantivo) a força fica em “RE”: RI-fund."
+    }
+  ]
+}
