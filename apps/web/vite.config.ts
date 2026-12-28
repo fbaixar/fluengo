@@ -1,3 +1,4 @@
+import { offlineBuild } from './src/offline/build.ts';
 import react from '@vitejs/plugin-react';
 import { defineConfig, loadEnv } from 'vite';
 
@@ -10,5 +11,5 @@ export default defineConfig(({ mode }) => {
       rewrite: (path: string) => path.replace(/^\/api/, ''),
     },
   };
-  return { plugins: [react()], server: { proxy }, preview: { proxy } };
+  return { plugins: [react(), offlineBuild()], server: { proxy }, preview: { proxy } };
 });
