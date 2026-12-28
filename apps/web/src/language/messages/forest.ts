@@ -152,7 +152,7 @@ const es: typeof pt = {
   lagoDosRemos: 'Lago de los remos',
   pousadaDaEstrada: 'Posada del camino',
   bosqueDasLembrancas: 'Bosque de los recuerdos',
-  mercadoDasTelas: 'Mercado de las telas',
+  mercadoDasTelas: 'Mercado de las pantallas',
   jardimDoBairro: 'Jardín del barrio',
   atelieDosProjetos: 'Estudio de los proyectos',
   portoDaPartida: 'Puerto de la partida',
@@ -197,12 +197,12 @@ const es: typeof pt = {
   cuiaba: 'Cuiabá',
   palmas: 'Palmas',
   portoVelho: 'Porto Velho',
-  rioBranco: 'Río Branco',
+  rioBranco: 'Rio Branco',
   boaVista: 'Boa Vista',
   macapa: 'Macapá',
   teresina: 'Teresina',
   saoLuis: 'São Luís',
   ouroPreto: 'Ouro Preto',
-  fozDoIguacu: 'Foz de Iguazú',
+  fozDoIguacu: 'Foz do Iguaçu',
 };
 export const copy = () => (uiLocale() === 'es-CO' ? es : pt);
