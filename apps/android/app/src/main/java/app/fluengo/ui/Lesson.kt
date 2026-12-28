@@ -153,7 +153,8 @@ fun LessonScreen(
 
 @Composable
 private fun TopBar(state: LessonState, exit: () -> Unit) {
-    val progress by animateFloatAsState(state.done.toFloat() / state.total.coerceAtLeast(1), label = "progresso")
+    val target = state.done.toFloat() / state.total.coerceAtLeast(1)
+    val progress = if (LocalReducedMotion.current) null else animateFloatAsState(target, label = "progresso")
     val exitLabel = stringResource(R.string.lesson_exit)
     val progressLabel = stringResource(R.string.lesson_progress)
     Row(
@@ -165,7 +166,7 @@ private fun TopBar(state: LessonState, exit: () -> Unit) {
             Icon(Glyph.close, null)
         }
         LinearProgressIndicator(
-            progress = { progress },
+            progress = { progress?.value ?: target },
             modifier = Modifier.weight(1f).heightIn(min = 10.dp).semantics { contentDescription = progressLabel },
         )
         Text(

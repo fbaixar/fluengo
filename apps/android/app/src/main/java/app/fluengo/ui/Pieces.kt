@@ -6,6 +6,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -33,13 +34,14 @@ fun Piece(
     content: @Composable () -> Unit,
 ) {
     var drag by remember(id) { mutableStateOf(Offset.Zero) }
+    val dragging by remember(id) { derivedStateOf { drag != Offset.Zero } }
     val move = remember(id) { Animatable(Offset.Zero, Offset.VectorConverter) }
     val scope = rememberCoroutineScope()
     val onDrop by rememberUpdatedState(drop)
     val still = LocalReducedMotion.current
     val first = remember(id) { booleanArrayOf(true) }
     Box(
-        Modifier.zIndex(if (drag != Offset.Zero) 2f else 0f)
+        Modifier.zIndex(if (dragging) 2f else 0f)
             .onGloballyPositioned {
                 val now = it.boundsInRoot()
                 val old = places.put(id, now)

@@ -321,11 +321,13 @@ private fun DrawScope.ground(p: Palette, scene: Scene, seed: Int, top: Float = 0
 
 private fun DrawScope.meadow(p: Palette, scene: Scene) {
     ground(p, scene, 5)
-    val h = size.height
-    for (n in 0..7) {
+    // A borda da lista pode cair em qualquer altura. As árvores ficam inteiras no
+    // último item e somente a textura baixa do gramado continua abaixo do lago.
+    for (n in 0..24) {
         val x = size.width * ((n * 37 + 11) % 97) / 97f
-        val y = h * (0.45f + 0.075f * n)
-        tree(p, scene, n, if (n % 2 == 0) x * 0.3f else size.width - x * 0.3f, y, (70 + n * 10).dp.toPx(), 1)
+        val y = size.height * (0.5f + 0.02f * n)
+        if (n % 5 == 0) mushroom(x, y, 13.dp.toPx())
+        else blossom(x, y, (2 + n % 3).dp.toPx(), if (n % 2 == 0) Color.White else Color(0xFFFF9B93))
     }
 }
 
@@ -498,7 +500,7 @@ private fun StoneRow(
     }
 }
 
-private fun DrawScope.pond(p: Palette, x: Float, y: Float, width: Float) {
+internal fun DrawScope.pond(p: Palette, x: Float, y: Float, width: Float) {
     val height = width * 0.34f
     drawOval(p.pathEdge, Offset(x - width * 0.53f, y - height * 0.56f), Size(width * 1.06f, height * 1.14f))
     drawOval(p.water, Offset(x - width / 2, y - height / 2), Size(width, height))

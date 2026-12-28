@@ -79,6 +79,12 @@ fun BoxScope.Clearing(scene: Scene = sceneFor("en-pre-a1-u01"), horizon: Float =
     ) {
         edges(p, scene, horizon + 0.07f, 150.dp.toPx(), 2, 0)
     }
+    Layer(full, p, scene) {
+        pond(p, size.width * 0.48f, size.height * 0.94f, 178.dp.toPx())
+        edges(p, scene, 0.96f, 132.dp.toPx(), 2, 3)
+        landmark(p, scene.landmark, size.width * 0.72f, size.height * 0.95f, 76.dp.toPx())
+        mushroom(size.width * 0.22f, size.height * 0.97f, 21.dp.toPx())
+    }
     // Vaga-lumes à noite, borboletas de dia.
     Layer(
         full,
@@ -103,7 +109,7 @@ fun BoxScope.Clearing(scene: Scene = sceneFor("en-pre-a1-u01"), horizon: Float =
 
 /**
  * Tela de entrada, conta e avisos: a clareira em cima, com `hero` (logotipo e Flui), e o conteúdo
- * num cartão que vai até o fim. Com texto grande, tudo rola junto.
+ * num cartão sobre a clareira. Com texto grande, tudo rola junto.
  */
 @Composable
 fun SceneScreen(
@@ -118,7 +124,6 @@ fun SceneScreen(
         Clearing(scene, horizon = heroShare - 0.07f)
         BoxWithConstraints(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
             val top = maxOf(200.dp, maxHeight * heroShare)
-            val rest = (maxHeight - top).coerceAtLeast(0.dp)
             Column(
                 Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -130,13 +135,13 @@ fun SceneScreen(
                     content = hero,
                 )
                 Surface(
-                    shape = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp),
+                    shape = RoundedCornerShape(28.dp),
                     color = MaterialTheme.colorScheme.surface,
                     shadowElevation = 12.dp,
-                    modifier = Modifier.widthIn(max = 640.dp).fillMaxWidth(),
+                    modifier = Modifier.widthIn(max = 640.dp).fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
                 ) {
                     Column(
-                        Modifier.heightIn(min = rest).padding(20.dp),
+                        Modifier.padding(20.dp),
                         verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp),
                         content = content,
                     )
