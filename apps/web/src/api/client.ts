@@ -1,43 +1,140 @@
-// Cliente da API: caminhos e formatos vêm dos contratos; nada entra sem validação.
-import { apiRoutes } from '@fluengo/contracts';
+// Cliente da API: caminhos, métodos e formatos vêm dos contratos; nada entra sem validação.
+import {
+  apiErrorSchema,
+  apiRoutes,
+  type CourseId,
+  type ErrorCode,
+  type LoginRequest,
+  type PlacementAnswerRequest,
+  type RegistrationConfirm,
+  type ShopCategory,
+} from '@fluengo/contracts';
 import type { z } from 'zod';
 
 export type FailureKind = 'offline' | 'not-found' | 'server' | 'invalid';
 
 export class ApiFailure extends Error {
   readonly kind: FailureKind;
-  constructor(kind: FailureKind) {
-    super(`Falha na API: ${kind}`);
+  /** Código do contrato e mensagem da API, quando o servidor respondeu com eles. */
+  readonly code?: ErrorCode;
+  readonly fields?: string[];
+  readonly retryAfterSeconds?: number;
+  constructor(
+    kind: FailureKind,
+    details: {
+      code?: ErrorCode;
+      message?: string;
+      fields?: string[] | undefined;
+      retryAfterSeconds?: number;
+    } = {},
+  ) {
+    super(details.message ?? `Falha na API: ${kind}`);
     this.kind = kind;
+    if (details.code) this.code = details.code;
+    if (details.fields) this.fields = details.fields;
+    if (details.retryAfterSeconds !== undefined) {
+      this.retryAfterSeconds = details.retryAfterSeconds;
+    }
   }
 }
 
 const base = import.meta.env?.VITE_API_URL ?? '/api';
 const timeout = 15_000;
 
+interface Route<T> {
+  method: string;
+  path: string;
+  response: z.ZodType<T> | null;
+}
+/** Sem corpo de resposta (204). */
+interface Empty {
+  method: string;
+  path: string;
+  response: null;
+}
+interface Options {
+  id?: string;
+  query?: Record<string, string>;
+  body?: unknown;
+}
+
+async function failureOf(response: Response) {
+  const kind = response.status === 404 ? 'not-found' : 'server';
+  const error = apiErrorSchema.safeParse(await response.json().catch(() => undefined)).data?.error;
+  const seconds = Number(response.headers.get('retry-after') ?? NaN);
+  return new ApiFailure(kind, {
+    ...(error && { code: error.code, message: error.message, fields: error.fields }),
+    ...(Number.isFinite(seconds) && { retryAfterSeconds: seconds }),
+  });
+}
+
 export function createApi(send: typeof fetch = (...args) => fetch(...args)) {
-  async function get<T>(path: string, schema: z.ZodType<T>): Promise<T> {
+  function call(route: Empty, options?: Options): Promise<void>;
+  function call<T>(route: Route<T>, options?: Options): Promise<T>;
+  async function call<T>(route: Route<T>, { id, query, body }: Options = {}): Promise<T> {
+    const path = id ? route.path.replace(/:\w+/, () => encodeURIComponent(id)) : route.path;
+    const search = query ? `?${new URLSearchParams(query)}` : '';
     let response: Response;
     try {
-      response = await send(`${base}${path}`, {
+      response = await send(`${base}${path}${search}`, {
+        method: route.method,
         credentials: 'same-origin',
         signal: AbortSignal.timeout(timeout),
+        ...(body !== undefined && {
+          body: JSON.stringify(body),
+          headers: { 'content-type': 'application/json' },
+        }),
       });
     } catch {
       throw new ApiFailure('offline');
     }
-    if (!response.ok) throw new ApiFailure(response.status === 404 ? 'not-found' : 'server');
-    const parsed = schema.safeParse(await response.json().catch(() => undefined));
+    if (!response.ok) throw await failureOf(response);
+    if (!route.response) return undefined as T;
+    const parsed = route.response.safeParse(await response.json().catch(() => undefined));
     if (!parsed.success) throw new ApiFailure('invalid');
     return parsed.data;
   }
-  const path = (template: string, id: string) =>
-    template.replace(/:\w+/, () => encodeURIComponent(id));
 
+  const r = apiRoutes;
+  type Command = { eventId: string; occurredAt: string };
   return {
-    courses: () => get(apiRoutes.courses.path, apiRoutes.courses.response),
-    course: (id: string) => get(path(apiRoutes.course.path, id), apiRoutes.course.response),
-    lesson: (id: string) => get(path(apiRoutes.lesson.path, id), apiRoutes.lesson.response),
+    courses: () => call(r.courses),
+    course: (id: string) => call(r.course, { id }),
+    lesson: (id: string) => call(r.lesson, { id }),
+    stories: (course: CourseId) => call(r.stories, { id: course }),
+    story: (id: string) => call(r.story, { id }),
+    startPlacement: (body: { course: CourseId }) => call(r.startPlacement, { body }),
+    answerPlacement: (body: PlacementAnswerRequest) => call(r.answerPlacement, { body }),
+
+    session: () => call(r.currentSession),
+    login: (body: LoginRequest) => call(r.login, { body }),
+    logout: () => call(r.logout),
+    logoutAll: () => call(r.logoutAll),
+    requestRegistration: (body: { email: string }) => call(r.requestRegistration, { body }),
+    confirmRegistration: (body: RegistrationConfirm) => call(r.confirmRegistration, { body }),
+    requestPasswordReset: (body: { email: string }) => call(r.requestPasswordReset, { body }),
+    confirmPasswordReset: (body: RegistrationConfirm) => call(r.confirmPasswordReset, { body }),
+    changePassword: (body: { currentPassword: string; newPassword: string }) =>
+      call(r.changePassword, { body }),
+    exportAccount: () => call(r.exportAccount),
+    deleteAccount: (body: { password: string }) => call(r.deleteAccount, { body }),
+
+    progress: (course: CourseId) => call(r.progress, { query: { course } }),
+    progressSummary: () => call(r.progressSummary),
+    weeklyGoal: (body: { course: CourseId; days: number }) => call(r.weeklyGoal, { body }),
+    reviewQueue: (course: CourseId) => call(r.reviewQueue, { query: { course } }),
+    reviewAnswer: (body: Command & { itemId: string; text: string }) =>
+      call(r.reviewAnswer, { body }),
+    completeStory: (body: Command & { course: CourseId; storyId: string }) =>
+      call(r.completeStory, { body }),
+
+    flui: () => call(r.flui),
+    shop: () => call(r.shop),
+    buy: (body: Command & { itemId: string }) => call(r.buy, { body }),
+    feed: (body: Command & { itemId: string }) => call(r.feed, { body }),
+    wear: (body: Command & { category: ShopCategory; itemId: string | null }) =>
+      call(r.wear, { body }),
+    fluiName: (body: Command & { name: string }) => call(r.fluiName, { body }),
   };
 }
 

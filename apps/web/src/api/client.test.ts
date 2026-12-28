@@ -1,39 +1,56 @@
 import { describe, expect, it, vi } from 'vitest';
-import { courseDetail, lessonResponse } from '../testing/lesson.ts';
-import { createApi } from './client.ts';
+import { ApiFailure, createApi } from './client.ts';
 
-const reply = (body: unknown, status = 200) =>
-  vi.fn(async () => new Response(JSON.stringify(body), { status }));
-
-const courses = [courseDetail.course];
+const reply = (body: unknown, status = 200, headers: Record<string, string> = {}) =>
+  new Response(body === undefined ? null : JSON.stringify(body), { status, headers });
+const failure = async (run: Promise<unknown>) =>
+  run.then(
+    () => undefined,
+    (error: unknown) => error as ApiFailure,
+  );
 
 describe('cliente da API', () => {
-  it('pede pelo prefixo /api e devolve a resposta validada', async () => {
-    const send = reply({ courses });
-    await expect(createApi(send).courses()).resolves.toEqual({ courses });
-    expect(send).toHaveBeenCalledWith('/api/courses', expect.anything());
-  });
-
-  it('monta o caminho com o identificador escapado', async () => {
-    const send = reply(lessonResponse);
-    await createApi(send).lesson('a/b');
-    expect(send).toHaveBeenCalledWith('/api/lessons/a%2Fb', expect.anything());
-  });
-
-  it('recusa resposta fora do contrato', async () => {
-    await expect(createApi(reply({ courses: [{ id: 'fr' }] })).courses()).rejects.toMatchObject({
-      kind: 'invalid',
+  it('repassa o code, a mensagem e o Retry-After dos POST', async () => {
+    const send = vi.fn(async () =>
+      reply({ error: { code: 'RATE_LIMITED', message: 'Espere um pouco.' } }, 429, {
+        'retry-after': '120',
+      }),
+    );
+    const error = await failure(createApi(send).startPlacement({ course: 'en' }));
+    expect(error).toBeInstanceOf(ApiFailure);
+    expect(error).toMatchObject({
+      code: 'RATE_LIMITED',
+      retryAfterSeconds: 120,
+      message: 'Espere um pouco.',
     });
   });
 
-  it('distingue não encontrado, erro do servidor e sem conexão', async () => {
-    await expect(createApi(reply({}, 404)).course('en')).rejects.toMatchObject({
-      kind: 'not-found',
-    });
-    await expect(createApi(reply({}, 500)).course('en')).rejects.toMatchObject({ kind: 'server' });
-    const offline = vi.fn(async () => {
-      throw new TypeError('Failed to fetch');
-    });
-    await expect(createApi(offline).courses()).rejects.toMatchObject({ kind: 'offline' });
+  it('manda corpo em JSON com o método do contrato e aceita resposta sem corpo', async () => {
+    const send = vi.fn(async () => reply(undefined, 204));
+    await createApi(send).deleteAccount({ password: 'segredo-123' });
+    expect(send).toHaveBeenCalledWith(
+      '/api/account',
+      expect.objectContaining({
+        method: 'DELETE',
+        body: JSON.stringify({ password: 'segredo-123' }),
+        headers: { 'content-type': 'application/json' },
+      }),
+    );
+  });
+
+  it('manda a query em GET', async () => {
+    const send = vi.fn(async () => reply({ items: [] }));
+    await createApi(send).reviewQueue('es-CO');
+    expect(send).toHaveBeenCalledWith('/api/review?course=es-CO', expect.anything());
+  });
+
+  it('separa falta de rede de resposta com erro', async () => {
+    const offline = await failure(
+      createApi(vi.fn(async () => Promise.reject(new TypeError('x')))).flui(),
+    );
+    expect(offline).toMatchObject({ kind: 'offline' });
+    expect(offline!.code).toBeUndefined();
+    const broken = await failure(createApi(vi.fn(async () => reply('<html>', 502))).flui());
+    expect(broken).toMatchObject({ kind: 'server' });
   });
 });

@@ -8,14 +8,21 @@ import { gesture } from './motion.ts';
 const poses = { acenando, comemorando, lendo, pensando };
 export type Pose = keyof typeof poses;
 
-export function Flui({ pose, greeting = 'Oi!' }: { pose: Pose; greeting?: string }) {
+interface Props {
+  pose: Pose;
+  greeting?: string;
+  /** Imagem já embutida, para a tela que não pode depender da rede. */
+  src?: string;
+}
+
+export function Flui({ pose, greeting = 'Oi!', src = poses[pose] }: Props) {
   const [hello, setHello] = useState(false);
   useEffect(() => {
     if (!hello) return;
     const timer = setTimeout(() => setHello(false), 1100);
     return () => clearTimeout(timer);
   }, [hello]);
-  const sprite = <img alt="" src={poses[pose]} />;
+  const sprite = <img alt="" src={src} />;
   return (
     <button
       type="button"

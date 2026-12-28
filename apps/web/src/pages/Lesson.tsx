@@ -2,6 +2,7 @@ import { courseIdSchema, type CourseId } from '@fluengo/contracts';
 import { useParams } from 'react-router';
 import { api, ApiFailure } from '../api/client.ts';
 import { useResource } from '../api/useResource.ts';
+import { useSession } from '../data/session.tsx';
 import { LessonPlayer } from '../lesson/LessonPlayer.tsx';
 import { guestStore } from '../storage/guest.ts';
 import { Page } from '../ui/Page.tsx';
@@ -20,14 +21,15 @@ export function LessonPage() {
   const params = useParams();
   const courseId = courseIdSchema.safeParse(params.courseId).data;
   const lessonId = params.lessonId!;
+  const { source } = useSession();
   const { resource, retry } = useResource(`lesson:${courseId}:${lessonId}`, () =>
     load(courseId, lessonId),
   );
   if (resource.status === 'ready') {
-    return <LessonPlayer {...resource.data} store={guestStore} />;
+    return <LessonPlayer {...resource.data} store={guestStore} record={source} />;
   }
   return (
-    <Page narrow home={courseId ? `/curso/${courseId}` : '/'}>
+    <Page narrow nav={false} home={courseId ? `/curso/${courseId}` : '/'}>
       {resource.status === 'loading' ? <Loading /> : <Failure kind={resource.kind} retry={retry} />}
     </Page>
   );

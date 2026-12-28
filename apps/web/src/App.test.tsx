@@ -1,9 +1,12 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, configure, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { App } from './App.tsx';
 import { courseDetail, lessonResponse } from './testing/lesson.ts';
+
+// As telas chegam sob demanda: a primeira carga de cada uma pode passar de 1 s no CI.
+configure({ asyncUtilTimeout: 5000 });
 
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status });
 const open = (path: string) =>
@@ -25,9 +28,9 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-it('mostra o produto e a miniaula na página inicial', () => {
+it('mostra o produto e a miniaula na página inicial', async () => {
   open('/');
-  expect(screen.getAllByAltText('Fluengo').length).toBeGreaterThan(0);
+  expect((await screen.findAllByAltText('Fluengo')).length).toBeGreaterThan(0);
   expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(
     'Um novo idioma começa com um oi.',
   );
@@ -39,22 +42,23 @@ it('mostra o produto e a miniaula na página inicial', () => {
 
 it('leva da escolha do idioma ao curso, move o foco e lembra a escolha', async () => {
   open('/');
-  fireEvent.click(screen.getByRole('link', { name: /Começar sem conta/ }));
-  expect(document.activeElement?.textContent).toBe('O que você quer aprender?');
+  fireEvent.click(await screen.findByRole('link', { name: /Começar sem conta/ }));
+  await waitFor(() =>
+    expect(document.activeElement?.textContent).toBe('O que você quer aprender?'),
+  );
   fireEvent.click(screen.getByRole('link', { name: /Inglês/ }));
   expect(
-    await screen.findByRole('heading', { level: 1, name: 'Primeiras conversas' }),
+    await screen.findByRole('heading', { level: 2, name: 'Primeiras conversas' }),
   ).toBeTruthy();
   expect(fetch).toHaveBeenCalledWith('/api/courses/en', expect.anything());
   expect(localStorage.getItem('fluengo.guest.v1')).toContain('"course":"en"');
 });
 
-it('lista as lições da API e oferece a primeira', async () => {
+it('mostra as lições da API na trilha e marca a primeira como atual', async () => {
   open('/curso/en');
-  expect((await screen.findByRole('link', { name: /Começar lição/ })).getAttribute('href')).toBe(
-    '/curso/en/licao/en-pre-a1-u01-l01',
-  );
-  expect(screen.getByRole('link', { name: /Meu nome/ })).toBeTruthy();
+  const current = await screen.findByRole('button', { name: /Atual · Continuar/ });
+  expect(current.getAttribute('data-lesson')).toBe('en-pre-a1-u01-l01');
+  expect(screen.getByRole('button', { name: /Meu nome/ })).toBeTruthy();
 });
 
 it('mostra a falha da API e tenta de novo', async () => {
@@ -63,7 +67,7 @@ it('mostra a falha da API e tenta de novo', async () => {
   expect(await screen.findByRole('heading', { name: 'Não deu para abrir' })).toBeTruthy();
   fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }));
   await waitFor(() =>
-    expect(screen.getByRole('heading', { level: 1, name: 'Primeiras conversas' })).toBeTruthy(),
+    expect(screen.getByRole('heading', { level: 2, name: 'Primeiras conversas' })).toBeTruthy(),
   );
 });
 
@@ -74,9 +78,9 @@ it('avisa quando está sem conexão', async () => {
   expect(screen.queryByText(/guardado/)).toBeNull();
 });
 
-it('responde a um endereço que não existe', () => {
+it('responde a um endereço que não existe', async () => {
   open('/nada');
-  expect(screen.getByRole('heading', { name: 'Página não encontrada' })).toBeTruthy();
+  expect(await screen.findByRole('heading', { name: 'Página não encontrada' })).toBeTruthy();
 });
 
 it('abre a lição com o curso e a versão vindos da API', async () => {

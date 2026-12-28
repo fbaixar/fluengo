@@ -2,7 +2,7 @@
 import { type CourseDetail, type PlacementAnswerRequest } from '@fluengo/contracts';
 import { learningConfig } from '@fluengo/learning';
 import { useRef, useState } from 'react';
-import flui from '../../../../design/assets/flui-pensando.webp';
+import flui from '../assets/flui-pensando.webp';
 import { levelName } from '../stories/levels.ts';
 import { useTapGuard } from '../stories/tapGuard.ts';
 import { Title } from '../stories/Title.tsx';

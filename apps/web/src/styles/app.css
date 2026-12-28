@@ -28,6 +28,16 @@
   color: var(--navy);
   font-weight: 700;
 }
+/* A faixa é amarela nos dois temas: o que se toca nela usa o azul-marinho do texto. */
+.banner :is(a, button) {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.banner :is(a, button):focus-visible {
+  outline-color: var(--navy);
+  box-shadow: none;
+}
 .pause {
   position: absolute;
   top: 10px;
@@ -102,4 +112,57 @@ a.btn {
   color: var(--navy);
   background: white;
   border: 2px solid var(--navy);
+}
+
+/* A floresta ocupa a tela inteira; o que vem depois dela fica logo abaixo. */
+main.forest-page {
+  width: 100%;
+  padding: 0 0 var(--l);
+}
+.after-forest {
+  display: grid;
+  justify-items: center;
+  padding-inline: 20px;
+  text-align: center;
+}
+/* Momento de crescer. */
+.growth {
+  width: min(100% - 40px, 400px);
+  max-height: calc(100dvh - 32px);
+  padding: var(--l);
+  border: 2px solid var(--line);
+  border-radius: var(--round);
+  background: var(--paper);
+  color: var(--ink);
+  text-align: center;
+}
+.growth[open] {
+  display: grid;
+  gap: var(--s);
+  justify-items: center;
+}
+.growth::backdrop {
+  background: rgb(0 20 67 / 65%);
+}
+.growth > svg {
+  width: 180px;
+  height: auto;
+}
+.growth form {
+  display: grid;
+  gap: var(--s);
+  width: 100%;
+}
+.growth input {
+  padding: 0 12px;
+  border: 2px solid var(--edge);
+  border-radius: var(--radius);
+  text-align: center;
+}
+/* A floresta foi aprovada sem o estilo global de `small` (maiúsculas e cinza). */
+.ff-map small {
+  color: inherit;
+  font-weight: inherit;
+  letter-spacing: normal;
+  text-transform: none;
 }
