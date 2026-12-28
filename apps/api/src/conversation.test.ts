@@ -184,6 +184,35 @@ describe('um turno e o resumo', () => {
     expect(reply.body.words.map((w: { word: string }) => w.word)).toEqual(['playa', 'bailar']);
   });
 
+  it('aceitam outra forma da palavra que o Flui ou a correção usou', async () => {
+    const words = ['swim', 'swam', 'travel', 'cat', 'dance'].map((word) => ({
+      word,
+      translation: 't',
+    }));
+    const app = await up({
+      conversation: {
+        ...fakeProvider(),
+        summary: async () => ({
+          corrections: [{ said: 'I swim yesterday', better: 'I swam yesterday', why: 'x' }],
+          words,
+        }),
+      },
+    });
+    const messages = [
+      { from: 'flui', text: 'Do you like swimming and travelling? Do you like cars?' },
+      { from: 'student', text: 'I swim yesterday, and I was dancing' },
+    ];
+    await turn(app, { ...body(), messages });
+    const reply = await summary(app, { ...body(), messages });
+    // "swam" veio da correção; "travel", do Flui. "cat" não é "cars", e "dance" só o aluno usou
+    // em outra forma.
+    expect(reply.body.words.map((w: { word: string }) => w.word)).toEqual([
+      'swim',
+      'swam',
+      'travel',
+    ]);
+  });
+
   it('os erros da conversa saem em espanhol para quem pede em espanhol', async () => {
     const headers = { 'accept-language': 'es-CO' };
     const off = await up();

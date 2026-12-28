@@ -10,8 +10,9 @@ import { guestStore } from '../storage/guest.ts';
 import { Page } from '../ui/Page.tsx';
 import { useOnline } from '../ui/useOnline.ts';
 import { Loaded } from './Loaded.tsx';
+import { OptionalCourseGate } from './useCourse.tsx';
 
-export function NestPage() {
+function NestInner() {
   const { source } = useSession();
   const navigate = useNavigate();
   const { resource, retry, refresh } = useResource(`nest:${source.owner}`, () => source.flui());
@@ -47,7 +48,16 @@ export function NestPage() {
   );
 }
 
-export function ShopPage() {
+export function NestPage() {
+  const course = guestStore.course();
+  return (
+    <OptionalCourseGate course={course}>
+      <NestInner />
+    </OptionalCourseGate>
+  );
+}
+
+function ShopInner() {
   const { source } = useSession();
   const navigate = useNavigate();
   const online = useOnline();
@@ -81,5 +91,14 @@ export function ShopPage() {
         )}
       </Loaded>
     </Page>
+  );
+}
+
+export function ShopPage() {
+  const course = guestStore.course();
+  return (
+    <OptionalCourseGate course={course}>
+      <ShopInner />
+    </OptionalCourseGate>
   );
 }

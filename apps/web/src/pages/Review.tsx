@@ -1,4 +1,4 @@
-import type { CourseId, ReviewItem } from '@fluengo/contracts';
+import type { CourseDetail, CourseId, ReviewItem } from '@fluengo/contracts';
 import { localDay } from '@fluengo/learning';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
@@ -68,7 +68,7 @@ function useDailyRenewal(load: () => Promise<ReviewItem[]>) {
   return { screen, renewed, onClick };
 }
 
-function Review({ course }: { course: CourseId }) {
+function Review({ course, detail }: { course: CourseId; detail: CourseDetail }) {
   const { source } = useSession();
   const navigate = useNavigate();
   const load = () => source.reviewQueue(course);
@@ -83,7 +83,7 @@ function Review({ course }: { course: CourseId }) {
             <ReviewSession
               key={renewed?.day ?? ''}
               items={renewed?.items ?? first}
-              course={course}
+              course={detail.course}
               onSubmit={source.submitReview}
               onHold={source.holdReview}
               // Quem tira da fila é o próprio envio.
@@ -103,7 +103,9 @@ export default function ReviewPage() {
   const { source } = useSession();
   return (
     <WithCourse>
-      {(course) => <Review key={`${source.owner}:${course}`} course={course} />}
+      {(course, detail) => (
+        <Review key={`${source.owner}:${course}`} course={course} detail={detail} />
+      )}
     </WithCourse>
   );
 }

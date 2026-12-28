@@ -1,5 +1,5 @@
 // Aviso antes de ligar, a chamada e o resumo.
-import type { ConversationStatus, CourseId } from '@fluengo/contracts';
+import type { ConversationStatus, Course, CourseId } from '@fluengo/contracts';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Link } from 'react-router';
 import acenando from '../assets/flui-acenando.webp';
@@ -14,7 +14,7 @@ import './call.css';
 
 const offline = 'Sem internet. A chamada precisa de conexão: ligue quando a rede voltar.';
 
-export function CallScreen({ course }: { course: CourseId }) {
+export function CallScreen({ course }: { course: Course }) {
   const [status, setStatus] = useState<ConversationStatus>();
   const [current, setCurrent] = useState<{ call: Call; callId: string }>();
   const active = useRef<Call>(undefined);
@@ -48,7 +48,7 @@ export function CallScreen({ course }: { course: CourseId }) {
   }
 
   if (current) {
-    return <Running {...current} course={course} again={connect} warning={warning} />;
+    return <Running {...current} course={course.id} again={connect} warning={warning} />;
   }
   if (!online) {
     return (

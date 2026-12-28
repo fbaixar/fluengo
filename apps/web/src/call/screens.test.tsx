@@ -1,10 +1,20 @@
 // @vitest-environment jsdom
 // A entrada em Praticar e a tela da chamada, sem voz nem reconhecimento (como num navegador sem eles).
-import { cleanup, configure, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import type { CourseId } from '@fluengo/contracts';
+import {
+  act,
+  cleanup,
+  configure,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from '@testing-library/react';
 import { StrictMode } from 'react';
 import { MemoryRouter } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../App.tsx';
+import { makeDetail } from '../progress/testing.ts';
 import { guestStore } from '../storage/guest.ts';
 
 configure({ asyncUtilTimeout: 5000 });
@@ -21,6 +31,8 @@ const summary = {
 };
 let enabled = true;
 const fetched = vi.fn(async (url: string) => {
+  const course = /\/courses\/([^/?]+)$/.exec(url)?.[1];
+  if (course) return json(makeDetail(course as CourseId));
   if (url.endsWith('/conversation/status')) {
     return json({ enabled, maxTurns: 20, maxSeconds: 300 });
   }
@@ -39,6 +51,7 @@ beforeEach(() => {
   enabled = true;
   localStorage.clear();
   guestStore.setCourse('en');
+  localStorage.setItem('fluengo.language', 'pt-BR');
   vi.stubGlobal('fetch', fetched);
 });
 afterEach(() => {
@@ -161,5 +174,58 @@ describe('tela da chamada', () => {
     open('/conversa');
     expect(await screen.findByText(/não está disponível/)).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'Entendi, ligar' })).toBeNull();
+  });
+});
+
+describe('curso e público', () => {
+  const as = (course: CourseId, language: string) => {
+    guestStore.setCourse(course);
+    localStorage.setItem('fluengo.language', language);
+  };
+  const recognition = () => {
+    const mics: { lang: string; onerror?: (event: { error: string }) => void }[] = [];
+    vi.stubGlobal(
+      'webkitSpeechRecognition',
+      class {
+        lang = '';
+        start() {
+          mics.push(this);
+        }
+        abort() {}
+      },
+    );
+    return mics;
+  };
+
+  it.each([
+    ['en-es', 'en-US', /Hi! I’m Flui/, /¡Hola! Soy Flui/, /te escucho/],
+    ['pt-BR', 'pt-BR', /Oi! Eu sou o Flui/, /¡Hola! Soy Flui/, /te escucho/],
+  ] as const)(
+    '%s: saudação, ajuda no silêncio e reconhecimento seguem o curso',
+    async (course, lang, hello, translation, nudge) => {
+      as(course, 'es-CO');
+      const mics = recognition();
+      vi.useFakeTimers({ shouldAdvanceTime: true });
+      open('/conversa');
+      fireEvent.click(await screen.findByRole('button', { name: 'Entendi, ligar' }));
+      expect(screen.getByText(hello)).toBeTruthy();
+      fireEvent.click(screen.getByRole('button', { name: 'Tradução' }));
+      expect(screen.getByText(translation)).toBeTruthy();
+      await vi.advanceTimersByTimeAsync(8000);
+      expect(mics[0]!.lang).toBe(lang);
+      act(() => mics[0]!.onerror!({ error: 'no-speech' }));
+      await vi.advanceTimersByTimeAsync(400);
+      expect(screen.getByText(nudge)).toBeTruthy();
+    },
+  );
+
+  it('curso de outro público mostra o aviso, sem microfone nem pedido à conversa', async () => {
+    as('en-es', 'pt-BR');
+    const mics = recognition();
+    open('/conversa');
+    expect(await screen.findByText('Este curso é para quem fala espanhol')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Entendi, ligar' })).toBeNull();
+    expect(fetched.mock.calls.filter(([url]) => url.includes('/conversation/'))).toEqual([]);
+    expect(mics).toHaveLength(0);
   });
 });

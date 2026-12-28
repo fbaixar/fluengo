@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { AnswerResponse, ReviewItem } from '@fluengo/contracts';
 import { reviewAnswerRequestSchema } from '@fluengo/contracts';
+import { makeDetail } from '../progress/testing.ts';
 import { ReviewSession } from './ReviewSession.tsx';
 import type { ReviewAnswerRequest } from './ReviewSession.tsx';
 
@@ -996,4 +997,36 @@ describe('ReviewSession', () => {
     expect(screen.queryByRole('heading', { name: /Como se diz “olá”/i })).toBeNull();
     expect(createEventId).not.toHaveBeenCalled();
   });
+});
+
+describe('ReviewSession com os dados do curso', () => {
+  it.each([
+    ['en', 'en', 'pt-BR', 'inglês'],
+    ['es-CO', 'es-CO', 'pt-BR', 'espanhol'],
+    ['en-es', 'en', 'es-CO', 'inglês'],
+    ['pt-BR', 'pt-BR', 'es-CO', 'português'],
+  ] as const)(
+    '%s: alvo em %s, tradução em %s e texto em %s',
+    (id, targetLang, audienceLang, languageName) => {
+      const { unmount } = render(
+        <ReviewSession
+          items={[item({ itemId: `${id}-v1`, target: 'Oi', pt: 'Hola', dueOn: '2026-12-27' })]}
+          course={makeDetail(id).course}
+          onSubmit={vi.fn()}
+          onHold={noopHold}
+          onSettled={noopSettled}
+        />,
+      );
+      expect(
+        screen
+          .getByRole('heading', { name: /Como se diz “Hola”/i })
+          .querySelector('span')
+          ?.getAttribute('lang'),
+      ).toBe(audienceLang);
+      expect(screen.getByRole('textbox').getAttribute('lang')).toBe(targetLang);
+      expect(screen.getByText(`Escreva em ${languageName}.`)).toBeTruthy();
+      expect(screen.getByLabelText(`Sua resposta em ${languageName}`)).toBeTruthy();
+      unmount();
+    },
+  );
 });

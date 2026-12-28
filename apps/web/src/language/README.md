@@ -1,6 +1,6 @@
 # Escolha e filtro de idioma
 
-Componentes visuais por props, ainda sem rotas ligadas. A integração (tarefa 031) escolhe onde montar, guarda a escolha e navega.
+Componentes visuais por props e integração nas rotas: `LanguageProvider` guarda `fluengo.language` e informa o idioma ao site; `LanguageGate` mostra `LanguageChooser` na primeira visita; as telas usam os dados do curso para decidir público, idioma de HTML, voz e reconhecimento.
 
 ## `language.ts`
 
@@ -14,10 +14,11 @@ Componentes visuais por props, ainda sem rotas ligadas. A integração (tarefa 0
 - `LanguageSwitch`: controle pequeno para o perfil. Props: `current`, `onChange(next)`. Só chama `onChange` depois da confirmação de que o progresso de cada curso fica guardado, e já passa o outro idioma.
 - `WrongAudience`: aviso de link direto de curso do outro público, em português ou espanhol conforme `current`. Props: `current`, `courseFrom`, `onSwitchLanguage(locale)` (recebe `courseFrom`), `onSeeMyCourses()`. Não renderiza nada quando `current === courseFrom`.
 
-## O que a integração precisa ligar
+## Integração
 
-1. Ler a escolha salva (por exemplo em `fluengo.language`) e chamar `decideInitialLanguage`.
-2. Se `source !== 'saved'`, abrir `LanguageChooser` com `suggested = locale` quando houver; ao escolher, salvar o locale e seguir para a lista de cursos com `GET /courses?from=<locale>`.
-3. No perfil, montar `LanguageSwitch` com o locale salvo; ao confirmar, salvar o novo locale e recarregar os cursos/filtrar as rotas.
-4. Em link direto de curso, buscar `GET /courses/:id` e usar `course.from` com `isCourseForAudience`; se for de outro público, mostrar `WrongAudience`.
-5. Passar o mesmo estado de pausa que a apresentação usa, se houver um controle global; caso contrário, o botão interno já cobre a tela.
+1. `LanguageProvider` lê `fluengo.language` em `try/catch` (sem armazenamento, a escolha vale na memória), acompanha `storage` de outra aba e grava a escolha. Visitante com progresso ou sessão sem idioma salvo vira `pt-BR` sem pergunta.
+2. Na primeira visita, `LanguageGate` mostra `LanguageChooser` com a sugestão do navegador e mantém o destino do link direto. Conta e senha usam a sugestão temporária (ou `pt-BR`) sem gravar.
+3. A lista de cursos chama `GET /courses?from=<idioma>` com cache por idioma.
+4. Telas com curso na URL ou em estado buscam o curso, esperam a decisão e mostram `WrongAudience` antes de qualquer conteúdo do outro público. Curso em cache permite abrir sem conexão.
+5. `course.ts` traduz `from` e `locale` do curso em tags de `lang`, nome do idioma e ordem de voz; as telas usam esses dados em vez de comparar ids.
+6. No perfil, `LanguageSwitch` troca o idioma salvo, leva para `/idiomas` e, se o curso atual era do outro público, escolhe o primeiro curso já começado do novo público.

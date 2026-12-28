@@ -38,6 +38,11 @@
   outline-color: var(--navy);
   box-shadow: none;
 }
+/* A faixa de versão nova não cobre a escolha de idioma nem o aviso de outro público. */
+:root:has(.lang-chooser) .update-banner,
+:root:has(.lang-wrong) .update-banner {
+  display: none;
+}
 .pause {
   position: absolute;
   top: 10px;

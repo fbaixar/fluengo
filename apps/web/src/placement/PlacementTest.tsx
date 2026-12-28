@@ -3,6 +3,7 @@ import { type CourseDetail, type PlacementAnswerRequest } from '@fluengo/contrac
 import { learningConfig } from '@fluengo/learning';
 import { useRef, useState } from 'react';
 import flui from '../assets/flui-pensando.webp';
+import { audienceHtmlLang, targetHtmlLang } from '../language/course.ts';
 import { levelName } from '../stories/levels.ts';
 import { useTapGuard } from '../stories/tapGuard.ts';
 import { Title } from '../stories/Title.tsx';
@@ -48,6 +49,9 @@ function classify(error: unknown, answering: boolean): Failure {
 }
 
 export function PlacementTest({ detail, notice, onStart, onAnswer, onSkip, onChoose }: Props) {
+  const course = detail.course;
+  const targetLang = targetHtmlLang(course);
+  const audienceLang = audienceHtmlLang(course);
   const [view, setView] = useState<View>({ name: 'intro' });
   const [chosen, setChosen] = useState<string>();
   const [asked, setAsked] = useState(false);
@@ -183,7 +187,7 @@ export function PlacementTest({ detail, notice, onStart, onAnswer, onSkip, onCho
         <Title key={`${view.attemptId}-${question.questionId}`}>
           Pergunta {number} de até {learningConfig.placement.maxQuestions}
         </Title>
-        <p id="pl-prompt" className="pl-prompt">
+        <p id="pl-prompt" className="pl-prompt" lang={audienceLang}>
           {question.prompt}
         </p>
         <div className="pl-options" role="group" aria-labelledby="pl-prompt">
@@ -192,6 +196,7 @@ export function PlacementTest({ detail, notice, onStart, onAnswer, onSkip, onCho
               key={option.id}
               type="button"
               className="pl-button pl-option"
+              lang={targetLang}
               aria-pressed={chosen === option.id}
               aria-disabled={locked}
               onClick={() => {
@@ -243,7 +248,7 @@ export function PlacementTest({ detail, notice, onStart, onAnswer, onSkip, onCho
         Nível <strong>{levelName[view.level]}</strong>
       </p>
       {suggested && (
-        <p className="pl-suggestion">
+        <p className="pl-suggestion" lang={audienceLang}>
           {suggested.unit.title}: {suggested.lesson.title}
         </p>
       )}
@@ -271,6 +276,7 @@ export function PlacementTest({ detail, notice, onStart, onAnswer, onSkip, onCho
                 <button
                   type="button"
                   className="pl-button"
+                  lang={audienceLang}
                   onClick={guard(() => onChoose(lesson.id))}
                 >
                   <span>

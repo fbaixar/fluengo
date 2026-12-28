@@ -1,6 +1,5 @@
 // Reconhecimento de fala do navegador, onde existir. O microfone só é pedido no toque.
-import type { CourseId } from '@fluengo/contracts';
-import { locales } from '../audio/voice.ts';
+import { voiceLocales, type CourseLike } from '../language/course.ts';
 
 interface Recognition {
   lang: string;
@@ -24,7 +23,7 @@ function recognizer() {
 export const canListen = () => recognizer() !== undefined;
 
 export function listen(
-  course: CourseId,
+  course: CourseLike,
   heard: (transcript: string) => void,
   failed: (error: string) => void,
   speechEnded?: () => void,
@@ -41,7 +40,7 @@ export function listen(
     over = true;
     act();
   };
-  recognition.lang = locales[course][0]!;
+  recognition.lang = voiceLocales(course)[0]!;
   recognition.onresult = (event) => {
     const transcript = event.results[0]?.[0]?.transcript.slice(0, 500) ?? '';
     finish(/\S/.test(transcript) ? () => heard(transcript) : () => failed('no-speech'));

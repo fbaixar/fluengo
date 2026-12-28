@@ -33,8 +33,20 @@ const plain = (text: string) =>
     .trim();
 
 /**
+ * Outra forma da mesma palavra, sem dicionário: começo comum de 4 letras ou mais, que cobre quase
+ * toda a menor das duas, e terminação curta na maior.
+ */
+function sameWord(a: string, b: string) {
+  const [short, long] = a.length < b.length ? [a, b] : [b, a];
+  let common = 0;
+  while (common < short.length && short[common] === long[common]) common++;
+  return common >= 4 && common >= short.length - 2 && long.length - common <= 4;
+}
+
+/**
  * Só fica a correção de uma frase que o aluno disse e que muda mais que a grafia da transcrição, e a
- * palavra que apareceu na conversa e que a tradução não repete.
+ * palavra que a tradução não repete e que apareceu na conversa, ou em outra forma na fala do Flui
+ * ou na correção.
  */
 function summaryFrom(raw: unknown, { messages }: ConversationInput) {
   const { corrections, words } = rawSummarySchema.parse(raw);
@@ -42,21 +54,27 @@ function summaryFrom(raw: unknown, { messages }: ConversationInput) {
   const spoken = messages.map((m) => ` ${plain(m.text)} `);
   const { shape } = conversationSummaryResponseSchema;
   const item = shape.corrections.element;
+  const kept = corrections
+    .map((value) => item.parse(value))
+    .filter(
+      (c) =>
+        plain(c.said) !== plain(c.better) && said.some((s) => s.includes(` ${plain(c.said)} `)),
+    )
+    .slice(0, 3);
+  const better = kept.map((c) => ` ${plain(c.better)} `);
+  // O que o Flui ou a correção usaram, onde outra forma da palavra também vale.
+  const models = [
+    ...messages.filter((m) => m.from === 'flui').map((m) => plain(m.text)),
+    ...better,
+  ].flatMap((text) => text.split(' '));
+  const used = (word: string) =>
+    [...spoken, ...better].some((s) => s.includes(` ${word} `)) ||
+    models.some((model) => sameWord(word, model));
   return conversationSummaryResponseSchema.parse({
-    corrections: corrections
-      .map((value) => item.parse(value))
-      .filter(
-        (c) =>
-          plain(c.said) !== plain(c.better) && said.some((s) => s.includes(` ${plain(c.said)} `)),
-      )
-      .slice(0, 3),
+    corrections: kept,
     words: words
       .map((value) => shape.words.element.parse(value))
-      .filter(
-        (w) =>
-          plain(w.word) !== plain(w.translation) &&
-          spoken.some((s) => s.includes(` ${plain(w.word)} `)),
-      )
+      .filter((w) => plain(w.word) !== plain(w.translation) && used(plain(w.word)))
       .slice(0, 5),
   });
 }

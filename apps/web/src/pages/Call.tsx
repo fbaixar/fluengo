@@ -5,9 +5,9 @@ import { WithCourse } from './useCourse.tsx';
 export default function Call() {
   return (
     <WithCourse>
-      {(course) => (
+      {(course, detail) => (
         <Page narrow nav={false}>
-          <CallScreen key={course} course={course} />
+          <CallScreen key={course} course={detail.course} />
         </Page>
       )}
     </WithCourse>

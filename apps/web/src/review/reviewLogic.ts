@@ -18,11 +18,11 @@ export function gradeReview(text: string, item: Pick<ReviewItem, 'target'>): Rev
 }
 
 /** Pista curta que não entrega a resposta inteira. */
-export function hintFor(target: string): string {
+export function hintFor(target: string, locale = 'pt-BR'): string {
   const trimmed = target.trim();
   const words = trimmed.split(/\s+/).filter(Boolean).length;
   const letters = [...trimmed].filter((char) => /[\p{L}\p{N}]/u.test(char)).length;
-  const first = [...trimmed][0]?.toLocaleLowerCase('pt-BR') ?? '';
+  const first = [...trimmed][0]?.toLocaleLowerCase(locale) ?? '';
   const count = letters === 1 ? '1 letra' : `${letters} letras`;
   const parts = words > 1 ? `${words} palavras e ${count}` : count;
   return `Começa com “${first}” e tem ${parts}.`;

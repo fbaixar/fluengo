@@ -1,12 +1,11 @@
-import type { CourseId } from '@fluengo/contracts';
 import { useEffect, useRef, useState } from 'react';
 import { speak } from '../audio/voice.ts';
-import { language } from '../pages/levels.ts';
+import { targetHtmlLang, targetLanguageName, type CourseLike } from '../language/course.ts';
 import { Icon } from '../ui/Icon.tsx';
 
 interface Props {
   text: string;
-  course: CourseId;
+  course: CourseLike;
   label?: string;
 }
 
@@ -38,7 +37,8 @@ export function Listen({ text, course, label = 'Ouvir' }: Props) {
       {state === 'failed' && (
         <p className="voice-warning" role="alert">
           Não foi possível iniciar o áudio. Confira o volume de mídia e se há uma voz em{' '}
-          {language[course]} instalada. Frase: <span lang={course}>{text}</span>
+          {targetLanguageName(course)} instalada. Frase:{' '}
+          <span lang={targetHtmlLang(course)}>{text}</span>
         </p>
       )}
     </>
