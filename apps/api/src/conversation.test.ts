@@ -89,7 +89,7 @@ describe('um turno e o resumo', () => {
     expect(seen[0]).toEqual({
       target: 'es-CO',
       learner: 'pt-BR',
-      levels: ['pre-a1', 'a1'],
+      levels: ['pre-a1', 'a1', 'a2'],
       messages: [{ from: 'student', text: 'I like dogs' }],
     });
   });

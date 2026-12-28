@@ -118,7 +118,7 @@ export function conversationRoutes(
     const input: ConversationInput = {
       target: locale,
       learner: from,
-      levels: catalog.course(body.course)?.body.course.levels ?? ['pre-a1', 'a1'],
+      levels: catalog.course(body.course)?.body.course.levels ?? ['pre-a1', 'a1', 'a2'],
       messages: body.messages,
     };
     // Encerrar enquanto o Flui pensa: o resumo pode chegar antes de o turno cancelado liberar a
