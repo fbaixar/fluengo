@@ -1,0 +1,49 @@
+.consent-card.flu-account {
+  width: min(100% - 40px, 640px);
+  max-width: 640px;
+  margin: 12px auto;
+  padding: 20px;
+  border: 2px solid var(--edge);
+  border-radius: var(--radius);
+}
+
+.consent-card h2,
+.consent-options strong {
+  margin: 0;
+}
+
+.consent-detail {
+  display: block;
+  color: var(--muted);
+}
+
+.consent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Mesmo peso: os dois botões dividem a linha por igual. */
+.consent-actions > button {
+  flex: 1 1 180px;
+}
+
+.device-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.device-list li {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  padding: 16px;
+  border: 2px solid var(--edge);
+  border-radius: var(--radius);
+}
+
+.device-list .consent-actions {
+  width: 100%;
+}

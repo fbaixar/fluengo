@@ -62,6 +62,10 @@ export function progressServer(initial: State = { completed: {} }) {
     if (path === '/flui' || path === '/flui/name') return Response.json(flui());
     if (path === '/shop') return Response.json({ seeds: 0, items: [] });
     if (path === '/review') return Response.json({ items: [] });
+    if (path === '/device/consent') {
+      const none = { granted: false, textVersion: null, decidedAt: null };
+      return Response.json({ statistics: none, ads: none });
+    }
     if (path === '/device/registration') {
       const visit = '11111111-1111-4111-8111-111111111111';
       return Response.json({ deviceId: visit, visit });

@@ -15,6 +15,7 @@ import type { Source } from '../data/source.ts';
 import { useSynced } from '../data/useSync.ts';
 import { Companion } from '../flui/Companion.tsx';
 import { ForestMap } from '../forest/ForestMap.tsx';
+import { ConsentCard } from '../privacy/Consent.tsx';
 import { guestStore } from '../storage/guest.ts';
 import { Page } from '../ui/Page.tsx';
 import { Failure, Loading } from '../ui/States.tsx';
@@ -125,6 +126,8 @@ function CourseContent({ detail, onNamed }: { detail: CourseDetail; onNamed: () 
               </button>
             </p>
           )}
+          {/* Só depois da primeira lição: antes disso a pessoa está experimentando. */}
+          {Boolean(kept.current.done?.length) && <ConsentCard />}
           <Trail
             detail={detail}
             done={kept.current.done ?? []}

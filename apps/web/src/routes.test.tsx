@@ -125,6 +125,35 @@ describe('rotas do site', () => {
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 
+  it('não pergunta sobre consentimento antes da primeira lição', async () => {
+    guestStore.setCourse('en');
+    open('/curso/en');
+    await title('Trilha');
+    expect(screen.queryByRole('heading', { name: 'Você decide' })).toBeNull();
+    expect(fetch).not.toHaveBeenCalledWith('/api/device/consent', expect.anything());
+  });
+
+  it('pergunta depois da primeira lição, sem tirar a trilha do caminho', async () => {
+    hatch();
+    guestStore.setCourse('en');
+    open('/curso/en');
+    expect(await screen.findByRole('heading', { name: 'Você decide' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /Atual · Continuar/ })).toBeTruthy();
+  });
+
+  it('abre a privacidade pelo perfil, mesmo sem conta', async () => {
+    guestStore.setCourse('en');
+    open('/perfil');
+    fireEvent.click(await screen.findByRole('link', { name: /Privacidade/ }));
+    expect(await title('Privacidade')).toBeTruthy();
+    expect(screen.queryByRole('link', { name: /Aparelhos/ })).toBeNull();
+  });
+
+  it('a lista de aparelhos pede conta', async () => {
+    open('/perfil/aparelhos');
+    expect(await title('Entrar')).toBeTruthy();
+  });
+
   it('pede o idioma antes das histórias e usa o escolhido', async () => {
     open('/historias');
     expect(await title('O que você quer aprender?')).toBeTruthy();
