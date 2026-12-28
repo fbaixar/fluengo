@@ -7,7 +7,16 @@ mkdir -p $project/build
 trap 'adb logcat -d -s AndroidRuntime:E ActivityManager:I >$project/build/logcat.txt || true' EXIT
 
 gradle -p $project --no-daemon :app:connectedDebugAndroidTest \
-  -Pandroid.testInstrumentationRunnerArguments.fluengoSmoke=true
+  -Pandroid.testInstrumentationRunnerArguments.fluengoSmoke=true \
+  -Pandroid.testInstrumentationRunnerArguments.fluengoVideo=true
+adb pull /sdcard/fluengo.mp4 "$project/build/fluengo.mp4"
+test -s "$project/build/fluengo.mp4"
+
+# Mesmo dispositivo, API, gestos e modo de compilação para a base e o PR.
+if [ -d "antes/$project/benchmark" ]; then
+  gradle -p "antes/$project" --no-daemon :benchmark:connectedBenchmarkAndroidTest \
+    -Pandroid.testInstrumentationRunnerArguments.class=app.fluengo.benchmark.ScrollBenchmark
+fi
 
 gradle -p $project --no-daemon :benchmark:connectedBenchmarkAndroidTest
 

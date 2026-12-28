@@ -14,6 +14,16 @@ import androidx.compose.ui.test.FontScale
 import androidx.compose.ui.test.ForcedSize
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.then
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipe
+import androidx.compose.ui.test.swipeUp
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.test.platform.app.InstrumentationRegistry
+import android.os.ParcelFileDescriptor
+import android.os.SystemClock
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import app.fluengo.data.CourseProgress
@@ -42,6 +52,18 @@ class ScreensTest {
     val compose = createComposeRule()
 
     private val detail = Fixtures.course
+    private val journey = detail.copy(units = listOf(
+        "Boas-vindas" to listOf("Cumprimentos", "Meu nome", "Até logo"),
+        "Em casa" to listOf("A sala", "Minha família", "Nossa cozinha"),
+        "Na cidade" to listOf("Onde fica?", "Na praça", "A estação"),
+    ).mapIndexed { i, (title, lessons) ->
+        val unit = detail.units.first()
+        val id = "en-pre-a1-u0${i + 1}"
+        unit.copy(id = id, order = i + 1, title = title, lessons = lessons.mapIndexed { j, name ->
+            unit.lessons.first().copy(id = "$id-l0${j + 1}", order = j + 1, title = name)
+        })
+    })
+    private val progress = CourseProgress(20, "filhote", setOf(journey.units.first().lessons.first().id), null)
     private val lesson = Fixtures.lesson.lesson
     private val course = detail.course
 
@@ -74,7 +96,8 @@ class ScreensTest {
     private val screens: List<Pair<String, @Composable () -> Unit>> = listOf(
         "idioma" to { LanguageScreen {} },
         "cursos" to { CoursesScreen(listOf(course), {}, {}) },
-        "trilha" to { TrailScreen(detail, CourseProgress(20, "filhote", emptySet(), null), {}, {}, {}) },
+        "trilha" to { TrailScreen(journey, progress, {}, {}, {}) },
+        "trilha-curta" to { TrailScreen(detail, CourseProgress(20, "filhote", emptySet(), null), {}, {}, {}) },
         "licao-ensino" to { Lesson(state(0)) },
         "licao-conversa" to { Lesson(state(2)) },
         "licao-escolha" to { Lesson(state(3)) },
@@ -102,6 +125,67 @@ class ScreensTest {
         for (i in screens.indices) {
             compose.runOnIdle { index = i }
             compose.shot("$variant-${screens[i].first}")
+        }
+    }
+
+    @Test
+    fun arrastaEConfirmaPorToque() {
+        var index by mutableIntStateOf(5)
+        compose.setContent { FluengoTheme(reducedMotion = true) { Lesson(state(index)) } }
+        fun drag(from: String, to: String) {
+            val start = compose.onNodeWithText(from).fetchSemanticsNode().boundsInRoot.center
+            val end = compose.onNodeWithTag(to).fetchSemanticsNode().boundsInRoot.center
+            compose.onNodeWithText(from).performTouchInput { swipe(center, center + (end - start), 500) }
+        }
+        drag("I", "sentence")
+        compose.onNodeWithTag("built-2").assertIsDisplayed().performClick()
+        compose.onNodeWithTag("bank-2").assertIsDisplayed()
+        compose.runOnIdle { index = 7 }
+        drag("hello", "pair-pt-0")
+        compose.onNodeWithTag("linked-0").assertIsDisplayed()
+    }
+
+    @Test
+    fun passeio() {
+        if (InstrumentationRegistry.getArguments().getString("fluengoVideo") != "true") return
+        val shell = InstrumentationRegistry.getInstrumentation().uiAutomation
+        var index by mutableIntStateOf(-1)
+        compose.setContent {
+            FluengoTheme(reducedMotion = false) {
+                if (index < 0) TrailScreen(journey, progress, { index = 5 }, {}, {})
+                else Lesson(state(index.takeIf { it < 9 }, xp = 20))
+            }
+        }
+        compose.waitForIdle()
+        val pipe = shell.executeShellCommand("screenrecord --size 540x1200 --time-limit 35 /sdcard/fluengo.mp4")
+        fun pause(ms: Long) { compose.waitForIdle(); SystemClock.sleep(ms) }
+        try {
+            pause(1800)
+            compose.onNodeWithTag("flui-trail").performClick()
+            pause(1000)
+            compose.onNodeWithTag("trail").performTouchInput { swipeUp(durationMillis = 800) }
+            pause(900)
+            compose.shot("percurso")
+            compose.runOnIdle { index = 5 }
+            pause(1100)
+            for (word in listOf("I", "am", "Ana")) {
+                compose.onNodeWithText(word).performClick()
+                pause(550)
+            }
+            compose.runOnIdle { index = 7 }
+            pause(900)
+            for (word in listOf("hello", "olá")) {
+                compose.onNodeWithText(word).performClick()
+                pause(600)
+            }
+            compose.runOnIdle { index = 9 }
+            pause(2500)
+        } finally {
+            fun command(cmd: String) = ParcelFileDescriptor.AutoCloseInputStream(shell.executeShellCommand(cmd))
+                .bufferedReader().use { it.readText().trim() }
+            val pid = command("pidof screenrecord").toIntOrNull()
+            if (pid != null) command("kill -2 $pid")
+            ParcelFileDescriptor.AutoCloseInputStream(pipe).use { it.readBytes() }
         }
     }
 
