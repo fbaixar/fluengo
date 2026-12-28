@@ -1,4 +1,5 @@
 import { join } from 'node:path';
+import { expectedUserHeader } from '@fluengo/contracts';
 import { loadCatalog } from './catalog.ts';
 import { randomUUID } from 'node:crypto';
 import { afterAll, beforeAll, expect, it, vi } from 'vitest';
@@ -27,6 +28,21 @@ it.each([
     code: 'NOT_FOUND',
     message: locale === 'es-CO' ? 'No encontramos eso.' : 'Não encontramos isso.',
   });
+});
+it('avisa nos dois idiomas quando a conta do navegador muda', async () => {
+  const { cookie } = await t.register('changed@example.test');
+  for (const [language, message] of [
+    [{}, 'A conta deste navegador mudou.'],
+    [headers, 'La cuenta de este navegador cambió.'],
+  ] as const) {
+    const r = await t.request('PUT', '/progress/weekly-goal', {
+      cookie,
+      headers: { ...language, [expectedUserHeader]: 'guest' },
+      body: { course: 'en', days: 3 },
+    });
+    expect(r.status).toBe(409);
+    expect(r.body.error).toEqual({ code: 'ACCOUNT_CHANGED', message });
+  }
 });
 it('traduz os três e-mails e as respostas privadas sem alterar o padrão', async () => {
   const email = 'locale@example.test';

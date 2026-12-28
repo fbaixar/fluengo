@@ -2,6 +2,7 @@ import { nameMessage, type NameProblem } from '@fluengo/learning';
 import type { ApiError, ErrorCode, LearnerLocale } from '@fluengo/contracts';
 
 const errors = {
+  ACCOUNT_CHANGED: [409, 'A conta deste navegador mudou.', 'La cuenta de este navegador cambió.'],
   VALIDATION_FAILED: [
     400,
     'Confira os dados e tente de novo.',

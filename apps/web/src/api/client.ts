@@ -1,5 +1,7 @@
 // Cliente da API: caminhos, métodos e formatos vêm dos contratos; nada entra sem validação.
+import { publicGet, readPublic } from '../offline/cache.ts';
 import {
+  expectedUserHeader,
   apiErrorSchema,
   apiRoutes,
   type CourseId,
@@ -53,6 +55,7 @@ interface Empty {
   response: null;
 }
 interface Options {
+  owner?: string;
   id?: string;
   query?: Record<string, string>;
   body?: unknown;
@@ -71,18 +74,26 @@ async function failureOf(response: Response) {
 export function createApi(send: typeof fetch = (...args) => fetch(...args)) {
   function call(route: Empty, options?: Options): Promise<void>;
   function call<T>(route: Route<T>, options?: Options): Promise<T>;
-  async function call<T>(route: Route<T>, { id, query, body }: Options = {}): Promise<T> {
+  async function call<T>(route: Route<T>, { id, query, body, owner }: Options = {}): Promise<T> {
     const path = id ? route.path.replace(/:\w+/, () => encodeURIComponent(id)) : route.path;
     const search = query ? `?${new URLSearchParams(query)}` : '';
     let response: Response;
     try {
-      response = await send(`${base}${path}${search}`, {
+      const url = `${base}${path}${search}`;
+      const request =
+        publicGet(url, route.method) && typeof caches !== 'undefined'
+          ? (url: string, options: RequestInit) => readPublic(url, options, send)
+          : send;
+      response = await request(url, {
         method: route.method,
         credentials: 'same-origin',
         signal: AbortSignal.timeout(timeout),
         ...(body !== undefined && {
           body: JSON.stringify(body),
-          headers: { 'content-type': 'application/json' },
+          headers: {
+            ...(owner !== undefined && { [expectedUserHeader]: owner }),
+            'content-type': 'application/json',
+          },
         }),
       });
     } catch {
@@ -103,8 +114,10 @@ export function createApi(send: typeof fetch = (...args) => fetch(...args)) {
     lesson: (id: string) => call(r.lesson, { id }),
     stories: (course: CourseId) => call(r.stories, { id: course }),
     story: (id: string) => call(r.story, { id }),
-    startPlacement: (body: { course: CourseId }) => call(r.startPlacement, { body }),
-    answerPlacement: (body: PlacementAnswerRequest) => call(r.answerPlacement, { body }),
+    startPlacement: (body: { course: CourseId }, owner: string) =>
+      call(r.startPlacement, { body, owner }),
+    answerPlacement: (body: PlacementAnswerRequest, owner: string) =>
+      call(r.answerPlacement, { body, owner }),
 
     session: () => call(r.currentSession),
     login: (body: LoginRequest) => call(r.login, { body }),
@@ -121,7 +134,8 @@ export function createApi(send: typeof fetch = (...args) => fetch(...args)) {
 
     progress: (course: CourseId) => call(r.progress, { query: { course } }),
     progressSummary: () => call(r.progressSummary),
-    weeklyGoal: (body: { course: CourseId; days: number }) => call(r.weeklyGoal, { body }),
+    weeklyGoal: (body: { course: CourseId; days: number }, owner: string) =>
+      call(r.weeklyGoal, { body, owner }),
     reviewQueue: (course: CourseId) => call(r.reviewQueue, { query: { course } }),
     reviewAnswer: (body: Command & { itemId: string; text: string }) =>
       call(r.reviewAnswer, { body }),
@@ -130,11 +144,12 @@ export function createApi(send: typeof fetch = (...args) => fetch(...args)) {
 
     flui: () => call(r.flui),
     shop: () => call(r.shop),
-    buy: (body: Command & { itemId: string }) => call(r.buy, { body }),
-    feed: (body: Command & { itemId: string }) => call(r.feed, { body }),
-    wear: (body: Command & { category: ShopCategory; itemId: string | null }) =>
-      call(r.wear, { body }),
-    fluiName: (body: Command & { name: string }) => call(r.fluiName, { body }),
+    buy: (body: Command & { itemId: string }, owner: string) => call(r.buy, { body, owner }),
+    feed: (body: Command & { itemId: string }, owner: string) => call(r.feed, { body, owner }),
+    wear: (body: Command & { category: ShopCategory; itemId: string | null }, owner: string) =>
+      call(r.wear, { body, owner }),
+    fluiName: (body: Command & { name: string }, owner: string) =>
+      call(r.fluiName, { body, owner }),
   };
 }
 

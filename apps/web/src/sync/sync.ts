@@ -424,11 +424,17 @@ export function createSync(options: SyncOptions = {}): Sync {
         timeZone: zone(),
         events: sent,
       };
-      const result = await sender(request, controller.signal);
+      const result = await sender(passOwner, request, controller.signal);
       if (result.kind === 'aborted' || disposed || owner !== passOwner) return { kind: 'stop' };
       if (result.kind === 'ok') {
         const complete = applyResults(passOwner, sent, result.results, fromGuest);
         return complete ? { kind: 'again' } : failed('invalid-response', false);
+      }
+      if (result.kind === 'account-changed') {
+        // Mesmo que a conta já tenha voltado, só uma nova confirmação libera a fila.
+        await checkSession(controller.signal);
+        if (controller.signal.aborted || disposed || owner !== passOwner) return { kind: 'stop' };
+        return failed('account-changed', true);
       }
       if (result.kind === 'auth') return failed('auth', true);
       if (result.kind === 'rate-limit') return failed('rate-limit', false, result.retryAfterMs);

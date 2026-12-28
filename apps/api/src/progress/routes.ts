@@ -1,7 +1,7 @@
 // Progresso, revisão, loja e filhote. Tudo exige sessão, e cada pessoa só alcança o que é seu.
 import { apiRoutes, syncEnvelopeSchema, syncEventSchema, type SyncEvent } from '@fluengo/contracts';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
-import { authenticate, parseBody } from '../account/routes.ts';
+import { authenticate, checkExpectedUser, parseBody } from '../account/routes.ts';
 import type { Store } from '../account/store.ts';
 import type { Config } from '../config.ts';
 import { responseLocale } from '../locale.ts';
@@ -20,6 +20,7 @@ export function progressRoutes(
     (await authenticate(request, config, store)).user.id;
   async function writer(request: FastifyRequest) {
     const { user } = await authenticate(request, config, store);
+    checkExpectedUser(request, user.id);
     await store.limit('progress', { ip: request.ip }, user.email);
     return user.id;
   }
