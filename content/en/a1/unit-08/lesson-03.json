@@ -1,0 +1,273 @@
+{
+  "id": "en-a1-u08-l03",
+  "unitId": "en-a1-u08",
+  "order": 3,
+  "title": "Corrigindo o pedido",
+  "goal": "Corrigir o que foi pedido e pedir a troca.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-i-ordered",
+      "target": "I ordered",
+      "pt": "eu pedi",
+      "example": "I ordered a tea, not a coffee.",
+      "examplePt": "Eu pedi um chá, não um café."
+    },
+    {
+      "id": "en-i-didnt-order",
+      "target": "I didn't order",
+      "pt": "eu não pedi",
+      "example": "I didn't order a sandwich.",
+      "examplePt": "Eu não pedi um sanduíche."
+    },
+    {
+      "id": "en-instead-of",
+      "target": "instead of",
+      "pt": "em vez de",
+      "example": "Can I have tea instead of coffee?",
+      "examplePt": "Pode ser chá em vez de café?"
+    },
+    {
+      "id": "en-could-i-change",
+      "target": "could I change…?",
+      "pt": "posso trocar…?",
+      "example": "Could I change my order?",
+      "examplePt": "Posso trocar o meu pedido?"
+    },
+    {
+      "id": "en-bring",
+      "target": "bring",
+      "pt": "trazer",
+      "example": "Can you bring me a coffee?",
+      "examplePt": "Você pode me trazer um café?"
+    },
+    {
+      "id": "en-right-away",
+      "target": "right away",
+      "pt": "agora mesmo, na hora",
+      "example": "I'll bring it right away.",
+      "examplePt": "Eu trago agora mesmo."
+    },
+    {
+      "id": "en-no-problem",
+      "target": "no problem",
+      "pt": "sem problema, tudo bem",
+      "example": "No problem. I'll change it.",
+      "examplePt": "Sem problema. Eu troco."
+    },
+    {
+      "id": "en-wrong",
+      "target": "wrong",
+      "pt": "errado, errada",
+      "example": "Sorry, this is the wrong coffee.",
+      "examplePt": "Desculpe, este é o café errado."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "I ordered a tea, not a coffee.",
+      "pt": "Eu pedi um chá, não um café.",
+      "note": "“I ordered” é eu pedi. Para negar, diga “I didn't order”."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "I didn't order a sandwich.",
+      "pt": "Eu não pedi um sanduíche.",
+      "note": "“Didn't order” é não pedi. O verbo “order” fica na forma básica depois de “didn't”."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "Could I change my order?",
+      "pt": "Posso trocar o meu pedido?",
+      "note": "“Could I…?” é um pedido educado. “Change my order” é trocar o pedido."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "Can I have tea instead of coffee?",
+      "pt": "Pode ser chá em vez de café?",
+      "note": "“Instead of” é em vez de."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Sorry, this is the wrong coffee. Can you bring me a tea?",
+      "pt": "Desculpe, este é o café errado. Você pode me trazer um chá?",
+      "note": "“Wrong” é errado. “Bring me” é trazer para mim."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "No problem. I'll bring it right away.",
+      "pt": "Sem problema. Eu trago agora mesmo.",
+      "note": "“Right away” é agora mesmo, na hora."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Pedido, troca e correção",
+      "body": "Use “I ordered” para o que veio, “I didn't order” para o que não pediu e “instead of” para a troca. “Could I change my order?” é educado; depois diga o que quer: “Can I have a tea instead of the coffee?”"
+    },
+    {
+      "id": "s08",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Atendente",
+          "target": "Here is your coffee and your sandwich.",
+          "pt": "Aqui estão o seu café e o seu sanduíche."
+        },
+        {
+          "speaker": "Vera",
+          "target": "Excuse me, I think there is a mistake. I didn't order a sandwich.",
+          "pt": "Com licença, eu acho que tem um erro. Eu não pedi um sanduíche."
+        },
+        {
+          "speaker": "Atendente",
+          "target": "Oh, sorry! This is the wrong order. What did you order?",
+          "pt": "Ah, desculpe! Este é o pedido errado. O que você pediu?"
+        },
+        {
+          "speaker": "Vera",
+          "target": "I ordered a coffee and a salad. Could I change my order? Can I have a salad instead of the sandwich?",
+          "pt": "Eu pedi um café e uma salada. Posso trocar o meu pedido? Pode ser uma salada em vez do sanduíche?"
+        },
+        {
+          "speaker": "Atendente",
+          "target": "No problem. I'll bring your salad right away.",
+          "pt": "Sem problema. Eu trago a sua salada agora mesmo."
+        },
+        {
+          "speaker": "Vera",
+          "target": "Thank you!",
+          "pt": "Obrigada!"
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "No problem. I'll bring your tea right away.",
+      "prompt": "O que o atendente vai fazer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Vai trazer o café agora mesmo."
+        },
+        {
+          "id": "b",
+          "text": "Vai trazer o chá agora mesmo."
+        },
+        {
+          "id": "c",
+          "text": "Vai trazer o chá mais tarde."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Ouça qual bebida e quando ela chega.",
+      "explain": "“Right away” é agora mesmo, e “tea” é chá."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Você pediu chá, mas chegou café. O que diz com educação?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Excuse me, I ordered tea, not coffee."
+        },
+        {
+          "id": "b",
+          "text": "Excuse me, I didn't ordered tea."
+        },
+        {
+          "id": "c",
+          "text": "Excuse me, this is the right tea."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Diga o que você pediu e contraste com o que chegou.",
+      "explain": "“I ordered tea, not coffee” corrige o pedido sem acusar ninguém."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "Complete: “Can I have a salad ___ the sandwich?”",
+      "options": [
+        {
+          "id": "a",
+          "text": "instead"
+        },
+        {
+          "id": "b",
+          "text": "in front of"
+        },
+        {
+          "id": "c",
+          "text": "instead of"
+        }
+      ],
+      "answerId": "c",
+      "hint": "A expressão completa vem antes do item que você não quer.",
+      "explain": "“Instead of” é em vez de."
+    },
+    {
+      "id": "s12",
+      "type": "order",
+      "pt": "Eu não pedi um sanduíche.",
+      "tokens": [
+        "order",
+        "sandwich",
+        "didn't",
+        "a",
+        "i"
+      ],
+      "answers": [
+        [
+          "i",
+          "didn't",
+          "order",
+          "a",
+          "sandwich"
+        ]
+      ],
+      "hint": "Use “didn't” e deixe o verbo sem -ed.",
+      "explain": "Depois de “didn't”, “order” fica na forma básica."
+    },
+    {
+      "id": "s13",
+      "type": "type",
+      "pt": "Posso trocar o meu pedido?",
+      "accepted": [
+        "Could I change my order?",
+        "Can I change my order?",
+        "May I change my order?",
+        "Could I change my order, please?",
+        "Can I change my order, please?",
+        "May I change my order, please?",
+        "Could I change the order?",
+        "Can I change the order?",
+        "May I change the order?",
+        "Could I change the order, please?",
+        "Can I change the order, please?",
+        "May I change the order, please?"
+      ],
+      "hint": "Comece com “could I” para soar educado.",
+      "explain": "“Could I change my order?” é um jeito educado de pedir a troca."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Excuse me, I didn't order this. Could I change my order?",
+      "pt": "Com licença, eu não pedi isto. Posso trocar o meu pedido?",
+      "hint": "Dê força a “didn't” e suba o tom em “Could I change my order?”.",
+      "explain": "Você aponta o problema e pede a troca."
+    }
+  ]
+}

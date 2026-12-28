@@ -1,0 +1,319 @@
+{
+  "id": "en-a2-u07-l04",
+  "unitId": "en-a2-u07",
+  "order": 4,
+  "title": "Revisão: a escala da semana",
+  "goal": "Negociar um turno e confirmar tarefas em uma missão, revendo mudança de planos e comparação.",
+  "minutes": 7,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "en-shift",
+      "target": "shift",
+      "pt": "turno (de trabalho)",
+      "example": "I work the morning shift at the hospital.",
+      "examplePt": "Eu trabalho no turno da manhã no hospital."
+    },
+    {
+      "id": "en-schedule",
+      "target": "schedule",
+      "pt": "escala, horário de trabalho",
+      "example": "My schedule changes every week.",
+      "examplePt": "Minha escala muda toda semana."
+    },
+    {
+      "id": "en-day-off",
+      "target": "day off",
+      "pt": "folga, dia de folga",
+      "example": "I have a day off on Monday.",
+      "examplePt": "Estou de folga na segunda."
+    },
+    {
+      "id": "en-cover-for-me",
+      "target": "cover for me",
+      "pt": "me substituir, cobrir o meu turno",
+      "example": "Can you cover for me on Friday?",
+      "examplePt": "Você pode me substituir na sexta?"
+    },
+    {
+      "id": "en-overtime",
+      "target": "overtime",
+      "pt": "hora extra",
+      "example": "I can work overtime this week.",
+      "examplePt": "Posso fazer hora extra esta semana."
+    },
+    {
+      "id": "en-task",
+      "target": "task",
+      "pt": "tarefa, atribuição",
+      "example": "My main task is to open the store.",
+      "examplePt": "Minha principal tarefa é abrir a loja."
+    },
+    {
+      "id": "en-in-charge-of",
+      "target": "in charge of",
+      "pt": "responsável por",
+      "example": "I'm in charge of the cash register this week.",
+      "examplePt": "Sou responsável pelo caixa esta semana."
+    },
+    {
+      "id": "en-pick-up-a-shift",
+      "target": "pick up a shift",
+      "pt": "pegar um turno (extra ou de um colega)",
+      "example": "Can you pick up a shift on Saturday morning?",
+      "examplePt": "Você pode pegar um turno no sábado de manhã?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Davi",
+          "target": "Lia, I have a change of plans for next week's schedule.",
+          "pt": "Lia, tive uma mudança de planos na escala da próxima semana."
+        },
+        {
+          "speaker": "Lia",
+          "target": "What happened?",
+          "pt": "O que aconteceu?"
+        },
+        {
+          "speaker": "Davi",
+          "target": "Beto is sick, so he can't work the night shift on Friday.",
+          "pt": "O Beto está doente, então não vai conseguir trabalhar no turno da noite na sexta."
+        },
+        {
+          "speaker": "Lia",
+          "target": "I usually work the morning shift, but I'm available on Friday night.",
+          "pt": "Eu normalmente trabalho no turno da manhã, mas estou disponível na sexta à noite."
+        },
+        {
+          "speaker": "Davi",
+          "target": "Great. Can you cover for him? You have a day off on Thursday.",
+          "pt": "Ótimo. Você pode ficar no lugar dele? Você tem uma folga na quinta."
+        },
+        {
+          "speaker": "Lia",
+          "target": "Yes, I can. On Friday, I can work the night shift and deal with the deliveries.",
+          "pt": "Sim, posso. Na sexta, posso trabalhar no turno da noite e cuidar das entregas."
+        },
+        {
+          "speaker": "Davi",
+          "target": "Your main task on Friday is to be in charge of the cash register.",
+          "pt": "Sua principal tarefa na sexta é ficar responsável pelo caixa."
+        },
+        {
+          "speaker": "Lia",
+          "target": "No problem. And I can work overtime on Saturday.",
+          "pt": "Sem problema. E posso fazer hora extra no sábado."
+        },
+        {
+          "speaker": "Davi",
+          "target": "Perfect. I'll confirm the new schedule by Wednesday. Thanks, Lia!",
+          "pt": "Perfeito. Vou confirmar a nova escala até quarta. Obrigado, Lia!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Hi, Lia. This is Davi. There is a change of plans. Beto is sick, so he can't work the night shift on Friday. You have a day off on Thursday, and on Friday you are in charge of the cash register. Please call me back by Wednesday.",
+      "prompt": "O que mudou na escala e qual é a tarefa de Lia?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Beto está doente; Lia folga na quinta e fica responsável pelo caixa na sexta."
+        },
+        {
+          "id": "b",
+          "text": "Beto está de férias; Lia folga na sexta e fica responsável pelas entregas na quinta."
+        },
+        {
+          "id": "c",
+          "text": "Beto está doente; Lia trabalha no turno da manhã na quinta e folga na sexta."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ouça a mudança, a folga e a tarefa de Lia na sexta.",
+      "explain": "Beto está doente; Lia tem folga na quinta e fica responsável pelo caixa na sexta."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Há duas opções de turno: o da manhã é mais tranquilo; o da noite paga hora extra. Você prefere o da noite por causa da hora extra. Qual frase justifica a escolha?",
+      "options": [
+        {
+          "id": "a",
+          "text": "I prefer the night shift because of the overtime."
+        },
+        {
+          "id": "b",
+          "text": "I prefer the morning shift because of the overtime."
+        },
+        {
+          "id": "c",
+          "text": "I prefer the night shift because it is more expensive."
+        }
+      ],
+      "answerId": "a",
+      "hint": "A preferência é pelo turno da noite e o motivo é a hora extra.",
+      "explain": "“I prefer the night shift because of the overtime” diz a preferência e o motivo com “because of” + substantivo."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Complete a frase: “I usually work the morning shift, but this week I ___ the night shift.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "work"
+        },
+        {
+          "id": "b",
+          "text": "working"
+        },
+        {
+          "id": "c",
+          "text": "am working"
+        }
+      ],
+      "answerId": "c",
+      "hint": "A mudança desta semana é temporária.",
+      "explain": "“This week” indica algo temporário, então vai o presente contínuo: “am working”."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Você pode me substituir na sexta?",
+      "tokens": [
+        "friday",
+        "cover",
+        "me",
+        "you",
+        "on",
+        "can",
+        "for"
+      ],
+      "answers": [
+        [
+          "can",
+          "you",
+          "cover",
+          "for",
+          "me",
+          "on",
+          "friday"
+        ]
+      ],
+      "hint": "Use “cover for me” e coloque o dia no fim.",
+      "explain": "A ordem é “Can you cover for me” + “on Friday?”."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "Sou responsável pelas entregas esta semana.",
+      "tokens": [
+        "deliveries",
+        "in",
+        "week",
+        "the",
+        "i'm",
+        "charge",
+        "of",
+        "this"
+      ],
+      "answers": [
+        [
+          "i'm",
+          "in",
+          "charge",
+          "of",
+          "the",
+          "deliveries",
+          "this",
+          "week"
+        ]
+      ],
+      "hint": "Use “in charge of” e o período no fim.",
+      "explain": "A ordem é “I'm in charge of the deliveries” + “this week”."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Não posso trabalhar até tarde na sexta.",
+      "accepted": [
+        "I can't work late on Friday.",
+        "I can't work late Friday.",
+        "I cannot work late on Friday.",
+        "I cannot work late Friday."
+      ],
+      "hint": "Use “work late” e o dia da semana.",
+      "explain": "“I can't work late on Friday” diz que você não pode ficar até mais tarde."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "Você pode pegar um turno no sábado de manhã?",
+      "accepted": [
+        "Can you pick up a shift on Saturday morning?",
+        "Could you pick up a shift on Saturday morning?",
+        "Can you pick up a shift Saturday morning?",
+        "Could you pick up a shift Saturday morning?"
+      ],
+      "hint": "Faça uma pergunta com “pick up a shift” e o período do dia.",
+      "explain": "“Can you pick up a shift on Saturday morning?” pergunta se a pessoa pode trabalhar nesse turno."
+    },
+    {
+      "id": "s09",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "shift",
+          "pt": "turno"
+        },
+        {
+          "target": "day off",
+          "pt": "folga"
+        },
+        {
+          "target": "overtime",
+          "pt": "hora extra"
+        },
+        {
+          "target": "in charge of",
+          "pt": "responsável por"
+        },
+        {
+          "target": "cover for",
+          "pt": "substituir, ficar no lugar de"
+        }
+      ],
+      "hint": "Ligue cada palavra ou expressão ao sentido no trabalho.",
+      "explain": "Essas expressões aparecem ao negociar turno e confirmar tarefas."
+    },
+    {
+      "id": "s10",
+      "type": "speak",
+      "target": "Beto is sick, so I can cover for him on Friday. I can work the night shift and be in charge of the cash register.",
+      "pt": "O Beto está doente, então posso ficar no lugar dele na sexta. Posso trabalhar no turno da noite e ficar responsável pelo caixa.",
+      "hint": "Diga o motivo, a oferta e as duas tarefas.",
+      "explain": "Você cobre o colega, aceita o turno e confirma a tarefa."
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Negociar e confirmar por mensagem",
+      "body": "Comece pelo motivo (“Beto is sick”), ofereça ajuda (“I can cover for him”) e confirme a tarefa (“I'm in charge of the cash register”). Use “I prefer… because of…” para justificar a escolha e “I'll confirm the schedule by Wednesday” para fechar o prazo."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Sons do turno",
+      "body": "Repita “schedule”, “pick up a shift” e “cover for me”. Em “schedule”, o “sch” soa como “sk”: SKE-djul. Em “pick up”, o “ck” soa como “k”: PIK-ap. Em “cover”, a força fica em “CO”: CÂ-ver."
+    }
+  ]
+}
