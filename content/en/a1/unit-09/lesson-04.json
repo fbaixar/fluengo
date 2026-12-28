@@ -1,0 +1,311 @@
+{
+  "id": "en-a1-u09-l04",
+  "unitId": "en-a1-u09",
+  "order": 4,
+  "title": "Revisão: indo à prefeitura",
+  "goal": "Localizar um serviço e seguir instruções curtas, revendo o bairro e o encontro.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-post-office",
+      "target": "post office",
+      "pt": "correios, agência dos correios",
+      "example": "Is there a post office near here?",
+      "examplePt": "Tem uma agência dos correios aqui perto?"
+    },
+    {
+      "id": "en-restroom",
+      "target": "restroom",
+      "pt": "banheiro (em lugar público)",
+      "example": "Excuse me, where is the restroom?",
+      "examplePt": "Com licença, onde fica o banheiro?"
+    },
+    {
+      "id": "en-second-floor",
+      "target": "second floor",
+      "pt": "segundo andar",
+      "example": "The office is on the second floor.",
+      "examplePt": "O escritório fica no segundo andar."
+    },
+    {
+      "id": "en-take-the-elevator",
+      "target": "take the elevator",
+      "pt": "pegar o elevador",
+      "example": "Take the elevator to the second floor.",
+      "examplePt": "Pegue o elevador até o segundo andar."
+    },
+    {
+      "id": "en-next-window",
+      "target": "next window",
+      "pt": "próximo guichê",
+      "example": "Go to the next window.",
+      "examplePt": "Vá ao próximo guichê."
+    },
+    {
+      "id": "en-fill-out",
+      "target": "fill out",
+      "pt": "preencher (formulário)",
+      "example": "Please fill out this form.",
+      "examplePt": "Por favor, preencha este formulário."
+    },
+    {
+      "id": "en-could-you-repeat-that",
+      "target": "could you repeat that?",
+      "pt": "você pode repetir isso?",
+      "example": "Sorry, could you repeat that?",
+      "examplePt": "Desculpe, você pode repetir isso?"
+    },
+    {
+      "id": "en-across-the-street",
+      "target": "across the street",
+      "pt": "do outro lado da rua",
+      "example": "The post office is across the street.",
+      "examplePt": "Os correios ficam do outro lado da rua."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Rita",
+          "target": "Excuse me, is the city hall near here?",
+          "pt": "Com licença, a prefeitura fica perto daqui?"
+        },
+        {
+          "speaker": "Caio",
+          "target": "Yes, it's across the street, next to the post office. The city hall is on the second floor.",
+          "pt": "Sim, fica do outro lado da rua, ao lado dos correios. A prefeitura fica no segundo andar."
+        },
+        {
+          "speaker": "Rita",
+          "target": "Thank you. Is the restroom on the second floor too?",
+          "pt": "Obrigada. O banheiro também fica no segundo andar?"
+        },
+        {
+          "speaker": "Caio",
+          "target": "Yes. Take the elevator and go up. The restroom is on your right, at the end of the hall.",
+          "pt": "Sim. Pegue o elevador e suba. O banheiro fica à sua direita, no fim do corredor."
+        },
+        {
+          "speaker": "Rita",
+          "target": "Great. Where is the form?",
+          "pt": "Ótimo. Onde está o formulário?"
+        },
+        {
+          "speaker": "Caio",
+          "target": "It's on the table. Fill out the form and go to the next window.",
+          "pt": "Está na mesa. Preencha o formulário e vá ao próximo guichê."
+        },
+        {
+          "speaker": "Rita",
+          "target": "Sorry, could you repeat that?",
+          "pt": "Desculpe, você pode repetir isso?"
+        },
+        {
+          "speaker": "Caio",
+          "target": "Sure. Fill out the form and go to the next window.",
+          "pt": "Claro. Preencha o formulário e vá ao próximo guichê."
+        },
+        {
+          "speaker": "Rita",
+          "target": "Thank you!",
+          "pt": "Obrigada!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Take the elevator and go up to the second floor.",
+      "prompt": "Qual instrução você ouviu?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Desça e procure o banheiro."
+        },
+        {
+          "id": "b",
+          "text": "Pegue o elevador e suba ao segundo andar."
+        },
+        {
+          "id": "c",
+          "text": "Pegue o elevador e suba ao terceiro andar."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Ouça o andar e a direção.",
+      "explain": "“Go up” é subir, e “second floor” é segundo andar."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Complete: “The city hall is ___ the street.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "across"
+        },
+        {
+          "id": "b",
+          "text": "next"
+        },
+        {
+          "id": "c",
+          "text": "on"
+        }
+      ],
+      "answerId": "a",
+      "hint": "A expressão fala do outro lado da rua.",
+      "explain": "“Across the street” é do outro lado da rua."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "O atendente diz “Fill out the form and go to the next window.” O que você deve fazer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pagar o formulário e voltar para casa."
+        },
+        {
+          "id": "b",
+          "text": "Esperar na entrada sem preencher nada."
+        },
+        {
+          "id": "c",
+          "text": "Preencher o formulário e ir ao próximo guichê."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Entenda “fill out” e “next window”.",
+      "explain": "“Fill out the form” é preencher o formulário; “next window” é o próximo guichê."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "O banheiro fica no segundo andar.",
+      "tokens": [
+        "second",
+        "restroom",
+        "the",
+        "on",
+        "floor",
+        "is",
+        "the"
+      ],
+      "answers": [
+        [
+          "the",
+          "restroom",
+          "is",
+          "on",
+          "the",
+          "second",
+          "floor"
+        ]
+      ],
+      "hint": "Use “on the second floor”.",
+      "explain": "A ordem é “The restroom is” + “on the second floor”."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "Preencha o formulário.",
+      "tokens": [
+        "the",
+        "out",
+        "fill",
+        "form"
+      ],
+      "answers": [
+        [
+          "fill",
+          "out",
+          "the",
+          "form"
+        ]
+      ],
+      "hint": "Comece com o verbo.",
+      "explain": "A instrução é “Fill out the form”."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Onde fica a prefeitura?",
+      "accepted": [
+        "Where is the city hall?",
+        "Where's the city hall?"
+      ],
+      "hint": "Use “where is” ou “where's”.",
+      "explain": "“City hall” é prefeitura."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "Você pode repetir isso?",
+      "accepted": [
+        "Could you repeat that?",
+        "Can you repeat that?",
+        "Could you repeat that, please?",
+        "Can you repeat that, please?",
+        "Could you please repeat that?",
+        "Can you please repeat that?"
+      ],
+      "hint": "Peça a repetição com educação.",
+      "explain": "“Could you repeat that?” é o pedido educado de repetição."
+    },
+    {
+      "id": "s09",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "post office",
+          "pt": "correios"
+        },
+        {
+          "target": "second floor",
+          "pt": "segundo andar"
+        },
+        {
+          "target": "next window",
+          "pt": "próximo guichê"
+        },
+        {
+          "target": "on your left",
+          "pt": "à sua esquerda"
+        },
+        {
+          "target": "fill out",
+          "pt": "preencher"
+        }
+      ],
+      "hint": "Ligue cada lugar ou instrução ao sentido.",
+      "explain": "Essas expressões aparecem ao localizar um serviço e seguir instruções."
+    },
+    {
+      "id": "s10",
+      "type": "speak",
+      "target": "Excuse me, where is the restroom? Is it on the second floor?",
+      "pt": "Com licença, onde fica o banheiro? Fica no segundo andar?",
+      "hint": "Pergunte onde fica e confirme o andar.",
+      "explain": "Você pergunta pelo banheiro e confirma se fica no segundo andar."
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Do endereço ao guichê",
+      "body": "Para achar um serviço, pergunte “Where is the post office?” ou “Is there a restroom near here?”. Depois siga a instrução: “Take the elevator to the second floor”, “Go to the next window”, “Fill out the form”."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Sons do atendimento",
+      "body": "Treine “restroom”, “elevator”, “form” e “window”. Em “restroom” e “window”, a força fica na primeira sílaba. Em “form”, o final é um “m” fechado, sem vogal depois."
+    }
+  ]
+}
