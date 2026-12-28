@@ -10,7 +10,7 @@ const dSubjects = new Set('i you he she it we they'.split(' '));
 const suffixes = new Map([
   ["'m", 'am'],
   ["'re", 'are'],
-  ["'ve", 'have'],
+  ["'ve", "'ve"],
   ["'ll", 'will'],
 ]);
 // Só contrações que existem: "I cann't", "I don't've" e "she've" continuam erradas.
@@ -35,16 +35,34 @@ const negatives = new Map([
 ]);
 
 const skipped = new Set(
-  'not already just never ever always also recently i you he she it we they'.split(' '),
+  'not already just never ever always also recently really finally only still both all i you he she it we they'.split(
+    ' ',
+  ),
 );
 const hasBefore = new Set(['been', 'got']);
-const hadBefore = new Set(['been', 'better']);
+// Particípios que não se confundem com o verbo na forma base, e os que se confundem.
+const participles = new Set(
+  `
+    been got gotten done gone made had seen said told found left lost met bought brought
+    thought taught caught built sent spent paid felt kept slept heard held stood understood
+    won begun drunk sung swum known grown shown flown thrown drawn worn eaten written taken
+    given driven broken chosen spoken forgotten fallen hidden ridden woken stolen beaten sold
+    sat led meant dreamt learnt agreed
+  `
+    .trim()
+    .split(/\s+/),
+);
+const samePast = new Set('come become run put cut read hit hurt let set cost shut'.split(' '));
+const notPast = new Set('bed red wed shed sled hundred'.split(' '));
+const isPast = (word: string) =>
+  participles.has(word) || (/[^e]ed$/.test(word) && !notPast.has(word));
 
 // Fim da frase ou da oração: "Yes, I'm." não vale por "Yes, I am.".
 const clauseEnd = /^(?:[^\p{L}\p{M}\p{N}]*$|["'”»)]* *[.,;:!?…])/u;
 
-// "'s" e "'d" viram uma só palavra: is e would, salvo antes de been, got ou better. Aceitar as
-// duas leituras aprovaria "She has 20 years old" no lugar de "She's 20 years old".
+// "'s" e "'d" viram uma só palavra: is e would, salvo antes de been, got, better ou particípio.
+// Aceitar as duas leituras aprovaria "She has 20 years old" no lugar de "She's 20 years old".
+// "'ve" só é have como auxiliar: "Can I've a sandwich?" continua errado.
 function expandEnglish(value: string): string[] {
   const text = value
     .normalize('NFC')
@@ -59,7 +77,7 @@ function expandEnglish(value: string): string[] {
       const at = word.lastIndexOf("'");
       const base = word.slice(0, at);
       const suffix = word.slice(at);
-      if (last && (sSubjects.has(base) || dSubjects.has(base))) break;
+      if (last && (suffix === "'ll" || sSubjects.has(base) || dSubjects.has(base))) break;
       if (suffix === "'s" && sSubjects.has(base)) tail.unshift(suffix);
       else if (suffix === "'d" && dSubjects.has(base)) tail.unshift(suffix);
       else if (word === "let's") tail.unshift('us');
@@ -82,10 +100,11 @@ function expandEnglish(value: string): string[] {
     expanded.push(...tail);
   }
   return expanded.map((word, i) => {
-    if (word !== "'s" && word !== "'d") return word;
+    if (word !== "'s" && word !== "'d" && word !== "'ve") return word;
     const next = expanded.slice(i + 1).find((item) => !skipped.has(item)) ?? '';
     if (word === "'s") return hasBefore.has(next) ? 'has' : 'is';
-    return hadBefore.has(next) ? 'had' : 'would';
+    if (word === "'d") return next === 'better' || isPast(next) ? 'had' : 'would';
+    return next === '' || isPast(next) || samePast.has(next) ? 'have' : word;
   });
 }
 

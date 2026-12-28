@@ -30,7 +30,7 @@ private fun verdict(ok: Boolean) = if (ok) Grade.CORRECT else Grade.INCORRECT
 private val englishWord = Regex("""[\p{L}\p{M}\p{N}]+(?:'[\p{L}\p{M}\p{N}]+)*""")
 private val sSubjects = setOf("it", "he", "she", "that", "there", "here", "what", "where", "who", "how")
 private val dSubjects = setOf("i", "you", "he", "she", "it", "we", "they")
-private val suffixes = mapOf("'m" to "am", "'re" to "are", "'ve" to "have", "'ll" to "will")
+private val suffixes = mapOf("'m" to "am", "'re" to "are", "'ve" to "'ve", "'ll" to "will")
 
 // Só contrações que existem: "I cann't", "I don't've" e "she've" continuam erradas.
 private val bases = mapOf(
@@ -47,17 +47,33 @@ private val negatives = listOf(
 ).associateBy { "${it}n't" } + mapOf("can't" to "can", "won't" to "will")
 
 private val skipped = setOf(
-    "not", "already", "just", "never", "ever", "always", "also", "recently",
-    "i", "you", "he", "she", "it", "we", "they",
+    "not", "already", "just", "never", "ever", "always", "also", "recently", "really",
+    "finally", "only", "still", "both", "all", "i", "you", "he", "she", "it", "we", "they",
 )
 private val hasBefore = setOf("been", "got")
-private val hadBefore = setOf("been", "better")
+
+// Particípios que não se confundem com o verbo na forma base, e os que se confundem.
+private val participles = setOf(
+    "been", "got", "gotten", "done", "gone", "made", "had", "seen", "said", "told", "found", "left",
+    "lost", "met", "bought", "brought", "thought", "taught", "caught", "built", "sent", "spent",
+    "paid", "felt", "kept", "slept", "heard", "held", "stood", "understood", "won", "begun",
+    "drunk", "sung", "swum", "known", "grown", "shown", "flown", "thrown", "drawn", "worn", "eaten",
+    "written", "taken", "given", "driven", "broken", "chosen", "spoken", "forgotten", "fallen",
+    "hidden", "ridden", "woken", "stolen", "beaten", "sold", "sat", "led", "meant", "dreamt",
+    "learnt", "agreed",
+)
+private val samePast = setOf("come", "become", "run", "put", "cut", "read", "hit", "hurt", "let", "set", "cost", "shut")
+private val notPast = setOf("bed", "red", "wed", "shed", "sled", "hundred")
+private val regularPast = Regex("[^e]ed$")
+private fun isPast(word: String) =
+    word in participles || (regularPast.containsMatchIn(word) && word !in notPast)
 
 // Fim da frase ou da oração: "Yes, I'm." não vale por "Yes, I am.".
 private val clauseEnd = Regex("""^(?:[^\p{L}\p{M}\p{N}]*$|["'”»)]* *[.,;:!?…])""")
 
-// "'s" e "'d" viram uma só palavra: is e would, salvo antes de been, got ou better. Aceitar as
-// duas leituras aprovaria "She has 20 years old" no lugar de "She's 20 years old".
+// "'s" e "'d" viram uma só palavra: is e would, salvo antes de been, got, better ou particípio.
+// Aceitar as duas leituras aprovaria "She has 20 years old" no lugar de "She's 20 years old".
+// "'ve" só é have como auxiliar: "Can I've a sandwich?" continua errado.
 private fun expandEnglish(value: String): List<String> {
     val text = Normalizer.normalize(value, Normalizer.Form.NFC).lowercase()
         .replace(apostrophes, "'")
@@ -70,7 +86,7 @@ private fun expandEnglish(value: String): List<String> {
             val at = word.lastIndexOf('\'')
             val base = word.substring(0, at)
             val suffix = word.substring(at)
-            if (last && (base in sSubjects || base in dSubjects)) break
+            if (last && (suffix == "'ll" || base in sSubjects || base in dSubjects)) break
             when {
                 suffix == "'s" && base in sSubjects -> tail.add(0, suffix)
                 suffix == "'d" && base in dSubjects -> tail.add(0, suffix)
@@ -99,10 +115,11 @@ private fun expandEnglish(value: String): List<String> {
         expanded.addAll(tail)
     }
     return expanded.mapIndexed { i, word ->
-        fun next() = expanded.drop(i + 1).firstOrNull { it !in skipped }
+        fun next() = expanded.drop(i + 1).firstOrNull { it !in skipped }.orEmpty()
         when (word) {
             "'s" -> if (next() in hasBefore) "has" else "is"
-            "'d" -> if (next() in hadBefore) "had" else "would"
+            "'d" -> next().let { if (it == "better" || isPast(it)) "had" else "would" }
+            "'ve" -> next().let { if (it.isEmpty() || isPast(it) || it in samePast) "have" else word }
             else -> word
         }
     }
