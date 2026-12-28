@@ -1,0 +1,365 @@
+{
+  "id": "en-es-b1-u02-l04",
+  "unitId": "en-es-b1-u02",
+  "order": 4,
+  "title": "Misión: elegir a la candidata",
+  "goal": "Comparar dos candidatos en una entrevista con su trayectoria, sus puntos fuertes y sus debilidades.",
+  "minutes": 9,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "en-es-b1u02-resume",
+      "target": "resume",
+      "pt": "currículum",
+      "example": "I sent my resume to three companies.",
+      "examplePt": "Envié mi currículum a tres empresas."
+    },
+    {
+      "id": "en-es-b1u02-apply-for",
+      "target": "apply for",
+      "pt": "postularse a, solicitar",
+      "example": "I applied for a job at a small design studio.",
+      "examplePt": "Me postulé a un trabajo en un estudio de diseño pequeño."
+    },
+    {
+      "id": "en-es-b1u02-strengths",
+      "target": "strengths",
+      "pt": "fortalezas, puntos fuertes",
+      "example": "Her main strengths are patience and teamwork.",
+      "examplePt": "Sus principales fortalezas son la paciencia y el trabajo en equipo."
+    },
+    {
+      "id": "en-es-b1u02-salary",
+      "target": "salary",
+      "pt": "salario",
+      "example": "The salary is good, but the work is hard.",
+      "examplePt": "El salario es bueno, pero el trabajo es duro."
+    },
+    {
+      "id": "en-es-b1u02-weakness",
+      "target": "weakness",
+      "pt": "debilidad, punto débil",
+      "example": "My main weakness is public speaking.",
+      "examplePt": "Mi principal debilidad es hablar en público."
+    },
+    {
+      "id": "en-es-b1u02-reliable",
+      "target": "reliable",
+      "pt": "confiable",
+      "example": "I'm reliable and I always finish my tasks on time.",
+      "examplePt": "Soy confiable y siempre termino mis tareas a tiempo."
+    },
+    {
+      "id": "en-es-b1u02-hardworking",
+      "target": "hardworking",
+      "pt": "trabajador, dedicado",
+      "example": "She is hardworking and never arrives late.",
+      "examplePt": "Ella es trabajadora y nunca llega tarde."
+    },
+    {
+      "id": "en-es-b1u02-willing-to-learn",
+      "target": "willing to learn",
+      "pt": "con ganas de aprender",
+      "example": "I'm proactive and willing to learn.",
+      "examplePt": "Soy proactiva y tengo ganas de aprender."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Jorge",
+          "target": "Patricia, how did the interviews go this morning?",
+          "pt": "Patricia, ¿cómo salieron las entrevistas esta mañana?"
+        },
+        {
+          "speaker": "Patricia",
+          "target": "Very well. Both candidates sent their resumes and have applied for the sales position.",
+          "pt": "Muy bien. Ambos candidatos enviaron sus currículums y se han postulado al puesto de ventas."
+        },
+        {
+          "speaker": "Jorge",
+          "target": "What are Sofía's strengths?",
+          "pt": "¿Cuáles son las fortalezas de Sofía?"
+        },
+        {
+          "speaker": "Patricia",
+          "target": "She has worked in sales for six years, and she's reliable and proactive.",
+          "pt": "Ha trabajado en ventas durante seis años, y es confiable y proactiva."
+        },
+        {
+          "speaker": "Jorge",
+          "target": "Does she have any weakness?",
+          "pt": "¿Tiene alguna debilidad?"
+        },
+        {
+          "speaker": "Patricia",
+          "target": "She speaks a little fast when she's nervous, but she's willing to learn and she's taking a course.",
+          "pt": "Habla un poco rápido cuando está nerviosa, pero tiene ganas de aprender y está tomando un curso."
+        },
+        {
+          "speaker": "Jorge",
+          "target": "And what about Marco?",
+          "pt": "¿Y qué me dices de Marco?"
+        },
+        {
+          "speaker": "Patricia",
+          "target": "He's hardworking and has a degree in business, but he has no experience in sales.",
+          "pt": "Es trabajador y tiene un título en administración, pero no tiene experiencia en ventas."
+        },
+        {
+          "speaker": "Jorge",
+          "target": "So who do you think we should hire?",
+          "pt": "¿Entonces a quién crees que deberíamos contratar?"
+        },
+        {
+          "speaker": "Patricia",
+          "target": "Sofía wants a higher salary, but she has more experience, so I think we should hire her.",
+          "pt": "Sofía quiere un salario más alto, pero tiene más experiencia, así que creo que deberíamos contratarla."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Sofía has worked in sales for six years and is reliable and proactive. She speaks a little fast when she is nervous, but she is taking a course. Marco has a degree in business, but he has no experience in sales.",
+      "prompt": "¿Por qué prefieren a Sofía para el puesto de ventas?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Porque tiene seis años en ventas y es confiable y proactiva."
+        },
+        {
+          "id": "b",
+          "text": "Porque tiene un título en administración y mucha experiencia en ventas."
+        },
+        {
+          "id": "c",
+          "text": "Porque habla despacio y no necesita capacitación."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha la experiencia de Sofía y sus cualidades.",
+      "explain": "«Has worked in sales for six years» y «reliable and proactive» describen la experiencia y las cualidades de Sofía; Marco es el que tiene el título en administración."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "¿Qué debilidad tiene Sofía?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No tiene experiencia en ventas."
+        },
+        {
+          "id": "b",
+          "text": "No quiere aprender."
+        },
+        {
+          "id": "c",
+          "text": "Habla un poco rápido cuando está nerviosa."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Busca lo que dice Patricia cuando Jorge pregunta por su debilidad.",
+      "explain": "Patricia dice que Sofía «speaks a little fast when she's nervous»; no es falta de experiencia ni falta de ganas de aprender."
+    },
+    {
+      "id": "s04",
+      "type": "order",
+      "pt": "Ella ha trabajado en ventas durante seis años y es confiable y proactiva.",
+      "tokens": ["proactive", "sales", "she", "years", "and", "has", "reliable", "six", "in", "she", "is", "worked", "for", "and"],
+      "answers": [
+        ["she", "has", "worked", "in", "sales", "for", "six", "years", "and", "she", "is", "reliable", "and", "proactive"],
+        ["she", "is", "reliable", "and", "proactive", "and", "she", "has", "worked", "in", "sales", "for", "six", "years"],
+        ["she", "has", "worked", "for", "six", "years", "in", "sales", "and", "she", "is", "reliable", "and", "proactive"],
+        ["she", "is", "reliable", "and", "proactive", "and", "she", "has", "worked", "for", "six", "years", "in", "sales"]
+      ],
+      "hint": "Puedes empezar por la experiencia o por las cualidades; une las ideas con «and».",
+      "explain": "«Has worked in sales for six years» es ha trabajado en ventas seis años y «reliable and proactive» es confiable y proactiva."
+    },
+    {
+      "id": "s05",
+      "type": "type",
+      "pt": "Sofía quiere un salario más alto, pero tiene más experiencia.",
+      "accepted": [
+        "Sofía wants a higher salary, but she has more experience.",
+        "Sofia wants a higher salary, but she has more experience.",
+        "Sofía wants a higher salary, but she's got more experience.",
+        "Sofia wants a higher salary, but she's got more experience.",
+        "Sofía wants a higher salary, but she has got more experience.",
+        "Sofia wants a higher salary, but she has got more experience.",
+        "Sofía wants a better salary, but she has more experience.",
+        "Sofia wants a better salary, but she has more experience.",
+        "Sofía wants a better salary, but she's got more experience.",
+        "Sofia wants a better salary, but she's got more experience.",
+        "Sofía wants a better salary, but she has got more experience.",
+        "Sofia wants a better salary, but she has got more experience.",
+        "Sofía would like a higher salary, but she has more experience.",
+        "Sofia would like a higher salary, but she has more experience.",
+        "Sofía would like a higher salary, but she's got more experience.",
+        "Sofia would like a higher salary, but she's got more experience.",
+        "Sofía would like a higher salary, but she has got more experience.",
+        "Sofia would like a higher salary, but she has got more experience.",
+        "Sofía would like a better salary, but she has more experience.",
+        "Sofia would like a better salary, but she has more experience.",
+        "Sofía would like a better salary, but she's got more experience.",
+        "Sofia would like a better salary, but she's got more experience.",
+        "Sofía would like a better salary, but she has got more experience.",
+        "Sofia would like a better salary, but she has got more experience."
+      ],
+      "hint": "Contrasta con «but» lo que pide Sofía y lo que tiene a su favor.",
+      "explain": "«Higher salary» es un salario más alto y «more experience» es más experiencia; «but» marca el contraste."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Repaso: trayectoria y puntos fuertes",
+      "body": "Repasa tu trayectoria con present perfect: «She has worked in sales for six years», «have applied for the sales position». Describe puntos fuertes y débiles con «reliable and proactive», «hardworking», «willing to learn» y «weakness»."
+    },
+    {
+      "id": "s07",
+      "type": "choose",
+      "prompt": "¿Qué significa «She's willing to learn»?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ella se niega a aprender."
+        },
+        {
+          "id": "b",
+          "text": "Ella tiene ganas de aprender."
+        },
+        {
+          "id": "c",
+          "text": "Ella ya lo sabe todo."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Piensa en una actitud positiva frente a lo nuevo.",
+      "explain": "«She's willing to learn» es ella tiene ganas de aprender; «willing» muestra disposición."
+    },
+    {
+      "id": "s08",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "resume",
+          "pt": "currículum"
+        },
+        {
+          "target": "apply for",
+          "pt": "postularse a"
+        },
+        {
+          "target": "strengths",
+          "pt": "fortalezas"
+        },
+        {
+          "target": "weakness",
+          "pt": "debilidad"
+        },
+        {
+          "target": "willing to learn",
+          "pt": "con ganas de aprender"
+        }
+      ],
+      "hint": "Relaciona las palabras de la entrevista y el perfil del candidato.",
+      "explain": "Estas palabras aparecen al presentar la trayectoria y los puntos fuertes en una entrevista."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Sofía has applied for the sales position and has worked in sales for six years. Marco has a degree in business, but he has no experience in sales, so we want to hire Sofía.",
+      "prompt": "¿Qué decisión tomaron Patricia y Jorge?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Contratar a Marco por su título."
+        },
+        {
+          "id": "b",
+          "text": "Buscar más candidatos."
+        },
+        {
+          "id": "c",
+          "text": "Contratar a Sofía por su experiencia en ventas."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Escucha la última parte con «so we want to».",
+      "explain": "«We want to hire Sofía» es queremos contratar a Sofía, y «no experience in sales» describe a Marco."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Completa el resumen de la entrevista: «Both candidates have ___ for the sales position.»",
+      "options": [
+        {
+          "id": "a",
+          "text": "applied"
+        },
+        {
+          "id": "b",
+          "text": "apply"
+        },
+        {
+          "id": "c",
+          "text": "applying"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Después de «have» necesitas el participio del verbo.",
+      "explain": "Con «have» se usa el participio: «have applied». El present perfect describe una acción que ya ocurrió y es relevante para la decisión."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "Ambos candidatos se han postulado al puesto de ventas.",
+      "tokens": ["position", "have", "both", "for", "applied", "sales", "candidates", "the"],
+      "answers": [
+        ["both", "candidates", "have", "applied", "for", "the", "sales", "position"]
+      ],
+      "hint": "Empieza mencionando a los dos candidatos y usa el auxiliar del present perfect.",
+      "explain": "«Have applied» es present perfect y «for the sales position» indica el puesto."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Marco tiene un título en administración, pero no tiene experiencia en ventas.",
+      "accepted": [
+        "Marco has a degree in business, but he has no experience in sales.",
+        "Marco has a degree in business, but he doesn't have experience in sales.",
+        "Marco has a degree in business, but he doesn't have any experience in sales.",
+        "Marco has a degree in business, but he has no sales experience.",
+        "Marco has a degree in business, but he doesn't have sales experience.",
+        "Marco has a degree in business, but he doesn't have any sales experience.",
+        "Marco has a business degree, but he has no experience in sales.",
+        "Marco has a business degree, but he doesn't have experience in sales.",
+        "Marco has a business degree, but he doesn't have any experience in sales.",
+        "Marco has a business degree, but he has no sales experience.",
+        "Marco has a business degree, but he doesn't have sales experience.",
+        "Marco has a business degree, but he doesn't have any sales experience.",
+        "Marco has a degree in business administration, but he has no experience in sales.",
+        "Marco has a degree in business administration, but he doesn't have experience in sales.",
+        "Marco has a degree in business administration, but he doesn't have any experience in sales.",
+        "Marco has a degree in business administration, but he has no sales experience.",
+        "Marco has a degree in business administration, but he doesn't have sales experience.",
+        "Marco has a degree in business administration, but he doesn't have any sales experience."
+      ],
+      "hint": "Menciona el título de Marco y contrasta con «but» su falta de experiencia.",
+      "explain": "«Degree in business» es título en administración, «has no experience» es no tiene experiencia y «but» marca el contraste."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Sofía has applied for the sales position, and she has worked in sales for six years, so she is reliable and proactive. Her weakness is that she speaks a little fast, but she is willing to learn and she is taking a course.",
+      "pt": "Sofía se ha postulado al puesto de ventas y ha trabajado en ventas durante seis años, así que es confiable y proactiva. Su debilidad es que habla un poco rápido, pero tiene ganas de aprender y está tomando un curso.",
+      "hint": "Resume a Sofía: su trayectoria, sus puntos fuertes, una debilidad y lo que hace para mejorarla.",
+      "explain": "Usas «has applied for», «has worked in sales for six years», «reliable», «weakness» y «willing to learn» para presentar a la candidata."
+    }
+  ]
+}
