@@ -1,3 +1,5 @@
+import { courseTitle } from '../pages/levels.ts';
+import { copy } from '../language/messages/pages.ts';
 import { Link } from 'react-router';
 import { api } from '../api/client.ts';
 import { useResource } from '../api/useResource.ts';
@@ -18,20 +20,20 @@ export function Languages() {
       : [];
   return (
     <Page narrow nav={false}>
-      <Title>O que você quer aprender?</Title>
+      <Title>{copy().oQueVoceQuerAprender}</Title>
       {resource.status === 'loading' ? (
-        <p role="status">Carregando…</p>
+        <p role="status">{copy().carregando}</p>
       ) : resource.status === 'failed' ? (
         <Failure kind={resource.kind} retry={retry} />
       ) : (
         <>
           <div className="speech">
             <Flui pose="acenando" />
-            <div className="bubble">Você pode trocar quando quiser.</div>
+            <div className="bubble">{copy().vocePodeTrocarQuandoQuiser}</div>
           </div>
           {courses.map((course) => (
             <Link key={course.id} className="btn" to={`/curso/${course.id}`}>
-              {course.title}
+              {courseTitle(course)}
             </Link>
           ))}
         </>

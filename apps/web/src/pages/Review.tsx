@@ -1,3 +1,4 @@
+import { copy } from '../language/messages/pages.ts';
 import type { CourseDetail, CourseId, ReviewItem } from '@fluengo/contracts';
 import { localDay } from '@fluengo/learning';
 import { useEffect, useRef, useState } from 'react';
@@ -76,7 +77,7 @@ function Review({ course, detail }: { course: CourseId; detail: CourseDetail }) 
   const { screen, renewed, onClick } = useDailyRenewal(load);
   return (
     <Page narrow>
-      <h1 className="sr-only">Revisão do dia</h1>
+      <h1 className="sr-only">{copy().revisaoDoDia}</h1>
       <Loaded resource={resource} retry={retry}>
         {(first) => (
           <div ref={screen} onClick={onClick}>

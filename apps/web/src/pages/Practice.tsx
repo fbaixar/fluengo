@@ -1,3 +1,5 @@
+import { courseTitle } from '../pages/levels.ts';
+import { copy } from '../language/messages/pages.ts';
 import { Link } from 'react-router';
 import { Icon } from '../ui/Icon.tsx';
 import { Page } from '../ui/Page.tsx';
@@ -8,15 +10,16 @@ export default function Practice() {
   return (
     <WithCourse>
       {(course, detail) => (
-        <Page narrow action={<CourseSwitch course={course} title={detail.course.title} />}>
-          <Title>Praticar</Title>
+        <Page narrow action={<CourseSwitch course={course} title={courseTitle(detail.course)} />}>
+          <Title>{copy().praticar}</Title>
           <div className="list">
             <Link to="/praticar/revisao">
               <div className="badge">
                 <Icon name="praticar" />
               </div>
               <span>
-                Revisão do dia<p>Relembre as palavras na hora certa.</p>
+                {copy().revisaoDoDia}
+                <p>{copy().relembreAsPalavrasNaHoraCerta}</p>
               </span>
               <Icon name="arrow" />
             </Link>
@@ -25,7 +28,8 @@ export default function Practice() {
                 <Icon name="voz" />
               </div>
               <span>
-                Ligar pares<p>Um jogo com o que você já estudou.</p>
+                {copy().ligarPares}
+                <p>{copy().umJogoComOQueVoce}</p>
               </span>
               <Icon name="arrow" />
             </Link>
@@ -34,7 +38,8 @@ export default function Practice() {
                 <Icon name="trilha" />
               </div>
               <span>
-                Teste de nível<p>Opcional, para escolher por onde começar.</p>
+                {copy().testeDeNivel}
+                <p>{copy().opcionalParaEscolherPorOndeComecar}</p>
               </span>
               <Icon name="arrow" />
             </Link>

@@ -1,5 +1,6 @@
+import { uiLocale } from '../language/locale.ts';
 import type { FluiStage, ShopCategory } from '@fluengo/contracts';
-import { shopCatalog } from '@fluengo/learning';
+import { shopCatalogFor } from '@fluengo/learning';
 import type { ReactNode } from 'react';
 import './flui.css';
 import { itemArtById } from './itemArt.tsx';
@@ -14,7 +15,7 @@ export interface CompanionProps {
   className?: string;
 }
 
-const catalogById = new Map(shopCatalog.map((item) => [item.id, item]));
+const catalogItem = (id: string) => shopCatalogFor(uiLocale()).find((item) => item.id === id);
 
 /** Encaixes do SVG de 230 × 206, iguais aos do protótipo aprovado. */
 const anchors: Record<ShopCategory, readonly [number, number]> = {
@@ -37,11 +38,11 @@ export function Companion({ stage, wearing = {}, food = null, className }: Compa
   const placed: Partial<Record<ShopCategory, string>> = {};
   for (const itemId of Object.values(wearing)) {
     if (!itemId) continue;
-    const item = catalogById.get(itemId);
+    const item = catalogItem(itemId);
     if (item) placed[item.category] = itemId;
   }
   if (food) {
-    const item = catalogById.get(food);
+    const item = catalogItem(food);
     if (item?.category === 'comida') placed.comida = food;
   }
 

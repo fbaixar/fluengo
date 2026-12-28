@@ -1,3 +1,5 @@
+import { courseTitle } from '../pages/levels.ts';
+import { copy } from '../language/messages/pages.ts';
 // A Trilha: a floresta do curso, com o filhote de quem estuda na lição atual.
 import {
   courseIdSchema,
@@ -63,11 +65,11 @@ function Trail({
     [detail, source],
   );
   useEffect(() => {
-    document.title = 'Trilha · Fluengo';
+    document.title = copy().trilhaFluengo;
     if (arrived) document.querySelector<HTMLElement>('main h1')?.focus({ preventScroll: true });
   }, []);
 
-  if (detail.units.length === 0) return <Title>Ainda não há lições neste curso</Title>;
+  if (detail.units.length === 0) return <Title>{copy().aindaNaoHaLicoesNesteCurso}</Title>;
   return (
     <>
       <ForestMap
@@ -79,7 +81,7 @@ function Trail({
       />
       <div className="after-forest">
         <Link className="link" to={`/nivel/${course}`}>
-          Já sabe um pouco? Fazer o teste de nível
+          {copy().jaSabeUmPoucoFazerO}
         </Link>
       </div>
     </>
@@ -107,7 +109,7 @@ function CourseContent({ detail, onNamed }: { detail: CourseDetail; onNamed: () 
     <Page
       className="forest-page"
       onNamed={onNamed}
-      action={<CourseSwitch course={id} title={detail.course.title} />}
+      action={<CourseSwitch course={id} title={courseTitle(detail.course)} />}
     >
       {resource.status === 'loading' ? (
         <Loading />
@@ -117,9 +119,9 @@ function CourseContent({ detail, onNamed }: { detail: CourseDetail; onNamed: () 
         <>
           {!data!.done && (
             <p className="banner" role="alert">
-              Não deu para carregar o seu progresso.{' '}
+              {copy().naoDeuParaCarregarOSeu}{' '}
               <button type="button" className="link" onClick={() => void refresh()}>
-                Tentar de novo
+                {copy().tentarDeNovo}
               </button>
             </p>
           )}
