@@ -8,9 +8,12 @@ Curso gratuito de **inglês** e **espanhol colombiano** para brasileiros, no sit
 **Fora desta versão:** publicação em VPS ou Play Store, pagamentos, importação de contas antigas, níveis A2 em diante, chat com IA.
 
 ## Abordagens consideradas
-1. **Site React + app Capacitor (escolhida):** uma interface para os dois, bom uso do trabalho visual, APK real.
-2. React Native: mais nativo, porém duas interfaces para manter.
-3. Só PWA: mais simples, mas não atende ao pedido de app Android.
+1. **Site React + app Android nativo (escolhida em 2026-12-27):** Kotlin e Jetpack Compose, com desenho próprio para Android, rápido e leve. O que o app repete das regras é provado contra casos gerados do TypeScript (`docs/android.md`).
+2. Capacitor (escolha anterior, descartada pelo dono): o site dentro de um WebView não é um aplicativo feito para Android.
+3. React Native: segunda interface sem o ganho do nativo.
+4. Só PWA: não atende ao pedido de app Android.
+
+**Rust:** sem Rust nesta parte. O peso do app está em desenhar na tela e em rede, que o Compose já resolve com código nativo; Rust traria o NDK e uma ponte a mais sem ganho medido. Rever se houver processamento pesado no aparelho, como transcrição de voz local.
 
 ## Arquitetura
 Monorepo com npm workspaces, TypeScript estrito, Node 26, ES modules.
@@ -21,7 +24,7 @@ Monorepo com npm workspaces, TypeScript estrito, Node 26, ES modules.
 | `packages/learning` | Regras puras: correção, XP, revisão espaçada, teste de nível. Sem rede nem banco |
 | `apps/api` | Fastify 5, Drizzle ORM. PostgreSQL em produção; PGlite no desenvolvimento e nos testes locais |
 | `apps/web` | React 19, Vite, React Router, PWA |
-| `apps/mobile` | Capacitor sobre a build de `apps/web`, com URL da API configurável |
+| `apps/android` | Aplicativo nativo em Kotlin e Compose, projeto Gradle próprio; só funciona com internet |
 | `content` | Lições, histórias e teste de nível em JSON |
 | `brand` | Arquivos originais da marca |
 | `infra` | Dockerfile, Compose, Caddy, backup e restauração para VPS Linux |
