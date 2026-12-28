@@ -12,7 +12,7 @@
       "target": "mediator",
       "pt": "mediador, mediadora",
       "example": "The mediator listened to both sides before suggesting a solution.",
-      "examplePt": "O mediador ouviu os dois lados antes de sugerir uma solução."
+      "examplePt": "A mediadora ouviu os dois lados antes de sugerir uma solução."
     },
     {
       "id": "en-b2u15-conflict",
@@ -98,7 +98,7 @@
       "type": "tip",
       "kind": "gramatica",
       "title": "Provided that e as long as",
-      "body": "Use “provided that” para dizer a condição de um acordo: “The café will close earlier, provided that the city creates a loading zone”. “As long as” tem o mesmo sentido. Depois de “provided that” vem uma oração com sujeito e verbo, não um substantivo sozinho."
+      "body": "Use “provided that” para dizer a condição: “The store owner will ask the drivers to arrive before nine, provided that the city creates a loading zone”. “As long as” tem o mesmo sentido. Depois de “provided that” vem uma oração com sujeito e verbo, não um substantivo sozinho."
     },
     {
       "id": "s06",
@@ -167,7 +167,7 @@
       "id": "s08",
       "type": "listen",
       "target": "At the first meeting about the café, the mediator listened to the store owner and the residents. The residents said the delivery trucks block the street during business hours. The owner said he could ask drivers to arrive before nine if the city creates a new loading zone. Both sides agreed to discuss a proposal on Friday.",
-      "prompt": "O que o dono do café disse que poderia fazer?",
+      "prompt": "O que o dono da loja disse que poderia fazer?",
       "options": [
         {
           "id": "a",
@@ -184,12 +184,12 @@
       ],
       "answerId": "a",
       "hint": "Ouça a frase do dono com “could ask” e “if”.",
-      "explain": "O áudio diz que ele poderia pedir aos motoristas que chegassem antes das nove se a cidade criasse uma nova área de carga e descarga."
+      "explain": "O áudio diz que ele poderia pedir aos motoristas que chegassem antes das nove se a prefeitura criasse uma nova área de carga e descarga."
     },
     {
       "id": "s09",
       "type": "choose",
-      "prompt": "O café aceita fechar a área externa às dez com uma condição. Complete: “The café will close the outdoor area at ten, ___ the city creates a loading zone.”",
+      "prompt": "O dono da loja pede aos motoristas que cheguem antes das nove com uma condição. Complete: “The store owner will ask the drivers to arrive before nine, ___ the city creates a loading zone.”",
       "options": [
         {
           "id": "a",
@@ -255,33 +255,41 @@
     {
       "id": "s12",
       "type": "order",
-      "pt": "O dono do café aceita fechar mais cedo, desde que a cidade crie uma área de carga e descarga.",
+      "pt": "O dono da loja poderia pedir aos motoristas que chegassem antes das nove, desde que a prefeitura crie uma área de carga e descarga.",
       "tokens": [
         "zone",
         "the",
+        "could",
         "provided",
+        "drivers",
         "owner",
-        "earlier",
+        "nine",
         "a",
         "city",
         "store",
         "that",
         "loading",
-        "creates",
-        "close",
+        "arrive",
+        "ask",
+        "to",
         "the",
-        "agrees",
-        "to"
+        "before",
+        "creates",
+        "the"
       ],
       "answers": [
         [
           "the",
           "store",
           "owner",
-          "agrees",
+          "could",
+          "ask",
+          "the",
+          "drivers",
           "to",
-          "close",
-          "earlier",
+          "arrive",
+          "before",
+          "nine",
           "provided",
           "that",
           "the",
@@ -303,19 +311,23 @@
           "the",
           "store",
           "owner",
-          "agrees",
+          "could",
+          "ask",
+          "the",
+          "drivers",
           "to",
-          "close",
-          "earlier"
+          "arrive",
+          "before",
+          "nine"
         ]
       ],
       "hint": "Você pode começar pelo sujeito ou pela condição com “provided that”.",
-      "explain": "As duas ordens são aceitas: “The store owner agrees..., provided that...” e “Provided that the city creates..., the store owner agrees...”."
+      "explain": "As duas ordens são aceitas: “The store owner could ask the drivers to arrive before nine, provided that the city creates a loading zone” e “Provided that the city creates a loading zone, the store owner could ask the drivers to arrive before nine”."
     },
     {
       "id": "s13",
       "type": "type",
-      "pt": "Embora o café seja popular, alguns moradores ainda reclamam. O mediador quer um acordo que seja justo.",
+      "pt": "Embora o café seja popular, alguns moradores ainda reclamam. A mediadora quer um acordo que seja justo.",
       "accepted": [
         "Although the café is popular, some residents still complain. The mediator wants an agreement that is fair.",
         "Although the café is popular, some residents still complain. The mediator wants an agreement which is fair.",
