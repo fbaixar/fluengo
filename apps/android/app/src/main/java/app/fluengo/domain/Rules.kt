@@ -1,0 +1,185 @@
+// O que o aparelho repete de packages/learning. Cada função é provada contra
+// apps/android/parity/cases.json; mude os dois lados juntos.
+package app.fluengo.domain
+
+import java.text.Normalizer
+import kotlinx.serialization.Serializable
+
+private val apostrophes = Regex("['’‘`´]")
+private val separators = Regex("[^\\p{L}\\p{M}\\p{N}]+")
+private val marks = Regex("\\p{M}")
+
+fun normalize(value: String): String =
+    Normalizer.normalize(value, Normalizer.Form.NFC)
+        .lowercase()
+        .replace(apostrophes, "")
+        .replace(separators, " ")
+        .trim()
+
+fun stripAccents(value: String): String =
+    Normalizer.normalize(value, Normalizer.Form.NFD).replace(marks, "")
+
+enum class Grade {
+    CORRECT, ACCENT, INCORRECT, SKIPPED;
+
+    val wire = name.lowercase()
+}
+
+private fun verdict(ok: Boolean) = if (ok) Grade.CORRECT else Grade.INCORRECT
+
+private fun gradeText(answer: String, accepted: List<String>): Grade {
+    val given = normalize(answer)
+    if (given.isEmpty()) return Grade.INCORRECT
+    if (accepted.any { normalize(it) == given }) return Grade.CORRECT
+    val plain = stripAccents(given)
+    return if (accepted.any { stripAccents(normalize(it)) == plain }) Grade.ACCENT else Grade.INCORRECT
+}
+
+/** Cada peça só pode ser usada quantas vezes aparece; a sequência é comparada peça a peça. */
+private fun gradeOrder(step: Step.Order, given: List<String>): Grade {
+    val left = step.tokens.toMutableList()
+    for (token in given) if (!left.remove(token)) return Grade.INCORRECT
+    fun matches(key: (String) -> String) =
+        step.answers.any { answer -> answer.map(key) == given.map(key) }
+    if (matches(::normalize)) return Grade.CORRECT
+    return if (matches { stripAccents(normalize(it)) }) Grade.ACCENT else Grade.INCORRECT
+}
+
+/**
+ * A fala com transcrição não é corrigida aqui: quem decide é a API (`POST /grade/speech`),
+ * que sabe ler números, horas e preços.
+ */
+fun gradeStep(step: Step, answer: Answer): Grade = when {
+    step is Step.Choose && answer is Answer.Choose -> verdict(answer.optionId == step.answerId)
+    step is Step.Listen && answer is Answer.Listen -> verdict(answer.optionId == step.answerId)
+    step is Step.Order && answer is Answer.Order -> gradeOrder(step, answer.tokens)
+    step is Step.Typing && answer is Answer.Typing -> gradeText(answer.text, step.accepted)
+    step is Step.Match && answer is Answer.Match ->
+        verdict(answer.pairs.size == step.pairs.size && answer.pairs.toSet().containsAll(step.pairs))
+    step is Step.Speak && answer is Answer.Speak && answer.skipped == true -> Grade.SKIPPED
+    else -> throw IllegalArgumentException("Resposta que não serve para o passo.")
+}
+
+// Andamento da lição: pista, nova tentativa, erros que voltam no fim e retomada.
+
+const val LESSON_ATTEMPTS = 2
+private const val LESSON_RETURNS = 1
+
+@Serializable
+data class StepRecord(
+    val errors: Int = 0,
+    val returns: Int = 0,
+    val solved: Boolean = false,
+    val skipped: Boolean = false,
+)
+
+@Serializable
+data class Session(
+    val lessonId: String,
+    val lessonVersion: String,
+    val queue: List<String>,
+    val attempts: Int,
+    val records: Map<String, StepRecord>,
+)
+
+enum class Submission {
+    CORRECT, ACCENT, INCORRECT, SKIPPED, SEEN;
+
+    companion object {
+        fun of(wire: String) = valueOf(wire.uppercase())
+        fun of(grade: Grade) = valueOf(grade.name)
+    }
+}
+
+enum class Feedback {
+    CORRECT, ACCENT, SKIPPED, SEEN, HINT, EXPLAIN, IGNORED;
+
+    val wire = name.lowercase()
+    val right get() = this == CORRECT || this == ACCENT
+}
+
+data class Turn(val session: Session, val feedback: Feedback)
+
+fun startSession(lesson: Lesson, version: String) =
+    Session(lesson.id, version, lesson.steps.map { it.id }, 0, emptyMap())
+
+/** Recomeça se o salvo não for desta lição e versão. */
+fun resumeSession(lesson: Lesson, version: String, saved: Session?): Session {
+    val ids = lesson.steps.map { it.id }.toSet()
+    return if (saved != null && saved.lessonId == lesson.id && saved.lessonVersion == version &&
+        ids.containsAll(saved.queue)
+    ) saved else startSession(lesson, version)
+}
+
+fun currentStep(lesson: Lesson, session: Session): Step? =
+    lesson.steps.firstOrNull { it.id == session.queue.firstOrNull() }
+
+/** `stepId` evita que um toque duplo responda o passo seguinte. */
+fun submit(lesson: Lesson, session: Session, stepId: String, grade: Submission): Turn {
+    val step = currentStep(lesson, session)
+    if (step == null || step.id != stepId) return Turn(session, Feedback.IGNORED)
+    val fits = if (step.isExercise) {
+        grade != Submission.SEEN && (grade != Submission.SKIPPED || step is Step.Speak)
+    } else {
+        grade == Submission.SEEN
+    }
+    require(fits) { "\"$grade\" não vale para este passo." }
+
+    val rest = session.queue.drop(1)
+    if (grade == Submission.SEEN) return Turn(session.copy(queue = rest, attempts = 0), Feedback.SEEN)
+
+    var record = session.records[stepId] ?: StepRecord()
+    fun save(queue: List<String>, attempts: Int, feedback: Feedback) = Turn(
+        session.copy(queue = queue, attempts = attempts, records = session.records + (stepId to record)),
+        feedback,
+    )
+
+    when (grade) {
+        Submission.INCORRECT -> {
+            record = record.copy(errors = record.errors + 1, solved = false)
+            val attempts = session.attempts + 1
+            if (attempts < LESSON_ATTEMPTS) return save(session.queue, attempts, Feedback.HINT)
+        }
+        // Pular nunca pesa, mesmo depois de tentativas.
+        Submission.SKIPPED -> {
+            record = record.copy(errors = 0, solved = false, skipped = true)
+            return save(rest, 0, Feedback.SKIPPED)
+        }
+        else -> record = record.copy(solved = true)
+    }
+
+    val comesBack = record.errors > 0 && record.returns < LESSON_RETURNS
+    if (comesBack) record = record.copy(returns = record.returns + 1)
+    val feedback = when (grade) {
+        Submission.INCORRECT -> Feedback.EXPLAIN
+        Submission.ACCENT -> Feedback.ACCENT
+        else -> Feedback.CORRECT
+    }
+    return save(if (comesBack) rest + stepId else rest, 0, feedback)
+}
+
+// XP e fase de quem estuda sem conta. Com conta, quem decide é o servidor.
+
+@Serializable
+data class GuestLesson(val lessonId: String, val courseId: String, val day: String, val xp: Int)
+
+private const val XP_FIRST = 20
+private const val XP_REPEAT = 5
+private const val REPEATS_PER_DAY = 3
+
+fun lessonXp(history: List<GuestLesson>, lessonId: String, day: String): Int {
+    if (history.none { it.lessonId == lessonId }) return XP_FIRST
+    val seen = mutableSetOf<String>()
+    var repeats = 0
+    for (entry in history) {
+        if (entry.lessonId in seen && entry.day == day && entry.xp > 0) repeats++
+        seen += entry.lessonId
+    }
+    return if (repeats < REPEATS_PER_DAY) XP_REPEAT else 0
+}
+
+private val stages = listOf("ovo" to 0, "filhote" to 20, "jovem" to 300, "adulto" to 900, "guardiao" to 2000)
+
+/** `hatched`: já concluiu a primeira lição. */
+fun stageFor(xp: Int, hatched: Boolean): String =
+    if (!hatched) "ovo" else stages.last { xp >= it.second }.first
