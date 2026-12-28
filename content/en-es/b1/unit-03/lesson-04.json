@@ -1,0 +1,354 @@
+{
+  "id": "en-es-b1-u03-l04",
+  "unitId": "en-es-b1-u03",
+  "order": 4,
+  "title": "Misión: la noticia del cine",
+  "goal": "Contar una noticia con voz pasiva, citar una fuente y reaccionar con cuidado antes de publicar.",
+  "minutes": 9,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "en-es-b1u03-headline",
+      "target": "headline",
+      "pt": "titular",
+      "example": "The headline says that a new park will open next month.",
+      "examplePt": "El titular dice que un parque nuevo abrirá el próximo mes."
+    },
+    {
+      "id": "en-es-b1u03-breaking-news",
+      "target": "breaking news",
+      "pt": "noticia de última hora",
+      "example": "Breaking news: the local government announced a new library.",
+      "examplePt": "Noticia de última hora: el gobierno local anunció una biblioteca nueva."
+    },
+    {
+      "id": "en-es-b1u03-reopen",
+      "target": "reopen",
+      "pt": "reabrir",
+      "example": "The library was reopened last Friday.",
+      "examplePt": "La biblioteca fue reabierta el viernes pasado."
+    },
+    {
+      "id": "en-es-b1u03-volunteer",
+      "target": "volunteer",
+      "pt": "voluntario, voluntaria",
+      "example": "The park is cleaned by volunteers every Saturday.",
+      "examplePt": "El parque es limpiado por voluntarios todos los sábados."
+    },
+    {
+      "id": "en-es-b1u03-survey",
+      "target": "survey",
+      "pt": "encuesta",
+      "example": "A survey was published online.",
+      "examplePt": "Una encuesta fue publicada en línea."
+    },
+    {
+      "id": "en-es-b1u03-claim",
+      "target": "claim",
+      "pt": "afirmar, asegurar",
+      "example": "One witness claimed that the road was closed.",
+      "examplePt": "Un testigo afirmó que la vía estaba cerrada."
+    },
+    {
+      "id": "en-es-b1u03-react",
+      "target": "react",
+      "pt": "reaccionar",
+      "example": "Many people reacted to the news.",
+      "examplePt": "Muchas personas reaccionaron a la noticia."
+    },
+    {
+      "id": "en-es-b1u03-misleading",
+      "target": "misleading",
+      "pt": "engañoso, que confunde",
+      "example": "The headline was misleading, so I checked the source.",
+      "examplePt": "El titular era engañoso, así que verifiqué la fuente."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Ana",
+          "target": "Bruno, we have breaking news from the north side of the city.",
+          "pt": "Bruno, tenemos una noticia de última hora del norte de la ciudad."
+        },
+        {
+          "speaker": "Bruno",
+          "target": "What happened? Do we have a source?",
+          "pt": "¿Qué pasó? ¿Tenemos una fuente?"
+        },
+        {
+          "speaker": "Ana",
+          "target": "A local resident called the station. She says the old cinema was reopened today.",
+          "pt": "Una residente local llamó a la emisora. Dice que el cine antiguo fue reabierto hoy."
+        },
+        {
+          "speaker": "Bruno",
+          "target": "Great news! Was it reopened after a campaign?",
+          "pt": "¡Qué buena noticia! ¿Fue reabierto después de una campaña?"
+        },
+        {
+          "speaker": "Ana",
+          "target": "Yes. Volunteers collected donations, and a survey was published last week.",
+          "pt": "Sí. Unos voluntarios recogieron donaciones y una encuesta fue publicada la semana pasada."
+        },
+        {
+          "speaker": "Bruno",
+          "target": "Do we have a headline for the website?",
+          "pt": "¿Tenemos un titular para el sitio web?"
+        },
+        {
+          "speaker": "Ana",
+          "target": "Neighbors reopen their old cinema. Is that clear enough?",
+          "pt": "Los vecinos reabren su cine antiguo. ¿Se entiende bien?"
+        },
+        {
+          "speaker": "Bruno",
+          "target": "Yes, but let's check the survey before we react on air.",
+          "pt": "Sí, pero revisemos la encuesta antes de reaccionar al aire."
+        },
+        {
+          "speaker": "Ana",
+          "target": "Some residents claim that the tickets are too expensive, so we should mention that.",
+          "pt": "Algunos residentes afirman que las entradas son demasiado caras, así que deberíamos mencionarlo."
+        },
+        {
+          "speaker": "Bruno",
+          "target": "You're right. We don't want a misleading story.",
+          "pt": "Tienes razón. No queremos una historia engañosa."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "A resident called the radio station to say that the old cinema was reopened today. Volunteers collected donations and a survey was published last week. Some residents claim that the tickets are too expensive.",
+      "prompt": "¿Qué información confirma el audio sobre el cine?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Que cerró porque las entradas eran muy caras y nadie iba al cine."
+        },
+        {
+          "id": "b",
+          "text": "Que fue reabierto hoy después de una campaña, con donaciones y una encuesta."
+        },
+        {
+          "id": "c",
+          "text": "Que será reabierto el próximo mes si hay suficientes voluntarios."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Escucha si abrió hoy, si hubo campaña y qué se publicó la semana pasada.",
+      "explain": "«the old cinema was reopened today», «Volunteers collected donations» y «a survey was published last week» confirman que fue reabierto hoy con donaciones y una encuesta."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "¿Qué titular resume mejor la noticia?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Neighbors reopen their old cinema."
+        },
+        {
+          "id": "b",
+          "text": "Volunteers close the old cinema."
+        },
+        {
+          "id": "c",
+          "text": "Survey says residents hate the cinema."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Busca un titular breve que diga lo que pasó con el cine.",
+      "explain": "«Neighbors reopen their old cinema» resume el hecho: los vecinos reabrieron el cine. Las otras opciones contradicen la noticia."
+    },
+    {
+      "id": "s04",
+      "type": "order",
+      "pt": "Un residente llamó a la emisora para dar la noticia.",
+      "tokens": ["news", "station", "resident", "to", "called", "radio", "the", "a", "report", "the"],
+      "answers": [
+        ["a", "resident", "called", "the", "radio", "station", "to", "report", "the", "news"],
+        ["to", "report", "the", "news", "a", "resident", "called", "the", "radio", "station"]
+      ],
+      "hint": "Puedes empezar por el residente o por su propósito; usa el infinitivo con «to».",
+      "explain": "«A resident called the radio station» es un residente llamó a la emisora y «to report the news» es para dar la noticia."
+    },
+    {
+      "id": "s05",
+      "type": "type",
+      "pt": "Los vecinos reabrieron su cine antiguo después de una campaña.",
+      "accepted": [
+        "The neighbors reopened their old cinema after a campaign.",
+        "Neighbors reopened their old cinema after a campaign.",
+        "The neighbors reopened their old cinema after the campaign.",
+        "Neighbors reopened their old cinema after the campaign.",
+        "The neighbors reopened their old movie theater after a campaign.",
+        "Neighbors reopened their old movie theater after a campaign.",
+        "The neighbors reopened their old movie theater after the campaign.",
+        "Neighbors reopened their old movie theater after the campaign.",
+        "The residents reopened their old cinema after a campaign.",
+        "Residents reopened their old cinema after a campaign.",
+        "The residents reopened their old cinema after the campaign.",
+        "Residents reopened their old cinema after the campaign.",
+        "The residents reopened their old movie theater after a campaign.",
+        "Residents reopened their old movie theater after a campaign.",
+        "The residents reopened their old movie theater after the campaign.",
+        "Residents reopened their old movie theater after the campaign."
+      ],
+      "hint": "Usa el pasado: menciona a los vecinos, el cine y la campaña que hicieron.",
+      "explain": "«Reopened» es reabrieron, «old cinema» es cine antiguo y «after a campaign» es después de una campaña."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Repaso: contar una noticia",
+      "body": "Para contar una noticia, usa la voz pasiva: «the old cinema was reopened today», «a survey was published last week». Menciona la fuente, escribe un «headline» claro y evita una historia «misleading»."
+    },
+    {
+      "id": "s07",
+      "type": "choose",
+      "prompt": "¿Qué significa «We don't want a misleading story»?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No queremos una historia con datos verdaderos."
+        },
+        {
+          "id": "b",
+          "text": "No queremos una historia aburrida."
+        },
+        {
+          "id": "c",
+          "text": "No queremos una historia que confunde o engaña."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Piensa en una historia que puede dar una idea equivocada.",
+      "explain": "«Misleading» describe algo engañoso que puede llevar a una idea equivocada; «a misleading story» es una historia engañosa."
+    },
+    {
+      "id": "s08",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "headline",
+          "pt": "titular"
+        },
+        {
+          "target": "breaking news",
+          "pt": "noticia de última hora"
+        },
+        {
+          "target": "survey",
+          "pt": "encuesta"
+        },
+        {
+          "target": "claim",
+          "pt": "afirmar"
+        },
+        {
+          "target": "misleading",
+          "pt": "engañoso"
+        }
+      ],
+      "hint": "Relaciona las palabras de la noticia, la fuente y la reacción.",
+      "explain": "Estas palabras aparecen al preparar una noticia y cuidar que la información no confunda."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "The radio station will publish an update about the cinema at noon. Volunteers collected donations for the reopening, and a survey was published last week. Some residents claim that tickets are too expensive.",
+      "prompt": "¿Qué dicen algunos residentes sobre el cine?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Que las entradas son demasiado caras."
+        },
+        {
+          "id": "b",
+          "text": "Que las donaciones no fueron suficientes."
+        },
+        {
+          "id": "c",
+          "text": "Que la encuesta fue publicada ayer."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha la última oración con «claim that» y el precio.",
+      "explain": "«Some residents claim that tickets are too expensive» es algunos residentes afirman que las entradas son demasiado caras."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Completa: «Volunteers ___ donations for the reopening last month.»",
+      "options": [
+        {
+          "id": "a",
+          "text": "collected"
+        },
+        {
+          "id": "b",
+          "text": "was collected"
+        },
+        {
+          "id": "c",
+          "text": "collecting"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Fíjate que los voluntarios hacen la acción, no la reciben.",
+      "explain": "La oración es activa: los voluntarios recogieron las donaciones. «Collected» es past simple; la pasiva sería «donations were collected»."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "La emisora publicará una actualización al mediodía.",
+      "tokens": ["noon", "update", "will", "station", "at", "an", "radio", "publish", "the"],
+      "answers": [
+        ["the", "radio", "station", "will", "publish", "an", "update", "at", "noon"],
+        ["at", "noon", "the", "radio", "station", "will", "publish", "an", "update"]
+      ],
+      "hint": "La expresión de tiempo puede ir al inicio o al final; usa el futuro con «will».",
+      "explain": "«The radio station will publish an update at noon» es la emisora publicará una actualización al mediodía."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Algunos residentes afirman que las entradas son demasiado caras.",
+      "accepted": [
+        "Some residents claim that the tickets are too expensive.",
+        "Some residents claim the tickets are too expensive.",
+        "Some residents claim that tickets are too expensive.",
+        "Some residents claim tickets are too expensive.",
+        "Some residents claim that the tickets are too pricey.",
+        "Some residents claim the tickets are too pricey.",
+        "Some residents claim that tickets are too pricey.",
+        "Some residents claim tickets are too pricey.",
+        "Some residents say that the tickets are too expensive.",
+        "Some residents say the tickets are too expensive.",
+        "Some residents say that tickets are too expensive.",
+        "Some residents say tickets are too expensive.",
+        "Some residents say that the tickets are too pricey.",
+        "Some residents say the tickets are too pricey.",
+        "Some residents say that tickets are too pricey.",
+        "Some residents say tickets are too pricey."
+      ],
+      "hint": "Menciona a los residentes, lo que afirman y el precio de las entradas.",
+      "explain": "«Residents claim» es residentes afirman y «too expensive» es demasiado caras."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Breaking news: a local resident called the radio station to report that the old cinema was reopened today after a campaign. Volunteers collected donations, and a survey was published last week, but some residents claim that the tickets are too expensive.",
+      "pt": "Noticia de última hora: una residente local llamó a la emisora para informar que el cine antiguo fue reabierto hoy después de una campaña. Unos voluntarios recogieron donaciones y una encuesta fue publicada la semana pasada, pero algunos residentes afirman que las entradas son demasiado caras.",
+      "hint": "Cuenta la noticia del cine con la fuente, la voz pasiva y lo que dicen algunos residentes.",
+      "explain": "Usas «Breaking news», la pasiva «was reopened» y «was published», y «claim» para presentar la noticia completa."
+    }
+  ]
+}
