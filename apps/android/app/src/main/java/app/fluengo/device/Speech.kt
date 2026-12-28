@@ -1,0 +1,153 @@
+// Voz (TextToSpeech) e reconhecimento (SpeechRecognizer) do Android, na ordem de idiomas do DESIGN.md.
+package app.fluengo.device
+
+import android.content.Context
+import android.content.Intent
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.speech.RecognitionListener
+import android.speech.RecognizerIntent
+import android.speech.SpeechRecognizer
+import android.speech.tts.TextToSpeech
+import android.speech.tts.UtteranceProgressListener
+import java.util.Locale
+
+/** Idiomas aceitos para o idioma-alvo do curso, do preferido ao último. */
+fun voiceLocales(target: String): List<String> =
+    if (target == "es-CO") listOf("es-CO", "es-MX", "es-US", "es-419") else listOf(target)
+
+class Voice(context: Context) {
+    private val main = Handler(Looper.getMainLooper())
+    private var ready: Boolean? = null
+    private var waiting: (() -> Unit)? = null
+    private var current: Pair<String, (Boolean) -> Unit>? = null
+    private var count = 0
+
+    private val engine: TextToSpeech = TextToSpeech(context.applicationContext) { status ->
+        main.post {
+            ready = status == TextToSpeech.SUCCESS
+            waiting?.invoke()
+            waiting = null
+        }
+    }
+
+    init {
+        engine.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
+            override fun onStart(utteranceId: String?) = Unit
+            override fun onDone(utteranceId: String?) = finish(utteranceId, true)
+
+            @Deprecated("Deprecated in Java")
+            override fun onError(utteranceId: String?) = finish(utteranceId, false)
+        })
+    }
+
+    private fun finish(id: String?, spoken: Boolean) {
+        main.post {
+            val running = current
+            if (running != null && running.first == id) {
+                current = null
+                running.second(spoken)
+            }
+        }
+    }
+
+    private fun select(target: String): Boolean {
+        for (tag in voiceLocales(target)) {
+            val locale = Locale.forLanguageTag(tag)
+            if (engine.isLanguageAvailable(locale) >= TextToSpeech.LANG_COUNTRY_AVAILABLE) {
+                return engine.setLanguage(locale) >= TextToSpeech.LANG_AVAILABLE
+            }
+        }
+        val base = Locale(target.substringBefore('-'))
+        return engine.isLanguageAvailable(base) >= TextToSpeech.LANG_AVAILABLE &&
+            engine.setLanguage(base) >= TextToSpeech.LANG_AVAILABLE
+    }
+
+    /** `done(false)` quando o aparelho não consegue falar no idioma. */
+    fun speak(text: String, target: String, done: (Boolean) -> Unit) {
+        when (ready) {
+            null -> waiting = { speak(text, target, done) }
+            false -> done(false)
+            true -> {
+                stop()
+                if (!select(target)) return done(false)
+                val id = "fluengo-${++count}"
+                current = id to done
+                if (engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, id) != TextToSpeech.SUCCESS) finish(id, false)
+            }
+        }
+    }
+
+    fun stop() {
+        waiting = null
+        val running = current
+        current = null
+        if (ready == true) engine.stop()
+        running?.second?.invoke(true)
+    }
+
+    fun shutdown() {
+        stop()
+        engine.shutdown()
+    }
+}
+
+enum class HearingFailure { NONE, UNAVAILABLE, LANGUAGE, DENIED }
+
+class Recognizer(private val context: Context) {
+    private var active: SpeechRecognizer? = null
+
+    fun available() = SpeechRecognizer.isRecognitionAvailable(context)
+
+    /** Só chamar depois do toque e com a permissão do microfone concedida. Na thread principal. */
+    fun listen(target: String, heard: (String) -> Unit, failed: (HearingFailure) -> Unit) {
+        stop()
+        if (!available()) return failed(HearingFailure.UNAVAILABLE)
+        val recognizer = SpeechRecognizer.createSpeechRecognizer(context)
+        active = recognizer
+        fun over(act: () -> Unit) {
+            if (active !== recognizer) return
+            stop()
+            act()
+        }
+        recognizer.setRecognitionListener(object : RecognitionListener {
+            override fun onResults(results: Bundle) {
+                val text = results.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull().orEmpty()
+                over { if (text.isBlank()) failed(HearingFailure.NONE) else heard(text) }
+            }
+
+            override fun onError(error: Int) = over {
+                failed(
+                    when (error) {
+                        SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> HearingFailure.DENIED
+                        // ERROR_LANGUAGE_NOT_SUPPORTED e ERROR_LANGUAGE_UNAVAILABLE (API 31+).
+                        12, 13 -> HearingFailure.LANGUAGE
+                        else -> HearingFailure.NONE
+                    },
+                )
+            }
+
+            override fun onReadyForSpeech(params: Bundle?) = Unit
+            override fun onBeginningOfSpeech() = Unit
+            override fun onRmsChanged(rmsdB: Float) = Unit
+            override fun onBufferReceived(buffer: ByteArray?) = Unit
+            override fun onEndOfSpeech() = Unit
+            override fun onPartialResults(partialResults: Bundle?) = Unit
+            override fun onEvent(eventType: Int, params: Bundle?) = Unit
+        })
+        recognizer.startListening(
+            Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
+                .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+                .putExtra(RecognizerIntent.EXTRA_LANGUAGE, voiceLocales(target).first())
+                .putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, context.packageName),
+        )
+    }
+
+    fun stop() {
+        val recognizer = active ?: return
+        active = null
+        recognizer.cancel()
+        recognizer.destroy()
+    }
+}

@@ -1,0 +1,449 @@
+// Liga as telas aos dados e ao aparelho: navegação, carregamento, rede, voz e microfone.
+package app.fluengo.ui
+
+import android.Manifest
+import android.content.pm.PackageManager
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.LocalActivity
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.core.content.ContextCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.compose.LifecycleEventEffect
+import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import app.fluengo.R
+import app.fluengo.data.ApiException
+import app.fluengo.data.Course
+import app.fluengo.data.Fluengo
+import app.fluengo.data.LessonResponse
+import app.fluengo.data.LessonRun
+import app.fluengo.data.LessonState
+import app.fluengo.device.HearingFailure
+import app.fluengo.device.Recognizer
+import app.fluengo.device.Voice
+import app.fluengo.device.isOnline
+import app.fluengo.device.onlineFlow
+import app.fluengo.domain.Answer
+import kotlinx.coroutines.launch
+
+private sealed interface Load<out T> {
+    data object Waiting : Load<Nothing>
+    data class Ready<T>(val value: T) : Load<T>
+    data class Failed(val error: ApiException) : Load<Nothing>
+}
+
+/** Carrega ao entrar; se falhar, tenta de novo quando a rede volta ou no botão. */
+@Composable
+private fun <T> loading(key: Any, reconnects: Int, block: suspend () -> T): Pair<Load<T>, () -> Unit> {
+    var attempt by remember(key) { mutableIntStateOf(0) }
+    var state by remember(key) { mutableStateOf<Load<T>>(Load.Waiting) }
+    LaunchedEffect(key, attempt) {
+        state = Load.Waiting
+        state = try {
+            Load.Ready(block())
+        } catch (e: ApiException) {
+            Load.Failed(e)
+        }
+    }
+    LaunchedEffect(reconnects) { if (state is Load.Failed) attempt++ }
+    val retry: () -> Unit = { attempt++ }
+    return state to retry
+}
+
+@Composable
+private fun <T> Loaded(load: Pair<Load<T>, () -> Unit>, back: (() -> Unit)? = null, content: @Composable (T) -> Unit) {
+    when (val state = load.first) {
+        Load.Waiting -> Loading()
+        is Load.Ready -> content(state.value)
+        is Load.Failed -> {
+            val offline = state.error.kind == ApiException.Kind.OFFLINE
+            Problem(
+                stringResource(if (offline) R.string.offline_title else R.string.error_title),
+                if (offline) {
+                    stringResource(R.string.offline_text)
+                } else {
+                    state.error.detail ?: stringResource(R.string.error_server)
+                },
+                load.second,
+                back = back,
+            )
+        }
+    }
+}
+
+/** A lição sobrevive à rotação e à troca de tema; o que foi feito já está guardado. */
+class LessonModel(
+    private val app: Fluengo,
+    courseId: String,
+    content: LessonResponse,
+) : ViewModel() {
+    var state by mutableStateOf<LessonState?>(null)
+        private set
+    var speech by mutableStateOf(SpeechUi())
+    var sent by mutableStateOf(false)
+        private set
+    private val run = LessonRun(app, courseId, content) { next ->
+        state = next
+        if (next.finished) send()
+    }
+
+    val owner get() = run.owner
+
+    init {
+        state = run.state
+    }
+
+    private fun send() {
+        viewModelScope.launch { sent = app.flush() }
+    }
+
+    fun seen() = run.seen()
+    fun answer(answer: Answer) = run.answer(answer)
+    fun skip() {
+        speech = SpeechUi()
+        run.skipSpeech()
+    }
+
+    fun proceed() {
+        speech = SpeechUi()
+        run.proceed()
+    }
+
+    fun check(transcript: String, failure: (ApiException) -> String) {
+        if (speech.checking) return
+        speech = SpeechUi(checking = true)
+        viewModelScope.launch {
+            speech = try {
+                run.speak(transcript)
+                SpeechUi()
+            } catch (e: ApiException) {
+                SpeechUi(message = failure(e))
+            }
+        }
+    }
+}
+
+@Composable
+private fun LessonRoute(
+    app: Fluengo,
+    voice: Voice,
+    course: Course,
+    content: LessonResponse,
+    exit: () -> Unit,
+    account: () -> Unit,
+) {
+    val model = viewModel(key = content.version) { LessonModel(app, course.id, content) }
+    // Outra conta no aparelho: esta execução não grava mais nada, então volta para a trilha.
+    LaunchedEffect(app.owner) { if (model.owner != app.owner) exit() }
+    val context = LocalContext.current
+    val recognizer = remember { Recognizer(context) }
+    fun silence() {
+        recognizer.stop()
+        voice.stop()
+        if (model.speech.listening) model.speech = SpeechUi()
+    }
+    DisposableEffect(Unit) { onDispose { silence() } }
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { silence() }
+
+    val offlineText = stringResource(R.string.offline_text)
+    val changed = stringResource(R.string.lesson_changed)
+    val serverError = stringResource(R.string.error_server)
+    fun explain(e: ApiException) = when {
+        e.kind == ApiException.Kind.OFFLINE -> offlineText
+        e.code == "LESSON_CHANGED" -> changed
+        else -> e.detail ?: serverError
+    }
+
+    val language = stringResource(
+        when (course.locale) {
+            "en-US" -> R.string.language_en
+            "es-CO" -> R.string.language_es_name
+            else -> R.string.language_pt_name
+        },
+    )
+    val failures = mapOf(
+        HearingFailure.NONE to stringResource(R.string.speak_none),
+        HearingFailure.UNAVAILABLE to stringResource(R.string.speak_unavailable),
+        HearingFailure.LANGUAGE to stringResource(R.string.speak_language, language),
+        HearingFailure.DENIED to stringResource(R.string.speak_denied),
+    )
+
+    fun listen() {
+        voice.stop()
+        model.speech = SpeechUi(listening = true)
+        recognizer.listen(
+            course.locale,
+            heard = { text ->
+                model.speech = SpeechUi()
+                model.check(text, ::explain)
+            },
+            failed = { model.speech = SpeechUi(message = failures.getValue(it)) },
+        )
+    }
+    val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        if (granted) listen() else model.speech = SpeechUi(message = failures.getValue(HearingFailure.DENIED))
+    }
+
+    val state = model.state ?: return
+    val lesson = content.lesson
+    LessonScreen(
+        course,
+        lesson.title,
+        lesson.goal,
+        state,
+        model.speech,
+        Outcome(app.userId != null, model.sent, app.expired),
+        LessonActions(
+            exit = exit,
+            seen = model::seen,
+            answer = model::answer,
+            proceed = {
+                voice.stop()
+                model.proceed()
+            },
+            // O microfone só é pedido no toque.
+            speakNow = {
+                if (!recognizer.available()) {
+                    model.speech = SpeechUi(message = failures.getValue(HearingFailure.UNAVAILABLE))
+                } else if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) ==
+                    PackageManager.PERMISSION_GRANTED
+                ) {
+                    listen()
+                } else {
+                    permission.launch(Manifest.permission.RECORD_AUDIO)
+                }
+            },
+            sendHeard = { state.heard?.let { model.check(it, ::explain) } },
+            skipSpeech = {
+                silence()
+                model.skip()
+            },
+            listen = { text, done -> voice.speak(text, course.locale, done) },
+            account = account,
+        ),
+    )
+}
+
+@Composable
+private fun AccountRoute(app: Fluengo, extra: @Composable () -> Unit, back: () -> Unit) {
+    // O pedido de código sobrevive à troca de tema ou rotação; senha e código, não.
+    var request by rememberSaveable { mutableStateOf<String?>(null) }
+    fun signed(requestId: String? = null) = AccountUi(
+        email = app.email.takeIf { app.signedIn },
+        requestId = requestId,
+        expired = app.expired,
+        known = app.email,
+    )
+    var state by remember { mutableStateOf(signed(request)) }
+    val scope = rememberCoroutineScope()
+    val offline = stringResource(R.string.offline_text)
+    val serverError = stringResource(R.string.error_server)
+    fun act(block: suspend () -> Unit) {
+        if (state.busy) return
+        state = state.copy(busy = true, error = null)
+        scope.launch {
+            state = try {
+                block()
+                state.copy(busy = false)
+            } catch (e: ApiException) {
+                val text = if (e.kind == ApiException.Kind.OFFLINE) offline else e.detail ?: serverError
+                state.copy(busy = false, error = text)
+            }
+        }
+    }
+    AccountScreen(
+        state,
+        AccountActions(
+            back = back,
+            login = { email, password ->
+                act {
+                    app.login(email, password)
+                    app.flush()
+                    back()
+                }
+            },
+            requestCode = { email ->
+                act {
+                    request = app.requestCode(email)
+                    state = state.copy(requestId = request)
+                }
+            },
+            confirm = { email, code, password ->
+                act {
+                    app.confirm(state.requestId.orEmpty(), email, code, password)
+                    app.flush()
+                    back()
+                }
+            },
+            restart = {
+                request = null
+                state = signed()
+            },
+            logout = {
+                act {
+                    app.logout()
+                    state = signed()
+                }
+            },
+        ),
+        extra,
+    )
+}
+
+@Composable
+fun FluengoRoot(app: Fluengo, accountExtra: @Composable () -> Unit = {}) {
+    val context = LocalContext.current
+    val activity = LocalActivity.current as ComponentActivity
+    val navigation = rememberNavController()
+    val scope = rememberCoroutineScope()
+    var online by remember { mutableStateOf(context.isOnline()) }
+    var reconnects by remember { mutableIntStateOf(0) }
+    val voice = remember { Voice(context) }
+    DisposableEffect(voice) { onDispose { voice.shutdown() } }
+    LaunchedEffect(Unit) { context.onlineFlow().collect { online = it } }
+    LaunchedEffect(online) {
+        if (!online) return@LaunchedEffect
+        reconnects++
+        try {
+            app.validateSession()
+            app.flush()
+        } catch (e: ApiException) {
+            // Sem resposta, a sessão e a fila ficam como estão.
+        }
+    }
+    val focus = LocalFocusManager.current
+
+    fun home() {
+        if (!navigation.popBackStack("trail", false)) navigation.navigate("trail")
+    }
+
+    // Calculado uma vez: mudar o início refaria a navegação.
+    val start = remember {
+        when {
+            app.language == null -> "language"
+            app.courseId == null -> "courses"
+            else -> "trail"
+        }
+    }
+
+    Box(Modifier.fillMaxSize()) {
+        // Coberta pela tela sem internet, nada se mexe por baixo.
+        CompositionLocalProvider(LocalReducedMotion provides (LocalReducedMotion.current || !online)) {
+        NavHost(
+            navigation,
+            startDestination = start,
+            modifier = if (online) Modifier else Modifier.clearAndSetSemantics {},
+        ) {
+            composable("language") {
+                LanguageScreen { language ->
+                    app.language = language
+                    app.courseId = null
+                    navigation.navigate("courses") { popUpTo(0) }
+                    // As telas seguem a escolha, não o idioma do aparelho.
+                    activity.recreate()
+                }
+            }
+            composable("courses") {
+                val load = loading("courses", reconnects) { app.api.courses(app.language ?: "pt-BR") }
+                Loaded(load) { courses ->
+                    CoursesScreen(
+                        courses,
+                        onChoose = {
+                            app.courseId = it.id
+                            navigation.navigate("trail") { popUpTo(0) }
+                        },
+                        onLanguage = { navigation.navigate("language") },
+                    )
+                }
+            }
+            composable("trail") {
+                val courseId = app.courseId.orEmpty()
+                val load = loading(courseId, reconnects) {
+                    val detail = app.api.course(courseId)
+                    app.flush()
+                    val progress = try {
+                        app.progress(courseId)
+                    } catch (e: ApiException) {
+                        if (e.code != "UNAUTHENTICATED") throw e
+                        app.validateSession()
+                        app.progress(courseId)
+                    }
+                    detail to progress
+                }
+                val failed = load.first as? Load.Failed
+                if (failed?.error?.code == "UNAUTHENTICATED" && app.expired) {
+                    // O que foi feito continua em nome da conta: entrar de novo envia; sair guarda.
+                    Problem(
+                        stringResource(R.string.expired_title),
+                        stringResource(R.string.expired_text),
+                        retry = { navigation.navigate("account") },
+                        back = {
+                            scope.launch {
+                                app.logout()
+                                load.second()
+                            }
+                        },
+                        retryLabel = stringResource(R.string.sign_in),
+                        backLabel = stringResource(R.string.sign_out),
+                    )
+                } else Loaded(load, back = { navigation.navigate("courses") }) { (detail, progress) ->
+                    TrailScreen(
+                        detail,
+                        progress,
+                        onLesson = { navigation.navigate("lesson/$it") { launchSingleTop = true } },
+                        onCourses = { navigation.navigate("courses") },
+                        onAccount = { navigation.navigate("account") },
+                    )
+                }
+            }
+            composable("lesson/{id}") { entry ->
+                val id = entry.arguments?.getString("id").orEmpty()
+                val load = loading(id, reconnects) {
+                    app.api.course(app.courseId.orEmpty()).course to app.api.lesson(id)
+                }
+                Loaded(load, back = ::home) { (course, content) ->
+                    LessonRoute(app, voice, course, content, ::home, account = { navigation.navigate("account") })
+                }
+            }
+            composable("account") { AccountRoute(app, accountExtra) { navigation.popBackStack() } }
+        }
+        }
+        if (!online) {
+            LaunchedEffect(Unit) { focus.clearFocus(force = true) }
+            // Cobre a tela sem desmontá-la: a lição continua onde estava.
+            BackHandler { activity.moveTaskToBack(true) }
+            Surface(Modifier.fillMaxSize()) {
+                Problem(
+                    stringResource(R.string.offline_title),
+                    stringResource(R.string.offline_text),
+                    retry = { scope.launch { online = context.isOnline() } },
+                )
+            }
+        }
+    }
+}

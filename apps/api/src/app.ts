@@ -19,6 +19,7 @@ import { deviceRoutes } from './device/routes.ts';
 import { createDevices } from './device/store.ts';
 import { HttpError } from './errors.ts';
 import type { Mail, Mailer } from './mail.ts';
+import { speechRoutes } from './speech/routes.ts';
 import { placementRoutes } from './placement/routes.ts';
 import { createPlacement } from './placement/store.ts';
 import { progressRoutes } from './progress/routes.ts';
@@ -177,6 +178,9 @@ export function buildApp(options: AppOptions) {
   });
   app.register(async (scope) => {
     placementRoutes(scope, { config, store, placement });
+  });
+  app.register(async (scope) => {
+    speechRoutes(scope, { catalog, now });
   });
   app.register(async (scope) => {
     progressRoutes(scope, { config, store, progress, devices });

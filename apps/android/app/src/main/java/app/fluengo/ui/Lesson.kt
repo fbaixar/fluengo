@@ -1,0 +1,605 @@
+// A lição: um passo por tela, a correção e o resultado. Só desenha o que recebe.
+@file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+
+package app.fluengo.ui
+
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.animateIntAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import app.fluengo.R
+import app.fluengo.data.Course
+import app.fluengo.data.LessonState
+import app.fluengo.domain.Answer
+import app.fluengo.domain.Feedback
+import app.fluengo.domain.Pairing
+import app.fluengo.domain.Step
+
+/** Situação da fala: conferindo, ouvindo ou um recado. */
+data class SpeechUi(val listening: Boolean = false, val checking: Boolean = false, val message: String? = null)
+
+data class Outcome(val signedIn: Boolean, val sent: Boolean, val expired: Boolean = false)
+
+class LessonActions(
+    val exit: () -> Unit,
+    val seen: () -> Unit,
+    val answer: (Answer) -> Unit,
+    val proceed: () -> Unit,
+    val speakNow: () -> Unit,
+    val sendHeard: () -> Unit,
+    val skipSpeech: () -> Unit,
+    /** Fala o texto no idioma-alvo e avisa se conseguiu. */
+    val listen: (String, (Boolean) -> Unit) -> Unit,
+    val account: () -> Unit,
+)
+
+@Composable
+private fun targetName(course: Course) = stringResource(
+    when (course.locale) {
+        "en-US" -> R.string.language_en
+        "es-CO" -> R.string.language_es_name
+        else -> R.string.language_pt_name
+    },
+)
+
+@Composable
+fun LessonScreen(
+    course: Course,
+    lessonTitle: String,
+    goal: String,
+    state: LessonState,
+    speech: SpeechUi,
+    outcome: Outcome,
+    actions: LessonActions,
+) {
+    if (state.finished) {
+        Done(goal, state.xp, outcome, actions)
+        return
+    }
+    val step = state.step ?: return
+    val still = LocalReducedMotion.current
+    AnimatedContent(
+        targetState = state,
+        contentKey = { "${it.screen}:${it.feedback != null}" },
+        transitionSpec = {
+            if (still) {
+                fadeIn(tween(0)) togetherWith fadeOut(tween(0))
+            } else {
+                (slideInHorizontally { it / 4 } + fadeIn()) togetherWith (slideOutHorizontally { -it / 4 } + fadeOut())
+            }
+        },
+        label = "passo",
+    ) { shown ->
+        val current = shown.step ?: step
+        val feedback = shown.feedback
+        key(shown.screen) {
+            if (feedback != null) {
+                FeedbackPage(course, lessonTitle, shown, feedback.first, feedback.second, actions)
+            } else {
+                StepPage(course, lessonTitle, shown, current, speech, actions)
+            }
+        }
+    }
+}
+
+@Composable
+private fun TopBar(state: LessonState, exit: () -> Unit) {
+    val progress by animateFloatAsState(state.done.toFloat() / state.total.coerceAtLeast(1), label = "progresso")
+    val exitLabel = stringResource(R.string.lesson_exit)
+    val progressLabel = stringResource(R.string.lesson_progress)
+    Row(
+        Modifier.fillMaxWidth().padding(horizontal = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        TextButton(exit, Modifier.size(56.dp).testTag("exit").semantics { contentDescription = exitLabel }) {
+            Text("✕", style = MaterialTheme.typography.titleLarge)
+        }
+        LinearProgressIndicator(
+            progress = { progress },
+            modifier = Modifier.weight(1f).heightIn(min = 10.dp).semantics { contentDescription = progressLabel },
+        )
+        Text(
+            if (state.reviewing) stringResource(R.string.lesson_review) else "${state.done} / ${state.total}",
+            Modifier.padding(end = 12.dp),
+            style = MaterialTheme.typography.labelMedium,
+        )
+    }
+}
+
+@Composable
+private fun Kicker(course: Course, lessonTitle: String) {
+    Text(
+        "${course.title} · $lessonTitle",
+        style = MaterialTheme.typography.labelMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+}
+
+@Composable
+private fun ListenButton(label: String, text: String, language: String, listen: (String, (Boolean) -> Unit) -> Unit) {
+    var failed by remember(text) { mutableStateOf(false) }
+    Column {
+        LinkButton("🔊 $label", {
+            failed = false
+            listen(text) { ok -> failed = !ok }
+        })
+        if (failed) Status(stringResource(R.string.voice_failed, language, text))
+    }
+}
+
+/** Alternativa marcável, com o estado lido pelo TalkBack. */
+@Composable
+private fun Pick(
+    text: String,
+    selected: Boolean,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    onClick: () -> Unit,
+) {
+    val colors = MaterialTheme.colorScheme
+    Surface(
+        shape = RoundedCornerShape(16.dp),
+        color = if (selected) colors.primaryContainer else colors.surface,
+        border = BorderStroke(2.dp, if (selected) colors.primary else colors.outline),
+        modifier = modifier.selectable(selected = selected, enabled = enabled, role = Role.RadioButton, onClick = onClick),
+    ) {
+        Box(Modifier.heightIn(min = 56.dp).padding(12.dp), contentAlignment = Alignment.Center) {
+            Text(text, textAlign = TextAlign.Center)
+        }
+    }
+}
+
+@Composable
+private fun StepPage(
+    course: Course,
+    lessonTitle: String,
+    state: LessonState,
+    step: Step,
+    speech: SpeechUi,
+    actions: LessonActions,
+) {
+    var option by rememberSaveable { mutableStateOf<String?>(null) }
+    var built by rememberSaveable { mutableStateOf(listOf<Int>()) }
+    var typed by rememberSaveable { mutableStateOf("") }
+    var pickedTarget by rememberSaveable { mutableStateOf<Int?>(null) }
+    var pickedPt by rememberSaveable { mutableStateOf<Int?>(null) }
+    var matched by rememberSaveable { mutableStateOf(listOf<Int>()) }
+    var warning by remember { mutableStateOf<Int?>(null) }
+    val view = LocalView.current
+    val language = targetName(course)
+
+    fun check() {
+        when (step) {
+            is Step.Choose -> option?.let { actions.answer(Answer.Choose(it)) } ?: run { warning = R.string.need_option }
+            is Step.Listen -> option?.let { actions.answer(Answer.Listen(it)) } ?: run { warning = R.string.need_option }
+            is Step.Order ->
+                if (built.isEmpty()) warning = R.string.need_order
+                else actions.answer(Answer.Order(built.map { step.tokens[it] }))
+            is Step.Typing ->
+                if (typed.isBlank()) warning = R.string.need_type else actions.answer(Answer.Typing(typed))
+            is Step.Match ->
+                if (matched.size < step.pairs.size) warning = R.string.need_match
+                else actions.answer(Answer.Match(step.pairs))
+            else -> Unit
+        }
+    }
+
+    fun match(target: Int?, pt: Int?) {
+        if (step !is Step.Match) return
+        warning = null
+        if (target == null || pt == null) {
+            pickedTarget = target
+            pickedPt = pt
+            return
+        }
+        pickedTarget = null
+        pickedPt = null
+        if (target == pt) {
+            view.buzz(true)
+            matched = matched + target
+        } else {
+            actions.answer(
+                Answer.Match(matched.map { step.pairs[it] } + Pairing(step.pairs[target].target, step.pairs[pt].pt)),
+            )
+        }
+    }
+
+    Page(
+        header = { TopBar(state, actions.exit) },
+        footer = {
+            when (step) {
+                is Step.Teach, is Step.Tip, is Step.Dialogue ->
+                    PrimaryButton(stringResource(R.string.continue_), actions.seen)
+                is Step.Speak -> {
+                    val busy = speech.listening || speech.checking
+                    if (state.heard != null) {
+                        PrimaryButton(stringResource(R.string.speak_send), actions.sendHeard, enabled = !busy)
+                        LinkButton(stringResource(R.string.speak_now), actions.speakNow)
+                    } else {
+                        PrimaryButton(stringResource(R.string.speak_now), actions.speakNow, enabled = !busy)
+                    }
+                    LinkButton(stringResource(R.string.speak_skip), actions.skipSpeech)
+                }
+                else -> PrimaryButton(stringResource(R.string.check), ::check)
+            }
+        },
+    ) {
+        Kicker(course, lessonTitle)
+        Title(
+            when (step) {
+                is Step.Teach -> stringResource(R.string.title_teach)
+                is Step.Tip -> step.title
+                is Step.Dialogue -> stringResource(R.string.title_dialogue)
+                is Step.Choose -> step.prompt
+                is Step.Listen -> step.prompt
+                is Step.Order -> stringResource(R.string.title_order)
+                is Step.Typing -> stringResource(R.string.title_type, language)
+                is Step.Match -> stringResource(R.string.title_match)
+                is Step.Speak -> stringResource(R.string.title_speak)
+            },
+        )
+        when (step) {
+            is Step.Teach -> {
+                Speech(R.drawable.flui_acenando) {
+                    Text(step.target, style = MaterialTheme.typography.titleLarge)
+                    Text(step.pt)
+                }
+                ListenButton(stringResource(R.string.listen), step.target, language, actions.listen)
+                step.note?.let { Text(it) }
+            }
+            is Step.Tip -> {
+                Speech(R.drawable.flui_pensando) {
+                    val kind = stringResource(
+                        when (step.kind) {
+                            "gramatica" -> R.string.tip_gramatica
+                            "pronuncia" -> R.string.tip_pronuncia
+                            "cultura" -> R.string.tip_cultura
+                            else -> R.string.tip_falso_cognato
+                        },
+                    )
+                    Text(stringResource(R.string.tip_kind, kind))
+                }
+                Text(step.body)
+            }
+            is Step.Dialogue -> {
+                Text(stringResource(R.string.dialogue_hint))
+                step.lines.forEach { line ->
+                    var open by rememberSaveable(line.target) { mutableStateOf(false) }
+                    Column(
+                        Modifier
+                            .fillMaxWidth()
+                            .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(16.dp))
+                            .animateContentSize()
+                            .padding(12.dp),
+                    ) {
+                        Column(Modifier.fillMaxWidth().clickable { open = !open }.heightIn(min = 48.dp)) {
+                            Text(line.speaker, style = MaterialTheme.typography.labelMedium)
+                            Text(line.target)
+                            if (open) Text(line.pt, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        ListenButton(
+                            stringResource(R.string.listen_speaker, line.speaker),
+                            line.target,
+                            language,
+                            actions.listen,
+                        )
+                    }
+                }
+            }
+            is Step.Choose, is Step.Listen -> {
+                if (step is Step.Listen) {
+                    Speech(R.drawable.flui_lendo) {
+                        ListenButton(stringResource(R.string.listen_phrase), step.target, language, actions.listen)
+                    }
+                } else {
+                    Speech(R.drawable.flui_pensando) { Text(stringResource(R.string.choose_hint)) }
+                }
+                val options = if (step is Step.Choose) step.options else (step as Step.Listen).options
+                Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    options.forEach { item ->
+                        Pick(item.text, option == item.id, Modifier.fillMaxWidth()) {
+                            option = item.id
+                            warning = null
+                        }
+                    }
+                }
+            }
+            is Step.Order -> {
+                Speech(R.drawable.flui_pensando) { Text(step.pt) }
+                val builtLabel = stringResource(R.string.order_built)
+                val bankLabel = stringResource(R.string.order_bank)
+                @Composable
+                fun chips(indices: List<Int>, label: String) {
+                    FlowRow(
+                        Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 56.dp)
+                            .animateContentSize()
+                            .semantics { contentDescription = label },
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        indices.forEach { index ->
+                            OutlinedButton(
+                                onClick = {
+                                    warning = null
+                                    built = if (index in built) built - index else built + index
+                                },
+                                modifier = Modifier.heightIn(min = 48.dp),
+                            ) { Text(step.tokens[index]) }
+                        }
+                    }
+                }
+                chips(built, builtLabel)
+                chips(step.tokens.indices.filter { it !in built }, bankLabel)
+                Text(stringResource(R.string.order_hint), color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            is Step.Typing -> {
+                Speech(R.drawable.flui_pensando) { Text(step.pt) }
+                OutlinedTextField(
+                    value = typed,
+                    onValueChange = {
+                        typed = it.take(500)
+                        warning = null
+                    },
+                    label = { Text(stringResource(R.string.type_label)) },
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(
+                        capitalization = KeyboardCapitalization.None,
+                        autoCorrectEnabled = false,
+                        imeAction = ImeAction.Done,
+                    ),
+                    keyboardActions = KeyboardActions(onDone = { check() }),
+                    modifier = Modifier.fillMaxWidth().testTag("answer"),
+                )
+            }
+            is Step.Match -> {
+                Text(stringResource(R.string.match_hint))
+                val linked = stringResource(R.string.matched)
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        step.pairs.indices.forEach { index ->
+                            val done = index in matched
+                            Pick(
+                                (if (done) "✓ " else "") + step.pairs[index].target,
+                                pickedTarget == index,
+                                Modifier.fillMaxWidth().semantics { if (done) stateDescription = linked },
+                                enabled = !done,
+                            ) { match(index, pickedPt) }
+                        }
+                    }
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        // Girada uma posição, para os pares não ficarem lado a lado.
+                        step.pairs.indices.map { (it + 1) % step.pairs.size }.forEach { index ->
+                            val done = index in matched
+                            Pick(
+                                (if (done) "✓ " else "") + step.pairs[index].pt,
+                                pickedPt == index,
+                                Modifier.fillMaxWidth().semantics { if (done) stateDescription = linked },
+                                enabled = !done,
+                            ) { match(pickedTarget, index) }
+                        }
+                    }
+                }
+            }
+            is Step.Speak -> {
+                Speech(R.drawable.flui_acenando) {
+                    Text(step.target, style = MaterialTheme.typography.titleLarge)
+                    Text(step.pt)
+                }
+                ListenButton(stringResource(R.string.listen_example), step.target, language, actions.listen)
+                Text(stringResource(R.string.speak_notice), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                if (speech.listening) Status(stringResource(R.string.listening))
+                if (speech.checking) Status(stringResource(R.string.checking))
+                if (state.heard != null && !speech.checking) Status(stringResource(R.string.speak_pending))
+                speech.message?.let { Status(it) }
+            }
+        }
+        warning?.let { Status(stringResource(it)) }
+    }
+}
+
+@Composable
+private fun Expected(step: Step) {
+    val lines = when (step) {
+        is Step.Choose -> listOf(step.options.first { it.id == step.answerId }.text)
+        is Step.Listen -> listOf("${step.target} = ${step.options.first { it.id == step.answerId }.text}")
+        is Step.Order -> listOf(step.answers[0].joinToString(" "))
+        is Step.Typing -> listOf(step.accepted[0])
+        is Step.Match -> step.pairs.map { "${it.target} = ${it.pt}" }
+        is Step.Speak -> listOf(step.target)
+        else -> emptyList()
+    }
+    lines.forEach { Text(it, style = MaterialTheme.typography.titleMedium) }
+}
+
+private fun hintOf(step: Step) = when (step) {
+    is Step.Choose -> step.hint to step.explain
+    is Step.Listen -> step.hint to step.explain
+    is Step.Order -> step.hint to step.explain
+    is Step.Typing -> step.hint to step.explain
+    is Step.Match -> step.hint to step.explain
+    is Step.Speak -> step.hint to step.explain
+    else -> "" to ""
+}
+
+@Composable
+private fun FeedbackPage(
+    course: Course,
+    lessonTitle: String,
+    state: LessonState,
+    step: Step,
+    feedback: Feedback,
+    actions: LessonActions,
+) {
+    val right = feedback.right
+    val hint = feedback == Feedback.HINT
+    val view = LocalView.current
+    LaunchedEffect(Unit) { view.buzz(right) }
+    val colors = MaterialTheme.colorScheme
+    val (tip, explain) = hintOf(step)
+    Page(
+        header = { TopBar(state, actions.exit) },
+        footer = {
+            PrimaryButton(stringResource(if (hint) R.string.try_again else R.string.continue_), actions.proceed)
+        },
+    ) {
+        Kicker(course, lessonTitle)
+        Title(
+            stringResource(
+                when {
+                    right -> R.string.right_title
+                    hint -> R.string.hint_title
+                    else -> R.string.explain_title
+                },
+            ),
+            Modifier.semantics { liveRegion = LiveRegionMode.Assertive },
+        )
+        Speech(if (right) R.drawable.flui_comemorando else R.drawable.flui_pensando) {
+            if (hint) Text(tip) else Expected(step)
+        }
+        // Texto e sinal junto com a cor: a cor não é o único aviso.
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .background(if (right) colors.primaryContainer else colors.errorContainer, RoundedCornerShape(16.dp))
+                .padding(16.dp),
+        ) {
+            val ink = if (right) colors.onPrimaryContainer else colors.onErrorContainer
+            Text(
+                stringResource(if (right) R.string.verdict_right else R.string.verdict_wrong),
+                style = MaterialTheme.typography.titleMedium,
+                color = ink,
+            )
+            if (feedback == Feedback.ACCENT) Text(stringResource(R.string.accent_warning), color = ink)
+        }
+        if (!hint) Text(explain)
+    }
+}
+
+@Composable
+private fun Confetti() {
+    if (LocalReducedMotion.current) return
+    val fall = remember { Animatable(0f) }
+    LaunchedEffect(Unit) { fall.animateTo(1f, tween(1800, easing = LinearEasing)) }
+    val colors = listOf(Brand.gold, Brand.mint, Brand.blue)
+    Canvas(Modifier.fillMaxWidth().heightIn(min = 96.dp)) {
+        val t = fall.value
+        if (t >= 1f) return@Canvas
+        for (i in 0 until 28) {
+            val x = size.width * ((i * 37) % 97) / 97f
+            val y = -20f + (size.height + 40f) * ((t * 1.6f - (i % 7) * 0.08f).coerceIn(0f, 1f))
+            val at = Offset(x, y)
+            rotate(t * 540f + i * 23f, pivot = at) {
+                drawRect(colors[i % colors.size], at, Size(8.dp.toPx(), 12.dp.toPx()), alpha = 1f - t * t)
+            }
+        }
+    }
+}
+
+@Composable
+private fun Done(goal: String, xp: Int?, outcome: Outcome, actions: LessonActions) {
+    val view = LocalView.current
+    var shown by remember { mutableStateOf(0) }
+    val counted by animateIntAsState(shown, tween(if (LocalReducedMotion.current) 0 else 720), label = "xp")
+    LaunchedEffect(Unit) {
+        view.buzz(true)
+        shown = xp ?: 0
+    }
+    Page(
+        footer = {
+            PrimaryButton(stringResource(R.string.back_to_trail), actions.exit)
+            if (!outcome.signedIn) LinkButton(stringResource(R.string.sign_up), actions.account)
+            if (outcome.expired) LinkButton(stringResource(R.string.sign_in), actions.account)
+        },
+    ) {
+        Confetti()
+        if (xp != null) {
+            val total = stringResource(R.string.done_xp, xp)
+            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                Text(
+                    "+$counted XP",
+                    Modifier
+                        .background(Brand.gold, CircleShape)
+                        .padding(horizontal = 24.dp, vertical = 8.dp)
+                        .semantics { contentDescription = total },
+                    style = MaterialTheme.typography.titleLarge,
+                    color = Brand.navy,
+                )
+            }
+        }
+        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { Flui(R.drawable.flui_comemorando, 200.dp) }
+        Title(stringResource(R.string.done_title), centered = true)
+        Text(goal, Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
+        Status(
+            stringResource(
+                when {
+                    !outcome.signedIn -> R.string.done_guest
+                    outcome.expired -> R.string.expired_text
+                    outcome.sent -> R.string.done_sent
+                    else -> R.string.done_waiting
+                },
+            ),
+        )
+    }
+}

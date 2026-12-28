@@ -126,6 +126,20 @@ export const syncResponseSchema = z.strictObject({
   ),
 });
 
+/**
+ * Correção de fala para quem não a faz no aparelho (o aplicativo Android): a regra de números e
+ * sinais é de `@fluengo/learning`. Não grava nada; o progresso continua vindo dos eventos.
+ */
+export const speechGradeRequestSchema = z.strictObject({
+  lessonId: lookupId,
+  lessonVersion: lessonVersionSchema,
+  stepId,
+  transcript: typedText,
+});
+export const speechGradeResponseSchema = z.strictObject({
+  result: z.enum(['correct', 'incorrect']),
+});
+
 export const courseQuerySchema = z.strictObject({ course: courseIdSchema });
 export const progressResponseSchema = z.strictObject({
   course: courseIdSchema,

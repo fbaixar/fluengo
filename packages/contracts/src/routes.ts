@@ -190,6 +190,12 @@ const routes = {
     request: progress.lessonCompletedRequestSchema,
     response: progress.lessonCompletedResponseSchema,
   },
+  gradeSpeech: {
+    method: 'POST',
+    path: '/grade/speech',
+    request: progress.speechGradeRequestSchema,
+    response: progress.speechGradeResponseSchema,
+  },
   sync: {
     method: 'POST',
     path: '/progress/sync',
