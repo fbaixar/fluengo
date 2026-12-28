@@ -68,7 +68,8 @@ describe('gravação que falha', () => {
     broken.write = false;
     press('Continuar');
     expect(screen.queryByText(warning)).toBeNull();
-    expect(screen.getByText(promise)).toBeTruthy();
+    // Sem conexão, a pausa e a fila de envio cuidam do aviso; a lição não promete nada sozinha.
+    expect(screen.queryByText(promise)).toBeNull();
   });
 
   it('não se contradiz na conclusão sem conexão', () => {

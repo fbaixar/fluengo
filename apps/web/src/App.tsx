@@ -1,6 +1,9 @@
 // Rotas. Cada tela é carregada sob demanda, para o pacote inicial ficar pequeno.
-import { lazy, Suspense, type ComponentType } from 'react';
+import { lazy, Suspense, useEffect, useState, type ComponentType } from 'react';
 import { Route, Routes, useLocation } from 'react-router';
+import { ActivityGate } from './connection/ConnectionGate.tsx';
+import { ConnectionProvider, useConnection } from './connection/ConnectionProvider.tsx';
+import { OfflineScreen } from './connection/ConnectionScreen.tsx';
 import { SessionProvider } from './data/session.tsx';
 import { LanguageGate, LanguageProvider } from './language/LanguageProvider.tsx';
 import { Page } from './ui/Page.tsx';
@@ -46,11 +49,28 @@ const Waiting = () => (
   </main>
 );
 
-export function App() {
+function AppGate() {
+  const { status } = useConnection();
+  const [entered, setEntered] = useState(status === 'online');
+  useTheme();
+  useEffect(() => {
+    if (status === 'online') setEntered(true);
+  }, [status]);
+  if (!entered && status === 'checking') {
+    return (
+      <main className="conn-screen">
+        <p role="status">Carregando…</p>
+      </main>
+    );
+  }
+  if (!entered && status === 'offline') return <OfflineScreen />;
+  return <AppRoutes />;
+}
+
+function AppRoutes() {
   // A chave por caminho monta a tela de novo: título, foco e estado recomeçam juntos.
   const { pathname } = useLocation();
   useScreen(pathname);
-  useTheme();
   return (
     <SessionProvider>
       <LanguageProvider pathname={pathname}>
@@ -63,18 +83,64 @@ export function App() {
                 <Route path="/curso/:courseId" element={<Course key={pathname} />} />
                 <Route
                   path="/curso/:courseId/licao/:lessonId"
-                  element={<LessonPage key={pathname} />}
+                  element={
+                    <ActivityGate>
+                      <LessonPage key={pathname} />
+                    </ActivityGate>
+                  }
                 />
-                <Route path="/licao/:lessonId" element={<LessonAliasPage key={pathname} />} />
-                <Route path="/nivel/:courseId" element={<Placement key={pathname} />} />
+                <Route
+                  path="/licao/:lessonId"
+                  element={
+                    <ActivityGate>
+                      <LessonAliasPage key={pathname} />
+                    </ActivityGate>
+                  }
+                />
+                <Route
+                  path="/nivel/:courseId"
+                  element={
+                    <ActivityGate>
+                      <Placement key={pathname} />
+                    </ActivityGate>
+                  }
+                />
                 <Route path="/praticar" element={<Practice />} />
-                <Route path="/praticar/revisao" element={<Review />} />
-                <Route path="/praticar/jogo" element={<Game />} />
+                <Route
+                  path="/praticar/revisao"
+                  element={
+                    <ActivityGate>
+                      <Review />
+                    </ActivityGate>
+                  }
+                />
+                <Route
+                  path="/praticar/jogo"
+                  element={
+                    <ActivityGate>
+                      <Game />
+                    </ActivityGate>
+                  }
+                />
                 <Route path="/conversa" element={<Call />} />
                 <Route path="/historias" element={<StoriesPage />} />
-                <Route path="/historias/:storyId" element={<StoryPage key={pathname} />} />
+                <Route
+                  path="/historias/:storyId"
+                  element={
+                    <ActivityGate>
+                      <StoryPage key={pathname} />
+                    </ActivityGate>
+                  }
+                />
                 <Route path="/ninho" element={<NestPage />} />
-                <Route path="/ninho/loja" element={<ShopPage />} />
+                <Route
+                  path="/ninho/loja"
+                  element={
+                    <ActivityGate>
+                      <ShopPage />
+                    </ActivityGate>
+                  }
+                />
                 <Route path="/perfil" element={<ProfilePage />} />
                 <Route path="/perfil/:section" element={<AccountPage key={pathname} />} />
                 <Route path="/entrar" element={<LoginPage />} />
@@ -94,5 +160,13 @@ export function App() {
         </LanguageGate>
       </LanguageProvider>
     </SessionProvider>
+  );
+}
+
+export function App() {
+  return (
+    <ConnectionProvider>
+      <AppGate />
+    </ConnectionProvider>
   );
 }

@@ -1,0 +1,52 @@
+// Telas inteiras da falta de conexão: ao abrir sem internet e ao tentar começar algo novo.
+import { Link } from 'react-router';
+import { Flui } from '../ui/Flui.tsx';
+import { useConnection, useConnectionText } from './ConnectionProvider.tsx';
+
+type CopyKey = 'offlineTitle' | 'offlineBody' | 'offlineAuto' | 'requiredTitle' | 'requiredBody';
+
+function ConnectionScreen({
+  title,
+  body,
+  hint,
+  home,
+}: {
+  title: CopyKey;
+  body: CopyKey;
+  hint?: CopyKey;
+  home?: boolean;
+}) {
+  const { probing, check } = useConnection();
+  const { locale, text } = useConnectionText();
+  return (
+    <main className="conn-screen" lang={locale}>
+      <section className="conn-card" aria-labelledby="conn-title">
+        <Flui pose="pensando" />
+        <h1 id="conn-title">{text[title]}</h1>
+        <p>{text[body]}</p>
+        {hint && <p className="conn-hint">{text[hint]}</p>}
+        <button
+          type="button"
+          className="btn primary"
+          disabled={probing}
+          onClick={() => void check(true)}
+        >
+          {probing ? text.retrying : text.retry}
+        </button>
+        {home && (
+          <Link className="link" to="/">
+            {text.home}
+          </Link>
+        )}
+      </section>
+    </main>
+  );
+}
+
+export function OfflineScreen() {
+  return <ConnectionScreen title="offlineTitle" body="offlineBody" hint="offlineAuto" />;
+}
+
+export function ConnectionRequired() {
+  return <ConnectionScreen title="requiredTitle" body="requiredBody" hint="offlineAuto" home />;
+}
