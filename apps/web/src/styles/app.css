@@ -28,6 +28,16 @@
   color: var(--navy);
   font-weight: 700;
 }
+/* A faixa é amarela nos dois temas: o que se toca nela usa o azul-marinho do texto. */
+.banner :is(a, button) {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.banner :is(a, button):focus-visible {
+  outline-color: var(--navy);
+  box-shadow: none;
+}
 .pause {
   position: absolute;
   top: 10px;
