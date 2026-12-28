@@ -23,7 +23,7 @@ export function CourseSwitch({
 }) {
   return (
     <Link className="link" to="/idiomas">
-      {title ?? (course ? courseName[course] : copy().idioma)}
+      <span className="course-name">{title ?? (course ? courseName[course] : copy().idioma)}</span>
       <Icon name="down" />
       <span className="sr-only">{copy().trocarIdioma}</span>
     </Link>
