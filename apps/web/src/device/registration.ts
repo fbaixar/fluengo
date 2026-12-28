@@ -74,17 +74,21 @@ export function createDevice(options: DeviceOptions = {}): Device {
       return undefined;
     }
   }
+  /** O aparelho não deixou gravar (cheio): o que não se lê de volta vale o da página. */
+  let volatile = false;
   function write(key: string, value: string | null) {
     try {
       if (value === null) storage?.removeItem(key);
       else storage?.setItem(key, value);
     } catch {
+      volatile = true;
       // Sem armazenamento, a visita vale só nesta página.
     }
   }
   const visit = () => {
     const saved = read(visitKey);
-    return saved === undefined ? memory.visit : saved;
+    if (saved === undefined || (volatile && saved === null)) return memory.visit;
+    return saved;
   };
   const epoch = () => Number(read(epochKey) ?? memory.epoch) || 0;
 

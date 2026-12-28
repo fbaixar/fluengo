@@ -152,6 +152,19 @@ describe('registro do aparelho', () => {
     expect(api.state.calls).toBe(1);
   });
 
+  it('com o armazenamento cheio, a visita vale enquanto a página estiver aberta', async () => {
+    const api = server();
+    const storage = memoryStorage();
+    storage.setItem = () => {
+      throw new DOMException('cheio', 'QuotaExceededError');
+    };
+    const device = make(api, storage);
+    expect(await device.ready()).toBe(true);
+    expect(device.visit()).toBe(visits[0]);
+    await device.ready();
+    expect(api.state.calls).toBe(1);
+  });
+
   it('avisa quem precisa carimbar a visita', async () => {
     const api = server();
     const device = make(api);
