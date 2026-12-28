@@ -1,9 +1,10 @@
+import { requestLocale } from '../locale.ts';
 import { apiRoutes, deviceHeader, verificationCodePolicy, type User } from '@fluengo/contracts';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import type { z } from 'zod';
 import type { Config } from '../config.ts';
 import { HttpError } from '../errors.ts';
-import { messages, type Mail } from '../mail.ts';
+import { messagesFor, type Mail } from '../mail.ts';
 import type { Placement } from '../placement/store.ts';
 import type { Progress } from '../progress/store.ts';
 import { deviceSeconds, sessionSeconds, type Requester, type Store } from './store.ts';
@@ -101,6 +102,7 @@ export function accountRoutes(
       const usable = purpose === 'registration' ? !exists : exists;
       const { code, requestId } = await store.issueCode(email, purpose, usable);
       // O envio não é esperado: o tempo de resposta não pode depender do e-mail.
+      const messages = messagesFor(requestLocale(request));
       if (purpose === 'registration') {
         sendLater(
           exists ? messages.alreadyRegistered(email) : messages.registrationCode(email, code),

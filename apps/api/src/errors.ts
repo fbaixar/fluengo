@@ -1,42 +1,100 @@
-import type { ApiError, ErrorCode } from '@fluengo/contracts';
+import { nameMessage, type NameProblem } from '@fluengo/learning';
+import type { ApiError, ErrorCode, LearnerLocale } from '@fluengo/contracts';
 
 const errors = {
-  VALIDATION_FAILED: [400, 'Confira os dados e tente de novo.'],
-  UNAUTHENTICATED: [401, 'Entre na sua conta para continuar.'],
-  INVALID_CREDENTIALS: [401, 'E-mail ou senha não conferem.'],
-  INVALID_CODE: [400, 'Código inválido ou vencido. Peça um novo código.'],
-  ORIGIN_NOT_ALLOWED: [403, 'Pedido recusado por vir de outro endereço.'],
-  NOT_FOUND: [404, 'Não encontramos isso.'],
-  EVENT_CONFLICT: [409, 'Este identificador já foi usado em outra coisa.'],
-  LESSON_CHANGED: [409, 'Esta lição mudou. Abra de novo para continuar.'],
-  NOT_FOR_SALE: [409, 'Este item não se compra: ele se ganha estudando.'],
-  ALREADY_OWNED: [409, 'Você já tem este item.'],
-  STAGE_REQUIRED: [409, 'Seu filhote ainda precisa crescer um pouco para isso.'],
-  ACHIEVEMENT_REQUIRED: [409, 'Este item pede uma conquista que ainda falta.'],
-  INSUFFICIENT_SEEDS: [409, 'Faltam sementes. Uma lição rende mais algumas.'],
-  NOT_OWNED: [409, 'Você ainda não tem este item.'],
-  WRONG_CATEGORY: [409, 'Este item não serve para isso.'],
-  NAME_REFUSED: [400, 'Que tal outro nome para o seu filhote?'],
-  RATE_LIMITED: [429, 'Muitas tentativas. Espere um pouco e tente de novo.'],
-  INTERNAL_ERROR: [500, 'Algo deu errado do nosso lado. Tente de novo.'],
-} as const satisfies Partial<Record<ErrorCode, readonly [number, string]>>;
+  VALIDATION_FAILED: [
+    400,
+    'Confira os dados e tente de novo.',
+    'Revisa los datos e inténtalo de nuevo.',
+  ],
+  UNAUTHENTICATED: [401, 'Entre na sua conta para continuar.', 'Inicia sesión para continuar.'],
+  INVALID_CREDENTIALS: [
+    401,
+    'E-mail ou senha não conferem.',
+    'El correo o la contraseña no coinciden.',
+  ],
+  INVALID_CODE: [
+    400,
+    'Código inválido ou vencido. Peça um novo código.',
+    'El código no es válido o ya venció. Pide uno nuevo.',
+  ],
+  ORIGIN_NOT_ALLOWED: [
+    403,
+    'Pedido recusado por vir de outro endereço.',
+    'Rechazamos la solicitud porque viene de otra dirección.',
+  ],
+  NOT_FOUND: [404, 'Não encontramos isso.', 'No encontramos eso.'],
+  EVENT_CONFLICT: [
+    409,
+    'Este identificador já foi usado em outra coisa.',
+    'Este identificador ya se usó para otra cosa.',
+  ],
+  LESSON_CHANGED: [
+    409,
+    'Esta lição mudou. Abra de novo para continuar.',
+    'Esta lección cambió. Vuelve a abrirla para continuar.',
+  ],
+  NOT_FOR_SALE: [
+    409,
+    'Este item não se compra: ele se ganha estudando.',
+    'Este artículo no se compra. ¡Te lo ganas estudiando!',
+  ],
+  ALREADY_OWNED: [409, 'Você já tem este item.', 'Ya tienes este artículo.'],
+  STAGE_REQUIRED: [
+    409,
+    'Seu filhote ainda precisa crescer um pouco para isso.',
+    'Tu polluelo necesita crecer un poco más para eso.',
+  ],
+  ACHIEVEMENT_REQUIRED: [
+    409,
+    'Este item pede uma conquista que ainda falta.',
+    'Para conseguir este artículo, te falta un logro.',
+  ],
+  INSUFFICIENT_SEEDS: [
+    409,
+    'Faltam sementes. Uma lição rende mais algumas.',
+    'Te faltan semillas. ¡Con una lección ganas unas más!',
+  ],
+  NOT_OWNED: [409, 'Você ainda não tem este item.', 'Todavía no tienes este artículo.'],
+  WRONG_CATEGORY: [409, 'Este item não serve para isso.', 'Este artículo no sirve para eso.'],
+  NAME_REFUSED: [
+    400,
+    'Que tal outro nome para o seu filhote?',
+    '¿Qué tal otro nombre para tu polluelo?',
+  ],
+  RATE_LIMITED: [
+    429,
+    'Muitas tentativas. Espere um pouco e tente de novo.',
+    'Demasiados intentos. Espera un poco e inténtalo de nuevo.',
+  ],
+  INTERNAL_ERROR: [
+    500,
+    'Algo deu errado do nosso lado. Tente de novo.',
+    'Algo salió mal de nuestro lado. Inténtalo de nuevo.',
+  ],
+} as const satisfies Partial<Record<ErrorCode, readonly [number, string, string]>>;
 
 export class HttpError extends Error {
   readonly status: number;
-  readonly body: ApiError;
   readonly retryAfter: number | undefined;
-
+  readonly code: keyof typeof errors;
+  private readonly fields: string[] | undefined;
+  private readonly reason: NameProblem | undefined;
   constructor(
     code: keyof typeof errors,
-    options: { status?: number; fields?: string[]; retryAfter?: number; message?: string } = {},
+    options: { status?: number; fields?: string[]; retryAfter?: number; reason?: NameProblem } = {},
   ) {
-    const [status, fallback] = errors[code];
-    const message = options.message ?? fallback;
     super(code);
-    this.status = options.status ?? status;
-    this.body = {
-      error: { code, message, ...(options.fields ? { fields: options.fields } : {}) },
-    };
+    this.code = code;
+    this.status = options.status ?? errors[code][0];
     this.retryAfter = options.retryAfter;
+    this.fields = options.fields;
+    this.reason = options.reason;
+  }
+  body(locale: LearnerLocale): ApiError {
+    const message = this.reason
+      ? nameMessage(this.reason, locale)
+      : errors[this.code][locale === 'es-CO' ? 2 : 1];
+    return { error: { code: this.code, message, ...(this.fields ? { fields: this.fields } : {}) } };
   }
 }

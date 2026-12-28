@@ -4,6 +4,8 @@ import type { FastifyInstance, FastifyRequest } from 'fastify';
 import { authenticate, parseBody } from '../account/routes.ts';
 import type { Store } from '../account/store.ts';
 import type { Config } from '../config.ts';
+import { responseLocale } from '../locale.ts';
+import { sha256 } from '../security.ts';
 import type { Progress } from './store.ts';
 
 /** Um lote cheio, com respostas digitadas, passa do limite padrão das outras rotas. */
@@ -24,6 +26,26 @@ export function progressRoutes(
 
   app.addHook('onRequest', async (_request, reply) => {
     reply.header('cache-control', 'no-store');
+  });
+
+  // Mesmo um resumo vazio tem uma representação por idioma. Só valide após autenticar.
+  app.addHook('onSend', async (request, reply, payload) => {
+    const locale = reply.getHeader('content-language');
+    if (
+      !['GET', 'HEAD'].includes(request.method) ||
+      reply.statusCode !== 200 ||
+      typeof locale !== 'string' ||
+      typeof payload !== 'string'
+    )
+      return payload;
+    const tag = '"' + sha256(locale + '\n' + payload) + '"';
+    reply.header('etag', tag);
+    const known = request.headers['if-none-match']?.split(',') ?? [];
+    if (known.some((value) => value.trim().replace(/^W\//, '') === tag || value.trim() === '*')) {
+      reply.code(304);
+      return null;
+    }
+    return payload;
   });
 
   app.post(apiRoutes.answer.path, async (request) => {
@@ -64,10 +86,11 @@ export function progressRoutes(
     app.route({
       method: route.method,
       url: route.path,
-      handler: async (request) => {
+      handler: async (request, reply) => {
         const userId = await writer(request);
         const body = parseBody<object>(route.request, request.body);
-        return (await progress.one(userId, { ...body, kind } as SyncEvent)).flui;
+        return (await progress.one(userId, { ...body, kind } as SyncEvent, responseLocale(reply)))
+          .flui;
       },
     });
   }
@@ -82,7 +105,7 @@ export function progressRoutes(
         const sent = (body.events[index] as { eventId?: unknown } | null)?.eventId;
         const eventId = typeof sent === 'string' ? sent.slice(0, 64) : '';
         return result instanceof Error
-          ? { eventId, status: 'rejected', code: result.body.error.code }
+          ? { eventId, status: 'rejected', code: result.code }
           : { eventId, status: result.status };
       }),
     };
@@ -102,19 +125,23 @@ export function progressRoutes(
     return reply.code(204).send();
   });
 
-  app.get(apiRoutes.progress.path, async (request) => {
+  app.get(apiRoutes.progress.path, async (request, reply) => {
     const userId = await reader(request);
     const { course } = parseBody(apiRoutes.progress.request, request.query);
-    return progress.course(userId, course);
+    return progress.course(userId, course, responseLocale(reply));
   });
   app.get(apiRoutes.reviewQueue.path, async (request) => {
     const userId = await reader(request);
     const { course } = parseBody(apiRoutes.reviewQueue.request, request.query);
     return { items: await progress.reviewQueue(userId, course) };
   });
-  app.get(apiRoutes.progressSummary.path, async (request) =>
-    progress.summary(await reader(request)),
+  app.get(apiRoutes.progressSummary.path, async (request, reply) =>
+    progress.summary(await reader(request), responseLocale(reply)),
   );
-  app.get(apiRoutes.shop.path, async (request) => progress.shop(await reader(request)));
-  app.get(apiRoutes.flui.path, async (request) => progress.flui(await reader(request)));
+  app.get(apiRoutes.shop.path, async (request, reply) =>
+    progress.shop(await reader(request), responseLocale(reply)),
+  );
+  app.get(apiRoutes.flui.path, async (request, reply) =>
+    progress.flui(await reader(request), responseLocale(reply)),
+  );
 }
