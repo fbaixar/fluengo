@@ -3,6 +3,12 @@
 body:has(.call) {
   height: 100dvh;
 }
+body:has(.call) > #root {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
 main:has(> .call) {
   display: flex;
   flex-direction: column;
