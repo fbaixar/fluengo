@@ -10,6 +10,9 @@ import { drizzle as liteDrizzle } from 'drizzle-orm/pglite';
 import { migrate as liteMigrate } from 'drizzle-orm/pglite/migrator';
 import pg from 'pg';
 import {
+  dailyLessons,
+  deviceDays,
+  devices,
   events,
   knownDevices,
   lessonVersions,
@@ -36,6 +39,9 @@ const tables = {
   weekly_goals: weeklyGoals,
   lesson_versions: lessonVersions,
   placement_attempts: placementAttempts,
+  devices,
+  device_days: deviceDays,
+  daily_lessons: dailyLessons,
 };
 
 export type Orm = PgDatabase<PgQueryResultHKT>;
@@ -70,7 +76,8 @@ function wrap(
       // As versões de lição vêm do catálogo, não de pessoas: ficam.
       await orm.execute(
         sql`truncate users, sessions, verification_codes, known_devices, rate_limits, events,
-          review_cards, study_profiles, weekly_goals, placement_attempts`,
+          review_cards, study_profiles, weekly_goals, placement_attempts, devices, device_days,
+          daily_lessons`,
       );
     },
     async clearRateLimits() {

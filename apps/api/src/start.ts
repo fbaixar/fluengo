@@ -33,7 +33,7 @@ export async function start(env: Env, options: { logger?: FastifyServerOptions['
     const url = await app.listen({ host: config.host, port: config.port });
     if (catalog.allCourses().body.courses.length === 0) app.log.warn('catálogo vazio');
     void createStore(db.orm, () => new Date())
-      .purgeExpired()
+      .purgeExpired(config.deviceIdleDays)
       .catch(() => app.log.warn('limpeza inicial não executada'));
     return { url, close: () => app.close() };
   } catch (error) {

@@ -1,6 +1,16 @@
 // O painel entra depois, com suas próprias tabelas e migrações.
-import type { CourseId, LedgerEntry, Lesson, Level } from '@fluengo/contracts';
+import type {
+  CourseId,
+  DevicePlatform,
+  LearnerLocale,
+  LedgerEntry,
+  Lesson,
+  Level,
+} from '@fluengo/contracts';
+import { sql } from 'drizzle-orm';
 import {
+  boolean,
+  check,
   index,
   integer,
   jsonb,
@@ -13,15 +23,22 @@ import {
 
 const time = (name: string) => timestamp(name, { withTimezone: true }).notNull();
 
-export const users = pgTable('users', {
-  id: uuid('id').primaryKey(),
-  email: text('email').notNull().unique(),
-  passwordHash: text('password_hash').notNull(),
-  role: text('role', { enum: ['user', 'admin'] })
-    .notNull()
-    .default('user'),
-  createdAt: time('created_at').defaultNow(),
-});
+/** Sem e-mail e sem senha é o visitante de um aparelho (devices.guestId). */
+export const users = pgTable(
+  'users',
+  {
+    id: uuid('id').primaryKey(),
+    email: text('email').unique(),
+    passwordHash: text('password_hash'),
+    role: text('role', { enum: ['user', 'admin'] })
+      .notNull()
+      .default('user'),
+    createdAt: time('created_at').defaultNow(),
+  },
+  (table) => [
+    check('users_credentials', sql`(${table.email} is null) = (${table.passwordHash} is null)`),
+  ],
+);
 
 export const sessions = pgTable(
   'sessions',
@@ -33,8 +50,13 @@ export const sessions = pgTable(
       .references(() => users.id, { onDelete: 'cascade' }),
     createdAt: time('created_at').defaultNow(),
     expiresAt: time('expires_at'),
+    /** O aparelho ligado à conta é o que tem sessão válida aqui. */
+    deviceId: uuid('device_id').references(() => devices.id, { onDelete: 'set null' }),
   },
-  (table) => [index('sessions_user_id').on(table.userId)],
+  (table) => [
+    index('sessions_user_id').on(table.userId),
+    index('sessions_device_id').on(table.deviceId),
+  ],
 );
 
 /** Um código por pedido; o `requestId` só existe aqui como hash. */
@@ -101,6 +123,8 @@ export const events = pgTable(
     timeZone: text('time_zone'),
     entry: jsonb('entry').$type<LedgerEntry>(),
     receipt: jsonb('receipt').$type<Receipt>(),
+    /** Evento de visitante que já passou para uma conta: só resta o identificador. */
+    claimed: boolean('claimed').notNull().default(false),
   },
   (table) => [
     primaryKey({ columns: [table.userId, table.eventId] }),
@@ -180,4 +204,54 @@ export const placementAttempts = pgTable(
     expiresAt: time('expires_at'),
   },
   (table) => [index('placement_attempts_user').on(table.userId, table.course)],
+);
+
+/** Um consentimento: desligado até a pessoa aceitar; guarda a última decisão. */
+export const devices = pgTable('devices', {
+  id: uuid('id').primaryKey(),
+  /** SHA-256 do token; o token em si nunca é guardado. */
+  tokenHash: text('token_hash').notNull().unique(),
+  /** O usuário anônimo que guarda o progresso de visitante deste aparelho. */
+  guestId: uuid('guest_id')
+    .notNull()
+    .unique()
+    .references(() => users.id, { onDelete: 'cascade' }),
+  platform: text('platform').$type<DevicePlatform>().notNull(),
+  appVersion: text('app_version').notNull(),
+  locale: text('locale').$type<LearnerLocale>().notNull(),
+  createdAt: time('created_at'),
+  lastSeenAt: time('last_seen_at'),
+  /** Datas `AAAA-MM-DD` do servidor, para a estatística e a limpeza. */
+  firstDay: text('first_day').notNull(),
+  lastSeenDay: text('last_seen_day').notNull(),
+  statisticsConsent: boolean('statistics_consent').notNull().default(false),
+  statisticsVersion: text('statistics_version'),
+  statisticsAt: timestamp('statistics_at', { withTimezone: true }),
+  adsConsent: boolean('ads_consent').notNull().default(false),
+  adsVersion: text('ads_version'),
+  adsAt: timestamp('ads_at', { withTimezone: true }),
+});
+
+/** Só de quem aceitou a estatística. `course` vazio marca a atividade do dia. */
+export const deviceDays = pgTable(
+  'device_days',
+  {
+    deviceId: uuid('device_id')
+      .notNull()
+      .references(() => devices.id, { onDelete: 'cascade' }),
+    day: text('day').notNull(),
+    course: text('course').$type<CourseId | ''>().notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.deviceId, table.day, table.course] })],
+);
+
+/** Contador sem pessoa nem aparelho. */
+export const dailyLessons = pgTable(
+  'daily_lessons',
+  {
+    day: text('day').notNull(),
+    course: text('course').$type<CourseId>().notNull(),
+    completed: integer('completed').notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.day, table.course] })],
 );

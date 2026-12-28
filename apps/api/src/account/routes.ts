@@ -3,12 +3,15 @@ import {
   apiRoutes,
   expectedUserHeader,
   deviceHeader,
+  installationHeader,
+  installationTokenSchema,
   verificationCodePolicy,
   type User,
 } from '@fluengo/contracts';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import type { z } from 'zod';
 import type { Config } from '../config.ts';
+import type { Devices } from '../device/store.ts';
 import { HttpError } from '../errors.ts';
 import { messagesFor, type Mail } from '../mail.ts';
 import type { Placement } from '../placement/store.ts';
@@ -21,6 +24,9 @@ export const cookieName = (config: Config) =>
 export const deviceCookieName = (config: Config) =>
   config.production ? '__Host-fluengo_device' : 'fluengo_device';
 
+export const installationCookieName = (config: Config) =>
+  config.production ? '__Host-fluengo_install' : 'fluengo_install';
+
 export function parseBody<T>(schema: z.ZodType<T>, body: unknown): T {
   const result = schema.safeParse(body);
   if (result.success) return result.data;
@@ -28,12 +34,46 @@ export function parseBody<T>(schema: z.ZodType<T>, body: unknown): T {
   throw new HttpError('VALIDATION_FAILED', { fields });
 }
 
-export const bearerToken = (request: FastifyRequest) =>
+const anyBearer = (request: FastifyRequest) =>
   /^Bearer ([\w-]{1,128})$/i.exec(request.headers.authorization ?? '')?.[1];
+
+const isInstallation = (value: unknown): value is string =>
+  installationTokenSchema.safeParse(value).success;
+
+/** O Bearer de sessão; o de aparelho (`dev_…`) não é sessão. */
+export const bearerToken = (request: FastifyRequest) => {
+  const token = anyBearer(request);
+  return isInstallation(token) ? undefined : token;
+};
+
+/** Token do aparelho registrado: cabeçalho próprio, Bearer (Android) ou cookie (web). */
+export function installationToken(request: FastifyRequest, config: Config): string | undefined {
+  return [
+    request.headers[installationHeader],
+    anyBearer(request),
+    request.cookies[installationCookieName(config)],
+  ].find(isInstallation);
+}
 
 /** O token vem do cabeçalho Bearer (Android) ou do cookie (web). */
 export function sessionToken(request: FastifyRequest, config: Config): string | undefined {
   return bearerToken(request) ?? request.cookies[cookieName(config)];
+}
+
+/**
+ * Resposta para `android` leva tokens no corpo, e um que veio em cookie `HttpOnly` nunca pode
+ * sair assim. O app não tem cookies: quem os manda e se diz `android` é recusado.
+ */
+export function refuseCookiesFromAndroid(
+  request: FastifyRequest,
+  client: 'web' | 'android',
+  config: Config,
+) {
+  if (client !== 'android') return;
+  const names = [cookieName(config), deviceCookieName(config), installationCookieName(config)];
+  if (names.some((name) => request.cookies[name] !== undefined)) {
+    throw new HttpError('VALIDATION_FAILED', { fields: ['client'] });
+  }
 }
 
 export function checkExpectedUser(request: FastifyRequest, userId: string | undefined) {
@@ -61,11 +101,12 @@ export function accountRoutes(
     store: Store;
     progress: Progress;
     placement: Placement;
+    devices: Devices;
     sendLater: (mail: Mail) => void;
     now: () => Date;
   },
 ) {
-  const { config, store, progress, placement, sendLater, now } = options;
+  const { config, store, progress, placement, devices, sendLater, now } = options;
   const cookie = {
     path: '/',
     httpOnly: true,
@@ -77,7 +118,7 @@ export function accountRoutes(
   function requester(request: FastifyRequest): Requester {
     const sent = request.headers[deviceHeader] ?? request.cookies[deviceCookieName(config)];
     const device = typeof sent === 'string' && /^[\w-]{43}$/.test(sent) ? sent : undefined;
-    return { ip: request.ip, device };
+    return { ip: request.ip, device, installation: installationToken(request, config) };
   }
 
   function deliver(
@@ -139,16 +180,18 @@ export function accountRoutes(
   for (const [purpose, route] of confirmations) {
     app.post(route.path, async (request, reply) => {
       const body = parseBody(route.request, request.body);
+      refuseCookiesFromAndroid(request, body.client, config);
       const email = normalized(body.email);
       const from = requester(request);
       await store.limit('code-confirm', from, email);
-      const session = await store.redeemCode(purpose, { ...body, email }, from.device);
+      const session = await store.redeemCode(purpose, { ...body, email }, from);
       return deliver(reply, session, body.client);
     });
   }
 
   app.post(apiRoutes.login.path, async (request, reply) => {
     const body = parseBody(apiRoutes.login.request, request.body);
+    refuseCookiesFromAndroid(request, body.client, config);
     const email = normalized(body.email);
     const from = requester(request);
     const reserved = await store.limit('login', from, email);
@@ -157,7 +200,11 @@ export function accountRoutes(
 
   app.get(apiRoutes.currentSession.path, async (request) => {
     const token = sessionToken(request, config);
-    return { user: (token ? await store.userByToken(token) : undefined) ?? null };
+    const user = token ? await store.userByToken(token) : undefined;
+    const installation = installationToken(request, config);
+    await devices.seen(installation);
+    if (user) await store.linkDevice(user.id, token!, installation);
+    return { user: user ?? null };
   });
 
   app.delete(apiRoutes.logout.path, async (request, reply) => {
@@ -183,11 +230,13 @@ export function accountRoutes(
   app.get(apiRoutes.exportAccount.path, async (request) => {
     const { user } = await authenticated(request);
     const { events, ...study } = await progress.export(user.id);
+    const linked = await Promise.all((await devices.listFor(user.id)).map(devices.dataOf));
     return {
       exportedAt: now().toISOString(),
       user,
       events: [...events, ...(await placement.export(user.id))],
       ...study,
+      ...(linked.length > 0 && { devices: linked }),
     };
   });
 
