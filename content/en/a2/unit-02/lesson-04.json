@@ -1,0 +1,305 @@
+{
+  "id": "en-a2-u02-l04",
+  "unitId": "en-a2-u02",
+  "order": 4,
+  "title": "Revisão: escolhendo o apartamento",
+  "goal": "Comparar dois anúncios e justificar a escolha, revendo moradia e mudança de planos.",
+  "minutes": 7,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-apartment",
+      "target": "apartment",
+      "pt": "apartamento",
+      "example": "The apartment has two bedrooms.",
+      "examplePt": "O apartamento tem dois quartos."
+    },
+    {
+      "id": "en-furnished",
+      "target": "furnished",
+      "pt": "mobiliado",
+      "example": "The apartment is furnished.",
+      "examplePt": "O apartamento é mobiliado."
+    },
+    {
+      "id": "en-garage",
+      "target": "garage",
+      "pt": "garagem",
+      "example": "The apartment has a garage.",
+      "examplePt": "O apartamento tem garagem."
+    },
+    {
+      "id": "en-balcony",
+      "target": "balcony",
+      "pt": "varanda, sacada",
+      "example": "There is a small balcony.",
+      "examplePt": "Tem uma varanda pequena."
+    },
+    {
+      "id": "en-bigger",
+      "target": "bigger",
+      "pt": "maior, mais espaçoso",
+      "example": "This apartment is bigger than the other one.",
+      "examplePt": "Este apartamento é maior do que o outro."
+    },
+    {
+      "id": "en-cheaper",
+      "target": "cheaper",
+      "pt": "mais barato",
+      "example": "The apartment near the bank is cheaper.",
+      "examplePt": "O apartamento perto do banco é mais barato."
+    },
+    {
+      "id": "en-more-expensive",
+      "target": "more expensive",
+      "pt": "mais caro",
+      "example": "The furnished apartment is more expensive.",
+      "examplePt": "O apartamento mobiliado é mais caro."
+    },
+    {
+      "id": "en-i-prefer",
+      "target": "I prefer",
+      "pt": "eu prefiro",
+      "example": "I prefer the apartment with the balcony.",
+      "examplePt": "Eu prefiro o apartamento com varanda."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Nina",
+          "target": "We have two apartments for rent. This one near the mall is furnished and has a balcony.",
+          "pt": "Temos dois apartamentos para alugar. Este perto do shopping é mobiliado e tem varanda."
+        },
+        {
+          "speaker": "Paulo",
+          "target": "And the one near the bank?",
+          "pt": "E o perto do banco?"
+        },
+        {
+          "speaker": "Nina",
+          "target": "It is cheaper than the one near the mall, and it has a garage.",
+          "pt": "É mais barato do que o perto do shopping e tem garagem."
+        },
+        {
+          "speaker": "Paulo",
+          "target": "The one near the mall is bigger and closer to work, but it is more expensive.",
+          "pt": "O perto do shopping é maior e fica mais perto do trabalho, mas é mais caro."
+        },
+        {
+          "speaker": "Nina",
+          "target": "On the other hand, the neighborhood near the bank is quiet and safe.",
+          "pt": "Por outro lado, o bairro perto do banco é tranquilo e seguro."
+        },
+        {
+          "speaker": "Paulo",
+          "target": "I prefer the apartment near the bank because of the garage and the rent.",
+          "pt": "Eu prefiro o apartamento perto do banco por causa da garagem e do aluguel."
+        },
+        {
+          "speaker": "Nina",
+          "target": "That's a good option. There is enough space for us too.",
+          "pt": "É uma boa opção. Também tem espaço suficiente para nós."
+        },
+        {
+          "speaker": "Paulo",
+          "target": "Great. Let's call this afternoon.",
+          "pt": "Ótimo. Vamos ligar hoje à tarde."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "I prefer the apartment near the bank because it is cheaper and has a garage. It is smaller than the other one, and the neighborhood is quiet.",
+      "prompt": "Qual é a escolha e por quê?",
+      "options": [
+        {
+          "id": "a",
+          "text": "O perto do shopping, porque é maior e tem varanda."
+        },
+        {
+          "id": "b",
+          "text": "O perto do banco, porque é mais barato, tem garagem e o bairro é tranquilo."
+        },
+        {
+          "id": "c",
+          "text": "O perto do banco, porque é mais caro e fica perto do trabalho."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Ouça o motivo com “because” e as características.",
+      "explain": "“Cheaper”, “garage” e “quiet neighborhood” são as razões."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Complete: “The apartment near the mall is ___ expensive than the other one.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "more"
+        },
+        {
+          "id": "b",
+          "text": "much"
+        },
+        {
+          "id": "c",
+          "text": "bigger"
+        }
+      ],
+      "answerId": "a",
+      "hint": "“Expensive” é um adjetivo longo.",
+      "explain": "Adjetivos longos usam “more” nas comparações: “more expensive than”."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Você prefere um apartamento maior, mesmo sendo mais caro. Qual frase justifica a escolha?",
+      "options": [
+        {
+          "id": "a",
+          "text": "I prefer the smaller one because it is cheaper."
+        },
+        {
+          "id": "b",
+          "text": "The smaller one is more expensive."
+        },
+        {
+          "id": "c",
+          "text": "I prefer the bigger one. It has enough space for us."
+        }
+      ],
+      "answerId": "c",
+      "hint": "A escolha é pelo espaço, mesmo custando mais.",
+      "explain": "A frase escolhe o maior e justifica com o espaço suficiente."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Este apartamento é mais barato do que o outro.",
+      "tokens": [
+        "cheaper",
+        "apartment",
+        "the",
+        "than",
+        "is",
+        "this",
+        "other",
+        "one"
+      ],
+      "answers": [
+        [
+          "this",
+          "apartment",
+          "is",
+          "cheaper",
+          "than",
+          "the",
+          "other",
+          "one"
+        ]
+      ],
+      "hint": "Use “cheaper than”.",
+      "explain": "A ordem é “This apartment is cheaper than” + “the other one”."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "Eu prefiro o apartamento mobiliado.",
+      "tokens": [
+        "furnished",
+        "apartment",
+        "prefer",
+        "the",
+        "i"
+      ],
+      "answers": [
+        [
+          "i",
+          "prefer",
+          "the",
+          "furnished",
+          "apartment"
+        ]
+      ],
+      "hint": "Comece com “I prefer”.",
+      "explain": "A ordem é “I prefer the furnished apartment”."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "O apartamento tem garagem e varanda.",
+      "accepted": [
+        "The apartment has a garage and a balcony.",
+        "The apartment has a garage and balcony."
+      ],
+      "hint": "Use “has” e os dois espaços.",
+      "explain": "“Has a garage and a balcony” diz o que o imóvel oferece."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "Por que você prefere este apartamento?",
+      "accepted": [
+        "Why do you prefer this apartment?"
+      ],
+      "hint": "Pergunte com “why do you prefer”.",
+      "explain": "“Why do you prefer this apartment?” pergunta a razão da escolha."
+    },
+    {
+      "id": "s09",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "for rent",
+          "pt": "para alugar"
+        },
+        {
+          "target": "furnished",
+          "pt": "mobiliado"
+        },
+        {
+          "target": "garage",
+          "pt": "garagem"
+        },
+        {
+          "target": "cheaper",
+          "pt": "mais barato"
+        },
+        {
+          "target": "that's why",
+          "pt": "é por isso que"
+        }
+      ],
+      "hint": "Ligue cada palavra ao sentido no anúncio.",
+      "explain": "Essas palavras aparecem ao comparar e escolher um imóvel."
+    },
+    {
+      "id": "s10",
+      "type": "speak",
+      "target": "I prefer the apartment near the bank because it is cheaper and has a garage.",
+      "pt": "Eu prefiro o apartamento perto do banco porque é mais barato e tem garagem.",
+      "hint": "Diga a escolha e justifique com “because”.",
+      "explain": "Você justifica a preferência com preço e garagem."
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Como escolher entre dois anúncios",
+      "body": "Para comparar, use “is bigger than”, “is cheaper than” e “is more expensive than”. Para justificar, use “because of the garage” ou “because it is quiet”, “that's why I prefer it” e “on the other hand” para ver o outro lado."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Sons da comparação",
+      "body": "Repita “cheaper than”, “more expensive” e “bigger than”. Em “than”, a vogal é fraca; em “bigger”, dobre o som do “g” no meio: BI-guer. Dê força à sílaba tônica de cada adjetivo."
+    }
+  ]
+}
