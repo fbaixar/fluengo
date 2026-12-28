@@ -77,7 +77,7 @@
         {
           "speaker": "Gabriel",
           "target": "Hi. I'd like to make an appointment. I've had a sore throat since Monday, and I have a fever today.",
-          "pt": "Hola. Quisiera pedir una cita. He tenido dolor de garganta desde el lunes y hoy tengo fiebre."
+          "pt": "Hola. Quisiera pedir una cita. Tengo dolor de garganta desde el lunes y hoy tengo fiebre."
         },
         {
           "speaker": "Recepcionista",
@@ -193,9 +193,12 @@
       "type": "order",
       "pt": "Me surgió algo. ¿Podemos pasar la cita al jueves a las diez?",
       "tokens": ["ten", "something", "we", "to", "at", "Thursday", "came", "can", "the", "appointment", "push", "up", "back"],
-      "answers": [["something", "came", "up", "can", "we", "push", "the", "appointment", "back", "to", "Thursday", "at", "ten"]],
-      "hint": "Empieza con lo que pasó y luego haz la pregunta con “we”.",
-      "explain": "“Something came up. Can we push the appointment back to Thursday at ten?” explica el imprevisto y pide el cambio de cita."
+      "answers": [
+        ["something", "came", "up", "can", "we", "push", "the", "appointment", "back", "to", "Thursday", "at", "ten"],
+        ["can", "we", "push", "back", "the", "appointment", "to", "Thursday", "at", "ten"]
+      ],
+      "hint": "Puedes empezar con lo que pasó o directamente con la pregunta con “can we”.",
+      "explain": "“Something came up. Can we push the appointment back to Thursday at ten?” o “Can we push back the appointment to Thursday at ten?” explican el imprevisto y piden el cambio de cita."
     },
     {
       "id": "s06",
@@ -228,7 +231,7 @@
     {
       "id": "s07",
       "type": "type",
-      "pt": "He tenido dolor de garganta desde el lunes y fiebre desde hace dos días.",
+      "pt": "Tengo dolor de garganta desde el lunes y fiebre desde hace dos días.",
       "accepted": [
         "I've had a sore throat since Monday and a fever for two days.",
         "I have had a sore throat since Monday and a fever for two days.",
@@ -303,8 +306,8 @@
         "Thursday at ten is fine for me.",
         "Thursday works for me at ten."
       ],
-      "hint": "Pon el día como sujeto y usa “works for me” sin “at” al inicio.",
-      "explain": "“Thursday at ten works for me” es la forma natural; no digas “At ten works for me”. La hora sola también puede ser sujeto: “Ten works for me”."
+      "hint": "Pon el día como sujeto y usa “works for me”; la hora sola también puede ser sujeto.",
+      "explain": "“Thursday at ten works for me” es la forma natural. La hora sola también puede ser sujeto: “Ten works for me”."
     },
     {
       "id": "s12",
@@ -332,7 +335,7 @@
       "id": "s13",
       "type": "speak",
       "target": "Hi. I have an appointment on Wednesday at ten with Dr. Ruiz, but something came up at work. Can I push it back to Thursday at ten? I've had a sore throat since Monday and a fever for two days. Do you accept my insurance? Can I get a doctor's note for work?",
-      "pt": "Hola. Tengo una cita el miércoles a las diez con el doctor Ruiz, pero me surgió algo en el trabajo. ¿Puedo pasarla al jueves a las diez? He tenido dolor de garganta desde el lunes y fiebre desde hace dos días. ¿Aceptan mi seguro médico? ¿Puedo obtener una constancia médica para el trabajo?",
+      "pt": "Hola. Tengo una cita el miércoles a las diez con el doctor Ruiz, pero me surgió algo en el trabajo. ¿Puedo pasarla al jueves a las diez? Tengo dolor de garganta desde el lunes y fiebre desde hace dos días. ¿Aceptan mi seguro médico? ¿Puedo obtener una constancia médica para el trabajo?",
       "hint": "Pide cita, explica síntomas y fechas, cambia la cita y pregunta por el seguro y la constancia.",
       "explain": "Cumples la misión: narras los síntomas con “since” y “for”, reagendas la cita y resuelves seguro y constancia."
     }
