@@ -1,7 +1,6 @@
 // A chamada em andamento: Flui na floresta, legenda grande e os controles.
-import { useEffect, useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import acenando from '../assets/flui-acenando.webp';
-import lendo from '../assets/flui-lendo.webp';
 import pensando from '../assets/flui-pensando.webp';
 import { Title } from '../ui/Title.tsx';
 import type { Call, CallState, Notice } from './machine.ts';
@@ -27,8 +26,16 @@ const notices: Record<NonNullable<Notice>, string> = {
   unavailable: 'O Flui não conseguiu responder.',
 };
 
-const pose = (phase: CallState['phase']) =>
-  phase === 'thinking' ? pensando : phase === 'listening' || phase === 'typing' ? lendo : acenando;
+/** O rosto muda por estado: pensativo, atento (inclinado, no CSS) ou falando com o bico. */
+function Face({ phase }: { phase: CallState['phase'] }) {
+  const src = phase === 'thinking' ? pensando : acenando;
+  return (
+    <span className="call-flui">
+      <img src={src} alt="" />
+      {phase === 'speaking' && <img className="call-jaw" src={src} alt="" />}
+    </span>
+  );
+}
 
 const clock = (seconds: number) =>
   `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
@@ -84,6 +91,11 @@ export function CallView({ call }: { call: Call }) {
   const { phase, caption, suggestion, notice } = state;
   const typing = phase === 'typing';
   useScreenAwake(phase !== 'ended');
+  const text = useRef<HTMLDivElement>(null);
+  // Fala nova começa a ser lida do começo.
+  useEffect(() => {
+    if (text.current) text.current.scrollTop = 0;
+  }, [caption]);
 
   useEffect(() => {
     const visibility = () => call.hidden(document.hidden);
@@ -124,7 +136,7 @@ export function CallView({ call }: { call: Call }) {
         <div aria-hidden="true">
           <Forest />
           <span className="call-rings" />
-          <img className="call-flui" src={pose(phase)} alt="" />
+          <Face phase={phase} />
         </div>
         <button
           type="button"
@@ -140,25 +152,32 @@ export function CallView({ call }: { call: Call }) {
         {status[phase]}
         {state.muted && ' · microfone desligado'}
       </p>
-      {notice && (
-        <p className="call-notice" role="alert">
-          {state.detail || notices[notice]}
-        </p>
-      )}
-      {state.noVoice && (
-        <p className="call-notice">Sem voz deste idioma no aparelho: acompanhe pela legenda.</p>
-      )}
+      {/* Só este trecho rola: os botões ficam sempre à vista. */}
+      <div className="call-text" ref={text} tabIndex={0} role="region" aria-label="Legenda">
+        {notice && (
+          <p className="call-notice" role="alert">
+            {state.detail || notices[notice]}
+          </p>
+        )}
+        {state.noVoice && (
+          <p className="call-notice">Sem voz deste idioma no aparelho: acompanhe pela legenda.</p>
+        )}
 
-      <div className="call-caption" aria-live="polite">
-        {caption && <p className="big">{caption.text}</p>}
-        {caption && translated && <p>{caption.translation}</p>}
+        <div className="call-caption" aria-live="polite">
+          {caption && <p className="big">{caption.text}</p>}
+          {caption && translated && <p>{caption.translation}</p>}
+        </div>
+        {help && suggestion && (
+          <p className="call-help">
+            Você pode responder: <strong>{suggestion.text}</strong>
+            {translated && <span> ({suggestion.translation})</span>}
+          </p>
+        )}
+        {state.heard && <p className="call-heard">Você: {state.heard}</p>}
+        {import.meta.env.DEV && state.latencyMs !== null && (
+          <p className="call-latency">Espera até a voz: {state.latencyMs} ms</p>
+        )}
       </div>
-      {help && suggestion && (
-        <p className="call-help">
-          Você pode responder: <strong>{suggestion.text}</strong>
-          {translated && <span> ({suggestion.translation})</span>}
-        </p>
-      )}
 
       {typing && (
         <form
@@ -207,10 +226,6 @@ export function CallView({ call }: { call: Call }) {
           Encerrar
         </button>
       </div>
-      {state.heard && <p className="call-heard">Você: {state.heard}</p>}
-      {import.meta.env.DEV && state.latencyMs !== null && (
-        <p className="call-latency">Espera até a voz: {state.latencyMs} ms</p>
-      )}
     </div>
   );
 }

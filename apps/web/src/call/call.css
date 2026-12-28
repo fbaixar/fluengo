@@ -1,5 +1,36 @@
 /* Chamada com o Flui. As cores saem dos tokens, para os dois temas. */
-.call > * + * {
+/* A chamada cabe na tela: a legenda rola e os botões não saem do lugar. */
+body:has(.call) {
+  height: 100dvh;
+}
+main:has(> .call) {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 12px 0;
+}
+.call {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  /* Tela muito baixa ou deitada: a chamada inteira rola. */
+  overflow-y: auto;
+}
+.call > * {
+  flex-shrink: 0;
+}
+.call > .call-scene {
+  flex: 0 1 clamp(150px, 26vh, 300px);
+  min-height: 96px;
+}
+.call > .call-text {
+  flex: 1 1 0;
+  min-height: 72px;
+  overflow-y: auto;
+}
+.call-text > * + * {
   margin-top: 10px;
 }
 .call-intro > * + *,
@@ -38,7 +69,6 @@
 }
 .call-scene {
   position: relative;
-  height: clamp(150px, 26vh, 300px);
   overflow: hidden;
   border-radius: var(--round);
   background: linear-gradient(#bfefff, #e4fff7);
@@ -71,8 +101,36 @@
   bottom: 6%;
   left: 50%;
   height: 78%;
+  aspect-ratio: 1;
   translate: -50% 0;
   transform-origin: 50% 100%;
+}
+.call-flui img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* A mandíbula é uma cópia recortada do desenho: subindo, fecha o bico. */
+.call-jaw {
+  clip-path: polygon(
+    42.5% 42.5%,
+    45% 43.7%,
+    47.5% 45.3%,
+    51% 46.2%,
+    54.7% 45%,
+    57.5% 41.7%,
+    59.3% 41.3%,
+    58.7% 46.7%,
+    55.3% 50%,
+    50.3% 51.3%,
+    45.8% 49.7%,
+    43.7% 46.7%
+  );
+}
+.listening .call-flui,
+.typing .call-flui {
+  rotate: -6deg;
 }
 .call-rings {
   position: absolute;
@@ -131,6 +189,10 @@
   border-color: var(--accent);
   background: var(--soft);
 }
+/* A marca de ligado fica junto do rótulo, que continua no meio. */
+.call-controls .call-toggle[aria-pressed='true']::after {
+  margin-left: 0;
+}
 .call-controls button:disabled {
   cursor: default;
   opacity: 0.5;
@@ -160,8 +222,8 @@
   .speaking .call-tree {
     animation-duration: 1.6s;
   }
-  .speaking .call-flui {
-    animation: call-talk 0.5s ease-in-out infinite alternate;
+  .speaking .call-jaw {
+    animation: call-jaw 0.22s ease-in-out infinite alternate;
   }
   .thinking .call-flui,
   .calling .call-flui {
@@ -177,6 +239,11 @@
 @keyframes call-sway {
   to {
     transform: rotate(2.5deg);
+  }
+}
+@keyframes call-jaw {
+  to {
+    translate: 0 -3.5%;
   }
 }
 @keyframes call-talk {

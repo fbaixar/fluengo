@@ -23,13 +23,16 @@ const rawSummarySchema = z.object({
   words: z.array(z.unknown()),
 });
 
+/** Sem acento, caixa, apóstrofo e pontuação: o que a transcrição de voz não decide. */
 const plain = (text: string) =>
   text
+    .normalize('NFD')
+    .replaceAll(/[\p{M}'’]+/gu, '')
     .toLowerCase()
     .replaceAll(/[^\p{L}\p{N}]+/gu, ' ')
     .trim();
 
-/** Só fica a correção de uma frase que o aluno disse e que muda mais que a pontuação. */
+/** Só fica a correção de uma frase que o aluno disse e que muda mais que a grafia da transcrição. */
 function summaryFrom(raw: unknown, { messages }: ConversationInput) {
   const { corrections, words } = rawSummarySchema.parse(raw);
   const said = messages.filter((m) => m.from === 'student').map((m) => ` ${plain(m.text)} `);

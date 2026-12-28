@@ -3,7 +3,7 @@ import type { ConversationStatus, CourseId } from '@fluengo/contracts';
 import { speak } from '../audio/voice.ts';
 import { canListen, listen } from '../lesson/recognition.ts';
 import { conversation } from './api.ts';
-import { greetings } from './greetings.ts';
+import { greetings, nudges } from './greetings.ts';
 import { createCall, type Voice } from './machine.ts';
 
 /** Trocar por voz gerada no servidor é escrever outra `Voice`. */
@@ -17,6 +17,7 @@ export function createDeviceCall(course: CourseId, status: ConversationStatus) {
     callId,
     maxSeconds: status.maxSeconds,
     greeting: greetings[course],
+    nudges: nudges[course],
     voice: deviceVoice,
     canListen,
     listen: (id, events) => listen(id, events.heard, events.failed, events.speechEnd),

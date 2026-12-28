@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Link } from 'react-router';
 import acenando from '../assets/flui-acenando.webp';
 import { Title } from '../ui/Title.tsx';
+import { useOnline } from '../ui/useOnline.ts';
 import { conversation } from './api.ts';
 import { CallView } from './CallView.tsx';
 import { createDeviceCall } from './device.ts';
@@ -16,15 +17,17 @@ export function CallScreen({ course }: { course: CourseId }) {
   const [current, setCurrent] = useState<{ call: Call; callId: string }>();
   const active = useRef<Call>(undefined);
 
+  const online = useOnline();
+
+  // Saiu da tela: microfone e voz desligam.
+  useEffect(() => () => active.current?.dispose(), []);
   useEffect(() => {
+    if (!online) return;
     let gone = false;
+    setStatus(undefined);
     void conversation.status().then((found) => !gone && setStatus(found));
-    return () => {
-      gone = true;
-      // Saiu da tela: microfone e voz desligam.
-      active.current?.dispose();
-    };
-  }, []);
+    return () => void (gone = true);
+  }, [online]);
 
   function connect() {
     // Clique duplo: a chamada em andamento vale.
@@ -38,6 +41,17 @@ export function CallScreen({ course }: { course: CourseId }) {
   }
 
   if (current) return <Running {...current} course={course} again={connect} />;
+  if (!online) {
+    return (
+      <>
+        <Title>Conversa com o Flui</Title>
+        <p role="alert">Sem internet. A chamada precisa de conexão: ligue quando a rede voltar.</p>
+        <Link className="link" to="/praticar">
+          Voltar para Praticar
+        </Link>
+      </>
+    );
+  }
   if (!status) return <p role="status">Carregando…</p>;
   if (!status.enabled) {
     return (

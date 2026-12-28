@@ -1,7 +1,7 @@
 // Gemini pela Interactions API, com `fetch`. A chave vai só no cabeçalho.
 import { conversationAnswerSchema, conversationSummaryResponseSchema } from '@fluengo/contracts';
 import { z } from 'zod';
-import { summaryPrompt, turnPrompt } from './prompt.ts';
+import { summaryFields, summaryPrompt, turnFields, turnPrompt } from './prompt.ts';
 import { ProviderFailure, type ConversationInput, type ConversationProvider } from './provider.ts';
 
 const url = 'https://generativelanguage.googleapis.com/v1beta/interactions';
@@ -16,9 +16,23 @@ const responseSchema = z.object({
   ),
 });
 
-function jsonSchema(schema: z.ZodType) {
-  const full: Record<string, unknown> = z.toJSONSchema(schema);
+interface Node {
+  $schema?: unknown;
+  description?: string;
+  properties?: Record<string, Node>;
+  items?: Node;
+}
+
+/** O esquema do contrato, com a descrição (e o idioma) de cada campo. */
+function jsonSchema(schema: z.ZodType, fields: Record<string, string>) {
+  const full = z.toJSONSchema(schema) as Node;
   delete full.$schema;
+  for (const [path, description] of Object.entries(fields)) {
+    let node = full;
+    // Uma lista no caminho é atravessada até o item.
+    for (const name of path.split('.')) node = (node.items ?? node).properties![name]!;
+    node.description = description;
+  }
   return full;
 }
 
@@ -32,7 +46,7 @@ export function geminiProvider(options: {
   async function ask(
     instruction: string,
     { messages }: ConversationInput,
-    schema: z.ZodType,
+    schema: Node,
     signal: AbortSignal,
   ): Promise<unknown> {
     let response: Response;
@@ -51,7 +65,7 @@ export function geminiProvider(options: {
           response_format: {
             type: 'text',
             mime_type: 'application/json',
-            schema: jsonSchema(schema),
+            schema,
           },
           generation_config: { thinking_level: 'minimal', max_output_tokens: 1200 },
         }),
@@ -77,8 +91,19 @@ export function geminiProvider(options: {
   }
 
   return {
-    turn: (input, signal) => ask(turnPrompt(input), input, conversationAnswerSchema, signal),
+    turn: (input, signal) =>
+      ask(
+        turnPrompt(input),
+        input,
+        jsonSchema(conversationAnswerSchema, turnFields(input)),
+        signal,
+      ),
     summary: (input, signal) =>
-      ask(summaryPrompt(input), input, conversationSummaryResponseSchema, signal),
+      ask(
+        summaryPrompt(input),
+        input,
+        jsonSchema(conversationSummaryResponseSchema, summaryFields(input)),
+        signal,
+      ),
   };
 }

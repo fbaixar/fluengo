@@ -34,6 +34,8 @@ export interface CallDeps {
   callId: string;
   maxSeconds: number;
   greeting: Line;
+  /** Frases fixas de ajuda no silêncio: não gastam pedido à IA. */
+  nudges: readonly Line[];
   voice: Voice;
   canListen(): boolean;
   listen(course: CourseId, events: MicEvents): () => void;
@@ -64,7 +66,8 @@ export interface CallState {
 }
 
 const slowRate = 0.7;
-const silenceRetries = 2;
+/** Janelas de escuta antes de pausar. */
+const listenWindows = 3;
 const reopenMs = 300;
 const listenMs = 30_000;
 const replyMs = 15_000;
@@ -145,8 +148,8 @@ export function createCall(deps: CallDeps) {
         return set({ phase: 'typing', notice: 'denied' });
       }
       if (error === 'network') return pause('offline');
-      if (++silences > silenceRetries) return pause('silence');
-      timer = setTimeout(openTurn, reopenMs);
+      if (++silences >= listenWindows) return pause('silence');
+      timer = setTimeout(nudge, reopenMs);
     };
     const stop = deps.listen(deps.course, {
       heard: (text) => valid() && heard(text),
@@ -195,6 +198,17 @@ export function createCall(deps: CallDeps) {
       },
     });
     if (valid()) stopVoice = stop;
+  }
+
+  /** O Flui ajuda, a legenda volta à pergunta e o microfone reabre. */
+  function nudge() {
+    const line = deps.nudges[(silences - 1) % deps.nudges.length]!;
+    const question = state.caption;
+    speechEndedAt = null;
+    say(line, () => {
+      set({ caption: question });
+      openTurn();
+    });
   }
 
   const afterReply = () => (turnsLeft > 0 ? openTurn() : end('turns'));

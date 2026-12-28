@@ -73,6 +73,8 @@ describe('tela da chamada', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Entendi, ligar' }));
     expect(screen.getByText(/Hi! I’m Flui/)).toBeTruthy();
     await vi.advanceTimersByTimeAsync(8000);
+    const face = () => document.querySelector('.call-flui img')!.getAttribute('src');
+    expect(face()).not.toContain('lendo');
 
     fireEvent.change(screen.getByLabelText('Sua resposta'), { target: { value: 'I has a dog' } });
     fireEvent.click(screen.getByRole('button', { name: 'Enviar' }));
@@ -86,6 +88,17 @@ describe('tela da chamada', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Encerrar' }));
     expect(await screen.findByText('I have a dog')).toBeTruthy();
     expect(screen.getByText('cachorro')).toBeTruthy();
+  });
+
+  it('sem internet avisa antes de ligar e libera quando a rede volta', async () => {
+    const online = vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
+    open('/conversa');
+    expect(await screen.findByText(/Sem internet/)).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Entendi, ligar' })).toBeNull();
+    online.mockReturnValue(true);
+    fireEvent(window, new Event('online'));
+    expect(await screen.findByRole('button', { name: 'Entendi, ligar' })).toBeTruthy();
+    online.mockRestore();
   });
 
   it('desligada, diz que não está disponível e não mostra o botão', async () => {

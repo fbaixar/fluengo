@@ -27,6 +27,10 @@ function setup(options: { canListen?: boolean; voice?: boolean } = {}) {
     callId: '8b0f6a3e-2f5a-4c1e-9d0b-1a2b3c4d5e6f',
     maxSeconds: 300,
     greeting: { text: 'Hi! How are you?', translation: 'Oi! Como vai?' },
+    nudges: [
+      { text: 'Take your time.', translation: 'Sem pressa.' },
+      { text: 'No rush.', translation: 'Calma.' },
+    ],
     voice: (text, _course, sayOptions) => {
       const item = { text, options: sayOptions, cancelled: false };
       spoken.push(item);
@@ -145,24 +149,31 @@ describe('uma chamada', () => {
 });
 
 describe('falhas', () => {
-  it('silêncio reabre duas vezes e depois espera um toque', async () => {
+  it('silêncio dá três janelas de escuta, com ajuda do Flui sem IA, antes de pausar', async () => {
     const t = setup();
     t.open();
-    for (let i = 0; i < 3; i++) {
+    const question = t.state().caption;
+    for (const [i, text] of ['Take your time.', 'No rush.'].entries()) {
       t.mics.at(-1)!.events.failed('no-speech');
       await vi.advanceTimersByTimeAsync(400);
+      expect(t.state()).toMatchObject({ phase: 'speaking', caption: { text } });
+      expect(t.mics).toHaveLength(i + 1);
+      t.finishVoice();
+      expect(t.state()).toMatchObject({ phase: 'listening', caption: question });
     }
+    t.mics.at(-1)!.events.failed('no-speech');
     expect(t.mics).toHaveLength(3);
     expect(t.state()).toMatchObject({ phase: 'paused', notice: 'silence' });
+    expect(t.requests).toHaveLength(0);
     t.call.resume();
     expect(t.state().phase).toBe('listening');
   });
-
   it('microfone que não responde conta como silêncio', async () => {
     const t = setup();
     t.open();
     await vi.advanceTimersByTimeAsync(31_000);
     expect(t.mics[0]!.stopped).toBe(true);
+    t.finishVoice();
     expect(t.mics).toHaveLength(2);
   });
 
