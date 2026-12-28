@@ -125,7 +125,7 @@ const firstPerson = new Map([
         'soy estoy voy doy fui vi di he sé hice dije tuve estuve puse quise pude supe vine traje anduve era iba',
       ),
       others: words(
-        'hizo dijo tuvo estuvo puso quiso pudo supo vino trajo anduvo esté dé qué cuánto cuándo cómo',
+        'hizo dijo tuvo estuvo puso quiso pudo supo vino trajo anduvo esté dé qué cuánto cuándo cómo yo mí',
       ),
     },
   ],

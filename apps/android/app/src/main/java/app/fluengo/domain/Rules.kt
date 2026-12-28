@@ -146,7 +146,7 @@ private val firstPerson = mapOf(
         ),
         others = setOf(
             "hizo", "dijo", "tuvo", "estuvo", "puso", "quiso", "pudo", "supo", "vino", "trajo",
-            "anduvo", "esté", "dé", "qué", "cuánto", "cuándo", "cómo",
+            "anduvo", "esté", "dé", "qué", "cuánto", "cuándo", "cómo", "yo", "mí",
         ),
     ),
     "pt-BR" to FirstPerson(
