@@ -4,9 +4,11 @@ import {
   expectedUserHeader,
   syncEnvelopeSchema,
   syncEventSchema,
+  visitHeader,
   type SyncEvent,
 } from '@fluengo/contracts';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
+import { z } from 'zod';
 import {
   authenticate,
   checkExpectedUser,
@@ -24,6 +26,14 @@ import type { Progress } from './store.ts';
 
 /** Um lote cheio, com respostas digitadas, passa do limite padrão das outras rotas. */
 const syncBodyLimit = 512 * 1024;
+
+/** Ausente é `undefined`; o que não for um identificador é recusado. */
+function parseVisit(header: unknown) {
+  if (header === undefined) return undefined;
+  const parsed = z.uuid().safeParse(header);
+  if (!parsed.success) throw new HttpError('VALIDATION_FAILED', { fields: [visitHeader] });
+  return parsed.data.toLowerCase();
+}
 
 export function progressRoutes(
   app: FastifyInstance,
@@ -56,7 +66,9 @@ export function progressRoutes(
     const who = await principal(request);
     if (!who.guest) checkExpectedUser(request, who.id);
     await store.limit('progress', { ip: request.ip }, who.limitKey);
-    return who;
+    const header = request.headers[visitHeader];
+    const visit = { id: parseVisit(header), guest: who.guest };
+    return { ...who, visit };
   }
 
   app.addHook('onRequest', async (_request, reply) => {
@@ -84,16 +96,16 @@ export function progressRoutes(
   });
 
   app.post(apiRoutes.answer.path, async (request) => {
-    const { id: userId } = await writer(request);
+    const { id: userId, visit } = await writer(request);
     const body = parseBody(apiRoutes.answer.request, request.body);
-    const { receipt } = await progress.one(userId, { ...body, kind: 'answer' });
+    const { receipt } = await progress.one(userId, visit, { ...body, kind: 'answer' });
     return { eventId: body.eventId, result: receipt.result, xpAwarded: receipt.xpAwarded };
   });
 
   app.post(apiRoutes.reviewAnswer.path, async (request) => {
-    const { id: userId, device } = await writer(request);
+    const { id: userId, device, visit } = await writer(request);
     const body = parseBody(apiRoutes.reviewAnswer.request, request.body);
-    const { receipt, studied } = await progress.one(userId, { ...body, kind: 'review' });
+    const { receipt, studied } = await progress.one(userId, visit, { ...body, kind: 'review' });
     await count(request, device, [studied]);
     return { eventId: body.eventId, result: receipt.result, xpAwarded: receipt.xpAwarded };
   });
@@ -104,10 +116,10 @@ export function progressRoutes(
   ] as const;
   for (const [route, kind] of studies) {
     app.post(route.path, async (request) => {
-      const { id: userId, device } = await writer(request);
+      const { id: userId, device, visit } = await writer(request);
       const body = parseBody<object>(route.request, request.body);
       const event = { ...body, kind } as SyncEvent;
-      const { receipt, studied } = await progress.one(userId, event);
+      const { receipt, studied } = await progress.one(userId, visit, event);
       await count(request, device, [studied]);
       return { eventId: (body as { eventId: string }).eventId, xpAwarded: receipt.xpAwarded };
     });
@@ -124,19 +136,19 @@ export function progressRoutes(
       method: route.method,
       url: route.path,
       handler: async (request, reply) => {
-        const { id: userId } = await writer(request);
+        const { id: userId, visit } = await writer(request);
         const body = parseBody<object>(route.request, request.body);
-        return (await progress.one(userId, { ...body, kind } as SyncEvent, responseLocale(reply)))
-          .flui;
+        const event = { ...body, kind } as SyncEvent;
+        return (await progress.one(userId, visit, event, responseLocale(reply))).flui;
       },
     });
   }
 
   app.post(apiRoutes.sync.path, { bodyLimit: syncBodyLimit }, async (request) => {
-    const { id: userId, device } = await writer(request);
+    const { id: userId, device, visit } = await writer(request);
     const body = parseBody(syncEnvelopeSchema, request.body);
     const parsed = body.events.map((item) => syncEventSchema.safeParse(item).data);
-    const results = await progress.batch(userId, parsed, body);
+    const results = await progress.batch(userId, visit, parsed, body);
     await count(
       request,
       device,
@@ -154,16 +166,16 @@ export function progressRoutes(
   });
 
   app.put(apiRoutes.timeZone.path, async (request, reply) => {
-    const { id: userId } = await writer(request);
+    const { id: userId, visit } = await writer(request);
     const { timeZone } = parseBody(apiRoutes.timeZone.request, request.body);
-    await progress.setTimeZone(userId, timeZone);
+    await progress.setTimeZone(userId, visit, timeZone);
     return reply.code(204).send();
   });
 
   app.put(apiRoutes.weeklyGoal.path, async (request, reply) => {
-    const { id: userId } = await writer(request);
+    const { id: userId, visit } = await writer(request);
     const { course, days } = parseBody(apiRoutes.weeklyGoal.request, request.body);
-    await progress.setWeeklyGoal(userId, course, days);
+    await progress.setWeeklyGoal(userId, visit, course, days);
     return reply.code(204).send();
   });
 

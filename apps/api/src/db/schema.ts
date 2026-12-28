@@ -216,6 +216,8 @@ export const devices = pgTable('devices', {
     .notNull()
     .unique()
     .references(() => users.id, { onDelete: 'cascade' }),
+  /** A visita em curso; muda a cada entrada. Ver `claimedVisits`. */
+  visitId: uuid('visit_id').notNull().defaultRandom(),
   platform: text('platform').$type<DevicePlatform>().notNull(),
   appVersion: text('app_version').notNull(),
   locale: text('locale').$type<LearnerLocale>().notNull(),
@@ -230,6 +232,16 @@ export const devices = pgTable('devices', {
   adsConsent: boolean('ads_consent').notNull().default(false),
   adsVersion: text('ads_version'),
   adsAt: timestamp('ads_at', { withTimezone: true }),
+});
+
+/**
+ * Visitas que já passaram para uma conta: o que chegar atrasado só vale para ela. Sem a conta
+ * (excluída), não vale para ninguém.
+ */
+export const claimedVisits = pgTable('claimed_visits', {
+  visitId: uuid('visit_id').primaryKey(),
+  userId: uuid('user_id').references(() => users.id, { onDelete: 'set null' }),
+  claimedAt: time('claimed_at'),
 });
 
 /** Só de quem aceitou a estatística. `course` vazio marca a atividade do dia. */

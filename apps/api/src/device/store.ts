@@ -204,13 +204,15 @@ export function createDevices(db: Orm, now: () => Date) {
           .for('update');
         if (!current?.consent) return;
         await mark(tx, row.id, '');
-        for (const course of new Set(done.map((item) => item.course))) {
+        const day = serverDay(now());
+        // Sempre na mesma ordem: `daily_lessons` é de todos, e ordens opostas travam em cruz.
+        for (const course of [...new Set(done.map((item) => item.course))].sort()) {
           await mark(tx, row.id, course);
           const completed = done.filter((item) => item.course === course && item.lesson).length;
           if (completed === 0) continue;
           await tx
             .insert(dailyLessons)
-            .values({ day: serverDay(now()), course, completed })
+            .values({ day, course, completed })
             .onConflictDoUpdate({
               target: [dailyLessons.day, dailyLessons.course],
               set: { completed: sql`${dailyLessons.completed} + ${completed}` },

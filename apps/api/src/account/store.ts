@@ -4,6 +4,7 @@ import { verificationCodePolicy, type User } from '@fluengo/contracts';
 import { and, eq, gt, inArray, isNotNull, like, lt, lte, ne, notExists, sql } from 'drizzle-orm';
 import type { Orm } from '../db/client.ts';
 import {
+  claimedVisits,
   devices,
   knownDevices,
   placementAttempts,
@@ -162,13 +163,16 @@ export function createStore(db: Orm, now: () => Date, adopt?: Adopt) {
   async function claimDevice(tx: Orm, userId: string, installation: string | undefined) {
     if (!installation) return null;
     const [found] = await tx
-      .select({ id: devices.id, guestId: devices.guestId })
+      .select({ id: devices.id, guestId: devices.guestId, visitId: devices.visitId })
       .from(devices)
       .where(eq(devices.tokenHash, sha256(installation)))
       .for('update');
     if (!found) return null;
     await tx.update(sessions).set({ deviceId: null }).where(eq(sessions.deviceId, found.id));
     await adopt?.(tx, found.guestId, userId);
+    // A visita que acaba fica sendo desta conta; o próximo visitante começa outra.
+    await tx.insert(claimedVisits).values({ visitId: found.visitId, userId, claimedAt: now() });
+    await tx.update(devices).set({ visitId: randomUUID() }).where(eq(devices.id, found.id));
     return found.id;
   }
 
@@ -431,8 +435,10 @@ export function createStore(db: Orm, now: () => Date, adopt?: Adopt) {
       await db.delete(knownDevices).where(lte(knownDevices.expiresAt, now()));
       await db.delete(rateLimits).where(lte(rateLimits.resetAt, now()));
       await db.delete(placementAttempts).where(lte(placementAttempts.expiresAt, now()));
+      const forgotten = new Date(now().getTime() - idleDays * 24 * 60 * 60 * 1000);
+      await db.delete(claimedVisits).where(lte(claimedVisits.claimedAt, forgotten));
       // Visitante parado: sem atividade no prazo e sem conta ligada (sessões vencidas já saíram).
-      const cutoff = serverDay(new Date(now().getTime() - idleDays * 24 * 60 * 60 * 1000));
+      const cutoff = serverDay(forgotten);
       await db.transaction(async (tx) => {
         const idle = await tx
           .select({ id: devices.id })

@@ -61,9 +61,12 @@ export function deviceRoutes(
     const session = sessionToken(request, config);
     const user = session ? await store.userByToken(session) : undefined;
     if (user) await store.linkDevice(user.id, session!, token);
-    if (body.client === 'android') return { deviceId, token };
+    // Lida depois da ligação: quem abriu já na conta recebe a visita nova.
+    const visit = (await devices.byToken(token))?.visitId;
+    if (!visit) throw new HttpError('UNAUTHENTICATED');
+    if (body.client === 'android') return { deviceId, token, visit };
     remember(reply, token);
-    return { deviceId };
+    return { deviceId, visit };
   });
 
   app.post(apiRoutes.rotateDeviceToken.path, async (request, reply) => {

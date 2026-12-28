@@ -178,7 +178,9 @@ describe('lição', () => {
 
   it('recusa a meta se a conta deixou de existir depois da autenticação', async () => {
     const store = createProgress(t.db.orm, catalog, () => new Date());
-    await expect(store.setWeeklyGoal(randomUUID(), 'en', 5)).rejects.toThrow('UNAUTHENTICATED');
+    await expect(
+      store.setWeeklyGoal(randomUUID(), { id: undefined, guest: false }, 'en', 5),
+    ).rejects.toThrow('UNAUTHENTICATED');
   });
 
   it('guarda a meta semanal de cada curso', async () => {
