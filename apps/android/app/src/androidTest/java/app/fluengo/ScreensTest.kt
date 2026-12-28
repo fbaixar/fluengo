@@ -8,6 +8,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.test.DarkMode
 import androidx.compose.ui.test.DeviceConfigurationOverride
@@ -148,6 +149,22 @@ class ScreensTest {
         compose.onNodeWithTag("bank-2").assertIsDisplayed()
         compose.runOnIdle { index = 7 }
         drag("hello", "pair-pt-0")
+        compose.onNodeWithTag("linked-0").assertIsDisplayed()
+    }
+
+    @Test
+    fun soltaOndeODedoEsta() {
+        compose.setContent { FluengoTheme(reducedMotion = true) { Lesson(state(7)) } }
+        val from = compose.onNodeWithTag("pair-0").fetchSemanticsNode().boundsInRoot
+        // A tradução certa é a última da coluna, com outra logo acima.
+        val to = compose.onNodeWithTag("pair-pt-0").fetchSemanticsNode().boundsInRoot
+        compose.onNodeWithTag("pair-0").performTouchInput {
+            val start = Offset(centerX, height - 4.dp.toPx())
+            down(start)
+            advanceEventTime(ViewConfiguration.getLongPressTimeout().toLong() + 100)
+            moveTo(start + Offset(to.center.x - from.center.x, to.top + 4.dp.toPx() - (from.top + start.y)))
+            up()
+        }
         compose.onNodeWithTag("linked-0").assertIsDisplayed()
     }
 

@@ -20,6 +20,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.zIndex
 import kotlinx.coroutines.launch
 
@@ -40,10 +41,15 @@ fun Piece(
     val onDrop by rememberUpdatedState(drop)
     val still = LocalReducedMotion.current
     val first = remember(id) { booleanArrayOf(true) }
+    // Origem da caixa (sem corte da rolagem) e posição do dedo dentro dela: a peça cai onde o
+    // dedo solta, não onde ficou o centro dela.
+    val origin = remember(id) { arrayOf(Offset.Zero) }
+    val finger = remember(id) { arrayOf(Offset.Zero) }
     Box(
         Modifier.zIndex(if (dragging) 2f else 0f)
             .onGloballyPositioned {
                 val now = it.boundsInRoot()
+                origin[0] = it.positionInRoot()
                 val old = places.put(id, now)
                 if (first[0] && old != null && !still && old.center != now.center) {
                     scope.launch {
@@ -56,14 +62,16 @@ fun Piece(
             .pointerInput(id, enabled) {
                 if (!enabled) return@pointerInput
                 detectDragGesturesAfterLongPress(
+                    onDragStart = { finger[0] = it },
                     onDragCancel = { drag = Offset.Zero },
                     onDragEnd = {
-                        places[id]?.let { onDrop(it.center + drag) }
+                        onDrop(origin[0] + finger[0])
                         drag = Offset.Zero
                     },
                 ) { change, amount ->
                     change.consume()
                     drag += amount
+                    finger[0] = change.position
                 }
             },
     ) {
