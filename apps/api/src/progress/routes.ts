@@ -1,9 +1,23 @@
 // Progresso, revisão, loja e filhote. Tudo exige sessão, e cada pessoa só alcança o que é seu.
-import { apiRoutes, syncEnvelopeSchema, syncEventSchema, type SyncEvent } from '@fluengo/contracts';
+import {
+  apiRoutes,
+  expectedUserHeader,
+  syncEnvelopeSchema,
+  syncEventSchema,
+  type SyncEvent,
+} from '@fluengo/contracts';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
-import { authenticate, checkExpectedUser, parseBody } from '../account/routes.ts';
+import {
+  authenticate,
+  checkExpectedUser,
+  installationToken,
+  parseBody,
+  sessionToken,
+} from '../account/routes.ts';
 import type { Store } from '../account/store.ts';
 import type { Config } from '../config.ts';
+import type { Devices } from '../device/store.ts';
+import { HttpError } from '../errors.ts';
 import { responseLocale } from '../locale.ts';
 import { sha256 } from '../security.ts';
 import type { Progress } from './store.ts';
@@ -13,16 +27,31 @@ const syncBodyLimit = 512 * 1024;
 
 export function progressRoutes(
   app: FastifyInstance,
-  options: { config: Config; store: Store; progress: Progress },
+  options: { config: Config; store: Store; progress: Progress; devices: Devices },
 ) {
-  const { config, store, progress } = options;
-  const reader = async (request: FastifyRequest) =>
-    (await authenticate(request, config, store)).user.id;
-  async function writer(request: FastifyRequest) {
+  const { config, store, progress, devices } = options;
+  /**
+   * A conta da sessão ou, quando o pedido se diz `guest` e traz o token do aparelho, o visitante
+   * dele. Sem o `guest` explícito, sessão vencida continua sendo 401.
+   */
+  async function principal(request: FastifyRequest) {
+    const installation = installationToken(request, config);
+    const device = await devices.seen(installation);
+    if (installation && request.headers[expectedUserHeader] === 'guest') {
+      const token = sessionToken(request, config);
+      if (token && (await store.userByToken(token))) throw new HttpError('ACCOUNT_CHANGED');
+      if (!device) throw new HttpError('UNAUTHENTICATED');
+      return { id: device.guestId, limitKey: device.guestId, device, guest: true };
+    }
     const { user } = await authenticate(request, config, store);
-    checkExpectedUser(request, user.id);
-    await store.limit('progress', { ip: request.ip }, user.email);
-    return user.id;
+    return { id: user.id, limitKey: user.email, device, guest: false };
+  }
+  const reader = async (request: FastifyRequest) => (await principal(request)).id;
+  async function writer(request: FastifyRequest) {
+    const who = await principal(request);
+    if (!who.guest) checkExpectedUser(request, who.id);
+    await store.limit('progress', { ip: request.ip }, who.limitKey);
+    return who;
   }
 
   app.addHook('onRequest', async (_request, reply) => {
@@ -50,16 +79,17 @@ export function progressRoutes(
   });
 
   app.post(apiRoutes.answer.path, async (request) => {
-    const userId = await writer(request);
+    const { id: userId } = await writer(request);
     const body = parseBody(apiRoutes.answer.request, request.body);
     const { receipt } = await progress.one(userId, { ...body, kind: 'answer' });
     return { eventId: body.eventId, result: receipt.result, xpAwarded: receipt.xpAwarded };
   });
 
   app.post(apiRoutes.reviewAnswer.path, async (request) => {
-    const userId = await writer(request);
+    const { id: userId, device } = await writer(request);
     const body = parseBody(apiRoutes.reviewAnswer.request, request.body);
-    const { receipt } = await progress.one(userId, { ...body, kind: 'review' });
+    const { receipt, studied } = await progress.one(userId, { ...body, kind: 'review' });
+    await devices.count(device, [studied]);
     return { eventId: body.eventId, result: receipt.result, xpAwarded: receipt.xpAwarded };
   });
 
@@ -69,10 +99,11 @@ export function progressRoutes(
   ] as const;
   for (const [route, kind] of studies) {
     app.post(route.path, async (request) => {
-      const userId = await writer(request);
+      const { id: userId, device } = await writer(request);
       const body = parseBody<object>(route.request, request.body);
       const event = { ...body, kind } as SyncEvent;
-      const { receipt } = await progress.one(userId, event);
+      const { receipt, studied } = await progress.one(userId, event);
+      await devices.count(device, [studied]);
       return { eventId: (body as { eventId: string }).eventId, xpAwarded: receipt.xpAwarded };
     });
   }
@@ -88,7 +119,7 @@ export function progressRoutes(
       method: route.method,
       url: route.path,
       handler: async (request, reply) => {
-        const userId = await writer(request);
+        const { id: userId } = await writer(request);
         const body = parseBody<object>(route.request, request.body);
         return (await progress.one(userId, { ...body, kind } as SyncEvent, responseLocale(reply)))
           .flui;
@@ -97,10 +128,14 @@ export function progressRoutes(
   }
 
   app.post(apiRoutes.sync.path, { bodyLimit: syncBodyLimit }, async (request) => {
-    const userId = await writer(request);
+    const { id: userId, device } = await writer(request);
     const body = parseBody(syncEnvelopeSchema, request.body);
     const parsed = body.events.map((item) => syncEventSchema.safeParse(item).data);
     const results = await progress.batch(userId, parsed, body);
+    await devices.count(
+      device,
+      results.map((result) => (result instanceof Error ? undefined : result.studied)),
+    );
     return {
       results: results.map((result, index) => {
         const sent = (body.events[index] as { eventId?: unknown } | null)?.eventId;
@@ -113,14 +148,14 @@ export function progressRoutes(
   });
 
   app.put(apiRoutes.timeZone.path, async (request, reply) => {
-    const userId = await writer(request);
+    const { id: userId } = await writer(request);
     const { timeZone } = parseBody(apiRoutes.timeZone.request, request.body);
     await progress.setTimeZone(userId, timeZone);
     return reply.code(204).send();
   });
 
   app.put(apiRoutes.weeklyGoal.path, async (request, reply) => {
-    const userId = await writer(request);
+    const { id: userId } = await writer(request);
     const { course, days } = parseBody(apiRoutes.weeklyGoal.request, request.body);
     await progress.setWeeklyGoal(userId, course, days);
     return reply.code(204).send();

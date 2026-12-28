@@ -1,9 +1,10 @@
 // Operações de conta no banco. O que precisa ser atômico é atômico aqui.
 import { randomUUID } from 'node:crypto';
 import { verificationCodePolicy, type User } from '@fluengo/contracts';
-import { and, eq, gt, inArray, like, lt, lte, ne, sql } from 'drizzle-orm';
+import { and, eq, gt, inArray, isNotNull, like, lt, lte, ne, notExists, sql } from 'drizzle-orm';
 import type { Orm } from '../db/client.ts';
 import {
+  devices,
   knownDevices,
   placementAttempts,
   rateLimits,
@@ -12,6 +13,7 @@ import {
   verificationCodes,
 } from '../db/schema.ts';
 import { HttpError } from '../errors.ts';
+import { serverDay } from '../device/day.ts';
 import { hashSecret, ipKey, newCode, newToken, sha256, verifySecret } from '../security.ts';
 
 export const sessionSeconds = 30 * 24 * 60 * 60;
@@ -43,11 +45,17 @@ export type LimitScope = keyof typeof limits;
 const anonymousLimits = {
   'placement-start': { seconds: 3600, ip: 400 },
   'placement-answer': { seconds: 3600, ip: 6000 },
+  // Registro de aparelho: cabe uma escola abrindo o app junto, não um robô.
+  'device-register': { seconds: 3600, ip: 200 },
 } as const;
+
+export const deviceIdleDays = 180;
 export interface Requester {
   ip: string;
   /** Identificador de aparelho apresentado, conhecido ou não. */
   device?: string | undefined;
+  /** Token do aparelho registrado: a entrada passa o progresso do visitante para a conta. */
+  installation?: string | undefined;
 }
 
 /** Vaga reservada em um contador, para devolver só ela e só na mesma janela. */
@@ -62,7 +70,33 @@ const publicUser = { id: users.id, email: users.email, role: users.role };
 const codeFilter = (email: string, purpose: Purpose) =>
   and(eq(verificationCodes.emailHash, sha256(email)), eq(verificationCodes.purpose, purpose));
 
-export function createStore(db: Orm, now: () => Date) {
+/** E-mail nulo é visitante, que não tem sessão, senha nem código: aqui só chegam contas. */
+const asUser = (row: { id: string; email: string | null; role: User['role'] }): User => ({
+  id: row.id,
+  email: row.email!,
+  role: row.role,
+});
+
+/** Passa o progresso do visitante para a conta, dentro da transação da entrada. */
+export type Adopt = (tx: Orm, guestId: string, userId: string) => Promise<void>;
+
+/** Apaga aparelhos e os visitantes deles. */
+export async function deleteDevices(tx: Orm, ids: string[]) {
+  if (ids.length === 0) return;
+  const gone = await tx
+    .delete(devices)
+    .where(inArray(devices.id, ids))
+    .returning({ guestId: devices.guestId });
+  if (gone.length === 0) return;
+  await tx.delete(users).where(
+    inArray(
+      users.id,
+      gone.map((row) => row.guestId),
+    ),
+  );
+}
+
+export function createStore(db: Orm, now: () => Date, adopt?: Adopt) {
   const later = (seconds: number) => new Date(now().getTime() + seconds * 1000);
 
   async function hit(key: string, max: number, seconds: number): Promise<Slot> {
@@ -124,11 +158,31 @@ export function createStore(db: Orm, now: () => Date) {
     return token;
   }
 
-  async function startSession(tx: Orm, userId: string, device: string | undefined) {
+  /** O aparelho registrado que apresentou o token passa a ser o desta conta, e só dela. */
+  async function claimDevice(tx: Orm, userId: string, installation: string | undefined) {
+    if (!installation) return null;
+    const [found] = await tx
+      .select({ id: devices.id, guestId: devices.guestId })
+      .from(devices)
+      .where(eq(devices.tokenHash, sha256(installation)))
+      .for('update');
+    if (!found) return null;
+    await tx.update(sessions).set({ deviceId: null }).where(eq(sessions.deviceId, found.id));
+    await adopt?.(tx, found.guestId, userId);
+    return found.id;
+  }
+
+  async function startSession(
+    tx: Orm,
+    userId: string,
+    device: string | undefined,
+    installation: string | undefined,
+  ) {
     const token = newToken();
+    const deviceId = await claimDevice(tx, userId, installation);
     await tx
       .insert(sessions)
-      .values({ tokenHash: sha256(token), userId, expiresAt: later(sessionSeconds) });
+      .values({ tokenHash: sha256(token), userId, expiresAt: later(sessionSeconds), deviceId });
     return { token, deviceToken: await rememberDevice(tx, userId, device) };
   }
 
@@ -204,7 +258,7 @@ export function createStore(db: Orm, now: () => Date) {
     async redeemCode(
       purpose: Purpose,
       sent: { requestId: string; email: string; code: string; password: string },
-      device: string | undefined,
+      { device, installation }: Requester,
     ) {
       const { email, code, password } = sent;
       const thisRequest = and(
@@ -249,14 +303,16 @@ export function createStore(db: Orm, now: () => Date) {
         await tx.delete(verificationCodes).where(codeFilter(email, purpose));
         await tx.delete(sessions).where(eq(sessions.userId, user.id));
         await tx.delete(knownDevices).where(eq(knownDevices.userId, user.id));
-        return { user, ...(await startSession(tx, user.id, device)) };
+        const account = asUser(user);
+        return { user: account, ...(await startSession(tx, user.id, device, installation)) };
       });
     },
 
     /** `reserved` são as vagas que `limit` tomou para esta tentativa. */
-    async login(email: string, password: string, { ip, device }: Requester, reserved: Slot[]) {
+    async login(email: string, password: string, from: Requester, reserved: Slot[]) {
+      const { ip, device, installation } = from;
       const found = await findByEmail(email);
-      if (!(await verifySecret(password, found?.passwordHash))) {
+      if (!(await verifySecret(password, found?.passwordHash ?? undefined))) {
         throw new HttpError('INVALID_CREDENTIALS');
       }
       const session = await db.transaction(async (tx) => {
@@ -274,8 +330,8 @@ export function createStore(db: Orm, now: () => Date) {
         const own = [`${account}:ip:${sha256(ipKey(ip))}`];
         if (device) own.push(`${account}:device:${sha256(device)}`);
         await tx.delete(rateLimits).where(inArray(rateLimits.key, own));
-        const user: User = { id: current.id, email: current.email, role: current.role };
-        return { user, ...(await startSession(tx, user.id, device)) };
+        const user = asUser(current);
+        return { user, ...(await startSession(tx, user.id, device, installation)) };
       });
       // Fora da transação: entradas do mesmo IP não precisam esperar umas pelas outras.
       await release(reserved);
@@ -288,7 +344,7 @@ export function createStore(db: Orm, now: () => Date) {
         .from(sessions)
         .innerJoin(users, eq(users.id, sessions.userId))
         .where(and(eq(sessions.tokenHash, sha256(token)), gt(sessions.expiresAt, now())));
-      return user;
+      return user && asUser(user);
     },
 
     async logout(token: string) {
@@ -306,7 +362,7 @@ export function createStore(db: Orm, now: () => Date) {
     /** Mantém a sessão atual e derruba as outras. */
     async changePassword(user: User, token: string, current: string, next: string) {
       const found = await findByEmail(user.email);
-      if (!(await verifySecret(current, found?.passwordHash))) {
+      if (!(await verifySecret(current, found?.passwordHash ?? undefined))) {
         throw new HttpError('INVALID_CREDENTIALS');
       }
       const passwordHash = await hashSecret(next);
@@ -314,7 +370,7 @@ export function createStore(db: Orm, now: () => Date) {
         const changed = await tx
           .update(users)
           .set({ passwordHash })
-          .where(and(eq(users.id, user.id), eq(users.passwordHash, found!.passwordHash)))
+          .where(and(eq(users.id, user.id), eq(users.passwordHash, found!.passwordHash!)))
           .returning({ id: users.id });
         if (changed.length === 0) throw new HttpError('INVALID_CREDENTIALS');
         await tx
@@ -327,11 +383,20 @@ export function createStore(db: Orm, now: () => Date) {
 
     async deleteAccount(user: User, password: string) {
       const found = await findByEmail(user.email);
-      if (!(await verifySecret(password, found?.passwordHash))) {
+      if (!(await verifySecret(password, found?.passwordHash ?? undefined))) {
         throw new HttpError('INVALID_CREDENTIALS');
       }
       const emailHash = sha256(user.email);
       await db.transaction(async (tx) => {
+        await tx.select({ id: users.id }).from(users).where(eq(users.id, user.id)).for('update');
+        const linked = await tx
+          .select({ id: sessions.deviceId })
+          .from(sessions)
+          .where(and(eq(sessions.userId, user.id), isNotNull(sessions.deviceId)));
+        await deleteDevices(
+          tx,
+          linked.map((row) => row.id!),
+        );
         await tx.delete(users).where(eq(users.id, user.id));
         await tx.delete(verificationCodes).where(eq(verificationCodes.emailHash, emailHash));
         await tx.delete(rateLimits).where(like(rateLimits.key, `%:account:${emailHash}%`));
@@ -339,12 +404,34 @@ export function createStore(db: Orm, now: () => Date) {
     },
 
     /** Apaga o que venceu, para não guardar dados além do necessário. */
-    async purgeExpired() {
+    async purgeExpired(idleDays = deviceIdleDays) {
       await db.delete(sessions).where(lte(sessions.expiresAt, now()));
       await db.delete(verificationCodes).where(lte(verificationCodes.expiresAt, now()));
       await db.delete(knownDevices).where(lte(knownDevices.expiresAt, now()));
       await db.delete(rateLimits).where(lte(rateLimits.resetAt, now()));
       await db.delete(placementAttempts).where(lte(placementAttempts.expiresAt, now()));
+      // Visitante parado: sem atividade no prazo e sem conta ligada (sessões vencidas já saíram).
+      const cutoff = serverDay(new Date(now().getTime() - idleDays * 24 * 60 * 60 * 1000));
+      await db.transaction(async (tx) => {
+        const idle = await tx
+          .select({ id: devices.id })
+          .from(devices)
+          .where(
+            and(
+              lt(devices.lastSeenDay, cutoff),
+              notExists(
+                tx
+                  .select({ one: sql`1` })
+                  .from(sessions)
+                  .where(eq(sessions.deviceId, devices.id)),
+              ),
+            ),
+          );
+        await deleteDevices(
+          tx,
+          idle.map((row) => row.id),
+        );
+      });
     },
   };
 }

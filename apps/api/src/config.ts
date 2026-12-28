@@ -36,6 +36,8 @@ export interface Config {
   origins: string[];
   trustProxy: false | string[];
   smtp: SmtpConfig | undefined;
+  /** Visitante parado por mais que isto é apagado. */
+  deviceIdleDays: number;
 }
 
 export type Env = Record<string, string | undefined>;
@@ -145,6 +147,7 @@ export function loadConfig(env: Env): Config {
     origins: origins(env.APP_ORIGIN || devOrigins, production),
     trustProxy: trustProxy(env.TRUST_PROXY || 'false'),
     smtp,
+    deviceIdleDays: positive(env, 'DEVICE_IDLE_DAYS', 180, 3650),
     conversation: conversation(env, production),
   };
 }

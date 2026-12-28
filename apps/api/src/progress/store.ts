@@ -76,6 +76,8 @@ const refusals = {
 export interface Outcome {
   status: 'applied' | 'duplicate';
   receipt: Receipt;
+  /** Só quando o evento rendeu estudo agora: alimenta a estatística. */
+  studied?: { course: CourseId; lesson: boolean };
 }
 
 interface Person {
@@ -181,7 +183,8 @@ export function createProgress(db: Orm, catalog: Catalog, now: () => Date) {
       receipt,
       timeZone,
     });
-    return { ...outcome, day: entry.day };
+    const studied = { course: event.course, lesson: event.kind === 'lesson' };
+    return { ...outcome, day: entry.day, studied };
   }
   const outcomeKind = (event: StudyEvent) =>
     event.kind === 'lesson' ? 'lessonCompleted' : event.kind;
@@ -335,6 +338,92 @@ export function createProgress(db: Orm, catalog: Catalog, now: () => Date) {
     }
   }
 
+  /** Um evento do visitante refeito na conta, com as mesmas regras de `@fluengo/learning`. */
+  async function replay(person: Person, row: typeof events.$inferSelect, keepName: boolean) {
+    const { eventId, entry, receipt } = row;
+    const kind = row.kind as SyncEvent['kind'];
+    // Respostas e eventos sem efeito só precisam continuar reconhecidos no reenvio.
+    if (!entry) return save(person, eventId, kind, { receipt: receipt ?? nothing });
+    const base = { eventId, occurredAt: entry.occurredAt };
+    const own = { ...person, timeZone: row.timeZone ?? person.timeZone };
+    switch (entry.kind) {
+      case 'lesson': {
+        const { course, lessonId } = entry;
+        return study(own, { ...base, kind: 'lesson', course, lessonId });
+      }
+      case 'story': {
+        const { course, storyId } = entry;
+        return study(own, { ...base, kind: 'story', course, storyId });
+      }
+      case 'review': {
+        const { course, itemId } = entry;
+        const extra = { ...(receipt?.result && { result: receipt.result }), itemId };
+        const day = localDay(
+          base.occurredAt,
+          zoneFor(base.occurredAt, own.timeZone, person.studied),
+        );
+        const repeated = person.ledger.some(
+          (e) => e.kind === 'review' && e.itemId === itemId && e.course === course && e.day === day,
+        );
+        if (repeated) {
+          return save(person, eventId, kind, { receipt: { xpAwarded: 0, ...extra } });
+        }
+        return study(own, { ...base, kind: 'review', course, itemId }, extra);
+      }
+      default: {
+        const result =
+          entry.kind === 'name'
+            ? keepName
+              ? undefined
+              : rename(person.ledger, { ...base, name: entry.name })
+            : entry.kind === 'wear'
+              ? wear(person.ledger, { ...base, category: entry.category, itemId: entry.itemId })
+              : (entry.kind === 'buy' ? buy : feed)(person.ledger, {
+                  ...base,
+                  itemId: entry.itemId,
+                });
+        // Recusado na conta (saldo, item que ela já tem): fica registrado, sem efeito.
+        return save(person, eventId, kind, result?.ok ? { entry: result.ledger.at(-1)! } : {});
+      }
+    }
+  }
+
+  /**
+   * Passa o progresso do visitante para a conta, na transação da entrada. No visitante sobram só
+   * os identificadores, para um reenvio não devolver progresso nem levá-lo a outra conta.
+   */
+  async function adopt(tx: Orm, guestId: string, userId: string) {
+    await tx.select({ id: users.id }).from(users).where(eq(users.id, guestId)).for('update');
+    const pending = and(eq(events.userId, guestId), eq(events.claimed, false));
+    const rows = await tx.select().from(events).where(pending).orderBy(asc(events.seq));
+    const [zone] = await tx.select().from(studyProfiles).where(eq(studyProfiles.userId, guestId));
+    if (zone)
+      await tx
+        .insert(studyProfiles)
+        .values({ ...zone, userId })
+        .onConflictDoNothing();
+    const person = await load(tx, userId);
+    const keepName = fluiState(person.ledger).name !== null;
+    for (const row of rows) {
+      if (!person.seen.has(row.eventId)) await replay(person, row, keepName);
+    }
+    for (const table of [reviewCards, weeklyGoals] as const) {
+      const found = await tx.select().from(table).where(eq(table.userId, guestId));
+      if (found.length === 0) continue;
+      await tx
+        .insert(table)
+        .values(found.map((row) => ({ ...row, userId })))
+        .onConflictDoNothing();
+    }
+    await tx
+      .update(events)
+      .set({ entry: null, receipt: nothing, timeZone: null, claimed: true })
+      .where(pending);
+    for (const table of [reviewCards, weeklyGoals, studyProfiles] as const) {
+      await tx.delete(table).where(eq(table.userId, guestId));
+    }
+  }
+
   async function setTimeZone(tx: Orm, userId: string, value: string) {
     const timeZone = parseTimeZone(value);
     if (!timeZone) throw new HttpError('VALIDATION_FAILED', { fields: ['timeZone'] });
@@ -394,6 +483,8 @@ export function createProgress(db: Orm, catalog: Catalog, now: () => Date) {
   }
 
   return {
+    adopt,
+
     async recordVersions() {
       const rows = [...published.lessons].map(([lessonId, { course, lesson, version }]) => ({
         version,
