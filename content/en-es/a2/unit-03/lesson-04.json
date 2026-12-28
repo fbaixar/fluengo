@@ -1,0 +1,336 @@
+{
+  "id": "en-es-a2-u03-l04",
+  "unitId": "en-es-a2-u03",
+  "order": 4,
+  "title": "Repaso: de vuelta a casa",
+  "goal": "Reorganizar un viaje después de perder una conexión, cambiar la cena y elegir transporte.",
+  "minutes": 7,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "en-es-reschedule",
+      "target": "reschedule",
+      "pt": "reprogramar, cambiar la fecha o la hora",
+      "example": "I need to reschedule our meeting.",
+      "examplePt": "Necesito reprogramar nuestra reunión."
+    },
+    {
+      "id": "en-es-something-came-up",
+      "target": "something came up",
+      "pt": "me surgió algo",
+      "example": "Sorry, something came up.",
+      "examplePt": "Lo siento, me surgió algo."
+    },
+    {
+      "id": "en-es-push-it-back",
+      "target": "push it back",
+      "pt": "pasarlo para más tarde, aplazarlo",
+      "example": "Can we push it back to five?",
+      "examplePt": "¿Podemos pasarla a las cinco?"
+    },
+    {
+      "id": "en-es-cheaper",
+      "target": "cheaper",
+      "pt": "más barato",
+      "example": "The studio is cheaper than the one-bedroom apartment.",
+      "examplePt": "El apartaestudio es más barato que el apartamento de un dormitorio."
+    },
+    {
+      "id": "en-es-closer-to",
+      "target": "closer to",
+      "pt": "más cerca de",
+      "example": "It's closer to the subway.",
+      "examplePt": "Está más cerca del metro."
+    },
+    {
+      "id": "en-es-connecting-flight",
+      "target": "connecting flight",
+      "pt": "vuelo de conexión",
+      "example": "I missed my connecting flight to Boston.",
+      "examplePt": "Perdí mi vuelo de conexión a Boston."
+    },
+    {
+      "id": "en-es-rebook",
+      "target": "rebook",
+      "pt": "cambiar la reserva, reservar de nuevo",
+      "example": "Can you rebook me on the next flight?",
+      "examplePt": "¿Me puede cambiar la reserva al siguiente vuelo?"
+    },
+    {
+      "id": "en-es-delay",
+      "target": "delay",
+      "pt": "retraso",
+      "example": "The delay was two hours.",
+      "examplePt": "El retraso fue de dos horas."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Nicolás",
+          "target": "Hi, Elena. I have bad news. I was flying from Denver to Orlando, but I missed my connecting flight because the first flight was delayed.",
+          "pt": "Hola, Elena. Tengo una mala noticia. Viajaba de Denver a Orlando, pero perdí mi vuelo de conexión porque el primer vuelo se retrasó."
+        },
+        {
+          "speaker": "Elena",
+          "target": "Oh no! What's your new arrival time?",
+          "pt": "¡Ay, no! ¿Cuál es tu nueva hora de llegada?"
+        },
+        {
+          "speaker": "Nicolás",
+          "target": "They rebooked me on a flight that lands at ten oh five tonight. I'm sorry, I know we had dinner planned at seven.",
+          "pt": "Me cambiaron la reserva a un vuelo que aterriza hoy a las diez y cinco de la noche. Lo siento, sé que teníamos una cena planeada a las siete."
+        },
+        {
+          "speaker": "Elena",
+          "target": "No problem. Something came up for me too, but I can pick you up at the airport.",
+          "pt": "No hay problema. A mí también me surgió algo, pero puedo recogerte en el aeropuerto."
+        },
+        {
+          "speaker": "Nicolás",
+          "target": "Can we push our dinner back to Saturday? I'd rather rest on Friday.",
+          "pt": "¿Podemos pasar la cena al sábado? Prefiero descansar el viernes."
+        },
+        {
+          "speaker": "Elena",
+          "target": "Saturday works. And what about the airport? Ten fifteen works for me.",
+          "pt": "El sábado sirve. ¿Y en el aeropuerto? A las diez y quince me sirve."
+        },
+        {
+          "speaker": "Nicolás",
+          "target": "Thanks, Elena, but you don't need to. The bus is much cheaper than a taxi, and it stops closer to my apartment. I'll take the bus at ten forty.",
+          "pt": "Gracias, Elena, pero no hace falta. El bus es mucho más barato que un taxi y para más cerca de mi apartamento. Tomo el bus a las diez y cuarenta."
+        },
+        {
+          "speaker": "Elena",
+          "target": "Okay, that makes sense. Then I'll see you on Saturday at seven for dinner. Send me a message when you land.",
+          "pt": "Bueno, tiene sentido. Entonces nos vemos el sábado a las siete para cenar. Mándame un mensaje cuando aterrices."
+        },
+        {
+          "speaker": "Nicolás",
+          "target": "I will. Thanks, Elena!",
+          "pt": "Así lo haré. ¡Gracias, Elena!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Hi, Elena. It's Nicolás. My first flight was delayed, so I missed my connecting flight in Orlando. They rebooked me on a flight that lands at ten oh five tonight. I'll take the bus at ten forty because it's cheaper than a taxi and it stops closer to my apartment.",
+      "prompt": "¿Qué decidió Nicolás para llegar del aeropuerto a su apartamento?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tomar un taxi porque es más barato."
+        },
+        {
+          "id": "b",
+          "text": "Tomar el bus a las 10:40 porque es más barato y lo deja más cerca."
+        },
+        {
+          "id": "c",
+          "text": "Alquilar un carro a las 10:05."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Escucha lo que dice después de “I'll take” y la comparación con el taxi.",
+      "explain": "Nicolás dice “I'll take the bus at ten forty” y explica que es más barato que el taxi y para más cerca de su apartamento. La a cambia el medio de transporte y la c inventa algo que no aparece."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "¿Por qué Nicolás perdió su vuelo de conexión?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Porque el primer vuelo se retrasó."
+        },
+        {
+          "id": "b",
+          "text": "Porque la puerta cambió a C4."
+        },
+        {
+          "id": "c",
+          "text": "Porque decidió tomar el bus."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha la causa que aparece al comienzo del mensaje.",
+      "explain": "“My first flight was delayed, so I missed my connecting flight” dice que el retraso del primer vuelo causó la pérdida de la conexión. La puerta y el bus no son la causa."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Elena no puede cenar el viernes a las siete. ¿Qué propone Nicolás para el plan?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cenar el viernes a las diez y quince."
+        },
+        {
+          "id": "b",
+          "text": "Cancelar la cena."
+        },
+        {
+          "id": "c",
+          "text": "Pasar la cena al sábado a las siete."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Escucha el día y la hora de la cena nueva.",
+      "explain": "Nicolás dice “Can we push our dinner back to Saturday?” y Elena responde “Saturday works. At seven”. La a confunde la hora de llegada con la cena y la b no corresponde."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Lo siento, perdí mi vuelo de conexión. ¿Puede cambiarme la reserva?",
+      "tokens": ["my", "Can", "I", "missed", "me", "flight", "Sorry", "connecting", "rebook", "you"],
+      "answers": [["Sorry", "I", "missed", "my", "connecting", "flight", "Can", "you", "rebook", "me"]],
+      "hint": "Empieza con la disculpa y la explicación de lo que pasó; luego haz la pregunta con “you”.",
+      "explain": "“Sorry, I missed my connecting flight. Can you rebook me?” pide ayuda después de perder la conexión."
+    },
+    {
+      "id": "s06",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "reschedule",
+          "pt": "reprogramar"
+        },
+        {
+          "target": "something came up",
+          "pt": "me surgió algo"
+        },
+        {
+          "target": "push it back",
+          "pt": "aplazarlo"
+        },
+        {
+          "target": "cheaper",
+          "pt": "más barato"
+        },
+        {
+          "target": "closer to",
+          "pt": "más cerca de"
+        }
+      ],
+      "hint": "Relaciona expresiones de cambio de planes y de comparación.",
+      "explain": "Repasas las unidades 1 y 2 dentro de la misión de viaje."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "El bus es más barato que el taxi y para más cerca de mi apartamento.",
+      "accepted": [
+        "The bus is cheaper than a taxi and it stops closer to my apartment.",
+        "The bus is cheaper than a taxi, and it stops closer to my apartment.",
+        "The bus is cheaper than a taxi and stops closer to my apartment.",
+        "The bus is cheaper than a taxi and it stops nearer to my apartment.",
+        "The bus is cheaper than the taxi and it stops closer to my apartment.",
+        "The bus is cheaper than a cab and it stops closer to my apartment."
+      ],
+      "hint": "Usa dos comparativos: precio y distancia.",
+      "explain": "“Cheaper than” compara precio y “closer to” compara distancia; recuerda que el adjetivo corto lleva -er y “than”."
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "Elena dice: “Ten fifteen works for me.” ¿Qué significa?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A las diez y quince le sirve."
+        },
+        {
+          "id": "b",
+          "text": "A las diez y quince no le sirve."
+        },
+        {
+          "id": "c",
+          "text": "A las diez y cuarto tiene un choque de horario."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Fíjate en “works for me” y en la hora dicha por Elena.",
+      "explain": "“Ten fifteen works for me” significa que a las diez y quince le sirve; no es un rechazo ni un choque de horario. Recuerda: la hora es el sujeto, “ten fifteen works for me”, sin “at” al inicio."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "The airport bus leaves at ten forty and costs twelve dollars. A taxi costs forty-five dollars, but it's faster.",
+      "prompt": "¿Cuánto cuesta el bus y cuánto el taxi?",
+      "options": [
+        {
+          "id": "a",
+          "text": "El bus cuesta $12 y el taxi $45."
+        },
+        {
+          "id": "b",
+          "text": "El bus cuesta $45 y el taxi $12."
+        },
+        {
+          "id": "c",
+          "text": "El bus cuesta $10 y el taxi $40."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha los dos precios en dólares.",
+      "explain": "El audio dice “bus… costs twelve dollars” y “taxi costs forty-five dollars”; las otras opciones cambian o invierten los precios."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Misión: conexión y cena",
+      "body": "Esta misión mezcla la unidad 1 (cambiar planes: “something came up”, “push it back”) con la unidad 2 (comparar: “cheaper than”, “closer to”) y la unidad 3 (perder la conexión y pedir que te cambien la reserva). Antes de aceptar, confirma hora, lugar y transporte."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "Perdí mi conexión porque el primer vuelo se retrasó.",
+      "accepted": [
+        "I missed my connection because my first flight was delayed.",
+        "I missed my connecting flight because my first flight was delayed.",
+        "I missed my connection because the first flight was delayed.",
+        "I missed my connecting flight because the first flight was delayed.",
+        "I missed my connection because my first flight got delayed.",
+        "I missed my connection because my first flight was late."
+      ],
+      "hint": "Usa “missed my connection” y explica la causa con “because”.",
+      "explain": "“I missed my connection because my first flight was delayed” une la pérdida de la conexión con su causa; “because” va seguido de una oración completa."
+    },
+    {
+      "id": "s12",
+      "type": "choose",
+      "prompt": "¿Cuál frase confirma correctamente la nueva hora de la cena?",
+      "options": [
+        {
+          "id": "a",
+          "text": "At seven works for me on Saturday."
+        },
+        {
+          "id": "b",
+          "text": "Saturday at seven works for me."
+        },
+        {
+          "id": "c",
+          "text": "Saturday at seven work for me."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Elige la frase con el día como sujeto y sin “at” al inicio.",
+      "explain": "“Saturday at seven works for me” es la forma natural; no se dice “At seven works for me”. La c deja el verbo sin -s: el sujeto “Saturday at seven” pide “works”."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Hi, Elena. I missed my connecting flight because my first flight was delayed. They rebooked me on a flight that lands at ten oh five. Can we push our dinner back to Saturday at seven? I'll take the bus at ten forty because it's cheaper than a taxi and it stops closer to my apartment.",
+      "pt": "Hola, Elena. Perdí mi vuelo de conexión porque el primer vuelo se retrasó. Me cambiaron la reserva a un vuelo que aterriza a las diez y cinco. ¿Podemos pasar la cena al sábado a las siete? Tomo el bus a las diez y cuarenta porque es más barato que un taxi y para más cerca de mi apartamento.",
+      "hint": "Cuenta el problema del vuelo, propone el cambio de cena y justifica el transporte.",
+      "explain": "Cumples la misión: informas la conexión perdida, reagendas la cena y comparas transporte con precio y distancia."
+    }
+  ]
+}
