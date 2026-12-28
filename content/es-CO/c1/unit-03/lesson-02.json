@@ -161,7 +161,7 @@
       "type": "tip",
       "kind": "gramatica",
       "title": "Expectativa e sugestão com subjuntivo",
-      "body": "Em mensagens de trabalho, “se espera que” e “conviene que” + subjuntivo expressam expectativa sem dizer quem exige: “Se espera que el informe esté el jueves”. “Sería bueno que” + subjuntivo suaviza a sugestão, como em “Sería bueno que revisemos las cifras”."
+      "body": "Em mensagens de trabalho, “se espera que” + subjuntivo expressa expectativa sem dizer quem exige: “Se espera que el informe esté el jueves”. “Conviene que” + subjuntivo recomenda: “Conviene que revisemos las cifras”. “Sería bueno que” + subjuntivo suaviza a sugestão."
     },
     {
       "id": "s08",
@@ -171,11 +171,11 @@
       "options": [
         {
           "id": "a",
-          "text": "Vê a ênfase na data como pista de que não quer mais atrasos, a omissão do nome como reproche ao time e “sería bueno” como eufemismo pelo erro; sugere responder com dados e perguntar o que ela espera."
+          "text": "Vê a ênfase na data como pista de que não quer mais atrasos, a omissão do nome como reproche à equipe e “sería bueno” como eufemismo pelo erro; sugere responder com dados e perguntar o que ela espera."
         },
         {
           "id": "b",
-          "text": "Vê a data como um detalhe sem importância, o pedido de explicação como elogio ao time e “sería bueno” como uma ordem direta; sugere responder na defensiva e não perguntar nada."
+          "text": "Vê a data como um detalhe sem importância, o pedido de explicação como elogio à equipe e “sería bueno” como uma ordem direta; sugere responder na defensiva e não perguntar nada."
         },
         {
           "id": "c",
@@ -189,11 +189,11 @@
     {
       "id": "s09",
       "type": "choose",
-      "prompt": "Qual interpretação do e-mail está de acordo com as pistas do texto?",
+      "prompt": "Qual interpretação do e-mail está de acordo com as pistas dadas na conversa?",
       "options": [
         {
           "id": "a",
-          "text": "Ela pede o relatório até quinta, cobra explicação sobre as faturas e sugere confirmar os dados antes de enviar."
+          "text": "Ela espera o relatório pronto na quinta, cobra explicação sobre as faturas e sugere confirmar os dados antes de enviar."
         },
         {
           "id": "b",
@@ -205,8 +205,8 @@
         }
       ],
       "answerId": "a",
-      "hint": "Releia o assunto e as frases sobre o prazo, as faturas e a confirmação dos dados.",
-      "explain": "O e-mail diz que se espera o relatório até quinta, pergunta por que faltaram duas faturas e sugere confirmar os dados antes de enviar. As outras opções inventam cancelamento, elogio ou mudança de semana."
+      "hint": "Releia as frases sobre o prazo, as faturas e a confirmação dos dados.",
+      "explain": "O e-mail diz que se espera o relatório pronto na quinta, pergunta por que faltaram duas faturas e sugere confirmar os dados antes de enviar. As outras opções inventam cancelamento, elogio ou mudança de semana."
     },
     {
       "id": "s10",
@@ -282,10 +282,80 @@
           "la",
           "carpeta",
           "compartida"
+        ],
+        [
+          "se",
+          "espera",
+          "que",
+          "el",
+          "jueves",
+          "el",
+          "informe",
+          "esté",
+          "en",
+          "la",
+          "carpeta",
+          "compartida"
+        ],
+        [
+          "se",
+          "espera",
+          "que",
+          "el",
+          "informe",
+          "esté",
+          "el",
+          "jueves",
+          "en",
+          "la",
+          "carpeta",
+          "compartida"
+        ],
+        [
+          "se",
+          "espera",
+          "que",
+          "esté",
+          "el",
+          "informe",
+          "en",
+          "la",
+          "carpeta",
+          "compartida",
+          "el",
+          "jueves"
+        ],
+        [
+          "el",
+          "jueves",
+          "se",
+          "espera",
+          "que",
+          "esté",
+          "el",
+          "informe",
+          "en",
+          "la",
+          "carpeta",
+          "compartida"
+        ],
+        [
+          "se",
+          "espera",
+          "que",
+          "el",
+          "jueves",
+          "esté",
+          "el",
+          "informe",
+          "en",
+          "la",
+          "carpeta",
+          "compartida"
         ]
       ],
-      "hint": "Use “se espera que” + subjuntivo e diga onde o relatório deve estar; a expressão de tempo pode abrir a frase.",
-      "explain": "Se espera que + subjuntivo apresenta a expectativa; el informe esté en la carpeta compartida el jueves traz o relatório e o prazo. El jueves também pode abrir a frase."
+      "hint": "Use “se espera que” + subjuntivo e diga onde o relatório deve estar; a expressão de tempo pode abrir a frase ou ficar em outras posições.",
+      "explain": "Se espera que + subjuntivo apresenta a expectativa; el informe esté en la carpeta compartida el jueves traz o relatório e o prazo. El jueves também pode abrir a frase ou ficar em outras posições."
     },
     {
       "id": "s12",
@@ -303,10 +373,22 @@
         "Se espera que el informe esté listo el jueves. Es conveniente revisar los números antes.",
         "Se espera que el informe esté listo el jueves. Conviene que revisemos los datos antes.",
         "Se espera que el informe esté listo el jueves. Conviene revisar antes los números.",
-        "Se espera que el informe esté listo el jueves. Conviene que revisemos antes los números."
+        "Se espera que el informe esté listo el jueves. Conviene que revisemos antes los números.",
+        "Se espera que el informe esté listo el jueves. Es conveniente que revisemos las cifras antes.",
+        "Se espera que el informe esté listo el jueves. Conviene revisar las cifras antes.",
+        "Se espera que el informe esté listo el jueves. Conviene revisar los datos antes.",
+        "Se espera que el informe esté listo para el jueves. Conviene que revisemos los números antes.",
+        "Se espera que el jueves el informe esté listo. Conviene que revisemos los números antes.",
+        "El jueves se espera que el informe esté listo. Conviene que revisemos los números antes.",
+        "Conviene revisar los números antes. Se espera que el informe esté listo el jueves.",
+        "Se espera que el informe esté listo el jueves. Conviene revisar antes las cifras.",
+        "Se espera que el informe esté preparado el jueves. Conviene revisar los números antes.",
+        "Se espera que el informe esté terminado el jueves. Conviene que revisemos los números antes.",
+        "Se espera que el informe esté listo el jueves. Conviene que repasemos las cifras antes.",
+        "Se espera que el informe esté terminado el jueves. Conviene revisar los números antes."
       ],
-      "hint": "Use “se espera que” e “conviene que” com subjuntivo para expressar expectativa e recomendação.",
-      "explain": "“Se espera que… esté” e “conviene que… revisemos” pedem subjuntivo porque expressam expectativa e recomendação, não fatos concluídos. “Conviene revisar” é uma alternativa natural com infinitivo."
+      "hint": "Use o subjuntivo depois de “se espera que”; para a recomendação, aceita-se “conviene que” + subjuntivo ou “conviene” + infinitivo.",
+      "explain": "“Se espera que… esté” e “conviene que… revisemos” pedem subjuntivo porque expressam expectativa e recomendação, não fatos concluídos. “Conviene revisar” é uma alternativa natural com infinitivo; “es conveniente”, “preparado”, “terminado” e “para el jueves” também soam naturais."
     },
     {
       "id": "s13",
