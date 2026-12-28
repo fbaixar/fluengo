@@ -1,6 +1,7 @@
 import { syncRequestSchema, type SyncEvent, type SyncResponse } from '@fluengo/contracts';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createGuestStore, guestStorageKey, type GuestStore } from '../storage/guest.ts';
+import { guestStorageKey, type GuestStore } from '../storage/guest.ts';
+import { testGuest } from '../testing/guest.ts';
 import { lesson, version } from '../testing/lesson.ts';
 import { memoryStorage } from '../testing/memory.ts';
 import { createSync, type Sync, type SyncOptions, type SyncState } from './index.ts';
@@ -151,7 +152,7 @@ function track(sync: Sync): Sync {
 describe('envio do progresso guardado', () => {
   it('sobe o visitante com guest:true antes do que foi feito na conta', async () => {
     const storage = memoryStorage();
-    const guest = createGuestStore(storage);
+    const guest = testGuest(storage);
     guest.recordAnswer(answerEvent());
     guest.recordAnswer(answerEvent());
     const { send, sent } = fakeServer();
@@ -411,15 +412,21 @@ describe('envio do progresso guardado', () => {
     expect(sent).toHaveLength(1);
     expect(sent[0]!.body.events.map((item) => item.eventId)).toEqual([b1.eventId]);
 
+    // Sem conta e sem visita conhecida: fica no aparelho e é de quem entrar em seguida.
     sync.setAccount(null);
-    expect(sync.enqueue(doneEvent())).toBe('no-account');
-    expect(sync.getState()).toMatchObject({ status: 'idle', pending: 0 });
+    const visitor = doneEvent();
+    expect(sync.enqueue(visitor)).toBe('saved');
+    await sync.flush();
+    expect(sync.getState()).toMatchObject({ status: 'pending', pending: 1 });
+    expect(sent).toHaveLength(1);
 
     sync.setAccount('user-a');
-    expect(sync.getState().pending).toBe(2);
+    expect(sync.getState().pending).toBe(3);
     await sync.flush();
-    expect(sent).toHaveLength(2);
-    expect(sent[1]!.body.events.map((item) => item.eventId)).toEqual([a1.eventId, a2.eventId]);
+    expect(sent).toHaveLength(3);
+    expect(sent[1]!.body).toMatchObject({ guest: true, events: [{ eventId: visitor.eventId }] });
+    const last = sent[2]!.body.events.map((item) => item.eventId);
+    expect(last).toEqual([a1.eventId, a2.eventId]);
     expect(persistedEventIds(storage)).toEqual([]);
   });
 
@@ -597,7 +604,7 @@ describe('envio do progresso guardado', () => {
 
   it('recusa de evento de visitante também fica separada com motivo', async () => {
     const storage = memoryStorage();
-    const guest = createGuestStore(storage);
+    const guest = testGuest(storage);
     guest.recordAnswer(answerEvent());
     guest.recordAnswer(answerEvent());
     const { send } = fakeServer((entry) => {
@@ -625,7 +632,7 @@ describe('envio do progresso guardado', () => {
 describe('correções da revisão do coordenador', () => {
   it('progresso de visitante fica preso à primeira conta e eventos novos ficam livres', async () => {
     const storage = memoryStorage();
-    const guest = createGuestStore(storage);
+    const guest = testGuest(storage);
     guest.recordAnswer(answerEvent());
     guest.recordAnswer(answerEvent());
     const oldIds = guest
@@ -669,7 +676,7 @@ describe('correções da revisão do coordenador', () => {
 
   it('sem gravar a posse do visitante, não envia e mostra falha', async () => {
     const storage = memoryStorage();
-    const guest = createGuestStore(storage);
+    const guest = testGuest(storage);
     guest.recordAnswer(answerEvent());
     const originalSet = storage.setItem.bind(storage);
     let full = false;
@@ -710,7 +717,7 @@ describe('correções da revisão do coordenador', () => {
 
   it('queda depois da posse, antes de enviar, não deixa outra conta pegar o visitante', async () => {
     const storage = memoryStorage();
-    const guest = createGuestStore(storage);
+    const guest = testGuest(storage);
     guest.recordAnswer(answerEvent());
     const eventId = guest.syncBatches()[0]!.events[0]!.eventId;
     let closing = true;
@@ -1111,7 +1118,7 @@ describe('correções da revisão independente', () => {
 
   it('confere a sessão imediatamente antes do POST, depois de gravar a posse', async () => {
     const storage = memoryStorage();
-    const guest = createGuestStore(storage);
+    const guest = testGuest(storage);
     guest.recordAnswer(answerEvent());
     const order: string[] = [];
     const originalSet = storage.setItem.bind(storage);
@@ -1145,8 +1152,8 @@ describe('correções da revisão independente', () => {
 
 async function twoTabs(useWebLocks: boolean) {
   const storage = memoryStorage();
-  const guest1: GuestStore = createGuestStore(storage);
-  const guest2: GuestStore = createGuestStore(storage);
+  const guest1: GuestStore = testGuest(storage);
+  const guest2: GuestStore = testGuest(storage);
   let releaseResolve!: () => void;
   const release = new Promise<void>((resolve) => {
     releaseResolve = resolve;

@@ -4,9 +4,11 @@ import { copy } from '../language/messages/api.ts';
 import { reportNetwork } from '../connection/network.ts';
 import {
   expectedUserHeader,
+  visitHeader,
   apiErrorSchema,
   apiRoutes,
   type CourseId,
+  type DeviceConsentRequest,
   type ErrorCode,
   type LearnerLocale,
   type LoginRequest,
@@ -59,6 +61,8 @@ interface Empty {
 }
 interface Options {
   owner?: string;
+  /** Rota de progresso: o visitante a usa com o aparelho dele. */
+  progress?: boolean;
   id?: string;
   query?: Record<string, string>;
   body?: unknown;
@@ -74,16 +78,47 @@ async function failureOf(response: Response) {
   });
 }
 
-export function createApi(send: typeof fetch = (...args) => fetch(...args)) {
+/** O aparelho de quem usa sem conta (`device/registration.ts`). */
+export interface Visitor {
+  visit(): string | null;
+  ready(): Promise<boolean>;
+  renew(): Promise<boolean>;
+  recover(): Promise<boolean>;
+}
+
+/**
+ * Com `visitor`, as rotas de progresso vão como visitante. `refused` avisa que o servidor não
+ * aceitou a visita: alguém entrou neste aparelho.
+ */
+export function createApi(
+  send: typeof fetch = (...args) => fetch(...args),
+  visitor?: Visitor,
+  refused: () => void = () => {},
+) {
   function call(route: Empty, options?: Options): Promise<void>;
   function call<T>(route: Route<T>, options?: Options): Promise<T>;
-  async function call<T>(route: Route<T>, { id, query, body, owner }: Options = {}): Promise<T> {
+  async function call<T>(route: Route<T>, options: Options = {}): Promise<T> {
+    const { id, query, owner, progress } = options;
+    let { body } = options;
+    const guest = progress ? visitor : undefined;
+    const headers: Record<string, string> = {};
+    if (guest) {
+      await guest.ready();
+      headers[expectedUserHeader] = 'guest';
+      if (route.method !== 'GET') {
+        // Um pedido repetido traz a visita em que foi feito; ela não é trocada.
+        const { visit: made, ...rest } = (body ?? {}) as { visit?: string };
+        const visit = made ?? guest.visit();
+        if (!visit) throw new ApiFailure('offline');
+        headers[visitHeader] = visit;
+        body = rest;
+      }
+    } else if (body !== undefined && owner !== undefined) headers[expectedUserHeader] = owner;
     const path = id ? route.path.replace(/:\w+/, () => encodeURIComponent(id)) : route.path;
     const search = query ? `?${new URLSearchParams(query)}` : '';
-    let response: Response;
-    try {
+    const request = async () => {
       const url = `${base}${path}${search}`;
-      response = await send(url, {
+      return send(url, {
         method: route.method,
         credentials: 'same-origin',
         cache: 'no-store',
@@ -91,18 +126,35 @@ export function createApi(send: typeof fetch = (...args) => fetch(...args)) {
         ...(body !== undefined && { body: JSON.stringify(body) }),
         headers: {
           ...languageHeaders(),
-          ...(body !== undefined && {
-            ...(owner !== undefined && { [expectedUserHeader]: owner }),
-            'content-type': 'application/json',
-          }),
+          ...(body !== undefined && { 'content-type': 'application/json' }),
+          ...headers,
         },
       });
-      reportNetwork(true);
-    } catch {
-      reportNetwork(false);
-      throw new ApiFailure('offline');
+    };
+    const attempt = async () => {
+      try {
+        const answer = await request();
+        reportNetwork(true);
+        return answer;
+      } catch {
+        reportNetwork(false);
+        throw new ApiFailure('offline');
+      }
+    };
+    let response = await attempt();
+    // Aparelho não reconhecido: registra de novo e tenta uma vez só.
+    if (guest && response.status === 401) {
+      await guest.recover();
+      response = await attempt();
     }
-    if (!response.ok) throw await failureOf(response);
+    if (!response.ok) {
+      const failure = await failureOf(response);
+      if (guest && failure.code === 'ACCOUNT_CHANGED') {
+        void guest.renew();
+        refused();
+      }
+      throw failure;
+    }
     if (!route.response) return undefined as T;
     const parsed = route.response.safeParse(await response.json().catch(() => undefined));
     if (!parsed.success) throw new ApiFailure('invalid');
@@ -135,24 +187,31 @@ export function createApi(send: typeof fetch = (...args) => fetch(...args)) {
     exportAccount: () => call(r.exportAccount),
     deleteAccount: (body: { password: string }) => call(r.deleteAccount, { body }),
 
-    progress: (course: CourseId) => call(r.progress, { query: { course } }),
-    progressSummary: () => call(r.progressSummary),
+    progress: (course: CourseId) => call(r.progress, { query: { course }, progress: true }),
+    progressSummary: () => call(r.progressSummary, { progress: true }),
     weeklyGoal: (body: { course: CourseId; days: number }, owner: string) =>
-      call(r.weeklyGoal, { body, owner }),
-    reviewQueue: (course: CourseId) => call(r.reviewQueue, { query: { course } }),
+      call(r.weeklyGoal, { body, owner, progress: true }),
+    reviewQueue: (course: CourseId) => call(r.reviewQueue, { query: { course }, progress: true }),
     reviewAnswer: (body: Command & { itemId: string; text: string }) =>
-      call(r.reviewAnswer, { body }),
+      call(r.reviewAnswer, { body, progress: true }),
     completeStory: (body: Command & { course: CourseId; storyId: string }) =>
-      call(r.completeStory, { body }),
+      call(r.completeStory, { body, progress: true }),
 
-    flui: () => call(r.flui),
-    shop: () => call(r.shop),
-    buy: (body: Command & { itemId: string }, owner: string) => call(r.buy, { body, owner }),
-    feed: (body: Command & { itemId: string }, owner: string) => call(r.feed, { body, owner }),
+    flui: () => call(r.flui, { progress: true }),
+    shop: () => call(r.shop, { progress: true }),
+    buy: (body: Command & { itemId: string }, owner: string) =>
+      call(r.buy, { body, owner, progress: true }),
+    feed: (body: Command & { itemId: string }, owner: string) =>
+      call(r.feed, { body, owner, progress: true }),
     wear: (body: Command & { category: ShopCategory; itemId: string | null }, owner: string) =>
-      call(r.wear, { body, owner }),
+      call(r.wear, { body, owner, progress: true }),
     fluiName: (body: Command & { name: string }, owner: string) =>
-      call(r.fluiName, { body, owner }),
+      call(r.fluiName, { body, owner, progress: true }),
+
+    deviceConsent: () => call(r.deviceConsent),
+    setDeviceConsent: (body: DeviceConsentRequest) => call(r.setDeviceConsent, { body }),
+    accountDevices: () => call(r.accountDevices),
+    disconnectDevice: (id: string) => call(r.disconnectDevice, { id }),
   };
 }
 

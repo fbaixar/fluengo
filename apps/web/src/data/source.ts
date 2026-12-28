@@ -1,8 +1,6 @@
-import { uiLocale } from '../language/locale.ts';
 import { copy } from '../language/messages/data.ts';
-// O único lugar que decide de onde vêm ninho, loja, nome, revisão e progresso: sem conta, do
-// aparelho (com as regras de `@fluengo/learning`); com conta, da API, e o que é estudado entra na
-// fila de envio.
+// Ninho, loja, nome, revisão e progresso vêm da API, para conta e visitante: o que é estudado entra
+// na fila de envio. No aparelho fica só a fila e a lição que dá para retomar.
 import type {
   Answer,
   AnswerResponse,
@@ -14,23 +12,20 @@ import type {
   ShopCategory,
   ShopResponse,
 } from '@fluengo/contracts';
-import { fluiState, gradeText } from '@fluengo/learning';
-import type { Api } from '../api/client.ts';
-import { shopFromLedger } from '../flui/shopModel.ts';
+import { gradeText } from '@fluengo/learning';
+import { ApiFailure, type Api, type Visitor } from '../api/client.ts';
 import type { GameWord } from '../game/rounds.ts';
-import {
-  guestStore,
-  uuid,
-  type GuestStore,
-  type LessonEvent,
-  type ReviewRequest,
-} from '../storage/guest.ts';
+import { guestStore, uuid, type GuestStore } from '../storage/guest.ts';
 import type { Sync } from '../sync/index.ts';
 import { pendingCommands } from './pendingCommands.ts';
 import { browserStorage, pendingReviews } from './pendingReviews.ts';
 
 export type StoryDone = { eventId: string; course: CourseId; storyId: string; occurredAt: string };
-
+export type ReviewRequest = { eventId: string; itemId: string; text: string; occurredAt: string };
+export interface LessonEvent {
+  lessonId: string;
+  lessonVersion: string;
+}
 export interface Source {
   /** `guest` ou o id da conta: separa o que cada um já viu neste aparelho. */
   owner: string;
@@ -53,57 +48,29 @@ export interface Source {
   holdReview(request: ReviewRequest): void;
   recordAnswer(event: LessonEvent & { stepId: string; answer: Answer }): void;
   /** Sem `xpAwarded`, o XP é o que a conta calcular quando o envio chegar. */
-  completeLesson(lesson: Parameters<GuestStore['completeLesson']>[0]): {
-    xpAwarded?: number;
-    saved: boolean;
-  };
+  /** Quem calcula o XP é o servidor, quando o envio chegar. */
+  completeLesson(lesson: LessonEvent): { saved: boolean };
   completeStory(event: StoryDone): Promise<void>;
 }
 
-export function guestSource(store: GuestStore): Source {
-  return {
-    owner: 'guest',
-    signedIn: false,
-    lessons: store.lessons(null),
-    flui: async () => fluiState(store.ledger(), undefined, uiLocale()),
-    shop: async () => shopFromLedger(store.ledger(), new Date().toISOString()),
-    buy: async (itemId) => store.buy(itemId),
-    feed: async (itemId) => store.feed(itemId),
-    wear: async (category, itemId) => store.wear(category, itemId),
-    rename: async (name) => store.rename(name),
-    completedLessonIds: async (course) => store.completedLessonIds(course),
-    summary: async (detail) => store.summary(detail),
-    async saveWeeklyGoal(course, days) {
-      store.setWeeklyGoal(course, days);
-      if (!store.saved()) throw new Error(copy().oAparelhoNaoDeixouGuardar);
-    },
-    words: async (course) =>
-      store.words(course).map(({ itemId, target, pt }) => ({ id: itemId, target, pt })),
-    reviewQueue: async (course) => store.reviewQueue(course),
-    submitReview: async (request) => store.answerReview(request),
-    // A própria resposta já fica guardada no aparelho.
-    holdReview: () => {},
-    recordAnswer: (event) => store.recordAnswer(event),
-    completeLesson(lesson) {
-      const { xpAwarded } = store.completeLesson(lesson);
-      return { xpAwarded, saved: store.saved() };
-    },
-    // A tela só anuncia a conclusão quando ela fica guardada.
-    async completeStory(event) {
-      store.completeStory(event);
-      if (!store.saved()) throw new Error(copy().oAparelhoNaoDeixouGuardar);
-    },
-  };
-}
-
-export function accountSource(
+function remoteSource(
   api: Api,
   sync: Sync,
   userId: string,
-  storage: Storage | undefined = browserStorage(),
-  /** `false` depois que este navegador passou a outra conta: nada mais sai em nome desta. */
-  mine: () => boolean = () => true,
+  storage: Storage | undefined,
+  /** `false` depois que este navegador passou a outra pessoa: nada mais sai em nome desta. */
+  mine: () => boolean,
+  visitor?: Visitor,
 ): Source {
+  const signedIn = visitor === undefined;
+  /** A visita do visitante fica no pedido: repetido, ele vai com a mesma. */
+  async function made() {
+    if (!visitor) return {};
+    await visitor.ready();
+    const visit = visitor.visit();
+    if (!visit) throw new ApiFailure('offline');
+    return { visit };
+  }
   const command = () => ({ eventId: uuid(), occurredAt: new Date().toISOString() });
   /** Alvo de cada item da fila, para corrigir a resposta mesmo sem rede. */
   const targets = new Map<string, string>();
@@ -115,27 +82,27 @@ export function accountSource(
   }
   return {
     owner: userId,
-    signedIn: true,
-    lessons: guestStore.lessons(userId),
+    signedIn,
+    lessons: guestStore.lessons(signedIn ? userId : null),
     flui: () => api.flui(),
     shop: () => api.shop(),
     async buy(itemId) {
       check();
-      await commands.once(`buy:${itemId}`, { itemId }, api.buy);
+      await commands.once(`buy:${itemId}`, { itemId, ...(await made()) }, api.buy);
       // Quem compra mais comida já viu o que sobrou: a oferta sem resposta não se repete.
       commands.forget(`feed:${itemId}`);
     },
     async feed(itemId) {
       check();
-      await commands.once(`feed:${itemId}`, { itemId }, api.feed);
+      await commands.once(`feed:${itemId}`, { itemId, ...(await made()) }, api.feed);
     },
     async wear(category, itemId) {
       check();
-      await commands.once(`wear:${category}`, { category, itemId }, api.wear);
+      await commands.once(`wear:${category}`, { category, itemId, ...(await made()) }, api.wear);
     },
     async rename(name) {
       check();
-      await commands.once('name', { name }, api.fluiName);
+      await commands.once('name', { name, ...(await made()) }, api.fluiName);
     },
     completedLessonIds: async (course) => (await api.progress(course)).completedLessonIds,
     summary: () => api.progressSummary(),
@@ -196,4 +163,25 @@ export function accountSource(
         throw new Error(copy().oAparelhoNaoDeixouGuardar);
     },
   };
+}
+
+export function accountSource(
+  api: Api,
+  sync: Sync,
+  userId: string,
+  storage: Storage | undefined = browserStorage(),
+  mine: () => boolean = () => true,
+): Source {
+  return remoteSource(api, sync, userId, storage, mine);
+}
+
+/** `api` é a do visitante: `createApi(send, visitor)`. */
+export function guestSource(
+  api: Api,
+  sync: Sync,
+  visitor: Visitor,
+  storage: Storage | undefined = browserStorage(),
+  mine: () => boolean = () => true,
+): Source {
+  return remoteSource(api, sync, 'guest', storage, mine, visitor);
 }

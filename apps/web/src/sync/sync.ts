@@ -1,4 +1,4 @@
-// Fila de envio do progresso do aparelho para POST /progress/sync.
+// Fila de envio do progresso do aparelho para POST /progress/sync, de contas e do visitante.
 // Sem tela: a tela observa `getState`/`subscribe` e informa com honestidade o que está guardado.
 import { syncEventSchema, type ErrorCode, type SyncEvent } from '@fluengo/contracts';
 import { carryGuestStories } from '../stories/reading.ts';
@@ -10,12 +10,14 @@ import {
   type GuestStore,
 } from '../storage/guest.ts';
 import { createLock, LockUnavailableError, type SyncLocks } from './lock.ts';
-import { createSender, type SessionOutcome, type SyncRequest } from './send.ts';
+import { createSender, type SendOutcome, type SessionOutcome, type SyncRequest } from './send.ts';
 import {
   createSyncStore,
   maxSharedRetryMs,
   syncClaimPrefix,
+  syncClosedPrefix,
   syncEventPrefix,
+  syncRefusedPrefix,
   syncRejectedPrefix,
   syncRetryPrefix,
   type RejectedEvent,
@@ -46,7 +48,12 @@ export interface SyncState {
   retryAt: number | null;
 }
 
-export type QueueResult = 'saved' | 'memory' | 'no-account';
+export type QueueResult = 'saved' | 'memory';
+
+/** O dono da fila sem conta, como o servidor o chama em `x-fluengo-expected-user`. */
+const guestOwner = 'guest';
+/** O servidor esquece a visita depois disto; a fila não dura mais. */
+const keepMs = 180 * 24 * 60 * 60 * 1000;
 
 export interface SyncOptions {
   storage?: Storage;
@@ -60,6 +67,12 @@ export interface SyncOptions {
   timeZone?: () => string;
   isOnline?: () => boolean;
   autoSync?: boolean;
+  /** A visita em curso deste aparelho. */
+  visit?: () => string | null;
+  /** O servidor não aceita mais a visita do visitante: registrar de novo. */
+  onVisitClosed?: () => void;
+  /** O aparelho não foi reconhecido: registra de novo. */
+  onUnauthorized?: () => Promise<unknown>;
   retryBaseMs?: number;
   retryMaxMs?: number;
   requestTimeoutMs?: number;
@@ -73,11 +86,15 @@ export interface SyncOptions {
 
 export interface Sync {
   /**
-   * `userId` é o id opaco de `GET /session` (nunca o e-mail); `null` ao sair.
-   * Ao entrar ou criar conta, o visitante sobe primeiro com `guest: true`.
+   * `userId` é o id opaco de `GET /session` (nunca o e-mail); `null` é o visitante.
+   * Ao entrar ou criar conta, o que o visitante ainda não enviou sobe primeiro com `guest: true`.
    */
   setAccount(userId: string | null): void;
-  /** Valida pelo contrato e guarda para a conta atual; `memory` quando só coube na memória. */
+  /** Na entrada: o que o visitante ainda não enviou passa a ser desta conta, na hora. */
+  adopt(userId: string): void;
+  /** A visita chegou: grava nos eventos de visitante feitos antes da resposta. */
+  stamp(visit: string): void;
+  /** Valida pelo contrato e guarda para quem está usando; `memory` quando só coube na memória. */
   enqueue(event: SyncEvent): QueueResult;
   /** Envia agora até esvaziar ou até a primeira falha; a promessa resolve só no fim. */
   flush(): Promise<SyncState>;
@@ -194,12 +211,32 @@ export function createSync(options: SyncOptions = {}): Sync {
   let activeRun: Promise<SyncState> | null = null;
   let runOwner: string | null = null;
   let abortController: AbortController | null = null;
+  /** Já registrou de novo por causa de um 401 do visitante, sem sucesso depois. */
+  let reauthorized = false;
 
   const backoff = (attempt: number) =>
     Math.min(maxDelay, baseDelay * 2 ** Math.max(0, attempt - 1));
 
   const queueGuest = (ownerId: string) =>
-    store.guestQueue(ownerId, () => guest.syncBatches(zone()).flatMap((batch) => batch.events));
+    store.guestQueue(
+      ownerId,
+      () => {
+        const events = guest.syncBatches(zone()).flatMap((batch) => batch.events);
+        return events.filter(({ eventId }) => {
+          const stamped = guest.stampedAt(eventId);
+          if (stamped === undefined || now() - stamped <= keepMs) return true;
+          guest.settle(eventId);
+          return false;
+        });
+      },
+      guest.visitOf,
+    );
+  /** Do visitante, o que ele mesmo ainda pode enviar ou está esperando a visita. */
+  const guestWaiting = () =>
+    queueGuest(guestOwner).free.filter(({ eventId }) => {
+      const visit = guest.visitOf(eventId);
+      return visit === undefined || !store.closed(visit);
+    });
   function loadSharedRetry(
     ownerId: string,
   ): { failure: SyncFailure; until: number; attempts: number } | null {
@@ -214,8 +251,12 @@ export function createSync(options: SyncOptions = {}): Sync {
   }
 
   function buildState(): SyncState {
-    const fromGuest = owner ? queueGuest(owner) : undefined;
-    const waitingGuest = fromGuest ? fromGuest.mine.length + fromGuest.free.length : 0;
+    const fromGuest = owner && owner !== guestOwner ? queueGuest(owner) : undefined;
+    const waitingGuest = fromGuest
+      ? fromGuest.mine.length + fromGuest.free.length
+      : owner === guestOwner
+        ? guestWaiting().length
+        : 0;
     const pending = owner ? store.listEvents(owner).length + waitingGuest : 0;
     const rejected = owner ? store.listRejected(owner).length : 0;
     const status: SyncStatus = sending
@@ -364,6 +405,50 @@ export function createSync(options: SyncOptions = {}): Sync {
     return complete;
   }
 
+  /** Um lote do visitante, de uma visita só. Só é chamada com a trava. */
+  async function sendGuest(signal: AbortSignal): Promise<BatchOutcome> {
+    if (!queueGuest(guestOwner).readable) return failed('storage', false);
+    const ready = guestWaiting().filter(({ eventId }) => guest.visitOf(eventId) !== undefined);
+    const first = ready[0];
+    if (!first) return { kind: 'done' };
+    const visit = guest.visitOf(first.eventId)!;
+    const sent = ready.filter(({ eventId }) => guest.visitOf(eventId) === visit).slice(0, maxBatch);
+    sending = true;
+    emit();
+    const request: SyncRequest = { timeZone: zone(), events: sent };
+    const result = await sender(guestOwner, request, signal, visit);
+    if (result.kind === 'aborted' || disposed || owner !== guestOwner) return { kind: 'stop' };
+    if (result.kind === 'ok') {
+      reauthorized = false;
+      const complete = applyResults(guestOwner, sent, result.results, true);
+      return complete ? { kind: 'again' } : failed('invalid-response', false);
+    }
+    if (result.kind === 'account-changed') {
+      // Alguém entrou neste aparelho: o que era desta visita só sai por uma conta.
+      store.closeVisit(visit);
+      options.onVisitClosed?.();
+      return { kind: 'again' };
+    }
+    if (result.kind === 'auth') {
+      // Registra de novo uma vez; se continuar, espera como qualquer falha do servidor.
+      if (reauthorized || !options.onUnauthorized) return failed('server', false);
+      reauthorized = true;
+      await options.onUnauthorized();
+      return { kind: 'again' };
+    }
+    return failedSend(result);
+  }
+
+  function failedSend(
+    result: Exclude<SendOutcome, { kind: 'ok' | 'account-changed' | 'aborted' | 'auth' }>,
+  ): BatchOutcome {
+    if (result.kind === 'rate-limit') return failed('rate-limit', false, result.retryAfterMs);
+    if (result.kind === 'server') return failed('server', false, result.retryAfterMs);
+    if (result.kind === 'invalid') return failed('invalid', true);
+    if (result.kind === 'invalid-response') return failed('invalid-response', false);
+    return failed(isOnline() ? 'network' : 'offline', false);
+  }
+
   /** Um lote. Só é chamada com a trava. */
   async function attempt(passOwner: string): Promise<BatchOutcome> {
     if (disposed || owner !== passOwner || paused || !isOnline()) return { kind: 'stop' };
@@ -384,6 +469,7 @@ export function createSync(options: SyncOptions = {}): Sync {
     const controller = new AbortController();
     abortController = controller;
     try {
+      if (passOwner === guestOwner) return await sendGuest(controller.signal);
       let visitor = queueGuest(passOwner);
       if (!visitor.readable) return failed('storage', false);
       if (visitor.free.length > 0) {
@@ -407,8 +493,12 @@ export function createSync(options: SyncOptions = {}): Sync {
       if (visitor.mine.length > 0) carryGuestStories(passOwner);
 
       const fromGuest = visitor.mine.length > 0;
+      // Um lote leva eventos de uma visita só; o da conta não leva visita.
+      const visit = fromGuest ? guest.visitOf(visitor.mine[0]!.eventId) : undefined;
       let sent = (
-        fromGuest ? visitor.mine : store.listEvents(passOwner).map((item) => item.event)
+        fromGuest
+          ? visitor.mine.filter(({ eventId }) => guest.visitOf(eventId) === visit)
+          : store.listEvents(passOwner).map((item) => item.event)
       ).slice(0, maxBatch);
       if (sent.length === 0) return { kind: 'done' };
       sending = true;
@@ -428,7 +518,7 @@ export function createSync(options: SyncOptions = {}): Sync {
         timeZone: zone(),
         events: sent,
       };
-      const result = await sender(passOwner, request, controller.signal);
+      const result = await sender(passOwner, request, controller.signal, visit);
       if (result.kind === 'aborted' || disposed || owner !== passOwner) return { kind: 'stop' };
       if (result.kind === 'ok') {
         const complete = applyResults(passOwner, sent, result.results, fromGuest);
@@ -436,16 +526,17 @@ export function createSync(options: SyncOptions = {}): Sync {
       }
       if (result.kind === 'account-changed') {
         // Mesmo que a conta já tenha voltado, só uma nova confirmação libera a fila.
-        await checkSession(controller.signal);
+        const session = await checkSession(controller.signal);
         if (controller.signal.aborted || disposed || owner !== passOwner) return { kind: 'stop' };
+        // A sessão é a certa: a recusa é da visita, que é de outra pessoa. Espera pela dona.
+        if (visit && session.kind === 'user' && session.userId === passOwner) {
+          store.refuseVisit(passOwner, visit);
+          return { kind: 'again' };
+        }
         return failed('account-changed', true);
       }
       if (result.kind === 'auth') return failed('auth', true);
-      if (result.kind === 'rate-limit') return failed('rate-limit', false, result.retryAfterMs);
-      if (result.kind === 'server') return failed('server', false, result.retryAfterMs);
-      if (result.kind === 'invalid') return failed('invalid', true);
-      if (result.kind === 'invalid-response') return failed('invalid-response', false);
-      return failed(isOnline() ? 'network' : 'offline', false);
+      return failedSend(result);
     } finally {
       if (abortController === controller) abortController = null;
       sending = false;
@@ -517,6 +608,12 @@ export function createSync(options: SyncOptions = {}): Sync {
     }
     return state;
   }
+  /** Há o que enviar agora? O que espera a visita não conta, senão o envio gira em falso. */
+  const hasWork = () =>
+    owner === guestOwner
+      ? guestWaiting().some(({ eventId }) => guest.visitOf(eventId) !== undefined)
+      : state.pending > 0;
+
   function startRun(): Promise<SyncState> {
     const startedOwner = owner;
     if (!startedOwner || disposed) return Promise.resolve(state);
@@ -547,7 +644,7 @@ export function createSync(options: SyncOptions = {}): Sync {
           autoSync &&
           isOnline() &&
           !paused &&
-          state.pending > 0
+          hasWork()
         ) {
           requestAuto(0);
         }
@@ -607,10 +704,12 @@ export function createSync(options: SyncOptions = {}): Sync {
     return startRun();
   }
 
-  function setAccount(next: string | null): void {
+  function setAccount(userId: string | null): void {
     if (disposed) return;
+    const next: string = userId ?? guestOwner;
+    reauthorized = false;
     if (next === owner) {
-      if (next !== null && (failure === 'auth' || failure === 'account-changed')) {
+      if (failure === 'auth' || failure === 'account-changed') {
         paused = false;
         failure = null;
         retryAt = null;
@@ -619,7 +718,7 @@ export function createSync(options: SyncOptions = {}): Sync {
         cancelTimer();
         emit();
         requestAuto(0);
-      } else if (next !== null) {
+      } else {
         const shared = loadSharedRetry(next);
         if (shared) {
           failure = shared.failure;
@@ -650,23 +749,37 @@ export function createSync(options: SyncOptions = {}): Sync {
     serverRetry = false;
     paused = false;
     sending = false;
-    if (next !== null) {
-      const shared = loadSharedRetry(next);
-      if (shared) {
-        failure = shared.failure;
-        retryAt = shared.until;
-        attempts = shared.attempts;
-        serverRetry = true;
-      }
+    const shared = loadSharedRetry(next);
+    if (shared) {
+      failure = shared.failure;
+      retryAt = shared.until;
+      attempts = shared.attempts;
+      serverRetry = true;
     }
     emit();
-    if (next !== null) requestAuto(0);
+    requestAuto(0);
+  }
+
+  function adopt(userId: string): void {
+    const ids = queueGuest(userId).free.map(({ eventId }) => eventId);
+    if (ids.length > 0) store.claim(userId, ids, !guest.saved());
+    emit();
+  }
+
+  function stamp(visit: string): void {
+    if (owner !== guestOwner) return;
+    for (const { eventId } of queueGuest(guestOwner).free) guest.stamp(eventId, visit);
+    emit();
+    requestAuto(0);
   }
 
   function enqueue(raw: SyncEvent): QueueResult {
     const event = syncEventSchema.parse(raw);
-    if (!owner) return 'no-account';
-    const result = store.enqueueEvent(owner, event);
+    let result: QueueResult;
+    if (owner === null || owner === guestOwner) {
+      guest.add(event, options.visit?.() ?? null);
+      result = guest.saved() ? 'saved' : 'memory';
+    } else result = store.enqueueEvent(owner, event);
     emit();
     requestAuto(0);
     return result;
@@ -735,7 +848,9 @@ export function createSync(options: SyncOptions = {}): Sync {
       key.startsWith(syncEventPrefix) ||
       key.startsWith(syncRejectedPrefix) ||
       key.startsWith(syncRetryPrefix) ||
-      key.startsWith(syncClaimPrefix);
+      key.startsWith(syncClaimPrefix) ||
+      key.startsWith(syncClosedPrefix) ||
+      key.startsWith(syncRefusedPrefix);
     if (!ours) return;
     if (owner !== null) {
       const shared = loadSharedRetry(owner);
@@ -775,6 +890,8 @@ export function createSync(options: SyncOptions = {}): Sync {
 
   return {
     setAccount,
+    adopt,
+    stamp,
     enqueue,
     flush,
     getState: () => state,

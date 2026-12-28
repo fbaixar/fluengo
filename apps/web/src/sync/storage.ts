@@ -19,6 +19,10 @@ export const syncEventPrefix = 'fluengo.sync.event.v2.';
 export const syncRejectedPrefix = 'fluengo.sync.rejected.v2.';
 export const syncRetryPrefix = 'fluengo.sync.retry.v2.';
 export const syncClaimPrefix = 'fluengo.sync.claim.v1.';
+/** Visita que o servidor já não aceita do visitante: só uma conta pode enviar. */
+export const syncClosedPrefix = 'fluengo.sync.closed.v1.';
+/** Visita que o servidor recusou desta conta: é de outra pessoa. */
+export const syncRefusedPrefix = 'fluengo.sync.refused.v1.';
 
 /** Prazo maior que isto é tratado como corrompido/absurdo para não travar o envio. */
 export const maxSharedRetryMs = 24 * 60 * 60 * 1000;
@@ -68,8 +72,18 @@ export interface SyncStore {
   readonly saved: boolean;
   listEvents(ownerId: string): QueuedEvent[];
   enqueueEvent(ownerId: string, event: SyncEvent): 'saved' | 'memory';
-  /** `events` é lido depois das posses: o que sumiu entre as duas leituras já foi resolvido. */
-  guestQueue(ownerId: string, events: () => SyncEvent[]): GuestQueue;
+  /**
+   * `events` é lido depois das posses: o que sumiu entre as duas leituras já foi resolvido. O que
+   * a conta não pode enviar (visita de outra) não é dela nem está livre para ela.
+   */
+  guestQueue(
+    ownerId: string,
+    events: () => SyncEvent[],
+    visitOf?: (eventId: string) => string | undefined,
+  ): GuestQueue;
+  closeVisit(visit: string): void;
+  closed(visit: string): boolean;
+  refuseVisit(ownerId: string, visit: string): void;
   /** Grava a posse em uma chave e confere; `false` se não coube. */
   claim(ownerId: string, eventIds: string[], volatile: boolean): boolean;
   releaseClaims(onDevice: (eventId: string) => boolean): void;
@@ -306,16 +320,37 @@ export function createSyncStore(
     return claims;
   }
 
-  function guestQueue(ownerId: string, events: () => SyncEvent[]): GuestQueue {
+  /** O que o aparelho não deixou gravar vale nesta página, para o envio não andar em círculo. */
+  const marks = new Set<string>();
+  const marked = (key: string) => marks.has(key) || typeof readItem(key) === 'string';
+  function mark(key: string) {
+    marks.add(key);
+    writeDurable(key, '1');
+  }
+  const refusedKey = (ownerId: string, visit: string) =>
+    `${syncRefusedPrefix}${encodePart(ownerId)}.${encodePart(visit)}`;
+  const closedKey = (visit: string) => `${syncClosedPrefix}${encodePart(visit)}`;
+
+  function guestQueue(
+    ownerId: string,
+    events: () => SyncEvent[],
+    visitOf: (eventId: string) => string | undefined = () => undefined,
+  ): GuestQueue {
     const claims = readClaims();
     const rejected = rejectedIdsFor(ownerId);
+    const refused = (owner: string, eventId: string) => {
+      const visit = visitOf(eventId);
+      return visit !== undefined && marked(refusedKey(owner, visit));
+    };
     const waiting = events().filter(
-      ({ eventId }) => !unsettled.has(eventId) && !rejected.has(eventId),
+      ({ eventId }) =>
+        !unsettled.has(eventId) && !rejected.has(eventId) && !refused(ownerId, eventId),
     );
     if (!claims) return { mine: [], free: waiting, readable: false };
     const owners = new Map<string, string>();
     for (const claim of claims) {
-      for (const id of claim.ids) if (!owners.has(id)) owners.set(id, claim.owner);
+      for (const id of claim.ids)
+        if (!owners.has(id) && !refused(claim.owner, id)) owners.set(id, claim.owner);
     }
     return {
       mine: waiting.filter((event) => owners.get(event.eventId) === ownerId),
@@ -486,6 +521,9 @@ export function createSyncStore(
     listEvents,
     enqueueEvent,
     guestQueue,
+    closeVisit: (visit) => mark(closedKey(visit)),
+    closed: (visit) => marked(closedKey(visit)),
+    refuseVisit: (ownerId, visit) => mark(refusedKey(ownerId, visit)),
     claim,
     releaseClaims,
     settled,

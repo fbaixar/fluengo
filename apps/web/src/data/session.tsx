@@ -11,8 +11,9 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import { api } from '../api/client.ts';
-import { carryGuestStories, clearGuestStories } from '../stories/reading.ts';
+import { api, createApi, type Api } from '../api/client.ts';
+import { thisDevice, type Device } from '../device/registration.ts';
+import { carryGuestStories, clearGuestStories, markStoryRead } from '../stories/reading.ts';
 import { guestStore } from '../storage/guest.ts';
 import type { Sync } from '../sync/index.ts';
 import { accountSource, guestSource, type Source } from './source.ts';
@@ -43,16 +44,16 @@ function remembered() {
 function carryStage(owner: string) {
   try {
     const seen = localStorage.getItem('fluengo.stage.guest');
-    if (seen && guestStore.unsent() && !localStorage.getItem(`fluengo.stage.${owner}`))
+    if (seen && !localStorage.getItem(`fluengo.stage.${owner}`))
       localStorage.setItem(`fluengo.stage.${owner}`, seen);
+    localStorage.removeItem('fluengo.stage.guest');
   } catch {
     // Sem armazenamento, o momento pode se repetir.
   }
 }
 
-/** O que já subiu para uma conta não fica à vista de quem usar o aparelho depois. */
-function forgetSent() {
-  if (guestStore.unsent()) return;
+/** O que era do visitante não fica à vista de quem usar o aparelho depois. */
+function forgetVisitor() {
   guestStore.forget();
   try {
     localStorage.removeItem('fluengo.stage.guest');
@@ -62,18 +63,30 @@ function forgetSent() {
   clearGuestStories();
 }
 
+/** Metas que a versão anterior guardava só no aparelho sobem uma vez e saem dele. */
+async function sendLegacyGoals(api: Api) {
+  for (const { course, days } of guestStore.legacyGoals()) {
+    try {
+      await api.weeklyGoal({ course, days }, 'guest');
+    } catch {
+      return; // Fica para a próxima abertura.
+    }
+    guestStore.dropGoal(course);
+  }
+}
+
 interface Session {
   source: Source;
   /** `undefined` sem conta, ou enquanto o e-mail não chegou. */
   user: User | undefined;
-  /** Envio do que foi feito com conta, ou antes dela. */
+  /** Envio do que foi feito, com ou sem conta. */
   sync: Sync;
   signIn(user: User): void;
   signOut(): void;
 }
 
 const Context = createContext<Session>({
-  source: guestSource(guestStore),
+  source: guestSource(createApi(undefined, thisDevice), deviceSync, thisDevice),
   user: undefined,
   sync: deviceSync,
   signIn: () => {},
@@ -85,9 +98,11 @@ export const useSession = () => useContext(Context);
 export function SessionProvider({
   children,
   sync = deviceSync,
+  device = thisDevice,
 }: {
   children: ReactNode;
   sync?: Sync;
+  device?: Device;
 }) {
   const [userId, setUserId] = useState(remembered);
   const [user, setUser] = useState<User>();
@@ -97,38 +112,68 @@ export function SessionProvider({
   const owner = useRef(userId);
   const stored = useRef(userId !== null);
   const signIn = (next: User) => {
-    carryStage(next.id);
-    // Com progresso do visitante ainda sem dono, as marcas seguem a posse do envio.
-    if (guestStore.unsent() === 0) carryGuestStories(next.id);
-    if (owner.current === null) guestStore.adoptLessons(next.id);
+    const changed = owner.current !== next.id;
+    if (owner.current === null) {
+      carryStage(next.id);
+      guestStore.adoptLessons(next.id);
+    }
+    // O servidor já dá a visita em curso a quem entrou: marcas e fila vão junto, sem esperar.
+    carryGuestStories(next.id);
+    if (changed) sync.adopt(next.id);
     owner.current = next.id;
     sync.setAccount(next.id);
     stored.current = remember(next.id);
     setUserId(next.id);
     setUser(next);
+    if (changed) void device.renew();
   };
   const signOut = () => {
     owner.current = null;
+    stored.current = false;
     sync.setAccount(null);
-    forgetSent();
+    forgetVisitor();
     remember(null);
     setUserId(null);
     setUser(undefined);
+    void device.renew();
   };
+  const latest = useRef(signIn);
+  latest.current = signIn;
+  /** A visita foi recusada: se há sessão neste navegador, é nela que se está. */
+  const visitorApi = useMemo(
+    () =>
+      createApi(undefined, device, () => {
+        api.session().then(
+          (current) => current.user && latest.current(current.user),
+          () => {},
+        );
+      }),
+    [device],
+  );
   useEffect(() => {
     const id = remembered();
+    for (const { course, storyId } of guestStore.takeLegacyStories())
+      markStoryRead('guest', course, storyId);
     // Já vale sem rede: o envio confere a sessão antes de cada lote.
     sync.setAccount(id);
-    if (!id) return;
+    const register = () =>
+      device.ready().then((ok) => {
+        if (ok && owner.current === null) void sendLegacyGoals(visitorApi);
+      });
+    void register();
+    const again = () => void register();
+    window.addEventListener('online', again);
     // Sem resposta (sem rede), continua como estava.
-    api.session().then(
-      (current) => {
-        if (owner.current !== id) return;
-        if (current.user) signIn(current.user);
-        else signOut();
-      },
-      () => {},
-    );
+    if (id)
+      api.session().then(
+        (current) => {
+          if (owner.current !== id) return;
+          if (current.user) latest.current(current.user);
+          else signOut();
+        },
+        () => {},
+      );
+    return () => window.removeEventListener('online', again);
     // Só na abertura do site.
   }, []);
   useEffect(() => {
@@ -155,11 +200,14 @@ export function SessionProvider({
     return () => window.removeEventListener('storage', changed);
   }, [sync]);
   const source = useMemo(() => {
-    if (!userId) return guestSource(guestStore);
+    if (!userId) {
+      const visitor = () => owner.current === null && remembered() === null;
+      return guestSource(visitorApi, sync, device, undefined, visitor);
+    }
     // A gravação da outra aba já vale antes de o aviso chegar aqui.
     const mine = () => owner.current === userId && (!stored.current || remembered() === userId);
     return accountSource(api, sync, userId, undefined, mine);
-  }, [userId, sync]);
+  }, [userId, sync, device, visitorApi]);
   return (
     <Context.Provider value={{ source, user, sync, signIn, signOut }}>
       <Fragment key={switched}>{children}</Fragment>

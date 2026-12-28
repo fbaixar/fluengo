@@ -3,6 +3,7 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { guestStore } from '../storage/guest.ts';
+import { fakeApi } from '../testing/server.ts';
 import { PracticeMap } from './PracticeMap.tsx';
 import { PracticeScene } from './PracticeScene.tsx';
 
@@ -198,16 +199,23 @@ describe('Praticar como lugar da floresta', () => {
 
 describe('Praticar com os dados da revisão', () => {
   it('conta a fila do dia que já existe na fonte do curso', async () => {
-    vi.spyOn(guestStore, 'reviewQueue').mockReturnValue([
+    const items = [
       { itemId: 'a', vocabularyId: 'a', target: 'apple', pt: 'maçã', dueOn: '2026-03-01' },
       { itemId: 'b', vocabularyId: 'b', target: 'bread', pt: 'pão', dueOn: '2026-03-01' },
-    ]);
+    ];
+    vi.stubGlobal(
+      'fetch',
+      fakeApi(() => ({ items })),
+    );
     view(<PracticeMap course="en" />);
     expect(await screen.findByText('2 revisões vencendo')).toBeTruthy();
   });
 
   it('abre a floresta em dia se a fila vazia ou falhar', async () => {
-    vi.spyOn(guestStore, 'reviewQueue').mockReturnValue([]);
+    vi.stubGlobal(
+      'fetch',
+      fakeApi(() => ({ items: [] })),
+    );
     view(<PracticeMap course="en" />);
     const link = await screen.findByRole('link', { name: /Revisão do dia/ });
     expect(link.getAttribute('href')).toBe('/praticar/revisao');

@@ -19,7 +19,6 @@ export function SyncNotice({ done }: { done?: string }) {
   const { source, sync } = useSession();
   const state = useSyncState();
   const online = useOnline();
-  if (!source.signedIn) return null;
   const { pending, rejected, saved, failure } = state;
   const session = failure === 'account-changed' || failure === 'auth';
   if (!pending && !rejected && saved)
@@ -32,7 +31,9 @@ export function SyncNotice({ done }: { done?: string }) {
     <div className="note sync" role="status">
       {pending > 0 && <p>{message(state, online)}</p>}
       {!saved && <p>{copy().oAparelhoNaoDeixouGuardarO}</p>}
-      {rejected > 0 && <p>{copy().contaRecusou(rejected)}</p>}
+      {rejected > 0 && (
+        <p>{source.signedIn ? copy().contaRecusou(rejected) : copy().servidorRecusou(rejected)}</p>
+      )}
       {session ? (
         <Link className="link" to="/entrar">
           {copy().entrarDeNovo}

@@ -7,6 +7,7 @@ import { MemoryRouter } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { guestStore } from '../storage/guest.ts';
 import type { Sync } from '../sync/index.ts';
+import { completeLesson } from '../testing/guest.ts';
 import { version } from '../testing/lesson.ts';
 import { SessionProvider, useSession } from './session.tsx';
 import type { Source } from './source.ts';
@@ -21,6 +22,8 @@ const idle = {
 };
 const sync = {
   setAccount: vi.fn(),
+  adopt: vi.fn(),
+  stamp: vi.fn(),
   enqueue: vi.fn(() => 'saved' as const),
   flush: vi.fn(async () => idle),
   getState: () => idle,
@@ -35,6 +38,14 @@ const lesson: LessonSession = {
   queue: ['s1'],
   records: {},
 } as never;
+
+const device = {
+  visit: () => null,
+  ready: async () => true,
+  renew: async () => true,
+  recover: async () => true,
+  subscribe: () => () => {},
+};
 
 let current: Source;
 let mounts = 0;
@@ -57,7 +68,7 @@ function Probe() {
 const open = () =>
   render(
     <MemoryRouter>
-      <SessionProvider sync={sync}>
+      <SessionProvider sync={sync} device={device}>
         <Probe />
       </SessionProvider>
     </MemoryRouter>,
@@ -102,7 +113,7 @@ describe('lição em andamento tem dono', () => {
   });
 
   it('a lição de A continua dela quando há evento de visitante sem envio', () => {
-    guestStore.completeLesson({ course: 'en', lessonId: 'x', lessonVersion: version, units: [] });
+    completeLesson(guestStore, { lessonId: 'x', lessonVersion: version });
     open();
     act(() => signIn('a'));
     current.lessons.saveSession(lesson);

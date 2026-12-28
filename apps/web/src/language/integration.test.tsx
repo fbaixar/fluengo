@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../App.tsx';
 import { makeDetail } from '../progress/testing.ts';
 import { guestStore } from '../storage/guest.ts';
+import { progressServer } from '../testing/progressServer.ts';
 import { memoryCaches } from '../testing/cacheStorage.ts';
 import { makeLesson, version } from '../testing/lesson.ts';
 
@@ -82,9 +83,11 @@ interface Options {
   onCall?: (url: string) => void;
 }
 
-function apiMock(options: Options = {}) {
-  return vi.fn(async (input: RequestInfo | URL) => {
+function apiMock(options: Options = {}, server = progressServer()) {
+  return vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
     const url = String(input);
+    const progress = server.handle(url, init);
+    if (progress) return progress;
     options.onCall?.(url);
     if (url.startsWith('/api/courses?from=')) {
       const from = new URL(url, 'http://x').searchParams.get('from') ?? '';
@@ -222,14 +225,8 @@ describe('troca no perfil', () => {
   it('guarda a troca, mantém o progresso e escolhe o primeiro curso já começado do novo público', async () => {
     localStorage.setItem('fluengo.language', 'pt-BR');
     guestStore.setCourse('en');
-    guestStore.completeLesson({
-      course: 'pt-BR',
-      lessonId: 'pt-BR-pre-a1-u01-l01',
-      lessonVersion: version,
-      units: [],
-    });
-    const xp = guestStore.xp();
-    vi.stubGlobal('fetch', apiMock());
+    const server = progressServer({ completed: { 'pt-BR': ['pt-BR-pre-a1-u01-l01'] } });
+    vi.stubGlobal('fetch', apiMock({}, server));
     open('/perfil');
     expect(await screen.findByRole('heading', { name: 'Seu progresso' })).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Trocar idioma' }));
@@ -237,19 +234,13 @@ describe('troca no perfil', () => {
     await waitFor(() => expect(screen.getByTestId('where').textContent).toBe('/idiomas'));
     expect(localStorage.getItem('fluengo.language')).toBe('es-CO');
     await waitFor(() => expect(guestStore.course()).toBe('pt-BR'));
-    expect(guestStore.xp()).toBe(xp);
   });
 
   it('sem curso do novo público já começado, vai para /idiomas e mantém o curso atual', async () => {
     localStorage.setItem('fluengo.language', 'pt-BR');
     guestStore.setCourse('en');
-    guestStore.completeLesson({
-      course: 'en',
-      lessonId: 'en-pre-a1-u01-l01',
-      lessonVersion: version,
-      units: [],
-    });
-    vi.stubGlobal('fetch', apiMock());
+    const server = progressServer({ completed: { en: ['en-pre-a1-u01-l01'] } });
+    vi.stubGlobal('fetch', apiMock({}, server));
     open('/perfil');
     await screen.findByRole('heading', { name: 'Seu progresso' });
     fireEvent.click(screen.getByRole('button', { name: 'Trocar idioma' }));
@@ -282,12 +273,10 @@ describe('WrongAudience em link direto', () => {
     cleanup();
     calls.length = 0;
 
-    const record = vi.spyOn(guestStore, 'recordAnswer');
-    const complete = vi.spyOn(guestStore, 'completeLesson');
+    const record = vi.spyOn(guestStore, 'add');
     open('/curso/en-es/licao/en-es-pre-a1-u01-l01');
     expect(await notice()).toBeTruthy();
     expect(record).not.toHaveBeenCalled();
-    expect(complete).not.toHaveBeenCalled();
     expect(calls.some((url) => url.includes('/api/lessons/'))).toBe(false);
     expect(guestStore.unsent()).toBe(0);
     cleanup();

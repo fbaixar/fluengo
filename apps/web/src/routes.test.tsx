@@ -4,6 +4,8 @@ import { MemoryRouter } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from './App.tsx';
 import { guestStore } from './storage/guest.ts';
+import { completeLesson } from './testing/guest.ts';
+import { progressServer } from './testing/progressServer.ts';
 import { courseDetail, lesson, version } from './testing/lesson.ts';
 
 // As telas chegam sob demanda: a primeira carga de cada uma pode passar de 1 s no CI.
@@ -16,21 +18,21 @@ const open = (path: string) =>
       <App />
     </MemoryRouter>,
   );
-const hatch = () =>
-  guestStore.completeLesson({
-    course: 'en',
-    lessonId: lesson.id,
-    lessonVersion: version,
-    units: [],
-  });
+let server = progressServer();
+const hatch = () => {
+  server.state.completed.en = [lesson.id];
+};
 const title = (name: string) => screen.findByRole('heading', { level: 1, name });
 
 beforeEach(() => {
   localStorage.clear();
   localStorage.setItem('fluengo.language', 'pt-BR');
+  server = progressServer();
   vi.stubGlobal(
     'fetch',
-    vi.fn(async (url: string) => {
+    vi.fn(async (url: string, init?: RequestInit) => {
+      const progress = server.handle(url, init);
+      if (progress) return progress;
       if (url.includes('/stories')) return json({ stories: [] });
       return json(courseDetail);
     }),
@@ -77,18 +79,26 @@ describe('rotas do site', () => {
   });
 
   it('tira a navegação durante a lição', async () => {
-    vi.mocked(fetch).mockImplementation(async (url) =>
-      json(String(url).includes('/lessons/') ? { lesson, version } : courseDetail),
+    vi.mocked(fetch).mockImplementation(
+      async (url) =>
+        server.handle(String(url)) ??
+        server.handle(String(url)) ??
+        json(String(url).includes('/lessons/') ? { lesson, version } : courseDetail),
     );
     open(`/curso/en/licao/${lesson.id}`);
     await screen.findByRole('heading', { name: 'Nova expressão' });
     expect(screen.queryByRole('navigation')).toBeNull();
   });
 
-  it('abre o ninho do visitante sem chamar a API', async () => {
+  it('abre o ninho do visitante pela API, como visitante', async () => {
     open('/ninho');
     expect(await title('Ovo do Flui')).toBeTruthy();
-    expect(fetch).not.toHaveBeenCalled();
+    expect(fetch).toHaveBeenCalledWith(
+      '/api/flui',
+      expect.objectContaining({
+        headers: expect.objectContaining({ 'x-fluengo-expected-user': 'guest' }),
+      }),
+    );
   });
 
   it('o ovo nasce, a pessoa escolhe o nome e o momento não se repete', async () => {
@@ -151,7 +161,8 @@ describe('rotas do site', () => {
     ['sem nada feito como visitante, não fala de envio', false],
     ['com uma lição de visitante, conta o estado do envio', true],
   ])('ao criar a conta %s', async (_, studied) => {
-    if (studied) hatch();
+    // Uma lição de visitante que ainda não saiu do navegador.
+    if (studied) completeLesson(guestStore, { lessonId: lesson.id, lessonVersion: version });
     const user = { id: 'u9', email: 'voce@example.com', role: 'user' };
     vi.mocked(fetch).mockImplementation(async (url, init) => {
       const path = String(url);
@@ -161,7 +172,8 @@ describe('rotas do site', () => {
           results: events.map(({ eventId }) => ({ eventId, status: 'applied' })),
         });
       }
-      return json(path.endsWith('/session') ? { user } : { user });
+      if (path.endsWith('/device/registration')) return server.handle(path)!;
+      return json({ user });
     });
     localStorage.setItem(
       'fluengo.request.register',

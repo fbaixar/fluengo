@@ -13,7 +13,6 @@ describe('conclusão da lição', () => {
       <MemoryRouter>
         <Completion
           lesson={lesson}
-          xp={20}
           saved
           courseHref="/curso/en"
           nextHref={undefined}

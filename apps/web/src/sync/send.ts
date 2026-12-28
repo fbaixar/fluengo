@@ -3,6 +3,7 @@ import { languageHeaders } from '../language/locale.ts';
 import {
   apiRoutes,
   expectedUserHeader,
+  visitHeader,
   apiErrorSchema,
   currentSessionResponseSchema,
   syncResponseSchema,
@@ -109,6 +110,7 @@ export function createSender(options: {
     owner: string,
     request: SyncRequest,
     externalSignal?: AbortSignal,
+    visit?: string,
   ): Promise<SendOutcome> {
     const deadline = await withDeadline(
       externalSignal,
@@ -122,6 +124,7 @@ export function createSender(options: {
             headers: {
               ...languageHeaders(),
               [expectedUserHeader]: owner,
+              ...(visit && { [visitHeader]: visit }),
               'content-type': 'application/json',
               accept: 'application/json',
             },
