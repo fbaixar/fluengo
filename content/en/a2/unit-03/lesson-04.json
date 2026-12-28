@@ -5,7 +5,7 @@
   "title": "Revisão: resolvendo a conexão",
   "goal": "Pedir uma alternativa depois de perder a conexão, revendo transporte, comparação e horários.",
   "minutes": 7,
-  "review": "ai-reviewed",
+  "review": "draft",
   "vocabulary": [
     {
       "id": "en-missed",
@@ -76,8 +76,8 @@
         },
         {
           "speaker": "Atendente",
-          "target": "I'm sorry. The next flight is at six, but I can't put you on it.",
-          "pt": "Sinto muito. O próximo voo é às seis, mas não posso colocá-lo nele."
+          "target": "I'm sorry. The next flight is at six, and it's full. I can put you on the waiting list for it.",
+          "pt": "Sinto muito. O próximo voo é às seis e está lotado. Posso colocá-lo na lista de espera desse voo."
         },
         {
           "speaker": "Tom",
@@ -86,8 +86,8 @@
         },
         {
           "speaker": "Atendente",
-          "target": "There is a train at five, or I can put you on the waiting list for the flight at eight.",
-          "pt": "Tem um trem às cinco, ou posso colocá-lo na lista de espera do voo das oito."
+          "target": "There is a train at five, and I can rebook you on the flight at eight.",
+          "pt": "Tem um trem às cinco, e posso remarcar você no voo das oito."
         },
         {
           "speaker": "Tom",
@@ -119,16 +119,16 @@
     {
       "id": "s02",
       "type": "listen",
-      "target": "I'm sorry, but the next flight is delayed. I can put you on the waiting list for the flight at eight or rebook you on the train at five.",
+      "target": "I'm sorry, but the next flight is full. I can put you on the waiting list for the flight at six, or rebook you on the flight at eight.",
       "prompt": "Quais alternativas o atendente oferece?",
       "options": [
         {
           "id": "a",
-          "text": "Lista de espera para o voo das cinco ou trem das oito."
+          "text": "Lista de espera para o voo das oito ou remarcar no voo das seis."
         },
         {
           "id": "b",
-          "text": "Lista de espera para o voo das oito ou trem das cinco."
+          "text": "Lista de espera para o voo das seis ou remarcar no voo das oito."
         },
         {
           "id": "c",
@@ -136,8 +136,8 @@
         }
       ],
       "answerId": "b",
-      "hint": "Ouça os dois horários e qual transporte combina com cada um.",
-      "explain": "“Waiting list for the flight at eight” e “train at five” são as alternativas."
+      "hint": "Ouça qual voo tem lista de espera e qual tem lugar.",
+      "explain": "“Waiting list for the flight at six” e “rebook you on the flight at eight” são as alternativas."
     },
     {
       "id": "s03",
@@ -277,7 +277,7 @@
       "pairs": [
         {
           "target": "missed connection",
-          "pt": "perdi a conexão"
+          "pt": "conexão perdida"
         },
         {
           "target": "waiting list",
