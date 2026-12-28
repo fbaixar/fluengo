@@ -5,6 +5,7 @@ import {
   courseIdSchema,
   courseSchema,
   lessonSchema,
+  levelSchema,
   storySchema,
   unitSchema,
 } from '@fluengo/contracts';
@@ -12,7 +13,14 @@ import { placementBankSchema } from '@fluengo/contracts/placement-bank';
 import type { Course, Lesson, Level, Step, Unit, Vocabulary } from '@fluengo/contracts';
 import { z } from 'zod';
 import { checkPlacement } from './placement.ts';
-import { checkStep, hasRepeated, plain, two } from './shared.ts';
+import {
+  checkStep,
+  hasRepeated,
+  maxLessonsPerUnit,
+  maxUnitsPerLevel,
+  plain,
+  two,
+} from './shared.ts';
 import type { CourseInfo, Fail, Problem, UnitInfo } from './shared.ts';
 import { checkStory } from './story.ts';
 
@@ -78,12 +86,17 @@ export function checkContent(root: string): Report {
 
   const courses = new Set<string>();
   const unitDirs = new Set<string>();
+  const escape = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const coursePattern = [...courseIdSchema.options]
     .sort((a, b) => b.length - a.length)
-    .map((id) => id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+    .map(escape)
+    .join('|');
+  const levelPattern = [...levelSchema.options]
+    .sort((a, b) => b.length - a.length)
+    .map(escape)
     .join('|');
   const contentPath = new RegExp(
-    `^(${coursePattern})/(?:(course\\.json|placement\\.json|stories/[^/]+\\.json)|((?:pre-a1|a1)/unit-\\d{2})/(?:unit|lesson-\\d{2})\\.json)$`,
+    `^(${coursePattern})/(?:(course\\.json|placement\\.json|stories/[^/]+\\.json)|((?:${levelPattern})/unit-\\d{2})/(?:unit|lesson-\\d{2})\\.json)$`,
   );
   for (const file of paths) {
     const match = contentPath.exec(file);
@@ -112,8 +125,12 @@ export function checkContent(root: string): Report {
     coursesInfo.set(id, parsed);
   }
 
-  // Ordem de estudo: pre-a1 antes de a1, unidades em sequência.
-  const order = (dir: string) => dir.replace('/a1/', '/b-a1/').replace('/pre-a1/', '/a-pre-a1/');
+  // Ordem de estudo: pre-a1 antes de a1, a1 antes de a2, unidades em sequência.
+  const order = (dir: string) => {
+    const [course = '', level = '', folder = ''] = dir.split('/');
+    const position = levelSchema.options.indexOf(level as Level);
+    return `${course}/${String(position).padStart(2, '0')}/${folder}`;
+  };
   const known = new Map<string, Map<string, Vocabulary>>();
   const taught = new Map<string, Set<string>>();
 
@@ -139,6 +156,15 @@ export function checkContent(root: string): Report {
       if (unit.order !== number) fail(`order: deve ser ${number}, como a pasta`);
       if (levels.get(course)?.includes(level as Level) === false) {
         fail(`level: "${level}" não está em levels do course.json`);
+      }
+      const unitLimit = maxUnitsPerLevel[level as Level];
+      if (number > unitLimit) {
+        fail(`order: no máximo ${unitLimit} unidades em ${level}, esta é a ${number}ª`);
+      }
+      if (unit.lessons.length > maxLessonsPerUnit) {
+        fail(
+          `lessons: no máximo ${maxLessonsPerUnit} lições por unidade, há ${unit.lessons.length}`,
+        );
       }
       unit.lessons.forEach((id, i) => {
         const name = `lesson-${two(i + 1)}.json`;
