@@ -1,3 +1,4 @@
+import { copy } from '../language/messages/account.ts';
 import { verificationCodePolicy, type SessionResponse } from '@fluengo/contracts';
 import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { accountErrorMessage, failureFrom, serverFieldErrors } from './errors.ts';
@@ -263,7 +264,7 @@ export function CodeFlow({
       setStatus(null);
       setFormError(null);
       if (!request) {
-        setFormError('Confira os dados e tente de novo.');
+        setFormError(copy().confiraOsDadosETenteDe);
         focus('alert');
         return;
       }
@@ -352,7 +353,7 @@ export function CodeFlow({
     <section className="flu-account" aria-labelledby={headingId}>
       {step === 'email' && (
         <>
-          <p className="flu-account-step">Passo 1 de 2</p>
+          <p className="flu-account-step">{copy().passoDe}</p>
           <h1 id={headingId} ref={headingRef} tabIndex={-1} className="flu-account-title">
             {texts.headings.email}
           </h1>
@@ -393,7 +394,7 @@ export function CodeFlow({
 
       {step === 'code' && request && (
         <>
-          <p className="flu-account-step">Passo 2 de 2</p>
+          <p className="flu-account-step">{copy().segundoPasso}</p>
           <h1 id={headingId} ref={headingRef} tabIndex={-1} className="flu-account-title">
             {texts.headings.code}
           </h1>

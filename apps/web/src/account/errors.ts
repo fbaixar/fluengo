@@ -1,3 +1,4 @@
+import { copy } from '../language/messages/account.ts';
 import { errorCodeSchema, type ErrorCode } from '@fluengo/contracts';
 
 /** Falhas que a interface de conta sabe explicar sem expor detalhes internos. */
@@ -116,45 +117,45 @@ export function accountErrorMessage(
   context: AccountMessageContext = 'general',
 ): string {
   if (failure.code === 'OFFLINE') {
-    return 'Sem conexão. Confira a internet e tente de novo.';
+    return copy().semConexaoConfiraAInternetE;
   }
   if (failure.code === 'RATE_LIMITED') {
     return failure.retryAfterSeconds !== undefined
-      ? `Muitas tentativas. Tente de novo em ${formatWait(failure.retryAfterSeconds)}.`
-      : 'Muitas tentativas. Espere um pouco e tente de novo.';
+      ? copy().muitasTentativasTenteDeNovoEm(formatWait(failure.retryAfterSeconds))
+      : copy().muitasTentativasEspereUmPoucoE;
   }
   if (context === 'requestCode') {
-    if (failure.code === 'VALIDATION_FAILED') return 'Confira os dados e tente de novo.';
+    if (failure.code === 'VALIDATION_FAILED') return copy().confiraOsDadosETenteDe;
     if (failure.code === 'INTERNAL_ERROR') {
-      return 'Algo deu errado do nosso lado. Tente de novo.';
+      return copy().algoDeuErradoDoNossoLado;
     }
-    return 'Não conseguimos enviar o e-mail agora. Tente de novo.';
+    return copy().naoConseguimosEnviarOEMail;
   }
   if (context === 'codeConfirm') {
     if (failure.code === 'INVALID_CODE') {
-      return 'Código inválido ou vencido. Confira os dígitos ou peça outro código.';
+      return copy().codigoInvalidoOuVencidoConfiraOs;
     }
-    if (failure.code === 'VALIDATION_FAILED') return 'Confira os dados e tente de novo.';
-    return 'Não foi possível confirmar agora. Tente de novo.';
+    if (failure.code === 'VALIDATION_FAILED') return copy().confiraOsDadosETenteDe;
+    return copy().naoFoiPossivelConfirmarAgoraTente;
   }
   switch (failure.code) {
     case 'VALIDATION_FAILED':
-      return 'Confira os dados e tente de novo.';
+      return copy().confiraOsDadosETenteDe;
     case 'UNAUTHENTICATED':
-      return 'Sua sessão terminou. Entre de novo para continuar.';
+      return copy().suaSessaoTerminouEntreDeNovo;
     case 'INVALID_CREDENTIALS':
-      if (context === 'changePassword') return 'Sua senha atual não confere.';
-      if (context === 'deleteAccount') return 'Sua senha não confere.';
-      return 'E-mail ou senha não conferem.';
+      if (context === 'changePassword') return copy().suaSenhaAtualNaoConfere;
+      if (context === 'deleteAccount') return copy().suaSenhaNaoConfere;
+      return copy().eMailOuSenhaNaoConferem;
     case 'INVALID_CODE':
-      return 'Código inválido ou vencido. Confira os dígitos ou peça outro código.';
+      return copy().codigoInvalidoOuVencidoConfiraOs;
     case 'ORIGIN_NOT_ALLOWED':
     case 'FORBIDDEN':
     case 'NOT_FOUND':
     case 'INTERNAL_ERROR':
-      return 'Não foi possível concluir agora. Tente de novo.';
+      return copy().naoFoiPossivelConcluirAgoraTente;
     default:
-      return 'Não foi possível concluir agora. Tente de novo.';
+      return copy().naoFoiPossivelConcluirAgoraTente;
   }
 }
 

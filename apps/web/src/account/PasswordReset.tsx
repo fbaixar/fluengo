@@ -1,3 +1,4 @@
+import { copy } from '../language/messages/account.ts';
 import {
   passwordResetConfirmSchema,
   passwordResetRequestSchema,
@@ -28,42 +29,36 @@ export interface PasswordResetProps {
   onRequestChange?: (request: PendingCodeRequest | null) => void;
 }
 
-const texts: CodeFlowTexts = {
+const texts = (): CodeFlowTexts => ({
   idPrefix: 'flu-account-reset',
   headings: {
-    email: 'Recuperar senha',
-    code: 'Confirme o código',
-    done: 'Senha alterada',
+    email: copy().recuperarSenha,
+    code: copy().confirmeOCodigo,
+    done: copy().senhaAlterada,
   },
   leads: {
-    email:
-      'Se esse e-mail tiver uma conta, enviaremos um código de 6 dígitos para criar uma nova senha.',
-    code: (email) => (
-      <>
-        Se esse e-mail tiver uma conta, a mensagem com o código de 6 dígitos chegará em instantes em{' '}
-        {email}. Digite o código e a nova senha.
-      </>
-    ),
+    email: copy().seEsseEMailTiverUma,
+    code: (email) => <>{copy().confirmacao(email)}</>,
   },
-  passwordLabel: 'Nova senha',
-  passwordHint: 'Use de 8 a 128 caracteres.',
+  passwordLabel: copy().novaSenha,
+  passwordHint: copy().useDeACaracteres,
   buttons: {
-    email: 'Enviar código',
-    emailPending: 'Enviando...',
-    code: 'Alterar senha',
-    codePending: 'Alterando senha...',
-    resend: 'Pedir outro código',
-    resendPending: 'Enviando...',
-    back: 'Usar outro e-mail',
+    email: copy().enviarCodigo,
+    emailPending: copy().enviando,
+    code: copy().alterarSenha,
+    codePending: copy().alterandoSenha,
+    resend: copy().pedirOutroCodigo,
+    resendPending: copy().enviando,
+    back: copy().usarOutroEMail,
   },
-  nav: { prompt: 'Lembrou a senha?', action: 'Entrar' },
-  resendStatus: 'Se esse e-mail tiver conta, enviamos outro código.',
+  nav: { prompt: copy().lembrouASenha, action: copy().entrar },
+  resendStatus: copy().seEsseEMailTiverConta,
   fieldMessages: {
-    email: 'Digite um e-mail válido.',
-    code: 'Digite os 6 dígitos do código.',
-    password: 'Use de 8 a 128 caracteres.',
+    email: copy().digiteUmEMailValido,
+    code: copy().digiteOsDigitosDoCodigo,
+    password: copy().useDeACaracteres,
   },
-};
+});
 
 export function PasswordReset({
   onRequestCode,
@@ -76,7 +71,7 @@ export function PasswordReset({
 }: PasswordResetProps) {
   return (
     <CodeFlow
-      texts={texts}
+      texts={texts()}
       requestSchema={passwordResetRequestSchema}
       confirmSchema={passwordResetConfirmSchema}
       onRequestCode={onRequestCode}
@@ -86,7 +81,7 @@ export function PasswordReset({
       client={client}
       initialRequest={initialRequest}
       onRequestChange={onRequestChange}
-      doneContent={<FormAlert message="Senha alterada." tone="success" />}
+      doneContent={<FormAlert message={copy().avisoSenhaAlterada} tone="success" />}
     />
   );
 }

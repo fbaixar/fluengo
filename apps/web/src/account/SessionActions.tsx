@@ -1,3 +1,4 @@
+import { copy } from '../language/messages/account.ts';
 import { useRef, useState } from 'react';
 import { accountErrorMessage, failureFrom } from './errors.ts';
 import { FormAlert, SecondaryButton, useFocusManager, useUniqueId } from './shared.tsx';
@@ -34,19 +35,16 @@ export function SessionActions({ onLogout, onLogoutAll, onSignedOut }: SessionAc
       active.current = false;
       setBusy(null);
     }
-    setStatus(scope === 'current' ? 'Você saiu da conta.' : 'Você saiu de todos os aparelhos.');
+    setStatus(scope === 'current' ? copy().voceSaiuDaConta : copy().voceSaiuDeTodosOsAparelhos);
     onSignedOut?.(scope);
   };
 
   return (
     <section className="flu-account" aria-labelledby={headingId}>
       <h1 id={headingId} className="flu-account-title">
-        Sair da conta
+        {copy().sairDaConta}
       </h1>
-      <p className="flu-account-lead">
-        Sair encerra a sessão neste aparelho. Sair de todos encerra também nos outros celulares e
-        computadores.
-      </p>
+      <p className="flu-account-lead">{copy().sairEncerraASessaoNesteAparelho}</p>
       {error && <FormAlert alertRef={alertRef} message={error} />}
       {status && <FormAlert message={status} tone="success" />}
       <div className="flu-account-actions">
@@ -58,7 +56,7 @@ export function SessionActions({ onLogout, onLogoutAll, onSignedOut }: SessionAc
             void signOut('current');
           }}
         >
-          Sair
+          {copy().sair}
         </SecondaryButton>
         <SecondaryButton
           pending={busy === 'all'}
@@ -68,7 +66,7 @@ export function SessionActions({ onLogout, onLogoutAll, onSignedOut }: SessionAc
             void signOut('all');
           }}
         >
-          Sair de todos os aparelhos
+          {copy().sairDeTodosOsAparelhos}
         </SecondaryButton>
       </div>
     </section>

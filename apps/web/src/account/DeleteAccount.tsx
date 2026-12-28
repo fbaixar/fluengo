@@ -1,3 +1,4 @@
+import { copy } from '../language/messages/account.ts';
 import { deleteAccountRequestSchema } from '@fluengo/contracts';
 import { useState, type FormEvent } from 'react';
 import { accountErrorMessage, failureFrom, serverFieldErrors } from './errors.ts';
@@ -19,7 +20,9 @@ export interface DeleteAccountProps {
 }
 
 const fieldMessages = {
-  password: 'Digite sua senha para confirmar.',
+  get password() {
+    return copy().digiteSuaSenhaParaConfirmar;
+  },
 };
 
 export function DeleteAccount({ onDelete, onDeleted }: DeleteAccountProps) {
@@ -40,7 +43,7 @@ export function DeleteAccount({ onDelete, onDeleted }: DeleteAccountProps) {
       const parsed = deleteAccountRequestSchema.safeParse({ password });
       const next: Record<string, string> = {};
       if (!parsed.success) next.password = fieldMessages.password;
-      if (!confirm) next.confirm = 'Marque a caixa para confirmar que quer excluir a conta.';
+      if (!confirm) next.confirm = copy().marqueACaixaParaConfirmarQue;
       if (Object.keys(next).length > 0) {
         setErrors(next);
         const first = ['password', 'confirm'].find((field) => next[field]);
@@ -85,9 +88,9 @@ export function DeleteAccount({ onDelete, onDeleted }: DeleteAccountProps) {
     return (
       <section className="flu-account" aria-labelledby={headingId}>
         <h1 id={headingId} className="flu-account-title">
-          Conta excluída
+          {copy().contaExcluida}
         </h1>
-        <FormAlert message="Sua conta e seu progresso foram excluídos." tone="success" />
+        <FormAlert message={copy().suaContaESeuProgressoForam} tone="success" />
       </section>
     );
   }
@@ -95,16 +98,13 @@ export function DeleteAccount({ onDelete, onDeleted }: DeleteAccountProps) {
   return (
     <section className="flu-account flu-account--danger" aria-labelledby={headingId}>
       <h1 id={headingId} className="flu-account-title">
-        Excluir conta
+        {copy().excluirConta}
       </h1>
       <div className="flu-account-warning">
         <p>
-          <strong>Esta ação é permanente.</strong>
+          <strong>{copy().estaAcaoEPermanente}</strong>
         </p>
-        <p>
-          Seus dados de estudo, progresso, conquistas e o Flui serão apagados e não poderão ser
-          recuperados.
-        </p>
+        <p>{copy().seusDadosDeEstudoProgressoConquistas}</p>
       </div>
       {formError && <FormAlert alertRef={alertRef} message={formError} />}
       <form
@@ -115,11 +115,11 @@ export function DeleteAccount({ onDelete, onDeleted }: DeleteAccountProps) {
       >
         <PasswordField
           id={`${fieldId}-password`}
-          label="Senha atual"
+          label={copy().senhaAtual}
           value={password}
           onChange={setPassword}
           autoComplete="current-password"
-          hint="Digite sua senha para confirmar a exclusão."
+          hint={copy().digiteSuaSenhaParaConfirmarA}
           error={errors.password}
           disabled={pending}
           inputRef={(node) => {
@@ -141,7 +141,7 @@ export function DeleteAccount({ onDelete, onDeleted }: DeleteAccountProps) {
               aria-describedby={errors.confirm ? `${fieldId}-confirm-error` : undefined}
               aria-required="true"
             />
-            <span>Entendo que minha conta e meu progresso serão apagados para sempre.</span>
+            <span>{copy().entendoQueMinhaContaEMeu}</span>
           </label>
           {errors.confirm && (
             <p className="flu-account-field-error" id={`${fieldId}-confirm-error`}>
@@ -150,7 +150,7 @@ export function DeleteAccount({ onDelete, onDeleted }: DeleteAccountProps) {
           )}
         </div>
         <PrimaryButton tone="danger" pending={pending} pendingLabel="Excluindo conta...">
-          Excluir minha conta
+          {copy().excluirMinhaConta}
         </PrimaryButton>
       </form>
     </section>

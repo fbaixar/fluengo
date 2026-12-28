@@ -1,3 +1,4 @@
+import { copy } from '../language/messages/account.ts';
 import { loginRequestSchema, type LoginRequest, type SessionResponse } from '@fluengo/contracts';
 import { useState, type FormEvent } from 'react';
 import {
@@ -27,8 +28,12 @@ export interface LoginProps {
 }
 
 const fieldMessages = {
-  email: 'Digite um e-mail válido.',
-  password: 'Digite sua senha.',
+  get email() {
+    return copy().digiteUmEMailValido;
+  },
+  get password() {
+    return copy().digiteSuaSenha;
+  },
 };
 
 export function Login({
@@ -89,7 +94,7 @@ export function Login({
         return;
       }
       setPassword('');
-      setStatus('Você entrou na sua conta.');
+      setStatus(copy().voceEntrouNaSuaConta);
       onSuccess?.(session);
     });
   };
@@ -97,9 +102,9 @@ export function Login({
   return (
     <section className="flu-account" aria-labelledby={headingId}>
       <h1 id={headingId} className="flu-account-title">
-        Entrar
+        {copy().entrar}
       </h1>
-      <p className="flu-account-lead">Use seu e-mail e sua senha para continuar de onde parou.</p>
+      <p className="flu-account-lead">{copy().useSeuEMailESua}</p>
       {formError && <FormAlert alertRef={alertRef} message={formError} />}
       {status && <FormAlert message={status} tone="success" />}
       <form
@@ -120,7 +125,7 @@ export function Login({
         />
         <PasswordField
           id={`${fieldId}-password`}
-          label="Senha"
+          label={copy().senha}
           value={password}
           onChange={setPassword}
           autoComplete="current-password"
@@ -131,20 +136,20 @@ export function Login({
           }}
         />
         <PrimaryButton pending={pending} pendingLabel="Entrando...">
-          Entrar
+          {copy().entrar}
         </PrimaryButton>
       </form>
       <div className="flu-account-links">
         {onNavigateReset && (
           <button type="button" className="flu-account-link" onClick={onNavigateReset}>
-            Esqueci minha senha
+            {copy().esqueciMinhaSenha}
           </button>
         )}
         {onNavigateRegister && (
           <p>
-            Ainda não tem conta?{' '}
+            {copy().aindaNaoTemConta}{' '}
             <button type="button" className="flu-account-link" onClick={onNavigateRegister}>
-              Criar conta
+              {copy().criarConta}
             </button>
           </p>
         )}

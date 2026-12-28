@@ -1,3 +1,4 @@
+import { copy } from '../language/messages/account.ts';
 import type { AccountExport } from '@fluengo/contracts';
 import { useState, type FormEvent } from 'react';
 import { accountErrorMessage, failureFrom } from './errors.ts';
@@ -14,7 +15,7 @@ const jsonType = 'application/json';
 
 export function downloadAccountExport(data: AccountExport) {
   const date = data.exportedAt.slice(0, 10).replace(/[^0-9-]/g, '');
-  const filename = date ? `fluengo-dados-${date}.json` : 'fluengo-dados.json';
+  const filename = date ? `${copy().arquivo}-${date}.json` : `${copy().arquivo}.json`;
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: jsonType });
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
@@ -59,22 +60,20 @@ export function ExportData({ onExport, download = downloadAccountExport }: Expor
       try {
         download(data);
       } catch {
-        setError('Não foi possível preparar o download. Tente de novo.');
+        setError(copy().naoFoiPossivelPrepararODownload);
         focus('alert');
         return;
       }
-      setStatus('Seus dados foram preparados e o download começou.');
+      setStatus(copy().seusDadosForamPreparadosEO);
     });
   };
 
   return (
     <section className="flu-account" aria-labelledby={headingId}>
       <h1 id={headingId} className="flu-account-title">
-        Baixar meus dados
+        {copy().baixarMeusDados}
       </h1>
-      <p className="flu-account-lead">
-        Baixe um arquivo com seus dados de conta, progresso, revisão e metas semanais.
-      </p>
+      <p className="flu-account-lead">{copy().baixeUmArquivoComSeusDados}</p>
       {error && <FormAlert alertRef={alertRef} message={error} />}
       {status && <FormAlert message={status} tone="success" />}
       <form
@@ -84,7 +83,7 @@ export function ExportData({ onExport, download = downloadAccountExport }: Expor
         aria-busy={pending || undefined}
       >
         <PrimaryButton pending={pending} pendingLabel="Preparando download...">
-          Baixar meus dados
+          {copy().baixarMeusDados}
         </PrimaryButton>
       </form>
     </section>

@@ -1,3 +1,4 @@
+import { copy } from '../language/messages/account.ts';
 import {
   registrationConfirmSchema,
   registrationRequestSchema,
@@ -30,49 +31,43 @@ export interface RegisterProps {
   progressState?: VisitorProgressState;
 }
 
-const progressMessages: Record<VisitorProgressState, string> = {
-  sending: 'Enviando seu progresso de visitante para a sua conta...',
-  sent: 'Seu progresso de visitante foi enviado para a sua conta.',
-  failed:
-    'Não foi possível enviar seu progresso de visitante agora. Ele segue guardado neste aparelho e será enviado depois.',
-};
+const progressMessages = (): Record<VisitorProgressState, string> => ({
+  sending: copy().enviandoSeuProgressoDeVisitantePara,
+  sent: copy().seuProgressoDeVisitanteFoiEnviado,
+  failed: copy().naoFoiPossivelEnviarSeuProgresso,
+});
 
-const texts: CodeFlowTexts = {
+const texts = (): CodeFlowTexts => ({
   idPrefix: 'flu-account-register',
   headings: {
-    email: 'Criar conta',
-    code: 'Confirme seu e-mail',
-    done: 'Conta criada',
+    email: copy().criarConta,
+    code: copy().confirmeSeuEMail,
+    done: copy().contaCriada,
   },
   leads: {
-    email: 'Seu progresso de visitante será mantido quando você criar a conta.',
-    code: (email) => (
-      <>
-        Enviamos as instruções para {email}. Se esse e-mail já tiver conta, a mensagem mostra como
-        entrar. Se ainda não tiver, use o código de 6 dígitos para criar sua senha.
-      </>
-    ),
+    email: copy().seuProgressoDeVisitanteSeraMantido,
+    code: (email) => <>{copy().instrucoes(email)}</>,
   },
-  notes: { code: 'Seu progresso de visitante será mantido.' },
-  passwordLabel: 'Senha',
-  passwordHint: 'Use de 8 a 128 caracteres.',
+  notes: { code: copy().notaVisitante },
+  passwordLabel: copy().senha,
+  passwordHint: copy().useDeACaracteres,
   buttons: {
-    email: 'Continuar',
-    emailPending: 'Enviando...',
-    code: 'Criar conta',
-    codePending: 'Criando conta...',
-    resend: 'Pedir outro código',
-    resendPending: 'Enviando...',
-    back: 'Usar outro e-mail',
+    email: copy().continuar,
+    emailPending: copy().enviando,
+    code: copy().criarConta,
+    codePending: copy().criandoConta,
+    resend: copy().pedirOutroCodigo,
+    resendPending: copy().enviando,
+    back: copy().usarOutroEMail,
   },
-  nav: { prompt: 'Já tem conta?', action: 'Entrar' },
-  resendStatus: 'Enviamos outro e-mail com as instruções.',
+  nav: { prompt: copy().jaTemConta, action: copy().entrar },
+  resendStatus: copy().enviamosOutroEMailComAs,
   fieldMessages: {
-    email: 'Digite um e-mail válido.',
-    code: 'Digite os 6 dígitos do código.',
-    password: 'Use de 8 a 128 caracteres.',
+    email: copy().digiteUmEMailValido,
+    code: copy().digiteOsDigitosDoCodigo,
+    password: copy().useDeACaracteres,
   },
-};
+});
 
 export function Register({
   onRequestCode,
@@ -86,7 +81,7 @@ export function Register({
 }: RegisterProps) {
   return (
     <CodeFlow
-      texts={texts}
+      texts={texts()}
       requestSchema={registrationRequestSchema}
       confirmSchema={registrationConfirmSchema}
       onRequestCode={onRequestCode}
@@ -98,9 +93,9 @@ export function Register({
       onRequestChange={onRequestChange}
       doneContent={
         <>
-          <FormAlert message="Conta criada." tone="success" />
+          <FormAlert message={copy().avisoContaCriada} tone="success" />
           <p className="flu-account-note" role="status">
-            {progressState && progressMessages[progressState]}
+            {progressState && progressMessages()[progressState]}
           </p>
         </>
       }
