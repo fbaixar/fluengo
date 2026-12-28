@@ -158,7 +158,19 @@ class ScreensTest {
         }
         compose.waitForIdle()
         val pipe = shell.executeShellCommand("screenrecord --size 540x1200 --time-limit 35 /sdcard/fluengo.mp4")
-        fun pause(ms: Long) { compose.waitForIdle(); SystemClock.sleep(ms) }
+        // O avanço automático esgota a animação antes de gravar os quadros intermediários.
+        compose.mainClock.autoAdvance = false
+        fun pause(ms: Long) {
+            val start = SystemClock.uptimeMillis()
+            val initial = compose.mainClock.currentTime
+            while (SystemClock.uptimeMillis() - start < ms) {
+                val elapsed = SystemClock.uptimeMillis() - start
+                val delta = elapsed - (compose.mainClock.currentTime - initial)
+                if (delta >= 16) compose.mainClock.advanceTimeBy(delta)
+                SystemClock.sleep(12)
+            }
+            compose.waitForIdle()
+        }
         try {
             pause(1800)
             compose.onNodeWithTag("flui-trail").performClick()
@@ -181,6 +193,7 @@ class ScreensTest {
             compose.runOnIdle { index = 9 }
             pause(2500)
         } finally {
+            compose.mainClock.autoAdvance = true
             fun command(cmd: String) = ParcelFileDescriptor.AutoCloseInputStream(shell.executeShellCommand(cmd))
                 .bufferedReader().use { it.readText().trim() }
             val pid = command("pidof screenrecord").toIntOrNull()
