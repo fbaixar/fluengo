@@ -10,6 +10,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
+import { matchPath } from 'react-router';
 import { api } from '../api/client.ts';
 import { useSession } from '../data/session.tsx';
 import { guestStore } from '../storage/guest.ts';
@@ -55,14 +56,12 @@ export function useLanguage(): LanguageContextValue {
   return value ?? fallback;
 }
 
-/** Telas de conta e senha não ficam presas à escolha de idioma. */
+const accountRoutes = ['/entrar', '/criar-conta', '/recuperar-senha', '/perfil/:section'] as const;
+
+/** Telas de conta e senha não ficam presas à escolha de idioma (mesma regra do roteador). */
 export function isAccountRoute(pathname: string): boolean {
-  return (
-    pathname === '/entrar' ||
-    pathname === '/criar-conta' ||
-    pathname === '/recuperar-senha' ||
-    /^\/perfil\/[^/]+/.test(pathname)
-  );
+  const path = pathname.split(/[?#]/, 1)[0] ?? pathname;
+  return accountRoutes.some((route) => matchPath({ path: route, end: true }, path) !== null);
 }
 
 function hasGuestProgress(): boolean {

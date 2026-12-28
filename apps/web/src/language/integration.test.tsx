@@ -140,14 +140,21 @@ describe('primeira visita e destinos', () => {
     expect(localStorage.getItem('fluengo.language')).toBe('es-CO');
   });
 
-  it('conta e senha usam a sugestão sem bloquear nem salvar', async () => {
-    vi.spyOn(window.navigator, 'languages', 'get').mockReturnValue(['es-CO']);
-    vi.stubGlobal('fetch', apiMock());
-    open('/recuperar-senha');
-    expect(await screen.findByRole('heading', { name: 'Recuperar senha' })).toBeTruthy();
-    expect(screen.queryByRole('heading', { name: /Qual idioma/ })).toBeNull();
-    expect(localStorage.getItem('fluengo.language')).toBeNull();
-  });
+  it.each([
+    ['/recuperar-senha/', 'Recuperar senha'],
+    ['/Criar-Conta/', 'Criar conta'],
+    ['/ENTRAR/', 'Entrar'],
+  ])(
+    'conta e senha em %s usam a rota do roteador sem bloquear nem salvar',
+    async (path, heading) => {
+      vi.spyOn(window.navigator, 'languages', 'get').mockReturnValue(['es-CO']);
+      vi.stubGlobal('fetch', apiMock());
+      open(path);
+      expect(await screen.findByRole('heading', { name: heading })).toBeTruthy();
+      expect(screen.queryByRole('heading', { name: /Qual idioma/ })).toBeNull();
+      expect(localStorage.getItem('fluengo.language')).toBeNull();
+    },
+  );
 
   it('visitante antigo com progresso não é perguntado e fica com pt-BR salvo', async () => {
     guestStore.setCourse('en');
@@ -358,6 +365,32 @@ describe('WrongAudience em link direto', () => {
     open('/licao/pt-BR-pre-a1-u01-l01');
     expect(await screen.findByRole('heading', { name: 'Nova expressão' })).toBeTruthy();
     expect(screen.getByTestId('where').textContent).toBe('/curso/pt-BR/licao/pt-BR-pre-a1-u01-l01');
+  });
+
+  it('lição de outro curso no URL não é baixada antes de conferir se pertence ao curso', async () => {
+    localStorage.setItem('fluengo.language', 'pt-BR');
+    const calls: string[] = [];
+    vi.stubGlobal('fetch', apiMock({ onCall: (url) => calls.push(url) }));
+    open('/curso/en/licao/en-es-pre-a1-u01-l01');
+    expect(await screen.findByRole('heading', { name: 'Página não encontrada' })).toBeTruthy();
+    expect(calls.some((url) => url.includes('/api/lessons/'))).toBe(false);
+    expect(calls.some((url) => url.endsWith('/api/courses/en'))).toBe(true);
+  });
+
+  it('história com prefixo de curso permitido mas de outro curso não é exibida', async () => {
+    localStorage.setItem('fluengo.language', 'pt-BR');
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (input: RequestInfo | URL) => {
+        const url = String(input);
+        if (url.endsWith('/api/courses/en')) return json(details.en);
+        if (url === '/api/stories/en-story-teste') return json({ story, version });
+        return json({ error: { code: 'NOT_FOUND', message: 'x' } }, 404);
+      }),
+    );
+    open('/historias/en-story-teste');
+    expect(await screen.findByRole('heading', { name: 'Página não encontrada' })).toBeTruthy();
+    expect(screen.queryByText('Oi!')).toBeNull();
   });
 });
 

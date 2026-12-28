@@ -116,12 +116,30 @@ describe('idioma escolhido no site', () => {
     expect(saved()).toBe('es-CO');
   });
 
-  it('conta e senha não bloqueiam nem gravam a sugestão temporária', () => {
+  it.each([
+    '/recuperar-senha',
+    '/recuperar-senha/',
+    '/Recuperar-Senha/',
+    '/entrar/',
+    '/ENTRAR',
+    '/criar-conta/',
+    '/Criar-Conta/',
+    '/perfil/senha/',
+    '/Perfil/Dados/',
+    '/recuperar-senha/?origem=email',
+  ])('conta e senha (%) não bloqueiam nem gravam a sugestão temporária', (path) => {
     vi.spyOn(window.navigator, 'languages', 'get').mockReturnValue(['es-CO']);
-    open('/recuperar-senha');
+    open(path);
     expect(screen.queryByRole('heading', { name: /Qual idioma/ })).toBeNull();
     expect(locale()).toBe('es-CO');
     expect(saved()).toBe('');
+    expect(localStorage.getItem('fluengo.language')).toBeNull();
+  });
+
+  it('conta e senha não guardam a sugestão e a apresentação ainda pergunta', () => {
+    vi.spyOn(window.navigator, 'languages', 'get').mockReturnValue(['es-CO']);
+    open('/recuperar-senha');
+    expect(locale()).toBe('es-CO');
     expect(localStorage.getItem('fluengo.language')).toBeNull();
     cleanup();
     open('/');

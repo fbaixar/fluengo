@@ -10,11 +10,11 @@ import { Page } from '../ui/Page.tsx';
 import { Failure, Loading } from '../ui/States.tsx';
 import { useCourseAccess, WrongAudienceNotice } from './useCourse.tsx';
 
-/** A lição só é buscada depois de confirmar que o curso é do público atual. */
+/** A lição só é buscada depois de confirmar que o curso é do público atual e que ela é dele. */
 async function loadLesson(detail: CourseDetail, lessonId: string) {
-  const response = await api.lesson(lessonId);
   const belongs = detail.units.some((unit) => unit.lessons.some((item) => item.id === lessonId));
   if (!belongs) throw new ApiFailure('not-found');
+  const response = await api.lesson(lessonId);
   return { detail, ...response };
 }
 
