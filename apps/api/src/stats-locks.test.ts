@@ -32,7 +32,10 @@ it.skipIf(!process.env.TEST_DATABASE_URL)(
     // Cada rival segura o contador de um curso: os dois pedidos ficam parados no primeiro que
     // pegam e, soltos juntos, só travam em cruz se pegarem em ordens diferentes.
     const rivals = [a, b].map(() => new pg.Client({ connectionString: database.url }));
+    // Fora de transação: dentro de uma, `pg_stat_activity` não se atualiza.
+    const watcher = new pg.Client({ connectionString: database.url });
     try {
+      await watcher.connect();
       const devices = [];
       for (let i = 0; i < 2; i++) {
         const reply = await t.request('POST', '/device/registration', {
@@ -42,7 +45,7 @@ it.skipIf(!process.env.TEST_DATABASE_URL)(
           body: { statistics: { granted: true, textVersion: '1' } },
           cookie: reply.cookie,
         });
-        devices.push({ cookie: reply.cookie!, visit: reply.body.visit as string | undefined });
+        devices.push({ cookie: reply.cookie!, visit: reply.body.visit as string });
       }
       const day = serverDay(new Date());
       for (const [index, rival] of rivals.entries()) {
@@ -69,13 +72,13 @@ it.skipIf(!process.env.TEST_DATABASE_URL)(
           cookie: device.cookie,
           headers: {
             'x-fluengo-expected-user': 'guest',
-            ...(device.visit && { 'x-fluengo-visit': device.visit }),
+            'x-fluengo-visit': device.visit,
           },
         });
       });
       await vi.waitFor(
         async () => {
-          const { rows } = await rivals[0]!.query(
+          const { rows } = await watcher.query(
             "select 1 from pg_stat_activity where datname = current_database() and wait_event_type = 'Lock'",
           );
           expect(rows).toHaveLength(2);
@@ -89,7 +92,7 @@ it.skipIf(!process.env.TEST_DATABASE_URL)(
       const { rows } = await rivals[0]!.query('select completed from daily_lessons');
       expect(rows.map((row) => row.completed)).toEqual([2, 2]);
     } finally {
-      await Promise.all(rivals.map((rival) => rival.end()));
+      await Promise.all([watcher, ...rivals].map((client) => client.end()));
       await t.close();
       await database.drop();
     }
