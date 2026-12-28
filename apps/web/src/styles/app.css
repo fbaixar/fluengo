@@ -11,6 +11,20 @@
 .skip:focus {
   top: 8px;
 }
+@media (max-width: 480px) {
+  .bar > .logo {
+    flex: none;
+  }
+  .bar > .logo + .row {
+    min-width: 0;
+    flex-wrap: nowrap;
+  }
+  .bar .course-name {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}
 .sr-only {
   position: absolute;
   width: 1px;
