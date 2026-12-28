@@ -15,9 +15,6 @@ async function loadLesson(detail: CourseDetail, lessonId: string) {
   const belongs = detail.units.some((unit) => unit.lessons.some((item) => item.id === lessonId));
   if (!belongs) throw new ApiFailure('not-found');
   const response = await api.lesson(lessonId);
-  const lessons = detail.units.flatMap((unit) => unit.lessons);
-  const next = lessons[lessons.findIndex((item) => item.id === lessonId) + 1];
-  if (next && typeof caches !== 'undefined') void api.lesson(next.id).catch(() => undefined);
   return { detail, ...response };
 }
 

@@ -1,5 +1,5 @@
 // Cliente da API: caminhos, métodos e formatos vêm dos contratos; nada entra sem validação.
-import { publicGet, readPublic } from '../offline/cache.ts';
+import { reportNetwork } from '../connection/network.ts';
 import {
   expectedUserHeader,
   apiErrorSchema,
@@ -81,13 +81,10 @@ export function createApi(send: typeof fetch = (...args) => fetch(...args)) {
     let response: Response;
     try {
       const url = `${base}${path}${search}`;
-      const request =
-        publicGet(url, route.method) && typeof caches !== 'undefined'
-          ? (url: string, options: RequestInit) => readPublic(url, options, send)
-          : send;
-      response = await request(url, {
+      response = await send(url, {
         method: route.method,
         credentials: 'same-origin',
+        cache: 'no-store',
         signal: AbortSignal.timeout(timeout),
         ...(body !== undefined && {
           body: JSON.stringify(body),
@@ -97,7 +94,9 @@ export function createApi(send: typeof fetch = (...args) => fetch(...args)) {
           },
         }),
       });
+      reportNetwork(true);
     } catch {
+      reportNetwork(false);
       throw new ApiFailure('offline');
     }
     if (!response.ok) throw await failureOf(response);
