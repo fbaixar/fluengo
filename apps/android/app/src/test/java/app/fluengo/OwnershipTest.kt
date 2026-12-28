@@ -3,6 +3,7 @@ package app.fluengo
 import app.fluengo.data.Api
 import app.fluengo.data.Fluengo
 import app.fluengo.data.KeyValue
+import app.fluengo.data.LessonResponse
 import app.fluengo.data.LessonRun
 import app.fluengo.data.MemoryKeyValue
 import app.fluengo.domain.Answer
@@ -69,13 +70,14 @@ class OwnershipTest {
     private val content = Cases.lesson
     private val id = content.lesson.id
     private var ids = 0
+    private var time = Instant.parse("2026-03-10T12:00:00Z")
 
     private fun app(disk: Disk): Fluengo {
         lateinit var app: Fluengo
         val api = Api("https://api.test", server, { "pt-BR" }, { app.token }, { app.knownDevice })
         app = Fluengo(
             api, disk.store, disk.vault,
-            clock = { Instant.parse("2026-03-10T12:00:00Z") },
+            clock = { time },
             zone = { ZoneId.of("America/Sao_Paulo") },
             newId = { "00000000-0000-4000-8000-%012d".format(++ids) },
         )
@@ -179,6 +181,123 @@ class OwnershipTest {
             if (photo.first["account.id"] == null) continue
             val left = photo.first.keys.filter { it.startsWith("queue.guest.") || it == "guest.history" }
             assertEquals("foto $index: ficou progresso sem dono", emptyList<String>(), left)
+        }
+    }
+
+    /** Avança até o progresso mostrado chegar a `done`. */
+    private suspend fun reach(run: LessonRun, done: Int): LessonRun {
+        var guard = 0
+        while (run.state.done < done && guard++ < 50) step(run)
+        assertEquals(done, run.state.done)
+        return run
+    }
+
+    /** A começa a lição e sai sem rede; o visitante abre a mesma lição depois. */
+    private suspend fun twoRuns(
+        app: Fluengo,
+        account: Int,
+        guest: Int,
+        guestContent: LessonResponse = content,
+        later: Long = 60,
+    ) {
+        app.login("a@example.com", "senha-segura-1")
+        reach(LessonRun(app, "en", content), account)
+        app.keepHeard("u1", id, "fala de A")
+        server.offline = true
+        app.logout()
+        server.offline = false
+        time = time.plusSeconds(later)
+        reach(LessonRun(app, "en", guestContent), guest)
+        app.keepHeard("guest", id, "fala do visitante")
+    }
+
+    private fun guestKeys(store: Map<String, String>) = store.keys.filter { ".guest." in it }
+
+    @Test
+    fun visitanteMaisAdiantadoFicaComAFalaDeleESemOutraConta() = runBlocking {
+        val disk = Disk()
+        val app = app(disk)
+        twoRuns(app, account = 2, guest = 4)
+        val given = queue(disk.now().first).map { it.eventId }
+        app.login("a@example.com", "senha-segura-1")
+
+        assertEquals(emptyList<String>(), guestKeys(disk.now().first))
+        val restarted = app(Disk(disk.now().first, disk.now().second))
+        assertEquals("fala do visitante", restarted.heard("u1", id))
+        assertEquals(4, LessonRun(restarted, "en", content).state.done)
+
+        app.flush()
+        val sent = sentBy("u1").map { it.getValue("eventId").jsonPrimitive.content }
+        assertEquals("respostas dos dois, uma vez cada", given.sorted(), sent.sorted())
+
+        app.logout()
+        server.account = "u2"
+        app.login("b@example.com", "senha-segura-1")
+        assertEquals(null, app.heard("u2", id))
+        assertEquals(0, LessonRun(app, "en", content).state.done)
+    }
+
+    @Test
+    fun contaMaisAdiantadaFicaESemAFalaDoVisitante() = runBlocking {
+        val disk = Disk()
+        val app = app(disk)
+        twoRuns(app, account = 4, guest = 1)
+        app.login("a@example.com", "senha-segura-1")
+
+        assertEquals("fala de A", app.heard("u1", id))
+        assertEquals(4, LessonRun(app, "en", content).state.done)
+        assertEquals(emptyList<String>(), guestKeys(disk.now().first))
+    }
+
+    @Test
+    fun noEmpateValeOAndamentoMaisRecente() = runBlocking {
+        for ((later, expected) in listOf(60L to "fala do visitante", -60L to "fala de A")) {
+            val app = app(Disk())
+            twoRuns(app, account = 2, guest = 2, later = later)
+            app.login("a@example.com", "senha-segura-1")
+            assertEquals("diferença de $later s", expected, app.heard("u1", id))
+        }
+    }
+
+    @Test
+    fun comVersoesDiferentesValeAMaisRecente() = runBlocking {
+        val app = app(Disk())
+        val newer = content.copy(version = content.version + "-nova")
+        twoRuns(app, account = 4, guest = 1, guestContent = newer)
+        app.login("a@example.com", "senha-segura-1")
+
+        assertEquals(1, LessonRun(app, "en", newer).state.done)
+        assertEquals("fala do visitante", app.heard("u1", id))
+    }
+
+    @Test
+    fun licaoRecomecadaPorVersaoNovaNaoHerdaAFalaAntiga() = runBlocking {
+        val app = app(Disk())
+        LessonRun(app, "en", content)
+        app.keepHeard("guest", id, "fala antiga")
+        LessonRun(app, "en", content.copy(version = content.version + "-nova"))
+        assertEquals(null, app.heard("guest", id))
+    }
+
+    @Test
+    fun morrerDuranteAEntradaComDoisAndamentosNaoOsMistura() = runBlocking {
+        val disk = Disk()
+        val app = app(disk)
+        twoRuns(app, account = 2, guest = 4)
+        val before = disk.now().first
+        disk.photos.clear()
+        app.login("a@example.com", "senha-segura-1")
+
+        for ((index, photo) in disk.photos.withIndex()) {
+            val store = photo.first
+            val from = if (store["account.id"] == null) "guest" else "u1"
+            assertEquals("foto $index: andamento", before["lesson.guest.$id"], store["lesson.$from.$id"])
+            assertEquals("foto $index: fala", before["speech.guest.$id"], store["speech.$from.$id"])
+            if (from == "guest") {
+                assertEquals("foto $index: o de A mudou", before["lesson.u1.$id"], store["lesson.u1.$id"])
+            } else {
+                assertEquals("foto $index: sobrou visitante", emptyList<String>(), guestKeys(store))
+            }
         }
     }
 }
