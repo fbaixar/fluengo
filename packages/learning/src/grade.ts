@@ -13,11 +13,18 @@ const suffixes = new Map([
   ["'ve", 'have'],
   ["'ll", 'will'],
 ]);
-// Só contrações que existem: "I cann't", "he'm" e "she've" continuam erradas.
+// Só contrações que existem: "I cann't", "I don't've" e "she've" continuam erradas.
 const bases = new Map([
   ["'m", new Set(['i'])],
   ["'re", new Set('you we they there what where who how'.split(' '))],
-  ["'ve", new Set('i you we they who would could should might must'.split(' '))],
+  [
+    "'ve",
+    new Set(
+      "i you we they who would could should might must wouldn't couldn't shouldn't mightn't mustn't".split(
+        ' ',
+      ),
+    ),
+  ],
 ]);
 const negatives = new Map([
   ...'do does did is are was were have has had would could should must might need'
@@ -33,22 +40,26 @@ const skipped = new Set(
 const hasBefore = new Set(['been', 'got']);
 const hadBefore = new Set(['been', 'better']);
 
+// Fim da frase ou da oração: "Yes, I'm." não vale por "Yes, I am.".
+const clauseEnd = /^(?:[^\p{L}\p{M}\p{N}]*$|["'”»)]* *[.,;:!?…])/u;
+
 // "'s" e "'d" viram uma só palavra: is e would, salvo antes de been, got ou better. Aceitar as
 // duas leituras aprovaria "She has 20 years old" no lugar de "She's 20 years old".
 function expandEnglish(value: string): string[] {
-  const words =
-    value
-      .normalize('NFC')
-      .toLowerCase()
-      .replace(/[’‘]/g, "'")
-      .match(/[\p{L}\p{M}\p{N}]+(?:'[\p{L}\p{M}\p{N}]+)*/gu) ?? [];
+  const text = value
+    .normalize('NFC')
+    .toLowerCase()
+    .replace(/[’‘`´]/g, "'");
   const expanded: string[] = [];
-  for (let word of words) {
+  for (const match of text.matchAll(/[\p{L}\p{M}\p{N}]+(?:'[\p{L}\p{M}\p{N}]+)*/gu)) {
+    let word = match[0];
+    const last = clauseEnd.test(text.slice(match.index + word.length));
     const tail: string[] = [];
     while (word.includes("'")) {
       const at = word.lastIndexOf("'");
       const base = word.slice(0, at);
       const suffix = word.slice(at);
+      if (last && (sSubjects.has(base) || dSubjects.has(base))) break;
       if (suffix === "'s" && sSubjects.has(base)) tail.unshift(suffix);
       else if (suffix === "'d" && dSubjects.has(base)) tail.unshift(suffix);
       else if (word === "let's") tail.unshift('us');
@@ -61,7 +72,7 @@ function expandEnglish(value: string): string[] {
         }
         const auxiliary = suffixes.get(suffix);
         const allowed = bases.get(suffix);
-        if (!auxiliary || (allowed && !allowed.has(base) && !negatives.has(base))) break;
+        if (!auxiliary || (allowed ? !allowed.has(base) : base.includes("'"))) break;
         tail.unshift(auxiliary);
       }
       word = base;

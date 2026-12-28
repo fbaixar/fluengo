@@ -32,11 +32,14 @@ private val sSubjects = setOf("it", "he", "she", "that", "there", "here", "what"
 private val dSubjects = setOf("i", "you", "he", "she", "it", "we", "they")
 private val suffixes = mapOf("'m" to "am", "'re" to "are", "'ve" to "have", "'ll" to "will")
 
-// Só contrações que existem: "I cann't", "he'm" e "she've" continuam erradas.
+// Só contrações que existem: "I cann't", "I don't've" e "she've" continuam erradas.
 private val bases = mapOf(
     "'m" to setOf("i"),
     "'re" to setOf("you", "we", "they", "there", "what", "where", "who", "how"),
-    "'ve" to setOf("i", "you", "we", "they", "who", "would", "could", "should", "might", "must"),
+    "'ve" to setOf(
+        "i", "you", "we", "they", "who", "would", "could", "should", "might", "must",
+        "wouldn't", "couldn't", "shouldn't", "mightn't", "mustn't",
+    ),
 )
 private val negatives = listOf(
     "do", "does", "did", "is", "are", "was", "were", "have", "has", "had",
@@ -50,19 +53,24 @@ private val skipped = setOf(
 private val hasBefore = setOf("been", "got")
 private val hadBefore = setOf("been", "better")
 
+// Fim da frase ou da oração: "Yes, I'm." não vale por "Yes, I am.".
+private val clauseEnd = Regex("""^(?:[^\p{L}\p{M}\p{N}]*$|["'”»)]* *[.,;:!?…])""")
+
 // "'s" e "'d" viram uma só palavra: is e would, salvo antes de been, got ou better. Aceitar as
 // duas leituras aprovaria "She has 20 years old" no lugar de "She's 20 years old".
 private fun expandEnglish(value: String): List<String> {
     val text = Normalizer.normalize(value, Normalizer.Form.NFC).lowercase()
-        .replace('’', '\'').replace('‘', '\'')
+        .replace(apostrophes, "'")
     val expanded = mutableListOf<String>()
     for (match in englishWord.findAll(text)) {
         var word = match.value
+        val last = clauseEnd.containsMatchIn(text.substring(match.range.last + 1))
         val tail = mutableListOf<String>()
         while ('\'' in word) {
             val at = word.lastIndexOf('\'')
             val base = word.substring(0, at)
             val suffix = word.substring(at)
+            if (last && (base in sSubjects || base in dSubjects)) break
             when {
                 suffix == "'s" && base in sSubjects -> tail.add(0, suffix)
                 suffix == "'d" && base in dSubjects -> tail.add(0, suffix)
@@ -76,7 +84,7 @@ private fun expandEnglish(value: String): List<String> {
                     }
                     val auxiliary = suffixes[suffix] ?: break
                     val allowed = bases[suffix]
-                    if (allowed != null && base !in allowed && base !in negatives) break
+                    if (if (allowed != null) base !in allowed else '\'' in base) break
                     tail.add(0, auxiliary)
                 }
             }
