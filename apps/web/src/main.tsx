@@ -6,6 +6,7 @@ import './styles/tokens.css';
 import './styles/base.css';
 import './styles/motion.css';
 import './styles/app.css';
+import './styles/transitions.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
