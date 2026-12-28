@@ -68,6 +68,7 @@ services:
       APP_ORIGIN: ${APP_ORIGIN:-https://${DOMAIN:?preencha DOMAIN em infra/.env}}
       # Só o Caddy, no endereço fixo abaixo, pode dizer qual é o IP do visitante.
       TRUST_PROXY: ${WEB_SUBNET_PREFIX:-172.30.11}.2
+      DEVICE_IDLE_DAYS: ${DEVICE_IDLE_DAYS:-}
       SMTP_HOST: ${SMTP_HOST:?preencha SMTP_HOST em infra/.env}
       SMTP_PORT: ${SMTP_PORT:-}
       SMTP_SECURE: ${SMTP_SECURE:-false}
