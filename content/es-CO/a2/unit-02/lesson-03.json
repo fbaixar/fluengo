@@ -1,0 +1,248 @@
+{
+  "id": "es-co-a2-u02-l03",
+  "unitId": "es-co-a2-u02",
+  "order": 3,
+  "title": "Justificar a escolha",
+  "goal": "Diga qual apartamento convém e justifique com vantagens e limitações.",
+  "minutes": 6,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "es-co-v271",
+      "target": "me conviene",
+      "pt": "me convém, me serve",
+      "example": "Me conviene el apartamento cerca del trabajo.",
+      "examplePt": "Me serve o apartamento perto do trabalho."
+    },
+    {
+      "id": "es-co-v272",
+      "target": "lo bueno es que…",
+      "pt": "o bom é que…",
+      "example": "Lo bueno es que incluye los servicios.",
+      "examplePt": "O bom é que inclui os serviços."
+    },
+    {
+      "id": "es-co-v273",
+      "target": "lo malo es que…",
+      "pt": "o ruim é que…",
+      "example": "Lo malo es que queda lejos del trabajo.",
+      "examplePt": "O ruim é que fica longe do trabalho."
+    },
+    {
+      "id": "es-co-v274",
+      "target": "prefiero… a…",
+      "pt": "prefiro… a…",
+      "example": "Prefiero el primero al segundo.",
+      "examplePt": "Prefiro o primeiro ao segundo."
+    },
+    {
+      "id": "es-co-v275",
+      "target": "más económico",
+      "pt": "mais econômico",
+      "example": "El primero es más económico.",
+      "examplePt": "O primeiro é mais econômico."
+    },
+    {
+      "id": "es-co-v276",
+      "target": "la zona",
+      "pt": "a região, a área",
+      "example": "La zona tiene banco y droguería.",
+      "examplePt": "A região tem banco e farmácia."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Laura",
+          "target": "Mira los dos anuncios. ¿Cuál te conviene?",
+          "pt": "Olha os dois anúncios. Qual convém para você?"
+        },
+        {
+          "speaker": "Mario",
+          "target": "Prefiero el primero al segundo. Lo bueno es que está amoblado y la zona tiene banco y droguería.",
+          "pt": "Prefiro o primeiro ao segundo. O bom é que está mobiliado e a região tem banco e farmácia."
+        },
+        {
+          "speaker": "Laura",
+          "target": "Lo malo es que queda lejos del trabajo, ¿cierto?",
+          "pt": "O ruim é que fica longe do trabalho, certo?"
+        },
+        {
+          "speaker": "Mario",
+          "target": "Sí, aunque es más económico. ¿Y a ti cuál te conviene?",
+          "pt": "Sim, embora seja mais econômico. E para você, qual convém?"
+        },
+        {
+          "speaker": "Laura",
+          "target": "Me conviene el segundo: es más grande y queda cerca de la oficina.",
+          "pt": "O segundo me convém: é maior e fica perto do escritório."
+        },
+        {
+          "speaker": "Mario",
+          "target": "Entiendo. Lo bueno es que los dos incluyen los servicios.",
+          "pt": "Entendo. O bom é que os dois incluem os serviços."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "me conviene",
+      "pt": "me convém, me serve",
+      "note": "Me conviene el apartamento cerca del trabajo. — Me serve o apartamento perto do trabalho."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "lo bueno es que…",
+      "pt": "o bom é que…",
+      "note": "Lo bueno es que incluye los servicios. — O bom é que inclui os serviços."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "lo malo es que…",
+      "pt": "o ruim é que…",
+      "note": "Lo malo es que queda lejos del trabajo. — O ruim é que fica longe do trabalho."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "prefiero… a…",
+      "pt": "prefiro… a…",
+      "note": "Prefiero el primero al segundo. — Prefiro o primeiro ao segundo. A e el viram al."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "más económico",
+      "pt": "mais econômico",
+      "note": "El primero es más económico. — O primeiro é mais econômico. Na Colômbia, económico também quer dizer barato."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "la zona",
+      "pt": "a região, a área",
+      "note": "La zona tiene banco y droguería. — A região tem banco e farmácia."
+    },
+    {
+      "id": "s08",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Justificar uma escolha",
+      "body": "Para justificar uma escolha, diga a preferência e o motivo: Prefiero el primero al segundo. Lo bueno es que está amoblado; lo malo es que queda lejos. Também pode usar me conviene para dizer o que serve para você."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Me conviene el primero porque es más económico. Lo bueno es que está amoblado; lo malo es que la zona no tiene banco.",
+      "prompt": "Por que a pessoa escolhe o primeiro apartamento?",
+      "options": [
+        {
+          "id": "a",
+          "text": "É mais econômico e já vem mobiliado, embora a região não tenha banco"
+        },
+        {
+          "id": "b",
+          "text": "É maior e fica perto do trabalho"
+        },
+        {
+          "id": "c",
+          "text": "É mais barato e a região tem banco"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Lo bueno es que e lo malo es que trazem as duas razões.",
+      "explain": "Es más económico e está amoblado são as vantagens; la zona no tiene banco é a limitação."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Você quer dizer que o segundo é mais bem localizado, mas custa mais caro. Qual frase combina as duas ideias?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Prefiero el segundo al primero. Lo bueno es que queda cerca de la oficina; lo malo es que es más económico."
+        },
+        {
+          "id": "b",
+          "text": "Prefiero el segundo al primero. Lo bueno es que queda cerca de la oficina; lo malo es que es más caro."
+        },
+        {
+          "id": "c",
+          "text": "Prefiero el primero al segundo. Lo bueno es que queda cerca de la oficina; lo malo es que es más caro."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Confira qual apartamento é escolhido e qual é a desvantagem.",
+      "explain": "Prefiero el segundo al primero escolhe o segundo; lo bueno diz a localização, e lo malo es que es más caro aponta o preço."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "Prefiro o primeiro ao segundo porque é mais econômico.",
+      "tokens": [
+        "segundo",
+        "es",
+        "prefiero",
+        "económico",
+        "primero",
+        "más",
+        "el",
+        "porque",
+        "al"
+      ],
+      "answers": [
+        [
+          "prefiero",
+          "el",
+          "primero",
+          "al",
+          "segundo",
+          "porque",
+          "es",
+          "más",
+          "económico"
+        ],
+        [
+          "porque",
+          "es",
+          "más",
+          "económico",
+          "prefiero",
+          "el",
+          "primero",
+          "al",
+          "segundo"
+        ]
+      ],
+      "hint": "Porque pode abrir a frase ou ligar a preferência ao motivo.",
+      "explain": "Prefiero el primero al segundo porque es más económico usa al para a + el e liga a causa com porque."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "O bom é que a região tem banco; o ruim é que não tem farmácia.",
+      "accepted": [
+        "Lo bueno es que la zona tiene banco; lo malo es que no tiene droguería.",
+        "Lo bueno es que la zona tiene banco, pero lo malo es que no tiene droguería.",
+        "Lo bueno es que la zona tiene banco y lo malo es que no tiene droguería.",
+        "Lo bueno es que la zona tiene banco; lo malo es que no tiene farmacia."
+      ],
+      "hint": "Use lo bueno es que... e lo malo es que... para falar da zona.",
+      "explain": "Lo bueno es que... destaca o banco na região; lo malo es que... aponta a ausência de farmácia."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Prefiero el primero al segundo. Lo bueno es que es más económico y está amoblado; lo malo es que queda lejos del trabajo.",
+      "pt": "Prefiro o primeiro ao segundo. O bom é que é mais econômico e está mobiliado; o ruim é que fica longe do trabalho.",
+      "hint": "Diga a preferência primeiro e depois contraste o bom e o ruim.",
+      "explain": "Prefiero el primero al segundo diz a escolha; lo bueno es que e lo malo es que justificam com vantagem e limitação."
+    }
+  ]
+}

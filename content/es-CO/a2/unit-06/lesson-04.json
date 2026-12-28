@@ -1,0 +1,334 @@
+{
+  "id": "es-co-a2-u06-l04",
+  "unitId": "es-co-a2-u06",
+  "order": 4,
+  "title": "Revisão · Consulta em Cartagena",
+  "goal": "Marque uma consulta, entenda o lembrete, explique os sintomas e remarque o horário.",
+  "minutes": 6,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "es-co-v337",
+      "target": "agendar una cita",
+      "pt": "marcar uma consulta",
+      "example": "Necesito agendar una cita con el médico.",
+      "examplePt": "Preciso marcar uma consulta com o médico."
+    },
+    {
+      "id": "es-co-v338",
+      "target": "la garganta",
+      "pt": "a garganta",
+      "example": "Me duele la garganta.",
+      "examplePt": "Minha garganta está doendo."
+    },
+    {
+      "id": "es-co-v341",
+      "target": "desde hace…",
+      "pt": "há…",
+      "example": "Me duele la garganta desde hace dos días.",
+      "examplePt": "Estou com dor de garganta há dois dias."
+    },
+    {
+      "id": "es-co-v343",
+      "target": "en ayunas",
+      "pt": "em jejum",
+      "example": "Para el examen de sangre debe venir en ayunas.",
+      "examplePt": "Para o exame de sangue, você deve vir em jejum."
+    },
+    {
+      "id": "es-co-v344",
+      "target": "la orden médica",
+      "pt": "a requisição médica",
+      "example": "Traiga la orden médica del laboratorio.",
+      "examplePt": "Traga a requisição médica do laboratório."
+    },
+    {
+      "id": "es-co-v352",
+      "target": "la receta",
+      "pt": "a receita médica",
+      "example": "El médico me dio la receta.",
+      "examplePt": "O médico me deu a receita."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Recepcionista",
+          "target": "Clínica del Caribe, buenas tardes.",
+          "pt": "Clínica del Caribe, boa tarde."
+        },
+        {
+          "speaker": "Manuel",
+          "target": "Buenas tardes. Necesito agendar una cita con el médico general. Me duele la garganta desde hace tres días y tengo fiebre.",
+          "pt": "Boa tarde. Preciso marcar uma consulta com o clínico geral. Minha garganta está doendo há três dias e tenho febre."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "¿Puede venir el jueves a las ocho y cuarto de la mañana?",
+          "pt": "Você pode vir na quinta-feira às oito e quinze da manhã?"
+        },
+        {
+          "speaker": "Manuel",
+          "target": "El jueves tengo una reunión a esa hora. ¿Hay cita más temprano o más tarde?",
+          "pt": "Na quinta-feira tenho uma reunião a essa hora. Tem consulta mais cedo ou mais tarde?"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Hay a las diez y media, pero el doctor solo atiende hasta las once.",
+          "pt": "Tem às dez e meia, mas o médico só atende até as onze."
+        },
+        {
+          "speaker": "Manuel",
+          "target": "Mejor a las diez y media.",
+          "pt": "Melhor às dez e meia."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Listo. También necesita un examen de sangre en ayunas; el laboratorio abre a las seis y media.",
+          "pt": "Certo. Você também precisa de um exame de sangue em jejum; o laboratório abre às seis e meia."
+        },
+        {
+          "speaker": "Manuel",
+          "target": "Entonces vengo al laboratorio a las seis y media y después tengo la consulta a las diez y media.",
+          "pt": "Então venho ao laboratório às seis e meia e depois tenho a consulta às dez e meia."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Perfecto. Traiga la cédula y la orden médica.",
+          "pt": "Perfeito. Traga o documento de identidade e a requisição médica."
+        },
+        {
+          "speaker": "Manuel",
+          "target": "Gracias.",
+          "pt": "Obrigado."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "agendar una cita",
+          "pt": "marcar uma consulta"
+        },
+        {
+          "target": "la garganta",
+          "pt": "a garganta"
+        },
+        {
+          "target": "desde hace…",
+          "pt": "há…"
+        },
+        {
+          "target": "en ayunas",
+          "pt": "em jejum"
+        },
+        {
+          "target": "la orden médica",
+          "pt": "a requisição médica"
+        }
+      ],
+      "hint": "Pense nos sintomas, no preparo do exame e nos documentos da consulta.",
+      "explain": "Agendar una cita, la garganta, desde hace, en ayunas e la orden médica aparecem na marcação e nas orientações da clínica."
+    },
+    {
+      "id": "s03",
+      "type": "listen",
+      "target": "Me duele la garganta desde hace tres días y tengo fiebre. La cita es el jueves a las diez y media. El examen de sangre es en ayunas a las seis y media; traiga la orden médica.",
+      "prompt": "O que o paciente precisa fazer na quinta-feira?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Exame de sangue em jejum às seis e meia e consulta às dez e meia, com a requisição médica"
+        },
+        {
+          "id": "b",
+          "text": "Exame de sangue em jejum às dez e meia e consulta às seis e meia, com a requisição médica"
+        },
+        {
+          "id": "c",
+          "text": "Só a consulta às dez e meia; não precisa de exame nem de requisição"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ouça a hora de cada coisa e o documento depois de traiga.",
+      "explain": "El examen de sangre es en ayunas a las seis y media y la cita es a las diez y media; traiga la orden médica completa o que levar. A opção B troca as horas, e a C ignora o exame e o documento."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Você quer remarcar a consulta de quinta-feira para sexta-feira às dez e meia, mantendo o mesmo horário. Qual frase diz isso?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Se me complicó la reunión del viernes. ¿La pasamos para el jueves a las diez y media?"
+        },
+        {
+          "id": "b",
+          "text": "Se me complicó la reunión del jueves. ¿La pasamos para el viernes a las ocho y cuarto?"
+        },
+        {
+          "id": "c",
+          "text": "Se me complicó la reunión del jueves. ¿La pasamos para el viernes a las diez y media?"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Confira de qual dia você está mudando e para qual dia e hora.",
+      "explain": "Se me complicó la reunión del jueves aponta o dia antigo; el viernes a las diez y media é o novo dia mantendo a hora. A opção A inverte os dias, e a B troca a hora por oito e quinze."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "A consulta é na quinta-feira às dez e meia e o exame de sangue é feito em jejum.",
+      "tokens": [
+        "examen",
+        "jueves",
+        "diez",
+        "es",
+        "sangre",
+        "la",
+        "cita",
+        "en",
+        "y",
+        "las",
+        "media",
+        "ayunas",
+        "el",
+        "a",
+        "de",
+        "se",
+        "hace",
+        "y",
+        "el"
+      ],
+      "answers": [
+        [
+          "la",
+          "cita",
+          "es",
+          "el",
+          "jueves",
+          "a",
+          "las",
+          "diez",
+          "y",
+          "media",
+          "y",
+          "el",
+          "examen",
+          "de",
+          "sangre",
+          "se",
+          "hace",
+          "en",
+          "ayunas"
+        ]
+      ],
+      "hint": "Comece por la cita es... e ligue a informação do exame com y.",
+      "explain": "La cita es el jueves a las diez y media dá o dia e a hora da consulta; se hace en ayunas diz como o exame de sangue deve ser feito."
+    },
+    {
+      "id": "s06",
+      "type": "type",
+      "pt": "Vim para a consulta em jejum e trouxe a requisição médica.",
+      "accepted": [
+        "Vine a la consulta en ayunas y traje la orden médica.",
+        "Vine a la cita en ayunas y traje la orden médica.",
+        "Vengo a la consulta en ayunas y traje la orden médica.",
+        "Vine a la consulta en ayunas y traje la orden del médico."
+      ],
+      "hint": "Use vine a la consulta en ayunas e traje la orden médica.",
+      "explain": "Vine a la consulta en ayunas diz que você veio em jejum; traje la orden médica indica o documento que trouxe. Também se diz vine a la cita ou vengo a la consulta."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Remarcar e confirmar a consulta",
+      "body": "Para remarcar, avise o motivo e proponha o novo dia: Se me complicó la reunión del jueves. ¿La pasamos para el viernes a las diez y media? Ao confirmar, diga o dia e a hora: El viernes a las diez y media lo esperamos."
+    },
+    {
+      "id": "s08",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Manuel",
+          "target": "Hola, buenas tardes. Se me complicó la reunión del jueves y no voy a poder asistir a la consulta. ¿La pasamos para el viernes a las diez y media?",
+          "pt": "Oi, boa tarde. A reunião de quinta-feira ficou complicada para mim e não vou conseguir ir à consulta. Passamos para sexta-feira às dez e meia?"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Claro. El viernes a las diez y media lo esperamos. Mantenemos el examen de sangre en ayunas a las seis y media.",
+          "pt": "Claro. Sexta-feira às dez e meia esperamos você. Mantemos o exame de sangue em jejum às seis e meia."
+        },
+        {
+          "speaker": "Manuel",
+          "target": "Perfecto. Gracias por el cambio.",
+          "pt": "Perfeito. Obrigado pela mudança."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Con gusto.",
+          "pt": "Por nada."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Hola, buenas tardes. Se me complicó la reunión del jueves y no voy a poder asistir a la consulta. ¿La pasamos para el viernes a las diez y media? Mantengo el examen de sangre en ayunas a las seis y media.",
+      "prompt": "O que mudou e o que continua igual?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A consulta passou de quinta para sexta às dez e meia; o exame de sangue continua em jejum às seis e meia"
+        },
+        {
+          "id": "b",
+          "text": "A consulta passou de sexta para quinta às dez e meia; o exame de sangue continua em jejum às seis e meia"
+        },
+        {
+          "id": "c",
+          "text": "A consulta passou de quinta para sexta às seis e meia; o exame de sangue agora é à tarde"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ouça os dias originais e o novo, e a hora que continua igual.",
+      "explain": "La reunión del jueves pede para passar a sexta às dez e meia; mantengo el examen de sangre en ayunas a las seis y media. A opção B inverte os dias, e a C troca as horas e o turno do exame."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "A recepcionista confirma a mudança mantendo o horário da consulta e o exame em jejum. Qual resposta está completa?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Claro. El jueves a las diez y media lo esperamos. Mantenemos el examen de sangre en ayunas a las seis y media."
+        },
+        {
+          "id": "b",
+          "text": "Claro. El viernes a las diez y media lo esperamos. Mantenemos el examen de sangre en ayunas a las seis y media."
+        },
+        {
+          "id": "c",
+          "text": "Claro. El viernes a las seis y media lo esperamos. Mantenemos la consulta en ayunas a las diez y media."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Confira o novo dia proposto e qual exame é feito em jejum.",
+      "explain": "El viernes a las diez y media lo esperamos confirma o novo dia da consulta; mantenemos el examen de sangre en ayunas a las seis y media mantém o exame como estava. A opção A mantém quinta-feira, e a C troca as horas e diz que a consulta é em jejum."
+    },
+    {
+      "id": "s11",
+      "type": "speak",
+      "target": "Buenos días. Me duele la garganta desde hace tres días y tengo fiebre. Vengo para el examen de sangre en ayunas y traigo la orden médica.",
+      "pt": "Bom dia. Minha garganta está doendo há três dias e tenho febre. Vim para o exame de sangue em jejum e trago a requisição médica.",
+      "hint": "Diga os sintomas com desde hace, que veio para o exame em jejum e que trouxe a requisição.",
+      "explain": "Me duele la garganta desde hace tres días y tengo fiebre apresenta os sintomas; vengo para el examen de sangre en ayunas indica o exame e o preparo; traigo la orden médica diz o documento que trouxe."
+    }
+  ]
+}
