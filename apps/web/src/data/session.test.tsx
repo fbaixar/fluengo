@@ -2,6 +2,7 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { markStoryOpened, markStoryRead, storyState } from '../stories/reading.ts';
 import type { Sync, SyncState } from '../sync/index.ts';
 import { guestStore } from '../storage/guest.ts';
 import { version } from '../testing/lesson.ts';
@@ -85,6 +86,56 @@ describe('conta no envio', () => {
     press('sair');
     expect(guestStore.unsent()).toBe(1);
     expect(guestStore.xp()).toBeGreaterThan(0);
+  });
+
+  it('ao sair depois do envio, a história lida pelo visitante não fica para a próxima pessoa', () => {
+    const story = 'en-story-good-night-samira';
+    guestStore.setCourse('en');
+    guestStore.completeStory({
+      eventId: crypto.randomUUID(),
+      course: 'en',
+      storyId: story,
+      occurredAt: new Date().toISOString(),
+    });
+    markStoryRead('guest', 'en', story);
+    open(fakeSync());
+    press('entrar');
+    // Simula o envio confirmado: os eventos saem do registro e o livro fica.
+    for (const { events } of guestStore.syncBatches())
+      for (const { eventId } of events) guestStore.settle(eventId);
+    press('sair');
+    expect(guestStore.ledger()).toEqual([]);
+    expect(storyState('guest', 'en', story)).toBe('new');
+  });
+
+  it('ao sair com progresso ainda não enviado, preserva as marcas do visitante e da conta', () => {
+    const story = 'en-story-just-a-coffee';
+    guestStore.setCourse('en');
+    study();
+    markStoryRead('guest', 'en', story);
+    markStoryRead('u1', 'en', story);
+    open(fakeSync());
+    press('entrar');
+    press('sair');
+    expect(guestStore.unsent()).toBeGreaterThan(0);
+    expect(storyState('guest', 'en', story)).toBe('read');
+    expect(storyState('u1', 'en', story)).toBe('read');
+  });
+
+  it('leva as marcas do visitante para a conta ao entrar, uma única vez', () => {
+    const story = 'en-story-the-elevator';
+    const other = 'en-story-where-is-my-key';
+    markStoryRead('guest', 'en', story);
+    markStoryOpened('guest', 'es-CO', other);
+    open(fakeSync());
+    press('entrar');
+    expect(storyState('u1', 'en', story)).toBe('read');
+    expect(storyState('u1', 'es-CO', other)).toBe('reading');
+    // Uma segunda entrada não sobrescreve nem copia de novo o que chegou depois.
+    markStoryRead('guest', 'en', other);
+    press('entrar');
+    expect(storyState('guest', 'en', other)).toBe('read');
+    expect(storyState('u1', 'en', other)).toBe('new');
   });
 });
 

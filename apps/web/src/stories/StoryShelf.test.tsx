@@ -287,6 +287,18 @@ describe('estante viva de histórias', () => {
     expect(root.dataset.hidden).toBeUndefined();
   });
 
+  it('pausa as camadas durante a rolagem e retoma quando ela para', async () => {
+    view();
+    const root = document.querySelector<HTMLElement>('.st-shelf-screen')!;
+    expect(root.dataset.scrolling).toBeUndefined();
+    fireEvent.scroll(window);
+    expect(root.dataset.scrolling).toBe('');
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 200));
+    });
+    expect(root.dataset.scrolling).toBeUndefined();
+  });
+
   it('mantém o aviso de lista vazia', () => {
     view([]);
     expect(screen.getByText(/Ainda não há histórias/)).toBeTruthy();

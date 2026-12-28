@@ -162,71 +162,10 @@
   transform-origin: bottom;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .st-shelf__item[data-near] .sc-clouds {
-    animation: sc-drift 15s ease-in-out infinite alternate;
-    animation-delay: var(--sc-delay, 0s);
-  }
-  .st-shelf__item[data-near] .sc-orbit {
-    animation: sc-glow 6s ease-in-out infinite alternate;
-    animation-delay: var(--sc-delay, 0s);
-  }
+  /* Uma camada animada por capa: só o objeto principal. O resto fica estático e leve. */
   .st-shelf__item[data-near] .sc-motif {
-    animation: sc-bob 4.2s ease-in-out infinite alternate;
+    animation: sc-bob 4.8s ease-in-out infinite alternate;
     animation-delay: var(--sc-delay, 0s);
-  }
-  .st-shelf__item[data-near] .sc-extra__inner {
-    animation: sc-bob 5s ease-in-out infinite alternate-reverse;
-    animation-delay: var(--sc-delay, 0s);
-  }
-  .st-shelf__item[data-near] .sc-fore {
-    animation: sc-sway 5.4s ease-in-out infinite alternate;
-    animation-delay: var(--sc-delay, 0s);
-  }
-  .st-shelf__item[data-near] .sc-steam {
-    animation: sc-rise 2.8s ease-in-out infinite alternate;
-    animation-delay: var(--sc-delay, 0s);
-  }
-  .st-shelf__item[data-near] .sc-flicker {
-    animation: sc-flick 1.4s ease-in-out infinite alternate;
-  }
-  .st-shelf__item[data-near] .sc-wave {
-    animation: sc-wave 3.2s ease-in-out infinite alternate;
-  }
-  .st-shelf__item[data-near] .sc-wave--late {
-    animation-delay: -1.2s;
-  }
-  .st-shelf__item[data-near] .sc-pulse {
-    animation: sc-pulse 2.6s ease-in-out infinite alternate;
-    animation-delay: var(--sc-delay, 0s);
-  }
-  .st-shelf__item[data-near] .sc-spin {
-    animation: sc-spin 14s ease-in-out infinite alternate;
-  }
-  .st-shelf__item[data-near] .sc-bob {
-    animation: sc-bob 3.6s ease-in-out infinite alternate;
-  }
-  .st-shelf__item[data-near] .sc-hand {
-    animation: sc-hand 4s ease-in-out infinite alternate;
-  }
-  .st-shelf__item[data-near] .sc-shine {
-    animation: sc-pulse 3s ease-in-out infinite alternate;
-  }
-  .st-shelf__item[data-near] .sc-stars {
-    animation: sc-pulse 3.8s ease-in-out infinite alternate;
-  }
-  .st-shelf__item[data-near] .sc-key {
-    animation: sc-key 3.4s ease-in-out infinite alternate;
-  }
-}
-@keyframes sc-drift {
-  to {
-    transform: translateX(10px);
-  }
-}
-@keyframes sc-glow {
-  50% {
-    opacity: 0.72;
-    transform: scale(1.04);
   }
 }
 @keyframes sc-bob {
@@ -234,52 +173,16 @@
     transform: translateY(-2.5px) rotate(1deg);
   }
 }
-@keyframes sc-sway {
-  to {
-    transform: rotate(2deg);
-  }
-}
-@keyframes sc-rise {
-  to {
-    opacity: 0.35;
-    transform: translateY(-4px);
-  }
-}
-@keyframes sc-flick {
-  50% {
-    opacity: 0.65;
-    transform: scaleY(1.1);
-  }
-}
-@keyframes sc-wave {
-  to {
-    transform: translateX(5px);
-  }
-}
-@keyframes sc-pulse {
-  50% {
-    opacity: 0.35;
-  }
-}
-@keyframes sc-spin {
-  to {
-    transform: rotate(10deg);
-  }
-}
-@keyframes sc-hand {
-  to {
-    transform: rotate(6deg);
-  }
-}
-@keyframes sc-key {
-  to {
-    transform: rotate(-4deg) translateY(-1.5px);
-  }
-}
 .st-shelf-screen[data-hidden] *,
 .st-shelf-screen[data-hidden] *::before,
 .st-shelf-screen[data-hidden] *::after {
   animation-play-state: paused !important;
+}
+.st-shelf-screen[data-scrolling] *,
+.st-shelf-screen[data-scrolling] *::before,
+.st-shelf-screen[data-scrolling] *::after {
+  animation: none !important;
+  transition: none !important;
 }
 .st-shelf-screen.still *,
 .st-shelf-screen.still *::before,

@@ -12,6 +12,7 @@ import {
   type ReactNode,
 } from 'react';
 import { api } from '../api/client.ts';
+import { carryGuestStories, clearGuestStories } from '../stories/reading.ts';
 import { guestStore } from '../storage/guest.ts';
 import type { Sync } from '../sync/index.ts';
 import { accountSource, guestSource, type Source } from './source.ts';
@@ -58,6 +59,7 @@ function forgetSent() {
   } catch {
     // Sem armazenamento, não há o que limpar.
   }
+  clearGuestStories();
 }
 
 interface Session {
@@ -96,6 +98,7 @@ export function SessionProvider({
   const stored = useRef(userId !== null);
   const signIn = (next: User) => {
     carryStage(next.id);
+    carryGuestStories(next.id);
     if (owner.current === null) guestStore.adoptLessons(next.id);
     owner.current = next.id;
     sync.setAccount(next.id);

@@ -75,3 +75,39 @@ export function markStoryOpened(owner: string, course: string, storyId: string) 
 export function markStoryRead(owner: string, course: string, storyId: string) {
   store(owner, course, { ...mine(owner, course), [storyId]: 'read' });
 }
+
+function validMarks(value: unknown): Record<string, CourseStories> {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return {};
+  const out: Record<string, CourseStories> = {};
+  for (const [course, stories] of Object.entries(value)) {
+    if (!stories || typeof stories !== 'object' || Array.isArray(stories)) continue;
+    const clean: CourseStories = {};
+    for (const [storyId, mark] of Object.entries(stories)) {
+      if (mark === 'read' || mark === 'reading') clean[storyId] = mark;
+    }
+    if (Object.keys(clean).length) out[course] = clean;
+  }
+  return out;
+}
+
+/**
+ * Copia as marcas do visitante para a conta que entra, uma única vez: se a conta já tem marcas
+ * próprias, elas ficam como estão.
+ */
+export function carryGuestStories(owner: string) {
+  if (owner === 'guest') return;
+  const journal = load();
+  const guest = validMarks(journal.guest);
+  if (!Object.keys(guest).length) return;
+  if (Object.keys(validMarks(journal[owner])).length) return;
+  save({ ...journal, [owner]: guest });
+}
+
+/** Limpa só as marcas do visitante; as contas continuam com as suas. */
+export function clearGuestStories() {
+  const journal = load();
+  if (!('guest' in journal)) return;
+  const next = { ...journal };
+  delete next.guest;
+  save(next);
+}
