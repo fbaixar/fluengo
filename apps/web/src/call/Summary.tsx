@@ -8,7 +8,8 @@ import {
 import { useEffect, useState } from 'react';
 import comemorando from '../assets/flui-comemorando.webp';
 import { Title } from '../ui/Title.tsx';
-import { CallFailure, conversation } from './api.ts';
+import { CallFailure } from './api.ts';
+import { forgetSummary, requestSummary } from './summaryRequest.ts';
 
 interface Props {
   callId: string;
@@ -16,6 +17,8 @@ interface Props {
   messages: ConversationMessage[];
   reason: 'user' | 'time' | 'turns';
   again(): void;
+  /** Por que não deu para ligar de novo. */
+  warning: string;
 }
 
 const reasons = {
@@ -24,19 +27,18 @@ const reasons = {
   turns: 'A conversa chegou ao limite de falas.',
 };
 
-export function Summary({ callId, course, messages, reason, again }: Props) {
+export function Summary({ callId, course, messages, reason, again, warning }: Props) {
   const spoke = messages.some((message) => message.from === 'student');
   const [attempt, setAttempt] = useState(0);
   const [result, setResult] = useState<ConversationSummary | string | null>(null);
 
   useEffect(() => {
     if (!spoke) return;
-    const controller = new AbortController();
-    const deadline = setTimeout(() => controller.abort(), 15_000);
     let gone = false;
     setResult(null);
     const body = { callId, course, messages: messages.slice(-conversationPolicy.maxMessages) };
-    conversation.summary(body, controller.signal).then(
+    const request = requestSummary(body);
+    request.result.then(
       (summary) => !gone && setResult(summary),
       (error: unknown) => {
         const message = error instanceof CallFailure ? error.message : '';
@@ -45,8 +47,7 @@ export function Summary({ callId, course, messages, reason, again }: Props) {
     );
     return () => {
       gone = true;
-      clearTimeout(deadline);
-      controller.abort();
+      request.release();
     };
   }, [attempt]);
 
@@ -60,7 +61,14 @@ export function Summary({ callId, course, messages, reason, again }: Props) {
       {typeof result === 'string' && (
         <>
           <p role="alert">{result}</p>
-          <button type="button" className="btn" onClick={() => setAttempt(attempt + 1)}>
+          <button
+            type="button"
+            className="btn"
+            onClick={() => {
+              forgetSummary(callId);
+              setAttempt(attempt + 1);
+            }}
+          >
             Tentar o resumo de novo
           </button>
         </>
@@ -93,6 +101,7 @@ export function Summary({ callId, course, messages, reason, again }: Props) {
           )}
         </>
       )}
+      {warning && <p role="alert">{warning}</p>}
       <button type="button" className="btn primary" onClick={again}>
         Ligar de novo
       </button>

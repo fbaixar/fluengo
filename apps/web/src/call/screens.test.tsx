@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 // A entrada em Praticar e a tela da chamada, sem voz nem reconhecimento (como num navegador sem eles).
 import { cleanup, configure, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { StrictMode } from 'react';
 import { MemoryRouter } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../App.tsx';
@@ -88,6 +89,60 @@ describe('tela da chamada', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Encerrar' }));
     expect(await screen.findByText('I have a dog')).toBeTruthy();
     expect(screen.getByText('cachorro')).toBeTruthy();
+  });
+
+  const summaries = () =>
+    fetched.mock.calls.filter(([url]) => url.endsWith('/conversation/summary')).length;
+
+  /** Liga, fala uma frase digitando e encerra. */
+  async function talkAndHangUp() {
+    fireEvent.click(await screen.findByRole('button', { name: 'Entendi, ligar' }));
+    await vi.advanceTimersByTimeAsync(8000);
+    fireEvent.change(screen.getByLabelText('Sua resposta'), { target: { value: 'I has a dog' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Enviar' }));
+    await screen.findByText('Nice! And you?');
+    fireEvent.click(screen.getByRole('button', { name: 'Encerrar' }));
+  }
+
+  it('sob StrictMode, que remonta os efeitos, pede o resumo uma vez só', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    render(
+      <StrictMode>
+        <MemoryRouter initialEntries={['/conversa']}>
+          <App />
+        </MemoryRouter>
+      </StrictMode>,
+    );
+    await talkAndHangUp();
+    expect(await screen.findByText('I have a dog')).toBeTruthy();
+    expect(summaries()).toBe(1);
+  });
+
+  it('ligar de novo sem internet avisa e não abre voz nem microfone', async () => {
+    let mics = 0;
+    vi.stubGlobal(
+      'webkitSpeechRecognition',
+      class {
+        start() {
+          mics++;
+        }
+        abort() {}
+      },
+    );
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    open('/conversa');
+    fireEvent.click(await screen.findByRole('button', { name: 'Entendi, ligar' }));
+    await vi.advanceTimersByTimeAsync(8000);
+    expect(mics).toBe(1);
+    fireEvent.click(screen.getByRole('button', { name: 'Encerrar' }));
+    // Sem o evento `offline`: a rede é conferida no toque.
+    const online = vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
+    fireEvent.click(screen.getByRole('button', { name: 'Ligar de novo' }));
+    await vi.advanceTimersByTimeAsync(8000);
+    expect(screen.getByRole('alert').textContent).toContain('Sem internet');
+    expect(screen.queryByRole('button', { name: 'Encerrar' })).toBeNull();
+    expect(mics).toBe(1);
+    online.mockRestore();
   });
 
   it('sem internet avisa antes de ligar e libera quando a rede volta', async () => {

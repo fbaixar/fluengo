@@ -35,7 +35,8 @@ export function fakeProvider(): ConversationProvider {
       const said = messages.find((message) => message.from === 'student')!.text;
       return {
         corrections: [{ said, better: `${said}, please`, why: 'Exemplo do provedor de teste.' }],
-        words: [{ word: 'music', translation: 'música' }],
+        // Uma palavra da própria conversa: o servidor descarta as outras.
+        words: [{ word: said.split(' ').at(-1)!, translation: 'exemplo' }],
       };
     },
   };

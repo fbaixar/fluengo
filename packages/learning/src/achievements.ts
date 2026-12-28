@@ -1,10 +1,10 @@
 // Conquistas calculadas a partir do livro; nada é guardado à parte.
-import type { LedgerEntry } from '@fluengo/contracts';
-import { learningConfig } from './config.ts';
+import type { LedgerEntry, LearnerLocale } from '@fluengo/contracts';
+import { achievementTitlesEs, learningConfig } from './config.ts';
 
 type Metric = (typeof learningConfig.achievements)[number]['metric'];
 
-export function achievementList(ledger: readonly LedgerEntry[]) {
+export function achievementList(ledger: readonly LedgerEntry[], locale: LearnerLocale = 'pt-BR') {
   const lessons = new Set<string>();
   const units = new Set<string>();
   const stories = new Set<string>();
@@ -32,7 +32,7 @@ export function achievementList(ledger: readonly LedgerEntry[]) {
   };
   return learningConfig.achievements.map(({ id, title, metric, target }) => ({
     id,
-    title,
+    title: locale === 'es-CO' ? achievementTitlesEs[id] : title,
     current: Math.min(counts[metric], target),
     target,
     unlocked: counts[metric] >= target,
@@ -40,8 +40,8 @@ export function achievementList(ledger: readonly LedgerEntry[]) {
 }
 
 /** As três mais perto de sair, no formato de `progressResponseSchema`. */
-export function nextAchievements(ledger: readonly LedgerEntry[]) {
-  return achievementList(ledger)
+export function nextAchievements(ledger: readonly LedgerEntry[], locale: LearnerLocale = 'pt-BR') {
+  return achievementList(ledger, locale)
     .filter((item) => !item.unlocked)
     .sort((a, b) => b.current / b.target - a.current / a.target)
     .slice(0, 3)

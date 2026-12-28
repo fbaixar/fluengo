@@ -49,7 +49,7 @@ describe('sem chave', () => {
     expect(loadConfig({}).conversation.provider).toBeUndefined();
     expect(loadConfig({ GEMINI_API_KEY: key }).conversation).toMatchObject({
       provider: 'gemini',
-      model: 'gemini-3.1-flash-lite',
+      model: 'gemini-3.5-flash-lite',
     });
     expect(() =>
       loadConfig({
@@ -134,6 +134,8 @@ describe('um turno e o resumo', () => {
     const messages = [
       { from: 'student', text: 'I has a dog' },
       { from: 'student', text: 'I like cats' },
+      { from: 'flui', text: 'w0 w1 w2 w3 w4 w5 w6 w7' },
+      { from: 'student', text: 'ok' },
     ];
     await turn(app, { ...body(), messages });
     const reply = await summary(app, { ...body(), messages });
@@ -159,6 +161,40 @@ describe('um turno e o resumo', () => {
     const messages = pairs.map(([said]) => ({ from: 'student', text: said }));
     await turn(app, { ...body(), messages });
     expect((await summary(app, { ...body(), messages })).body.corrections).toEqual([]);
+  });
+
+  it('só ficam palavras da conversa, e nunca iguais à tradução', async () => {
+    const words = [
+      ['salsa', 'Salsa'],
+      ['música', 'musica'],
+      ['playa', 'praia'],
+      ['bailar', 'dançar'],
+      ['montaña', 'montanha'],
+      ['play', 'brincar'],
+    ].map(([word, translation]) => ({ word, translation }));
+    const app = await up({
+      conversation: { ...fakeProvider(), summary: async () => ({ corrections: [], words }) },
+    });
+    const messages = [
+      { from: 'flui', text: '¿Te gusta bailar?' },
+      { from: 'student', text: 'Si, salsa y musica en la playa' },
+    ];
+    await turn(app, { ...body(), messages });
+    const reply = await summary(app, { ...body(), messages });
+    expect(reply.body.words.map((w: { word: string }) => w.word)).toEqual(['playa', 'bailar']);
+  });
+
+  it('os erros da conversa saem em espanhol para quem pede em espanhol', async () => {
+    const headers = { 'accept-language': 'es-CO' };
+    const off = await up();
+    const unavailable = await off.request('POST', '/conversation/turns', { body: body(), headers });
+    expect(unavailable.body.error.message).toBe(
+      'Flui no puede conversar ahora. Inténtalo de nuevo en un momento.',
+    );
+    await off.close();
+    const app = await up({ conversation: fakeProvider() });
+    const refused = await app.request('POST', '/conversation/summary', { body: body(), headers });
+    expect(refused.body.error.message).toBe('No hay un resumen pendiente para esta llamada.');
   });
 
   it('saída da IA fora do formato vira indisponível', async () => {

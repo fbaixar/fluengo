@@ -12,12 +12,15 @@ import type { Call } from './machine.ts';
 import { Summary } from './Summary.tsx';
 import './call.css';
 
+const offline = 'Sem internet. A chamada precisa de conexão: ligue quando a rede voltar.';
+
 export function CallScreen({ course }: { course: CourseId }) {
   const [status, setStatus] = useState<ConversationStatus>();
   const [current, setCurrent] = useState<{ call: Call; callId: string }>();
   const active = useRef<Call>(undefined);
 
   const online = useOnline();
+  const [warning, setWarning] = useState('');
 
   // Saiu da tela: microfone e voz desligam.
   useEffect(() => () => active.current?.dispose(), []);
@@ -29,10 +32,14 @@ export function CallScreen({ course }: { course: CourseId }) {
     return () => void (gone = true);
   }, [online]);
 
+  /** Vale para a primeira chamada e para ligar de novo: confere antes de abrir voz e microfone. */
   function connect() {
     // Clique duplo: a chamada em andamento vale.
     const running = active.current?.state().phase;
-    if (!status || (running && running !== 'ended')) return;
+    if (running && running !== 'ended') return;
+    if (!navigator.onLine) return setWarning(offline);
+    if (!status?.enabled) return setWarning('A chamada de voz não está disponível agora.');
+    setWarning('');
     const next = createDeviceCall(course, status);
     active.current = next.call;
     // Dentro do toque: o Android só libera a voz assim.
@@ -40,12 +47,14 @@ export function CallScreen({ course }: { course: CourseId }) {
     setCurrent(next);
   }
 
-  if (current) return <Running {...current} course={course} again={connect} />;
+  if (current) {
+    return <Running {...current} course={course} again={connect} warning={warning} />;
+  }
   if (!online) {
     return (
       <>
         <Title>Conversa com o Flui</Title>
-        <p role="alert">Sem internet. A chamada precisa de conexão: ligue quando a rede voltar.</p>
+        <p role="alert">{offline}</p>
         <Link className="link" to="/praticar">
           Voltar para Praticar
         </Link>
@@ -96,11 +105,13 @@ function Running({
   callId,
   course,
   again,
+  warning,
 }: {
   call: Call;
   callId: string;
   course: CourseId;
   again(): void;
+  warning: string;
 }) {
   const state = useSyncExternalStore(call.subscribe, call.state);
   if (state.phase !== 'ended') return <CallView key={callId} call={call} />;
@@ -112,6 +123,7 @@ function Running({
       messages={call.messages()}
       reason={state.endReason!}
       again={again}
+      warning={warning}
     />
   );
 }

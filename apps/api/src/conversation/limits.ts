@@ -1,7 +1,7 @@
 // Limites em memória, por processo: reiniciar a API zera. Basta para o protótipo.
 import { conversationPolicy } from '@fluengo/contracts';
 import type { ConversationConfig } from '../config.ts';
-import { HttpError } from '../errors.ts';
+import { HttpError, type Message } from '../errors.ts';
 
 /** Folga para a rede no fim dos cinco minutos. */
 const graceSeconds = 30;
@@ -19,7 +19,7 @@ interface Call {
 
 export type Kind = 'turn' | 'summary';
 
-const refuse = (message: string) => new HttpError('RATE_LIMITED', { message });
+const refuse = (...message: Message) => new HttpError('RATE_LIMITED', { message });
 
 export function createLimits(config: ConversationConfig, now: () => Date) {
   const calls = new Map<string, Call>();
@@ -37,17 +37,30 @@ export function createLimits(config: ConversationConfig, now: () => Date) {
 
     const known = calls.get(callId);
     const call = known ?? { started: time, turns: 0, busy: false, summaries: 0, summarized: false };
-    if (call.busy) throw refuse('Espere o Flui responder.');
+    if (call.busy) throw refuse('Espere o Flui responder.', 'Espera a que Flui responda.');
     if (kind === 'turn') {
       const late = time - call.started > (conversationPolicy.maxSeconds + graceSeconds) * 1000;
-      if (late || call.summarized) throw refuse('O tempo desta chamada acabou.');
-      if (call.turns >= config.maxTurns) throw refuse('Esta chamada chegou ao fim.');
+      if (late || call.summarized)
+        throw refuse('O tempo desta chamada acabou.', 'Se acabó el tiempo de esta llamada.');
+      if (call.turns >= config.maxTurns)
+        throw refuse('Esta chamada chegou ao fim.', 'Esta llamada llegó a su fin.');
     } else if (!known || call.summarized || call.summaries >= 3) {
-      throw refuse('Não há resumo a fazer para esta chamada.');
+      throw refuse(
+        'Não há resumo a fazer para esta chamada.',
+        'No hay un resumen pendiente para esta llamada.',
+      );
     }
-    if (today >= config.dailyLimit) throw refuse('O Flui já conversou muito hoje. Volte amanhã.');
+    if (today >= config.dailyLimit)
+      throw refuse(
+        'O Flui já conversou muito hoje. Volte amanhã.',
+        'Flui ya conversó mucho hoy. Vuelve mañana.',
+      );
     const window = ips.get(ip) ?? { since: time, count: 0 };
-    if (window.count >= config.ipLimit) throw refuse('Muitas conversas seguidas. Espere um pouco.');
+    if (window.count >= config.ipLimit)
+      throw refuse(
+        'Muitas conversas seguidas. Espere um pouco.',
+        'Demasiadas conversaciones seguidas. Espera un poco.',
+      );
 
     today++;
     window.count++;

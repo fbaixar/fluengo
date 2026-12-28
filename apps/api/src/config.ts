@@ -104,7 +104,7 @@ function conversation(env: Env, production: boolean): ConversationConfig {
   return {
     provider: asked ? 'fake' : apiKey ? 'gemini' : undefined,
     apiKey,
-    model: env.GEMINI_MODEL || 'gemini-3.1-flash-lite',
+    model: env.GEMINI_MODEL || 'gemini-3.5-flash-lite',
     dailyLimit: positive(env, 'CONVERSATION_DAILY_LIMIT', 200, 100_000),
     ipLimit: positive(env, 'CONVERSATION_IP_LIMIT', 60, 100_000),
     maxTurns: positive(env, 'CONVERSATION_MAX_TURNS', 20, conversationPolicy.maxTurns),

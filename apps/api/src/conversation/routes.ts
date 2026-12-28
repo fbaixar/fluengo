@@ -32,11 +32,16 @@ const plain = (text: string) =>
     .replaceAll(/[^\p{L}\p{N}]+/gu, ' ')
     .trim();
 
-/** Só fica a correção de uma frase que o aluno disse e que muda mais que a grafia da transcrição. */
+/**
+ * Só fica a correção de uma frase que o aluno disse e que muda mais que a grafia da transcrição, e a
+ * palavra que apareceu na conversa e que a tradução não repete.
+ */
 function summaryFrom(raw: unknown, { messages }: ConversationInput) {
   const { corrections, words } = rawSummarySchema.parse(raw);
   const said = messages.filter((m) => m.from === 'student').map((m) => ` ${plain(m.text)} `);
-  const item = conversationSummaryResponseSchema.shape.corrections.element;
+  const spoken = messages.map((m) => ` ${plain(m.text)} `);
+  const { shape } = conversationSummaryResponseSchema;
+  const item = shape.corrections.element;
   return conversationSummaryResponseSchema.parse({
     corrections: corrections
       .map((value) => item.parse(value))
@@ -45,7 +50,14 @@ function summaryFrom(raw: unknown, { messages }: ConversationInput) {
           plain(c.said) !== plain(c.better) && said.some((s) => s.includes(` ${plain(c.said)} `)),
       )
       .slice(0, 3),
-    words: words.slice(0, 5),
+    words: words
+      .map((value) => shape.words.element.parse(value))
+      .filter(
+        (w) =>
+          plain(w.word) !== plain(w.translation) &&
+          spoken.some((s) => s.includes(` ${plain(w.word)} `)),
+      )
+      .slice(0, 5),
   });
 }
 
@@ -113,7 +125,10 @@ export function conversationRoutes(
       );
       if (failure?.kind === 'limit') {
         throw new HttpError('RATE_LIMITED', {
-          message: 'O Flui precisa descansar um pouco. Tente de novo mais tarde.',
+          message: [
+            'O Flui precisa descansar um pouco. Tente de novo mais tarde.',
+            'Flui necesita descansar un poco. Inténtalo más tarde.',
+          ],
         });
       }
       throw new HttpError('UNAVAILABLE');
