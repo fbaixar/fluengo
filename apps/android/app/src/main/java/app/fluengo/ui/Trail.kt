@@ -50,6 +50,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -242,7 +243,9 @@ private fun StoneRow(row: TrailRow.Stone, done: Boolean, current: Boolean, onLes
         row.lesson.title,
     )
     BoxWithConstraints(Modifier.fillMaxWidth().background(sky(scene.hue, dark))) {
-        val reach = (maxWidth - 200.dp).coerceAtLeast(0.dp) / 2
+        // A pedra alarga com o texto grande, para não quebrar o título no meio da palavra.
+        val width = minOf(180.dp * LocalDensity.current.fontScale.coerceIn(1f, 1.6f), maxWidth - 32.dp)
+        val reach = (maxWidth - width - 20.dp).coerceAtLeast(0.dp) / 2
         Canvas(Modifier.matchParentSize()) {
             val move = wind?.value ?: 0f
             val span = reach.toPx()
@@ -278,7 +281,7 @@ private fun StoneRow(row: TrailRow.Stone, done: Boolean, current: Boolean, onLes
             Modifier
                 .align(Alignment.Center)
                 .offset(x = reach * sway(number))
-                .width(180.dp)
+                .width(width)
                 .heightIn(min = 132.dp)
                 .padding(vertical = 8.dp)
                 .testTag("lesson-$number")

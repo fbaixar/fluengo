@@ -1,10 +1,13 @@
 package app.fluengo
 
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.test.DarkMode
 import androidx.compose.ui.test.DeviceConfigurationOverride
 import androidx.compose.ui.test.FontScale
@@ -29,6 +32,7 @@ import app.fluengo.ui.Outcome
 import app.fluengo.ui.Problem
 import app.fluengo.ui.SpeechUi
 import app.fluengo.ui.TrailScreen
+import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 
@@ -102,6 +106,21 @@ class ScreensTest {
     }
 
     private val light = DeviceConfigurationOverride.DarkMode(false)
+
+    @Test
+    fun textoSemCorPropriaSegueOTema() {
+        var content = Color.Unspecified
+        var expected = Color.Unspecified
+        compose.setContent {
+            DeviceConfigurationOverride(DeviceConfigurationOverride.DarkMode(true)) {
+                FluengoTheme(reducedMotion = true) {
+                    content = LocalContentColor.current
+                    expected = MaterialTheme.colorScheme.onBackground
+                }
+            }
+        }
+        compose.runOnIdle { assertEquals(expected, content) }
+    }
 
     @Test
     fun claro() = capture("claro", light)

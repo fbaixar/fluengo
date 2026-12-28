@@ -5,6 +5,7 @@ package app.fluengo.ui
 
 import android.provider.Settings
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
@@ -108,6 +109,11 @@ fun FluengoTheme(
         Settings.Global.getFloat(resolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
     }
     MaterialTheme(colorScheme = if (isSystemInDarkTheme()) dark else light, typography = typography) {
-        CompositionLocalProvider(LocalReducedMotion provides still, content = content)
+        // Sem isto o texto fica preto no escuro: as telas pintam o fundo sem `Surface`.
+        CompositionLocalProvider(
+            LocalReducedMotion provides still,
+            LocalContentColor provides MaterialTheme.colorScheme.onBackground,
+            content = content,
+        )
     }
 }

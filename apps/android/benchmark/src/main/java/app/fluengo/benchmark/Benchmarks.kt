@@ -1,5 +1,6 @@
 package app.fluengo.benchmark
 
+import android.os.SystemClock
 import androidx.benchmark.macro.CompilationMode
 import androidx.benchmark.macro.FrameTimingMetric
 import androidx.benchmark.macro.MacrobenchmarkScope
@@ -10,6 +11,7 @@ import androidx.benchmark.macro.junit4.MacrobenchmarkRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.Direction
+import androidx.test.uiautomator.StaleObjectException
 import androidx.test.uiautomator.Until
 import org.junit.Rule
 import org.junit.Test
@@ -22,9 +24,21 @@ private const val TIMEOUT = 20_000L
 private fun MacrobenchmarkScope.openTrail() {
     pressHome()
     startActivityAndWait()
-    device.wait(Until.findObject(By.text("Falo português")), 3_000)?.click()
-    device.wait(Until.findObject(By.text("Inglês")), 3_000)?.click()
-    check(device.wait(Until.hasObject(By.text("Trilha")), TIMEOUT)) { "A trilha não abriu." }
+    // A primeira abertura passa por idioma e curso; depois cai direto na trilha. Cada toque refaz a
+    // tela, então procura de novo até chegar.
+    val end = SystemClock.uptimeMillis() + TIMEOUT * 3
+    while (SystemClock.uptimeMillis() < end) {
+        if (device.wait(Until.hasObject(By.text("Trilha")), 1_000)) return
+        for (choice in listOf("Falo português", "Inglês")) {
+            try {
+                device.findObject(By.text(choice))?.click()
+            } catch (e: StaleObjectException) {
+                // A tela trocou entre achar e tocar.
+            }
+        }
+    }
+    val seen = device.findObjects(By.pkg(APP)).mapNotNull { it.text ?: it.contentDescription }
+    error("A trilha não abriu. Na tela: $seen")
 }
 
 private fun MacrobenchmarkScope.scrollTrail() {

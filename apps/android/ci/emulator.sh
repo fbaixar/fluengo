@@ -2,6 +2,9 @@
 # Só no CI, com o emulador ligado: testes de tela, Macrobenchmark e tempo de abertura.
 set -eu
 project=apps/android
+mkdir -p $project/build
+# Se algo falhar, guarda o que o Android registrou sobre o aplicativo.
+trap 'adb logcat -d -s AndroidRuntime:E ActivityManager:I >$project/build/logcat.txt || true' EXIT
 
 gradle -p $project --no-daemon :app:connectedDebugAndroidTest \
   -Pandroid.testInstrumentationRunnerArguments.fluengoSmoke=true
@@ -10,7 +13,6 @@ gradle -p $project --no-daemon :benchmark:connectedBenchmarkAndroidTest
 
 # Abertura a frio da versão otimizada, medida pelo próprio Android.
 adb install -r $project/app/build/outputs/apk/benchmark/app-benchmark.apk
-mkdir -p $project/build
 report=$project/build/medidas.txt
 echo "Emulador (API 34, x86_64): serve para comparar versões, não vale como aparelho real." >$report
 for run in 1 2 3 4 5; do
