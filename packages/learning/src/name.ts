@@ -1,5 +1,5 @@
 // Nome do filhote: guardamos só a parte escolhida; "-Flui" é acrescentado na exibição.
-import { fluiNameSchema } from '@fluengo/contracts';
+import { type LearnerLocale, fluiNameSchema } from '@fluengo/contracts';
 import { learningConfig } from './config.ts';
 import { stripAccents } from './text.ts';
 
@@ -14,6 +14,16 @@ const messages: Record<NameProblem, string> = {
   suffix: 'Escreva um nome antes do "-Flui".',
 };
 
+const spanish: Record<NameProblem, string> = {
+  length: 'Elige un nombre de 2 a 12 letras.',
+  characters: 'Usa solo letras. Entre ellas puede ir un espacio o un guion.',
+  offensive: '¿Qué tal otro nombre para tu polluelo?',
+  suffix: 'Escribe un nombre antes de "-Flui".',
+};
+export function nameMessage(reason: NameProblem, locale: LearnerLocale) {
+  return (locale === 'es-CO' ? spanish : messages)[reason];
+}
+
 // Lista curta e local. Compara palavras inteiras, nunca trechos ("Cunha" e "Dickson" passam).
 const offensive = new Set(
   [
@@ -26,18 +36,24 @@ const offensive = new Set(
     'whore slut faggot nazi hitler',
     // espanhol
     'mierda pendejo pendeja cabron cabrona verga joder marica maricon gonorrea hijueputa hpta',
-    'malparido malparida culero coño chingar',
+    'mierdas pendejos pendejas cabrones cabronas maricas maricones gonorreas hijueputas',
+    'hijoputa hijaputa hijodeputa hijadeputa malparidos malparidas culeros culeras',
+    'hijoputas hijaputas hijosdeputa hijasdeputa',
+    'malparido malparida culero culera coño coños chingar vergas culo culos',
+    'guevon guevona guevones guevonas huevon huevona huevones huevonas',
+    'pirobo piroba pirobos pirobas mamaguevo mamaguevos mamahuevo mamahuevos',
+    'carechimba carechimbas',
   ]
     .join(' ')
     .split(' '),
 );
-const refuse = (reason: NameProblem): NameResult => ({
-  ok: false,
-  reason,
-  message: messages[reason],
-});
+export function parseFluiName(input: string, locale: LearnerLocale = 'pt-BR'): NameResult {
+  const refuse = (reason: NameProblem): NameResult => ({
+    ok: false,
+    reason,
+    message: nameMessage(reason, locale),
+  });
 
-export function parseFluiName(input: string): NameResult {
   // Invisíveis antes de normalizar espaços: alguns contam como espaço para o JavaScript.
   if (/\p{Default_Ignorable_Code_Point}|\p{Cf}/u.test(input)) return refuse('characters');
   const typed = input
@@ -57,8 +73,9 @@ export function parseFluiName(input: string): NameResult {
   const { min, max } = learningConfig.name;
   if (length < min || length > max) return refuse('length');
   const lower = name.toLowerCase();
-  // Com e sem acento: "coño" e "Cabrón" precisam bater, sempre por palavra inteira.
-  const words = [lower, stripAccents(lower)].flatMap((text) => {
+  // Preserve o ñ mesmo com vogais acentuadas: "cóño" é impróprio, "cono" é comida.
+  const withEnye = lower.split('ñ').map(stripAccents).join('ñ');
+  const words = [withEnye, stripAccents(lower)].flatMap((text) => {
     const parts = text.split(/[ -]/);
     return [...parts, parts.join('')];
   });
@@ -66,8 +83,11 @@ export function parseFluiName(input: string): NameResult {
   return { ok: true, name: fluiNameSchema.parse(name) };
 }
 /** Única função que monta o nome exibido. */
-export function fluiDisplayName(name: string | null | undefined): string {
-  return `${name ?? learningConfig.name.fallback}-Flui`;
+export function fluiDisplayName(
+  name: string | null | undefined,
+  locale: LearnerLocale = 'pt-BR',
+): string {
+  return `${name ?? (locale === 'es-CO' ? 'Mi' : learningConfig.name.fallback)}-Flui`;
 }
 
 /** Sugestão a partir do nome da conta. A pessoa precisa confirmar: nada é preenchido sozinho. */

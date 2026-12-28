@@ -63,6 +63,14 @@ describe('cliente da API', () => {
     expect(send).toHaveBeenCalledWith('/api/review?course=es-CO', expect.anything());
   });
 
+  it('pede a lista de cursos pelo idioma de quem fala', async () => {
+    const send = vi.fn(async () => reply({ courses: [] }));
+    await createApi(send).courses('pt-BR');
+    expect(send).toHaveBeenCalledWith('/api/courses?from=pt-BR', expect.anything());
+    await createApi(send).courses();
+    expect(send).toHaveBeenLastCalledWith('/api/courses', expect.anything());
+  });
+
   it('separa falta de rede de resposta com erro', async () => {
     const offline = await failure(
       createApi(vi.fn(async () => Promise.reject(new TypeError('x')))).flui(),

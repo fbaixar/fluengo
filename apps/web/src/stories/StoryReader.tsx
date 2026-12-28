@@ -3,6 +3,12 @@ import type { Story } from '@fluengo/contracts';
 import { useRef, useState } from 'react';
 import flui from '../assets/flui-lendo.webp';
 import { useSession } from '../data/session.tsx';
+import {
+  audienceHtmlLang,
+  courseIdFromPrefix,
+  targetHtmlLang,
+  type CourseLike,
+} from '../language/course.ts';
 import { markStoryRead } from './reading.ts';
 import { SceneView } from './Scene.tsx';
 import { useTapGuard } from './tapGuard.ts';
@@ -15,6 +21,7 @@ export type { Speak };
 
 interface Props {
   story: Story;
+  courseInfo?: CourseLike;
   speak: Speak;
   /**
    * Chamado ao concluir. Se devolver uma promessa que falha, a tela oferece enviar de novo o
@@ -37,6 +44,7 @@ const titles: Record<Delivery, string> = {
 
 function Reader({
   story,
+  courseInfo,
   speak,
   onComplete,
   onExit,
@@ -44,6 +52,8 @@ function Reader({
   newId = () => crypto.randomUUID(),
 }: Props) {
   const { source } = useSession();
+  const course = courseInfo ?? story.course;
+  const courseId = courseIdFromPrefix(story.id) ?? story.course;
   const [scene, setScene] = useState(0);
   const [delivery, setDelivery] = useState<Delivery>();
   /** Criado uma única vez: todo reenvio leva o mesmo `eventId`. */
@@ -59,7 +69,7 @@ function Reader({
     setDelivery('sending');
     try {
       await onComplete(event.current!);
-      markStoryRead(source.owner, story.id);
+      markStoryRead(source.owner, courseId, story.id);
       setDelivery('saved');
     } catch {
       setDelivery('failed');
@@ -86,7 +96,7 @@ function Reader({
         <button type="button" className="st-link" onClick={onExit}>
           Sair da história
         </button>
-        <span className="st-meta" lang={story.course}>
+        <span className="st-meta" lang={targetHtmlLang(course)}>
           {story.title.target}
         </span>
       </div>
@@ -106,7 +116,7 @@ function Reader({
         <div className="st-done">
           <img src={flui} alt="" />
           <Title key={delivery}>{titles[delivery]}</Title>
-          <p>{story.title.pt}</p>
+          <p lang={audienceHtmlLang(course)}>{story.title.pt}</p>
           {delivery === 'failed' ? (
             <>
               <p className="st-warning" role="alert">
@@ -131,6 +141,7 @@ function Reader({
         <SceneView
           key={scene}
           story={story}
+          courseInfo={course}
           index={scene}
           speak={speak}
           guard={guard}

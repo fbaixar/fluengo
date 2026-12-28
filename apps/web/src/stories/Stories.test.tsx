@@ -179,7 +179,8 @@ describe('leitura', () => {
     finish(coffee);
     await act(async () => {});
     expect(onComplete).toHaveBeenCalledTimes(1);
-    expect(storyState('guest', coffee.id)).toBe('read');
+    expect(storyState('guest', 'en', coffee.id)).toBe('read');
+    expect(storyState('guest', 'es-CO', coffee.id)).toBe('new');
   });
 
   it('reenvia o mesmo evento, com o mesmo eventId', async () => {

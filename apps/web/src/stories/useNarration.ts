@@ -1,11 +1,15 @@
-import type { CourseId } from '@fluengo/contracts';
 import { useEffect, useRef, useState } from 'react';
+import type { CourseLike } from '../language/course.ts';
 
 /** Mesma assinatura do serviço de voz do site: `done(false)` quando não há como falar. */
-export type Speak = (text: string, course: CourseId, done: (spoken: boolean) => void) => () => void;
+export type Speak = (
+  text: string,
+  course: CourseLike,
+  done: (spoken: boolean) => void,
+) => () => void;
 
 /** Fala uma sequência de textos, um depois do outro; só uma sequência toca por vez. */
-export function useNarration(speak: Speak, course: CourseId) {
+export function useNarration(speak: Speak, course: CourseLike) {
   const [playing, setPlaying] = useState<string>();
   const [failed, setFailed] = useState<{ key: string; text: string }>();
   const cancel = useRef(() => {});

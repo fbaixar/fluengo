@@ -3,6 +3,7 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { guestStore } from '../storage/guest.ts';
+import { courseDetail } from '../testing/lesson.ts';
 import ReviewPage from './Review.tsx';
 
 const item = (itemId: string, pt: string, dueOn: string) => ({
@@ -22,6 +23,17 @@ beforeEach(() => {
   queue = [item('apple', 'maçã', '2026-03-01')];
   broken = false;
   localStorage.clear();
+  localStorage.setItem('fluengo.language', 'pt-BR');
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(
+      async () =>
+        new Response(JSON.stringify(courseDetail), {
+          status: 200,
+          headers: { 'content-type': 'application/json' },
+        }),
+    ),
+  );
   guestStore.setCourse('en');
   vi.spyOn(guestStore, 'reviewQueue').mockImplementation(() => {
     if (broken) throw new Error('sem rede');
@@ -37,6 +49,7 @@ afterEach(() => {
   cleanup();
   vi.useRealTimers();
   vi.restoreAllMocks();
+  vi.unstubAllGlobals();
 });
 
 const open = () =>

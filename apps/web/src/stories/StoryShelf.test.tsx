@@ -147,6 +147,47 @@ describe('estante viva de histórias', () => {
     cleanup();
   });
 
+  it('lugar fechado tem parede, rodapé, piso e janela; lugar aberto não tem quadro nem abajur', () => {
+    for (const id of [
+      'en-story-the-elevator',
+      'en-story-where-is-my-key',
+      'en-story-good-night-samira',
+      'en-story-the-perfect-jacket',
+      'es-CO-story-la-panaderia',
+      'pt-BR-story-a-consulta-e-amanha',
+      'pt-BR-story-o-cracha-trocado',
+    ]) {
+      const scene = coverSceneFor(id);
+      expect(['room', 'bedroom', 'clinic', 'shelf', 'counter', 'desk']).toContain(scene.place);
+      const { container, unmount } = render(<StoryCover storyId={id} />);
+      expect(container.querySelector('.sc-indoor')).toBeTruthy();
+      expect(container.querySelector('.sc-wall')).toBeTruthy();
+      expect(container.querySelector('.sc-baseboard')).toBeTruthy();
+      expect(container.querySelector('.sc-floor')).toBeTruthy();
+      expect(container.querySelector('.sc-window')).toBeTruthy();
+      expect(container.querySelector('.sc-clouds')).toBeNull();
+      expect(container.querySelector('.sc-far')).toBeNull();
+      expect(container.querySelector('.sc-fore')).toBeNull();
+      unmount();
+    }
+    for (const id of [
+      'en-story-just-a-coffee',
+      'es-CO-story-hola-sol',
+      'pt-BR-story-a-praia-e-o-cinema',
+      'en-es-story-a-cat-with-three-names',
+    ]) {
+      const scene = coverSceneFor(id);
+      expect(['room', 'bedroom', 'clinic', 'shelf', 'counter', 'desk']).not.toContain(scene.place);
+      expect(scene.extra).not.toBe('lamp');
+      const { container, unmount } = render(<StoryCover storyId={id} />);
+      expect(container.querySelector('.sc-indoor')).toBeNull();
+      expect(container.querySelector('.sc-window')).toBeNull();
+      expect(container.querySelector('.sc-clouds')).toBeTruthy();
+      expect(container.querySelector('.sc-fore')).toBeTruthy();
+      unmount();
+    }
+  });
+
   it('uma história sem capa cadastrada recebe a capa padrão sem quebrar', () => {
     const fallback = coverSceneFor('pt-BR-story-ainda-sem-capa');
     expect(fallback.key).toBe('capa-padrao');
@@ -188,34 +229,36 @@ describe('estante viva de histórias', () => {
   });
 
   it('diferencia nova, em andamento e lida também por texto', () => {
-    expect(storyState('guest', coffee.id)).toBe('new');
+    expect(storyState('guest', 'en', coffee.id)).toBe('new');
     view();
     expect(cards().map((card) => card.dataset.state)).toEqual(['new', 'new']);
     expect(screen.getAllByText('Nova')).toHaveLength(2);
     cleanup();
 
-    markStoryOpened('guest', coffee.id);
-    expect(storyState('guest', coffee.id)).toBe('reading');
+    markStoryOpened('guest', 'en', coffee.id);
+    expect(storyState('guest', 'en', coffee.id)).toBe('reading');
+    expect(storyState('guest', 'es-CO', coffee.id)).toBe('new');
     view();
     expect(cards()[0]!.dataset.state).toBe('reading');
     expect(screen.getByText('Em andamento')).toBeTruthy();
     expect(screen.getAllByText('Nova')).toHaveLength(1);
     cleanup();
 
-    markStoryRead('guest', coffee.id);
-    expect(storyState('guest', coffee.id)).toBe('read');
+    markStoryRead('guest', 'en', coffee.id);
+    expect(storyState('guest', 'en', coffee.id)).toBe('read');
     view();
     expect(cards()[0]!.dataset.state).toBe('read');
     expect(screen.getByText('Lida')).toBeTruthy();
   });
 
-  it('marca como em andamento ao tocar e mantém a leitura por dono', () => {
+  it('marca como em andamento ao tocar e mantém a leitura por dono e por curso', () => {
     const onOpen = vi.fn();
     view([coffee], onOpen);
     fireEvent.click(cards()[0]!);
     expect(onOpen).toHaveBeenCalledWith(coffee.id);
-    expect(storyState('guest', coffee.id)).toBe('reading');
-    expect(storyState('account-1', coffee.id)).toBe('new');
+    expect(storyState('guest', 'en', coffee.id)).toBe('reading');
+    expect(storyState('account-1', 'en', coffee.id)).toBe('new');
+    expect(storyState('guest', 'es-CO', coffee.id)).toBe('new');
   });
 
   it('pausa capas e camadas pelo botão e só as move perto da tela', () => {

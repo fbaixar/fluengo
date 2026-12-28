@@ -7,6 +7,7 @@ export const courseName: Record<CourseId, string> = {
   'en-es': 'Inglês para quem fala espanhol',
   'pt-BR': 'Português para quem fala espanhol',
 };
+/** Nome do idioma-alvo; use os dados do curso quando disponíveis. */
 export const language: Record<CourseId, string> = {
   en: 'inglês',
   'es-CO': 'espanhol',

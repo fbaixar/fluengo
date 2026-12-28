@@ -1738,6 +1738,13 @@ function PlaceShapes({ place, accent }: { place: CoverPlace; accent: string }) {
     case 'desk':
       return (
         <>
+          <path
+            d="M80 150v8M240 150v8"
+            stroke="var(--sc-ground)"
+            strokeWidth="5"
+            strokeLinecap="round"
+            opacity=".7"
+          />
           <rect x="62" y="139" width="196" height="11" rx="4" fill="var(--sc-ground)" />
           <rect x="74" y="140" width="172" height="3" rx="1.5" fill="#fff" opacity=".25" />
         </>
@@ -1759,35 +1766,18 @@ function PlaceShapes({ place, accent }: { place: CoverPlace; accent: string }) {
     case 'room':
       return (
         <>
-          <rect x="0" y="141" width="320" height="27" fill="var(--sc-ground)" opacity=".9" />
-          <path d="M0 141h320" stroke="#fff" strokeWidth="2" opacity=".28" />
-          <rect x="102" y="146" width="116" height="11" rx="5" fill={accent} opacity=".36" />
-          <g>
-            <rect
-              x="38"
-              y="52"
-              width="34"
-              height="38"
-              rx="3"
-              fill="#fff4e6"
-              stroke="#001443"
-              strokeWidth="2"
-            />
-            <path d="M42 84l8-11 6 7 5-5 5 9Z" fill="var(--sc-hill-far)" />
-          </g>
+          <rect x="102" y="150" width="116" height="11" rx="5" fill={accent} opacity=".36" />
         </>
       );
     case 'bedroom':
       return (
         <>
-          <rect x="0" y="141" width="320" height="27" fill="var(--sc-ground)" opacity=".9" />
-          <path d="M0 141h320" stroke="#fff" strokeWidth="2" opacity=".28" />
-          <rect x="98" y="146" width="124" height="11" rx="5" fill={accent} opacity=".32" />
+          <rect x="98" y="150" width="124" height="11" rx="5" fill={accent} opacity=".32" />
           <rect
             x="240"
             y="120"
             width="34"
-            height="22"
+            height="25"
             rx="3"
             fill="var(--sc-ground)"
             stroke="#001443"
@@ -1895,12 +1885,10 @@ function PlaceShapes({ place, accent }: { place: CoverPlace; accent: string }) {
     case 'clinic':
       return (
         <>
-          <rect x="0" y="142" width="320" height="26" fill="var(--sc-ground)" opacity=".9" />
-          <path d="M0 142h320" stroke="#fff" strokeWidth="2" opacity=".3" />
           <g>
             <rect
               x="238"
-              y="72"
+              y="56"
               width="40"
               height="40"
               rx="8"
@@ -1908,7 +1896,7 @@ function PlaceShapes({ place, accent }: { place: CoverPlace; accent: string }) {
               stroke="#001443"
               strokeWidth="2"
             />
-            <path d="M258 80v24M246 92h24" stroke="#e8564a" strokeWidth="6" strokeLinecap="round" />
+            <path d="M258 64v24M246 76h24" stroke="#e8564a" strokeWidth="6" strokeLinecap="round" />
           </g>
         </>
       );
@@ -2177,6 +2165,87 @@ function ExtraArt({ extra, accent }: { extra: CoverExtra; accent: string }) {
 
 const motifExtras = new Set<CoverExtra>(['bread', 'cup', 'basket', 'clock', 'house']);
 
+const closedPlaces = new Set<CoverPlace>(['room', 'bedroom', 'clinic', 'shelf', 'counter', 'desk']);
+
+/** Lugar fechado: parede, rodapé e piso, com a paisagem só pela janela. */
+function Indoor({ scene }: { scene: CoverScene }) {
+  const wall = scene.time === 'night' ? scene.sky[0] : scene.sky[1];
+  return (
+    <g className="sc-indoor">
+      <rect className="sc-wall" width="320" height="168" fill={wall} />
+      <rect width="320" height="10" fill="#000" opacity=".06" />
+      <path d="M0 18h320" stroke="#fff" strokeWidth="1.5" opacity=".18" />
+      <rect
+        className="sc-baseboard"
+        x="0"
+        y="136"
+        width="320"
+        height="8"
+        fill="var(--sc-hill-near)"
+      />
+      <path d="M0 136h320" stroke="#fff" strokeWidth="1.5" opacity=".32" />
+      <rect className="sc-floor" x="0" y="144" width="320" height="24" fill="var(--sc-ground)" />
+      <path
+        d="M0 154h320M40 144l-10 24M120 144l-4 24M200 144l4 24M280 144l10 24"
+        stroke="#fff"
+        strokeWidth="1.2"
+        opacity=".14"
+        fill="none"
+      />
+      <g className="sc-window-frame">
+        <svg
+          className="sc-window"
+          x="22"
+          y="22"
+          width="82"
+          height="60"
+          viewBox="0 0 82 60"
+          preserveAspectRatio="xMidYMid slice"
+        >
+          <rect width="82" height="60" fill={scene.sky[0]} />
+          {scene.time === 'night' ? (
+            <>
+              <path d="M56 12a10 10 0 1 0 8 16a8 8 0 0 1-8-16Z" fill="#fff4b8" />
+              <circle cx="18" cy="14" r="1.4" fill="#fff" />
+              <circle cx="32" cy="26" r="1.1" fill="#fff" />
+              <circle cx="68" cy="12" r="1.2" fill="#fff" />
+            </>
+          ) : (
+            <>
+              <circle cx="58" cy="16" r="10" fill="#fff4a8" />
+              <circle cx="58" cy="16" r="6" fill="#fffbe0" opacity=".7" />
+              <path d="M10 20q4-8 12-5q4-6 12-1q7 0 7 6H10Z" fill="#fff" opacity=".5" />
+            </>
+          )}
+          <path fill={scene.hillFar} d="M0 42Q22 26 42 38T82 32V60H0Z" />
+          <path fill={scene.hillNear} d="M0 50Q26 40 50 48T82 44V60H0Z" />
+        </svg>
+        <rect
+          x="18"
+          y="18"
+          width="90"
+          height="68"
+          rx="6"
+          fill="none"
+          stroke="#001443"
+          strokeWidth="3"
+        />
+        <path d="M63 22v60M22 52h82" stroke="#001443" strokeWidth="2" opacity=".7" />
+        <rect
+          x="16"
+          y="82"
+          width="94"
+          height="5"
+          rx="2"
+          fill="var(--sc-hill-near)"
+          stroke="#001443"
+          strokeWidth="1.5"
+        />
+      </g>
+    </g>
+  );
+}
+
 interface Props {
   storyId: string;
   index?: number;
@@ -2193,8 +2262,18 @@ export function StoryCover({ storyId, index = 0 }: Props) {
     '--sc-accent': scene.accent,
     '--sc-delay': `${-((index * 1.7) % 6)}s`,
   } as CSSProperties;
+  const closed = closedPlaces.has(scene.place);
   const onTop = ['table', 'counter', 'desk', 'shelf', 'market'].includes(scene.place);
-  const baseY = scene.place === 'bedroom' ? 116 : onTop ? 141 : scene.place === 'stage' ? 143 : 146;
+  const baseY =
+    scene.place === 'bedroom'
+      ? scene.extraSide === 'right'
+        ? 116
+        : 146
+      : onTop
+        ? 141
+        : scene.place === 'stage'
+          ? 143
+          : 146;
   const extraX = scene.extraSide === 'left' ? 74 : 246;
   const usesMotif = motifExtras.has(scene.extra);
   const extraScale = usesMotif ? 0.42 : 0.82;
@@ -2204,56 +2283,62 @@ export function StoryCover({ storyId, index = 0 }: Props) {
   return (
     <div className="st-cover" data-scene={scene.key} style={style} aria-hidden="true">
       <svg viewBox="0 0 320 168" preserveAspectRatio="xMidYMid slice" focusable="false">
-        {scene.time === 'night' && (
-          <g className="sc-stars" fill="#fff">
-            <circle cx="44" cy="28" r="1.6" />
-            <circle cx="92" cy="48" r="1.3" />
-            <circle cx="206" cy="26" r="1.4" />
-            <circle cx="276" cy="40" r="1.8" />
-            <circle cx="146" cy="22" r="1.2" />
-          </g>
+        {closed ? (
+          <Indoor scene={scene} />
+        ) : (
+          <>
+            {scene.time === 'night' && (
+              <g className="sc-stars" fill="#fff">
+                <circle cx="44" cy="28" r="1.6" />
+                <circle cx="92" cy="48" r="1.3" />
+                <circle cx="206" cy="26" r="1.4" />
+                <circle cx="276" cy="40" r="1.8" />
+                <circle cx="146" cy="22" r="1.2" />
+              </g>
+            )}
+            {scene.time !== 'night' && (
+              <g className="sc-orbit">
+                <circle cx="262" cy="42" r="22" fill="#fff4a8" opacity=".9" />
+                <circle cx="262" cy="42" r="13" fill="#fffbe0" opacity=".65" />
+              </g>
+            )}
+            <g className="sc-clouds" fill="#fff" opacity=".55">
+              <path d="M36 50q8-18 27-12q9-14 27-3q16 1 16 15H36Z" />
+              <path d="M172 40q7-14 22-9q8-11 22-2q13 1 13 11H172Z" />
+            </g>
+            <path
+              className="sc-far"
+              fill="var(--sc-hill-far)"
+              d="M0 112Q72 76 140 102T260 88T320 104V168H0Z"
+            />
+            {scene.terrain === 'water' && <Water />}
+            {scene.terrain === 'city' && <City />}
+            <path
+              className="sc-near"
+              fill="var(--sc-hill-near)"
+              d="M0 132Q86 106 168 128T320 120V168H0Z"
+            />
+            {scene.terrain === 'garden' && <GardenTrees />}
+            {scene.terrain === 'hills' && (
+              <g
+                className="sc-hills"
+                fill="none"
+                stroke="var(--sc-hill-far)"
+                strokeWidth="4"
+                strokeLinecap="round"
+                opacity=".6"
+              >
+                <path d="M28 144q22-12 44 0t44 0" />
+                <path d="M204 146q22-12 44 0t44 0" />
+              </g>
+            )}
+            <path
+              className="sc-ground"
+              fill="var(--sc-ground)"
+              d="M0 148Q100 136 190 146T320 140V168H0Z"
+            />
+          </>
         )}
-        {scene.time !== 'night' && (
-          <g className="sc-orbit">
-            <circle cx="262" cy="42" r="22" fill="#fff4a8" opacity=".9" />
-            <circle cx="262" cy="42" r="13" fill="#fffbe0" opacity=".65" />
-          </g>
-        )}
-        <g className="sc-clouds" fill="#fff" opacity=".55">
-          <path d="M36 50q8-18 27-12q9-14 27-3q16 1 16 15H36Z" />
-          <path d="M172 40q7-14 22-9q8-11 22-2q13 1 13 11H172Z" />
-        </g>
-        <path
-          className="sc-far"
-          fill="var(--sc-hill-far)"
-          d="M0 112Q72 76 140 102T260 88T320 104V168H0Z"
-        />
-        {scene.terrain === 'water' && <Water />}
-        {scene.terrain === 'city' && <City />}
-        <path
-          className="sc-near"
-          fill="var(--sc-hill-near)"
-          d="M0 132Q86 106 168 128T320 120V168H0Z"
-        />
-        {scene.terrain === 'garden' && <GardenTrees />}
-        {scene.terrain === 'hills' && (
-          <g
-            className="sc-hills"
-            fill="none"
-            stroke="var(--sc-hill-far)"
-            strokeWidth="4"
-            strokeLinecap="round"
-            opacity=".6"
-          >
-            <path d="M28 144q22-12 44 0t44 0" />
-            <path d="M204 146q22-12 44 0t44 0" />
-          </g>
-        )}
-        <path
-          className="sc-ground"
-          fill="var(--sc-ground)"
-          d="M0 148Q100 136 190 146T320 140V168H0Z"
-        />
         <g className={`sc-place sc-place--${scene.place}`}>
           <PlaceShapes place={scene.place} accent={scene.accent} />
         </g>
@@ -2269,10 +2354,12 @@ export function StoryCover({ storyId, index = 0 }: Props) {
             )}
           </g>
         </g>
-        <g className="sc-fore" fill="var(--sc-ground)">
-          <path d="M-8 170Q8 140 34 132Q28 154 18 164Q36 150 56 152Q38 170 14 172Z" />
-          <path d="M328 170Q312 140 286 132Q292 154 302 164Q284 150 264 152Q282 170 306 172Z" />
-        </g>
+        {!closed && (
+          <g className="sc-fore" fill="var(--sc-ground)">
+            <path d="M-8 170Q8 140 34 132Q28 154 18 164Q36 150 56 152Q38 170 14 172Z" />
+            <path d="M328 170Q312 140 286 132Q292 154 302 164Q284 150 264 152Q282 170 306 172Z" />
+          </g>
+        )}
       </svg>
     </div>
   );

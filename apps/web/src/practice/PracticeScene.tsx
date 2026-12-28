@@ -305,7 +305,7 @@ function Backdrop() {
       <path
         className="lp-crest"
         fill="var(--lp-hill-far)"
-        d="M120 160Q168 74 250 74Q338 74 402 114Q442 146 490 142Q440 178 352 174Q256 170 120 160Z"
+        d="M100 200C160 90 248 66 322 74C398 82 462 136 524 152C474 162 430 160 388 174C344 188 326 210 286 208C236 206 158 214 100 200Z"
       />
       <g className="lp-trees">
         <Tree x={116} y={366} s={0.95} palm={false} className="lp-tree" />

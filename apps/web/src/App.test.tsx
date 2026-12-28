@@ -18,9 +18,18 @@ const open = (path: string) =>
 
 beforeEach(() => {
   localStorage.clear();
+  localStorage.setItem('fluengo.language', 'pt-BR');
   vi.stubGlobal(
     'fetch',
-    vi.fn(async () => json(courseDetail)),
+    vi.fn(async (url: string) =>
+      String(url).startsWith('/api/courses?from=')
+        ? json({
+            courses: [
+              { id: 'en', title: 'Inglês', from: 'pt-BR', locale: 'en-US', levels: ['pre-a1'] },
+            ],
+          })
+        : json(courseDetail),
+    ),
   );
 });
 afterEach(() => {
@@ -46,7 +55,7 @@ it('leva da escolha do idioma ao curso, move o foco e lembra a escolha', async (
   await waitFor(() =>
     expect(document.activeElement?.textContent).toBe('O que você quer aprender?'),
   );
-  fireEvent.click(screen.getByRole('link', { name: /Inglês/ }));
+  fireEvent.click(await screen.findByRole('link', { name: /Inglês/ }));
   expect(
     await screen.findByRole('heading', { level: 2, name: 'Primeiras conversas' }),
   ).toBeTruthy();

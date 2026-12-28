@@ -2,6 +2,12 @@
 import { narrator, type Story, type StoryQuestion } from '@fluengo/contracts';
 import { gradeStep, learningConfig } from '@fluengo/learning';
 import { useState, type MouseEvent } from 'react';
+import {
+  audienceHtmlLang,
+  targetHtmlLang,
+  targetLanguageName,
+  type CourseLike,
+} from '../language/course.ts';
 import { Title } from './Title.tsx';
 import { useNarration, type Speak } from './useNarration.ts';
 
@@ -9,23 +15,27 @@ type Scene = Story['scenes'][number];
 
 interface Props {
   story: Story;
+  courseInfo?: CourseLike;
   index: number;
   speak: Speak;
   guard: (act: () => void) => (event: MouseEvent) => void;
   onNext: () => void;
 }
 
-function VoiceWarning({ story, text }: { story: Story; text: string }) {
+function VoiceWarning({ course, text }: { course: CourseLike; text: string }) {
   return (
     <p className="st-warning" role="alert">
       Não foi possível iniciar o áudio. Confira o volume de mídia e se há uma voz em{' '}
-      {story.course === 'en' ? 'inglês' : 'espanhol'} instalada. Frase:{' '}
-      <span lang={story.course}>{text}</span>
+      {targetLanguageName(course)} instalada. Frase:{' '}
+      <span lang={targetHtmlLang(course)}>{text}</span>
     </p>
   );
 }
 
-export function SceneView({ story, index, speak, guard, onNext }: Props) {
+export function SceneView({ story, courseInfo, index, speak, guard, onNext }: Props) {
+  const course = courseInfo ?? story.course;
+  const targetLang = targetHtmlLang(course);
+  const audienceLang = audienceHtmlLang(course);
   const scene: Scene = story.scenes[index]!;
   const question: StoryQuestion | undefined = scene.question;
   const [open, setOpen] = useState<ReadonlySet<number>>(new Set());
@@ -33,7 +43,7 @@ export function SceneView({ story, index, speak, guard, onNext }: Props) {
   const [misses, setMisses] = useState(0);
   const [right, setRight] = useState(false);
   const [asked, setAsked] = useState(false);
-  const voice = useNarration(speak, story.course);
+  const voice = useNarration(speak, course);
 
   const resolved = !question || right || misses >= learningConfig.lesson.attempts;
   const spoken = (line: Scene['lines'][number]) => line.say ?? line.target;
@@ -70,7 +80,7 @@ export function SceneView({ story, index, speak, guard, onNext }: Props) {
       >
         {voice.playing === 'scene' ? 'Parar áudio' : 'Ouvir a cena'}
       </button>
-      {voice.failed?.key === 'scene' && <VoiceWarning story={story} text={voice.failed.text} />}
+      {voice.failed?.key === 'scene' && <VoiceWarning course={course} text={voice.failed.text} />}
 
       <ul className="st-lines">
         {scene.lines.map((line, at) => {
@@ -90,10 +100,14 @@ export function SceneView({ story, index, speak, guard, onNext }: Props) {
                 aria-expanded={open.has(at)}
                 onClick={() => toggle(at)}
               >
-                <span lang={story.course}>{line.target}</span>
+                <span lang={targetLang}>{line.target}</span>
                 <small>{open.has(at) ? 'Ocultar tradução' : 'Ver tradução'}</small>
               </button>
-              {open.has(at) && <p className="st-translation">{line.pt}</p>}
+              {open.has(at) && (
+                <p className="st-translation" lang={audienceLang}>
+                  {line.pt}
+                </p>
+              )}
               <button
                 type="button"
                 className="st-link"
@@ -103,7 +117,7 @@ export function SceneView({ story, index, speak, guard, onNext }: Props) {
                 {voice.playing === String(at) ? 'Ouvindo…' : 'Ouvir'}
               </button>
               {voice.failed?.key === String(at) && (
-                <VoiceWarning story={story} text={voice.failed.text} />
+                <VoiceWarning course={course} text={voice.failed.text} />
               )}
             </li>
           );
@@ -116,8 +130,8 @@ export function SceneView({ story, index, speak, guard, onNext }: Props) {
           <dl>
             {story.glossary.map((pair) => (
               <div key={pair.target}>
-                <dt lang={story.course}>{pair.target}</dt>
-                <dd>{pair.pt}</dd>
+                <dt lang={targetLang}>{pair.target}</dt>
+                <dd lang={audienceLang}>{pair.pt}</dd>
               </div>
             ))}
           </dl>
@@ -126,7 +140,9 @@ export function SceneView({ story, index, speak, guard, onNext }: Props) {
 
       {question && (
         <section className="st-question" aria-labelledby="st-prompt">
-          <h2 id="st-prompt">{question.prompt}</h2>
+          <h2 id="st-prompt" lang={audienceLang}>
+            {question.prompt}
+          </h2>
           {question.type === 'listen' && (
             <>
               <button
@@ -137,7 +153,7 @@ export function SceneView({ story, index, speak, guard, onNext }: Props) {
                 Ouvir a frase
               </button>
               {voice.failed?.key === 'question' && (
-                <VoiceWarning story={story} text={voice.failed.text} />
+                <VoiceWarning course={course} text={voice.failed.text} />
               )}
             </>
           )}
@@ -147,6 +163,7 @@ export function SceneView({ story, index, speak, guard, onNext }: Props) {
                 key={option.id}
                 type="button"
                 className="st-button st-option"
+                lang={audienceLang}
                 aria-pressed={chosen === option.id}
                 aria-disabled={resolved}
                 onClick={() => !resolved && setChosen(option.id)}
@@ -158,12 +175,12 @@ export function SceneView({ story, index, speak, guard, onNext }: Props) {
           <div role="status">
             {asked && <p>Escolha uma resposta para conferir.</p>}
             {!resolved && misses > 0 && !asked && (
-              <p className="st-verdict st-wrong">
+              <p className="st-verdict st-wrong" lang={audienceLang}>
                 <strong>Quase lá! Pista:</strong> {question.hint}
               </p>
             )}
             {resolved && (
-              <p className={`st-verdict ${right ? 'st-ok' : 'st-wrong'}`}>
+              <p className={`st-verdict ${right ? 'st-ok' : 'st-wrong'}`} lang={audienceLang}>
                 <strong>{right ? '✓ Resposta certa' : '× Resposta incorreta'}</strong>
                 {!right && <span>A resposta é: {answer}.</span>}
                 <span>{question.explain}</span>

@@ -1,15 +1,18 @@
 // Um passo por tela, escolhido pelo campo `type` do contrato.
-import type { Answer, CourseId, Step } from '@fluengo/contracts';
+import type { Answer, Step } from '@fluengo/contracts';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import {
+  audienceHtmlLang,
+  targetHtmlLang,
+  targetLanguageName,
+  type CourseLike,
+} from '../language/course.ts';
 import { Flui } from '../ui/Flui.tsx';
 import { playEffect } from '../ui/preferences.ts';
 import { Title } from '../ui/Title.tsx';
 import { Footer } from './Footer.tsx';
 import { Listen } from './Listen.tsx';
 import { listen } from './recognition.ts';
-import { language } from '../pages/levels.ts';
-
-export { language };
 
 const tipKind = {
   gramatica: 'gramática',
@@ -20,7 +23,7 @@ const tipKind = {
 
 interface Props {
   step: Step;
-  course: CourseId;
+  course: CourseLike;
   /** Cabeçalho do curso e da lição acima do título. */
   kicker: ReactNode;
   focus: boolean;
@@ -29,7 +32,7 @@ interface Props {
   onDone: (answer?: Answer) => void;
 }
 
-function title(step: Step, course: CourseId): string {
+function title(step: Step, course: CourseLike): string {
   switch (step.type) {
     case 'teach':
       return 'Nova expressão';
@@ -43,7 +46,7 @@ function title(step: Step, course: CourseId): string {
     case 'order':
       return 'Monte a frase';
     case 'type':
-      return `Escreva em ${language[course]}`;
+      return `Escreva em ${targetLanguageName(course)}`;
     case 'match':
       return 'Ligue os pares';
     case 'speak':
@@ -63,6 +66,8 @@ export function StepScreen({ step, course, kicker, focus, guard, onDone }: Props
   useEffect(() => () => stop.current(), []);
 
   const info = step.type === 'teach' || step.type === 'tip' || step.type === 'dialogue';
+  const targetLang = targetHtmlLang(course);
+  const audienceLang = audienceHtmlLang(course);
 
   function check() {
     switch (step.type) {
@@ -118,12 +123,16 @@ export function StepScreen({ step, course, kicker, focus, guard, onDone }: Props
             <div className="speech">
               <Flui pose="acenando" />
               <div className="bubble">
-                <span lang={course}>{step.target}</span>
-                <p>{step.pt}</p>
+                <span lang={targetLang}>{step.target}</span>
+                <p lang={audienceLang}>{step.pt}</p>
               </div>
             </div>
             <Listen text={step.target} course={course} />
-            {step.note && <p className="note">{step.note}</p>}
+            {step.note && (
+              <p className="note" lang={audienceLang}>
+                {step.note}
+              </p>
+            )}
           </>
         );
       case 'tip':
@@ -133,7 +142,9 @@ export function StepScreen({ step, course, kicker, focus, guard, onDone }: Props
               <Flui pose="pensando" />
               <div className="bubble">Dica de {tipKind[step.kind]}</div>
             </div>
-            <p className="tip">{step.body}</p>
+            <p className="tip" lang={audienceLang}>
+              {step.body}
+            </p>
           </>
         );
       case 'dialogue':
@@ -150,9 +161,9 @@ export function StepScreen({ step, course, kicker, focus, guard, onDone }: Props
                     <strong>{line.speaker}</strong>
                     <details>
                       <summary>
-                        <span lang={course}>{line.target}</span>
+                        <span lang={targetLang}>{line.target}</span>
                       </summary>
-                      <p>{line.pt}</p>
+                      <p lang={audienceLang}>{line.pt}</p>
                     </details>
                     <Listen text={line.target} course={course} label={`Ouvir ${line.speaker}`} />
                   </div>
@@ -185,6 +196,7 @@ export function StepScreen({ step, course, kicker, focus, guard, onDone }: Props
                   type="button"
                   className="option"
                   key={item.id}
+                  lang={step.type === 'listen' ? audienceLang : targetLang}
                   aria-pressed={option === item.id}
                   onClick={() => {
                     setOption(item.id);
@@ -206,7 +218,7 @@ export function StepScreen({ step, course, kicker, focus, guard, onDone }: Props
           <button
             type="button"
             className="btn chip token"
-            lang={course}
+            lang={targetLang}
             key={index}
             onClick={() => {
               setStatus('');
@@ -222,7 +234,9 @@ export function StepScreen({ step, course, kicker, focus, guard, onDone }: Props
           <>
             <div className="speech">
               <Flui pose="pensando" />
-              <div className="bubble">{step.pt}</div>
+              <div className="bubble" lang={audienceLang}>
+                {step.pt}
+              </div>
             </div>
             <div className="row bank" role="group" aria-label="Sua frase">
               {built.map(chip)}
@@ -242,7 +256,9 @@ export function StepScreen({ step, course, kicker, focus, guard, onDone }: Props
           <>
             <div className="speech">
               <Flui pose="pensando" />
-              <div className="bubble">{step.pt}</div>
+              <div className="bubble" lang={audienceLang}>
+                {step.pt}
+              </div>
             </div>
             <label>
               Sua resposta
@@ -251,7 +267,7 @@ export function StepScreen({ step, course, kicker, focus, guard, onDone }: Props
                 autoCapitalize="off"
                 spellCheck={false}
                 maxLength={500}
-                lang={course}
+                lang={targetLang}
                 value={typed}
                 onChange={(event) => {
                   setTyped(event.target.value);
@@ -279,7 +295,7 @@ export function StepScreen({ step, course, kicker, focus, guard, onDone }: Props
                   type="button"
                   className="btn"
                   key={index}
-                  lang={side === 'target' ? course : undefined}
+                  lang={side === 'target' ? targetLang : audienceLang}
                   disabled={done}
                   aria-pressed={picked?.side === side && picked.index === index}
                   onClick={() => pick(side, index)}
@@ -310,8 +326,8 @@ export function StepScreen({ step, course, kicker, focus, guard, onDone }: Props
             <div className="speech">
               <Flui pose="acenando" />
               <div className="bubble">
-                <span lang={course}>{step.target}</span>
-                <p>{step.pt}</p>
+                <span lang={targetLang}>{step.target}</span>
+                <p lang={audienceLang}>{step.pt}</p>
               </div>
             </div>
             <Listen text={step.target} course={course} label="Ouvir exemplo" />
@@ -328,7 +344,13 @@ export function StepScreen({ step, course, kicker, focus, guard, onDone }: Props
     <>
       <main className="narrow activity enter" data-type={step.type}>
         {kicker}
-        <Title focus={focus}>{title(step, course)}</Title>
+        <Title focus={focus}>
+          {step.type === 'choose' || step.type === 'listen' || step.type === 'tip' ? (
+            <span lang={audienceLang}>{title(step, course)}</span>
+          ) : (
+            title(step, course)
+          )}
+        </Title>
         {body()}
         <p role="status">{status}</p>
       </main>

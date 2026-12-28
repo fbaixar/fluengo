@@ -6,8 +6,8 @@ import { CourseSwitch, WithCourse } from './useCourse.tsx';
 export default function Practice() {
   return (
     <WithCourse>
-      {(course) => (
-        <Page narrow action={<CourseSwitch course={course} />}>
+      {(course, detail) => (
+        <Page narrow action={<CourseSwitch course={course} title={detail.course.title} />}>
           <Title>Praticar</Title>
           <PracticeMap course={course} />
         </Page>

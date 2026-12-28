@@ -20,15 +20,45 @@ const systemDark = () =>
   typeof matchMedia === 'function' ? matchMedia('(prefers-color-scheme: dark)') : undefined;
 
 export type Theme = 'light' | 'dark';
+const themeEvent = 'fluengo-theme-change';
+
+function preferredTheme(): Theme {
+  const chosen = read('fluengo.theme');
+  if (chosen === 'light' || chosen === 'dark') return chosen;
+  return systemDark()?.matches ? 'dark' : 'light';
+}
+
+/** Aplica o tema antes da primeira pintura e devolve qual ficou. */
+export function applyTheme(): Theme {
+  const theme = preferredTheme();
+  document.documentElement.dataset.theme = theme;
+  return theme;
+}
 
 export function useTheme() {
-  const [chosen, setChosen] = useState(() => read('fluengo.theme') as Theme | null);
+  const [chosen, setChosen] = useState<Theme | null>(() => {
+    const value = read('fluengo.theme');
+    return value === 'light' || value === 'dark' ? value : null;
+  });
   const [system, setSystem] = useState(() => systemDark()?.matches ?? false);
   useEffect(() => {
     const query = systemDark();
-    const update = () => setSystem(query!.matches);
-    query?.addEventListener('change', update);
-    return () => query?.removeEventListener('change', update);
+    const updateSystem = () => setSystem(query?.matches ?? false);
+    const syncChosen = () => {
+      const value = read('fluengo.theme');
+      setChosen(value === 'light' || value === 'dark' ? value : null);
+    };
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === 'fluengo.theme' || event.key === null) syncChosen();
+    };
+    query?.addEventListener('change', updateSystem);
+    window.addEventListener(themeEvent, syncChosen);
+    window.addEventListener('storage', onStorage);
+    return () => {
+      query?.removeEventListener('change', updateSystem);
+      window.removeEventListener(themeEvent, syncChosen);
+      window.removeEventListener('storage', onStorage);
+    };
   }, []);
   const theme: Theme = chosen ?? (system ? 'dark' : 'light');
   useEffect(() => {
@@ -38,6 +68,7 @@ export function useTheme() {
     const next = theme === 'dark' ? 'light' : 'dark';
     save('fluengo.theme', next);
     setChosen(next);
+    window.dispatchEvent(new Event(themeEvent));
   };
   return { theme, toggle };
 }
