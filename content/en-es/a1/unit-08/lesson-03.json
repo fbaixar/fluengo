@@ -1,0 +1,269 @@
+{
+  "id": "en-es-a1-u08-l03",
+  "unitId": "en-es-a1-u08",
+  "order": 3,
+  "title": "Esto no es lo que pedí",
+  "goal": "Corregir un pedido equivocado y decir cómo lo quieres.",
+  "minutes": 6,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "en-es-not-what-i-ordered",
+      "target": "This is not what I ordered",
+      "pt": "Esto no es lo que pedí",
+      "example": "Excuse me, this is not what I ordered.",
+      "examplePt": "Disculpe, esto no es lo que pedí."
+    },
+    {
+      "id": "en-es-there-is-a-mistake",
+      "target": "There is a mistake",
+      "pt": "Hay un error",
+      "example": "There is a mistake in the order.",
+      "examplePt": "Hay un error en el pedido."
+    },
+    {
+      "id": "en-es-i-ordered",
+      "target": "I ordered",
+      "pt": "Pedí",
+      "example": "I ordered the fish sandwich.",
+      "examplePt": "Pedí el sándwich de pescado."
+    },
+    {
+      "id": "en-es-instead-of",
+      "target": "instead of",
+      "pt": "en vez de, en lugar de",
+      "example": "I ordered a coffee instead of a tea.",
+      "examplePt": "Pedí un café en vez de un té."
+    },
+    {
+      "id": "en-es-to-go",
+      "target": "to go",
+      "pt": "para llevar",
+      "example": "I'd like a coffee to go, please.",
+      "examplePt": "Quisiera un café para llevar, por favor."
+    },
+    {
+      "id": "en-es-for-here",
+      "target": "for here",
+      "pt": "para comer aquí",
+      "example": "The sandwiches are for here.",
+      "examplePt": "Los sándwiches son para comer aquí."
+    },
+    {
+      "id": "en-es-extra",
+      "target": "extra",
+      "pt": "extra, adicional",
+      "example": "One extra coffee, please.",
+      "examplePt": "Un café extra, por favor."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Excuse me, this is not what I ordered.",
+      "pt": "Disculpe, esto no es lo que pedí.",
+      "note": "“What I ordered” es lo que pedí; sirve para señalar el error con calma."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "I ordered a coffee instead of a tea.",
+      "pt": "Pedí un café en vez de un té.",
+      "note": "“Instead of” presenta lo que no querías: pedí X en vez de Y."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "There is a mistake in the order.",
+      "pt": "Hay un error en el pedido.",
+      "note": "“There is” es hay; “mistake” es error."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "One coffee is for here and one is to go.",
+      "pt": "Un café es para comer aquí y uno es para llevar.",
+      "note": "“For here” es para comer en el lugar; “to go” es para llevar."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Can I have one extra sandwich, please?",
+      "pt": "¿Puedo pedir un sándwich extra, por favor?",
+      "note": "“Extra” es adicional, uno más."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Corregir con calma",
+      "body": "Para corregir un pedido, empieza con “Excuse me” y di qué pediste: “This is not what I ordered. I ordered the fish one, not the chicken one.” Después pide el cambio: “Can I have…?”."
+    },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Andrés",
+          "target": "Excuse me, this is not what I ordered.",
+          "pt": "Disculpe, esto no es lo que pedí."
+        },
+        {
+          "speaker": "Empleada",
+          "target": "Oh, sorry. What did you order?",
+          "pt": "Oh, lo siento. ¿Qué pidió?"
+        },
+        {
+          "speaker": "Andrés",
+          "target": "I ordered the chicken sandwich, not the fish one. And I ordered a coffee instead of a tea.",
+          "pt": "Pedí el sándwich de pollo, no el de pescado. Y pedí un café en vez de un té."
+        },
+        {
+          "speaker": "Empleada",
+          "target": "You're right. There is a mistake in the order. Sorry about that!",
+          "pt": "Tiene razón. Hay un error en el pedido. ¡Lo siento!"
+        },
+        {
+          "speaker": "Andrés",
+          "target": "No problem. And the sandwich is to go, please.",
+          "pt": "No hay problema. Y el sándwich es para llevar, por favor."
+        },
+        {
+          "speaker": "Empleada",
+          "target": "Of course. One chicken sandwich to go and one coffee. Here you go!",
+          "pt": "Claro. Un sándwich de pollo para llevar y un café. ¡Aquí tiene!"
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "I ordered a chicken sandwich, not a fish one. It's to go.",
+      "prompt": "¿Qué pidió la persona?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Un sándwich de pollo para comer aquí."
+        },
+        {
+          "id": "b",
+          "text": "Un sándwich de pescado para llevar."
+        },
+        {
+          "id": "c",
+          "text": "Un sándwich de pollo para llevar."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Escucha de qué es el sándwich y las dos últimas palabras.",
+      "explain": "“Chicken” es pollo y “to go” es para llevar; “not a fish one” descarta el pescado."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "Recibes un té, pero pediste un café. ¿Qué dices con educación?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Excuse me, this is not what I ordered. I ordered a coffee."
+        },
+        {
+          "id": "b",
+          "text": "Here you go. Thank you!"
+        },
+        {
+          "id": "c",
+          "text": "Is my order ready?"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Empieza con una disculpa corta y explica qué pediste.",
+      "explain": "“This is not what I ordered” señala el error y “I ordered a coffee” dice lo correcto."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Completa: “I ordered a salad ___ a sandwich.” (pediste ensalada, no sándwich)",
+      "options": [
+        {
+          "id": "a",
+          "text": "for here"
+        },
+        {
+          "id": "b",
+          "text": "instead of"
+        },
+        {
+          "id": "c",
+          "text": "to go"
+        }
+      ],
+      "answerId": "b",
+      "hint": "La palabra une lo que pediste con lo que no pediste.",
+      "explain": "“Instead of” es en vez de: ensalada en vez de sándwich."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "Esto no es lo que pedí.",
+      "tokens": ["not", "this", "what", "is", "ordered", "I"],
+      "answers": [["this", "is", "not", "what", "I", "ordered"]],
+      "hint": "Empieza con “this is” y usa la palabra para “lo que”.",
+      "explain": "“This is not what I ordered” es esto no es lo que pedí."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Pedí un café para llevar, no un té.",
+      "accepted": [
+        "I ordered a coffee to go, not a tea.",
+        "I ordered a coffee to go, not tea.",
+        "I ordered a coffee to go instead of a tea.",
+        "I ordered a coffee to go instead of tea.",
+        "I ordered a to-go coffee, not a tea.",
+        "I ordered a to-go coffee, not tea.",
+        "I ordered a cup of coffee to go, not a tea.",
+        "I ordered a cup of coffee to go, not tea."
+      ],
+      "hint": "Usa “I ordered”, “to go” y “not”.",
+      "explain": "“I ordered a coffee to go” dice lo que pediste; “not a tea” corrige lo otro."
+    },
+    {
+      "id": "s13",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "to go",
+          "pt": "para llevar"
+        },
+        {
+          "target": "for here",
+          "pt": "para comer aquí"
+        },
+        {
+          "target": "extra",
+          "pt": "adicional"
+        },
+        {
+          "target": "instead of",
+          "pt": "en vez de"
+        },
+        {
+          "target": "receipt",
+          "pt": "recibo"
+        }
+      ],
+      "hint": "Relaciona las expresiones para corregir un pedido.",
+      "explain": "Estas palabras aparecen cuando algo del pedido no coincide."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Excuse me, this is not what I ordered. I ordered a coffee to go, not a tea. There is a mistake.",
+      "pt": "Disculpe, esto no es lo que pedí. Pedí un café para llevar, no un té. Hay un error.",
+      "hint": "Suaviza el tono con “excuse me” y marca “not a tea”.",
+      "explain": "Corriges el pedido con claridad y sin sonar agresivo."
+    }
+  ]
+}
