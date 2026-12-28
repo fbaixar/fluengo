@@ -27,12 +27,19 @@ export function zoneFor(occurredAt: string, current: string, studied: readonly S
   const at = Date.parse(occurredAt);
   let same: StudiedDay | undefined;
   let previous: StudiedDay | undefined;
+  // O instante é um só: o dia dele se calcula uma vez por fuso, não uma vez por estudo.
+  const days = new Map<string, string>();
+  const dayIn = (timeZone: string) => {
+    let day = days.get(timeZone);
+    if (!day) days.set(timeZone, (day = localDay(occurredAt, timeZone)));
+    return day;
+  };
   for (const entry of studied) {
     const closer = !same || Math.abs(entry.at - at) < Math.abs(same.at - at);
-    if (closer && localDay(occurredAt, entry.timeZone) === entry.day) same = entry;
+    if (closer && dayIn(entry.timeZone) === entry.day) same = entry;
     if (entry.at <= at && (!previous || entry.day > previous.day)) previous = entry;
   }
   if (same) return same.timeZone;
-  if (previous && localDay(occurredAt, current) < previous.day) return previous.timeZone;
+  if (previous && dayIn(current) < previous.day) return previous.timeZone;
   return current;
 }

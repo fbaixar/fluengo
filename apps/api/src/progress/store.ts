@@ -87,7 +87,18 @@ interface Person {
   ledger: LedgerEntry[];
   studied: StudiedDay[];
   seen: Map<string, { kind: string; receipt: Receipt }>;
+  /** Quando existe, os eventos novos se juntam aqui para uma gravação só. */
+  unsaved?: (typeof events.$inferInsert)[];
 }
+
+/** Na passagem, de quantos em quantos eventos o processo volta a atender os outros pedidos. */
+const eventsPerTurn = 25;
+const rowsPerInsert = 500;
+
+const chunks = <T>(rows: T[]) =>
+  Array.from({ length: Math.ceil(rows.length / rowsPerInsert) }, (_, i) =>
+    rows.slice(i * rowsPerInsert, (i + 1) * rowsPerInsert),
+  );
 
 const nothing: Receipt = { xpAwarded: 0 };
 
@@ -159,9 +170,9 @@ export function createProgress(db: Orm, catalog: Catalog, now: () => Date) {
     values: { entry?: LedgerEntry; receipt?: Receipt; timeZone?: string },
   ): Promise<Outcome> {
     const receipt = values.receipt ?? nothing;
-    await person.tx
-      .insert(events)
-      .values({ userId: person.userId, eventId, kind, ...values, receipt });
+    const row = { userId: person.userId, eventId, kind, ...values, receipt };
+    if (person.unsaved) person.unsaved.push(row);
+    else await person.tx.insert(events).values(row);
     person.seen.set(eventId, { kind, receipt });
     if (values.entry) remember(person, values.entry, values.timeZone ?? null);
     return { status: 'applied', receipt };
@@ -404,16 +415,17 @@ export function createProgress(db: Orm, catalog: Catalog, now: () => Date) {
         .onConflictDoNothing();
     const person = await load(tx, userId);
     const keepName = fluiState(person.ledger).name !== null;
-    for (const row of rows) {
+    person.unsaved = [];
+    for (const [index, row] of rows.entries()) {
+      if (index % eventsPerTurn === 0) await new Promise(setImmediate);
       if (!person.seen.has(row.eventId)) await replay(person, row, keepName);
     }
+    for (const batch of chunks(person.unsaved)) await tx.insert(events).values(batch);
     for (const table of [reviewCards, weeklyGoals] as const) {
       const found = await tx.select().from(table).where(eq(table.userId, guestId));
-      if (found.length === 0) continue;
-      await tx
-        .insert(table)
-        .values(found.map((row) => ({ ...row, userId })))
-        .onConflictDoNothing();
+      for (const batch of chunks(found.map((row) => ({ ...row, userId })))) {
+        await tx.insert(table).values(batch).onConflictDoNothing();
+      }
     }
     await tx
       .update(events)
