@@ -1,0 +1,247 @@
+{
+  "id": "pt-BR-a1-u04-l02",
+  "unitId": "pt-BR-a1-u04",
+  "order": 2,
+  "title": "En la farmacia",
+  "goal": "Pide información en la farmacia y entiende una receta.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-BR-v047",
+      "target": "A farmácia",
+      "pt": "La farmacia",
+      "example": "A farmácia fica perto.",
+      "examplePt": "La farmacia queda cerca."
+    },
+    {
+      "id": "pt-BR-v166",
+      "target": "O remédio",
+      "pt": "El medicamento",
+      "example": "O remédio está na prateleira.",
+      "examplePt": "El medicamento está en el estante."
+    },
+    {
+      "id": "pt-BR-v167",
+      "target": "A receita",
+      "pt": "La receta",
+      "example": "Tenho a receita do remédio.",
+      "examplePt": "Tengo la receta del medicamento."
+    },
+    {
+      "id": "pt-BR-v168",
+      "target": "O comprimido",
+      "pt": "La pastilla",
+      "example": "O comprimido está na caixa.",
+      "examplePt": "La pastilla está en la caja."
+    },
+    {
+      "id": "pt-BR-v169",
+      "target": "De quanto em quanto tempo?",
+      "pt": "¿Cada cuánto tiempo?",
+      "example": "De quanto em quanto tempo tomo o remédio?",
+      "examplePt": "¿Cada cuánto tiempo tomo el medicamento?"
+    },
+    {
+      "id": "pt-BR-v170",
+      "target": "Três vezes ao dia",
+      "pt": "Tres veces al día",
+      "example": "O comprimido é três vezes ao dia.",
+      "examplePt": "La pastilla es tres veces al día."
+    },
+    {
+      "id": "pt-BR-v171",
+      "target": "Depois do almoço",
+      "pt": "Después del almuerzo",
+      "example": "Tomo o comprimido depois do almoço.",
+      "examplePt": "Tomo la pastilla después del almuerzo."
+    },
+    {
+      "id": "pt-BR-v172",
+      "target": "Precisa de receita?",
+      "pt": "¿Se necesita receta?",
+      "example": "Para este remédio, precisa de receita?",
+      "examplePt": "Para este medicamento, ¿se necesita receta?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "O remédio",
+      "pt": "El medicamento"
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "A receita",
+      "pt": "La receta"
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "O comprimido",
+      "pt": "La pastilla"
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "Precisa de receita?",
+      "pt": "¿Se necesita receta?",
+      "note": "Es una pregunta impersonal: «¿se necesita receta?». «Aqui está» significa aquí está; «aqui» es aquí. «Sim» significa sí."
+    },
+    {
+      "id": "s05",
+      "type": "choose",
+      "prompt": "En la farmacia preguntas si este medicamento necesita receta. ¿Qué dices?",
+      "options": [
+        {
+          "id": "a",
+          "text": "De quanto em quanto tempo?"
+        },
+        {
+          "id": "b",
+          "text": "Depois do almoço?"
+        },
+        {
+          "id": "c",
+          "text": "Precisa de receita?"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Piensa en la palabra que pregunta por la receta.",
+      "explain": "«Precisa de receita?» pregunta si hace falta receta; es impersonal: ¿se necesita receta?"
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "De quanto em quanto tempo?",
+      "pt": "¿Cada cuánto tiempo?"
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "Três vezes ao dia",
+      "pt": "Tres veces al día"
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "Depois do almoço",
+      "pt": "Después del almuerzo",
+      "note": "«Refeições» son las comidas del día. Para repartir la toma: «três vezes ao dia, depois das refeições»."
+    },
+    {
+      "id": "s09",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Frecuencia, «ao dia» y «precisa de»",
+      "body": "Para preguntar la frecuencia usamos «de quanto em quanto tempo?». «Ao dia» = al día: três vezes ao dia. «Depois do almoço» es después del almuerzo. «Precisa de receita?» es impersonal: ¿se necesita receta?"
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "La «d» antes de «i» en «remédio» y la «z» de «vezes»",
+      "body": "En «remédio», la d antes de i suena como «dj» en la mayor parte del Brasil: «remédjio». En «vezes», la z se pronuncia como la s española con la voz encendida (zzz). La o final de «remédio» suena como u."
+    },
+    {
+      "id": "s11",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Mateo",
+          "target": "Bom dia! Preciso de um remédio. Precisa de receita?",
+          "pt": "¡Buenos días! Necesito un medicamento. ¿Se necesita receta?"
+        },
+        {
+          "speaker": "Bia",
+          "target": "Bom dia! Precisa. Você tem a receita?",
+          "pt": "¡Buenos días! Sí, se necesita. ¿Tienes la receta?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Tenho. Aqui está.",
+          "pt": "Sí. Aquí está."
+        },
+        {
+          "speaker": "Bia",
+          "target": "Está certo. Aqui está o remédio.",
+          "pt": "Está bien. Aquí está el medicamento."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "De quanto em quanto tempo?",
+          "pt": "¿Cada cuánto tiempo?"
+        },
+        {
+          "speaker": "Bia",
+          "target": "Três vezes ao dia, depois das refeições.",
+          "pt": "Tres veces al día, después de las comidas."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Obrigado!",
+          "pt": "¡Gracias!"
+        },
+        {
+          "speaker": "Bia",
+          "target": "De nada!",
+          "pt": "¡De nada!"
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "type": "listen",
+      "target": "De quanto em quanto tempo?",
+      "prompt": "¿Qué pregunta el cliente?",
+      "options": [
+        {
+          "id": "a",
+          "text": "¿Cada cuánto tiempo?"
+        },
+        {
+          "id": "b",
+          "text": "¿Cuánto cuesta?"
+        },
+        {
+          "id": "c",
+          "text": "¿Dónde está la receta?"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha la expresión que pregunta por la frecuencia.",
+      "explain": "«De quanto em quanto tempo?» pregunta cada cuánto tiempo."
+    },
+    {
+      "id": "s13",
+      "type": "order",
+      "pt": "Tres veces al día.",
+      "tokens": [
+        "vezes",
+        "Três",
+        "dia",
+        "ao"
+      ],
+      "answers": [
+        [
+          "Três",
+          "vezes",
+          "ao",
+          "dia"
+        ]
+      ],
+      "hint": "Empieza por la cantidad y termina por «dia».",
+      "explain": "«Três vezes ao dia» es tres veces al día."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "O comprimido é três vezes ao dia, depois das refeições.",
+      "pt": "La pastilla es tres veces al día, después de las comidas.",
+      "hint": "Haz que la z de «vezes» se pronuncie con la voz encendida y pronuncia la o final de «comprimido» como u.",
+      "explain": "La z de «vezes» se pronuncia como la s española con la voz encendida (zzz); la o final de «comprimido» suena como u."
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "id": "en-es-a1-u06-l03",
+  "unitId": "en-es-a1-u06",
+  "order": 3,
+  "title": "Planes",
+  "goal": "Contar tus planes y preguntar los de alguien.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-es-tomorrow",
+      "target": "tomorrow",
+      "pt": "mañana",
+      "example": "See you tomorrow!",
+      "examplePt": "¡Nos vemos mañana!"
+    },
+    {
+      "id": "en-es-next-week",
+      "target": "next week",
+      "pt": "la próxima semana, la semana que viene",
+      "example": "I'm busy next week.",
+      "examplePt": "Estoy ocupado la próxima semana."
+    },
+    {
+      "id": "en-es-going-to",
+      "target": "going to",
+      "pt": "voy a, va a (plan)",
+      "example": "He's going to cook.",
+      "examplePt": "Él va a cocinar."
+    },
+    {
+      "id": "en-es-visit",
+      "target": "visit",
+      "pt": "visitar",
+      "example": "I visit my father every day.",
+      "examplePt": "Visito a mi padre todos los días."
+    },
+    {
+      "id": "en-es-travel",
+      "target": "travel",
+      "pt": "viajar",
+      "example": "Let's travel!",
+      "examplePt": "¡Vamos a viajar!"
+    },
+    {
+      "id": "en-es-stay",
+      "target": "stay",
+      "pt": "quedarse, alojarse",
+      "example": "Can you stay here?",
+      "examplePt": "¿Puedes quedarte aquí?"
+    },
+    {
+      "id": "en-es-what-are-you-going-to-do",
+      "target": "what are you going to do?",
+      "pt": "¿qué vas a hacer?",
+      "example": "What are you going to do on Sunday?",
+      "examplePt": "¿Qué vas a hacer el domingo?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "I'm going to cook tomorrow.",
+      "pt": "Voy a cocinar mañana.",
+      "note": "“I'm going to” y un verbo cuentan un plan."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "She's going to travel next week.",
+      "pt": "Ella va a viajar la próxima semana.",
+      "note": "“Next week” no lleva “on” ni “in”."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "I'm going to visit my mother.",
+      "pt": "Voy a visitar a mi madre.",
+      "note": "La persona va justo después de “visit”."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "I'm not going to stay at home.",
+      "pt": "No voy a quedarme en casa.",
+      "note": "En la negativa, “not” va después de “I'm”. “Stay” suena “stéi”, con “s” + consonante; no digas “estay”."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "What are you going to do tomorrow?",
+      "pt": "¿Qué vas a hacer mañana?"
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Are you going to travel?",
+      "pt": "¿Vas a viajar?",
+      "note": "Respuesta corta en inglés: “Yes, I am.” o “No, I'm not.” En español basta “Sí” o “No”."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "No pierdas el be",
+      "body": "En español dices «voy a viajar»; en inglés, el plan lleva “be” y “going to”: “I'm going to travel”, no “I going to travel”. Con “she” y “he”, usa “is”; con “you”, “are”."
+    },
+    {
+      "id": "s08",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Going to suena gonna",
+      "body": "En el habla rápida, antes de un verbo, “going to” suele sonar “gonna”: “I'm gonna cook”. Lo oirás mucho. En un texto más formal, escribe “going to”."
+    },
+    {
+      "id": "s09",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Camila",
+          "target": "What are you going to do next week, Santiago?",
+          "pt": "¿Qué vas a hacer la próxima semana, Santiago?"
+        },
+        {
+          "speaker": "Santiago",
+          "target": "I'm going to travel. I'm going to visit my daughter in Mexico.",
+          "pt": "Voy a viajar. Voy a visitar a mi hija en México."
+        },
+        {
+          "speaker": "Camila",
+          "target": "Great! Are you busy tomorrow?",
+          "pt": "¡Genial! ¿Estás ocupado mañana?"
+        },
+        {
+          "speaker": "Santiago",
+          "target": "No, I'm not. I'm going to stay at home.",
+          "pt": "No. Voy a quedarme en casa."
+        },
+        {
+          "speaker": "Camila",
+          "target": "Let's have lunch tomorrow!",
+          "pt": "¡Vamos a almorzar mañana!"
+        },
+        {
+          "speaker": "Santiago",
+          "target": "Sounds good!",
+          "pt": "¡Suena bien!"
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "type": "listen",
+      "target": "I'm going to visit my father next week.",
+      "prompt": "¿Cuál es el plan?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Visitar al papá mañana."
+        },
+        {
+          "id": "b",
+          "text": "Visitar al hermano la próxima semana."
+        },
+        {
+          "id": "c",
+          "text": "Visitar al papá la próxima semana."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Escucha quién recibirá la visita y cuándo.",
+      "explain": "“My father” es mi papá, y “next week” es la próxima semana."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "Completa: “My brother ___ travel tomorrow.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "going to"
+        },
+        {
+          "id": "b",
+          "text": "is going to"
+        },
+        {
+          "id": "c",
+          "text": "are going to"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Cambia “my brother” por un pronombre y revisa el comienzo del plan.",
+      "explain": "“My brother” equivale a “he”, que pide “is” antes de “going to”."
+    },
+    {
+      "id": "s12",
+      "type": "order",
+      "pt": "¿Qué vas a hacer la próxima semana?",
+      "tokens": ["going", "week", "you", "what", "to", "do", "are", "next"],
+      "answers": [
+        ["what", "are", "you", "going", "to", "do", "next", "week"],
+        ["next", "week", "what", "are", "you", "going", "to", "do"]
+      ],
+      "hint": "Piensa en qué palabra va antes de “you” en la pregunta.",
+      "explain": "“Are” va antes de “you”, y “going to” va antes de “do”."
+    },
+    {
+      "id": "s13",
+      "type": "type",
+      "pt": "Voy a quedarme en casa mañana.",
+      "accepted": [
+        "I'm going to stay at home tomorrow.",
+        "I am going to stay at home tomorrow.",
+        "I'm going to stay home tomorrow.",
+        "I am going to stay home tomorrow.",
+        "I'm gonna stay at home tomorrow.",
+        "I'm staying at home tomorrow.",
+        "I am staying at home tomorrow.",
+        "I'll stay at home tomorrow.",
+        "I will stay at home tomorrow.",
+        "I'll stay home tomorrow.",
+        "Tomorrow, I'm going to stay at home.",
+        "Tomorrow, I'm going to stay home.",
+        "Tomorrow, I am going to stay at home.",
+        "Tomorrow, I am going to stay home.",
+        "Tomorrow, I'm gonna stay at home.",
+        "I am gonna stay at home tomorrow.",
+        "Tomorrow, I am gonna stay at home.",
+        "I'm gonna stay home tomorrow.",
+        "Tomorrow, I'm gonna stay home.",
+        "I am gonna stay home tomorrow.",
+        "Tomorrow, I am gonna stay home.",
+        "Tomorrow, I'm staying at home.",
+        "Tomorrow, I am staying at home.",
+        "I'm staying home tomorrow.",
+        "Tomorrow, I'm staying home.",
+        "I am staying home tomorrow.",
+        "Tomorrow, I am staying home.",
+        "Tomorrow, I'll stay at home.",
+        "Tomorrow, I will stay at home.",
+        "Tomorrow, I'll stay home.",
+        "I will stay home tomorrow.",
+        "Tomorrow, I will stay home."
+      ],
+      "hint": "Es un plan. No dejes fuera el “be”.",
+      "explain": "“I'm going to stay” cuenta el plan, y “at home” es en casa."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "What are you going to do tomorrow? I'm going to visit my friend.",
+      "pt": "¿Qué vas a hacer mañana? Voy a visitar a mi amiga.",
+      "hint": "Haz una pausa entre la pregunta y la respuesta. Aquí di “going to” completo, sin convertirlo en “gonna”.",
+      "explain": "Preguntas el plan de alguien y cuentas el tuyo."
+    }
+  ]
+}

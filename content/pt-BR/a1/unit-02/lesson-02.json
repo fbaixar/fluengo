@@ -1,0 +1,244 @@
+{
+  "id": "pt-BR-a1-u02-l02",
+  "unitId": "pt-BR-a1-u02",
+  "order": 2,
+  "title": "En el supermercado",
+  "goal": "Compra en el supermercado y usa «tem» para decir que hay algo.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-BR-v122",
+      "target": "Tem leite?",
+      "pt": "¿Hay leche?",
+      "example": "Com licença, tem leite?",
+      "examplePt": "Disculpa, ¿hay leche?"
+    },
+    {
+      "id": "pt-BR-v123",
+      "target": "Não tem",
+      "pt": "No hay",
+      "example": "Não tem leite.",
+      "examplePt": "No hay leche."
+    },
+    {
+      "id": "pt-BR-v124",
+      "target": "Só tem integral",
+      "pt": "Solo hay entera",
+      "example": "Não tem desnatado. Só tem integral.",
+      "examplePt": "No hay descremada. Solo hay entera."
+    },
+    {
+      "id": "pt-BR-v125",
+      "target": "Tem bastante",
+      "pt": "Hay bastante",
+      "example": "Tem bastante leite.",
+      "examplePt": "Hay bastante leche."
+    },
+    {
+      "id": "pt-BR-v126",
+      "target": "Falta pão?",
+      "pt": "¿Falta pan?",
+      "example": "Falta pão na cozinha.",
+      "examplePt": "Falta pan en la cocina."
+    },
+    {
+      "id": "pt-BR-v127",
+      "target": "O corredor",
+      "pt": "El pasillo",
+      "example": "O leite fica no corredor.",
+      "examplePt": "La leche queda en el pasillo."
+    },
+    {
+      "id": "pt-BR-v128",
+      "target": "A prateleira",
+      "pt": "El estante",
+      "example": "O leite está na prateleira.",
+      "examplePt": "La leche está en el estante."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Tem leite?",
+      "pt": "¿Hay leche?"
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Não tem",
+      "pt": "No hay"
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "Só tem integral",
+      "pt": "Solo hay entera",
+      "note": "«O leite» es masculino en portugués. «Desnatado» es descremada; «integral», entera."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "En el supermercado quieres saber si hay leche. ¿Qué preguntas?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Está leite?"
+        },
+        {
+          "id": "b",
+          "text": "Tem leite?"
+        },
+        {
+          "id": "c",
+          "text": "É leite?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Piensa en el verbo que usamos para decir que algo existe.",
+      "explain": "«Tem leite?» pregunta si hay leche."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Tem bastante",
+      "pt": "Hay bastante"
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Falta pão?",
+      "pt": "¿Falta pan?"
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "«Tem» = hay",
+      "body": "En el supermercado, «tem» significa hay: Tem leite? Não tem. Tem bastante. «Falta pão?» pregunta si falta pan. «Só» significa solo o solamente: Só tem integral."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "O corredor",
+      "pt": "El pasillo"
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "A prateleira",
+      "pt": "El estante"
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "La nasal de «tem» y la fuerza de «prateleira»",
+      "body": "En «tem», la vocal es nasal: el aire sale por la nariz. En «prateleira», la sílaba fuerte es «lei»; la r se pronuncia con un solo golpe de lengua."
+    },
+    {
+      "id": "s11",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Mateo",
+          "target": "Com licença, tem leite desnatado?",
+          "pt": "Disculpa, ¿hay leche descremada?"
+        },
+        {
+          "speaker": "Bia",
+          "target": "Não tem. Só tem integral.",
+          "pt": "No hay. Solo hay entera."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Pode ser o integral. Tem bastante?",
+          "pt": "Puede ser la entera. ¿Hay bastante?"
+        },
+        {
+          "speaker": "Bia",
+          "target": "Tem bastante. Fica no corredor, na prateleira.",
+          "pt": "Hay bastante. Queda en el pasillo, en el estante."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "E pão, tem?",
+          "pt": "¿Y pan, hay?"
+        },
+        {
+          "speaker": "Bia",
+          "target": "Tem bastante pão.",
+          "pt": "Hay bastante pan."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Obrigado!",
+          "pt": "¡Gracias!"
+        },
+        {
+          "speaker": "Bia",
+          "target": "De nada!",
+          "pt": "¡De nada!"
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "type": "listen",
+      "target": "Tem leite desnatado? Não tem. Só tem integral.",
+      "prompt": "¿Qué pasa con la leche?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hay mucha leche descremada"
+        },
+        {
+          "id": "b",
+          "text": "Falta pan"
+        },
+        {
+          "id": "c",
+          "text": "No hay leche descremada; solo hay entera"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Escucha «desnatado» y «só tem».",
+      "explain": "«Não tem» es no hay; «só tem integral» es solo hay entera."
+    },
+    {
+      "id": "s13",
+      "type": "order",
+      "pt": "No hay leche.",
+      "tokens": [
+        "leite",
+        "tem",
+        "Não",
+        "Leite",
+        "não"
+      ],
+      "answers": [
+        [
+          "Não",
+          "tem",
+          "leite"
+        ],
+        [
+          "Leite",
+          "não",
+          "tem"
+        ]
+      ],
+      "hint": "Empieza por la palabra que niega.",
+      "explain": "«Não tem leite» es no hay leche."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Tem bastante leite?",
+      "pt": "¿Hay bastante leche?",
+      "hint": "Haz nasal la vocal de «tem» y di «bastante» con la fuerza en «tan».",
+      "explain": "«Tem bastante» significa hay bastante; en «tem» la vocal es nasal."
+    }
+  ]
+}

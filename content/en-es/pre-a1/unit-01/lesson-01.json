@@ -1,0 +1,225 @@
+{
+  "id": "en-es-pre-a1-u01-l01",
+  "unitId": "en-es-pre-a1-u01",
+  "order": 1,
+  "title": "Hola y adiós",
+  "goal": "Saludar y despedirte.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-es-hello",
+      "target": "hello",
+      "pt": "hola",
+      "example": "Hello, Valentina!",
+      "examplePt": "¡Hola, Valentina!"
+    },
+    {
+      "id": "en-es-hi",
+      "target": "hi",
+      "pt": "hola (informal)",
+      "example": "Hi, Santiago!",
+      "examplePt": "¡Hola, Santiago!"
+    },
+    {
+      "id": "en-es-good-morning",
+      "target": "good morning",
+      "pt": "buenos días",
+      "example": "Good morning, Marta!",
+      "examplePt": "¡Buenos días, Marta!"
+    },
+    {
+      "id": "en-es-good-night",
+      "target": "good night",
+      "pt": "buenas noches (despedida)",
+      "example": "Good night, Andrés!",
+      "examplePt": "¡Buenas noches, Andrés!"
+    },
+    {
+      "id": "en-es-bye",
+      "target": "bye",
+      "pt": "adiós, chao",
+      "example": "Bye, Valentina!",
+      "examplePt": "¡Chao, Valentina!"
+    },
+    {
+      "id": "en-es-goodbye",
+      "target": "goodbye",
+      "pt": "adiós, hasta luego",
+      "example": "Goodbye, Marta!",
+      "examplePt": "¡Hasta luego, Marta!"
+    },
+    {
+      "id": "en-es-see-you",
+      "target": "see you",
+      "pt": "hasta luego, nos vemos",
+      "example": "Bye! See you!",
+      "examplePt": "¡Chao! ¡Nos vemos!"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Hello!",
+      "pt": "¡Hola!",
+      "note": "Sirve a cualquier hora y con cualquier persona."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Hi!",
+      "pt": "¡Hola!",
+      "note": "Es más informal que “hello”."
+    },
+    {
+      "id": "s03",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "La h de hello es un soplo",
+      "body": "En “hi” y “hello”, la h es un soplo suave, como cuando empañas un vidrio. No es la j fuerte del interior del país; si te sale áspera, suavízala. Y no la omitas como la h muda del español: sin ese soplo, “hi” suena como “ai” y cuesta entenderlo."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "Good morning!",
+      "pt": "¡Buenos días!",
+      "note": "Se usa al llegar por la mañana."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Good night!",
+      "pt": "¡Buenas noches!",
+      "note": "Solo para despedirte o antes de dormir. No se usa al llegar."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Bye!",
+      "pt": "¡Adiós! / ¡Chao!"
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "Goodbye!",
+      "pt": "¡Adiós! / ¡Hasta luego!",
+      "note": "Es un poco más formal que “bye”."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "See you!",
+      "pt": "¡Nos vemos! / ¡Hasta luego!"
+    },
+    {
+      "id": "s09",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Camila",
+          "target": "Bye, Andrés! See you!",
+          "pt": "¡Chao, Andrés! ¡Nos vemos!"
+        },
+        {
+          "speaker": "Andrés",
+          "target": "Good night, Camila!",
+          "pt": "¡Buenas noches, Camila!"
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Son las 8 de la mañana y entras a la panadería. ¿Qué dices?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Good night!"
+        },
+        {
+          "id": "b",
+          "text": "Good morning!"
+        },
+        {
+          "id": "c",
+          "text": "Goodbye!"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Estás llegando y el día apenas comienza.",
+      "explain": "“Good morning” es el saludo de la mañana. “Good night” y “goodbye” son despedidas."
+    },
+    {
+      "id": "s11",
+      "type": "listen",
+      "target": "Good night!",
+      "prompt": "¿Qué escuchaste?",
+      "options": [
+        {
+          "id": "a",
+          "text": "¡Buenos días!"
+        },
+        {
+          "id": "b",
+          "text": "¡Nos vemos!"
+        },
+        {
+          "id": "c",
+          "text": "¡Buenas noches!"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Fíjate en la segunda palabra.",
+      "explain": "“Night” significa noche. “Good night” es la despedida de la noche."
+    },
+    {
+      "id": "s12",
+      "type": "order",
+      "pt": "¡Chao, nos vemos!",
+      "tokens": [
+        "you",
+        "bye",
+        "see"
+      ],
+      "answers": [
+        ["bye", "see", "you"],
+        ["see", "you", "bye"]
+      ],
+      "hint": "Recuerda las dos despedidas que usó Camila en el diálogo.",
+      "explain": "“See you” siempre va en ese orden. “Bye” puede ir antes o después."
+    },
+    {
+      "id": "s13",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Hi!",
+          "pt": "¡Hola!"
+        },
+        {
+          "target": "Good morning!",
+          "pt": "¡Buenos días!"
+        },
+        {
+          "target": "Good night!",
+          "pt": "¡Buenas noches!"
+        },
+        {
+          "target": "See you!",
+          "pt": "¡Nos vemos!"
+        }
+      ],
+      "hint": "Empieza por los pares que tienen que ver con la hora.",
+      "explain": "“Morning” es mañana y “night” es noche. “Hi” es un hola informal y “see you” es nos vemos."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Hi! Good morning!",
+      "pt": "¡Hola! ¡Buenos días!",
+      "hint": "Empieza con un soplo suave en la h de “hi”.",
+      "explain": "Decir “hi” y “good morning” juntos es una forma amable de saludar por la mañana."
+    }
+  ]
+}

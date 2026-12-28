@@ -1,0 +1,244 @@
+{
+  "id": "pt-BR-pre-a1-u03-l01",
+  "unitId": "pt-BR-pre-a1-u03",
+  "order": 1,
+  "title": "¿Dónde queda?",
+  "goal": "Pide información en la calle y pregunta dónde queda un lugar.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-BR-v045",
+      "target": "Com licença",
+      "pt": "Disculpa",
+      "example": "Com licença, onde fica a farmácia?",
+      "examplePt": "Disculpa, ¿dónde queda la farmacia?"
+    },
+    {
+      "id": "pt-BR-v046",
+      "target": "Onde fica?",
+      "pt": "¿Dónde queda?",
+      "example": "Onde fica a padaria?",
+      "examplePt": "¿Dónde queda la panadería?"
+    },
+    {
+      "id": "pt-BR-v047",
+      "target": "A farmácia",
+      "pt": "La farmacia",
+      "example": "A farmácia fica perto.",
+      "examplePt": "La farmacia queda cerca."
+    },
+    {
+      "id": "pt-BR-v048",
+      "target": "A padaria",
+      "pt": "La panadería",
+      "example": "A padaria fica perto.",
+      "examplePt": "La panadería queda cerca."
+    },
+    {
+      "id": "pt-BR-v050",
+      "target": "A rua",
+      "pt": "La calle",
+      "example": "A farmácia fica na rua da padaria.",
+      "examplePt": "La farmacia queda en la calle de la panadería."
+    },
+    {
+      "id": "pt-BR-v051",
+      "target": "Fica perto",
+      "pt": "Queda cerca",
+      "example": "A farmácia fica perto.",
+      "examplePt": "La farmacia queda cerca."
+    },
+    {
+      "id": "pt-BR-v052",
+      "target": "Fica longe",
+      "pt": "Queda lejos",
+      "example": "A farmácia fica longe.",
+      "examplePt": "La farmacia queda lejos."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Com licença",
+      "pt": "Disculpa",
+      "note": "Sirve para llamar la atención con cortesía y también para pasar, como «con permiso». En Colombia se dice «disculpa» o «disculpe»."
+    },
+    {
+      "id": "s02",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Onde fica? y el artículo",
+      "body": "Para preguntar por un lugar usamos «onde fica?» y el lugar con su artículo: onde fica a farmácia? onde fica a padaria? A farmácia, a padaria y a rua son femeninas y llevan «a»."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "Onde fica?",
+      "pt": "¿Dónde queda?",
+      "note": "«Fica» significa queda y se usa para lugar fijo."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "A farmácia",
+      "pt": "La farmacia"
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "A padaria",
+      "pt": "La panadería"
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "A rua",
+      "pt": "La calle"
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "Fica perto",
+      "pt": "Queda cerca"
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "Fica longe",
+      "pt": "Queda lejos"
+    },
+    {
+      "id": "s09",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "La «r» inicial de «rua»",
+      "body": "La r al inicio de palabra, como en «rua», es fuerte: no es el sonido suave de la r de «caro». En muchas regiones del Brasil sale como un soplo en la garganta."
+    },
+    {
+      "id": "s10",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Mateo",
+          "target": "Com licença, onde fica a farmácia?",
+          "pt": "Disculpa, ¿dónde queda la farmacia?"
+        },
+        {
+          "speaker": "Ana",
+          "target": "A farmácia fica perto da padaria.",
+          "pt": "La farmacia queda cerca de la panadería."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "A padaria fica longe?",
+          "pt": "¿La panadería queda lejos?"
+        },
+        {
+          "speaker": "Ana",
+          "target": "Não, fica perto.",
+          "pt": "No, queda cerca."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Obrigado!",
+          "pt": "¡Gracias!"
+        },
+        {
+          "speaker": "Ana",
+          "target": "De nada!",
+          "pt": "¡De nada!"
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "type": "listen",
+      "target": "Onde fica a padaria?",
+      "prompt": "¿Qué pregunta la persona?",
+      "options": [
+        {
+          "id": "a",
+          "text": "¿Dónde queda la panadería?"
+        },
+        {
+          "id": "b",
+          "text": "¿Dónde queda la farmacia?"
+        },
+        {
+          "id": "c",
+          "text": "¿La panadería queda lejos?"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Presta atención al lugar que se menciona después de «a».",
+      "explain": "«Onde fica a padaria?» pregunta dónde queda la panadería."
+    },
+    {
+      "id": "s12",
+      "type": "choose",
+      "prompt": "Quieres saber dónde queda la panadería. ¿Qué preguntas?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A padaria fica longe?"
+        },
+        {
+          "id": "b",
+          "text": "Onde fica a padaria?"
+        },
+        {
+          "id": "c",
+          "text": "Com licença, a padaria fica perto?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Fíjate en la palabra que pregunta por el lugar.",
+      "explain": "«Onde fica a padaria?» pregunta dónde queda la panadería."
+    },
+    {
+      "id": "s13",
+      "type": "order",
+      "pt": "¿Dónde queda la farmacia?",
+      "tokens": [
+        "fica",
+        "farmácia",
+        "Onde",
+        "a",
+        "A",
+        "onde"
+      ],
+      "answers": [
+        [
+          "Onde",
+          "fica",
+          "a",
+          "farmácia"
+        ],
+        [
+          "Onde",
+          "a",
+          "farmácia",
+          "fica"
+        ],
+        [
+          "A",
+          "farmácia",
+          "fica",
+          "onde"
+        ]
+      ],
+      "hint": "Empieza con la palabra que pregunta el lugar.",
+      "explain": "«Onde fica?» se usa con el lugar y su artículo: a farmácia."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Com licença, onde fica a farmácia?",
+      "pt": "Disculpa, ¿dónde queda la farmacia?",
+      "hint": "Empieza con «Com licença» y mantén un tono de pregunta; las preguntas con «onde» no necesitan subir al final.",
+      "explain": "«Onde fica?» pregunta dónde queda un lugar; «com licença» abre la pregunta con cortesía."
+    }
+  ]
+}

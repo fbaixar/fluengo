@@ -1,0 +1,335 @@
+{
+  "id": "pt-BR-pre-a1-u02-l04",
+  "unitId": "pt-BR-pre-a1-u02",
+  "order": 4,
+  "title": "Revisión · Sábado en el barrio",
+  "goal": "Resuelve pedidos y pagos en una mañana de sábado.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-BR-v022",
+      "target": "Bom dia",
+      "pt": "Buenos días",
+      "example": "Bom dia! Um café com leite, por favor.",
+      "examplePt": "¡Buenos días! Un café con leche, por favor."
+    },
+    {
+      "id": "pt-BR-v023",
+      "target": "Pão de queijo",
+      "pt": "Pan de queso",
+      "example": "Um pão de queijo, por favor.",
+      "examplePt": "Un pan de queso, por favor."
+    },
+    {
+      "id": "pt-BR-v024",
+      "target": "Café com leite",
+      "pt": "Café con leche",
+      "example": "Um café com leite, por favor.",
+      "examplePt": "Un café con leche, por favor."
+    },
+    {
+      "id": "pt-BR-v029",
+      "target": "Quanto custa?",
+      "pt": "¿Cuánto cuesta?",
+      "example": "Quanto custa o café?",
+      "examplePt": "¿Cuánto cuesta el café?"
+    },
+    {
+      "id": "pt-BR-v031",
+      "target": "Um quilo de tomate",
+      "pt": "Un kilo de tomate",
+      "example": "Um quilo de tomate, por favor.",
+      "examplePt": "Un kilo de tomate, por favor."
+    },
+    {
+      "id": "pt-BR-v036",
+      "target": "No cartão",
+      "pt": "Con tarjeta",
+      "example": "No cartão, por favor.",
+      "examplePt": "Con tarjeta, por favor."
+    },
+    {
+      "id": "pt-BR-v037",
+      "target": "Um barulho esquisito",
+      "pt": "Un ruido raro",
+      "example": "O carro está com um barulho esquisito.",
+      "examplePt": "El carro tiene un ruido raro."
+    },
+    {
+      "id": "pt-BR-v041",
+      "target": "Amanhã de manhã",
+      "pt": "Mañana por la mañana",
+      "example": "Amanhã de manhã, por favor.",
+      "examplePt": "Mañana por la mañana, por favor."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Mateo",
+          "target": "Bom dia! Um pão de queijo e um café com leite, por favor.",
+          "pt": "¡Buenos días! Un pan de queso y un café con leche, por favor."
+        },
+        {
+          "speaker": "Lúcia",
+          "target": "Bom dia! Com açúcar?",
+          "pt": "¡Buenos días! ¿Con azúcar?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Sem açúcar, por favor.",
+          "pt": "Sin azúcar, por favor."
+        },
+        {
+          "speaker": "Lúcia",
+          "target": "Um pão de queijo e um café com leite sem açúcar.",
+          "pt": "Un pan de queso y un café con leche sin azúcar."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "No cartão, por favor.",
+          "pt": "Con tarjeta, por favor."
+        },
+        {
+          "speaker": "Lúcia",
+          "target": "Tudo bem.",
+          "pt": "Está bien."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Obrigado! Até logo!",
+          "pt": "¡Gracias! ¡Hasta luego!"
+        },
+        {
+          "speaker": "Lúcia",
+          "target": "De nada! Até logo!",
+          "pt": "¡De nada! ¡Hasta luego!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Amanhã de manhã o carro já fica pronto.",
+      "prompt": "¿Cuándo estará listo el carro?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mañana por la noche"
+        },
+        {
+          "id": "b",
+          "text": "Hoy"
+        },
+        {
+          "id": "c",
+          "text": "Mañana por la mañana"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Escucha las dos primeras palabras: indican cuándo.",
+      "explain": "«Amanhã de manhã» es mañana por la mañana."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "En la panadería, pides un café con leche sin azúcar. ¿Qué dices?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Um café com leite, por favor."
+        },
+        {
+          "id": "b",
+          "text": "Um café sem leite, por favor."
+        },
+        {
+          "id": "c",
+          "text": "Um café com leite sem açúcar, por favor."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Piensa en cómo se dice «sin azúcar» en portugués.",
+      "explain": "«Sem açúcar» significa sin azúcar."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "¿Qué significa «um barulho esquisito»?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Un ruido raro"
+        },
+        {
+          "id": "b",
+          "text": "Un ruido delicioso"
+        },
+        {
+          "id": "c",
+          "text": "Un barullo de gente"
+        }
+      ],
+      "answerId": "a",
+      "hint": "«Esquisito» no es exquisito.",
+      "explain": "«Esquisito» significa raro o extraño; «barulho» es ruido."
+    },
+    {
+      "id": "s05",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Pão de queijo",
+          "pt": "Pan de queso"
+        },
+        {
+          "target": "Café com leite",
+          "pt": "Café con leche"
+        },
+        {
+          "target": "Um quilo de tomate",
+          "pt": "Un kilo de tomate"
+        },
+        {
+          "target": "No cartão",
+          "pt": "Con tarjeta"
+        },
+        {
+          "target": "Amanhã de manhã",
+          "pt": "Mañana por la mañana"
+        }
+      ],
+      "hint": "Asocia cada expresión con su significado.",
+      "explain": "«No cartão» es con tarjeta y «amanhã de manhã» es mañana por la mañana."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Um barulho esquisito",
+      "pt": "Un ruido raro",
+      "note": "Recuerda: «esquisito» es raro o extraño."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Escribe en portugués: «Un kilo de tomate, por favor».",
+      "accepted": [
+        "Um quilo de tomate, por favor.",
+        "Um quilo de tomate, por favor",
+        "Um quilo de tomates, por favor.",
+        "Um quilo de tomates, por favor",
+        "Por favor, um quilo de tomate.",
+        "Por favor, um quilo de tomate",
+        "Por favor, um quilo de tomates.",
+        "Por favor, um quilo de tomates",
+        "Me vê um quilo de tomate, por favor.",
+        "Me vê um quilo de tomate, por favor",
+        "Me dá um quilo de tomate, por favor.",
+        "Me dá um quilo de tomate, por favor",
+        "Quero um quilo de tomate, por favor.",
+        "Quero um quilo de tomate, por favor"
+      ],
+      "hint": "Expresa la cantidad con de y termina con cortesía.",
+      "explain": "Después de la cantidad se usa «de»: um quilo de tomate."
+    },
+    {
+      "id": "s08",
+      "type": "order",
+      "pt": "¿Cuánto cuesta el café con leche?",
+      "tokens": [
+        "café",
+        "custa",
+        "Quanto",
+        "leite",
+        "com",
+        "o",
+        "O",
+        "quanto"
+      ],
+      "answers": [
+        [
+          "Quanto",
+          "custa",
+          "o",
+          "café",
+          "com",
+          "leite"
+        ],
+        [
+          "O",
+          "café",
+          "com",
+          "leite",
+          "quanto",
+          "custa"
+        ]
+      ],
+      "hint": "Empieza por la palabra que pide el precio y sigue con el verbo.",
+      "explain": "Después de «quanto custa» va el artículo y el producto."
+    },
+    {
+      "id": "s09",
+      "type": "speak",
+      "target": "Um pão de queijo e um café com leite, por favor.",
+      "pt": "Un pan de queso y un café con leche, por favor.",
+      "hint": "Marca la nasalidad de «um» y «pão» y enlaza «café com leite».",
+      "explain": "«Pão» lleva «ão» nasal; «um» y «com» también suenan nasales."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Repaso de sonidos de la unidad",
+      "body": "La «ão» de «pão» y «não» es nasal. La nh de «dinheiro» y «amanhã» suena como ñ. La lh de «barulho» se hace con la lengua ancha en el paladar, como un «li» rápido. La o final de «quilo» suena como u."
+    },
+    {
+      "id": "s11",
+      "type": "listen",
+      "target": "Quanto custa o quilo de tomate?",
+      "prompt": "¿Qué pregunta el cliente?",
+      "options": [
+        {
+          "id": "a",
+          "text": "¿Cuánto cuesta el kilo de tomate?"
+        },
+        {
+          "id": "b",
+          "text": "¿Cuánto cuesta medio kilo de banano?"
+        },
+        {
+          "id": "c",
+          "text": "¿Dónde está la plaza de mercado?"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Presta atención a la primera palabra y a la cantidad que se menciona.",
+      "explain": "«Quilo de tomate» es kilo de tomate."
+    },
+    {
+      "id": "s12",
+      "type": "choose",
+      "prompt": "Quieres pagar con tarjeta. ¿Qué dices?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Em dinheiro, por favor."
+        },
+        {
+          "id": "b",
+          "text": "No cartão, por favor."
+        },
+        {
+          "id": "c",
+          "text": "Sem açúcar, por favor."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Recuerda la palabra portuguesa para «tarjeta».",
+      "explain": "«No cartão» significa con tarjeta."
+    }
+  ]
+}

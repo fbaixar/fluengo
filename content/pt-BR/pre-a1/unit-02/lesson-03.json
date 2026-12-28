@@ -1,0 +1,240 @@
+{
+  "id": "pt-BR-pre-a1-u02-l03",
+  "unitId": "pt-BR-pre-a1-u02",
+  "order": 3,
+  "title": "Un ruido raro",
+  "goal": "Describe un problema del carro y coordina la revisión en el taller.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-BR-v037",
+      "target": "Um barulho esquisito",
+      "pt": "Un ruido raro",
+      "example": "O carro está com um barulho esquisito.",
+      "examplePt": "El carro tiene un ruido raro."
+    },
+    {
+      "id": "pt-BR-v038",
+      "target": "A oficina",
+      "pt": "El taller (mecánico)",
+      "example": "O carro está na oficina.",
+      "examplePt": "El carro está en el taller."
+    },
+    {
+      "id": "pt-BR-v040",
+      "target": "Pode olhar?",
+      "pt": "¿Puedes revisar?",
+      "example": "Você pode olhar o carro?",
+      "examplePt": "¿Puedes revisar el carro?"
+    },
+    {
+      "id": "pt-BR-v041",
+      "target": "Amanhã de manhã",
+      "pt": "Mañana por la mañana",
+      "example": "Amanhã de manhã, por favor.",
+      "examplePt": "Mañana por la mañana, por favor."
+    },
+    {
+      "id": "pt-BR-v044",
+      "target": "Já",
+      "pt": "Ya",
+      "example": "O carro já está na oficina.",
+      "examplePt": "El carro ya está en el taller."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Um barulho esquisito",
+      "pt": "Un ruido raro",
+      "note": "«Esquisito» significa raro o extraño, no exquisito. «Barulho» es ruido."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "A oficina",
+      "pt": "El taller (mecánico)",
+      "note": "En portugués, «oficina» es el taller de reparaciones; el despacho es «escritório». El mecánico es «o mecânico»."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "Pode olhar?",
+      "pt": "¿Puedes revisar?",
+      "note": "Aquí «olhar» significa revisar o echar un vistazo. «Sem problema» es sin problema y «de nada» responde a «obrigado»."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "Amanhã de manhã",
+      "pt": "Mañana por la mañana",
+      "note": "«Amanhã» es el día siguiente; «de manhã» es la parte de la mañana. «Pronto» significa listo; en español «pronto» es dentro de poco: o carro fica pronto."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Já",
+      "pt": "Ya",
+      "note": "Suele ir antes del verbo: o carro já está na oficina."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "falso-cognato",
+      "title": "Esquisito, oficina y la «j» de «já»",
+      "body": "«Esquisito» es raro o extraño, no exquisito. «Oficina» es taller; «escritório» es despacho. La j de «já» suena como la j francesa, no como la j española."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "La «nh» y la «ã» de «amanhã»",
+      "body": "En «amanhã», la nh suena como la ñ: «amañã». La ã final es nasal. «Amanhã» es el día siguiente; «de manhã» es la mañana del día."
+    },
+    {
+      "id": "s08",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "João",
+          "target": "Bom dia! Sou o mecânico.",
+          "pt": "¡Buenos días! Soy el mecánico."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Bom dia! O carro está com um barulho esquisito. Pode olhar?",
+          "pt": "¡Buenos días! El carro tiene un ruido raro. ¿Puedes revisar?"
+        },
+        {
+          "speaker": "João",
+          "target": "Sem problema. Amanhã de manhã o carro já fica pronto.",
+          "pt": "Sin problema. Mañana por la mañana el carro ya queda listo."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Está bom. Obrigado!",
+          "pt": "Está bien. ¡Gracias!"
+        },
+        {
+          "speaker": "João",
+          "target": "De nada!",
+          "pt": "¡De nada!"
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Amanhã de manhã o carro já fica pronto.",
+      "prompt": "¿Cuándo estará listo el carro?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hoy por la tarde"
+        },
+        {
+          "id": "b",
+          "text": "Mañana por la mañana"
+        },
+        {
+          "id": "c",
+          "text": "Mañana por la noche"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Escucha el inicio de la frase: dice el día y la parte del día.",
+      "explain": "«Amanhã de manhã» es mañana por la mañana."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "En el taller, el mecánico dice: «O carro já fica pronto.» ¿Qué significa?",
+      "options": [
+        {
+          "id": "a",
+          "text": "El carro ya queda listo"
+        },
+        {
+          "id": "b",
+          "text": "El carro ya llega pronto"
+        },
+        {
+          "id": "c",
+          "text": "El carro ya está limpio"
+        }
+      ],
+      "answerId": "a",
+      "hint": "En español «pronto» es dentro de poco; fíjate en qué significa aquí.",
+      "explain": "En español «pronto» significa dentro de poco, en breve; en portugués significa listo. «O carro já fica pronto» es que el carro ya queda listo."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "Escribe en portugués: «¿Puedes revisar el carro?».",
+      "accepted": [
+        "Pode olhar o carro?",
+        "Você pode olhar o carro?",
+        "Pode olhar o carro, por favor?",
+        "Você pode olhar o carro, por favor?",
+        "Pode dar uma olhada no carro?",
+        "Você pode dar uma olhada no carro?",
+        "Pode revisar o carro?",
+        "Você pode revisar o carro?",
+        "Pode revisar o carro, por favor?",
+        "Você pode revisar o carro, por favor?",
+        "Dá para olhar o carro?",
+        "Você pode dar uma olhada no carro, por favor?",
+        "Poderia olhar o carro?",
+        "Você poderia olhar o carro?",
+        "Poderia dar uma olhada no carro?",
+        "Você poderia dar uma olhada no carro?",
+        "Poderia revisar o carro?",
+        "Você poderia revisar o carro?",
+        "Pode olhar o meu carro?",
+        "Você pode olhar o meu carro?",
+        "Pode olhar o carro para mim?",
+        "Você pode olhar o carro para mim?"
+      ],
+      "hint": "Usa el verbo poder en presente y un infinitivo para revisar.",
+      "explain": "«Pode olhar?» sirve para pedir que alguien revise algo."
+    },
+    {
+      "id": "s12",
+      "type": "speak",
+      "target": "Um barulho esquisito? Sem problema.",
+      "pt": "¿Un ruido raro? Sin problema.",
+      "hint": "En «barulho», la lh lleva la lengua ancha contra el paladar, como un «li» rápido en una sola sílaba: «barúlio».",
+      "explain": "La lh de «barulho» se hace con la lengua en el paladar, no como y; «sem problema» tranquiliza a la otra persona."
+    },
+    {
+      "id": "s13",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Um barulho esquisito",
+          "pt": "Un ruido raro"
+        },
+        {
+          "target": "A oficina",
+          "pt": "El taller"
+        },
+        {
+          "target": "Pode olhar?",
+          "pt": "¿Puedes revisar?"
+        },
+        {
+          "target": "Amanhã de manhã",
+          "pt": "Mañana por la mañana"
+        },
+        {
+          "target": "Já",
+          "pt": "Ya"
+        }
+      ],
+      "hint": "Relaciona cada expresión con su significado.",
+      "explain": "«Oficina» es taller y «amanhã de manhã» es mañana por la mañana."
+    }
+  ]
+}

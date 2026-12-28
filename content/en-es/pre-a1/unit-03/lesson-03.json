@@ -1,0 +1,267 @@
+{
+  "id": "en-es-pre-a1-u03-l03",
+  "unitId": "en-es-pre-a1-u03",
+  "order": 3,
+  "title": "Edad y nombre deletreado",
+  "goal": "Decir tu edad y pedir que deletreen.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-es-how-old-are-you",
+      "target": "how old are you?",
+      "pt": "¿cuántos años tienes?",
+      "example": "Hi! How old are you?",
+      "examplePt": "¡Hola! ¿Cuántos años tienes?"
+    },
+    {
+      "id": "en-es-years-old",
+      "target": "years old",
+      "pt": "años (de edad)",
+      "example": "I'm twenty years old.",
+      "examplePt": "Tengo veinte años."
+    },
+    {
+      "id": "en-es-eleven",
+      "target": "eleven",
+      "pt": "once",
+      "example": "Ten, eleven.",
+      "examplePt": "Diez, once."
+    },
+    {
+      "id": "en-es-twelve",
+      "target": "twelve",
+      "pt": "doce",
+      "example": "Eleven, twelve.",
+      "examplePt": "Once, doce."
+    },
+    {
+      "id": "en-es-twenty",
+      "target": "twenty",
+      "pt": "veinte",
+      "example": "I'm twenty.",
+      "examplePt": "Tengo veinte años."
+    },
+    {
+      "id": "en-es-how-do-you-spell-it",
+      "target": "how do you spell it?",
+      "pt": "¿cómo se deletrea?",
+      "example": "— My name is Sara. — How do you spell it?",
+      "examplePt": "— Me llamo Sara. — ¿Cómo se deletrea?"
+    },
+    {
+      "id": "en-es-again",
+      "target": "again",
+      "pt": "otra vez, de nuevo",
+      "example": "Again, please.",
+      "examplePt": "Otra vez, por favor."
+    },
+    {
+      "id": "en-es-please",
+      "target": "please",
+      "pt": "por favor",
+      "example": "Your phone number, please.",
+      "examplePt": "Tu número de teléfono, por favor."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "How old are you?",
+      "pt": "¿Cuántos años tienes?",
+      "note": "Es la pregunta de la edad. Entre adultos que apenas se conocen puede sonar muy personal."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "I'm twenty years old.",
+      "pt": "Tengo veinte años.",
+      "note": "También se dice solo “I'm twenty”."
+    },
+    {
+      "id": "s03",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "La edad con “I'm”",
+      "body": "En español dices “tengo veinte años”. En inglés, la edad usa el verbo “be”: “I'm twenty”. No digas “I have twenty years”."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "Ten, eleven, twelve.",
+      "pt": "Diez, once, doce."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "How do you spell it?",
+      "pt": "¿Cómo se deletrea?",
+      "note": "Se usa después de oír un nombre que no sabes escribir. El inglés necesita el auxiliar “do”: “How do you spell it?”. No agregues “e” delante de la “s” de “spell”: di “spell”, no “espel”."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Las letras A, E, I",
+      "body": "El nombre de las letras cambia: “A” suena “éi”, “E” suena “i” y “I” suena “ái”. Cuidado: el sonido “i” corresponde a la letra E."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "Again, please.",
+      "pt": "Otra vez, por favor.",
+      "note": "Pide a la persona que repita."
+    },
+    {
+      "id": "s08",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Luis",
+          "target": "Hi! What's your name?",
+          "pt": "¡Hola! ¿Cómo te llamas?"
+        },
+        {
+          "speaker": "Eli",
+          "target": "I'm Eli.",
+          "pt": "Soy Eli."
+        },
+        {
+          "speaker": "Luis",
+          "target": "How do you spell it?",
+          "pt": "¿Cómo se deletrea?"
+        },
+        {
+          "speaker": "Eli",
+          "target": "E, L, I.",
+          "pt": "E, L, I."
+        },
+        {
+          "speaker": "Luis",
+          "target": "Again, please.",
+          "pt": "Otra vez, por favor."
+        },
+        {
+          "speaker": "Eli",
+          "target": "E, L, I.",
+          "pt": "E, L, I."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "E, I, E.",
+      "prompt": "¿Qué letras escuchaste?",
+      "options": [
+        {
+          "id": "a",
+          "text": "E, I, E"
+        },
+        {
+          "id": "b",
+          "text": "I, E, E"
+        },
+        {
+          "id": "c",
+          "text": "E, E, I"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Fíjate en el orden de los sonidos.",
+      "explain": "Escuchaste E (“i”), I (“ái”) y E (“i”) otra vez."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "No entendiste un número y quieres oírlo otra vez. ¿Qué dices?",
+      "options": [
+        {
+          "id": "a",
+          "text": "How old are you?"
+        },
+        {
+          "id": "b",
+          "text": "No, thanks."
+        },
+        {
+          "id": "c",
+          "text": "Again, please."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Piensa en lo que quieres que la persona haga.",
+      "explain": "“Again” es “otra vez” y “please” hace más amable el pedido."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "¿Cuántos años tienes?",
+      "tokens": [
+        "you",
+        "old",
+        "how",
+        "are"
+      ],
+      "answers": [
+        ["how", "old", "are", "you"]
+      ],
+      "hint": "Piensa en cómo se pregunta la edad en inglés. El verbo va antes del sujeto.",
+      "explain": "“How old” va junto al comienzo; después van “are you”."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Tengo veinte años.",
+      "accepted": [
+        "I'm twenty.",
+        "I am twenty.",
+        "I'm twenty years old.",
+        "I am twenty years old.",
+        "I'm 20.",
+        "I am 20.",
+        "I'm 20 years old.",
+        "I am 20 years old."
+      ],
+      "hint": "En inglés, la edad no usa el verbo “tener”.",
+      "explain": "Usa “I'm” y el número. “Years old” es opcional."
+    },
+    {
+      "id": "s13",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "eleven",
+          "pt": "once"
+        },
+        {
+          "target": "twelve",
+          "pt": "doce"
+        },
+        {
+          "target": "twenty",
+          "pt": "veinte"
+        },
+        {
+          "target": "again",
+          "pt": "otra vez"
+        },
+        {
+          "target": "please",
+          "pt": "por favor"
+        }
+      ],
+      "hint": "Separa primero los números de las otras expresiones.",
+      "explain": "“Eleven” es 11, “twelve” es 12 y “twenty” es 20."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "How do you spell it?",
+      "pt": "¿Cómo se deletrea?",
+      "hint": "Di la frase completa, sin pausa entre las palabras.",
+      "explain": "Esta pregunta evita errores al anotar un nombre."
+    }
+  ]
+}

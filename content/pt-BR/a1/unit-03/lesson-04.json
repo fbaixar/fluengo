@@ -1,0 +1,301 @@
+{
+  "id": "pt-BR-a1-u03-l04",
+  "unitId": "pt-BR-a1-u03",
+  "order": 4,
+  "title": "Revisión · Día de trabajo y estudio",
+  "goal": "Organiza un día de trabajo y de estudio.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-BR-v137",
+      "target": "Acordo cedo",
+      "pt": "Me despierto temprano",
+      "example": "Acordo cedo na segunda-feira.",
+      "examplePt": "Me despierto temprano el lunes."
+    },
+    {
+      "id": "pt-BR-v139",
+      "target": "Tenho reunião",
+      "pt": "Tengo reunión",
+      "example": "Tenho reunião às nove.",
+      "examplePt": "Tengo reunión a las nueve."
+    },
+    {
+      "id": "pt-BR-v144",
+      "target": "Gosto de",
+      "pt": "Me gusta",
+      "example": "Gosto do meu trabalho.",
+      "examplePt": "Me gusta mi trabajo."
+    },
+    {
+      "id": "pt-BR-v147",
+      "target": "Trabalho em equipe",
+      "pt": "Trabajo en equipo",
+      "example": "Gosto de trabalho em equipe.",
+      "examplePt": "Me gusta el trabajo en equipo."
+    },
+    {
+      "id": "pt-BR-v148",
+      "target": "Atendo clientes",
+      "pt": "Atiendo clientes",
+      "example": "Atendo clientes no escritório.",
+      "examplePt": "Atiendo clientes en la oficina."
+    },
+    {
+      "id": "pt-BR-v151",
+      "target": "A aula",
+      "pt": "La clase",
+      "example": "A aula é às nove na faculdade.",
+      "examplePt": "La clase es a las nueve en la universidad."
+    },
+    {
+      "id": "pt-BR-v152",
+      "target": "A prova",
+      "pt": "El examen",
+      "example": "A prova é na sexta-feira.",
+      "examplePt": "El examen es el viernes."
+    },
+    {
+      "id": "pt-BR-v154",
+      "target": "O prazo",
+      "pt": "El plazo",
+      "example": "O prazo é na sexta-feira.",
+      "examplePt": "El plazo es el viernes."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Lívia",
+          "target": "Mateo, você tem reunião hoje?",
+          "pt": "Mateo, ¿tienes reunión hoy?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Tenho. Reunião às nove e aula à noite.",
+          "pt": "Sí. Reunión a las nueve y clase en la noche."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "E a prova?",
+          "pt": "¿Y el examen?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "A prova é na sexta-feira. O prazo do trabalho em grupo é na sexta-feira também.",
+          "pt": "El examen es el viernes. El plazo del trabajo en grupo es el viernes también."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Gosto de trabalho em equipe.",
+          "pt": "Me gusta el trabajo en equipo."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Eu também. Atendo clientes e gosto do meu trabalho.",
+          "pt": "Yo también. Atiendo clientes y me gusta mi trabajo."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Até logo!",
+          "pt": "¡Hasta luego!"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Até logo!",
+          "pt": "¡Hasta luego!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Tenho reunião às nove.",
+      "prompt": "¿Qué tiene a las nueve?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Una reunión"
+        },
+        {
+          "id": "b",
+          "text": "Una clase"
+        },
+        {
+          "id": "c",
+          "text": "Un examen"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha la palabra que sigue a «tenho».",
+      "explain": "«Tenho reunião» es tengo reunión."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Te gusta el trabajo en equipo. ¿Qué dices?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Não gosto de trabalho em equipe."
+        },
+        {
+          "id": "b",
+          "text": "Gosto de trabalho em equipe."
+        },
+        {
+          "id": "c",
+          "text": "Prefiro trabalho em equipe."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Fíjate en la expresión de gusto.",
+      "explain": "«Gosto de trabalho em equipe» es me gusta el trabajo en equipo."
+    },
+    {
+      "id": "s04",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Acordo cedo",
+          "pt": "Me despierto temprano"
+        },
+        {
+          "target": "Tenho reunião",
+          "pt": "Tengo reunión"
+        },
+        {
+          "target": "A aula",
+          "pt": "La clase"
+        },
+        {
+          "target": "A prova",
+          "pt": "El examen"
+        },
+        {
+          "target": "O prazo",
+          "pt": "El plazo"
+        }
+      ],
+      "hint": "Relaciona cada expresión con su significado.",
+      "explain": "«A prova» es el examen y «o prazo» es el plazo."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "A aula",
+      "pt": "La clase",
+      "note": "Recuerda: «a aula» es la clase; el salón es «a sala de aula»."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "Tengo reunión a las nueve.",
+      "tokens": [
+        "nove",
+        "reunião",
+        "Tenho",
+        "às",
+        "Às",
+        "tenho"
+      ],
+      "answers": [
+        [
+          "Tenho",
+          "reunião",
+          "às",
+          "nove"
+        ],
+        [
+          "Às",
+          "nove",
+          "tenho",
+          "reunião"
+        ]
+      ],
+      "hint": "Empieza por la acción y termina por la hora.",
+      "explain": "«Tenho reunião às nove» es tengo reunión a las nueve."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Escribe en portugués: «Hoy estudio en la noche».",
+      "accepted": [
+        "Hoje estudo à noite.",
+        "Hoje eu estudo à noite.",
+        "Hoje à noite estudo.",
+        "Hoje à noite eu estudo.",
+        "Estudo hoje à noite.",
+        "Estudo hoje à noite",
+        "Eu estudo hoje à noite.",
+        "Eu estudo hoje à noite"
+      ],
+      "hint": "Empieza por el día; la parte del día lleva «à».",
+      "explain": "«Hoje» es hoy; «estudo à noite» es estudio en la noche."
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "La profesora anuncia la fecha del examen. ¿Qué dice?",
+      "options": [
+        {
+          "id": "a",
+          "text": "As tarefas são às nove."
+        },
+        {
+          "id": "b",
+          "text": "A bolsa de estudos é na sexta-feira."
+        },
+        {
+          "id": "c",
+          "text": "A prova é na sexta-feira."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Busca la palabra que corresponde a «examen».",
+      "explain": "«A prova» es el examen; «na sexta-feira» es el viernes."
+    },
+    {
+      "id": "s09",
+      "type": "speak",
+      "target": "Hoje tenho reunião às nove e aula à noite.",
+      "pt": "Hoy tengo reunión a las nueve y clase en la noche.",
+      "hint": "Haz que la j de «hoje» suene como la j francesa y pronuncia la o final de «tenho» como u.",
+      "explain": "«Hoje» suena con j francesa; la o final de «tenho» suena como u."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "falso-cognato",
+      "title": "Repaso de trabajo y estudio",
+      "body": "«Acordo» es me despierto, no me acuerdo. «A aula» es la clase; «prova» es examen; «prazo» es plazo. En «hoje», la j suena como la j francesa; en «trabalho», la lh lleva la lengua al paladar."
+    },
+    {
+      "id": "s11",
+      "type": "listen",
+      "target": "A prova é na sexta-feira.",
+      "prompt": "¿Cuándo es el examen?",
+      "options": [
+        {
+          "id": "a",
+          "text": "El viernes"
+        },
+        {
+          "id": "b",
+          "text": "El lunes"
+        },
+        {
+          "id": "c",
+          "text": "El miércoles"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha el día que sigue a «na».",
+      "explain": "«Sexta-feira» es viernes."
+    }
+  ]
+}
