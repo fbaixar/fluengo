@@ -427,8 +427,12 @@ export function createGuestStore(
       return { xpAwarded, totalXp: totals(ledger()).xp };
     },
 
-    completedLessonIds: () => [
-      ...new Set(ledger().flatMap((e) => (e.kind === 'lesson' ? [e.lessonId] : []))),
+    completedLessonIds: (course?: CourseId) => [
+      ...new Set(
+        ledger().flatMap((e) =>
+          e.kind === 'lesson' && (course === undefined || e.course === course) ? [e.lessonId] : [],
+        ),
+      ),
     ],
     xp: () => totals(ledger()).xp,
     ledger: (): readonly LedgerEntry[] => ledger(),

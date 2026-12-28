@@ -1,6 +1,7 @@
 // Uma lição do começo ao fim. As regras (pista, explicação, reforço, retomada) são de learning;
 // o que é feito vai para a fonte de quem estuda; a lição em andamento fica no aparelho.
 import type { Answer, CourseDetail, Lesson } from '@fluengo/contracts';
+import { audienceHtmlLang } from '../language/course.ts';
 import {
   currentStep,
   gradeStep,
@@ -12,7 +13,6 @@ import {
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router';
 import { guestSource, type Source } from '../data/source.ts';
-import { courseName } from '../pages/levels.ts';
 import type { GuestStore } from '../storage/guest.ts';
 import { HeaderControls } from '../ui/HeaderControls.tsx';
 import { Icon } from '../ui/Icon.tsx';
@@ -40,6 +40,7 @@ export function LessonPlayer({
   record = guestSource(store),
 }: Props) {
   const course = detail.course.id;
+  const courseInfo = detail.course;
   const [session, setSession] = useState(() =>
     resumeSession(lesson, version, store.session(lesson.id)),
   );
@@ -105,8 +106,8 @@ export function LessonPlayer({
   const lessons = detail.units.flatMap((unit) => unit.lessons);
   const following = lessons[lessons.findIndex((item) => item.id === lesson.id) + 1];
   const kicker = (
-    <small>
-      {courseName[course]} · {lesson.title}
+    <small lang={audienceHtmlLang(detail.course)}>
+      {detail.course.title} · {lesson.title}
     </small>
   );
   const finished = !feedback && !step;
@@ -152,7 +153,7 @@ export function LessonPlayer({
         <FeedbackScreen
           key={screen}
           step={step!}
-          course={course}
+          course={courseInfo}
           feedback={feedback.kind}
           kicker={kicker}
           guard={guard}
@@ -162,7 +163,7 @@ export function LessonPlayer({
         <StepScreen
           key={screen}
           step={step!}
-          course={course}
+          course={courseInfo}
           kicker={kicker}
           focus={screen > 0 || arrived}
           guard={guard}

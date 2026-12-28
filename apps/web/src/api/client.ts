@@ -4,6 +4,7 @@ import {
   apiRoutes,
   type CourseId,
   type ErrorCode,
+  type LearnerLocale,
   type LoginRequest,
   type PlacementAnswerRequest,
   type RegistrationConfirm,
@@ -98,7 +99,7 @@ export function createApi(send: typeof fetch = (...args) => fetch(...args)) {
   const r = apiRoutes;
   type Command = { eventId: string; occurredAt: string };
   return {
-    courses: () => call(r.courses),
+    courses: (from?: LearnerLocale) => call(r.courses, from ? { query: { from } } : {}),
     course: (id: string) => call(r.course, { id }),
     lesson: (id: string) => call(r.lesson, { id }),
     stories: (course: CourseId) => call(r.stories, { id: course }),

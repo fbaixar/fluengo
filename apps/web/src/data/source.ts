@@ -59,7 +59,7 @@ export function guestSource(store: GuestStore): Source {
     feed: async (itemId) => store.feed(itemId),
     wear: async (category, itemId) => store.wear(category, itemId),
     rename: async (name) => store.rename(name),
-    completedLessonIds: async () => store.completedLessonIds(),
+    completedLessonIds: async (course) => store.completedLessonIds(course),
     summary: async (detail) => store.summary(detail),
     saveWeeklyGoal: async (course, days) => store.setWeeklyGoal(course, days),
     words: async (course) =>

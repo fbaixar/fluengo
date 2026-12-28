@@ -2,6 +2,7 @@
 import { lazy, Suspense, type ComponentType } from 'react';
 import { Route, Routes, useLocation } from 'react-router';
 import { SessionProvider } from './data/session.tsx';
+import { LanguageGate, LanguageProvider } from './language/LanguageProvider.tsx';
 import { Page } from './ui/Page.tsx';
 import { Failure } from './ui/States.tsx';
 
@@ -17,6 +18,7 @@ const Home = screen(() => import('./pages/Home.tsx'), 'Home');
 const Languages = screen(() => import('./pages/Languages.tsx'), 'Languages');
 const Course = screen(() => import('./pages/Course.tsx'), 'Course');
 const LessonPage = screen(() => import('./pages/Lesson.tsx'), 'LessonPage');
+const LessonAliasPage = screen(() => import('./pages/Lesson.tsx'), 'LessonAliasPage');
 const Practice = lazy(() => import('./pages/Practice.tsx'));
 const Review = lazy(() => import('./pages/Review.tsx'));
 const Game = lazy(() => import('./pages/Game.tsx'));
@@ -45,35 +47,43 @@ export function App() {
   const { pathname } = useLocation();
   return (
     <SessionProvider>
-      <Suspense fallback={<Waiting />}>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/idiomas" element={<Languages />} />
-          <Route path="/curso/:courseId" element={<Course key={pathname} />} />
-          <Route path="/curso/:courseId/licao/:lessonId" element={<LessonPage key={pathname} />} />
-          <Route path="/nivel/:courseId" element={<Placement key={pathname} />} />
-          <Route path="/praticar" element={<Practice />} />
-          <Route path="/praticar/revisao" element={<Review />} />
-          <Route path="/praticar/jogo" element={<Game />} />
-          <Route path="/historias" element={<StoriesPage />} />
-          <Route path="/historias/:storyId" element={<StoryPage key={pathname} />} />
-          <Route path="/ninho" element={<NestPage />} />
-          <Route path="/ninho/loja" element={<ShopPage />} />
-          <Route path="/perfil" element={<ProfilePage />} />
-          <Route path="/perfil/:section" element={<AccountPage key={pathname} />} />
-          <Route path="/entrar" element={<LoginPage />} />
-          <Route path="/criar-conta" element={<RegisterPage />} />
-          <Route path="/recuperar-senha" element={<ResetPage />} />
-          <Route
-            path="*"
-            element={
-              <Page narrow nav={false}>
-                <Failure kind="not-found" />
-              </Page>
-            }
-          />
-        </Routes>
-      </Suspense>
+      <LanguageProvider pathname={pathname}>
+        <LanguageGate>
+          <Suspense fallback={<Waiting />}>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/idiomas" element={<Languages />} />
+              <Route path="/curso/:courseId" element={<Course key={pathname} />} />
+              <Route
+                path="/curso/:courseId/licao/:lessonId"
+                element={<LessonPage key={pathname} />}
+              />
+              <Route path="/licao/:lessonId" element={<LessonAliasPage key={pathname} />} />
+              <Route path="/nivel/:courseId" element={<Placement key={pathname} />} />
+              <Route path="/praticar" element={<Practice />} />
+              <Route path="/praticar/revisao" element={<Review />} />
+              <Route path="/praticar/jogo" element={<Game />} />
+              <Route path="/historias" element={<StoriesPage />} />
+              <Route path="/historias/:storyId" element={<StoryPage key={pathname} />} />
+              <Route path="/ninho" element={<NestPage />} />
+              <Route path="/ninho/loja" element={<ShopPage />} />
+              <Route path="/perfil" element={<ProfilePage />} />
+              <Route path="/perfil/:section" element={<AccountPage key={pathname} />} />
+              <Route path="/entrar" element={<LoginPage />} />
+              <Route path="/criar-conta" element={<RegisterPage />} />
+              <Route path="/recuperar-senha" element={<ResetPage />} />
+              <Route
+                path="*"
+                element={
+                  <Page narrow nav={false}>
+                    <Failure kind="not-found" />
+                  </Page>
+                }
+              />
+            </Routes>
+          </Suspense>
+        </LanguageGate>
+      </LanguageProvider>
     </SessionProvider>
   );
 }

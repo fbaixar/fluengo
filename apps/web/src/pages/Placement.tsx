@@ -1,33 +1,35 @@
 import { courseIdSchema } from '@fluengo/contracts';
 import { useNavigate, useParams } from 'react-router';
-import { api, ApiFailure } from '../api/client.ts';
-import { useResource } from '../api/useResource.ts';
+import { api } from '../api/client.ts';
 import { PlacementTest } from '../placement/PlacementTest.tsx';
 import { Page } from '../ui/Page.tsx';
 import { Shell } from '../ui/Shell.tsx';
 import { Failure, Loading } from '../ui/States.tsx';
+import { useCourseAccess, WrongAudienceNotice } from './useCourse.tsx';
 
 export default function Placement() {
   const course = courseIdSchema.safeParse(useParams().courseId).data;
   const navigate = useNavigate();
-  const { resource, retry } = useResource(`placement:${course}`, () =>
-    course ? api.course(course) : Promise.reject(new ApiFailure('not-found')),
-  );
-  if (resource.status !== 'ready') {
+  const access = useCourseAccess(course);
+  if (access.status !== 'ready') {
     return (
       <Page narrow>
-        {resource.status === 'loading' ? (
+        {!course ? (
+          <Failure kind="not-found" />
+        ) : access.status === 'loading' ? (
           <Loading />
-        ) : (
-          <Failure kind={resource.kind} retry={retry} />
-        )}
+        ) : access.status === 'failed' ? (
+          <Failure kind={access.kind} retry={access.retry} />
+        ) : access.status === 'wrong' ? (
+          <WrongAudienceNotice access={access} />
+        ) : null}
       </Page>
     );
   }
   return (
     <Shell nav={false}>
       <PlacementTest
-        detail={resource.data}
+        detail={access.detail}
         onStart={() => api.startPlacement({ course: course! })}
         onAnswer={api.answerPlacement}
         onSkip={() => void navigate(`/curso/${course}`)}

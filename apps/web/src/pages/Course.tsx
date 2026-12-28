@@ -1,8 +1,12 @@
 // A Trilha: a floresta do curso, com o filhote de quem estuda na lição atual.
-import { courseIdSchema, lessonSessionSchema, type CourseId } from '@fluengo/contracts';
+import {
+  courseIdSchema,
+  lessonSessionSchema,
+  type CourseDetail,
+  type CourseId,
+} from '@fluengo/contracts';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router';
-import { api } from '../api/client.ts';
 import { useResource } from '../api/useResource.ts';
 import { useSession } from '../data/session.tsx';
 import type { Source } from '../data/source.ts';
@@ -13,19 +17,25 @@ import { guestStore } from '../storage/guest.ts';
 import { Page } from '../ui/Page.tsx';
 import { Failure, Loading } from '../ui/States.tsx';
 import { Title } from '../ui/Title.tsx';
-import { CourseSwitch } from './useCourse.tsx';
+import { CourseSwitch, useCourseAccess, WrongAudienceNotice } from './useCourse.tsx';
 
-/** Curso, progresso e filhote juntos. Se o progresso da conta falhar, a trilha abre sem ele. */
-async function load(source: Source, id: CourseId) {
-  const [detail, done, flui] = await Promise.all([
-    api.course(id),
+async function loadProgress(source: Source, id: CourseId) {
+  const [done, flui] = await Promise.all([
     source.completedLessonIds(id).catch((): string[] => []),
     source.flui().catch(() => undefined),
   ]);
-  return { detail, done, flui };
+  return { done, flui };
 }
 
-function Trail({ detail, done, flui }: Awaited<ReturnType<typeof load>>) {
+function Trail({
+  detail,
+  done,
+  flui,
+}: {
+  detail: CourseDetail;
+  done: string[];
+  flui: Awaited<ReturnType<typeof loadProgress>>['flui'];
+}) {
   const navigate = useNavigate();
   const arrived = useLocation().key !== 'default';
   const course = detail.course.id;
@@ -72,35 +82,56 @@ function Trail({ detail, done, flui }: Awaited<ReturnType<typeof load>>) {
   );
 }
 
-export function Course() {
-  const id = courseIdSchema.safeParse(useParams().courseId).data;
+function CourseContent({ detail, onNamed }: { detail: CourseDetail; onNamed: () => void }) {
   const { source } = useSession();
-  const [, setNamed] = useState(0);
-  const { resource, retry, refresh } = useResource(`course:${id}:${source.owner}`, () =>
-    id ? load(source, id) : Promise.resolve(undefined),
+  const id = detail.course.id;
+  const { resource, retry, refresh } = useResource(`course-content:${id}:${source.owner}`, () =>
+    loadProgress(source, id),
   );
   useSynced(() => void refresh());
   useEffect(() => {
-    if (id) guestStore.setCourse(id);
+    guestStore.setCourse(id);
   }, [id]);
   return (
     <Page
       className="forest-page"
-      onNamed={() => {
-        setNamed((n) => n + 1);
-        void refresh();
-      }}
-      action={<CourseSwitch course={id} />}
+      onNamed={onNamed}
+      action={<CourseSwitch course={id} title={detail.course.title} />}
     >
-      {!id ? (
-        <Failure kind="not-found" />
-      ) : resource.status === 'loading' ? (
+      {resource.status === 'loading' ? (
         <Loading />
       ) : resource.status === 'failed' ? (
         <Failure kind={resource.kind} retry={retry} />
       ) : (
-        <Trail {...resource.data!} />
+        <Trail detail={detail} done={resource.data.done} flui={resource.data.flui} />
       )}
+    </Page>
+  );
+}
+
+export function Course() {
+  const id = courseIdSchema.safeParse(useParams().courseId).data;
+  const access = useCourseAccess(id);
+  const [, setNamed] = useState(0);
+  if (access.status === 'wrong' && id) {
+    return (
+      <Page className="forest-page" action={<CourseSwitch course={id} />}>
+        <WrongAudienceNotice access={access} />
+      </Page>
+    );
+  }
+  if (access.status === 'ready') {
+    return <CourseContent detail={access.detail} onNamed={() => setNamed((n) => n + 1)} />;
+  }
+  return (
+    <Page className="forest-page" action={<CourseSwitch course={id} />}>
+      {!id ? (
+        <Failure kind="not-found" />
+      ) : access.status === 'loading' ? (
+        <Loading />
+      ) : access.status === 'failed' ? (
+        <Failure kind={access.kind} retry={access.retry} />
+      ) : null}
     </Page>
   );
 }

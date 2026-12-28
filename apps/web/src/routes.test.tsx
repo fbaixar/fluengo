@@ -27,6 +27,7 @@ const title = (name: string) => screen.findByRole('heading', { level: 1, name })
 
 beforeEach(() => {
   localStorage.clear();
+  localStorage.setItem('fluengo.language', 'pt-BR');
   vi.stubGlobal(
     'fetch',
     vi.fn(async (url: string) => {
