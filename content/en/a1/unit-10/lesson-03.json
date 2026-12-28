@@ -1,0 +1,265 @@
+{
+  "id": "en-a1-u10-l03",
+  "unitId": "en-a1-u10",
+  "order": 3,
+  "title": "Precisamos reagendar",
+  "goal": "Reagendar um compromisso e explicar o motivo.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-reschedule",
+      "target": "reschedule",
+      "pt": "remarcar, reagendar",
+      "example": "Can we reschedule dinner?",
+      "examplePt": "Podemos remarcar o jantar?"
+    },
+    {
+      "id": "en-something-came-up",
+      "target": "something came up",
+      "pt": "surgiu um imprevisto",
+      "example": "Sorry, something came up.",
+      "examplePt": "Desculpe, surgiu um imprevisto."
+    },
+    {
+      "id": "en-move-to",
+      "target": "move to",
+      "pt": "mudar para, transferir para",
+      "example": "Can we move the dinner to Sunday?",
+      "examplePt": "Podemos mudar o jantar para domingo?"
+    },
+    {
+      "id": "en-i-have-to",
+      "target": "I have to",
+      "pt": "eu tenho que",
+      "example": "I have to work on Saturday.",
+      "examplePt": "Eu tenho que trabalhar no sábado."
+    },
+    {
+      "id": "en-monday",
+      "target": "Monday",
+      "pt": "segunda-feira",
+      "example": "How about Monday?",
+      "examplePt": "Que tal segunda-feira?"
+    },
+    {
+      "id": "en-next-monday",
+      "target": "next Monday",
+      "pt": "segunda que vem",
+      "example": "Can we meet next Monday?",
+      "examplePt": "Podemos nos encontrar segunda que vem?"
+    },
+    {
+      "id": "en-sorry-about-that",
+      "target": "sorry about that",
+      "pt": "desculpe por isso",
+      "example": "Sorry about that. Can we move it to Sunday?",
+      "examplePt": "Desculpe por isso. Podemos mudar para domingo?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Sorry, something came up.",
+      "pt": "Desculpe, surgiu um imprevisto.",
+      "note": "“Something came up” explica que apareceu um imprevisto, sem precisar dar detalhes."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "I have to work on Saturday.",
+      "pt": "Eu tenho que trabalhar no sábado.",
+      "note": "“I have to” é eu tenho que. Depois dele, o verbo fica na forma básica."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "Can we reschedule dinner?",
+      "pt": "Podemos remarcar o jantar?",
+      "note": "“Reschedule” é remarcar ou reagendar."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "Can we move it to next Monday?",
+      "pt": "Podemos mudar para segunda que vem?",
+      "note": "“Move it to” é mudar o compromisso para outro dia ou hora."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Sorry about that. Does next Monday work for you?",
+      "pt": "Desculpe por isso. Segunda que vem fica bem para você?",
+      "note": "Para perguntar se um dia serve, use “Does… work for you?”; para responder, “works for me”."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Have to e move to",
+      "body": "“I have to work” diz uma obrigação. Depois de “have to”, o verbo fica na forma básica; com “he” ou “she”, use “has to”. Para reagendar, use “move it to” + o novo dia: “move it to Monday”."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Came up e reschedule",
+      "body": "Em “something came up”, ligue as palavras: “cam-ap”. Em “reschedule”, a força fica em “sche”: “ri-SKE-djul”. O “ch” tem som de “k”, não de “tch”."
+    },
+    {
+      "id": "s08",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Davi",
+          "target": "Hi, Lu! Sorry, something came up. I have to work on Saturday.",
+          "pt": "Oi, Lu! Desculpe, surgiu um imprevisto. Eu tenho que trabalhar no sábado."
+        },
+        {
+          "speaker": "Lu",
+          "target": "Oh no! Can we reschedule dinner?",
+          "pt": "Ah, não! Podemos remarcar o jantar?"
+        },
+        {
+          "speaker": "Davi",
+          "target": "Yes. Can we move it to Sunday?",
+          "pt": "Sim. Podemos mudar para domingo?"
+        },
+        {
+          "speaker": "Lu",
+          "target": "Sunday works for me. What time?",
+          "pt": "Domingo fica bem para mim. A que horas?"
+        },
+        {
+          "speaker": "Davi",
+          "target": "How about seven, at the coffee shop?",
+          "pt": "Que tal sete, na cafeteria?"
+        },
+        {
+          "speaker": "Lu",
+          "target": "Perfect. See you on Sunday!",
+          "pt": "Perfeito. Até domingo!"
+        },
+        {
+          "speaker": "Davi",
+          "target": "Thanks, Lu. Sorry about that!",
+          "pt": "Obrigado, Lu. Desculpe por isso!"
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Sorry, something came up. Can we move it to next Monday?",
+      "prompt": "O que a pessoa quer fazer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cancelar o compromisso para sempre."
+        },
+        {
+          "id": "b",
+          "text": "Mudar o compromisso para a próxima segunda."
+        },
+        {
+          "id": "c",
+          "text": "Manter o compromisso no sábado."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Ouça o dia novo e o verbo “move”.",
+      "explain": "“Move it to next Monday” é mudar para segunda que vem."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Você não vai poder ir ao jantar porque surgiu um imprevisto. O que diz?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sorry, something came up. Can we reschedule?"
+        },
+        {
+          "id": "b",
+          "text": "I'd love to go!"
+        },
+        {
+          "id": "c",
+          "text": "What should I bring?"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Avise o imprevisto e peça para remarcar.",
+      "explain": "“Something came up” avisa o imprevisto, e “Can we reschedule?” pede a remarcação."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "Complete: “I ___ work on Saturday.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "have"
+        },
+        {
+          "id": "b",
+          "text": "has to"
+        },
+        {
+          "id": "c",
+          "text": "have to"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Com “I”, use a forma de obrigação e não esqueça “to”.",
+      "explain": "“I have to work” é eu tenho que trabalhar."
+    },
+    {
+      "id": "s12",
+      "type": "order",
+      "pt": "Podemos mudar para segunda que vem?",
+      "tokens": [
+        "it",
+        "next",
+        "we",
+        "to",
+        "can",
+        "move",
+        "monday"
+      ],
+      "answers": [
+        [
+          "can",
+          "we",
+          "move",
+          "it",
+          "to",
+          "next",
+          "monday"
+        ]
+      ],
+      "hint": "Comece com “can we” e use “move it to” antes do dia.",
+      "explain": "A ordem é “Can we move it” + “to next Monday?”."
+    },
+    {
+      "id": "s13",
+      "type": "type",
+      "pt": "Desculpe, surgiu um imprevisto.",
+      "accepted": [
+        "Sorry, something came up.",
+        "I'm sorry, something came up."
+      ],
+      "hint": "Use a expressão para imprevisto de última hora.",
+      "explain": "“Something came up” avisa que surgiu um imprevisto."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Sorry, something came up. Can we move dinner to Sunday?",
+      "pt": "Desculpe, surgiu um imprevisto. Podemos mudar o jantar para domingo?",
+      "hint": "Peça desculpas com calma e faça a pergunta com “can we”.",
+      "explain": "Você explica o motivo e propõe uma nova data."
+    }
+  ]
+}
