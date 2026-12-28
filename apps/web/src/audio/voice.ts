@@ -20,7 +20,12 @@ export function pickVoice(voices: readonly SpeechSynthesisVoice[], course: Cours
 }
 
 /** `done(false)` quando não há como falar. Devolve o cancelamento. */
-export function speak(text: string, course: CourseId, done: (spoken: boolean) => void) {
+export function speak(
+  text: string,
+  course: CourseId,
+  done: (spoken: boolean) => void,
+  options: { rate?: number; onStart?: () => void } = {},
+) {
   const synth = globalThis.speechSynthesis;
   const voices = synth?.getVoices() ?? [];
   const voice = pickVoice(voices, course);
@@ -32,6 +37,7 @@ export function speak(text: string, course: CourseId, done: (spoken: boolean) =>
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.lang = voice ? voice.lang.replaceAll('_', '-') : locales[course][0]!;
   if (voice) utterance.voice = voice;
+  if (options.rate) utterance.rate = options.rate;
   let started = false;
   let over = false;
   const finish = (spoken: boolean) => {
@@ -53,6 +59,7 @@ export function speak(text: string, course: CourseId, done: (spoken: boolean) =>
   utterance.onstart = () => {
     started = true;
     clearTimeout(timer);
+    options.onStart?.();
   };
   utterance.onend = () => finish(started);
   utterance.onerror = () => finish(false);

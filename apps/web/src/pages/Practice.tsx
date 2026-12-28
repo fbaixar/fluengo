@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { CallEntry } from '../call/CallEntry.tsx';
 import { Icon } from '../ui/Icon.tsx';
 import { Page } from '../ui/Page.tsx';
 import { Title } from '../ui/Title.tsx';
@@ -38,6 +39,7 @@ export default function Practice() {
               </span>
               <Icon name="arrow" />
             </Link>
+            <CallEntry />
           </div>
         </Page>
       )}

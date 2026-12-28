@@ -1,0 +1,97 @@
+// @vitest-environment jsdom
+// A entrada em Praticar e a tela da chamada, sem voz nem reconhecimento (como num navegador sem eles).
+import { cleanup, configure, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { MemoryRouter } from 'react-router';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { App } from '../App.tsx';
+import { guestStore } from '../storage/guest.ts';
+
+configure({ asyncUtilTimeout: 5000 });
+
+const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status });
+const turn = {
+  reply: { text: 'Nice! And you?', translation: 'Legal! E você?' },
+  suggestion: { text: 'Me too.', translation: 'Eu também.' },
+  turnsLeft: 19,
+};
+const summary = {
+  corrections: [{ said: 'I has a dog', better: 'I have a dog', why: 'Com I, have.' }],
+  words: [{ word: 'dog', translation: 'cachorro' }],
+};
+let enabled = true;
+const fetched = vi.fn(async (url: string) => {
+  if (url.endsWith('/conversation/status')) {
+    return json({ enabled, maxTurns: 20, maxSeconds: 300 });
+  }
+  if (url.endsWith('/conversation/turns')) return json(turn);
+  if (url.endsWith('/conversation/summary')) return json(summary);
+  return json({}, 401);
+});
+const open = (path: string) =>
+  render(
+    <MemoryRouter initialEntries={[path]}>
+      <App />
+    </MemoryRouter>,
+  );
+
+beforeEach(() => {
+  enabled = true;
+  localStorage.clear();
+  guestStore.setCourse('en');
+  vi.stubGlobal('fetch', fetched);
+});
+afterEach(() => {
+  cleanup();
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
+  fetched.mockClear();
+});
+
+describe('entrada em Praticar', () => {
+  it('só aparece quando o servidor diz que está ligado, marcada como teste', async () => {
+    open('/praticar');
+    const link = await screen.findByRole('link', { name: /Conversar com o Flui/ });
+    expect(link.getAttribute('href')).toBe('/conversa');
+    expect(link.textContent).toContain('Teste');
+  });
+
+  it('não aparece quando está desligado', async () => {
+    enabled = false;
+    open('/praticar');
+    await screen.findByRole('link', { name: /Revisão do dia/ });
+    await waitFor(() => expect(fetched).toHaveBeenCalled());
+    expect(screen.queryByRole('link', { name: /Conversar/ })).toBeNull();
+  });
+});
+
+describe('tela da chamada', () => {
+  it('avisa antes de ligar, conversa digitando, ajuda, encerra e resume', async () => {
+    open('/conversa');
+    expect(await screen.findByText(/pode usá-lo para melhorar/)).toBeTruthy();
+    expect(screen.getByText(/dados pessoais/)).toBeTruthy();
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    fireEvent.click(screen.getByRole('button', { name: 'Entendi, ligar' }));
+    expect(screen.getByText(/Hi! I’m Flui/)).toBeTruthy();
+    await vi.advanceTimersByTimeAsync(8000);
+
+    fireEvent.change(screen.getByLabelText('Sua resposta'), { target: { value: 'I has a dog' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Enviar' }));
+    expect(await screen.findByText('Nice! And you?')).toBeTruthy();
+    expect(screen.queryByText('Me too.')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Me ajuda' }));
+    expect(screen.getByText('Me too.')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Tradução' }));
+    expect(screen.getByText('Legal! E você?')).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Encerrar' }));
+    expect(await screen.findByText('I have a dog')).toBeTruthy();
+    expect(screen.getByText('cachorro')).toBeTruthy();
+  });
+
+  it('desligada, diz que não está disponível e não mostra o botão', async () => {
+    enabled = false;
+    open('/conversa');
+    expect(await screen.findByText(/não está disponível/)).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Entendi, ligar' })).toBeNull();
+  });
+});
