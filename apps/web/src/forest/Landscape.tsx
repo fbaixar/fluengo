@@ -2,9 +2,22 @@ import type { Landmark, Scene } from './scenes.ts';
 
 const road = 'M300 -10C300 76 197 108 238 187S408 274 354 340S164 423 238 479S300 548 300 610';
 
-function Tree({ x, y, s, palm }: { x: number; y: number; s: number; palm: boolean }) {
+/** Árvore da trilha, com o tronco na base (y = 0) e a copa inteira para cima. */
+export function Tree({
+  x,
+  y,
+  s,
+  palm,
+  className,
+}: {
+  x: number;
+  y: number;
+  s: number;
+  palm: boolean;
+  className?: string;
+}) {
   return (
-    <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <g className={className} transform={`translate(${x} ${y}) scale(${s})`}>
       <ellipse rx="43" ry="12" fill="#073b55" opacity=".22" />
       <path d="M-9 0Q3-50-6-115H5Q15-36 8 0" fill="#885137" />
       {palm ? (
@@ -193,11 +206,6 @@ export function Landscape({ scene }: { scene: Scene }) {
         <path fill="#f98037" d="M0 0Q-40-36-28-2Q-29 30 0 6Q31 27 28-4Q40-34 0 0" />
         <path stroke="#00204a" strokeWidth="4" d="M0-7v22" />
       </svg>
-      <svg className="ff-bird" viewBox="-40 -34 90 56" aria-hidden="true" focusable="false">
-        <path fill="#064260" d="M-35 19L-14 0Q-39-43-5-20L4-11Q16-27 21-12L45-9L21-7Q18 16-7 8Z" />
-        <path fill="#07f9cd" d="M-9 3L21-7Q12 17-9 3" />
-        <circle cx="12" cy="-12" r="3" fill="#fff" />
-      </svg>
       <Layer className="ff-land ff-fore">
         {[28, 572, 62, 540].map((x, k) => (
           <path
@@ -235,6 +243,22 @@ export function Seam({ edge }: { edge: 'top' | 'bottom' }) {
       {seamTrees.map((x, k) => (
         <Tree key={x} x={x} y={36 + (k % 3) * 18} s={0.62 + (k % 4) * 0.12} palm={false} />
       ))}
+    </svg>
+  );
+}
+
+/**
+ * Beija-flor da faixa de céu. Fica depois da estrada para voar à frente dela e segue um caminho
+ * próprio, só com transform.
+ */
+export function Hummingbird() {
+  return (
+    <svg className="ff-bird" viewBox="-40 -34 90 56" aria-hidden="true" focusable="false">
+      <g className="ff-bird__body">
+        <path fill="#064260" d="M-35 19L-14 0Q-39-43-5-20L4-11Q16-27 21-12L45-9L21-7Q18 16-7 8Z" />
+        <path className="ff-bird__wing" fill="#07f9cd" d="M-9 3L21-7Q12 17-9 3" />
+        <circle cx="12" cy="-12" r="3" fill="#fff" />
+      </g>
     </svg>
   );
 }

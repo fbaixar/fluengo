@@ -2,7 +2,14 @@
 import type { Story } from '@fluengo/contracts';
 import { useRef, useState } from 'react';
 import flui from '../assets/flui-lendo.webp';
-import { audienceHtmlLang, targetHtmlLang, type CourseLike } from '../language/course.ts';
+import { useSession } from '../data/session.tsx';
+import {
+  audienceHtmlLang,
+  courseIdFromPrefix,
+  targetHtmlLang,
+  type CourseLike,
+} from '../language/course.ts';
+import { markStoryRead } from './reading.ts';
 import { SceneView } from './Scene.tsx';
 import { useTapGuard } from './tapGuard.ts';
 import { Title } from './Title.tsx';
@@ -44,7 +51,9 @@ function Reader({
   now = () => new Date(),
   newId = () => crypto.randomUUID(),
 }: Props) {
+  const { source } = useSession();
   const course = courseInfo ?? story.course;
+  const courseId = courseIdFromPrefix(story.id) ?? story.course;
   const [scene, setScene] = useState(0);
   const [delivery, setDelivery] = useState<Delivery>();
   /** Criado uma única vez: todo reenvio leva o mesmo `eventId`. */
@@ -60,6 +69,7 @@ function Reader({
     setDelivery('sending');
     try {
       await onComplete(event.current!);
+      markStoryRead(source.owner, courseId, story.id);
       setDelivery('saved');
     } catch {
       setDelivery('failed');

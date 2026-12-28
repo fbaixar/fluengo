@@ -338,6 +338,54 @@ it('limita o deslocamento das camadas para não cortar o céu nem as montanhas',
   );
 });
 
+it('põe o beija-flor depois da estrada, à frente dela', () => {
+  open();
+  const grove = groves()[0]!;
+  const road = grove.querySelector('.ff-road')!;
+  const bird = grove.querySelector('.ff-bird')!;
+  expect(bird).toBeTruthy();
+  expect(bird.closest('.ff-land')).toBeNull();
+  expect(road.compareDocumentPosition(bird) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+});
+
+it('pausa o movimento pelo botão, inclusive o deslocamento e a caminhada', () => {
+  vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(600);
+  const detail = courseDetail(2);
+  const ids = lessonIds(detail);
+  const onOpenLesson = vi.fn();
+  const view = (currentLessonId: string) => (
+    <ForestMap
+      detail={detail}
+      completedLessonIds={[]}
+      currentLessonId={currentLessonId}
+      onOpenLesson={onOpenLesson}
+      companion={<svg data-testid="pet" />}
+    />
+  );
+  const { rerender } = render(view(ids[0]!));
+  expect(animate).toHaveBeenCalledTimes(1);
+  const pause = screen.getByRole('button', { name: 'Pausar animações' });
+  expect(pause.getAttribute('aria-pressed')).toBe('false');
+  expect(document.querySelector('.ff-map')!.classList.contains('still')).toBe(false);
+
+  fireEvent.click(pause);
+  expect(pause.getAttribute('aria-pressed')).toBe('true');
+  expect(document.querySelector('.ff-map')!.classList.contains('still')).toBe(true);
+
+  Observer.all[0]!.show(groves()[0]!, true);
+  region().scrollTop = 200;
+  fireEvent.scroll(region());
+  expect(groves()[0]!.querySelector<HTMLElement>('.ff-far')!.style.transform).toBe('');
+
+  animate.mockClear();
+  rerender(view(ids[1]!));
+  expect(animate).not.toHaveBeenCalled();
+
+  fireEvent.click(pause);
+  fireEvent.scroll(region());
+  expect(groves()[0]!.querySelector<HTMLElement>('.ff-far')!.style.transform).not.toBe('');
+});
+
 it('desenha o mesmo terreno dos dois lados de cada divisa, só onde há vizinho', () => {
   open(courseDetail(3));
   const seams = groves().map((grove) => ({

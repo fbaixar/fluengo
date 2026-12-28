@@ -1,0 +1,71 @@
+/* Controle de pausa das telas vivas. Fundo branco e texto marinho nos dois temas. */
+.living-pause {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 2px solid var(--navy);
+  border-radius: 22px;
+  background: #fff;
+  color: var(--navy);
+  font:
+    700 13px/1.1 Nunito,
+    sans-serif;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    transform var(--motion),
+    background-color var(--motion);
+}
+.living-pause:hover {
+  color: var(--blue);
+}
+.living-pause:active {
+  transform: scale(0.97);
+}
+.living-pause[aria-pressed='true'] {
+  background: var(--gold);
+  color: var(--navy);
+}
+.living-pause:focus-visible {
+  outline: 3px dashed var(--navy);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff;
+}
+.living-pause svg {
+  width: 16px;
+  height: 16px;
+}
+.living-pause--icon {
+  width: 44px;
+  padding: 0;
+}
+@media (max-width: 520px) {
+  .living-pause--hide-small .living-pause__text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .living-pause--hide-small {
+    width: 44px;
+    padding: 0;
+  }
+}
+.living-still *,
+.living-still *::before,
+.living-still *::after {
+  animation: none !important;
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .living-pause {
+    transition: none;
+  }
+}
