@@ -39,6 +39,83 @@ describe('consulta ao servidor', () => {
   });
 });
 
+/** Cada pedido responde depois do tempo pedido; `null` nunca responde. */
+function slow(...delays: (number | null)[]) {
+  let calls = 0;
+  return vi.fn<typeof fetch>((_input, init) => {
+    const delay = delays[Math.min(calls++, delays.length - 1)] ?? null;
+    return new Promise<Response>((resolve, reject) => {
+      const timer =
+        delay === null
+          ? undefined
+          : setTimeout(() => resolve(Response.json({ status: 'ok' })), delay);
+      init?.signal?.addEventListener('abort', () => {
+        clearTimeout(timer);
+        reject(new DOMException('Aborted', 'AbortError'));
+      });
+    });
+  });
+}
+
+/** `AbortSignal.timeout` usa um relógio que os temporizadores falsos não controlam. */
+function fakeTimeouts() {
+  vi.useFakeTimers();
+  vi.spyOn(AbortSignal, 'timeout').mockImplementation((ms) => {
+    const controller = new AbortController();
+    setTimeout(() => controller.abort(), ms);
+    return controller.signal;
+  });
+}
+
+describe('queda silenciosa', () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  it('com a primeira consulta sem resposta, tenta outra em paralelo e aceita a que voltar', async () => {
+    fakeTimeouts();
+    const send = slow(null, 200);
+    const pending = pingServer(send);
+    await vi.advanceTimersByTimeAsync(1200);
+    expect(await pending).toBe('ok');
+    expect(send).toHaveBeenCalledTimes(2);
+  });
+
+  it('só chama de silêncio quando as duas esgotam o prazo inteiro', async () => {
+    fakeTimeouts();
+    const pending = pingServer(slow(null));
+    await vi.advanceTimersByTimeAsync(16_000);
+    expect(await pending).toBe('silent');
+  });
+
+  it('falha imediata não abre segunda consulta', async () => {
+    const send = vi.fn<typeof fetch>(async () => Promise.reject(new TypeError('Failed to fetch')));
+    expect(await pingServer(send)).toBe('offline');
+    expect(send).toHaveBeenCalledTimes(1);
+  });
+
+  it('avisa em cerca de 20 s quando o servidor para de responder no meio do uso', async () => {
+    fakeTimeouts();
+    const send = slow(null);
+    const connection = createConnection({ probe: () => pingServer(send) });
+    connection.start();
+    await vi.advanceTimersByTimeAsync(20_000);
+    expect(connection.getState().status).toBe('online');
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(connection.getState().status).toBe('offline');
+    connection.dispose();
+  });
+
+  it('rede lenta, com 14 s por resposta, não vira queda', async () => {
+    fakeTimeouts();
+    const connection = createConnection({ probe: () => pingServer(slow(14_000)) });
+    connection.start();
+    for (let second = 0; second < 90; second++) {
+      await vi.advanceTimersByTimeAsync(1000);
+      expect(connection.getState().status).toBe('online');
+    }
+    connection.dispose();
+  });
+});
+
 describe('estado de conexão', () => {
   it('confirma no servidor ao abrir, fica offline na falha e volta sozinho quando a rede retorna', async () => {
     vi.useFakeTimers();
