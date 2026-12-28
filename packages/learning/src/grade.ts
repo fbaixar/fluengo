@@ -5,14 +5,79 @@ import { normalize, stripAccents } from './text.ts';
 
 export type Grade = 'correct' | 'accent' | 'incorrect';
 
+const sSubjects = new Set('it he she that there here what where who how'.split(' '));
+const dSubjects = new Set('i you he she it we they'.split(' '));
+const suffixes = new Map([
+  ["'m", 'am'],
+  ["'re", 'are'],
+  ["'ve", 'have'],
+  ["'ll", 'will'],
+  ["n't", 'not'],
+]);
+
+const skipped = new Set(
+  'not already just never ever always also recently i you he she it we they'.split(' '),
+);
+const hasBefore = new Set(['been', 'got']);
+const hadBefore = new Set(['been', 'better']);
+
+// "'s" e "'d" viram uma só palavra: is e would, salvo antes de been, got ou better. Aceitar as
+// duas leituras aprovaria "She has 20 years old" no lugar de "She's 20 years old".
+function expandEnglish(value: string): string[] {
+  const words =
+    value
+      .normalize('NFC')
+      .toLowerCase()
+      .replace(/[’‘]/g, "'")
+      .match(/[\p{L}\p{M}\p{N}]+(?:'[\p{L}\p{M}\p{N}]+)*/gu) ?? [];
+  const expanded: string[] = [];
+  for (let word of words) {
+    const tail: string[] = [];
+    while (word.includes("'")) {
+      const at = word.lastIndexOf("'");
+      const base = word.slice(0, at);
+      const suffix = word.slice(at);
+      if (suffix === "'s" && sSubjects.has(base)) tail.unshift(suffix);
+      else if (suffix === "'d" && dSubjects.has(base)) tail.unshift(suffix);
+      else if (word === "let's") tail.unshift('us');
+      else {
+        const negative = word.endsWith("n't");
+        const auxiliary = suffixes.get(negative ? "n't" : suffix);
+        if (!auxiliary) break;
+        tail.unshift(auxiliary);
+        if (negative) {
+          word = word === "can't" ? 'can' : word === "won't" ? 'will' : word.slice(0, -3);
+          break;
+        }
+      }
+      word = base;
+    }
+    if (word === 'cannot') expanded.push('can', 'not');
+    else expanded.push(normalize(word));
+    expanded.push(...tail);
+  }
+  return expanded.map((word, i) => {
+    if (word !== "'s" && word !== "'d") return word;
+    const next = expanded.slice(i + 1).find((item) => !skipped.has(item)) ?? '';
+    if (word === "'s") return hasBefore.has(next) ? 'has' : 'is';
+    return hadBefore.has(next) ? 'had' : 'would';
+  });
+}
+
 export function gradeText(
   answer: string,
   accepted: readonly string[],
+  course?: CourseId,
 ): { result: Grade; matched?: string } {
   const given = normalize(answer);
   if (given !== '') {
     const exact = accepted.find((item) => normalize(item) === given);
     if (exact !== undefined) return { result: 'correct', matched: exact };
+    if (course === 'en' || course === 'en-es') {
+      const expanded = expandEnglish(answer).join(' ');
+      const matched = accepted.find((item) => expandEnglish(item).join(' ') === expanded);
+      if (matched !== undefined) return { result: 'correct', matched };
+    }
     const plain = stripAccents(given);
     const close = accepted.find((item) => stripAccents(normalize(item)) === plain);
     if (close !== undefined) return { result: 'accent', matched: close };
@@ -57,7 +122,8 @@ export function gradeStep(step: Step, answer: Answer, course: CourseId): Grade |
       return gradeOrder(step.tokens, step.answers, tokens);
     }
     case 'type':
-      return gradeText((answer as Extract<Answer, { type: 'type' }>).text, step.accepted).result;
+      return gradeText((answer as Extract<Answer, { type: 'type' }>).text, step.accepted, course)
+        .result;
     case 'match': {
       const { pairs } = answer as Extract<Answer, { type: 'match' }>;
       const key = (pair: { target: string; pt: string }) => JSON.stringify([pair.target, pair.pt]);

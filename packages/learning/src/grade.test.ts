@@ -4,6 +4,12 @@ import { describe, expect, it } from 'vitest';
 import { gradeStep, gradeText } from './index.ts';
 
 describe('gradeText', () => {
+  it('preserva o original, prioriza a resposta exata e não expande na revisão', () => {
+    expect(gradeText('I am', ['I’m!'], 'en')).toEqual({ result: 'correct', matched: 'I’m!' });
+    expect(gradeText('I am', ["I'm", 'I am'], 'en').matched).toBe('I am');
+    expect(gradeText('I am', ["I'm"]).result).toBe('incorrect');
+  });
+
   it.each([
     ['maiúsculas', 'HELLO ana', 'Hello Ana'],
     ['pontuação', 'hello, ana', 'Hello Ana!'],

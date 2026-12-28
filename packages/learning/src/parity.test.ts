@@ -9,6 +9,7 @@ import {
   apiRoutes,
   lessonSchema,
   type Answer,
+  type CourseId,
   type Step,
 } from '@fluengo/contracts';
 import { sampleSteps } from '@fluengo/contracts/fixtures';
@@ -53,7 +54,51 @@ const ordered = {
   answers: [['Sí,', 'está', 'muy', 'bien']],
 };
 
-const grades: [course: 'en' | 'es-CO' | 'pt-BR', step: Step, answer: Answer][] = [
+const contractions: [CourseId, string, string, 'correct' | 'incorrect'][] = [
+  ['en', 'I am feeling dizzy', "I'm feeling dizzy", 'correct'],
+  ['en-es', 'I’m feeling dizzy!', 'I am feeling dizzy', 'correct'],
+  ['en', "We’re sure they'll come", 'We are sure they will come', 'correct'],
+  ['en', "I've tried", 'I have tried', 'correct'],
+  ['en', "Let's go", 'let us go', 'correct'],
+  ['en', "can't", 'cannot', 'correct'],
+  ['en', 'can not', 'can’t', 'correct'],
+  ['en', "I shouldn't've gone", 'I should not have gone', 'correct'],
+  ['en', 'cannot', 'can not', 'correct'],
+  ['en', "won’t do, don't try", 'will not do do not try', 'correct'],
+  ['en', "isn't", 'is not', 'correct'],
+  ['en', 'It’s here', 'it is here', 'correct'],
+  ['en', "She's left", 'she has left', 'incorrect'],
+  ['en', 'She has 20 years old', "She's 20 years old", 'incorrect'],
+  ['en', "She's 20", 'She has 20', 'incorrect'],
+  ['en-es', 'I had like a coffee', "I'd like a coffee", 'incorrect'],
+  ['en', 'It has cold', "It's cold", 'incorrect'],
+  ['en', 'She has been here', "She's been here", 'correct'],
+  ['en', 'She is been here', "She's been here", 'incorrect'],
+  ['en', 'He has already got it', "He's already got it", 'correct'],
+  ['en', 'What has he got', "What's he got", 'correct'],
+  ['en', "You'd better go", 'You had better go', 'correct'],
+  ['en', 'You would better go', "You'd better go", 'incorrect'],
+  ['en', "I'd like", 'I would like', 'correct'],
+  ['en', "Where's he?", 'where is he', 'correct'],
+  ['en', "I'd go", 'I would go', 'correct'],
+  ['en', 'They’d gone', 'they had gone', 'incorrect'],
+  ['en', "He's sure I would go", "He is sure I'd go", 'correct'],
+  ['en', 'it is', 'it has', 'incorrect'],
+  ['en', 'I would', 'I had', 'incorrect'],
+  ['en', "I'm sure it is", 'I am sure it has', 'incorrect'],
+  ['en', "I'm sure we’re ready", 'I am sure were ready', 'incorrect'],
+  ['en', "Ana's", 'Ana is', 'incorrect'],
+  ['en', "the city's", 'the city has', 'incorrect'],
+  ['en', "Ana'd", 'Ana had', 'incorrect'],
+  ['en', 'were', 'we are', 'incorrect'],
+  ['en', 'well', 'we will', 'incorrect'],
+  ['en', 'ill', 'I will', 'incorrect'],
+  ['en', "we're", 'were', 'correct'],
+  ['es-CO', "I'm", 'I am', 'incorrect'],
+  ['pt-BR', "I'm", 'I am', 'incorrect'],
+];
+
+const grades: [course: CourseId, step: Step, answer: Answer][] = [
   ['en', step(s.choose), { type: 'choose', optionId: 'a' }],
   ['en', step(s.choose), { type: 'choose', optionId: 'b' }],
   ['en', step(s.listen), { type: 'listen', optionId: 'b' }],
@@ -83,6 +128,16 @@ const grades: [course: 'en' | 'es-CO' | 'pt-BR', step: Step, answer: Answer][] =
   ],
   ['en', step(s.speak), { type: 'speak', skipped: true }],
 ];
+
+const contractionGrades: typeof grades = [];
+for (const [courseId, text, accepted, result] of contractions) {
+  const typing = step({ ...s.type, accepted: [accepted] });
+  const answer: Answer = { type: 'type', text };
+  contractionGrades.push([courseId, typing, answer]);
+  it(`${courseId} compara ${text} com ${accepted}`, () => {
+    expect(gradeStep(typing, answer, courseId)).toBe(result);
+  });
+}
 
 const lesson = lessonSchema.parse({
   id: 'en-pre-a1-u01-l01',
@@ -322,7 +377,8 @@ const cases = () => ({
     normalize: normalize(input),
     stripAccents: stripAccents(input),
   })),
-  grades: grades.map(([name, item, answer]) => ({
+  grades: [...grades, ...contractionGrades].map(([name, item, answer]) => ({
+    course: name,
     step: item,
     answer,
     result: gradeStep(item, answer, name),
