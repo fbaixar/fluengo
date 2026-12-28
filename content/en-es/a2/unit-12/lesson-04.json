@@ -1,0 +1,330 @@
+{
+  "id": "en-es-a2-u12-l04",
+  "unitId": "en-es-a2-u12",
+  "order": 4,
+  "title": "Repaso: la transferencia que no salió",
+  "goal": "Resolver una falla digital, confirmar una reserva y pedir plazo para una tarea.",
+  "minutes": 7,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "en-es-app",
+      "target": "app",
+      "pt": "aplicación (app)",
+      "example": "The app doesn't open on my phone.",
+      "examplePt": "La aplicación no abre en mi celular."
+    },
+    {
+      "id": "en-es-log-in",
+      "target": "log in",
+      "pt": "iniciar sesión, entrar",
+      "example": "I can't log in to my account.",
+      "examplePt": "No puedo iniciar sesión en mi cuenta."
+    },
+    {
+      "id": "en-es-it-doesnt-work",
+      "target": "it doesn't work",
+      "pt": "no funciona",
+      "example": "I'm sorry, it doesn't work.",
+      "examplePt": "Lo siento, no funciona."
+    },
+    {
+      "id": "en-es-freeze",
+      "target": "freeze",
+      "pt": "congelarse, quedarse colgado",
+      "example": "The screen freezes when I open the app.",
+      "examplePt": "La pantalla se congela cuando abro la aplicación."
+    },
+    {
+      "id": "en-es-ive-already-tried",
+      "target": "I've already tried",
+      "pt": "ya intenté",
+      "example": "I've already tried to log in three times.",
+      "examplePt": "Ya intenté iniciar sesión tres veces."
+    },
+    {
+      "id": "en-es-case-number",
+      "target": "case number",
+      "pt": "número de caso",
+      "example": "Your case number is 5820.",
+      "examplePt": "Su número de caso es 5820."
+    },
+    {
+      "id": "en-es-reservation",
+      "target": "reservation",
+      "pt": "reserva",
+      "example": "I have a reservation for two nights.",
+      "examplePt": "Tengo una reserva por dos noches."
+    },
+    {
+      "id": "en-es-just-to-confirm",
+      "target": "just to confirm",
+      "pt": "solo para confirmar",
+      "example": "Just to confirm, the deadline is Friday, right?",
+      "examplePt": "Solo para confirmar, la fecha límite es el viernes, ¿cierto?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Soporte",
+          "target": "Good morning, thank you for contacting support. How can I help you?",
+          "pt": "Buenos días, gracias por comunicarse con soporte. ¿En qué puedo ayudarle?"
+        },
+        {
+          "speaker": "Valentina",
+          "target": "Hi. The app doesn't work. The screen freezes when I try to pay for my hotel reservation.",
+          "pt": "Hola. La aplicación no funciona. La pantalla se congela cuando intento pagar mi reserva del hotel."
+        },
+        {
+          "speaker": "Soporte",
+          "target": "I'm sorry. Do you see an error message?",
+          "pt": "Lo siento. ¿Ve un mensaje de error?"
+        },
+        {
+          "speaker": "Valentina",
+          "target": "Yes. I keep getting “Payment failed.” I've already tried to log in again and to update the app.",
+          "pt": "Sí. Sigo recibiendo “Pago fallido”. Ya intenté iniciar sesión otra vez y actualizar la aplicación."
+        },
+        {
+          "speaker": "Soporte",
+          "target": "Thank you. Can you turn off your phone and turn it on again, and then try again?",
+          "pt": "Gracias. ¿Puede apagar su celular y encenderlo de nuevo, y luego intentar otra vez?"
+        },
+        {
+          "speaker": "Valentina",
+          "target": "Okay. Wait... the screen is different now. It says the payment went through twice!",
+          "pt": "Bien. Espera... la pantalla cambió. ¡Dice que el pago se hizo dos veces!"
+        },
+        {
+          "speaker": "Soporte",
+          "target": "I see the problem. Your case number is 7431. I can cancel the second payment. Just to confirm, your reservation is at Hotel Mar Azul, right?",
+          "pt": "Veo el problema. Su número de caso es 7431. Puedo cancelar el segundo pago. Solo para confirmar, su reserva es en el Hotel Mar Azul, ¿cierto?"
+        },
+        {
+          "speaker": "Valentina",
+          "target": "Yes, that's right. And I have an assignment due tomorrow, so I need the refund today.",
+          "pt": "Sí, así es. Y tengo una tarea que se entrega mañana, así que necesito el reembolso hoy."
+        },
+        {
+          "speaker": "Soporte",
+          "target": "Don't worry. We'll cancel the second payment today and send you the confirmation. We'll get back to you in an hour.",
+          "pt": "No se preocupe. Cancelaremos el segundo pago hoy y le enviaremos la confirmación. Nos comunicaremos con usted en una hora."
+        },
+        {
+          "speaker": "Valentina",
+          "target": "Perfect, thank you. I'll wait for your message.",
+          "pt": "Perfecto, gracias. Esperaré su mensaje."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "The payment went through twice, so I need to cancel the second payment and get the refund today.",
+      "prompt": "¿Cuál es el problema de Valentina?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La reserva del hotel está agotada y necesita otra habitación."
+        },
+        {
+          "id": "b",
+          "text": "El pago se hizo dos veces y necesita cancelar el segundo y recibir el reembolso hoy."
+        },
+        {
+          "id": "c",
+          "text": "La aplicación está actualizada y el pago no se hizo."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Escucha “twice” y “refund today”.",
+      "explain": "“Payment went through twice” es que el pago se hizo dos veces; “cancel the second payment and get the refund today” es cancelar el segundo y recibir el reembolso hoy."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Soporte te pide apagar el celular y encenderlo. Ya lo intentaste. ¿Qué respondes?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It's a hotel reservation."
+        },
+        {
+          "id": "b",
+          "text": "I've already tried that."
+        },
+        {
+          "id": "c",
+          "text": "The app is sold out."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Avisa que esa solución ya la probaste.",
+      "explain": "“I've already tried that” dice que ya apagaste y encendiste el celular."
+    },
+    {
+      "id": "s04",
+      "type": "order",
+      "pt": "La pantalla se congela cuando intento pagar la reserva.",
+      "tokens": ["pay","screen","freezes","when","I","the","try","to","reservation","the"],
+      "answers": [["the","screen","freezes","when","I","try","to","pay","the","reservation"]],
+      "hint": "Empieza con “The screen freezes” y usa “when I try to pay”.",
+      "explain": "“The screen freezes when I try to pay the reservation” describe cuándo ocurre la falla."
+    },
+    {
+      "id": "s05",
+      "type": "type",
+      "pt": "Sigo recibiendo un mensaje de error y ya intenté iniciar sesión otra vez.",
+      "accepted": [
+        "I keep getting an error message and I've already tried to log in again.",
+        "I keep getting an error message, and I've already tried to log in again.",
+        "I keep getting an error message and I've already tried logging in again.",
+        "I keep getting an error message and I have already tried to log in again.",
+        "I keep getting an error message, and I have already tried to log in again.",
+        "I keep receiving an error message and I've already tried to log in again.",
+        "I keep getting the same error message and I've already tried to log in again."
+      ],
+      "hint": "Usa “I keep getting”, “and” y “I've already tried to log in again”.",
+      "explain": "“I keep getting an error message” describe el síntoma y “I've already tried to log in again” dice qué ya probaste."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Repaso: pedir ayuda paso a paso",
+      "body": "Describe qué pasa con “It doesn't work”, “The screen freezes” o “I keep getting an error message”. Di lo que ya probaste con “I've already tried…”. Sigue pasos con imperativos (“Tap…”, “Turn it off…”, “Try again”). Pide el “case number” y confirma datos con “Just to confirm…”."
+    },
+    {
+      "id": "s07",
+      "type": "choose",
+      "prompt": "Quieres confirmar que la reserva es en el Hotel Mar Azul. ¿Qué dices?",
+      "options": [
+        {
+          "id": "a",
+          "text": "I've already tried that."
+        },
+        {
+          "id": "b",
+          "text": "The screen freezes."
+        },
+        {
+          "id": "c",
+          "text": "Just to confirm, the reservation is at Hotel Mar Azul, right?"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Usa una frase que repita el dato y pida confirmación.",
+      "explain": "“Just to confirm, the reservation is at Hotel Mar Azul, right?” confirma el dato antes de seguir."
+    },
+    {
+      "id": "s08",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "app",
+          "pt": "aplicación"
+        },
+        {
+          "target": "freeze",
+          "pt": "congelarse"
+        },
+        {
+          "target": "I've already tried",
+          "pt": "ya intenté"
+        },
+        {
+          "target": "case number",
+          "pt": "número de caso"
+        },
+        {
+          "target": "reservation",
+          "pt": "reserva"
+        }
+      ],
+      "hint": "Relaciona las palabras de la falla digital y la reserva.",
+      "explain": "El repaso mezcla una falla de la app con los datos de una reserva."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Your case number is 7431. We'll cancel the second payment today and get back to you in an hour.",
+      "prompt": "¿Qué promete soporte?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cambiar la reserva para otra fecha y devolver el pago en una semana."
+        },
+        {
+          "id": "b",
+          "text": "Actualizar la aplicación y cancelar las dos noches de hotel."
+        },
+        {
+          "id": "c",
+          "text": "Cancelar el segundo pago hoy y comunicarse con Valentina en una hora."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Escucha “cancel the second payment” y “in an hour”.",
+      "explain": "“Cancel the second payment today” es cancelar el segundo pago hoy y “get back to you in an hour” es comunicarse en una hora."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Quieres pedir ayuda para pagar la reserva, pero la app falla. ¿Qué dices a soporte?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The reservation is sold out, so I need a refund."
+        },
+        {
+          "id": "b",
+          "text": "The app doesn't work. The screen freezes when I try to pay my reservation."
+        },
+        {
+          "id": "c",
+          "text": "I have a reservation for two nights and free admission."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Describe la falla y el momento en que ocurre.",
+      "explain": "“The app doesn't work. The screen freezes when I try to pay my reservation” describe la falla y el paso donde ocurre."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "Solo para confirmar, ¿la reserva es en el Hotel Mar Azul?",
+      "tokens": ["is","reservation","to","Hotel","at","confirm","the","Mar","the","just","Azul"],
+      "answers": [["just","to","confirm","the","reservation","is","at","the","Hotel","Mar","Azul"]],
+      "hint": "Empieza con “Just to confirm” y termina con el nombre del hotel.",
+      "explain": "“Just to confirm, the reservation is at the Hotel Mar Azul?” pide confirmar el lugar de la reserva."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "La aplicación no funciona y no puedo iniciar sesión para pagar mi reserva.",
+      "accepted": [
+        "The app doesn't work and I can't log in to pay for my reservation.",
+        "The app doesn't work, and I can't log in to pay for my reservation.",
+        "The app doesn't work and I can't log in to pay my reservation.",
+        "The app doesn't work and I can't log into my account to pay for my reservation.",
+        "The application doesn't work and I can't log in to pay for my reservation.",
+        "The app doesn't work and I cannot log in to pay for my reservation.",
+        "The app doesn't work, and I can't log into my account to pay for my reservation."
+      ],
+      "hint": "Usa “doesn't work” y “can't log in to pay for my reservation”.",
+      "explain": "“Doesn't work” describe la falla y “can't log in to pay for my reservation” dice el resultado que no puedes hacer."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Hi. The app doesn't work. The screen freezes and I keep getting an error message. I've already tried to log in again. I need to pay for my reservation today. Can you help me?",
+      "pt": "Hola. La aplicación no funciona. La pantalla se congela y sigo recibiendo un mensaje de error. Ya intenté iniciar sesión otra vez. Necesito pagar mi reserva hoy. ¿Puedes ayudarme?",
+      "hint": "Describe la falla, lo que ya probaste y la urgencia del pago.",
+      "explain": "Integras una falla digital con una reserva y pides ayuda con un plazo claro."
+    }
+  ]
+}
