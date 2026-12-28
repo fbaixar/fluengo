@@ -16,8 +16,15 @@ import { fluiState, gradeText } from '@fluengo/learning';
 import type { Api } from '../api/client.ts';
 import { shopFromLedger } from '../flui/shopModel.ts';
 import type { GameWord } from '../game/rounds.ts';
-import { uuid, type GuestStore, type LessonEvent, type ReviewRequest } from '../storage/guest.ts';
+import {
+  guestStore,
+  uuid,
+  type GuestStore,
+  type LessonEvent,
+  type ReviewRequest,
+} from '../storage/guest.ts';
 import type { Sync } from '../sync/index.ts';
+import { pendingCommands } from './pendingCommands.ts';
 import { browserStorage, pendingReviews } from './pendingReviews.ts';
 
 export type StoryDone = { eventId: string; course: CourseId; storyId: string; occurredAt: string };
@@ -26,6 +33,8 @@ export interface Source {
   /** `guest` ou o id da conta: separa o que cada um já viu neste aparelho. */
   owner: string;
   signedIn: boolean;
+  /** Lição em andamento de quem estuda. */
+  lessons: ReturnType<GuestStore['lessons']>;
   flui(): Promise<FluiResponse>;
   shop(): Promise<ShopResponse>;
   buy(itemId: string): Promise<void>;
@@ -53,6 +62,7 @@ export function guestSource(store: GuestStore): Source {
   return {
     owner: 'guest',
     signedIn: false,
+    lessons: store.lessons(null),
     flui: async () => fluiState(store.ledger()),
     shop: async () => shopFromLedger(store.ledger(), new Date().toISOString()),
     buy: async (itemId) => store.buy(itemId),
@@ -61,7 +71,10 @@ export function guestSource(store: GuestStore): Source {
     rename: async (name) => store.rename(name),
     completedLessonIds: async (course) => store.completedLessonIds(course),
     summary: async (detail) => store.summary(detail),
-    saveWeeklyGoal: async (course, days) => store.setWeeklyGoal(course, days),
+    async saveWeeklyGoal(course, days) {
+      store.setWeeklyGoal(course, days);
+      if (!store.saved()) throw new Error('O aparelho não deixou guardar.');
+    },
     words: async (course) =>
       store.words(course).map(({ itemId, target, pt }) => ({ id: itemId, target, pt })),
     reviewQueue: async (course) => store.reviewQueue(course),
@@ -86,24 +99,48 @@ export function accountSource(
   sync: Sync,
   userId: string,
   storage: Storage | undefined = browserStorage(),
+  /** `false` depois que este navegador passou a outra conta: nada mais sai em nome desta. */
+  mine: () => boolean = () => true,
 ): Source {
   const command = () => ({ eventId: uuid(), occurredAt: new Date().toISOString() });
   /** Alvo de cada item da fila, para corrigir a resposta mesmo sem rede. */
   const targets = new Map<string, string>();
   const courses = new Map<string, CourseId>();
   const held = pendingReviews(sync, userId, storage);
+  const commands = pendingCommands(userId, storage);
+  function check() {
+    if (!mine()) throw new Error('A conta deste navegador mudou.');
+  }
   return {
     owner: userId,
     signedIn: true,
+    lessons: guestStore.lessons(userId),
     flui: () => api.flui(),
     shop: () => api.shop(),
-    buy: async (itemId) => void (await api.buy({ ...command(), itemId })),
-    feed: async (itemId) => void (await api.feed({ ...command(), itemId })),
-    wear: async (category, itemId) => void (await api.wear({ ...command(), category, itemId })),
-    rename: async (name) => void (await api.fluiName({ ...command(), name })),
+    async buy(itemId) {
+      check();
+      await commands.once(`buy:${itemId}`, { itemId }, api.buy);
+      // Quem compra mais comida já viu o que sobrou: a oferta sem resposta não se repete.
+      commands.forget(`feed:${itemId}`);
+    },
+    async feed(itemId) {
+      check();
+      await commands.once(`feed:${itemId}`, { itemId }, api.feed);
+    },
+    async wear(category, itemId) {
+      check();
+      await commands.once(`wear:${category}`, { category, itemId }, api.wear);
+    },
+    async rename(name) {
+      check();
+      await commands.once('name', { name }, api.fluiName);
+    },
     completedLessonIds: async (course) => (await api.progress(course)).completedLessonIds,
     summary: () => api.progressSummary(),
-    saveWeeklyGoal: (course, days) => api.weeklyGoal({ course, days }),
+    async saveWeeklyGoal(course, days) {
+      check();
+      await api.weeklyGoal({ course, days });
+    },
     async words(course) {
       const { completedLessonIds } = await api.progress(course);
       const lessons = await Promise.all(completedLessonIds.map((id) => api.lesson(id)));
@@ -123,12 +160,14 @@ export function accountSource(
       return items.filter((item) => !waiting.has(item.itemId));
     },
     holdReview(request) {
+      check();
       const saved = sync.enqueue({ kind: 'review', ...request });
       const course = courses.get(request.itemId);
       if (course) held.add(request.eventId, { course, itemId: request.itemId });
       if (saved === 'memory') throw new Error('O aparelho não deixou guardar.');
     },
     async submitReview({ eventId, itemId, text }) {
+      check();
       // Pedido para esperar (429) é respeitado; a fila sai sozinha depois.
       const before = sync.getState();
       const state = (before.retryAt ?? 0) > Date.now() ? before : await sync.flush();
@@ -136,8 +175,11 @@ export function accountSource(
         throw new Error('A resposta ainda não foi aceita.');
       return { eventId, result: gradeText(text, [targets.get(itemId) ?? '']).result, xpAwarded: 0 };
     },
-    recordAnswer: (event) => void sync.enqueue({ kind: 'answer', ...command(), ...event }),
+    recordAnswer(event) {
+      if (mine()) sync.enqueue({ kind: 'answer', ...command(), ...event });
+    },
     completeLesson({ lessonId, lessonVersion }) {
+      if (!mine()) return { saved: false };
       const result = sync.enqueue({
         kind: 'lessonCompleted',
         ...command(),
@@ -147,6 +189,7 @@ export function accountSource(
       return { saved: result === 'saved' };
     },
     async completeStory(event) {
+      check();
       if (sync.enqueue({ kind: 'story', ...event }) === 'memory')
         throw new Error('O aparelho não deixou guardar.');
     },
