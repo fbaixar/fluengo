@@ -1,0 +1,231 @@
+{
+  "id": "pt-BR-a1-u08-l02",
+  "unitId": "pt-BR-a1-u08",
+  "order": 2,
+  "title": "Confirmar el precio",
+  "goal": "Confirma el precio, entiende «custa» y «sai por» y pregunta cuánto fue.",
+  "minutes": 4,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "pt-BR-v249",
+      "target": "Quanto deu?",
+      "pt": "¿Cuánto fue?",
+      "example": "Garçom, quanto deu?",
+      "examplePt": "Mesero, ¿cuánto fue?"
+    },
+    {
+      "id": "pt-BR-v250",
+      "target": "Custa",
+      "pt": "Cuesta",
+      "example": "A porção de batata custa trinta reais.",
+      "examplePt": "La porción de papas cuesta treinta reales."
+    },
+    {
+      "id": "pt-BR-v251",
+      "target": "Sai por",
+      "pt": "Sale por",
+      "example": "As duas cervejas saem por vinte reais.",
+      "examplePt": "Las dos cervezas salen por veinte reales."
+    },
+    {
+      "id": "pt-BR-v252",
+      "target": "O total",
+      "pt": "El total",
+      "example": "O total é cinquenta reais.",
+      "examplePt": "El total es cincuenta reales."
+    },
+    {
+      "id": "pt-BR-v253",
+      "target": "A taxa de serviço",
+      "pt": "El cargo por servicio",
+      "example": "A taxa de serviço é dez por cento.",
+      "examplePt": "El cargo por servicio es del diez por ciento."
+    },
+    {
+      "id": "pt-BR-v254",
+      "target": "Está incluída?",
+      "pt": "¿Está incluida?",
+      "example": "A taxa de serviço está incluída?",
+      "examplePt": "¿Está incluido el cargo por servicio?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Quanto deu?",
+      "pt": "¿Cuánto fue?",
+      "note": "«Quanto deu?» se usa para preguntar el total de la cuenta."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Custa",
+      "pt": "Cuesta",
+      "note": "«Custar» es costar: a porção custa trinta reais."
+    },
+    {
+      "id": "s03",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Mateo",
+          "target": "Garçom, por favor. Quanto deu?",
+          "pt": "Mesero, por favor. ¿Cuánto fue?"
+        },
+        {
+          "speaker": "Garçom",
+          "target": "A porção de batata custa trinta reais e as duas cervejas saem por vinte.",
+          "pt": "La porción de papas cuesta treinta reales y las dos cervezas salen por veinte."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "E a taxa de serviço está incluída?",
+          "pt": "¿Y el cargo por servicio está incluido?"
+        },
+        {
+          "speaker": "Garçom",
+          "target": "Sim, está incluída. O total é cinquenta reais.",
+          "pt": "Sí, está incluido. El total es cincuenta reales."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Perfeito. Pode ser no débito.",
+          "pt": "Perfecto. Puede ser en débito."
+        },
+        {
+          "speaker": "Garçom",
+          "target": "Claro!",
+          "pt": "¡Claro!"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "type": "listen",
+      "target": "A porção de batata custa trinta reais e o total é cinquenta.",
+      "prompt": "¿Cuánto cuesta la porción de papas?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Treinta reales."
+        },
+        {
+          "id": "b",
+          "text": "Cincuenta reales."
+        },
+        {
+          "id": "c",
+          "text": "Veinte reales."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha el número que sigue a «custa» y no el que sigue a «total».",
+      "explain": "«Custa trinta reais» dice que la porción cuesta treinta reales; cincuenta es el total y veinte es lo que salen las cervezas."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Sai por",
+      "pt": "Sale por",
+      "note": "«Sair por» se usa para el precio, en singular o en plural: a cerveja sai por dez reais; as cervejas saem por vinte."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "«Custa» y «sai por»",
+      "body": "Para hablar del precio se usan «custar» y «sair por» (en singular o en plural): a porção custa trinta reais; a cerveja sai por dez e as cervejas saem por vinte. «Quanto deu?» es ¿cuánto fue? y «o total» es el total. «Está incluída?» concuerda con «a taxa de serviço»."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "O total",
+      "pt": "El total",
+      "note": "«O total» es el total de la cuenta."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "A taxa de serviço",
+      "pt": "El cargo por servicio",
+      "note": "«A taxa» es femenino: a taxa de serviço."
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "Está incluída?",
+      "pt": "¿Está incluida?",
+      "note": "Concuerda con «a taxa»: a taxa está incluída."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Quieres confirmar si el servicio ya está incluido en el valor. ¿Qué preguntas?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Quanto custa a cerveja?"
+        },
+        {
+          "id": "b",
+          "text": "A taxa de serviço está incluída?"
+        },
+        {
+          "id": "c",
+          "text": "Para viagem?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Fíjate en el cargo por servicio, no en el precio de la cerveza.",
+      "explain": "«A taxa de serviço está incluída?» pregunta si el cargo por servicio ya está incluido; las otras opciones preguntan el precio de la cerveza o si es para llevar."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "Las dos cervezas salen por veinte reales.",
+      "tokens": [
+        "vinte",
+        "cervejas",
+        "As",
+        "por",
+        "saem",
+        "duas",
+        "reais"
+      ],
+      "answers": [
+        [
+          "As",
+          "duas",
+          "cervejas",
+          "saem",
+          "por",
+          "vinte",
+          "reais"
+        ]
+      ],
+      "hint": "Empieza por «As duas cervejas» y usa «saem por» para el precio.",
+      "explain": "«As duas cervejas saem por vinte reais» usa «sair por»: las dos cervezas salen por veinte reales."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Escribe en portugués: «El cargo por servicio está incluido».",
+      "accepted": [
+        "A taxa de serviço está incluída.",
+        "Está incluída a taxa de serviço."
+      ],
+      "hint": "Usa «a taxa de serviço» + «está incluída».",
+      "explain": "«A taxa de serviço está incluída» es el cargo por servicio está incluido; «incluída» concuerda en femenino con «taxa»."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Quanto deu no total? A taxa de serviço está incluída?",
+      "pt": "¿Cuánto fue en total? ¿Está incluido el cargo por servicio?",
+      "hint": "Haz que la l final de «total» suene como u y pronuncia bien la ç de «serviço» y la i acentuada de «incluída».",
+      "explain": "En «total», la l final suena como u («to-TAU»); «serviço» lleva ç con sonido de s clara y «incluída» lleva el acento en la i."
+    }
+  ]
+}

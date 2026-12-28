@@ -1,0 +1,295 @@
+{
+  "id": "pt-BR-a2-u10-l04",
+  "unitId": "pt-BR-a2-u10",
+  "order": 4,
+  "title": "Misión · Llegada a la posada",
+  "goal": "En el check-in, detecta un error en la habitación, pide el cambio y confirma las condiciones de la reserva.",
+  "minutes": 5,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "pt-BR-v537",
+      "target": "A reserva",
+      "pt": "La reserva",
+      "example": "Fiz uma reserva para três noites na pousada.",
+      "examplePt": "Hice una reserva para tres noches en la posada."
+    },
+    {
+      "id": "pt-BR-v539",
+      "target": "O café da manhã está incluso",
+      "pt": "El desayuno está incluido",
+      "example": "O café da manhã está incluso na diária.",
+      "examplePt": "El desayuno está incluido en la tarifa por noche."
+    },
+    {
+      "id": "pt-BR-v543",
+      "target": "Aparece na reserva",
+      "pt": "Aparece en la reserva",
+      "example": "No comprovante aparece um quarto de casal.",
+      "examplePt": "En el comprobante aparece una habitación con cama doble."
+    },
+    {
+      "id": "pt-BR-v546",
+      "target": "Houve um erro",
+      "pt": "Hubo un error",
+      "example": "Houve um erro na reserva: o quarto está errado.",
+      "examplePt": "Hubo un error en la reserva: la habitación está equivocada."
+    },
+    {
+      "id": "pt-BR-v548",
+      "target": "Sem custo extra",
+      "pt": "Sin costo adicional",
+      "example": "A troca é sem custo extra.",
+      "examplePt": "El cambio es sin costo adicional."
+    },
+    {
+      "id": "pt-BR-v551",
+      "target": "Pode verificar?",
+      "pt": "¿Puedes verificar?",
+      "example": "Pode verificar a minha reserva, por favor?",
+      "examplePt": "¿Puedes verificar mi reserva, por favor?"
+    },
+    {
+      "id": "pt-BR-v515",
+      "target": "Só para confirmar",
+      "pt": "Solo para confirmar",
+      "example": "Só para confirmar: o prazo é sexta, certo?",
+      "examplePt": "Solo para confirmar: el plazo es el viernes, ¿cierto?"
+    },
+    {
+      "id": "pt-BR-v525",
+      "target": "Mais caro do que",
+      "pt": "Más caro que",
+      "example": "O show é mais caro do que o cinema.",
+      "examplePt": "El concierto es más caro que el cine."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Bruno",
+          "target": "Boa tarde! Bem-vinda à Pousada Mar Azul. Qual é o nome da reserva?",
+          "pt": "¡Buenas tardes! Bienvenida a la Posada Mar Azul. ¿A nombre de quién está la reserva?"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Boa tarde! Só para confirmar: a reserva está no nome da Marina Souza, para duas pessoas, duas noites. O check-in é às duas da tarde?",
+          "pt": "¡Buenas tardes! Solo para confirmar: la reserva está a nombre de Marina Souza, para dos personas, dos noches. ¿El check-in es a las dos de la tarde?"
+        },
+        {
+          "speaker": "Bruno",
+          "target": "Isso mesmo. Mas aqui aparece um quarto de casal.",
+          "pt": "Así es. Pero aquí aparece una habitación con cama doble."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Ah, não! Eu pedi duas camas de solteiro. Houve um erro na reserva?",
+          "pt": "¡Ah, no! Yo pedí dos camas sencillas. ¿Hubo un error en la reserva?"
+        },
+        {
+          "speaker": "Bruno",
+          "target": "Deixa eu verificar... É verdade, houve um erro. Temos um quarto com duas camas de solteiro disponível. A troca é sem custo extra.",
+          "pt": "Déjame verificar... Es verdad, hubo un error. Tenemos una habitación con dos camas sencillas disponible. El cambio es sin costo adicional."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Que alívio! E o café da manhã está incluso?",
+          "pt": "¡Qué alivio! ¿Y el desayuno está incluido?"
+        },
+        {
+          "speaker": "Bruno",
+          "target": "Está incluso, sim. A diária sai por duzentos e cinquenta reais, como na reserva. Vou mandar o comprovante atualizado no seu e-mail.",
+          "pt": "Sí, está incluido. La noche sale por doscientos cincuenta reales, como en la reserva. Voy a mandar el comprobante actualizado a tu correo electrónico."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Perfeito! A outra pousada era mais cara do que essa, então prefiro ficar aqui mesmo. Obrigada!",
+          "pt": "¡Perfecto! La otra posada era más cara que esta, así que prefiero quedarme aquí. ¡Gracias!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Só para confirmar",
+      "pt": "Solo para confirmar",
+      "note": "Repaso: se usa para verificar datos antes de seguir: «só para confirmar: o check-in é às duas?»."
+    },
+    {
+      "id": "s03",
+      "type": "listen",
+      "target": "Aqui aparece um quarto de casal. Eu pedi duas camas de solteiro.",
+      "prompt": "¿Qué error hay en la reserva?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reservaron una habitación con dos camas sencillas y Lívia pidió cama doble."
+        },
+        {
+          "id": "b",
+          "text": "Reservaron una habitación con cama doble y Lívia pidió dos camas sencillas."
+        },
+        {
+          "id": "c",
+          "text": "La reserva está a nombre equivocado."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Fíjate en lo que «aparece» en la reserva y en lo que Lívia «pedi».",
+      "explain": "«Aparece um quarto de casal» es lo que está en la reserva y «pedi duas camas de solteiro» es lo que Lívia había pedido; la opción a invierte los datos y la c menciona un problema con el nombre que no aparece. Error típico: quedarse con la primera frase sin compararla con la segunda."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "Houve um erro",
+      "pt": "Hubo un error",
+      "note": "Repaso: «houve um erro» es hubo un error; «houve» es el pasado de «haver»."
+    },
+    {
+      "id": "s05",
+      "type": "choose",
+      "prompt": "En la recepción, Lívia quiere confirmar que el desayuno y el precio siguen siendo los de la reserva. ¿Qué pregunta es natural?",
+      "options": [
+        {
+          "id": "a",
+          "text": "O café da manhã está incluso e a diária continua duzentos e cinquenta reais?"
+        },
+        {
+          "id": "b",
+          "text": "A pousada é mais barata do que o hotel?"
+        },
+        {
+          "id": "c",
+          "text": "Quantas pessoas moram aqui?"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Busca la pregunta sobre lo que incluye la tarifa y el valor por noche.",
+      "explain": "La opción a confirma el desayuno y el precio por noche; la b compara con otro alojamiento y la c no tiene relación con la reserva. Error típico: decir «a diária está incluso», que mezcla el femenino de «a diária» con «incluso»."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Pode verificar?",
+      "pt": "¿Puedes verificar?",
+      "note": "Repaso: «pode verificar?» es ¿puedes verificar?; pide que revisen un dato."
+    },
+    {
+      "id": "s07",
+      "type": "order",
+      "pt": "¿Puedes verificar mi reserva, por favor?",
+      "tokens": [
+        "reserva",
+        "Pode",
+        "por",
+        "verificar",
+        "favor",
+        "minha",
+        "a"
+      ],
+      "answers": [
+        [
+          "Pode",
+          "verificar",
+          "a",
+          "minha",
+          "reserva",
+          "por",
+          "favor"
+        ]
+      ],
+      "hint": "Empieza con «Pode verificar» y termina con «por favor».",
+      "explain": "«Pode verificar a minha reserva, por favor?» es ¿puedes verificar mi reserva, por favor?; en Brasil también se omite el artículo: «verificar minha reserva»."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "Sem custo extra",
+      "pt": "Sin costo adicional",
+      "note": "Repaso: «sem custo extra» es sin costo adicional."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "Al final del check-in, ¿qué frase confirma que el problema quedó resuelto y que Lívia puede quedarse tranquila?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A troca é sem custo extra e o café da manhã está incluso."
+        },
+        {
+          "id": "b",
+          "text": "Houve um erro e não temos outro quarto."
+        },
+        {
+          "id": "c",
+          "text": "A diária aumentou e agora são trezentos reais."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Busca la frase que confirma el cambio sin costo y el desayuno incluido.",
+      "explain": "La opción a resume las condiciones acordadas: cambio sin costo y desayuno incluido; las otras opciones describen problemas que no se resolvieron. Error típico: confundir «sem custo extra» con un aumento del precio."
+    },
+    {
+      "id": "s10",
+      "type": "type",
+      "pt": "Escribe en portugués: «Quería cambiar la habitación por una con dos camas».",
+      "accepted": [
+        "Queria trocar o quarto por um com duas camas.",
+        "Queria trocar o quarto por um quarto com duas camas.",
+        "Eu queria trocar o quarto por um com duas camas.",
+        "Gostaria de trocar o quarto por um com duas camas.",
+        "Gostaria de trocar o quarto por um quarto com duas camas.",
+        "Eu gostaria de trocar o quarto por um com duas camas."
+      ],
+      "hint": "Usa «queria trocar o quarto» y «por um com duas camas».",
+      "explain": "«Queria trocar o quarto por um com duas camas» es quería cambiar la habitación por una con dos camas; «gostaria de trocar» también sirve y suena más formal."
+    },
+    {
+      "id": "s11",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "A reserva",
+          "pt": "La reserva"
+        },
+        {
+          "target": "Aparece na reserva",
+          "pt": "Aparece en la reserva"
+        },
+        {
+          "target": "Duas camas de solteiro",
+          "pt": "Dos camas sencillas"
+        },
+        {
+          "target": "Houve um erro",
+          "pt": "Hubo un error"
+        },
+        {
+          "target": "Sem custo extra",
+          "pt": "Sin costo adicional"
+        }
+      ],
+      "hint": "Relaciona cada expresión con su significado en español.",
+      "explain": "«A reserva» es la reserva y «aparece na reserva» es aparece en la reserva; «houve um erro» es hubo un error y «sem custo extra» es sin costo adicional."
+    },
+    {
+      "id": "s12",
+      "type": "speak",
+      "target": "Só para confirmar: houve um erro na reserva, mas a troca é sem custo extra. Pode verificar o café da manhã?",
+      "pt": "Solo para confirmar: hubo un error en la reserva, pero el cambio es sin costo adicional. ¿Puedes verificar el desayuno?",
+      "hint": "Marca la sílaba tónica de «verificar» en «car» y pronuncia abierta la e de «café».",
+      "explain": "«Verificar» se acentúa en «car»; la «e» de «café» es abierta."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Repaso: reserva, divergencia y solución",
+      "body": "«Fiz uma reserva», «o check-in», «o café da manhã está incluso», «a diária sai por». Si algo no coincide: «houve um erro», «eu pedi…, mas aparece…», «queria trocar o quarto», «sem custo extra». «Pode verificar?» y «só para confirmar» piden confirmación."
+    }
+  ]
+}

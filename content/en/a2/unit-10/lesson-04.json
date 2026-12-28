@@ -1,0 +1,336 @@
+{
+  "id": "en-a2-u10-l04",
+  "unitId": "en-a2-u10",
+  "order": 4,
+  "title": "Revisão: a reserva remarcada",
+  "goal": "Resolver uma divergência de reserva depois de um voo atrasado, revendo viagem e mudança de planos.",
+  "minutes": 7,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "en-reservation",
+      "target": "reservation",
+      "pt": "reserva (hotel, restaurante, viagem)",
+      "example": "I have a reservation for three nights.",
+      "examplePt": "Tenho uma reserva para três noites."
+    },
+    {
+      "id": "en-per-night",
+      "target": "per night",
+      "pt": "por noite",
+      "example": "How much is a double room per night?",
+      "examplePt": "Quanto custa um quarto de casal por noite?"
+    },
+    {
+      "id": "en-double-room",
+      "target": "double room",
+      "pt": "quarto de casal",
+      "example": "I booked a double room for three nights.",
+      "examplePt": "Reservei um quarto de casal para três noites."
+    },
+    {
+      "id": "en-fully-booked",
+      "target": "fully booked",
+      "pt": "lotado, sem vagas",
+      "example": "The hotel is fully booked tonight.",
+      "examplePt": "O hotel está sem vagas esta noite."
+    },
+    {
+      "id": "en-delayed",
+      "target": "delayed",
+      "pt": "atrasado (voo, ônibus, trem)",
+      "example": "The first flight was delayed.",
+      "examplePt": "O primeiro voo atrasou."
+    },
+    {
+      "id": "en-missed",
+      "target": "missed",
+      "pt": "perdi, perdeu (transporte, oportunidade)",
+      "example": "I missed the bus.",
+      "examplePt": "Perdi o ônibus."
+    },
+    {
+      "id": "en-change-of-plans",
+      "target": "change of plans",
+      "pt": "mudança de planos",
+      "example": "There is a change of plans for Saturday.",
+      "examplePt": "Houve uma mudança de planos para sábado."
+    },
+    {
+      "id": "en-rescheduled",
+      "target": "rescheduled",
+      "pt": "remarcado, reagendado",
+      "example": "The dinner is rescheduled to Sunday.",
+      "examplePt": "O jantar foi remarcado para domingo."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Rafael",
+          "target": "Good morning. I have a reservation for Friday and Saturday. Here is my confirmation number.",
+          "pt": "Bom dia. Tenho uma reserva para sexta e sábado. Aqui está o meu número de confirmação."
+        },
+        {
+          "speaker": "Atendente",
+          "target": "Let me see... I'm sorry, but your reservation started on Friday. We marked it as a no-show because you didn't check in.",
+          "pt": "Deixe-me ver... Sinto muito, mas a sua reserva começava na sexta. Marcamos como não comparecimento porque você não fez o check-in."
+        },
+        {
+          "speaker": "Rafael",
+          "target": "My flight was delayed and I missed my connection in Miami. I'm sorry. I had a change of plans.",
+          "pt": "Meu voo atrasou e eu perdi a conexão em Miami. Desculpe. Tive uma mudança de planos."
+        },
+        {
+          "speaker": "Atendente",
+          "target": "I understand. The hotel was fully booked on Friday, but tonight we have a double room available.",
+          "pt": "Entendo. O hotel estava sem vagas na sexta, mas hoje à noite temos um quarto de casal disponível."
+        },
+        {
+          "speaker": "Rafael",
+          "target": "Is there an extra charge? And can I check in now?",
+          "pt": "Tem cobrança extra? E posso fazer o check-in agora?"
+        },
+        {
+          "speaker": "Atendente",
+          "target": "No extra charge. You can check in now, and breakfast is included.",
+          "pt": "Sem cobrança extra. Você pode fazer o check-in agora, e o café da manhã está incluso."
+        },
+        {
+          "speaker": "Rafael",
+          "target": "Thank you. Can you confirm the change by email?",
+          "pt": "Obrigado. Você pode confirmar a mudança por e-mail?"
+        },
+        {
+          "speaker": "Atendente",
+          "target": "Of course. Here is your key card.",
+          "pt": "Claro. Aqui está o seu cartão-chave."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Hi, this is Rafael. I'm sorry, but my flight was delayed and I missed my connection in Miami. My reservation was for Friday and Saturday, so I have a change of plans. The hotel is fully booked on Friday, and my stay is rescheduled to Saturday and Sunday. The new check-in time is one, and there is no extra charge.",
+      "prompt": "O que foi combinado com Rafael?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A reserva foi remarcada para sábado e domingo, com check-in à uma e sem cobrança extra."
+        },
+        {
+          "id": "b",
+          "text": "A reserva foi remarcada para sexta e sábado, com uma cobrança extra."
+        },
+        {
+          "id": "c",
+          "text": "A reserva foi cancelada porque o hotel está sem vagas no sábado."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ouça o motivo, os dias novos e o horário do check-in.",
+      "explain": "“Rescheduled to Saturday and Sunday”, “check-in is one” e “no extra charge” mostram o novo combinado."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Complete: “I apologize ___ the mistake with your reservation.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "to"
+        },
+        {
+          "id": "b",
+          "text": "for"
+        },
+        {
+          "id": "c",
+          "text": "with"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Qual preposição acompanha o verbo de pedir desculpas?",
+      "explain": "“Apologize for” é pedir desculpas por algo; “apologize to” seria para uma pessoa."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "O voo atrasou e você perdeu a conexão. Como explica isso na recepção?",
+      "options": [
+        {
+          "id": "a",
+          "text": "My flight was delayed, so I missed my connection."
+        },
+        {
+          "id": "b",
+          "text": "My flight missed, so I was delayed a connection."
+        },
+        {
+          "id": "c",
+          "text": "My connection delayed, so my flight missed."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Diga primeiro o que aconteceu com o voo e depois com a conexão.",
+      "explain": "“Was delayed” descreve o voo; “missed my connection” é a ação de perder a conexão."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Minha reserva é para três noites, com café da manhã incluso.",
+      "tokens": [
+        "for",
+        "breakfast",
+        "my",
+        "three",
+        "nights",
+        "booking",
+        "is",
+        "with",
+        "included"
+      ],
+      "answers": [
+        [
+          "my",
+          "booking",
+          "is",
+          "for",
+          "three",
+          "nights",
+          "with",
+          "breakfast",
+          "included"
+        ]
+      ],
+      "hint": "Comece com o sujeito e ligue o café da manhã com “with” no fim.",
+      "explain": "A ordem é “My booking is for three nights with breakfast included”."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "Quanto custa um quarto de casal por noite?",
+      "tokens": [
+        "night",
+        "much",
+        "per",
+        "room",
+        "is",
+        "a",
+        "how",
+        "double"
+      ],
+      "answers": [
+        [
+          "how",
+          "much",
+          "is",
+          "a",
+          "double",
+          "room",
+          "per",
+          "night"
+        ]
+      ],
+      "hint": "Comece com “how much” e termine com “per night”.",
+      "explain": "A ordem é “How much is a double room per night?”."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Por favor, me avise se o hotel está sem vagas.",
+      "accepted": [
+        "Please let me know if the hotel is fully booked.",
+        "Let me know if the hotel is fully booked."
+      ],
+      "hint": "Peça para ser avisado e diga a situação do hotel.",
+      "explain": "“Please let me know if the hotel is fully booked” pede o aviso; “fully booked” é sem vagas."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "Você pode confirmar a mudança por e-mail?",
+      "accepted": [
+        "Can you confirm the change by email?",
+        "Could you confirm the change by email?"
+      ],
+      "hint": "Faça um pedido educado sobre a mudança.",
+      "explain": "“Can you confirm the change by email?” pede a confirmação por escrito."
+    },
+    {
+      "id": "s09",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "reservation",
+          "pt": "reserva"
+        },
+        {
+          "target": "check in",
+          "pt": "fazer o check-in"
+        },
+        {
+          "target": "double room",
+          "pt": "quarto de casal"
+        },
+        {
+          "target": "fully booked",
+          "pt": "sem vagas"
+        },
+        {
+          "target": "rescheduled",
+          "pt": "remarcado"
+        }
+      ],
+      "hint": "Ligue cada termo de hotel ao sentido em português.",
+      "explain": "Esses termos aparecem ao resolver uma divergência de reserva."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "O hotel está sem vaga na sexta, mas tem quarto no sábado. O que você diz para pedir que a sua reserva seja passada para sábado?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Can you check in my reservation for Friday?"
+        },
+        {
+          "id": "b",
+          "text": "Can you move my reservation to Saturday?"
+        },
+        {
+          "id": "c",
+          "text": "Can you cancel my flight to Saturday?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Peça para passar a reserva para outro dia.",
+      "explain": "“Move my reservation to Saturday” é remarcar a reserva para sábado; “cancel” é cancelar e “check in” é fazer o check-in."
+    },
+    {
+      "id": "s11",
+      "type": "speak",
+      "target": "My flight was delayed and I missed my connection in Miami, so I'm sorry I couldn't check in on Friday. Can you move my reservation to Saturday? Can you confirm the change by email?",
+      "pt": "Meu voo atrasou e perdi a conexão em Miami, então sinto muito por não ter feito o check-in na sexta. Você pode passar a minha reserva para sábado? Você pode confirmar a mudança por e-mail?",
+      "hint": "Conte o que houve, peça a nova data e a confirmação.",
+      "explain": "Você explica o atraso, pede a mudança da reserva e a confirmação por e-mail."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Contar o imprevisto e pedir a solução",
+      "body": "Para contar o que houve, use o passado: “My flight was delayed and I missed my connection”. Para pedir a solução, use “Can you move my reservation to Saturday?”. Confirme os detalhes com “Is there an extra charge?” e “Can you confirm the change by email?”."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Sons da reserva",
+      "body": "Repita “reservation”, “double room”, “fully booked” e “check in”. Em “reservation”, a força fica em “VA”; em “double”, o “ou” é curto; em “booked”, o “oo” é curto como em “book”."
+    }
+  ]
+}

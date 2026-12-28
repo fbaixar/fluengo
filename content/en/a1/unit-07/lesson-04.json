@@ -1,0 +1,288 @@
+{
+  "id": "en-a1-u07-l04",
+  "unitId": "en-a1-u07",
+  "order": 4,
+  "title": "Revisão: encontro no shopping",
+  "goal": "Combinar, confirmar e cumprir um encontro, revendo convites e planos.",
+  "minutes": 6,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "en-are-you-free",
+      "target": "are you free?",
+      "pt": "você está livre?",
+      "example": "Are you free on Friday?",
+      "examplePt": "Você está livre na sexta?"
+    },
+    {
+      "id": "en-works-for-me",
+      "target": "works for me",
+      "pt": "fica bom para mim, dá certo para mim",
+      "example": "Seven works for me.",
+      "examplePt": "Sete fica bom para mim."
+    },
+    {
+      "id": "en-just-to-confirm",
+      "target": "just to confirm",
+      "pt": "só para confirmar",
+      "example": "Just to confirm: Friday at seven?",
+      "examplePt": "Só para confirmar: sexta às sete?"
+    },
+    {
+      "id": "en-in-front-of",
+      "target": "in front of",
+      "pt": "em frente a, na frente de",
+      "example": "Let's meet in front of the coffee shop.",
+      "examplePt": "Vamos nos encontrar na frente da cafeteria."
+    },
+    {
+      "id": "en-on-time",
+      "target": "on time",
+      "pt": "na hora certa, pontualmente",
+      "example": "I'll be on time.",
+      "examplePt": "Vou chegar na hora certa."
+    },
+    {
+      "id": "en-ill-be-there",
+      "target": "I'll be there",
+      "pt": "eu vou estar lá, estarei lá",
+      "example": "I'll be there at seven.",
+      "examplePt": "Estarei lá às sete."
+    },
+    {
+      "id": "en-see-you-then",
+      "target": "see you then",
+      "pt": "até lá, nos vemos então",
+      "example": "See you then!",
+      "examplePt": "Até lá!"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Carla",
+          "target": "Hi, Tiago! Are you free on Sunday?",
+          "pt": "Oi, Tiago! Você está livre no domingo?"
+        },
+        {
+          "speaker": "Tiago",
+          "target": "Yes, I am. How about the coffee shop at the mall?",
+          "pt": "Sim, estou. Que tal a cafeteria do shopping?"
+        },
+        {
+          "speaker": "Carla",
+          "target": "Sounds good. What time works for you?",
+          "pt": "Boa ideia. Que horário fica bom para você?"
+        },
+        {
+          "speaker": "Tiago",
+          "target": "How about four? I'm going to visit my mother before lunch.",
+          "pt": "Que tal às quatro? Eu vou visitar minha mãe antes do almoço."
+        },
+        {
+          "speaker": "Carla",
+          "target": "Four works for me. Just to confirm: Sunday at four?",
+          "pt": "Quatro fica bom para mim. Só para confirmar: domingo às quatro?"
+        },
+        {
+          "speaker": "Tiago",
+          "target": "Yes. I'll wait in front of the coffee shop.",
+          "pt": "Sim. Eu espero em frente à cafeteria."
+        },
+        {
+          "speaker": "Carla",
+          "target": "Great. I'll be there on time. See you then!",
+          "pt": "Ótimo. Estarei lá na hora certa. Até lá!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "I'm going to visit my mother before lunch.",
+      "prompt": "O que Tiago vai fazer antes do almoço?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Almoçar com a mãe."
+        },
+        {
+          "id": "b",
+          "text": "Visitar a mãe."
+        },
+        {
+          "id": "c",
+          "text": "Trabalhar em casa."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Ouça o plano e quem vai receber a visita.",
+      "explain": "“I'm going to visit my mother” é vou visitar minha mãe, um plano com “going to”."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Carla pergunta “Are you free on Sunday?”. Tiago aceita e sugere um lugar. Qual resposta combina?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes, I am. How about the coffee shop at the mall?"
+        },
+        {
+          "id": "b",
+          "text": "No, I'm not. I'm going to work."
+        },
+        {
+          "id": "c",
+          "text": "Yes, I did. It was fun."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Aceite o convite e sugira onde se encontrar.",
+      "explain": "“Yes, I am” responde a “Are you free?”, e “How about…” sugere o lugar."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Tiago diz “I'll wait in front of the coffee shop.” O que ele combinou fazer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Esperar Carla dentro do shopping."
+        },
+        {
+          "id": "b",
+          "text": "Sair da cafeteria às quatro."
+        },
+        {
+          "id": "c",
+          "text": "Esperar Carla em frente à cafeteria."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Pense no lugar exato que a expressão “in front of” indica.",
+      "explain": "“In front of the coffee shop” é em frente à cafeteria."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Você está livre no domingo?",
+      "tokens": [
+        "free",
+        "you",
+        "on",
+        "are",
+        "sunday"
+      ],
+      "answers": [
+        [
+          "are",
+          "you",
+          "free",
+          "on",
+          "sunday"
+        ]
+      ],
+      "hint": "Comece com o verbo e use “on” antes do dia.",
+      "explain": "A ordem é “Are you free” + “on Sunday”."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "Vamos nos encontrar no shopping.",
+      "tokens": [
+        "mall",
+        "meet",
+        "let's",
+        "the",
+        "at"
+      ],
+      "answers": [
+        [
+          "let's",
+          "meet",
+          "at",
+          "the",
+          "mall"
+        ]
+      ],
+      "hint": "Use “at” para dizer o lugar.",
+      "explain": "A ordem é “let's meet” + “at the mall”."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Estarei lá na hora certa.",
+      "accepted": [
+        "I'll be there on time.",
+        "I will be there on time."
+      ],
+      "hint": "Use a contração de “I will” e a expressão para chegar pontualmente.",
+      "explain": "“I'll be there on time” diz que você estará lá na hora certa."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "Que horário fica bom para você?",
+      "accepted": [
+        "What time works for you?",
+        "What time is good for you?"
+      ],
+      "hint": "Pergunte pelo horário com “what time”.",
+      "explain": "“What time works for you?” pergunta que horário fica bom para a outra pessoa."
+    },
+    {
+      "id": "s09",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "are you free?",
+          "pt": "você está livre?"
+        },
+        {
+          "target": "works for me",
+          "pt": "fica bom para mim"
+        },
+        {
+          "target": "just to confirm",
+          "pt": "só para confirmar"
+        },
+        {
+          "target": "on time",
+          "pt": "na hora certa"
+        },
+        {
+          "target": "see you then",
+          "pt": "até lá"
+        }
+      ],
+      "hint": "Ligue cada expressão ao sentido no encontro.",
+      "explain": "Todas essas expressões aparecem ao combinar e confirmar um encontro."
+    },
+    {
+      "id": "s10",
+      "type": "speak",
+      "target": "Are you free on Sunday? Let's meet at the coffee shop at four.",
+      "pt": "Você está livre no domingo? Vamos nos encontrar na cafeteria às quatro.",
+      "hint": "Faça do convite uma pergunta e depois sugira o lugar e a hora.",
+      "explain": "Você convida, sugere lugar e hora numa frase só."
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "O encontro em três partes",
+      "body": "Primeiro pergunte “Are you free on Friday?”, depois sugira “How about six thirty?” e confirme “Just to confirm: Friday at six thirty?”. No fim, responda “See you then!”."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Sons do encontro",
+      "body": "Repita em voz alta: “Friday”, “meet”, “wait” e “on time”. A força de “Friday” e “Saturday” fica na primeira sílaba, e “time” termina com um “m” fechado, sem vogal extra."
+    }
+  ]
+}

@@ -1,0 +1,294 @@
+{
+  "id": "en-es-a1-u08-l01",
+  "unitId": "en-es-a1-u08",
+  "order": 1,
+  "title": "Recoger un pedido",
+  "goal": "Hacer un pedido, preguntar si está listo y recogerlo.",
+  "minutes": 5,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "en-es-order-item",
+      "target": "order",
+      "pt": "pedido; pedir",
+      "example": "I'd like to order a sandwich and two coffees.",
+      "examplePt": "Quisiera pedir un sándwich y dos cafés."
+    },
+    {
+      "id": "en-es-pick-up-order",
+      "target": "pick up",
+      "pt": "recoger, pasar a buscar",
+      "example": "I'm here to pick up my order.",
+      "examplePt": "Vengo a recoger mi pedido."
+    },
+    {
+      "id": "en-es-ready",
+      "target": "ready",
+      "pt": "listo, lista",
+      "example": "Is my order ready?",
+      "examplePt": "¿Mi pedido está listo?"
+    },
+    {
+      "id": "en-es-receipt",
+      "target": "receipt",
+      "pt": "recibo",
+      "example": "Here is your receipt.",
+      "examplePt": "Aquí está su recibo."
+    },
+    {
+      "id": "en-es-total",
+      "target": "total",
+      "pt": "total",
+      "example": "The total is twelve dollars.",
+      "examplePt": "El total es doce dólares."
+    },
+    {
+      "id": "en-es-change-money",
+      "target": "change",
+      "pt": "cambio, vuelto",
+      "example": "Here's your change.",
+      "examplePt": "Aquí está su cambio."
+    },
+    {
+      "id": "en-es-wrong",
+      "target": "wrong",
+      "pt": "equivocado, equivocada",
+      "example": "Sorry, this is wrong.",
+      "examplePt": "Lo siento, esto está equivocado."
+    },
+    {
+      "id": "en-es-missing",
+      "target": "missing",
+      "pt": "faltante, que falta",
+      "example": "One coffee is missing.",
+      "examplePt": "Falta un café."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "I'd like to order a sandwich and two coffees.",
+      "pt": "Quisiera pedir un sándwich y dos cafés.",
+      "note": "“Order” aquí es pedir un producto; también se usa como sustantivo: “my order”."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Is my order ready?",
+      "pt": "¿Mi pedido está listo?",
+      "note": "“Ready” es listo; “my order” es mi pedido."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "I'm here to pick up my order.",
+      "pt": "Vengo a recoger mi pedido.",
+      "note": "“Pick up” es recoger algo que encargaste o dejaste listo."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "The total is twelve dollars. Here's your change.",
+      "pt": "El total es doce dólares. Aquí está su cambio.",
+      "note": "“Change” es el vuelto o cambio que te devuelven al pagar."
+    },
+    {
+      "id": "s05",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Pedidos y recibos",
+      "body": "Al recoger un pedido, di tu nombre o muestra tu recibo: “I'm here to pick up my order.” Antes de pagar, confirma el total: “How much is it?”. Guarda el recibo si necesitas corregir algo."
+    },
+    {
+      "id": "s06",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Empleado",
+          "target": "Good morning! Can I help you?",
+          "pt": "¡Buenos días! ¿Puedo ayudarle?"
+        },
+        {
+          "speaker": "Mónica",
+          "target": "Hi! I'm here to pick up my order. It's for Mónica Ríos.",
+          "pt": "¡Hola! Vengo a recoger mi pedido. Es para Mónica Ríos."
+        },
+        {
+          "speaker": "Empleado",
+          "target": "One moment... Here it is. A sandwich and two coffees. The total is twelve dollars.",
+          "pt": "Un momento... Aquí está. Un sándwich y dos cafés. El total es doce dólares."
+        },
+        {
+          "speaker": "Mónica",
+          "target": "Here's twenty dollars. Can I have the receipt, please?",
+          "pt": "Aquí tiene veinte dólares. ¿Me da el recibo, por favor?"
+        },
+        {
+          "speaker": "Empleado",
+          "target": "Of course. Here's your receipt, and here's your change.",
+          "pt": "Claro. Aquí está su recibo y aquí está su cambio."
+        },
+        {
+          "speaker": "Mónica",
+          "target": "Perfect, thank you!",
+          "pt": "Perfecto, ¡gracias!"
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "type": "listen",
+      "target": "The total is fifteen dollars, and here is your receipt.",
+      "prompt": "¿Qué dice la empleada sobre el pago?",
+      "options": [
+        {
+          "id": "a",
+          "text": "El total es quince dólares y entrega el recibo."
+        },
+        {
+          "id": "b",
+          "text": "El total es cincuenta dólares y entrega el recibo."
+        },
+        {
+          "id": "c",
+          "text": "El total es quince dólares y entrega el cambio."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha el número y lo que entrega al final.",
+      "explain": "“Fifteen” es quince y “receipt” es recibo."
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "Vas a recoger un pedido que hiciste por teléfono. ¿Qué dices al llegar?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The total is twelve dollars."
+        },
+        {
+          "id": "b",
+          "text": "I'm here to pick up my order."
+        },
+        {
+          "id": "c",
+          "text": "Sorry, this is wrong."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Menciona que vienes a recoger lo que pediste.",
+      "explain": "“Pick up my order” es recoger mi pedido."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "Completa: “Is my order ___?”",
+      "options": [
+        {
+          "id": "a",
+          "text": "ready"
+        },
+        {
+          "id": "b",
+          "text": "receipt"
+        },
+        {
+          "id": "c",
+          "text": "change"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Pregunta si ya terminaron de preparar el pedido.",
+      "explain": "“Ready” es listo: preguntas si el pedido ya está listo."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Pagas con veinte dólares un total de quince. ¿Cómo pides tu recibo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Can I have the change, please?"
+        },
+        {
+          "id": "b",
+          "text": "Can I have the receipt, please?"
+        },
+        {
+          "id": "c",
+          "text": "Is my order ready?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Pide el papel que comprueba tu compra.",
+      "explain": "“Receipt” es el recibo; “change” es el vuelto."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "¿Mi pedido está listo?",
+      "tokens": ["ready", "my", "is", "order"],
+      "answers": [["is", "my", "order", "ready"]],
+      "hint": "Empieza con el verbo “to be”.",
+      "explain": "“Is” abre la pregunta, “my order” es mi pedido y “ready” va al final."
+    },
+    {
+      "id": "s12",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "order",
+          "pt": "pedido"
+        },
+        {
+          "target": "pick up",
+          "pt": "recoger"
+        },
+        {
+          "target": "ready",
+          "pt": "listo"
+        },
+        {
+          "target": "receipt",
+          "pt": "recibo"
+        },
+        {
+          "target": "change",
+          "pt": "cambio, vuelto"
+        }
+      ],
+      "hint": "Relaciona cada palabra con su significado en la tienda.",
+      "explain": "Estas palabras aparecen al recoger y pagar un pedido."
+    },
+    {
+      "id": "s13",
+      "type": "type",
+      "pt": "El total es doce dólares y aquí está su cambio.",
+      "accepted": [
+        "The total is twelve dollars and here's your change.",
+        "The total is twelve dollars, and here's your change.",
+        "The total is twelve dollars and here is your change.",
+        "The total is twelve dollars, and here is your change.",
+        "The total is 12 dollars and here is your change.",
+        "The total is 12 dollars, and here's your change.",
+        "The total is twelve dollars. Here's your change.",
+        "The total is twelve dollars. Here is your change.",
+        "The total is 12 dollars. Here is your change.",
+        "The total is twelve dollars, and here's the change.",
+        "The total is twelve dollars and here is the change."
+      ],
+      "hint": "Usa “total” y “change” con “here's” o “here is”.",
+      "explain": "“The total is…” dice el monto y “Here's your change” entrega el vuelto."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Hi, I'm here to pick up my order. Is it ready? The total is twelve dollars, right?",
+      "pt": "Hola, vengo a recoger mi pedido. ¿Está listo? El total es doce dólares, ¿cierto?",
+      "hint": "Haz una pausa después de “order” y sube el tono en las preguntas.",
+      "explain": "Pides el pedido, confirmas que está listo y verificas el total."
+    }
+  ]
+}

@@ -1,0 +1,329 @@
+{
+  "id": "es-co-a2-u02-l04",
+  "unitId": "es-co-a2-u02",
+  "order": 4,
+  "title": "Revisão · Escolha em Bucaramanga",
+  "goal": "Compare dois anúncios, justifique a escolha e confirme a visita.",
+  "minutes": 6,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "es-co-v259",
+      "target": "el arriendo",
+      "pt": "o aluguel",
+      "example": "El arriendo incluye el agua.",
+      "examplePt": "O aluguel inclui a água."
+    },
+    {
+      "id": "es-co-v261",
+      "target": "amoblado",
+      "pt": "mobiliado",
+      "example": "El apartamento está amoblado.",
+      "examplePt": "O apartamento está mobiliado."
+    },
+    {
+      "id": "es-co-v262",
+      "target": "cerca de",
+      "pt": "perto de",
+      "example": "Queda cerca del parque.",
+      "examplePt": "Fica perto do parque."
+    },
+    {
+      "id": "es-co-v266",
+      "target": "la alcoba",
+      "pt": "o quarto (na Colômbia)",
+      "example": "El apartamento tiene dos alcobas.",
+      "examplePt": "O apartamento tem dois quartos."
+    },
+    {
+      "id": "es-co-v268",
+      "target": "los servicios",
+      "pt": "os serviços (água, luz etc.)",
+      "example": "El arriendo incluye los servicios.",
+      "examplePt": "O aluguel inclui os serviços."
+    },
+    {
+      "id": "es-co-v271",
+      "target": "me conviene",
+      "pt": "me convém, me serve",
+      "example": "Me conviene el apartamento cerca del trabajo.",
+      "examplePt": "Me serve o apartamento perto do trabalho."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Paula",
+          "target": "Estoy comparando dos apartamentos. ¿Cuál me conviene?",
+          "pt": "Estou comparando dois apartamentos. Qual me convém?"
+        },
+        {
+          "speaker": "Carlos",
+          "target": "¿Cómo son?",
+          "pt": "Como são?"
+        },
+        {
+          "speaker": "Paula",
+          "target": "El primero está amoblado, tiene dos alcobas y queda cerca de la universidad. El arriendo incluye los servicios.",
+          "pt": "O primeiro está mobiliado, tem dois quartos e fica perto da universidade. O aluguel inclui os serviços."
+        },
+        {
+          "speaker": "Carlos",
+          "target": "¿Y el segundo?",
+          "pt": "E o segundo?"
+        },
+        {
+          "speaker": "Paula",
+          "target": "El segundo es más grande que el primero, pero no está amoblado y el arriendo no incluye los servicios.",
+          "pt": "O segundo é maior que o primeiro, mas não está mobiliado e o aluguel não inclui os serviços."
+        },
+        {
+          "speaker": "Carlos",
+          "target": "Entonces el primero te conviene más. Lo bueno es que ya está amoblado.",
+          "pt": "Então o primeiro convém mais para você. O bom é que já está mobiliado."
+        },
+        {
+          "speaker": "Paula",
+          "target": "Sí. Lo malo es que la cocina es pequeña, pero la zona tiene banco y droguería. ¿Me acompañas a verlo el sábado?",
+          "pt": "Sim. O ruim é que a cozinha é pequena, mas a região tem banco e farmácia. Você me acompanha para vê-lo no sábado?"
+        },
+        {
+          "speaker": "Carlos",
+          "target": "Claro. ¿A las diez? ¿Te queda bien?",
+          "pt": "Claro. Às dez? Fica bom para você?"
+        },
+        {
+          "speaker": "Paula",
+          "target": "Sí. Nos vemos en la entrada a las diez.",
+          "pt": "Sim. A gente se vê na entrada às dez."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "el arriendo",
+          "pt": "o aluguel"
+        },
+        {
+          "target": "amoblado",
+          "pt": "mobiliado"
+        },
+        {
+          "target": "cerca de",
+          "pt": "perto de"
+        },
+        {
+          "target": "la alcoba",
+          "pt": "o quarto"
+        },
+        {
+          "target": "los servicios",
+          "pt": "os serviços"
+        }
+      ],
+      "hint": "Pense no que Paula compara nos dois anúncios.",
+      "explain": "El arriendo, amoblado, cerca de, la alcoba e los servicios são os detalhes que aparecem na comparação dos apartamentos."
+    },
+    {
+      "id": "s03",
+      "type": "listen",
+      "target": "El primer apartamento está amoblado, tiene dos alcobas y queda cerca de la universidad. El arriendo incluye los servicios.",
+      "prompt": "Quais são as características do primeiro apartamento?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mobiliado, dois quartos, perto da universidade e serviços incluídos"
+        },
+        {
+          "id": "b",
+          "text": "Sem mobília, dois quartos, longe da universidade e serviços incluídos"
+        },
+        {
+          "id": "c",
+          "text": "Mobiliado, três quartos, perto da universidade e serviços não incluídos"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Confira mobília, número de quartos, localização e serviços.",
+      "explain": "Está amoblado, tiene dos alcobas, queda cerca de la universidad e incluye los servicios são os quatro detalhes."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Você quer justificar a escolha do primeiro apartamento. Qual frase traz os três motivos?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Me conviene el segundo porque es más grande, aunque no está amoblado."
+        },
+        {
+          "id": "b",
+          "text": "Me conviene el primero porque está amoblado, queda cerca de la universidad y el arriendo incluye los servicios."
+        },
+        {
+          "id": "c",
+          "text": "Me conviene el primero porque no incluye los servicios y queda lejos."
+        }
+      ],
+      "answerId": "b",
+      "hint": "A escolha é o primeiro, com mobília, proximidade e serviços.",
+      "explain": "Me conviene el primero porque... reúne mobília, localização e serviços incluídos. As outras opções escolhem o segundo ou contradizem os dados."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "O primeiro inclui os serviços e é mais econômico.",
+      "tokens": [
+        "económico",
+        "primero",
+        "servicios",
+        "el",
+        "más",
+        "es",
+        "incluye",
+        "los",
+        "y"
+      ],
+      "answers": [
+        [
+          "el",
+          "primero",
+          "incluye",
+          "los",
+          "servicios",
+          "y",
+          "es",
+          "más",
+          "económico"
+        ]
+      ],
+      "hint": "Comece com el primero e ligue as duas vantagens com y.",
+      "explain": "El primero incluye los servicios y es más económico junta as duas vantagens do primeiro apartamento."
+    },
+    {
+      "id": "s06",
+      "type": "type",
+      "pt": "O primeiro me convém porque é mais econômico e está mobiliado.",
+      "accepted": [
+        "El primero me conviene porque es más económico y está amoblado.",
+        "Me conviene el primero porque es más económico y está amoblado.",
+        "El primero me conviene porque es más económico y ya está amoblado.",
+        "Me conviene el primero porque es más económico y ya está amoblado."
+      ],
+      "hint": "Use me conviene, porque e mais econômico.",
+      "explain": "El primero me conviene porque... apresenta a escolha e os dois motivos ligados por porque e y."
+    },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Paula",
+          "target": "Disculpe, ¿el agua caliente funciona?",
+          "pt": "Desculpe, a água quente funciona?"
+        },
+        {
+          "speaker": "Dueño",
+          "target": "Sí, funciona bien. ¿Quiere visitar el apartamento el sábado?",
+          "pt": "Sim, funciona bem. Você quer visitar o apartamento no sábado?"
+        },
+        {
+          "speaker": "Paula",
+          "target": "Sí, ¿me lo puede mostrar a las diez?",
+          "pt": "Sim, você pode me mostrar às dez?"
+        },
+        {
+          "speaker": "Dueño",
+          "target": "Claro. La espero en la entrada.",
+          "pt": "Claro. Eu a espero na entrada."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "¿El agua caliente funciona? Sí, funciona bien. La espero a las diez en la entrada.",
+      "prompt": "O que Paula quer confirmar antes da visita?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Se a água quente funciona"
+        },
+        {
+          "id": "b",
+          "text": "Se o aluguel inclui a luz"
+        },
+        {
+          "id": "c",
+          "text": "Se o apartamento está mobiliado"
+        }
+      ],
+      "answerId": "a",
+      "hint": "A primeira pergunta é sobre um serviço da casa.",
+      "explain": "¿El agua caliente funciona? pergunta se a água quente funciona; a visita fica marcada às dez na entrada."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "Você liga para o dono e quer confirmar a visita de sábado às dez. O que diz?",
+      "options": [
+        {
+          "id": "a",
+          "text": "¿Me lo puede mostrar el sábado a las nueve?"
+        },
+        {
+          "id": "b",
+          "text": "¿Me puede llamar el sábado a las diez?"
+        },
+        {
+          "id": "c",
+          "text": "¿Me lo puede mostrar el sábado a las diez?"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Mostrar o apartamento mantém a visita e a hora marcada.",
+      "explain": "¿Me lo puede mostrar...? pede para ver o apartamento; el sábado a las diez mantém o dia e a hora."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Justificar uma escolha",
+      "body": "Para justificar uma escolha entre dois lugares, use prefiero... a..., me conviene e lo bueno es que / lo malo es que. Ligue os motivos com porque, aunque e además: Me conviene el primero porque está amoblado, aunque es más pequeño."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "O anúncio diz que o aluguel inclui os serviços, mas não está mobiliado.",
+      "accepted": [
+        "El anuncio dice que el arriendo incluye los servicios, pero no está amoblado.",
+        "El anuncio dice que el arriendo incluye los servicios, aunque no está amoblado.",
+        "El anuncio dice que el arriendo incluye los servicios; sin embargo, no está amoblado.",
+        "El anuncio dice que el arriendo incluye los servicios, pero el apartamento no está amoblado."
+      ],
+      "hint": "Use el anuncio dice que... e ligue o contraste com pero ou aunque.",
+      "explain": "El anuncio dice que el arriendo incluye los servicios informa a vantagem; pero no está amoblado ou aunque no está amoblado trazem a limitação."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Aluguel na Colômbia",
+      "body": "Na Colômbia, é comum perguntar se o aluguel inclui os serviços (água, luz e gás) e se o apartamento vem mobiliado. «Alcoba» é a palavra mais usada para o quarto de dormir, mas «habitación» também é comum para o quarto de uma casa."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Me conviene el primero porque está amoblado y queda cerca de la universidad. Lo bueno es que incluye los servicios; lo malo es que la cocina es pequeña.",
+      "pt": "O primeiro me convém porque está mobiliado e fica perto da universidade. O bom é que inclui os serviços; o ruim é que a cozinha é pequena.",
+      "hint": "Justifique a escolha e depois diga a vantagem e a limitação.",
+      "explain": "Me conviene el primero porque... apresenta a escolha e os motivos; lo bueno es que e lo malo es que fecham com vantagem e limitação."
+    }
+  ]
+}

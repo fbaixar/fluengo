@@ -1,0 +1,332 @@
+{
+  "id": "en-es-a2-u10-l04",
+  "unitId": "en-es-a2-u10",
+  "order": 4,
+  "title": "Repaso: la reserva de Mar Azul",
+  "goal": "Resolver una diferencia de reserva, cambiar el plan por un plazo de estudio y confirmar el nuevo acuerdo.",
+  "minutes": 7,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "en-es-reservation",
+      "target": "reservation",
+      "pt": "reserva",
+      "example": "I have a reservation for two nights.",
+      "examplePt": "Tengo una reserva por dos noches."
+    },
+    {
+      "id": "en-es-confirmation-number",
+      "target": "confirmation number",
+      "pt": "número de confirmación",
+      "example": "Here's my confirmation number.",
+      "examplePt": "Aquí está mi número de confirmación."
+    },
+    {
+      "id": "en-es-included",
+      "target": "included",
+      "pt": "incluido",
+      "example": "Breakfast is included in the price.",
+      "examplePt": "El desayuno está incluido en el precio."
+    },
+    {
+      "id": "en-es-extra-charge",
+      "target": "extra charge",
+      "pt": "cargo adicional",
+      "example": "There's an extra charge for parking.",
+      "examplePt": "Hay un cargo adicional por el parqueadero."
+    },
+    {
+      "id": "en-es-free-cancellation",
+      "target": "free cancellation",
+      "pt": "cancelación gratuita",
+      "example": "The booking has free cancellation until Friday.",
+      "examplePt": "La reserva tiene cancelación gratuita hasta el viernes."
+    },
+    {
+      "id": "en-es-change-the-reservation",
+      "target": "change the reservation",
+      "pt": "cambiar la reserva",
+      "example": "I need to change the reservation for one more night.",
+      "examplePt": "Necesito cambiar la reserva por una noche más."
+    },
+    {
+      "id": "en-es-just-to-confirm",
+      "target": "just to confirm",
+      "pt": "solo para confirmar",
+      "example": "Just to confirm, the deadline is Friday, right?",
+      "examplePt": "Solo para confirmar, la fecha límite es el viernes, ¿cierto?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Recepcionista",
+          "target": "Good morning. Welcome to Hotel Mar Azul. Do you have a reservation?",
+          "pt": "Buenos días. Bienvenidos al Hotel Mar Azul. ¿Tienen una reserva?"
+        },
+        {
+          "speaker": "Andrés",
+          "target": "Yes, we have a reservation under the name Valencia. Here's the confirmation number.",
+          "pt": "Sí, tenemos una reserva a nombre de Valencia. Aquí está el número de confirmación."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Thank you. I see a booking for March 5 to 7, with breakfast included.",
+          "pt": "Gracias. Veo una reserva del 5 al 7 de marzo, con desayuno incluido."
+        },
+        {
+          "speaker": "Valentina",
+          "target": "It says here that breakfast is included, but our confirmation also says the room has an ocean view.",
+          "pt": "Aquí dice que el desayuno está incluido, pero nuestra confirmación también dice que la habitación tiene vista al mar."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Let me check. The system shows a standard room with breakfast for that price. The ocean view has an extra charge of twenty dollars per night.",
+          "pt": "Déjeme revisar. El sistema muestra una habitación estándar con desayuno por ese precio. La vista al mar tiene un cargo adicional de veinte dólares por noche."
+        },
+        {
+          "speaker": "Andrés",
+          "target": "We don't want to pay an extra charge. What can we do?",
+          "pt": "No queremos pagar un cargo adicional. ¿Qué podemos hacer?"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "You have free cancellation until tomorrow at noon. Or I can change the reservation to a room with an ocean view for twenty dollars more per night.",
+          "pt": "Tienen cancelación gratuita hasta mañana al mediodía. O puedo cambiar la reserva a una habitación con vista al mar por veinte dólares más por noche."
+        },
+        {
+          "speaker": "Valentina",
+          "target": "The thing is, I have an assignment due on Friday at 11:59 p.m., so we'd rather go home on Friday night.",
+          "pt": "Lo que pasa es que tengo una tarea que se entrega el viernes a las 11:59 p.m., así que preferimos irnos el viernes en la noche."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "No problem. I can change the reservation to one night, March 5 to 6, with no extra charge.",
+          "pt": "No hay problema. Puedo cambiar la reserva a una noche, del 5 al 6 de marzo, sin cargo adicional."
+        },
+        {
+          "speaker": "Andrés",
+          "target": "Perfect. Just to confirm, breakfast is included and check-out is at noon on Friday, right?",
+          "pt": "Perfecto. Solo para confirmar, ¿el desayuno está incluido y la salida es el viernes al mediodía?"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Exactly. I'll send you the new confirmation by email.",
+          "pt": "Exacto. Les enviaré la nueva confirmación por correo."
+        },
+        {
+          "speaker": "Valentina",
+          "target": "Thank you. That works for us.",
+          "pt": "Gracias. Eso nos sirve."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Our confirmation says breakfast is included and the room has an ocean view, but the front desk says there is an extra charge for the ocean view.",
+      "prompt": "¿Cuál es la diferencia de la reserva?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La confirmación incluye vista al mar, pero la recepción cobra más por el desayuno."
+        },
+        {
+          "id": "b",
+          "text": "La confirmación no incluye desayuno y la recepción no cobra extra."
+        },
+        {
+          "id": "c",
+          "text": "La confirmación incluye desayuno y vista al mar, pero la recepción cobra un cargo extra por la vista al mar."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Escucha qué está incluido en la confirmación y por qué cobran extra.",
+      "explain": "La confirmación incluye desayuno y vista al mar, pero la recepción dice que la vista al mar tiene un cargo adicional."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Van a cambiar la reserva a una noche por el plazo de la tarea. ¿Qué dice Valentina?",
+      "options": [
+        {
+          "id": "a",
+          "text": "We'd rather stay two nights."
+        },
+        {
+          "id": "b",
+          "text": "We'd rather go home on Friday night."
+        },
+        {
+          "id": "c",
+          "text": "We'd rather pay the extra charge."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Busca la preferencia que resuelve el plazo de la tarea.",
+      "explain": "“We'd rather go home on Friday night” expresa la preferencia que evita chocar con la entrega de la tarea."
+    },
+    {
+      "id": "s04",
+      "type": "order",
+      "pt": "¿Podría cambiar la reserva a una noche?",
+      "tokens": ["a", "reservation", "you", "night", "could", "the", "change", "one", "to"],
+      "answers": [["could", "you", "change", "the", "reservation", "to", "one", "night"]],
+      "hint": "Empieza con “Could you” y usa “change… to…”.",
+      "explain": "“Could you change the reservation to one night?” pide cambiar la reserva a una noche."
+    },
+    {
+      "id": "s05",
+      "type": "type",
+      "pt": "Solo para confirmar, ¿el desayuno está incluido y la salida es el viernes al mediodía?",
+      "accepted": [
+        "Just to confirm, is breakfast included and is check-out at noon on Friday?",
+        "Just to confirm, breakfast is included and check-out is at noon on Friday, right?",
+        "Just to confirm, breakfast is included and check-out is at noon on Friday?",
+        "Just to confirm, breakfast is included and the check-out is at noon on Friday?",
+        "Just to confirm, breakfast is included and check-out is at noon on Friday, correct?",
+        "Just to confirm, is breakfast included and is the check-out at noon on Friday?"
+      ],
+      "hint": "Usa “Just to confirm”, “is included” y “check-out at noon on Friday”.",
+      "explain": "“Just to confirm” pide confirmar los dos datos: el desayuno incluido y la salida el viernes al mediodía."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Repaso: reservas y planes",
+      "body": "En una reserva usa “under the name…”, “confirmation number”, “included” y “extra charge”. Si algo no coincide, di “It says here…” o “We were told…” y pide “Could you check…?”. Para cambiar de plan, usa “we'd rather…” o “what if we…?”. Confirma con “Just to confirm, … right?”."
+    },
+    {
+      "id": "s07",
+      "type": "choose",
+      "prompt": "La confirmación dice vista al mar, pero la recepción muestra habitación estándar. ¿Qué dices primero?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Check-out is at noon."
+        },
+        {
+          "id": "b",
+          "text": "I'd like a coffee, please."
+        },
+        {
+          "id": "c",
+          "text": "It says here that the room has an ocean view."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Señala lo que dice la confirmación.",
+      "explain": "“It says here that the room has an ocean view” presenta la diferencia que muestra la confirmación."
+    },
+    {
+      "id": "s08",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "reservation",
+          "pt": "reserva"
+        },
+        {
+          "target": "included",
+          "pt": "incluido"
+        },
+        {
+          "target": "extra charge",
+          "pt": "cargo adicional"
+        },
+        {
+          "target": "free cancellation",
+          "pt": "cancelación gratuita"
+        },
+        {
+          "target": "confirmation number",
+          "pt": "número de confirmación"
+        }
+      ],
+      "hint": "Relaciona las palabras de la reserva y sus condiciones.",
+      "explain": "El repaso mezcla datos de la reserva, servicios incluidos y cargos adicionales."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "You have free cancellation until tomorrow at noon, so we can change the reservation to one night with no extra charge.",
+      "prompt": "¿Qué opción da la recepción?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cancelar la reserva sin costo hasta mañana al mediodía o cambiarla a una noche sin cargo extra."
+        },
+        {
+          "id": "b",
+          "text": "Pagar veinte dólares más por noche para mantener las dos noches."
+        },
+        {
+          "id": "c",
+          "text": "Cambiar la reserva a una noche con un cargo adicional de veinte dólares."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha “free cancellation” y “no extra charge”.",
+      "explain": "“Free cancellation until tomorrow at noon” permite cancelar gratis y “change… to one night with no extra charge” permite reducir a una noche sin cobro adicional."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Quieres proponer cambiar el paseo a una noche y volver antes. ¿Qué dices?",
+      "options": [
+        {
+          "id": "a",
+          "text": "We were told the room is ready."
+        },
+        {
+          "id": "b",
+          "text": "What if we stay one night and go home on Friday?"
+        },
+        {
+          "id": "c",
+          "text": "Could you check out at noon?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Propón el nuevo plan con “What if we…?”.",
+      "explain": "“What if we stay one night and go home on Friday?” propone el cambio de plan."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "La reserva tiene cancelación gratuita hasta mañana al mediodía.",
+      "tokens": ["cancellation", "until", "has", "free", "the", "tomorrow", "reservation", "noon", "at"],
+      "answers": [["the", "reservation", "has", "free", "cancellation", "until", "tomorrow", "at", "noon"]],
+      "hint": "Usa “has free cancellation until…” y la hora con “at”.",
+      "explain": "“The reservation has free cancellation until tomorrow at noon” indica el plazo para cancelar sin costo."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Nos dijeron que había un cargo adicional, pero la confirmación dice que el desayuno está incluido.",
+      "accepted": [
+        "We were told there was an extra charge, but the confirmation says breakfast is included.",
+        "We were told that there was an extra charge, but the confirmation says breakfast is included.",
+        "We were told there was an extra charge, but the confirmation says that breakfast is included.",
+        "We were told that there was an extra charge, but the confirmation says that breakfast is included.",
+        "We were told there was an extra charge, but the confirmation says breakfast is included in the price.",
+        "We were told there was an extra charge, but the confirmation says that breakfast is included in the price.",
+        "We were told that there was an extra charge, but the confirmation says breakfast is included in the price."
+      ],
+      "hint": "Usa “We were told”, “extra charge” y “the confirmation says”.",
+      "explain": "“We were told” cita lo que les dijeron y “the confirmation says” contrasta con lo que dice la confirmación."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "We have a reservation under the name Valencia. It says here that breakfast is included and the room has an ocean view, but there is an extra charge for the ocean view. We'd rather stay one night. Could you change the reservation?",
+      "pt": "Tenemos una reserva a nombre de Valencia. Aquí dice que el desayuno está incluido y que la habitación tiene vista al mar, pero hay un cargo adicional por la vista al mar. Preferimos quedarnos una noche. ¿Podría cambiar la reserva?",
+      "hint": "Explica la reserva, la diferencia, tu preferencia y la petición en ese orden.",
+      "explain": "Presentas la reserva, señalas la diferencia de servicios, explicas el nuevo plan y pides el cambio."
+    }
+  ]
+}
