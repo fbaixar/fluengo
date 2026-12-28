@@ -9,6 +9,10 @@ import {
 import { placementBankSchema, toPlacementQuestion } from '@fluengo/contracts/placement-bank';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { MemoryRouter, Route, Routes } from 'react-router';
+import { api, ApiFailure } from '../api/client.ts';
+import Placement from '../pages/Placement.tsx';
+import { SessionProvider } from '../data/session.tsx';
 import { PlacementTest } from './PlacementTest.tsx';
 import type { PlacementAnswerResponse, PlacementStartResponse } from './types.ts';
 
@@ -353,3 +357,52 @@ describe('resultado', () => {
     expect(onChoose).toHaveBeenCalledWith('en-pre-a1-u01-l01');
   });
 });
+
+it.each([
+  ['UNAUTHENTICATED', false],
+  ['ACCOUNT_CHANGED', false],
+  ['UNAUTHENTICATED', true],
+  ['ACCOUNT_CHANGED', true],
+] as const)(
+  'relê a sessão e permite recomeçar após %s (ao responder: %s)',
+  async (code, answering) => {
+    const user = { id: attemptId, email: 'nivel@example.com', role: 'user' as const };
+    const expired = code === 'UNAUTHENTICATED';
+    if (expired) localStorage.setItem('fluengo.user', user.id);
+    try {
+      const session = vi.spyOn(api, 'session').mockResolvedValue({ user: expired ? null : user });
+      if (expired) session.mockResolvedValueOnce({ user });
+      vi.spyOn(api, 'course').mockResolvedValue(detail);
+      const start = vi.spyOn(api, 'startPlacement').mockResolvedValue(question(0));
+      const answer = vi.spyOn(api, 'answerPlacement');
+      const error = new ApiFailure('server', { code });
+      if (answering) answer.mockRejectedValueOnce(error);
+      else start.mockRejectedValueOnce(error);
+      render(
+        <MemoryRouter initialEntries={['/nivel/en']}>
+          <SessionProvider>
+            <Routes>
+              <Route path="/nivel/:courseId" element={<Placement />} />
+            </Routes>
+          </SessionProvider>
+        </MemoryRouter>,
+      );
+      await screen.findByText('Fazer o teste');
+      session.mockClear();
+      await press('Fazer o teste');
+      if (answering) await press('Não sei');
+      expect(session).toHaveBeenCalledTimes(1);
+      expect(screen.getByRole('alert').textContent).toContain(expired ? 'visitante' : user.email);
+      expect(start).toHaveBeenCalledTimes(1);
+      await press('Recomeçar o teste');
+      expect(answer).toHaveBeenCalledTimes(answering ? 1 : 0);
+      expect(start.mock.calls.map((c) => c[1])).toEqual(
+        expired ? [user.id, 'guest'] : ['guest', user.id],
+      );
+      expect(prompt(0)).toBeTruthy();
+    } finally {
+      vi.restoreAllMocks();
+      localStorage.removeItem('fluengo.user');
+    }
+  },
+);

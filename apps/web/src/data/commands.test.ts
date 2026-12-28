@@ -52,6 +52,14 @@ describe.each(actions)('conta: %s sem resposta', (_, act) => {
     expect(reloaded.sent[1]!.eventId).not.toBe(all[0]!.eventId);
   });
 
+  it('troca de conta preserva o pedido', async () => {
+    const { source, sent, fail } = account();
+    fail(new ApiFailure('server', { code: 'ACCOUNT_CHANGED' }));
+    await expect(act(source)).rejects.toThrow();
+    fail(undefined);
+    await act(source);
+    expect(sent[1]).toEqual(sent[0]);
+  });
   it('erro 500 também não é resposta', async () => {
     const { source, sent, fail } = account();
     fail(new ApiFailure('server', { code: 'INTERNAL_ERROR' }));

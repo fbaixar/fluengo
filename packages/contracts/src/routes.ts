@@ -7,6 +7,10 @@ import * as story from './story.ts';
 
 export const healthResponseSchema = z.strictObject({ status: z.literal('ok') });
 
+/** Obrigatório em /progress/sync. Nas demais escritas do site, use o id da sessão
+ * ou "guest" no teste de nível sem conta. Nunca substitui a autenticação. */
+export const expectedUserHeader = 'x-fluengo-expected-user';
+
 /** `request` é o corpo (ou a query, em GET); `null` quando não há. Sem resposta: 204. */
 const routes = {
   health: { method: 'GET', path: '/health', request: null, response: healthResponseSchema },

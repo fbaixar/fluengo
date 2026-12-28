@@ -1,4 +1,10 @@
-import { apiRoutes, deviceHeader, verificationCodePolicy, type User } from '@fluengo/contracts';
+import {
+  apiRoutes,
+  expectedUserHeader,
+  deviceHeader,
+  verificationCodePolicy,
+  type User,
+} from '@fluengo/contracts';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import type { z } from 'zod';
 import type { Config } from '../config.ts';
@@ -27,6 +33,17 @@ export const bearerToken = (request: FastifyRequest) =>
 /** O token vem do cabeçalho Bearer (Android) ou do cookie (web). */
 export function sessionToken(request: FastifyRequest, config: Config): string | undefined {
   return bearerToken(request) ?? request.cookies[cookieName(config)];
+}
+
+export function checkExpectedUser(request: FastifyRequest, userId: string | undefined) {
+  const expected = request.headers[expectedUserHeader];
+  if (expected === undefined) {
+    if (request.routeOptions.url === apiRoutes.sync.path)
+      throw new HttpError('VALIDATION_FAILED', { fields: [expectedUserHeader] });
+    return;
+  }
+  if (!userId && expected !== 'guest') throw new HttpError('UNAUTHENTICATED');
+  if (expected !== (userId ?? 'guest')) throw new HttpError('ACCOUNT_CHANGED');
 }
 
 export async function authenticate(request: FastifyRequest, config: Config, store: Store) {

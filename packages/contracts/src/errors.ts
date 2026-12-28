@@ -23,6 +23,7 @@ export const errorCodeSchema = z.enum([
   'NOT_OWNED',
   'WRONG_CATEGORY',
   'NAME_REFUSED',
+  'ACCOUNT_CHANGED',
 ]);
 
 export const apiErrorSchema = z.strictObject({
