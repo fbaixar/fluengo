@@ -1,0 +1,246 @@
+{
+  "id": "pt-BR-a1-u07-l02",
+  "unitId": "pt-BR-a1-u07",
+  "order": 2,
+  "title": "Confirmar hora y lugar",
+  "goal": "Lee un mensaje, confirma el lugar y entiende «a gente» y «nós».",
+  "minutes": 4,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "pt-BR-v231",
+      "target": "Confirmar",
+      "pt": "Confirmar",
+      "example": "Vou confirmar o encontro hoje.",
+      "examplePt": "Voy a confirmar la cita hoy."
+    },
+    {
+      "id": "pt-BR-v232",
+      "target": "O lugar",
+      "pt": "El lugar",
+      "example": "Você conhece o lugar?",
+      "examplePt": "¿Conoces el lugar?"
+    },
+    {
+      "id": "pt-BR-v233",
+      "target": "A gente se encontra",
+      "pt": "Nos vemos (informal)",
+      "example": "A gente se encontra às oito.",
+      "examplePt": "Nos vemos a las ocho."
+    },
+    {
+      "id": "pt-BR-v234",
+      "target": "No café da praça",
+      "pt": "En el café de la plaza",
+      "example": "A gente se encontra no café da praça.",
+      "examplePt": "Nos vemos en el café de la plaza."
+    },
+    {
+      "id": "pt-BR-v235",
+      "target": "Te espero lá",
+      "pt": "Te espero allí",
+      "example": "Te espero lá às oito em ponto.",
+      "examplePt": "Te espero allí a las ocho en punto."
+    },
+    {
+      "id": "pt-BR-v236",
+      "target": "Às sete em ponto",
+      "pt": "A las siete en punto",
+      "example": "A consulta é às sete em ponto.",
+      "examplePt": "La cita es a las siete en punto."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Confirmar",
+      "pt": "Confirmar",
+      "note": "«Confirmar» es confirmar; se usa para verificar que el encuentro sigue en pie."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "O lugar",
+      "pt": "El lugar",
+      "note": "«O lugar» es masculino: o lugar, do lugar. El plural es «os lugares»."
+    },
+    {
+      "id": "s03",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Lívia",
+          "target": "Oi, Mateo! Confirmando o encontro de sexta: a gente se encontra às oito no café da praça?",
+          "pt": "¡Hola, Mateo! Confirmando la cita del viernes: ¿nos vemos a las ocho en el café de la plaza?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Isso! Te espero lá às oito em ponto. Você conhece o café?",
+          "pt": "¡Eso! Te espero allí a las ocho en punto. ¿Conoces el café?"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Conheço! Fica ao lado da farmácia, perto da praça.",
+          "pt": "¡Lo conozco! Queda al lado de la farmacia, cerca de la plaza."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Ótimo. Então fica combinado.",
+          "pt": "Genial. Entonces queda acordado."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Até sexta! Não esquece.",
+          "pt": "¡Hasta el viernes! No te olvides."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "type": "listen",
+      "target": "A gente se encontra às oito no café da praça.",
+      "prompt": "¿Dónde y a qué hora se encuentran?",
+      "options": [
+        {
+          "id": "a",
+          "text": "En el café de la plaza, a las ocho."
+        },
+        {
+          "id": "b",
+          "text": "En la plaza, a las siete."
+        },
+        {
+          "id": "c",
+          "text": "En el café de la plaza, a las nueve."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha el lugar que sigue a «no» y la hora que sigue a «às».",
+      "explain": "«No café da praça» es en el café de la plaza y «às oito» es a las ocho; la otra opción cambia la hora."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "A gente se encontra",
+      "pt": "Nos vemos (informal)",
+      "note": "En Brasil «a gente» es muy común y equivale a «nós»; el verbo va en tercera persona del singular: a gente se encontra."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "«A gente se encontra» y «nós nos encontramos»",
+      "body": "Las dos formas significan nos vemos. «A gente se encontra às oito» es informal y muy usada en Brasil; el verbo va como «ele»: a gente encontra, a gente vai. «Nós nos encontramos às oito» es más formal."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "No café da praça",
+      "pt": "En el café de la plaza",
+      "note": "«No café» es en el café; «da praça» indica de la plaza."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "Te espero lá",
+      "pt": "Te espero allí",
+      "note": "«Lá» es allí o allá; «te espero» es te espero."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "Quieres confirmar la cita por mensaje. ¿Qué frase confirma que todo está acordado?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Você está livre?"
+        },
+        {
+          "id": "b",
+          "text": "Fica combinado às oito, então?"
+        },
+        {
+          "id": "c",
+          "text": "Estou atrasado."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Piensa en una frase que cierre el acuerdo con la hora.",
+      "explain": "«Fica combinado às oito, então?» confirma que las dos partes aceptaron la hora; «você está livre?» solo pregunta y «estou atrasado» avisa un retraso."
+    },
+    {
+      "id": "s10",
+      "type": "teach",
+      "target": "Às sete em ponto",
+      "pt": "A las siete en punto",
+      "note": "«Em ponto» indica la hora exacta, sin retraso."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "Te espero a las ocho en punto en el café.",
+      "tokens": [
+        "espero",
+        "ponto",
+        "no",
+        "Te",
+        "oito",
+        "café",
+        "às",
+        "em",
+        "No",
+        "te"
+      ],
+      "answers": [
+        [
+          "Te",
+          "espero",
+          "às",
+          "oito",
+          "em",
+          "ponto",
+          "no",
+          "café"
+        ],
+        [
+          "No",
+          "café",
+          "te",
+          "espero",
+          "às",
+          "oito",
+          "em",
+          "ponto"
+        ]
+      ],
+      "hint": "Empieza por «Te espero» o por el lugar, y termina por «no café» o por «em ponto».",
+      "explain": "«Te espero às oito em ponto no café» equivale a te espero a las ocho en punto en el café; «no» es en + el."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Escribe en portugués: «Te espero en el café a las ocho en punto».",
+      "accepted": [
+        "Te espero no café às oito em ponto.",
+        "Eu te espero no café às oito em ponto.",
+        "Te espero às oito em ponto no café.",
+        "Eu te espero às oito em ponto no café.",
+        "No café, te espero às oito em ponto.",
+        "No café, eu te espero às oito em ponto.",
+        "Às oito em ponto, te espero no café.",
+        "Às oito em ponto, eu te espero no café."
+      ],
+      "hint": "Usa «te espero» + «no café» + «às oito em ponto».",
+      "explain": "«Te espero no café às oito em ponto» es te espero en el café a las ocho en punto; «no» = en + el."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Oi, Mateo! A gente se encontra às oito em ponto no café da praça. Te espero lá!",
+      "pt": "¡Hola, Mateo! Nos vemos a las ocho en punto en el café de la plaza. ¡Te espero allí!",
+      "hint": "Haz nasal la vocal de «em» y que la o final de «ponto» suene como u.",
+      "explain": "En «em ponto», la vocal de «em» es nasal y la o final de «ponto» suena como u: «pôntu»."
+    }
+  ]
+}

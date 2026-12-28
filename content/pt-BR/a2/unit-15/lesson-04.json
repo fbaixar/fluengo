@@ -1,0 +1,352 @@
+{
+  "id": "pt-BR-a2-u15-l04",
+  "unitId": "pt-BR-a2-u15",
+  "order": 4,
+  "title": "Misión final · Reorganizar el viaje",
+  "goal": "Reorganiza un viaje con horario y presupuesto alterados, responde el mensaje de la agencia y confirma el plan por teléfono.",
+  "minutes": 5,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "pt-BR-v838",
+      "target": "O horário mudou",
+      "pt": "El horario cambió",
+      "example": "Atenção: o horário do voo mudou para as dezoito horas.",
+      "examplePt": "Atención: el horario del vuelo cambió a las seis de la tarde."
+    },
+    {
+      "id": "pt-BR-v839",
+      "target": "A diária do hotel",
+      "pt": "La tarifa por noche del hotel",
+      "example": "A diária do hotel subiu sessenta reais.",
+      "examplePt": "La tarifa por noche del hotel subió sesenta reales."
+    },
+    {
+      "id": "pt-BR-v840",
+      "target": "A taxa de remarcação",
+      "pt": "El cargo por cambio de fecha",
+      "example": "A taxa de remarcação é de cem reais.",
+      "examplePt": "El cargo por cambio de fecha es de cien reales."
+    },
+    {
+      "id": "pt-BR-v842",
+      "target": "Estourar o orçamento",
+      "pt": "Pasarse del presupuesto",
+      "example": "Com a nova diária, vamos estourar o orçamento.",
+      "examplePt": "Con la nueva tarifa, nos vamos a pasar del presupuesto."
+    },
+    {
+      "id": "pt-BR-v843",
+      "target": "Cabe no orçamento",
+      "pt": "Cabe en el presupuesto",
+      "example": "Um hotel mais simples ainda cabe no orçamento.",
+      "examplePt": "Un hotel más sencillo todavía cabe en el presupuesto."
+    },
+    {
+      "id": "pt-BR-v848",
+      "target": "Remarcar a passagem",
+      "pt": "Reprogramar el pasaje",
+      "example": "Dá para remarcar a passagem sem taxa?",
+      "examplePt": "¿Se puede reprogramar el pasaje sin tarifa?"
+    },
+    {
+      "id": "pt-BR-v849",
+      "target": "Fico com a opção do hotel mais simples.",
+      "pt": "Me quedo con la opción del hotel más sencillo.",
+      "example": "Fico com a opção do hotel mais simples e mantenho o voo.",
+      "examplePt": "Me quedo con la opción del hotel más sencillo y mantengo el vuelo."
+    },
+    {
+      "id": "pt-BR-v852",
+      "target": "Me confirma por escrito?",
+      "pt": "¿Me lo confirma por escrito?",
+      "example": "Me confirma por escrito o novo horário e o valor?",
+      "examplePt": "¿Me confirma por escrito el nuevo horario y el valor?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Diego",
+          "target": "Camila, a agência mandou a mensagem. O voo de sábado mudou das oito da manhã para as três da tarde.",
+          "pt": "Camila, la agencia mandó el mensaje. El vuelo del sábado cambió de las ocho de la mañana a las tres de la tarde."
+        },
+        {
+          "speaker": "Camila",
+          "target": "E o hotel? A diária do hotel subiu de trezentos para trezentos e cinquenta reais.",
+          "pt": "¿Y el hotel? La tarifa por noche del hotel subió de trescientos a trescientos cincuenta reales."
+        },
+        {
+          "speaker": "Diego",
+          "target": "Com três noites, o hotel fica em mil e cinquenta e o total vai para dois mil trezentos e cinquenta. O nosso orçamento é dois mil e trezentos.",
+          "pt": "Con tres noches, el hotel queda en mil cincuenta y el total sube a dos mil trescientos cincuenta. Nuestro presupuesto es de dos mil trescientos."
+        },
+        {
+          "speaker": "Camila",
+          "target": "Então vamos estourar o orçamento. E a passagem para sexta-feira? Qual é a taxa de remarcação?",
+          "pt": "Entonces nos vamos a pasar del presupuesto. ¿Y el pasaje para el viernes? ¿Cuál es el cargo por cambio de fecha?"
+        },
+        {
+          "speaker": "Diego",
+          "target": "Cem reais por pessoa, mas aí o total passa de dois mil e quinhentos. Não cabe no orçamento.",
+          "pt": "Cien reales por persona, pero entonces el total pasa de dos mil quinientos. No cabe en el presupuesto."
+        },
+        {
+          "speaker": "Camila",
+          "target": "Então fico com a opção do hotel mais simples no centro: a diária é duzentos e noventa reais; com três noites, o total fica em dois mil cento e setenta.",
+          "pt": "Entonces me quedo con la opción del hotel más sencillo en el centro: la tarifa es de doscientos noventa reales; con tres noches, el total queda en dos mil ciento setenta."
+        },
+        {
+          "speaker": "Diego",
+          "target": "Boa. Assim sobra dinheiro para os passeios. Você responde para a agência e eu confirmo por telefone?",
+          "pt": "Bien. Así sobra dinero para los paseos. ¿Tú respondes a la agencia y yo confirmo por teléfono?"
+        },
+        {
+          "speaker": "Camila",
+          "target": "Combinado. Vou responder agora e você liga para confirmar.",
+          "pt": "De acuerdo. Voy a responder ahora y tú llamas para confirmar."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Com isso, o total ficou em dois mil trezentos e cinquenta reais. O nosso orçamento é dois mil e trezentos.",
+      "prompt": "¿Cuánto excede el total al presupuesto?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cincuenta reales."
+        },
+        {
+          "id": "b",
+          "text": "Cien reales."
+        },
+        {
+          "id": "c",
+          "text": "Doscientos reales."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Compara los dos valores que aparecen en la frase y calcula la diferencia.",
+      "explain": "El total es 2.350 reales y el presupuesto es 2.300; la diferencia es 50 reales. Cien es el cargo por cambio de fecha por persona y doscientos es lo que costaría remarcar los dos pasajes."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "¿Cuál de estas opciones cabe en el presupuesto de 2.300 reales?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Remarcar el pasaje para el viernes: total 2.550 reales."
+        },
+        {
+          "id": "b",
+          "text": "Mantener el vuelo del sábado y cambiar a un hotel más sencillo: total 2.170 reales."
+        },
+        {
+          "id": "c",
+          "text": "Mantener el hotel actual con el nuevo precio: total 2.350 reales."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Compara cada total con el presupuesto de 2.300 reales y elige el que no lo supera.",
+      "explain": "Solo 2.170 reales cabe en el presupuesto de 2.300; 2.350 y 2.550 lo superan."
+    },
+    {
+      "id": "s04",
+      "type": "order",
+      "pt": "¿Me confirma por escrito el nuevo horario y el valor total, por favor?",
+      "tokens": [
+        "valor",
+        "Me",
+        "horário",
+        "por",
+        "o",
+        "confirma",
+        "total",
+        "escrito",
+        "novo",
+        "e",
+        "favor",
+        "o",
+        "por"
+      ],
+      "answers": [
+        [
+          "Me",
+          "confirma",
+          "por",
+          "escrito",
+          "o",
+          "novo",
+          "horário",
+          "e",
+          "o",
+          "valor",
+          "total",
+          "por",
+          "favor"
+        ],
+        [
+          "por",
+          "favor",
+          "Me",
+          "confirma",
+          "por",
+          "escrito",
+          "o",
+          "novo",
+          "horário",
+          "e",
+          "o",
+          "valor",
+          "total"
+        ]
+      ],
+      "hint": "Empieza por «Me confirma» o por «Por favor» y termina con «por favor» o con «valor total».",
+      "explain": "«Me confirma por escrito o novo horário e o valor total, por favor?» pide la confirmación escrita de todos los detalles; «por favor» puede ir al inicio o al final."
+    },
+    {
+      "id": "s05",
+      "type": "type",
+      "pt": "Escribe en portugués: «Entonces lo dejamos así: vuelo el sábado a las tres de la tarde y hotel hasta el martes».",
+      "accepted": [
+        "Então a gente fecha assim: voo no sábado às três da tarde e hotel até terça-feira.",
+        "Então fechamos assim: voo no sábado às três da tarde e hotel até terça-feira.",
+        "Então a gente fecha assim: voo no sábado às 15h e hotel até terça-feira.",
+        "Então fechamos assim: voo no sábado às 15h e hotel até terça-feira.",
+        "Então a gente fecha assim: voo no sábado às quinze horas e hotel até terça-feira."
+      ],
+      "hint": "Usa «então a gente fecha assim» + «voo no sábado» + «hotel até terça-feira».",
+      "explain": "«A gente fecha assim» es una forma natural de cerrar el acuerdo; «às três da tarde» también se escribe «às 15h». «Até terça-feira» es hasta el martes, después de tres noches desde el sábado."
+    },
+    {
+      "id": "s06",
+      "type": "listen",
+      "target": "Fico com a opção do hotel mais simples no centro. A diária é duzentos e noventa reais; com três noites, o total fica em dois mil cento e setenta.",
+      "prompt": "¿Qué opción eligió Camila y cuál es el total?",
+      "options": [
+        {
+          "id": "a",
+          "text": "El hotel actual; total 2.350 reales."
+        },
+        {
+          "id": "b",
+          "text": "Remarcar el pasaje para el viernes; total 2.550 reales."
+        },
+        {
+          "id": "c",
+          "text": "El hotel más sencillo del centro; total 2.170 reales."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Escucha el hotel que aparece después de «fico com a opção» y el total que va al final.",
+      "explain": "«Hotel mais simples no centro» es el hotel más sencillo del centro y «dois mil cento e setenta» es 2.170 reales; las otras opciones son las alternativas que no caben en el presupuesto."
+    },
+    {
+      "id": "s07",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "A taxa de remarcação",
+          "pt": "El cargo por cambio de fecha"
+        },
+        {
+          "target": "Estourar o orçamento",
+          "pt": "Pasarse del presupuesto"
+        },
+        {
+          "target": "Cabe no orçamento",
+          "pt": "Cabe en el presupuesto"
+        },
+        {
+          "target": "Remarcar a passagem",
+          "pt": "Reprogramar el pasaje"
+        },
+        {
+          "target": "A gente fecha assim.",
+          "pt": "Lo dejamos así."
+        }
+      ],
+      "hint": "Relaciona cada expresión con su significado en español.",
+      "explain": "«Estourar o orçamento» es pasarse del presupuesto y «cabe no orçamento» es cabe en el presupuesto; «a gente fecha assim» cierra el acuerdo."
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "Vas a responder el mensaje de la agencia. ¿Qué mensaje incluye la decisión, el horario y pide confirmación escrita?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fico com a opção do hotel mais simples no centro. Mantenho o voo de sábado às 15h. Me confirma por escrito o novo valor total?"
+        },
+        {
+          "id": "b",
+          "text": "Fico com a opção do hotel mais simples. Tchau."
+        },
+        {
+          "id": "c",
+          "text": "A gente fecha assim: hotel mais simples, total 2.170 reais."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Busca el mensaje que dice qué opción elige, a qué hora es el vuelo y pide confirmación por escrito.",
+      "explain": "La primera opción incluye la decisión («fico com a opção do hotel mais simples»), el horario («voo de sábado às 15h») y pide confirmación escrita; la segunda no da detalles y la tercera no menciona el horario ni pide confirmación."
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "A gente fecha assim.",
+      "pt": "Lo dejamos así.",
+      "note": "Repaso: se usa para cerrar un acuerdo cuando las dos personas ya confirmaron los detalles. También puedes decir «fica combinado»."
+    },
+    {
+      "id": "s10",
+      "type": "teach",
+      "target": "Se tudo der certo...",
+      "pt": "Si todo sale bien...",
+      "note": "Repaso de la unidad 14: con «se» para una condición posible usamos futuro de subjuntivo: «se tudo der certo», «se o voo atrasar». La condición puede ir al inicio o al final."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "La decisión depende de que la agencia confirme el hotel. ¿Qué frase expresa esa condición con «só se»?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Só se a agência pode confirmar o hotel, a gente mantém o voo."
+        },
+        {
+          "id": "b",
+          "text": "Só se a agência puder confirmar o hotel, a gente mantém o voo."
+        },
+        {
+          "id": "c",
+          "text": "Só se a agência podia confirmar o hotel, a gente mantém o voo."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Piensa en el futuro de subjuntivo del verbo «poder».",
+      "explain": "Con «só se» para una condición futura usamos futuro de subjuntivo: «puder». «Pode» es presente de indicativo y «podia» es imperfecto de indicativo; ninguno sirve para una condición futura."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Repaso final: condición, presupuesto y confirmación",
+      "body": "Para una condición posible: «se tudo der certo», «só se a agência puder confirmar», «a não ser que o voo atrase». Para el presupuesto: «cabe no orçamento», «estourar o orçamento». Al cerrar: «a gente fecha assim» y «me confirma por escrito?»."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Alô! Então a gente fecha assim: fico com o hotel mais simples, mantenho o voo de sábado às três da tarde e o total fica em dois mil cento e setenta reais. Me confirma por escrito, por favor?",
+      "pt": "¡Aló! Entonces lo dejamos así: me quedo con el hotel más sencillo, mantengo el vuelo del sábado a las tres de la tarde y el total queda en dos mil ciento setenta reales. ¿Me lo confirma por escrito, por favor?",
+      "hint": "La o final de «fico» suena como u; la vocal nasal de «Então» sale por la nariz; la s final de «simples» suena como sh suave en muchas regiones.",
+      "explain": "La o final de «fico» suena como u y «Então» tiene vocal nasal. En muchas regiones de Brasil la s final de «simples» suena como sh suave; en otras suena como s."
+    }
+  ]
+}

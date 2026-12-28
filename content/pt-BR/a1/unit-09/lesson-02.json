@@ -1,0 +1,243 @@
+{
+  "id": "pt-BR-a1-u09-l02",
+  "unitId": "pt-BR-a1-u09",
+  "order": 2,
+  "title": "Entender instrucciones",
+  "goal": "Lee y entiende instrucciones cortas para llegar a un servicio y confirma el horario.",
+  "minutes": 4,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "pt-BR-v267",
+      "target": "A biblioteca",
+      "pt": "La biblioteca",
+      "example": "A biblioteca fica no centro comercial.",
+      "examplePt": "La biblioteca queda en el centro comercial."
+    },
+    {
+      "id": "pt-BR-v268",
+      "target": "Dobre à direita na esquina",
+      "pt": "Doble a la derecha en la esquina",
+      "example": "Siga reto e dobre à direita na esquina.",
+      "examplePt": "Siga recto y doble a la derecha en la esquina."
+    },
+    {
+      "id": "pt-BR-v269",
+      "target": "Fica no andar de cima",
+      "pt": "Está en el piso de arriba",
+      "example": "A biblioteca fica no andar de cima.",
+      "examplePt": "La biblioteca está en el piso de arriba."
+    },
+    {
+      "id": "pt-BR-v270",
+      "target": "O horário de funcionamento",
+      "pt": "El horario de atención",
+      "example": "Qual é o horário de funcionamento?",
+      "examplePt": "¿Cuál es el horario de atención?"
+    },
+    {
+      "id": "pt-BR-v271",
+      "target": "Abre às oito",
+      "pt": "Abre a las ocho",
+      "example": "A biblioteca abre às oito.",
+      "examplePt": "La biblioteca abre a las ocho."
+    },
+    {
+      "id": "pt-BR-v272",
+      "target": "Fecha às seis",
+      "pt": "Cierra a las seis",
+      "example": "A clínica fecha às seis.",
+      "examplePt": "La clínica cierra a las seis."
+    },
+    {
+      "id": "pt-BR-v273",
+      "target": "Está fechado",
+      "pt": "Está cerrado",
+      "example": "Hoje é domingo, está fechado.",
+      "examplePt": "Hoy es domingo, está cerrado."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "A biblioteca",
+      "pt": "La biblioteca",
+      "note": "«A biblioteca» es femenino: a biblioteca, na biblioteca."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Dobre à direita na esquina",
+      "pt": "Doble a la derecha en la esquina",
+      "note": "«Dobre à direita na esquina» es doble a la derecha en la esquina; «à direita» es a la derecha y «na esquina» es en la esquina."
+    },
+    {
+      "id": "s03",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Mateo",
+          "target": "Com licença, onde fica a biblioteca?",
+          "pt": "Disculpe, ¿dónde queda la biblioteca?"
+        },
+        {
+          "speaker": "Atendente",
+          "target": "A biblioteca fica no centro comercial, no andar de cima.",
+          "pt": "La biblioteca queda en el centro comercial, en el piso de arriba."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Como eu chego lá?",
+          "pt": "¿Cómo llego allí?"
+        },
+        {
+          "speaker": "Atendente",
+          "target": "Siga reto até a praça, dobre à direita na esquina e entre no centro comercial.",
+          "pt": "Siga recto hasta la plaza, doble a la derecha en la esquina y entre al centro comercial."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Qual é o horário de funcionamento?",
+          "pt": "¿Cuál es el horario de atención?"
+        },
+        {
+          "speaker": "Atendente",
+          "target": "Abre às oito e fecha às seis. Hoje é sábado, então fecha às duas.",
+          "pt": "Abre a las ocho y cierra a las seis. Hoy es sábado, entonces cierra a las dos."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Obrigado! Vou agora.",
+          "pt": "¡Gracias! Voy ahora."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "type": "listen",
+      "target": "A biblioteca abre às oito e fecha às seis.",
+      "prompt": "¿Cuál es el horario de la biblioteca?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Abre a las ocho y cierra a las seis."
+        },
+        {
+          "id": "b",
+          "text": "Abre a las seis y cierra a las ocho."
+        },
+        {
+          "id": "c",
+          "text": "Abre a las ocho y cierra a las dos."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha las horas que siguen a «abre» y «fecha».",
+      "explain": "«Abre às oito» es abre a las ocho y «fecha às seis» es cierra a las seis; las dos es solo el horario especial del sábado."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Fica no andar de cima",
+      "pt": "Está en el piso de arriba",
+      "note": "«O andar de cima» es el piso de arriba; «no andar de cima» es en el piso de arriba."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "O horário de funcionamento",
+      "pt": "El horario de atención",
+      "note": "«O horário de funcionamento» es el horario en que un servicio abre y cierra."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "«Abre às oito» y «está fechado»",
+      "body": "Para hablar del horario se usa «abre às…» y «fecha às…»: abre às oito, fecha às seis. «Está fechado» es está cerrado; «fica no andar de cima» es está en el piso de arriba. Recuerda «siga reto», «vire à direita» y «dobre à direita na esquina»."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "Abre às oito",
+      "pt": "Abre a las ocho",
+      "note": "«Abrir» es abrir; «às oito» es a las ocho."
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "Fecha às seis",
+      "pt": "Cierra a las seis",
+      "note": "«Fechar» es cerrar; «às seis» es a las seis. Ojo: «fecha» aquí viene de «fechar» y significa «cierra», no «fecha» de calendario."
+    },
+    {
+      "id": "s10",
+      "type": "teach",
+      "target": "Está fechado",
+      "pt": "Está cerrado",
+      "note": "Se usa para decir que un lugar no está abierto en ese momento."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "Es domingo y quieres ir a la biblioteca. El letrero dice: «Domingo, fechado». ¿Qué entiendes?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Que abre a las ocho."
+        },
+        {
+          "id": "b",
+          "text": "Que está cerrada."
+        },
+        {
+          "id": "c",
+          "text": "Que está en el piso de arriba."
+        }
+      ],
+      "answerId": "b",
+      "hint": "El letrero dice que no abre el domingo.",
+      "explain": "«Fechado» en el letrero significa que la biblioteca está cerrada el domingo; «abre às oito» y «fica no andar de cima» hablan de otra información."
+    },
+    {
+      "id": "s12",
+      "type": "order",
+      "pt": "La biblioteca abre a las ocho y cierra a las seis.",
+      "tokens": [
+        "às",
+        "fecha",
+        "A",
+        "oito",
+        "e",
+        "biblioteca",
+        "abre",
+        "seis",
+        "às"
+      ],
+      "answers": [
+        [
+          "A",
+          "biblioteca",
+          "abre",
+          "às",
+          "oito",
+          "e",
+          "fecha",
+          "às",
+          "seis"
+        ]
+      ],
+      "hint": "Empieza por «A biblioteca» y une las dos acciones con «e».",
+      "explain": "«A biblioteca abre às oito e fecha às seis» es la biblioteca abre a las ocho y cierra a las seis; «e» es y."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Com licença, qual é o horário de funcionamento da biblioteca?",
+      "pt": "Disculpe, ¿cuál es el horario de atención de la biblioteca?",
+      "hint": "Pronuncia «horário» con la sílaba tónica en «rá», marca la nasal de «com» y «funcionamento» y haz que la o final de «horário» suene como u.",
+      "explain": "«Horário» lleva la sílaba tónica en «rá»; la o final suena como u. «Com» termina en vocal nasal y «funcionamento» tiene la nasal de «men»."
+    }
+  ]
+}

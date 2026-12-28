@@ -1,0 +1,286 @@
+{
+  "id": "pt-BR-a2-u07-l02",
+  "unitId": "pt-BR-a2-u07",
+  "order": 2,
+  "title": "La escala de la semana",
+  "goal": "Lee una escala de turnos, entiende las tareas asignadas y confirma quién es responsable de cada cosa.",
+  "minutes": 5,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "pt-BR-v743",
+      "target": "A escala de trabalho",
+      "pt": "La programación de turnos",
+      "example": "A escala de trabalho da semana que vem já saiu.",
+      "examplePt": "La programación de turnos de la próxima semana ya salió."
+    },
+    {
+      "id": "pt-BR-v744",
+      "target": "Fico responsável por",
+      "pt": "Me encargo de",
+      "example": "Na sexta, eu fico responsável por abrir a loja.",
+      "examplePt": "El viernes me encargo de abrir la tienda."
+    },
+    {
+      "id": "pt-BR-v745",
+      "target": "Abrir a loja",
+      "pt": "Abrir la tienda",
+      "example": "Amanhã eu abro a loja às oito.",
+      "examplePt": "Mañana abro la tienda a las ocho."
+    },
+    {
+      "id": "pt-BR-v746",
+      "target": "Repor os produtos",
+      "pt": "Reponer los productos",
+      "example": "Você pode repor os produtos antes das dez?",
+      "examplePt": "¿Puedes reponer los productos antes de las diez?"
+    },
+    {
+      "id": "pt-BR-v747",
+      "target": "Fechar o caixa",
+      "pt": "Cerrar la caja",
+      "example": "Quem vai fechar o caixa hoje?",
+      "examplePt": "¿Quién va a cerrar la caja hoy?"
+    },
+    {
+      "id": "pt-BR-v748",
+      "target": "Dar uma olhada em",
+      "pt": "Revisar / echarle un ojo a",
+      "example": "Você pode dar uma olhada no relatório antes de enviar?",
+      "examplePt": "¿Puedes revisar el informe antes de enviarlo?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "A escala de trabalho",
+      "pt": "La programación de turnos",
+      "note": "«A escala de trabalho» es la programación de turnos o el horario de la semana; es femenino: a escala, minha escala. «A escala de trabalho da semana que vem já saiu» es la programación de la próxima semana ya salió."
+    },
+    {
+      "id": "s02",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Sandra",
+          "target": "Oi, Larissa! A escala de sexta já saiu. Você começa às oito e fica responsável por abrir a loja e repor os produtos.",
+          "pt": "¡Hola, Larissa! La programación del viernes ya salió. Empiezas a las ocho y te encargas de abrir la tienda y reponer los productos."
+        },
+        {
+          "speaker": "Larissa",
+          "target": "Vi sim. E o relatório de vendas? Fica comigo também?",
+          "pt": "Sí, la vi. ¿Y el informe de ventas? ¿También me toca a mí?"
+        },
+        {
+          "speaker": "Sandra",
+          "target": "Sim. Antes das cinco, você pode dar uma olhada no relatório e me avisar se estiver tudo certo?",
+          "pt": "Sí. Antes de las cinco, ¿puedes revisar el informe y avisarme si todo está bien?"
+        },
+        {
+          "speaker": "Larissa",
+          "target": "Pode deixar. E quem fecha o caixa na sexta?",
+          "pt": "Claro que sí. ¿Y quién cierra la caja el viernes?"
+        },
+        {
+          "speaker": "Sandra",
+          "target": "O Paulo, que entra às dez e sai às sete da noite.",
+          "pt": "Paulo, que entra a las diez y sale a las siete de la noche."
+        },
+        {
+          "speaker": "Larissa",
+          "target": "Entendi. Então eu abro a loja às oito, reponho os produtos e dou uma olhada no relatório antes das cinco.",
+          "pt": "Entendido. Entonces abro la tienda a las ocho, repongo los productos y reviso el informe antes de las cinco."
+        },
+        {
+          "speaker": "Sandra",
+          "target": "Isso mesmo. Obrigada, Larissa!",
+          "pt": "Exacto. ¡Gracias, Larissa!"
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Larissa lee la escala pegada en el vestuario: «Escala de sexta-feira — Larissa: 8h às 17h. Tarefas: abrir a loja, repor os produtos e dar uma olhada no relatório de vendas. Paulo: 10h às 19h. Tarefa: fechar o caixa.» Según la escala, ¿qué hace Paulo el viernes?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Abre la tienda a las 8 y repone los productos."
+        },
+        {
+          "id": "b",
+          "text": "Cierra la caja."
+        },
+        {
+          "id": "c",
+          "text": "Revisa el informe de ventas antes de las 5."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Busca el nombre de Paulo en la escala y lee la tarea que tiene al lado.",
+      "explain": "La escala asigna a Paulo «fechar o caixa», de 10 a 19; abrir la tienda, reponer productos y revisar el informe son tareas de Larissa. Error típico: mezclar las tareas de las dos personas de la escala."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "Fico responsável por",
+      "pt": "Me encargo de",
+      "note": "«Fico responsável por» + verbo en infinitivo: «fico responsável por abrir a loja». Con sustantivo: «fico responsável pelo caixa» (por + o = «pelo»). No se dice «responsável de»."
+    },
+    {
+      "id": "s05",
+      "type": "listen",
+      "target": "Você trabalha das oito às cinco e fica responsável por abrir a loja e repor os produtos. Antes de ir embora, pode dar uma olhada no relatório de vendas.",
+      "prompt": "¿Cuál es el horario de Larissa y cuáles son sus tareas?",
+      "options": [
+        {
+          "id": "a",
+          "text": "De 8 a 17, abrir la tienda, reponer productos y revisar el informe."
+        },
+        {
+          "id": "b",
+          "text": "De 10 a 19, cerrar la caja."
+        },
+        {
+          "id": "c",
+          "text": "De 8 a 17, solo cerrar la caja."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha la hora de entrada y las tareas que van después de «responsável por».",
+      "explain": "Larissa empieza a las ocho y termina a las cinco (17h); se encarga de abrir la tienda, reponer los productos y revisar el informe antes de las cinco. Error típico: atribuirle a Larissa la tarea de Paulo, cerrar la caja."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Abrir a loja",
+      "pt": "Abrir la tienda",
+      "note": "«Abrir a loja» es abrir la tienda; «fechar a loja» es cerrar la tienda. «Loja» es femenino: «a loja aberta»."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "Repor os produtos",
+      "pt": "Reponer los productos",
+      "note": "«Repor» es reponer o rellenar; «os produtos» es los productos. En presente: «eu reponho», «você repõe»."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "Fechar o caixa",
+      "pt": "Cerrar la caja",
+      "note": "«O caixa» es la caja registradora; «fechar o caixa» es cerrar la caja al final del turno. «Abrir o caixa» es abrirla."
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "Dar uma olhada em",
+      "pt": "Revisar / echarle un ojo a",
+      "note": "«Dar uma olhada em» es echar una mirada o revisar algo: «dar uma olhada no relatório» (em + o = «no»). También «dar uma olhada na escala»."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "¿Puedes revisar el informe antes de las cinco?",
+      "tokens": [
+        "relatório",
+        "Pode",
+        "pode",
+        "uma",
+        "Você",
+        "antes",
+        "dar",
+        "das",
+        "olhada",
+        "cinco",
+        "no"
+      ],
+      "answers": [
+        [
+          "Você",
+          "pode",
+          "dar",
+          "uma",
+          "olhada",
+          "no",
+          "relatório",
+          "antes",
+          "das",
+          "cinco"
+        ],
+        [
+          "Pode",
+          "dar",
+          "uma",
+          "olhada",
+          "no",
+          "relatório",
+          "antes",
+          "das",
+          "cinco"
+        ]
+      ],
+      "hint": "Empieza con «você pode» o «pode» y usa «dar uma olhada no relatório».",
+      "explain": "«Você pode dar uma olhada no relatório antes das cinco?» es la forma completa; también se dice sin «você». Error típico: decir «dar uma olhada o relatório»; la estructura es «dar uma olhada em», que se contrae en «no relatório»."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "Escribe en portugués: «¿Quién es responsable de cerrar la caja hoy?»",
+      "accepted": [
+        "Quem é responsável por fechar o caixa hoje?",
+        "Quem fica responsável por fechar o caixa hoje?",
+        "Quem é o responsável por fechar o caixa hoje?",
+        "Quem vai fechar o caixa hoje?",
+        "Quem vai ficar responsável por fechar o caixa hoje?",
+        "Quem é que vai fechar o caixa hoje?"
+      ],
+      "hint": "Empieza con «quem» y usa «responsável por» + infinitivo.",
+      "explain": "«Quem é responsável por fechar o caixa hoje?» usa «responsável por» + verbo en infinitivo; «fica responsável por» también es natural. Error típico: decir «responsável de fechar», que viene del español «responsable de»."
+    },
+    {
+      "id": "s12",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "A escala de trabalho",
+          "pt": "La programación de turnos"
+        },
+        {
+          "target": "Fico responsável por",
+          "pt": "Me encargo de"
+        },
+        {
+          "target": "Repor os produtos",
+          "pt": "Reponer los productos"
+        },
+        {
+          "target": "Fechar o caixa",
+          "pt": "Cerrar la caja"
+        },
+        {
+          "target": "Dar uma olhada em",
+          "pt": "Revisar / echarle un ojo a"
+        }
+      ],
+      "hint": "Relaciona cada expresión con su significado en español.",
+      "explain": "«A escala de trabalho» es la programación de turnos; «fico responsável por» es me encargo de y «dar uma olhada em» es revisar o echarle un ojo a."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Sexta eu fico responsável por abrir a loja e repor os produtos. Você pode dar uma olhada no relatório?",
+      "pt": "El viernes me encargo de abrir la tienda y reponer los productos. ¿Puedes revisar el informe?",
+      "hint": "La «lh» de «olhada» se pronuncia con la lengua ancha contra el paladar, como un «li» rápido en una sola sílaba, y «relatório» lleva la fuerza en «tó».",
+      "explain": "En «olhada», la «lh» se pronuncia con la lengua ancha contra el paladar, como un «li» rápido en una sola sílaba; «relatório» lleva la fuerza en la sílaba «tó»."
+    },
+    {
+      "id": "s14",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Responsable de una tarea",
+      "body": "«Fico responsável por» + infinitivo: «fico responsável por abrir a loja». Con sustantivo: «fico responsável pelo caixa» (por + o = «pelo»), «pela loja» (por + a = «pela»). «Dar uma olhada em» + sustantivo: «dar uma olhada no relatório». Error típico: «responsável de abrir»."
+    }
+  ]
+}
