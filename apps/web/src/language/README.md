@@ -22,3 +22,9 @@ Componentes visuais por props e integração nas rotas: `LanguageProvider` guard
 4. Telas com curso na URL ou em estado buscam o curso, esperam a decisão e mostram `WrongAudience` antes de qualquer conteúdo do outro público. Curso em cache permite abrir sem conexão.
 5. `course.ts` traduz `from` e `locale` do curso em tags de `lang`, nome do idioma e ordem de voz; as telas usam esses dados em vez de comparar ids.
 6. No perfil, `LanguageSwitch` troca o idioma salvo, leva para `/idiomas` e, se o curso atual era do outro público, escolhe o primeiro curso já começado do novo público.
+
+## Textos da interface
+
+Cada área em `language/messages/` exporta `copy()`. Adicione a chave a `pt` e a `es: typeof pt` no mesmo arquivo. Para frases com valores, use uma função que devolva a frase inteira, como `copy().voceRevisou(total)` em revisão. Em `locale.ts`, use `plural`, `formatValue` e `formatDate` para quantidades, números e datas de exibição.
+
+Leia `copy()` ao renderizar ou ao executar a ação. Evite guardar o resultado no carregamento do módulo. O LanguageProvider aplica a escolha antes de montar as telas e as remonta ao trocar de idioma, descartando listas e mensagens anteriores. Conteúdo de curso mantém os próprios idiomas e as chaves de cache públicas incluem o curso ou o público.

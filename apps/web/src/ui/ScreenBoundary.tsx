@@ -1,3 +1,4 @@
+import { copy } from '../language/messages/ui.ts';
 // O pedaço de uma tela pode não chegar (sem rede, ou publicação nova em aba antiga). A navegação
 // fica, e tentar de novo recarrega a página: o `lazy` guarda a falha, e um `import` que falhou nem
 // sempre é refeito pelo navegador.
@@ -45,9 +46,7 @@ export class ScreenBoundary extends Component<Props, State> {
           kind={navigator.onLine === false ? 'offline' : 'server'}
           retry={() => void this.retry()}
         />
-        {this.state.stillOffline && (
-          <p role="status">Ainda sem conexão. Tente de novo quando ela voltar.</p>
-        )}
+        {this.state.stillOffline && <p role="status">{copy().aindaSemConexaoTenteDeNovo}</p>}
       </Page>
     );
   }

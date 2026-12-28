@@ -5,6 +5,16 @@
   margin-inline: auto;
   color: var(--ink);
 }
+/* A nota de download pode ocupar várias linhas em telas estreitas. */
+:lang(es-CO).ff-map {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 128px);
+}
+:lang(es-CO).ff-map .ff-woods {
+  flex: 1 1 auto;
+  min-height: min(320px, 45dvh);
+}
 .ff-compass {
   display: flex;
   align-items: center;

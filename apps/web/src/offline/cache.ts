@@ -19,7 +19,7 @@ export async function readPublic(url: string, options: RequestInit, send: typeof
       credentials: 'omit',
       cache: 'no-store',
       redirect: 'error',
-      headers: tag ? { 'If-None-Match': tag } : {},
+      headers: { ...options.headers, ...(tag && { 'If-None-Match': tag }) },
     });
   } catch (error) {
     if (saved) return saved;

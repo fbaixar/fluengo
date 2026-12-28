@@ -1,3 +1,4 @@
+import { copy } from '../language/messages/ui.ts';
 // O que ainda não chegou à conta, dito sem alarde e sem prometer o que não aconteceu.
 import { Link } from 'react-router';
 import { useSession } from '../data/session.tsx';
@@ -9,11 +10,11 @@ const count = (n: number) => (n === 1 ? '1 registro' : `${n} registros`);
 
 function message({ status, pending, failure }: SyncState, online: boolean) {
   if (failure === 'account-changed' || failure === 'auth')
-    return `A conta deste navegador mudou ou a sessão terminou. Falta enviar ${count(pending)}, guardado neste aparelho.`;
-  if (!online) return `Sem conexão. Falta enviar ${count(pending)}, guardado neste aparelho.`;
-  if (status === 'failed') return `Não deu para enviar agora. Falta enviar ${count(pending)}.`;
-  if (status === 'sending') return `Enviando ${count(pending)}…`;
-  return `${count(pending)} esperando envio.`;
+    return copy().aContaDesteNavegadorMudouOu(count(pending));
+  if (!online) return copy().semConexaoFaltaEnviarGuardadoNeste(count(pending));
+  if (status === 'failed') return copy().naoDeuParaEnviarAgoraFalta(count(pending));
+  if (status === 'sending') return copy().enviando(count(pending));
+  return copy().esperandoEnvio(count(pending));
 }
 
 export function SyncNotice({ done }: { done?: string }) {
@@ -32,19 +33,21 @@ export function SyncNotice({ done }: { done?: string }) {
   return (
     <div className="note sync" role="status">
       {pending > 0 && <p>{message(state, online)}</p>}
-      {!saved && (
-        <p>O aparelho não deixou guardar: o que falta enviar se perde se você fechar a página.</p>
+      {!saved && <p>{copy().oAparelhoNaoDeixouGuardarO}</p>}
+      {rejected > 0 && (
+        <p>
+          {copy().aContaRecusou} {count(rejected)}.
+        </p>
       )}
-      {rejected > 0 && <p>A conta recusou {count(rejected)}.</p>}
       {session ? (
         <Link className="link" to="/entrar">
-          Entrar de novo
+          {copy().entrarDeNovo}
         </Link>
       ) : (
         state.status === 'failed' &&
         failure !== 'rate-limit' && (
           <button type="button" className="link" onClick={() => void sync.flush()}>
-            Tentar enviar de novo
+            {copy().tentarEnviarDeNovo}
           </button>
         )
       )}

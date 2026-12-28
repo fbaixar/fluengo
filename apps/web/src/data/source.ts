@@ -1,3 +1,5 @@
+import { uiLocale } from '../language/locale.ts';
+import { copy } from '../language/messages/data.ts';
 // O único lugar que decide de onde vêm ninho, loja, nome, revisão e progresso: sem conta, do
 // aparelho (com as regras de `@fluengo/learning`); com conta, da API, e o que é estudado entra na
 // fila de envio.
@@ -63,7 +65,7 @@ export function guestSource(store: GuestStore): Source {
     owner: 'guest',
     signedIn: false,
     lessons: store.lessons(null),
-    flui: async () => fluiState(store.ledger()),
+    flui: async () => fluiState(store.ledger(), undefined, uiLocale()),
     shop: async () => shopFromLedger(store.ledger(), new Date().toISOString()),
     buy: async (itemId) => store.buy(itemId),
     feed: async (itemId) => store.feed(itemId),
@@ -73,7 +75,7 @@ export function guestSource(store: GuestStore): Source {
     summary: async (detail) => store.summary(detail),
     async saveWeeklyGoal(course, days) {
       store.setWeeklyGoal(course, days);
-      if (!store.saved()) throw new Error('O aparelho não deixou guardar.');
+      if (!store.saved()) throw new Error(copy().oAparelhoNaoDeixouGuardar);
     },
     words: async (course) =>
       store.words(course).map(({ itemId, target, pt }) => ({ id: itemId, target, pt })),
@@ -89,7 +91,7 @@ export function guestSource(store: GuestStore): Source {
     // A tela só anuncia a conclusão quando ela fica guardada.
     async completeStory(event) {
       store.completeStory(event);
-      if (!store.saved()) throw new Error('O aparelho não deixou guardar.');
+      if (!store.saved()) throw new Error(copy().oAparelhoNaoDeixouGuardar);
     },
   };
 }
@@ -109,7 +111,7 @@ export function accountSource(
   const held = pendingReviews(sync, userId, storage);
   const commands = pendingCommands(userId, storage);
   function check() {
-    if (!mine()) throw new Error('A conta deste navegador mudou.');
+    if (!mine()) throw new Error(copy().aContaDesteNavegadorMudou);
   }
   return {
     owner: userId,
@@ -164,7 +166,7 @@ export function accountSource(
       const saved = sync.enqueue({ kind: 'review', ...request });
       const course = courses.get(request.itemId);
       if (course) held.add(request.eventId, { course, itemId: request.itemId });
-      if (saved === 'memory') throw new Error('O aparelho não deixou guardar.');
+      if (saved === 'memory') throw new Error(copy().oAparelhoNaoDeixouGuardar);
     },
     async submitReview({ eventId, itemId, text }) {
       check();
@@ -172,7 +174,7 @@ export function accountSource(
       const before = sync.getState();
       const state = (before.retryAt ?? 0) > Date.now() ? before : await sync.flush();
       if (state.pending > 0 || sync.rejectedEvents().some((event) => event.eventId === eventId))
-        throw new Error('A resposta ainda não foi aceita.');
+        throw new Error(copy().aRespostaAindaNaoFoiAceita);
       return { eventId, result: gradeText(text, [targets.get(itemId) ?? '']).result, xpAwarded: 0 };
     },
     recordAnswer(event) {
@@ -191,7 +193,7 @@ export function accountSource(
     async completeStory(event) {
       check();
       if (sync.enqueue({ kind: 'story', ...event }) === 'memory')
-        throw new Error('O aparelho não deixou guardar.');
+        throw new Error(copy().oAparelhoNaoDeixouGuardar);
     },
   };
 }

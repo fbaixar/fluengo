@@ -1,3 +1,4 @@
+import { copy } from '../language/messages/ui.ts';
 import { useEffect, useState } from 'react';
 import acenando from '../assets/flui-acenando.webp';
 import comemorando from '../assets/flui-comemorando.webp';
@@ -15,7 +16,7 @@ interface Props {
   src?: string;
 }
 
-export function Flui({ pose, greeting = 'Oi!', src = poses[pose] }: Props) {
+export function Flui({ pose, greeting = copy().oi, src = poses[pose] }: Props) {
   const [hello, setHello] = useState(false);
   useEffect(() => {
     if (!hello) return;
@@ -27,7 +28,7 @@ export function Flui({ pose, greeting = 'Oi!', src = poses[pose] }: Props) {
     <button
       type="button"
       className={`flui ${pose}`}
-      aria-label="Interagir com o Flui"
+      aria-label={copy().interagirComOFlui}
       onClick={(event) => {
         setHello(true);
         gesture(

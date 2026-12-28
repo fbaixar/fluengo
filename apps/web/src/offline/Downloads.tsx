@@ -1,3 +1,4 @@
+import { copy } from '../language/messages/offline.ts';
 import { useEffect, useState } from 'react';
 import type { CourseDetail } from '@fluengo/contracts';
 import { api } from '../api/client.ts';
@@ -38,12 +39,12 @@ function UnitFiles({ unit, course }: { unit: Unit; course: string }) {
     );
   }
   useEffect(() => {
-    void inspect().catch(() => setNotice('Armazenamento indisponível.'));
+    void inspect().catch(() => setNotice(copy().armazenamentoIndisponivel));
   }, [unit]);
   if (!controlled)
     return (
       <p className="ff-note" role="status">
-        Downloads indisponíveis até a instalação terminar. Confira a conexão e o espaço livre.
+        {copy().downloadsIndisponiveisAteAInstalacaoTerminar}
       </p>
     );
   async function change(remove: boolean) {
@@ -58,11 +59,10 @@ function UnitFiles({ unit, course }: { unit: Unit; course: string }) {
         if (remove) await cache.delete(path(lesson.id));
         else await api.lesson(lesson.id);
       }, Promise.resolve());
-      if (!(await inspect()) && !remove)
-        setNotice('Download incompleto. Libere espaço e tente de novo.');
+      if (!(await inspect()) && !remove) setNotice(copy().downloadIncompletoLibereEspacoETente);
     } catch {
       await inspect().catch(() => undefined);
-      setNotice('Confira a conexão e o espaço disponível.');
+      setNotice(copy().confiraAConexaoEOEspaco);
     } finally {
       setBusy(false);
     }
@@ -71,20 +71,20 @@ function UnitFiles({ unit, course }: { unit: Unit; course: string }) {
     <div className="ff-note">
       <span role="status">
         {busy
-          ? 'Aguarde…'
+          ? copy().aguarde
           : notice ||
             (saved.length
-              ? `Sem conexão: lições ${saved.join(', ')} · ≈ ${Math.ceil(bytes / 1024)} KB`
-              : 'Estude sem conexão')}
+              ? copy().semConexaoLicoesKB(saved.join(', '), Math.ceil(bytes / 1024))
+              : copy().estudeSemConexao)}
       </span>{' '}
       {saved.length < unit.lessons.length && (
         <button className="link" disabled={busy} onClick={() => void change(false)}>
-          Baixar unidade {unit.order}
+          {copy().baixarUnidade} {unit.order}
         </button>
       )}{' '}
       {!!saved.length && (
         <button className="link" disabled={busy} onClick={() => void change(true)}>
-          Apagar downloads
+          {copy().apagarDownloads}
         </button>
       )}
     </div>

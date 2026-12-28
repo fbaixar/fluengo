@@ -1,3 +1,4 @@
+import { copy } from '../language/messages/data.ts';
 // Compra, comida, roupa e nome da conta. Sem resposta do servidor não se sabe se valeu: o mesmo
 // pedido é repetido, com o mesmo `eventId` e `occurredAt`, também depois de recarregar a página.
 import type { ErrorCode } from '@fluengo/contracts';
@@ -30,7 +31,7 @@ export function pendingCommands(userId: string, storage: Storage | undefined) {
   }
   function write(key: string, value: string) {
     try {
-      if (!storage) throw new Error('sem armazenamento');
+      if (!storage) throw new Error(copy().semArmazenamento);
       storage.setItem(key, value);
       memory.delete(key);
     } catch {

@@ -1,3 +1,5 @@
+import { applyLocale, uiLocale } from './locale.ts';
+import { useLayoutEffect } from 'react';
 // Um lugar só guarda o idioma escolhido e o informa ao site. Outra aba acompanha a troca.
 import type { LearnerLocale } from '@fluengo/contracts';
 import {
@@ -208,9 +210,12 @@ export function LanguageProvider({
   const temporary = temporaryLocale(state, pathname);
   const locale = state.stored ?? temporary;
 
-  useEffect(() => {
-    if (locale) document.documentElement.lang = locale;
-  }, [locale]);
+  const effective = locale ?? 'pt-BR';
+  const [active, setActive] = useState(uiLocale);
+  useLayoutEffect(() => {
+    applyLocale(effective);
+    setActive(effective);
+  }, [effective]);
 
   const apply = useCallback((locale: LearnerLocale) => {
     writeStoredLanguage(locale);
@@ -228,7 +233,12 @@ export function LanguageProvider({
     [locale, state.stored, state.suggested, apply, courseRevision],
   );
 
-  return <Context.Provider value={value}>{children}</Context.Provider>;
+  if (active !== effective) return null;
+  return (
+    <Context.Provider key={active} value={value}>
+      {children}
+    </Context.Provider>
+  );
 }
 
 /** Antes da apresentação, pergunta o idioma e guarda a única escolha da pessoa. */

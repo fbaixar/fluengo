@@ -1,3 +1,4 @@
+import { copy } from '../language/messages/language.ts';
 // Dados de idioma que vêm do curso. O id é só o último recurso quando um componente
 // isolado ainda não recebeu o objeto do curso.
 import { courseIdSchema, type Course, type CourseId, type LearnerLocale } from '@fluengo/contracts';
@@ -43,9 +44,15 @@ export function audienceHtmlLang(course: CourseLike): LearnerLocale {
 }
 
 const targetNames: Record<Course['locale'], string> = {
-  'en-US': 'inglês',
-  'es-CO': 'espanhol',
-  'pt-BR': 'português',
+  get 'en-US'() {
+    return copy().ingles;
+  },
+  get 'es-CO'() {
+    return copy().espanholIdioma;
+  },
+  get 'pt-BR'() {
+    return copy().portugues;
+  },
 };
 
 export function targetLanguageName(course: CourseLike): string {
@@ -53,7 +60,7 @@ export function targetLanguageName(course: CourseLike): string {
 }
 
 export function audienceLanguageName(course: CourseLike): string {
-  return courseAudience(course) === 'pt-BR' ? 'português' : 'espanhol';
+  return courseAudience(course) === 'pt-BR' ? copy().portugues : copy().espanholIdioma;
 }
 
 /** Ordem de vozes do aparelho para o idioma-alvo do curso. */

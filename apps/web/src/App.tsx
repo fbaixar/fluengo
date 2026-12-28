@@ -1,3 +1,5 @@
+import { Update } from './offline/Update.tsx';
+import { copy } from './language/messages/ui.ts';
 // Rotas. Cada tela é carregada sob demanda, para o pacote inicial ficar pequeno.
 import { lazy, Suspense, type ComponentType } from 'react';
 import { Route, Routes, useLocation } from 'react-router';
@@ -41,18 +43,20 @@ const AccountPage = screen(profile, 'AccountPage');
 
 const Waiting = () => (
   <main className="narrow">
-    <p role="status">Carregando…</p>
+    <p role="status">{copy().carregando}</p>
   </main>
 );
 
 export function App() {
   // A chave por caminho monta a tela de novo: título, foco e estado recomeçam juntos.
   const { pathname } = useLocation();
-  useScreen(pathname);
+
   useTheme();
   return (
     <SessionProvider>
       <LanguageProvider pathname={pathname}>
+        <ScreenEffects />
+        <Update />
         <LanguageGate>
           <ScreenBoundary path={pathname}>
             <Suspense fallback={<Waiting />}>
@@ -93,4 +97,9 @@ export function App() {
       </LanguageProvider>
     </SessionProvider>
   );
+}
+
+function ScreenEffects() {
+  useScreen(useLocation().pathname);
+  return null;
 }
