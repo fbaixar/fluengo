@@ -67,6 +67,12 @@ jobs:
         run: gradle -p apps/android --no-daemon :app:lintDebug :app:testDebugUnitTest
         env:
           FLUENGO_TEST_MAIL_DIR: ${{ runner.temp }}/api-data/emails
+      # Sem a API o teste se pula sozinho; aqui isso é falha.
+      - name: O teste contra a API de verdade rodou
+        run: |
+          result=apps/android/app/build/test-results/testDebugUnitTest/TEST-app.fluengo.LiveApiTest.xml
+          head -n 2 "$result"
+          grep -q 'tests="1" skipped="0" failures="0" errors="0"' "$result"
       - name: APK otimizado
         run: FLUENGO_API_URL="${RELEASE_API_URL:-}" gradle -p apps/android --no-daemon --no-build-cache :app:assembleRelease
       - name: Tamanho do APK (limite de 15 MB)
