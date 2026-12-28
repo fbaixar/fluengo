@@ -6,12 +6,15 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from 'react';
+import { api } from '../api/client.ts';
 import { useSession } from '../data/session.tsx';
 import { guestStore } from '../storage/guest.ts';
 import { LanguageChooser } from './LanguageChooser.tsx';
+import { courseMeta } from './course.ts';
 import {
   browserLanguages,
   isLearnerLocale,
@@ -20,7 +23,7 @@ import {
   readStoredLanguage,
   writeStoredLanguage,
 } from './device.ts';
-import { decideInitialLanguage } from './language.ts';
+import { decideInitialLanguage, isCourseForAudience } from './language.ts';
 
 interface LanguageContextValue {
   /** Idioma efetivo; em telas de conta/senha pode ser a sugestão temporária, sem gravar. */
@@ -80,14 +83,32 @@ function hasGuestProgress(): boolean {
 interface State {
   stored: LearnerLocale | null;
   suggested: LearnerLocale | null;
+  /** Curso de outro público de quem usava antes foi descartado ao abrir. */
+  dropped?: boolean;
+}
+
+function savedCourseIsForeign(locale: LearnerLocale): boolean {
+  const course = guestStore.course();
+  return !!course && !isCourseForAudience(courseMeta(course), locale);
+}
+
+function temporaryLocale(state: State, pathname: string): LearnerLocale | null {
+  return state.stored === null && isAccountRoute(pathname) ? (state.suggested ?? 'pt-BR') : null;
 }
 
 function initialState(signedIn: boolean): State {
   const saved = readStoredLanguage();
-  if (saved) return { stored: saved, suggested: null };
+  if (saved) {
+    // Curso que outra pessoa deixou salvo não prende quem entra com outra conta/público.
+    const dropped = signedIn && savedCourseIsForeign(saved);
+    if (dropped) guestStore.clearCourse();
+    return { stored: saved, suggested: null, ...(dropped && { dropped: true }) };
+  }
   if (signedIn || hasGuestProgress()) {
     writeStoredLanguage('pt-BR');
-    return { stored: 'pt-BR', suggested: null };
+    const dropped = signedIn && savedCourseIsForeign('pt-BR');
+    if (dropped) guestStore.clearCourse();
+    return { stored: 'pt-BR', suggested: null, ...(dropped && { dropped: true }) };
   }
   const decision = decideInitialLanguage({ saved: null, languages: browserLanguages() });
   return {
@@ -105,6 +126,8 @@ export function LanguageProvider({
 }) {
   const { source } = useSession();
   const [state, setState] = useState<State>(() => initialState(source.signedIn));
+  const [courseRevision, setCourseRevision] = useState(0);
+  const owner = useRef(source.owner);
 
   useEffect(() => {
     if (state.stored !== null) return;
@@ -112,6 +135,53 @@ export function LanguageProvider({
     writeStoredLanguage('pt-BR');
     setState((current) => ({ ...current, stored: 'pt-BR' }));
   }, [source.signedIn, state.stored]);
+
+  // Ao trocar de conta (ou entrar numa conta), o curso salvo por quem estava antes não vale.
+  useEffect(() => {
+    const changed = owner.current !== source.owner;
+    owner.current = source.owner;
+    const active = source.signedIn
+      ? (state.stored ?? 'pt-BR')
+      : (state.stored ?? state.suggested ?? 'pt-BR');
+    if (!active) return;
+    if (!source.signedIn && !changed) return;
+    const dropped = !!state.dropped;
+    if (!dropped) {
+      if (!savedCourseIsForeign(active)) return;
+      guestStore.clearCourse();
+      setCourseRevision((n) => n + 1);
+    }
+    if (dropped) setState((current) => ({ ...current, dropped: false }));
+    if (!source.signedIn) return;
+    const mine = source;
+    let live = true;
+    void (async () => {
+      try {
+        const { courses } = await api.courses(active);
+        for (const course of courses) {
+          if (!isCourseForAudience(course, active)) continue;
+          try {
+            const done = await mine.completedLessonIds(course.id);
+            if (!live) return;
+            if (done.length > 0) {
+              if (guestStore.course() === undefined) {
+                guestStore.setCourse(course.id);
+                setCourseRevision((n) => n + 1);
+              }
+              break;
+            }
+          } catch {
+            // Sem resposta de um curso, tenta o próximo.
+          }
+        }
+      } catch {
+        // Sem a lista, o curso fica limpo e a pessoa escolhe em /idiomas.
+      }
+    })();
+    return () => {
+      live = false;
+    };
+  }, [source, state.stored, state.suggested]);
 
   useEffect(() => {
     const onStorage = (event: StorageEvent) => {
@@ -136,8 +206,7 @@ export function LanguageProvider({
     };
   }, []);
 
-  const temporary =
-    state.stored === null && isAccountRoute(pathname) ? (state.suggested ?? 'pt-BR') : null;
+  const temporary = temporaryLocale(state, pathname);
   const locale = state.stored ?? temporary;
 
   useEffect(() => {
@@ -157,7 +226,7 @@ export function LanguageProvider({
       choose: apply,
       setLocale: apply,
     }),
-    [locale, state.stored, state.suggested, apply],
+    [locale, state.stored, state.suggested, apply, courseRevision],
   );
 
   return <Context.Provider value={value}>{children}</Context.Provider>;

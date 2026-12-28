@@ -421,6 +421,8 @@ export function createGuestStore(
       }
     },
     setCourse: (course: CourseId) => put(guestStorageKey, JSON.stringify({ course })),
+    /** Esquece o curso escolhido sem apagar o progresso de cada curso. */
+    clearCourse: () => put(guestStorageKey, JSON.stringify({})),
 
     ...lessons(null),
 

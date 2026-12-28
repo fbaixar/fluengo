@@ -4,6 +4,7 @@ import { Route, Routes, useLocation } from 'react-router';
 import { SessionProvider } from './data/session.tsx';
 import { LanguageGate, LanguageProvider } from './language/LanguageProvider.tsx';
 import { Page } from './ui/Page.tsx';
+import { useTheme } from './ui/preferences.ts';
 import { ScreenBoundary } from './ui/ScreenBoundary.tsx';
 import { Failure } from './ui/States.tsx';
 import { useScreen } from './ui/useScreen.ts';
@@ -48,6 +49,7 @@ export function App() {
   // A chave por caminho monta a tela de novo: título, foco e estado recomeçam juntos.
   const { pathname } = useLocation();
   useScreen(pathname);
+  useTheme();
   return (
     <SessionProvider>
       <LanguageProvider pathname={pathname}>

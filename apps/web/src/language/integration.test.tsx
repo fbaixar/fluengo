@@ -381,4 +381,27 @@ describe('sem conexão com curso em cache', () => {
     ).toBeTruthy();
     expect(screen.queryByRole('heading', { name: 'Você está sem conexão' })).toBeNull();
   });
+
+  it('curso do outro público em cache continua bloqueado sem conexão', async () => {
+    localStorage.setItem('fluengo.language', 'pt-BR');
+    vi.stubGlobal('fetch', apiMock());
+    open('/curso/en');
+    expect(
+      await screen.findByRole('heading', { level: 2, name: details.en.units[0]!.title }),
+    ).toBeTruthy();
+    cleanup();
+
+    localStorage.setItem('fluengo.language', 'es-CO');
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => Promise.reject(new TypeError('Failed to fetch'))),
+    );
+    open('/curso/en');
+    expect(
+      await screen.findByRole('heading', { name: 'Este curso es para quienes hablan portugués' }),
+    ).toBeTruthy();
+    expect(
+      screen.queryByRole('heading', { level: 2, name: details.en.units[0]!.title }),
+    ).toBeNull();
+  });
 });
