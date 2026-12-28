@@ -87,6 +87,25 @@ private val scenes = mapOf(
     "en-a1-u04" to Scene(192f, water = true),
     "en-a1-u05" to Scene(197f, water = true),
     "en-a1-u06" to Scene(222f),
+    "en-a1-u07" to Scene(40f),
+    "en-a1-u08" to Scene(22f),
+    "en-a1-u09" to Scene(275f),
+    "en-a1-u10" to Scene(196f, water = true),
+    "en-a2-u01" to Scene(98f),
+    "en-a2-u02" to Scene(145f),
+    "en-a2-u03" to Scene(265f),
+    "en-a2-u04" to Scene(34f),
+    "en-a2-u05" to Scene(310f),
+    "en-a2-u06" to Scene(122f),
+    "en-a2-u07" to Scene(345f),
+    "en-a2-u08" to Scene(212f),
+    "en-a2-u09" to Scene(182f, water = true),
+    "en-a2-u10" to Scene(60f),
+    "en-a2-u11" to Scene(130f),
+    "en-a2-u12" to Scene(290f),
+    "en-a2-u13" to Scene(78f),
+    "en-a2-u14" to Scene(10f),
+    "en-a2-u15" to Scene(230f, water = true),
     "es-co-pre-a1-u01" to Scene(140f, palm = true),
     "es-co-pre-a1-u02" to Scene(32f),
     "es-co-pre-a1-u03" to Scene(181f, palm = true),
@@ -97,7 +116,61 @@ private val scenes = mapOf(
     "es-co-a1-u04" to Scene(24f),
     "es-co-a1-u05" to Scene(166f),
     "es-co-a1-u06" to Scene(200f, water = true, palm = true),
+    "es-co-a1-u07" to Scene(120f, water = true, palm = true),
+    "es-co-a1-u08" to Scene(40f),
+    "es-co-a1-u09" to Scene(320f),
+    "es-co-a1-u10" to Scene(280f, water = true),
+    "es-co-a2-u01" to Scene(165f, water = true),
+    "es-co-a2-u02" to Scene(230f),
+    "es-co-a2-u03" to Scene(20f),
+    "es-co-a2-u04" to Scene(70f),
+    "es-co-a2-u05" to Scene(105f),
+    "es-co-a2-u06" to Scene(300f),
+    "es-co-a2-u07" to Scene(250f, water = true),
+    "es-co-a2-u08" to Scene(10f),
+    "es-co-a2-u09" to Scene(150f, water = true, palm = true),
+    "es-co-a2-u10" to Scene(195f, water = true, palm = true),
+    "es-co-a2-u11" to Scene(35f),
+    "es-co-a2-u12" to Scene(285f),
+    "es-co-a2-u13" to Scene(330f, water = true, palm = true),
+    "es-co-a2-u14" to Scene(85f),
+    "es-co-a2-u15" to Scene(155f, water = true),
+    "pt-BR-pre-a1-u01" to Scene(210f, water = true, palm = true),
+    "pt-BR-pre-a1-u02" to Scene(30f, palm = true),
+    "pt-BR-pre-a1-u03" to Scene(120f),
+    "pt-BR-pre-a1-u04" to Scene(155f, water = true, palm = true),
+    "pt-BR-a1-u01" to Scene(285f),
+    "pt-BR-a1-u02" to Scene(350f),
+    "pt-BR-a1-u03" to Scene(195f, water = true, palm = true),
+    "pt-BR-a1-u04" to Scene(45f, water = true, palm = true),
+    "pt-BR-a1-u05" to Scene(315f, water = true),
+    "pt-BR-a1-u06" to Scene(130f, water = true, palm = true),
+    "pt-BR-a1-u07" to Scene(205f, water = true, palm = true),
+    "pt-BR-a1-u08" to Scene(330f),
+    "pt-BR-a1-u09" to Scene(85f),
+    "pt-BR-a1-u10" to Scene(185f, water = true, palm = true),
+    "pt-BR-a2-u01" to Scene(145f, water = true, palm = true),
+    "pt-BR-a2-u02" to Scene(35f, water = true, palm = true),
+    "pt-BR-a2-u03" to Scene(275f, water = true, palm = true),
+    "pt-BR-a2-u04" to Scene(110f, water = true),
+    "pt-BR-a2-u05" to Scene(5f),
+    "pt-BR-a2-u06" to Scene(90f),
+    "pt-BR-a2-u07" to Scene(230f, water = true, palm = true),
+    "pt-BR-a2-u08" to Scene(170f, water = true, palm = true),
+    "pt-BR-a2-u09" to Scene(310f, palm = true),
+    "pt-BR-a2-u10" to Scene(55f, water = true),
+    "pt-BR-a2-u11" to Scene(200f, water = true, palm = true),
+    "pt-BR-a2-u12" to Scene(335f),
+    "pt-BR-a2-u13" to Scene(25f, water = true, palm = true),
+    "pt-BR-a2-u14" to Scene(138f),
+    "pt-BR-a2-u15" to Scene(265f, water = true),
 )
+
+/** Cena da unidade; o curso en-es reaproveita as cenas de en na mesma posição. */
+private fun sceneOf(unitId: String): Scene {
+    val id = if (unitId.startsWith("en-es-")) "en-" + unitId.removePrefix("en-es-") else unitId
+    return scenes[id] ?: Scene(140f)
+}
 
 private sealed class TrailRow(val key: String) {
     class Head(val unit: CourseUnit) : TrailRow(unit.id)
@@ -200,7 +273,7 @@ private fun ambient(list: LazyListState): () -> Float {
 
 @Composable
 private fun UnitHead(unit: CourseUnit) {
-    val scene = scenes[unit.id] ?: Scene(140f)
+    val scene = sceneOf(unit.id)
     val dark = isSystemInDarkTheme()
     val level = if (unit.level == "pre-a1") "Pré-A1" else unit.level.uppercase()
     Column(Modifier.fillMaxWidth().background(sky(scene.hue, dark)).padding(16.dp)) {
@@ -261,7 +334,7 @@ private fun StoneRow(
     breeze: () -> Float,
     onLesson: (String) -> Unit,
 ) {
-    val scene = scenes[row.unit.id] ?: Scene(140f)
+    val scene = sceneOf(row.unit.id)
     val dark = isSystemInDarkTheme()
     val number = row.number
     val label = stringResource(
