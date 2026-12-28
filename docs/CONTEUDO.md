@@ -65,6 +65,7 @@ Todo passo tem `id` (`s01`, `s02`...) e `type`. Exercícios têm `hint` (uma pis
 - Uma única resposta correta em `choose` e `listen`; posição da correta variada; alternativas plausíveis. Em `order` e `type`, liste todas as respostas naturais, com e sem contração.
 - A correção ignora maiúsculas, pontuação e espaços extras. Acentos e `ñ` importam para o ensino, mas a falta deles gera aviso, não erro.
 - A última lição de cada unidade é revisão e não traz conteúdo novo.
+- O título da unidade não se repete no curso: ele nomeia a parada na trilha e no leitor de tela.
 - Texto de apoio no idioma do aluno, natural, situações adultas do dia a dia, sem estereótipos. Tudo original.
 
 ## Histórias

@@ -133,6 +133,8 @@ export function checkContent(root: string): Report {
   };
   const known = new Map<string, Map<string, Vocabulary>>();
   const taught = new Map<string, Set<string>>();
+  /** O título nomeia a unidade na trilha e no leitor de tela, então não se repete no curso. */
+  const titles = new Map<string, string>();
 
   for (const dir of [...unitDirs].sort((a, b) => order(a).localeCompare(order(b)))) {
     const [course, level, folder] = dir.split('/') as [string, string, string];
@@ -154,6 +156,10 @@ export function checkContent(root: string): Report {
       if (unit.course !== course) fail(`course: deve ser "${course}", como a pasta`);
       if (unit.level !== level) fail(`level: deve ser "${level}", como a pasta`);
       if (unit.order !== number) fail(`order: deve ser ${number}, como a pasta`);
+      const title = `${course}/${plain(unit.title)}`;
+      const sameTitle = titles.get(title);
+      if (sameTitle) fail(`title: "${unit.title}" já é o título de ${sameTitle}`);
+      else titles.set(title, unit.id);
       if (levels.get(course)?.includes(level as Level) === false) {
         fail(`level: "${level}" não está em levels do course.json`);
       }

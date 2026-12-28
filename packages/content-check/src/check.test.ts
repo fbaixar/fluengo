@@ -844,6 +844,14 @@ describe('content:check de A2', () => {
     expect(check(a2Files())).toEqual({ files: 6, errors: [] });
   });
 
+  it('recusa título de unidade repetido no curso', () => {
+    const files = { ...a2Files(), ...a2Files(undefined, 2) };
+    expect(check(files).errors).toContainEqual({
+      file: 'en/a2/unit-02/unit.json',
+      reason: 'title: "Mudança de planos" já é o título de en-a2-u01',
+    });
+  });
+
   it('recusa unidade A2 quando o curso não declara A2', () => {
     const { errors } = check(a2Files(['pre-a1', 'a1']));
     expect(errors).toContainEqual({
