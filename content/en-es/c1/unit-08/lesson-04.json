@@ -33,7 +33,7 @@
       "target": "human oversight",
       "pt": "supervisión humana",
       "example": "Teachers should have human oversight of every recommendation.",
-      "examplePt": "Los profesores deben tener supervisión humana de cada recomendación."
+      "examplePt": "Los profesores deberían tener supervisión humana de cada recomendación."
     },
     {
       "id": "en-es-c1u08-caveat",
@@ -137,24 +137,24 @@
       "id": "s03",
       "type": "listen",
       "target": "Good afternoon. I am sending the final summary before Friday's meeting. The smart-meter pilot was accurate by and large, but the data was flawed in older buildings and some readings were biased. The privacy risk is plausible, so we propose a red line against sharing individual data and require human oversight before any alert reaches a household. Given that the evidence is still incomplete, the committee will weigh the risks and publish a caveat in the report.",
-      "prompt": "¿Qué resume Clara en su mensaje para la junta?",
+      "prompt": "¿Qué resume el mensaje final?",
       "options": [
         {
           "id": "a",
-          "text": "Una prueba precisa en general pero con datos defectuosos en edificios antiguos; propone un límite para compartir datos y revisión humana antes de las alertas."
+          "text": "Una prueba piloto precisa en general pero con datos defectuosos en edificios antiguos; propone un límite contra compartir datos individuales y supervisión humana antes de las alertas."
         },
         {
           "id": "b",
-          "text": "Una prueba sin ninguna falla; propone compartir datos individuales con terceros y automatizar todos los cortes de agua."
+          "text": "Una prueba piloto sin ninguna falla; propone compartir datos individuales con terceros y automatizar todos los cortes de agua."
         },
         {
           "id": "c",
-          "text": "Una prueba precisa en general; propone publicar la salvedad al final, después de lanzar el sistema completo sin límites."
+          "text": "Una prueba piloto precisa en general; propone publicar la salvedad al final, después de lanzar el sistema completo sin límites."
         }
       ],
       "answerId": "a",
       "hint": "Escucha qué falló en los edificios antiguos, la regla sobre compartir datos y qué exige antes de las alertas.",
-      "explain": "El mensaje dice que la prueba fue precisa en general pero los datos eran defectuosos en edificios antiguos, que hay un límite para compartir datos individuales y que se exige supervisión humana antes de cualquier alerta."
+      "explain": "El mensaje dice que la prueba piloto fue precisa en general pero los datos eran defectuosos en edificios antiguos, que hay un límite contra compartir datos individuales y que se exige supervisión humana antes de cualquier alerta."
     },
     {
       "id": "s04",
@@ -234,9 +234,10 @@
       "pt": "Los datos eran defectuosos en edificios antiguos y algunas lecturas estaban sesgadas.",
       "tokens": ["biased", "buildings", "data", "some", "were", "and", "older", "The", "flawed", "was", "in", "readings"],
       "answers": [
-        ["The", "data", "was", "flawed", "in", "older", "buildings", "and", "some", "readings", "were", "biased"]
+        ["The", "data", "was", "flawed", "in", "older", "buildings", "and", "some", "readings", "were", "biased"],
+        ["some", "readings", "were", "biased", "and", "The", "data", "was", "flawed", "in", "older", "buildings"]
       ],
-      "hint": "Empieza por «The data was flawed» y une con «and» la segunda observación.",
+      "hint": "Puedes empezar por los datos o por las lecturas; une las dos ideas con «and».",
       "explain": "«Flawed» describe los datos y «biased» describe las lecturas; la voz pasiva «was flawed» y «were biased» presenta los hechos del informe."
     },
     {
@@ -255,12 +256,21 @@
         "We must weigh the risks and not overstate the benefits, given that the evidence is still incomplete.",
         "We should weigh the risks and not overstate the benefits, given that the evidence is still incomplete.",
         "We need to weigh the risks and not overstate the benefits, given that the evidence is still incomplete.",
+        "We have to weigh the risks and not overstate the benefits, given that the evidence is still incomplete.",
+        "We must weigh the risks and avoid overstating the benefits, given that the evidence is still incomplete.",
+        "We should weigh the risks and avoid overstating the benefits, given that the evidence is still incomplete.",
         "We must weigh the risks and not overstate the benefits, given that the evidence remains incomplete.",
         "We should weigh the risks and not overstate the benefits, given that the evidence remains incomplete.",
         "Since the evidence is still incomplete, we must weigh the risks and not overstate the benefits.",
-        "Since the evidence is still incomplete, we should weigh the risks and not overstate the benefits."
+        "Since the evidence is still incomplete, we should weigh the risks and not overstate the benefits.",
+        "Since the evidence is still incomplete, we need to weigh the risks and not overstate the benefits.",
+        "Since the evidence is still incomplete, we have to weigh the risks and not overstate the benefits.",
+        "Since the evidence is still incomplete, we need to weigh the risks and avoid overstating the benefits.",
+        "Since the evidence is still incomplete, we have to weigh the risks and avoid overstating the benefits.",
+        "Since the evidence remains incomplete, we must weigh the risks and not overstate the benefits.",
+        "Since the evidence remains incomplete, we should weigh the risks and not overstate the benefits."
       ],
-      "hint": "Introduce la razón con «given that» o «since» y combina «weigh the risks» con la idea de no exagerar los beneficios.",
+      "hint": "Empieza presentando la razón (la evidencia incompleta) y luego di qué debemos hacer con los riesgos y los beneficios.",
       "explain": "«Given that» o «since» presentan la razón; «weigh the risks and not overstate the benefits» pide prudencia y precisión."
     },
     {
@@ -272,18 +282,21 @@
         "The board set a red line: individual data won't be shared with third parties.",
         "The board set a red line: no individual data will be shared with third parties.",
         "The board set a red line: individual data must not be shared with third parties.",
+        "The board set a red line: individual data mustn't be shared with third parties.",
         "The board set a red line: individual data may not be shared with third parties.",
-        "The board set a red line: personal data will not be shared with third parties.",
-        "The board set a red line: personal data won't be shared with third parties.",
-        "The board set a red line: personal data must not be shared with third parties.",
-        "The board set a red line: no personal data will be shared with third parties.",
+        "The board set a red line: individual data is not to be shared with third parties.",
+        "The board set a red line: no individual data is to be shared with third parties.",
+        "The board set a red line: it will not share individual data with third parties.",
+        "The board set a red line against sharing individual data with third parties.",
+        "The board established a red line against sharing individual data with third parties.",
+        "The board drew a red line against sharing individual data with third parties.",
+        "The board set a red line that prevents sharing individual data with third parties.",
         "The board set a red line that individual data will not be shared with third parties.",
         "The board set a red line that individual data won't be shared with third parties.",
         "The board established a red line: individual data will not be shared with third parties.",
-        "The board drew a red line: individual data will not be shared with third parties.",
-        "The board drew a red line: personal data will not be shared with third parties."
+        "The board drew a red line: individual data will not be shared with third parties."
       ],
-      "hint": "Usa «red line» y una pasiva con un verbo de prohibición para los datos.",
+      "hint": "Empieza por quién fijó el límite y luego di, en pasiva o con un verbo de prohibición, que esos datos no se compartirán.",
       "explain": "«Set a red line» es fijar un límite infranqueable; la pasiva «will not be shared with third parties» expresa la prohibición."
     },
     {

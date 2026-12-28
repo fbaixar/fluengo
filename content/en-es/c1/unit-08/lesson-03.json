@@ -98,7 +98,7 @@
       "type": "tip",
       "kind": "gramatica",
       "title": "Recomendar sin imponer",
-      "body": "Para recomendar con cautela, combina un modal con una fórmula de opinión: «We would recommend a small pilot», «It might be advisable to audit every request», «There may be a case for delaying the launch». Presentas una propuesta firme sin sonar a orden ni a certeza absoluta."
+      "body": "Para recomendar con cautela, combina un modal con una fórmula de opinión: «We would recommend a small pilot», «It might be advisable to review every request», «There may be a case for a mandatory audit». Presentas una propuesta firme sin sonar a orden ni a certeza absoluta."
     },
     {
       "id": "s06",
@@ -137,7 +137,7 @@
         {
           "speaker": "Iván",
           "target": "We can log every search and block downloads. We shouldn't act on the vendor's promise alone; we need an audit.",
-          "pt": "Podemos registrar cada búsqueda y bloquear las descargas. No deberíamos actuar según la promesa del proveedor únicamente; necesitamos una auditoría."
+          "pt": "Podemos registrar cada búsqueda y bloquear las descargas. No deberíamos actuar solo según la promesa del proveedor; necesitamos una auditoría."
         },
         {
           "speaker": "Sofía",
@@ -173,16 +173,16 @@
         },
         {
           "id": "b",
-          "text": "Hacer una prueba de tres meses con fotos de 1920 a 1930, auditoría obligatoria y prohibición de compartir datos con empresas privadas."
+          "text": "Hacer una prueba piloto de tres meses con fotos de 1920 a 1930, auditoría obligatoria y un límite infranqueable contra compartir datos con empresas privadas."
         },
         {
           "id": "c",
-          "text": "Hacer una prueba de seis meses con fotos de 1920 a 1930, auditoría obligatoria y prohibición de compartir datos con empresas privadas."
+          "text": "Hacer una prueba piloto de seis meses con fotos de 1920 a 1930, auditoría obligatoria y un límite infranqueable contra compartir datos con empresas privadas."
         }
       ],
       "answerId": "c",
-      "hint": "Escucha la duración y el alcance de la prueba, y la condición sobre compartir datos.",
-      "explain": "El audio dice que la junta recomienda una prueba de seis meses con fotos de 1920 a 1930, auditoría obligatoria y un límite contra compartir datos con empresas privadas."
+      "hint": "Escucha la duración y el alcance de la prueba piloto, y la condición sobre compartir datos.",
+      "explain": "El audio dice que la junta recomienda una prueba piloto de seis meses con fotos de 1920 a 1930, auditoría obligatoria y un límite infranqueable contra compartir datos con empresas privadas."
     },
     {
       "id": "s08",
@@ -221,12 +221,12 @@
         },
         {
           "id": "c",
-          "text": "set a red line"
+          "text": "set a red line against the pilot"
         }
       ],
       "answerId": "b",
       "hint": "La segunda parte propone empezar con algo pequeño en lugar de lanzar todo el proyecto.",
-      "explain": "«Play it safe» es obrar con cautela; «set a red line» es fijar un límite y «act on» es actuar según algo."
+      "explain": "«Play it safe» es obrar con cautela; «set a red line against the pilot» impediría justo la prueba que se propone, y «act on» es actuar según algo."
     },
     {
       "id": "s10",
@@ -262,9 +262,12 @@
       "pt": "Antes de la prueba piloto, debemos sopesar los riesgos y limitar el uso indebido.",
       "tokens": ["misuse", "must", "the", "we", "risks", "Before", "limit", "and", "pilot", "weigh", "the"],
       "answers": [
-        ["Before", "the", "pilot", "we", "must", "weigh", "the", "risks", "and", "limit", "misuse"]
+        ["Before", "the", "pilot", "we", "must", "weigh", "the", "risks", "and", "limit", "misuse"],
+        ["Before", "the", "pilot", "we", "must", "limit", "misuse", "and", "weigh", "the", "risks"],
+        ["we", "must", "weigh", "the", "risks", "and", "limit", "misuse", "Before", "the", "pilot"],
+        ["we", "must", "limit", "misuse", "and", "weigh", "the", "risks", "Before", "the", "pilot"]
       ],
-      "hint": "Empieza con la expresión de tiempo «Before the pilot» y une las dos acciones con «and».",
+      "hint": "Puedes empezar por «Before the pilot» o por «We»; une las dos acciones con «and».",
       "explain": "«Weigh the risks» es sopesar los riesgos y «limit misuse» es limitar el uso indebido."
     },
     {
@@ -273,19 +276,24 @@
       "pt": "En manos equivocadas, el índice podría usarse mal, así que la junta fijó un límite infranqueable.",
       "accepted": [
         "In the wrong hands, the index could be misused, so the board set a red line.",
-        "In the wrong hands, the index could be misused, and the board set a red line.",
         "In the wrong hands, the index could be misused; the board set a red line.",
         "In the wrong hands, the index could be misused; therefore, the board set a red line.",
         "In the wrong hands, the index could be misused, so the board established a red line.",
         "In the wrong hands, the index could be misused, so the board drew a red line.",
-        "In the wrong hands, the index could be misused, so the board set a clear red line.",
+        "In the wrong hands, the index could be misused, so the board set a limit that cannot be crossed.",
         "In the wrong hands, the index might be misused, so the board set a red line.",
+        "In the wrong hands, the index might be misused, so the board established a red line.",
+        "In the wrong hands, the index might be misused, so the board drew a red line.",
         "In the wrong hands, the index could be misused, so the board has set a red line.",
         "The index could be misused in the wrong hands, so the board set a red line.",
         "The index could be misused in the wrong hands, so the board drew a red line.",
-        "In the wrong hands, the index could be used improperly, so the board set a red line."
+        "The index could be misused in the wrong hands, so the board established a red line.",
+        "The index could be misused in the wrong hands, so the board set a limit that cannot be crossed.",
+        "In the wrong hands, the index could be used improperly, so the board set a red line.",
+        "In the wrong hands, the index could be used improperly, so the board drew a red line.",
+        "In the wrong hands, the index could be used improperly, so the board established a red line."
       ],
-      "hint": "Empieza con «In the wrong hands» o con el sujeto «The index», y marca la consecuencia con un conector.",
+      "hint": "Empieza por la expresión que sitúa el riesgo o por el sujeto de la oración, y marca la consecuencia con un conector.",
       "explain": "«In the wrong hands, the index could be misused» expresa el riesgo con cautela; «the board set a red line» da la respuesta firme."
     },
     {

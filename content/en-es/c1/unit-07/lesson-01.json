@@ -117,7 +117,7 @@
         {
           "speaker": "Marco",
           "target": "So the rumors are true. Did the board consider the financial pressure on the twenty people who work at night?",
-          "pt": "Entonces los rumores son ciertos. ¿La junta consideró la presión económica para las veinte personas que trabajan de noche?"
+          "pt": "Entonces los rumores son ciertos. ¿La junta consideró la presión económica sobre las veinte personas que trabajan de noche?"
         },
         {
           "speaker": "Mateo",
@@ -157,7 +157,7 @@
         {
           "speaker": "Elena",
           "target": "Good. Then we'll invite everyone and keep the meeting calm.",
-          "pt": "Bien. Entonces invitaremos a todos y mantendremos la reunión con calma."
+          "pt": "Bien. Entonces invitaremos a todos y mantendremos la calma en la reunión."
         }
       ]
     },
@@ -165,7 +165,7 @@
       "id": "s07",
       "type": "listen",
       "target": "Good morning, everyone. The restructuring of the Ruta Clara warehouse was approved on Friday after two reviews. The night shift will close on March 15, and two delivery routes will be relocated to the north office. The company will offer relocation options and a severance plan. We know this news brings a strong backlash, so we will hold an open forum tomorrow at three in the main room.",
-      "prompt": "¿Qué anuncia Mateo en el mensaje al equipo?",
+      "prompt": "¿Qué se anuncia en el mensaje?",
       "options": [
         {
           "id": "a",
@@ -225,7 +225,7 @@
         }
       ],
       "answerId": "c",
-      "hint": "Fíjate en el verbo «is growing»: el sustantivo debe poder crecer junto con las cifras.",
+      "hint": "Vuelve a la frase de presentación: ¿qué sigue creciendo mientras la junta pide transparencia sobre las cifras?",
       "explain": "«Shortfall» es déficit o faltante y es lo que sigue creciendo; «backlash» es reacción negativa y «open forum» es foro abierto."
     },
     {
@@ -263,9 +263,11 @@
       "tokens": ["team", "Friday", "an", "approved", "The", "wants", "open", "restructuring", "on", "and", "was", "the", "forum"],
       "answers": [
         ["The", "restructuring", "was", "approved", "on", "Friday", "and", "the", "team", "wants", "an", "open", "forum"],
-        ["The", "team", "wants", "an", "open", "forum", "and", "the", "restructuring", "was", "approved", "on", "Friday"]
+        ["The", "team", "wants", "an", "open", "forum", "and", "the", "restructuring", "was", "approved", "on", "Friday"],
+        ["on", "Friday", "the", "restructuring", "was", "approved", "and", "The", "team", "wants", "an", "open", "forum"],
+        ["The", "team", "wants", "an", "open", "forum", "and", "on", "Friday", "the", "restructuring", "was", "approved"]
       ],
-      "hint": "Puedes empezar por «The restructuring» o por «The team»; une las dos ideas con «and».",
+      "hint": "Puedes empezar por «The restructuring», por «The team» o por «On Friday»; une las dos ideas con «and».",
       "explain": "«The restructuring was approved on Friday» nominaliza el cambio y deja oculto quién aprobó; «and the team wants an open forum» añade la petición del equipo."
     },
     {
@@ -281,9 +283,22 @@
         "The restructuring was approved on Friday, but the team asks for an open forum and transparency.",
         "The restructuring was approved on Friday, but the team is requesting transparency and an open forum.",
         "The restructuring was approved on Friday, but the team requests transparency and an open forum.",
+        "The restructuring was approved on Friday, but the team is requesting an open forum and transparency.",
+        "The restructuring was approved on Friday, but the team requests an open forum and transparency.",
         "The restructuring was approved on Friday; however, the team is asking for transparency and an open forum.",
+        "The restructuring was approved on Friday; however, the team asks for transparency and an open forum.",
+        "The restructuring was approved on Friday; however, the team wants transparency and an open forum.",
+        "The restructuring was approved on Friday; however, the team is requesting transparency and an open forum.",
+        "The restructuring was approved on Friday; however, the team requests transparency and an open forum.",
+        "The restructuring was approved on Friday; however, the team is asking for an open forum and transparency.",
+        "The restructuring was approved on Friday; however, the team asks for an open forum and transparency.",
+        "The restructuring was approved on Friday; however, the team wants an open forum and transparency.",
         "Although the restructuring was approved on Friday, the team is asking for transparency and an open forum.",
-        "The restructuring was approved on Friday, but the team is demanding transparency and an open forum."
+        "Although the restructuring was approved on Friday, the team asks for transparency and an open forum.",
+        "Although the restructuring was approved on Friday, the team wants transparency and an open forum.",
+        "Although the restructuring was approved on Friday, the team is asking for an open forum and transparency.",
+        "Although the restructuring was approved on Friday, the team asks for an open forum and transparency.",
+        "Although the restructuring was approved on Friday, the team wants an open forum and transparency."
       ],
       "hint": "Usa una pasiva para la decisión y marca el contraste con la petición del equipo.",
       "explain": "«The restructuring was approved on Friday» presenta el hecho con una nominalización y una pasiva; «but the team is asking for transparency and an open forum» añade la reacción del equipo."
