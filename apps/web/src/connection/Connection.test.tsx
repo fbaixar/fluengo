@@ -27,6 +27,12 @@ function Counter() {
   );
 }
 
+function deferred<T>() {
+  let resolve!: (value: T) => void;
+  const promise = new Promise<T>((ok) => (resolve = ok));
+  return { promise, resolve };
+}
+
 function withProvider(store: Connection, child: ReactNode) {
   return (
     <MemoryRouter>
@@ -67,6 +73,61 @@ describe('tela sem internet', () => {
     render(withProvider(store, <OfflineScreen />));
     expect(await screen.findByRole('heading', { name: 'Sin internet' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Intentar de nuevo' })).toBeTruthy();
+  });
+
+  it.each([
+    ['pt-BR', 'Servidor indisponível', /servidor do Fluengo não está respondendo/],
+    ['es-CO', 'Servidor no disponible', /servidor de Fluengo no está respondiendo/],
+  ])(
+    'servidor fora do ar tem aviso próprio em %s, sem falar que a internet caiu',
+    async (language, title, body) => {
+      localStorage.setItem('fluengo.language', language);
+      const store = createConnection({
+        probe: async () => 'server' as const,
+        probeOnStart: true,
+        confirmDelayMs: 0,
+        minProbeGapMs: 0,
+        retryDelaysMs: [60_000],
+        heartbeatMs: 60_000,
+      });
+      render(withProvider(store, <OfflineScreen />));
+      expect(await screen.findByRole('heading', { name: title })).toBeTruthy();
+      expect(screen.getByText(body)).toBeTruthy();
+      expect(screen.queryByText(/Sem internet|Sin internet|internet caiu/i)).toBeNull();
+    },
+  );
+});
+
+describe('abertura lenta', () => {
+  it('mostra que está conectando enquanto a API lenta ainda não respondeu', async () => {
+    vi.stubEnv('PROD', true);
+    localStorage.setItem('fluengo.language', 'pt-BR');
+    const health = deferred<Response>();
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (input: RequestInfo | URL) => {
+        if (String(input).endsWith('/api/health')) return health.promise;
+        return new Response(JSON.stringify({ user: null }), {
+          status: 200,
+          headers: { 'content-type': 'application/json' },
+        });
+      }),
+    );
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <App />
+      </MemoryRouter>,
+    );
+    expect(await screen.findByText('Conectando…')).toBeTruthy();
+    health.resolve(
+      new Response(JSON.stringify({ status: 'ok' }), {
+        status: 200,
+        headers: { 'content-type': 'application/json' },
+      }),
+    );
+    expect(
+      await screen.findByRole('heading', { name: 'Um novo idioma começa com um oi.' }),
+    ).toBeTruthy();
   });
 });
 
@@ -140,6 +201,31 @@ describe('atividade com conexão', () => {
     expect(screen.getByRole('button', { name: 'contar 1' })).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'contar 1' }));
     expect(screen.getByRole('button', { name: 'contar 2' })).toBeTruthy();
+  });
+
+  it('pausa com aviso próprio de servidor quando o servidor não responde', async () => {
+    const store = createConnection({
+      probe: async () => 'server' as const,
+      minProbeGapMs: 0,
+      confirmDelayMs: 0,
+      retryDelaysMs: [60_000],
+      heartbeatMs: 60_000,
+    });
+    render(
+      withProvider(
+        store,
+        <ActivityGate>
+          <Counter />
+        </ActivityGate>,
+      ),
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'contar 0' }));
+    act(() => {
+      void store.check(true);
+    });
+    expect(await screen.findByRole('heading', { name: 'Servidor indisponível' })).toBeTruthy();
+    expect(screen.getByText(/servidor do Fluengo não está respondendo/)).toBeTruthy();
+    expect(screen.queryByText(/Sem internet|internet caiu/i)).toBeNull();
   });
 
   it('exige conexão para começar algo novo e libera sozinho quando ela volta', async () => {

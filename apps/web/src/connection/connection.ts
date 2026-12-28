@@ -1,7 +1,9 @@
 // Confirma com o servidor se há conexão. `navigator.onLine` é só um aviso, nunca a prova.
 import { networkEvent } from './network.ts';
 
-export type ConnectionStatus = 'checking' | 'online' | 'offline';
+export type ConnectionStatus = 'checking' | 'online' | 'offline' | 'server';
+export type ProbeOutcome = 'ok' | 'offline' | 'server';
+export type ProbeResult = boolean | ProbeOutcome;
 
 export interface ConnectionState {
   status: ConnectionStatus;
@@ -20,23 +22,28 @@ export interface Connection {
 }
 
 export interface ConnectionOptions {
-  probe?: () => Promise<boolean>;
+  probe?: () => Promise<ProbeResult>;
   probeOnStart?: boolean;
   now?: () => number;
   minProbeGapMs?: number;
   heartbeatMs?: number;
+  /** Espera entre a primeira falha estando online e a consulta que confirma a queda. */
+  confirmDelayMs?: number;
   retryDelaysMs?: readonly number[];
   events?: Pick<EventTarget, 'addEventListener' | 'removeEventListener'> | null;
   visibility?: () => DocumentVisibilityState;
+  visibilityTarget?: Pick<EventTarget, 'addEventListener' | 'removeEventListener'> | null;
 }
 
 const defaultRetryDelays = [3000, 6000, 12000, 20000, 30000] as const;
 const apiBase = import.meta.env?.VITE_API_URL ?? '/api';
+/** A mesma tolerância do cliente da API: rede lenta não é queda. */
+export const healthTimeoutMs = 15_000;
 
 export async function pingServer(
   send: typeof fetch = (...args) => fetch(...args),
-  timeoutMs = 4000,
-): Promise<boolean> {
+  timeoutMs = healthTimeoutMs,
+): Promise<ProbeOutcome> {
   try {
     const response = await send(`${apiBase}/health`, {
       method: 'GET',
@@ -45,10 +52,16 @@ export async function pingServer(
       headers: { accept: 'application/json' },
       signal: AbortSignal.timeout(timeoutMs),
     });
-    return response.ok;
+    return response.ok ? 'ok' : 'server';
   } catch {
-    return false;
+    return 'offline';
   }
+}
+
+function normalize(value: ProbeResult): ProbeOutcome {
+  if (value === true) return 'ok';
+  if (value === false) return 'offline';
+  return value;
 }
 
 export function createConnection(options: ConnectionOptions = {}): Connection {
@@ -57,12 +70,19 @@ export function createConnection(options: ConnectionOptions = {}): Connection {
   const now = options.now ?? (() => Date.now());
   const minGap = options.minProbeGapMs ?? 1000;
   const heartbeatMs = options.heartbeatMs ?? 20_000;
+  const confirmDelayMs = options.confirmDelayMs ?? 1000;
   const retryDelays = options.retryDelaysMs ?? defaultRetryDelays;
   const events =
     options.events === undefined ? (typeof window !== 'undefined' ? window : null) : options.events;
   const visibility =
     options.visibility ??
     (() => (typeof document === 'undefined' ? 'visible' : document.visibilityState));
+  const visibilityTarget =
+    options.visibilityTarget === undefined
+      ? typeof document !== 'undefined'
+        ? document
+        : null
+      : options.visibilityTarget;
 
   const listeners = new Set<() => void>();
   let running = false;
@@ -70,10 +90,12 @@ export function createConnection(options: ConnectionOptions = {}): Connection {
   let status: ConnectionStatus = probeOnStart ? 'checking' : 'online';
   let probing = false;
   let state: ConnectionState = { status, probing };
+  let pendingFailure: 'offline' | 'server' | null = null;
   let inFlight: Promise<boolean> | null = null;
   let lastProbeAt = 0;
   let retryIndex = 0;
   let retryTimer: ReturnType<typeof setTimeout> | undefined;
+  let confirmTimer: ReturnType<typeof setTimeout> | undefined;
   let heartbeatTimer: ReturnType<typeof setInterval> | undefined;
 
   function emit(): void {
@@ -87,44 +109,117 @@ export function createConnection(options: ConnectionOptions = {}): Connection {
       retryTimer = undefined;
     }
   }
-  function scheduleRetry(): void {
-    if (!running) return;
-    clearRetry();
+  function clearConfirm(): void {
+    if (confirmTimer !== undefined) {
+      clearTimeout(confirmTimer);
+      confirmTimer = undefined;
+    }
+  }
+  function stopHeartbeat(): void {
+    if (heartbeatTimer !== undefined) {
+      clearInterval(heartbeatTimer);
+      heartbeatTimer = undefined;
+    }
+  }
+  function startHeartbeat(): void {
+    if (!running || heartbeatTimer !== undefined || visibility() === 'hidden') return;
+    heartbeatTimer = setInterval(() => {
+      if (!running || status !== 'online' || visibility() === 'hidden') return;
+      void checkNow(false, true);
+    }, heartbeatMs);
+  }
+  function scheduleRetry(advance: boolean): void {
+    if (!running || visibility() === 'hidden' || retryTimer !== undefined) return;
     const delay = retryDelays[Math.min(retryIndex, retryDelays.length - 1)] ?? 30_000;
-    retryIndex += 1;
+    if (advance) retryIndex += 1;
     retryTimer = setTimeout(() => {
       retryTimer = undefined;
-      if (running && status !== 'online') void check(false);
+      if (running && visibility() !== 'hidden' && status !== 'online') void checkNow(false, true);
     }, delay);
   }
+  function scheduleConfirm(): void {
+    if (!running || visibility() === 'hidden' || confirmTimer !== undefined) return;
+    confirmTimer = setTimeout(() => {
+      confirmTimer = undefined;
+      if (!running || visibility() === 'hidden') return;
+      if ((status === 'online' || status === 'checking') && pendingFailure !== null) {
+        void checkNow(true, true);
+      }
+    }, confirmDelayMs);
+  }
   function check(force = false): Promise<boolean> {
+    return checkNow(force, false);
+  }
+  function checkNow(force: boolean, fromTimer: boolean): Promise<boolean> {
     if (!running) return Promise.resolve(status === 'online');
     if (inFlight) return inFlight;
+    if (visibility() === 'hidden') return Promise.resolve(status === 'online');
     const at = now();
-    const gap = force ? Math.min(minGap, 250) : minGap;
+    const gap = fromTimer ? 0 : force ? Math.min(minGap, 250) : minGap;
     if (at - lastProbeAt < gap) return Promise.resolve(status === 'online');
     lastProbeAt = at;
     probing = true;
     emit();
     const run = (async () => {
-      let ok: boolean;
+      let outcome: ProbeOutcome;
       try {
-        ok = await probe();
+        outcome = normalize(await probe());
       } catch {
-        ok = false;
+        outcome = 'offline';
       }
-      if (!running) return ok;
+      if (!running) return outcome === 'ok';
       probing = false;
-      if (ok) {
-        retryIndex = 0;
+      if (outcome === 'ok') {
+        pendingFailure = null;
+        clearConfirm();
         clearRetry();
+        retryIndex = 0;
         status = 'online';
-      } else {
-        status = 'offline';
-        scheduleRetry();
+        emit();
+        return true;
       }
+      if (status === 'online') {
+        if (pendingFailure === null) {
+          pendingFailure = outcome;
+          scheduleConfirm();
+        } else {
+          pendingFailure = null;
+          clearConfirm();
+          status = outcome === 'server' ? 'server' : 'offline';
+          retryIndex = 0;
+          scheduleRetry(true);
+        }
+        emit();
+        return false;
+      }
+      if (status === 'checking') {
+        if (outcome === 'server') {
+          if (pendingFailure === null) {
+            pendingFailure = 'server';
+            scheduleConfirm();
+          } else {
+            pendingFailure = null;
+            clearConfirm();
+            status = 'server';
+            retryIndex = 0;
+            scheduleRetry(true);
+          }
+        } else {
+          pendingFailure = null;
+          clearConfirm();
+          status = 'offline';
+          retryIndex = 0;
+          scheduleRetry(true);
+        }
+        emit();
+        return false;
+      }
+      pendingFailure = null;
+      clearConfirm();
+      status = outcome === 'server' ? 'server' : 'offline';
+      scheduleRetry(true);
       emit();
-      return ok;
+      return false;
     })();
     inFlight = run;
     void run.finally(() => {
@@ -135,15 +230,19 @@ export function createConnection(options: ConnectionOptions = {}): Connection {
   function report(ok: boolean): void {
     if (!running) return;
     if (ok) {
-      retryIndex = 0;
+      pendingFailure = null;
+      clearConfirm();
       clearRetry();
+      retryIndex = 0;
       status = 'online';
       emit();
       return;
     }
+    pendingFailure = null;
+    clearConfirm();
     status = 'offline';
     emit();
-    scheduleRetry();
+    scheduleRetry(false);
   }
   function onOnline(): void {
     void check(true);
@@ -156,8 +255,17 @@ export function createConnection(options: ConnectionOptions = {}): Connection {
     if (typeof ok === 'boolean') report(ok);
   }
   function onVisibility(): void {
-    if (visibility() !== 'visible' || status !== 'online') return;
-    if (now() - lastProbeAt >= heartbeatMs / 2) void check(false);
+    if (!running) return;
+    if (visibility() === 'hidden') {
+      clearRetry();
+      clearConfirm();
+      pendingFailure = null;
+      retryIndex = 0;
+      stopHeartbeat();
+      return;
+    }
+    startHeartbeat();
+    void checkNow(true, true);
   }
 
   function start(): void {
@@ -166,13 +274,10 @@ export function createConnection(options: ConnectionOptions = {}): Connection {
     events?.addEventListener('online', onOnline);
     events?.addEventListener('offline', onOffline);
     events?.addEventListener(networkEvent, onNetwork);
-    if (typeof document !== 'undefined') {
-      document.addEventListener('visibilitychange', onVisibility);
-    }
-    heartbeatTimer = setInterval(() => {
-      if (running && status === 'online' && visibility() !== 'hidden') void check(false);
-    }, heartbeatMs);
-    if (status === 'offline') scheduleRetry();
+    visibilityTarget?.addEventListener('visibilitychange', onVisibility);
+    if (visibility() === 'hidden') return;
+    startHeartbeat();
+    if (status === 'offline' || status === 'server') scheduleRetry(false);
     if (probeOnStart && !bootChecked) {
       bootChecked = true;
       void check(true);
@@ -184,14 +289,11 @@ export function createConnection(options: ConnectionOptions = {}): Connection {
     events?.removeEventListener('online', onOnline);
     events?.removeEventListener('offline', onOffline);
     events?.removeEventListener(networkEvent, onNetwork);
-    if (typeof document !== 'undefined') {
-      document.removeEventListener('visibilitychange', onVisibility);
-    }
+    visibilityTarget?.removeEventListener('visibilitychange', onVisibility);
     clearRetry();
-    if (heartbeatTimer !== undefined) {
-      clearInterval(heartbeatTimer);
-      heartbeatTimer = undefined;
-    }
+    clearConfirm();
+    stopHeartbeat();
+    pendingFailure = null;
     probing = false;
   }
 

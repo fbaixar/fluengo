@@ -2,8 +2,9 @@
 import { Link } from 'react-router';
 import { Flui } from '../ui/Flui.tsx';
 import { useConnection, useConnectionText } from './ConnectionProvider.tsx';
+import type { ConnectionText } from './texts.ts';
 
-type CopyKey = 'offlineTitle' | 'offlineBody' | 'offlineAuto' | 'requiredTitle' | 'requiredBody';
+type CopyKey = keyof ConnectionText;
 
 function ConnectionScreen({
   title,
@@ -43,10 +44,36 @@ function ConnectionScreen({
   );
 }
 
+export function ConnectingScreen() {
+  const { locale, text } = useConnectionText();
+  return (
+    <main className="conn-screen" lang={locale}>
+      <p role="status">{text.connecting}</p>
+    </main>
+  );
+}
+
 export function OfflineScreen() {
-  return <ConnectionScreen title="offlineTitle" body="offlineBody" hint="offlineAuto" />;
+  const { status } = useConnection();
+  const server = status === 'server';
+  return (
+    <ConnectionScreen
+      title={server ? 'serverTitle' : 'offlineTitle'}
+      body={server ? 'serverBody' : 'offlineBody'}
+      hint={server ? 'serverAuto' : 'offlineAuto'}
+    />
+  );
 }
 
 export function ConnectionRequired() {
-  return <ConnectionScreen title="requiredTitle" body="requiredBody" hint="offlineAuto" home />;
+  const { status } = useConnection();
+  const server = status === 'server';
+  return (
+    <ConnectionScreen
+      title={server ? 'serverTitle' : 'requiredTitle'}
+      body={server ? 'serverRequiredBody' : 'requiredBody'}
+      hint={server ? 'serverAuto' : 'offlineAuto'}
+      home
+    />
+  );
 }

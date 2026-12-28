@@ -3,7 +3,7 @@ import { lazy, Suspense, useEffect, useState, type ComponentType } from 'react';
 import { Route, Routes, useLocation } from 'react-router';
 import { ActivityGate } from './connection/ConnectionGate.tsx';
 import { ConnectionProvider, useConnection } from './connection/ConnectionProvider.tsx';
-import { OfflineScreen } from './connection/ConnectionScreen.tsx';
+import { ConnectingScreen, OfflineScreen } from './connection/ConnectionScreen.tsx';
 import { SessionProvider } from './data/session.tsx';
 import { LanguageGate, LanguageProvider } from './language/LanguageProvider.tsx';
 import { Page } from './ui/Page.tsx';
@@ -56,14 +56,8 @@ function AppGate() {
   useEffect(() => {
     if (status === 'online') setEntered(true);
   }, [status]);
-  if (!entered && status === 'checking') {
-    return (
-      <main className="conn-screen">
-        <p role="status">Carregando…</p>
-      </main>
-    );
-  }
-  if (!entered && status === 'offline') return <OfflineScreen />;
+  if (!entered && status === 'checking') return <ConnectingScreen />;
+  if (!entered && (status === 'offline' || status === 'server')) return <OfflineScreen />;
   return <AppRoutes />;
 }
 

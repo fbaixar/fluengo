@@ -84,6 +84,7 @@ export function createApi(send: typeof fetch = (...args) => fetch(...args)) {
       response = await send(url, {
         method: route.method,
         credentials: 'same-origin',
+        cache: 'no-store',
         signal: AbortSignal.timeout(timeout),
         ...(body !== undefined && {
           body: JSON.stringify(body),

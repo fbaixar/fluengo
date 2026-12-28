@@ -16,8 +16,9 @@ function PausedNotice() {
   const titleId = useId();
   const headingRef = useRef<HTMLHeadingElement>(null);
   const restore = useRef<HTMLElement | null>(null);
-  const { probing, check } = useConnection();
+  const { status, probing, check } = useConnection();
   const { locale, text } = useConnectionText();
+  const server = status === 'server';
 
   useEffect(() => {
     const active = document.activeElement;
@@ -34,11 +35,11 @@ function PausedNotice() {
       <section className="conn-card" lang={locale}>
         <Flui pose="pensando" />
         <h2 id={titleId} ref={headingRef} tabIndex={-1}>
-          {text.pauseTitle}
+          {server ? text.serverPauseTitle : text.pauseTitle}
         </h2>
-        <p>{text.pauseBody}</p>
+        <p>{server ? text.serverPauseBody : text.pauseBody}</p>
         <p className="conn-hint">{text.pauseSaved}</p>
-        <p className="conn-hint">{text.offlineAuto}</p>
+        <p className="conn-hint">{server ? text.serverAuto : text.offlineAuto}</p>
         <button
           type="button"
           className="btn primary"
