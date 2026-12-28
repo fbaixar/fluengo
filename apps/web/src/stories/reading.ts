@@ -10,6 +10,7 @@ type Journal = Record<string, Record<string, CourseStories>>;
 let memory: Journal = {};
 
 function load(): Journal {
+  if (typeof window === 'undefined') return memory;
   try {
     const raw = localStorage.getItem(key);
     const parsed: unknown = raw ? JSON.parse(raw) : null;
@@ -22,6 +23,7 @@ function load(): Journal {
 
 function save(journal: Journal) {
   memory = journal;
+  if (typeof window === 'undefined') return;
   try {
     localStorage.setItem(key, JSON.stringify(journal));
   } catch {
@@ -90,17 +92,39 @@ function validMarks(value: unknown): Record<string, CourseStories> {
   return out;
 }
 
+function mergeMarks(
+  base: Record<string, CourseStories>,
+  incoming: Record<string, CourseStories>,
+): Record<string, CourseStories> {
+  const out: Record<string, CourseStories> = {};
+  for (const [course, stories] of Object.entries(base)) out[course] = { ...stories };
+  for (const [course, stories] of Object.entries(incoming)) {
+    const target = { ...(out[course] ?? {}) };
+    for (const [storyId, mark] of Object.entries(stories)) {
+      if (target[storyId] === 'read') continue;
+      if (mark === 'read' || target[storyId] === undefined) target[storyId] = mark;
+    }
+    if (Object.keys(target).length) out[course] = target;
+  }
+  return out;
+}
+
 /**
- * Copia as marcas do visitante para a conta que entra, uma única vez: se a conta já tem marcas
- * próprias, elas ficam como estão.
+ * Move as marcas do visitante, uma única vez, para a mesma conta que fica dona do progresso do
+ * visitante; apaga `guest` na mesma gravação. Se a conta já tiver marcas, as duas se unem sem
+ * rebaixar uma história lida.
  */
 export function carryGuestStories(owner: string) {
   if (owner === 'guest') return;
   const journal = load();
+  if (!('guest' in journal)) return;
   const guest = validMarks(journal.guest);
-  if (!Object.keys(guest).length) return;
-  if (Object.keys(validMarks(journal[owner])).length) return;
-  save({ ...journal, [owner]: guest });
+  const next = { ...journal };
+  delete next.guest;
+  if (Object.keys(guest).length > 0) {
+    next[owner] = mergeMarks(validMarks(journal[owner]), guest);
+  }
+  save(next);
 }
 
 /** Limpa só as marcas do visitante; as contas continuam com as suas. */

@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { markStoryOpened, markStoryRead, storyState } from '../stories/reading.ts';
-import type { Sync, SyncState } from '../sync/index.ts';
+import { createSync, type Sync, type SyncState } from '../sync/index.ts';
 import { guestStore } from '../storage/guest.ts';
 import { version } from '../testing/lesson.ts';
 import { SyncNotice } from '../ui/SyncNotice.tsx';
@@ -32,12 +32,14 @@ function fakeSync(state: Partial<SyncState> = {}) {
 const study = () =>
   guestStore.completeLesson({ course: 'en', lessonId: 'a', lessonVersion: version, units: [] });
 const user = { id: 'u1', email: 'voce@example.com', role: 'user' as const };
+const otherUser = { id: 'u2', email: 'outra@example.com', role: 'user' as const };
 
 function Buttons() {
   const { signIn, signOut } = useSession();
   return (
     <>
       <button onClick={() => signIn(user)}>entrar</button>
+      <button onClick={() => signIn(otherUser)}>entrar b</button>
       <button onClick={signOut}>sair</button>
     </>
   );
@@ -53,8 +55,61 @@ const open = (sync: Sync) =>
     </MemoryRouter>,
   );
 
+const createdSyncs: Sync[] = [];
+function realSync() {
+  const net = { user: 'u1', failSync: false };
+  const send = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+    const url = String(input);
+    const method = (init?.method ?? 'GET').toUpperCase();
+    if (method === 'GET' && url.endsWith('/session')) {
+      return new Response(
+        JSON.stringify({
+          user: { id: net.user, email: `${net.user}@example.com`, role: 'user' },
+        }),
+        { status: 200 },
+      );
+    }
+    if (method === 'POST' && url.endsWith('/progress/sync')) {
+      if (net.failSync) return new Response('{}', { status: 503 });
+      const body = JSON.parse(String(init?.body ?? '{}')) as {
+        events: { eventId: string }[];
+      };
+      return new Response(
+        JSON.stringify({
+          results: body.events.map(({ eventId }) => ({ eventId, status: 'applied' })),
+        }),
+        { status: 200 },
+      );
+    }
+    return new Response('{}', { status: 404 });
+  });
+  const sync = createSync({ send: send as typeof fetch, autoSync: false, locks: null });
+  createdSyncs.push(sync);
+  return { sync, net };
+}
+const flush = async (sync: Sync) => {
+  await act(async () => {
+    await sync.flush();
+  });
+};
+const finishStory = (storyId: string) => {
+  guestStore.setCourse('en');
+  guestStore.completeStory({
+    eventId: crypto.randomUUID(),
+    course: 'en',
+    storyId,
+    occurredAt: new Date().toISOString(),
+  });
+  markStoryRead('guest', 'en', storyId);
+};
+const journal = () =>
+  JSON.parse(localStorage.getItem('fluengo.stories.v1') ?? '{}') as Record<string, unknown>;
+
 beforeEach(() => localStorage.clear());
-afterEach(cleanup);
+afterEach(() => {
+  for (const sync of createdSyncs.splice(0)) sync.dispose();
+  cleanup();
+});
 
 describe('conta no envio', () => {
   it('liga a conta ao entrar e desliga ao sair', () => {
@@ -108,21 +163,24 @@ describe('conta no envio', () => {
     expect(storyState('guest', 'en', story)).toBe('new');
   });
 
-  it('ao sair com progresso ainda não enviado, preserva as marcas do visitante e da conta', () => {
+  it('ao sair com progresso ainda não enviado, preserva o livro e as marcas da conta', async () => {
     const story = 'en-story-just-a-coffee';
-    guestStore.setCourse('en');
-    study();
-    markStoryRead('guest', 'en', story);
+    finishStory(story);
     markStoryRead('u1', 'en', story);
-    open(fakeSync());
+    const { sync, net } = realSync();
+    open(sync);
+    net.user = 'u1';
     press('entrar');
+    net.failSync = true;
+    await flush(sync);
     press('sair');
     expect(guestStore.unsent()).toBeGreaterThan(0);
     expect(storyState('guest', 'en', story)).toBe('read');
     expect(storyState('u1', 'en', story)).toBe('read');
+    expect(journal()).not.toHaveProperty('guest');
   });
 
-  it('leva as marcas do visitante para a conta ao entrar, uma única vez', () => {
+  it('move as marcas do visitante ao entrar e não deixa sobra para a próxima', () => {
     const story = 'en-story-the-elevator';
     const other = 'en-story-where-is-my-key';
     markStoryRead('guest', 'en', story);
@@ -131,11 +189,139 @@ describe('conta no envio', () => {
     press('entrar');
     expect(storyState('u1', 'en', story)).toBe('read');
     expect(storyState('u1', 'es-CO', other)).toBe('reading');
-    // Uma segunda entrada não sobrescreve nem copia de novo o que chegou depois.
+    expect(journal()).not.toHaveProperty('guest');
+    // Conta que já tem marcas também recebe as do visitante e o visitante fica limpo.
     markStoryRead('guest', 'en', other);
     press('entrar');
-    expect(storyState('guest', 'en', other)).toBe('read');
-    expect(storyState('u1', 'en', other)).toBe('new');
+    expect(storyState('u1', 'en', other)).toBe('read');
+    expect(journal()).not.toHaveProperty('guest');
+  });
+});
+
+describe('marcas de história seguem a posse do progresso do visitante', () => {
+  it('se o envio de A falha, A sai e B entra, B não recebe as marcas de A', async () => {
+    const story = 'en-story-good-night-samira';
+    finishStory(story);
+    const { sync, net } = realSync();
+    open(sync);
+
+    net.user = 'u1';
+    press('entrar');
+    net.failSync = true;
+    await flush(sync);
+    expect(storyState('u1', 'en', story)).toBe('read');
+    expect(guestStore.unsent()).toBe(1);
+    expect(journal()).not.toHaveProperty('guest');
+
+    press('sair');
+    // Ainda sem enviar: o livro do visitante continua mostrando a história concluída.
+    expect(storyState('guest', 'en', story)).toBe('read');
+
+    net.user = 'u2';
+    press('entrar b');
+    await flush(sync);
+    expect(storyState('u2', 'en', story)).toBe('new');
+    expect(storyState('u1', 'en', story)).toBe('read');
+    expect(guestStore.unsent()).toBe(1);
+  });
+
+  it('B entra sem A sair e não herda as marcas do visitante que já são de A', async () => {
+    const story = 'en-story-the-elevator';
+    finishStory(story);
+    const { sync, net } = realSync();
+    open(sync);
+
+    net.user = 'u1';
+    press('entrar');
+    await flush(sync);
+    expect(storyState('u1', 'en', story)).toBe('read');
+    expect(guestStore.unsent()).toBe(0);
+    expect(journal()).not.toHaveProperty('guest');
+
+    net.user = 'u2';
+    press('entrar b');
+    await flush(sync);
+    expect(storyState('u2', 'en', story)).toBe('new');
+    expect(storyState('u1', 'en', story)).toBe('read');
+  });
+
+  it('entrada repetida não duplica nem sobrescreve as marcas da mesma conta', async () => {
+    const story = 'en-story-just-a-coffee';
+    finishStory(story);
+    const { sync, net } = realSync();
+    open(sync);
+    net.user = 'u1';
+    press('entrar');
+    await flush(sync);
+    expect(storyState('u1', 'en', story)).toBe('read');
+    expect(journal()).not.toHaveProperty('guest');
+
+    press('entrar');
+    await flush(sync);
+    expect(storyState('u1', 'en', story)).toBe('read');
+    expect(journal()).not.toHaveProperty('guest');
+
+    press('sair');
+    expect(storyState('guest', 'en', story)).toBe('new');
+    expect(storyState('u2', 'en', story)).toBe('new');
+  });
+
+  it('conta que já tem marcas preserva as suas e recebe as do visitante sem deixar sobra', async () => {
+    const mine = 'en-story-the-perfect-jacket';
+    const fromGuest = 'en-story-where-is-my-key';
+    markStoryRead('u1', 'en', mine);
+    markStoryOpened('guest', 'en', mine);
+    finishStory(fromGuest);
+    const { sync, net } = realSync();
+    open(sync);
+    net.user = 'u1';
+    press('entrar');
+    await flush(sync);
+    expect(storyState('u1', 'en', mine)).toBe('read');
+    expect(storyState('u1', 'en', fromGuest)).toBe('read');
+    expect(journal()).not.toHaveProperty('guest');
+
+    press('sair');
+    expect(storyState('guest', 'en', mine)).toBe('new');
+    expect(storyState('guest', 'en', fromGuest)).toBe('new');
+    expect(storyState('u2', 'en', mine)).toBe('new');
+  });
+
+  it('visitante novo depois de A sair fica sem as marcas de A', async () => {
+    const story = 'en-story-rice-beans-and-tea';
+    finishStory(story);
+    const { sync, net } = realSync();
+    open(sync);
+    net.user = 'u1';
+    press('entrar');
+    await flush(sync);
+    press('sair');
+    expect(guestStore.ledger()).toEqual([]);
+    expect(storyState('guest', 'en', story)).toBe('new');
+    expect(storyState('u1', 'en', story)).toBe('read');
+  });
+
+  it('envio de A que falha e depois conclui guarda as marcas em A e limpa o visitante', async () => {
+    const story = 'en-story-twelve-candles-please';
+    finishStory(story);
+    const { sync, net } = realSync();
+    open(sync);
+    net.user = 'u1';
+    press('entrar');
+    net.failSync = true;
+    await flush(sync);
+    expect(storyState('u1', 'en', story)).toBe('read');
+    expect(journal()).not.toHaveProperty('guest');
+    expect(guestStore.unsent()).toBe(1);
+
+    net.failSync = false;
+    await flush(sync);
+    expect(guestStore.unsent()).toBe(0);
+    expect(storyState('u1', 'en', story)).toBe('read');
+    expect(journal()).not.toHaveProperty('guest');
+    press('sair');
+    expect(storyState('guest', 'en', story)).toBe('new');
+    expect(storyState('u2', 'en', story)).toBe('new');
   });
 });
 
