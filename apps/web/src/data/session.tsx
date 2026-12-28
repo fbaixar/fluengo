@@ -12,7 +12,7 @@ import {
   type ReactNode,
 } from 'react';
 import { api, createApi, type Api } from '../api/client.ts';
-import { thisDevice, type Device } from '../device/registration.ts';
+import { thisDevice, type Device, type Kept } from '../device/registration.ts';
 import { carryGuestStories, clearGuestStories, markStoryRead } from '../stories/reading.ts';
 import { guestStore } from '../storage/guest.ts';
 import type { Sync } from '../sync/index.ts';
@@ -63,15 +63,27 @@ function forgetVisitor() {
   clearGuestStories();
 }
 
-/** Metas que a versão anterior guardava só no aparelho sobem uma vez e saem dele. */
-async function sendLegacyGoals(api: Api) {
-  for (const { course, days } of guestStore.legacyGoals()) {
+/** A meta inicial do servidor: outra qualquer foi escolhida por alguém depois. */
+const untouchedGoal = 3;
+
+/**
+ * Metas que a versão anterior guardava só no aparelho sobem uma vez, para quem é dono delas
+ * (`null` é o visitante), e só saem depois de o servidor confirmar.
+ */
+async function sendLegacyGoals(api: Api, owner: string | null) {
+  const waiting = () => guestStore.legacyGoals(owner);
+  for (const { course } of waiting()) {
     try {
-      await api.weeklyGoal({ course, days }, 'guest');
+      const { weeklyGoal } = await api.progress(course);
+      // Relida: a pessoa pode ter escolhido outra meta enquanto a resposta vinha.
+      const goal = waiting().find((item) => item.course === course);
+      if (!goal) continue;
+      if (weeklyGoal === untouchedGoal)
+        await api.weeklyGoal({ course, days: goal.days }, owner ?? 'guest');
     } catch {
-      return; // Fica para a próxima abertura.
+      return; // Fica para a próxima vez.
     }
-    guestStore.dropGoal(course);
+    guestStore.dropGoal(course, owner);
   }
 }
 
@@ -81,6 +93,8 @@ interface Session {
   user: User | undefined;
   /** Envio do que foi feito, com ou sem conta. */
   sync: Sync;
+  /** Se o navegador está guardando o cookie do visitante. */
+  kept: Kept;
   signIn(user: User): void;
   signOut(): void;
 }
@@ -89,6 +103,7 @@ const Context = createContext<Session>({
   source: guestSource(createApi(undefined, thisDevice), deviceSync, thisDevice),
   user: undefined,
   sync: deviceSync,
+  kept: 'unknown',
   signIn: () => {},
   signOut: () => {},
 });
@@ -106,6 +121,13 @@ export function SessionProvider({
 }) {
   const [userId, setUserId] = useState(remembered);
   const [user, setUser] = useState<User>();
+  const [kept, setKept] = useState<Kept>(() => device.kept?.() ?? 'unknown');
+  useEffect(() => {
+    const read = () => setKept(device.kept?.() ?? 'unknown');
+    const stop = device.watch?.(read);
+    read();
+    return stop;
+  }, [device]);
   /** Muda quando outra aba troca a conta: as telas são montadas de novo. */
   const [switched, setSwitched] = useState(0);
   /** A conta desta aba agora, mesmo antes de a tela redesenhar. */
@@ -117,6 +139,7 @@ export function SessionProvider({
       carryStage(next.id);
       guestStore.adoptLessons(next.id);
     }
+    guestStore.adoptGoals(next.id);
     // O servidor já dá a visita em curso a quem entrou: marcas e fila vão junto, sem esperar.
     carryGuestStories(next.id);
     if (changed) sync.adopt(next.id);
@@ -126,6 +149,7 @@ export function SessionProvider({
     setUserId(next.id);
     setUser(next);
     if (changed) void device.renew();
+    void sendLegacyGoals(api, next.id);
   };
   const signOut = () => {
     owner.current = null;
@@ -158,7 +182,7 @@ export function SessionProvider({
     sync.setAccount(id);
     const register = () =>
       device.ready().then((ok) => {
-        if (ok && owner.current === null) void sendLegacyGoals(visitorApi);
+        if (ok && owner.current === null) void sendLegacyGoals(visitorApi, null);
       });
     void register();
     const again = () => void register();
@@ -209,7 +233,7 @@ export function SessionProvider({
     return accountSource(api, sync, userId, undefined, mine);
   }, [userId, sync, device, visitorApi]);
   return (
-    <Context.Provider value={{ source, user, sync, signIn, signOut }}>
+    <Context.Provider value={{ source, user, sync, kept, signIn, signOut }}>
       <Fragment key={switched}>{children}</Fragment>
     </Context.Provider>
   );

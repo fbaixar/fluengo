@@ -7,6 +7,7 @@ import { createSync, type Sync, type SyncState } from '../sync/index.ts';
 import { guestStore } from '../storage/guest.ts';
 import { completeLesson } from '../testing/guest.ts';
 import { version } from '../testing/lesson.ts';
+import { progressServer } from '../testing/progressServer.ts';
 import { SyncNotice } from '../ui/SyncNotice.tsx';
 import { SessionProvider, useSession } from './session.tsx';
 
@@ -204,13 +205,15 @@ describe('conta no envio', () => {
 
   it('a meta que estava só no navegador sobe uma vez e sai depois da confirmação', async () => {
     localStorage.setItem('fluengo.guest.v1.goal.en', '5');
-    const send = vi.fn<typeof fetch>(async () => new Response(null, { status: 204 }));
+    const server = progressServer();
+    const send = vi.fn<typeof fetch>(async (url, init) => server.handle(String(url), init)!);
     vi.stubGlobal('fetch', send);
     device = { ...fakeDevice(), visit: () => '11111111-1111-4111-8111-111111111111' } as never;
     open(fakeSync());
     await vi.waitFor(() => expect(guestStore.legacyGoals()).toEqual([]));
-    expect(send).toHaveBeenCalledTimes(1);
-    expect(JSON.parse(String(send.mock.calls[0]![1]!.body))).toEqual({ course: 'en', days: 5 });
+    const puts = send.mock.calls.filter(([, init]) => init?.method === 'PUT');
+    expect(puts).toHaveLength(1);
+    expect(JSON.parse(String(puts[0]![1]!.body))).toEqual({ course: 'en', days: 5 });
     vi.unstubAllGlobals();
   });
 
@@ -224,6 +227,70 @@ describe('conta no envio', () => {
     expect(guestStore.legacyGoals()).toEqual([{ course: 'en', days: 5 }]);
     vi.unstubAllGlobals();
   });
+  describe('meta antiga depois de um 503', () => {
+    const visit = '11111111-1111-4111-8111-111111111111';
+    /** `goal` é a meta que o servidor tem para quem pergunta. */
+    function server() {
+      const state = { down: true, goal: 3, puts: [] as { owner: string | null; days: number }[] };
+      const send = vi.fn<typeof fetch>(async (_url, init) => {
+        if (init?.method === 'PUT') {
+          if (state.down) return new Response('{}', { status: 503 });
+          const { days } = JSON.parse(String(init.body)) as { days: number };
+          const owner = new Headers(init.headers).get('x-fluengo-expected-user');
+          state.puts.push({ owner, days });
+          return new Response(null, { status: 204 });
+        }
+        return Response.json({
+          course: 'en',
+          level: 'pre-a1',
+          xp: 0,
+          studyDays: 0,
+          weeklyGoal: state.goal,
+          daysThisWeek: 0,
+          completedLessonIds: [],
+          nextAchievements: [],
+        });
+      });
+      vi.stubGlobal('fetch', send);
+      return { state, send };
+    }
+    const start = () => {
+      localStorage.setItem('fluengo.guest.v1.goal.en', '6');
+      device = { ...fakeDevice(), visit: () => visit } as never;
+    };
+    const putsTried = (send: ReturnType<typeof server>['send']) =>
+      send.mock.calls.filter(([, init]) => init?.method === 'PUT').length;
+    afterEach(() => vi.unstubAllGlobals());
+
+    it('fica com quem entrou, sobrevive à saída e nunca vai para outra pessoa', async () => {
+      const { state, send } = server();
+      start();
+      open(fakeSync());
+      await vi.waitFor(() => expect(putsTried(send)).toBe(1));
+      press('entrar');
+      await vi.waitFor(() => expect(putsTried(send)).toBe(2));
+      press('sair');
+      state.down = false;
+      press('entrar b');
+      await act(async () => {});
+      expect(state.puts).toEqual([]);
+      press('sair');
+      press('entrar');
+      await vi.waitFor(() => expect(state.puts).toEqual([{ owner: 'u1', days: 6 }]));
+      await vi.waitFor(() => expect(guestStore.legacyGoals('u1')).toEqual([]));
+    });
+
+    it('não sobrescreve uma meta que o servidor já tem', async () => {
+      const { state, send } = server();
+      state.down = false;
+      state.goal = 2;
+      start();
+      open(fakeSync());
+      await vi.waitFor(() => expect(guestStore.legacyGoals()).toEqual([]));
+      expect(putsTried(send)).toBe(0);
+    });
+  });
+
   it('move as marcas do visitante ao entrar e não deixa sobra para a próxima', () => {
     const story = 'en-story-the-elevator';
     const other = 'en-story-where-is-my-key';

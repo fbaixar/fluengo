@@ -3,6 +3,7 @@
 import {
   apiRoutes,
   deviceRegistrationResponseSchema,
+  expectedUserHeader,
   type LearnerLocale,
 } from '@fluengo/contracts';
 import { languageHeaders, uiLocale } from '../language/locale.ts';
@@ -14,7 +15,14 @@ const epochKey = 'fluengo.device.epoch';
 const appVersion = 'web';
 const timeoutMs = 15_000;
 
+/** `refused`: o navegador não devolve o cookie do aparelho, então nada do visitante é salvo. */
+export type Kept = 'unknown' | 'kept' | 'refused';
+
 export interface Device {
+  /** Se o servidor reconhece este navegador, conferido depois de registrar. */
+  kept?(): Kept;
+  /** Avisa quando `kept` muda. */
+  watch?(listener: () => void): () => void;
   /** Visita em curso, ou `null` enquanto o registro não respondeu. */
   visit(): string | null;
   /** Registra uma vez por abertura; `false` se não deu (a próxima chamada tenta de novo). */
@@ -80,6 +88,31 @@ export function createDevice(options: DeviceOptions = {}): Device {
   };
   const epoch = () => Number(read(epochKey) ?? memory.epoch) || 0;
 
+  let kept: Kept = 'unknown';
+  const watchers = new Set<() => void>();
+  function setKept(next: Kept) {
+    if (next === kept) return;
+    kept = next;
+    for (const watcher of [...watchers]) watcher();
+  }
+
+  /** O registro responde 200 mesmo sem o cookie ficar: só uma leitura em seguida prova. */
+  async function check(): Promise<Kept> {
+    try {
+      const response = await send(`${base}${apiRoutes.flui.path}`, {
+        credentials: 'same-origin',
+        cache: 'no-store',
+        signal: AbortSignal.timeout(timeoutMs),
+        headers: { ...languageHeaders(), [expectedUserHeader]: 'guest' },
+      });
+      if (response.status === 401) return 'refused';
+      // 409: há uma sessão neste navegador, e ela só existe porque o cookie ficou.
+      return response.ok || response.status === 409 ? 'kept' : 'unknown';
+    } catch {
+      return 'unknown';
+    }
+  }
+
   async function request(): Promise<boolean> {
     // Outra entrada ou saída pode acontecer com o pedido no ar: aí pede de novo, poucas vezes.
     for (let tries = 0; tries < 3; tries++) {
@@ -96,6 +129,15 @@ export function createDevice(options: DeviceOptions = {}): Device {
       const parsed = deviceRegistrationResponseSchema.safeParse(await response.json());
       if (!parsed.success) return false;
       if (epoch() !== asked) continue;
+      // A mesma visita de antes já prova que o aparelho foi reconhecido.
+      const found = parsed.data.visit === visit() ? 'kept' : await check();
+      if (epoch() !== asked) continue;
+      setKept(found);
+      if (found === 'refused') {
+        memory = { ...memory, visit: null };
+        write(visitKey, null);
+        return false;
+      }
       memory = { ...memory, visit: parsed.data.visit };
       write(visitKey, parsed.data.visit);
       for (const listener of [...listeners]) listener(parsed.data.visit);
@@ -122,18 +164,31 @@ export function createDevice(options: DeviceOptions = {}): Device {
   }
 
   return {
-    visit,
-    ready: () => current ?? (registered && visit() !== null ? Promise.resolve(true) : run()),
+    visit: () => (kept === 'refused' ? null : visit()),
+    kept: () => kept,
+    watch(listener) {
+      watchers.add(listener);
+      return () => void watchers.delete(listener);
+    },
+    // Sem cookie, cada registro criaria um aparelho novo: só recarregando a página.
+    ready: () =>
+      current ??
+      (kept === 'refused'
+        ? Promise.resolve(false)
+        : registered && visit() !== null
+          ? Promise.resolve(true)
+          : run()),
     renew() {
       memory = { visit: null, epoch: epoch() + 1 };
       write(epochKey, String(memory.epoch));
       write(visitKey, null);
       registered = false;
+      setKept('unknown');
       return run();
     },
     recover() {
       registered = false;
-      return current ?? run();
+      return current ?? (kept === 'refused' ? Promise.resolve(false) : run());
     },
     subscribe(listener) {
       listeners.add(listener);

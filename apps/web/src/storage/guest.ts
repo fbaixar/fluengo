@@ -20,11 +20,15 @@ const eventPrefix = `${guestStorageKey}.event.`;
 const goalPrefix = `${guestStorageKey}.goal.`;
 /** Limite de eventos por lote no contrato. */
 const batchSize = 200;
+/** O servidor esquece a visita depois disto; o que for mais velho não sobe mais. */
+export const keepMs = 180 * 24 * 60 * 60 * 1000;
 
 interface GuestRecord {
   /** Posição estável entre abas: hora de criação e ordem de inclusão. */
   order: string;
   event?: SyncEvent;
+  /** Há um evento, mas o contrato não o aceita: o registro fica como está, sem ser enviado. */
+  invalid?: true;
   /** A visita em que foi feito; não muda depois de gravada. */
   visit?: string;
   /** Quando a visita foi gravada: a fila não dura mais que o servidor lembra dela. */
@@ -47,6 +51,7 @@ function parseRecord(raw: string | null): GuestRecord | undefined {
     return {
       order: saved.order,
       ...(event && { event }),
+      ...(!event && saved.event !== undefined && { invalid: true as const }),
       ...(typeof visit === 'string' && { visit }),
       ...(typeof at === 'number' && { at }),
       ...(study !== undefined && { study }),
@@ -168,9 +173,18 @@ export function createGuestStore(
       .sort((a, b) => a.order.localeCompare(b.order) || a.eventId.localeCompare(b.eventId));
   }
 
-  const queue = () =>
-    records().flatMap(({ event, visit, at }) => (event ? [{ event, visit, at }] : []));
-  const events = () => queue().map(({ event }) => event);
+  const events = () => records().flatMap(({ event }) => (event ? [event] : []));
+  const expired = ({ at }: GuestRecord) => at !== undefined && now().getTime() - at > keepMs;
+  const goalKey = (course: string, owner: string | null) =>
+    owner ? `${goalPrefix}@${encodeURIComponent(owner)}.${course}` : goalPrefix + course;
+  function goals(owner: string | null) {
+    const prefix = goalKey('', owner);
+    return keys(prefix).flatMap((key) => {
+      const course = courseIdSchema.safeParse(key.slice(prefix.length)).data;
+      const days = Number(get(key));
+      return course && Number.isInteger(days) && days >= 1 && days <= 7 ? [{ course, days }] : [];
+    });
+  }
   const recordOf = (eventId: string) => parseRecord(get(eventPrefix + eventId));
   /** Lição em andamento de quem estuda; `null` é o visitante. Ninguém vê a de outra conta. */
   function lessons(owner: string | null) {
@@ -253,15 +267,19 @@ export function createGuestStore(
     },
 
     /** Quantos eventos deste aparelho esperam o envio. */
-    unsent: () => events().length,
+    unsent: () => records().filter((record) => record.event && !expired(record)).length,
+
+    /** Registros que ficam guardados aqui e não sobem: estragados ou velhos demais. */
+    stuck: () => records().filter((record) => record.invalid || expired(record)).length,
 
     /**
      * O que a versão anterior calculava no aparelho sai, uma vez; ficam só os eventos sem resposta.
      * Devolve as histórias concluídas, para a marca de "lida".
      */
     takeLegacyStories(): StoryRead[] {
-      return records().flatMap(({ study, eventId, ...record }) => {
-        if (study === undefined) return [];
+      return records().flatMap(({ study, eventId, invalid, ...record }) => {
+        // Estragado: fica intacto, para dar para recuperar.
+        if (study === undefined || invalid) return [];
         put(eventPrefix + eventId, record.event ? JSON.stringify(record) : null);
         const entry = (study as { entry?: Record<string, unknown> } | null)?.entry;
         const course = courseIdSchema.safeParse(entry?.course).data;
@@ -272,14 +290,16 @@ export function createGuestStore(
     },
 
     /** Metas que a versão anterior guardava só no aparelho. */
-    legacyGoals() {
-      return keys(goalPrefix).flatMap((key) => {
-        const course = courseIdSchema.safeParse(key.slice(goalPrefix.length)).data;
-        const days = Number(get(key));
-        return course && Number.isInteger(days) && days >= 1 && days <= 7 ? [{ course, days }] : [];
-      });
+    legacyGoals: (owner: string | null = null) => goals(owner),
+    dropGoal: (course: CourseId, owner: string | null = null) => put(goalKey(course, owner), null),
+    /** A meta do visitante passa a quem entra; a que essa pessoa já esperava enviar vale mais. */
+    adoptGoals(owner: string) {
+      for (const { course, days } of goals(null)) {
+        if (get(goalKey(course, owner)) === null) put(goalKey(course, owner), String(days));
+        // Só tira a do visitante depois de a outra estar gravada.
+        if (!pending.has(goalKey(course, owner))) put(goalKey(course, null), null);
+      }
     },
-    dropGoal: (course: CourseId) => put(goalPrefix + course, null),
 
     /**
      * Ao sair da conta: some a lição em andamento do visitante e o que a versão anterior guardava e
@@ -288,9 +308,9 @@ export function createGuestStore(
     forget() {
       for (const key of keys(eventPrefix)) {
         const record = parseRecord(get(key));
-        if (record && !record.event) put(key, null);
+        if (record && !record.event && !record.invalid) put(key, null);
       }
-      for (const key of [...guestSessionKeys(), ...keys(goalPrefix)]) put(key, null);
+      for (const key of guestSessionKeys()) put(key, null);
     },
     syncBatches(zone: string = timeZone()) {
       const all = events();
@@ -307,7 +327,7 @@ export function createGuestStore(
       if (raw === undefined) return true;
       if (raw === null) return false;
       const record = parseRecord(raw);
-      return !record || record.event !== undefined;
+      return !record || record.event !== undefined || record.invalid === true;
     },
 
     /** O servidor respondeu: o evento sai. `false` se o aparelho ainda não deixou gravar isso. */

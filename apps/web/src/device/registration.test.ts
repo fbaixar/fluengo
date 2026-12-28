@@ -23,14 +23,18 @@ function sharedLock(): SyncLocks {
 
 /** Como o servidor: sem cookie nasce um aparelho; com cookie é o mesmo. */
 function server() {
-  const state = { cookie: false, created: 0, calls: 0, visit: 0, status: 200 };
-  const send = vi.fn<typeof fetch>(async () => {
+  /** `keeps: false` é o navegador que não guarda o cookie do aparelho. */
+  const state = { cookie: false, created: 0, calls: 0, visit: 0, status: 200, keeps: true };
+  const send = vi.fn<typeof fetch>(async (url) => {
+    // A conferência do cookie: só o aparelho reconhecido lê como visitante.
+    if (String(url).endsWith('/flui'))
+      return new Response('{}', { status: state.cookie ? 200 : 401 });
     const hadCookie = state.cookie;
     state.calls += 1;
     await Promise.resolve();
     if (state.status !== 200) return new Response('{}', { status: state.status });
     if (!hadCookie) state.created += 1;
-    state.cookie = true;
+    state.cookie = state.keeps;
     return Response.json({ deviceId, visit: visits[state.visit] });
   });
   return { send, spy: send, state };
@@ -120,6 +124,32 @@ describe('registro do aparelho', () => {
     storage.clear();
     expect(await device.ready()).toBe(true);
     expect(device.visit()).toBe(visits[0]);
+  });
+
+  it('confere que o navegador guardou o cookie antes de prometer alguma coisa', async () => {
+    const api = server();
+    const device = make(api);
+    expect(device.kept!()).toBe('unknown');
+    await device.ready();
+    expect(device.kept!()).toBe('kept');
+  });
+
+  it('sem cookie, não guarda a visita nem registra de novo a cada leitura', async () => {
+    const api = server();
+    api.state.keeps = false;
+    const device = make(api);
+    const seen: string[] = [];
+    const states: string[] = [];
+    device.subscribe((visit) => seen.push(visit));
+    device.watch!(() => states.push(device.kept!()));
+    expect(await device.ready()).toBe(false);
+    expect(device.kept!()).toBe('refused');
+    expect(states).toContain('refused');
+    expect(device.visit()).toBeNull();
+    expect(seen).toEqual([]);
+    await device.ready();
+    await device.recover();
+    expect(api.state.calls).toBe(1);
   });
 
   it('avisa quem precisa carimbar a visita', async () => {

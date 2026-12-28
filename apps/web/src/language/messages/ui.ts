@@ -62,6 +62,12 @@ const pt = {
   esperandoEnvio: (n: number) => `${registros(n)} esperando envio.`,
   oAparelhoNaoDeixouGuardarO:
     'O aparelho não deixou guardar: o que falta enviar se perde se você fechar a página.',
+  oNavegadorNaoGuardaOCookie:
+    'Este navegador não está guardando o cookie do Fluengo, então seu progresso não está sendo salvo. As lições funcionam, mas o que você fizer pode se perder ao fechar a página. Libere os cookies deste site e recarregue.',
+  registrosParados: (n: number) =>
+    n === 1
+      ? '1 registro antigo deste navegador não pôde ser enviado. Ele continua guardado aqui.'
+      : `${n} registros antigos deste navegador não puderam ser enviados. Eles continuam guardados aqui.`,
   registros,
   contaRecusou: (n: number) => `A conta recusou ${registros(n)}.`,
   servidorRecusou: (n: number) => `O servidor recusou ${registros(n)}.`,
@@ -139,6 +145,12 @@ const es: typeof pt = {
     `${registros(n)} ${n === 1 ? 'pendiente' : 'pendientes'} de envío.`,
   oAparelhoNaoDeixouGuardarO:
     'El dispositivo no permitió guardar los datos. Si cierras la página, perderás lo que falta por enviar.',
+  oNavegadorNaoGuardaOCookie:
+    'Este navegador no está guardando la cookie de Fluengo, así que tu progreso no se está guardando. Las lecciones funcionan, pero lo que hagas puede perderse al cerrar la página. Permite las cookies de este sitio y recarga.',
+  registrosParados: (n: number) =>
+    n === 1
+      ? 'No se pudo enviar 1 registro antiguo de este navegador. Sigue guardado aquí.'
+      : `No se pudieron enviar ${n} registros antiguos de este navegador. Siguen guardados aquí.`,
   registros,
   contaRecusou: (n: number) => `La cuenta rechazó ${registros(n)}.`,
   servidorRecusou: (n: number) => `El servidor rechazó ${registros(n)}.`,

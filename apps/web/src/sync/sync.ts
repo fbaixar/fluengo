@@ -6,6 +6,7 @@ import {
   createGuestStore,
   guestStorageKey,
   guestStore as defaultGuestStore,
+  keepMs,
   timeZone as deviceTimeZone,
   type GuestStore,
 } from '../storage/guest.ts';
@@ -52,8 +53,6 @@ export type QueueResult = 'saved' | 'memory';
 
 /** O dono da fila sem conta, como o servidor o chama em `x-fluengo-expected-user`. */
 const guestOwner = 'guest';
-/** O servidor esquece a visita depois disto; a fila não dura mais. */
-const keepMs = 180 * 24 * 60 * 60 * 1000;
 
 export interface SyncOptions {
   storage?: Storage;
@@ -222,11 +221,10 @@ export function createSync(options: SyncOptions = {}): Sync {
       ownerId,
       () => {
         const events = guest.syncBatches(zone()).flatMap((batch) => batch.events);
+        // Velho demais fica no aparelho, sem subir: nada sai sem o servidor confirmar.
         return events.filter(({ eventId }) => {
           const stamped = guest.stampedAt(eventId);
-          if (stamped === undefined || now() - stamped <= keepMs) return true;
-          guest.settle(eventId);
-          return false;
+          return stamped === undefined || now() - stamped <= keepMs;
         });
       },
       guest.visitOf,

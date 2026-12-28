@@ -42,7 +42,7 @@ function Row({ to, title, text }: { to: string; title: string; text: string }) {
 }
 
 function Account() {
-  const { source, user } = useSession();
+  const { source, user, kept } = useSession();
   const privacy = (
     <Row
       to="/perfil/privacidade"
@@ -68,7 +68,11 @@ function Account() {
     </>
   ) : (
     <>
-      <p>{copy().seuProgressoEstaGuardadoNesteAparelho}</p>
+      <p>
+        {kept === 'kept'
+          ? copy().seuProgressoEstaGuardadoNesteAparelho
+          : copy().voceEstaSemConta}
+      </p>
       <div className="list">
         <Row to="/criar-conta" title={copy().criarConta} text={copy().paraGuardarSeuProgresso} />
         <Row to="/entrar" title={copy().entrar} text={copy().jaTenhoUmaConta} />

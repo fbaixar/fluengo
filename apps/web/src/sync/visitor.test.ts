@@ -251,18 +251,19 @@ describe('visitante no servidor', () => {
     expect(state).toMatchObject({ status: 'failed', failure: 'server', pending: 1 });
   });
 
-  it('fila com mais de 180 dias é descartada', async () => {
+  it('fila com mais de 180 dias não sobe mais e continua no aparelho', async () => {
     let now = Date.now();
     const storage = memoryStorage();
     const guest = testGuest(storage);
-    completeLesson(guest, done, V1);
+    const id = completeLesson(guest, done, V1);
     now += 181 * 24 * 60 * 60 * 1000;
     const api = server();
     const sync = make({ storage, guestStore: guest, send: api.send, now: () => now });
     sync.setAccount(null);
     await sync.flush();
     expect(api.posts).toEqual([]);
-    expect(guest.unsent()).toBe(0);
+    expect(guest.onDevice(id)).toBe(true);
+    expect(sync.getState().pending).toBe(0);
   });
 
   it('com envio automático, o que espera a visita não faz o envio girar em falso', async () => {
