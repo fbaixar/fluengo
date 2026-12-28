@@ -17,11 +17,14 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "build": "npm run build --workspaces --if-present",
-    "content:check": "node packages/content-check/src/cli.ts"
+    "content:check": "node packages/content-check/src/cli.ts",
+    "e2e": "node e2e/site.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
+    "axe-core": "^4.14.1",
     "eslint": "^10.17.0",
     "globals": "^17.15.1",
     "prettier": "^3.10.3",
