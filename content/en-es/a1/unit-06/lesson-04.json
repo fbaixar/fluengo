@@ -1,0 +1,388 @@
+{
+  "id": "en-es-a1-u06-l04",
+  "unitId": "en-es-a1-u06",
+  "order": 4,
+  "title": "Repaso: la colega nueva",
+  "goal": "Conversar sobre el fin de semana, acordar un almuerzo y contar planes.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-es-how-was",
+      "target": "how was…?",
+      "pt": "¿cómo fue…?, ¿cómo estuvo…?",
+      "example": "How was lunch?",
+      "examplePt": "¿Cómo estuvo el almuerzo?"
+    },
+    {
+      "id": "en-es-weekend",
+      "target": "weekend",
+      "pt": "fin de semana",
+      "example": "My weekend was great.",
+      "examplePt": "Mi fin de semana estuvo genial."
+    },
+    {
+      "id": "en-es-went",
+      "target": "went",
+      "pt": "fui, fue (a un lugar)",
+      "example": "My mother went to the bank.",
+      "examplePt": "Mi madre fue al banco."
+    },
+    {
+      "id": "en-es-didnt",
+      "target": "didn't",
+      "pt": "no (en el pasado)",
+      "example": "She didn't like the book.",
+      "examplePt": "A ella no le gustó el libro."
+    },
+    {
+      "id": "en-es-going-to",
+      "target": "going to",
+      "pt": "voy a, va a (plan)",
+      "example": "He's going to cook.",
+      "examplePt": "Él va a cocinar."
+    },
+    {
+      "id": "en-es-tomorrow",
+      "target": "tomorrow",
+      "pt": "mañana",
+      "example": "See you tomorrow!",
+      "examplePt": "¡Nos vemos mañana!"
+    },
+    {
+      "id": "en-es-across-from",
+      "target": "across from",
+      "pt": "enfrente de, al frente de",
+      "example": "I live across from the bank.",
+      "examplePt": "Vivo enfrente del banco."
+    },
+    {
+      "id": "en-es-id-like",
+      "target": "I'd like",
+      "pt": "quisiera (pedido educado)",
+      "example": "I'd like a tea, please.",
+      "examplePt": "Quisiera un té, por favor."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Camila",
+          "target": "Good morning, Andrés! How was your weekend?",
+          "pt": "¡Buenos días, Andrés! ¿Cómo estuvo tu fin de semana?"
+        },
+        {
+          "speaker": "Andrés",
+          "target": "It was fun! I went to the movies. And you?",
+          "pt": "¡Fue divertido! Fui al cine. ¿Y tú?"
+        },
+        {
+          "speaker": "Camila",
+          "target": "I'm new here. I was at home, and it was boring.",
+          "pt": "Soy nueva aquí. Estuve en casa, y fue aburrido."
+        },
+        {
+          "speaker": "Andrés",
+          "target": "I'm going to have lunch near here tomorrow. Would you like to go?",
+          "pt": "Voy a almorzar cerca de aquí mañana. ¿Te gustaría ir?"
+        },
+        {
+          "speaker": "Camila",
+          "target": "Sounds good! What time?",
+          "pt": "¡Suena bien! ¿A qué hora?"
+        },
+        {
+          "speaker": "Andrés",
+          "target": "At twelve thirty, at the bus stop across from the bank.",
+          "pt": "A las doce y media, en el paradero enfrente del banco."
+        },
+        {
+          "speaker": "Camila",
+          "target": "Great! See you tomorrow.",
+          "pt": "¡Genial! Nos vemos mañana."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "I went to the movies, and it was fun.",
+      "prompt": "¿Qué contó la persona?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fue al cine, y fue divertido."
+        },
+        {
+          "id": "b",
+          "text": "Fue al cine, y fue aburrido."
+        },
+        {
+          "id": "c",
+          "text": "Va al cine mañana."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha si ya pasó y cómo fue.",
+      "explain": "“Went” es el pasado de “go”, y “fun” es divertido."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Camila pregunta “Did you work yesterday?”. Ayer fue tu día libre y no saliste de casa. ¿Qué respondes?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No, I'm not. I'm at home."
+        },
+        {
+          "id": "b",
+          "text": "Yes, I did. I was at home."
+        },
+        {
+          "id": "c",
+          "text": "No, I didn't. I was at home."
+        }
+      ],
+      "answerId": "c",
+      "hint": "La respuesta corta usa la misma palabra que abre la pregunta.",
+      "explain": "“Did you…?” se responde con “did” o “didn't”, y “I was” cuenta dónde estuviste ayer."
+    },
+    {
+      "id": "s04",
+      "type": "order",
+      "pt": "Sigue derecho y gira a la derecha en el banco.",
+      "tokens": ["the", "turn", "straight", "at", "go", "right", "bank", "and"],
+      "answers": [
+        ["go", "straight", "and", "turn", "right", "at", "the", "bank"],
+        ["go", "straight", "and", "at", "the", "bank", "turn", "right"]
+      ],
+      "hint": "Estás explicando el camino a Camila. Cada indicación empieza por el verbo.",
+      "explain": "“Go straight” y “turn right” son las indicaciones, y “at the bank” dice dónde girar."
+    },
+    {
+      "id": "s05",
+      "type": "type",
+      "pt": "Quisiera el pescado y un agua, por favor.",
+      "accepted": [
+        "I'd like the fish and a water, please.",
+        "I'd like the fish and some water, please.",
+        "I'd like the fish and water, please.",
+        "I'd like the fish and a glass of water, please.",
+        "I'd like a water and the fish, please.",
+        "I would like the fish and a water, please.",
+        "I would like the fish and some water, please.",
+        "I would like the fish and water, please.",
+        "Please, I'd like the fish and a water.",
+        "Please, I'd like the fish and some water.",
+        "Please, I'd like a water and the fish.",
+        "Can I have the fish and a water, please?",
+        "Can I have the fish and some water, please?",
+        "Could I have the fish and a water, please?",
+        "I'll have the fish and a water, please.",
+        "I'll have the fish and water, please.",
+        "Please, I would like the fish and a water.",
+        "Please, can I have the fish and a water?",
+        "Can I please have the fish and a water?",
+        "Please, could I have the fish and a water?",
+        "Could I please have the fish and a water?",
+        "I will have the fish and a water, please.",
+        "Please, I would like the fish and some water.",
+        "Please, can I have the fish and some water?",
+        "Can I please have the fish and some water?",
+        "Could I have the fish and some water, please?",
+        "Please, could I have the fish and some water?",
+        "Could I please have the fish and some water?",
+        "I'll have the fish and some water, please.",
+        "I will have the fish and some water, please.",
+        "Please, I'd like the fish and water.",
+        "Please, I would like the fish and water.",
+        "Can I have the fish and water, please?",
+        "Please, can I have the fish and water?",
+        "Can I please have the fish and water?",
+        "Could I have the fish and water, please?",
+        "Please, could I have the fish and water?",
+        "Could I please have the fish and water?",
+        "I will have the fish and water, please.",
+        "Please, I'd like the fish and a glass of water.",
+        "I would like the fish and a glass of water, please.",
+        "Please, I would like the fish and a glass of water.",
+        "Can I have the fish and a glass of water, please?",
+        "Please, can I have the fish and a glass of water?",
+        "Can I please have the fish and a glass of water?",
+        "Could I have the fish and a glass of water, please?",
+        "Please, could I have the fish and a glass of water?",
+        "Could I please have the fish and a glass of water?",
+        "I'll have the fish and a glass of water, please.",
+        "I will have the fish and a glass of water, please.",
+        "I would like a water and the fish, please.",
+        "Please, I would like a water and the fish.",
+        "Can I have a water and the fish, please?",
+        "Please, can I have a water and the fish?",
+        "Can I please have a water and the fish?",
+        "Could I have a water and the fish, please?",
+        "Please, could I have a water and the fish?",
+        "Could I please have a water and the fish?",
+        "I'll have a water and the fish, please.",
+        "I will have a water and the fish, please.",
+        "I'd like some water and the fish, please.",
+        "Please, I'd like some water and the fish.",
+        "I would like some water and the fish, please.",
+        "Please, I would like some water and the fish.",
+        "Can I have some water and the fish, please?",
+        "Please, can I have some water and the fish?",
+        "Can I please have some water and the fish?",
+        "Could I have some water and the fish, please?",
+        "Please, could I have some water and the fish?",
+        "Could I please have some water and the fish?",
+        "I'll have some water and the fish, please.",
+        "I will have some water and the fish, please.",
+        "I'd like a glass of water and the fish, please.",
+        "Please, I'd like a glass of water and the fish.",
+        "I would like a glass of water and the fish, please.",
+        "Please, I would like a glass of water and the fish.",
+        "Can I have a glass of water and the fish, please?",
+        "Please, can I have a glass of water and the fish?",
+        "Can I please have a glass of water and the fish?",
+        "Could I have a glass of water and the fish, please?",
+        "Please, could I have a glass of water and the fish?",
+        "Could I please have a glass of water and the fish?",
+        "I'll have a glass of water and the fish, please.",
+        "I will have a glass of water and the fish, please."
+      ],
+      "hint": "El mesero está anotando. Haz un pedido educado con las dos cosas.",
+      "explain": "“I'd like” pide con educación, y “and” une el plato y la bebida."
+    },
+    {
+      "id": "s06",
+      "type": "choose",
+      "prompt": "Después del almuerzo, pruebas una chaqueta en una tienda. Te quedó enorme. ¿Qué dices a la vendedora?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It's too big."
+        },
+        {
+          "id": "b",
+          "text": "It's too small."
+        },
+        {
+          "id": "c",
+          "text": "I'll take it."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Piensa en la talla de la prenda.",
+      "explain": "“Too big” es demasiado grande. “I'll take it” sería la decisión de comprar."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Cuatro momentos",
+      "body": "El mismo verbo recorre los tiempos: “I work every day” (rutina), “I'm working right now” (ahora), “I worked yesterday” (pasado) y “I'm going to work tomorrow” (plan)."
+    },
+    {
+      "id": "s08",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "last night",
+          "pt": "anoche"
+        },
+        {
+          "target": "yesterday",
+          "pt": "ayer"
+        },
+        {
+          "target": "right now",
+          "pt": "ahora mismo"
+        },
+        {
+          "target": "tomorrow",
+          "pt": "mañana"
+        },
+        {
+          "target": "next week",
+          "pt": "la próxima semana"
+        }
+      ],
+      "hint": "Separa lo que ya pasó de lo que todavía viene.",
+      "explain": "Estas palabras avisan si la frase habla del pasado, de ahora o de un plan."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "There is a pharmacy next to the supermarket.",
+      "prompt": "¿Qué aprendió Camila del barrio?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hay una farmacia enfrente del supermercado."
+        },
+        {
+          "id": "b",
+          "text": "Hay una farmacia al lado del supermercado."
+        },
+        {
+          "id": "c",
+          "text": "Hay un banco al lado del supermercado."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Escucha el primer lugar y la expresión que va después.",
+      "explain": "“Pharmacy” es farmacia, y “next to” es al lado de."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Completa: “___ my sister tomorrow.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "I visited"
+        },
+        {
+          "id": "b",
+          "text": "I'm going to visit"
+        },
+        {
+          "id": "c",
+          "text": "I didn't visit"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Fíjate en qué palabra de la frase dice cuándo.",
+      "explain": "“Tomorrow” habla de un plan, así que usa “I'm going to” y el verbo."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "¿Qué vas a hacer mañana?",
+      "accepted": [
+        "What are you going to do tomorrow?",
+        "What are you gonna do tomorrow?",
+        "What're you going to do tomorrow?",
+        "What're you gonna do tomorrow?",
+        "Tomorrow, what are you going to do?",
+        "Tomorrow, what are you gonna do?",
+        "What are you doing tomorrow?",
+        "What will you do tomorrow?",
+        "Tomorrow, what will you do?"
+      ],
+      "hint": "Pregunta por el plan de alguien. Recuerda qué va antes de “you”.",
+      "explain": "“What are you going to do” pregunta el plan, y “tomorrow” dice cuándo."
+    },
+    {
+      "id": "s12",
+      "type": "speak",
+      "target": "My weekend was fun. I'm going to travel next week.",
+      "pt": "Mi fin de semana fue divertido. Voy a viajar la próxima semana.",
+      "hint": "Haz una pausa entre lo que ya pasó y el plan.",
+      "explain": "Con dos frases cuentas cómo estuvo y qué viene después."
+    }
+  ]
+}

@@ -1,0 +1,272 @@
+{
+  "id": "en-es-pre-a1-u01-l04",
+  "unitId": "en-es-pre-a1-u01",
+  "order": 4,
+  "title": "Repaso: conociendo a alguien",
+  "goal": "Saludar, presentarte y despedirte en una sola conversación.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-es-good-morning",
+      "target": "good morning",
+      "pt": "buenos días",
+      "example": "Good morning, Marta!",
+      "examplePt": "¡Buenos días, Marta!"
+    },
+    {
+      "id": "en-es-see-you",
+      "target": "see you",
+      "pt": "hasta luego, nos vemos",
+      "example": "Bye! See you!",
+      "examplePt": "¡Chao! ¡Nos vemos!"
+    },
+    {
+      "id": "en-es-my-name-is",
+      "target": "my name is",
+      "pt": "me llamo",
+      "example": "My name is Valentina.",
+      "examplePt": "Me llamo Valentina."
+    },
+    {
+      "id": "en-es-nice-to-meet-you",
+      "target": "nice to meet you",
+      "pt": "mucho gusto",
+      "example": "Nice to meet you, Valentina.",
+      "examplePt": "Mucho gusto, Valentina."
+    },
+    {
+      "id": "en-es-how-are-you",
+      "target": "how are you?",
+      "pt": "¿cómo estás?",
+      "example": "Hi, Camila! How are you?",
+      "examplePt": "¡Hola, Camila! ¿Cómo estás?"
+    },
+    {
+      "id": "en-es-thanks",
+      "target": "thanks",
+      "pt": "gracias (informal)",
+      "example": "I'm fine, thanks.",
+      "examplePt": "Estoy bien, gracias."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Clara",
+          "target": "Good morning! How are you?",
+          "pt": "¡Buenos días! ¿Cómo estás?"
+        },
+        {
+          "speaker": "Andrés",
+          "target": "Fine, thanks. I'm Andrés. What's your name?",
+          "pt": "Bien, gracias. Soy Andrés. ¿Cómo te llamas?"
+        },
+        {
+          "speaker": "Clara",
+          "target": "My name is Clara. Nice to meet you.",
+          "pt": "Me llamo Clara. Mucho gusto."
+        },
+        {
+          "speaker": "Andrés",
+          "target": "Nice to meet you, Clara. See you!",
+          "pt": "Mucho gusto, Clara. ¡Nos vemos!"
+        },
+        {
+          "speaker": "Clara",
+          "target": "Bye!",
+          "pt": "¡Chao!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "choose",
+      "prompt": "Son las 9 de la mañana en la recepción de un curso. ¿Cómo empiezas la conversación?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Good morning!"
+        },
+        {
+          "id": "b",
+          "text": "Good night!"
+        },
+        {
+          "id": "c",
+          "text": "See you!"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Piensa en el saludo que va con la hora.",
+      "explain": "Por la mañana, al llegar, di “Good morning”. Las otras dos son despedidas."
+    },
+    {
+      "id": "s03",
+      "type": "listen",
+      "target": "How are you?",
+      "prompt": "¿Qué te preguntaron?",
+      "options": [
+        {
+          "id": "a",
+          "text": "¿Cómo te llamas?"
+        },
+        {
+          "id": "b",
+          "text": "¿Y tú?"
+        },
+        {
+          "id": "c",
+          "text": "¿Cómo estás?"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Fíjate en la primera palabra.",
+      "explain": "“How are you?” es la pregunta de cómo estás."
+    },
+    {
+      "id": "s04",
+      "type": "order",
+      "pt": "¿Cómo te llamas?",
+      "tokens": [
+        "your",
+        "name",
+        "what's"
+      ],
+      "answers": [
+        ["what's", "your", "name"]
+      ],
+      "hint": "Piensa en cómo empiezan las preguntas en inglés.",
+      "explain": "El orden es “what's”, después “your” y “name”."
+    },
+    {
+      "id": "s05",
+      "type": "choose",
+      "prompt": "Alguien dice “My name is Sara.” ¿Qué respondes?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Not bad."
+        },
+        {
+          "id": "b",
+          "text": "Nice to meet you, Sara."
+        },
+        {
+          "id": "c",
+          "text": "Good night, Sara."
+        }
+      ],
+      "answerId": "b",
+      "hint": "La persona acaba de presentarse.",
+      "explain": "Después de una presentación, “Nice to meet you” es la respuesta natural."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "“How are you?” es un saludo",
+      "body": "Muchas veces la persona solo te está saludando. Basta una respuesta corta: “Fine, thanks. And you?”"
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Estoy cansado. ¿Y tú?",
+      "accepted": [
+        "I'm tired. And you?",
+        "I am tired. And you?",
+        "I'm tired. What about you?",
+        "I'm tired. How about you?",
+        "I am tired. What about you?",
+        "I am tired. How about you?"
+      ],
+      "hint": "Recuerda que el sujeto aparece en la frase.",
+      "explain": "“I'm tired” dice cómo estás y “And you?” devuelve la pregunta."
+    },
+    {
+      "id": "s08",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Goodbye!",
+          "pt": "¡Hasta luego!"
+        },
+        {
+          "target": "Thank you!",
+          "pt": "¡Gracias!"
+        },
+        {
+          "target": "I'm great!",
+          "pt": "¡Estoy muy bien!"
+        },
+        {
+          "target": "And you?",
+          "pt": "¿Y tú?"
+        }
+      ],
+      "hint": "Busca primero la despedida y el agradecimiento.",
+      "explain": "“Goodbye” cierra la conversación, “thank you” agradece y “And you?” devuelve la pregunta."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Hi! My name is Tom.",
+      "prompt": "¿Qué escuchaste?",
+      "options": [
+        {
+          "id": "a",
+          "text": "¡Hola! Me llamo Tom."
+        },
+        {
+          "id": "b",
+          "text": "¡Chao, Tom!"
+        },
+        {
+          "id": "c",
+          "text": "Mucho gusto, Tom."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha el comienzo y el final de la frase.",
+      "explain": "“Hi” es hola y “my name is” es me llamo."
+    },
+    {
+      "id": "s10",
+      "type": "type",
+      "pt": "¡Chao! ¡Nos vemos!",
+      "accepted": [
+        "Bye! See you!",
+        "Goodbye! See you!",
+        "See you! Bye!",
+        "Bye! See you later!",
+        "See you later! Bye!",
+        "Bye! See you soon!",
+        "See you soon! Bye!",
+        "See you! Goodbye!",
+        "Goodbye! See you later!",
+        "See you later! Goodbye!",
+        "Goodbye! See you soon!",
+        "See you soon! Goodbye!",
+        "Bye bye! See you!",
+        "See you! Bye bye!",
+        "Bye bye! See you later!",
+        "See you later! Bye bye!",
+        "Bye bye! See you soon!",
+        "See you soon! Bye bye!"
+      ],
+      "hint": "Son dos despedidas, una después de la otra.",
+      "explain": "“Bye” es chao y “see you” es nos vemos."
+    },
+    {
+      "id": "s11",
+      "type": "speak",
+      "target": "Hello! My name is Clara. Nice to meet you.",
+      "pt": "¡Hola! Me llamo Clara. Mucho gusto.",
+      "hint": "Sopla la h de “hello” y haz sonar la “s” de “nice” y la “t” de “meet”.",
+      "explain": "Con tres frases ya haces una presentación completa."
+    }
+  ]
+}

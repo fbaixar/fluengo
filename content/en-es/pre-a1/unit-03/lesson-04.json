@@ -1,0 +1,297 @@
+{
+  "id": "en-es-pre-a1-u03-l04",
+  "unitId": "en-es-pre-a1-u03",
+  "order": 4,
+  "title": "Repaso: el formulario",
+  "goal": "Completar un formulario hablando.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-es-phone-number",
+      "target": "phone number",
+      "pt": "número de teléfono",
+      "example": "My phone number is five, six, eight.",
+      "examplePt": "Mi número de teléfono es cinco, seis, ocho."
+    },
+    {
+      "id": "en-es-whats-your",
+      "target": "what's your…?",
+      "pt": "¿cuál es tu…?",
+      "example": "What's your phone number?",
+      "examplePt": "¿Cuál es tu número de teléfono?"
+    },
+    {
+      "id": "en-es-how-old-are-you",
+      "target": "how old are you?",
+      "pt": "¿cuántos años tienes?",
+      "example": "Hi! How old are you?",
+      "examplePt": "¡Hola! ¿Cuántos años tienes?"
+    },
+    {
+      "id": "en-es-how-do-you-spell-it",
+      "target": "how do you spell it?",
+      "pt": "¿cómo se deletrea?",
+      "example": "— My name is Sara. — How do you spell it?",
+      "examplePt": "— Me llamo Sara. — ¿Cómo se deletrea?"
+    },
+    {
+      "id": "en-es-again",
+      "target": "again",
+      "pt": "otra vez, de nuevo",
+      "example": "Again, please.",
+      "examplePt": "Otra vez, por favor."
+    },
+    {
+      "id": "en-es-please",
+      "target": "please",
+      "pt": "por favor",
+      "example": "Your phone number, please.",
+      "examplePt": "Tu número de teléfono, por favor."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Recepcionista",
+          "target": "Good morning! What's your name, please?",
+          "pt": "¡Buenos días! ¿Cuál es tu nombre, por favor?"
+        },
+        {
+          "speaker": "Iris",
+          "target": "My name is Iris.",
+          "pt": "Me llamo Iris."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "How do you spell it?",
+          "pt": "¿Cómo se deletrea?"
+        },
+        {
+          "speaker": "Iris",
+          "target": "I, R, I, S.",
+          "pt": "I, R, I, S."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "How old are you?",
+          "pt": "¿Cuántos años tienes?"
+        },
+        {
+          "speaker": "Iris",
+          "target": "I'm twenty years old.",
+          "pt": "Tengo veinte años."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "What's your phone number?",
+          "pt": "¿Cuál es tu número de teléfono?"
+        },
+        {
+          "speaker": "Iris",
+          "target": "My phone number is four, two, eight, zero, one, three.",
+          "pt": "Mi número es cuatro, dos, ocho, cero, uno, tres."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Thank you, Iris. See you!",
+          "pt": "Gracias, Iris. ¡Nos vemos!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Seven, ten, twelve.",
+      "prompt": "¿Qué números escuchaste?",
+      "options": [
+        {
+          "id": "a",
+          "text": "7, 10, 20"
+        },
+        {
+          "id": "b",
+          "text": "7, 10, 12"
+        },
+        {
+          "id": "c",
+          "text": "6, 10, 12"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Escucha los tres, uno por uno.",
+      "explain": "La secuencia es “seven” (7), “ten” (10) y “twelve” (12)."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "En el mostrador, la recepcionista necesita saber tu edad. ¿Qué te pregunta?",
+      "options": [
+        {
+          "id": "a",
+          "text": "How are you?"
+        },
+        {
+          "id": "b",
+          "text": "Where are you from?"
+        },
+        {
+          "id": "c",
+          "text": "How old are you?"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Piensa en la respuesta que recibiría cada pregunta.",
+      "explain": "“How old are you?” pregunta la edad."
+    },
+    {
+      "id": "s04",
+      "type": "order",
+      "pt": "¿Cómo se deletrea?",
+      "tokens": [
+        "you",
+        "spell",
+        "how",
+        "it",
+        "do"
+      ],
+      "answers": [
+        ["how", "do", "you", "spell", "it"]
+      ],
+      "hint": "Empieza por la palabra de “cómo”.",
+      "explain": "La pregunta es “how do you spell it?”, con “it” al final."
+    },
+    {
+      "id": "s05",
+      "type": "choose",
+      "prompt": "Te preguntan “What's your phone number?”. ¿Qué respuesta da la información pedida?",
+      "options": [
+        {
+          "id": "a",
+          "text": "My phone number is two, six, five, nine."
+        },
+        {
+          "id": "b",
+          "text": "I'm twenty years old."
+        },
+        {
+          "id": "c",
+          "text": "My name is Víctor."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Mira qué quiere saber la pregunta.",
+      "explain": "La pregunta pide el teléfono. Las otras respuestas dicen la edad y el nombre."
+    },
+    {
+      "id": "s06",
+      "type": "type",
+      "pt": "Otra vez, por favor. ¿Cuál es tu nombre?",
+      "accepted": [
+        "Again, please. What's your name?",
+        "Again, please. What is your name?",
+        "Please, again. What's your name?",
+        "Please, again. What is your name?",
+        "Once again, please. What's your name?",
+        "Once again, please. What is your name?",
+        "One more time, please. What's your name?",
+        "One more time, please. What is your name?",
+        "What's your name again, please?",
+        "What is your name again, please?",
+        "Sorry, what's your name again, please?",
+        "Sorry, what is your name again, please?",
+        "Please, what's your name again?",
+        "Please, what is your name again?",
+        "Again, what's your name, please?",
+        "Again, what is your name, please?"
+      ],
+      "hint": "Ya oíste el nombre y quieres que la persona lo repita.",
+      "explain": "Again indica repetición y please hace el pedido más amable. Puedes incluir los dos en la pregunta."
+    },
+    {
+      "id": "s07",
+      "type": "listen",
+      "target": "I'm eleven years old.",
+      "prompt": "¿Qué edad dijo la persona?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tengo doce años."
+        },
+        {
+          "id": "b",
+          "text": "Tengo veinte años."
+        },
+        {
+          "id": "c",
+          "text": "Tengo once años."
+        }
+      ],
+      "answerId": "c",
+      "hint": "La palabra que importa es el número.",
+      "explain": "“Eleven” es once."
+    },
+    {
+      "id": "s08",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "zero",
+          "pt": "cero"
+        },
+        {
+          "target": "three",
+          "pt": "tres"
+        },
+        {
+          "target": "eight",
+          "pt": "ocho"
+        },
+        {
+          "target": "eleven",
+          "pt": "once"
+        },
+        {
+          "target": "twenty",
+          "pt": "veinte"
+        }
+      ],
+      "hint": "Empieza por los números que ya sabes de memoria.",
+      "explain": "Son 0, 3, 8, 11 y 20."
+    },
+    {
+      "id": "s09",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Deletrear es rutina",
+      "body": "Un nombre colombiano puede ser nuevo para quien habla inglés. Si te preguntan “How do you spell it?”, di las letras despacio, una a una."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "Tengo veinte años.",
+      "tokens": [
+        "old",
+        "I'm",
+        "years",
+        "twenty"
+      ],
+      "answers": [
+        ["I'm", "twenty", "years", "old"]
+      ],
+      "hint": "Empieza por el sujeto con el verbo y deja el número antes de “años”.",
+      "explain": "El orden es “I'm”, el número y “years old”."
+    },
+    {
+      "id": "s11",
+      "type": "speak",
+      "target": "My phone number is nine, three, five.",
+      "pt": "Mi número de teléfono es nueve, tres, cinco.",
+      "hint": "En “nine” y “five”, la i suena “ái”.",
+      "explain": "Di los números uno a uno, con calma."
+    }
+  ]
+}

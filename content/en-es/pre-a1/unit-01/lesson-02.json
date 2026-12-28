@@ -1,0 +1,226 @@
+{
+  "id": "en-es-pre-a1-u01-l02",
+  "unitId": "en-es-pre-a1-u01",
+  "order": 2,
+  "title": "¿Cómo te llamas?",
+  "goal": "Decir y preguntar el nombre.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-es-my-name-is",
+      "target": "my name is",
+      "pt": "me llamo",
+      "example": "My name is Valentina.",
+      "examplePt": "Me llamo Valentina."
+    },
+    {
+      "id": "en-es-i-am",
+      "target": "I'm",
+      "pt": "soy, estoy",
+      "example": "Hi, I'm Santiago.",
+      "examplePt": "Hola, soy Santiago."
+    },
+    {
+      "id": "en-es-whats-your-name",
+      "target": "what's your name?",
+      "pt": "¿cómo te llamas?",
+      "example": "Hello! What's your name?",
+      "examplePt": "¡Hola! ¿Cómo te llamas?"
+    },
+    {
+      "id": "en-es-nice-to-meet-you",
+      "target": "nice to meet you",
+      "pt": "mucho gusto",
+      "example": "Nice to meet you, Valentina.",
+      "examplePt": "Mucho gusto, Valentina."
+    },
+    {
+      "id": "en-es-and",
+      "target": "and",
+      "pt": "y",
+      "example": "Valentina and Santiago",
+      "examplePt": "Valentina y Santiago"
+    },
+    {
+      "id": "en-es-you",
+      "target": "you",
+      "pt": "tú",
+      "example": "And you?",
+      "examplePt": "¿Y tú?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "My name is Valentina.",
+      "pt": "Me llamo Valentina."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "I'm Valentina.",
+      "pt": "Soy Valentina.",
+      "note": "“I'm” es la forma corta de “I am”. La “I” siempre va en mayúscula."
+    },
+    {
+      "id": "s03",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "No olvides el “I”",
+      "body": "En español puedes decir solo “Soy Valentina”. En inglés el sujeto siempre debe aparecer: “I'm Valentina”."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "What's your name?",
+      "pt": "¿Cómo te llamas?",
+      "note": "“Your” significa “tu”."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Valentina and Santiago",
+      "pt": "Valentina y Santiago"
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "And you?",
+      "pt": "¿Y tú?",
+      "note": "Devuelves la pregunta sin repetir la frase completa."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "Nice to meet you.",
+      "pt": "Mucho gusto.",
+      "note": "Se usa cuando dos personas se conocen por primera vez."
+    },
+    {
+      "id": "s08",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Termina en consonante",
+      "body": "En “nice”, “meet” y “name”, haz sonar la consonante final: la “s” de “nice”, la “t” de “meet” y la “m” de “name”. No las debilites ni las elimines: si suena “nai”, “mi” o “nei”, no se entiende."
+    },
+    {
+      "id": "s09",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Valentina",
+          "target": "Hello! I'm Valentina. What's your name?",
+          "pt": "¡Hola! Soy Valentina. ¿Cómo te llamas?"
+        },
+        {
+          "speaker": "Santiago",
+          "target": "Hi! My name is Santiago.",
+          "pt": "¡Hola! Me llamo Santiago."
+        },
+        {
+          "speaker": "Valentina",
+          "target": "Nice to meet you, Santiago.",
+          "pt": "Mucho gusto, Santiago."
+        },
+        {
+          "speaker": "Santiago",
+          "target": "Nice to meet you, Valentina.",
+          "pt": "Mucho gusto, Valentina."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Un compañero nuevo dice: “Hi, I'm Lucas.” ¿Cómo le respondes con educación?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nice to meet you, Lucas."
+        },
+        {
+          "id": "b",
+          "text": "Goodbye, Lucas."
+        },
+        {
+          "id": "c",
+          "text": "My name is Lucas."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Acaban de conocerse.",
+      "explain": "“Nice to meet you” es la respuesta educada cuando alguien se presenta. Las otras opciones se despiden o dicen que tu nombre es Lucas."
+    },
+    {
+      "id": "s11",
+      "type": "listen",
+      "target": "What's your name?",
+      "prompt": "¿Qué preguntó la persona?",
+      "options": [
+        {
+          "id": "a",
+          "text": "¿Y tú?"
+        },
+        {
+          "id": "b",
+          "text": "¿Cómo te llamas?"
+        },
+        {
+          "id": "c",
+          "text": "Mucho gusto."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Piensa en lo que la persona quiere saber.",
+      "explain": "“What's your name?” pregunta el nombre de alguien."
+    },
+    {
+      "id": "s12",
+      "type": "order",
+      "pt": "Hola, me llamo Laura.",
+      "tokens": [
+        "name",
+        "hi",
+        "is",
+        "Laura",
+        "my"
+      ],
+      "answers": [
+        ["hi", "my", "name", "is", "Laura"]
+      ],
+      "hint": "¿Qué parte de la frase sirve para saludar?",
+      "explain": "El orden es “my name is” y después el nombre."
+    },
+    {
+      "id": "s13",
+      "type": "type",
+      "pt": "Soy Pedro. ¿Y tú?",
+      "accepted": [
+        "I'm Pedro. And you?",
+        "I am Pedro. And you?",
+        "My name is Pedro. And you?",
+        "My name's Pedro. And you?",
+        "I'm Pedro. What about you?",
+        "I'm Pedro. How about you?",
+        "I am Pedro. What about you?",
+        "I am Pedro. How about you?",
+        "My name is Pedro. What about you?",
+        "My name is Pedro. How about you?",
+        "My name's Pedro. What about you?",
+        "My name's Pedro. How about you?"
+      ],
+      "hint": "Son dos frases cortas. No dejes el sujeto fuera.",
+      "explain": "“I'm Pedro” te presenta y “And you?” devuelve la pregunta."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Nice to meet you.",
+      "pt": "Mucho gusto.",
+      "hint": "Haz sonar la “s” de “nice” y la “t” de “meet”.",
+      "explain": "La frase sale casi de corrido, como un solo bloque."
+    }
+  ]
+}

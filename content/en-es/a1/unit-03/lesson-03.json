@@ -1,0 +1,307 @@
+{
+  "id": "en-es-a1-u03-l03",
+  "unitId": "en-es-a1-u03",
+  "order": 3,
+  "title": "La cuenta, por favor",
+  "goal": "Hacer el pedido en el restaurante y pagar.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-es-menu",
+      "target": "menu",
+      "pt": "menú",
+      "example": "The menu is on the table.",
+      "examplePt": "El menú está en la mesa."
+    },
+    {
+      "id": "en-es-id-like",
+      "target": "I'd like",
+      "pt": "quisiera (pedido educado)",
+      "example": "I'd like a tea, please.",
+      "examplePt": "Quisiera un té, por favor."
+    },
+    {
+      "id": "en-es-would-you-like",
+      "target": "would you like…?",
+      "pt": "¿quieres…? (al ofrecer)",
+      "example": "Would you like a coffee?",
+      "examplePt": "¿Quieres un café?"
+    },
+    {
+      "id": "en-es-anything-else",
+      "target": "anything else?",
+      "pt": "¿algo más?",
+      "example": "Sure! Anything else?",
+      "examplePt": "¡Claro! ¿Algo más?"
+    },
+    {
+      "id": "en-es-check",
+      "target": "check",
+      "pt": "la cuenta",
+      "example": "Can I have the check, please?",
+      "examplePt": "¿Me da la cuenta, por favor?"
+    },
+    {
+      "id": "en-es-card",
+      "target": "card",
+      "pt": "tarjeta",
+      "example": "Where's my card?",
+      "examplePt": "¿Dónde está mi tarjeta?"
+    },
+    {
+      "id": "en-es-cash",
+      "target": "cash",
+      "pt": "efectivo, dinero en efectivo",
+      "example": "Cash, please.",
+      "examplePt": "En efectivo, por favor."
+    },
+    {
+      "id": "en-es-or",
+      "target": "or",
+      "pt": "o",
+      "example": "Coffee or tea?",
+      "examplePt": "¿Café o té?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Can I have the menu, please?",
+      "pt": "¿Me da el menú, por favor?",
+      "note": "La fuerza de “menu” va al principio: MEN-u."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "I'd like the fish, please.",
+      "pt": "Quisiera el pescado, por favor.",
+      "note": "“I'd like” es la forma corta de “I would like”. Sirve para pedir con educación."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "Would you like a salad?",
+      "pt": "¿Quieres una ensalada?",
+      "note": "Así se ofrece algo. Responde “Yes, please.” o “No, thank you.” (en español, «Sí, por favor» o «No, gracias»)."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "Anything else?",
+      "pt": "¿Algo más?"
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Can I have the check, please?",
+      "pt": "¿Me da la cuenta, por favor?",
+      "note": "En inglés americano, “check” es la cuenta del restaurante."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Card or cash?",
+      "pt": "¿Tarjeta o efectivo?",
+      "note": "“Or” es «o». “Cash” es efectivo, dinero en billetes y monedas."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "La l muda de would",
+      "body": "En “would”, la “l” no se pronuncia. En “I'd like” queda solo una “d” rápida, pero importa: “I'd like” hace un pedido, y “I like” habla de lo que te gusta."
+    },
+    {
+      "id": "s08",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Mesero",
+          "target": "Would you like a coffee?",
+          "pt": "¿Quieres un café?"
+        },
+        {
+          "speaker": "Valentina",
+          "target": "Yes, please. I'd like a small coffee.",
+          "pt": "Sí, por favor. Quisiera un café pequeño."
+        },
+        {
+          "speaker": "Mesero",
+          "target": "Sure! Anything else?",
+          "pt": "¡Claro! ¿Algo más?"
+        },
+        {
+          "speaker": "Valentina",
+          "target": "No, thank you. Can I have the check, please?",
+          "pt": "No, gracias. ¿Me da la cuenta, por favor?"
+        },
+        {
+          "speaker": "Mesero",
+          "target": "Sure. Card or cash?",
+          "pt": "Claro. ¿Tarjeta o efectivo?"
+        },
+        {
+          "speaker": "Valentina",
+          "target": "Card, please.",
+          "pt": "Tarjeta, por favor."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Can I have the menu, please?",
+      "prompt": "¿Qué pidió la persona?",
+      "options": [
+        {
+          "id": "a",
+          "text": "El menú."
+        },
+        {
+          "id": "b",
+          "text": "La cuenta."
+        },
+        {
+          "id": "c",
+          "text": "Un café."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha la palabra que va antes de “please”.",
+      "explain": "“Menu” es el menú. La cuenta sería “the check”."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "El mesero pregunta “Anything else?”, y ya pediste todo lo que querías. ¿Qué respondes?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No, I'm not."
+        },
+        {
+          "id": "b",
+          "text": "Yes, please. A salad."
+        },
+        {
+          "id": "c",
+          "text": "No, thank you."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Él quiere saber si falta algo en el pedido.",
+      "explain": "“No, thank you” cierra el pedido con educación."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "En el restaurante ya elegiste el plato. ¿Cómo pides el pescado al mesero?",
+      "options": [
+        {
+          "id": "a",
+          "text": "I like fish."
+        },
+        {
+          "id": "b",
+          "text": "I'd like the fish, please."
+        },
+        {
+          "id": "c",
+          "text": "Would you like the fish?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Separa quién habla de gustos, quién ofrece y quién pide.",
+      "explain": "“I'd like” hace el pedido. “I like” habla de gustos, y “Would you like…?” ofrece."
+    },
+    {
+      "id": "s12",
+      "type": "order",
+      "pt": "¿Quieres un jugo o un agua?",
+      "tokens": [
+        "or",
+        "you",
+        "a",
+        "like",
+        "juice",
+        "would",
+        "water",
+        "a"
+      ],
+      "answers": [
+        [
+          "would",
+          "you",
+          "like",
+          "a",
+          "juice",
+          "or",
+          "a",
+          "water"
+        ],
+        [
+          "would",
+          "you",
+          "like",
+          "a",
+          "water",
+          "or",
+          "a",
+          "juice"
+        ]
+      ],
+      "hint": "Es una oferta. Piensa en qué palabra va antes de “you”.",
+      "explain": "“Would you like” ofrece, y “or” separa las dos opciones."
+    },
+    {
+      "id": "s13",
+      "type": "type",
+      "pt": "Quisiera el pollo, por favor.",
+      "accepted": [
+        "I'd like the chicken, please.",
+        "Please, I'd like the chicken.",
+        "I would like the chicken, please.",
+        "Please, I would like the chicken.",
+        "I'd like to order the chicken, please.",
+        "I would like to order the chicken, please.",
+        "I'll have the chicken, please.",
+        "Please, I'll have the chicken.",
+        "I will have the chicken, please.",
+        "Please, I will have the chicken.",
+        "I'll take the chicken, please.",
+        "Please, I'll take the chicken.",
+        "Can I have the chicken, please?",
+        "Could I have the chicken, please?",
+        "May I have the chicken, please?",
+        "Please, I'd like to order the chicken.",
+        "Please, I would like to order the chicken.",
+        "I will take the chicken, please.",
+        "Please, I will take the chicken.",
+        "Please, can I have the chicken?",
+        "Can I please have the chicken?",
+        "Please, could I have the chicken?",
+        "Could I please have the chicken?",
+        "Please, may I have the chicken?",
+        "May I please have the chicken?",
+        "Can I get the chicken, please?",
+        "Please, can I get the chicken?",
+        "Can I please get the chicken?",
+        "Could I get the chicken, please?",
+        "Please, could I get the chicken?",
+        "Could I please get the chicken?"
+      ],
+      "hint": "Es un pedido educado, no una frase sobre tu gusto.",
+      "explain": "“I'd like” o “I would like” pide con educación. “The chicken” es el pollo del menú."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "I'd like the check, please.",
+      "pt": "Quisiera la cuenta, por favor.",
+      "hint": "No dejes desaparecer la “d” de “I'd”.",
+      "explain": "“I'd like” también sirve para pedir la cuenta."
+    }
+  ]
+}

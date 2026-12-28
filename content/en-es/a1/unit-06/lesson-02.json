@@ -1,0 +1,234 @@
+{
+  "id": "en-es-a1-u06-l02",
+  "unitId": "en-es-a1-u06",
+  "order": 2,
+  "title": "¿Qué hiciste?",
+  "goal": "Contar lo que hiciste y preguntar a alguien.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-es-worked",
+      "target": "worked",
+      "pt": "trabajé, trabajó",
+      "example": "He worked on Saturday.",
+      "examplePt": "Él trabajó el sábado."
+    },
+    {
+      "id": "en-es-played",
+      "target": "played",
+      "pt": "toqué, tocó (un instrumento)",
+      "example": "She played the guitar very well.",
+      "examplePt": "Ella tocó la guitarra muy bien."
+    },
+    {
+      "id": "en-es-wanted",
+      "target": "wanted",
+      "pt": "quise, quería",
+      "example": "He wanted a salad.",
+      "examplePt": "Él quería una ensalada."
+    },
+    {
+      "id": "en-es-went",
+      "target": "went",
+      "pt": "fui, fue (a un lugar)",
+      "example": "My mother went to the bank.",
+      "examplePt": "Mi madre fue al banco."
+    },
+    {
+      "id": "en-es-had",
+      "target": "had",
+      "pt": "tuve, comí, tomé",
+      "example": "I had fish and rice.",
+      "examplePt": "Comí pescado y arroz."
+    },
+    {
+      "id": "en-es-did-you",
+      "target": "did you…?",
+      "pt": "¿…? (pregunta sobre el pasado)",
+      "example": "Did you have lunch?",
+      "examplePt": "¿Almorzaste?"
+    },
+    {
+      "id": "en-es-didnt",
+      "target": "didn't",
+      "pt": "no (en el pasado)",
+      "example": "She didn't like the book.",
+      "examplePt": "A ella no le gustó el libro."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "I worked at home yesterday.",
+      "pt": "Trabajé en casa ayer.",
+      "note": "Muchos verbos llevan -ed en el pasado. La forma es la misma para todas las personas: “I worked”, “she worked”."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "I played the guitar last night.",
+      "pt": "Toqué la guitarra anoche."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "I wanted a coffee.",
+      "pt": "Quería un café.",
+      "note": "Aquí cuentas un deseo que tuviste. Para pedir, sigue usando “I'd like”."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "I went to the movies and had a juice.",
+      "pt": "Fui al cine y tomé un jugo.",
+      "note": "“Went” es el pasado de “go”, y “had”, el de “have”. Son formas propias, sin -ed."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Did you work yesterday?",
+      "pt": "¿Trabajaste ayer?",
+      "note": "Respuesta corta en inglés: “Yes, I did.” o “No, I didn't.” En español basta “Sí” o “No”; el inglés repite el auxiliar."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "I didn't go to work.",
+      "pt": "No fui al trabajo.",
+      "note": "“Didn't” es la forma corta de “did not”."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Un solo pasado",
+      "body": "“Did” y “didn't” ya muestran el pasado. El verbo que va después vuelve a la forma básica: “Did you go?”, no “Did you went?”. “I didn't work”, no “I didn't worked”."
+    },
+    {
+      "id": "s08",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Los tres sonidos de -ed",
+      "body": "En “worked”, el final suena “t”; en “played”, suena “d”. Solo en “wanted” hay una sílaba más, “id”, porque el verbo termina en “t”. Haz sonar el final: no digas “work” sin la “t”."
+    },
+    {
+      "id": "s09",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Andrés",
+          "target": "Excuse me. I'm looking for my phone. I was here yesterday.",
+          "pt": "Disculpa. Estoy buscando mi celular. Estuve aquí ayer."
+        },
+        {
+          "speaker": "Empleada",
+          "target": "Did you have lunch here?",
+          "pt": "¿Almorzaste aquí?"
+        },
+        {
+          "speaker": "Andrés",
+          "target": "No, I didn't. I had a coffee and went to work.",
+          "pt": "No. Tomé un café y fui al trabajo."
+        },
+        {
+          "speaker": "Empleada",
+          "target": "There is a black phone in the kitchen.",
+          "pt": "Hay un celular negro en la cocina."
+        },
+        {
+          "speaker": "Andrés",
+          "target": "It's my phone! Thank you!",
+          "pt": "¡Es mi celular! ¡Gracias!"
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "type": "listen",
+      "target": "She didn't work yesterday.",
+      "prompt": "¿Qué escuchaste?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ella no fue al cine ayer."
+        },
+        {
+          "id": "b",
+          "text": "Ella no trabajó ayer."
+        },
+        {
+          "id": "c",
+          "text": "Ella no trabaja aquí."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Escucha la acción y el final de la frase.",
+      "explain": "“Didn't work” es no trabajó, y “yesterday” es ayer."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "Completa: “Did you ___ to the supermarket yesterday?”",
+      "options": [
+        {
+          "id": "a",
+          "text": "go"
+        },
+        {
+          "id": "b",
+          "text": "went"
+        },
+        {
+          "id": "c",
+          "text": "goes"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Fíjate en qué palabra de la pregunta ya indica el pasado.",
+      "explain": "Después de “did you”, el verbo queda en forma básica: “go”."
+    },
+    {
+      "id": "s12",
+      "type": "order",
+      "pt": "¿Tocaste la guitarra anoche?",
+      "tokens": [
+        "guitar",
+        "did",
+        "last",
+        "play",
+        "you",
+        "night",
+        "the"
+      ],
+      "answers": [
+        ["did", "you", "play", "the", "guitar", "last", "night"],
+        ["last", "night", "did", "you", "play", "the", "guitar"]
+      ],
+      "hint": "En inglés, la primera palabra avisa que la pregunta es sobre el pasado.",
+      "explain": "“Did you” abre la pregunta, y “play” queda sin -ed."
+    },
+    {
+      "id": "s13",
+      "type": "type",
+      "pt": "Ella trabajó en casa ayer.",
+      "accepted": [
+        "She worked at home yesterday.",
+        "She worked from home yesterday.",
+        "Yesterday, she worked at home.",
+        "Yesterday, she worked from home."
+      ],
+      "hint": "El verbo es regular. Recuerda el final que lleva.",
+      "explain": "“Worked” sirve para “I”, “you”, “he” y “she”. “Yesterday” puede ir al final o al principio."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "I didn't go to work. I went to the movies.",
+      "pt": "No fui al trabajo. Fui al cine.",
+      "hint": "Marca la fuerza en “didn't” y en “movies”.",
+      "explain": "Compara: “didn't go” en la negativa y “went” en la afirmativa."
+    }
+  ]
+}

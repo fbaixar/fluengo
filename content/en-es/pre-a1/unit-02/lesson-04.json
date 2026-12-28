@@ -1,0 +1,263 @@
+{
+  "id": "en-es-pre-a1-u02-l04",
+  "unitId": "en-es-pre-a1-u02",
+  "order": 4,
+  "title": "Repaso: el compañero nuevo",
+  "goal": "Contar quién eres a alguien que acabas de conocer.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-es-where-are-you-from",
+      "target": "where are you from?",
+      "pt": "¿de dónde eres?",
+      "example": "Hi! Where are you from?",
+      "examplePt": "¡Hola! ¿De dónde eres?"
+    },
+    {
+      "id": "en-es-i-live-in",
+      "target": "I live in",
+      "pt": "vivo en",
+      "example": "I live in Bogotá.",
+      "examplePt": "Vivo en Bogotá."
+    },
+    {
+      "id": "en-es-what-do-you-do",
+      "target": "what do you do?",
+      "pt": "¿a qué te dedicas?",
+      "example": "And you? What do you do?",
+      "examplePt": "¿Y tú? ¿A qué te dedicas?"
+    },
+    {
+      "id": "en-es-at-home",
+      "target": "at home",
+      "pt": "en casa",
+      "example": "I work at home.",
+      "examplePt": "Trabajo en casa."
+    },
+    {
+      "id": "en-es-engineer",
+      "target": "an engineer",
+      "pt": "ingeniero, ingeniera",
+      "example": "I'm an engineer.",
+      "examplePt": "Soy ingeniera."
+    },
+    {
+      "id": "en-es-new",
+      "target": "new",
+      "pt": "nuevo, nueva",
+      "example": "I'm new here.",
+      "examplePt": "Soy nuevo aquí."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Sofía",
+          "target": "Hi! Are you new here?",
+          "pt": "¡Hola! ¿Eres nuevo aquí?"
+        },
+        {
+          "speaker": "Andrés",
+          "target": "Yes, I am. My name is Andrés.",
+          "pt": "Sí, lo soy. Me llamo Andrés."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Nice to meet you. Where are you from?",
+          "pt": "Mucho gusto. ¿De dónde eres?"
+        },
+        {
+          "speaker": "Andrés",
+          "target": "I'm from Colombia. I live in Canada.",
+          "pt": "Soy de Colombia. Vivo en Canadá."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "What do you do?",
+          "pt": "¿A qué te dedicas?"
+        },
+        {
+          "speaker": "Andrés",
+          "target": "I'm a teacher. I work at home.",
+          "pt": "Soy profesor. Trabajo en casa."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "choose",
+      "prompt": "Quieres saber la profesión de alguien. ¿Qué preguntas?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Where are you from?"
+        },
+        {
+          "id": "b",
+          "text": "What do you do?"
+        },
+        {
+          "id": "c",
+          "text": "How are you?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Piensa en la pregunta que harías antes de oír “I'm a teacher”.",
+      "explain": "“What do you do?” pregunta a qué se dedica la persona."
+    },
+    {
+      "id": "s03",
+      "type": "listen",
+      "target": "I work at home.",
+      "prompt": "¿Qué escuchaste?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Vivo aquí."
+        },
+        {
+          "id": "b",
+          "text": "Trabajo aquí."
+        },
+        {
+          "id": "c",
+          "text": "Trabajo en casa."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Fíjate en el verbo y también en el final de la frase.",
+      "explain": "“Work” es trabajar y “at home” es en casa."
+    },
+    {
+      "id": "s04",
+      "type": "order",
+      "pt": "¿Eres nuevo aquí?",
+      "tokens": [
+        "new",
+        "you",
+        "here",
+        "are"
+      ],
+      "answers": [
+        ["are", "you", "new", "here"]
+      ],
+      "hint": "Piensa en qué cambia en el orden cuando la frase se vuelve pregunta.",
+      "explain": "El orden es “are you”, después “new” y por último “here”."
+    },
+    {
+      "id": "s05",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "a nurse",
+          "pt": "enfermera"
+        },
+        {
+          "target": "a driver",
+          "pt": "conductor"
+        },
+        {
+          "target": "a student",
+          "pt": "estudiante"
+        },
+        {
+          "target": "an engineer",
+          "pt": "ingeniera"
+        },
+        {
+          "target": "a teacher",
+          "pt": "profesora"
+        }
+      ],
+      "hint": "Empieza por la profesión que usa “an”.",
+      "explain": "Todas llevan “a” o “an” delante; solo “engineer” empieza con sonido de vocal."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "¿From o in?",
+      "body": "“I'm from Colombia” dice de dónde eres. “I live in Canada” dice dónde vives."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Soy de Colombia.",
+      "accepted": [
+        "I'm from Colombia.",
+        "I am from Colombia.",
+        "I come from Colombia."
+      ],
+      "hint": "La frase habla de origen, no de residencia.",
+      "explain": "El origen se dice con “I'm from” seguido del país."
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "Te preguntan “Are you from Canada?”. Eres de Colombia. ¿Qué respondes?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No, I'm not. I'm from Colombia."
+        },
+        {
+          "id": "b",
+          "text": "Yes, I am. I'm from Colombia."
+        },
+        {
+          "id": "c",
+          "text": "No, I'm not. I'm from Canada."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Primero decide entre sí y no; después revisa el país.",
+      "explain": "No eres de Canadá, así que niegas y dices de dónde eres."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Are you an engineer?",
+      "prompt": "¿Qué te preguntaron?",
+      "options": [
+        {
+          "id": "a",
+          "text": "¿Eres estudiante?"
+        },
+        {
+          "id": "b",
+          "text": "¿Eres ingeniero?"
+        },
+        {
+          "id": "c",
+          "text": "¿Eres profesor?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Escucha la palabra que va al final de la pregunta.",
+      "explain": "“Engineer” es ingeniero y es la profesión que lleva “an”."
+    },
+    {
+      "id": "s10",
+      "type": "type",
+      "pt": "Soy enfermera.",
+      "accepted": [
+        "I'm a nurse.",
+        "I am a nurse."
+      ],
+      "hint": "Necesitas el sujeto con el verbo, el artículo y la profesión.",
+      "explain": "En inglés la profesión lleva artículo: “a nurse”."
+    },
+    {
+      "id": "s11",
+      "type": "speak",
+      "target": "I'm from Colombia, and I live here.",
+      "pt": "Soy de Colombia y vivo aquí.",
+      "hint": "Curva la lengua en la r de “from” y di “Colombia” con la vocal corta de “but”: co-LAM-bia.",
+      "explain": "“And” une las dos ideas en una sola frase."
+    }
+  ]
+}
