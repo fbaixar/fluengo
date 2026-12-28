@@ -335,14 +335,9 @@ test('flui', async ({ p }) => {
   await p.goto('/');
   await visible(p, 'Falo português');
   await expect.poll(() => status).toBe(200);
+  // Janela inteira: o estado da resposta inicial só é lido no fim, depois do controle.
+  await p.waitForTimeout(2000);
   // O controle consome JSON na mesma tela, sem mudar de idioma.
-  const firstDone = await expect
-    .poll(() => finished, { timeout: 2000 })
-    .toBe(true)
-    .then(
-      () => true,
-      () => false,
-    );
   const complete = p.waitForEvent('requestfinished', (r) => r.url().endsWith('/api/flui?controle'));
   const control = await p.evaluate(async () => {
     const response = await fetch('/api/flui?controle', {
@@ -354,7 +349,7 @@ test('flui', async ({ p }) => {
   assert.equal(control, 200);
   await complete;
   assert.equal(failed, undefined, 'A resposta inicial de /api/flui falhou');
-  assert.equal(firstDone, false, 'Rever falha conhecida F1: resposta inicial terminou');
+  assert.equal(finished, false, 'Rever falha conhecida F1: resposta inicial terminou');
   console.log('XFAIL F1: GET /api/flui sem requestfinished');
 });
 
