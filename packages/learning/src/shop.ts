@@ -1,6 +1,5 @@
-import type { LearnerLocale } from '@fluengo/contracts';
+import { type LearnerLocale, shopCatalogSchema } from '@fluengo/contracts';
 import spanish from './shop-es-CO.json' with { type: 'json' };
-import { shopCatalogSchema } from '@fluengo/contracts';
 import catalog from './shop-catalog.json' with { type: 'json' };
 
 /** Catálogo validado ao carregar. */
@@ -11,7 +10,7 @@ const translated = shopCatalogSchema.parse({
   items: shopCatalog.map((item) => {
     const copy = translations[item.id];
     if (!copy) throw new Error('Falta tradução de ' + item.id);
-    return { ...item, ...copy };
+    return { ...item, name: copy.name, description: copy.description };
   }),
 }).items;
 export function shopCatalogFor(locale: LearnerLocale = 'pt-BR') {

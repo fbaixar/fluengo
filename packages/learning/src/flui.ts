@@ -1,5 +1,5 @@
 // Estado do Flui e pedidos da loja, todos derivados do livro de lançamentos.
-import type { LedgerEntry, ShopCategory, ShopItem } from '@fluengo/contracts';
+import type { LearnerLocale, LedgerEntry, ShopCategory, ShopItem } from '@fluengo/contracts';
 import { achievementList } from './achievements.ts';
 import { compareText } from './compare.ts';
 import { learningConfig, type LearningConfig } from './config.ts';
@@ -19,7 +19,11 @@ const byTime = <E extends LedgerEntry>(entries: E[]) =>
       Date.parse(a.occurredAt) - Date.parse(b.occurredAt) || compareText(a.eventId, b.eventId),
   );
 
-export function fluiState(ledger: readonly LedgerEntry[], config: LearningConfig = learningConfig) {
+export function fluiState(
+  ledger: readonly LedgerEntry[],
+  config: LearningConfig = learningConfig,
+  locale: LearnerLocale = 'pt-BR',
+) {
   const { xp, seeds } = totals(ledger);
   const owned = new Set<string>();
   const food: Record<string, number> = {};
@@ -51,7 +55,7 @@ export function fluiState(ledger: readonly LedgerEntry[], config: LearningConfig
     seeds,
     stage: reachedStage(ledger, xp, hatched, config),
     name: name ?? null,
-    displayName: fluiDisplayName(name),
+    displayName: fluiDisplayName(name, locale),
     affection,
     reactions: config.reactions.filter((r) => affection >= r.affection).map((r) => r.id as string),
     owned: [...owned],
