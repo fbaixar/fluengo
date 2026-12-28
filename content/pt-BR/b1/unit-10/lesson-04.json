@@ -1,0 +1,335 @@
+{
+  "id": "pt-BR-b1-u10-l04",
+  "unitId": "pt-BR-b1-u10",
+  "order": 4,
+  "title": "Misión · Un menú para la fiesta del barrio",
+  "goal": "Enseña un plato para una fiesta cultural, adapta la receta ante un imprevisto y recomienda alternativas; repasas el imperativo y las medidas.",
+  "minutes": 6,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "pt-BR-v1303",
+      "target": "uma colher de sopa",
+      "pt": "una cucharada",
+      "example": "Acrescente uma colher de sopa de azeite.",
+      "examplePt": "Agregue una cucharada de aceite de oliva."
+    },
+    {
+      "id": "pt-BR-v1305",
+      "target": "mexer até engrossar",
+      "pt": "revolver hasta que espese",
+      "example": "Mexa bem até engrossar.",
+      "examplePt": "Revuelva bien hasta que espese."
+    },
+    {
+      "id": "pt-BR-v1306",
+      "target": "fora do fogo",
+      "pt": "fuera del fuego",
+      "example": "Junte o creme de leite fora do fogo.",
+      "examplePt": "Incorpore la crema de leche fuera del fuego."
+    },
+    {
+      "id": "pt-BR-v1309",
+      "target": "substituir por",
+      "pt": "sustituir por",
+      "example": "Dá para substituir a farinha branca por aveia.",
+      "examplePt": "Se puede sustituir la harina blanca por avena."
+    },
+    {
+      "id": "pt-BR-v1315",
+      "target": "untar a forma",
+      "pt": "engrasar el molde",
+      "example": "Unte a forma com óleo e farinha.",
+      "examplePt": "Engrasa el molde con aceite y harina."
+    },
+    {
+      "id": "pt-BR-v1319",
+      "target": "acrescentar aos poucos",
+      "pt": "agregar poco a poco",
+      "example": "Acrescente o leite aos poucos, sem parar de mexer.",
+      "examplePt": "Agrega la leche poco a poco, sin dejar de revolver."
+    },
+    {
+      "id": "pt-BR-v1323",
+      "target": "render mais",
+      "pt": "rendir más",
+      "example": "O feijão rende mais quando fica de molho.",
+      "examplePt": "El fríjol rinde más cuando queda en remojo."
+    },
+    {
+      "id": "pt-BR-v1324",
+      "target": "em fogo baixo",
+      "pt": "a fuego bajo",
+      "example": "Deixe cozinhar em fogo baixo por vinte minutos.",
+      "examplePt": "Deja cocinar a fuego bajo por veinte minutos."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Marina",
+          "target": "Rafael, o fornecedor não entregou os cogumelos e o festival começa em duas horas.",
+          "pt": "Rafael, el proveedor no entregó los champiñones y el festival empieza en dos horas."
+        },
+        {
+          "speaker": "Rafael",
+          "target": "Calma. Quantas porções essa torta costuma render?",
+          "pt": "Calma. ¿Cuántas porciones suele rendir esta torta?"
+        },
+        {
+          "speaker": "Marina",
+          "target": "Seis porções. Sem os cogumelos, não sei como seguir a receita.",
+          "pt": "Seis porciones. Sin los champiñones, no sé cómo seguir la receta."
+        },
+        {
+          "speaker": "Rafael",
+          "target": "Dá para substituir os cogumelos por berinjela e fazer uma versão que rende mais.",
+          "pt": "Se puede sustituir los champiñones por berenjena y hacer una versión que rinda más."
+        },
+        {
+          "speaker": "Marina",
+          "target": "Gostei. E o recheio?",
+          "pt": "Me gusta. ¿Y el relleno?"
+        },
+        {
+          "speaker": "Rafael",
+          "target": "Refogue a cebola com uma colher de sopa de azeite. Acrescente a berinjela aos poucos, cozinhe em fogo baixo e mexa até engrossar.",
+          "pt": "Sofríe la cebolla con una cucharada de aceite de oliva. Agrega la berenjena poco a poco, cocina a fuego bajo y revuelve hasta que espese."
+        },
+        {
+          "speaker": "Marina",
+          "target": "E depois de engrossar?",
+          "pt": "¿Y después de que espese?"
+        },
+        {
+          "speaker": "Rafael",
+          "target": "Junte o creme de leite fora do fogo. Unte a forma, coloque a massa e o recheio e leve ao forno por trinta minutos.",
+          "pt": "Incorpora la crema de leche fuera del fuego. Engrasa el molde, pon la masa y el relleno y lleva al horno por treinta minutos."
+        },
+        {
+          "speaker": "Marina",
+          "target": "Ótimo. Vou avisar a equipe e separar os pratos.",
+          "pt": "Excelente. Voy a avisar al equipo y separar los platos."
+        },
+        {
+          "speaker": "Rafael",
+          "target": "Eu ainda preparo um molho de ervas para acompanhar.",
+          "pt": "Yo todavía preparo una salsa de hierbas para acompañar."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Rafael, o fornecedor não entregou os cogumelos. Vamos substituir os cogumelos por berinjela e a torta vai render mais. Refogue a cebola, cozinhe o recheio em fogo baixo e mexa até engrossar. Depois, unte a forma e leve ao forno.",
+      "prompt": "¿Qué ingrediente no llegó y cuál lo va a reemplazar?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No llegaron los champiñones; los reemplazarán con berenjena."
+        },
+        {
+          "id": "b",
+          "text": "No llegó la berenjena; la reemplazarán con champiñones."
+        },
+        {
+          "id": "c",
+          "text": "No llegó la cebolla; la reemplazarán con berenjena."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha la primera frase y lo que se dice después de «substituir».",
+      "explain": "Marina dice que el proveedor no entregó los cogumelos; Rafael propone sustituirlos por berinjela. Las otras opciones cambian el ingrediente que faltó o el reemplazo."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "¿Cuál frase resume mejor la adaptación de la torta?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Agregar los champiñones poco a poco para que la torta no se enfríe."
+        },
+        {
+          "id": "b",
+          "text": "Sustituir los champiñones por berenjena para que la torta rinda más."
+        },
+        {
+          "id": "c",
+          "text": "Quitar la berenjena del relleno para que la torta espese rápido."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Fíjate en la decisión que toman al principio del diálogo.",
+      "explain": "Rafael propone sustituir los cogumelos por berinjela y hacer una versión que rinda más; no habla de enfriar ni de quitar la berenjena."
+    },
+    {
+      "id": "s04",
+      "type": "order",
+      "pt": "Engrasa el molde y llévalo al horno por treinta minutos.",
+      "tokens": [
+        "forma",
+        "leve",
+        "Unte",
+        "por",
+        "a",
+        "forno",
+        "e",
+        "trinta",
+        "ao",
+        "minutos"
+      ],
+      "answers": [
+        [
+          "Unte",
+          "a",
+          "forma",
+          "e",
+          "leve",
+          "ao",
+          "forno",
+          "por",
+          "trinta",
+          "minutos"
+        ]
+      ],
+      "hint": "Empieza con «Unte» y continúa con la segunda instrucción.",
+      "explain": "«Unte a forma e leve ao forno por trinta minutos» da dos instrucciones en secuencia con «você»; «trinta minutos» es el tiempo en el horno."
+    },
+    {
+      "id": "s05",
+      "type": "type",
+      "pt": "Escribe en portugués: «Agrega la berenjena poco a poco y revuelve hasta que espese». Usa el imperativo con «você».",
+      "accepted": [
+        "Acrescente a berinjela aos poucos e mexa até engrossar.",
+        "Junte a berinjela aos poucos e mexa até engrossar.",
+        "Adicione a berinjela aos poucos e mexa até engrossar.",
+        "Coloque a berinjela aos poucos e mexa até engrossar.",
+        "Acrescente a berinjela pouco a pouco e mexa até engrossar.",
+        "Junte a berinjela pouco a pouco e mexa até engrossar.",
+        "Adicione a berinjela pouco a pouco e mexa até engrossar.",
+        "Coloque a berinjela pouco a pouco e mexa até engrossar.",
+        "Acrescente aos poucos a berinjela e mexa até engrossar.",
+        "Acrescente a berinjela aos poucos e mexa até que engrosse."
+      ],
+      "hint": "Empieza con un verbo de mandato que signifique añadir y piensa en la expresión de la lección que describe cómo cambia la mezcla al cocinarse.",
+      "explain": "«Acrescente a berinjela aos poucos e mexa até engrossar» usa dos imperativos con «você». «Aos poucos» es poco a poco y «mexer até engrossar» es revolver hasta que espese."
+    },
+    {
+      "id": "s06",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "uma colher de sopa",
+          "pt": "una cucharada"
+        },
+        {
+          "target": "substituir por",
+          "pt": "sustituir por"
+        },
+        {
+          "target": "untar a forma",
+          "pt": "engrasar el molde"
+        },
+        {
+          "target": "acrescentar aos poucos",
+          "pt": "agregar poco a poco"
+        },
+        {
+          "target": "em fogo baixo",
+          "pt": "a fuego bajo"
+        }
+      ],
+      "hint": "Relaciona cada expresión con su significado en español.",
+      "explain": "«Uma colher de sopa» es una cucharada y «untar a forma» es engrasar el molde; «em fogo baixo» es a fuego bajo y «acrescentar aos poucos» es agregar poco a poco."
+    },
+    {
+      "id": "s07",
+      "type": "choose",
+      "prompt": "Necesitas dar una orden a una sola persona con «você». ¿Cuál opción está en imperativo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Misturamos o recheio fora do fogo."
+        },
+        {
+          "id": "b",
+          "text": "Misturam o recheio fora do fogo."
+        },
+        {
+          "id": "c",
+          "text": "Misture o recheio fora do fogo."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Busca la forma que sirve para dar una orden a «você».",
+      "explain": "«Misture» es el imperativo con «você»; «misturamos» es presente de indicativo con «nós» y «misturam» es presente de indicativo con «eles» o «vocês»."
+    },
+    {
+      "id": "s08",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Repaso: imperativo y medidas",
+      "body": "Para dar instrucciones, usa el imperativo con «você»: «bata», «acrescente», «mexa», «unte», «leve». En negativo: «não coloque». Las medidas van con «uma xícara de», «meia xícara de», «uma colher de sopa» y «uma pitada de». Para adaptar, usa «substituir... por...» o «no lugar de»."
+    },
+    {
+      "id": "s09",
+      "type": "type",
+      "pt": "Escribe en portugués: «El proveedor no entregó los champiñones, pero la torta va a rendir más».",
+      "accepted": [
+        "O fornecedor não entregou os cogumelos, mas a torta vai render mais.",
+        "O fornecedor não entregou os cogumelos, porém a torta vai render mais.",
+        "O fornecedor não entregou os cogumelos, só que a torta vai render mais.",
+        "A torta vai render mais, mas o fornecedor não entregou os cogumelos.",
+        "A torta vai render mais, porém o fornecedor não entregou os cogumelos.",
+        "A torta vai render mais, só que o fornecedor não entregou os cogumelos."
+      ],
+      "hint": "Empieza con el proveedor y usa un conector de contraste antes de hablar de la torta.",
+      "explain": "«O fornecedor não entregou os cogumelos, mas a torta vai render mais» une las dos ideas con «mas»; también se puede usar «porém» o cambiar el orden de las cláusulas."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "Cocina el relleno a fuego bajo y revuelve hasta que espese.",
+      "tokens": [
+        "recheio",
+        "Cozinhe",
+        "fogo",
+        "mexa",
+        "o",
+        "em",
+        "até",
+        "baixo",
+        "engrossar",
+        "e"
+      ],
+      "answers": [
+        [
+          "Cozinhe",
+          "o",
+          "recheio",
+          "em",
+          "fogo",
+          "baixo",
+          "e",
+          "mexa",
+          "até",
+          "engrossar"
+        ]
+      ],
+      "hint": "Empieza con «Cozinhe» y enlaza la segunda orden con «e».",
+      "explain": "«Cozinhe o recheio em fogo baixo e mexa até engrossar» usa dos imperativos con «você»; «em fogo baixo» es a fuego bajo y «até engrossar» es hasta que espese."
+    },
+    {
+      "id": "s11",
+      "type": "speak",
+      "target": "O fornecedor não entregou os cogumelos, mas podemos substituir por berinjela e a torta vai render mais. Refogue a cebola em fogo baixo, acrescente a berinjela aos poucos e mexa até engrossar.",
+      "pt": "El proveedor no entregó los champiñones, pero podemos sustituir por berenjena y la torta va a rendir más. Sofríe la cebolla a fuego bajo, agrega la berenjena poco a poco y revuelve hasta que espese.",
+      "hint": "La «j» de «berinjela» se pronuncia como la «j» francesa; la «x» de «mexa» suena como «sh».",
+      "explain": "La «j» de «berinjela» se pronuncia como la «j» francesa; la «x» de «mexa» suena como «sh». Habla con calma y marca bien las pausas entre las instrucciones."
+    }
+  ]
+}
