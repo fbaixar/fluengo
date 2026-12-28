@@ -26,7 +26,7 @@
       "target": "human oversight",
       "pt": "supervisión humana",
       "example": "Teachers should have human oversight of every recommendation.",
-      "examplePt": "Los profesores deben tener supervisión humana de cada recomendación."
+      "examplePt": "Los profesores deberían tener supervisión humana de cada recomendación."
     },
     {
       "id": "en-es-c1u08-plausible",
@@ -98,7 +98,7 @@
       "type": "tip",
       "kind": "gramatica",
       "title": "Modalidad fina: dejar espacio a la duda",
-      "body": "«The tool is dangerous» suena a certeza absoluta; «the tool may be dangerous» presenta una posibilidad con cautela. Usa «may», «might», «could», «tends to» e «is likely to» para graduar la afirmación. Reserva el «is» rotundo para lo comprobado."
+      "body": "«The tool is dangerous» suele sonar a certeza absoluta; «the tool may be dangerous» presenta una posibilidad con cautela. Usa «may», «might», «could», «tends to» e «is likely to» para graduar la afirmación y reserva el «is» rotundo para lo comprobado."
     },
     {
       "id": "s06",
@@ -132,7 +132,7 @@
         {
           "speaker": "Nora",
           "target": "We can require that. The trade-off is that reviews will take time and staff hours.",
-          "pt": "Podemos exigirlo. La disyuntiva es que las revisiones tomarán tiempo y horas del personal."
+          "pt": "Podemos exigirlo. La contrapartida es que las revisiones tomarán tiempo y horas del personal."
         },
         {
           "speaker": "Camilo",
@@ -169,25 +169,25 @@
       "options": [
         {
           "id": "a",
-          "text": "Es preciso en general, pero los datos tienen sesgos; el riesgo es plausible y exigen supervisión humana antes de las recomendaciones."
+          "text": "El modelo es preciso en general, pero los datos dejaron fuera a estudiantes nocturnos; el riesgo es verosímil y exigen supervisión humana antes de las recomendaciones."
         },
         {
           "id": "b",
-          "text": "Es defectuoso en general, el riesgo de daño grave está comprobado y no hace falta supervisión humana."
+          "text": "El modelo es defectuoso en general, el riesgo de daño grave está comprobado y no hace falta supervisión humana."
         },
         {
           "id": "c",
-          "text": "Es preciso en general, el riesgo es especulativo y quieren iniciar una prueba sin supervisión."
+          "text": "El modelo es preciso en general, el riesgo es especulativo y quieren iniciar una prueba sin supervisión."
         }
       ],
       "answerId": "a",
       "hint": "Escucha la valoración general del modelo, lo que falta en los datos y lo que exigen los profesores.",
-      "explain": "El audio dice que el modelo es preciso en general, que hay sesgo por no incluir a estudiantes nocturnos, que el riesgo es plausible y que los profesores exigen supervisión humana."
+      "explain": "El audio dice que el modelo es preciso en general, que hay sesgo por no incluir a estudiantes nocturnos, que el riesgo es verosímil y que los profesores exigen supervisión humana."
     },
     {
       "id": "s08",
       "type": "choose",
-      "prompt": "¿Por qué el informe considera problemáticos los datos del año pasado?",
+      "prompt": "¿Por qué eran problemáticos los datos del año pasado según Nora?",
       "options": [
         {
           "id": "a",
@@ -209,7 +209,7 @@
     {
       "id": "s09",
       "type": "choose",
-      "prompt": "Completa: «The concern is not ___, because we have evidence of harm.»",
+      "prompt": "Completa: «The concern is still ___, because we don't have evidence of harm.»",
       "options": [
         {
           "id": "a",
@@ -225,8 +225,8 @@
         }
       ],
       "answerId": "b",
-      "hint": "La segunda parte dice que hay pruebas de daño, así que la preocupación sí tiene base.",
-      "explain": "«Unfounded» es infundado o sin fundamento; si hay pruebas, la preocupación no es infundada."
+      "hint": "La segunda parte dice que no hay pruebas de daño, así que la preocupación no tiene base.",
+      "explain": "«Unfounded» es infundado o sin fundamento; sin pruebas de daño, la preocupación sigue siendo infundada."
     },
     {
       "id": "s10",
@@ -271,20 +271,27 @@
     {
       "id": "s12",
       "type": "type",
-      "pt": "El riesgo es plausible, pero la afirmación de que la herramienta es peligrosa sigue siendo infundada.",
+      "pt": "El riesgo es verosímil, pero la afirmación de que la herramienta es peligrosa sigue siendo infundada.",
       "accepted": [
         "The risk is plausible, but the claim that the tool is dangerous remains unfounded.",
         "The risk is plausible, but the claim that the tool is dangerous is still unfounded.",
         "The risk is plausible, but the claim that the tool is dangerous is unfounded.",
+        "The risk is plausible, but the claim that the tool is dangerous continues to be unfounded.",
         "The risk is plausible; however, the claim that the tool is dangerous remains unfounded.",
         "The risk is plausible; however, the claim that the tool is dangerous is still unfounded.",
         "The risk is plausible; however, the claim that the tool is dangerous is unfounded.",
+        "The risk is plausible; however, the claim that the tool is dangerous continues to be unfounded.",
         "The risk is plausible, although the claim that the tool is dangerous remains unfounded.",
         "The risk is plausible, although the claim that the tool is dangerous is still unfounded.",
         "The risk is plausible, although the claim that the tool is dangerous is unfounded.",
+        "The risk is plausible, although the claim that the tool is dangerous continues to be unfounded.",
         "The risk is plausible, but the claim that the tool is dangerous is still without foundation.",
         "The risk is plausible, but the claim that the tool is dangerous remains without foundation.",
         "The risk is plausible, but the claim that the tool is dangerous is without foundation.",
+        "The risk is plausible; however, the claim that the tool is dangerous is still without foundation.",
+        "The risk is plausible; however, the claim that the tool is dangerous is without foundation.",
+        "The risk is plausible, although the claim that the tool is dangerous is still without foundation.",
+        "The risk is plausible, although the claim that the tool is dangerous is without foundation.",
         "The risk is plausible; however, the claim that the tool is dangerous remains without foundation.",
         "The risk is plausible, although the claim that the tool is dangerous remains without foundation."
       ],

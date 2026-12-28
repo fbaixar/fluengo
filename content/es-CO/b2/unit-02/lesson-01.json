@@ -186,7 +186,7 @@
       "id": "s07",
       "type": "listen",
       "target": "Paula lleva dos años con el mismo salario y, después de una evaluación positiva, inició una negociación con Julián. Pidió un aumento del doce por ciento y flexibilidad para trabajar desde casa dos días. Julián respondió que el presupuesto solo permite llegar al ocho por ciento. Entonces Paula presentó una contraoferta: ocho por ciento, flexibilidad y una cláusula de revisión en junio. Quedaron en revisar el contrato antes de firmar.",
-      "prompt": "O que Paula pediu, o que Julián respondeu e qual foi a contraoferta?",
+      "prompt": "O que Paula pediu, o que Julián respondeu e qual foi a contraproposta?",
       "options": [
         {
           "id": "a",
@@ -203,12 +203,12 @@
       ],
       "answerId": "b",
       "hint": "Ouça os percentuais, os dias em casa e o que Paula propôs depois da resposta de Julián.",
-      "explain": "Paula pediu 12% e dois dias de trabalho remoto; Julián explicou que o orçamento permite até 8%; a contraproposta foi 8%, flexibilidade e cláusula de revisão salarial em junho."
+      "explain": "Paula pediu 12% e dois dias de trabalho remoto; Julián explicou que o orçamento permite até 8%; a contraproposta foi 8%, flexibilidade e cláusula de revisão em junho."
     },
     {
       "id": "s08",
       "type": "choose",
-      "prompt": "Qual frase resume a contraoferta de Paula?",
+      "prompt": "Qual frase resume a contraproposta de Paula?",
       "options": [
         {
           "id": "a",
@@ -225,7 +225,7 @@
       ],
       "answerId": "a",
       "hint": "Procure os três pontos que Paula propôs depois de ouvir o limite do orçamento.",
-      "explain": "A contraoferta reúne oito por cento de aumento, flexibilidade para dois dias em casa e uma cláusula de revisão salarial em junho; as outras opções trocam percentuais, prazos ou dias de trabalho."
+      "explain": "A contraproposta reúne oito por cento de aumento, flexibilidade para dois dias em casa e uma cláusula de revisão salarial em junho; as outras opções trocam percentuais, prazos ou dias de trabalho."
     },
     {
       "id": "s09",
@@ -287,6 +287,48 @@
           "aceptó",
           "el",
           "aumento"
+        ],
+        [
+          "aunque",
+          "la",
+          "empresa",
+          "no",
+          "aceptó",
+          "la",
+          "cláusula",
+          "de",
+          "revisión",
+          "aceptó",
+          "el",
+          "aumento"
+        ],
+        [
+          "aunque",
+          "la",
+          "empresa",
+          "aceptó",
+          "el",
+          "aumento",
+          "no",
+          "aceptó",
+          "la",
+          "cláusula",
+          "de",
+          "revisión"
+        ],
+        [
+          "la",
+          "empresa",
+          "no",
+          "aceptó",
+          "la",
+          "cláusula",
+          "de",
+          "revisión",
+          "aunque",
+          "aceptó",
+          "el",
+          "aumento"
         ]
       ],
       "hint": "Use “aunque” para o contraste e diga o que a empresa aceitou e o que não aceitou.",
@@ -311,27 +353,20 @@
         "La empresa aceptó el aumento, pero no aceptó la cláusula que solicitamos. Queremos negociar el bono antes de firmar el contrato.",
         "La empresa aceptó el aumento, pero no aceptó la cláusula que solicitamos. Queremos negociar el bono antes de firmar.",
         "La empresa aceptó el aumento, pero no aceptó la cláusula que pedimos. Queremos negociar el bono antes de que firmemos el contrato.",
-        "La empresa aceptó el aumento, pero no aceptó la cláusula que pedimos. Tenemos que negociar el bono antes de firmar el contrato.",
-        "La empresa aceptó el aumento, pero no aceptó la cláusula que pedimos. Tenemos que negociar el bono antes de firmar.",
-        "La empresa aceptó el aumento, pero no la cláusula que pedimos. Tenemos que negociar el bono antes de firmar el contrato.",
-        "La empresa aceptó el aumento, pero no la cláusula que pedimos. Tenemos que negociar el bono antes de firmar.",
-        "La empresa aceptó el aumento, pero no aceptó la cláusula que pedimos. Vamos a negociar el bono antes de firmar el contrato.",
-        "La empresa aceptó el aumento, pero no aceptó la cláusula que pedimos. Vamos a negociar el bono antes de firmar.",
-        "La empresa aceptó el aumento, pero no la cláusula que pedimos. Vamos a negociar el bono antes de firmar el contrato.",
-        "La empresa aceptó el aumento, pero no la cláusula que pedimos. Vamos a negociar el bono antes de firmar.",
+        "La empresa aceptó el aumento, pero no la cláusula que solicitamos. Queremos negociar el bono antes de firmar el contrato.",
         "La compañía aceptó el aumento, pero no aceptó la cláusula que pedimos. Queremos negociar el bono antes de firmar el contrato.",
         "La compañía aceptó el aumento, pero no la cláusula que pedimos. Queremos negociar el bono antes de firmar."
       ],
       "hint": "Diga o que a empresa aceitou e o que recusou, depois o que vocês querem negociar e em que momento.",
-      "explain": "“Pero” contrapõe o aumento aceito à cláusula recusada; “la cláusula que pedimos” traz oração relativa com “que”; “queremos negociar el bono antes de firmar el contrato” indica o que falta antes da assinatura. Também se diz “antes de que firmemos el contrato” e “tenemos que” ou “vamos a negociar”."
+      "explain": "“Pero” contrapõe o aumento aceito à cláusula recusada. “La cláusula que pedimos” traz uma oração relativa com “que”. “Queremos negociar el bono antes de firmar el contrato” expressa a vontade de negociar antes da assinatura. Também se diz “antes de que firmemos el contrato”."
     },
     {
       "id": "s12",
       "type": "speak",
-      "target": "La evaluación de mi desempeño fue positiva, pero llevo dos años con el mismo salario. Por eso propongo una contraoferta: un aumento del ocho por ciento, flexibilidad para trabajar desde casa dos días y una cláusula de revisión en junio. Antes de firmar, quiero revisar juntos el contrato y confirmar cómo se calcula el bono.",
-      "pt": "A avaliação do meu desempenho foi positiva, mas estou há dois anos com o mesmo salário. Por isso proponho uma contraproposta: um aumento de oito por cento, flexibilidade para trabalhar de casa dois dias e uma cláusula de revisão em junho. Antes de assinar, quero revisar juntos o contrato e confirmar como o bônus é calculado.",
-      "hint": "Resuma a avaliação, o problema do salário, a contraoferta e o que você quer revisar antes de assinar.",
-      "explain": "“La evaluación de mi desempeño fue positiva” abre com o resultado; “pero llevo dos años con el mismo salario” traz o problema; “propongo una contraoferta...” apresenta os três pontos; “antes de firmar, quiero revisar...” mostra o próximo passo."
+      "target": "La evaluación de mi desempeño fue positiva, pero llevo dos años con el mismo salario. Por eso propongo una contraoferta: un aumento del ocho por ciento, flexibilidad para trabajar desde casa dos días y una cláusula de revisión en junio. Antes de firmar, quiero que revisemos juntos el contrato y confirmar cómo se calcula el bono.",
+      "pt": "A avaliação do meu desempenho foi positiva, mas estou há dois anos com o mesmo salário. Por isso proponho uma contraproposta: um aumento de oito por cento, flexibilidade para trabalhar de casa dois dias e uma cláusula de revisão em junho. Antes de assinar, quero que revisemos juntos o contrato e quero confirmar como o bônus é calculado.",
+      "hint": "Resuma a avaliação, o problema do salário, a contraproposta e o que você quer revisar antes de assinar.",
+      "explain": "“La evaluación de mi desempeño fue positiva” abre com o resultado; “pero llevo dos años con el mismo salario” traz o problema; “propongo una contraoferta...” apresenta os três pontos; “antes de firmar, quiero que revisemos juntos...” mostra o próximo passo."
     }
   ]
 }

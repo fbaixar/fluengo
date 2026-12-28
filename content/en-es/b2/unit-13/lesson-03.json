@@ -111,7 +111,7 @@
         },
         {
           "speaker": "Óscar",
-          "target": "That sounds fair. Can we pay the cleanup in three parts?",
+          "target": "That sounds fair. Can we pay for the cleanup in three parts?",
           "pt": "Suena justo. ¿Podemos pagar la limpieza en tres partes?"
         },
         {
@@ -157,12 +157,12 @@
     {
       "id": "s06",
       "type": "listen",
-      "target": "La inspectora ambiental informó que la lavandería aceptó asumir la responsabilidad por el agua del arroyo. El concejo municipal dividirá con el negocio el costo del filtro, y la lavandería cubrirá la limpieza en tres pagos. Los vecinos organizarán la jornada de limpieza y una petición para crear conciencia. El dueño firmará la propuesta hoy y pedirá disculpas en la reunión.",
+      "target": "El inspector ambiental informó que la lavandería aceptó asumir la responsabilidad por el agua del arroyo. El concejo municipal dividirá con el negocio el costo del filtro, y la lavandería cubrirá la limpieza en tres pagos. Los vecinos organizarán la jornada de limpieza y una petición para crear conciencia. El dueño firmará la propuesta hoy y pedirá disculpas en la reunión.",
       "prompt": "¿Qué papel le toca a cada parte según el acuerdo?",
       "options": [
         {
           "id": "a",
-          "text": "El concejo divide el costo del filtro con la lavandería; la lavandería paga la limpieza y los vecinos organizan la jornada."
+          "text": "El concejo dividirá el costo del filtro con la lavandería; la lavandería cubrirá la limpieza y los vecinos organizarán la jornada."
         },
         {
           "id": "b",
@@ -174,8 +174,8 @@
         }
       ],
       "answerId": "a",
-      "hint": "Escucha quién paga el filtro, quién paga la limpieza y quién organiza la jornada.",
-      "explain": "El audio dice que el concejo divide el costo del filtro con el negocio, que la lavandería cubre la limpieza en tres pagos y que los vecinos organizan la jornada."
+      "hint": "Escucha cómo se reparte el costo del filtro, quién cubre la limpieza y quién organiza la jornada.",
+      "explain": "El audio dice que el concejo divide el costo del filtro con el negocio, que la lavandería cubrirá la limpieza en tres pagos y que los vecinos organizan la jornada."
     },
     {
       "id": "s07",
@@ -196,7 +196,7 @@
         }
       ],
       "answerId": "a",
-      "hint": "Usa «should» para lo que pides y «can» para la ayuda que ofreces.",
+      "hint": "Fíjate en los verbos: uno suaviza la petición y el otro presenta una posibilidad de ayuda.",
       "explain": "«Should cover» propone que la lavandería pague la limpieza y «can split» presenta la ayuda del concejo."
     },
     {
@@ -225,12 +225,66 @@
       "id": "s09",
       "type": "order",
       "pt": "El concejo municipal puede dividir el costo con el negocio si este invierte en un filtro de agua.",
-      "tokens": ["cost", "a", "the", "business", "invests", "can", "if", "water", "split", "council", "it", "the", "filter", "in", "city", "the", "with"],
-      "answers": [
-        ["the", "city", "council", "can", "split", "the", "cost", "with", "the", "business", "if", "it", "invests", "in", "a", "water", "filter"],
-        ["if", "it", "invests", "in", "a", "water", "filter", "the", "city", "council", "can", "split", "the", "cost", "with", "the", "business"]
+      "tokens": [
+        "cost",
+        "a",
+        "the",
+        "business",
+        "invests",
+        "can",
+        "if",
+        "water",
+        "split",
+        "council",
+        "it",
+        "the",
+        "filter",
+        "in",
+        "city",
+        "the",
+        "with"
       ],
-      "hint": "Empieza con «The city council can» o con «If it invests…»; usa «split the cost with».",
+      "answers": [
+        [
+          "the",
+          "city",
+          "council",
+          "can",
+          "split",
+          "the",
+          "cost",
+          "with",
+          "the",
+          "business",
+          "if",
+          "it",
+          "invests",
+          "in",
+          "a",
+          "water",
+          "filter"
+        ],
+        [
+          "if",
+          "it",
+          "invests",
+          "in",
+          "a",
+          "water",
+          "filter",
+          "the",
+          "city",
+          "council",
+          "can",
+          "split",
+          "the",
+          "cost",
+          "with",
+          "the",
+          "business"
+        ]
+      ],
+      "hint": "La condición puede ir antes o después de la propuesta; si la pones al final, empieza por el concejo.",
       "explain": "«Split the cost with» es dividir el gasto con alguien; la condición va con «if it invests in»."
     },
     {
@@ -268,16 +322,28 @@
       "accepted": [
         "The laundry should take responsibility and cover the cost of the cleanup.",
         "The laundry should take responsibility and cover the cost of the cleaning.",
-        "The laundry should take responsibility and cover the cleanup cost.",
-        "The laundry should take responsibility and cover the costs of the cleanup.",
-        "The laundry should take responsibility and pay for the cleanup.",
-        "The laundry should assume responsibility and cover the cost of the cleanup.",
         "The laundry should take responsibility and cover the cost of the clean-up.",
-        "The laundry ought to take responsibility and cover the cost of the cleanup.",
+        "The laundry should take responsibility and cover the cleanup cost.",
+        "The laundry should take responsibility and cover the cleaning cost.",
+        "The laundry should take responsibility and cover the clean-up cost.",
+        "The laundry should take responsibility and cover the costs of the cleanup.",
+        "The laundry should take responsibility and cover the costs of the cleaning.",
+        "The laundry should take responsibility and cover the costs of the clean-up.",
+        "The laundry should take responsibility and pay for the cleanup.",
         "The laundry should take responsibility and pay for the cleaning.",
-        "The laundry should take responsibility and cover the costs of the cleaning."
+        "The laundry should take responsibility and pay for the clean-up.",
+        "The laundry should assume responsibility and cover the cost of the cleanup.",
+        "The laundry should assume responsibility and cover the cost of the cleaning.",
+        "The laundry should assume responsibility and pay for the cleanup.",
+        "The laundry should assume responsibility and pay for the cleaning.",
+        "The laundry ought to take responsibility and cover the cost of the cleanup.",
+        "The laundry ought to take responsibility and cover the cost of the cleaning.",
+        "The laundry ought to take responsibility and pay for the cleanup.",
+        "The laundry ought to take responsibility and pay for the cleaning.",
+        "The laundry should cover the cost of the cleanup and take responsibility.",
+        "The laundry should pay for the cleanup and take responsibility."
       ],
-      "hint": "Usa «should» + verbo y las expresiones «take responsibility» y «cover the cost».",
+      "hint": "Expresa una recomendación para la lavandería y menciona las dos cosas que debería hacer: responder por el problema y pagar la limpieza.",
       "explain": "«Should take responsibility» es una recomendación y «cover the cost of the cleanup» dice quién paga la limpieza."
     },
     {
