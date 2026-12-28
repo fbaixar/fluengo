@@ -1,0 +1,347 @@
+{
+  "id": "en-es-a1-u10-l04",
+  "unitId": "en-es-a1-u10",
+  "order": 4,
+  "title": "Repaso: la fiesta que cambió",
+  "goal": "Organizar una fiesta, corregir el pedido, confirmar hora y lugar y reagendar.",
+  "minutes": 7,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "en-es-party",
+      "target": "party",
+      "pt": "fiesta",
+      "example": "We're having a party on Saturday.",
+      "examplePt": "Vamos a hacer una fiesta el sábado."
+    },
+    {
+      "id": "en-es-birthday",
+      "target": "birthday",
+      "pt": "cumpleaños",
+      "example": "Happy birthday!",
+      "examplePt": "¡Feliz cumpleaños!"
+    },
+    {
+      "id": "en-es-ill-be-there",
+      "target": "I'll be there",
+      "pt": "allá estaré, ahí estaré",
+      "example": "Don't worry, I'll be there!",
+      "examplePt": "No te preocupes, ¡allá estaré!"
+    },
+    {
+      "id": "en-es-confirm",
+      "target": "confirm",
+      "pt": "confirmar",
+      "example": "Can you confirm the time?",
+      "examplePt": "¿Puedes confirmar la hora?"
+    },
+    {
+      "id": "en-es-how-much-are-they",
+      "target": "How much are they?",
+      "pt": "¿Cuánto cuestan?",
+      "example": "How much are the two juices?",
+      "examplePt": "¿Cuánto cuestan los dos jugos?"
+    },
+    {
+      "id": "en-es-order-item",
+      "target": "order",
+      "pt": "pedido; pedir",
+      "example": "I'd like to order a sandwich and two coffees.",
+      "examplePt": "Quisiera pedir un sándwich y dos cafés."
+    },
+    {
+      "id": "en-es-what-time-does-it-close",
+      "target": "What time does it close?",
+      "pt": "¿A qué hora cierra?",
+      "example": "What time does it close on Saturday?",
+      "examplePt": "¿A qué hora cierra el sábado?"
+    },
+    {
+      "id": "en-es-count-me-in",
+      "target": "Count me in",
+      "pt": "me apunto, cuenta conmigo",
+      "example": "Count me in! I'll be there.",
+      "examplePt": "¡Me apunto! Allá estaré."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Paula",
+          "target": "Hi, Lucía! I'm having a birthday party at my place on Sunday at five. I hope you can come!",
+          "pt": "¡Hola, Lucía! Voy a hacer una fiesta de cumpleaños en mi casa el domingo a las cinco. ¡Espero que puedas venir!"
+        },
+        {
+          "speaker": "Lucía",
+          "target": "I'd love to go! Count me in. Can I bring a friend?",
+          "pt": "¡Me encantaría ir! Me apunto. ¿Puedo traer a una amiga?"
+        },
+        {
+          "speaker": "Paula",
+          "target": "Of course. Wait, I need to pick up the food order first. Let's meet at the coffee shop at three.",
+          "pt": "Claro. Espera, primero necesito recoger el pedido de comida. Nos vemos en la cafetería a las tres."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "Sure. I'll be there at three. What time does it close?",
+          "pt": "Claro. Allá estaré a las tres. ¿A qué hora cierra?"
+        },
+        {
+          "speaker": "Paula",
+          "target": "It closes at six, so we have time.",
+          "pt": "Cierra a las seis, así que tenemos tiempo."
+        },
+        {
+          "speaker": "Empleado",
+          "target": "Here's your order: a fish sandwich and a tea.",
+          "pt": "Aquí está su pedido: un sándwich de pescado y un té."
+        },
+        {
+          "speaker": "Paula",
+          "target": "Excuse me, this is not what I ordered. I ordered a chicken sandwich instead of a fish one, and two juices.",
+          "pt": "Disculpe, esto no es lo que pedí. Pedí un sándwich de pollo en vez de uno de pescado, y dos jugos."
+        },
+        {
+          "speaker": "Empleado",
+          "target": "Sorry, there is a mistake. Here you go. The total is fifteen dollars.",
+          "pt": "Lo siento, hay un error. Aquí tiene. El total es quince dólares."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "Perfect! Let's go to the party.",
+          "pt": "¡Perfecto! Vamos a la fiesta."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "I ordered a chicken sandwich instead of a fish one, and two juices to go.",
+      "prompt": "¿Qué pidió Paula?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sándwich de pescado y dos jugos para llevar."
+        },
+        {
+          "id": "b",
+          "text": "Sándwich de pollo y dos jugos para llevar."
+        },
+        {
+          "id": "c",
+          "text": "Sándwich de pollo y un té para comer aquí."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Escucha de qué es el sándwich y cuántos jugos pide.",
+      "explain": "“Chicken” es pollo, “instead of a fish one” descarta el pescado y “two juices to go” son dos jugos para llevar."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Paula recibe un sándwich de pescado, pero pidió uno de pollo. ¿Qué dice?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Excuse me, this is not what I ordered. I ordered a chicken sandwich instead of a fish one."
+        },
+        {
+          "id": "b",
+          "text": "Here you go. Thank you!"
+        },
+        {
+          "id": "c",
+          "text": "What time does it close?"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Corrige el pedido con calma y di qué sándwich quería.",
+      "explain": "“This is not what I ordered” señala el error e “instead of a fish one” aclara el cambio."
+    },
+    {
+      "id": "s04",
+      "type": "order",
+      "pt": "¿Qué tal el domingo a las cinco?",
+      "tokens": ["Sunday", "five", "how", "at", "about"],
+      "answers": [["how", "about", "Sunday", "at", "five"]],
+      "hint": "Empieza con “How about” y usa “at” para la hora.",
+      "explain": "“How about Sunday at five?” propone el domingo a las cinco."
+    },
+    {
+      "id": "s05",
+      "type": "type",
+      "pt": "Disculpe, esto no es lo que pedí. Pedí un sándwich de pollo en vez de uno de pescado.",
+      "accepted": [
+        "Excuse me, this is not what I ordered. I ordered a chicken sandwich instead of a fish one.",
+        "Excuse me, this is not what I ordered. I ordered a chicken sandwich instead of a fish sandwich.",
+        "Excuse me, this is not what I ordered. I ordered a chicken sandwich instead of fish.",
+        "Excuse me, this is not what I ordered. I ordered a chicken sandwich instead of a fish.",
+        "Excuse me, this is not what I ordered. I ordered the chicken sandwich instead of the fish one.",
+        "Excuse me, this is not what I ordered. I ordered the chicken sandwich instead of a fish one.",
+        "Excuse me, this is not what I ordered. I ordered a chicken sandwich instead of a fish one!"
+      ],
+      "hint": "Usa “This is not what I ordered”, “I ordered” e “instead of”.",
+      "explain": "Corriges el pedido con calma y aclaras qué quieres en vez de lo otro."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Repaso de A1",
+      "body": "Este repaso combina horas y rutinas, comida, pasado, planes con “going to”, invitaciones y cambios, pedidos y servicios. Antes de responder, fíjate en el tiempo verbal y en las palabras que dan la hora, el lugar o la razón."
+    },
+    {
+      "id": "s07",
+      "type": "choose",
+      "prompt": "El pedido debe recogerse antes de las seis. ¿Qué preguntas para confirmar la hora de cierre?",
+      "options": [
+        {
+          "id": "a",
+          "text": "What time does the coffee shop close?"
+        },
+        {
+          "id": "b",
+          "text": "How much are they?"
+        },
+        {
+          "id": "c",
+          "text": "Where is the restroom?"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Pregunta por la hora de cierre del lugar.",
+      "explain": "“What time does the coffee shop close?” pregunta a qué hora cierra la cafetería."
+    },
+    {
+      "id": "s08",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "party",
+          "pt": "fiesta"
+        },
+        {
+          "target": "confirm",
+          "pt": "confirmar"
+        },
+        {
+          "target": "order",
+          "pt": "pedido"
+        },
+        {
+          "target": "receipt",
+          "pt": "recibo"
+        },
+        {
+          "target": "restroom",
+          "pt": "baño"
+        }
+      ],
+      "hint": "Relaciona palabras de distintos temas de A1.",
+      "explain": "El repaso mezcla invitaciones, compras y servicios."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "The party is on Sunday at five at my place, and the coffee shop closes at six.",
+      "prompt": "¿Qué datos confirma la invitación?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fiesta el sábado a las cinco en su casa; la cafetería cierra a las seis."
+        },
+        {
+          "id": "b",
+          "text": "Fiesta el domingo a las seis en la cafetería; la casa cierra a las cinco."
+        },
+        {
+          "id": "c",
+          "text": "Fiesta el domingo a las cinco en su casa; la cafetería cierra a las seis."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Escucha el día de la fiesta y la hora de cierre.",
+      "explain": "“On Sunday at five at my place” es el domingo a las cinco en su casa; “closes at six” es cierra a las seis."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Lucía dice: “I can't on Saturday, but Sunday works for me.” ¿Qué pregunta Paula para confirmar el nuevo plan?",
+      "options": [
+        {
+          "id": "a",
+          "text": "How much are they?"
+        },
+        {
+          "id": "b",
+          "text": "How about Sunday at five?"
+        },
+        {
+          "id": "c",
+          "text": "Is my order ready?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Busca la propuesta con el nuevo día y la hora.",
+      "explain": "“How about Sunday at five?” confirma el nuevo día y la hora del plan."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "La fiesta es el domingo a las cinco en mi casa.",
+      "tokens": ["is", "five", "party", "my", "the", "at", "Sunday", "on", "place", "at"],
+      "answers": [["the", "party", "is", "on", "Sunday", "at", "five", "at", "my", "place"]],
+      "hint": "Empieza con “The party is” y pon día, hora y lugar en orden.",
+      "explain": "“On Sunday” da el día, “at five” la hora y “at my place” el lugar."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Ayer fui al cine y comí un sándwich de pollo.",
+      "accepted": [
+        "Yesterday I went to the movies and had a chicken sandwich.",
+        "Yesterday, I went to the movies and had a chicken sandwich.",
+        "I went to the movies yesterday and had a chicken sandwich.",
+        "I went to the movies and had a chicken sandwich yesterday.",
+        "I went to the movies yesterday and ate a chicken sandwich.",
+        "Yesterday I went to the movies and ate a chicken sandwich.",
+        "Yesterday, I went to the movies and ate a chicken sandwich."
+      ],
+      "hint": "Usa el pasado: “went” y “had”.",
+      "explain": "“Went” es fui y “had” es comí o tomé; así repasas el pasado de la unidad 6."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Hi! I'm having a birthday party at my place on Sunday at five. I hope you can come! Let me know.",
+      "pt": "¡Hola! Voy a hacer una fiesta de cumpleaños en mi casa el domingo a las cinco. ¡Espero que puedas venir! Avísame.",
+      "hint": "Habla con calma: saludo, invitación con día, hora y lugar, y cierre.",
+      "explain": "Envías un convite oral completo y pides que te confirmen."
+    },
+    {
+      "id": "s14",
+      "type": "choose",
+      "prompt": "El pedido cuesta quince dólares y pagas con veinte. ¿Cuánto cambio recibes?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cinco dólares."
+        },
+        {
+          "id": "b",
+          "text": "Quince dólares."
+        },
+        {
+          "id": "c",
+          "text": "Veinte dólares."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Resta el total de lo que entregaste.",
+      "explain": "Veinte menos quince son cinco: recibes cinco dólares de cambio."
+    }
+  ]
+}
