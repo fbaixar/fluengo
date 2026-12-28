@@ -155,7 +155,7 @@ describe('troca de conta e público', () => {
     expect(await screen.findByText(/b@example\.com/)).toBeTruthy();
     expect(screen.queryByText(/a@example\.com/)).toBeNull();
     expect(screen.queryByRole('heading', { name: /Este curso/ })).toBeNull();
-    expect(await screen.findByRole('heading', { name: 'Seu progresso' })).toBeTruthy();
+    expect(await screen.findByRole('heading', { name: 'Tu progreso' })).toBeTruthy();
     expect(localStorage.getItem('fluengo.language')).toBe('es-CO');
     expect(calls.some((url) => url.includes('/api/courses?from=es-CO'))).toBe(true);
     expect(calls.some((url) => url.endsWith('/api/progress?course=en'))).toBe(false);
@@ -166,11 +166,11 @@ describe('troca de conta e público', () => {
     guestStore.setCourse('en');
     vi.stubGlobal('fetch', apiMock());
     open('/entrar');
-    fireEvent.change(await screen.findByLabelText('E-mail'), {
+    fireEvent.change(await screen.findByLabelText('Correo electrónico'), {
       target: { value: 'c@example.com' },
     });
-    fireEvent.change(screen.getByLabelText('Senha'), { target: { value: 'segredo123' } });
-    fireEvent.click(screen.getByRole('button', { name: 'Entrar' }));
+    fireEvent.change(screen.getByLabelText('Contraseña'), { target: { value: 'segredo123' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Iniciar sesión' }));
 
     await waitFor(() => expect(localStorage.getItem('fluengo.user')).toBe('c'));
     await waitFor(() => expect(guestStore.course()).toBeUndefined());

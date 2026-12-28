@@ -131,7 +131,7 @@ describe('primeira visita e destinos', () => {
     expect(screen.getByRole('heading', { name: /Qual idioma/ })).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: /Hablo español/ }));
     expect(
-      await screen.findByRole('heading', { name: 'Um novo idioma começa com um oi.' }),
+      await screen.findByRole('heading', { name: 'Un nuevo idioma empieza con un hola.' }),
     ).toBeTruthy();
     expect(localStorage.getItem('fluengo.language')).toBe('es-CO');
   });
@@ -149,9 +149,9 @@ describe('primeira visita e destinos', () => {
   });
 
   it.each([
-    ['/recuperar-senha/', 'Recuperar senha'],
-    ['/Criar-Conta/', 'Criar conta'],
-    ['/ENTRAR/', 'Entrar'],
+    ['/recuperar-senha/', 'Recuperar contraseña'],
+    ['/Criar-Conta/', 'Crear cuenta'],
+    ['/ENTRAR/', 'Iniciar sesión'],
   ])(
     'conta e senha em %s usam a rota do roteador sem bloquear nem salvar',
     async (path, heading) => {
@@ -208,12 +208,12 @@ describe('lista de cursos por idioma', () => {
       }),
     );
     expect(screen.queryByRole('link', { name: pretty('en') })).toBeNull();
-    expect(screen.getByText('Carregando…')).toBeTruthy();
+    expect(screen.getByText('Cargando…')).toBeTruthy();
     expect(calls).toContain('/api/courses?from=es-CO');
 
     release(json({ courses: [details['en-es'].course, details['pt-BR'].course] }));
-    expect(await screen.findByRole('link', { name: pretty('en-es') })).toBeTruthy();
-    expect(screen.getByRole('link', { name: pretty('pt-BR') })).toBeTruthy();
+    expect(await screen.findByRole('link', { name: 'Inglés' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Portugués de Brasil' })).toBeTruthy();
     expect(screen.queryByRole('link', { name: pretty('en') })).toBeNull();
   });
 });
@@ -256,7 +256,7 @@ describe('troca no perfil', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Trocar' }));
     await waitFor(() => expect(screen.getByTestId('where').textContent).toBe('/idiomas'));
     expect(localStorage.getItem('fluengo.language')).toBe('es-CO');
-    await waitFor(() => expect(screen.getByRole('link', { name: pretty('en-es') })).toBeTruthy());
+    await waitFor(() => expect(screen.getByRole('link', { name: 'Inglés' })).toBeTruthy());
     expect(guestStore.course()).toBe('en');
   });
 });
@@ -371,7 +371,7 @@ describe('WrongAudience em link direto', () => {
     localStorage.setItem('fluengo.language', 'es-CO');
     vi.stubGlobal('fetch', apiMock());
     open('/licao/pt-BR-pre-a1-u01-l01');
-    expect(await screen.findByRole('heading', { name: 'Nova expressão' })).toBeTruthy();
+    expect(await screen.findByRole('heading', { name: 'Nueva expresión' })).toBeTruthy();
     expect(screen.getByTestId('where').textContent).toBe('/curso/pt-BR/licao/pt-BR-pre-a1-u01-l01');
   });
 
@@ -518,7 +518,7 @@ describe('sem conexão com curso em cache', () => {
         newValue: 'es-CO',
       }),
     );
-    expect(await screen.findByRole('heading', { name: 'Você está sem conexão' })).toBeTruthy();
+    expect(await screen.findByRole('heading', { name: 'Estás sin conexión' })).toBeTruthy();
     expect(screen.queryByRole('link', { name: pretty('en') })).toBeNull();
   });
 
@@ -538,7 +538,7 @@ describe('sem conexão com curso em cache', () => {
         newValue: 'es-CO',
       }),
     );
-    expect(await screen.findByRole('link', { name: pretty('en-es') })).toBeTruthy();
+    expect(await screen.findByRole('link', { name: 'Inglés' })).toBeTruthy();
     cleanup();
 
     vi.stubGlobal(
@@ -546,7 +546,7 @@ describe('sem conexão com curso em cache', () => {
       vi.fn(async () => Promise.reject(new TypeError('Failed to fetch'))),
     );
     open('/idiomas');
-    expect(await screen.findByRole('link', { name: pretty('en-es') })).toBeTruthy();
+    expect(await screen.findByRole('link', { name: 'Inglés' })).toBeTruthy();
     localStorage.setItem('fluengo.language', 'pt-BR');
     fireEvent(
       window,
