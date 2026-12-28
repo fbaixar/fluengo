@@ -6,4 +6,5 @@ export const levelName: Record<StorySummary['level'], string> = {
     return copy().preA;
   },
   a1: 'A1',
+  a2: 'A2',
 };

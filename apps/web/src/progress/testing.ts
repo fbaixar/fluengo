@@ -1,6 +1,12 @@
-import type { CourseDetail, CourseId, ProgressResponse, ProgressSummary } from '@fluengo/contracts';
+import type {
+  CourseDetail,
+  CourseId,
+  Level,
+  ProgressResponse,
+  ProgressSummary,
+} from '@fluengo/contracts';
 
-type LessonSeed = { level: 'pre-a1' | 'a1'; unit: number; count: number };
+type LessonSeed = { level: Level; unit: number; count: number };
 
 /** Curso de teste com unidades nos dois níveis, Pré-A1 antes do A1. */
 export function makeDetail(course: CourseId = 'en'): CourseDetail {
@@ -57,7 +63,7 @@ export function makeDetail(course: CourseId = 'en'): CourseDetail {
 export const enDetail = makeDetail('en');
 export const esDetail = makeDetail('es-CO');
 
-const lessonsOf = (detail: CourseDetail, level?: 'pre-a1' | 'a1') =>
+const lessonsOf = (detail: CourseDetail, level?: Level) =>
   detail.units
     .filter((unit) => !level || unit.level === level)
     .flatMap((unit) => unit.lessons.map((lesson) => lesson.id));

@@ -12,6 +12,7 @@ export const levelName: Record<Unit['level'], string> = {
     return copy().preA;
   },
   a1: 'A1',
+  a2: 'A2',
 };
 
 const offsets = [42, -47, 58, -66];

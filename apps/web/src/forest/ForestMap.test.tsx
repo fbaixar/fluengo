@@ -224,6 +224,18 @@ it('dá a cada unidade o cenário do seu ID e um padrão às demais', () => {
   expect(sceneFor('constructor').place).toBe('Clareira da mata');
 });
 
+it('mostra o nível A2 na unidade e no seletor', () => {
+  const detail = courseDetail(1);
+  detail.course.levels = ['pre-a1', 'a1', 'a2'];
+  detail.units[0]!.id = 'en-a2-u01';
+  detail.units[0]!.level = 'a2';
+  open(detail);
+  expect(
+    within(select()).getByRole('option', { name: 'A2 · Unidade 1 · Unidade inventada 1' }),
+  ).toBeTruthy();
+  expect(document.querySelector('.ff-sign small')!.textContent).toContain('A2 · Unidade 1 ·');
+});
+
 it('pausa o que está fora da tela ou com a aba escondida e limpa tudo ao desmontar', () => {
   const removed = vi.spyOn(document, 'removeEventListener');
   const { unmount } = open();

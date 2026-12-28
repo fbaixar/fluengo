@@ -7,6 +7,7 @@ export const levelName: Record<Level, string> = {
     return copy().preA;
   },
   a1: 'A1',
+  a2: 'A2',
 };
 export const courseName: Record<CourseId, string> = {
   get en() {

@@ -50,6 +50,7 @@ const levelName: Record<Level, string> = {
     return copy().preA;
   },
   a1: 'A1',
+  a2: 'A2',
 };
 
 const studyDayLabel = (days: number) => (days === 1 ? copy().diaDeEstudo : copy().diasDeEstudo);
