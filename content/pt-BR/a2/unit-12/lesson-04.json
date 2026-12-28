@@ -1,0 +1,307 @@
+{
+  "id": "pt-BR-a2-u12-l04",
+  "unitId": "pt-BR-a2-u12",
+  "order": 4,
+  "title": "Misión · Pagar la reserva por la aplicación",
+  "goal": "Resuelve una falla de la aplicación para pagar el sinal de una reserva antes del plazo y envía el comprobante.",
+  "minutes": 5,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "pt-BR-v573",
+      "target": "O aplicativo",
+      "pt": "La aplicación",
+      "example": "O aplicativo do banco não está abrindo.",
+      "examplePt": "La aplicación del banco no está abriendo."
+    },
+    {
+      "id": "pt-BR-v575",
+      "target": "A tela travou",
+      "pt": "La pantalla se congeló",
+      "example": "A tela travou na hora de pagar.",
+      "examplePt": "La pantalla se congeló a la hora de pagar."
+    },
+    {
+      "id": "pt-BR-v577",
+      "target": "A internet caiu",
+      "pt": "Se cayó el internet",
+      "example": "A internet caiu no meio do pagamento.",
+      "examplePt": "Se cayó el internet en medio del pago."
+    },
+    {
+      "id": "pt-BR-v579",
+      "target": "Abra o aplicativo",
+      "pt": "Abre la aplicación",
+      "example": "Abra o aplicativo do banco.",
+      "examplePt": "Abre la aplicación del banco."
+    },
+    {
+      "id": "pt-BR-v583",
+      "target": "Reinicie o celular",
+      "pt": "Reinicia el celular",
+      "example": "Reinicie o celular e abra o aplicativo de novo.",
+      "examplePt": "Reinicia el celular y abre la aplicación de nuevo."
+    },
+    {
+      "id": "pt-BR-v585",
+      "target": "Não consigo entrar",
+      "pt": "No puedo entrar",
+      "example": "Não consigo entrar na minha conta.",
+      "examplePt": "No puedo entrar en mi cuenta."
+    },
+    {
+      "id": "pt-BR-v537",
+      "target": "A reserva",
+      "pt": "La reserva",
+      "example": "Fiz uma reserva para três noites na pousada.",
+      "examplePt": "Hice una reserva para tres noches en la posada."
+    },
+    {
+      "id": "pt-BR-v542",
+      "target": "O comprovante",
+      "pt": "El comprobante",
+      "example": "Manda o comprovante da reserva, por favor.",
+      "examplePt": "Manda el comprobante de la reserva, por favor."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Bruno",
+          "target": "Pousada Mar Azul, boa tarde!",
+          "pt": "¡Posada Mar Azul, buenas tardes!"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Boa tarde! Só para confirmar: preciso pagar o sinal da reserva hoje, certo?",
+          "pt": "¡Buenas tardes! Solo para confirmar: ¿necesito pagar el sinal de la reserva hoy, cierto?"
+        },
+        {
+          "speaker": "Bruno",
+          "target": "Isso mesmo, até as seis da tarde. O código de pagamento é 7315.",
+          "pt": "Así es, hasta las seis de la tarde. El código de pago es 7315."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Estou tentando pelo aplicativo do banco, mas a tela travou...",
+          "pt": "Estoy intentando por la aplicación del banco, pero la pantalla se congeló..."
+        },
+        {
+          "speaker": "Bruno",
+          "target": "Caso não funcione, feche o aplicativo e abra de novo. Depois digite a senha.",
+          "pt": "Si no funciona, cierra la aplicación y ábrela de nuevo. Después escribe la contraseña."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Já tentei, mas não consigo entrar. E a internet caiu duas vezes!",
+          "pt": "Ya intenté, pero no puedo entrar. ¡Y se cayó el internet dos veces!"
+        },
+        {
+          "speaker": "Bruno",
+          "target": "Calma! Reinicie o celular e tente mais uma vez. Ainda tem uma hora até as seis.",
+          "pt": "¡Calma! Reinicia el celular e intenta una vez más. Todavía falta una hora para las seis."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Pronto, reiniciei... consegui entrar e paguei! Vou mandar o comprovante por e-mail.",
+          "pt": "Listo, lo reinicié... ¡logré entrar y pagué! Voy a mandar el comprobante por correo electrónico."
+        },
+        {
+          "speaker": "Bruno",
+          "target": "Perfeito! Recebi o comprovante. A reserva está confirmada. Obrigado!",
+          "pt": "¡Perfecto! Recibí el comprobante. La reserva está confirmada. ¡Gracias!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "A reserva",
+      "pt": "La reserva",
+      "note": "Repaso: «a reserva» es la reserva; aquí se confirma pagando un sinal, es decir, un anticipo."
+    },
+    {
+      "id": "s03",
+      "type": "listen",
+      "target": "Preciso pagar o sinal da reserva hoje, até as seis da tarde.",
+      "prompt": "¿Cuál es el plazo para pagar el sinal de la reserva?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hasta las seis de la tarde de hoy."
+        },
+        {
+          "id": "b",
+          "text": "Hasta las ocho de la noche de hoy."
+        },
+        {
+          "id": "c",
+          "text": "Hasta las seis de la mañana de mañana."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha la hora que va después de «até».",
+      "explain": "«Até as seis da tarde» marca el límite hoy a las seis; las otras opciones cambian la hora o el día. Error típico: confundir «seis da tarde» con «seis da manhã»."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "Só para confirmar",
+      "pt": "Solo para confirmar",
+      "note": "Repaso: «só para confirmar» es solo para confirmar; sirve para verificar un dato antes de actuar."
+    },
+    {
+      "id": "s05",
+      "type": "choose",
+      "prompt": "Lívia no puede entrar en la aplicación del banco y ya intentó dos veces. ¿Qué le dice al soporte?",
+      "options": [
+        {
+          "id": "a",
+          "text": "O aplicativo está ótimo, obrigada."
+        },
+        {
+          "id": "b",
+          "text": "Tenho um problema: a tela travou e não consigo entrar. Já tentei duas vezes."
+        },
+        {
+          "id": "c",
+          "text": "A internet está boa e a reserva está paga."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Busca la frase que describe la falla y los intentos.",
+      "explain": "La opción b describe qué falló y que ya intentó; las otras dos dicen lo contrario. Error típico: escribir «não consigo entrar» sin mencionar la pantalla ni los intentos previos."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Reinicie o celular",
+      "pt": "Reinicia el celular",
+      "note": "Repaso: «reinicie o celular» es reinicia el celular; se usa cuando la aplicación sigue fallando."
+    },
+    {
+      "id": "s07",
+      "type": "order",
+      "pt": "Abre la aplicación y escribe la contraseña.",
+      "tokens": [
+        "a",
+        "digite",
+        "Abra",
+        "senha",
+        "e",
+        "aplicativo",
+        "o"
+      ],
+      "answers": [
+        [
+          "Abra",
+          "o",
+          "aplicativo",
+          "e",
+          "digite",
+          "a",
+          "senha"
+        ]
+      ],
+      "hint": "Empieza con «Abra o aplicativo» y termina con «a senha».",
+      "explain": "«Abra o aplicativo e digite a senha» es abre la aplicación y escribe la contraseña; los verbos quedan en imperativo."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "Abra o aplicativo",
+      "pt": "Abre la aplicación",
+      "note": "Repaso: «abra o aplicativo» es abre la aplicación; es el primer paso para resolver la falla."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "¿Qué paso del soporte resuelve el problema cuando la aplicación no abre?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reiniciar el celular y abrir la aplicación de nuevo."
+        },
+        {
+          "id": "b",
+          "text": "Pagar el sinal sin comprobante."
+        },
+        {
+          "id": "c",
+          "text": "Cambiar la reserva para otro día."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Busca el paso técnico que ya practicaste en la lección anterior.",
+      "explain": "Reiniciar el celular y volver a abrir la aplicación es el paso técnico; pagar sin comprobante o cambiar la reserva no resuelve la falla. Error típico: confundir «reiniciar» (apagar y encender) con «desligar» (apagar solamente)."
+    },
+    {
+      "id": "s10",
+      "type": "teach",
+      "target": "O comprovante",
+      "pt": "El comprobante",
+      "note": "Repaso: «comprovante» es el comprobante que confirma el pago o la reserva."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "Escribe en portugués: «No puedo entrar en la aplicación».",
+      "accepted": [
+        "Não consigo entrar no aplicativo.",
+        "Não consigo entrar no app.",
+        "Não consigo entrar na aplicação.",
+        "Eu não consigo entrar no aplicativo.",
+        "Eu não consigo entrar no app.",
+        "Eu não consigo entrar na aplicação."
+      ],
+      "hint": "Empieza con «não consigo entrar» y termina con «no aplicativo».",
+      "explain": "«Não consigo entrar no aplicativo» es no puedo entrar en la aplicación; en Brasil también se dice «no app». Error típico: decir «não posso entrar», que suena a prohibición y no a dificultad técnica."
+    },
+    {
+      "id": "s12",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "A reserva",
+          "pt": "La reserva"
+        },
+        {
+          "target": "O comprovante",
+          "pt": "El comprobante"
+        },
+        {
+          "target": "O aplicativo",
+          "pt": "La aplicación"
+        },
+        {
+          "target": "A tela travou",
+          "pt": "La pantalla se congeló"
+        },
+        {
+          "target": "Não consigo entrar",
+          "pt": "No puedo entrar"
+        }
+      ],
+      "hint": "Relaciona cada expresión con su significado en español.",
+      "explain": "«A reserva» es la reserva y «o comprovante» es el comprobante; «a tela travou» es la pantalla se congeló y «não consigo entrar» es no puedo entrar."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Só para confirmar: não consigo entrar no aplicativo, a tela travou e a internet caiu. Pode me ajudar?",
+      "pt": "Solo para confirmar: no puedo entrar en la aplicación, la pantalla se congeló y se cayó el internet. ¿Puedes ayudarme?",
+      "hint": "Haz nasal la primera sílaba de «confirmar» y la de «consigo».",
+      "explain": "En «confirmar» y «consigo» las sílabas «con» salen nasales; «não» termina en diptongo nasal."
+    },
+    {
+      "id": "s14",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Repaso: fallas digitales y reserva",
+      "body": "Para una falla: «não consigo entrar», «a tela travou», «a internet caiu», «já tentei várias vezes». Pasos: «abra o aplicativo», «digite a senha», «reinicie o celular». Para la reserva: «só para confirmar», «o comprovante», «pagar o sinal até as seis»."
+    }
+  ]
+}
