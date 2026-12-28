@@ -1,6 +1,7 @@
 import type { CourseId } from '@fluengo/contracts';
 import { useRef, useState, type ComponentType, type FocusEvent } from 'react';
 import { Link } from 'react-router';
+import { Tree } from '../forest/Landscape.tsx';
 import { PauseButton } from '../living/PauseButton.tsx';
 import { useHiddenTab, useInView } from '../living/useAmbient.ts';
 import { Flui, type Pose } from '../ui/Flui.tsx';
@@ -8,7 +9,7 @@ import { Icon } from '../ui/Icon.tsx';
 import { reducedMotion } from '../ui/motion.ts';
 import './practice.css';
 
-type Kind = 'review' | 'pairs' | 'level';
+type Kind = 'review' | 'pairs' | 'level' | 'chat';
 type Reaction = 'focus' | 'touch';
 
 interface Spot {
@@ -19,13 +20,23 @@ interface Spot {
   pose: Pose;
   focus: string;
   touch: string;
-  icon: 'praticar' | 'voz' | 'trilha';
+  icon: 'praticar' | 'voz' | 'trilha' | 'historia';
+}
+
+/** Ponto extra opcional (por exemplo, "Conversar com o Flui" vindo de outro PR). */
+export interface PracticeExtraSpot {
+  to: string;
+  title: string;
+  text: string;
+  pose?: Pose;
+  focus?: string;
+  touch?: string;
 }
 
 const DEFAULT_MESSAGE = 'Oi! Escolha um lugar da floresta para praticar.';
 
-function spotsFor(course: CourseId): Spot[] {
-  return [
+function spotsFor(course: CourseId, extraSpot?: PracticeExtraSpot): Spot[] {
+  const base: Spot[] = [
     {
       id: 'review',
       to: '/praticar/revisao',
@@ -55,6 +66,20 @@ function spotsFor(course: CourseId): Spot[] {
       focus: 'Quer descobrir por onde começar?',
       touch: 'Pronto para descobrir seu nível?',
       icon: 'trilha',
+    },
+  ];
+  if (!extraSpot) return base;
+  return [
+    ...base,
+    {
+      id: 'chat',
+      to: extraSpot.to,
+      title: extraSpot.title,
+      text: extraSpot.text,
+      pose: extraSpot.pose ?? 'acenando',
+      focus: extraSpot.focus ?? 'Vamos conversar um pouco?',
+      touch: extraSpot.touch ?? 'Vamos conversar!',
+      icon: 'historia',
     },
   ];
 }
@@ -167,10 +192,62 @@ function LevelArt() {
   );
 }
 
+function ChatArt() {
+  return (
+    <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+      <circle cx="32" cy="34" r="24" fill="var(--lp-art-bg)" />
+      <g className="lp-chat-bubble lp-chat-bubble--a">
+        <rect
+          x="10"
+          y="18"
+          width="24"
+          height="17"
+          rx="7"
+          fill="#fff"
+          stroke="#001443"
+          strokeWidth="2.5"
+        />
+        <path
+          d="M17 35l-2 6 8-6Z"
+          fill="#fff"
+          stroke="#001443"
+          strokeWidth="2.5"
+          strokeLinejoin="round"
+        />
+        <circle cx="17" cy="26.5" r="1.8" fill="#001443" />
+        <circle cx="23" cy="26.5" r="1.8" fill="#001443" />
+        <circle cx="29" cy="26.5" r="1.8" fill="#001443" />
+      </g>
+      <g className="lp-chat-bubble lp-chat-bubble--b">
+        <rect
+          x="29"
+          y="31"
+          width="24"
+          height="17"
+          rx="7"
+          fill="#0cf3cf"
+          stroke="#001443"
+          strokeWidth="2.5"
+        />
+        <path
+          d="M47 48l2 6-8-6Z"
+          fill="#0cf3cf"
+          stroke="#001443"
+          strokeWidth="2.5"
+          strokeLinejoin="round"
+        />
+        <path d="M37 40h10M37 44h6" stroke="#001443" strokeWidth="2.2" strokeLinecap="round" />
+      </g>
+      <path d="M49 14l2 4 4 2-4 2-2 4-2-4-4-2 4-2Z" fill="#ffd400" />
+    </svg>
+  );
+}
+
 const arts: Record<Kind, ComponentType> = {
   review: ReviewArt,
   pairs: PairsArt,
   level: LevelArt,
+  chat: ChatArt,
 };
 
 function Backdrop() {
@@ -182,9 +259,22 @@ function Backdrop() {
       aria-hidden="true"
       focusable="false"
     >
-      <g className="lp-sun">
-        <circle cx="430" cy="98" r="38" fill="#fff4a8" />
-        <circle cx="430" cy="98" r="25" fill="#fffbe0" opacity=".7" />
+      <g className="lp-orbit">
+        <g className="lp-sun">
+          <circle cx="430" cy="98" r="38" fill="#fff4a8" />
+          <circle cx="430" cy="98" r="25" fill="#fffbe0" opacity=".7" />
+        </g>
+        <g className="lp-moon">
+          <path d="M442 64a36 36 0 1 0 18 66a29 29 0 0 1-18-66Z" fill="#fff4b8" />
+          <circle cx="406" cy="74" r="3" fill="#fff" opacity=".85" />
+          <circle cx="470" cy="128" r="2.4" fill="#fff" opacity=".7" />
+        </g>
+      </g>
+      <g className="lp-stars" fill="#fff">
+        <circle cx="358" cy="66" r="2" />
+        <circle cx="486" cy="58" r="1.6" />
+        <circle cx="512" cy="112" r="1.8" />
+        <circle cx="370" cy="130" r="1.4" />
       </g>
       <g className="lp-clouds" fill="#fff" opacity=".5">
         <path d="M164 96q9-20 31-14q11-16 31-4q20 2 20 18H164Z" />
@@ -193,60 +283,35 @@ function Backdrop() {
       <path fill="var(--lp-hill-far)" d="M0 172Q118 94 250 146T520 118T640 150V460H0Z" />
       <path fill="var(--lp-hill-near)" d="M0 254Q160 190 320 246T640 228V460H0Z" />
       <path fill="var(--lp-ground)" d="M0 334Q180 280 340 332T640 310V460H0Z" />
+      <g className="lp-road">
+        <path
+          d="M334 96C308 128 274 156 282 190C290 218 330 232 340 256C352 280 350 304 320 328C288 354 232 374 244 408C252 436 286 448 296 474L346 474C336 444 298 430 290 404C286 376 344 352 366 324C386 298 362 272 350 250C338 226 302 210 300 188C298 166 330 146 346 96Z"
+          fill="#ffdb94"
+          stroke="#935a39"
+          strokeWidth="3"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M340 96C319 130 290 158 292 190C294 214 336 232 346 254C358 280 354 302 330 326C300 354 252 376 266 406C276 432 308 446 320 474"
+          fill="none"
+          stroke="#c38959"
+          strokeWidth="2.6"
+          strokeDasharray="5 13"
+          strokeLinecap="round"
+          opacity=".85"
+        />
+      </g>
+      {/* O morro passa na frente do começo da estrada, que some atrás dele. */}
       <path
-        className="lp-trail"
-        d="M330 118C250 184 420 242 332 312S238 408 320 470"
-        fill="none"
-        stroke="#ffdb94"
-        strokeWidth="28"
-        strokeLinecap="round"
-        opacity=".85"
-      />
-      <path
-        className="lp-trail"
-        d="M330 118C250 184 420 242 332 312S238 408 320 470"
-        fill="none"
-        stroke="#c38959"
-        strokeWidth="3"
-        strokeDasharray="6 14"
-        strokeLinecap="round"
-        opacity=".7"
+        className="lp-crest"
+        fill="var(--lp-hill-far)"
+        d="M120 160Q168 74 250 74Q338 74 402 114Q442 146 490 142Q440 178 352 174Q256 170 120 160Z"
       />
       <g className="lp-trees">
-        <g transform="translate(116 356) scale(.9)">
-          <path d="M-8 0Q2-52-6-112H5Q14-40 8 0" fill="var(--lp-trunk)" />
-          <path
-            d="M0-108Q26-86 36-38L24-40Q50-16 50 10Q2 54-50 10Q-46-16-24-40L-36-38Q-26-86 0-108Z"
-            fill="var(--lp-tree-1)"
-          />
-          <path d="M0-108Q22-88 29-44Q4-24-33-38Q-24-82 0-108Z" fill="var(--lp-tree-2)" />
-          <path d="M0-108Q-8-92-10-74L-26-66Q-16-92 0-108Z" fill="var(--lp-tree-3)" />
-        </g>
-        <g transform="translate(548 342) scale(1.02)">
-          <path d="M-8 0Q2-52-6-112H5Q14-40 8 0" fill="var(--lp-trunk)" />
-          <path
-            d="M0-108Q26-86 36-38L24-40Q50-16 50 10Q2 54-50 10Q-46-16-24-40L-36-38Q-26-86 0-108Z"
-            fill="var(--lp-tree-1)"
-          />
-          <path d="M0-108Q22-88 29-44Q4-24-33-38Q-24-82 0-108Z" fill="var(--lp-tree-2)" />
-          <path d="M0-108Q-8-92-10-74L-26-66Q-16-92 0-108Z" fill="var(--lp-tree-3)" />
-        </g>
-        <g transform="translate(70 430) scale(.56)">
-          <path d="M-8 0Q2-52-6-112H5Q14-40 8 0" fill="var(--lp-trunk)" />
-          <path
-            d="M0-108Q26-86 36-38L24-40Q50-16 50 10Q2 54-50 10Q-46-16-24-40L-36-38Q-26-86 0-108Z"
-            fill="var(--lp-tree-1)"
-          />
-          <path d="M0-108Q22-88 29-44Q4-24-33-38Q-24-82 0-108Z" fill="var(--lp-tree-2)" />
-        </g>
-        <g transform="translate(588 426) scale(.6)">
-          <path d="M-8 0Q2-52-6-112H5Q14-40 8 0" fill="var(--lp-trunk)" />
-          <path
-            d="M0-108Q26-86 36-38L24-40Q50-16 50 10Q2 54-50 10Q-46-16-24-40L-36-38Q-26-86 0-108Z"
-            fill="var(--lp-tree-1)"
-          />
-          <path d="M0-108Q22-88 29-44Q4-24-33-38Q-24-82 0-108Z" fill="var(--lp-tree-2)" />
-        </g>
+        <Tree x={116} y={366} s={0.95} palm={false} className="lp-tree" />
+        <Tree x={542} y={354} s={1.04} palm={false} className="lp-tree" />
+        <Tree x={70} y={426} s={0.56} palm={false} className="lp-tree" />
+        <Tree x={588} y={422} s={0.6} palm={false} className="lp-tree" />
       </g>
       <g className="lp-fore" fill="var(--lp-leaf)" opacity=".9">
         <path d="M-20 464Q10 390 62 374Q52 418 36 438Q66 414 98 424Q66 464 22 466Z" />
@@ -262,9 +327,11 @@ export interface PracticeSceneProps {
   course: CourseId;
   /** Itens da fila de revisão de hoje, já vindos da fonte do curso. */
   due?: number;
+  /** Quarto ponto opcional, como "Conversar com o Flui"; sem ele, a clareira fica com três. */
+  extraSpot?: PracticeExtraSpot | undefined;
 }
 
-export function PracticeScene({ course, due = 0 }: PracticeSceneProps) {
+export function PracticeScene({ course, due = 0, extraSpot }: PracticeSceneProps) {
   const [paused, setPaused] = useState(false);
   const [pose, setPose] = useState<Pose>('acenando');
   const [message, setMessage] = useState(DEFAULT_MESSAGE);
@@ -274,7 +341,7 @@ export function PracticeScene({ course, due = 0 }: PracticeSceneProps) {
   const lastReaction = useRef({ key: '', at: 0 });
   const { ref: sceneRef, near } = useInView<HTMLElement>();
   const hidden = useHiddenTab();
-  const spots = spotsFor(course);
+  const spots = spotsFor(course, extraSpot);
 
   const moveFlui = (reaction: Reaction) => {
     if (paused || reducedMotion() || document.hidden) return;
@@ -331,6 +398,7 @@ export function PracticeScene({ course, due = 0 }: PracticeSceneProps) {
     <section
       ref={sceneRef}
       className={classes}
+      data-slots={spots.length}
       data-near={near ? '' : undefined}
       data-hidden={hidden ? '' : undefined}
       aria-label="Clareira de prática na floresta"
@@ -359,7 +427,7 @@ export function PracticeScene({ course, due = 0 }: PracticeSceneProps) {
         </p>
       )}
 
-      <ul className="lp-spots" aria-label="Lugares para praticar">
+      <ul className="lp-spots" data-slots={spots.length} aria-label="Lugares para praticar">
         {spots.map((spot) => {
           const Art = arts[spot.id];
           return (

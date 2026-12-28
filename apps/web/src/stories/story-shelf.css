@@ -140,6 +140,7 @@
 .sc-clouds,
 .sc-orbit,
 .sc-motif,
+.sc-extra__inner,
 .sc-fore,
 .sc-steam,
 .sc-flicker,
@@ -168,6 +169,10 @@
   }
   .st-shelf__item[data-near] .sc-motif {
     animation: sc-bob 4.2s ease-in-out infinite alternate;
+    animation-delay: var(--sc-delay, 0s);
+  }
+  .st-shelf__item[data-near] .sc-extra__inner {
+    animation: sc-bob 5s ease-in-out infinite alternate-reverse;
     animation-delay: var(--sc-delay, 0s);
   }
   .st-shelf__item[data-near] .sc-fore {

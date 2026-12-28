@@ -43,8 +43,22 @@
   left: 0;
   z-index: 0;
   width: 100%;
-  height: 78%;
+  height: 88%;
   pointer-events: none;
+}
+.lp-moon,
+.lp-stars {
+  display: none;
+}
+:root[data-theme='dark'] .lp-sun {
+  display: none;
+}
+:root[data-theme='dark'] .lp-moon,
+:root[data-theme='dark'] .lp-stars {
+  display: inline;
+}
+:root[data-theme='dark'] .lp-clouds {
+  opacity: 0.24;
 }
 .lp-scene > :not(.lp-land) {
   position: relative;
@@ -88,14 +102,15 @@
 .lp-bubble::after {
   content: '';
   position: absolute;
-  bottom: -8px;
-  left: 10px;
+  top: 50%;
+  left: -8px;
   width: 12px;
   height: 12px;
-  border-right: 2px solid var(--navy);
+  border-left: 2px solid var(--navy);
   border-bottom: 2px solid var(--navy);
+  border-radius: 0 0 0 2px;
   background: #fff;
-  transform: rotate(45deg);
+  transform: translateY(-50%) rotate(45deg);
 }
 .lp-pause {
   align-self: flex-start;
@@ -144,6 +159,15 @@
 .lp-spot-item--level {
   justify-content: flex-start;
   padding-left: 12px;
+}
+.lp-spot-item--chat {
+  justify-content: flex-end;
+}
+.lp-spots[data-slots='4'] {
+  gap: 10px;
+}
+.lp-spots[data-slots='4'] .lp-spot {
+  min-height: 76px;
 }
 .lp-spot {
   display: flex;
@@ -279,6 +303,11 @@
     transform: scale(1.04);
   }
 }
+@keyframes lp-chat {
+  50% {
+    transform: translateY(-2px);
+  }
+}
 @keyframes lp-sway {
   50% {
     transform: rotate(2deg);
@@ -336,9 +365,14 @@
 .lp-pair,
 .lp-level-flag,
 .lp-level-star,
+.lp-chat-bubble,
+.lp-orbit,
 .lp-clouds,
 .lp-fore {
   transform-box: fill-box;
+  transform-origin: center;
+}
+.lp-chat-bubble--b {
   transform-origin: center;
 }
 .lp-review-lantern {
@@ -360,8 +394,17 @@
   .lp-scene[data-near] .lp-clouds {
     animation: lp-cloud 16s ease-in-out infinite alternate;
   }
-  .lp-scene[data-near] .lp-sun {
+  .lp-scene[data-near] .lp-orbit {
     animation: lp-sun 6s ease-in-out infinite alternate;
+  }
+  .lp-scene[data-near] .lp-chat-bubble--a {
+    animation: lp-chat 2.6s ease-in-out infinite alternate;
+  }
+  .lp-scene[data-near] .lp-chat-bubble--b {
+    animation: lp-chat 2.6s ease-in-out infinite alternate-reverse;
+  }
+  .lp-scene[data-near] .lp-moon {
+    animation: lp-glow 4.2s ease-in-out infinite alternate;
   }
   .lp-scene[data-near] .lp-fore {
     animation: lp-sway 5s ease-in-out infinite alternate;
@@ -442,6 +485,12 @@
   }
   .lp-spots {
     gap: 18px;
+  }
+  .lp-spots[data-slots='4'] {
+    gap: 12px;
+  }
+  .lp-scene[data-slots='4'] {
+    min-height: 620px;
   }
 }
 @media (max-width: 380px) {

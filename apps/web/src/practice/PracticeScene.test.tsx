@@ -73,6 +73,47 @@ describe('Praticar como lugar da floresta', () => {
     expect(scene().querySelector('.lp-art--review')).toBeTruthy();
     expect(scene().querySelector('.lp-art--pairs')).toBeTruthy();
     expect(scene().querySelector('.lp-art--level')).toBeTruthy();
+    expect(scene().dataset.slots).toBe('3');
+  });
+
+  it('usa a árvore da trilha, o morro na frente da estrada e lua no escuro', () => {
+    view(<PracticeScene course="en" due={0} />);
+    const trees = scene().querySelectorAll('.lp-tree');
+    expect(trees).toHaveLength(4);
+    expect(trees[0]!.querySelector('path')!.getAttribute('d')).toContain('Q3-50-6-115');
+    expect(scene().querySelector('.lp-crest')).toBeTruthy();
+    expect(scene().querySelector('.lp-road')).toBeTruthy();
+    expect(scene().querySelector('.lp-sun')).toBeTruthy();
+    expect(scene().querySelector('.lp-moon')).toBeTruthy();
+  });
+
+  it('aceita um quarto ponto opcional, como o Flui, sem mudar os três atuais', () => {
+    view(
+      <PracticeScene
+        course="en"
+        due={0}
+        extraSpot={{
+          to: '/praticar/conversa',
+          title: 'Conversar com o Flui',
+          text: 'Uma conversa curta para praticar.',
+        }}
+      />,
+    );
+    const links = screen.getAllByRole('link');
+    expect(links).toHaveLength(4);
+    expect(links.slice(0, 3).map((link) => link.dataset.kind)).toEqual([
+      'review',
+      'pairs',
+      'level',
+    ]);
+    expect(links[3]!.getAttribute('href')).toBe('/praticar/conversa');
+    expect(links[3]!.textContent).toContain('Conversar com o Flui');
+    expect(links[3]!.dataset.kind).toBe('chat');
+    expect(scene().dataset.slots).toBe('4');
+    expect(scene().querySelectorAll('.lp-spot-item')).toHaveLength(4);
+    expect(scene().querySelector('.lp-art--chat')).toBeTruthy();
+    fireEvent.focus(links[3]!);
+    expect(bubble()).toContain('conversar');
   });
 
   it('mostra a revisão vencendo quando há itens, sem mostrar zero', () => {

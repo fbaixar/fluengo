@@ -4,7 +4,7 @@ import { act, cleanup, fireEvent, render, screen, within } from '@testing-librar
 import { MemoryRouter } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { StoryList } from './StoryList.tsx';
-import { coverSceneFor } from './StoryCover.tsx';
+import { StoryCover, coverSceneFor } from './StoryCover.tsx';
 import { markStoryOpened, markStoryRead, storyState } from './reading.ts';
 
 class Observer {
@@ -82,8 +82,13 @@ describe('estante viva de histórias', () => {
     for (const cover of covers) {
       expect(cover.querySelector('.sc-clouds')).toBeTruthy();
       expect(cover.querySelector('.sc-motif')).toBeTruthy();
+      expect(cover.querySelector('.sc-place')).toBeTruthy();
+      expect(cover.querySelector('.sc-extra')).toBeTruthy();
       expect(cover.querySelector('.sc-fore')).toBeTruthy();
     }
+  });
+
+  it('dá capa própria às 40 histórias, com lugar, segundo elemento e árvore da trilha', () => {
     const ids = [
       'en-story-a-cat-with-three-names',
       'en-story-across-from-the-pharmacy',
@@ -105,9 +110,64 @@ describe('estante viva de histórias', () => {
       'es-CO-story-primera-fila',
       'es-CO-story-un-tinto-por-favor',
       'es-CO-story-una-cama-libre',
+      // Conteúdo que vai entrar dos PRs de en-es e pt-BR, lido só pelos ids.
+      'en-es-story-a-cat-with-three-names',
+      'en-es-story-across-from-the-pharmacy',
+      'en-es-story-good-night-samira',
+      'en-es-story-i-can-swim-very-well',
+      'en-es-story-just-a-coffee',
+      'en-es-story-rice-beans-and-tea',
+      'en-es-story-the-elevator',
+      'en-es-story-the-perfect-jacket',
+      'en-es-story-twelve-candles-please',
+      'en-es-story-where-is-my-key',
+      'pt-BR-story-a-consulta-e-amanha',
+      'pt-BR-story-a-conta-do-polvo',
+      'pt-BR-story-a-linha-certa',
+      'pt-BR-story-a-praia-e-o-cinema',
+      'pt-BR-story-a-receita-na-encomenda',
+      'pt-BR-story-o-barulho-do-carro',
+      'pt-BR-story-o-cracha-trocado',
+      'pt-BR-story-o-exame-na-pasta',
+      'pt-BR-story-o-prazo-e-a-prova',
+      'pt-BR-story-o-vaso-de-suco',
     ];
-    const scenes = ids.map((id) => coverSceneFor(id).key);
-    expect(new Set(scenes).size).toBe(ids.length);
+    const scenes = ids.map((id) => coverSceneFor(id));
+    expect(ids).toHaveLength(40);
+    expect(new Set(scenes.map((scene) => scene.key)).size).toBe(ids.length);
+    for (const scene of scenes) {
+      expect(scene.key).not.toBe('capa-padrao');
+      expect(scene.place).toBeTruthy();
+      expect(scene.extra).toBeTruthy();
+    }
+    const { container } = render(<StoryCover storyId="en-story-a-cat-with-three-names" />);
+    expect(container.querySelector('.sc-place')).toBeTruthy();
+    expect(container.querySelector('.sc-extra')).toBeTruthy();
+    expect(container.querySelector('.sc-tree path')?.getAttribute('d')).toContain('Q3-50-6-115');
+    cleanup();
+  });
+
+  it('uma história sem capa cadastrada recebe a capa padrão sem quebrar', () => {
+    const fallback = coverSceneFor('pt-BR-story-ainda-sem-capa');
+    expect(fallback.key).toBe('capa-padrao');
+    expect(coverSceneFor('curso-desconhecido-story-x').key).toBe('capa-padrao');
+    const { container } = render(<StoryCover storyId="pt-BR-story-ainda-sem-capa" />);
+    const cover = container.querySelector('.st-cover')!;
+    expect(cover.getAttribute('data-scene')).toBe('capa-padrao');
+    expect(cover.querySelector('.sc-place')).toBeTruthy();
+    expect(cover.querySelector('.sc-extra')).toBeTruthy();
+    expect(cover.querySelector('.sc-motif')).toBeTruthy();
+    cleanup();
+    const unknown = summary(
+      'pt-BR-story-ainda-sem-capa',
+      'a1',
+      'Ainda sem capa',
+      'Ainda sem capa',
+      3,
+    );
+    view([unknown]);
+    expect(cards()).toHaveLength(1);
+    expect(cards()[0]!.querySelector('.st-cover')!.getAttribute('data-scene')).toBe('capa-padrao');
   });
 
   it('mantém ordem, nível, minutos e textos, e abre pelo id', () => {
