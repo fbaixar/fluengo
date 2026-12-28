@@ -79,7 +79,7 @@ class ParityTest {
         for (item in root.getValue("grades").jsonArray.map { it.jsonObject }) {
             val step = Cases.read(Step.serializer(), item.getValue("step"))
             val answer = Cases.read(Answer.serializer(), item.getValue("answer"))
-            assertEquals(item.toString(), item.text("result"), gradeStep(step, answer).wire)
+            assertEquals(item.toString(), item.text("result"), gradeStep(step, answer, item.text("course")).wire)
         }
     }
 
