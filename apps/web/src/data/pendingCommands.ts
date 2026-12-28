@@ -7,7 +7,12 @@ import { uuid } from '../storage/guest.ts';
 const prefix = 'fluengo.command.';
 type Command = { eventId: string; occurredAt: string };
 /** Com estes códigos o pedido não foi decidido. */
-const undecided: ErrorCode[] = ['INTERNAL_ERROR', 'RATE_LIMITED', 'UNAUTHENTICATED'];
+const undecided: ErrorCode[] = [
+  'INTERNAL_ERROR',
+  'RATE_LIMITED',
+  'UNAUTHENTICATED',
+  'ACCOUNT_CHANGED',
+];
 const answered = (error: unknown) =>
   error instanceof ApiFailure && !!error.code && !undecided.includes(error.code);
 
@@ -48,7 +53,7 @@ export function pendingCommands(userId: string, storage: Storage | undefined) {
   async function once<T extends object>(
     slot: string,
     args: T,
-    send: (body: T & Command) => Promise<unknown>,
+    send: (body: T & Command, owner: string) => Promise<unknown>,
   ) {
     const key = keyOf(slot);
     let body: (T & Command) | undefined;
@@ -61,7 +66,7 @@ export function pendingCommands(userId: string, storage: Storage | undefined) {
     body ??= { ...args, eventId: uuid(), occurredAt: new Date().toISOString() };
     write(key, JSON.stringify({ args: JSON.stringify(args), body }));
     try {
-      await send(body);
+      await send(body, userId);
     } catch (error) {
       if (answered(error)) drop(key);
       throw error;

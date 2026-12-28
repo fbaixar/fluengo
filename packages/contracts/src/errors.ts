@@ -25,6 +25,7 @@ export const errorCodeSchema = z.enum([
   'NAME_REFUSED',
   // Função desligada ou IA fora do ar (chamada de voz).
   'UNAVAILABLE',
+  'ACCOUNT_CHANGED',
 ]);
 
 export const apiErrorSchema = z.strictObject({

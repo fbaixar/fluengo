@@ -1,3 +1,4 @@
+import { Downloads } from '../offline/Downloads.tsx';
 import type { CourseDetail } from '@fluengo/contracts';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import './forest.css';
@@ -175,6 +176,7 @@ function Trail({
           ))}
         </select>
       </div>
+      <Downloads unit={units.find((unit) => unit.id === selected)} course={detail.course.id} />
       {!current && (
         <p className="ff-note" role="status">
           Trilha completa! Toque em uma lição para praticar de novo.

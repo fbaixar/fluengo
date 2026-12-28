@@ -211,8 +211,8 @@ describe('conta: usa a API', () => {
     const { store, source } = account(api as unknown as Partial<Api>);
     await source.buy('item');
     await source.rename('Bia');
-    expect(api.buy).toHaveBeenCalledWith(expect.objectContaining({ itemId: 'item' }));
-    expect(api.fluiName).toHaveBeenCalledWith(expect.objectContaining({ name: 'Bia' }));
+    expect(api.buy).toHaveBeenCalledWith(expect.objectContaining({ itemId: 'item' }), 'u1');
+    expect(api.fluiName).toHaveBeenCalledWith(expect.objectContaining({ name: 'Bia' }), 'u1');
     expect(store.syncBatches()).toEqual([]);
   });
 

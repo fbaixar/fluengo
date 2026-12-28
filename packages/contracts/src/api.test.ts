@@ -9,6 +9,7 @@ import {
   codeRequestedResponseSchema,
   coursesQuerySchema,
   deviceHeader,
+  expectedUserHeader,
   errorCodeSchema,
   lessonCompletedRequestSchema,
   lessonResponseSchema,
@@ -240,6 +241,9 @@ describe('contratos da API', () => {
     expect(coursesQuerySchema.safeParse({ from: 'pt-BR', extra: 'x' }).success).toBe(false);
   });
 
+  it('define o cabeçalho da conta esperada', () => {
+    expect(expectedUserHeader).toBe('x-fluengo-expected-user');
+  });
   it('mantém os códigos de erro estáveis', () => {
     expect(errorCodeSchema.options).toEqual([
       'VALIDATION_FAILED',
@@ -262,6 +266,7 @@ describe('contratos da API', () => {
       'WRONG_CATEGORY',
       'NAME_REFUSED',
       'UNAVAILABLE',
+      'ACCOUNT_CHANGED',
     ]);
     const error = { error: { code: 'NOT_FOUND', message: 'Lição não encontrada.' } };
     expect(apiErrorSchema.parse(error)).toEqual(error);

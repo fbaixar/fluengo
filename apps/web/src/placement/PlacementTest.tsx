@@ -2,7 +2,7 @@
 import { type CourseDetail, type PlacementAnswerRequest } from '@fluengo/contracts';
 import { learningConfig } from '@fluengo/learning';
 import { useRef, useState } from 'react';
-import flui from '../../../../design/assets/flui-pensando.webp';
+import flui from '../assets/flui-pensando.webp';
 import { levelName } from '../stories/levels.ts';
 import { useTapGuard } from '../stories/tapGuard.ts';
 import { Title } from '../stories/Title.tsx';
@@ -10,6 +10,7 @@ import type { PlacementAnswerResponse, PlacementStartResponse } from './types.ts
 import './placement.css';
 
 interface Props {
+  notice?: string | undefined;
   detail: CourseDetail;
   /** As falhas levam o `code` da API ou o `kind` do cliente; sem nenhum, é falta de rede. */
   onStart: () => Promise<PlacementStartResponse>;
@@ -46,7 +47,7 @@ function classify(error: unknown, answering: boolean): Failure {
   return 'other';
 }
 
-export function PlacementTest({ detail, onStart, onAnswer, onSkip, onChoose }: Props) {
+export function PlacementTest({ detail, notice, onStart, onAnswer, onSkip, onChoose }: Props) {
   const [view, setView] = useState<View>({ name: 'intro' });
   const [chosen, setChosen] = useState<string>();
   const [asked, setAsked] = useState(false);
@@ -150,6 +151,7 @@ export function PlacementTest({ detail, onStart, onAnswer, onSkip, onChoose }: P
           {learningConfig.placement.maxQuestions} perguntas, uma por vez, para sugerir por onde
           começar. Não vale nota.
         </p>
+        {notice && !failure && <p role="alert">{notice}</p>}
         {alert}
         <div role="status">{busy && <p>Preparando o teste…</p>}</div>
         {failure !== 'unavailable' && (
@@ -159,7 +161,7 @@ export function PlacementTest({ detail, onStart, onAnswer, onSkip, onChoose }: P
             aria-disabled={busy}
             onClick={guard(start)}
           >
-            {failure ? 'Tentar de novo' : 'Fazer o teste'}
+            {failure ? 'Tentar de novo' : notice ? 'Recomeçar o teste' : 'Fazer o teste'}
           </button>
         )}
         <button type="button" className="pl-button" onClick={guard(onSkip)}>
