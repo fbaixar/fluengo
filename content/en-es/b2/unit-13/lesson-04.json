@@ -92,7 +92,7 @@
         {
           "speaker": "Rosa",
           "target": "Point out the real costs, then. How much do the bags and the garbage collection cost each month?",
-          "pt": "Señalen entonces los costos reales. ¿Cuánto cuestan las bolsas y la recolección de basura cada mes?"
+          "pt": "Señale entonces los costos reales. ¿Cuánto cuestan las bolsas y la recolección de basura cada mes?"
         },
         {
           "speaker": "Iván",
@@ -146,8 +146,8 @@
         }
       ],
       "answerId": "a",
-      "hint": "Escucha qué parte del costo no pueden cubrir los vendedores y qué propone la junta.",
-      "explain": "El audio dice que los vendedores no pueden cubrir todo el costo y que la junta propone que el concejo divida el costo de las bolsas de tela."
+      "hint": "Escucha qué dicen los vendedores sobre el costo y qué propone la junta de vecinos.",
+      "explain": "El audio dice que los vendedores no pueden cubrir todo el costo y que la junta propone que el concejo divida el costo de un primer pedido de bolsas de tela."
     },
     {
       "id": "s03",
@@ -175,11 +175,121 @@
       "id": "s04",
       "type": "order",
       "pt": "No solo pagamos el alquiler, sino que también pagamos la recolección de basura.",
-      "tokens": ["pay", "we", "collection", "not", "also", "the", "rent", "for", "pay", "do", "we", "but", "only", "garbage"],
-      "answers": [
-        ["not", "only", "do", "we", "pay", "rent", "but", "we", "also", "pay", "for", "the", "garbage", "collection"]
+      "tokens": [
+        "pay",
+        "we",
+        "collection",
+        "not",
+        "also",
+        "the",
+        "rent",
+        "for",
+        "pay",
+        "do",
+        "we",
+        "but",
+        "only",
+        "garbage"
       ],
-      "hint": "Empieza con «Not only do we…» y une las dos ideas con «but we also…».",
+      "answers": [
+        [
+          "not",
+          "only",
+          "do",
+          "we",
+          "pay",
+          "rent",
+          "but",
+          "we",
+          "also",
+          "pay",
+          "for",
+          "the",
+          "garbage",
+          "collection"
+        ],
+        [
+          "not",
+          "only",
+          "do",
+          "we",
+          "pay",
+          "for",
+          "the",
+          "garbage",
+          "collection",
+          "but",
+          "we",
+          "also",
+          "pay",
+          "rent"
+        ],
+        [
+          "we",
+          "do",
+          "not",
+          "only",
+          "pay",
+          "rent",
+          "but",
+          "we",
+          "also",
+          "pay",
+          "for",
+          "the",
+          "garbage",
+          "collection"
+        ],
+        [
+          "we",
+          "do",
+          "not",
+          "only",
+          "pay",
+          "for",
+          "the",
+          "garbage",
+          "collection",
+          "but",
+          "we",
+          "also",
+          "pay",
+          "rent"
+        ],
+        [
+          "not",
+          "only",
+          "do",
+          "we",
+          "pay",
+          "rent",
+          "but",
+          "also",
+          "we",
+          "pay",
+          "for",
+          "the",
+          "garbage",
+          "collection"
+        ],
+        [
+          "not",
+          "only",
+          "do",
+          "we",
+          "pay",
+          "for",
+          "the",
+          "garbage",
+          "collection",
+          "but",
+          "also",
+          "we",
+          "pay",
+          "rent"
+        ]
+      ],
+      "hint": "Puedes empezar con la negación enfática o con el sujeto; une los dos gastos con «but» y no olvides el auxiliar «do».",
       "explain": "Con «Not only» al inicio, el auxiliar «do» va antes del sujeto «we»; «but we also pay…» añade el segundo gasto."
     },
     {
@@ -192,13 +302,25 @@
         "The city council can split the cost of the reusable bags if the vendors take responsibility for the garbage.",
         "The city council can split the cost of the reusable bags if the vendors take responsibility for the trash.",
         "The city council can divide the cost of the cloth bags if the vendors take responsibility for the garbage.",
+        "The city council can divide the cost of the cloth bags if the vendors take responsibility for the trash.",
+        "The city council can divide the cost of the reusable bags if the vendors take responsibility for the garbage.",
         "The city council can share the cost of the cloth bags if the vendors take responsibility for the garbage.",
+        "The city council can share the cost of the cloth bags if the vendors take responsibility for the trash.",
+        "The city council can share the cost of the reusable bags if the vendors take responsibility for the garbage.",
         "The city council can split the cost of the cloth bags if the vendors assume responsibility for the garbage.",
+        "The city council can split the cost of the cloth bags if the vendors assume responsibility for the trash.",
+        "The city council can split the cost of the reusable bags if the vendors assume responsibility for the garbage.",
+        "The city council can split the cost of the cloth bags if the vendors take on responsibility for the garbage.",
+        "The city council can split the cost of the cloth bags if the vendors take on responsibility for the trash.",
         "If the vendors take responsibility for the garbage, the city council can split the cost of the cloth bags.",
         "If the vendors take responsibility for the trash, the city council can split the cost of the cloth bags.",
-        "The city council can split the cost of the cloth bags if the sellers take responsibility for the garbage."
+        "If the vendors take responsibility for the garbage, the city council can split the cost of the reusable bags.",
+        "If the vendors assume responsibility for the garbage, the city council can split the cost of the cloth bags.",
+        "If the vendors assume responsibility for the trash, the city council can split the cost of the cloth bags.",
+        "The city council can split the cost of the cloth bags if the sellers take responsibility for the garbage.",
+        "The city council can split the cost of the cloth bags if the sellers take responsibility for the trash."
       ],
-      "hint": "Usa «split the cost» y «take responsibility for»; la condición va con «if».",
+      "hint": "Propón cómo se reparte el gasto de las bolsas y pon como condición que los vendedores respondan por la basura; usa «if».",
       "explain": "«Split the cost» es dividir el costo y «take responsibility for the garbage» es asumir la responsabilidad de la basura; el orden de las dos partes puede cambiar."
     },
     {
@@ -286,7 +408,7 @@
       ],
       "answerId": "a",
       "hint": "Escucha quién se encarga de la basura, quién divide el costo de las bolsas y qué harán los vecinos.",
-      "explain": "El audio dice que el concejo dividirá el costo de las bolsas de tela, que los vendedores se encargarán de la basura cada noche y que los vecinos organizarán una petición."
+      "explain": "El audio dice que acordaron proponer que el concejo divida el costo de las bolsas de tela, que los vendedores se encarguen de la basura cada noche y que los vecinos organicen una petición."
     },
     {
       "id": "s11",
