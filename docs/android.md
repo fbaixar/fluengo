@@ -41,13 +41,15 @@ Cada lição aberta pertence a quem a abriu, mesmo que a sessão vença no meio:
 
 Resposta, conclusão, XP de visitante e andamento da lição são gravados numa edição só, antes de qualquer envio; o `eventId` sai do que está gravado, então repetir depois de o processo morrer usa o mesmo identificador.
 
+Na entrada, o andamento do visitante e o da conta nunca se misturam: execução e fala ficam ou saem juntas. Se só um existe, ele fica; se os dois existem na mesma versão da lição, vale o que tem menos passos pela frente e, no empate, o gravado por último. Em versões diferentes vale o gravado por último, porque o da versão antiga não pode mais ser retomado. As respostas já dadas pelos dois continuam na fila, cada uma com o seu `eventId`. A escolha e o descarte entram na mesma edição.
+
 ## Servidor na versão de teste
 
 A variante `previa` (o APK que o CI publica) pede o endereço na primeira abertura, aceita só `https`, confere `/health`, guarda no aparelho e permite trocar em Conta. Cada servidor tem conta, token e fila separados. A tela e os textos existem só em `app/src/previa`; a versão de publicação usa o endereço da compilação e o CI confere que a tela não vai nela.
 
 ## Rolagem da trilha
 
-Nos rastros do emulador, a linha principal (composição, medida e gravação do desenho) usa cerca de 1,2 ms de CPU por quadro; o resto do tempo é o RenderThread esperando a GPU emulada. Parar o vento na rolagem e tirar uma pintura de tela inteira não mudaram o resultado numa comparação alternada na mesma máquina (CPU por quadro, mediana: 65 ms antes, 64 ms depois). Medida de fluidez só vale em aparelho real.
+Nos rastros do emulador, a linha principal (composição, medida e gravação do desenho) usa cerca de 1,2 ms de CPU por quadro; o custo que sobra se concentra no RenderThread, no caminho gráfico emulado. Não é só espera pela GPU: em `rcCreateSyncKHR`, a maior parte do tempo é execução na própria CPU virtual. Parar o vento na rolagem e tirar uma pintura de tela inteira não mudaram o resultado numa comparação alternada na mesma máquina (CPU por quadro, mediana: 65 ms antes, 64 ms depois). Medida de fluidez só vale em aparelho real.
 
 ## Rede
 

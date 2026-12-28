@@ -18,10 +18,10 @@ private data class Queued(val guest: Boolean, val event: SyncEvent)
 
 /**
  * Lição aberta. `run` e `turn` dão o `eventId` de cada resposta: retomar do que está gravado
- * repete os mesmos identificadores.
+ * repete os mesmos identificadores. `at`: hora da última gravação, em milissegundos.
  */
 @Serializable
-data class SavedRun(val run: String, val turn: Int, val session: Session)
+data class SavedRun(val run: String, val turn: Int, val session: Session, val at: Long = 0)
 
 data class CourseProgress(
     val xp: Int,
@@ -97,10 +97,16 @@ class Fluengo(
         runCatching { wireJson.decodeFromString(SavedRun.serializer(), it) }.getOrNull()
     }
 
-    fun startRun(who: String, saved: SavedRun) =
-        store.commit(mapOf(sessionKey(who, saved.session.lessonId) to encode(saved)))
+    /** Uma execução nova não herda a fala que esperava na anterior. */
+    fun startRun(who: String, saved: SavedRun) = store.commit(
+        mapOf(
+            sessionKey(who, saved.session.lessonId) to encode(saved),
+            speechKey(who, saved.session.lessonId) to null,
+        ),
+    )
 
-    private fun encode(saved: SavedRun) = wireJson.encodeToString(SavedRun.serializer(), saved)
+    private fun encode(saved: SavedRun) =
+        wireJson.encodeToString(SavedRun.serializer(), saved.copy(at = clock().toEpochMilli()))
 
     /** Fala já dita que ainda não foi corrigida. */
     fun heard(who: String, lessonId: String): String? = store.get(speechKey(who, lessonId))
@@ -225,19 +231,44 @@ class Fluengo(
         val fresh = response.token ?: throw ApiException(ApiException.Kind.INVALID)
         val changes = mutableMapOf<String, String?>("account.id" to id, "account.email" to response.user.email)
         if (userId == null) {
-            for (prefix in listOf("queue", "lesson", "speech")) {
-                for (key in store.keys("$prefix.$GUEST.")) {
-                    val mine = "$prefix.$id." + key.removePrefix("$prefix.$GUEST.")
-                    if (store.get(mine) == null) changes[mine] = store.get(key)
-                    changes[key] = null
-                }
+            // Respostas e conclusões sobem todas, cada uma com o seu eventId.
+            for (key in store.keys("queue.$GUEST.")) {
+                changes["queue.$id." + key.removePrefix("queue.$GUEST.")] = store.get(key)
+                changes[key] = null
             }
+            adoptRuns(id, changes)
             changes["guest.history"] = null
         }
         store.commit(changes)
         response.deviceToken?.let { device.knownDevice = it }
         // Se o processo morrer antes daqui, a conta fica como sessão vencida e pede a senha.
         token = fresh
+    }
+
+    /** Andamento e fala de uma lição andam juntos: fica um dos dois lados, nunca uma mistura. */
+    private fun adoptRuns(id: String, changes: MutableMap<String, String?>) {
+        val prefix = "lesson.$GUEST."
+        for (lessonId in store.keys(prefix).map { it.removePrefix(prefix) }) {
+            val guest = savedRun(GUEST, lessonId)
+            val mine = savedRun(id, lessonId)
+            if (guest != null && (mine == null || ahead(guest, mine))) {
+                changes[sessionKey(id, lessonId)] = store.get(sessionKey(GUEST, lessonId))
+                changes[speechKey(id, lessonId)] = store.get(speechKey(GUEST, lessonId))
+            }
+            changes[sessionKey(GUEST, lessonId)] = null
+        }
+        for (key in store.keys("speech.$GUEST.")) changes[key] = null
+    }
+
+    /**
+     * Na mesma versão, vale quem tem menos passos pela frente; no empate, o mais recente. Versões
+     * diferentes não se comparam por passos: a mais recente é a que ainda pode ser retomada.
+     */
+    private fun ahead(a: SavedRun, b: SavedRun): Boolean {
+        val left = a.session.queue.size
+        val right = b.session.queue.size
+        if (a.session.lessonVersion == b.session.lessonVersion && left != right) return left < right
+        return a.at > b.at
     }
 
     /** Só a sessão que foi recusada; uma entrada nova no meio do caminho fica. */
