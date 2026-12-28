@@ -5,6 +5,17 @@
   margin-inline: auto;
   color: var(--ink);
 }
+@media (max-width: 480px) {
+  :lang(es-CO) .ff-compass {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+  :lang(es-CO) .ff-compass select {
+    flex-basis: 100%;
+    padding-inline: 8px;
+    font-size: 14px;
+  }
+}
 .ff-compass {
   display: flex;
   align-items: center;
@@ -12,12 +23,13 @@
   padding: 6px 14px;
 }
 .ff-compass h1 {
+  flex: none;
   margin: 0;
   font-size: 22px;
 }
 .ff-compass select {
-  min-width: 0;
   flex: 1;
+  min-width: 0;
   height: 44px;
   padding-inline: 10px;
   border: 1px solid var(--edge);
@@ -26,6 +38,21 @@
   color: var(--ink);
   font: inherit;
   font-weight: 700;
+}
+.ff-pause {
+  flex: none;
+}
+@media (max-width: 420px) {
+  .ff-compass {
+    gap: 8px;
+    padding-inline: 10px;
+  }
+  .ff-compass h1 {
+    font-size: 20px;
+  }
+  .ff-compass select {
+    font-size: 14px;
+  }
 }
 .ff-note {
   margin: 0;
@@ -82,9 +109,16 @@
 }
 .ff-bird {
   top: 132px;
-  left: calc(50% - 76px);
+  left: calc(50% - 32px);
+  z-index: 1;
   width: 70px;
   height: 44px;
+  overflow: visible;
+}
+.ff-bird__body,
+.ff-bird__wing {
+  transform-box: fill-box;
+  transform-origin: center;
 }
 .ff-road {
   overflow: visible;
@@ -302,7 +336,10 @@
     will-change: transform;
   }
   .ff-grove[data-near] .ff-bird {
-    animation: ff-wing 2.6s ease-in-out infinite alternate;
+    animation: ff-flight 8s ease-in-out infinite alternate;
+  }
+  .ff-grove[data-near] .ff-bird__wing {
+    animation: ff-wing-beat 0.62s ease-in-out infinite alternate;
   }
   .ff-grove[data-near] .ff-butterfly {
     animation: ff-flutter 3.2s ease-in-out infinite alternate;
@@ -321,15 +358,46 @@
     animation-play-state: paused !important;
   }
 }
+.ff-map.still *,
+.ff-map.still *::before,
+.ff-map.still *::after {
+  animation: none !important;
+  transition: none !important;
+}
 @media (prefers-reduced-motion: reduce) {
   .ff-far,
-  .ff-fore {
+  .ff-fore,
+  .ff-bird,
+  .ff-bird__wing {
     transform: none !important;
   }
 }
-@keyframes ff-wing {
+@keyframes ff-flight {
+  0% {
+    transform: translate(-74px, 24px) rotate(-8deg);
+  }
+  18% {
+    transform: translate(-48px, 4px) rotate(3deg);
+  }
+  36% {
+    transform: translate(-10px, -14px) rotate(7deg);
+  }
+  54% {
+    transform: translate(28px, -12px) rotate(2deg);
+  }
+  72% {
+    transform: translate(56px, 2px) rotate(-3deg);
+  }
+  88% {
+    transform: translate(70px, 18px) rotate(-7deg);
+  }
+  100% {
+    transform: translate(58px, 28px) rotate(-4deg);
+  }
+}
+@keyframes ff-wing-beat {
   to {
-    transform: translate(20px, -15px) rotate(10deg);
+    transform: rotate(-10deg) scaleY(0.78);
   }
 }
 @keyframes ff-flutter {

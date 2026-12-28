@@ -1,3 +1,5 @@
+import { courseTitle } from '../pages/levels.ts';
+import { copy } from '../language/messages/lesson.ts';
 // Uma lição do começo ao fim. As regras (pista, explicação, reforço, retomada) são de learning;
 // o que é feito vai para a fonte de quem estuda; a lição em andamento fica no aparelho.
 import type { Answer, CourseDetail, Lesson } from '@fluengo/contracts';
@@ -17,7 +19,6 @@ import type { GuestStore } from '../storage/guest.ts';
 import { HeaderControls } from '../ui/HeaderControls.tsx';
 import { Icon } from '../ui/Icon.tsx';
 import { playEffect } from '../ui/preferences.ts';
-import { useOnline } from '../ui/useOnline.ts';
 import { Completion, unsavedWarning } from './Completion.tsx';
 import { FeedbackScreen } from './FeedbackScreen.tsx';
 import { useTapGuard } from './Footer.tsx';
@@ -50,7 +51,6 @@ export function LessonPlayer({
   const [screen, setScreen] = useState(0);
   const arrived = useLocation().key !== 'default';
   const guard = useTapGuard();
-  const online = useOnline();
 
   const step = feedback
     ? lesson.steps.find((item) => item.id === feedback.stepId)
@@ -107,7 +107,7 @@ export function LessonPlayer({
   const following = lessons[lessons.findIndex((item) => item.id === lesson.id) + 1];
   const kicker = (
     <small lang={audienceHtmlLang(detail.course)}>
-      {detail.course.title} · {lesson.title}
+      {courseTitle(detail.course)} · {lesson.title}
     </small>
   );
   const finished = !feedback && !step;
@@ -120,26 +120,21 @@ export function LessonPlayer({
     <>
       <header>
         <div className="bar lesson">
-          <Link to={courseHref} aria-label="Sair e retomar depois">
+          <Link to={courseHref} aria-label={copy().sairERetomarDepois}>
             <Icon name="close" />
           </Link>
-          <progress aria-label="Passos concluídos da lição" max={total} value={done} />
-          <strong>{reviewing ? 'Reforço' : `${done} / ${total}`}</strong>
+          <progress aria-label={copy().passosConcluidosDaLicao} max={total} value={done} />
+          <strong>{reviewing ? copy().reforco : `${done} / ${total}`}</strong>
           <HeaderControls />
         </div>
       </header>
-      {!saved
-        ? // Na conclusão o aviso já está na própria tela.
-          !finished && (
-            <p className="banner" role="alert">
-              {unsavedWarning}
-            </p>
-          )
-        : !online && (
-            <p className="banner" role="status">
-              Sem conexão. A lição continua e o progresso fica guardado neste aparelho.
-            </p>
-          )}
+      {!saved &&
+        // Na conclusão o aviso já está na própria tela.
+        !finished && (
+          <p className="banner" role="alert">
+            {unsavedWarning()}
+          </p>
+        )}
       {finished ? (
         <Completion
           lesson={lesson}

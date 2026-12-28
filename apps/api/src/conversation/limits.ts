@@ -12,7 +12,8 @@ const hourMs = 60 * 60 * 1000;
 interface Call {
   started: number;
   turns: number;
-  busy: boolean;
+  /** Há pedido no ar: resolve quando ele acaba. */
+  busy: Promise<void> | undefined;
   summaries: number;
   summarized: boolean;
 }
@@ -27,8 +28,17 @@ export function createLimits(config: ConversationConfig, now: () => Date) {
   let day = '';
   let today = 0;
 
+  /** Espera o pedido no ar desta chamada acabar, por no máximo `ms`. Sem pedido, volta na hora. */
+  async function settled(callId: string, ms: number) {
+    const busy = calls.get(callId)?.busy;
+    if (!busy) return;
+    let timer: NodeJS.Timeout | undefined;
+    await Promise.race([busy, new Promise((resolve) => (timer = setTimeout(resolve, ms)))]);
+    clearTimeout(timer);
+  }
+
   /** Reserva um pedido à IA; `done(ok)` libera a chamada. */
-  return function reserve(kind: Kind, callId: string, ip: string) {
+  function reserve(kind: Kind, callId: string, ip: string) {
     const time = now().getTime();
     for (const [id, call] of calls) if (time - call.started > forgetMs) calls.delete(id);
     for (const [id, window] of ips) if (time - window.since >= hourMs) ips.delete(id);
@@ -36,7 +46,13 @@ export function createLimits(config: ConversationConfig, now: () => Date) {
     if (date !== day) [day, today] = [date, 0];
 
     const known = calls.get(callId);
-    const call = known ?? { started: time, turns: 0, busy: false, summaries: 0, summarized: false };
+    const call = known ?? {
+      started: time,
+      turns: 0,
+      busy: undefined,
+      summaries: 0,
+      summarized: false,
+    };
     if (call.busy) throw refuse('Espere o Flui responder.', 'Espera a que Flui responda.');
     if (kind === 'turn') {
       const late = time - call.started > (conversationPolicy.maxSeconds + graceSeconds) * 1000;
@@ -67,14 +83,18 @@ export function createLimits(config: ConversationConfig, now: () => Date) {
     ips.set(ip, window);
     if (kind === 'turn') call.turns++;
     else call.summaries++;
-    call.busy = true;
+    let free = () => {};
+    call.busy = new Promise<void>((resolve) => (free = resolve));
     calls.set(callId, call);
     return {
       turnsLeft: config.maxTurns - call.turns,
       done(ok: boolean) {
-        call.busy = false;
+        call.busy = undefined;
+        free();
         if (ok && kind === 'summary') call.summarized = true;
       },
     };
-  };
+  }
+
+  return { reserve, settled };
 }

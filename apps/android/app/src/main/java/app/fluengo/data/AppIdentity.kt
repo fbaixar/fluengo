@@ -10,7 +10,7 @@ class DeviceCredentials(private val vault: KeyValue) {
         get() = vault.get("device.known")
         set(value) = vault.put("device.known", value)
 
-    /** Token do registro do aparelho (feat/052-dispositivos): este é o lugar dele. */
+    /** Token do registro do aparelho (`POST /device/registration`, ainda não chamado): este é o lugar dele. */
     var registrationToken: String?
         get() = vault.get("device.registration")
         set(value) = vault.put("device.registration", value)

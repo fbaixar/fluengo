@@ -1,3 +1,4 @@
+import { copy } from '../language/messages/account.ts';
 import { changePasswordRequestSchema } from '@fluengo/contracts';
 import { useState, type FormEvent } from 'react';
 import { accountErrorMessage, failureFrom, serverFieldErrors } from './errors.ts';
@@ -19,8 +20,12 @@ export interface ChangePasswordProps {
 }
 
 const fieldMessages = {
-  currentPassword: 'Digite sua senha atual.',
-  newPassword: 'Use de 8 a 128 caracteres.',
+  get currentPassword() {
+    return copy().digiteSuaSenhaAtual;
+  },
+  get newPassword() {
+    return copy().useDeACaracteres;
+  },
 };
 
 export function ChangePassword({ onChangePassword, onSuccess }: ChangePasswordProps) {
@@ -91,7 +96,7 @@ export function ChangePassword({ onChangePassword, onSuccess }: ChangePasswordPr
       setCurrentPassword('');
       setNewPassword('');
       setErrors({});
-      setStatus('Senha alterada. Seus outros aparelhos foram desconectados.');
+      setStatus(copy().senhaAlteradaSeusOutrosAparelhosForam);
       onSuccess?.();
     });
   };
@@ -99,11 +104,9 @@ export function ChangePassword({ onChangePassword, onSuccess }: ChangePasswordPr
   return (
     <section className="flu-account" aria-labelledby={headingId}>
       <h1 id={headingId} className="flu-account-title">
-        Trocar senha
+        {copy().trocarSenha}
       </h1>
-      <p className="flu-account-lead">
-        Ao trocar a senha, os outros aparelhos conectados serão desconectados.
-      </p>
+      <p className="flu-account-lead">{copy().aoTrocarASenhaOsOutros}</p>
       {formError && <FormAlert alertRef={alertRef} message={formError} />}
       {status && <FormAlert message={status} tone="success" />}
       <form
@@ -114,7 +117,7 @@ export function ChangePassword({ onChangePassword, onSuccess }: ChangePasswordPr
       >
         <PasswordField
           id={`${fieldId}-current`}
-          label="Senha atual"
+          label={copy().senhaAtual}
           value={currentPassword}
           onChange={setCurrentPassword}
           autoComplete="current-password"
@@ -126,19 +129,19 @@ export function ChangePassword({ onChangePassword, onSuccess }: ChangePasswordPr
         />
         <PasswordField
           id={`${fieldId}-new`}
-          label="Nova senha"
+          label={copy().novaSenha}
           value={newPassword}
           onChange={setNewPassword}
           autoComplete="new-password"
-          hint="Use de 8 a 128 caracteres."
+          hint={copy().useDeACaracteres}
           error={errors.newPassword}
           disabled={pending}
           inputRef={(node) => {
             fields.current.newPassword = node;
           }}
         />
-        <PrimaryButton pending={pending} pendingLabel="Trocando senha...">
-          Trocar senha
+        <PrimaryButton pending={pending} pendingLabel={copy().trocandoSenha}>
+          {copy().trocarSenha}
         </PrimaryButton>
       </form>
     </section>

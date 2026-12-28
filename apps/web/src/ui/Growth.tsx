@@ -1,3 +1,5 @@
+import { uiLocale } from '../language/locale.ts';
+import { copy } from '../language/messages/ui.ts';
 // O momento em que o ovo nasce ou o filhote cresce de fase. Curto e dá para pular.
 import { fluiStageSchema, type FluiResponse, type FluiStage } from '@fluengo/contracts';
 import { parseFluiName } from '@fluengo/learning';
@@ -71,12 +73,12 @@ export function Growth({ onNamed }: { onNamed?: () => void }) {
 
   async function save(event: FormEvent) {
     event.preventDefault();
-    const parsed = parseFluiName(name);
+    const parsed = parseFluiName(name, uiLocale());
     if (!parsed.ok) return setProblem(parsed.message);
     try {
       await source.rename(parsed.name);
     } catch {
-      return setProblem('Não deu para salvar agora. Você pode escolher o nome no Ninho.');
+      return setProblem(copy().naoDeuParaSalvarAgoraVoce);
     }
     close();
     onNamed?.();
@@ -84,12 +86,12 @@ export function Growth({ onNamed }: { onNamed?: () => void }) {
 
   return (
     <dialog ref={dialog} className="growth" aria-labelledby="growth-title" onClose={close}>
-      <h2 id="growth-title">{hatched ? 'O ovo abriu!' : 'Seu Flui cresceu!'}</h2>
+      <h2 id="growth-title">{hatched ? copy().oOvoAbriu : copy().seuFluiCresceu}</h2>
       <Companion stage={flui.stage} wearing={flui.wearing} />
-      <p>{hatched ? 'Este filhote é seu.' : `Agora é ${stageLabels[flui.stage]}.`}</p>
+      <p>{hatched ? copy().esteFilhoteESeu : copy().agoraE(stageLabels[flui.stage])}</p>
       {naming && (
         <form onSubmit={save}>
-          <label htmlFor="growth-name">Escolha o nome do Flui</label>
+          <label htmlFor="growth-name">{copy().escolhaONomeDoFlui}</label>
           <input
             id="growth-name"
             autoComplete="off"
@@ -101,12 +103,12 @@ export function Growth({ onNamed }: { onNamed?: () => void }) {
           />
           <p role="alert">{problem}</p>
           <button type="submit" className="btn primary">
-            Salvar nome
+            {copy().salvarNome}
           </button>
         </form>
       )}
       <button type="button" className={naming ? 'link' : 'btn primary'} onClick={close}>
-        {naming ? 'Pular' : 'Continuar'}
+        {naming ? copy().pular : copy().continuar}
       </button>
     </dialog>
   );

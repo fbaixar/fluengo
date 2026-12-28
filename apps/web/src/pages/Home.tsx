@@ -1,3 +1,4 @@
+import { copy } from '../language/messages/pages.ts';
 // Apresentação, fiel ao protótipo: miniaula, saudações e folhas que acompanham o ponteiro.
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
@@ -64,19 +65,19 @@ export function Home() {
           aria-pressed={paused}
           onClick={() => setPaused(!paused)}
         >
-          Pausar animações
+          {copy().pausarAnimacoes}
         </button>
         <div className="copy">
-          <span className="tag">100% gratuito</span>
-          <Title>Um novo idioma começa com um oi.</Title>
-          <p>Inglês e espanhol colombiano em lições curtas.</p>
+          <span className="tag">{copy().gratuito}</span>
+          <Title>{copy().umNovoIdiomaComecaComUm}</Title>
+          <p>{copy().inglesEEspanholColombianoEmLicoes}</p>
           <div className="mini">
             <strong aria-live="polite">
               {answer === undefined
-                ? 'Como dar um oi em inglês?'
+                ? copy().comoDarUmOiEmIngles
                 : answer
-                  ? '✓ Isso! Hello é um oi.'
-                  : 'Bye é tchau. Tente dizer oi!'}
+                  ? copy().issoHelloEUmOi
+                  : copy().byeETchauTenteDizerOi}
             </strong>
             <div className="row">
               <button type="button" className="quick" lang="en" onClick={() => reply(true)}>
@@ -88,8 +89,7 @@ export function Home() {
             </div>
           </div>
           <Link className="btn primary" to="/idiomas">
-            Começar sem conta
-            <Icon name="arrow" />
+            {copy().comecarSemConta} <Icon name="arrow" />
           </Link>
         </div>
         <div className="art">
@@ -108,7 +108,8 @@ export function Home() {
             <Icon name="voz" />
           </div>
           <span>
-            Ouça e converse<p>Da primeira palavra ao diálogo.</p>
+            {copy().oucaEConverse}
+            <p>{copy().daPrimeiraPalavraAoDialogo}</p>
           </span>
           <Icon name="arrow" />
         </Link>

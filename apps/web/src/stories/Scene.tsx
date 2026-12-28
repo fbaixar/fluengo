@@ -1,3 +1,4 @@
+import { copy } from '../language/messages/stories.ts';
 // Uma cena: as falas, o áudio e a pergunta. Monta de novo a cada cena (`key`).
 import { narrator, type Story, type StoryQuestion } from '@fluengo/contracts';
 import { gradeStep, learningConfig } from '@fluengo/learning';
@@ -25,8 +26,7 @@ interface Props {
 function VoiceWarning({ course, text }: { course: CourseLike; text: string }) {
   return (
     <p className="st-warning" role="alert">
-      Não foi possível iniciar o áudio. Confira o volume de mídia e se há uma voz em{' '}
-      {targetLanguageName(course)} instalada. Frase:{' '}
+      {copy().audioIndisponivel(targetLanguageName(course))}{' '}
       <span lang={targetHtmlLang(course)}>{text}</span>
     </p>
   );
@@ -69,7 +69,7 @@ export function SceneView({ story, courseInfo, index, speak, guard, onNext }: Pr
   return (
     <>
       <Title>
-        Cena {index + 1} de {story.scenes.length}
+        {copy().cena} {index + 1} {copy().de} {story.scenes.length}
       </Title>
       <button
         type="button"
@@ -78,7 +78,7 @@ export function SceneView({ story, courseInfo, index, speak, guard, onNext }: Pr
           voice.playing === 'scene' ? voice.stop() : voice.play('scene', scene.lines.map(spoken))
         }
       >
-        {voice.playing === 'scene' ? 'Parar áudio' : 'Ouvir a cena'}
+        {voice.playing === 'scene' ? copy().pararAudio : copy().ouvirACena}
       </button>
       {voice.failed?.key === 'scene' && <VoiceWarning course={course} text={voice.failed.text} />}
 
@@ -87,7 +87,7 @@ export function SceneView({ story, courseInfo, index, speak, guard, onNext }: Pr
           const speakerIndex = story.characters.findIndex((c) => c.id === line.speaker);
           const name =
             line.speaker === narrator
-              ? 'Narração'
+              ? copy().narracao
               : (story.characters[speakerIndex]?.name ?? line.speaker);
           const kind =
             line.speaker === narrator ? 'st-narration' : speakerIndex % 2 ? 'st-right' : 'st-left';
@@ -101,7 +101,7 @@ export function SceneView({ story, courseInfo, index, speak, guard, onNext }: Pr
                 onClick={() => toggle(at)}
               >
                 <span lang={targetLang}>{line.target}</span>
-                <small>{open.has(at) ? 'Ocultar tradução' : 'Ver tradução'}</small>
+                <small>{open.has(at) ? copy().ocultarTraducao : copy().verTraducao}</small>
               </button>
               {open.has(at) && (
                 <p className="st-translation" lang={audienceLang}>
@@ -111,10 +111,10 @@ export function SceneView({ story, courseInfo, index, speak, guard, onNext }: Pr
               <button
                 type="button"
                 className="st-link"
-                aria-label={`Ouvir fala ${at + 1}, ${name}`}
+                aria-label={copy().ouvirFala(at + 1, name)}
                 onClick={() => voice.play(String(at), [spoken(line)])}
               >
-                {voice.playing === String(at) ? 'Ouvindo…' : 'Ouvir'}
+                {voice.playing === String(at) ? copy().ouvindo : copy().ouvir}
               </button>
               {voice.failed?.key === String(at) && (
                 <VoiceWarning course={course} text={voice.failed.text} />
@@ -126,7 +126,7 @@ export function SceneView({ story, courseInfo, index, speak, guard, onNext }: Pr
 
       {story.glossary.length > 0 && (
         <details className="st-glossary">
-          <summary>Glossário</summary>
+          <summary>{copy().glossario}</summary>
           <dl>
             {story.glossary.map((pair) => (
               <div key={pair.target}>
@@ -150,7 +150,7 @@ export function SceneView({ story, courseInfo, index, speak, guard, onNext }: Pr
                 className="st-button st-small"
                 onClick={() => voice.play('question', [question.target])}
               >
-                Ouvir a frase
+                {copy().ouvirAFrase}
               </button>
               {voice.failed?.key === 'question' && (
                 <VoiceWarning course={course} text={voice.failed.text} />
@@ -173,16 +173,20 @@ export function SceneView({ story, courseInfo, index, speak, guard, onNext }: Pr
             ))}
           </div>
           <div role="status">
-            {asked && <p>Escolha uma resposta para conferir.</p>}
+            {asked && <p>{copy().escolhaUmaRespostaParaConferir}</p>}
             {!resolved && misses > 0 && !asked && (
               <p className="st-verdict st-wrong" lang={audienceLang}>
-                <strong>Quase lá! Pista:</strong> {question.hint}
+                <strong>{copy().quaseLaPista}</strong> {question.hint}
               </p>
             )}
             {resolved && (
               <p className={`st-verdict ${right ? 'st-ok' : 'st-wrong'}`} lang={audienceLang}>
-                <strong>{right ? '✓ Resposta certa' : '× Resposta incorreta'}</strong>
-                {!right && <span>A resposta é: {answer}.</span>}
+                <strong>{right ? copy().respostaCerta : copy().respostaIncorreta}</strong>
+                {!right && (
+                  <span>
+                    {copy().aRespostaE} {answer}.
+                  </span>
+                )}
                 <span>{question.explain}</span>
               </p>
             )}
@@ -196,7 +200,11 @@ export function SceneView({ story, courseInfo, index, speak, guard, onNext }: Pr
           className="st-button st-primary"
           onClick={guard(resolved ? onNext : check)}
         >
-          {!resolved ? 'Conferir' : index + 1 < story.scenes.length ? 'Continuar' : 'Concluir'}
+          {!resolved
+            ? copy().conferir
+            : index + 1 < story.scenes.length
+              ? copy().continuar
+              : copy().concluir}
         </button>
       </div>
     </>

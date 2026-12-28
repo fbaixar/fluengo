@@ -2,6 +2,7 @@ export * from './account.ts';
 export * from './catalog.ts';
 export * from './content.ts';
 export * from './conversation.ts';
+export * from './device.ts';
 export * from './errors.ts';
 export * from './flui.ts';
 export * from './session.ts';

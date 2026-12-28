@@ -1,3 +1,4 @@
+import { copy } from '../language/messages/ui.ts';
 // Cabeçalho e navegação fixa. Cada tela traz o próprio <main>.
 import type { ReactNode } from 'react';
 import { Link, NavLink } from 'react-router';
@@ -25,13 +26,13 @@ export function Shell({ children, home = '/', action, nav = true, onNamed }: She
   return (
     <>
       <a className="skip" href="#conteudo">
-        Pular para o conteúdo
+        {copy().pularParaOConteudo}
       </a>
       <header>
         <div className="bar">
           <Link className="logo" to={home}>
-            <img src={logo} alt="Fluengo" />
-            <img src={logoDark} alt="Fluengo" />
+            <img src={logo} alt={copy().fluengo} />
+            <img src={logoDark} alt={copy().fluengo} />
           </Link>
           <div className="row">
             {action}
@@ -40,26 +41,26 @@ export function Shell({ children, home = '/', action, nav = true, onNamed }: She
         </div>
       </header>
       {nav && (
-        <nav aria-label="Principal">
+        <nav aria-label={copy().principal}>
           <NavLink to={course ? `/curso/${course}` : '/idiomas'}>
             <Icon name="trilha" />
-            Trilha
+            {copy().trilha}
           </NavLink>
           <NavLink to="/praticar">
             <Icon name="praticar" />
-            Praticar
+            {copy().praticar}
           </NavLink>
           <NavLink to="/historias">
             <Icon name="historia" />
-            Histórias
+            {copy().historias}
           </NavLink>
           <NavLink to="/ninho">
             <Icon name="ninho" />
-            Ninho
+            {copy().ninho}
           </NavLink>
           <NavLink to="/perfil">
             <Icon name="perfil" />
-            Perfil
+            {copy().perfil}
           </NavLink>
         </nav>
       )}

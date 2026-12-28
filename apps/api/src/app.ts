@@ -6,7 +6,7 @@ import Fastify, {
   type FastifyRequest,
   type FastifyServerOptions,
 } from 'fastify';
-import { accountRoutes, bearerToken, cookieName, parseBody } from './account/routes.ts';
+import { accountRoutes, cookieName, installationCookieName, parseBody } from './account/routes.ts';
 import { createStore } from './account/store.ts';
 import type { Catalog, Entry } from './catalog.ts';
 import type { Config } from './config.ts';
@@ -15,6 +15,8 @@ import { geminiProvider } from './conversation/gemini.ts';
 import type { ConversationProvider } from './conversation/provider.ts';
 import { conversationRoutes } from './conversation/routes.ts';
 import type { Database } from './db/client.ts';
+import { deviceRoutes } from './device/routes.ts';
+import { createDevices } from './device/store.ts';
 import { HttpError } from './errors.ts';
 import type { Mail, Mailer } from './mail.ts';
 import { speechRoutes } from './speech/routes.ts';
@@ -86,8 +88,9 @@ export function buildApp(options: AppOptions) {
     if (body === '') done(null, undefined);
     else void parseJson(request, body as string, done);
   });
-  const store = createStore(db.orm, now);
   const progress = createProgress(db.orm, catalog, now);
+  const store = createStore(db.orm, now, progress.adopt);
+  const devices = createDevices(db.orm, now);
   const placement = createPlacement(db.orm, catalog, now);
 
   const sending = new Set<Promise<void>>();
@@ -105,7 +108,7 @@ export function buildApp(options: AppOptions) {
   const purge = setInterval(
     () =>
       void store
-        .purgeExpired()
+        .purgeExpired(config.deviceIdleDays)
         .catch((error: unknown) => app.log.error(describeError(error), 'falha na limpeza')),
     60 * 60 * 1000,
   );
@@ -134,8 +137,12 @@ export function buildApp(options: AppOptions) {
       return;
     }
     const wantsCookie = (request.body as { client?: unknown } | undefined)?.client === 'web';
-    const usesCookie = request.cookies[cookieName(config)] !== undefined;
-    if (wantsCookie || (usesCookie && !bearerToken(request))) {
+    const usesCookie =
+      request.cookies[cookieName(config)] !== undefined ||
+      request.cookies[installationCookieName(config)] !== undefined;
+    // Quem manda Bearer (de conta ou de aparelho) não depende do cookie.
+    const bearer = /^Bearer [\w-]{1,128}$/i.test(request.headers.authorization ?? '');
+    if (wantsCookie || (usesCookie && !bearer)) {
       throw new HttpError('ORIGIN_NOT_ALLOWED');
     }
   });
@@ -167,7 +174,7 @@ export function buildApp(options: AppOptions) {
   });
 
   app.register(async (scope) => {
-    accountRoutes(scope, { config, store, progress, placement, sendLater, now });
+    accountRoutes(scope, { config, store, progress, placement, devices, sendLater, now });
   });
   app.register(async (scope) => {
     placementRoutes(scope, { config, store, placement });
@@ -176,7 +183,10 @@ export function buildApp(options: AppOptions) {
     speechRoutes(scope, { catalog, now });
   });
   app.register(async (scope) => {
-    progressRoutes(scope, { config, store, progress });
+    progressRoutes(scope, { config, store, progress, devices });
+  });
+  app.register(async (scope) => {
+    deviceRoutes(scope, { config, store, progress, devices, now });
   });
 
   const { provider, apiKey, model } = config.conversation;

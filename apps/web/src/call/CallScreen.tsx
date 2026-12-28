@@ -3,6 +3,7 @@ import type { ConversationStatus, Course, CourseId } from '@fluengo/contracts';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Link } from 'react-router';
 import acenando from '../assets/flui-acenando.webp';
+import { copy } from '../language/messages/call.ts';
 import { Title } from '../ui/Title.tsx';
 import { useOnline } from '../ui/useOnline.ts';
 import { conversation } from './api.ts';
@@ -11,8 +12,6 @@ import { createDeviceCall } from './device.ts';
 import type { Call } from './machine.ts';
 import { Summary } from './Summary.tsx';
 import './call.css';
-
-const offline = 'Sem internet. A chamada precisa de conexão: ligue quando a rede voltar.';
 
 export function CallScreen({ course }: { course: Course }) {
   const [status, setStatus] = useState<ConversationStatus>();
@@ -37,8 +36,8 @@ export function CallScreen({ course }: { course: Course }) {
     // Clique duplo: a chamada em andamento vale.
     const running = active.current?.state().phase;
     if (running && running !== 'ended') return;
-    if (!navigator.onLine) return setWarning(offline);
-    if (!status?.enabled) return setWarning('A chamada de voz não está disponível agora.');
+    if (!navigator.onLine) return setWarning(copy().offline);
+    if (!status?.enabled) return setWarning(copy().indisponivel);
     setWarning('');
     const next = createDeviceCall(course, status);
     active.current = next.call;
@@ -53,22 +52,22 @@ export function CallScreen({ course }: { course: Course }) {
   if (!online) {
     return (
       <>
-        <Title>Conversa com o Flui</Title>
-        <p role="alert">{offline}</p>
+        <Title>{copy().conversaTitulo}</Title>
+        <p role="alert">{copy().offline}</p>
         <Link className="link" to="/praticar">
-          Voltar para Praticar
+          {copy().voltarPraticar}
         </Link>
       </>
     );
   }
-  if (!status) return <p role="status">Carregando…</p>;
+  if (!status) return <p role="status">{copy().carregando}</p>;
   if (!status.enabled) {
     return (
       <>
-        <Title>Conversa com o Flui</Title>
-        <p>A chamada de voz não está disponível agora.</p>
+        <Title>{copy().conversaTitulo}</Title>
+        <p>{copy().indisponivel}</p>
         <Link className="link" to="/praticar">
-          Voltar para Praticar
+          {copy().voltarPraticar}
         </Link>
       </>
     );
@@ -76,25 +75,22 @@ export function CallScreen({ course }: { course: Course }) {
   return (
     <div className="call-intro">
       <Title>
-        Conversar com o Flui <small>Teste</small>
+        {copy().conversarTitulo} <small>{copy().teste}</small>
       </Title>
       <img src={acenando} alt="" />
-      <p>Fale sobre o que quiser, por até 5 minutos. Há um pequeno atraso entre as falas.</p>
-      <h2>Antes de ligar</h2>
+      <p>{copy().faleAteCincoMinutos}</p>
+      <h2>{copy().antesDeLigar}</h2>
       <ul>
-        <li>O navegador pode enviar a sua voz a um servidor para transcrever.</li>
-        <li>
-          O texto vai para a IA do Google, que pode usá-lo para melhorar os produtos dela. Pessoas
-          podem revisar o que foi enviado.
-        </li>
-        <li>Não diga nem escreva dados pessoais.</li>
-        <li>Só para maiores de 18 anos, como pedem os termos da IA.</li>
+        <li>{copy().avisoTranscricao}</li>
+        <li>{copy().avisoGoogle}</li>
+        <li>{copy().avisoDadosPessoais}</li>
+        <li>{copy().avisoIdade}</li>
       </ul>
       <button type="button" className="btn primary" onClick={connect}>
-        Entendi, ligar
+        {copy().entendiLigar}
       </button>
       <Link className="link" to="/praticar">
-        Agora não
+        {copy().agoraNao}
       </Link>
     </div>
   );

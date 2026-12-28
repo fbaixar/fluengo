@@ -25,14 +25,16 @@ self.addEventListener('message', (event) => {
 async function activate() {
   const tabs = await self.clients.matchAll({ includeUncontrolled: true });
   // Mesmo depois da troca outra aba pode pedir chunks da versão anterior.
+  const names = await caches.keys();
+  const oldShells = names.filter(
+    (name) => name.startsWith(prefix) && (DISABLED || name !== current),
+  );
+  // A cópia pública antiga sai sempre: o site agora precisa de internet.
+  const deletions = [caches.delete('fluengo-public-v1')];
   if (DISABLED || tabs.every((tab) => tab.id === updatingTab)) {
-    const names = await caches.keys();
-    await Promise.all(
-      names
-        .filter((name) => name.startsWith(prefix) && (DISABLED || name !== current))
-        .map((name) => caches.delete(name)),
-    );
+    deletions.push(...oldShells.map((name) => caches.delete(name)));
   }
+  await Promise.all(deletions);
   if (DISABLED) await self.registration.unregister();
   else await self.clients.claim();
 }

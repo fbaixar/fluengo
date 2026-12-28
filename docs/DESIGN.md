@@ -44,7 +44,7 @@ O CI repete os testes da API em um PostgreSQL real. Nada pode depender do Window
 - **Jogo:** ligar pares, com as palavras já estudadas.
 - **Progresso:** dias de estudo que só aumentam, XP, meta semanal, níveis em ordem (Pré-A1 antes do A1) e as próximas três conquistas.
 - **Painel de conteúdo:** administrador vê lições, estado de revisão e problemas relatados, e publica ou retira lições.
-- **Sem conexão:** a lição já aberta continua e o progresso é enviado depois, sem duplicar.
+- **Sem conexão:** o Fluengo só funciona com internet. Instalado como aplicativo, a casca do site abre sem rede numa tela própria com o Flui, "Sem internet" e tentar de novo, e volta sozinha quando a rede retorna. A conexão é confirmada no servidor, sem depender de `navigator.onLine`; resposta HTTP de erro não é tratada como falta de internet, e servidor fora do ar por mais tempo tem aviso próprio. Se a conexão cai no meio, lição, revisão, história, jogo, teste de nível e loja pausam e continuam de onde estavam; começar algo novo exige conexão. A resposta já dada fica na fila de envio e sobe uma única vez, sem duplicar. Não há cópia offline de cursos, lições ou histórias; a trava de público exige a rede.
 
 ## Evolução do Flui e trilha pela floresta
 - **Trilha:** o progresso aparece como um caminho pela floresta, um trecho por unidade, com cenário que muda a cada unidade. A trilha mostra o que já foi feito e não tranca o que vem antes.
@@ -58,7 +58,7 @@ O CI repete os testes da API em um PostgreSQL real. Nada pode depender do Window
 - Senha com scrypt do Node e sal individual. Sessão opaca, guardada no banco apenas como hash.
 - Web: cookie `HttpOnly`, `Secure` em produção, `SameSite=Lax` e verificação de `Origin`. Android: token Bearer em armazenamento protegido pelo Keystore.
 - Limite de tentativas em entrada, cadastro e recuperação; respostas que não revelam se um e-mail existe. Conta-se por IP (rede /64 em IPv6), por conta e IP, e por conta, com teto mais alto, para que um só IP não tranque a conta de outra pessoa. Entrada com senha certa não gasta o limite do IP nem o teto da conta, para uma turma na mesma rede conseguir entrar. Um aparelho que já entrou na conta tem contador próprio e não é barrado pelo teto da conta; o identificador dele não autentica nada, expira em 180 dias e é revogado ao trocar ou recuperar a senha e ao sair de todos os aparelhos.
-- A lição vai completa ao aplicativo, com respostas, pistas e explicações, para corrigir na hora, sem conexão e sem conta. O servidor corrige de novo com a mesma função e só o resultado dele vale para XP e progresso; não confia no cliente. Eventos de progresso têm ID único, para reenvio seguro, e levam a versão (hash) da lição usada. O teste de nível não envia respostas ao cliente.
+- A lição vai completa ao aplicativo, com respostas, pistas e explicações, para corrigir na hora e sem conta. O servidor corrige de novo com a mesma função e só o resultado dele vale para XP e progresso; não confia no cliente. Eventos de progresso têm ID único, para reenvio seguro, e levam a versão (hash) da lição usada. O teste de nível não envia respostas ao cliente.
 - Autorização testada: ninguém lê ou altera dados de outra pessoa; só administrador acessa o painel.
 - Coleta mínima. Senha, token e texto falado nunca vão para log.
 

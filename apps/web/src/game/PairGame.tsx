@@ -1,3 +1,4 @@
+import { copy } from '../language/messages/game.ts';
 import {
   useCallback,
   useEffect,
@@ -179,13 +180,13 @@ export function PairGame({
       setWrong([]);
       setMatched((current) => (current.includes(pairId) ? current : [...current, pairId]));
       setSelection(null);
-      setStatus(`Par certo! “${pair.target}” é “${pair.pt}”.`);
+      setStatus(copy().parCertoE(pair.target, pair.pt));
       pendingFocus.current = true;
       return;
     }
     setWrong([cardKey(selection.side, selection.pairId), key]);
     setSelection(null);
-    setStatus('Ainda não. Tente de novo.');
+    setStatus(copy().aindaNaoTenteDeNovo);
   };
 
   const handleKeyDown = (
@@ -218,26 +219,21 @@ export function PairGame({
       <section className="fg-game" aria-labelledby={headingId}>
         <div className="fg-head">
           <h2 id={headingId} ref={headingRef} tabIndex={-1} className="fg-title">
-            Ainda faltam palavras
+            {copy().aindaFaltamPalavras}
           </h2>
-          <p className="fg-note">
-            Para uma rodada de {ROUND_SIZE} pares, você precisa de {ROUND_SIZE} palavras com
-            traduções diferentes.
-          </p>
+          <p className="fg-note">{copy().rodadaMinima(ROUND_SIZE)}</p>
         </div>
         <div className="fg-empty">
-          <p>
-            Você tem {result.have}{' '}
-            {result.have === 1 ? 'tradução diferente' : 'traduções diferentes'} e precisa de{' '}
-            {result.need}.
-          </p>
-          <p>Faça uma lição para aprender mais palavras e volte para jogar.</p>
+          <p>{copy().faltam(result.have, result.need)}</p>
+          <p>{copy().facaUmaLicaoParaAprenderMais}</p>
           {suggestedLesson !== undefined && (
-            <p className="fg-suggestion">Sugestão de lição: {suggestedLesson}</p>
+            <p className="fg-suggestion">
+              {copy().sugestaoDeLicao} {suggestedLesson}
+            </p>
           )}
           {onOpenLesson && (
             <button type="button" className="fg-primary" onClick={onOpenLesson}>
-              Ir para a lição
+              {copy().irParaALicao}
             </button>
           )}
         </div>
@@ -291,22 +287,22 @@ export function PairGame({
     <section className="fg-game" aria-labelledby={headingId}>
       <div className="fg-head">
         <h2 id={headingId} ref={headingRef} tabIndex={-1} className="fg-title">
-          Ligue as palavras
+          {copy().ligueAsPalavras}
         </h2>
         <p className="fg-meta">
           <span>
-            Rodada {safeIndex + 1} de {rounds.length}
+            {copy().rodada} {safeIndex + 1} {copy().de} {rounds.length}
           </span>
-          <span>Prática livre</span>
+          <span>{copy().praticaLivre}</span>
         </p>
         <progress
           className="fg-progress"
           max={round.pairs.length}
           value={matched.length}
-          aria-label="Pares da rodada"
+          aria-label={copy().paresDaRodada}
         />
         <p className="fg-note" id={helpId}>
-          Toque ou use o teclado: escolha uma palavra de cada coluna para ligar os pares.
+          {copy().toqueOuUseOTecladoEscolha}
         </p>
       </div>
 
@@ -325,7 +321,7 @@ export function PairGame({
         </svg>
         <div className="fg-column" role="group" aria-labelledby={leftTitleId}>
           <h3 className="fg-column-title" id={leftTitleId}>
-            Em {languageName}
+            {copy().em} {languageName}
           </h3>
           {round.left.map((pairId) => {
             const pair = pairById.get(pairId);
@@ -334,7 +330,7 @@ export function PairGame({
         </div>
         <div className="fg-column" role="group" aria-labelledby={rightTitleId}>
           <h3 className="fg-column-title" id={rightTitleId}>
-            Em {translationName}
+            {copy().em} {translationName}
           </h3>
           {round.right.map((pairId) => {
             const pair = pairById.get(pairId);
@@ -350,15 +346,13 @@ export function PairGame({
       {complete && (
         <div className="fg-done">
           <h3 ref={doneHeadingRef} tabIndex={-1} className="fg-done-title">
-            {lastRound ? 'Você completou o jogo!' : 'Rodada completa!'}
+            {lastRound ? copy().voceCompletouOJogo : copy().rodadaCompleta}
           </h3>
           <p className="fg-note">
-            {lastRound
-              ? 'Que tal jogar de novo para fixar as palavras?'
-              : 'Muito bem! Vamos para a próxima rodada.'}
+            {lastRound ? copy().queTalJogarDeNovoPara : copy().muitoBemVamosParaAProxima}
           </p>
           <button type="button" className="fg-primary" onClick={handleNext}>
-            {lastRound ? 'Jogar de novo' : 'Próxima rodada'}
+            {lastRound ? copy().jogarDeNovo : copy().proximaRodada}
           </button>
         </div>
       )}

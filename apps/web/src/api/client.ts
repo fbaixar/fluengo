@@ -1,5 +1,7 @@
+import { languageHeaders } from '../language/locale.ts';
+import { copy } from '../language/messages/api.ts';
 // Cliente da API: caminhos, métodos e formatos vêm dos contratos; nada entra sem validação.
-import { publicGet, readPublic } from '../offline/cache.ts';
+import { reportNetwork } from '../connection/network.ts';
 import {
   expectedUserHeader,
   apiErrorSchema,
@@ -31,7 +33,7 @@ export class ApiFailure extends Error {
       retryAfterSeconds?: number;
     } = {},
   ) {
-    super(details.message ?? `Falha na API: ${kind}`);
+    super(details.message ?? copy().falhaNaAPI(kind));
     this.kind = kind;
     if (details.code) this.code = details.code;
     if (details.fields) this.fields = details.fields;
@@ -81,23 +83,23 @@ export function createApi(send: typeof fetch = (...args) => fetch(...args)) {
     let response: Response;
     try {
       const url = `${base}${path}${search}`;
-      const request =
-        publicGet(url, route.method) && typeof caches !== 'undefined'
-          ? (url: string, options: RequestInit) => readPublic(url, options, send)
-          : send;
-      response = await request(url, {
+      response = await send(url, {
         method: route.method,
         credentials: 'same-origin',
+        cache: 'no-store',
         signal: AbortSignal.timeout(timeout),
-        ...(body !== undefined && {
-          body: JSON.stringify(body),
-          headers: {
+        ...(body !== undefined && { body: JSON.stringify(body) }),
+        headers: {
+          ...languageHeaders(),
+          ...(body !== undefined && {
             ...(owner !== undefined && { [expectedUserHeader]: owner }),
             'content-type': 'application/json',
-          },
-        }),
+          }),
+        },
       });
+      reportNetwork(true);
     } catch {
+      reportNetwork(false);
       throw new ApiFailure('offline');
     }
     if (!response.ok) throw await failureOf(response);

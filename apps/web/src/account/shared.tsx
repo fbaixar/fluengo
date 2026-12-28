@@ -1,3 +1,4 @@
+import { copy } from '../language/messages/account.ts';
 import {
   useCallback,
   useEffect,
@@ -176,14 +177,14 @@ export function EmailField({ id, hint, ...props }: EmailFieldProps) {
     <TextField
       {...props}
       id={id}
-      label="E-mail"
+      label={copy().eMail}
       type="email"
       inputMode="email"
       autoComplete="email"
       autoCapitalize="none"
       autoCorrect="off"
       spellCheck={false}
-      placeholder="voce@exemplo.com"
+      placeholder={copy().voceExemploCom}
       hint={hint}
     />
   );
@@ -238,11 +239,11 @@ export function PasswordField({
           type="button"
           className="flu-account-toggle"
           aria-pressed={visible}
-          aria-label={`${visible ? 'Ocultar' : 'Mostrar'} ${label.toLowerCase()}`}
+          aria-label={`${visible ? copy().ocultar : copy().mostrar} ${label.toLowerCase()}`}
           onClick={() => setVisible((current) => !current)}
           disabled={disabled}
         >
-          {visible ? 'Ocultar' : 'Mostrar'}
+          {visible ? copy().ocultar : copy().mostrar}
         </button>
       </div>
     </FieldShell>
@@ -262,7 +263,7 @@ export function CodeField({ id, value, onChange, error, disabled, inputRef }: Co
   return (
     <TextField
       id={id}
-      label="Código de 6 dígitos"
+      label={copy().codigoDeDigitos}
       value={value}
       onChange={(next) => onChange(next.replace(/\D/g, '').slice(0, codeLength))}
       type="text"
@@ -275,7 +276,7 @@ export function CodeField({ id, value, onChange, error, disabled, inputRef }: Co
       placeholder="000000"
       disabled={disabled}
       error={error}
-      hint="Digite os 6 números do e-mail. Você pode colar o código."
+      hint={copy().digiteOsNumerosDoEMail}
       inputRef={inputRef}
     />
   );
@@ -306,13 +307,13 @@ export function CodeValidity({ remaining }: { remaining: number }) {
   if (remaining <= 0) {
     return (
       <p className="flu-account-validity flu-account-validity--expired" role="status">
-        O código venceu. Peça outro código.
+        {copy().oCodigoVenceuPecaOutroCodigo}
       </p>
     );
   }
   return (
-    <p className="flu-account-validity" role="timer" aria-label="Validade do código">
-      O código vale por <strong>{formatRemaining(remaining)}</strong>
+    <p className="flu-account-validity" role="timer" aria-label={copy().validadeDoCodigo}>
+      {copy().oCodigoValePor} <strong>{formatRemaining(remaining)}</strong>
     </p>
   );
 }
@@ -339,7 +340,7 @@ export function PrimaryButton({
       disabled={disabled || pending}
       aria-busy={pending || undefined}
     >
-      {pending ? (pendingLabel ?? 'Aguarde...') : children}
+      {pending ? (pendingLabel ?? copy().aguarde) : children}
     </button>
   );
 }
@@ -364,7 +365,7 @@ export function SecondaryButton({
       disabled={disabled || pending}
       aria-busy={pending || undefined}
     >
-      {pending ? (pendingLabel ?? 'Aguarde...') : children}
+      {pending ? (pendingLabel ?? copy().aguarde) : children}
     </button>
   );
 }

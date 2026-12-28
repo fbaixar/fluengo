@@ -1,16 +1,43 @@
+import { uiLocale } from '../language/locale.ts';
+import { copy } from '../language/messages/pages.ts';
 import type { CourseId, Level } from '@fluengo/contracts';
 
-export const levelName: Record<Level, string> = { 'pre-a1': 'Pré-A1', a1: 'A1' };
+export const levelName: Record<Level, string> = {
+  get 'pre-a1'() {
+    return copy().preA;
+  },
+  a1: 'A1',
+};
 export const courseName: Record<CourseId, string> = {
-  en: 'Inglês',
-  'es-CO': 'Espanhol',
-  'en-es': 'Inglês para quem fala espanhol',
-  'pt-BR': 'Português para quem fala espanhol',
+  get en() {
+    return copy().tituloIngles;
+  },
+  get 'es-CO'() {
+    return copy().espanhol;
+  },
+  get 'en-es'() {
+    return copy().inglesParaQuemFalaEspanhol;
+  },
+  get 'pt-BR'() {
+    return copy().portuguesParaQuemFalaEspanhol;
+  },
 };
 /** Nome do idioma-alvo; use os dados do curso quando disponíveis. */
 export const language: Record<CourseId, string> = {
-  en: 'inglês',
-  'es-CO': 'espanhol',
-  'en-es': 'inglês',
-  'pt-BR': 'português',
+  get en() {
+    return copy().ingles;
+  },
+  get 'es-CO'() {
+    return copy().espanholIdioma;
+  },
+  get 'en-es'() {
+    return copy().ingles;
+  },
+  get 'pt-BR'() {
+    return copy().portugues;
+  },
 };
+
+export function courseTitle(course: { id: CourseId; title: string }) {
+  return uiLocale() === 'es-CO' ? courseName[course.id] : course.title;
+}

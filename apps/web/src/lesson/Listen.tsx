@@ -1,3 +1,4 @@
+import { copy } from '../language/messages/lesson.ts';
 import { useEffect, useRef, useState } from 'react';
 import { speak } from '../audio/voice.ts';
 import { targetHtmlLang, targetLanguageName, type CourseLike } from '../language/course.ts';
@@ -10,7 +11,7 @@ interface Props {
 }
 
 /** Botão de áudio; se não der para falar, avisa e mostra o texto. */
-export function Listen({ text, course, label = 'Ouvir' }: Props) {
+export function Listen({ text, course, label = copy().ouvir }: Props) {
   const [state, setState] = useState<'idle' | 'playing' | 'failed'>('idle');
   const cancel = useRef<() => void>(() => {});
   useEffect(() => () => cancel.current(), []);
@@ -36,8 +37,7 @@ export function Listen({ text, course, label = 'Ouvir' }: Props) {
       </button>
       {state === 'failed' && (
         <p className="voice-warning" role="alert">
-          Não foi possível iniciar o áudio. Confira o volume de mídia e se há uma voz em{' '}
-          {targetLanguageName(course)} instalada. Frase:{' '}
+          {copy().audioIndisponivel(targetLanguageName(course))}{' '}
           <span lang={targetHtmlLang(course)}>{text}</span>
         </p>
       )}

@@ -1,10 +1,13 @@
+import { uiLocale } from '../language/locale.ts';
+import { achievementList } from '@fluengo/learning';
+import { copy } from '../language/messages/flui.ts';
 import {
   fluiStageSchema,
   type FluiResponse,
   type ShopCategory,
   type ShopResponse,
 } from '@fluengo/contracts';
-import { learningConfig, shopCatalog } from '@fluengo/learning';
+import { learningConfig, shopCatalogFor } from '@fluengo/learning';
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import './flui.css';
 import { Companion } from './Companion.tsx';
@@ -19,7 +22,6 @@ export interface ShopProps {
   onFeed?: (itemId: string) => void | Promise<unknown>;
   onWear?: (category: ShopCategory, itemId: string | null) => void | Promise<unknown>;
   onOpenNest?: () => void;
-  offline?: boolean;
 }
 
 type ShopEntry = ShopResponse['items'][number];
@@ -30,10 +32,12 @@ type Notice =
   | { kind: 'bought' }
   | { kind: 'affection' };
 
-export function Shop({ flui, shop, onBuy, onFeed, onWear, onOpenNest, offline }: ShopProps) {
+export function Shop({ flui, shop, onBuy, onFeed, onWear, onOpenNest }: ShopProps) {
   const titleId = useId();
   const titleRef = useRef<HTMLHeadingElement>(null);
-  const [selectedId, setSelectedId] = useState(shop.items[0]?.item.id ?? shopCatalog[0]?.id ?? '');
+  const [selectedId, setSelectedId] = useState(
+    shop.items[0]?.item.id ?? shopCatalogFor(uiLocale())[0]?.id ?? '',
+  );
   const [notice, setNotice] = useState<Notice | null>(null);
   const { isPending, run } = usePendingActions();
 
@@ -54,19 +58,16 @@ export function Shop({ flui, shop, onBuy, onFeed, onWear, onOpenNest, offline }:
   const allCollected = shop.items.every(
     (entry) => entry.item.category === 'comida' || isOwned(entry),
   );
-  const offlineNow = offline ?? (typeof navigator !== 'undefined' && navigator.onLine === false);
   const defaultNotice = allCollected
-    ? 'Coleção completa!'
-    : offlineNow
-      ? 'Sem conexão · prévia local'
-      : 'Escolha um item para experimentar.';
+    ? copy().colecaoCompleta
+    : copy().escolhaUmItemParaExperimentar;
   const noticeText =
     notice === null
       ? defaultNotice
       : notice.kind === 'bought'
-        ? `Compra feita. Saldo de ${shop.seeds} sementes.`
+        ? copy().compraFeitaSaldoDeSementes(shop.seeds)
         : notice.kind === 'affection'
-          ? `♥ ${flui.affection} de carinho`
+          ? copy().deCarinho(flui.affection)
           : notice.text;
 
   function select(itemId: string) {
@@ -78,17 +79,17 @@ export function Shop({ flui, shop, onBuy, onFeed, onWear, onOpenNest, offline }:
     const current = entry.item;
     switch (entry.blocked) {
       case 'INSUFFICIENT_SEEDS':
-        return `Faltam ${Math.max(0, (entry.cost ?? 0) - shop.seeds)} sementes`;
+        return copy().faltamSementes(Math.max(0, (entry.cost ?? 0) - shop.seeds));
       case 'STAGE_REQUIRED':
-        return `A partir da fase ${stageLabels[current.minStage]}`;
+        return copy().aPartirDaFase(stageLabels[current.minStage]);
       case 'ACHIEVEMENT_REQUIRED': {
-        const title = learningConfig.achievements.find(
+        const title = achievementList([], uiLocale()).find(
           (achievement) => achievement.id === current.achievementId,
         )?.title;
-        return title ? `Conquista necessária · ${title}` : 'Conquista necessária';
+        return title ? copy().conquistaNecessaria(title) : copy().requerConquista;
       }
       default:
-        return 'Indisponível agora.';
+        return copy().indisponivelAgora;
     }
   }
 
@@ -97,12 +98,12 @@ export function Shop({ flui, shop, onBuy, onFeed, onWear, onOpenNest, offline }:
     void run(
       `buy:${itemId}`,
       () => onBuy(itemId),
-      () => setNotice({ kind: 'pending', text: 'Comprando…' }),
+      () => setNotice({ kind: 'pending', text: copy().comprando }),
       () => setNotice({ kind: 'bought' }),
       () =>
         setNotice({
           kind: 'message',
-          text: 'Não deu para comprar agora. Tente de novo.',
+          text: copy().naoDeuParaComprarAgoraTente,
         }),
     );
   }
@@ -112,12 +113,12 @@ export function Shop({ flui, shop, onBuy, onFeed, onWear, onOpenNest, offline }:
     void run(
       `feed:${itemId}`,
       () => onFeed(itemId),
-      () => setNotice({ kind: 'pending', text: 'Um instante…' }),
+      () => setNotice({ kind: 'pending', text: copy().umInstante }),
       () => setNotice({ kind: 'affection' }),
       () =>
         setNotice({
           kind: 'message',
-          text: 'Não deu para oferecer agora. Tente de novo.',
+          text: copy().naoDeuParaOferecerAgoraTente,
         }),
     );
   }
@@ -128,16 +129,16 @@ export function Shop({ flui, shop, onBuy, onFeed, onWear, onOpenNest, offline }:
     void run(
       key,
       () => onWear(category, itemId),
-      () => setNotice({ kind: 'pending', text: 'Um instante…' }),
+      () => setNotice({ kind: 'pending', text: copy().umInstante }),
       () =>
         setNotice({
           kind: 'message',
-          text: itemId === null ? 'Item retirado.' : 'Item em uso.',
+          text: itemId === null ? copy().itemRetirado : copy().itemEmUso,
         }),
       () =>
         setNotice({
           kind: 'message',
-          text: 'Não deu para mudar o item agora. Tente de novo.',
+          text: copy().naoDeuParaMudarOItem,
         }),
     );
   }
@@ -149,17 +150,17 @@ export function Shop({ flui, shop, onBuy, onFeed, onWear, onOpenNest, offline }:
       return <strong className="flui-shop__blocked">{blockedText(entry)}</strong>;
     }
     if (!onBuy) {
-      return <strong className="flui-shop__blocked">Comprar indisponível agora.</strong>;
+      return <strong className="flui-shop__blocked">{copy().comprarIndisponivelAgora}</strong>;
     }
     const pending = isPending(`buy:${current.id}`);
     return (
       <button
         type="button"
-        className={label === 'Comprar mais' ? 'flui-btn' : 'flui-btn flui-btn--primary'}
+        className={label === copy().comprarMais ? 'flui-btn' : 'flui-btn flui-btn--primary'}
         disabled={pending}
         onClick={() => purchase(current.id)}
       >
-        {label} · {entry.cost} sementes
+        {label} · {copy().custo(entry.cost)}
       </button>
     );
   }
@@ -174,7 +175,7 @@ export function Shop({ flui, shop, onBuy, onFeed, onWear, onOpenNest, offline }:
       if (!stageOk) {
         return (
           <strong className="flui-shop__blocked">
-            A partir da fase {stageLabels[current.minStage]}
+            {copy().aPartirDaFase(stageLabels[current.minStage])}
           </strong>
         );
       }
@@ -189,12 +190,12 @@ export function Shop({ flui, shop, onBuy, onFeed, onWear, onOpenNest, offline }:
               disabled={isPending(`feed:${current.id}`)}
               onClick={() => offer(current.id)}
             >
-              Oferecer · +{gain} de carinho
+              {copy().oferecer(gain)}
             </button>
           ) : (
-            <strong className="flui-shop__blocked">Oferecer indisponível agora.</strong>
+            <strong className="flui-shop__blocked">{copy().oferecerIndisponivelAgora}</strong>
           )}
-          {buyButton(entry, 'Comprar mais')}
+          {buyButton(entry, copy().comprarMais)}
         </div>
       );
     }
@@ -203,14 +204,18 @@ export function Shop({ flui, shop, onBuy, onFeed, onWear, onOpenNest, offline }:
       if (!stageOk) {
         return (
           <strong className="flui-shop__blocked">
-            A partir da fase {stageLabels[current.minStage]}
+            {copy().aPartirDaFase(stageLabels[current.minStage])}
           </strong>
         );
       }
       const nextItem = worn ? null : current.id;
-      const label = worn ? 'Retirar' : current.category === 'ninho' ? 'Decorar' : 'Vestir';
+      const label = worn
+        ? copy().retirar
+        : current.category === 'ninho'
+          ? copy().decorar
+          : copy().vestir;
       if (!onWear) {
-        return <strong className="flui-shop__blocked">{label} indisponível agora.</strong>;
+        return <strong className="flui-shop__blocked">{copy().acaoIndisponivel(label)}</strong>;
       }
       return (
         <button
@@ -225,16 +230,16 @@ export function Shop({ flui, shop, onBuy, onFeed, onWear, onOpenNest, offline }:
     }
 
     if (!current.price) return null;
-    return buyButton(entry, 'Comprar');
+    return buyButton(entry, copy().comprar);
   }
 
   function shelfLabel(entry: ShopEntry): string {
     const current = entry.item;
     const count = flui.food[current.id] ?? 0;
-    if (current.category === 'comida' && count > 0) return `${count} na cesta`;
-    if (isOwned(entry)) return '✓ Seu';
-    if (current.unlock) return 'Por estudo';
-    if (entry.cost !== null) return `${entry.cost} sementes`;
+    if (current.category === 'comida' && count > 0) return copy().quantidadeNaCesta(count);
+    if (isOwned(entry)) return copy().seu;
+    if (current.unlock) return copy().porEstudo;
+    if (entry.cost !== null) return copy().custo(entry.cost);
     return '';
   }
 
@@ -243,25 +248,28 @@ export function Shop({ flui, shop, onBuy, onFeed, onWear, onOpenNest, offline }:
       <div className="flui-shop__top">
         {onOpenNest && (
           <button type="button" className="flui-link" onClick={onOpenNest}>
-            ← Ninho
+            {copy().ninho}
           </button>
         )}
         <h1 id={titleId} ref={titleRef} tabIndex={-1}>
-          Loja
+          {copy().tituloLoja}
         </h1>
-        <strong className="flui-shop__seeds">{shop.seeds} sementes</strong>
+        <strong className="flui-shop__seeds">{copy().custo(shop.seeds)}</strong>
       </div>
       <div className="flui-shop__preview">
         <div className="flui-habitat flui-shop__habitat">
           <Companion stage={previewStage} wearing={previewWearing} food={previewFood} />
         </div>
         <div aria-live="polite" className="flui-shop__info">
-          <small>Prévia · {stageLabels[previewStage]}</small>
+          <small>
+            {copy().previa} {stageLabels[previewStage]}
+          </small>
           <h2>{item.name}</h2>
           <p>{item.description}</p>
           {item.unlock && (
             <p>
-              {isOwned(selectedEntry) ? 'Você ganhou' : 'Como ganhar'} · {unlockReason(item.unlock)}
+              {isOwned(selectedEntry) ? copy().voceGanhou : copy().comoGanhar} ·{' '}
+              {unlockReason(item.unlock)}
             </p>
           )}
           {action(selectedEntry)}

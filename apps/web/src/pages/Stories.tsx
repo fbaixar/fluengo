@@ -1,3 +1,4 @@
+import { courseTitle } from '../pages/levels.ts';
 import type { CourseDetail, CourseId } from '@fluengo/contracts';
 import { useNavigate, useParams } from 'react-router';
 import { api, ApiFailure } from '../api/client.ts';
@@ -16,7 +17,7 @@ import { CourseSwitch, useCourseAccess, WithCourse, WrongAudienceNotice } from '
 function List({ course, detail }: { course: CourseId; detail: CourseDetail }) {
   const navigate = useNavigate();
   const { resource, retry } = useResource(`stories:${course}`, () => api.stories(course));
-  const action = <CourseSwitch course={course} title={detail.course.title} />;
+  const action = <CourseSwitch course={course} title={courseTitle(detail.course)} />;
   if (resource.status !== 'ready') {
     return (
       <Page narrow action={action}>

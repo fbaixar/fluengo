@@ -1,3 +1,4 @@
+import { formatValue } from '../language/locale.ts';
 import { useEffect, useRef, useState } from 'react';
 
 const DURATION = 720;
@@ -48,5 +49,5 @@ export function useAnimatedNumber(target: number, duration = DURATION) {
 }
 
 export function AnimatedNumber({ value }: { value: number }) {
-  return <>{useAnimatedNumber(value)}</>;
+  return <>{formatValue(useAnimatedNumber(value))}</>;
 }

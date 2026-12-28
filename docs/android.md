@@ -33,7 +33,7 @@ Idioma de quem fala → curso → trilha da floresta → lição (os nove tipos 
 
 ## Sessão
 
-`client: "android"` devolve o token Bearer. Ele e o identificador de aparelho conhecido ficam cifrados com uma chave AES do Android Keystore, e o aplicativo não participa do backup. `data/AppIdentity.kt` é o ponto único de plataforma, versão e do token de registro do aparelho (branch `feat/052-dispositivos`).
+`client: "android"` devolve o token Bearer. Ele e o identificador de aparelho conhecido ficam cifrados com uma chave AES do Android Keystore, e o aplicativo não participa do backup. `data/AppIdentity.kt` é o ponto único de plataforma, versão e token de registro do aparelho. A API já tem o registro (`docs/dispositivos.md`, `POST /device/registration`), mas o aplicativo ainda não o chama.
 
 ## Rede
 
@@ -45,4 +45,4 @@ Só pelo GitHub Actions (`.github/workflows/android.yml`); veja `apps/android/RE
 
 ## Partes seguintes
 
-Praticar e revisão, Histórias, jogo, ninho e loja (com o filhote desenhado), teste de nível, perfil (senha, exportar, excluir, meta semanal), recuperar senha, chamada com o Flui, registro do aparelho.
+Praticar e revisão, Histórias, jogo, ninho e loja (com o filhote desenhado), teste de nível, perfil (senha, exportar, excluir, meta semanal), recuperar senha, chamada com o Flui, registro do aparelho (com consentimento e passagem do visitante).

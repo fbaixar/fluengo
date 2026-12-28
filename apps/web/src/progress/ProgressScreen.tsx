@@ -1,3 +1,7 @@
+import { courseTitle } from '../pages/levels.ts';
+import { uiLocale } from '../language/locale.ts';
+import { achievementList } from '@fluengo/learning';
+import { copy } from '../language/messages/progress.ts';
 import {
   levelSchema,
   type CourseDetail,
@@ -6,7 +10,7 @@ import {
   type ProgressResponse,
   type ProgressSummary,
 } from '@fluengo/contracts';
-import { learningConfig } from '@fluengo/learning';
+import { plural } from '../language/locale.ts';
 import { useEffect, useId, useRef, useState } from 'react';
 import { AnimatedNumber } from './AnimatedNumber.tsx';
 import { ProgressIcon, type ProgressIconName } from './icons.tsx';
@@ -41,10 +45,15 @@ type Drafts = Partial<Record<CourseId, GoalDraft>>;
 
 const goalDays = [1, 2, 3, 4, 5, 6, 7] as const;
 
-const levelName: Record<Level, string> = { 'pre-a1': 'Pré-A1', a1: 'A1' };
+const levelName: Record<Level, string> = {
+  get 'pre-a1'() {
+    return copy().preA;
+  },
+  a1: 'A1',
+};
 
-const studyDayLabel = (days: number) => (days === 1 ? 'dia de estudo' : 'dias de estudo');
-const lessonLabel = (count: number) => (count === 1 ? 'lição' : 'lições');
+const studyDayLabel = (days: number) => (days === 1 ? copy().diaDeEstudo : copy().diasDeEstudo);
+const lessonLabel = (count: number) => (count === 1 ? copy().licao : copy().licoes);
 
 function courseLevels(detail: CourseDetail, completed: ReadonlySet<string>) {
   return levelSchema.options
@@ -100,12 +109,12 @@ function MissingCourse({ detail }: { detail: CourseDetail }) {
   return (
     <section className="pr-screen" aria-labelledby={titleId}>
       <header className="pr-head">
-        <p className="pr-course">{detail.course.title}</p>
+        <p className="pr-course">{courseTitle(detail.course)}</p>
         <h1 id={titleId} className="pr-title" tabIndex={-1}>
-          Seu progresso
+          {copy().seuProgresso}
         </h1>
       </header>
-      <p className="pr-note">Ainda não há progresso neste curso.</p>
+      <p className="pr-note">{copy().aindaNaoHaProgressoNesteCurso}</p>
     </section>
   );
 }
@@ -258,33 +267,31 @@ function ProgressView({
   const daysThisWeek = summary.daysThisWeek;
   const goalReached = daysThisWeek >= goal;
   const goalSummary = goalReached
-    ? `Meta da semana concluída · ${daysThisWeek} ${studyDayLabel(daysThisWeek)}`
-    : `${daysThisWeek} de ${goal} ${goal === 1 ? 'dia' : 'dias'} nesta semana`;
+    ? copy().metaDaSemanaConcluida(daysThisWeek, studyDayLabel(daysThisWeek))
+    : copy().deNestaSemana(daysThisWeek, goal, plural(goal, copy().dia, copy().dias));
 
   const completed = new Set(progress.completedLessonIds);
   const levels = courseLevels(detail, completed);
   const allDone =
     levels.length > 0 && levels.every(({ done, total }) => total > 0 && done >= total);
   const achievements = progress.nextAchievements;
-  const totalAchievements = learningConfig.achievements.length;
+  const totalAchievements = achievementList([], uiLocale()).length;
 
   return (
     <section className="pr-screen" aria-labelledby={titleId}>
       <header className="pr-head">
-        <p className="pr-course">{detail.course.title}</p>
+        <p className="pr-course">{courseTitle(detail.course)}</p>
         <h1 id={titleId} ref={titleRef} className="pr-title" tabIndex={-1}>
-          Seu progresso
+          {copy().seuProgresso}
         </h1>
       </header>
 
       {guest && (
-        <aside className="pr-guest" aria-label="Conta">
-          <p>
-            Você está como visitante. Se quiser, crie uma conta para levar seu progresso com você.
-          </p>
+        <aside className="pr-guest" aria-label={copy().conta}>
+          <p>{copy().voceEstaComoVisitanteSeQuiser}</p>
           {onCreateAccount && (
             <button type="button" className="pr-guest-button" onClick={onCreateAccount}>
-              Criar conta
+              {copy().criarConta}
             </button>
           )}
         </aside>
@@ -295,42 +302,42 @@ function ProgressView({
           kind="days"
           icon="calendar"
           value={summary.studyDays}
-          label="Dias de estudo"
-          note="Só aumentam. Cada dia conta uma vez."
-          spoken={`Dias de estudo: ${summary.studyDays}. Só aumentam. Cada dia conta uma vez.`}
+          label={copy().tituloDiasDeEstudo}
+          note={copy().soAumentamCadaDiaContaUma}
+          spoken={copy().diasDeEstudoSoAumentamCada(summary.studyDays)}
         />
         <Stat
           kind="xp"
           icon="spark"
           value={progress.xp}
-          label="XP neste curso"
-          note="Não se gasta."
-          spoken={`XP neste curso: ${progress.xp}. Não se gasta.`}
+          label={copy().xpNesteCurso}
+          note={copy().naoSeGasta}
+          spoken={copy().xpNesteCursoNaoSeGasta(progress.xp)}
         />
         <Stat
           kind="seeds"
           icon="sprout"
           value={summary.seeds}
-          label="Sementes"
-          note="Para cuidar do Flui."
-          spoken={`Sementes: ${summary.seeds}. Para cuidar do Flui.`}
+          label={copy().sementes}
+          note={copy().cuidarDoFlui}
+          spoken={copy().sementesParaCuidarDoFlui(summary.seeds)}
         />
       </div>
 
       <section className="pr-card pr-goal" aria-labelledby={goalId}>
         <div className="pr-card-head">
-          <h2 id={goalId}>Meta semanal</h2>
+          <h2 id={goalId}>{copy().metaSemanal}</h2>
           <p className="pr-goal-summary">{goalSummary}</p>
         </div>
         <progress
           className="pr-bar"
           max={goal}
           value={Math.min(daysThisWeek, goal)}
-          aria-label="Dias de estudo nesta semana"
+          aria-label={copy().diasDeEstudoNestaSemana}
         />
-        <p className="pr-goal-hint">Escolha de 1 a 7 dias. O ritmo é seu.</p>
+        <p className="pr-goal-hint">{copy().escolhaDeADiasORitmo}</p>
         <fieldset className="pr-goal-fieldset">
-          <legend>Dias de estudo por semana</legend>
+          <legend>{copy().diasDeEstudoPorSemana}</legend>
           <div className="pr-goal-options">
             {goalDays.map((day) => (
               <button
@@ -338,7 +345,7 @@ function ProgressView({
                 type="button"
                 className="pr-goal-day"
                 aria-pressed={day === days}
-                aria-label={`${day} ${day === 1 ? 'dia' : 'dias'} por semana`}
+                aria-label={copy().porSemana(day, plural(day, copy().dia, copy().dias))}
                 disabled={saving}
                 onClick={() => chooseGoal(day)}
               >
@@ -349,21 +356,21 @@ function ProgressView({
         </fieldset>
         <div className="pr-goal-actions">
           <button type="button" className="pr-save" disabled={!canSave} onClick={() => saveGoal()}>
-            Salvar meta
+            {copy().salvarMeta}
           </button>
           {status === 'saving' && (
             <p className="pr-status" role="status">
-              Salvando meta…
+              {copy().salvandoMeta}
             </p>
           )}
           {status === 'saved' && (
             <p className="pr-status pr-status--ok" role="status">
-              Meta salva.
+              {copy().metaSalva}
             </p>
           )}
           {status === 'error' && (
             <p className="pr-status pr-status--error" role="alert">
-              Não deu para salvar a meta agora. Tente de novo.
+              {copy().naoDeuParaSalvarAMeta}
             </p>
           )}
         </div>
@@ -371,9 +378,9 @@ function ProgressView({
 
       <div className="pr-columns">
         <section className="pr-card pr-levels" aria-labelledby={levelsId}>
-          <h2 id={levelsId}>Níveis</h2>
+          <h2 id={levelsId}>{copy().niveis}</h2>
           {allDone && (
-            <p className="pr-note pr-note--done">Você concluiu todos os níveis deste curso.</p>
+            <p className="pr-note pr-note--done">{copy().voceConcluiuTodosOsNiveisDeste}</p>
           )}
           <ol className="pr-level-list">
             {levels.map(({ level, done, total }) => {
@@ -382,14 +389,14 @@ function ProgressView({
               const isCurrent = !isDone && level === progress.level;
               const tag =
                 total === 0
-                  ? 'Sem lições'
+                  ? copy().semLicoes
                   : isDone
-                    ? '✓ Concluído'
+                    ? copy().concluido
                     : isCurrent
-                      ? 'Nível atual'
+                      ? copy().nivelAtual
                       : done > 0
-                        ? 'Em andamento'
-                        : 'Não iniciado';
+                        ? copy().emAndamento
+                        : copy().naoIniciado;
               return (
                 <li
                   key={level}
@@ -401,13 +408,13 @@ function ProgressView({
                     <span className="pr-level-tag">{tag}</span>
                   </div>
                   <p className="pr-level-count">
-                    {done} de {total} {lessonLabel(total)}
+                    {done} {copy().de} {total} {lessonLabel(total)}
                   </p>
                   <progress
                     className="pr-bar"
                     max={total || 1}
                     value={done}
-                    aria-label={`${label}: ${done} de ${total} ${lessonLabel(total)} concluídas`}
+                    aria-label={copy().deConcluidas(label, done, total, lessonLabel(total))}
                   />
                 </li>
               );
@@ -416,18 +423,16 @@ function ProgressView({
         </section>
 
         <section className="pr-card pr-achievements" aria-labelledby={achievementsId}>
-          <h2 id={achievementsId}>Próximas conquistas</h2>
+          <h2 id={achievementsId}>{copy().proximasConquistas}</h2>
           {achievements.length === 0 ? (
-            <p className="pr-note pr-note--done">
-              Você já conquistou todas as {totalAchievements} conquistas disponíveis.
-            </p>
+            <p className="pr-note pr-note--done">{copy().todasConquistas(totalAchievements)}</p>
           ) : (
             <>
               {achievements.length < 3 && (
                 <p className="pr-note">
                   {achievements.length === 1
-                    ? `Falta só 1 conquista para completar as ${totalAchievements}.`
-                    : `Faltam só 2 conquistas para completar as ${totalAchievements}.`}
+                    ? copy().faltaSoConquistaParaCompletarAs(totalAchievements)
+                    : copy().faltamSoConquistasParaCompletarAs(totalAchievements)}
                 </p>
               )}
               <ul className="pr-ach-list">
@@ -440,14 +445,18 @@ function ProgressView({
                       <div className="pr-ach-head">
                         <strong>{item.title}</strong>
                         <span>
-                          {item.current} de {item.target}
+                          {item.current} {copy().de} {item.target}
                         </span>
                       </div>
                       <progress
                         className="pr-bar"
                         max={item.target}
                         value={item.current}
-                        aria-label={`${item.title}: ${item.current} de ${item.target}`}
+                        aria-label={copy().progressoConquista(
+                          item.title,
+                          item.current,
+                          item.target,
+                        )}
                       />
                     </div>
                   </li>

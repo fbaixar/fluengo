@@ -1,3 +1,4 @@
+import { languageHeaders } from '../language/locale.ts';
 // POST /progress/sync e GET /session com os formatos de @fluengo/contracts.
 import {
   apiRoutes,
@@ -119,6 +120,7 @@ export function createSender(options: {
             method: 'POST',
             credentials: 'same-origin',
             headers: {
+              ...languageHeaders(),
               [expectedUserHeader]: owner,
               'content-type': 'application/json',
               accept: 'application/json',
@@ -170,7 +172,7 @@ export function createSender(options: {
           response = await send(`${baseUrl}${apiRoutes.currentSession.path}`, {
             method: 'GET',
             credentials: 'same-origin',
-            headers: { accept: 'application/json' },
+            headers: { ...languageHeaders(), accept: 'application/json' },
             signal,
           });
         } catch (error) {

@@ -1,3 +1,4 @@
+import { uiLocale } from '../language/locale.ts';
 // Tudo o que o visitante faz fica neste módulo, no próprio aparelho. Os eventos já estão no
 // formato de POST /progress/sync, para subirem quando houver conta.
 //
@@ -33,7 +34,7 @@ import {
   recordStudy,
   rename,
   reviewCard,
-  shopCatalog,
+  shopCatalogFor,
   studyDays,
   totals,
   wear,
@@ -201,7 +202,7 @@ function replay(records: GuestRecord[]) {
       const result = recordStudy(ledger, studyEvent(entry), {
         timeZone: zone,
         units,
-        items: shopCatalog,
+        items: shopCatalogFor(uiLocale()),
       });
       if (!result.ok) continue;
       ledger = result.ledger;
@@ -356,7 +357,11 @@ export function createGuestStore(
     units: StudyContext['units'],
   ): { entry: StudyEntry; zone: string } | undefined {
     const zone = timeZone();
-    const result = recordStudy(before, event, { timeZone: zone, units, items: shopCatalog });
+    const result = recordStudy(before, event, {
+      timeZone: zone,
+      units,
+      items: shopCatalogFor(uiLocale()),
+    });
     return result.ok ? { entry: result.entry as StudyEntry, zone } : undefined;
   }
 
@@ -479,7 +484,7 @@ export function createGuestStore(
       const days = studyDays(all);
       const today = localDay(now().toISOString(), timeZone());
       const week = weekProgress(days, today, goal).days;
-      const { xp, seeds, stage } = fluiState(all);
+      const { xp, seeds, stage } = fluiState(all, undefined, uiLocale());
       return {
         xp,
         seeds,
@@ -495,7 +500,7 @@ export function createGuestStore(
             weeklyGoal: goal,
             daysThisWeek: week,
             completedLessonIds: completed,
-            nextAchievements: nextAchievements(all),
+            nextAchievements: nextAchievements(all, uiLocale()),
           },
         ],
       };
