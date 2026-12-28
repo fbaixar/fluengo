@@ -1,0 +1,338 @@
+{
+  "id": "en-es-a2-u02-l04",
+  "unitId": "en-es-a2-u02",
+  "order": 4,
+  "title": "Repaso: la visita que se movió",
+  "goal": "Cambiar la hora de una visita, comparar dos apartamentos y justificar la elección.",
+  "minutes": 7,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "en-es-reschedule",
+      "target": "reschedule",
+      "pt": "reprogramar, cambiar la fecha o la hora",
+      "example": "I need to reschedule our meeting.",
+      "examplePt": "Necesito reprogramar nuestra reunión."
+    },
+    {
+      "id": "en-es-something-came-up",
+      "target": "something came up",
+      "pt": "me surgió algo",
+      "example": "Sorry, something came up.",
+      "examplePt": "Lo siento, me surgió algo."
+    },
+    {
+      "id": "en-es-push-it-back",
+      "target": "push it back",
+      "pt": "pasarlo para más tarde, aplazarlo",
+      "example": "Can we push it back to five?",
+      "examplePt": "¿Podemos pasarla a las cinco?"
+    },
+    {
+      "id": "en-es-im-afraid",
+      "target": "I'm afraid",
+      "pt": "me temo que, lamento que",
+      "example": "I'm afraid I can't come on Monday.",
+      "examplePt": "Me temo que no puedo ir el lunes."
+    },
+    {
+      "id": "en-es-rent",
+      "target": "rent",
+      "pt": "arriendo, alquiler; arrendar",
+      "example": "The rent is $900 a month.",
+      "examplePt": "El arriendo es de 900 dólares al mes."
+    },
+    {
+      "id": "en-es-deposit",
+      "target": "deposit",
+      "pt": "depósito, garantía",
+      "example": "The deposit is one month's rent.",
+      "examplePt": "El depósito es de un mes de arriendo."
+    },
+    {
+      "id": "en-es-utilities-included",
+      "target": "utilities included",
+      "pt": "servicios incluidos",
+      "example": "Are utilities included in the rent?",
+      "examplePt": "¿Los servicios están incluidos en el arriendo?"
+    },
+    {
+      "id": "en-es-id-rather",
+      "target": "I'd rather",
+      "pt": "prefiero, preferiría",
+      "example": "I'd rather live closer to work.",
+      "examplePt": "Prefiero vivir más cerca del trabajo."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Laura",
+          "target": "Hi, Mr. Rivera. I'm calling about the apartment on Park Street. I have a viewing on Friday at five, but I'm afraid I can't make it. Something came up at work.",
+          "pt": "Hola, señor Rivera. Llamo por el apartamento de Park Street. Tengo una visita el viernes a las cinco, pero me temo que no puedo ir. Me surgió algo en el trabajo."
+        },
+        {
+          "speaker": "Mr. Rivera",
+          "target": "Oh, no problem. Can we push it back to Saturday at eleven?",
+          "pt": "Ah, no hay problema. ¿Podemos pasarla al sábado a las once?"
+        },
+        {
+          "speaker": "Laura",
+          "target": "Saturday at eleven works for me. Before I visit, can I ask about the rent and the deposit?",
+          "pt": "El sábado a las once me sirve. Antes de visitarlo, ¿puedo preguntar por el arriendo y el depósito?"
+        },
+        {
+          "speaker": "Mr. Rivera",
+          "target": "The rent is $900 a month, the deposit is $900, and utilities are included. The apartment is unfurnished, but it has a big living room and two small bedrooms.",
+          "pt": "El arriendo es de 900 dólares al mes, el depósito es de 900 dólares y los servicios están incluidos. El apartamento no está amoblado, pero tiene una sala grande y dos cuartos pequeños."
+        },
+        {
+          "speaker": "Laura",
+          "target": "Thanks. I'm also looking at the Lake Road apartment. It's $850, but it's farther from my job.",
+          "pt": "Gracias. También estoy mirando el apartamento de Lake Road. Cuesta 850 dólares, pero queda más lejos de mi trabajo."
+        },
+        {
+          "speaker": "Mr. Rivera",
+          "target": "Park Street is closer to the subway, and the neighborhood is quieter. It's $50 more, but it's worth it.",
+          "pt": "Park Street está más cerca del metro y el barrio es más tranquilo. Cuesta 50 dólares más, pero vale la pena."
+        },
+        {
+          "speaker": "Laura",
+          "target": "You're right. I'll see you on Saturday at eleven. If I like it, I'd like to sign the lease in June and move in on July 1.",
+          "pt": "Tiene razón. Lo veo el sábado a las once. Si me gusta, quiero firmar el contrato en junio y mudarme el 1 de julio."
+        },
+        {
+          "speaker": "Mr. Rivera",
+          "target": "Perfect. Please confirm on Thursday if you're still available.",
+          "pt": "Perfecto. Por favor confirma el jueves si todavía estás disponible."
+        },
+        {
+          "speaker": "Laura",
+          "target": "Of course. See you on Saturday!",
+          "pt": "Claro. ¡Nos vemos el sábado!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Hi, Mr. Rivera. It's Laura. I'm afraid I can't make it to the viewing on Friday at five. Something came up at work. Can we push it back to Saturday at eleven? Please get back to me by Thursday.",
+      "prompt": "¿Qué pide Laura en el mensaje?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cambiar la visita del viernes a las cinco al sábado a las once."
+        },
+        {
+          "id": "b",
+          "text": "Cambiar la visita del sábado a las once al viernes a las cinco."
+        },
+        {
+          "id": "c",
+          "text": "Cancelar la visita porque no le gusta el apartamento."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha el día y la hora del plan original y del nuevo.",
+      "explain": "“I can't make it on Friday at five” y “push it back to Saturday at eleven” indican el cambio: viernes a las cinco pasa al sábado a las once. La opción b invierte el cambio y la c habla de cancelar, no de mover."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Mr. Rivera describe el apartamento de Park Street. ¿Cómo es?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amoblado y con sala pequeña."
+        },
+        {
+          "id": "b",
+          "text": "Sin muebles, con sala grande y dos cuartos pequeños."
+        },
+        {
+          "id": "c",
+          "text": "Sin muebles, con sala pequeña y un cuarto grande."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Escucha cómo describe la sala y los dormitorios en el diálogo.",
+      "explain": "“Unfurnished, big living room, two small bedrooms” describe un apartamento sin muebles, con sala grande y dos cuartos pequeños. Las otras opciones cambian un detalle."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Lake Road cuesta $850 al mes y Park Street cuesta $900. ¿Qué dice Laura para justificar Park Street?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Park Street is cheaper than Lake Road."
+        },
+        {
+          "id": "b",
+          "text": "Lake Road is closer to the subway."
+        },
+        {
+          "id": "c",
+          "text": "Park Street is $50 more, but it's worth it."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Compara los precios y busca la frase que reconoce la diferencia a favor de la ubicación.",
+      "explain": "Park Street cuesta 50 dólares más, pero Laura acepta pagarlos porque está más cerca del metro y el barrio es más tranquilo. La a invierte los precios y la b contradice el diálogo."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "¿Podemos pasarla al sábado a las once?",
+      "tokens": ["to", "Saturday", "we", "eleven", "can", "it", "at", "push", "back"],
+      "answers": [["can", "we", "push", "it", "back", "to", "Saturday", "at", "eleven"]],
+      "hint": "Empieza con la pregunta con “we” y pon día y hora al final.",
+      "explain": "“Can we push it back to Saturday at eleven?” pide mover la visita al sábado a las once."
+    },
+    {
+      "id": "s06",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "something came up",
+          "pt": "me surgió algo"
+        },
+        {
+          "target": "I'm afraid",
+          "pt": "me temo que"
+        },
+        {
+          "target": "rent",
+          "pt": "arriendo"
+        },
+        {
+          "target": "deposit",
+          "pt": "depósito"
+        },
+        {
+          "target": "I'd rather",
+          "pt": "prefiero"
+        }
+      ],
+      "hint": "Relaciona expresiones de cambio de planes y de vivienda.",
+      "explain": "Repasas la unidad 1 y el vocabulario de vivienda de esta unidad."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Prefiero el de Park Street porque está más cerca del metro y el barrio es más tranquilo.",
+      "accepted": [
+        "I'd rather choose Park Street because it's closer to the subway and the neighborhood is quieter.",
+        "I'd rather choose the Park Street apartment because it's closer to the subway and the neighborhood is quieter.",
+        "I'd rather take Park Street because it's closer to the subway and the neighborhood is quieter.",
+        "I'd rather rent Park Street because it's closer to the subway and the neighborhood is quieter.",
+        "I prefer Park Street because it's closer to the subway and the neighborhood is quieter.",
+        "I'd rather choose Park Street because it is closer to the subway and the neighborhood is quieter.",
+        "I'd rather choose Park Street because it's closer to the subway and the neighborhood is more quiet."
+      ],
+      "hint": "Usa la expresión de preferencia y dos comparativos: cercanía al metro y tranquilidad del barrio.",
+      "explain": "“I'd rather choose Park Street because it's closer to the subway and the neighborhood is quieter” justifica la elección con “because” y dos comparativos. Recuerda: “closer to” lleva “to” y “quieter” es el comparativo de quiet."
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "¿Qué pregunta hace Laura para saber cuándo firmar el contrato?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Can I move in the kitchen?"
+        },
+        {
+          "id": "b",
+          "text": "When can I sign the lease?"
+        },
+        {
+          "id": "c",
+          "text": "Is the supermarket within walking distance?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Busca la pregunta sobre el contrato de arriendo, no sobre la mudanza ni el supermercado.",
+      "explain": "“When can I sign the lease?” pregunta cuándo firmar el contrato. “Move in” se usa con una fecha de mudanza, no con “kitchen”; la ubicación del supermercado es otro dato."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Park Street is $50 more expensive than Lake Road, but utilities are included, and the neighborhood is quieter.",
+      "prompt": "¿Por qué Park Street vale la pena según el audio?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Porque es más barato que Lake Road."
+        },
+        {
+          "id": "b",
+          "text": "Porque incluye los servicios y el barrio es más tranquilo."
+        },
+        {
+          "id": "c",
+          "text": "Porque está más lejos del metro y tiene muebles."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Escucha lo que viene después de “but”.",
+      "explain": "El audio dice que cuesta 50 dólares más, pero “utilities are included” y “the neighborhood is quieter”; la a invierte el precio y la c inventa distancia y muebles."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Misión: cambiar la visita y elegir",
+      "body": "En esta misión repasas dos cosas: cambiar un plan (unidad 1) y comparar viviendas (unidad 2). Antes de elegir, separa precio total, servicios y ubicación. Al justificar, usa “I'd rather… because…” y un comparativo: “closer to the subway”, “quieter”. No escribas “more cheaper”."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "Es 50 dólares más caro, pero incluye los servicios. Vale la pena.",
+      "accepted": [
+        "It's $50 more, but utilities are included. It's worth it.",
+        "It's 50 dollars more, but utilities are included. It's worth it.",
+        "It is $50 more, but utilities are included. It's worth it.",
+        "It's $50 more expensive, but utilities are included. It's worth it.",
+        "It's $50 more, but it includes utilities. It's worth it.",
+        "It's $50 more, but it includes utilities. It is worth it.",
+        "It's $50 more, but utilities are included. It is worth it."
+      ],
+      "hint": "Usa “more” para la diferencia de precio, “utilities are included” y la expresión sobre el valor.",
+      "explain": "“It's $50 more, but utilities are included. It's worth it” reconoce la diferencia de precio y justifica el gasto con los servicios incluidos."
+    },
+    {
+      "id": "s12",
+      "type": "choose",
+      "prompt": "Laura quiere mudarse el 1 de julio. ¿Qué pregunta hace para confirmarlo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Can I move in on July 1?"
+        },
+        {
+          "id": "b",
+          "text": "Can I sign the lease on July 1?"
+        },
+        {
+          "id": "c",
+          "text": "Is July 1 within walking distance?"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Distingue entre firmar el contrato y entrar a vivir.",
+      "explain": "“Can I move in on July 1?” pregunta si puede mudarse el 1 de julio; “sign the lease” es firmar el contrato y la c no tiene sentido con una fecha."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Hi, Mr. Rivera. I'm afraid I can't make it on Friday at five. Something came up at work. Can we push it back to Saturday at eleven? I'd rather choose Park Street because it's closer to the subway and the neighborhood is quieter. It's $50 more, but it's worth it.",
+      "pt": "Hola, señor Rivera. Me temo que no puedo ir el viernes a las cinco. Me surgió algo en el trabajo. ¿Podemos pasarla al sábado a las once? Prefiero elegir Park Street porque está más cerca del metro y el barrio es más tranquilo. Cuesta 50 dólares más, pero vale la pena.",
+      "hint": "Combina el cambio de visita con la justificación de tu elección.",
+      "explain": "Cumples la misión: cambias la visita con cortesía y justificas la elección comparando precio, ubicación y tranquilidad."
+    }
+  ]
+}
