@@ -77,8 +77,8 @@
         },
         {
           "speaker": "Paola",
-          "target": "Solo el repetido. El otro cobro sí lo hice yo.",
-          "pt": "Só a repetida. A outra cobrança fui eu que fiz."
+          "target": "Solo el repetido. El otro sí corresponde a un pago que hice yo.",
+          "pt": "Só a repetida. A outra corresponde a um pagamento que eu fiz."
         },
         {
           "speaker": "Iván",
@@ -133,7 +133,7 @@
     {
       "id": "s03",
       "type": "listen",
-      "target": "Buenos días. Llamo por un cobro doble en mi estado de cuenta: el mismo cobro aparece el lunes y el martes. Solo quiero reclamar el cobro repetido, porque el otro sí lo hice yo. ¿Me lo pueden confirmar por escrito?",
+      "target": "Buenos días. Llamo por un cobro doble en mi estado de cuenta: el mismo cobro aparece el lunes y el martes. Solo quiero reclamar el cobro repetido, porque el otro sí corresponde a un pago que hice yo. ¿Me lo pueden confirmar por escrito?",
       "prompt": "Qual é o problema e o que Paola quer?",
       "options": [
         {
@@ -151,7 +151,7 @@
       ],
       "answerId": "a",
       "hint": "Ouça os dias em que a cobrança aparece, qual das duas ela quer reclamar e o pedido final.",
-      "explain": "Paola diz que a mesma cobrança aparece segunda e terça; ela quer reclamar só a repetida, porque a outra ela fez, e pede confirmação por escrito. As outras opções trocam os dias, as cobranças ou o pedido."
+      "explain": "Paola diz que a mesma cobrança aparece segunda e terça; ela quer reclamar só a repetida, porque a outra corresponde a um pagamento que ela fez, e pede confirmação por escrito. As outras opções trocam os dias, as cobranças ou o pedido."
     },
     {
       "id": "s04",
@@ -164,7 +164,7 @@
         },
         {
           "id": "b",
-          "text": "Hola. Quiero reclamar los dos cobros y que me los devuelvan todos, aunque yo hice uno de ellos."
+          "text": "Hola. Quiero reclamar los dos cobros y que me los devuelvan todos, aunque uno de ellos corresponde a un pago que hice yo."
         },
         {
           "id": "c",
@@ -172,13 +172,13 @@
         }
       ],
       "answerId": "c",
-      "hint": "Ela reconhece uma das cobranças e só contesta a repetida.",
-      "explain": "A opção c descreve a cobrança repetida, pede a devolução apenas dela e pede confirmação por escrito. A opção a nega todas as cobranças e quer fechar a conta; a b pede a devolução das duas, inclusive a que Paola fez."
+      "hint": "Ela reconhece que uma das cobranças corresponde a um pagamento que fez e só contesta a repetida.",
+      "explain": "A opção c contesta apenas a cobrança repetida e pede confirmação por escrito. A opção a nega todas as cobranças e pede o encerramento da conta; a b pede a devolução das duas, inclusive a que corresponde a um pagamento que Paola fez."
     },
     {
       "id": "s05",
       "type": "order",
-      "pt": "Quero reclamar a cobrança repetida, porque a outra fui eu que fiz.",
+      "pt": "Quero contestar a cobrança repetida, porque o outro pagamento fui eu que fiz.",
       "tokens": [
         "repetido",
         "porque",
@@ -191,7 +191,8 @@
         "otro",
         "cobro",
         "lo",
-        "yo"
+        "yo",
+        "pago"
       ],
       "answers": [
         [
@@ -203,15 +204,32 @@
           "porque",
           "el",
           "otro",
+          "pago",
           "sí",
           "lo",
           "hice",
           "yo"
         ],
         [
+          "quiero",
+          "reclamar",
+          "el",
+          "cobro",
+          "repetido",
           "porque",
           "el",
           "otro",
+          "pago",
+          "yo",
+          "sí",
+          "lo",
+          "hice"
+        ],
+        [
+          "porque",
+          "el",
+          "otro",
+          "pago",
           "sí",
           "lo",
           "hice",
@@ -221,10 +239,25 @@
           "el",
           "cobro",
           "repetido"
+        ],
+        [
+          "porque",
+          "el",
+          "otro",
+          "pago",
+          "yo",
+          "sí",
+          "lo",
+          "hice",
+          "quiero",
+          "reclamar",
+          "el",
+          "cobro",
+          "repetido"
         ]
       ],
       "hint": "Diga o que você quer reclamar e depois o motivo, ou comece pelo motivo.",
-      "explain": "A causa pode vir depois do pedido ou antes, separada por “porque”: as duas ordens têm o mesmo sentido."
+      "explain": "A causa pode vir depois do pedido ou antes, separada por “porque”; “yo” pode vir antes ou depois de “sí”: as duas posições são naturais."
     },
     {
       "id": "s06",
@@ -236,10 +269,16 @@
         "El mismo cobro aparece lunes y martes. Solo quiero reclamar el repetido.",
         "El mismo cobro aparece lunes y martes. Quiero reclamar solo el repetido.",
         "El mismo cobro aparece el lunes y el martes. Solo quiero reclamar el cobro repetido.",
-        "El mismo cobro aparece el lunes y el martes. Quiero reclamar solo el cobro repetido."
+        "El mismo cobro aparece el lunes y el martes. Quiero reclamar solo el cobro repetido.",
+        "El mismo cobro aparece lunes y martes. Solo quiero reclamar el cobro repetido.",
+        "El mismo cobro aparece lunes y martes. Quiero reclamar solo el cobro repetido.",
+        "El mismo cobro aparece el lunes y el martes. Solamente quiero reclamar el repetido.",
+        "El mismo cobro aparece el lunes y el martes. Solamente quiero reclamar el cobro repetido.",
+        "El mismo cobro aparece lunes y martes. Solamente quiero reclamar el repetido.",
+        "El mismo cobro aparece lunes y martes. Solamente quiero reclamar el cobro repetido."
       ],
-      "hint": "Diga onde a cobrança aparece e qual das duas você quer reclamar.",
-      "explain": "“El mismo cobro aparece el lunes y el martes” situa a cobrança repetida; “solo quiero reclamar el repetido” diz o que se pede. Aceitamos também as duas posições de “solo” e “el cobro repetido”."
+      "hint": "Diga quando a cobrança aparece e qual das duas você quer reclamar.",
+      "explain": "“El mismo cobro aparece el lunes y el martes” situa a cobrança repetida; “solo quiero reclamar el repetido” diz o que se pede. Aceitamos também as duas posições de “solo”, “solamente”, “el cobro repetido” e “lunes y martes” sem artigos."
     },
     {
       "id": "s07",
@@ -337,7 +376,7 @@
       "type": "tip",
       "kind": "gramatica",
       "title": "Reclamar com pronomes duplos",
-      "body": "Para contestar uma cobrança com educação, use os pronomes duplos: “¿Me lo puede mostrar?”, “¿Me lo puede confirmar por escrito?”, “Se lo confirmo hoy”. Para pedir a devolução da cobrança repetida: “Quiero reclamar el cobro repetido” e “que me lo confirmen por escrito”."
+      "body": "Contestar uma cobrança: “Quiero reclamar el cobro repetido”. Pedir a devolução: “Quiero que me devuelvan el dinero del cobro repetido”. Pedir confirmação por escrito: “¿Me lo puede confirmar por escrito?”. Em “Se lo confirmo hoy”, “se” marca quem recebe e “lo”, o que se confirma."
     },
     {
       "id": "s11",
