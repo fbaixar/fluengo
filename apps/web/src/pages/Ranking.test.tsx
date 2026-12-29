@@ -332,6 +332,91 @@ describe('ranking da semana', () => {
     );
   });
 
+  it('semana passada vazia usa texto próprio e não convida a fazer lição', async () => {
+    applyLocale('pt-BR');
+    guestStore.setCourse('en');
+    const send = vi.fn<typeof fetch>(async (input) => {
+      const parsed = new URL(String(input), 'http://site');
+      if (parsed.pathname === '/api/profile') return json(profile);
+      const week = parsed.searchParams.get('week');
+      return json(
+        week === 'last'
+          ? ranking({
+              week: '2026-12-21',
+              weekNumber: 52,
+              endsAt: '2026-12-28T03:00:00.000Z',
+              entries: [],
+              me: null,
+            })
+          : ranking(),
+      );
+    });
+    renderScreen(createApi(send));
+    await screen.findByRole('list', { name: 'Ranking de Inglês' });
+    fireEvent.click(screen.getByRole('button', { name: 'Semana passada' }));
+    expect(await screen.findByText('Ninguém pontuou na semana passada.')).toBeTruthy();
+    expect(screen.queryByText(/Ainda ninguém pontuou nesta semana/)).toBeNull();
+    expect(screen.queryByRole('link', { name: 'Fazer uma lição' })).toBeNull();
+  });
+
+  it('semana passada vazia em espanhol', async () => {
+    applyLocale('es-CO');
+    const send = vi.fn<typeof fetch>(async (input) => {
+      const parsed = new URL(String(input), 'http://site');
+      if (parsed.pathname === '/api/profile') return json(profile);
+      const week = parsed.searchParams.get('week');
+      return json(
+        week === 'last'
+          ? ranking({
+              week: '2026-12-21',
+              weekNumber: 52,
+              endsAt: '2026-12-28T03:00:00.000Z',
+              entries: [],
+              me: null,
+            })
+          : ranking(),
+      );
+    });
+    renderScreen(createApi(send), { initialLanguage: 'es' });
+    await screen.findByRole('list', { name: 'Ranking de Español' });
+    fireEvent.click(screen.getByRole('button', { name: 'Semana pasada' }));
+    expect(await screen.findByText('Nadie sumó puntos la semana pasada.')).toBeTruthy();
+    expect(screen.queryByRole('link', { name: 'Hacer una lección' })).toBeNull();
+  });
+
+  it('com sessão vencida ao carregar oferece entrar de novo', async () => {
+    applyLocale('pt-BR');
+    const send = vi.fn<typeof fetch>(async () =>
+      json({ error: { code: 'UNAUTHENTICATED', message: 'Entre.' } }, 401),
+    );
+    renderScreen(createApi(send));
+    const alert = await screen.findByRole('alert');
+    expect(alert.textContent).toContain('Sua sessão terminou.');
+    expect(screen.getByRole('link', { name: 'Entrar de novo' }).getAttribute('href')).toBe(
+      '/entrar',
+    );
+    expect(screen.queryByRole('button', { name: 'Tentar de novo' })).toBeNull();
+  });
+
+  it('com sessão vencida ao entrar no ranking oferece entrar de novo', async () => {
+    applyLocale('pt-BR');
+    const send = vi.fn<typeof fetch>(async (input, init) => {
+      const path = new URL(String(input), 'http://site').pathname;
+      if (init?.method === 'PUT' && path === '/api/profile')
+        return json({ error: { code: 'UNAUTHENTICATED', message: 'Entre.' } }, 401);
+      if (path === '/api/profile') return json({ ...profile, community: false });
+      return json(ranking({ participating: false, entries: [], me: null }));
+    });
+    renderScreen(createApi(send));
+    fireEvent.click(await screen.findByRole('button', { name: 'Quero aparecer no ranking' }));
+    const alert = await screen.findByRole('alert');
+    expect(alert.textContent).toContain('Sua sessão terminou.');
+    expect(screen.getByRole('link', { name: 'Entrar de novo' }).getAttribute('href')).toBe(
+      '/entrar',
+    );
+    expect(screen.queryByText('Não deu para entrar no ranking agora. Tente de novo.')).toBeNull();
+  });
+
   it('fica em espanhol na tela em espanhol', async () => {
     applyLocale('es-CO');
     const send = vi.fn<typeof fetch>(async (input) =>

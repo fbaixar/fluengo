@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { expectedUserHeader, type ProfileResponse } from '@fluengo/contracts';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { MemoryRouter } from 'react-router';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createApi } from '../api/client.ts';
 import { applyLocale } from '../language/locale.ts';
@@ -51,7 +52,7 @@ describe('cartão da comunidade no Perfil', () => {
     expect(await screen.findByText('Luna-Flui')).toBeTruthy();
     expect(screen.getByText('FL-2ABCDE')).toBeTruthy();
     expect(screen.getByRole('img', { name: 'Brasil' })).toBeTruthy();
-    expect(screen.getByText('Você já ajudou 7 pessoas.')).toBeTruthy();
+    expect(screen.getByText('Você já deu 7 ajudas.')).toBeTruthy();
     expect(screen.getByText('A próxima ajuda vale 8 XP.')).toBeTruthy();
     const badgeList = screen.getByRole('list');
     expect(within(badgeList).getAllByText('Ouro da semana 53 · Inglês').length).toBeGreaterThan(0);
@@ -115,13 +116,80 @@ describe('cartão da comunidade no Perfil', () => {
     render(<ProfileCard api={createApi(send)} owner="u1" />);
     expect(await screen.findByText('FL-2ABCDE')).toBeTruthy();
     expect(screen.getByRole('img', { name: 'Colombia' })).toBeTruthy();
-    expect(screen.getByText('Has ayudado a 1 persona.')).toBeTruthy();
+    expect(screen.getByText('Ya diste 1 ayuda.')).toBeTruthy();
     expect(screen.getByText('La siguiente ayuda vale 5 XP.')).toBeTruthy();
     expect(screen.getByText('Todavía no hay sellos. Llegan cuando cierra la semana.')).toBeTruthy();
     expect(
       screen.getByRole('checkbox', { name: /Quiero aparecer en el ranking y en las preguntas/ }),
     ).toBeTruthy();
     expect(screen.getByRole('heading', { name: 'Comunidad' })).toBeTruthy();
+  });
+
+  it('a frase de participação mostra o que está salvo e avisa que há mudança por salvar', async () => {
+    applyLocale('pt-BR');
+    let current = { ...profile };
+    const send = vi.fn<typeof fetch>(async (_input, init) => {
+      if (init?.method === 'PUT') {
+        const body = JSON.parse(String(init.body)) as { community: boolean };
+        current = { ...current, ...body };
+      }
+      return json(current);
+    });
+    render(<ProfileCard api={createApi(send)} owner="u1" />);
+    expect(
+      await screen.findByText('Você ainda não aparece no ranking nem nas dúvidas.'),
+    ).toBeTruthy();
+    const box = screen.getByRole('checkbox', {
+      name: /Quero aparecer no ranking e nas dúvidas/,
+    }) as HTMLInputElement;
+    fireEvent.click(box);
+    expect(screen.getByText('Você ainda não aparece no ranking nem nas dúvidas.')).toBeTruthy();
+    expect(screen.queryByText('Você aparece no ranking e nas dúvidas.')).toBeNull();
+    expect(screen.getByText('Você tem uma mudança ainda não salva.')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Salvar escolha' }));
+    expect(await screen.findByText('Você aparece no ranking e nas dúvidas.')).toBeTruthy();
+    expect(screen.queryByText('Você tem uma mudança ainda não salva.')).toBeNull();
+  });
+
+  it('com sessão vencida ao carregar oferece entrar de novo', async () => {
+    applyLocale('pt-BR');
+    const send = vi.fn<typeof fetch>(async () =>
+      json({ error: { code: 'UNAUTHENTICATED', message: 'Entre.' } }, 401),
+    );
+    render(
+      <MemoryRouter>
+        <ProfileCard api={createApi(send)} owner="u1" />
+      </MemoryRouter>,
+    );
+    const alert = await screen.findByRole('alert');
+    expect(alert.textContent).toContain('Sua sessão terminou.');
+    expect(screen.getByRole('link', { name: 'Entrar de novo' }).getAttribute('href')).toBe(
+      '/entrar',
+    );
+  });
+
+  it('com sessão vencida ao salvar oferece entrar de novo', async () => {
+    applyLocale('pt-BR');
+    const send = vi.fn<typeof fetch>(async (_input, init) =>
+      init?.method === 'PUT'
+        ? json({ error: { code: 'UNAUTHENTICATED', message: 'Entre.' } }, 401)
+        : json(profile),
+    );
+    render(
+      <MemoryRouter>
+        <ProfileCard api={createApi(send)} owner="u1" />
+      </MemoryRouter>,
+    );
+    const box = (await screen.findByRole('checkbox', {
+      name: /Quero aparecer no ranking e nas dúvidas/,
+    })) as HTMLInputElement;
+    fireEvent.click(box);
+    fireEvent.click(screen.getByRole('button', { name: 'Salvar escolha' }));
+    const alert = await screen.findByRole('alert');
+    expect(alert.textContent).toContain('Sua sessão terminou.');
+    expect(screen.getByRole('link', { name: 'Entrar de novo' }).getAttribute('href')).toBe(
+      '/entrar',
+    );
   });
 
   it('mostra erro ao carregar e permite tentar de novo', async () => {

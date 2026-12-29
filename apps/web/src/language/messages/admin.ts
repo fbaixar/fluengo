@@ -34,6 +34,8 @@ const pt = {
   naoDeuParaFechar: 'Não foi possível fechar o aviso agora.',
   naoDeuParaAplicar: 'Não foi possível concluir a ação agora.',
   tentarDeNovo: 'Tentar de novo',
+  sessaoVencida: 'Sua sessão terminou. Entre na conta para continuar.',
+  entrarDeNovo: 'Entrar de novo',
   semConexao: 'Sem conexão. Confira a internet e tente de novo.',
   muitasTentativas: 'Muitas tentativas. Espere um pouco e tente de novo.',
 };
@@ -72,6 +74,8 @@ const es: typeof pt = {
   naoDeuParaFechar: 'No pudimos cerrar el aviso ahora.',
   naoDeuParaAplicar: 'No pudimos completar la acción ahora.',
   tentarDeNovo: 'Intentar de nuevo',
+  sessaoVencida: 'Tu sesión terminó. Inicia sesión de nuevo para continuar.',
+  entrarDeNovo: 'Volver a iniciar sesión',
   semConexao: 'Sin conexión. Revisa internet e inténtalo de nuevo.',
   muitasTentativas: 'Demasiados intentos. Espera un poco e inténtalo de nuevo.',
 };

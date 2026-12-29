@@ -3,7 +3,7 @@ import { languageOf } from '@fluengo/learning';
 import { profileRequestSchema, type CommunityLanguage } from '@fluengo/contracts';
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { Link } from 'react-router';
-import { api as siteApi, type Api } from '../api/client.ts';
+import { api as siteApi, ApiFailure, type Api } from '../api/client.ts';
 import { useResource } from '../api/useResource.ts';
 import { PersonBadge } from '../community/Person.tsx';
 import { useSession } from '../data/session.tsx';
@@ -92,10 +92,20 @@ export function RankingScreen({
   const [language, setLanguage] = useState<CommunityLanguage>(initialLanguage);
   const [week, setWeek] = useState<'current' | 'last'>('current');
   const [joining, setJoining] = useState(false);
-  const [joinError, setJoinError] = useState(false);
+  const [joinError, setJoinError] = useState<'error' | 'session' | null>(null);
   const [joined, setJoined] = useState(false);
+  const [expired, setExpired] = useState(false);
   const { resource, retry } = useResource(`ranking:${owner}:${language}:${week}`, () =>
-    Promise.all([client.profile(), client.ranking({ language, week })]),
+    Promise.all([client.profile(), client.ranking({ language, week })]).then(
+      (data) => {
+        setExpired(false);
+        return data;
+      },
+      (error: unknown) => {
+        setExpired(error instanceof ApiFailure && error.code === 'UNAUTHENTICATED');
+        throw error;
+      },
+    ),
   );
   const profile = resource.status === 'ready' ? resource.data[0] : undefined;
   const data = resource.status === 'ready' ? resource.data[1] : undefined;
@@ -103,22 +113,24 @@ export function RankingScreen({
   const join = async () => {
     if (joining) return;
     setJoining(true);
-    setJoinError(false);
+    setJoinError(null);
     const parsed = profileRequestSchema.safeParse({
       country: profile?.country ?? null,
       community: true,
     });
     if (!parsed.success) {
       setJoining(false);
-      setJoinError(true);
+      setJoinError('error');
       return;
     }
     try {
       await client.setProfile(parsed.data, owner);
       setJoined(true);
       retry();
-    } catch {
-      setJoinError(true);
+    } catch (error) {
+      setJoinError(
+        error instanceof ApiFailure && error.code === 'UNAUTHENTICATED' ? 'session' : 'error',
+      );
     } finally {
       setJoining(false);
     }
@@ -133,7 +145,7 @@ export function RankingScreen({
       <LanguageTabs
         value={language}
         onChange={(next) => {
-          setJoinError(false);
+          setJoinError(null);
           setLanguage(next);
         }}
       />
@@ -167,14 +179,22 @@ export function RankingScreen({
         className="ranking-panel"
       >
         {resource.status === 'loading' && <p role="status">{c.carregando}</p>}
-        {resource.status === 'failed' && (
-          <p role="alert">
-            {c.naoDeuParaCarregarRanking}{' '}
-            <button type="button" className="link" onClick={retry}>
-              {c.tentarDeNovo}
-            </button>
-          </p>
-        )}
+        {resource.status === 'failed' &&
+          (expired ? (
+            <p role="alert">
+              {c.sessaoVencida}{' '}
+              <Link className="link" to="/entrar">
+                {c.entrarDeNovo}
+              </Link>
+            </p>
+          ) : (
+            <p role="alert">
+              {c.naoDeuParaCarregarRanking}{' '}
+              <button type="button" className="link" onClick={retry}>
+                {c.tentarDeNovo}
+              </button>
+            </p>
+          ))}
         {data && (
           <>
             <p className="ranking-week">
@@ -186,7 +206,15 @@ export function RankingScreen({
               <section className="ranking-invite" aria-labelledby="ranking-invite-title">
                 <h2 id="ranking-invite-title">{c.conviteTitulo}</h2>
                 <p>{c.conviteTexto}</p>
-                {joinError && <p role="alert">{c.erroNoRanking}</p>}
+                {joinError === 'session' && (
+                  <p role="alert">
+                    {c.sessaoVencida}{' '}
+                    <Link className="link" to="/entrar">
+                      {c.entrarDeNovo}
+                    </Link>
+                  </p>
+                )}
+                {joinError === 'error' && <p role="alert">{c.erroNoRanking}</p>}
                 <button
                   type="button"
                   className="flu-account-button flu-account-button--primary"
@@ -200,10 +228,12 @@ export function RankingScreen({
             )}
             {data.entries.length === 0 ? (
               <div className="ranking-empty">
-                <p>{c.listaVazia}</p>
-                <Link className="btn primary" to={lessonPath}>
-                  {c.fazerLicao}
-                </Link>
+                <p>{week === 'last' ? c.listaVaziaEncerrada : c.listaVazia}</p>
+                {week === 'current' && (
+                  <Link className="btn primary" to={lessonPath}>
+                    {c.fazerLicao}
+                  </Link>
+                )}
               </div>
             ) : (
               <ol className="ranking-list" aria-label={c.listaDoRanking(c.idioma[language])}>

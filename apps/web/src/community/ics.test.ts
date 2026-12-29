@@ -34,6 +34,8 @@ describe('arquivo .ics do lembrete', () => {
     expect(lines).toContain('BEGIN:VALARM');
     expect(lines).toContain('ACTION:DISPLAY');
     expect(lines).toContain('TRIGGER:PT0M');
+    expect(lines).not.toContain('METHOD:PUBLISH');
+    expect(content).not.toContain('METHOD:');
     expect(lines).toContain('SUMMARY:Praticar idiomas no Fluengo');
     expect(lines).toContain('DESCRIPTION:Lembrete diário para fazer uma lição no Fluengo.');
     expect(lines).toContain('DESCRIPTION:Hora de praticar no Fluengo!');
