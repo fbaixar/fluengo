@@ -26,7 +26,7 @@ export function totals(ledger: readonly LedgerEntry[]) {
   let xp = 0;
   let seeds = 0;
   for (const entry of ledger) {
-    if (isStudy(entry)) {
+    if (isStudy(entry) || entry.kind === 'help') {
       xp += entry.xp;
       seeds += entry.seeds;
     } else if (entry.kind === 'buy') seeds -= entry.cost;

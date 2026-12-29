@@ -80,7 +80,8 @@ class Api(
     private val token: () -> String?,
     private val device: () -> String?,
 ) {
-    private suspend fun call(
+    // `call`, `read`, `write` e `segment` servem às rotas de cada parte (`data/*Api.kt`).
+    internal suspend fun call(
         method: String,
         path: String,
         body: String? = null,
@@ -108,16 +109,16 @@ class Api(
         return response.body
     }
 
-    private fun <T> read(serializer: KSerializer<T>, body: String): T =
+    internal fun <T> read(serializer: KSerializer<T>, body: String): T =
         try {
             wireJson.decodeFromString(serializer, body)
         } catch (e: IllegalArgumentException) {
             throw ApiException(ApiException.Kind.INVALID)
         }
 
-    private fun <T> write(serializer: KSerializer<T>, value: T) = wireJson.encodeToString(serializer, value)
+    internal fun <T> write(serializer: KSerializer<T>, value: T) = wireJson.encodeToString(serializer, value)
 
-    private fun segment(value: String) = java.net.URLEncoder.encode(value, "UTF-8")
+    internal fun segment(value: String) = java.net.URLEncoder.encode(value, "UTF-8")
 
     private fun known() = device()?.let { mapOf("x-fluengo-device" to it) }.orEmpty()
 

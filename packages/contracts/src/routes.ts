@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import * as account from './account.ts';
 import * as catalog from './catalog.ts';
+import * as community from './community.ts';
 import * as conversation from './conversation.ts';
 import * as device from './device.ts';
 import * as progress from './progress.ts';
@@ -279,6 +280,85 @@ const routes = {
     path: '/flui/name',
     request: progress.fluiNameRequestSchema,
     response: progress.fluiResponseSchema,
+  },
+  profile: {
+    method: 'GET',
+    path: '/profile',
+    request: null,
+    response: community.profileResponseSchema,
+  },
+  setProfile: {
+    method: 'PUT',
+    path: '/profile',
+    request: community.profileRequestSchema,
+    response: community.profileResponseSchema,
+  },
+  ranking: {
+    method: 'GET',
+    path: '/ranking',
+    request: community.rankingQuerySchema,
+    response: community.rankingResponseSchema,
+  },
+  questions: {
+    method: 'GET',
+    path: '/lessons/:lessonId/questions',
+    request: community.questionsQuerySchema,
+    response: community.questionsResponseSchema,
+  },
+  ask: {
+    method: 'POST',
+    path: '/lessons/:lessonId/questions',
+    request: community.postRequestSchema,
+    response: community.questionPostSchema,
+  },
+  reply: {
+    method: 'POST',
+    path: '/questions/:questionId/answers',
+    request: community.postRequestSchema,
+    response: community.answerPostSchema,
+  },
+  /** Só quem perguntou marca, e não desmarca. */
+  markHelped: {
+    method: 'POST',
+    path: '/answers/:answerId/helped',
+    request: null,
+    response: community.helpedResponseSchema,
+  },
+  deletePost: {
+    method: 'DELETE',
+    path: '/posts/:postId',
+    request: null,
+    response: null,
+  },
+  reportPost: {
+    method: 'POST',
+    path: '/posts/:postId/reports',
+    request: community.postReportRequestSchema,
+    response: null,
+  },
+  reportError: {
+    method: 'POST',
+    path: '/error-reports',
+    request: community.errorReportRequestSchema,
+    response: null,
+  },
+  adminQueue: {
+    method: 'GET',
+    path: '/admin/queue',
+    request: null,
+    response: community.adminQueueResponseSchema,
+  },
+  adminCloseError: {
+    method: 'DELETE',
+    path: '/admin/errors/:errorId',
+    request: null,
+    response: null,
+  },
+  adminPost: {
+    method: 'POST',
+    path: '/admin/posts/:postId',
+    request: community.adminPostRequestSchema,
+    response: null,
   },
 } as const;
 

@@ -46,8 +46,8 @@ export const shopCatalogSchema = z.strictObject({ items: z.array(shopItemSchema)
 
 /**
  * Parte do nome escolhida pela pessoa, já normalizada; o sufixo "-Flui" é só de exibição.
- * Privada: só sai do app se a própria pessoa compartilhar. Aqui vai a forma; a lista de
- * palavras recusadas fica em `@fluengo/learning`.
+ * Privada até a pessoa aceitar participar da comunidade (`profileRequestSchema.community`);
+ * aí aparece no ranking e nas dúvidas. Aqui vai a forma; a lista de palavras recusadas fica em `@fluengo/learning`.
  */
 export const fluiNameSchema = z
   .string()
@@ -83,6 +83,14 @@ export const ledgerEntrySchema = z.discriminatedUnion('kind', [
   }),
   z.strictObject({ ...study, kind: z.literal('review'), itemId: text }),
   z.strictObject({ ...study, kind: z.literal('story'), storyId: text }),
+  /** Resposta marcada como "me ajudou"; o `eventId` é o id dela. Não é dia de estudo. */
+  z.strictObject({
+    ...base,
+    kind: z.literal('help'),
+    course: courseIdSchema,
+    xp: amount,
+    seeds: amount,
+  }),
   z.strictObject({ ...base, kind: z.literal('buy'), itemId: text, cost: amount }),
   z.strictObject({ ...base, kind: z.literal('feed'), itemId: text, affection: amount }),
   z.strictObject({ ...base, kind: z.literal('name'), name: fluiNameSchema }),

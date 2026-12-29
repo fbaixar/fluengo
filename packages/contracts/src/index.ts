@@ -1,5 +1,6 @@
 export * from './account.ts';
 export * from './catalog.ts';
+export * from './community.ts';
 export * from './content.ts';
 export * from './conversation.ts';
 export * from './device.ts';

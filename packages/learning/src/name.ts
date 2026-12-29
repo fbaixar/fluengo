@@ -47,6 +47,15 @@ const offensive = new Set(
     .join(' ')
     .split(' '),
 );
+/** Num texto corrido, "rola" é verbo de todo dia: só no nome do filhote ela é recusada. */
+export const isOffensive = (text: string) =>
+  text
+    .toLowerCase()
+    .normalize('NFC')
+    .split(/[^\p{L}]+/u)
+    .flatMap((word) => [word.split('ñ').map(stripAccents).join('ñ'), stripAccents(word)])
+    .some((word) => word !== 'rola' && offensive.has(word));
+
 export function parseFluiName(input: string, locale: LearnerLocale = 'pt-BR'): NameResult {
   const refuse = (reason: NameProblem): NameResult => ({
     ok: false,
