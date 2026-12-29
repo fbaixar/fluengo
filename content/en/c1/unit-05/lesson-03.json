@@ -26,7 +26,7 @@
       "target": "shortcoming",
       "pt": "limitação, falha",
       "example": "The study has one serious shortcoming: it ignores seasonal workers.",
-      "examplePt": "O estudo tem uma limitação séria: ignora os trabalhadores temporários."
+      "examplePt": "O estudo tem uma limitação séria: ignora os trabalhadores sazonais."
     },
     {
       "id": "en-c1u05-account-for",
@@ -69,7 +69,7 @@
       "id": "s02",
       "type": "teach",
       "target": "The chart shows a correlation, not a cause, and the study has one serious shortcoming: it does not account for seasonal workers.",
-      "pt": "O gráfico mostra uma correlação, não uma causa, e o estudo tem uma limitação séria: não leva em conta os trabalhadores temporários.",
+      "pt": "O gráfico mostra uma correlação, não uma causa, e o estudo tem uma limitação séria: não leva em conta os trabalhadores sazonais.",
       "note": "“Correlation” é correlação; “shortcoming” é limitação, falha; “account for” é dar conta de, levar em conta."
     },
     {
@@ -106,8 +106,8 @@
       "lines": [
         {
           "speaker": "Otávio",
-          "target": "Ms. Júlia, you say sales rose fourteen percent after the street became pedestrian. On the face of it, that sounds great for the shops.",
-          "pt": "Sra. Júlia, a senhora diz que as vendas subiram catorze por cento depois que a rua virou calçadão. À primeira vista, isso parece ótimo para as lojas."
+          "target": "Ms. Júlia, you say sales rose fourteen percent after the street was closed to vehicle traffic. On the face of it, that sounds great for the shops.",
+          "pt": "Sra. Júlia, a senhora diz que as vendas subiram catorze por cento depois que a rua foi fechada para o trânsito. À primeira vista, isso parece ótimo para as lojas."
         },
         {
           "speaker": "Júlia",
@@ -117,7 +117,7 @@
         {
           "speaker": "Otávio",
           "target": "Twelve shops, and during the same month as the street festival. How do you account for the festival?",
-          "pt": "Doze lojas, e no mesmo mês do festival da rua. Como a senhora explica o festival?"
+          "pt": "Doze lojas, e no mesmo mês do festival da rua. Como a senhora leva em conta o efeito do festival?"
         },
         {
           "speaker": "Júlia",
@@ -159,8 +159,8 @@
     {
       "id": "s08",
       "type": "listen",
-      "target": "After the street became pedestrian, sales rose fourteen percent in the shops on Rua das Flores. But the report compared only twelve shops, and the change happened during the street festival. The authors concede that this is a shortcoming: the study does not account for the festival. So the study overstates the effect, and it would be far-fetched to promise the same result on every street. The chart shows a correlation, not proof of causation. Still, one study in another city corroborates the trend, and weekend opening grew all month.",
-      "prompt": "Por que o estudo não comprova que o calçadão causou o aumento de catorze por cento?",
+      "target": "After the street was closed to vehicle traffic, sales rose fourteen percent in the shops on Rua das Flores. But the report compared only twelve shops, and the change happened during the street festival. The authors concede that this is a shortcoming: the study does not account for the festival. So the study overstates the effect, and it would be far-fetched to promise the same result on every street. The chart shows a correlation, not proof of causation. Still, one study in another city corroborates the trend, and the shops that opened on weekends continued to grow throughout the month.",
+      "prompt": "Por que o estudo não comprova que o fechamento da rua causou o aumento de catorze por cento?",
       "options": [
         {
           "id": "a",
@@ -282,7 +282,31 @@
         "The graph shows a correlation, not a cause. The article overstates the result and sounds implausible.",
         "The graph shows a correlation, not causation. The article overstates the result and sounds implausible.",
         "The graph shows a correlation, not a cause. The article exaggerates the result and sounds implausible.",
-        "The graph shows a correlation, not causation. The article exaggerates the result and sounds implausible."
+        "The graph shows a correlation, not causation. The article exaggerates the result and sounds implausible.",
+        "The chart shows correlation, not causation. The article overstates the result and sounds far-fetched.",
+        "The chart shows correlation, not causation. The article overstates the result and seems far-fetched.",
+        "The chart shows correlation, not causation. The article exaggerates the result and sounds far-fetched.",
+        "The chart shows correlation, not causation. The article exaggerates the result and seems far-fetched.",
+        "The chart shows correlation, not causation. The article overstates the result and sounds implausible.",
+        "The chart shows correlation, not causation. The article overstates the result and seems implausible.",
+        "The chart shows correlation, not causation. The article exaggerates the result and sounds implausible.",
+        "The chart shows correlation, not causation. The article exaggerates the result and seems implausible.",
+        "The graph shows correlation, not causation. The article overstates the result and sounds far-fetched.",
+        "The graph shows correlation, not causation. The article overstates the result and seems far-fetched.",
+        "The graph shows correlation, not causation. The article exaggerates the result and sounds far-fetched.",
+        "The graph shows correlation, not causation. The article exaggerates the result and seems far-fetched.",
+        "The graph shows correlation, not causation. The article overstates the result and sounds implausible.",
+        "The graph shows correlation, not causation. The article overstates the result and seems implausible.",
+        "The graph shows correlation, not causation. The article exaggerates the result and sounds implausible.",
+        "The graph shows correlation, not causation. The article exaggerates the result and seems implausible.",
+        "The chart shows a correlation, not a cause. The article overstates the result and seems implausible.",
+        "The chart shows a correlation, not a cause. The article exaggerates the result and seems implausible.",
+        "The chart shows a correlation, not causation. The article overstates the result and seems implausible.",
+        "The chart shows a correlation, not causation. The article exaggerates the result and seems implausible.",
+        "The graph shows a correlation, not a cause. The article overstates the result and seems implausible.",
+        "The graph shows a correlation, not a cause. The article exaggerates the result and seems implausible.",
+        "The graph shows a correlation, not causation. The article overstates the result and seems implausible.",
+        "The graph shows a correlation, not causation. The article exaggerates the result and seems implausible."
       ],
       "hint": "Use um termo para o que o gráfico mostra e outro para a reação exagerada do artigo.",
       "explain": "“Correlation, not a cause” é correlação, não uma causa; “overstates the result and sounds far-fetched” é exagera o resultado e soa inverossímil."
@@ -290,8 +314,8 @@
     {
       "id": "s13",
       "type": "speak",
-      "target": "Granted, the street became livelier during the festival, and the study has that shortcoming: it does not account for the festival. That said, the chart shows a correlation that one study in another city corroborates, so I would not call the result far-fetched. But it would be an overstatement to promise fourteen percent on every street; the strongest counterargument is that weekend opening grew all month.",
-      "pt": "É verdade que a rua ficou mais movimentada durante o festival, e o estudo tem essa limitação: não leva em conta o festival. Dito isso, o gráfico mostra uma correlação que um estudo em outra cidade corrobora, então eu não chamaria o resultado de inverossímil. Mas seria um exagero prometer catorze por cento em toda rua; o contra-argumento mais forte é que o segmento que abriu nos fins de semana cresceu o mês inteiro.",
+      "target": "Granted, the street became livelier during the festival, and the study has that shortcoming: it does not account for the festival. That said, the chart shows a correlation that one study in another city corroborates, so I would not call the result far-fetched. But it would be an overstatement to promise fourteen percent on every street; the strongest counterargument is that the shops that opened on weekends grew throughout the month.",
+      "pt": "É verdade que a rua ficou mais movimentada durante o festival, e o estudo tem essa limitação: não leva em conta o festival. Dito isso, o gráfico mostra uma correlação que um estudo em outra cidade corrobora, então eu não chamaria o resultado de inverossímil. Mas seria um exagero prometer catorze por cento em toda rua; o contra-argumento mais forte é que as lojas que abriram nos fins de semana cresceram o mês inteiro.",
       "hint": "Conceda o que o festival explica, apresente sua evidência e feche com o contra-argumento mais forte.",
       "explain": "Você encadeia a concessão, a ressalva e o contra-argumento com o vocabulário da lição."
     }
