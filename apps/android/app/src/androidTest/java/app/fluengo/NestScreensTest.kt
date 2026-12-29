@@ -322,6 +322,65 @@ class NestScreensTest {
     }
 
     @Test
+    fun ninhoDesligaOutrasAcoesEnquantoUmaCorre() {
+        compose.setContent {
+            FluengoTheme(reducedMotion = true) {
+                NestScreen(flui, shop, NestUi(pending = setOf("feed:mirtilos")), nestActions)
+            }
+        }
+        compose.onNodeWithTag("nest-pat").performScrollTo().assertIsNotEnabled()
+        compose.onNodeWithTag("nest-name").performScrollTo().assertIsNotEnabled()
+        compose.onNodeWithTag("nest-save-name").performScrollTo().assertIsNotEnabled()
+        compose.onNodeWithTag("nest-offer-mirtilos").performScrollTo().assertIsNotEnabled()
+        compose.onNodeWithTag("nest-wear-bone-caminhada").performScrollTo().assertIsNotEnabled()
+    }
+
+    @Test
+    fun lojaDesligaOutrasAcoesEnquantoUmaCorre() {
+        compose.setContent {
+            FluengoTheme(reducedMotion = true) {
+                ShopScreen(
+                    flui,
+                    shop,
+                    ShopUi(pending = setOf("buy:cachecol-listrado")),
+                    shopActions,
+                )
+            }
+        }
+        compose.onNodeWithTag("shop-offer-mirtilos").performScrollTo().assertIsNotEnabled()
+        compose.onNodeWithTag("shop-buy-mirtilos").performScrollTo().assertIsNotEnabled()
+        compose.onNodeWithTag("shop-buy-cachecol-listrado").performScrollTo().assertIsNotEnabled()
+        compose.onNodeWithTag("shop-wear-bone-caminhada").performScrollTo().assertIsNotEnabled()
+    }
+
+    @Test
+    fun nomeDoFluiParaNoLimiteDoContrato() {
+        var renamed: String? = null
+        compose.setContent {
+            FluengoTheme(reducedMotion = true) {
+                NestScreen(
+                    flui,
+                    shop,
+                    NestUi(),
+                    NestActions(
+                        back = {},
+                        openShop = {},
+                        start = {},
+                        pat = {},
+                        feed = { _ -> },
+                        wear = { _, _ -> },
+                        rename = { renamed = it },
+                    ),
+                )
+            }
+        }
+        compose.onNodeWithTag("nest-name").performScrollTo().performTextClearance()
+        compose.onNodeWithTag("nest-name").performTextInput("a".repeat(70))
+        compose.onNodeWithTag("nest-save-name").performScrollTo().performClick()
+        compose.runOnIdle { assertEquals("a".repeat(60), renamed) }
+    }
+
+    @Test
     fun lojaVesteEOfereceComida() {
         var fed: String? = null
         val worn = mutableListOf<Pair<String, String?>>()

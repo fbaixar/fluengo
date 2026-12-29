@@ -1,6 +1,7 @@
 // Ninho do Flui e loja.
 package app.fluengo.ui
 
+import android.content.Context
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -23,6 +24,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -38,6 +40,8 @@ import app.fluengo.data.FeedRequest
 import app.fluengo.data.FluiNameRequest
 import app.fluengo.data.FluiResponse
 import app.fluengo.data.PendingCommands
+import app.fluengo.data.PendingPurchases
+import app.fluengo.data.PrefsKeyValue
 import app.fluengo.data.ShopEntry
 import app.fluengo.data.ShopResponse
 import app.fluengo.data.WearRequest
@@ -48,6 +52,7 @@ import app.fluengo.data.fluiName
 import app.fluengo.data.isOwned
 import app.fluengo.data.isWorn
 import app.fluengo.data.keepsCommand
+import app.fluengo.data.limitFluiName
 import app.fluengo.data.nestFoods
 import app.fluengo.data.nestWearables
 import app.fluengo.data.nestWorn
@@ -186,18 +191,19 @@ private fun NestLoaded(screens: Screens, initial: Pair<FluiResponse, ShopRespons
     }
 
     fun runAction(key: String, block: suspend () -> Unit) {
-        if (key in pending) return
-        pending = pending + key
+        if (pending.isNotEmpty()) return
+        pending = setOf(key)
         scope.launch {
             try {
                 block()
             } finally {
-                pending = pending - key
+                pending = emptySet()
             }
         }
     }
 
     fun pat() {
+        if (pending.isNotEmpty()) return
         notice = if (flui.stage == "ovo") {
             resources.getString(R.string.nest_pat_egg)
         } else {
@@ -287,6 +293,10 @@ private fun ShopLoaded(screens: Screens, initial: Pair<FluiResponse, ShopRespons
     var pending by remember(initial) { mutableStateOf(emptySet<String>()) }
     var notice by remember(initial) { mutableStateOf("") }
     val commands = rememberSaveable(app.owner, saver = commandSaver()) { PendingCommands() }
+    val context = LocalContext.current
+    val purchases = remember(context) {
+        PendingPurchases(PrefsKeyValue(context.getSharedPreferences("fluengo", Context.MODE_PRIVATE)))
+    }
     val scope = rememberCoroutineScope()
     val resources = LocalResources.current
 
@@ -314,27 +324,26 @@ private fun ShopLoaded(screens: Screens, initial: Pair<FluiResponse, ShopRespons
     }
 
     fun runAction(key: String, block: suspend () -> Unit) {
-        if (key in pending) return
-        pending = pending + key
+        if (pending.isNotEmpty()) return
+        pending = setOf(key)
         scope.launch {
             try {
                 block()
             } finally {
-                pending = pending - key
+                pending = emptySet()
             }
         }
     }
 
     fun buyItem(itemId: String) = runAction("buy:$itemId") {
-        val slot = "buy:$itemId"
-        val command = commands.command(slot, itemId)
+        val command = purchases.command(app.owner, itemId)
         notice = resources.getString(R.string.nest_buying)
         try {
             val updated = app.api.buy(
                 app.owner,
                 BuyRequest(command.eventId, command.occurredAt, itemId),
             )
-            commands.done(slot)
+            purchases.done(app.owner, itemId)
             flui = updated
             try {
                 shop = app.api.shop()
@@ -343,7 +352,7 @@ private fun ShopLoaded(screens: Screens, initial: Pair<FluiResponse, ShopRespons
             }
             notice = resources.getString(R.string.nest_bought, updated.seeds)
         } catch (e: ApiException) {
-            commands.failed(slot, e)
+            purchases.failed(app.owner, itemId, e)
             notice = message(e, R.string.nest_buy_error)
             if (keepsCommand(e) && e.kind != ApiException.Kind.OFFLINE) {
                 refreshFlui()
@@ -419,6 +428,7 @@ fun NestScreen(flui: FluiResponse, shop: ShopResponse, ui: NestUi, actions: Nest
     val wearables = nestWearables(flui, shop)
     val worn = nestWorn(flui, shop)
     var draft by rememberSaveable(flui.name) { mutableStateOf(flui.name.orEmpty()) }
+    val busy = ui.pending.isNotEmpty()
     val egg = flui.stage == "ovo"
     val heading = if (egg) stringResource(R.string.nest_egg_title) else flui.displayName
     val stage = stringResource(stageRes(flui.stage))
@@ -427,6 +437,7 @@ fun NestScreen(flui: FluiResponse, shop: ShopResponse, ui: NestUi, actions: Nest
         Title(heading)
         Surface(
             onClick = actions.pat,
+            enabled = !busy,
             shape = RoundedCornerShape(28.dp),
             color = MaterialTheme.colorScheme.surface,
             shadowElevation = 2.dp,
@@ -460,17 +471,17 @@ fun NestScreen(flui: FluiResponse, shop: ShopResponse, ui: NestUi, actions: Nest
         } else {
             OutlinedTextField(
                 value = draft,
-                onValueChange = { draft = it },
+                onValueChange = { draft = limitFluiName(it) },
                 label = { Text(stringResource(R.string.nest_name_label)) },
                 singleLine = true,
-                enabled = "name" !in ui.pending,
+                enabled = !busy,
                 modifier = Modifier.fillMaxWidth().testTag("nest-name"),
             )
             PrimaryButton(
                 stringResource(R.string.nest_save_name),
                 { actions.rename(draft) },
                 Modifier.testTag("nest-save-name"),
-                enabled = draft.isNotBlank() && "name" !in ui.pending,
+                enabled = draft.isNotBlank() && !busy,
             )
         }
         if (foods.isNotEmpty()) {
@@ -494,7 +505,7 @@ fun NestScreen(flui: FluiResponse, shop: ShopResponse, ui: NestUi, actions: Nest
                             stringResource(R.string.nest_offer),
                             { actions.feed(food.item.id) },
                             Modifier.testTag("nest-offer-" + food.item.id),
-                            enabled = "feed:${food.item.id}" !in ui.pending,
+                            enabled = !busy,
                         )
                     }
                 }
@@ -525,7 +536,7 @@ fun NestScreen(flui: FluiResponse, shop: ShopResponse, ui: NestUi, actions: Nest
                             label,
                             { actions.wear(item.category, if (wearable.worn) null else item.id) },
                             Modifier.testTag("nest-wear-" + item.id),
-                            enabled = "wear:${item.category}" !in ui.pending,
+                            enabled = !busy,
                         )
                     }
                 }
@@ -563,9 +574,8 @@ private fun ShopCard(
     val worn = isWorn(flui, item)
     val foodCount = flui.food[item.id] ?: 0
     val cost = entry.cost
+    val busy = ui.pending.isNotEmpty()
     val buyPending = "buy:${item.id}" in ui.pending
-    val feedPending = "feed:${item.id}" in ui.pending
-    val wearPending = "wear:${item.category}" in ui.pending
     val blocked = entry.blocked != null && cost != null && (item.category == "comida" || !owned)
     Surface(
         shape = RoundedCornerShape(20.dp),
@@ -606,13 +616,13 @@ private fun ShopCard(
                         stringResource(R.string.nest_offer),
                         { actions.feed(item.id) },
                         Modifier.testTag("shop-offer-" + item.id),
-                        enabled = !feedPending,
+                        enabled = !busy,
                     )
                 }
                 if (cost != null && !blocked) {
                     BuyButton(
                         label = if (buyPending) stringResource(R.string.nest_buying) else stringResource(R.string.nest_buy_more, cost),
-                        enabled = !buyPending,
+                        enabled = !busy,
                         tag = "shop-buy-" + item.id,
                         onClick = onBuy,
                     )
@@ -627,12 +637,12 @@ private fun ShopCard(
                     label,
                     { actions.wear(item.category, if (worn) null else item.id) },
                     Modifier.testTag("shop-wear-" + item.id),
-                    enabled = !wearPending,
+                    enabled = !busy,
                 )
             } else if (cost != null && !blocked) {
                 BuyButton(
                     label = if (buyPending) stringResource(R.string.nest_buying) else stringResource(R.string.nest_buy_price, cost),
-                    enabled = !buyPending,
+                    enabled = !busy,
                     tag = "shop-buy-" + item.id,
                     onClick = onBuy,
                 )
@@ -644,6 +654,7 @@ private fun ShopCard(
 @Composable
 fun ShopScreen(flui: FluiResponse, shop: ShopResponse, ui: ShopUi, actions: ShopActions) {
     var confirm by rememberSaveable { mutableStateOf<String?>(null) }
+    val busy = ui.pending.isNotEmpty()
     val stage = stringResource(stageRes(flui.stage))
     val worn = nestWorn(flui, shop)
     val categories = shopByCategory(shop)
@@ -704,6 +715,7 @@ fun ShopScreen(flui: FluiResponse, shop: ShopResponse, ui: ShopUi, actions: Shop
                         confirm = null
                         actions.buy(item.id)
                     },
+                    enabled = !busy,
                     modifier = Modifier.heightIn(min = 48.dp).testTag("shop-buy-confirm"),
                 ) {
                     Text(stringResource(R.string.nest_buy_confirm))
