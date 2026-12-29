@@ -98,6 +98,7 @@ describe('texto de uma dúvida', () => {
     'O dia 10/12/2026 se lê como?',
     'Como se lê 2026-12-29 em inglês?',
     'Y 29.12.2026, ¿cómo se dice?',
+    'De 2026-12-01 a 2026-12-29 são quantos dias?',
     'Conta: 1, 2, 3, 4, 5, 6, 7, 8, 9',
     'Falta algo.Como digo isso?',
     'La diferencia entre ser y estar... ¿cuál es?',
@@ -122,6 +123,10 @@ describe('texto de uma dúvida', () => {
     'entra em café.com/',
     'entra em café.com',
     'liga +57 300 123 4567',
+    'me liga no +55-11-3456-7890',
+    'mi número es +56-9-1234-5678',
+    'liga 11-98-2026-1234',
+    'liga 300.12.12.2026',
   ])('recusa contato: %s', (text) => expect(postProblem(text)).toBe('contact'));
 
   it('recusa palavrão inteiro, não trecho', () => {
