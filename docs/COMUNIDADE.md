@@ -40,7 +40,7 @@ Uma semana fecha uma vez só (`closed_weeks`), na primeira passagem do relógio 
 Uma dúvida tem respostas, sem resposta de resposta. Quem perguntou marca as que ajudaram, sem desmarcar, e nunca a própria. Cada marca paga XP a quem respondeu: 5, 8, 12 ou 15, conforme quantas ajudas já deu. Rendem até 5 por dia e 2 por semana vindas da mesma pessoa; depois disso a ajuda conta para os selos, mas sem XP.
 
 Segurança, porque há menores aprendendo:
-- `postProblem` recusa link, e-mail, telefone, `@perfil` e palavrão (`POST_REFUSED`, com `postMessage`).
+- `postProblem` recusa os formatos comuns de link, e-mail, telefone e `@perfil`, e palavrão (`POST_REFUSED`, com `postMessage`). Contato disfarçado de propósito passa pelo filtro; para ele há a denúncia e a revisão.
 - O texto sai sempre como texto, nunca como HTML.
 - Três denúncias de pessoas diferentes escondem a mensagem até a revisão. Quem escreveu continua vendo a sua.
 - Quem escreveu apaga a sua; o papel `admin` apaga qualquer uma.

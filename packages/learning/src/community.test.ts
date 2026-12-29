@@ -95,6 +95,9 @@ describe('texto de uma dúvida', () => {
     'O que rola se eu disser "I am agree"?',
     'Em 2026, 10/12 é 12 de outubro ou 10 de dezembro?',
     'No entendí bien.Es ser o estar?',
+    'O dia 10/12/2026 se lê como?',
+    'Conta: 1, 2, 3, 4, 5, 6, 7, 8, 9',
+    'Falta algo.Como digo isso?',
     'La diferencia entre ser y estar... ¿cuál es?',
     'Qual é a diferença entre 1.000 e 1,000?',
   ])('aceita: %s', (text) => expect(postProblem(text)).toBeNull());
@@ -112,6 +115,10 @@ describe('texto de uma dúvida', () => {
     'fala no wa.me/abc',
     'entra em exemplo.me/',
     'me liga no 11 98765–4321',
+    'me liga no 11 98765−4321',
+    'me liga no 11 98765*4321',
+    'entra em café.com/',
+    'entra em café.com',
     'liga +57 300 123 4567',
   ])('recusa contato: %s', (text) => expect(postProblem(text)).toBe('contact'));
 

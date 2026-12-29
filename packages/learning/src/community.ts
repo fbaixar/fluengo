@@ -107,15 +107,18 @@ const postMessages: Record<PostProblem, readonly [pt: string, es: string]> = {
 };
 export const postMessage = (problem: PostProblem) => postMessages[problem];
 
-/** Links, e-mails, @perfis e telefones: a comunidade não troca contato. */
+/**
+ * Links, e-mails, @perfis e telefones: a comunidade não troca contato. É a primeira barreira, para
+ * os formatos comuns; o que for disfarçado de propósito fica para a denúncia e a revisão.
+ */
 const contacts = [
   /(?:https?:|www\.)/i,
-  /\b[\w-]+\.(?:com|net|org|info|biz|edu|gov|br|co|mx|uk|io|tv|app|dev|gg|ly|link|site|online|store|shop|club|blog|chat|live|web|xyz)\b/i,
-  /\b[\w-]+\.[a-z]{2,}\//i,
+  /[\p{L}\p{N}_-]\.(?:com|net|org|info|biz|edu|gov|br|co|mx|uk|io|tv|app|dev|gg|ly|link|site|online|store|shop|club|blog|chat|live|web|xyz)(?![\p{L}\p{N}])/iu,
+  /[\p{L}\p{N}_-]\.\p{L}{2,}\//u,
   /\S@\S/,
   /(?:^|[^\p{L}\p{N}])@\s?[\p{L}\p{N}_]/u,
-  // Oito algarismos ou mais, mesmo com espaços, pontos, traços ou parênteses no meio.
-  /\d(?:[\s().+\p{Pd}]*\d){7,}/u,
+  // Oito algarismos ou mais com qualquer sinal no meio, menos os de data, hora e lista.
+  /\d(?:[^\p{L}\d/:,;]*\d){7,}/u,
 ];
 export function postProblem(input: string): PostProblem | null {
   const typed = input.normalize('NFKC').replace(/\p{Default_Ignorable_Code_Point}|\p{Cf}/gu, '');
