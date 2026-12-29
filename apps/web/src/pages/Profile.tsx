@@ -13,6 +13,8 @@ import { PasswordReset } from '../account/PasswordReset.tsx';
 import { Register, type VisitorProgressState } from '../account/Register.tsx';
 import { SessionActions } from '../account/SessionActions.tsx';
 import { api } from '../api/client.ts';
+import { ProfileCommunity } from '../community/ProfileCommunity.tsx';
+import { Reminder } from '../community/Reminder.tsx';
 import { useSession } from '../data/session.tsx';
 import { useSynced, useSyncState } from '../data/useSync.ts';
 import { isCourseForAudience } from '../language/language.ts';
@@ -135,6 +137,8 @@ function ProfileWithCourse({ course, detail }: { course: CourseId; detail: Cours
             onCreateAccount={() => void navigate('/criar-conta')}
           />
           <LanguageSwitch current={locale ?? 'pt-BR'} onChange={changeLanguage} />
+          <ProfileCommunity />
+          <Reminder />
           <h2>{copy().conta}</h2>
         </>
       ) : resource.status === 'loading' ? (
@@ -149,6 +153,8 @@ function ProfileWithCourse({ course, detail }: { course: CourseId; detail: Cours
             </button>
           </p>
           <LanguageSwitch current={locale ?? 'pt-BR'} onChange={changeLanguage} />
+          <ProfileCommunity />
+          <Reminder />
         </>
       )}
       <Account />
@@ -203,6 +209,8 @@ export function ProfilePage() {
     <Page>
       <Title>{copy().perfil}</Title>
       <LanguageSwitch current={locale ?? 'pt-BR'} onChange={changeLanguage} />
+      <ProfileCommunity />
+      <Reminder />
       <Account />
     </Page>
   );
@@ -248,6 +256,7 @@ export function RegisterPage() {
         onConfirm={api.confirmRegistration}
         initialRequest={initial}
         onRequestChange={pending.save}
+        onSaveProfile={api.setProfile}
         {...(carried && { progressState: progress })}
         onSuccess={({ user }) => {
           setCarried(guestStore.unsent() > 0);
