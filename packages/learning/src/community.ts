@@ -120,9 +120,12 @@ const contacts = [
   // Oito algarismos ou mais com qualquer sinal no meio, menos os de data, hora e lista.
   /\d(?:[^\p{L}\d/:,;]*\d){7,}/u,
 ];
+const dates = /(?<!\d)(?:\d{4}([-.])\d{1,2}\1\d{1,2}|\d{1,2}([-.])\d{1,2}\2\d{4})(?!\d)/g;
 export function postProblem(input: string): PostProblem | null {
   const typed = input.normalize('NFKC').replace(/\p{Default_Ignorable_Code_Point}|\p{Cf}/gu, '');
-  if (contacts.some((pattern) => pattern.test(typed))) return 'contact';
+  // Data não é telefone: "2026-12-29" e "29.12.2026" também têm oito algarismos.
+  const undated = typed.replace(dates, ' data ');
+  if (contacts.some((pattern) => pattern.test(undated))) return 'contact';
   return isOffensive(typed) ? 'offensive' : null;
 }
 

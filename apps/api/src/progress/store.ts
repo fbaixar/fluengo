@@ -2,7 +2,7 @@
 //
 // Todo pedido que grava trava a linha do usuário: os da mesma pessoa entram em fila, e o livro
 // lido depois da trava já tem o que o anterior gravou.
-import { createHash, randomUUID } from 'node:crypto';
+import { createHash } from 'node:crypto';
 import {
   visitHeader,
   type CourseId,
@@ -614,10 +614,10 @@ export function createProgress(db: Orm, catalog: Catalog, now: () => Date) {
       await tx.select({ id: users.id }).from(users).where(eq(users.id, userId)).for('update');
       const person = await load(tx, userId);
       const { course, samePersonThisWeek } = event;
-      const derived = helpEventId(event.answerId);
-      // Só um cliente forjado ocupa esse id antes; a ajuda entra assim mesmo, com outro.
-      const taken = person.seen.get(derived);
-      const eventId = taken && taken.kind !== 'help' ? randomUUID() : derived;
+      const eventId = helpEventId(event.answerId);
+      // Só quem calculou esse id de propósito, na própria conta, o ocupa antes: fica sem o XP.
+      const taken = person.seen.get(eventId);
+      if (taken && taken.kind !== 'help') return 0;
       // Uma leitura só do relógio: o dia do limite e a semana do ranking são os mesmos.
       person.recordedAt = now();
       const occurredAt = person.recordedAt.toISOString();
