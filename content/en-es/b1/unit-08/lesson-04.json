@@ -46,8 +46,8 @@
       "id": "en-es-b1u08-essential-items",
       "target": "essential items",
       "pt": "artículos esenciales",
-      "example": "We can reimburse essential items up to a limit.",
-      "examplePt": "Podemos reembolsar los artículos esenciales hasta un límite."
+      "example": "We can reimburse you for essential items up to a limit.",
+      "examplePt": "Podemos reembolsarte el costo de los artículos esenciales hasta cierto límite."
     },
     {
       "id": "en-es-b1u08-in-the-meantime",
@@ -91,8 +91,8 @@
         },
         {
           "speaker": "Óscar",
-          "target": "I'm sorry. You can file a claim here, and we can reimburse essential items.",
-          "pt": "Lo siento. Puede presentar un reclamo aquí y podemos reembolsar los artículos esenciales."
+          "target": "I'm sorry. You can file a claim here, and we can reimburse you for essential items.",
+          "pt": "Lo siento. Puede presentar un reclamo aquí y podemos reembolsarle el costo de los artículos esenciales."
         },
         {
           "speaker": "Elena",
@@ -170,11 +170,11 @@
       "id": "s04",
       "type": "order",
       "pt": "En el aeropuerto, Elena puede presentar un reclamo por su maleta.",
-      "tokens": ["claim", "bag", "at", "elena", "for", "file", "the", "a", "can", "airport", "her"],
+      "tokens": ["claim", "bag", "at", "Elena", "for", "file", "the", "a", "can", "airport", "her"],
       "answers": [
-        ["at", "the", "airport", "elena", "can", "file", "a", "claim", "for", "her", "bag"],
-        ["elena", "can", "file", "a", "claim", "for", "her", "bag", "at", "the", "airport"],
-        ["elena", "can", "file", "a", "claim", "at", "the", "airport", "for", "her", "bag"]
+        ["at", "the", "airport", "Elena", "can", "file", "a", "claim", "for", "her", "bag"],
+        ["Elena", "can", "file", "a", "claim", "for", "her", "bag", "at", "the", "airport"],
+        ["Elena", "can", "file", "a", "claim", "at", "the", "airport", "for", "her", "bag"]
       ],
       "hint": "Puedes poner el lugar al principio, al final o en medio de la oración.",
       "explain": "«At the airport, Elena can file a claim for her bag» presenta el lugar al inicio; también se dice «Elena can file a claim for her bag at the airport» y «Elena can file a claim at the airport for her bag»."
@@ -243,7 +243,11 @@
         "Elena had packed her tablet and charging cable in her checked suitcase.",
         "Elena had packed her tablet and her charging cable in her checked suitcase.",
         "Elena had packed her tablet and charging cable in her checked luggage.",
-        "Elena had packed her tablet and her charging cable in her checked luggage."
+        "Elena had packed her tablet and her charging cable in her checked luggage.",
+        "Elena had packed her tablet and charging cable in the checked luggage.",
+        "Elena had packed her tablet and her charging cable in the checked luggage.",
+        "Elena had packed her tablet and charging cable in her checked baggage.",
+        "Elena had packed her tablet and her charging cable in her checked baggage."
       ],
       "hint": "Usa el pasado perfecto para lo que Elena había hecho antes del viaje.",
       "explain": "«Elena had packed» es Elena había empacado; «charging cable» es cable de carga y «checked bag» es maleta facturada. También se dice «her charging cable» y «her checked bag»."
@@ -274,7 +278,7 @@
     {
       "id": "s09",
       "type": "choose",
-      "prompt": "Quieres decir que la aerolínea le dará dinero por sus gastos. ¿Qué dice Óscar?",
+      "prompt": "Óscar quiere decir que la aerolínea puede devolverle a Elena el dinero que gastó en artículos esenciales. ¿Qué dice?",
       "options": [
         {
           "id": "a",
@@ -286,21 +290,23 @@
         },
         {
           "id": "c",
-          "text": "The airline can reimburse essential items."
+          "text": "The airline can reimburse her for essential items."
         }
       ],
       "answerId": "c",
       "hint": "Piensa en el verbo que la aerolínea usa para pagar los gastos que Elena tuvo.",
-      "explain": "«Reimburse» es reembolsar o devolver el dinero de algunos gastos; «turn up» es aparecer y «file a claim» es presentar un reclamo."
+      "explain": "«Reimburse someone for something» significa devolverle a alguien el dinero que gastó en algo. «Turn up» es aparecer y «file a claim» es presentar un reclamo."
     },
     {
       "id": "s10",
       "type": "order",
       "pt": "Mientras tanto, Elena puede descansar y buscar una tienda.",
-      "tokens": ["for", "store", "the", "elena", "look", "meantime", "can", "a", "in", "rest", "and"],
+      "tokens": ["for", "store", "the", "Elena", "look", "meantime", "can", "a", "in", "rest", "and"],
       "answers": [
-        ["in", "the", "meantime", "elena", "can", "rest", "and", "look", "for", "a", "store"],
-        ["elena", "can", "rest", "and", "look", "for", "a", "store", "in", "the", "meantime"]
+        ["in", "the", "meantime", "Elena", "can", "rest", "and", "look", "for", "a", "store"],
+        ["Elena", "can", "rest", "and", "look", "for", "a", "store", "in", "the", "meantime"],
+        ["in", "the", "meantime", "Elena", "can", "look", "for", "a", "store", "and", "rest"],
+        ["Elena", "can", "look", "for", "a", "store", "and", "rest", "in", "the", "meantime"]
       ],
       "hint": "Puedes poner la expresión de tiempo al principio o al final.",
       "explain": "«In the meantime, Elena can rest and look for a store» presenta la expresión de tiempo al inicio; también se puede poner al final."
