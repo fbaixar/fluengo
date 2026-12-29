@@ -1,10 +1,15 @@
 import { copy } from '../language/messages/account.ts';
+import { copy as communityCopy } from '../language/messages/community.ts';
 import {
+  profileRequestSchema,
   registrationConfirmSchema,
   registrationRequestSchema,
+  type ProfileRequest,
   type RegistrationConfirm,
   type SessionResponse,
 } from '@fluengo/contracts';
+import { useState } from 'react';
+import { ProfileFields } from '../community/ProfileFields.tsx';
 import {
   CodeFlow,
   type CodeFlowTexts,
@@ -29,6 +34,8 @@ export interface RegisterProps {
   onRequestChange?: (request: PendingCodeRequest | null) => void;
   /** Estado real do envio do progresso de visitante depois de criar a conta. */
   progressState?: VisitorProgressState;
+  /** Salva país e participação logo depois de criar a conta; se falhar, a conta continua valendo. */
+  onSaveProfile?: (request: ProfileRequest, owner: string) => Promise<unknown>;
 }
 
 const progressMessages = (): Record<VisitorProgressState, string> => ({
@@ -78,7 +85,37 @@ export function Register({
   initialRequest,
   onRequestChange,
   progressState,
+  onSaveProfile,
 }: RegisterProps) {
+  const [country, setCountry] = useState<string | null>(null);
+  const [community, setCommunity] = useState(false);
+  const [profileState, setProfileState] = useState<'idle' | 'saving' | 'saved' | 'failed'>('idle');
+
+  const handleSuccess = (session: SessionResponse) => {
+    onSuccess?.(session);
+    if (!onSaveProfile) return;
+    const parsed = profileRequestSchema.safeParse({ country, community });
+    if (!parsed.success) {
+      setProfileState('failed');
+      return;
+    }
+    setProfileState('saving');
+    void Promise.resolve()
+      .then(() => onSaveProfile(parsed.data, session.user.id))
+      .then(
+        () => setProfileState('saved'),
+        () => setProfileState('failed'),
+      );
+  };
+
+  const profileMessages = {
+    idle: null,
+    saving: communityCopy().salvandoComunidade,
+    saved: communityCopy().comunidadeSalva,
+    failed: communityCopy().comunidadeNaoSalva,
+  };
+  const profileMessage = profileMessages[profileState];
+
   return (
     <CodeFlow
       texts={texts()}
@@ -86,14 +123,31 @@ export function Register({
       confirmSchema={registrationConfirmSchema}
       onRequestCode={onRequestCode}
       onConfirm={onConfirm}
-      onSuccess={onSuccess}
+      onSuccess={handleSuccess}
       onNavigateLogin={onNavigateLogin}
       client={client}
       initialRequest={initialRequest}
       onRequestChange={onRequestChange}
+      codeExtra={(pending) => (
+        <ProfileFields
+          idPrefix="register-profile"
+          country={country}
+          community={community}
+          disabled={pending}
+          onChange={(nextCountry, nextCommunity) => {
+            setCountry(nextCountry);
+            setCommunity(nextCommunity);
+          }}
+        />
+      )}
       doneContent={
         <>
           <FormAlert message={copy().avisoContaCriada} tone="success" />
+          {profileMessage && (
+            <p className="flu-account-note" role={profileState === 'failed' ? 'alert' : 'status'}>
+              {profileMessage}
+            </p>
+          )}
           <p className="flu-account-note" role="status">
             {progressState && progressMessages()[progressState]}
           </p>
