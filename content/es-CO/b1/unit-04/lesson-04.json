@@ -1,0 +1,426 @@
+{
+  "id": "es-co-b1-u04-l04",
+  "unitId": "es-co-b1-u04",
+  "order": 4,
+  "title": "Revisão · A cobrança em dobro",
+  "goal": "Resolva uma cobrança em dobro: leia o extrato, fale com o banco e confirme a devolução.",
+  "minutes": 8,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "es-co-v1102",
+      "target": "abrir una cuenta",
+      "pt": "abrir uma conta",
+      "example": "Quiero abrir una cuenta en este banco.",
+      "examplePt": "Quero abrir uma conta neste banco."
+    },
+    {
+      "id": "es-co-v1108",
+      "target": "el cobro",
+      "pt": "a cobrança",
+      "example": "No reconozco este cobro en mi tarjeta.",
+      "examplePt": "Não reconheço esta cobrança no meu cartão."
+    },
+    {
+      "id": "es-co-v1110",
+      "target": "reclamar",
+      "pt": "reclamar, contestar",
+      "example": "Voy a reclamar en el banco.",
+      "examplePt": "Vou reclamar no banco."
+    },
+    {
+      "id": "es-co-v1114",
+      "target": "el estado de cuenta",
+      "pt": "o extrato da conta",
+      "example": "Descargué el estado de cuenta del mes.",
+      "examplePt": "Baixei o extrato do mês."
+    },
+    {
+      "id": "es-co-v1115",
+      "target": "el asesor",
+      "pt": "o atendente, o consultor",
+      "example": "El asesor del banco me atendió muy bien.",
+      "examplePt": "O atendente do banco me atendeu muito bem."
+    },
+    {
+      "id": "es-co-v1116",
+      "target": "la solicitud",
+      "pt": "a solicitação, o pedido",
+      "example": "Hice la solicitud de devolución en la sucursal.",
+      "examplePt": "Fiz o pedido de devolução na agência."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Paola",
+          "target": "Buenos días, Iván. Vengo por un cobro doble en mi estado de cuenta.",
+          "pt": "Bom dia, Iván. Vim por uma cobrança em dobro no meu extrato."
+        },
+        {
+          "speaker": "Iván",
+          "target": "Buenos días, Paola. ¿Me lo puede mostrar, por favor?",
+          "pt": "Bom dia, Paola. Você pode me mostrar, por favor?"
+        },
+        {
+          "speaker": "Paola",
+          "target": "Sí, aquí está. El mismo cobro aparece el lunes y el martes.",
+          "pt": "Sim, está aqui. A mesma cobrança aparece na segunda e na terça."
+        },
+        {
+          "speaker": "Iván",
+          "target": "Tiene razón. ¿Quiere reclamar solo el cobro repetido o los dos?",
+          "pt": "Você tem razão. Quer reclamar só a cobrança repetida ou as duas?"
+        },
+        {
+          "speaker": "Paola",
+          "target": "Solo el repetido. El otro sí corresponde a un pago que hice yo.",
+          "pt": "Só a repetida. A outra corresponde a um pagamento que eu fiz."
+        },
+        {
+          "speaker": "Iván",
+          "target": "Perfecto. Llene esta solicitud y firme aquí. Se la envío al asesor por correo.",
+          "pt": "Perfeito. Preencha esta solicitação e assine aqui. Mando para o consultor por e-mail."
+        },
+        {
+          "speaker": "Paola",
+          "target": "Listo. ¿Me lo confirma por escrito cuando esté aprobada?",
+          "pt": "Pronto. Você me confirma por escrito quando estiver aprovada?"
+        },
+        {
+          "speaker": "Iván",
+          "target": "Claro. Se lo confirmo hoy mismo y la devolución llega en tres días hábiles.",
+          "pt": "Claro. Confirmo para você hoje mesmo e a devolução chega em três dias úteis."
+        },
+        {
+          "speaker": "Paola",
+          "target": "Gracias. ¿Tengo que avisarle a alguien más?",
+          "pt": "Obrigada. Preciso avisar a mais alguém?"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "el cobro",
+          "pt": "a cobrança"
+        },
+        {
+          "target": "el estado de cuenta",
+          "pt": "o extrato da conta"
+        },
+        {
+          "target": "el asesor",
+          "pt": "o atendente, o consultor"
+        },
+        {
+          "target": "la solicitud",
+          "pt": "a solicitação, o pedido"
+        },
+        {
+          "target": "reclamar",
+          "pt": "reclamar, contestar"
+        }
+      ],
+      "hint": "Relembre o vocabulário da cobrança, do extrato e do atendimento.",
+      "explain": "“El cobro” é a cobrança; “el estado de cuenta” é o extrato; “el asesor” é quem atende; “la solicitud” é o pedido; “reclamar” é contestar uma cobrança."
+    },
+    {
+      "id": "s03",
+      "type": "listen",
+      "target": "Buenos días. Llamo por un cobro doble en mi estado de cuenta: el mismo cobro aparece el lunes y el martes. Solo quiero reclamar el cobro repetido, porque el otro sí corresponde a un pago que hice yo. ¿Me lo pueden confirmar por escrito?",
+      "prompt": "Qual é o problema e o que Paola quer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A mesma cobrança aparece segunda e terça; ela quer reclamar só a repetida e receber confirmação por escrito."
+        },
+        {
+          "id": "b",
+          "text": "A mesma cobrança aparece segunda e quarta; ela quer reclamar as duas cobranças e pedir um empréstimo ao banco."
+        },
+        {
+          "id": "c",
+          "text": "A mesma cobrança aparece uma vez; ela quer abrir uma conta e pedir um cartão de débito."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ouça os dias em que a cobrança aparece, qual das duas ela quer reclamar e o pedido final.",
+      "explain": "Paola diz que a mesma cobrança aparece segunda e terça; ela quer reclamar só a repetida, porque a outra corresponde a um pagamento que ela fez, e pede confirmação por escrito. As outras opções trocam os dias, as cobranças ou o pedido."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Qual mensagem Paola deve enviar para contestar a cobrança em dobro e pedir confirmação por escrito?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hola. No reconozco ningún cobro de mi estado de cuenta y quiero cerrar mi cuenta hoy mismo."
+        },
+        {
+          "id": "b",
+          "text": "Hola. Quiero reclamar los dos cobros y que me los devuelvan todos, aunque uno de ellos corresponde a un pago que hice yo."
+        },
+        {
+          "id": "c",
+          "text": "Hola. Quiero reclamar solo el cobro repetido de mi estado de cuenta y que me lo confirmen por escrito."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Ela reconhece que uma das cobranças corresponde a um pagamento que fez e só contesta a repetida.",
+      "explain": "A opção c contesta apenas a cobrança repetida e pede confirmação por escrito. A opção a nega todas as cobranças e pede o encerramento da conta; a b pede a devolução das duas, inclusive a que corresponde a um pagamento que Paola fez."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Quero contestar a cobrança repetida, porque o outro pagamento fui eu que fiz.",
+      "tokens": [
+        "repetido",
+        "porque",
+        "reclamar",
+        "hice",
+        "el",
+        "el",
+        "quiero",
+        "sí",
+        "otro",
+        "cobro",
+        "lo",
+        "yo",
+        "pago"
+      ],
+      "answers": [
+        [
+          "quiero",
+          "reclamar",
+          "el",
+          "cobro",
+          "repetido",
+          "porque",
+          "el",
+          "otro",
+          "pago",
+          "sí",
+          "lo",
+          "hice",
+          "yo"
+        ],
+        [
+          "quiero",
+          "reclamar",
+          "el",
+          "cobro",
+          "repetido",
+          "porque",
+          "el",
+          "otro",
+          "pago",
+          "yo",
+          "sí",
+          "lo",
+          "hice"
+        ],
+        [
+          "porque",
+          "el",
+          "otro",
+          "pago",
+          "sí",
+          "lo",
+          "hice",
+          "yo",
+          "quiero",
+          "reclamar",
+          "el",
+          "cobro",
+          "repetido"
+        ],
+        [
+          "porque",
+          "el",
+          "otro",
+          "pago",
+          "yo",
+          "sí",
+          "lo",
+          "hice",
+          "quiero",
+          "reclamar",
+          "el",
+          "cobro",
+          "repetido"
+        ]
+      ],
+      "hint": "Diga o que você quer reclamar e depois o motivo, ou comece pelo motivo.",
+      "explain": "A causa pode vir depois do pedido ou antes, separada por “porque”; “yo” pode vir antes ou depois de “sí”: as duas posições são naturais."
+    },
+    {
+      "id": "s06",
+      "type": "type",
+      "pt": "A mesma cobrança aparece segunda e terça. Só quero reclamar a repetida.",
+      "accepted": [
+        "El mismo cobro aparece el lunes y el martes. Solo quiero reclamar el repetido.",
+        "El mismo cobro aparece el lunes y el martes. Quiero reclamar solo el repetido.",
+        "El mismo cobro aparece lunes y martes. Solo quiero reclamar el repetido.",
+        "El mismo cobro aparece lunes y martes. Quiero reclamar solo el repetido.",
+        "El mismo cobro aparece el lunes y el martes. Solo quiero reclamar el cobro repetido.",
+        "El mismo cobro aparece el lunes y el martes. Quiero reclamar solo el cobro repetido.",
+        "El mismo cobro aparece lunes y martes. Solo quiero reclamar el cobro repetido.",
+        "El mismo cobro aparece lunes y martes. Quiero reclamar solo el cobro repetido.",
+        "El mismo cobro aparece el lunes y el martes. Solamente quiero reclamar el repetido.",
+        "El mismo cobro aparece el lunes y el martes. Solamente quiero reclamar el cobro repetido.",
+        "El mismo cobro aparece lunes y martes. Solamente quiero reclamar el repetido.",
+        "El mismo cobro aparece lunes y martes. Solamente quiero reclamar el cobro repetido."
+      ],
+      "hint": "Diga quando a cobrança aparece e qual das duas você quer reclamar.",
+      "explain": "“El mismo cobro aparece el lunes y el martes” situa a cobrança repetida; “solo quiero reclamar el repetido” diz o que se pede. Aceitamos também as duas posições de “solo”, “solamente”, “el cobro repetido” e “lunes y martes” sem artigos."
+    },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Iván",
+          "target": "Hola, Paola. Le confirmo que la solicitud quedó aprobada.",
+          "pt": "Olá, Paola. Confirmo que a solicitação foi aprovada."
+        },
+        {
+          "speaker": "Paola",
+          "target": "¡Qué bueno! ¿Cuándo me devuelven el dinero?",
+          "pt": "Que bom! Quando me devolvem o dinheiro?"
+        },
+        {
+          "speaker": "Iván",
+          "target": "La devolución se hace en tres días hábiles. Se lo confirmo por mensaje.",
+          "pt": "A devolução é feita em três dias úteis. Confirmo para você por mensagem."
+        },
+        {
+          "speaker": "Paola",
+          "target": "Gracias. ¿Me puede enviar el comprobante de la devolución?",
+          "pt": "Obrigada. Você pode me enviar o comprovante da devolução?"
+        },
+        {
+          "speaker": "Iván",
+          "target": "Sí, se lo envío ahora a su correo electrónico.",
+          "pt": "Sim, envio agora para o seu e-mail."
+        },
+        {
+          "speaker": "Paola",
+          "target": "Perfecto. ¿Y no me van a cobrar comisión por la devolución?",
+          "pt": "Perfeito. E não vão me cobrar taxa pela devolução?"
+        },
+        {
+          "speaker": "Iván",
+          "target": "No, no hay ninguna comisión. Quedo atento a cualquier duda.",
+          "pt": "Não, não há nenhuma taxa. Fico à disposição para qualquer dúvida."
+        },
+        {
+          "speaker": "Paola",
+          "target": "Muy amable. Hasta luego.",
+          "pt": "Muito atencioso. Até logo."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "Buenos días, Paola. Le confirmo que su solicitud quedó aprobada. La devolución del cobro repetido se hace en tres días hábiles y no tiene ninguna comisión. Le envío el comprobante a su correo electrónico ahora y se lo confirmo también por mensaje.",
+      "prompt": "O que foi aprovado, em quanto tempo acontece a devolução e por quais canais chega a confirmação?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A solicitação foi aprovada; a devolução sai em cinco dias úteis, e a confirmação chega só por telefone."
+        },
+        {
+          "id": "b",
+          "text": "A solicitação foi aprovada; a devolução sai em três dias úteis, sem taxa, e a confirmação chega por e-mail e por mensagem."
+        },
+        {
+          "id": "c",
+          "text": "A solicitação foi negada; a devolução sai em três dias úteis, com taxa, e a confirmação chega pelo aplicativo."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Ouça o prazo da devolução, se há taxa e os canais que Iván menciona no final.",
+      "explain": "Iván confirma que a solicitação foi aprovada, que a devolução da cobrança repetida sai em três dias úteis sem nenhuma taxa e que o comprovante vai por e-mail e a confirmação também por mensagem. As outras opções mudam o status, o prazo, a taxa ou os canais."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "Qual resposta de Iván confirma que ele envia o comprovante agora para Paola?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sí, lo se envío ahora a su correo electrónico."
+        },
+        {
+          "id": "b",
+          "text": "Sí, se le envío ahora a su correo electrónico."
+        },
+        {
+          "id": "c",
+          "text": "Sí, se lo envío ahora a su correo electrónico."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Com dois pronomes, primeiro vem quem recebe e depois o comprovante.",
+      "explain": "“Se lo envío” junta “se” (para você) e “lo” (o comprovante), nessa ordem. “Lo se” inverte os pronomes, e “se le” não representa o comprovante."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Reclamar com pronomes duplos",
+      "body": "Contestar uma cobrança: “Quiero reclamar el cobro repetido”. Pedir a devolução: “Quiero que me devuelvan el dinero del cobro repetido”. Pedir confirmação por escrito: “¿Me lo puede confirmar por escrito?”. Em “Se lo confirmo hoy”, “se” marca quem recebe e “lo”, o que se confirma."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "Não há nenhuma taxa pela devolução.",
+      "tokens": [
+        "devolución",
+        "ninguna",
+        "hay",
+        "la",
+        "comisión",
+        "no",
+        "por"
+      ],
+      "answers": [
+        [
+          "no",
+          "hay",
+          "ninguna",
+          "comisión",
+          "por",
+          "la",
+          "devolución"
+        ],
+        [
+          "por",
+          "la",
+          "devolución",
+          "no",
+          "hay",
+          "ninguna",
+          "comisión"
+        ]
+      ],
+      "hint": "Diga que não há taxa e indique a operação; a expressão de referência pode ficar no início ou no fim.",
+      "explain": "“No hay ninguna comisión por la devolución” e “Por la devolución no hay ninguna comisión” têm o mesmo sentido; a expressão com “por” pode abrir ou fechar a frase."
+    },
+    {
+      "id": "s12",
+      "type": "speak",
+      "target": "Vengo por un cobro doble en mi estado de cuenta: el mismo cobro aparece el lunes y el martes, y solo quiero reclamar el repetido. Ya llené la solicitud, el asesor me dijo que la devolución llega en tres días hábiles y quiero que me lo confirmen por escrito.",
+      "pt": "Vim por uma cobrança em dobro no meu extrato: a mesma cobrança aparece na segunda e na terça, e só quero reclamar a repetida. Já preenchi a solicitação, o consultor me disse que a devolução chega em três dias úteis e quero que confirmem isso para mim por escrito.",
+      "hint": "Explique a cobrança em dobro, o que você quer reclamar, o que já fez e peça confirmação por escrito.",
+      "explain": "“Vengo por un cobro doble en mi estado de cuenta” apresenta o problema; “solo quiero reclamar el repetido” diz o pedido; “ya llené la solicitud” mostra o que foi feito; a última parte usa “quiero que me lo confirmen por escrito”."
+    }
+  ]
+}

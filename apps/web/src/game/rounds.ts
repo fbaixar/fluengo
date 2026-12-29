@@ -6,6 +6,8 @@ import { SYNONYM_GROUPS } from './synonyms.ts';
 export type GameWord = Pick<Vocabulary, 'id' | 'target' | 'pt'>;
 
 export const ROUND_SIZE = 5;
+/** Palavras sorteadas por partida: dá umas 60 rodadas sem travar o celular de quem já viu milhares. */
+export const MAX_WORDS = 400;
 
 /** Compara traduções ignorando caixa, espaços e pontuação. */
 export function translationKey(value: string): string {
@@ -129,13 +131,13 @@ function synonymsByTarget(course: CourseLike): Map<string, Set<string>> {
  */
 function compatibilityGraph(
   words: readonly GameWord[],
+  acceptedByTarget: ReadonlyMap<string, ReadonlySet<string>>,
   course: CourseLike,
 ): {
   compatible: ReadonlyArray<ReadonlySet<number>>;
   order: number[];
 } {
   const count = words.length;
-  const acceptedByTarget = acceptedTranslations(words);
   const targetKeys = words.map((word) => translationKey(word.target));
   const optionAlts = words.map((word) => translationAlternatives(word.pt));
   const synonyms = synonymsByTarget(course);
@@ -230,8 +232,10 @@ export function buildRounds(
   }
 
   const random = seededRandom(seed);
-  const shuffled = shuffle(unique, random);
-  const { compatible, order } = compatibilityGraph(shuffled, course);
+  const shuffled = shuffle(unique, random).slice(0, MAX_WORDS);
+  // As traduções aceitas vêm de todo o vocabulário: a alternativa pode ter ficado fora do sorteio.
+  const accepted = acceptedTranslations(unique);
+  const { compatible, order } = compatibilityGraph(shuffled, accepted, course);
   let active = [...order];
   const rounds: GameRound[] = [];
   let tooFewHave = 0;

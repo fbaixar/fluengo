@@ -1,0 +1,390 @@
+{
+  "id": "en-b1-u03-l04",
+  "unitId": "en-b1-u03",
+  "order": 4,
+  "title": "Revisão: a notícia do bairro",
+  "goal": "Contar uma notícia do bairro, reagir e revisar a voz passiva.",
+  "minutes": 7,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "en-b1u03-headline",
+      "target": "headline",
+      "pt": "manchete",
+      "example": "I only read the headlines in the morning.",
+      "examplePt": "Só leio as manchetes de manhã."
+    },
+    {
+      "id": "en-b1u03-source",
+      "target": "source",
+      "pt": "fonte",
+      "example": "We need a good source for this story.",
+      "examplePt": "Precisamos de uma boa fonte para esta notícia."
+    },
+    {
+      "id": "en-b1u03-journalist",
+      "target": "journalist",
+      "pt": "jornalista",
+      "example": "The journalist asked me three questions.",
+      "examplePt": "A jornalista me fez três perguntas."
+    },
+    {
+      "id": "en-b1u03-arrest",
+      "target": "arrest",
+      "pt": "prender",
+      "example": "The police arrested two people last night.",
+      "examplePt": "A polícia prendeu duas pessoas ontem à noite."
+    },
+    {
+      "id": "en-b1u03-rescue",
+      "target": "rescue",
+      "pt": "resgatar",
+      "example": "They rescued two people from the elevator.",
+      "examplePt": "Eles resgataram duas pessoas do elevador."
+    },
+    {
+      "id": "en-b1u03-injured",
+      "target": "injured",
+      "pt": "ferido, ferida",
+      "example": "The driver was injured, but he is fine now.",
+      "examplePt": "O motorista ficou ferido, mas está bem agora."
+    },
+    {
+      "id": "en-b1u03-according-to",
+      "target": "according to",
+      "pt": "segundo",
+      "example": "According to the article, the school will open again on Monday.",
+      "examplePt": "Segundo o artigo, a escola vai abrir de novo na segunda-feira."
+    },
+    {
+      "id": "en-b1u03-relief",
+      "target": "relief",
+      "pt": "alívio",
+      "example": "It was a relief to hear that the students are fine.",
+      "examplePt": "Foi um alívio ouvir que os alunos estão bem."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Nina",
+          "target": "Welcome back. Paulo, what is the headline today?",
+          "pt": "Bem-vindos de volta. Paulo, qual é a manchete de hoje?"
+        },
+        {
+          "speaker": "Paulo",
+          "target": "A small fire broke out at the old supermarket, and some workers were injured.",
+          "pt": "Um pequeno incêndio começou no antigo supermercado, e alguns trabalhadores ficaram feridos."
+        },
+        {
+          "speaker": "Nina",
+          "target": "That's shocking. Are they OK?",
+          "pt": "Isso é chocante. Eles estão bem?"
+        },
+        {
+          "speaker": "Paulo",
+          "target": "Yes, two workers were injured, but they are fine now, according to the police.",
+          "pt": "Sim, dois trabalhadores ficaram feridos, mas estão bem agora, segundo a polícia."
+        },
+        {
+          "speaker": "Nina",
+          "target": "How did people react?",
+          "pt": "Como as pessoas reagiram?"
+        },
+        {
+          "speaker": "Paulo",
+          "target": "There was a lot of concern, but the police rescued all the workers from the supermarket.",
+          "pt": "Houve muita preocupação, mas a polícia resgatou todos os trabalhadores do supermercado."
+        },
+        {
+          "speaker": "Nina",
+          "target": "Did the police arrest the person who started the fire?",
+          "pt": "A polícia prendeu a pessoa que começou o incêndio?"
+        },
+        {
+          "speaker": "Paulo",
+          "target": "Yes. A witness helped them, and the person is at the police station now.",
+          "pt": "Sim. Uma testemunha ajudou a polícia, e a pessoa está na delegacia agora."
+        },
+        {
+          "speaker": "Nina",
+          "target": "When will the supermarket open again?",
+          "pt": "Quando o supermercado vai abrir de novo?"
+        },
+        {
+          "speaker": "Paulo",
+          "target": "The manager will publish a plan tomorrow. According to our source, it will open next Monday.",
+          "pt": "O gerente vai publicar um plano amanhã. Segundo a nossa fonte, vai abrir na próxima segunda-feira."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Here is the news at noon. A fire damaged the old supermarket this morning. Two workers were injured, and all the workers were rescued by the police. According to a journalist at the supermarket, a witness helped the police arrest one person. The manager will publish a plan tomorrow.",
+      "prompt": "O que aconteceu com os trabalhadores do supermercado?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Todos ficaram feridos e foram levados ao hospital."
+        },
+        {
+          "id": "b",
+          "text": "Dois ficaram feridos, mas todos foram resgatados pela polícia."
+        },
+        {
+          "id": "c",
+          "text": "Ninguém foi resgatado porque o fogo foi pequeno."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Ouça o que aconteceu com dois trabalhadores e com os outros.",
+      "explain": "O áudio diz “Two workers were injured, and all the workers were rescued by the police”."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Complete: “All the workers ___ rescued by the police.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "was"
+        },
+        {
+          "id": "b",
+          "text": "were"
+        },
+        {
+          "id": "c",
+          "text": "did"
+        }
+      ],
+      "answerId": "b",
+      "hint": "O sujeito está no plural e a frase está no passado.",
+      "explain": "“All the workers” é plural, então a passiva no passado usa “were”: “were rescued”."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Complete: “A witness helped the police ___ one person.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "arresting"
+        },
+        {
+          "id": "b",
+          "text": "arrested"
+        },
+        {
+          "id": "c",
+          "text": "arrest"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Lembre que depois de “help” o verbo pode vir com “to” ou sem “to”.",
+      "explain": "Com “help”, o verbo pode vir na forma base: “helped the police arrest one person”. A forma com “to” (“to arrest”) também está certa, mas não está entre as opções."
+    },
+    {
+      "id": "s05",
+      "type": "choose",
+      "prompt": "Qual palavra significa “alívio”?",
+      "options": [
+        {
+          "id": "a",
+          "text": "concern"
+        },
+        {
+          "id": "b",
+          "text": "relief"
+        },
+        {
+          "id": "c",
+          "text": "rumor"
+        }
+      ],
+      "answerId": "b",
+      "hint": "É o que sentimos quando um problema termina bem.",
+      "explain": "“Relief” é alívio; “concern” é preocupação e “rumor” é boato."
+    },
+    {
+      "id": "s06",
+      "type": "choose",
+      "prompt": "Qual frase está correta?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The plan was announced by the city yesterday."
+        },
+        {
+          "id": "b",
+          "text": "The plan was announce by the city yesterday."
+        },
+        {
+          "id": "c",
+          "text": "The plan did announced by the city yesterday."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Confira a forma do verbo depois de “was” na passiva.",
+      "explain": "A passiva é “was” + particípio: “was announced”. “Announce” é a forma base; com “did”, o verbo também fica na forma base (“did announce”)."
+    },
+    {
+      "id": "s07",
+      "type": "order",
+      "pt": "O plano foi publicado pela jornalista ontem.",
+      "tokens": [
+        "published",
+        "the",
+        "journalist",
+        "was",
+        "plan",
+        "the",
+        "by",
+        "yesterday"
+      ],
+      "answers": [
+        [
+          "the",
+          "plan",
+          "was",
+          "published",
+          "by",
+          "the",
+          "journalist",
+          "yesterday"
+        ],
+        [
+          "the",
+          "plan",
+          "was",
+          "published",
+          "yesterday",
+          "by",
+          "the",
+          "journalist"
+        ],
+        [
+          "yesterday",
+          "the",
+          "plan",
+          "was",
+          "published",
+          "by",
+          "the",
+          "journalist"
+        ]
+      ],
+      "hint": "Você pode começar por “yesterday” ou pelo sujeito; “by the journalist” vem depois do verbo.",
+      "explain": "Estas ordens são naturais: “The plan was published by the journalist yesterday”, “The plan was published yesterday by the journalist” e “Yesterday, the plan was published by the journalist”."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "Dois trabalhadores ficaram feridos, mas foram resgatados pela polícia.",
+      "accepted": [
+        "Two workers were injured, but they were rescued by the police.",
+        "Two workers were injured, but were rescued by the police.",
+        "Two workers were injured but rescued by the police.",
+        "Two workers were hurt, but they were rescued by the police.",
+        "Two workers were hurt, but were rescued by the police.",
+        "Two workers were hurt but rescued by the police.",
+        "Two workers got injured, but they were rescued by the police.",
+        "Two workers got injured, but were rescued by the police.",
+        "Two workers got hurt, but they were rescued by the police.",
+        "Two workers got hurt, but were rescued by the police.",
+        "Two workers were injured, but the police rescued them.",
+        "Two workers were hurt, but the police rescued them.",
+        "2 workers were injured, but they were rescued by the police.",
+        "2 workers were injured, but were rescued by the police.",
+        "2 workers were injured but rescued by the police.",
+        "2 workers were hurt, but they were rescued by the police.",
+        "2 workers were hurt, but were rescued by the police.",
+        "2 workers were hurt but rescued by the police.",
+        "2 workers got injured, but they were rescued by the police.",
+        "2 workers got injured, but were rescued by the police.",
+        "2 workers got hurt, but they were rescued by the police.",
+        "2 workers got hurt, but were rescued by the police.",
+        "2 workers were injured, but the police rescued them.",
+        "2 workers were hurt, but the police rescued them."
+      ],
+      "hint": "Ligue as duas ideias com uma conjunção de contraste e conte o que aconteceu com os trabalhadores.",
+      "explain": "“Two workers were injured, but they were rescued by the police” usa “were injured” e “were rescued”, as duas na passiva. Também se diz “Two workers were injured but rescued by the police”, com “were” valendo para os dois particípios."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "Complete: “The manager will ___ the new plan tomorrow.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "rescue"
+        },
+        {
+          "id": "b",
+          "text": "arrest"
+        },
+        {
+          "id": "c",
+          "text": "publish"
+        }
+      ],
+      "answerId": "c",
+      "hint": "O gerente vai tornar o plano público.",
+      "explain": "“Publish” é publicar: “The manager will publish the new plan tomorrow”."
+    },
+    {
+      "id": "s10",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "headline",
+          "pt": "manchete"
+        },
+        {
+          "target": "source",
+          "pt": "fonte"
+        },
+        {
+          "target": "journalist",
+          "pt": "jornalista"
+        },
+        {
+          "target": "injured",
+          "pt": "ferido"
+        },
+        {
+          "target": "rescue",
+          "pt": "resgatar"
+        }
+      ],
+      "hint": "Ligue cada palavra de notícia ao sentido em português.",
+      "explain": "Essas palavras aparecem nas notícias da unidade."
+    },
+    {
+      "id": "s11",
+      "type": "speak",
+      "target": "According to a journalist, a fire damaged the old supermarket this morning. Two workers were injured, but they are fine now, and the police arrested one person.",
+      "pt": "Segundo uma jornalista, um incêndio danificou o antigo supermercado hoje de manhã. Dois trabalhadores ficaram feridos, mas estão bem agora, e a polícia prendeu uma pessoa.",
+      "hint": "Conte a notícia do supermercado: o que aconteceu, quem foi afetado e o que a polícia fez.",
+      "explain": "Você relata o fato na passiva e usa “according to” para citar a fonte."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Voz passiva e reação à notícia",
+      "body": "Na passiva, o particípio acompanha o sujeito: “The plan was announced”, “Two workers were injured”. Evite “was announce” e “did announced”. O agente vem com “by”. Para a fonte, use “according to”; para reagir, “shocking”, “relief”, “concern” e “react to”."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Headline, according e rescue",
+      "body": "Em “headline”, a força fica em “head” (ˈhed.laɪn), como em “bed”. Em “according”, a força fica em “cord” (əˈkɔːr.dɪŋ), como em “more”. Em “rescue”, a força fica em “res” (ˈres.kjuː), como em “yes”."
+    }
+  ]
+}

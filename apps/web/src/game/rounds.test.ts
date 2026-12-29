@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   buildRounds,
+  MAX_WORDS,
   ROUND_SIZE,
   shuffle,
   seededRandom,
@@ -452,6 +453,45 @@ describe('embaralhamento do jogo', () => {
     expect(elapsed).toBeLessThan(1500);
   });
 
+  it('com milhares de palavras, sorteia até o limite e muda a escolha com a semente', () => {
+    const words = Array.from({ length: 2500 }, (_, index) =>
+      word(`w${index}`, `target-${index}`, `pt-${index}`),
+    );
+    const idsOf = (seed: number) => {
+      const result = buildRounds(words, seed);
+      if (result.status !== 'ready') throw new Error('sem rodadas');
+      return result.rounds.flatMap((round) => round.pairs.map((pair) => pair.id));
+    };
+    const first = idsOf(1);
+    expect(first).toHaveLength(MAX_WORDS);
+    expect(new Set(first).size).toBe(MAX_WORDS);
+    expect(idsOf(1)).toEqual(first);
+    expect(new Set([...first, ...idsOf(2)]).size).toBeGreaterThan(MAX_WORDS);
+  });
+
+  it('respeita a tradução alternativa que ficou fora do sorteio', () => {
+    const words = Array.from({ length: 600 }, (_, index) => [
+      word(`a${index}`, `target-${index}`, `pt-${index}`),
+      word(`b${index}`, `target-${index}`, `pt-${(index + 1) % 600}`),
+    ]).flat();
+    for (const seed of [1, 7, 42]) {
+      const result = buildRounds(words, seed);
+      expect(result.status).toBe('ready');
+      if (result.status !== 'ready') continue;
+      for (const round of result.rounds) expectUnambiguous(round, words);
+    }
+  });
+
+  it.each(['en', 'es-CO'] as const)('vocabulário inteiro de %s sem ligação cruzada', (course) => {
+    const words = realVocabulary(course);
+    expect(words.length).toBeGreaterThan(MAX_WORDS);
+    for (const seed of [1, 7, 42]) {
+      const result = buildRounds(words, seed, course);
+      expect(result.status).toBe('ready');
+      if (result.status !== 'ready') continue;
+      for (const round of result.rounds) expectUnambiguous(round, words);
+    }
+  });
   it('todas as lições reais ficam sem ligação cruzada em várias sementes', () => {
     const started = performance.now();
     let checked = 0;

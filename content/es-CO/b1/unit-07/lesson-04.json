@@ -1,0 +1,401 @@
+{
+  "id": "es-co-b1-u07-l04",
+  "unitId": "es-co-b1-u07",
+  "order": 4,
+  "title": "Revisão · O aparelho da biblioteca",
+  "goal": "Resolva um imprevisto técnico na biblioteca do bairro, comparando opções e seguindo instruções.",
+  "minutes": 8,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "es-co-v1201",
+      "target": "la tableta",
+      "pt": "o tablet",
+      "example": "La tableta sirve para leer y para hacer videollamadas.",
+      "examplePt": "O tablet serve para ler e para fazer chamadas de vídeo."
+    },
+    {
+      "id": "es-co-v1203",
+      "target": "el cargador",
+      "pt": "o carregador",
+      "example": "El cargador viene en la caja.",
+      "examplePt": "O carregador vem na caixa."
+    },
+    {
+      "id": "es-co-v1208",
+      "target": "el aparato",
+      "pt": "o aparelho",
+      "example": "Este aparato sirve para guardar fotos y archivos.",
+      "examplePt": "Este aparelho serve para guardar fotos e arquivos."
+    },
+    {
+      "id": "es-co-v1212",
+      "target": "la configuración",
+      "pt": "a configuração",
+      "example": "Revisa la configuración antes de empezar.",
+      "examplePt": "Revise a configuração antes de começar."
+    },
+    {
+      "id": "es-co-v1217",
+      "target": "la memoria",
+      "pt": "a memória",
+      "example": "Este aparato tiene poca memoria.",
+      "examplePt": "Este aparelho tem pouca memória."
+    },
+    {
+      "id": "es-co-v1218",
+      "target": "la velocidad",
+      "pt": "a velocidade",
+      "example": "La velocidad de la tableta es buena.",
+      "examplePt": "A velocidade do tablet é boa."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Lucía",
+          "target": "Andrés, ya casi abrimos el taller. ¿Cómo está la tableta?",
+          "pt": "Andrés, já quase abrimos a oficina. Como está o tablet?"
+        },
+        {
+          "speaker": "Andrés",
+          "target": "Hay un problema. La pantalla donde se activa el modo avión no responde.",
+          "pt": "Há um problema. A tela onde se ativa o modo avião não responde."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "¿Revisaste la batería y la señal?",
+          "pt": "Você revisou a bateria e o sinal?"
+        },
+        {
+          "speaker": "Andrés",
+          "target": "Sí. La batería dura todo el día, pero la señal está débil aquí.",
+          "pt": "Sim. A bateria dura o dia todo, mas o sinal está fraco aqui."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "Entonces haz un reinicio y vuelve a intentar.",
+          "pt": "Então faça uma reinicialização e tente de novo."
+        },
+        {
+          "speaker": "Andrés",
+          "target": "Listo. Ya responde. Ahora tengo que guardar una copia de seguridad en la nube.",
+          "pt": "Pronto. Já responde. Agora tenho que guardar uma cópia de segurança na nuvem."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "Hazlo con la aplicación que está en la pantalla principal.",
+          "pt": "Faça isso com o aplicativo que está na tela principal."
+        },
+        {
+          "speaker": "Andrés",
+          "target": "Terminó. ¿También cambio la configuración del aparato?",
+          "pt": "Terminou. Também mudo a configuração do aparelho?"
+        },
+        {
+          "speaker": "Lucía",
+          "target": "No hace falta. Lo que importa es dejar la tableta lista para el taller.",
+          "pt": "Não é preciso. O que importa é deixar o tablet pronto para a oficina."
+        },
+        {
+          "speaker": "Andrés",
+          "target": "Perfecto. Ya quedó.",
+          "pt": "Perfeito. Já ficou pronto."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "la tableta",
+          "pt": "o tablet"
+        },
+        {
+          "target": "el cargador",
+          "pt": "o carregador"
+        },
+        {
+          "target": "el enchufe",
+          "pt": "a tomada"
+        },
+        {
+          "target": "el reinicio",
+          "pt": "a reinicialização"
+        },
+        {
+          "target": "la memoria",
+          "pt": "a memória"
+        }
+      ],
+      "hint": "Pense nos acessórios e nas partes do aparelho que você usa para carregar, conectar e resolver falhas.",
+      "explain": "“La tableta” e “el cargador” são o aparelho e o acessório; “el enchufe” é a tomada; “el reinicio” é a reinicialização; “la memoria” é a memória."
+    },
+    {
+      "id": "s03",
+      "type": "listen",
+      "target": "Hola, Andrés. Soy Lucía. Para el taller de esta tarde necesitamos dos tabletas. La tableta que está en la mesa no responde. Haz un reinicio y revisa la señal. Si la batería no dura, usa el cargador que está en la caja.",
+      "prompt": "O que Lucía pede a Andrés e qual é o problema?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Que use duas tabletas na mesa; a bateria não dura e o sinal é forte."
+        },
+        {
+          "id": "b",
+          "text": "Que reinicie o tablet que não responde e revise o sinal; se a bateria não durar, que use o carregador da caixa."
+        },
+        {
+          "id": "c",
+          "text": "Que compre outro tablet e um carregador novo para a oficina da manhã."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Ouça o que fazer com o tablet que não responde e o que usar se a bateria não durar.",
+      "explain": "Lucía pede uma reinicialização e que ele revise o sinal; se a bateria não durar, ele deve usar o carregador que está na caixa."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Qual frase explica o problema do tablet e o que Andrés fez?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La tableta no responde porque la señal está débil; Andrés pidió otra tableta."
+        },
+        {
+          "id": "b",
+          "text": "La tableta tiene poca memoria; Andrés cambió la configuración y la apagó."
+        },
+        {
+          "id": "c",
+          "text": "La pantalla donde se activa el modo avión no responde; Andrés hizo un reinicio y ya responde."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Procure a frase que junta o lugar onde ela não responde com a solução do reinicio.",
+      "explain": "“La pantalla donde se activa el modo avión no responde” apresenta o problema; “hizo un reinicio y ya responde” diz o que Andrés fez. As outras inventam causas ou soluções que não aparecem."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "O tablet que está na mesa não responde desde ontem.",
+      "tokens": [
+        "responde",
+        "mesa",
+        "la",
+        "está",
+        "no",
+        "que",
+        "tableta",
+        "desde",
+        "ayer",
+        "en",
+        "la"
+      ],
+      "answers": [
+        [
+          "la",
+          "tableta",
+          "que",
+          "está",
+          "en",
+          "la",
+          "mesa",
+          "no",
+          "responde",
+          "desde",
+          "ayer"
+        ],
+        [
+          "no",
+          "responde",
+          "desde",
+          "ayer",
+          "la",
+          "tableta",
+          "que",
+          "está",
+          "en",
+          "la",
+          "mesa"
+        ],
+        [
+          "desde",
+          "ayer",
+          "no",
+          "responde",
+          "la",
+          "tableta",
+          "que",
+          "está",
+          "en",
+          "la",
+          "mesa"
+        ],
+        [
+          "desde",
+          "ayer",
+          "la",
+          "tableta",
+          "que",
+          "está",
+          "en",
+          "la",
+          "mesa",
+          "no",
+          "responde"
+        ]
+      ],
+      "hint": "Identifique o tablet com “que está en la mesa” e diga desde quando ele não responde.",
+      "explain": "“La tableta que está en la mesa” identifica o aparelho; “no responde desde ayer” diz desde quando há o problema."
+    },
+    {
+      "id": "s06",
+      "type": "type",
+      "pt": "A reinicialização resolveu o problema e o sinal está melhor agora.",
+      "accepted": [
+        "El reinicio resolvió el problema y la señal está mejor ahora.",
+        "El reinicio resolvió el problema y la señal ahora está mejor.",
+        "La señal está mejor ahora y el reinicio resolvió el problema.",
+        "El reinicio arregló el problema y la señal está mejor ahora.",
+        "El reinicio arregló el problema y la señal ahora está mejor.",
+        "La señal está mejor ahora y el reinicio arregló el problema.",
+        "El reinicio resolvió el problema y la señal está mejor.",
+        "El reinicio arregló el problema y la señal está mejor.",
+        "El reinicio solucionó el problema y la señal está mejor ahora.",
+        "El reinicio solucionó el problema y la señal ahora está mejor.",
+        "La señal está mejor ahora y el reinicio solucionó el problema.",
+        "La señal ahora está mejor y el reinicio resolvió el problema.",
+        "La señal ahora está mejor y el reinicio arregló el problema.",
+        "Ahora la señal está mejor y el reinicio resolvió el problema.",
+        "El reinicio resolvió el problema y ahora la señal está mejor.",
+        "El reinicio arregló el problema y ahora la señal está mejor.",
+        "El reinicio solucionó el problema y ahora la señal está mejor.",
+        "La señal ahora está mejor y el reinicio solucionó el problema.",
+        "Ahora la señal está mejor y el reinicio arregló el problema.",
+        "Ahora la señal está mejor y el reinicio solucionó el problema.",
+        "El reinicio solucionó el problema y la señal está mejor."
+      ],
+      "hint": "Diga o que a reinicialização fez e como está o sinal agora; ligue as ideias com “y”.",
+      "explain": "“El reinicio resolvió el problema” diz o resultado da reinicialização; “la señal está mejor ahora” descreve como o sinal ficou."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Retomando relativos e comparações",
+      "body": "Use “que” para coisa ou pessoa, “donde” para lugar e “lo que” para ideia: “la tableta que está en la mesa”, “la pantalla donde se activa el modo avión”, “lo que importa”. Para comparar, use “más ... que” e “menos ... que”: “Este modelo tiene menos peso que el otro”."
+    },
+    {
+      "id": "s08",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Lucía",
+          "target": "Andrés, ¿cuál de los dos modelos llevamos al taller?",
+          "pt": "Andrés, qual dos dois modelos levamos para a oficina?"
+        },
+        {
+          "speaker": "Andrés",
+          "target": "El que está en la mesa tiene menos peso y buen tamaño.",
+          "pt": "O que está na mesa tem menos peso e bom tamanho."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "¿Y el otro? Tiene más memoria y una cámara mejor.",
+          "pt": "E o outro? Tem mais memória e uma câmera melhor."
+        },
+        {
+          "speaker": "Andrés",
+          "target": "Sí, pero la velocidad del otro no es tan buena.",
+          "pt": "Sim, mas a velocidade do outro não é tão boa."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "Para leer y guardar copias, el modelo con menos peso está bien.",
+          "pt": "Para ler e guardar cópias, o modelo com menos peso está bom."
+        },
+        {
+          "speaker": "Andrés",
+          "target": "De acuerdo. Entonces llevamos el que tiene menos peso.",
+          "pt": "De acordo. Então levamos o que tem menos peso."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "Sí. Y guardamos el otro para el taller donde usan la cámara.",
+          "pt": "Sim. E guardamos o outro para a oficina onde usam a câmera."
+        },
+        {
+          "speaker": "Andrés",
+          "target": "Perfecto. Entonces llevo la tableta que está en la mesa y dejo la otra aquí.",
+          "pt": "Perfeito. Então levo o tablet que está na mesa e deixo o outro aqui."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Lucía y Andrés llevan al taller la tableta que tiene menos peso porque es más liviana y sirve para leer y guardar copias. Dejan el otro modelo en la mesa para el taller donde usan la cámara. Ese modelo tiene más memoria y una cámara mejor, pero su velocidad no es tan buena. Lo que importa es que las dos tabletas funcionan bien y que todo queda listo.",
+      "prompt": "Qual tablet eles levam para a oficina e por quê?",
+      "options": [
+        {
+          "id": "a",
+          "text": "O de menos peso, porque é mais leve; o outro fica para a oficina onde usam a câmera."
+        },
+        {
+          "id": "b",
+          "text": "Os dois, porque um tem mais memória e o outro é mais rápido."
+        },
+        {
+          "id": "c",
+          "text": "Nenhum, porque a velocidade dos dois não é boa."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ouça qual tablet vai para a oficina e o motivo de o outro ficar guardado.",
+      "explain": "Eles levam o tablet que tem menos peso, porque é mais leve e serve para ler e guardar cópias; o outro fica na mesa para a oficina onde usam a câmera."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Qual é o resumo correto do plano para a oficina?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Levar o tablet mais pesado e deixar o mais leve na mesa, porque a câmera é melhor."
+        },
+        {
+          "id": "b",
+          "text": "Levar o tablet que tem menos peso e deixar o outro para a oficina onde usam a câmera."
+        },
+        {
+          "id": "c",
+          "text": "Levar o carregador e a tomada, mas nenhum tablet, porque o sinal está fraco."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Pense no uso de cada modelo: um para ler e guardar cópias, outro para fotos.",
+      "explain": "Eles levam o modelo com menos peso para ler e guardar cópias e deixam o outro, com mais memória e melhor câmera, para a oficina de fotos."
+    },
+    {
+      "id": "s11",
+      "type": "speak",
+      "target": "La tableta que está en la mesa tiene menos peso y buen tamaño. Lo que importa es que la configuración está lista para el taller.",
+      "pt": "O tablet que está na mesa tem menos peso e bom tamanho. O que importa é que a configuração está pronta para a oficina.",
+      "hint": "Diga qual tablet vocês vão levar, por que ele serve e o que importa para a oficina.",
+      "explain": "“La tableta que está en la mesa” identifica o aparelho; “tiene menos peso” compara; “Lo que importa es que la configuración está lista” diz o que precisa estar pronto."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Aparelhos emprestados",
+      "body": "Quando uma biblioteca ou um centro cultural empresta aparelhos, costuma pedir que a pessoa devolva o carregador junto e avise se algo não funcionar. Antes de entregar, faça uma cópia de segurança na nuvem e confira se a bateria dura o suficiente para a atividade."
+    }
+  ]
+}

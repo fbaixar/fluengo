@@ -1,0 +1,332 @@
+{
+  "id": "en-b1-u04-l04",
+  "unitId": "en-b1-u04",
+  "order": 4,
+  "title": "Revisão: a cobrança da passagem",
+  "goal": "Resolver um problema bancário de uma viagem, revisando contas, cobranças e perguntas indiretas.",
+  "minutes": 9,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "en-b1u04-checking-account",
+      "target": "checking account",
+      "pt": "conta corrente",
+      "example": "I'd like to open a checking account, please.",
+      "examplePt": "Gostaria de abrir uma conta corrente, por favor."
+    },
+    {
+      "id": "en-b1u04-monthly-fee",
+      "target": "monthly fee",
+      "pt": "tarifa mensal",
+      "example": "Could you tell me how much the monthly fee is?",
+      "examplePt": "Você poderia me dizer quanto é a tarifa mensal?"
+    },
+    {
+      "id": "en-b1u04-debit-card",
+      "target": "debit card",
+      "pt": "cartão de débito",
+      "example": "Your debit card arrives by mail in five days.",
+      "examplePt": "Seu cartão de débito chega pelo correio em cinco dias."
+    },
+    {
+      "id": "en-b1u04-bank-statement",
+      "target": "bank statement",
+      "pt": "extrato bancário",
+      "example": "Can you send my bank statement by email?",
+      "examplePt": "Você pode enviar meu extrato bancário por e-mail?"
+    },
+    {
+      "id": "en-b1u04-unauthorized-charge",
+      "target": "unauthorized charge",
+      "pt": "cobrança não autorizada",
+      "example": "I found an unauthorized charge on my debit card.",
+      "examplePt": "Encontrei uma cobrança não autorizada no meu cartão de débito."
+    },
+    {
+      "id": "en-b1u04-dispute-a-charge",
+      "target": "dispute a charge",
+      "pt": "contestar uma cobrança",
+      "example": "You can dispute a charge by phone or in the app.",
+      "examplePt": "Você pode contestar uma cobrança por telefone ou pelo aplicativo."
+    },
+    {
+      "id": "en-b1u04-pending",
+      "target": "pending",
+      "pt": "pendente",
+      "example": "The app shows a pending charge of forty dollars.",
+      "examplePt": "O aplicativo mostra uma cobrança pendente de quarenta dólares."
+    },
+    {
+      "id": "en-b1u04-case-number",
+      "target": "case number",
+      "pt": "número do protocolo",
+      "example": "Write down the case number before you call again.",
+      "examplePt": "Anote o número do protocolo antes de ligar de novo."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Gerente",
+          "target": "Good morning, Carla. How can I help you today?",
+          "pt": "Bom dia, Carla. Como posso ajudar você hoje?"
+        },
+        {
+          "speaker": "Carla",
+          "target": "Good morning. I opened a checking account here last month, but I found an unauthorized charge of forty-five dollars.",
+          "pt": "Bom dia. Abri uma conta corrente aqui no mês passado, mas encontrei uma cobrança não autorizada de quarenta e cinco dólares."
+        },
+        {
+          "speaker": "Gerente",
+          "target": "Do you know if the charge is still pending?",
+          "pt": "Você sabe se a cobrança ainda está pendente?"
+        },
+        {
+          "speaker": "Carla",
+          "target": "Yes, it is. I brought my bank statement and the train ticket as evidence, but I don't recognize the charge.",
+          "pt": "Sim, está. Trouxe meu extrato bancário e a passagem de trem como prova, mas não reconheço a cobrança."
+        },
+        {
+          "speaker": "Gerente",
+          "target": "I see it here. The amount is forty-five dollars, and there is no overdraft fee on your account.",
+          "pt": "Estou vendo aqui. O valor é quarenta e cinco dólares, e não há tarifa por saldo negativo na sua conta."
+        },
+        {
+          "speaker": "Carla",
+          "target": "Could you tell me if the monthly fee is also correct? I thought the checking account had no fee.",
+          "pt": "Você poderia me dizer se a tarifa mensal também está correta? Achei que a conta corrente não tinha tarifa."
+        },
+        {
+          "speaker": "Gerente",
+          "target": "The monthly fee is eight dollars, and it is correct. But I can reverse the unauthorized charge and open a dispute form now.",
+          "pt": "A tarifa mensal é oito dólares, e está correta. Mas posso estornar a cobrança não autorizada e abrir um formulário de contestação agora."
+        },
+        {
+          "speaker": "Carla",
+          "target": "Thank you. Could you tell me how I can follow up on my case?",
+          "pt": "Obrigada. Você poderia me dizer como posso dar seguimento ao meu caso?"
+        },
+        {
+          "speaker": "Gerente",
+          "target": "I will give you a case number; you came in person, so we can resolve it today. Your debit card will stay active.",
+          "pt": "Vou dar a você o número do protocolo; você veio pessoalmente, então podemos resolver isso hoje. Seu cartão de débito continuará ativo."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Carla found a pending charge of forty-five dollars on her debit card, and she does not recognize it. She brought her bank statement and her train ticket as evidence. The manager checked the account: the eight-dollar monthly fee is correct, but the unauthorized charge can be reversed today.",
+      "prompt": "Qual é o problema de Carla?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ela não reconhece uma cobrança de quarenta e cinco dólares."
+        },
+        {
+          "id": "b",
+          "text": "Ela perdeu o cartão de débito na estação."
+        },
+        {
+          "id": "c",
+          "text": "A tarifa mensal de oito dólares está errada."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ouça o começo do áudio para identificar o que Carla encontrou.",
+      "explain": "Carla encontrou uma cobrança de quarenta e cinco dólares que não reconhece; a tarifa de oito dólares está correta."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Você quer perguntar ao gerente se a tarifa mensal está correta. Qual pergunta está correta?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Could you tell me if is the monthly fee correct?"
+        },
+        {
+          "id": "b",
+          "text": "Could you tell me if the monthly fee is correct?"
+        },
+        {
+          "id": "c",
+          "text": "Could you tell me if does the monthly fee is correct?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Na pergunta indireta com “if”, mantenha a ordem de afirmação.",
+      "explain": "“If the monthly fee is correct” segue a ordem de afirmação; não há inversão nem “does”."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Complete: “Do you know if the charge ___ pending?”",
+      "options": [
+        {
+          "id": "a",
+          "text": "are"
+        },
+        {
+          "id": "b",
+          "text": "does"
+        },
+        {
+          "id": "c",
+          "text": "is"
+        }
+      ],
+      "answerId": "c",
+      "hint": "O sujeito “the charge” está no singular; depois de “if”, use a ordem de afirmação.",
+      "explain": "“The charge is pending” usa o presente singular; na pergunta indireta não usamos o auxiliar “does”."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Você poderia me dizer como posso dar seguimento ao meu caso?",
+      "tokens": [
+        "my",
+        "follow",
+        "me",
+        "how",
+        "case",
+        "could",
+        "up",
+        "I",
+        "on",
+        "you",
+        "can",
+        "tell"
+      ],
+      "answers": [
+        [
+          "could",
+          "you",
+          "tell",
+          "me",
+          "how",
+          "I",
+          "can",
+          "follow",
+          "up",
+          "on",
+          "my",
+          "case"
+        ]
+      ],
+      "hint": "Comece com “could you tell me how” e mantenha a ordem de afirmação.",
+      "explain": "A ordem é “Could you tell me how I can follow up on my case?”."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "A cobrança ainda está pendente, então vou esperar dois dias.",
+      "tokens": [
+        "so",
+        "charge",
+        "going",
+        "still",
+        "is",
+        "wait",
+        "I'm",
+        "the",
+        "to",
+        "pending",
+        "two",
+        "days"
+      ],
+      "answers": [
+        [
+          "the",
+          "charge",
+          "is",
+          "still",
+          "pending",
+          "so",
+          "I'm",
+          "going",
+          "to",
+          "wait",
+          "two",
+          "days"
+        ]
+      ],
+      "hint": "Comece com “the charge” e ligue as duas ideias com “so”.",
+      "explain": "A ordem é “The charge is still pending, so I'm going to wait two days”."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Eu gostaria de contestar esta cobrança não autorizada.",
+      "accepted": [
+        "I'd like to dispute this unauthorized charge.",
+        "I would like to dispute this unauthorized charge.",
+        "I want to dispute this unauthorized charge.",
+        "I'd like to dispute the unauthorized charge.",
+        "I would like to dispute the unauthorized charge.",
+        "I want to dispute the unauthorized charge.",
+        "I'd like to contest this unauthorized charge.",
+        "I would like to contest this unauthorized charge.",
+        "I want to contest this unauthorized charge.",
+        "I'd like to contest the unauthorized charge.",
+        "I would like to contest the unauthorized charge.",
+        "I want to contest the unauthorized charge."
+      ],
+      "hint": "Diga o que você quer fazer com a cobrança, usando o termo para cobrança não autorizada.",
+      "explain": "“I'd like to dispute this unauthorized charge” pede a contestação da cobrança."
+    },
+    {
+      "id": "s08",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "checking account",
+          "pt": "conta corrente"
+        },
+        {
+          "target": "monthly fee",
+          "pt": "tarifa mensal"
+        },
+        {
+          "target": "bank statement",
+          "pt": "extrato bancário"
+        },
+        {
+          "target": "pending",
+          "pt": "pendente"
+        },
+        {
+          "target": "case number",
+          "pt": "número do protocolo"
+        }
+      ],
+      "hint": "Ligue cada termo bancário ao sentido em português.",
+      "explain": "Esses termos aparecem na abertura da conta e na contestação."
+    },
+    {
+      "id": "s09",
+      "type": "speak",
+      "target": "I opened a checking account last month, but I found an unauthorized charge of forty-five dollars that is still pending. Could you tell me if the bank can reverse it today and how I can follow up on my case?",
+      "pt": "Abri uma conta corrente no mês passado, mas encontrei uma cobrança não autorizada de quarenta e cinco dólares que ainda está pendente. Você poderia me dizer se o banco pode estorná-la hoje e como posso dar seguimento ao meu caso?",
+      "hint": "Conte o problema e faça uma pergunta indireta sobre o estorno e o próximo passo.",
+      "explain": "Você explica a cobrança pendente e pede o estorno e o acompanhamento do caso."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Perguntas indiretas na prática",
+      "body": "Para pedir informação com educação, use “Could you tell me...?” e a ordem de afirmação: “Could you tell me how I can follow up on my case?”. Para sim ou não, use “if”: “Do you know if the charge is pending?”. Mantenha o sujeito antes do verbo e não acrescente “do” ou “does”."
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Monthly, pending e case",
+      "body": "Em “monthly”, a força fica em “MONTH”: MONTH-ly. Em “pending”, a força fica em “PEN”: PEN-ding. Em “case”, o “a” é longo, como em “day”."
+    }
+  ]
+}

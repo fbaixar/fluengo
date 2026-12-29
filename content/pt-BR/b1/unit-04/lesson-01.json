@@ -1,0 +1,260 @@
+{
+  "id": "pt-BR-b1-u04-l01",
+  "unitId": "pt-BR-b1-u04",
+  "order": 1,
+  "title": "Abrir una cuenta",
+  "goal": "Entiende una conversación en el banco y reconoce los términos para abrir una cuenta y hacer movimientos.",
+  "minutes": 4,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "pt-BR-v1101",
+      "target": "A conta corrente",
+      "pt": "La cuenta corriente",
+      "example": "Quero abrir uma conta corrente no banco perto do trabalho.",
+      "examplePt": "Quiero abrir una cuenta corriente en el banco cerca del trabajo."
+    },
+    {
+      "id": "pt-BR-v1102",
+      "target": "A conta poupança",
+      "pt": "La cuenta de ahorros",
+      "example": "Guardei uma parte do dinheiro na conta poupança.",
+      "examplePt": "Guardé una parte del dinero en la cuenta de ahorros."
+    },
+    {
+      "id": "pt-BR-v1103",
+      "target": "O saldo",
+      "pt": "El saldo",
+      "example": "O saldo da conta aparece no aplicativo.",
+      "examplePt": "El saldo de la cuenta aparece en la aplicación."
+    },
+    {
+      "id": "pt-BR-v1104",
+      "target": "O extrato",
+      "pt": "El extracto",
+      "example": "Vou pedir o extrato do último mês.",
+      "examplePt": "Voy a pedir el extracto del último mes."
+    },
+    {
+      "id": "pt-BR-v1105",
+      "target": "A tarifa",
+      "pt": "La comisión",
+      "example": "O banco cobra uma tarifa mensal pela conta.",
+      "examplePt": "El banco cobra una comisión mensual por la cuenta."
+    },
+    {
+      "id": "pt-BR-v1106",
+      "target": "O saque",
+      "pt": "El retiro",
+      "example": "Fiz um saque no caixa eletrônico da esquina.",
+      "examplePt": "Hice un retiro en el cajero automático de la esquina."
+    },
+    {
+      "id": "pt-BR-v1107",
+      "target": "A transferência",
+      "pt": "La transferencia",
+      "example": "Fiz uma transferência para a conta da minha irmã.",
+      "examplePt": "Hice una transferencia a la cuenta de mi hermana."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "A conta corrente",
+      "pt": "La cuenta corriente",
+      "note": "«Conta corrente» es la cuenta del día a día; «corrente» se escribe con dos erres."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "A conta poupança",
+      "pt": "La cuenta de ahorros",
+      "note": "«Poupança» es la cuenta de ahorros; la letra ç suena como s."
+    },
+    {
+      "id": "s03",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Beatriz",
+          "target": "Bom dia, Andrés! Você veio abrir a conta corrente?",
+          "pt": "¡Buenos días, Andrés! ¿Viniste a abrir la cuenta corriente?"
+        },
+        {
+          "speaker": "Andrés",
+          "target": "Bom dia! Sim. Também queria saber se vale a pena ter uma conta poupança.",
+          "pt": "¡Buenos días! Sí. También quería saber si vale la pena tener una cuenta de ahorros."
+        },
+        {
+          "speaker": "Beatriz",
+          "target": "Para guardar dinheiro todo mês, a poupança ajuda. Para o dia a dia, a conta corrente é mais prática.",
+          "pt": "Para guardar dinero cada mes, la cuenta de ahorros ayuda. Para el día a día, la cuenta corriente es más práctica."
+        },
+        {
+          "speaker": "Andrés",
+          "target": "Entendi. Tem tarifa mensal?",
+          "pt": "Entendido. ¿Hay comisión mensual?"
+        },
+        {
+          "speaker": "Beatriz",
+          "target": "A conta corrente tem uma tarifa pequena. A poupança não tem tarifa, mas tem menos serviços.",
+          "pt": "La cuenta corriente tiene una comisión pequeña. La cuenta de ahorros no tiene comisión, pero tiene menos servicios."
+        },
+        {
+          "speaker": "Andrés",
+          "target": "Pode mostrar quanto fica o saldo depois da primeira transferência?",
+          "pt": "¿Puedes mostrar cuánto queda el saldo después de la primera transferencia?"
+        },
+        {
+          "speaker": "Beatriz",
+          "target": "Claro. Você também recebe o extrato no aplicativo e pode fazer saques no caixa eletrônico.",
+          "pt": "Claro. También recibes el extracto en la aplicación y puedes hacer retiros en el cajero automático."
+        },
+        {
+          "speaker": "Andrés",
+          "target": "Ótimo. Então vou abrir as duas contas hoje.",
+          "pt": "Excelente. Entonces voy a abrir las dos cuentas hoy."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "type": "listen",
+      "target": "Andrés abriu uma conta corrente e uma conta poupança. A corrente tem uma tarifa pequena e a poupança não cobra tarifa. Ele vai receber o extrato no aplicativo e fazer saques no caixa eletrônico.",
+      "prompt": "¿Qué información da el audio sobre las dos cuentas?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La cuenta corriente no tiene tarifa y la de ahorros sí."
+        },
+        {
+          "id": "b",
+          "text": "La cuenta corriente tiene tarifa y la de ahorros no."
+        },
+        {
+          "id": "c",
+          "text": "Las dos cuentas tienen la misma tarifa."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Escucha qué cuenta se menciona con «tarifa pequena» y cuál aparece con «não cobra tarifa».",
+      "explain": "El audio dice que la cuenta corriente tiene una tarifa pequeña y que la cuenta de ahorros no cobra tarifa; por eso las otras dos opciones no corresponden."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "O saldo",
+      "pt": "El saldo",
+      "note": "«Saldo» es el dinero disponible en la cuenta; la o final suena como u."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "O extrato",
+      "pt": "El extracto",
+      "note": "«Extrato» es el resumen de entradas y salidas de la cuenta."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "A tarifa",
+      "pt": "La comisión",
+      "note": "«Tarifa» es la comisión que cobra el banco por un servicio."
+    },
+    {
+      "id": "s08",
+      "type": "order",
+      "pt": "La cuenta corriente tiene una comisión pequeña.",
+      "tokens": [
+        "pequena",
+        "conta",
+        "uma",
+        "tem",
+        "corrente",
+        "A",
+        "tarifa"
+      ],
+      "answers": [
+        [
+          "A",
+          "conta",
+          "corrente",
+          "tem",
+          "uma",
+          "tarifa",
+          "pequena"
+        ],
+        [
+          "A",
+          "conta",
+          "corrente",
+          "tem",
+          "uma",
+          "pequena",
+          "tarifa"
+        ]
+      ],
+      "hint": "Empieza por el artículo y el nombre de la cuenta; el adjetivo puede ir antes o después del sustantivo.",
+      "explain": "«A conta corrente tem uma tarifa pequena» y «a conta corrente tem uma pequena tarifa» traducen la frase; el verbo «tem» concuerda con «conta corrente»."
+    },
+    {
+      "id": "s09",
+      "type": "type",
+      "pt": "Escribe en portugués: «Quiero abrir una cuenta de ahorros».",
+      "accepted": [
+        "Quero abrir uma conta poupança.",
+        "Eu quero abrir uma conta poupança.",
+        "Quero abrir uma conta de poupança.",
+        "Eu quero abrir uma conta de poupança.",
+        "Quero abrir uma poupança.",
+        "Eu quero abrir uma poupança."
+      ],
+      "hint": "Empieza con el verbo de deseo en primera persona y usa el nombre de la cuenta que sirve para ahorrar.",
+      "explain": "«Quero abrir uma conta poupança» y «quero abrir uma conta de poupança» traducen la frase; «poupança» lleva ç y la o final de «quero» suena como u."
+    },
+    {
+      "id": "s10",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "A conta corrente",
+          "pt": "La cuenta corriente"
+        },
+        {
+          "target": "A conta poupança",
+          "pt": "La cuenta de ahorros"
+        },
+        {
+          "target": "A tarifa",
+          "pt": "La comisión"
+        },
+        {
+          "target": "O saque",
+          "pt": "El retiro"
+        },
+        {
+          "target": "A transferência",
+          "pt": "La transferencia"
+        }
+      ],
+      "hint": "Relaciona cada término del banco con su significado en español.",
+      "explain": "«A conta corrente» es la cuenta corriente y «a conta poupança» es la cuenta de ahorros; «a tarifa» es la comisión, «o saque» es el retiro y «a transferência» es la transferencia."
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "falso-cognato",
+      "title": "«Tarifa», «saque» y «extrato»",
+      "body": "«Tarifa» es la comisión que cobra el banco; «saque» es un retiro de dinero, no un saque de fútbol o de tenis; «extrato» es el resumen de movimientos de la cuenta. «Poupança» es la cuenta de ahorros."
+    },
+    {
+      "id": "s12",
+      "type": "speak",
+      "target": "Quero abrir uma conta corrente, mas antes preciso entender a tarifa. Você pode me mostrar o extrato e o saldo?",
+      "pt": "Quiero abrir una cuenta corriente, pero antes necesito entender la comisión. ¿Puedes mostrarme el extracto y el saldo?",
+      "hint": "La o final de «quero», «extrato» y «saldo» suena como u.",
+      "explain": "En portugués de Brasil, la o final átona de «quero», «extrato» y «saldo» se pronuncia como u; «conta corrente» lleva dos erres en «corrente»."
+    }
+  ]
+}

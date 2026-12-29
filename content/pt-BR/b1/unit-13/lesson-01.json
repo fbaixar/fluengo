@@ -1,0 +1,309 @@
+{
+  "id": "pt-BR-b1-u13-l01",
+  "unitId": "pt-BR-b1-u13",
+  "order": 1,
+  "title": "¿Qué curso me conviene?",
+  "goal": "Entiende una conversación sobre cursos, reconoce vocabulario de estudios y compara dos opciones.",
+  "minutes": 4,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "pt-BR-v1401",
+      "target": "A graduação",
+      "pt": "La carrera universitaria",
+      "example": "Ela faz graduação em Administração à noite.",
+      "examplePt": "Ella estudia la carrera de Administración en la noche."
+    },
+    {
+      "id": "pt-BR-v1402",
+      "target": "O curso técnico",
+      "pt": "El curso técnico",
+      "example": "Um curso técnico dura de um ano e meio a dois anos.",
+      "examplePt": "Un curso técnico dura de un año y medio a dos años."
+    },
+    {
+      "id": "pt-BR-v1403",
+      "target": "A carga horária",
+      "pt": "La intensidad horaria",
+      "example": "A carga horária do curso é de vinte horas por semana.",
+      "examplePt": "La intensidad horaria del curso es de veinte horas por semana."
+    },
+    {
+      "id": "pt-BR-v1404",
+      "target": "A mensalidade",
+      "pt": "La mensualidad",
+      "example": "A mensalidade do curso técnico é menor do que a da graduação.",
+      "examplePt": "La mensualidad del curso técnico es menor que la de la carrera."
+    },
+    {
+      "id": "pt-BR-v1405",
+      "target": "O ensino a distância",
+      "pt": "La educación a distancia",
+      "example": "O ensino a distância permite estudar em casa.",
+      "examplePt": "La educación a distancia permite estudiar en casa."
+    },
+    {
+      "id": "pt-BR-v1406",
+      "target": "O estágio",
+      "pt": "La práctica profesional",
+      "example": "O curso inclui estágio obrigatório no último ano.",
+      "examplePt": "El curso incluye práctica profesional obligatoria en el último año."
+    },
+    {
+      "id": "pt-BR-v1407",
+      "target": "A disciplina",
+      "pt": "La asignatura",
+      "example": "Os alunos têm seis disciplinas por semestre.",
+      "examplePt": "Los estudiantes tienen seis asignaturas por semestre."
+    },
+    {
+      "id": "pt-BR-v1408",
+      "target": "A grade curricular",
+      "pt": "La malla curricular",
+      "example": "A grade curricular do curso tem muitas aulas práticas.",
+      "examplePt": "La malla curricular del curso tiene muchas clases prácticas."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Andrés",
+          "target": "Valentina, já decidiu o que vai estudar no ano que vem?",
+          "pt": "Valentina, ¿ya decidiste qué vas a estudiar el año entrante?"
+        },
+        {
+          "speaker": "Valentina",
+          "target": "Ainda não. Estou entre uma graduação em Administração e um curso técnico em Logística.",
+          "pt": "Todavía no. Estoy entre una carrera de Administración y un curso técnico en Logística."
+        },
+        {
+          "speaker": "Andrés",
+          "target": "E qual é a diferença entre os dois?",
+          "pt": "¿Y cuál es la diferencia entre los dos?"
+        },
+        {
+          "speaker": "Valentina",
+          "target": "A graduação dura quatro anos e tem mensalidade mais cara. O curso técnico dura um ano e meio e custa bem menos.",
+          "pt": "La carrera dura cuatro años y tiene una mensualidad más cara. El curso técnico dura un año y medio y cuesta bastante menos."
+        },
+        {
+          "speaker": "Andrés",
+          "target": "E a carga horária? Você trabalha durante o dia, não é?",
+          "pt": "¿Y la intensidad horaria? Trabajas durante el día, ¿verdad?"
+        },
+        {
+          "speaker": "Valentina",
+          "target": "Por isso penso no curso técnico: são vinte horas por semana, à noite. A graduação tem aulas de manhã e à tarde.",
+          "pt": "Por eso pienso en el curso técnico: son veinte horas por semana, en la noche. La carrera tiene clases en la mañana y en la tarde."
+        },
+        {
+          "speaker": "Andrés",
+          "target": "E o estágio faz parte dos dois cursos?",
+          "pt": "¿Y la práctica profesional hace parte de los dos cursos?"
+        },
+        {
+          "speaker": "Valentina",
+          "target": "Faz parte. Mas na graduação as disciplinas são mais teóricas, enquanto no técnico quase tudo é prática.",
+          "pt": "Sí, hace parte. Pero en la carrera las asignaturas son más teóricas, mientras que en el técnico casi todo es práctica."
+        },
+        {
+          "speaker": "Andrés",
+          "target": "E você já olhou a grade curricular do técnico?",
+          "pt": "¿Y ya miraste la malla curricular del técnico?"
+        },
+        {
+          "speaker": "Valentina",
+          "target": "Já. Tem muitas aulas práticas e o ensino a distância em duas disciplinas. Acho que combina mais comigo.",
+          "pt": "Ya. Tiene muchas clases prácticas y educación a distancia en dos asignaturas. Creo que encaja mejor conmigo."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Valentina comparou os dois cursos. A graduação dura quatro anos, tem mensalidade mais cara e aulas de manhã e à tarde. O curso técnico dura um ano e meio, custa menos e tem vinte horas por semana, à noite. Os dois incluem estágio.",
+      "prompt": "¿Qué diferencia a los dos cursos según la grabación?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La carrera dura cuatro años y el curso técnico dura un año y medio."
+        },
+        {
+          "id": "b",
+          "text": "La carrera dura un año y medio y el curso técnico dura cuatro años."
+        },
+        {
+          "id": "c",
+          "text": "Los dos cursos duran cuatro años y tienen la misma mensualidad."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha cuánto dura cada curso y cuál tiene la mensualidad más cara.",
+      "explain": "La grabación dice que la carrera dura cuatro años y el curso técnico dura un año y medio. También dice que la mensualidad de la carrera es más cara."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "A graduação",
+      "pt": "La carrera universitaria",
+      "note": "En Brasil, «graduação» es la carrera universitaria; «faculdade» es la institución o la facultad."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "O curso técnico",
+      "pt": "El curso técnico",
+      "note": "Un «curso técnico» prepara para una profesión en menos tiempo que una carrera universitaria; normalmente dura entre un año y medio y dos años."
+    },
+    {
+      "id": "s05",
+      "type": "choose",
+      "prompt": "Según la conversación, ¿por qué Valentina piensa en el curso técnico?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Porque dura cuatro años y tiene clases en la mañana y en la tarde."
+        },
+        {
+          "id": "b",
+          "text": "Porque tiene veinte horas por semana, en la noche, y cuesta menos."
+        },
+        {
+          "id": "c",
+          "text": "Porque no incluye práctica profesional y es totalmente a distancia."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Fíjate en el horario y en el costo que menciona Valentina.",
+      "explain": "Valentina dice que el curso técnico tiene «vinte horas por semana», en la noche, y que cuesta «bem menos» que la carrera. También dice que los dos incluyen «estágio»."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "A carga horária",
+      "pt": "La intensidad horaria",
+      "note": "«Carga horária» es el número de horas de un curso; en Colombia se dice «intensidad horaria»."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "O estágio",
+      "pt": "La práctica profesional",
+      "note": "«Estágio» es la práctica profesional que se hace durante un curso o carrera; «fazer estágio» es hacer la práctica."
+    },
+    {
+      "id": "s08",
+      "type": "order",
+      "pt": "La carrera tiene asignaturas más teóricas que el curso técnico.",
+      "tokens": [
+        "teóricas",
+        "A",
+        "que",
+        "técnico",
+        "tem",
+        "do",
+        "o",
+        "mais",
+        "graduação",
+        "curso",
+        "disciplinas"
+      ],
+      "answers": [
+        [
+          "A",
+          "graduação",
+          "tem",
+          "disciplinas",
+          "mais",
+          "teóricas",
+          "do",
+          "que",
+          "o",
+          "curso",
+          "técnico"
+        ]
+      ],
+      "hint": "Empieza con «A graduação tem» y usa «mais ... do que» para la comparación.",
+      "explain": "«A graduação tem disciplinas mais teóricas do que o curso técnico» traduce la frase; con «mais» usamos «do que» antes del segundo término."
+    },
+    {
+      "id": "s09",
+      "type": "type",
+      "pt": "Escribe en portugués: «La carrera tiene una mensualidad más cara que el curso técnico».",
+      "accepted": [
+        "A graduação tem uma mensalidade mais cara do que o curso técnico.",
+        "A graduação tem uma mensalidade mais cara que o curso técnico.",
+        "A graduação tem uma mensalidade mais cara do que a do curso técnico.",
+        "A graduação tem uma mensalidade mais cara que a do curso técnico.",
+        "A graduação tem a mensalidade mais cara do que o curso técnico.",
+        "A graduação tem a mensalidade mais cara que o curso técnico.",
+        "A graduação tem a mensalidade mais cara do que a do curso técnico.",
+        "A graduação tem a mensalidade mais cara que a do curso técnico.",
+        "A faculdade tem uma mensalidade mais cara do que o curso técnico.",
+        "A faculdade tem uma mensalidade mais cara que o curso técnico.",
+        "A faculdade tem uma mensalidade mais cara do que a do curso técnico.",
+        "A faculdade tem uma mensalidade mais cara que a do curso técnico.",
+        "A faculdade tem a mensalidade mais cara do que o curso técnico.",
+        "A faculdade tem a mensalidade mais cara que o curso técnico.",
+        "A graduação tem mensalidade mais cara do que o curso técnico.",
+        "A graduação tem mensalidade mais cara que o curso técnico.",
+        "A graduação tem mensalidade mais cara do que a do curso técnico.",
+        "A graduação tem mensalidade mais cara que a do curso técnico.",
+        "A faculdade tem mensalidade mais cara do que o curso técnico.",
+        "A faculdade tem mensalidade mais cara que o curso técnico.",
+        "A faculdade tem mensalidade mais cara do que a do curso técnico.",
+        "A faculdade tem mensalidade mais cara que a do curso técnico.",
+        "A mensalidade da graduação é mais cara do que a do curso técnico.",
+        "A mensalidade da graduação é mais cara que a do curso técnico."
+      ],
+      "hint": "Fíjate en la comparación «mais ... do que» y en cómo se dice «mensualidad».",
+      "explain": "«A graduação tem uma mensalidade mais cara do que o curso técnico» traduce la frase; también se dice «mais cara que» y «a mensalidade» en lugar de «uma mensalidade». Otra forma natural es «A mensalidade da graduação é mais cara do que a do curso técnico»."
+    },
+    {
+      "id": "s10",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "A graduação",
+          "pt": "La carrera universitaria"
+        },
+        {
+          "target": "O curso técnico",
+          "pt": "El curso técnico"
+        },
+        {
+          "target": "A mensalidade",
+          "pt": "La mensualidad"
+        },
+        {
+          "target": "O ensino a distância",
+          "pt": "La educación a distancia"
+        },
+        {
+          "target": "A grade curricular",
+          "pt": "La malla curricular"
+        }
+      ],
+      "hint": "Relaciona cada expresión con su significado en español.",
+      "explain": "«A graduação» es la carrera universitaria y «o curso técnico» es el curso técnico; «a grade curricular» es la malla curricular y «o ensino a distância» es la educación a distancia."
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "falso-cognato",
+      "title": "«Graduação», «disciplina» y «estágio»",
+      "body": "«Graduação» es la carrera universitaria, no la graduación de una ceremonia. «Disciplina» es asignatura o materia. «Estágio» es la práctica profesional, no un estadio. «Faculdade» también se usa para referirse a la carrera en el habla diaria."
+    },
+    {
+      "id": "s12",
+      "type": "speak",
+      "target": "Penso em fazer um curso técnico em Logística, porque a carga horária é de vinte horas por semana, à noite, e a mensalidade custa menos. A graduação tem disciplinas mais teóricas, mas quero começar a trabalhar logo.",
+      "pt": "Pienso hacer un curso técnico en Logística, porque la intensidad horaria es de veinte horas por semana, en la noche, y la mensualidad cuesta menos. La carrera tiene asignaturas más teóricas, pero quiero empezar a trabajar pronto.",
+      "hint": "La «o» final de «penso», «técnico» y «quero» suena como «u»; la «e» final de «noite» suena como «i».",
+      "explain": "En la mayor parte de Brasil, la «o» final de «penso», «técnico» y «quero» suena como «u», y la «e» final de «noite» suena como «i»."
+    }
+  ]
+}

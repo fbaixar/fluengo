@@ -1,0 +1,482 @@
+{
+  "id": "en-b1-u15-l04",
+  "unitId": "en-b1-u15",
+  "order": 4,
+  "title": "Missão B1: o dia do cinema na praça",
+  "goal": "Organizar uma noite de cinema no bairro do começo ao fim, retomando as unidades 1 a 14.",
+  "minutes": 10,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "en-b1u15-venue",
+      "target": "venue",
+      "pt": "local do evento",
+      "example": "We still need to choose the venue for the fair.",
+      "examplePt": "Ainda precisamos escolher o local do evento para a feira."
+    },
+    {
+      "id": "en-b1u15-guest-list",
+      "target": "guest list",
+      "pt": "lista de convidados",
+      "example": "The guest list already has eighty names.",
+      "examplePt": "A lista de convidados já tem oitenta nomes."
+    },
+    {
+      "id": "en-b1u15-volunteer",
+      "target": "volunteer",
+      "pt": "voluntário, voluntária",
+      "example": "Each volunteer helps for two hours.",
+      "examplePt": "Cada voluntário ajuda por duas horas."
+    },
+    {
+      "id": "en-b1u15-sponsor",
+      "target": "sponsor",
+      "pt": "patrocinador, patrocinadora",
+      "example": "A local bakery is our first sponsor.",
+      "examplePt": "Uma padaria do bairro é o nosso primeiro patrocinador."
+    },
+    {
+      "id": "en-b1u15-backup-plan",
+      "target": "backup plan",
+      "pt": "plano B",
+      "example": "We need a backup plan in case of rain.",
+      "examplePt": "Precisamos de um plano B em caso de chuva."
+    },
+    {
+      "id": "en-b1u15-power-outage",
+      "target": "power outage",
+      "pt": "queda de energia",
+      "example": "A power outage stopped the music for ten minutes.",
+      "examplePt": "Uma queda de energia parou a música por dez minutos."
+    },
+    {
+      "id": "en-b1u15-no-show",
+      "target": "no-show",
+      "pt": "pessoa que não aparece sem avisar",
+      "example": "The band was a no-show because of the storm.",
+      "examplePt": "A banda não apareceu por causa da tempestade."
+    },
+    {
+      "id": "en-b1u15-checklist",
+      "target": "checklist",
+      "pt": "lista de verificação",
+      "example": "The checklist has every task for the day of the fair.",
+      "examplePt": "A lista de verificação tem cada tarefa do dia da feira."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Sandra",
+          "target": "It's five o'clock. The movie starts at seven, and the square is already full.",
+          "pt": "São cinco horas. O filme começa às sete, e a praça já está cheia."
+        },
+        {
+          "speaker": "Fábio",
+          "target": "The volunteers were setting up the screen when the wind started, but the stage is ready now.",
+          "pt": "Os voluntários estavam montando a tela quando o vento começou, mas o palco está pronto agora."
+        },
+        {
+          "speaker": "Sandra",
+          "target": "Great. Did the sponsor confirm the drinks?",
+          "pt": "Ótimo. A patrocinadora confirmou as bebidas?"
+        },
+        {
+          "speaker": "Fábio",
+          "target": "Yes. She said she had sent four hundred bottles, and they arrived at four.",
+          "pt": "Sim. Ela disse que tinha mandado quatrocentas garrafas, e elas chegaram às quatro."
+        },
+        {
+          "speaker": "Lúcia",
+          "target": "However, we have a problem: the guest list has three hundred names, but we only have two hundred chairs.",
+          "pt": "No entanto, temos um problema: a lista de convidados tem trezentos nomes, mas só temos duzentas cadeiras."
+        },
+        {
+          "speaker": "Sandra",
+          "target": "Therefore, some people will have to sit on the grass. Do we have enough space?",
+          "pt": "Portanto, algumas pessoas vão ter que sentar na grama. Temos espaço suficiente?"
+        },
+        {
+          "speaker": "Lúcia",
+          "target": "Yes, and the checklist says we still need to hand out the name tags for the volunteers.",
+          "pt": "Sim, e a lista de verificação diz que ainda precisamos distribuir as etiquetas de nome para os voluntários."
+        },
+        {
+          "speaker": "Fábio",
+          "target": "I'll wrap up the registration table now. One of the helpers was a no-show, so I'd rather stay here than watch the movie.",
+          "pt": "Vou encerrar a mesa de cadastro agora. Um dos ajudantes faltou sem avisar, então prefiro ficar aqui do que assistir ao filme."
+        },
+        {
+          "speaker": "Sandra",
+          "target": "Thanks. Although we had a power outage this morning, the backup plan worked: the electrician came at noon.",
+          "pt": "Obrigada. Embora tenhamos tido uma queda de energia hoje de manhã, o plano B funcionou: o eletricista chegou ao meio-dia."
+        },
+        {
+          "speaker": "Lúcia",
+          "target": "Perfect. If nothing else goes wrong, we can open the gates at six thirty.",
+          "pt": "Perfeito. Se nada mais der errado, podemos abrir os portões às seis e meia."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "A movie night starts at seven. The guest list has three hundred names, but there are only two hundred chairs. One helper was a no-show, and there was a power outage in the morning. However, the backup plan worked, and the sponsor had sent four hundred bottles.",
+      "prompt": "Quantas cadeiras há para os trezentos convidados?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Duzentas."
+        },
+        {
+          "id": "b",
+          "text": "Trezentas."
+        },
+        {
+          "id": "c",
+          "text": "Quatrocentas."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ouça o número de cadeiras e compare com o número de nomes da lista.",
+      "explain": "O áudio diz “there are only two hundred chairs” para trezentos nomes na lista; quatrocentas é a quantidade de garrafas."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Passe “I have sent four hundred bottles” para o discurso indireto com recuo verbal: “She said she ___ sent four hundred bottles.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "has"
+        },
+        {
+          "id": "b",
+          "text": "had"
+        },
+        {
+          "id": "c",
+          "text": "were"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Faça o recuo do presente perfeito para o passado perfeito.",
+      "explain": "Com o recuo verbal, “have sent” passa a “had sent”: “She said she had sent four hundred bottles.” Sem o recuo, “has sent” também pode ser usado quando a informação continua atual."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Complete: “The volunteers ___ setting up the screen when the wind started.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "was"
+        },
+        {
+          "id": "b",
+          "text": "had"
+        },
+        {
+          "id": "c",
+          "text": "were"
+        }
+      ],
+      "answerId": "c",
+      "hint": "O sujeito “the volunteers” está no plural e a ação estava em andamento.",
+      "explain": "“Were setting up” é o passado contínuo com sujeito plural: “The volunteers were setting up the screen when the wind started.”"
+    },
+    {
+      "id": "s05",
+      "type": "choose",
+      "prompt": "Qual conector conclui a ideia corretamente? “The guest list has three hundred names; ___, we need more chairs.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "although"
+        },
+        {
+          "id": "b",
+          "text": "however"
+        },
+        {
+          "id": "c",
+          "text": "therefore"
+        }
+      ],
+      "answerId": "c",
+      "hint": "A necessidade de mais cadeiras é consequência do tamanho da lista.",
+      "explain": "“Therefore” marca consequência: a lista tem trezentos nomes, portanto precisamos de mais cadeiras."
+    },
+    {
+      "id": "s06",
+      "type": "choose",
+      "prompt": "Qual frase contrasta corretamente as duas ideias?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Although there was a power outage, the backup plan worked."
+        },
+        {
+          "id": "b",
+          "text": "Although there was a power outage, however the backup plan worked."
+        },
+        {
+          "id": "c",
+          "text": "There was a power outage, therefore the backup plan worked."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Procure o conector que liga as duas ideias na mesma frase, sem repetir outro conector.",
+      "explain": "“Although” liga o contraste na mesma frase; “however” não deve vir junto com “although” e “therefore” indicaria consequência, não contraste."
+    },
+    {
+      "id": "s07",
+      "type": "order",
+      "pt": "Os voluntários estavam montando a tela quando o vento começou.",
+      "tokens": [
+        "when",
+        "were",
+        "the",
+        "setting",
+        "volunteers",
+        "the",
+        "screen",
+        "started",
+        "up",
+        "wind",
+        "the"
+      ],
+      "answers": [
+        [
+          "the",
+          "volunteers",
+          "were",
+          "setting",
+          "up",
+          "the",
+          "screen",
+          "when",
+          "the",
+          "wind",
+          "started"
+        ],
+        [
+          "when",
+          "the",
+          "wind",
+          "started",
+          "the",
+          "volunteers",
+          "were",
+          "setting",
+          "up",
+          "the",
+          "screen"
+        ],
+        [
+          "when",
+          "the",
+          "volunteers",
+          "were",
+          "setting",
+          "up",
+          "the",
+          "screen",
+          "the",
+          "wind",
+          "started"
+        ],
+        [
+          "the",
+          "wind",
+          "started",
+          "when",
+          "the",
+          "volunteers",
+          "were",
+          "setting",
+          "up",
+          "the",
+          "screen"
+        ],
+        [
+          "the",
+          "volunteers",
+          "were",
+          "setting",
+          "the",
+          "screen",
+          "up",
+          "when",
+          "the",
+          "wind",
+          "started"
+        ],
+        [
+          "when",
+          "the",
+          "wind",
+          "started",
+          "the",
+          "volunteers",
+          "were",
+          "setting",
+          "the",
+          "screen",
+          "up"
+        ],
+        [
+          "when",
+          "the",
+          "volunteers",
+          "were",
+          "setting",
+          "the",
+          "screen",
+          "up",
+          "the",
+          "wind",
+          "started"
+        ],
+        [
+          "the",
+          "wind",
+          "started",
+          "when",
+          "the",
+          "volunteers",
+          "were",
+          "setting",
+          "the",
+          "screen",
+          "up"
+        ]
+      ],
+      "hint": "Use o passado contínuo para a ação em andamento e o passado simples para o vento que começou.",
+      "explain": "As ordens naturais incluem “The volunteers were setting up the screen when the wind started”, “When the wind started, the volunteers were setting up the screen”, “When the volunteers were setting up the screen, the wind started” e “The wind started when the volunteers were setting up the screen”; “up” também pode vir depois de “the screen”: “The volunteers were setting the screen up when the wind started”."
+    },
+    {
+      "id": "s08",
+      "type": "order",
+      "pt": "Eu prefiro ficar aqui do que assistir ao filme.",
+      "tokens": [
+        "stay",
+        "rather",
+        "watch",
+        "i",
+        "than",
+        "here",
+        "movie",
+        "the",
+        "would"
+      ],
+      "answers": [
+        [
+          "i",
+          "would",
+          "rather",
+          "stay",
+          "here",
+          "than",
+          "watch",
+          "the",
+          "movie"
+        ]
+      ],
+      "hint": "Comece com “I would rather” e ligue as duas ações com “than”.",
+      "explain": "A ordem é “I would rather stay here than watch the movie”."
+    },
+    {
+      "id": "s09",
+      "type": "type",
+      "pt": "Ela disse que tinha mandado quatrocentas garrafas.",
+      "accepted": [
+        "She said she had sent four hundred bottles.",
+        "She said she had sent 400 bottles.",
+        "She said that she had sent four hundred bottles.",
+        "She said that she had sent 400 bottles.",
+        "She said she'd sent four hundred bottles.",
+        "She said she'd sent 400 bottles.",
+        "She said that she'd sent four hundred bottles.",
+        "She said that she'd sent 400 bottles."
+      ],
+      "hint": "Use discurso indireto no passado, com o verbo da fala no passado perfeito.",
+      "explain": "“She said she had sent four hundred bottles” passa o presente perfeito de “I have sent” para o passado perfeito no discurso indireto."
+    },
+    {
+      "id": "s10",
+      "type": "type",
+      "pt": "A lista de convidados tem trezentos nomes, mas só temos duzentas cadeiras.",
+      "accepted": [
+        "The guest list has three hundred names, but we only have two hundred chairs.",
+        "The guest list has three hundred names, but we have only two hundred chairs.",
+        "The guest list has 300 names, but we only have 200 chairs.",
+        "The guest list has 300 names, but we have only 200 chairs.",
+        "The guest list has three hundred names, but there are only two hundred chairs.",
+        "The guest list has 300 names, but there are only 200 chairs.",
+        "The guest list has three hundred names, but we only have 200 chairs.",
+        "The guest list has 300 names, but we only have two hundred chairs.",
+        "The guest list has three hundred names, but there are only 200 chairs.",
+        "The guest list has 300 names, but there are only two hundred chairs.",
+        "The guest list has three hundred names, but we have only 200 chairs.",
+        "The guest list has 300 names, but we have only two hundred chairs.",
+        "There are three hundred names on the guest list, but we only have two hundred chairs.",
+        "There are 300 names on the guest list, but we only have 200 chairs.",
+        "The guest list has three hundred names, but we have just two hundred chairs.",
+        "The guest list has 300 names, but we have just 200 chairs.",
+        "There are three hundred names on the guest list, but we have only two hundred chairs.",
+        "There are 300 names on the guest list, but we have only 200 chairs.",
+        "There are three hundred names on the guest list, but there are only two hundred chairs.",
+        "There are 300 names on the guest list, but there are only 200 chairs."
+      ],
+      "hint": "Una as duas ideias com “but” e confira os dois números.",
+      "explain": "“The guest list has three hundred names, but we only have two hundred chairs” mantém os dois números e o contraste com “but”."
+    },
+    {
+      "id": "s11",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "venue",
+          "pt": "local do evento"
+        },
+        {
+          "target": "guest list",
+          "pt": "lista de convidados"
+        },
+        {
+          "target": "volunteer",
+          "pt": "voluntário"
+        },
+        {
+          "target": "sponsor",
+          "pt": "patrocinador"
+        },
+        {
+          "target": "backup plan",
+          "pt": "plano B"
+        }
+      ],
+      "hint": "Ligue cada termo de organização de eventos ao sentido em português.",
+      "explain": "Esses termos aparecem na organização da noite de cinema."
+    },
+    {
+      "id": "s12",
+      "type": "speak",
+      "target": "Our neighborhood association is organizing a movie night in the square. The guest list has three hundred names, so we need more chairs. Although we had a power outage in the morning, the backup plan worked. One volunteer was a no-show, but the sponsor had sent four hundred bottles, and we are ready to open the gates at six thirty.",
+      "pt": "Nossa associação de moradores está organizando uma noite de cinema na praça. A lista de convidados tem trezentos nomes, então precisamos de mais cadeiras. Embora tenhamos tido uma queda de energia de manhã, o plano B funcionou. Um voluntário faltou sem avisar, mas a patrocinadora tinha mandado quatrocentas garrafas, e estamos prontos para abrir os portões às seis e meia.",
+      "hint": "Apresente o evento, os números e o imprevisto, dizendo o que a equipe fez.",
+      "explain": "Você usa os verbos no passado, os conectores e o vocabulário de eventos para contar a missão."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Revisão: contar o que aconteceu",
+      "body": "Para contar um imprevisto, use passado contínuo para a ação em andamento (“were setting up”), passado perfeito para o que veio antes (“had sent”) e passado simples para o fato (“arrived”). Ligue as ideias com “although”, “however” e “therefore”."
+    }
+  ]
+}
