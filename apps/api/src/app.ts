@@ -24,6 +24,8 @@ import { placementRoutes } from './placement/routes.ts';
 import { createPlacement } from './placement/store.ts';
 import { progressRoutes } from './progress/routes.ts';
 import { createProgress } from './progress/store.ts';
+import { reportRoutes } from './reports/routes.ts';
+import { createReports } from './reports/store.ts';
 import { verifySecret } from './security.ts';
 
 declare module 'fastify' {
@@ -92,6 +94,7 @@ export function buildApp(options: AppOptions) {
   const store = createStore(db.orm, now, progress.adopt);
   const devices = createDevices(db.orm, now);
   const placement = createPlacement(db.orm, catalog, now);
+  const reports = createReports(db.orm, catalog, now);
 
   const sending = new Set<Promise<void>>();
   function sendLater(mail: Mail) {
@@ -187,6 +190,9 @@ export function buildApp(options: AppOptions) {
   });
   app.register(async (scope) => {
     deviceRoutes(scope, { config, store, progress, devices, now });
+  });
+  app.register(async (scope) => {
+    reportRoutes(scope, { config, store, reports });
   });
 
   const { provider, apiKey, model } = config.conversation;
