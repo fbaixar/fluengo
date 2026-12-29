@@ -159,7 +159,7 @@ describe('painel', () => {
     expect(await screen.findByText('Mensagem mantida.')).toBeTruthy();
     await waitFor(() => expect(screen.queryByText('Mensagem boa')).toBeNull());
     const keep = calls.find((call) => call.path === `/admin/posts/${postKeep}`);
-    expect(keep?.body).toEqual({ action: 'keep' });
+    expect(keep?.body).toEqual({ action: 'keep', createdAt: '2026-12-29T12:00:00.000Z' });
     expect(keep?.headers.get('x-fluengo-expected-user')).toBe('conta-1');
 
     fireEvent.click(screen.getByRole('button', { name: 'Remover' }));
@@ -171,7 +171,7 @@ describe('painel', () => {
     expect(await screen.findByText('Mensagem removida.')).toBeTruthy();
     await waitFor(() => expect(screen.queryByText('Mensagem ruim')).toBeNull());
     const remove = calls.find((call) => call.path === `/admin/posts/${postRemove}`);
-    expect(remove?.body).toEqual({ action: 'remove' });
+    expect(remove?.body).toEqual({ action: 'remove', createdAt: '2026-12-29T12:00:00.000Z' });
   });
 
   it('para quem não é admin mostra não encontrado e não busca a fila', async () => {

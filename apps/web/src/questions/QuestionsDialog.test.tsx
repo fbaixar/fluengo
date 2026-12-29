@@ -87,7 +87,11 @@ beforeEach(() => {
       calls.push(call);
       if (path === '/session')
         return Response.json({
-          user: { id: localStorage.getItem('fluengo.user') ?? 'u1', email: 'voce@example.com', role: 'user' },
+          user: {
+            id: localStorage.getItem('fluengo.user') ?? 'u1',
+            email: 'voce@example.com',
+            role: 'user',
+          },
         });
       if (path === '/device/registration')
         return Response.json({
@@ -260,9 +264,9 @@ describe('dúvidas da lição', () => {
     expect(onClose).toHaveBeenCalled();
     unmount();
     renderDialog();
-    expect(
-      (await screen.findByLabelText('Sua dúvida') as HTMLTextAreaElement).value,
-    ).toBe('Como responder esta lição?');
+    expect(((await screen.findByLabelText('Sua dúvida')) as HTMLTextAreaElement).value).toBe(
+      'Como responder esta lição?',
+    );
   });
 
   it('Me ajudou só aparece para quem perguntou, em resposta de outra pessoa, e vira Ajudou', async () => {
@@ -463,16 +467,16 @@ describe('dúvidas da lição', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Fechar' }));
     first.unmount();
     const otherLesson = renderDialog({ lessonId: 'lesson-2' });
-    expect((await screen.findByLabelText('Sua dúvida') as HTMLTextAreaElement).value).toBe('');
+    expect(((await screen.findByLabelText('Sua dúvida')) as HTMLTextAreaElement).value).toBe('');
     otherLesson.unmount();
     const reopened = renderDialog();
-    expect((await screen.findByLabelText('Sua dúvida') as HTMLTextAreaElement).value).toBe(
+    expect(((await screen.findByLabelText('Sua dúvida')) as HTMLTextAreaElement).value).toBe(
       'Rascunho da lição um',
     );
     reopened.unmount();
     localStorage.setItem('fluengo.user', 'u2');
     renderDialog();
-    expect((await screen.findByLabelText('Sua dúvida') as HTMLTextAreaElement).value).toBe('');
+    expect(((await screen.findByLabelText('Sua dúvida')) as HTMLTextAreaElement).value).toBe('');
   });
 
   it('guarda o rascunho de cada resposta por dúvida, sobrevive ao Esc e limpa ao enviar', async () => {
@@ -491,7 +495,9 @@ describe('dúvidas da lição', () => {
     const cardOf = (text: string) => screen.getByText(text).closest('li') as HTMLElement;
     const first = renderDialog();
     await screen.findByText('Como se diz bom dia?');
-    fireEvent.click(within(cardOf('Como se diz bom dia?')).getByRole('button', { name: 'Responder' }));
+    fireEvent.click(
+      within(cardOf('Como se diz bom dia?')).getByRole('button', { name: 'Responder' }),
+    );
     fireEvent.change(screen.getByLabelText('Sua resposta'), {
       target: { value: 'Resposta guardada' },
     });
@@ -502,7 +508,9 @@ describe('dúvidas da lição', () => {
     fireEvent.click(within(cardOf('E boa noite?')).getByRole('button', { name: 'Responder' }));
     expect((screen.getByLabelText('Sua resposta') as HTMLTextAreaElement).value).toBe('');
     fireEvent.click(screen.getByRole('button', { name: 'Cancelar' }));
-    fireEvent.click(within(cardOf('Como se diz bom dia?')).getByRole('button', { name: 'Responder' }));
+    fireEvent.click(
+      within(cardOf('Como se diz bom dia?')).getByRole('button', { name: 'Responder' }),
+    );
     expect((screen.getByLabelText('Sua resposta') as HTMLTextAreaElement).value).toBe(
       'Resposta guardada',
     );
@@ -511,7 +519,9 @@ describe('dúvidas da lição', () => {
     second.unmount();
     const third = renderDialog();
     await screen.findByText('Como se diz bom dia?');
-    fireEvent.click(within(cardOf('Como se diz bom dia?')).getByRole('button', { name: 'Responder' }));
+    fireEvent.click(
+      within(cardOf('Como se diz bom dia?')).getByRole('button', { name: 'Responder' }),
+    );
     expect((screen.getByLabelText('Sua resposta') as HTMLTextAreaElement).value).toBe('');
     third.unmount();
   });

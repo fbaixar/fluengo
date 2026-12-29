@@ -1,7 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react';
-
-const focusable =
-  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+import { focusable, keys } from '../keyboard.ts';
 
 /** Diálogo modal: prende o foco, fecha no Esc e devolve o foco a quem abriu. */
 export function Modal({
@@ -40,7 +38,7 @@ export function Modal({
     const target = element.querySelector<HTMLElement>('[data-autofocus]') ?? items()[0] ?? element;
     target.focus();
     const key = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
+      if (event.key === keys.close) {
         event.preventDefault();
         event.stopPropagation();
         close.current();

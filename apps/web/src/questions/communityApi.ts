@@ -103,6 +103,10 @@ export const communityApi = {
   adminQueue: () => request<AdminQueueResponse>(apiRoutes.adminQueue),
   adminCloseError: (errorId: string, owner: string) =>
     request(apiRoutes.adminCloseError, { id: errorId, owner }),
-  adminPost: (postId: string, action: 'keep' | 'remove', owner: string) =>
-    request(apiRoutes.adminPost, { id: postId, body: { action }, owner }),
+  adminPost: (post: { id: string; createdAt: string }, action: 'keep' | 'remove', owner: string) =>
+    request(apiRoutes.adminPost, {
+      id: post.id,
+      body: { action, createdAt: post.createdAt },
+      owner,
+    }),
 };

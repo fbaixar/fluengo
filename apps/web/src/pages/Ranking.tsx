@@ -7,6 +7,7 @@ import { api as siteApi, ApiFailure, type Api } from '../api/client.ts';
 import { useResource } from '../api/useResource.ts';
 import { PersonBadge } from '../community/Person.tsx';
 import { useSession } from '../data/session.tsx';
+import { keys } from '../keyboard.ts';
 import { copy } from '../language/messages/community.ts';
 import { guestStore } from '../storage/guest.ts';
 import { Page } from '../ui/Page.tsx';
@@ -26,10 +27,10 @@ function LanguageTabs({
   const refs = useRef<Partial<Record<CommunityLanguage, HTMLButtonElement | null>>>({});
   const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     let next: number | undefined;
-    if (event.key === 'ArrowRight') next = (index + 1) % languages.length;
-    else if (event.key === 'ArrowLeft') next = (index + languages.length - 1) % languages.length;
-    else if (event.key === 'Home') next = 0;
-    else if (event.key === 'End') next = languages.length - 1;
+    if (event.key === keys.right) next = (index + 1) % languages.length;
+    else if (event.key === keys.left) next = (index + languages.length - 1) % languages.length;
+    else if (event.key === keys.first) next = 0;
+    else if (event.key === keys.last) next = languages.length - 1;
     if (next === undefined) return;
     event.preventDefault();
     const language = languages[next]!;

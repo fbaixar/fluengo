@@ -115,14 +115,15 @@ function AdminQueue({ owner }: { owner: string }) {
     }
   }
 
-  async function actPost(id: string, action: 'keep' | 'remove') {
+  async function actPost(post: AdminQueueResponse['posts'][number], action: 'keep' | 'remove') {
+    const { id } = post;
     if (busy) return;
     setBusyPost(id);
     setStatus('');
     setError('');
     setNeedsLogin(false);
     try {
-      await communityApi.adminPost(id, action, owner);
+      await communityApi.adminPost(post, action, owner);
       setQueue((current) =>
         current ? { ...current, posts: current.posts.filter((item) => item.id !== id) } : current,
       );
@@ -236,10 +237,12 @@ function AdminQueue({ owner }: { owner: string }) {
                   <time dateTime={item.createdAt}>{formatDate(new Date(item.createdAt))}</time>
                 </div>
                 <p className="q-text">{item.text}</p>
-                <p className="q-muted">
-                  {copy().denuncias(item.reasons.length)}:{' '}
-                  {item.reasons.map((reason) => reasonLabel(reason)).join(', ')}
-                </p>
+                {item.reasons.length > 0 && (
+                  <p className="q-muted">
+                    {copy().denuncias(item.reasons.length)}:{' '}
+                    {item.reasons.map((reason) => reasonLabel(reason)).join(', ')}
+                  </p>
+                )}
                 {item.hidden && <p className="q-muted">{copy().oculta}</p>}
                 {confirmRemove === item.id ? (
                   <div className="q-confirm" role="group">
@@ -255,7 +258,7 @@ function AdminQueue({ owner }: { owner: string }) {
                     <button
                       type="button"
                       className="btn q-danger"
-                      onClick={() => void actPost(item.id, 'remove')}
+                      onClick={() => void actPost(item, 'remove')}
                       disabled={busy}
                     >
                       {copy().remover}
@@ -266,7 +269,7 @@ function AdminQueue({ owner }: { owner: string }) {
                     <button
                       type="button"
                       className="btn"
-                      onClick={() => void actPost(item.id, 'keep')}
+                      onClick={() => void actPost(item, 'keep')}
                       disabled={busy}
                     >
                       {copy().manter}
