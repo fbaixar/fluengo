@@ -15,6 +15,7 @@ import androidx.compose.ui.test.ForcedSize
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
@@ -29,10 +30,12 @@ import androidx.compose.ui.unit.dp
 import app.fluengo.data.ApiException
 import app.fluengo.data.Course
 import app.fluengo.data.GameWord
+import app.fluengo.data.MemoryKeyValue
 import app.fluengo.data.ReadyRounds
 import app.fluengo.data.ReviewAnswerRequest
 import app.fluengo.data.ReviewAnswerResponse
 import app.fluengo.data.ReviewItem
+import app.fluengo.data.ReviewOutbox
 import app.fluengo.data.buildRounds
 import app.fluengo.ui.FluengoTheme
 import app.fluengo.ui.PairGameScreen
@@ -244,6 +247,38 @@ class PracticeUiTest {
         press(R.string.continue_)
         compose.onNodeWithText(text(R.string.practice_correct_count, 2)).performScrollTo().assertIsDisplayed()
         compose.onNodeWithText(text(R.string.practice_refused_many, 2)).performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    fun jogoContinuaDeOndeEstavaDepoisDeGirar() {
+        val restore = StateRestorationTester(compose)
+        restore.setContent {
+            FluengoTheme(reducedMotion = true) {
+                PairGameScreen(course, fiveWords, null, null, {})
+            }
+        }
+        tapTag("game-target-hello")
+        tapTag("game-translation-hello")
+        restore.emulateSavedInstanceStateRestore()
+        compose.onNodeWithTag("game-target-hello").performScrollTo().assertIsNotEnabled()
+        compose.onNodeWithTag("game-target-bye").performScrollTo().assertIsEnabled()
+    }
+
+    @Test
+    fun filaVaziaMostraOQueAindaNaoSubiu() {
+        val outbox = ReviewOutbox(MemoryKeyValue(), "u1")
+        outbox.put(ReviewAnswerRequest("e1", "i9", "hello", "2026-12-29T12:00:00Z"))
+        compose.setContent {
+            val scope = rememberCoroutineScope()
+            val run = remember {
+                ReviewRun(emptyList(), { throw ApiException(ApiException.Kind.OFFLINE) }, scope, outbox)
+            }
+            FluengoTheme(reducedMotion = true) {
+                ReviewRunScreen(course, run, { _, done -> done(true) }, {}, {})
+            }
+        }
+        waitFor(R.string.practice_retry_send)
+        compose.onNodeWithText(text(R.string.practice_pending_one)).performScrollTo().assertIsDisplayed()
     }
 
     @Test

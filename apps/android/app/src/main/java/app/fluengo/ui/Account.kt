@@ -236,9 +236,10 @@ fun AccountScreen(state: AccountUi, actions: AccountActions, extra: @Composable 
     var country by rememberSaveable { mutableStateOf<String?>(null) }
     var participate by rememberSaveable { mutableStateOf(false) }
     val language = LocalConfiguration.current.locales[0].toLanguageTag()
+    // Código novo invalida o anterior; a senha já digitada continua valendo.
     LaunchedEffect(state.resetId) {
         resetCode = ""
-        newPassword = ""
+        if (state.resetId == null) newPassword = ""
     }
     SceneScreen(
         hero = { Flui(R.drawable.flui_acenando, 168.dp) },

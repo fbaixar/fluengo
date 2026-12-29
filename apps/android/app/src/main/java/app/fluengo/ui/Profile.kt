@@ -20,9 +20,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -171,8 +173,12 @@ fun ProfileScreen(
 ) {
     val scheme = MaterialTheme.colorScheme
     val courses = summary.courses
-    // Só o que a pessoa mudou: salvar um curso não mexe na escolha dos outros.
-    var drafts by remember { mutableStateOf(emptyMap<String, Int>()) }
+    // Só o que a pessoa mudou: salvar um curso não mexe na escolha dos outros, nem abrir outra tela.
+    var drafts by rememberSaveable { mutableStateOf<Map<String, Int>>(HashMap()) }
+    LaunchedEffect(courses) {
+        val saved = courses.associate { it.course to it.weeklyGoal }
+        drafts = HashMap(drafts.filter { (course, days) -> saved[course] != days })
+    }
     Page {
         LinkButton(stringResource(R.string.back), actions.back)
         Title(stringResource(R.string.profile_title))
@@ -190,7 +196,7 @@ fun ProfileScreen(
                     progress = progress,
                     chosen = drafts[progress.course] ?: progress.weeklyGoal,
                     busy = busy,
-                    onChoose = { day -> drafts = drafts + (progress.course to day) },
+                    onChoose = { day -> drafts = HashMap(drafts + (progress.course to day)) },
                     onSave = { actions.saveGoal(progress.course, drafts[progress.course] ?: progress.weeklyGoal) },
                 )
             }
@@ -271,21 +277,23 @@ private fun ProfileRoute(screens: Screens) {
                     }
                 }
             }
-            ProfileScreen(
-                summary,
-                busy,
-                notice,
-                error,
-                ProfileActions(
-                    back = screens.back,
-                    saveGoal = { course, days -> saveGoal(course, days) },
-                    password = { screens.open("profile/password") },
-                    devices = { screens.open("profile/devices") },
-                    export = { screens.open("profile/export") },
-                    delete = { screens.open("profile/delete") },
-                    logoutAll = { leaveAll() },
-                ),
-            )
+            key(app.owner) {
+                ProfileScreen(
+                    summary,
+                    busy,
+                    notice,
+                    error,
+                    ProfileActions(
+                        back = screens.back,
+                        saveGoal = { course, days -> saveGoal(course, days) },
+                        password = { screens.open("profile/password") },
+                        devices = { screens.open("profile/devices") },
+                        export = { screens.open("profile/export") },
+                        delete = { screens.open("profile/delete") },
+                        logoutAll = { leaveAll() },
+                    ),
+                )
+            }
         }
     }
 }

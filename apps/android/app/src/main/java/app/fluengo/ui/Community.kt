@@ -17,7 +17,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -217,8 +219,15 @@ fun CommunityScreen(
 ) {
     val scheme = MaterialTheme.colorScheme
     val language = LocalConfiguration.current.locales[0].toLanguageTag()
-    var country by remember(profile) { mutableStateOf(profile.country) }
-    var participate by remember(profile) { mutableStateOf(profile.community) }
+    // Só o que mudou e ainda não foi salvo (vazio é "sem país"); sobrevive a ver o ranking e voltar.
+    var countryDraft by rememberSaveable { mutableStateOf<String?>(null) }
+    var participateDraft by rememberSaveable { mutableStateOf<Boolean?>(null) }
+    LaunchedEffect(profile) {
+        if (countryDraft == profile.country.orEmpty()) countryDraft = null
+        if (participateDraft == profile.community) participateDraft = null
+    }
+    val country = if (countryDraft == null) profile.country else countryDraft?.ifEmpty { null }
+    val participate = participateDraft ?: profile.community
     val changed = country != profile.country || participate != profile.community
     Page {
         LinkButton(stringResource(R.string.back), actions.back)
@@ -280,7 +289,7 @@ fun CommunityScreen(
         Text(stringResource(R.string.community_join_explain), color = scheme.onSurfaceVariant)
         CheckRow(
             participate,
-            { participate = it },
+            { participateDraft = it },
             stringResource(R.string.community_participate),
             Modifier.testTag("community-participate"),
             enabled = !busy,
@@ -288,7 +297,7 @@ fun CommunityScreen(
         if (profile.community) {
             Text(stringResource(R.string.community_participating), color = scheme.onSurfaceVariant)
         }
-        CountryPicker(country, language, { country = it }, Modifier.fillMaxWidth(), enabled = !busy)
+        CountryPicker(country, language, { countryDraft = it.orEmpty() }, Modifier.fillMaxWidth(), enabled = !busy)
         notice?.let { Status(it) }
         error?.let { Status(it) }
         PrimaryButton(
@@ -335,17 +344,19 @@ private fun CommunityRoute(screens: Screens) {
                 }
             }
         }
-        CommunityScreen(
-            profile,
-            busy,
-            notice,
-            error,
-            CommunityActions(
-                back = screens.back,
-                save = { country, community -> save(country, community) },
-                ranking = { screens.open("ranking") },
-            ),
-        )
+        key(app.owner) {
+            CommunityScreen(
+                profile,
+                busy,
+                notice,
+                error,
+                CommunityActions(
+                    back = screens.back,
+                    save = { country, community -> save(country, community) },
+                    ranking = { screens.open("ranking") },
+                ),
+            )
+        }
     }
 }
 

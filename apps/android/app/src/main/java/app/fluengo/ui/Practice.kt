@@ -30,6 +30,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -153,11 +154,14 @@ internal class ReviewModel(private val app: Fluengo, private val courseId: Strin
     var started by mutableStateOf<StartedReview?>(null)
         private set
 
+    /** Somadas entre tentativas: a resposta recusada já saiu do aparelho. */
+    private var refused = 0
+
     suspend fun load() {
         val course = app.api.course(courseId).course
         // O que ficou guardado sobe antes; o que ainda não subiu não é perguntado de novo.
         val outbox = app.reviewOutbox(owner)
-        val refused = outbox.deliver { app.api.reviewAnswer(owner, it) }
+        refused += outbox.deliver { app.api.reviewAnswer(owner, it) }
         val waiting = outbox.all().map { it.itemId }.toSet()
         val items = app.api.reviewQueue(courseId).filter { it.itemId !in waiting }
         val run = ReviewRun(
@@ -264,7 +268,8 @@ internal class ReviewRun(
         scope.launch {
             try {
                 val response = submit(entry.request)
-                responses = responses + (entry.index to response)
+                // Fora desta fila (sobrou de outra revisão), não entra no resumo.
+                if (entry.index >= 0) responses = responses + (entry.index to response)
                 pending = pending - id
                 outbox?.remove(id)
             } catch (e: ApiException) {
@@ -373,6 +378,26 @@ private fun refusedText(count: Int): String =
     if (count == 1) stringResource(R.string.practice_refused_one)
     else stringResource(R.string.practice_refused_many, count)
 
+/** O que ainda não chegou ao servidor, com o botão para tentar de novo. */
+@Composable
+private fun PendingAnswers(run: ReviewRun, failureMessage: (ApiException) -> String) {
+    val pending = run.pending.values
+    if (pending.isEmpty()) return
+    val busy = pending.any { it.sending }
+    val failure = pending.firstNotNullOfOrNull { it.failure }
+    Status(
+        if (pending.size == 1) stringResource(R.string.practice_pending_one)
+        else stringResource(R.string.practice_pending_many, pending.size),
+    )
+    if (!busy && failure != null) Status(failureMessage(failure))
+    LinkButton(
+        stringResource(if (busy) R.string.practice_sending else R.string.practice_retry_send),
+        { run.retryAll() },
+        Modifier.fillMaxWidth(),
+        enabled = !busy,
+    )
+}
+
 @Composable
 internal fun ReviewRunScreen(
     course: Course,
@@ -418,6 +443,7 @@ internal fun ReviewRunScreen(
                 Text(stringResource(R.string.practice_empty_text))
             }
             if (run.refusedCount > 0) Status(refusedText(run.refusedCount))
+            PendingAnswers(run, ::failureMessage)
             PrimaryButton(stringResource(R.string.back_to_trail), home)
         }
         return
@@ -431,9 +457,6 @@ internal fun ReviewRunScreen(
         val correct = finalOutcomes.count { it == Grade.CORRECT || it == Grade.ACCENT }
         val incorrect = finalOutcomes.count { it == Grade.INCORRECT }
         val xp = responses.values.sumOf { it.xpAwarded }
-        val pendingCount = pending.size
-        val busy = pending.any { it.value.sending }
-        val failure = pending.values.firstNotNullOfOrNull { it.failure }
         Page {
             LinkButton(stringResource(R.string.back), back)
             Text(
@@ -450,19 +473,7 @@ internal fun ReviewRunScreen(
             Text(stringResource(R.string.practice_review_count, incorrect))
             if (xp > 0) Text(stringResource(R.string.practice_xp_received, xp))
             if (run.refusedCount > 0) Status(refusedText(run.refusedCount))
-            if (pendingCount > 0) {
-                Status(
-                    if (pendingCount == 1) stringResource(R.string.practice_pending_one)
-                    else stringResource(R.string.practice_pending_many, pendingCount),
-                )
-                if (!busy && failure != null) Status(failureMessage(failure))
-                LinkButton(
-                    stringResource(if (busy) R.string.practice_sending else R.string.practice_retry_send),
-                    { run.retryAll() },
-                    Modifier.fillMaxWidth(),
-                    enabled = !busy,
-                )
-            }
+            PendingAnswers(run, ::failureMessage)
             PrimaryButton(stringResource(R.string.back_to_trail), home)
         }
         return
@@ -664,8 +675,9 @@ fun PairGameScreen(
     back: () -> Unit,
     seed: Int? = null,
 ) {
-    val fallback = remember(seed) { seed ?: randomSeed() }
-    var replay by remember(seed) { mutableIntStateOf(0) }
+    // A partida continua na mesma rodada depois de girar o aparelho.
+    val fallback = rememberSaveable(seed) { seed ?: randomSeed() }
+    var replay by rememberSaveable(seed) { mutableIntStateOf(0) }
     val activeSeed = fallback + replay
     val result = remember(words, activeSeed, course.locale) { buildRounds(words, activeSeed, course.locale) }
     if (result is TooFewWords) {
@@ -674,8 +686,8 @@ fun PairGameScreen(
     }
     val rounds = (result as ReadyRounds).rounds
     if (rounds.isEmpty()) return
-    var roundIndex by remember { mutableIntStateOf(0) }
-    var matched by remember { mutableStateOf<List<String>>(emptyList()) }
+    var roundIndex by rememberSaveable { mutableIntStateOf(0) }
+    var matched by rememberSaveable { mutableStateOf<List<String>>(emptyList()) }
     var selection by remember { mutableStateOf<Selection?>(null) }
     var wrong by remember { mutableStateOf<List<String>>(emptyList()) }
     var status by remember { mutableStateOf<GameStatus?>(null) }

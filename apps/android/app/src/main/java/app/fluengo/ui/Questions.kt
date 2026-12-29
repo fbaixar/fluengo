@@ -23,6 +23,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -386,6 +387,18 @@ private fun QuestionsNeedAccount(back: () -> Unit, account: () -> Unit) {
 
 @Composable
 fun QuestionsFlow(
+    app: Fluengo,
+    lessonId: String,
+    reconnects: Int,
+    open: (String) -> Unit,
+    back: () -> Unit,
+) {
+    // O rascunho é de quem escreveu: outra conta no aparelho começa em branco.
+    key(app.owner, lessonId) { OwnQuestions(app, lessonId, reconnects, open, back) }
+}
+
+@Composable
+private fun OwnQuestions(
     app: Fluengo,
     lessonId: String,
     reconnects: Int,

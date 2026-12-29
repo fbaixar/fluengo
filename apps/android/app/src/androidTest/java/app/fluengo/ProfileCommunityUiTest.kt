@@ -13,6 +13,8 @@ import androidx.compose.ui.test.ForcedSize
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -208,6 +210,39 @@ class ProfileCommunityUiTest {
         compose.onNodeWithTag("goal-en-5").performScrollTo().performClick()
         compose.onNodeWithTag("goal-save-en").performScrollTo().assertIsEnabled().performClick()
         assertEquals(listOf("en" to 5), saved)
+    }
+
+    @Test
+    fun escolhasNaoSalvasSobrevivemASairEVoltar() {
+        val restore = StateRestorationTester(compose)
+        restore.setContent {
+            FluengoTheme(reducedMotion = true) {
+                CommunityScreen(profile, false, null, null, communityActions)
+            }
+        }
+        compose.onNodeWithTag("community-participate").performScrollTo().performClick()
+        restore.emulateSavedInstanceStateRestore()
+        compose.onNodeWithTag("community-participate").performScrollTo().assertIsOn()
+        compose.onNodeWithText(text(R.string.community_save)).performScrollTo().assertIsEnabled()
+    }
+
+    @Test
+    fun metaNaoSalvaSobreviveASairEVoltar() {
+        val restore = StateRestorationTester(compose)
+        restore.setContent {
+            FluengoTheme(reducedMotion = true) {
+                ProfileScreen(
+                    summary,
+                    false,
+                    null,
+                    null,
+                    ProfileActions({}, { _, _ -> }, {}, {}, {}, {}, {}),
+                )
+            }
+        }
+        compose.onNodeWithTag("goal-en-5").performScrollTo().performClick()
+        restore.emulateSavedInstanceStateRestore()
+        compose.onNodeWithTag("goal-save-en").performScrollTo().assertIsEnabled()
     }
 
     @Test
