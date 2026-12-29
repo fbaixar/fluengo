@@ -154,9 +154,12 @@ function remoteSource(
       return [...new Map(words.map(({ id, target, pt }) => [id, { id, target, pt }])).values()];
     },
     async reviewQueue(course) {
+      check();
       // Antes e depois do pedido: o envio pode sair enquanto a fila vem, com o item ainda nela.
       const before = held.items(course);
       const { items } = await api.reviewQueue(course);
+      // Quem entrou ou saiu enquanto a fila vinha é outra pessoa: não mexe no envio dela.
+      check();
       const waiting = new Set([...before, ...held.items(course)]);
       for (const item of items) {
         targets.set(item.itemId, item.target);

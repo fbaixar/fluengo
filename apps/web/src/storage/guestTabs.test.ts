@@ -64,6 +64,20 @@ describe('duas abas', () => {
     expect(tab().unsent()).toBe(1);
   });
 
+  it('a lição do visitante só sai do aparelho depois de a conta ter a cópia', () => {
+    const { storage, tab } = device();
+    const session = { lessonId: 'l0' } as Parameters<GuestStore['saveSession']>[0];
+    tab().saveSession(session);
+    const save = storage.setItem;
+    storage.setItem = full;
+    tab().adoptLessons('u1');
+    storage.setItem = save;
+    expect(tab().session('l0')).toEqual(session);
+    tab().adoptLessons('u1');
+    expect(tab().session('l0')).toBeUndefined();
+    expect(tab().lessons('u1').session('l0')).toEqual(session);
+  });
+
   it('o que o aparelho não deixa gravar fica na aba e é gravado quando couber', () => {
     const { storage, tab } = device();
     const save = storage.setItem;

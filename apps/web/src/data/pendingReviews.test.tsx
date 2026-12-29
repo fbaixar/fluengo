@@ -123,6 +123,25 @@ describe('revisão com conta: resposta guardada e ainda não enviada', () => {
     expect(await ids(source)).toEqual(['a', 'b']);
   });
 
+  it('fila pedida antes de trocar de conta não devolve o envio a quem saiu', async () => {
+    const storage = memoryStorage();
+    const sync = createSync({ storage, autoSync: false, locks: null });
+    sync.setAccount('u1');
+    let owner = 'u1';
+    let answer = (_: { items: [] }) => {};
+    const api = { reviewQueue: () => new Promise((resolve) => (answer = resolve)) };
+    const source = accountSource(api as unknown as Api, sync, 'u1', storage, () => owner === 'u1');
+    const asked = source.reviewQueue('en');
+    owner = 'u2';
+    sync.setAccount('u2');
+    const accounts: (string | null)[] = [];
+    const { setAccount } = sync;
+    sync.setAccount = (id) => (accounts.push(id), setAccount(id));
+    answer({ items: [] });
+    await expect(asked).rejects.toThrow();
+    expect(accounts).toEqual([]);
+  });
+
   it('resposta recusada pelo aparelho e presa na memória também não se repete', async () => {
     const storage = memoryStorage();
     storage.setItem = () => {

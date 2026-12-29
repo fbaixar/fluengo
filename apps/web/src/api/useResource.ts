@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ApiFailure, type FailureKind } from './client.ts';
 
 export type Resource<T> =
@@ -8,6 +8,9 @@ export type Resource<T> =
 export function useResource<T>(key: string, load: () => Promise<T>) {
   const [attempt, setAttempt] = useState(0);
   const id = `${key}#${attempt}`;
+  const current = useRef(id);
+  current.current = id;
+  const lastRefresh = useRef(0);
   const [state, setState] = useState<{ id: string; resource: Resource<T> }>();
   useEffect(() => {
     let live = true;
@@ -36,8 +39,11 @@ export function useResource<T>(key: string, load: () => Promise<T>) {
    * dados de antes, para uma compra feita não aparecer como recusada.
    */
   const refresh = async () => {
+    const turn = ++lastRefresh.current;
     try {
       const data = await load();
+      // A tela já pediu outra coisa, ou há uma busca mais nova: esta resposta não vale mais.
+      if (current.current !== id || lastRefresh.current !== turn) return;
       setState({ id, resource: { status: 'ready', data } });
     } catch {
       // A próxima visita à tela busca de novo.

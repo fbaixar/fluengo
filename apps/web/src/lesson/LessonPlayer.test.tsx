@@ -87,6 +87,17 @@ describe('gravação que falha', () => {
     expect(screen.queryByText(promise)).toBeNull();
   });
 
+  it('conclusão que não coube no aparelho deixa a última etapa para retomar', () => {
+    const { broken, store } = failing();
+    broken.write = false;
+    setup(['teach', 'tip'], store);
+    press('Continuar');
+    broken.write = true;
+    press('Continuar');
+    expect(heading()).toBe('Lição concluída!');
+    expect(store.session(makeLesson('teach', 'tip').id)).toBeDefined();
+  });
+
   it('não se contradiz na conclusão sem conexão', () => {
     const { store } = failing();
     setup(['teach'], store);

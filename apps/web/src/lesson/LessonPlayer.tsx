@@ -67,8 +67,10 @@ export function LessonPlayer({ lesson, version, detail, store, record }: Props) 
     }
     if (next.session.queue.length === 0) {
       // Registra já: sair na última correção não perde a conclusão.
-      setReward(record.completeLesson({ lessonId: lesson.id, lessonVersion: version }));
-      record.lessons.clearSession(lesson.id);
+      const completed = record.completeLesson({ lessonId: lesson.id, lessonVersion: version });
+      setReward(completed);
+      // Se a conclusão não coube no aparelho, fica a última etapa para retomar.
+      if (completed.saved) record.lessons.clearSession(lesson.id);
     } else record.lessons.saveSession(next.session);
     setSession(next.session);
     if (next.feedback === 'seen' || next.feedback === 'skipped') setScreen((n) => n + 1);

@@ -302,7 +302,7 @@ private fun StepPage(
                     val busy = speech.listening || speech.checking
                     if (state.heard != null) {
                         PrimaryButton(stringResource(R.string.speak_send), actions.sendHeard, enabled = !busy)
-                        LinkButton(stringResource(R.string.speak_now), actions.speakNow)
+                        LinkButton(stringResource(R.string.speak_now), actions.speakNow, enabled = !busy)
                     } else {
                         PrimaryButton(stringResource(R.string.speak_now), actions.speakNow, enabled = !busy)
                     }
