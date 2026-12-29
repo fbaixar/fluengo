@@ -9,6 +9,7 @@ import Fastify, {
 import { accountRoutes, cookieName, installationCookieName, parseBody } from './account/routes.ts';
 import { createStore } from './account/store.ts';
 import type { Catalog, Entry } from './catalog.ts';
+import { createProfiles } from './community/profile.ts';
 import type { Config } from './config.ts';
 import { fakeProvider } from './conversation/fake.ts';
 import { geminiProvider } from './conversation/gemini.ts';
@@ -24,6 +25,8 @@ import { placementRoutes } from './placement/routes.ts';
 import { createPlacement } from './placement/store.ts';
 import { progressRoutes } from './progress/routes.ts';
 import { createProgress } from './progress/store.ts';
+import { questionRoutes } from './questions/routes.ts';
+import { createQuestions } from './questions/store.ts';
 import { verifySecret } from './security.ts';
 
 declare module 'fastify' {
@@ -92,6 +95,8 @@ export function buildApp(options: AppOptions) {
   const store = createStore(db.orm, now, progress.adopt);
   const devices = createDevices(db.orm, now);
   const placement = createPlacement(db.orm, catalog, now);
+  const profiles = createProfiles(db.orm, now);
+  const questions = createQuestions(db.orm, catalog, progress, profiles, now);
 
   const sending = new Set<Promise<void>>();
   function sendLater(mail: Mail) {
@@ -187,6 +192,9 @@ export function buildApp(options: AppOptions) {
   });
   app.register(async (scope) => {
     deviceRoutes(scope, { config, store, progress, devices, now });
+  });
+  app.register(async (scope) => {
+    questionRoutes(scope, { config, store, questions });
   });
 
   const { provider, apiKey, model } = config.conversation;
