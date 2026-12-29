@@ -11,6 +11,7 @@ import {
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import type { z } from 'zod';
 import type { Config } from '../config.ts';
+import type { Profiles } from '../community/profile.ts';
 import type { Devices } from '../device/store.ts';
 import { HttpError } from '../errors.ts';
 import { messagesFor, type Mail } from '../mail.ts';
@@ -102,11 +103,12 @@ export function accountRoutes(
     progress: Progress;
     placement: Placement;
     devices: Devices;
+    profiles: Profiles;
     sendLater: (mail: Mail) => void;
     now: () => Date;
   },
 ) {
-  const { config, store, progress, placement, devices, sendLater, now } = options;
+  const { config, store, progress, placement, devices, profiles, sendLater, now } = options;
   const cookie = {
     path: '/',
     httpOnly: true,
@@ -236,6 +238,7 @@ export function accountRoutes(
       user,
       events: [...events, ...(await placement.export(user.id))],
       ...study,
+      community: await profiles.export(user.id),
       ...(linked.length > 0 && { devices: linked }),
     };
   });
