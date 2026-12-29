@@ -128,7 +128,7 @@ describe('revisão com conta: resposta guardada e ainda não enviada', () => {
     const sync = createSync({ storage, autoSync: false, locks: null });
     sync.setAccount('u1');
     let owner = 'u1';
-    let answer = (_: { items: [] }) => {};
+    let answer: (queue: { items: [] }) => void = () => {};
     const api = { reviewQueue: () => new Promise((resolve) => (answer = resolve)) };
     const source = accountSource(api as unknown as Api, sync, 'u1', storage, () => owner === 'u1');
     const asked = source.reviewQueue('en');
