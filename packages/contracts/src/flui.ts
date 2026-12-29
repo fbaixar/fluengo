@@ -83,7 +83,7 @@ export const ledgerEntrySchema = z.discriminatedUnion('kind', [
   }),
   z.strictObject({ ...study, kind: z.literal('review'), itemId: text }),
   z.strictObject({ ...study, kind: z.literal('story'), storyId: text }),
-  /** Resposta marcada como "me ajudou"; o `eventId` é o id dela. Não é dia de estudo. */
+  /** Resposta marcada como "me ajudou"; o `eventId` sai do id dela. Não é dia de estudo. */
   z.strictObject({
     ...base,
     kind: z.literal('help'),

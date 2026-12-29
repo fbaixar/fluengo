@@ -5,6 +5,9 @@ import { courseIdSchema, text } from './content.ts';
 
 const isoDateTime = z.iso.datetime({ offset: true });
 const count = z.number().int().nonnegative();
+/** PostgreSQL recusa NUL em texto. */
+const noNul = (value: string) => !value.includes('\0');
+const storedId = text.max(80).refine(noNul);
 
 /** Idioma que se aprende: junta os cursos de públicos diferentes (`en` e `en-es` são inglês). */
 export const communityLanguageSchema = z.enum(['en', 'es', 'pt']);
@@ -26,15 +29,19 @@ export const badgeKindSchema = z.enum([
   'helper',
   'full-week',
 ]);
-export const badgeSchema = z.strictObject({
-  kind: badgeKindSchema,
-  /** `null` só em `full-week`, que não é de um idioma. */
-  language: communityLanguageSchema.nullable(),
-  /** Segunda-feira da semana (horário de Brasília). */
-  week: z.iso.date(),
-  /** Semana ISO do ano, para escrever "semana 53". */
-  weekNumber: z.number().int().min(1).max(53),
-});
+export const badgeSchema = z
+  .strictObject({
+    kind: badgeKindSchema,
+    /** `null` só em `full-week`, que não é de um idioma. */
+    language: communityLanguageSchema.nullable(),
+    /** Segunda-feira da semana (horário de Brasília). */
+    week: z.iso.date(),
+    /** Semana ISO do ano, para escrever "semana 53". */
+    weekNumber: z.number().int().min(1).max(53),
+  })
+  .refine((badge) => (badge.kind === 'full-week') === (badge.language === null), {
+    message: 'só a semana completa não tem idioma',
+  });
 
 /** O que os outros veem de alguém que aceitou participar. */
 export const personSchema = z.strictObject({
@@ -82,7 +89,7 @@ export const rankingResponseSchema = z.strictObject({
 });
 
 /** Uma dúvida ou resposta. A forma; o que é recusado (contato, palavrão) é de `@fluengo/learning`. */
-export const postTextSchema = z.string().trim().min(3).max(600);
+export const postTextSchema = z.string().trim().min(3).max(600).refine(noNul);
 const post = {
   id: z.uuid(),
   text: z.string(),
@@ -118,12 +125,12 @@ export const errorReportKindSchema = z.enum(['answer', 'translation', 'audio', '
 export const errorReportRequestSchema = z.strictObject({
   id: z.uuid(),
   course: courseIdSchema,
-  lessonId: text.max(80),
+  lessonId: storedId,
   lessonVersion: z.string().regex(/^[0-9a-f]{64}$/),
   /** Ausente quando o aviso é da lição inteira. */
-  stepId: text.max(80).optional(),
+  stepId: storedId.optional(),
   kind: errorReportKindSchema,
-  note: z.string().trim().max(500).optional(),
+  note: z.string().trim().max(500).refine(noNul).optional(),
 });
 
 /** Painel: só para o papel `admin`. */
