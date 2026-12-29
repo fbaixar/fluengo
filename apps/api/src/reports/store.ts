@@ -10,6 +10,7 @@ import type { Catalog } from '../catalog.ts';
 import type { Orm } from '../db/client.ts';
 import { errorReports, postReports, posts } from '../db/schema.ts';
 import { HttpError } from '../errors.ts';
+import { lockPosts } from '../questions/locks.ts';
 
 export const errorReportRetentionDays = 180;
 const queueLimit = 200;
@@ -137,7 +138,10 @@ export function createReports(db: Orm, catalog: Catalog, now: () => Date) {
     async moderatePost(id: string, createdAt: Date, action: 'keep' | 'remove') {
       const read = and(eq(posts.id, id), eq(posts.createdAt, createdAt));
       if (action === 'remove') {
-        const gone = await db.delete(posts).where(read).returning({ id: posts.id });
+        const gone = await db.transaction(async (tx) => {
+          await lockPosts(tx);
+          return tx.delete(posts).where(read).returning({ id: posts.id });
+        });
         if (gone.length === 0) throw new HttpError('NOT_FOUND');
         return;
       }

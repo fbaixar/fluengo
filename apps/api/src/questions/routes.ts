@@ -65,14 +65,14 @@ export function questionRoutes(
 
   app.delete<{ Params: { postId: string } }>(apiRoutes.deletePost.path, async (request, reply) => {
     const user = await writer(request);
-    await questions.deletePost(user, idParam(request.params.postId));
+    await questions.deletePost(user.id, idParam(request.params.postId));
     return reply.code(204).send();
   });
 
   app.post<{ Params: { postId: string } }>(apiRoutes.reportPost.path, async (request, reply) => {
     const user = await writer(request);
     const { reason } = parseBody(apiRoutes.reportPost.request, request.body);
-    await questions.reportPost(user, idParam(request.params.postId), reason);
+    await questions.reportPost(user.id, idParam(request.params.postId), reason);
     return reply.code(204).send();
   });
 }
