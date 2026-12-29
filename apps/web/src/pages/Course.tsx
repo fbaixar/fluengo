@@ -75,7 +75,10 @@ function Trail({
 
   if (detail.units.length === 0) return <Title>{copy().aindaNaoHaLicoesNesteCurso}</Title>;
   const lessons = detail.units.flatMap((unit) => unit.lessons);
-  const doubtLesson = lessons.find((item) => item.id === interrupted) ?? lessons[0];
+  const doubtLesson =
+    lessons.find((item) => item.id === interrupted) ??
+    lessons.find((item) => !done.includes(item.id)) ??
+    lessons.at(-1);
   return (
     <>
       <ForestMap

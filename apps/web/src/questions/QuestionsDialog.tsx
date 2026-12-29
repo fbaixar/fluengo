@@ -20,6 +20,33 @@ type Attempt = <T>(
 
 const reasons: PostReportReason[] = ['offensive', 'personal-data', 'spam', 'wrong', 'other'];
 
+const draftPrefix = 'fluengo.questions.draft.v1';
+function draftKey(owner: string, kind: 'question' | 'answer', target: string) {
+  return `${draftPrefix}.${encodeURIComponent(owner)}.${kind}.${encodeURIComponent(target)}`;
+}
+function readDraft(key: string) {
+  try {
+    return sessionStorage.getItem(key) ?? '';
+  } catch {
+    return '';
+  }
+}
+function saveDraft(key: string, value: string) {
+  try {
+    if (value) sessionStorage.setItem(key, value);
+    else sessionStorage.removeItem(key);
+  } catch {
+    // Sem armazenamento, o rascunho fica só enquanto a tela estiver aberta.
+  }
+}
+function clearDraft(key: string) {
+  try {
+    sessionStorage.removeItem(key);
+  } catch {
+    // Nada a limpar.
+  }
+}
+
 function reasonLabel(reason: PostReportReason) {
   const text = copy();
   switch (reason) {
@@ -56,6 +83,8 @@ function TextForm<T>({
   attempt,
   action,
   onSuccess,
+  draftKey,
+  focusOnMount = false,
 }: {
   label: string;
   submitLabel: string;
@@ -64,15 +93,22 @@ function TextForm<T>({
   attempt: Attempt;
   action: (body: { id: string; text: string }) => Promise<T>;
   onSuccess: (value: T) => void;
+  draftKey: string;
+  focusOnMount?: boolean;
 }) {
-  const [draft, setDraft] = useState('');
+  const [draft, setDraft] = useState(() => readDraft(draftKey));
   const [error, setError] = useState('');
   const [sending, setSending] = useState(false);
   const idRef = useRef<string | null>(null);
   const triedRef = useRef<string | null>(null);
+  const fieldRef = useRef<HTMLTextAreaElement>(null);
   const fieldId = useId();
   const hintId = useId();
   const countId = useId();
+
+  useEffect(() => {
+    if (focusOnMount) fieldRef.current?.focus();
+  }, [focusOnMount]);
 
   async function submit(event: FormEvent) {
     event.preventDefault();
@@ -92,6 +128,7 @@ function TextForm<T>({
     if (!result.ok) return;
     idRef.current = null;
     triedRef.current = null;
+    clearDraft(draftKey);
     setDraft('');
     onSuccess(result.value);
   }
@@ -100,14 +137,17 @@ function TextForm<T>({
     <form className="q-form" onSubmit={submit}>
       <label htmlFor={fieldId}>{label}</label>
       <textarea
+        ref={fieldRef}
         id={fieldId}
         maxLength={600}
         rows={3}
         value={draft}
+        disabled={sending}
         aria-describedby={`${hintId} ${countId}`}
         onChange={(event) => {
           const value = event.target.value.slice(0, 600);
           setDraft(value);
+          saveDraft(draftKey, value);
           setError('');
           if (triedRef.current !== null && value.trim() !== triedRef.current) {
             idRef.current = null;
@@ -158,6 +198,20 @@ function PostControls({
   const [deleteError, setDeleteError] = useState('');
   const [busy, setBusy] = useState(false);
   const reasonName = useId();
+  const reportButton = useRef<HTMLButtonElement>(null);
+  const firstReason = useRef<HTMLInputElement>(null);
+  const returnFocus = useRef(false);
+
+  useEffect(() => {
+    if (reporting) firstReason.current?.focus();
+  }, [reporting]);
+
+  useEffect(() => {
+    if (!reporting && returnFocus.current) {
+      returnFocus.current = false;
+      reportButton.current?.focus();
+    }
+  }, [reporting]);
 
   async function remove() {
     if (busy) return;
@@ -186,6 +240,7 @@ function PostControls({
     );
     setBusy(false);
     if (!result.ok) return;
+    returnFocus.current = true;
     setReporting(false);
     setReason('');
     onStatus(copy().denunciaEnviada);
@@ -221,9 +276,10 @@ function PostControls({
         <form className="q-report" onSubmit={report}>
           <fieldset className="q-fieldset">
             <legend>{copy().motivo}</legend>
-            {reasons.map((item) => (
+            {reasons.map((item, index) => (
               <label className="q-option" key={item}>
                 <input
+                  ref={index === 0 ? firstReason : undefined}
                   type="radio"
                   name={reasonName}
                   value={item}
@@ -243,6 +299,7 @@ function PostControls({
               type="button"
               className="link"
               onClick={() => {
+                returnFocus.current = true;
                 setReporting(false);
                 setReportError('');
               }}
@@ -263,7 +320,12 @@ function PostControls({
     <div className="q-actions">
       {deleteError && <p role="alert">{deleteError}</p>}
       {!post.mine && (
-        <button type="button" className="link" onClick={() => setReporting(true)}>
+        <button
+          ref={reportButton}
+          type="button"
+          className="link"
+          onClick={() => setReporting(true)}
+        >
           {copy().denunciar}
         </button>
       )}
@@ -346,12 +408,23 @@ function QuestionCard({
   question: QuestionPost;
   owner: string;
   attempt: Attempt;
-  onQuestion: (question: QuestionPost) => void;
+  onQuestion: (change: (question: QuestionPost) => QuestionPost) => void;
   onDeleted: () => void;
   onStatus: (message: string) => void;
 }) {
   const [replying, setReplying] = useState(false);
   const titleId = useId();
+  const replyButton = useRef<HTMLButtonElement>(null);
+  const returnFocus = useRef(false);
+  const answerDraftKey = draftKey(owner, 'answer', question.id);
+
+  useEffect(() => {
+    if (!replying && returnFocus.current) {
+      returnFocus.current = false;
+      replyButton.current?.focus();
+    }
+  }, [replying]);
+
   return (
     <li className="q-item" aria-labelledby={titleId}>
       <div className="q-head">
@@ -381,16 +454,16 @@ function QuestionCard({
               owner={owner}
               attempt={attempt}
               onHelped={(helped) =>
-                onQuestion({
-                  ...question,
-                  answers: question.answers.map((item) => (item.id === helped.id ? helped : item)),
-                })
+                onQuestion((current) => ({
+                  ...current,
+                  answers: current.answers.map((item) => (item.id === helped.id ? helped : item)),
+                }))
               }
               onDeleted={() =>
-                onQuestion({
-                  ...question,
-                  answers: question.answers.filter((item) => item.id !== answer.id),
-                })
+                onQuestion((current) => ({
+                  ...current,
+                  answers: current.answers.filter((item) => item.id !== answer.id),
+                }))
               }
               onStatus={onStatus}
             />
@@ -398,20 +471,32 @@ function QuestionCard({
         </ul>
         {replying ? (
           <TextForm
+            key={answerDraftKey}
+            draftKey={answerDraftKey}
+            focusOnMount
             label={copy().suaResposta}
             submitLabel={copy().enviarResposta}
             cancelLabel={copy().cancelar}
-            onCancel={() => setReplying(false)}
+            onCancel={() => {
+              returnFocus.current = true;
+              setReplying(false);
+            }}
             attempt={attempt}
             action={(body) => communityApi.reply(question.id, body, owner)}
             onSuccess={(answer) => {
-              onQuestion({ ...question, answers: [...question.answers, answer] });
+              onQuestion((current) => ({ ...current, answers: [...current.answers, answer] }));
+              returnFocus.current = true;
               setReplying(false);
               onStatus(copy().respostaPublicada);
             }}
           />
         ) : (
-          <button type="button" className="link" onClick={() => setReplying(true)}>
+          <button
+            ref={replyButton}
+            type="button"
+            className="link"
+            onClick={() => setReplying(true)}
+          >
             {copy().responder}
           </button>
         )}
@@ -493,7 +578,7 @@ export function QuestionsDialog({
   const headingId = useId();
   const [questions, setQuestions] = useState<QuestionPost[]>([]);
   const [more, setMore] = useState(false);
-  const [state, setState] = useState<'loading' | 'ready' | 'failed'>('loading');
+  const [state, setState] = useState<'loading' | 'ready' | 'failed' | 'auth'>('loading');
   const [reload, setReload] = useState(0);
   const [loadingMore, setLoadingMore] = useState(false);
   const [moreError, setMoreError] = useState('');
@@ -511,8 +596,11 @@ export function QuestionsDialog({
         setMore(data.more);
         setState('ready');
       },
-      () => {
-        if (live) setState('failed');
+      (error) => {
+        if (!live) return;
+        setState(
+          error instanceof ApiFailure && error.code === 'UNAUTHENTICATED' ? 'auth' : 'failed',
+        );
       },
     );
     return () => {
@@ -577,18 +665,30 @@ export function QuestionsDialog({
       </div>
       <p className="q-xp">{copy().quemAjudaGanhaXp}</p>
       {status && <p role="status">{status}</p>}
-      <div className="q-ask">
-        <TextForm
-          label={copy().suaDuvida}
-          submitLabel={copy().perguntar}
-          attempt={attempt}
-          action={(body) => communityApi.askQuestion(lessonId, body, source.owner)}
-          onSuccess={(created) => {
-            setQuestions((list) => [created, ...list.filter((item) => item.id !== created.id)]);
-            setStatus(copy().duvidaPublicada);
-          }}
-        />
-      </div>
+      {state === 'auth' ? (
+        <div className="q-auth">
+          <h3>{copy().semContaTitulo}</h3>
+          <p>{copy().semContaTexto}</p>
+          <button type="button" className="btn primary" onClick={goLogin}>
+            {copy().entrar}
+          </button>
+        </div>
+      ) : (
+        <div className="q-ask">
+          <TextForm
+            key={draftKey(source.owner, 'question', lessonId)}
+            draftKey={draftKey(source.owner, 'question', lessonId)}
+            label={copy().suaDuvida}
+            submitLabel={copy().perguntar}
+            attempt={attempt}
+            action={(body) => communityApi.askQuestion(lessonId, body, source.owner)}
+            onSuccess={(created) => {
+              setQuestions((list) => [created, ...list.filter((item) => item.id !== created.id)]);
+              setStatus(copy().duvidaPublicada);
+            }}
+          />
+        </div>
+      )}
       {state === 'loading' && <p role="status">{copy().carregando}</p>}
       {state === 'failed' && (
         <div role="alert">
@@ -609,8 +709,10 @@ export function QuestionsDialog({
                 question={question}
                 owner={source.owner}
                 attempt={attempt}
-                onQuestion={(next) =>
-                  setQuestions((list) => list.map((item) => (item.id === next.id ? next : item)))
+                onQuestion={(change) =>
+                  setQuestions((list) =>
+                    list.map((item) => (item.id === question.id ? change(item) : item)),
+                  )
                 }
                 onDeleted={() =>
                   setQuestions((list) => list.filter((item) => item.id !== question.id))

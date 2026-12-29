@@ -55,6 +55,10 @@ const pt = {
   comunidadeAtivada: 'Agora você participa da comunidade. Envie de novo.',
   comunidadeErro: 'Não foi possível ativar a participação agora. Tente de novo.',
   salvando: 'Salvando…',
+  semContaTitulo: 'Entre para ver as dúvidas',
+  semContaTexto:
+    'As dúvidas são para quem tem conta no Fluengo. Entre ou crie uma conta para ler e perguntar.',
+  entrar: 'Entrar',
 };
 
 const es: typeof pt = {
@@ -112,6 +116,10 @@ const es: typeof pt = {
   comunidadeAtivada: 'Ahora participas en la comunidad. Envía de nuevo.',
   comunidadeErro: 'No pudimos activar tu participación ahora. Inténtalo de nuevo.',
   salvando: 'Guardando…',
+  semContaTitulo: 'Inicia sesión para ver las dudas',
+  semContaTexto:
+    'Las dudas son para quienes tienen cuenta en Fluengo. Inicia sesión o crea una cuenta para leer y preguntar.',
+  entrar: 'Iniciar sesión',
 };
 
 export const copy = () => (uiLocale() === 'es-CO' ? es : pt);

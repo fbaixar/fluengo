@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import type { AnswerPost, Person, ProfileResponse, QuestionPost } from '@fluengo/contracts';
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SessionProvider } from '../data/session.tsx';
@@ -53,6 +53,14 @@ const makeQuestion = (id: string, overrides: Partial<QuestionPost> = {}): Questi
 const failure = (code: string, message: string, status = 400) =>
   Response.json({ error: { code, message } }, { status });
 
+function deferred<T>() {
+  let resolve!: (value: T) => void;
+  const promise = new Promise<T>((done) => {
+    resolve = done;
+  });
+  return { promise, resolve };
+}
+
 let calls: Call[];
 let handler: Handler;
 
@@ -60,6 +68,7 @@ beforeEach(() => {
   calls = [];
   handler = () => new Response(null, { status: 204 });
   localStorage.clear();
+  sessionStorage.clear();
   localStorage.setItem('fluengo.language', 'pt-BR');
   localStorage.setItem('fluengo.user', 'u1');
   vi.stubGlobal(
@@ -77,7 +86,9 @@ beforeEach(() => {
       };
       calls.push(call);
       if (path === '/session')
-        return Response.json({ user: { id: 'u1', email: 'voce@example.com', role: 'user' } });
+        return Response.json({
+          user: { id: localStorage.getItem('fluengo.user') ?? 'u1', email: 'voce@example.com', role: 'user' },
+        });
       if (path === '/device/registration')
         return Response.json({
           deviceId: '55555555-5555-4555-8555-555555555555',
@@ -94,7 +105,10 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-function renderDialog() {
+function renderDialog({
+  lessonId = 'lesson-1',
+  lessonTitle = 'Oi e tchau',
+}: { lessonId?: string; lessonTitle?: string } = {}) {
   const onClose = vi.fn();
   const view = render(
     <MemoryRouter initialEntries={['/curso/en']}>
@@ -103,7 +117,7 @@ function renderDialog() {
           <Route
             path="/curso/en"
             element={
-              <QuestionsDialog lessonId="lesson-1" lessonTitle="Oi e tchau" onClose={onClose} />
+              <QuestionsDialog lessonId={lessonId} lessonTitle={lessonTitle} onClose={onClose} />
             }
           />
           <Route path="/entrar" element={<p>Pagina de entrar</p>} />
@@ -236,7 +250,7 @@ describe('dúvidas da lição', () => {
         return failure('UNAUTHENTICATED', 'Entre na sua conta para continuar.', 401);
       return new Response(null, { status: 204 });
     };
-    const { onClose } = renderDialog();
+    const { onClose, unmount } = renderDialog();
     await screen.findByText('Ainda não há dúvidas desta lição. Faça a primeira pergunta.');
     fireEvent.change(screen.getByLabelText('Sua dúvida'), {
       target: { value: 'Como responder esta lição?' },
@@ -244,6 +258,11 @@ describe('dúvidas da lição', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Perguntar' }));
     expect(await screen.findByText('Pagina de entrar')).toBeTruthy();
     expect(onClose).toHaveBeenCalled();
+    unmount();
+    renderDialog();
+    expect(
+      (await screen.findByLabelText('Sua dúvida') as HTMLTextAreaElement).value,
+    ).toBe('Como responder esta lição?');
   });
 
   it('Me ajudou só aparece para quem perguntou, em resposta de outra pessoa, e vira Ajudou', async () => {
@@ -355,5 +374,240 @@ describe('dúvidas da lição', () => {
     broken = false;
     fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }));
     expect(await screen.findByText('Como se diz bom dia?')).toBeTruthy();
+  });
+
+  it('UNAUTHENTICATED ao carregar mostra o convite para entrar no lugar do formulário e da falha', async () => {
+    handler = (call) => {
+      if (call.path === '/lessons/lesson-1/questions' && call.method === 'GET')
+        return failure('UNAUTHENTICATED', 'Entre na sua conta para continuar.', 401);
+      return new Response(null, { status: 204 });
+    };
+    const { onClose } = renderDialog();
+    expect(await screen.findByText('Entre para ver as dúvidas')).toBeTruthy();
+    expect(
+      screen.getByText(
+        'As dúvidas são para quem tem conta no Fluengo. Entre ou crie uma conta para ler e perguntar.',
+      ),
+    ).toBeTruthy();
+    expect(screen.queryByLabelText('Sua dúvida')).toBeNull();
+    expect(screen.queryByText('Não foi possível carregar as dúvidas agora.')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Tentar de novo' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Entrar' }));
+    expect(await screen.findByText('Pagina de entrar')).toBeTruthy();
+    expect(onClose).toHaveBeenCalled();
+  });
+
+  it('trava a dúvida durante o envio, não apaga o texto novo e limpa o rascunho ao publicar', async () => {
+    const pending = deferred<Response>();
+    handler = (call) => {
+      if (call.path.endsWith('/questions') && call.method === 'GET')
+        return Response.json({ questions: [], more: false });
+      if (call.path === '/lessons/lesson-1/questions' && call.method === 'POST')
+        return pending.promise;
+      return new Response(null, { status: 204 });
+    };
+    const first = renderDialog();
+    await screen.findByText('Ainda não há dúvidas desta lição. Faça a primeira pergunta.');
+    const box = screen.getByLabelText('Sua dúvida') as HTMLTextAreaElement;
+    fireEvent.change(box, { target: { value: 'Primeira dúvida' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Perguntar' }));
+    expect(screen.getByRole('button', { name: 'Enviando…' })).toBeTruthy();
+    expect(box.disabled).toBe(true);
+    await act(async () => {
+      pending.resolve(Response.json(makeQuestion(Q1, { text: 'Primeira dúvida', mine: true })));
+    });
+    expect(await screen.findByText('Dúvida publicada.')).toBeTruthy();
+    expect(box.value).toBe('');
+    first.unmount();
+    renderDialog();
+    expect((screen.getByLabelText('Sua dúvida') as HTMLTextAreaElement).value).toBe('');
+  });
+
+  it('trava a resposta durante o envio e não apaga o que foi digitado depois', async () => {
+    const pending = deferred<Response>();
+    handler = (call) => {
+      if (call.path === '/lessons/lesson-1/questions' && call.method === 'GET')
+        return Response.json({ questions: [makeQuestion(Q1)], more: false });
+      if (call.path === `/questions/${Q1}/answers` && call.method === 'POST')
+        return pending.promise;
+      return new Response(null, { status: 204 });
+    };
+    renderDialog();
+    await screen.findByText('Como se diz bom dia?');
+    fireEvent.click(screen.getByRole('button', { name: 'Responder' }));
+    const box = screen.getByLabelText('Sua resposta') as HTMLTextAreaElement;
+    fireEvent.change(box, { target: { value: 'Minha resposta' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Enviar resposta' }));
+    expect(screen.getByRole('button', { name: 'Enviando…' })).toBeTruthy();
+    expect(box.disabled).toBe(true);
+    await act(async () => {
+      pending.resolve(Response.json(makeAnswer(A1, { text: 'Minha resposta', mine: true })));
+    });
+    expect(await screen.findByText('Resposta publicada.')).toBeTruthy();
+    expect(screen.queryByLabelText('Sua resposta')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Responder' }));
+    expect((screen.getByLabelText('Sua resposta') as HTMLTextAreaElement).value).toBe('');
+  });
+
+  it('guarda o rascunho da dúvida por lição e por conta e restaura ao reabrir', async () => {
+    handler = (call) => {
+      if (call.path.endsWith('/questions') && call.method === 'GET')
+        return Response.json({ questions: [], more: false });
+      return new Response(null, { status: 204 });
+    };
+    const first = renderDialog();
+    await screen.findByText('Ainda não há dúvidas desta lição. Faça a primeira pergunta.');
+    fireEvent.change(screen.getByLabelText('Sua dúvida'), {
+      target: { value: 'Rascunho da lição um' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Fechar' }));
+    first.unmount();
+    const otherLesson = renderDialog({ lessonId: 'lesson-2' });
+    expect((await screen.findByLabelText('Sua dúvida') as HTMLTextAreaElement).value).toBe('');
+    otherLesson.unmount();
+    const reopened = renderDialog();
+    expect((await screen.findByLabelText('Sua dúvida') as HTMLTextAreaElement).value).toBe(
+      'Rascunho da lição um',
+    );
+    reopened.unmount();
+    localStorage.setItem('fluengo.user', 'u2');
+    renderDialog();
+    expect((await screen.findByLabelText('Sua dúvida') as HTMLTextAreaElement).value).toBe('');
+  });
+
+  it('guarda o rascunho de cada resposta por dúvida, sobrevive ao Esc e limpa ao enviar', async () => {
+    handler = (call) => {
+      if (call.path === '/lessons/lesson-1/questions' && call.method === 'GET')
+        return Response.json({
+          questions: [makeQuestion(Q1), makeQuestion(Q2, { text: 'E boa noite?' })],
+          more: false,
+        });
+      if (call.path === `/questions/${Q1}/answers` && call.method === 'POST') {
+        const body = call.body as { id: string; text: string };
+        return Response.json(makeAnswer(body.id, { text: body.text, mine: true }));
+      }
+      return new Response(null, { status: 204 });
+    };
+    const cardOf = (text: string) => screen.getByText(text).closest('li') as HTMLElement;
+    const first = renderDialog();
+    await screen.findByText('Como se diz bom dia?');
+    fireEvent.click(within(cardOf('Como se diz bom dia?')).getByRole('button', { name: 'Responder' }));
+    fireEvent.change(screen.getByLabelText('Sua resposta'), {
+      target: { value: 'Resposta guardada' },
+    });
+    fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
+    first.unmount();
+    const second = renderDialog();
+    await screen.findByText('Como se diz bom dia?');
+    fireEvent.click(within(cardOf('E boa noite?')).getByRole('button', { name: 'Responder' }));
+    expect((screen.getByLabelText('Sua resposta') as HTMLTextAreaElement).value).toBe('');
+    fireEvent.click(screen.getByRole('button', { name: 'Cancelar' }));
+    fireEvent.click(within(cardOf('Como se diz bom dia?')).getByRole('button', { name: 'Responder' }));
+    expect((screen.getByLabelText('Sua resposta') as HTMLTextAreaElement).value).toBe(
+      'Resposta guardada',
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Enviar resposta' }));
+    expect(await screen.findByText('Resposta publicada.')).toBeTruthy();
+    second.unmount();
+    const third = renderDialog();
+    await screen.findByText('Como se diz bom dia?');
+    fireEvent.click(within(cardOf('Como se diz bom dia?')).getByRole('button', { name: 'Responder' }));
+    expect((screen.getByLabelText('Sua resposta') as HTMLTextAreaElement).value).toBe('');
+    third.unmount();
+  });
+
+  it('marcar duas respostas como úteis em sequência mantém as duas', async () => {
+    const firstHelp = deferred<Response>();
+    const secondHelp = deferred<Response>();
+    const other1 = makeAnswer(A1);
+    const other2 = makeAnswer(A2, { text: 'Good evening!' });
+    const question = makeQuestion(Q1, { mine: true, answers: [other1, other2] });
+    handler = (call) => {
+      if (call.path === '/lessons/lesson-1/questions' && call.method === 'GET')
+        return Response.json({ questions: [question], more: false });
+      if (call.path === `/answers/${A1}/helped`) return firstHelp.promise;
+      if (call.path === `/answers/${A2}/helped`) return secondHelp.promise;
+      return new Response(null, { status: 204 });
+    };
+    renderDialog();
+    await screen.findByText('Como se diz bom dia?');
+    const buttons = screen.getAllByRole('button', { name: 'Me ajudou' });
+    fireEvent.click(buttons[0]!);
+    fireEvent.click(buttons[1]!);
+    await waitFor(() =>
+      expect(calls.filter((call) => call.path.endsWith('/helped'))).toHaveLength(2),
+    );
+    await act(async () => {
+      firstHelp.resolve(Response.json({ answer: { ...other1, helped: true } }));
+    });
+    await act(async () => {
+      secondHelp.resolve(Response.json({ answer: { ...other2, helped: true } }));
+    });
+    await waitFor(() => expect(screen.getAllByText('Ajudou')).toHaveLength(2));
+    expect(screen.queryByRole('button', { name: 'Me ajudou' })).toBeNull();
+  });
+
+  it('apagar uma resposta enquanto outra é marcada não traz a apagada de volta', async () => {
+    const pendingHelp = deferred<Response>();
+    const deleted = makeAnswer(A1, { mine: true, text: 'Será apagada.' });
+    const helped = makeAnswer(A2, { text: 'Continua aqui.' });
+    const question = makeQuestion(Q1, { mine: true, answers: [deleted, helped] });
+    handler = (call) => {
+      if (call.path === '/lessons/lesson-1/questions' && call.method === 'GET')
+        return Response.json({ questions: [question], more: false });
+      if (call.path === `/answers/${A2}/helped`) return pendingHelp.promise;
+      return new Response(null, { status: 204 });
+    };
+    renderDialog();
+    await screen.findByText('Como se diz bom dia?');
+    fireEvent.click(screen.getByRole('button', { name: 'Me ajudou' }));
+    const card = screen.getByText('Será apagada.').closest('li') as HTMLElement;
+    fireEvent.click(within(card).getByRole('button', { name: 'Apagar' }));
+    fireEvent.click(within(card).getByRole('button', { name: 'Apagar' }));
+    expect(await screen.findByText('Resposta apagada.')).toBeTruthy();
+    expect(screen.queryByText('Será apagada.')).toBeNull();
+    await act(async () => {
+      pendingHelp.resolve(Response.json({ answer: { ...helped, helped: true } }));
+    });
+    expect(await screen.findByText('Ajudou')).toBeTruthy();
+    expect(screen.queryByText('Será apagada.')).toBeNull();
+  });
+
+  it('Responder leva o foco ao campo e cancelar devolve o foco ao botão', async () => {
+    handler = (call) => {
+      if (call.path === '/lessons/lesson-1/questions' && call.method === 'GET')
+        return Response.json({ questions: [makeQuestion(Q1)], more: false });
+      return new Response(null, { status: 204 });
+    };
+    renderDialog();
+    await screen.findByText('Como se diz bom dia?');
+    const open = screen.getByRole('button', { name: 'Responder' });
+    open.focus();
+    fireEvent.click(open);
+    const box = screen.getByLabelText('Sua resposta');
+    await waitFor(() => expect(document.activeElement).toBe(box));
+    fireEvent.click(screen.getByRole('button', { name: 'Cancelar' }));
+    await waitFor(() =>
+      expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Responder' })),
+    );
+  });
+
+  it('Denunciar leva o foco ao primeiro motivo e cancelar devolve o foco ao botão', async () => {
+    handler = (call) => {
+      if (call.path === '/lessons/lesson-1/questions' && call.method === 'GET')
+        return Response.json({ questions: [makeQuestion(Q1)], more: false });
+      return new Response(null, { status: 204 });
+    };
+    renderDialog();
+    await screen.findByText('Como se diz bom dia?');
+    const open = screen.getByRole('button', { name: 'Denunciar' });
+    open.focus();
+    fireEvent.click(open);
+    const firstReason = screen.getByLabelText('Ofensiva');
+    await waitFor(() => expect(document.activeElement).toBe(firstReason));
+    fireEvent.click(screen.getByRole('button', { name: 'Cancelar' }));
+    await waitFor(() =>
+      expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Denunciar' })),
+    );
   });
 });

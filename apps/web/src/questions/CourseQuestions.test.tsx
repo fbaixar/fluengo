@@ -29,7 +29,7 @@ beforeEach(() => {
     'fetch',
     vi.fn(async (url: string, init?: RequestInit) => {
       const path = new URL(url, 'http://site').pathname.replace(/^\/api/, '');
-      if (path === `/lessons/${lesson.id}/questions`) {
+      if (/^\/lessons\/[^/]+\/questions$/.test(path)) {
         questionsCalls.push(url);
         return Response.json({ questions: [], more: false });
       }
@@ -70,5 +70,39 @@ describe('dúvidas a partir da trilha', () => {
     expect(screen.queryByRole('dialog', { name: 'Dúvidas da lição' })).toBeNull();
     expect(guestStore.lessons(null).session(lesson.id)).toMatchObject({ lessonId: lesson.id });
     expect(screen.getByRole('button', { name: /Atual · Continuar/ })).toBeTruthy();
+  });
+
+  it('sem lição interrompida, abre as dúvidas da primeira lição não concluída', async () => {
+    const second = courseDetail.units[0]!.lessons[1]!;
+    guestStore.lessons(null).clearSession(lesson.id);
+    server = progressServer({ completed: { en: [lesson.id] } });
+    render(
+      <MemoryRouter initialEntries={['/curso/en']}>
+        <App />
+      </MemoryRouter>,
+    );
+    fireEvent.click(await screen.findByRole('button', { name: 'Dúvidas da lição' }));
+    expect(
+      await screen.findByText('Ainda não há dúvidas desta lição. Faça a primeira pergunta.'),
+    ).toBeTruthy();
+    expect(questionsCalls).toContain(`/api/lessons/${second.id}/questions`);
+    expect(questionsCalls).not.toContain(`/api/lessons/${lesson.id}/questions`);
+  });
+
+  it('com todas as lições concluídas, abre as dúvidas da última lição', async () => {
+    const second = courseDetail.units[0]!.lessons[1]!;
+    guestStore.lessons(null).clearSession(lesson.id);
+    server = progressServer({ completed: { en: [lesson.id, second.id] } });
+    render(
+      <MemoryRouter initialEntries={['/curso/en']}>
+        <App />
+      </MemoryRouter>,
+    );
+    fireEvent.click(await screen.findByRole('button', { name: 'Dúvidas da lição' }));
+    expect(
+      await screen.findByText('Ainda não há dúvidas desta lição. Faça a primeira pergunta.'),
+    ).toBeTruthy();
+    expect(questionsCalls).toContain(`/api/lessons/${second.id}/questions`);
+    expect(questionsCalls).not.toContain(`/api/lessons/${lesson.id}/questions`);
   });
 });
