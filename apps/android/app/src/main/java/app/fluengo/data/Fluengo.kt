@@ -1,6 +1,9 @@
 // Quem está usando, o que já foi feito e o que falta enviar. Sem tela e sem classes do Android.
 package app.fluengo.data
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import app.fluengo.domain.GuestLesson
 import app.fluengo.domain.Session
 import app.fluengo.domain.lessonXp
@@ -62,8 +65,9 @@ class Fluengo(
         get() = store.get("account.email")
         private set(value) = store.put("account.email", value)
 
-    // Lido do Keystore uma vez: decifrar custa caro na linha principal.
-    private var cached: Lazy<String?> = lazy { vault.get("session.token") }
+    // Lido do Keystore uma vez: decifrar custa caro na linha principal. Observado: a tela aberta
+    // percebe quando a sessão vence.
+    private var cached: Lazy<String?> by mutableStateOf(lazy { vault.get("session.token") })
 
     var token: String?
         get() = cached.value
@@ -71,6 +75,10 @@ class Fluengo(
             vault.put("session.token", value)
             cached = lazyOf(value)
         }
+
+    init {
+        api.refused = ::expire
+    }
 
     val signedIn get() = token != null
 
@@ -160,11 +168,17 @@ class Fluengo(
 
     fun pending() = queue(owner).size
 
+    /** Respostas da revisão que ainda não subiram, guardadas em nome de quem respondeu. */
+    fun reviewOutbox(who: String = owner) = ReviewOutbox(store, who)
+
+    /** Histórias abertas e lidas, por dono. */
+    fun storyMarks() = StoryMarks(store)
+
     /** `true` quando não sobrou nada desta conta para enviar. */
     suspend fun flush(): Boolean = sending.withLock {
         while (true) {
             val account = userId ?: return@withLock false
-            val sent = token ?: return@withLock false
+            if (!signedIn) return@withLock false
             val waiting = queue(account)
             if (waiting.isEmpty()) return@withLock true
             val guest = waiting.first().second.guest
@@ -178,7 +192,6 @@ class Fluengo(
                 api.sync(account, request)
             } catch (e: ApiException) {
                 // A fila fica: o mesmo eventId vai de novo, e o servidor não conta duas vezes.
-                if (e.code == "UNAUTHENTICATED") expire(sent)
                 return@withLock false
             }
             if (results.isEmpty()) return@withLock false
@@ -222,8 +235,64 @@ class Fluengo(
 
     suspend fun requestCode(email: String) = api.requestCode(email).requestId
 
-    suspend fun confirm(requestId: String, email: String, code: String, password: String) =
+    suspend fun requestPasswordReset(email: String) = api.requestPasswordReset(email, knownDevice).requestId
+
+    suspend fun confirmPasswordReset(requestId: String, email: String, code: String, password: String) =
+        adopt(api.confirmPasswordReset(requestId, email, code, password, knownDevice))
+
+    suspend fun confirm(
+        requestId: String,
+        email: String,
+        code: String,
+        password: String,
+        country: String? = null,
+        community: Boolean = false,
+    ) {
         adopt(api.confirm(requestId, email, code, password))
+        // O perfil público nasce aqui; se falhar, a conta continua valendo e o Perfil oferece de novo.
+        try {
+            api.setProfile(owner, country, community)
+        } catch (e: ApiException) {
+            // A conta já está criada no aparelho; a configuração fica para a tela de Comunidade.
+        }
+    }
+
+    suspend fun changePassword(currentPassword: String, newPassword: String) {
+        api.changePassword(owner, currentPassword, newPassword)
+        // O servidor apaga os aparelhos conhecidos desta conta.
+        device.knownDevice = null
+    }
+
+    suspend fun logoutAll() {
+        api.logoutAll(owner)
+        forgetSession()
+        device.knownDevice = null
+    }
+
+    suspend fun accountDevices(): List<AccountDevice> = api.accountDevices()
+
+    suspend fun disconnectDevice(target: AccountDevice) {
+        api.disconnectDevice(owner, target.id)
+        if (target.current) forgetSession()
+    }
+
+    suspend fun exportAccount(): String = api.exportAccount(owner)
+
+    /** Apaga a conta no servidor e, no aparelho, tudo o que estava guardado em nome dela. */
+    suspend fun deleteAccount(password: String) {
+        api.deleteAccount(owner, password)
+        val account = userId
+        token = null
+        val changes = mutableMapOf<String, String?>("account.id" to null, "account.email" to null)
+        if (account != null) {
+            for (prefix in listOf("queue.$account.", "lesson.$account.", "speech.$account.", "stories.$account.")) {
+                for (key in store.keys(prefix)) changes[key] = null
+            }
+        }
+        store.commit(changes)
+        device.knownDevice = null
+        device.registrationToken = null
+    }
 
     /** O que foi feito sem conta passa a ser desta, uma vez só e numa gravação só. */
     private fun adopt(response: SessionResponse) {

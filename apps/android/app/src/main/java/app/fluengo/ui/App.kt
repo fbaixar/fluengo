@@ -156,8 +156,11 @@ private fun LessonRoute(
     content: LessonResponse,
     exit: () -> Unit,
     account: () -> Unit,
+    questions: () -> Unit,
 ) {
     val model = viewModel(key = content.version) { LessonModel(app, course.id, content) }
+    var reporting by rememberSaveable { mutableStateOf(false) }
+    var reportStep by rememberSaveable { mutableStateOf<String?>(null) }
     // Outra conta no aparelho: esta execução não grava mais nada, então volta para a trilha.
     LaunchedEffect(app.owner) { if (model.owner != app.owner) exit() }
     val context = LocalContext.current
@@ -249,8 +252,23 @@ private fun LessonRoute(
             },
             listen = { text, done -> voice.speak(text, course.locale, done) },
             account = account,
+            questions = questions,
+            report = { stepId ->
+                reportStep = stepId
+                reporting = true
+            },
         ),
     )
+    if (reporting) {
+        ErrorReportDialog(
+            app = app,
+            courseId = course.id,
+            lessonId = lesson.id,
+            lessonVersion = content.version,
+            stepId = reportStep,
+            onClose = { reporting = false },
+        )
+    }
     }
 }
 
@@ -258,9 +276,11 @@ private fun LessonRoute(
 private fun AccountRoute(app: Fluengo, extra: @Composable () -> Unit, back: () -> Unit) {
     // O pedido de código sobrevive à troca de tema ou rotação; senha e código, não.
     var request by rememberSaveable { mutableStateOf<String?>(null) }
+    var resetRequest by rememberSaveable { mutableStateOf<String?>(null) }
     fun signed(requestId: String? = null) = AccountUi(
         email = app.email.takeIf { app.signedIn },
         requestId = requestId,
+        resetId = resetRequest,
         expired = app.expired,
         known = app.email,
     )
@@ -307,12 +327,35 @@ private fun AccountRoute(app: Fluengo, extra: @Composable () -> Unit, back: () -
             },
             restart = {
                 request = null
+                resetRequest = null
                 state = signed()
             },
             logout = {
                 act {
                     app.logout()
+                    request = null
+                    resetRequest = null
                     state = signed()
+                }
+            },
+            requestReset = { email ->
+                act {
+                    resetRequest = app.requestPasswordReset(email)
+                    state = state.copy(resetId = resetRequest)
+                }
+            },
+            confirmReset = { email, code, password ->
+                act {
+                    app.confirmPasswordReset(state.resetId.orEmpty(), email, code, password)
+                    app.flush()
+                    back()
+                }
+            },
+            confirmWithProfile = { email, code, password, country, community ->
+                act {
+                    app.confirm(state.requestId.orEmpty(), email, code, password, country, community)
+                    app.flush()
+                    back()
                 }
             },
         ),
@@ -440,7 +483,15 @@ fun FluengoRoot(app: Fluengo, accountExtra: @Composable () -> Unit = {}) {
                     app.api.course(app.courseId.orEmpty()).course to app.api.lesson(id)
                 }
                 Loaded(load, back = ::home) { (course, content) ->
-                    LessonRoute(app, voice, course, content, ::home, account = { navigation.navigate("account") })
+                    LessonRoute(
+                        app,
+                        voice,
+                        course,
+                        content,
+                        ::home,
+                        account = { navigation.navigate("account") },
+                        questions = { navigation.navigate("questions/$id") { launchSingleTop = true } },
+                    )
                 }
             }
             features(screens)

@@ -100,7 +100,26 @@ class LessonActions(
     /** Fala o texto no idioma-alvo e avisa se conseguiu. */
     val listen: (String, (Boolean) -> Unit) -> Unit,
     val account: () -> Unit,
+    val questions: () -> Unit = {},
+    /** Leva o passo em que a pessoa está; `null` no fim da lição. */
+    val report: (String?) -> Unit = {},
 )
+
+@Composable
+private fun LessonLinks(actions: LessonActions, stepId: String?) {
+    FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        LinkButton(
+            stringResource(R.string.questions_open),
+            actions.questions,
+            Modifier.testTag("lesson-questions"),
+        )
+        LinkButton(
+            stringResource(R.string.questions_error_button),
+            { actions.report(stepId) },
+            Modifier.testTag("report-error"),
+        )
+    }
+}
 
 @Composable
 private fun targetName(course: Course) = stringResource(
@@ -516,6 +535,7 @@ private fun StepPage(
             }
         }
         warning?.let { Status(stringResource(it)) }
+        LessonLinks(actions, step.id)
     }
 }
 
@@ -595,6 +615,7 @@ private fun FeedbackPage(
             if (feedback == Feedback.ACCENT) Text(stringResource(R.string.accent_warning), color = ink)
         }
         if (!hint) Text(explain)
+        LessonLinks(actions, step.id)
     }
 }
 
@@ -684,5 +705,6 @@ private fun Done(goal: String, xp: Int?, outcome: Outcome, actions: LessonAction
         if (!outcome.signedIn) LinkButton(stringResource(R.string.sign_up), actions.account, Modifier.fillMaxWidth())
         if (outcome.expired) LinkButton(stringResource(R.string.sign_in), actions.account, Modifier.fillMaxWidth())
         if (playing) LinkButton(stringResource(R.string.skip_party), { skip = true }, Modifier.fillMaxWidth())
+        LessonLinks(actions, null)
     }
 }
