@@ -24,14 +24,14 @@
     {
       "id": "en-es-refill",
       "target": "refill",
-      "pt": "renovación de la receta, resurtido",
+      "pt": "otra entrega del medicamento, resurtido",
       "example": "I need a refill for my prescription.",
-      "examplePt": "Necesito una renovación de mi receta."
+      "examplePt": "Necesito otra entrega del medicamento de mi receta."
     },
     {
       "id": "en-es-doctors-note",
       "target": "doctor's note",
-      "pt": "constancia médica, incapacidad",
+      "pt": "constancia médica",
       "example": "Can I get a doctor's note for work?",
       "examplePt": "¿Puedo obtener una constancia médica para el trabajo?"
     },
@@ -62,8 +62,8 @@
       "id": "s02",
       "type": "teach",
       "target": "I've run out of my medicine. I need a refill.",
-      "pt": "Me quedé sin mi medicina. Necesito una renovación de la receta.",
-      "note": "“Run out of” es quedarse sin algo; “refill” es volver a surtir algo o renovar la receta."
+      "pt": "Me quedé sin mi medicina. Necesito otra entrega del medicamento.",
+      "note": "“Run out of” es quedarse sin algo; “refill” es otra entrega del medicamento recetado."
     },
     {
       "id": "s03",
@@ -77,7 +77,7 @@
       "type": "teach",
       "target": "Can I get a doctor's note for work?",
       "pt": "¿Puedo obtener una constancia médica para el trabajo?",
-      "note": "“Doctor's note” es una constancia médica; en Colombia suele llamarse “incapacidad”."
+      "note": "“Doctor's note” es una constancia médica; si certifica que no puedes trabajar, puede corresponder a una incapacidad médica."
     },
     {
       "id": "s05",
@@ -105,7 +105,7 @@
         {
           "speaker": "Carmen",
           "target": "Hi. I'd like to make an appointment with Dr. Ruiz. I've run out of my medicine, and I need a refill.",
-          "pt": "Hola. Quisiera pedir una cita con el doctor Ruiz. Me quedé sin mi medicina y necesito una renovación de la receta."
+          "pt": "Hola. Quisiera pedir una cita con el doctor Ruiz. Me quedé sin mi medicina y necesito otra entrega del medicamento."
         },
         {
           "speaker": "Recepcionista",
@@ -151,7 +151,7 @@
         },
         {
           "id": "b",
-          "text": "Una cita de seguimiento, una renovación de la receta, información sobre el seguro y una constancia médica."
+          "text": "Una cita de seguimiento, otra entrega del medicamento, información sobre el seguro y una constancia médica."
         },
         {
           "id": "c",
@@ -165,7 +165,7 @@
     {
       "id": "s09",
       "type": "choose",
-      "prompt": "Te quedaste sin medicina y necesitas que el doctor te renueve la receta. ¿Qué dices?",
+      "prompt": "Te quedaste sin medicina y necesitas otra entrega del medicamento. ¿Qué dices?",
       "options": [
         {
           "id": "a",
@@ -181,8 +181,8 @@
         }
       ],
       "answerId": "a",
-      "hint": "Explica que ya no tienes medicina y pide la renovación de la receta.",
-      "explain": "“I've run out of my medicine. I need a refill.” dice que se quedó sin medicina y necesita renovar la receta; la b describe síntomas y la c pide una constancia."
+      "hint": "Explica que ya no tienes medicina y pide otra entrega del medicamento.",
+      "explain": "“I've run out of my medicine. I need a refill.” dice que se quedó sin medicina y necesita otra entrega del medicamento; la b describe síntomas y la c pide una constancia."
     },
     {
       "id": "s10",
@@ -229,7 +229,7 @@
         },
         {
           "target": "refill",
-          "pt": "renovación de la receta"
+          "pt": "otra entrega del medicamento"
         },
         {
           "target": "doctor's note",
@@ -246,7 +246,7 @@
     {
       "id": "s13",
       "type": "type",
-      "pt": "Me quedé sin mi medicina y necesito una renovación de la receta.",
+      "pt": "Me quedé sin mi medicina y necesito otra entrega del medicamento.",
       "accepted": [
         "I've run out of my medicine and I need a refill.",
         "I have run out of my medicine and I need a refill.",
@@ -258,17 +258,20 @@
         "I have run out of my medicine and need a refill.",
         "I've run out of medicine and need a refill.",
         "I ran out of my medicine and need a refill.",
-        "I have run out of medicine and need a refill."
+        "I have run out of medicine and need a refill.",
+        "I ran out of medicine and I need a refill.",
+        "I ran out of medicine and need a refill.",
+        "I have run out of my medicine, and I need a refill."
       ],
-      "hint": "Usa “run out of” en presente perfecto y “refill” para la receta nueva.",
-      "explain": "“I've run out of my medicine and I need a refill” indica que se acabó la medicina y pide la renovación; en inglés americano también se oye “I ran out of my medicine”."
+      "hint": "Usa “run out of” en presente perfecto y “refill” para pedir otra entrega del medicamento.",
+      "explain": "“I've run out of my medicine and I need a refill” indica que se acabó la medicina y pide otra entrega del medicamento; en inglés americano también se oye “I ran out of my medicine”."
     },
     {
       "id": "s14",
       "type": "speak",
       "target": "Hi. I'd like to make an appointment with Dr. Ruiz. I've run out of my medicine and I need a refill. Do you accept my insurance? Can I get a doctor's note for work?",
-      "pt": "Hola. Quisiera pedir una cita con el doctor Ruiz. Me quedé sin mi medicina y necesito una renovación de la receta. ¿Aceptan mi seguro médico? ¿Puedo obtener una constancia médica para el trabajo?",
-      "hint": "Pide la cita, explica que necesitas la renovación, pregunta por el seguro y por la constancia.",
+      "pt": "Hola. Quisiera pedir una cita con el doctor Ruiz. Me quedé sin mi medicina y necesito otra entrega del medicamento. ¿Aceptan mi seguro médico? ¿Puedo obtener una constancia médica para el trabajo?",
+      "hint": "Pide la cita, explica que necesitas otra entrega del medicamento, pregunta por el seguro y por la constancia.",
       "explain": "Pides la cita, explicas el motivo, verificas el seguro y solicitas la constancia médica."
     }
   ]

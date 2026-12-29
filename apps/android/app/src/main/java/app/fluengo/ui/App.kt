@@ -221,7 +221,10 @@ private fun LessonRoute(
         Outcome(app.userId != null, model.sent, app.expired),
         LessonActions(
             exit = exit,
-            seen = model::seen,
+            seen = {
+                voice.stop()
+                model.seen()
+            },
             answer = model::answer,
             proceed = {
                 voice.stop()

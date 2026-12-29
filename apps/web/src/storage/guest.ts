@@ -215,9 +215,10 @@ export function createGuestStore(
       for (const key of guestSessionKeys()) {
         const value = get(key);
         const lessonId = key.slice(sessionPrefix.length);
-        if (value !== null && mine.session(lessonId) === undefined)
-          put(`${sessionPrefix}@${encodeURIComponent(owner)}.${lessonId}`, value);
-        put(key, null);
+        const target = `${sessionPrefix}@${encodeURIComponent(owner)}.${lessonId}`;
+        if (value !== null && mine.session(lessonId) === undefined) put(target, value);
+        // Só tira a do visitante depois de a outra estar gravada.
+        if (!pending.has(target)) put(key, null);
       }
     },
 
