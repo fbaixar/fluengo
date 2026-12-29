@@ -156,8 +156,11 @@ private fun LessonRoute(
     content: LessonResponse,
     exit: () -> Unit,
     account: () -> Unit,
+    questions: () -> Unit,
 ) {
     val model = viewModel(key = content.version) { LessonModel(app, course.id, content) }
+    var reporting by rememberSaveable { mutableStateOf(false) }
+    var reportStep by rememberSaveable { mutableStateOf<String?>(null) }
     // Outra conta no aparelho: esta execução não grava mais nada, então volta para a trilha.
     LaunchedEffect(app.owner) { if (model.owner != app.owner) exit() }
     val context = LocalContext.current
@@ -249,8 +252,23 @@ private fun LessonRoute(
             },
             listen = { text, done -> voice.speak(text, course.locale, done) },
             account = account,
+            questions = questions,
+            report = { stepId ->
+                reportStep = stepId
+                reporting = true
+            },
         ),
     )
+    if (reporting) {
+        ErrorReportDialog(
+            app = app,
+            courseId = course.id,
+            lessonId = lesson.id,
+            lessonVersion = content.version,
+            stepId = reportStep,
+            onClose = { reporting = false },
+        )
+    }
     }
 }
 
@@ -440,7 +458,15 @@ fun FluengoRoot(app: Fluengo, accountExtra: @Composable () -> Unit = {}) {
                     app.api.course(app.courseId.orEmpty()).course to app.api.lesson(id)
                 }
                 Loaded(load, back = ::home) { (course, content) ->
-                    LessonRoute(app, voice, course, content, ::home, account = { navigation.navigate("account") })
+                    LessonRoute(
+                        app,
+                        voice,
+                        course,
+                        content,
+                        ::home,
+                        account = { navigation.navigate("account") },
+                        questions = { navigation.navigate("questions/$id") { launchSingleTop = true } },
+                    )
                 }
             }
             features(screens)
