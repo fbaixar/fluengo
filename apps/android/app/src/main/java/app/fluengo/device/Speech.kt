@@ -17,11 +17,13 @@ import java.util.Locale
 fun voiceLocales(target: String): List<String> =
     if (target == "es-CO") listOf("es-CO", "es-MX", "es-US", "es-419") else listOf(target)
 
+private class Utterance(val id: String, val started: () -> Unit, val done: (Boolean) -> Unit)
+
 class Voice(context: Context) {
     private val main = Handler(Looper.getMainLooper())
     private var ready: Boolean? = null
     private var waiting: (() -> Unit)? = null
-    private var current: Pair<String, (Boolean) -> Unit>? = null
+    private var current: Utterance? = null
     private var count = 0
 
     private val engine: TextToSpeech = TextToSpeech(context.applicationContext) { status ->
@@ -34,7 +36,10 @@ class Voice(context: Context) {
 
     init {
         engine.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
-            override fun onStart(utteranceId: String?) = Unit
+            override fun onStart(utteranceId: String?) {
+                main.post { current?.takeIf { it.id == utteranceId }?.started?.invoke() }
+            }
+
             override fun onDone(utteranceId: String?) = finish(utteranceId, true)
 
             @Deprecated("Deprecated in Java")
@@ -45,9 +50,9 @@ class Voice(context: Context) {
     private fun finish(id: String?, spoken: Boolean) {
         main.post {
             val running = current
-            if (running != null && running.first == id) {
+            if (running != null && running.id == id) {
                 current = null
-                running.second(spoken)
+                running.done(spoken)
             }
         }
     }
@@ -65,15 +70,16 @@ class Voice(context: Context) {
     }
 
     /** `done(false)` quando o aparelho não consegue falar no idioma. */
-    fun speak(text: String, target: String, done: (Boolean) -> Unit) {
+    fun speak(text: String, target: String, done: (Boolean) -> Unit, rate: Float = 1f, started: () -> Unit = {}) {
         when (ready) {
-            null -> waiting = { speak(text, target, done) }
+            null -> waiting = { speak(text, target, done, rate, started) }
             false -> done(false)
             true -> {
                 stop()
                 if (!select(target)) return done(false)
                 val id = "fluengo-${++count}"
-                current = id to done
+                current = Utterance(id, started, done)
+                engine.setSpeechRate(rate)
                 if (engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, id) != TextToSpeech.SUCCESS) finish(id, false)
             }
         }
@@ -84,7 +90,7 @@ class Voice(context: Context) {
         val running = current
         current = null
         if (ready == true) engine.stop()
-        running?.second?.invoke(true)
+        running?.done?.invoke(true)
     }
 
     fun shutdown() {
@@ -93,7 +99,7 @@ class Voice(context: Context) {
     }
 }
 
-enum class HearingFailure { NONE, UNAVAILABLE, LANGUAGE, DENIED }
+enum class HearingFailure { NONE, UNAVAILABLE, LANGUAGE, DENIED, NETWORK }
 
 class Recognizer(private val context: Context) {
     private var active: SpeechRecognizer? = null
@@ -123,6 +129,7 @@ class Recognizer(private val context: Context) {
                         SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> HearingFailure.DENIED
                         // ERROR_LANGUAGE_NOT_SUPPORTED e ERROR_LANGUAGE_UNAVAILABLE (API 31+).
                         12, 13 -> HearingFailure.LANGUAGE
+                        SpeechRecognizer.ERROR_NETWORK, SpeechRecognizer.ERROR_NETWORK_TIMEOUT -> HearingFailure.NETWORK
                         else -> HearingFailure.NONE
                     },
                 )

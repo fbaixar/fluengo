@@ -38,7 +38,11 @@ private val accountMenu = listOf(MenuEntry(R.string.account, R.string.menu_accou
 private val menu = practiceMenu + storiesMenu + placementMenu + nestMenu + communityMenu + profileMenu + reminderMenu + accountMenu
 
 internal fun NavGraphBuilder.features(screens: Screens) {
-    composable("menu") { MenuScreen(menu, screens.open, screens.back) }
+    composable("menu") {
+        // A chamada só aparece quando o servidor tem o serviço ligado.
+        val entries = if (callEnabled(screens)) menu + callMenu else menu
+        MenuScreen(entries, screens.open, screens.back)
+    }
     practiceRoutes(screens)
     storiesRoutes(screens)
     placementRoutes(screens)
@@ -47,6 +51,7 @@ internal fun NavGraphBuilder.features(screens: Screens) {
     questionsRoutes(screens)
     profileRoutes(screens)
     reminderRoutes(screens)
+    callRoutes(screens)
 }
 
 @Composable

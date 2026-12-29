@@ -194,6 +194,7 @@ private fun LessonRoute(
         HearingFailure.UNAVAILABLE to stringResource(R.string.speak_unavailable),
         HearingFailure.LANGUAGE to stringResource(R.string.speak_language, language),
         HearingFailure.DENIED to stringResource(R.string.speak_denied),
+        HearingFailure.NETWORK to offlineText,
     )
 
     fun listen() {
