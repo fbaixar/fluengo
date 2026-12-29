@@ -467,7 +467,7 @@ fun NestScreen(flui: FluiResponse, shop: ShopResponse, ui: NestUi, actions: Nest
         PrimaryButton(stringResource(R.string.nest_shop), actions.openShop, Modifier.testTag("nest-shop"))
         if (egg) {
             Status(stringResource(R.string.nest_egg_hint))
-            PrimaryButton(stringResource(R.string.nest_start), actions.start)
+            PrimaryButton(stringResource(R.string.nest_start), actions.start, Modifier.testTag("nest-start"))
         } else {
             OutlinedTextField(
                 value = draft,

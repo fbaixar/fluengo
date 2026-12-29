@@ -11,6 +11,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -29,6 +31,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -426,6 +429,13 @@ private fun StorySceneView(
     var run by remember { mutableIntStateOf(0) }
     val language = languageName(targetLocale)
     val progressLabel = stringResource(R.string.stories_scenes_read)
+    // Em tela pequena o resultado nasce abaixo do que está à vista: a página vai até ele.
+    val feedback = remember { BringIntoViewRequester() }
+    LaunchedEffect(answer.asked, answer.misses, answer.resolved) {
+        if (!answer.asked && answer.misses == 0 && !answer.resolved) return@LaunchedEffect
+        withFrameNanos { }
+        feedback.bringIntoView()
+    }
 
     fun setAnswer(next: StoryAnswer) {
         answer = next
@@ -668,9 +678,11 @@ private fun StorySceneView(
                     }
                 }
             }
-            if (answer.asked) Status(stringResource(R.string.stories_choose_answer))
+            if (answer.asked) {
+                Status(stringResource(R.string.stories_choose_answer), Modifier.bringIntoViewRequester(feedback))
+            }
             if (!resolved && answer.misses > 0 && !answer.asked) {
-                Status(stringResource(R.string.stories_hint, question.hint))
+                Status(stringResource(R.string.stories_hint, question.hint), Modifier.bringIntoViewRequester(feedback))
             }
             if (resolved) {
                 val colors = MaterialTheme.colorScheme
@@ -678,6 +690,7 @@ private fun StorySceneView(
                 val ink = if (ok) colors.onPrimaryContainer else colors.onErrorContainer
                 Column(
                     Modifier
+                        .bringIntoViewRequester(feedback)
                         .fillMaxWidth()
                         .background(
                             if (ok) colors.primaryContainer else colors.errorContainer,
