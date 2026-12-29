@@ -222,8 +222,64 @@ class Fluengo(
 
     suspend fun requestCode(email: String) = api.requestCode(email).requestId
 
-    suspend fun confirm(requestId: String, email: String, code: String, password: String) =
+    suspend fun requestPasswordReset(email: String) = api.requestPasswordReset(email, knownDevice).requestId
+
+    suspend fun confirmPasswordReset(requestId: String, email: String, code: String, password: String) =
+        adopt(api.confirmPasswordReset(requestId, email, code, password, knownDevice))
+
+    suspend fun confirm(
+        requestId: String,
+        email: String,
+        code: String,
+        password: String,
+        country: String? = null,
+        community: Boolean = false,
+    ) {
         adopt(api.confirm(requestId, email, code, password))
+        // O perfil público nasce aqui; se falhar, a conta continua valendo e o Perfil oferece de novo.
+        try {
+            api.setProfile(owner, country, community)
+        } catch (e: ApiException) {
+            // A conta já está criada no aparelho; a configuração fica para a tela de Comunidade.
+        }
+    }
+
+    suspend fun changePassword(currentPassword: String, newPassword: String) {
+        api.changePassword(owner, currentPassword, newPassword)
+        // O servidor apaga os aparelhos conhecidos desta conta.
+        device.knownDevice = null
+    }
+
+    suspend fun logoutAll() {
+        api.logoutAll(owner)
+        forgetSession()
+        device.knownDevice = null
+    }
+
+    suspend fun accountDevices(): List<AccountDevice> = api.accountDevices()
+
+    suspend fun disconnectDevice(target: AccountDevice) {
+        api.disconnectDevice(owner, target.id)
+        if (target.current) forgetSession()
+    }
+
+    suspend fun exportAccount(): String = api.exportAccount(owner)
+
+    /** Apaga a conta no servidor e, no aparelho, tudo o que estava guardado em nome dela. */
+    suspend fun deleteAccount(password: String) {
+        api.deleteAccount(owner, password)
+        val account = userId
+        token = null
+        val changes = mutableMapOf<String, String?>("account.id" to null, "account.email" to null)
+        if (account != null) {
+            for (prefix in listOf("queue.$account.", "lesson.$account.", "speech.$account.")) {
+                for (key in store.keys(prefix)) changes[key] = null
+            }
+        }
+        store.commit(changes)
+        device.knownDevice = null
+        device.registrationToken = null
+    }
 
     /** O que foi feito sem conta passa a ser desta, uma vez só e numa gravação só. */
     private fun adopt(response: SessionResponse) {
