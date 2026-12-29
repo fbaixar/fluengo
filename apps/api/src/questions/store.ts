@@ -255,7 +255,11 @@ export function createQuestions(
           existing.body === input.text;
         if (existing && !same) throw new HttpError('EVENT_CONFLICT');
         if (!existing) {
-          const [question] = await tx.select().from(posts).where(eq(posts.id, parentId));
+          const [question] = await tx
+            .select()
+            .from(posts)
+            .where(eq(posts.id, parentId))
+            .for('key share');
           if (!question || question.questionId !== null || !visibleToRow(question, userId)) {
             throw new HttpError('NOT_FOUND');
           }

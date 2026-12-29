@@ -8,6 +8,7 @@ import { standingsForWeek } from './ranking.ts';
 
 const languages: readonly CommunityLanguage[] = ['en', 'es', 'pt'];
 const offsetMs = 3 * 60 * 60 * 1000;
+const graceMs = 10 * 60 * 1000;
 
 const weekOfInstant = (instant: Date) =>
   weekStart(new Date(instant.getTime() - offsetMs).toISOString().slice(0, 10));
@@ -146,8 +147,11 @@ async function award(tx: Orm, week: string) {
 
 export async function closeWeeks(db: Orm, now: () => Date) {
   const closedAt = now();
-  const current = communityWeek(closedAt);
+  // Folga para o que foi marcado no último instante terminar de gravar antes do fechamento.
+  const current = communityWeek(new Date(closedAt.getTime() - graceMs));
   const work = async (tx: Orm) => {
+    // A trava vem antes da primeira leitura: o segundo processo espera e já vê a semana fechada.
+    await tx.execute(sql`lock table ${closedWeeks} in share row exclusive mode`);
     const oldest = await oldestActivity(tx);
     if (!oldest) return;
     const closed = new Set(
