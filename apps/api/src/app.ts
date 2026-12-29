@@ -30,6 +30,8 @@ import { progressRoutes } from './progress/routes.ts';
 import { createProgress } from './progress/store.ts';
 import { reportRoutes } from './reports/routes.ts';
 import { createReports } from './reports/store.ts';
+import { questionRoutes } from './questions/routes.ts';
+import { createQuestions } from './questions/store.ts';
 import { verifySecret } from './security.ts';
 
 declare module 'fastify' {
@@ -101,6 +103,7 @@ export function buildApp(options: AppOptions) {
   const profiles = createProfiles(db.orm, now);
   const ranking = createRanking(db.orm, profiles, now);
   const reports = createReports(db.orm, catalog, now);
+  const questions = createQuestions(db.orm, catalog, progress, profiles, now);
 
   const sending = new Set<Promise<void>>();
   function sendLater(mail: Mail) {
@@ -222,7 +225,12 @@ export function buildApp(options: AppOptions) {
   });
   app.register(async (scope) => {
     communityRoutes(scope, { config, store, profiles, ranking });
+  });
+  app.register(async (scope) => {
     reportRoutes(scope, { config, store, reports });
+  });
+  app.register(async (scope) => {
+    questionRoutes(scope, { config, store, questions });
   });
 
   const { provider, apiKey, model } = config.conversation;
