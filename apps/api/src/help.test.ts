@@ -19,7 +19,7 @@ it('paga a ajuda uma vez, mesmo com o id da resposta igual ao de outro evento', 
     await db.orm.insert(events).values({ userId, eventId: answerId, kind: 'answer' });
     const help = () =>
       db.orm.transaction((tx) =>
-        progress.help(tx, userId, { answerId, course: 'en', samePersonThisWeek: 0 }),
+        progress.help(tx, userId, { answerId, course: 'en', samePersonThisWeek: 0, at }),
       );
     expect(await help()).toBe(5);
     expect(await help()).toBe(5);
