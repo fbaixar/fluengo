@@ -6,10 +6,14 @@ import app.fluengo.data.BuyRequest
 import app.fluengo.data.FeedRequest
 import app.fluengo.data.FluiNameRequest
 import app.fluengo.data.FluiResponse
+import app.fluengo.data.Fluengo
+import app.fluengo.data.FLUI_NAME_MAX
 import app.fluengo.data.HttpRequest
 import app.fluengo.data.HttpResponse
+import app.fluengo.data.MemoryKeyValue
 import app.fluengo.data.NestCommand
 import app.fluengo.data.PendingCommands
+import app.fluengo.data.PendingPurchases
 import app.fluengo.data.ShopResponse
 import app.fluengo.data.Transport
 import app.fluengo.data.WearRequest
@@ -19,6 +23,7 @@ import app.fluengo.data.feed
 import app.fluengo.data.fluiName
 import app.fluengo.data.isOwned
 import app.fluengo.data.keepsCommand
+import app.fluengo.data.limitFluiName
 import app.fluengo.data.nestFoods
 import app.fluengo.data.nestWearables
 import app.fluengo.data.nestWorn
@@ -217,5 +222,85 @@ class NestApiTest {
             },
         )
         assertTrue(allCollected(flui, mine))
+    }
+
+    @Test
+    fun compraPendenteFicaGuardadaNoAparelhoEReusaOMesmoPedido() {
+        val store = MemoryKeyValue()
+        var id = 0
+        var tick = 0
+        fun purchases() = PendingPurchases(
+            store,
+            newId = { "id-${++id}" },
+            now = { "2026-01-01T00:00:0${++tick}Z" },
+        )
+        val first = purchases().command("u1", "mirtilos")
+        assertEquals(NestCommand("id-1", "2026-01-01T00:00:01Z"), first)
+        assertEquals(listOf("queue.u1.nest.buy.mirtilos"), store.keys("queue.u1."))
+
+        // Outra instância, como depois de fechar e abrir o app, lê o mesmo pedido guardado.
+        val reopened = purchases()
+        assertEquals(first, reopened.command("u1", "mirtilos"))
+        assertTrue(reopened.has("u1", "mirtilos"))
+        // Outra conta e outro item não herdam o pedido.
+        assertNotEquals(first, reopened.command("u2", "mirtilos"))
+        assertNotEquals(first, reopened.command("u1", "outro"))
+    }
+
+    @Test
+    fun compraPendenteSoSaiComRespostaDefinitiva() {
+        val store = MemoryKeyValue()
+        var id = 0
+        val purchases = PendingPurchases(
+            store,
+            newId = { "id-${++id}" },
+            now = { "2026-01-01T00:00:00Z" },
+        )
+        val command = purchases.command("u1", "mirtilos")
+        purchases.failed("u1", "mirtilos", ApiException(ApiException.Kind.OFFLINE))
+        assertTrue(purchases.has("u1", "mirtilos"))
+        assertEquals(command, purchases.command("u1", "mirtilos"))
+        purchases.failed("u1", "mirtilos", ApiException(ApiException.Kind.INVALID))
+        assertTrue(purchases.has("u1", "mirtilos"))
+        purchases.failed("u1", "mirtilos", ApiException(ApiException.Kind.SERVER, "INTERNAL_ERROR"))
+        assertTrue(purchases.has("u1", "mirtilos"))
+
+        purchases.failed("u1", "mirtilos", ApiException(ApiException.Kind.SERVER, "INSUFFICIENT_SEEDS"))
+        assertFalse(purchases.has("u1", "mirtilos"))
+        assertTrue(store.keys("queue.u1.").isEmpty())
+        val next = purchases.command("u1", "mirtilos")
+        assertNotEquals(command, next)
+        purchases.done("u1", "mirtilos")
+        assertFalse(purchases.has("u1", "mirtilos"))
+        assertTrue(store.keys("queue.u1.").isEmpty())
+    }
+
+    @Test
+    fun compraPendenteNaoAtrapalhaAFilaESaiComAConta() = runBlocking {
+        val store = MemoryKeyValue(mapOf("account.id" to "u1"))
+        val vault = MemoryKeyValue(mapOf("session.token" to "tok"))
+        val purchases = PendingPurchases(store, newId = { "id-1" }, now = { "2026-01-01T00:00:00Z" })
+        purchases.command("u1", "mirtilos")
+        val transport = Recorder().apply { responder = { HttpResponse(204, "") } }
+        lateinit var app: Fluengo
+        app = Fluengo(
+            Api("https://api.test", transport, { "pt-BR" }, { app.token }, { app.knownDevice }),
+            store,
+            vault,
+        )
+        assertEquals(0, app.pending())
+        app.deleteAccount("segredo")
+        assertFalse(purchases.has("u1", "mirtilos"))
+        assertTrue(store.keys("queue.u1.").isEmpty())
+    }
+
+    @Test
+    fun nomeParaNoLimiteDoContratoContandoUnidadesUtf16() {
+        assertEquals(60, FLUI_NAME_MAX)
+        assertEquals("a".repeat(60), limitFluiName("a".repeat(61)))
+        assertEquals("Luna", limitFluiName("Luna"))
+        val emoji = "\uD83D\uDE00"
+        assertEquals(2, emoji.length)
+        assertEquals(emoji.repeat(30), limitFluiName(emoji.repeat(31)))
     }
 }

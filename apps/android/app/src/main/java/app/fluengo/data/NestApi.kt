@@ -159,6 +159,51 @@ private val undecided = setOf("INTERNAL_ERROR", "RATE_LIMITED", "UNAUTHENTICATED
 fun keepsCommand(error: ApiException): Boolean =
     error.kind == ApiException.Kind.OFFLINE || error.code == null || error.code in undecided
 
+@Serializable
+private data class PendingBuy(val itemId: String, val eventId: String, val occurredAt: String)
+
+/**
+ * Compra pendente guardada por conta em `queue.<conta>.`, prefixo que sai junto com a conta.
+ * Quem lê a fila desse prefixo ignora o valor, porque ele não é um evento da fila.
+ */
+class PendingPurchases(
+    private val store: KeyValue,
+    private val newId: () -> String = { UUID.randomUUID().toString() },
+    private val now: () -> String = { Instant.now().toString() },
+) {
+    private fun key(owner: String, itemId: String) = "queue.$owner.nest.buy.$itemId"
+
+    fun command(owner: String, itemId: String): NestCommand {
+        val key = key(owner, itemId)
+        val saved = store.get(key)?.let {
+            runCatching { wireJson.decodeFromString(PendingBuy.serializer(), it) }.getOrNull()
+        }
+        if (saved != null && saved.itemId == itemId) return NestCommand(saved.eventId, saved.occurredAt)
+        val next = NestCommand(newId(), now())
+        val savedValue = wireJson.encodeToString(
+            PendingBuy.serializer(),
+            PendingBuy(itemId, next.eventId, next.occurredAt),
+        )
+        store.commit(mapOf(key to savedValue))
+        return next
+    }
+
+    fun done(owner: String, itemId: String) {
+        store.commit(mapOf(key(owner, itemId) to null))
+    }
+
+    fun failed(owner: String, itemId: String, error: ApiException) {
+        if (!keepsCommand(error)) done(owner, itemId)
+    }
+
+    fun has(owner: String, itemId: String): Boolean = store.get(key(owner, itemId)) != null
+}
+
+const val FLUI_NAME_MAX = 60
+
+/** Conta como o contrato: unidades UTF-16. */
+fun limitFluiName(value: String): String = value.take(FLUI_NAME_MAX)
+
 val categoryOrder = listOf("comida", "chapeu", "oculos", "pescoco", "asas", "ninho")
 
 fun shopByCategory(shop: ShopResponse): List<Pair<String, List<ShopEntry>>> =
