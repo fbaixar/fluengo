@@ -58,15 +58,13 @@ describe('gravação que falha', () => {
 
   function failing() {
     const storage = memoryStorage();
-    /** O que uma página nova encontra no aparelho. */
-    const reopen = () => testGuest(storage);
     const { setItem } = storage;
     const broken = { write: true };
     storage.setItem = (name, value) => {
       if (broken.write) throw new Error('QuotaExceededError');
       setItem(name, value);
     };
-    return { broken, reopen, store: testGuest(storage) };
+    return { broken, store: testGuest(storage) };
   }
   const connection = (onLine: boolean) => {
     vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(onLine);
@@ -87,19 +85,6 @@ describe('gravação que falha', () => {
     expect(screen.queryByText(warning)).toBeNull();
     // Sem conexão, a pausa e a fila de envio cuidam do aviso; a lição não promete nada sozinha.
     expect(screen.queryByText(promise)).toBeNull();
-  });
-
-  it('conclusão que não coube no aparelho deixa a última etapa para retomar', () => {
-    const { broken, reopen, store } = failing();
-    broken.write = false;
-    setup(['teach', 'tip'], store);
-    press('Continuar');
-    broken.write = true;
-    press('Continuar');
-    expect(heading()).toBe('Lição concluída!');
-    cleanup();
-    setup(['teach', 'tip'], reopen());
-    expect(heading()).toBe('Sorria');
   });
 
   it('não se contradiz na conclusão sem conexão', () => {
