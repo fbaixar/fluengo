@@ -114,7 +114,7 @@ class PracticeTest {
         val words = api.gameWords(listOf("l1", "l2"))
         assertEquals(listOf("w1", "w2", "w3"), words.map { it.id })
         assertEquals("hello", words.first().target)
-        assertEquals("tchau", words.first().pt)
+        assertEquals("olá", words.first().pt)
         assertEquals(
             listOf("https://api.test/lessons/l1", "https://api.test/lessons/l2"),
             transport.requests.map { it.url },
