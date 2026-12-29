@@ -70,7 +70,15 @@ export function LessonPlayer({ lesson, version, detail, store, record }: Props) 
       const completed = record.completeLesson({ lessonId: lesson.id, lessonVersion: version });
       setReward(completed);
       // Se a conclusão não coube no aparelho, fica a última etapa para retomar.
-      if (completed.saved) record.lessons.clearSession(lesson.id);
+      const { session: kept, clearSession } = record.lessons;
+      if (completed.saved) clearSession(lesson.id);
+      else {
+        const left = JSON.stringify(kept(lesson.id));
+        // Aceita pelo servidor, não há o que retomar; se a lição já foi refeita, a nova fica.
+        void completed.xp?.then((xp) => {
+          if (xp !== undefined && JSON.stringify(kept(lesson.id)) === left) clearSession(lesson.id);
+        });
+      }
     } else record.lessons.saveSession(next.session);
     setSession(next.session);
     if (next.feedback === 'seen' || next.feedback === 'skipped') setScreen((n) => n + 1);

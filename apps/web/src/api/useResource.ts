@@ -10,15 +10,23 @@ export function useResource<T>(key: string, load: () => Promise<T>) {
   const id = `${key}#${attempt}`;
   const current = useRef(id);
   current.current = id;
-  const lastRefresh = useRef(0);
+  /** Número do último pedido feito e do último mostrado: resposta mais velha não vale. */
+  const asked = useRef(0);
+  const shown = useRef(0);
   const [state, setState] = useState<{ id: string; resource: Resource<T> }>();
   useEffect(() => {
     let live = true;
+    const turn = ++asked.current;
+    const show = (resource: Resource<T>) => {
+      if (!live || turn < shown.current) return;
+      shown.current = turn;
+      setState({ id, resource });
+    };
     load().then(
-      (data) => live && setState({ id, resource: { status: 'ready', data } }),
+      (data) => show({ status: 'ready', data }),
       (error: unknown) => {
         const kind = error instanceof ApiFailure ? error.kind : 'server';
-        if (live) setState({ id, resource: { status: 'failed', kind } });
+        show({ status: 'failed', kind });
       },
     );
     return () => {
@@ -39,11 +47,12 @@ export function useResource<T>(key: string, load: () => Promise<T>) {
    * dados de antes, para uma compra feita não aparecer como recusada.
    */
   const refresh = async () => {
-    const turn = ++lastRefresh.current;
+    const turn = ++asked.current;
     try {
       const data = await load();
       // A tela já pediu outra coisa, ou há uma busca mais nova: esta resposta não vale mais.
-      if (current.current !== id || lastRefresh.current !== turn) return;
+      if (current.current !== id || turn < shown.current) return;
+      shown.current = turn;
       setState({ id, resource: { status: 'ready', data } });
     } catch {
       // A próxima visita à tela busca de novo.
