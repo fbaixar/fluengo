@@ -5,7 +5,7 @@ import type {
   ErrorReportRequest,
   PostReportReason,
 } from '@fluengo/contracts';
-import { and, asc, eq, exists, inArray, sql } from 'drizzle-orm';
+import { and, asc, eq, exists, inArray, isNotNull, isNull, or, sql } from 'drizzle-orm';
 import type { Catalog } from '../catalog.ts';
 import type { Orm } from '../db/client.ts';
 import { errorReports, postReports, posts } from '../db/schema.ts';
@@ -36,6 +36,16 @@ function indexLessons(catalog: Catalog) {
 
 export function createReports(db: Orm, catalog: Catalog, now: () => Date) {
   const lessons = indexLessons(catalog);
+  /** Só o que foi denunciado, ou escondido e ainda sem revisão (quem denunciou pode ter saído). */
+  const toReview = or(
+    exists(
+      db
+        .select({ one: sql`1` })
+        .from(postReports)
+        .where(eq(postReports.postId, posts.id)),
+    ),
+    and(isNotNull(posts.hiddenAt), isNull(posts.reviewedAt)),
+  );
 
   return {
     async report(input: ErrorReportRequest) {
@@ -81,14 +91,7 @@ export function createReports(db: Orm, catalog: Catalog, now: () => Date) {
           hiddenAt: posts.hiddenAt,
         })
         .from(posts)
-        .where(
-          exists(
-            db
-              .select({ one: sql`1` })
-              .from(postReports)
-              .where(eq(postReports.postId, posts.id)),
-          ),
-        )
+        .where(toReview)
         .orderBy(asc(posts.createdAt), asc(posts.id))
         .limit(queueLimit);
       const ids = foundPosts.map((post) => post.id);
@@ -136,7 +139,7 @@ export function createReports(db: Orm, catalog: Catalog, now: () => Date) {
     },
 
     async moderatePost(id: string, createdAt: Date, action: 'keep' | 'remove') {
-      const read = and(eq(posts.id, id), eq(posts.createdAt, createdAt));
+      const read = and(eq(posts.id, id), eq(posts.createdAt, createdAt), toReview);
       if (action === 'remove') {
         const gone = await db.transaction(async (tx) => {
           await lockPosts(tx);

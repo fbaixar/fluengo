@@ -538,6 +538,36 @@ describe('painel', () => {
     expectError(await close(errorId, admin), 404, 'NOT_FOUND');
   });
 
+  it('só decide sobre denunciada ou escondida; escondida sem denúncias continua na fila', async () => {
+    const admin = await adminSession();
+    const [authorId] = await guestUsers(1);
+    const createdAt = new Date(Date.now() - 60_000);
+    const base = { userId: authorId!, questionId: null, course, lessonId, createdAt };
+    const plainId = randomUUID();
+    const orphanId = randomUUID();
+    await t.db.orm.insert(posts).values([
+      { ...base, id: plainId, body: 'nunca denunciada' },
+      { ...base, id: orphanId, body: 'quem denunciou saiu', hiddenAt: new Date() },
+    ]);
+    const moderate = (id: string, action: string) =>
+      t.request('POST', `/admin/posts/${id}`, {
+        ...admin,
+        body: { action, createdAt: createdAt.toISOString() },
+      });
+    const queued = async () =>
+      adminQueueResponseSchema.parse((await t.request('GET', '/admin/queue', admin)).body).posts;
+
+    for (const action of ['keep', 'remove']) {
+      expectError(await moderate(plainId, action), 404, 'NOT_FOUND');
+    }
+    const [plain] = await t.db.orm.select().from(posts).where(eq(posts.id, plainId));
+    expect(plain?.reviewedAt).toBeNull();
+
+    expect(await queued()).toMatchObject([{ id: orphanId, hidden: true, reasons: [] }]);
+    expect((await moderate(orphanId, 'keep')).status).toBe(204);
+    expect(await queued()).toEqual([]);
+  });
+
   it('manter tira a escondida, grava a revisão e apaga as denúncias', async () => {
     const admin = await adminSession();
     const [authorId, reporterA, reporterB] = await guestUsers(3);
