@@ -71,7 +71,7 @@ export const helpXp = (helped: number): number =>
 
 type Help = Extract<LedgerEntry, { kind: 'help' }>;
 /**
- * Lança uma ajuda marcada por quem perguntou. O `eventId` é o id da resposta: marcar de novo não
+ * Lança uma ajuda marcada por quem perguntou. O `eventId` sai do id da resposta: marcar de novo não
  * soma. Passou do limite do dia ou da mesma dupla na semana, a ajuda conta, mas sem XP.
  * Ajudar não é dia de estudo: não mexe em marcos nem na meta semanal.
  */
@@ -107,18 +107,25 @@ const postMessages: Record<PostProblem, readonly [pt: string, es: string]> = {
 };
 export const postMessage = (problem: PostProblem) => postMessages[problem];
 
-/** Links, e-mails, @perfis e telefones: a comunidade não troca contato. */
+/**
+ * Links, e-mails, @perfis e telefones: a comunidade não troca contato. É a primeira barreira, para
+ * os formatos comuns; o que for disfarçado de propósito fica para a denúncia e a revisão.
+ */
 const contacts = [
   /(?:https?:|www\.)/i,
-  /\b[\w-]+\.(?:com|net|org|br|co|io|me|app|gg|ly|link|site|xyz)\b/i,
+  /[\p{L}\p{N}_-]\.(?:com|net|org|info|biz|edu|gov|br|co|mx|uk|io|tv|app|dev|gg|ly|link|site|online|store|shop|club|blog|chat|live|web|xyz)(?![\p{L}\p{N}])/iu,
+  /[\p{L}\p{N}_-]\.\p{L}{2,}\//u,
   /\S@\S/,
-  /(?:^|\s)@\w{2,}/,
-  // Oito algarismos ou mais, mesmo com espaços, pontos, traços ou parênteses no meio.
-  /\d(?:[\s().+-]*\d){7,}/,
+  /(?:^|[^\p{L}\p{N}])@\s?[\p{L}\p{N}_]/u,
+  // Oito algarismos ou mais com qualquer sinal no meio, menos os de data, hora e lista.
+  /\d(?:[^\p{L}\d/:,;]*\d){7,}/u,
 ];
+const dates = /(?<!\d)(?:\d{4}([-.])\d{1,2}\1\d{1,2}|\d{1,2}([-.])\d{1,2}\2\d{4})(?!\d)/g;
 export function postProblem(input: string): PostProblem | null {
   const typed = input.normalize('NFKC').replace(/\p{Default_Ignorable_Code_Point}|\p{Cf}/gu, '');
-  if (contacts.some((pattern) => pattern.test(typed))) return 'contact';
+  // Data não é telefone: "2026-12-29" e "29.12.2026" também têm oito algarismos.
+  const undated = typed.replace(dates, ' data ');
+  if (contacts.some((pattern) => pattern.test(undated))) return 'contact';
   return isOffensive(typed) ? 'offensive' : null;
 }
 

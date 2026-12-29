@@ -2,6 +2,7 @@
 //
 // Todo pedido que grava trava a linha do usuário: os da mesma pessoa entram em fila, e o livro
 // lido depois da trava já tem o que o anterior gravou.
+import { createHash } from 'node:crypto';
 import {
   visitHeader,
   type CourseId,
@@ -113,6 +114,16 @@ const chunks = <T>(rows: T[]) =>
   );
 
 const nothing: Receipt = { xpAwarded: 0 };
+
+/**
+ * O id da resposta vem do cliente e pode repetir o de um evento da pessoa. O da ajuda é derivado
+ * dele, sempre o mesmo, para não disputar o lugar com lições e revisões.
+ */
+const helpEventId = (answerId: string) =>
+  createHash('sha256')
+    .update(`ajuda:${answerId.toLowerCase()}`)
+    .digest('hex')
+    .replace(/^(.{8})(.{4}).(.{3}).(.{3})(.{12}).*$/, '$1-$2-8$3-8$4-$5');
 
 /** O que o catálogo publicado diz sobre cursos, unidades e vocabulário. */
 function indexCatalog(catalog: Catalog) {
@@ -366,14 +377,14 @@ export function createProgress(db: Orm, catalog: Catalog, now: () => Date) {
   async function replay(person: Person, row: typeof events.$inferSelect, keepName: boolean) {
     const { eventId, entry, receipt } = row;
     const kind = row.kind as SyncEvent['kind'];
-    // Respostas e eventos sem efeito só precisam continuar reconhecidos no reenvio.
-    if (!entry) return save(person, eventId, kind, { receipt: receipt ?? nothing });
-    const base = { eventId, occurredAt: entry.occurredAt };
     const own = {
       ...person,
       timeZone: row.timeZone ?? person.timeZone,
       recordedAt: row.recordedAt,
     };
+    // Respostas e eventos sem efeito só precisam continuar reconhecidos no reenvio.
+    if (!entry) return save(own, eventId, kind, { receipt: receipt ?? nothing });
+    const base = { eventId, occurredAt: entry.occurredAt };
     switch (entry.kind) {
       case 'lesson': {
         const { course, lessonId } = entry;
@@ -394,13 +405,13 @@ export function createProgress(db: Orm, catalog: Catalog, now: () => Date) {
           (e) => e.kind === 'review' && e.itemId === itemId && e.course === course && e.day === day,
         );
         if (repeated) {
-          return save(person, eventId, kind, { receipt: { xpAwarded: 0, ...extra } });
+          return save(own, eventId, kind, { receipt: { xpAwarded: 0, ...extra } });
         }
         return study(own, { ...base, kind: 'review', course, itemId }, extra);
       }
       // Visitante não responde dúvida.
       case 'help':
-        return save(person, eventId, 'help', {});
+        return save(own, eventId, 'help', {});
       default: {
         const result =
           entry.kind === 'name'
@@ -414,7 +425,7 @@ export function createProgress(db: Orm, catalog: Catalog, now: () => Date) {
                   itemId: entry.itemId,
                 });
         // Recusado na conta (saldo, item que ela já tem): fica registrado, sem efeito.
-        return save(person, eventId, kind, result?.ok ? { entry: result.ledger.at(-1)! } : {});
+        return save(own, eventId, kind, result?.ok ? { entry: result.ledger.at(-1)! } : {});
       }
     }
   }
@@ -602,8 +613,14 @@ export function createProgress(db: Orm, catalog: Catalog, now: () => Date) {
     ) {
       await tx.select({ id: users.id }).from(users).where(eq(users.id, userId)).for('update');
       const person = await load(tx, userId);
-      const { answerId: eventId, course, samePersonThisWeek } = event;
-      const occurredAt = now().toISOString();
+      const { course, samePersonThisWeek } = event;
+      const eventId = helpEventId(event.answerId);
+      // Só quem calculou esse id de propósito, na própria conta, o ocupa antes: fica sem o XP.
+      const taken = person.seen.get(eventId);
+      if (taken && taken.kind !== 'help') return 0;
+      // Uma leitura só do relógio: o dia do limite e a semana do ranking são os mesmos.
+      person.recordedAt = now();
+      const occurredAt = person.recordedAt.toISOString();
       const { entry, duplicate } = recordHelp(person.ledger, {
         eventId,
         occurredAt,
