@@ -53,7 +53,7 @@ describe('cartão da comunidade no Perfil', () => {
     expect(screen.getByText('FL-2ABCDE')).toBeTruthy();
     expect(screen.getByRole('img', { name: 'Brasil' })).toBeTruthy();
     expect(screen.getByText('Você já deu 7 ajudas.')).toBeTruthy();
-    expect(screen.getByText('A próxima ajuda vale 8 XP.')).toBeTruthy();
+    expect(screen.getByText('A próxima ajuda vale até 8 XP.')).toBeTruthy();
     const badgeList = screen.getByRole('list');
     expect(within(badgeList).getAllByText('Ouro da semana 53 · Inglês').length).toBeGreaterThan(0);
     expect(
@@ -117,7 +117,7 @@ describe('cartão da comunidade no Perfil', () => {
     expect(await screen.findByText('FL-2ABCDE')).toBeTruthy();
     expect(screen.getByRole('img', { name: 'Colombia' })).toBeTruthy();
     expect(screen.getByText('Ya diste 1 ayuda.')).toBeTruthy();
-    expect(screen.getByText('La siguiente ayuda vale 5 XP.')).toBeTruthy();
+    expect(screen.getByText('La siguiente ayuda vale hasta 5 XP.')).toBeTruthy();
     expect(screen.getByText('Todavía no hay sellos. Llegan cuando cierra la semana.')).toBeTruthy();
     expect(
       screen.getByRole('checkbox', { name: /Quiero aparecer en el ranking y en las preguntas/ }),

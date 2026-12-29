@@ -1,6 +1,11 @@
 // Ranking da semana por idioma: abas, semana atual e passada, convite para participar e própria linha.
 import { languageOf } from '@fluengo/learning';
-import { profileRequestSchema, type CommunityLanguage } from '@fluengo/contracts';
+import {
+  profileRequestSchema,
+  type CommunityLanguage,
+  type CourseId,
+  type LearnerLocale,
+} from '@fluengo/contracts';
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { Link } from 'react-router';
 import { api as siteApi, ApiFailure, type Api } from '../api/client.ts';
@@ -8,6 +13,7 @@ import { useResource } from '../api/useResource.ts';
 import { PersonBadge } from '../community/Person.tsx';
 import { useSession } from '../data/session.tsx';
 import { keys } from '../keyboard.ts';
+import { uiLocale } from '../language/locale.ts';
 import { copy } from '../language/messages/community.ts';
 import { guestStore } from '../storage/guest.ts';
 import { Page } from '../ui/Page.tsx';
@@ -15,6 +21,12 @@ import { Title } from '../ui/Title.tsx';
 import '../community/community.css';
 
 const languages: CommunityLanguage[] = ['en', 'es', 'pt'];
+
+/** O curso de cada idioma para quem usa o site em português ou em espanhol. */
+const courseFor: Record<LearnerLocale, Partial<Record<CommunityLanguage, CourseId>>> = {
+  'pt-BR': { en: 'en', es: 'es-CO' },
+  'es-CO': { en: 'en-es', pt: 'pt-BR' },
+};
 
 function LanguageTabs({
   value,
@@ -115,17 +127,10 @@ export function RankingScreen({
     if (joining) return;
     setJoining(true);
     setJoinError(null);
-    const parsed = profileRequestSchema.safeParse({
-      country: profile?.country ?? null,
-      community: true,
-    });
-    if (!parsed.success) {
-      setJoining(false);
-      setJoinError('error');
-      return;
-    }
     try {
-      await client.setProfile(parsed.data, owner);
+      // O país pode ter mudado em outra aba: vale o que está salvo agora.
+      const { country } = await client.profile();
+      await client.setProfile(profileRequestSchema.parse({ country, community: true }), owner);
       setJoined(true);
       retry();
     } catch (error) {
@@ -137,7 +142,9 @@ export function RankingScreen({
     }
   };
 
-  const course = guestStore.course();
+  const current = guestStore.course();
+  const course =
+    current && languageOf(current) === language ? current : courseFor[uiLocale()][language];
   const lessonPath = course ? `/curso/${course}` : '/idiomas';
   const meOutside = data?.me && !data.entries.some((entry) => entry.me) ? data.me : null;
 

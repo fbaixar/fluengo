@@ -39,12 +39,27 @@ function saveDraft(key: string, value: string) {
     // Sem armazenamento, o rascunho fica só enquanto a tela estiver aberta.
   }
 }
-function clearDraft(key: string) {
+
+/** O último envio sem resposta: reaberto o diálogo, o mesmo texto vai com o mesmo id. */
+interface Sent {
+  id: string;
+  text: string;
+}
+const sentKey = (key: string) => `${key}.sent`;
+function readSent(key: string): Sent | null {
   try {
-    sessionStorage.removeItem(key);
+    const saved = JSON.parse(readDraft(sentKey(key)) || 'null') as Partial<Sent> | null;
+    return typeof saved?.id === 'string' && typeof saved.text === 'string'
+      ? { id: saved.id, text: saved.text }
+      : null;
   } catch {
-    // Nada a limpar.
+    return null;
   }
+}
+/** Publicado: limpa só o que foi enviado; o que já foi reescrito em outra abertura fica. */
+function clearSent(key: string, sent: Sent) {
+  if (readSent(key)?.id === sent.id) saveDraft(sentKey(key), '');
+  if (readDraft(key).trim() === sent.text) saveDraft(key, '');
 }
 
 function reasonLabel(reason: PostReportReason) {
@@ -99,8 +114,8 @@ function TextForm<T>({
   const [draft, setDraft] = useState(() => readDraft(draftKey));
   const [error, setError] = useState('');
   const [sending, setSending] = useState(false);
-  const idRef = useRef<string | null>(null);
-  const triedRef = useRef<string | null>(null);
+  const sentRef = useRef<Sent | null | undefined>(undefined);
+  if (sentRef.current === undefined) sentRef.current = readSent(draftKey);
   const fieldRef = useRef<HTMLTextAreaElement>(null);
   const fieldId = useId();
   const hintId = useId();
@@ -118,17 +133,16 @@ function TextForm<T>({
       setError(copy().textoMuitoCurto);
       return;
     }
-    if (!idRef.current) idRef.current = uuid();
-    const id = idRef.current;
-    triedRef.current = text;
+    const sent = sentRef.current?.text === text ? sentRef.current : { id: uuid(), text };
+    sentRef.current = sent;
+    saveDraft(sentKey(draftKey), JSON.stringify(sent));
     setError('');
     setSending(true);
-    const result = await attempt(() => action({ id, text }), setError);
+    const result = await attempt(() => action(sent), setError);
     setSending(false);
     if (!result.ok) return;
-    idRef.current = null;
-    triedRef.current = null;
-    clearDraft(draftKey);
+    sentRef.current = null;
+    clearSent(draftKey, sent);
     setDraft('');
     onSuccess(result.value);
   }
@@ -149,9 +163,9 @@ function TextForm<T>({
           setDraft(value);
           saveDraft(draftKey, value);
           setError('');
-          if (triedRef.current !== null && value.trim() !== triedRef.current) {
-            idRef.current = null;
-            triedRef.current = null;
+          if (sentRef.current && value.trim() !== sentRef.current.text) {
+            sentRef.current = null;
+            saveDraft(sentKey(draftKey), '');
           }
         }}
       />
@@ -200,6 +214,8 @@ function PostControls({
   const reasonName = useId();
   const reportButton = useRef<HTMLButtonElement>(null);
   const firstReason = useRef<HTMLInputElement>(null);
+  const deleteButton = useRef<HTMLButtonElement>(null);
+  const keepButton = useRef<HTMLButtonElement>(null);
   const returnFocus = useRef(false);
 
   useEffect(() => {
@@ -207,11 +223,15 @@ function PostControls({
   }, [reporting]);
 
   useEffect(() => {
-    if (!reporting && returnFocus.current) {
+    if (confirming) keepButton.current?.focus();
+  }, [confirming]);
+
+  useEffect(() => {
+    if (!reporting && !confirming && returnFocus.current) {
       returnFocus.current = false;
-      reportButton.current?.focus();
+      (reportButton.current ?? deleteButton.current)?.focus();
     }
-  }, [reporting]);
+  }, [reporting, confirming]);
 
   async function remove() {
     if (busy) return;
@@ -255,9 +275,13 @@ function PostControls({
           </p>
           {deleteError && <p role="alert">{deleteError}</p>}
           <button
+            ref={keepButton}
             type="button"
             className="link"
-            onClick={() => setConfirming(false)}
+            onClick={() => {
+              returnFocus.current = true;
+              setConfirming(false);
+            }}
             disabled={busy}
           >
             {copy().cancelar}
@@ -330,7 +354,12 @@ function PostControls({
         </button>
       )}
       {post.mine && (
-        <button type="button" className="link" onClick={() => setConfirming(true)}>
+        <button
+          ref={deleteButton}
+          type="button"
+          className="link"
+          onClick={() => setConfirming(true)}
+        >
           {copy().apagar}
         </button>
       )}
@@ -584,15 +613,30 @@ export function QuestionsDialog({
   const [moreError, setMoreError] = useState('');
   const [status, setStatus] = useState('');
   const [inviteOpen, setInviteOpen] = useState(false);
+  const shown = useRef('');
+  const open = useRef(true);
+  useEffect(() => {
+    open.current = true;
+    return () => {
+      open.current = false;
+    };
+  }, []);
 
   useEffect(() => {
     let live = true;
+    const wanted = JSON.stringify([source.owner, lessonId]);
+    if (shown.current !== wanted) setQuestions([]);
+    shown.current = wanted;
     setState('loading');
     setMoreError('');
     communityApi.questions(lessonId).then(
       (data) => {
         if (!live) return;
-        setQuestions(data.questions);
+        // O que foi publicado enquanto a lista vinha continua no topo.
+        setQuestions((list) => {
+          const known = new Set(data.questions.map((item) => item.id));
+          return [...list.filter((item) => !known.has(item.id)), ...data.questions];
+        });
         setMore(data.more);
         setState('ready');
       },
@@ -609,6 +653,8 @@ export function QuestionsDialog({
   }, [lessonId, reload, source.owner]);
 
   const goLogin = () => {
+    // Fechado antes da resposta: a pessoa já está em outra coisa.
+    if (!open.current) return;
     onClose();
     void navigate('/entrar');
   };
@@ -645,8 +691,9 @@ export function QuestionsDialog({
         return [...list, ...data.questions.filter((item) => !seen.has(item.id))];
       });
       setMore(data.more);
-    } catch {
-      setMoreError(copy().naoDeuParaCarregar);
+    } catch (error) {
+      if (error instanceof ApiFailure && error.code === 'UNAUTHENTICATED') setState('auth');
+      else setMoreError(copy().naoDeuParaCarregar);
     } finally {
       setLoadingMore(false);
     }

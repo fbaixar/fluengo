@@ -620,4 +620,91 @@ describe('dúvidas da lição', () => {
       expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Denunciar' })),
     );
   });
+
+  it('fechar durante o envio e reabrir reenvia com o mesmo id', async () => {
+    const pending = deferred<Response>();
+    let posts = 0;
+    handler = (call) => {
+      if (call.method === 'GET') return Response.json({ questions: [], more: false });
+      posts += 1;
+      if (posts === 1) return pending.promise;
+      const body = call.body as { id: string; text: string };
+      return Response.json(makeQuestion(body.id, { text: body.text, mine: true }));
+    };
+    const first = renderDialog();
+    fireEvent.change(screen.getByLabelText('Sua dúvida'), { target: { value: 'Uma dúvida só' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Perguntar' }));
+    first.unmount();
+    renderDialog();
+    expect((screen.getByLabelText('Sua dúvida') as HTMLTextAreaElement).value).toBe(
+      'Uma dúvida só',
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Perguntar' }));
+    expect(await screen.findByText('Dúvida publicada.')).toBeTruthy();
+    const ids = calls.filter((call) => call.method === 'POST' && call.path.endsWith('/questions'));
+    expect(ids).toHaveLength(2);
+    expect(ids[1]!.body!.id).toBe(ids[0]!.body!.id);
+  });
+
+  it('confirmação atrasada não apaga o que foi reescrito depois de reabrir', async () => {
+    const pending = deferred<Response>();
+    handler = (call) =>
+      call.method === 'GET'
+        ? Response.json({ questions: [], more: false })
+        : call.path.endsWith('/questions')
+          ? pending.promise
+          : new Response(null, { status: 204 });
+    const first = renderDialog();
+    fireEvent.change(screen.getByLabelText('Sua dúvida'), { target: { value: 'Texto enviado' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Perguntar' }));
+    first.unmount();
+    const second = renderDialog();
+    fireEvent.change(screen.getByLabelText('Sua dúvida'), { target: { value: 'Texto novo' } });
+    await act(async () => {
+      pending.resolve(Response.json(makeQuestion(Q1, { text: 'Texto enviado', mine: true })));
+    });
+    second.unmount();
+    renderDialog();
+    expect((screen.getByLabelText('Sua dúvida') as HTMLTextAreaElement).value).toBe('Texto novo');
+  });
+
+  it('dúvida publicada antes de a lista chegar continua na tela', async () => {
+    const list = deferred<Response>();
+    handler = (call) => {
+      if (call.method === 'GET') return list.promise;
+      const body = call.body as { id: string; text: string };
+      return Response.json(makeQuestion(body.id, { text: body.text, mine: true }));
+    };
+    renderDialog();
+    fireEvent.change(screen.getByLabelText('Sua dúvida'), { target: { value: 'Cheguei antes' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Perguntar' }));
+    expect(await screen.findByText('Dúvida publicada.')).toBeTruthy();
+    await act(async () => {
+      list.resolve(Response.json({ questions: [makeQuestion(Q1)], more: false }));
+    });
+    expect(await screen.findByText('Como se diz bom dia?')).toBeTruthy();
+    expect(screen.getByText('Cheguei antes')).toBeTruthy();
+  });
+
+  it('sessão vencida em Ver mais convida a entrar', async () => {
+    handler = (call) =>
+      call.query
+        ? failure('UNAUTHENTICATED', 'Entre na sua conta para continuar.', 401)
+        : Response.json({ questions: [makeQuestion(Q1)], more: true });
+    renderDialog();
+    fireEvent.click(await screen.findByRole('button', { name: 'Ver mais' }));
+    expect(await screen.findByText('Entre para ver as dúvidas')).toBeTruthy();
+  });
+
+  it('Apagar leva o foco à confirmação e cancelar devolve o foco ao botão', async () => {
+    handler = () => Response.json({ questions: [makeQuestion(Q1, { mine: true })], more: false });
+    renderDialog();
+    fireEvent.click(await screen.findByRole('button', { name: 'Apagar' }));
+    const cancel = screen.getByRole('button', { name: 'Cancelar' });
+    await waitFor(() => expect(document.activeElement).toBe(cancel));
+    fireEvent.click(cancel);
+    await waitFor(() =>
+      expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Apagar' })),
+    );
+  });
 });
