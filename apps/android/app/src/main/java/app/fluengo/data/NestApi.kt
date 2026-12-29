@@ -4,6 +4,7 @@ package app.fluengo.data
 import java.time.Instant
 import java.util.UUID
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
 
 @Serializable
 data class ShopUnlock(
@@ -48,7 +49,7 @@ data class WearRequest(
     val eventId: String,
     val occurredAt: String,
     val category: String,
-    /** `null` tira o que estiver vestido; sem padrão para ir sempre no corpo. */
+    /** `null` tira o que estiver vestido. */
     val itemId: String?,
 )
 
@@ -87,7 +88,8 @@ suspend fun Api.wear(owner: String, request: WearRequest): FluiResponse = read(
     call(
         "PUT",
         "/flui/wear",
-        body = write(WearRequest.serializer(), request),
+        // `wireJson` omite nulos, e aqui o nulo é o pedido de tirar.
+        body = Json.encodeToString(WearRequest.serializer(), request),
         signed = true,
         headers = expected(owner),
     ),

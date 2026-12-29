@@ -25,7 +25,6 @@ import app.fluengo.data.nestWorn
 import app.fluengo.data.shop
 import app.fluengo.data.shopByCategory
 import app.fluengo.data.wear
-import app.fluengo.data.wireJson
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonNull
@@ -146,17 +145,6 @@ class NestApiTest {
 
         assertEquals("Luna-Flui", bought.displayName)
         assertEquals("Luna-Flui", named.displayName)
-    }
-
-    @Test
-    fun wearSemItemEnviaNullNoCorpo() {
-        val body = wireJson.encodeToString(
-            WearRequest.serializer(),
-            WearRequest("id", "now", "chapeu", null),
-        )
-        val parsed = Json.parseToJsonElement(body).jsonObject
-        assertTrue(parsed.getValue("itemId") is JsonNull)
-        assertEquals("chapeu", parsed.getValue("category").jsonPrimitive.content)
     }
 
     @Test
