@@ -385,6 +385,7 @@ fun FluengoRoot(app: Fluengo, accountExtra: @Composable () -> Unit = {}) {
             // Sem resposta, a sessão e a fila ficam como estão.
         }
     }
+    LaunchedEffect(online, app.turn) { if (online) app.register() }
     val focus = LocalFocusManager.current
 
     fun home() {

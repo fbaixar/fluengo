@@ -1,6 +1,6 @@
 # Aparelhos registrados
 
-Decisão do dono (2026-12-27): o Fluengo funciona com internet e cada aparelho se registra no servidor, para salvar progresso, fazer estatística e permitir publicidade no futuro. Este documento cobre o servidor; site e aplicativo ligam depois.
+Decisão do dono (2026-12-27): o Fluengo funciona com internet e cada aparelho se registra no servidor, para salvar progresso, fazer estatística e permitir publicidade no futuro. Este documento cobre o servidor. O aplicativo já se registra, mas ainda guarda o progresso de visitante só no aparelho.
 
 Aqui "registro" é o do **aparelho** (uma instalação do app ou um navegador). Não é o "aparelho conhecido" de `x-fluengo-device`, que só serve aos limites de tentativas e não muda.
 

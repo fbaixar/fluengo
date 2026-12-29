@@ -33,7 +33,9 @@ Idioma de quem fala → curso → trilha da floresta → lição (os nove tipos 
 
 ## Sessão
 
-`client: "android"` devolve o token Bearer. Ele e o identificador de aparelho conhecido ficam cifrados com uma chave AES do Android Keystore, e o aplicativo não participa do backup. `data/AppIdentity.kt` é o ponto único de plataforma, versão e token de registro do aparelho. A API já tem o registro (`docs/dispositivos.md`, `POST /device/registration`), mas o aplicativo ainda não o chama.
+`client: "android"` devolve o token Bearer. Ele e o identificador de aparelho conhecido ficam cifrados com uma chave AES do Android Keystore, e o aplicativo não participa do backup. `data/AppIdentity.kt` é o ponto único de plataforma, versão e token de registro do aparelho.
+
+O aplicativo registra a instalação (`docs/dispositivos.md`) ao abrir e depois de entrar, cadastrar, recuperar a senha, sair e excluir a conta. Isso liga a sessão ao aparelho na lista de Perfil. O registro nunca bloqueia nada: sem resposta, tenta na próxima vez. A `visit` não é guardada, porque o que o visitante faz no aplicativo fica só no aparelho até alguém entrar.
 
 ## De quem é o progresso
 
@@ -65,4 +67,4 @@ As regras de `apps/web/src/call/machine.ts` estão repetidas em `domain/Call.kt`
 
 ## Partes seguintes
 
-Registro do aparelho (com consentimento e passagem do visitante).
+Progresso de visitante no servidor (com `visit`) e os consentimentos de estatística e publicidade.

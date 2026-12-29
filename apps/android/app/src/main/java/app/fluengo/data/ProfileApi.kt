@@ -80,7 +80,7 @@ suspend fun Api.confirmPasswordReset(
         "POST",
         "/account/password-reset/confirm",
         write(ResetConfirm.serializer(), ResetConfirm(requestId, email, code, password, "android")),
-        headers = deviceHeaders(device),
+        headers = deviceHeaders(device) + installed(),
     ),
 )
 
@@ -100,7 +100,7 @@ suspend fun Api.logoutAll(owner: String) {
 
 suspend fun Api.accountDevices() = read(
     AccountDevicesResponse.serializer(),
-    call("GET", "/account/devices", signed = true),
+    call("GET", "/account/devices", signed = true, headers = installed()),
 ).devices
 
 suspend fun Api.disconnectDevice(owner: String, deviceId: String) {
