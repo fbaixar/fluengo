@@ -157,37 +157,42 @@ export function createQuestions(
       locale: LearnerLocale,
     ): Promise<QuestionsResponse> {
       if (!courseOf.has(lessonId)) throw new HttpError('NOT_FOUND');
-      return db.transaction(async (tx) => {
-        let cursor: { createdAt: Date; id: string } | undefined;
-        if (before !== undefined) {
-          const [row] = await tx
-            .select({ createdAt: posts.createdAt, id: posts.id, questionId: posts.questionId })
+      // Um instante só para mensagens e perfis: quem apaga e volta a participar no meio da leitura
+      // não aparece como autor do que era anônimo.
+      return db.transaction(
+        async (tx) => {
+          let cursor: { createdAt: Date; id: string } | undefined;
+          if (before !== undefined) {
+            const [row] = await tx
+              .select({ createdAt: posts.createdAt, id: posts.id, questionId: posts.questionId })
+              .from(posts)
+              .where(eq(posts.id, before.toLowerCase()));
+            if (!row || row.questionId !== null) throw new HttpError('NOT_FOUND');
+            cursor = { createdAt: row.createdAt, id: row.id };
+          }
+          const page = await tx
+            .select()
             .from(posts)
-            .where(eq(posts.id, before.toLowerCase()));
-          if (!row || row.questionId !== null) throw new HttpError('NOT_FOUND');
-          cursor = { createdAt: row.createdAt, id: row.id };
-        }
-        const page = await tx
-          .select()
-          .from(posts)
-          .where(
-            and(
-              isNull(posts.questionId),
-              eq(posts.lessonId, lessonId),
-              visibleTo(viewerId),
-              cursor &&
-                or(
-                  lt(posts.createdAt, cursor.createdAt),
-                  and(eq(posts.createdAt, cursor.createdAt), lt(posts.id, cursor.id)),
-                ),
-            ),
-          )
-          .orderBy(desc(posts.createdAt), desc(posts.id))
-          .limit(21);
-        const more = page.length > 20;
-        const questions = await buildQuestions(tx, page.slice(0, 20), viewerId, locale);
-        return { questions, more };
-      });
+            .where(
+              and(
+                isNull(posts.questionId),
+                eq(posts.lessonId, lessonId),
+                visibleTo(viewerId),
+                cursor &&
+                  or(
+                    lt(posts.createdAt, cursor.createdAt),
+                    and(eq(posts.createdAt, cursor.createdAt), lt(posts.id, cursor.id)),
+                  ),
+              ),
+            )
+            .orderBy(desc(posts.createdAt), desc(posts.id))
+            .limit(21);
+          const more = page.length > 20;
+          const questions = await buildQuestions(tx, page.slice(0, 20), viewerId, locale);
+          return { questions, more };
+        },
+        { isolationLevel: 'repeatable read' },
+      );
     },
 
     async ask(
