@@ -26,6 +26,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -43,11 +44,17 @@ import app.fluengo.data.ApiException
 import app.fluengo.data.ErrorKind
 import app.fluengo.data.ErrorReportRequest
 import app.fluengo.data.Fluengo
+import app.fluengo.data.POST_MAX_LENGTH
 import app.fluengo.data.QuestionPost
 import app.fluengo.data.QuestionsResponse
+import app.fluengo.data.ReplyDraft
+import app.fluengo.data.ReplyDrafts
 import app.fluengo.data.ReportReason
 import app.fluengo.data.askQuestion
+import app.fluengo.data.canSendPost
 import app.fluengo.data.deletePost
+import app.fluengo.data.errorReportContent
+import app.fluengo.data.errorReportId
 import app.fluengo.data.markHelped
 import app.fluengo.data.questions
 import app.fluengo.data.replyToQuestion
@@ -55,6 +62,21 @@ import app.fluengo.data.reportError
 import app.fluengo.data.reportPost
 import java.util.UUID
 import kotlinx.coroutines.launch
+
+private val ReplyDraftsSaver = listSaver<ReplyDrafts, String>(
+    save = { drafts ->
+        listOf(drafts.open.orEmpty()) + drafts.drafts.flatMap { (questionId, draft) ->
+            listOf(questionId, draft.text, draft.id.orEmpty())
+        }
+    },
+    restore = { saved ->
+        val open = saved.firstOrNull()?.takeIf { it.isNotEmpty() }
+        val drafts = saved.drop(1).chunked(3)
+            .filter { it.size == 3 }
+            .associate { it[0] to ReplyDraft(it[1], it[2].takeIf { id -> id.isNotEmpty() }) }
+        ReplyDrafts(open, drafts)
+    },
+)
 
 data class QuestionsUi(
     val questions: List<QuestionPost>,
@@ -101,17 +123,23 @@ fun QuestionsScreen(ui: QuestionsUi, actions: QuestionsActions) {
         ui.error?.let { Status(it) }
         OutlinedTextField(
             value = ui.askText,
-            onValueChange = { actions.onAskText(it.take(600)) },
+            onValueChange = { actions.onAskText(it.take(POST_MAX_LENGTH)) },
             label = { Text(stringResource(R.string.questions_ask_label)) },
             minLines = 3,
             maxLines = 6,
+            enabled = !ui.busy,
             modifier = Modifier.fillMaxWidth().testTag("questions-ask"),
+        )
+        Text(
+            stringResource(R.string.questions_min_length),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         PrimaryButton(
             stringResource(R.string.questions_ask_button),
             actions.ask,
             modifier = Modifier.testTag("questions-ask-send"),
-            enabled = !ui.busy && ui.askText.isNotBlank(),
+            enabled = !ui.busy && canSendPost(ui.askText),
         )
         if (ui.questions.isEmpty()) {
             Status(stringResource(R.string.questions_empty))
@@ -155,22 +183,29 @@ private fun QuestionCard(question: QuestionPost, ui: QuestionsUi, actions: Quest
             if (ui.replyTo == question.id) {
                 OutlinedTextField(
                     value = ui.replyText,
-                    onValueChange = { actions.onReplyText(it.take(600)) },
+                    onValueChange = { actions.onReplyText(it.take(POST_MAX_LENGTH)) },
                     label = { Text(stringResource(R.string.questions_reply_label)) },
                     minLines = 2,
                     maxLines = 5,
+                    enabled = !ui.busy,
                     modifier = Modifier.fillMaxWidth().testTag("questions-reply"),
+                )
+                Text(
+                    stringResource(R.string.questions_min_length),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 PrimaryButton(
                     stringResource(R.string.questions_reply_send),
                     actions.reply,
                     modifier = Modifier.testTag("questions-reply-send"),
-                    enabled = !ui.busy && ui.replyText.isNotBlank(),
+                    enabled = !ui.busy && canSendPost(ui.replyText),
                 )
                 LinkButton(
                     stringResource(R.string.questions_cancel),
                     actions.cancelReply,
                     Modifier.testTag("questions-reply-cancel"),
+                    enabled = !ui.busy,
                 )
             } else {
                 LinkButton(
@@ -258,6 +293,7 @@ private fun ReportControl(postId: String, busy: Boolean, onReport: (String, Repo
                 label = stringResource(reportReasonLabel(option)),
                 selected = reason == option,
                 onClick = { reasonWire = option.wire },
+                enabled = !busy,
                 modifier = Modifier.testTag("reason-" + postId + "-" + option.wire),
             )
         }
@@ -286,13 +322,24 @@ private fun ReportControl(postId: String, busy: Boolean, onReport: (String, Repo
 }
 
 @Composable
-private fun ChoiceRow(label: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
+private fun ChoiceRow(
+    label: String,
+    selected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+) {
     val colors = MaterialTheme.colorScheme
     Surface(
         shape = RoundedCornerShape(16.dp),
         color = if (selected) colors.primaryContainer else colors.surface,
         border = BorderStroke(2.dp, if (selected) colors.primary else colors.outline),
-        modifier = modifier.fillMaxWidth().selectable(selected = selected, role = Role.RadioButton, onClick = onClick),
+        modifier = modifier.fillMaxWidth().selectable(
+            selected = selected,
+            enabled = enabled,
+            role = Role.RadioButton,
+            onClick = onClick,
+        ),
     ) {
         Box(
             Modifier.heightIn(min = 48.dp).padding(horizontal = 14.dp, vertical = 12.dp),
@@ -347,9 +394,7 @@ fun QuestionsFlow(
 ) {
     var askText by rememberSaveable(lessonId) { mutableStateOf("") }
     var askId by rememberSaveable(lessonId) { mutableStateOf<String?>(null) }
-    var replyTo by rememberSaveable(lessonId) { mutableStateOf<String?>(null) }
-    var replyText by rememberSaveable(lessonId) { mutableStateOf("") }
-    var replyId by rememberSaveable(lessonId) { mutableStateOf<String?>(null) }
+    var drafts by rememberSaveable(lessonId, stateSaver = ReplyDraftsSaver) { mutableStateOf(ReplyDrafts()) }
     if (app.userId == null) {
         QuestionsNeedAccount(back) { open("account") }
         return
@@ -370,15 +415,12 @@ fun QuestionsFlow(
             },
             askId = askId,
             onAskId = { askId = it },
-            replyTo = replyTo,
-            onReplyTo = { replyTo = it },
-            replyText = replyText,
-            onReplyText = {
-                replyText = it
-                replyId = null
-            },
-            replyId = replyId,
-            onReplyId = { replyId = it },
+            replyTo = drafts.open,
+            onReplyTo = { drafts = if (it == null) drafts.close() else drafts.show(it) },
+            replyText = drafts.textFor(),
+            onReplyText = { drafts = drafts.edit(it) },
+            replyId = drafts.idFor(),
+            onReplyId = { drafts = drafts.withId(it) },
         )
     }
 }
@@ -435,14 +477,15 @@ private fun QuestionsLoaded(
     }
 
     fun submitAsk() {
-        if (busy || askText.isBlank()) return
+        val text = askText.trim()
+        if (busy || !canSendPost(text)) return
         val id = askId ?: UUID.randomUUID().toString().also { onAskId(it) }
         busy = true
         error = null
         notice = null
         scope.launch {
             try {
-                val created = app.api.askQuestion(lessonId, id, askText.trim(), app.owner)
+                val created = app.api.askQuestion(lessonId, id, text, app.owner)
                 questions = listOf(created) + questions
                 onAskText("")
                 onAskId(null)
@@ -457,32 +500,29 @@ private fun QuestionsLoaded(
 
     fun toggleReply(questionId: String) {
         if (replyTo == questionId) {
-            onReplyTo(null)
             onReplyText("")
-            onReplyId(null)
+            onReplyTo(null)
         } else {
             onReplyTo(questionId)
-            onReplyText("")
-            onReplyId(null)
         }
     }
 
     fun submitReply() {
         val target = replyTo ?: return
-        if (busy || replyText.isBlank()) return
+        val text = replyText.trim()
+        if (busy || !canSendPost(text)) return
         val id = replyId ?: UUID.randomUUID().toString().also { onReplyId(it) }
         busy = true
         error = null
         notice = null
         scope.launch {
             try {
-                val created = app.api.replyToQuestion(target, id, replyText.trim(), app.owner)
+                val created = app.api.replyToQuestion(target, id, text, app.owner)
                 questions = questions.map { question ->
                     if (question.id == target) question.copy(answers = question.answers + created) else question
                 }
                 onReplyText("")
                 onReplyTo(null)
-                onReplyId(null)
                 notice = replied
             } catch (e: ApiException) {
                 handle(e)
@@ -528,9 +568,8 @@ private fun QuestionsLoaded(
                     }
                 }
                 if (replyTo == postId) {
-                    onReplyTo(null)
                     onReplyText("")
-                    onReplyId(null)
+                    onReplyTo(null)
                 }
                 notice = deleted
             } catch (e: ApiException) {
@@ -599,9 +638,8 @@ private fun QuestionsLoaded(
             onReplyText = onReplyText,
             reply = { submitReply() },
             cancelReply = {
-                onReplyTo(null)
                 onReplyText("")
-                onReplyId(null)
+                onReplyTo(null)
             },
             more = { loadMore() },
             helped = { markHelped(it) },
@@ -641,6 +679,7 @@ fun ErrorReportDialog(
     var kindWire by rememberSaveable { mutableStateOf<String?>(null) }
     var note by rememberSaveable { mutableStateOf("") }
     var reportId by rememberSaveable { mutableStateOf<String?>(null) }
+    var reportContent by rememberSaveable { mutableStateOf<String?>(null) }
     var busy by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
     var sent by rememberSaveable { mutableStateOf(false) }
@@ -652,7 +691,11 @@ fun ErrorReportDialog(
     fun send() {
         val chosen = kind ?: return
         if (busy) return
-        val id = reportId ?: UUID.randomUUID().toString().also { reportId = it }
+        val requestNote = note.trim().takeIf { it.isNotEmpty() }
+        val content = errorReportContent(chosen.wire, requestNote)
+        val (id, kept) = errorReportId(reportId, reportContent, content) { UUID.randomUUID().toString() }
+        reportId = id
+        reportContent = kept
         busy = true
         error = null
         scope.launch {
@@ -665,7 +708,7 @@ fun ErrorReportDialog(
                         lessonVersion = lessonVersion,
                         kind = chosen.wire,
                         stepId = stepId,
-                        note = note.trim().takeIf { it.isNotEmpty() },
+                        note = requestNote,
                     ),
                 )
                 sent = true
@@ -703,6 +746,7 @@ fun ErrorReportDialog(
                             label = stringResource(errorKindLabel(option)),
                             selected = kind == option,
                             onClick = { kindWire = option.wire },
+                            enabled = !busy,
                             modifier = Modifier.testTag("kind-" + option.wire),
                         )
                     }
@@ -712,6 +756,7 @@ fun ErrorReportDialog(
                         label = { Text(stringResource(R.string.questions_error_note)) },
                         minLines = 2,
                         maxLines = 4,
+                        enabled = !busy,
                         modifier = Modifier.fillMaxWidth().testTag("report-note"),
                     )
                     error?.let { Status(it) }
