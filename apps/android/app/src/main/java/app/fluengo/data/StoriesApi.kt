@@ -95,6 +95,10 @@ suspend fun Api.completeStory(owner: String, request: StoryCompletedRequest): St
         ),
     )
 
+/** Sessão vencida na conclusão: dá para entrar na conta e reenviar o mesmo pedido. */
+fun storyNeedsAccount(error: ApiException): Boolean =
+    error.kind == ApiException.Kind.SERVER && error.code == "UNAUTHENTICATED"
+
 enum class StoryState { NEW, READING, READ }
 
 /** Nova, em andamento ou lida, como o site guarda: separado por dono, curso e história. */
