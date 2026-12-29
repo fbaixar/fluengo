@@ -18,9 +18,9 @@ import type { Orm } from '../db/client.ts';
 import { postReports, posts, profiles as profileRows, users } from '../db/schema.ts';
 import { HttpError } from '../errors.ts';
 import type { Progress } from '../progress/store.ts';
+import { enterPosts, lockPosts } from './locks.ts';
 
 type PostRow = typeof posts.$inferSelect;
-type Actor = { id: string; role: 'user' | 'admin' };
 
 const isHidden = (row: Pick<PostRow, 'hiddenAt' | 'reviewedAt'>) =>
   row.hiddenAt !== null && row.reviewedAt === null;
@@ -201,6 +201,7 @@ export function createQuestions(
       const id = input.id.toLowerCase();
       return db.transaction(async (tx) => {
         await enterWeek(tx);
+        await enterPosts(tx);
         await lockUser(tx, userId);
         await requireCommunity(tx, userId);
         const existing = await findPost(tx, id);
@@ -249,6 +250,7 @@ export function createQuestions(
       const parentId = questionId.toLowerCase();
       return db.transaction(async (tx) => {
         await enterWeek(tx);
+        await enterPosts(tx);
         await lockUser(tx, userId);
         await requireCommunity(tx, userId);
         const existing = await findPost(tx, id);
@@ -258,11 +260,7 @@ export function createQuestions(
           existing.body === input.text;
         if (existing && !same) throw new HttpError('EVENT_CONFLICT');
         if (!existing) {
-          const [question] = await tx
-            .select()
-            .from(posts)
-            .where(eq(posts.id, parentId))
-            .for('key share');
+          const [question] = await tx.select().from(posts).where(eq(posts.id, parentId));
           if (!question || question.questionId !== null || !visibleToRow(question, userId)) {
             throw new HttpError('NOT_FOUND');
           }
@@ -296,6 +294,7 @@ export function createQuestions(
     async markHelped(userId: string, answerId: string, locale: LearnerLocale): Promise<AnswerPost> {
       return db.transaction(async (tx) => {
         await enterWeek(tx);
+        await enterPosts(tx);
         await requireCommunity(tx, userId);
         const [found] = await tx.select().from(posts).where(eq(posts.id, answerId));
         if (!found || found.questionId === null) throw new HttpError('NOT_FOUND');
@@ -320,11 +319,7 @@ export function createQuestions(
           .for('update');
         if (!helper) throw new HttpError('NOT_FOUND');
         const [answer] = await tx.select().from(posts).where(eq(posts.id, answerId)).for('update');
-        // O id vem do cliente: apagada na espera, a resposta pode ter voltado como outra.
-        const same = answer?.userId === found.userId && answer.questionId === question.id;
-        if (!answer || !same || !visibleToRow(answer, userId)) {
-          throw new HttpError('NOT_FOUND');
-        }
+        if (!answer || !visibleToRow(answer, userId)) throw new HttpError('NOT_FOUND');
         if (answer.helpedAt !== null) return loadAnswer(tx, answerId, userId, locale);
 
         const at = now();
@@ -354,30 +349,28 @@ export function createQuestions(
       });
     },
 
-    async deletePost(actor: Actor, postId: string): Promise<void> {
+    /** Só a própria: a moderação passa pelo painel, que diz qual mensagem foi lida. */
+    async deletePost(userId: string, postId: string): Promise<void> {
       await db.transaction(async (tx) => {
-        const [post] = await tx.select().from(posts).where(eq(posts.id, postId)).for('update');
-        if (!post) throw new HttpError('NOT_FOUND');
-        const owner = post.userId === actor.id;
-        const admin = actor.role === 'admin';
-        if (!owner && !admin) {
-          if (!visibleToRow(post, actor.id)) throw new HttpError('NOT_FOUND');
-          throw new HttpError('FORBIDDEN');
-        }
+        await lockPosts(tx);
+        const [post] = await tx.select().from(posts).where(eq(posts.id, postId));
+        if (!post || !visibleToRow(post, userId)) throw new HttpError('NOT_FOUND');
+        if (post.userId !== userId) throw new HttpError('FORBIDDEN');
         await tx.delete(posts).where(eq(posts.id, postId));
       });
     },
 
-    async reportPost(actor: Actor, postId: string, reason: PostReportReason): Promise<void> {
+    async reportPost(userId: string, postId: string, reason: PostReportReason): Promise<void> {
       await db.transaction(async (tx) => {
-        await lockUser(tx, actor.id);
-        await requireCommunity(tx, actor.id);
+        await enterPosts(tx);
+        await lockUser(tx, userId);
+        await requireCommunity(tx, userId);
         const [post] = await tx.select().from(posts).where(eq(posts.id, postId)).for('update');
-        if (!post || !visibleToRow(post, actor.id)) throw new HttpError('NOT_FOUND');
-        if (post.userId === actor.id) throw new HttpError('FORBIDDEN');
+        if (!post || !visibleToRow(post, userId)) throw new HttpError('NOT_FOUND');
+        if (post.userId === userId) throw new HttpError('FORBIDDEN');
         await tx
           .insert(postReports)
-          .values({ postId, userId: actor.id, reason, createdAt: now() })
+          .values({ postId, userId, reason, createdAt: now() })
           .onConflictDoNothing();
         const reports = await tx
           .select({ userId: postReports.userId })

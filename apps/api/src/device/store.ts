@@ -13,6 +13,7 @@ import { deleteDevices } from '../account/store.ts';
 import type { Orm } from '../db/client.ts';
 import { dailyLessons, deviceDays, devices, sessions, users } from '../db/schema.ts';
 import { HttpError } from '../errors.ts';
+import { lockPosts } from '../questions/locks.ts';
 import { newToken, sha256 } from '../security.ts';
 import { serverDay } from './day.ts';
 
@@ -163,7 +164,11 @@ export function createDevices(db: Orm, now: () => Date) {
       return token;
     },
 
-    remove: (deviceId: string) => db.transaction((tx) => deleteDevices(tx, [deviceId])),
+    remove: (deviceId: string) =>
+      db.transaction(async (tx) => {
+        await lockPosts(tx);
+        await deleteDevices(tx, [deviceId]);
+      }),
 
     async setConsent(row: DeviceRow, sent: DeviceConsentRequest) {
       const at = now();
@@ -232,6 +237,7 @@ export function createDevices(db: Orm, now: () => Date) {
       const mine = await linkedTo(userId);
       if (!mine.some(({ device }) => device.id === deviceId)) throw new HttpError('NOT_FOUND');
       await db.transaction(async (tx) => {
+        await lockPosts(tx);
         // O aparelho antes das sessões, como na entrada: sem travar em cruz.
         await tx
           .select({ id: devices.id })

@@ -455,6 +455,8 @@ describe('painel', () => {
     const aluno = await userSession();
     const [authorId, reporterId] = await guestUsers(2);
     const postId = randomUUID();
+    const createdAt = new Date();
+    const keep = { action: 'keep', createdAt: createdAt.toISOString() };
     await t.db.orm.insert(posts).values({
       id: postId,
       userId: authorId!,
@@ -462,7 +464,7 @@ describe('painel', () => {
       course,
       lessonId,
       body: 'mensagem',
-      createdAt: new Date(),
+      createdAt,
       helpedAt: null,
       hiddenAt: new Date(),
       reviewedAt: null,
@@ -504,19 +506,24 @@ describe('painel', () => {
     expectError(await close('nao-e-uuid', admin), 400, 'VALIDATION_FAILED', ['errorId']);
     expectError(await close(randomUUID(), admin), 404, 'NOT_FOUND');
 
-    expectError(await moderate(postId, { action: 'keep' }), 401, 'UNAUTHENTICATED');
-    expectError(
-      await moderate(postId, { action: 'keep' }, { cookie: aluno.cookie }),
-      403,
-      'FORBIDDEN',
-    );
-    expectError(await moderate(postId, { action: 'keep' }, stale), 409, 'ACCOUNT_CHANGED');
-    expectError(await moderate('nao-e-uuid', { action: 'keep' }, admin), 400, 'VALIDATION_FAILED', [
-      'postId',
-    ]);
-    expectError(await moderate(randomUUID(), { action: 'keep' }, admin), 404, 'NOT_FOUND');
-    for (const body of [{ action: 'delete' }, { action: 'keep', extra: true }, {}, undefined]) {
+    expectError(await moderate(postId, keep), 401, 'UNAUTHENTICATED');
+    expectError(await moderate(postId, keep, { cookie: aluno.cookie }), 403, 'FORBIDDEN');
+    expectError(await moderate(postId, keep, stale), 409, 'ACCOUNT_CHANGED');
+    expectError(await moderate('nao-e-uuid', keep, admin), 400, 'VALIDATION_FAILED', ['postId']);
+    expectError(await moderate(randomUUID(), keep, admin), 404, 'NOT_FOUND');
+    for (const body of [
+      { ...keep, action: 'delete' },
+      { ...keep, extra: true },
+      { action: 'keep' },
+      {},
+      undefined,
+    ]) {
       expectError(await moderate(postId, body, admin), 400, 'VALIDATION_FAILED');
+    }
+    // A mensagem lida foi apagada e o id voltou com outro texto: a decisão não vale para ela.
+    const old = new Date(createdAt.getTime() - 1000).toISOString();
+    for (const action of ['keep', 'remove']) {
+      expectError(await moderate(postId, { action, createdAt: old }, admin), 404, 'NOT_FOUND');
     }
     // Nada foi fechado, mantido nem apagado pelas recusas.
     expect(await t.db.orm.select().from(errorReports)).toHaveLength(1);
@@ -531,11 +538,42 @@ describe('painel', () => {
     expectError(await close(errorId, admin), 404, 'NOT_FOUND');
   });
 
+  it('só decide sobre denunciada ou escondida; escondida sem denúncias continua na fila', async () => {
+    const admin = await adminSession();
+    const [authorId] = await guestUsers(1);
+    const createdAt = new Date(Date.now() - 60_000);
+    const base = { userId: authorId!, questionId: null, course, lessonId, createdAt };
+    const plainId = randomUUID();
+    const orphanId = randomUUID();
+    await t.db.orm.insert(posts).values([
+      { ...base, id: plainId, body: 'nunca denunciada' },
+      { ...base, id: orphanId, body: 'quem denunciou saiu', hiddenAt: new Date() },
+    ]);
+    const moderate = (id: string, action: string) =>
+      t.request('POST', `/admin/posts/${id}`, {
+        ...admin,
+        body: { action, createdAt: createdAt.toISOString() },
+      });
+    const queued = async () =>
+      adminQueueResponseSchema.parse((await t.request('GET', '/admin/queue', admin)).body).posts;
+
+    for (const action of ['keep', 'remove']) {
+      expectError(await moderate(plainId, action), 404, 'NOT_FOUND');
+    }
+    const [plain] = await t.db.orm.select().from(posts).where(eq(posts.id, plainId));
+    expect(plain?.reviewedAt).toBeNull();
+
+    expect(await queued()).toMatchObject([{ id: orphanId, hidden: true, reasons: [] }]);
+    expect((await moderate(orphanId, 'keep')).status).toBe(204);
+    expect(await queued()).toEqual([]);
+  });
+
   it('manter tira a escondida, grava a revisão e apaga as denúncias', async () => {
     const admin = await adminSession();
     const [authorId, reporterA, reporterB] = await guestUsers(3);
     const keptId = randomUUID();
     const otherId = randomUUID();
+    const createdAt = new Date(Date.now() - 60_000);
     await t.db.orm.insert(posts).values([
       {
         id: keptId,
@@ -544,7 +582,7 @@ describe('painel', () => {
         course,
         lessonId,
         body: 'mensagem <b>segura</b>',
-        createdAt: new Date(Date.now() - 60_000),
+        createdAt,
         helpedAt: null,
         hiddenAt: new Date(),
         reviewedAt: null,
@@ -570,7 +608,7 @@ describe('painel', () => {
 
     const reply = await t.request('POST', `/admin/posts/${keptId}`, {
       ...admin,
-      body: { action: 'keep' },
+      body: { action: 'keep', createdAt: createdAt.toISOString() },
     });
     expect(reply.status).toBe(204);
     expect(reply.text).toBe('');
@@ -616,7 +654,7 @@ describe('painel', () => {
 
     const reply = await t.request('POST', `/admin/posts/${questionId}`, {
       ...admin,
-      body: { action: 'remove' },
+      body: { action: 'remove', createdAt: base.createdAt.toISOString() },
     });
     expect(reply.status).toBe(204);
     expect(reply.text).toBe('');
@@ -626,7 +664,7 @@ describe('painel', () => {
     expectError(
       await t.request('POST', `/admin/posts/${questionId}`, {
         ...admin,
-        body: { action: 'remove' },
+        body: { action: 'remove', createdAt: base.createdAt.toISOString() },
       }),
       404,
       'NOT_FOUND',

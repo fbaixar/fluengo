@@ -16,6 +16,7 @@ import {
 } from '../db/schema.ts';
 import { HttpError } from '../errors.ts';
 import { serverDay } from '../device/day.ts';
+import { lockPosts } from '../questions/locks.ts';
 import { errorReportRetentionDays } from '../reports/store.ts';
 import { hashSecret, ipKey, newCode, newToken, sha256, verifySecret } from '../security.ts';
 
@@ -87,7 +88,10 @@ const asUser = (row: { id: string; email: string | null; role: User['role'] }): 
 /** Passa o progresso do visitante para a conta, dentro da transação da entrada. */
 export type Adopt = (tx: Orm, guestId: string, userId: string) => Promise<void>;
 
-/** Apaga aparelhos e os visitantes deles. */
+/**
+ * Apaga aparelhos e os visitantes deles. Quem chama pega `lockPosts` antes de tudo: apagar pessoa
+ * mexe em `posts` pela cascata, mesmo sem mensagem.
+ */
 export async function deleteDevices(tx: Orm, ids: string[]) {
   if (ids.length === 0) return;
   const gone = await tx
@@ -419,6 +423,8 @@ export function createStore(db: Orm, now: () => Date, adopt?: Adopt) {
       }
       const emailHash = sha256(user.email);
       await db.transaction(async (tx) => {
+        // As mensagens e as respostas a elas saem em cascata.
+        await lockPosts(tx);
         await tx.select({ id: users.id }).from(users).where(eq(users.id, user.id)).for('update');
         const linked = await tx
           .select({ id: sessions.deviceId })
@@ -450,6 +456,7 @@ export function createStore(db: Orm, now: () => Date, adopt?: Adopt) {
       // Visitante parado: sem atividade no prazo e sem conta ligada (sessões vencidas já saíram).
       const cutoff = serverDay(forgotten);
       await db.transaction(async (tx) => {
+        await lockPosts(tx);
         const idle = await tx
           .select({ id: devices.id })
           .from(devices)

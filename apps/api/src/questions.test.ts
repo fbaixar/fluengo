@@ -433,7 +433,7 @@ describe('denúncias, esconder e revisão', () => {
 });
 
 describe('apagar', () => {
-  it('apaga a própria, admin apaga qualquer uma e ninguém apaga a de outra pessoa', async () => {
+  it('apaga só a própria; nem admin apaga a de outra pessoa por aqui', async () => {
     const author = await signUp();
     const helper = await signUp();
     const other = await signUp();
@@ -455,7 +455,8 @@ describe('apagar', () => {
     const second = await newQuestion(author, 'Segunda dúvida');
     const secondAnswer = await newAnswer(helper, second.id);
     expect(await t.db.orm.select().from(posts)).toHaveLength(2);
-    expect((await remove(admin, second.id)).status).toBe(204);
+    expectError(await remove(admin, second.id), 403, 'FORBIDDEN');
+    expect((await remove(author, second.id)).status).toBe(204);
     expect(await t.db.orm.select().from(posts)).toHaveLength(0);
     expect((await list(author)).status).toBe(200);
     expect(
@@ -468,6 +469,25 @@ describe('apagar', () => {
     const reporters = [await signUp(), await signUp(), await signUp()];
     for (const reporter of reporters) expect((await report(reporter, third.id)).status).toBe(204);
     expect((await remove(author, third.id)).status).toBe(204);
+    expect(await t.db.orm.select().from(posts)).toHaveLength(0);
+  });
+
+  it('marcar, responder, denunciar e apagar ao mesmo tempo não trava nem dá erro interno', async () => {
+    const author = await signUp();
+    const helper = await signUp();
+    const other = await signUp();
+    for (let round = 0; round < 6; round += 1) {
+      const question = await newQuestion(author, `Dúvida ${round}`);
+      const answer = await newAnswer(helper, question.id);
+      const replies = await Promise.all([
+        mark(author, answer.id),
+        remove(helper, answer.id),
+        replyTo(other, question.id, 'Também quero saber'),
+        report(other, answer.id),
+        remove(author, question.id),
+      ]);
+      for (const reply of replies) expect([200, 201, 204, 404]).toContain(reply.status);
+    }
     expect(await t.db.orm.select().from(posts)).toHaveLength(0);
   });
 });

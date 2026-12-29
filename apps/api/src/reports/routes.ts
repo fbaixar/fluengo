@@ -66,8 +66,8 @@ export function reportRoutes(
     const user = await admin(request);
     checkExpectedUser(request, user.id);
     const id = parseId(request.params.postId, 'postId');
-    const { action } = parseBody(apiRoutes.adminPost.request, request.body);
-    await reports.moderatePost(id, action);
+    const { action, createdAt } = parseBody(apiRoutes.adminPost.request, request.body);
+    await reports.moderatePost(id, new Date(createdAt), action);
     return reply.code(204).send();
   });
 }
