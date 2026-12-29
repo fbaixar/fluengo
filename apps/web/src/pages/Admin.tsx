@@ -1,7 +1,7 @@
 // Painel: avisos de erro para fechar e mensagens denunciadas para manter ou remover.
 import type { AdminQueueResponse, ErrorReportKind, PostReportReason } from '@fluengo/contracts';
 import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { Link } from 'react-router';
 import { ApiFailure } from '../api/client.ts';
 import { useSession } from '../data/session.tsx';
 import { formatDate } from '../language/locale.ts';
@@ -53,15 +53,17 @@ function actionError(error: unknown, fallback: string) {
 }
 
 function AdminQueue({ owner }: { owner: string }) {
-  const navigate = useNavigate();
   const [queue, setQueue] = useState<AdminQueueResponse>();
   const [state, setState] = useState<'loading' | 'ready' | 'failed'>('loading');
   const [reload, setReload] = useState(0);
+  const [expired, setExpired] = useState(false);
+  const [needsLogin, setNeedsLogin] = useState(false);
   const [status, setStatus] = useState('');
   const [error, setError] = useState('');
   const [closing, setClosing] = useState<string>();
   const [busyPost, setBusyPost] = useState<string>();
   const [confirmRemove, setConfirmRemove] = useState<string>();
+  const busy = closing !== undefined || busyPost !== undefined;
 
   useEffect(() => {
     let live = true;
@@ -69,11 +71,14 @@ function AdminQueue({ owner }: { owner: string }) {
     communityApi.adminQueue().then(
       (data) => {
         if (!live) return;
+        setExpired(false);
         setQueue(data);
         setState('ready');
       },
-      () => {
-        if (live) setState('failed');
+      (failure: unknown) => {
+        if (!live) return;
+        setExpired(failure instanceof ApiFailure && failure.code === 'UNAUTHENTICATED');
+        setState('failed');
       },
     );
     return () => {
@@ -83,17 +88,19 @@ function AdminQueue({ owner }: { owner: string }) {
 
   function unauthenticated(failure: unknown) {
     if (failure instanceof ApiFailure && failure.code === 'UNAUTHENTICATED') {
-      void navigate('/entrar');
+      setNeedsLogin(true);
+      setError(copy().sessaoVencida);
       return true;
     }
     return false;
   }
 
   async function closeError(id: string) {
-    if (closing) return;
+    if (busy) return;
     setClosing(id);
     setStatus('');
     setError('');
+    setNeedsLogin(false);
     try {
       await communityApi.adminCloseError(id, owner);
       setQueue((current) =>
@@ -109,10 +116,11 @@ function AdminQueue({ owner }: { owner: string }) {
   }
 
   async function actPost(id: string, action: 'keep' | 'remove') {
-    if (busyPost) return;
+    if (busy) return;
     setBusyPost(id);
     setStatus('');
     setError('');
+    setNeedsLogin(false);
     try {
       await communityApi.adminPost(id, action, owner);
       setQueue((current) =>
@@ -141,12 +149,21 @@ function AdminQueue({ owner }: { owner: string }) {
     return (
       <Page narrow>
         <Title>{copy().titulo}</Title>
-        <div role="alert">
-          <p>{copy().naoDeuParaCarregar}</p>
-          <button type="button" className="link" onClick={() => setReload((n) => n + 1)}>
-            {copy().tentarDeNovo}
-          </button>
-        </div>
+        {expired ? (
+          <p role="alert">
+            {copy().sessaoVencida}{' '}
+            <Link className="link" to="/entrar">
+              {copy().entrarDeNovo}
+            </Link>
+          </p>
+        ) : (
+          <div role="alert">
+            <p>{copy().naoDeuParaCarregar}</p>
+            <button type="button" className="link" onClick={() => setReload((n) => n + 1)}>
+              {copy().tentarDeNovo}
+            </button>
+          </div>
+        )}
       </Page>
     );
   }
@@ -155,7 +172,19 @@ function AdminQueue({ owner }: { owner: string }) {
     <Page narrow>
       <Title>{copy().titulo}</Title>
       {status && <p role="status">{status}</p>}
-      {error && <p role="alert">{error}</p>}
+      {error && (
+        <p role="alert">
+          {error}
+          {needsLogin && (
+            <>
+              {' '}
+              <Link className="link" to="/entrar">
+                {copy().entrarDeNovo}
+              </Link>
+            </>
+          )}
+        </p>
+      )}
       <section aria-labelledby="admin-errors">
         <h2 id="admin-errors">{copy().avisos}</h2>
         {queue.errors.length === 0 ? (
@@ -184,7 +213,7 @@ function AdminQueue({ owner }: { owner: string }) {
                     type="button"
                     className="link"
                     onClick={() => void closeError(item.id)}
-                    disabled={closing === item.id}
+                    disabled={busy}
                   >
                     {copy().fecharAviso}
                   </button>
@@ -219,7 +248,7 @@ function AdminQueue({ owner }: { owner: string }) {
                       type="button"
                       className="link"
                       onClick={() => setConfirmRemove(undefined)}
-                      disabled={busyPost === item.id}
+                      disabled={busy}
                     >
                       {copy().cancelar}
                     </button>
@@ -227,7 +256,7 @@ function AdminQueue({ owner }: { owner: string }) {
                       type="button"
                       className="btn q-danger"
                       onClick={() => void actPost(item.id, 'remove')}
-                      disabled={busyPost === item.id}
+                      disabled={busy}
                     >
                       {copy().remover}
                     </button>
@@ -238,7 +267,7 @@ function AdminQueue({ owner }: { owner: string }) {
                       type="button"
                       className="btn"
                       onClick={() => void actPost(item.id, 'keep')}
-                      disabled={busyPost === item.id}
+                      disabled={busy}
                     >
                       {copy().manter}
                     </button>
@@ -246,7 +275,7 @@ function AdminQueue({ owner }: { owner: string }) {
                       type="button"
                       className="link"
                       onClick={() => setConfirmRemove(item.id)}
-                      disabled={busyPost === item.id}
+                      disabled={busy}
                     >
                       {copy().remover}
                     </button>

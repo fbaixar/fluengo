@@ -73,7 +73,6 @@ export function buildReminderIcs({
     'VERSION:2.0',
     'PRODID:-//Fluengo//Lembrete diario//PT-BR',
     'CALSCALE:GREGORIAN',
-    'METHOD:PUBLISH',
     'BEGIN:VEVENT',
     'UID:fluengo-lembrete@fluengo.app',
     `DTSTAMP:${utcStamp(now)}`,

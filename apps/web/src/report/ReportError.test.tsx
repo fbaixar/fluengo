@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { SessionProvider } from '../data/session.tsx';
 import type { Source } from '../data/source.ts';
 import { LessonPlayer } from '../lesson/LessonPlayer.tsx';
 import { testGuest } from '../testing/guest.ts';
@@ -18,10 +19,13 @@ interface Call {
 
 let calls: Call[];
 let failures = 0;
+let handler:
+  ((input: RequestInfo | URL, init?: RequestInit) => Promise<Response> | Response) | undefined;
 
 beforeEach(() => {
   calls = [];
   failures = 0;
+  handler = undefined;
   localStorage.clear();
   localStorage.setItem('fluengo.language', 'pt-BR');
   vi.stubGlobal(
@@ -36,6 +40,7 @@ beforeEach(() => {
         body,
         headers: new Headers(init?.headers),
       });
+      if (handler) return handler(input, init);
       if (failures > 0) {
         failures -= 1;
         return Response.json(
@@ -137,6 +142,108 @@ describe('aviso de erro', () => {
     expect(calls).toHaveLength(2);
     expect(calls[1]!.body?.id).toBe(firstId);
     expect(calls[1]!.body?.note).toBe('O áudio não toca.');
+  });
+
+  it('muda o id quando o tipo ou a observação muda depois de uma falha', async () => {
+    failures = 2;
+    renderButton();
+    const { dialog } = open();
+    const note = within(dialog).getByLabelText('Observação (opcional)');
+    fireEvent.change(note, { target: { value: 'primeira' } });
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Enviar aviso' }));
+    await within(dialog).findByRole('alert');
+    const firstId = calls[0]!.body?.id;
+
+    fireEvent.change(note, { target: { value: 'segunda' } });
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Enviar aviso' }));
+    await waitFor(() => {
+      expect(calls).toHaveLength(2);
+      expect(
+        (within(dialog).getByRole('button', { name: 'Enviar aviso' }) as HTMLButtonElement)
+          .disabled,
+      ).toBe(false);
+    });
+    const secondId = calls[1]!.body?.id;
+    expect(secondId).not.toBe(firstId);
+    expect(calls[1]!.body?.note).toBe('segunda');
+
+    fireEvent.click(within(dialog).getByLabelText('Tradução'));
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Enviar aviso' }));
+    expect(await within(dialog).findByText('Obrigado! Recebemos seu aviso.')).toBeTruthy();
+    expect(calls[2]!.body?.id).not.toBe(secondId);
+    expect(calls[2]!.body?.id).not.toBe(firstId);
+    expect(calls[2]!.body?.kind).toBe('translation');
+    expect(calls[2]!.body?.note).toBe('segunda');
+  });
+
+  it('trava tipo e observação enquanto envia', async () => {
+    let finish!: (response: Response) => void;
+    handler = () =>
+      new Promise<Response>((resolve) => {
+        finish = resolve;
+      });
+    renderButton();
+    const { dialog } = open();
+    const radios = within(dialog).getAllByRole('radio') as HTMLInputElement[];
+    const note = within(dialog).getByLabelText('Observação (opcional)') as HTMLTextAreaElement;
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Enviar aviso' }));
+    await waitFor(() =>
+      expect(radios.every((radio) => radio.disabled) && note.disabled).toBe(true),
+    );
+    await act(async () => {
+      finish(new Response(null, { status: 204 }));
+    });
+    expect(await within(dialog).findByText('Obrigado! Recebemos seu aviso.')).toBeTruthy();
+  });
+
+  it.each([
+    ['UNAUTHENTICATED', 401],
+    ['ACCOUNT_CHANGED', 409],
+  ] as const)('com %s reenvia uma vez como visitante com o mesmo id', async (code, status) => {
+    localStorage.setItem('fluengo.user', 'conta-antiga');
+    let reports = 0;
+    handler = (input) => {
+      if (!String(input).endsWith('/api/error-reports')) return new Response(null, { status: 204 });
+      reports += 1;
+      if (reports === 1) return Response.json({ error: { code, message: 'x' } }, { status });
+      return new Response(null, { status: 204 });
+    };
+    render(
+      <MemoryRouter>
+        <SessionProvider>
+          <ReportErrorButton
+            course="en"
+            lessonId={lessonId}
+            lessonVersion={version}
+            stepId="passo-1"
+          />
+        </SessionProvider>
+      </MemoryRouter>,
+    );
+    const { dialog } = open();
+    fireEvent.change(within(dialog).getByLabelText('Observação (opcional)'), {
+      target: { value: 'Sem conta também.' },
+    });
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Enviar aviso' }));
+    expect(await within(dialog).findByText('Obrigado! Recebemos seu aviso.')).toBeTruthy();
+    const sent = calls.filter((call) => call.url.endsWith('/api/error-reports'));
+    expect(sent).toHaveLength(2);
+    expect(sent[0]!.headers.get('x-fluengo-expected-user')).toBe('conta-antiga');
+    expect(sent[1]!.headers.get('x-fluengo-expected-user')).toBe('guest');
+    expect(sent[1]!.body?.id).toBe(sent[0]!.body?.id);
+    expect(sent[1]!.body?.note).toBe('Sem conta também.');
+  });
+
+  it('não reenvia de novo se o aviso como visitante também for recusado', async () => {
+    handler = (input) =>
+      String(input).endsWith('/api/error-reports')
+        ? Response.json({ error: { code: 'UNAUTHENTICATED', message: 'x' } }, { status: 401 })
+        : new Response(null, { status: 204 });
+    renderButton();
+    const { dialog } = open();
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Enviar aviso' }));
+    expect(await within(dialog).findByRole('alert')).toBeTruthy();
+    expect(calls.filter((call) => call.url.endsWith('/api/error-reports'))).toHaveLength(2);
   });
 
   it('o aviso no fim da lição não leva passo', async () => {

@@ -31,6 +31,7 @@ const pt = {
   suaPosicao: 'Sua posição',
   fazerLicao: 'Fazer uma lição',
   listaVazia: 'Ainda ninguém pontuou nesta semana. Faça uma lição e apareça aqui!',
+  listaVaziaEncerrada: 'Ninguém pontuou na semana passada.',
   conviteTitulo: 'Quer aparecer no ranking?',
   conviteTexto:
     'Quem participa aparece no ranking e nas dúvidas com o nome do Flui, o ID público FL-…, o país escolhido e os selos. Seu e-mail e nome real nunca aparecem. Você pode desligar quando quiser.',
@@ -39,6 +40,9 @@ const pt = {
   agoraNoRanking: 'Pronto! Agora você aparece no ranking.',
   erroNoRanking: 'Não deu para entrar no ranking agora. Tente de novo.',
   naoDeuParaCarregarRanking: 'Não deu para carregar o ranking agora.',
+  sessaoVencida: 'Sua sessão terminou. Entre na conta para continuar.',
+  entrarDeNovo: 'Entrar de novo',
+  mudancaNaoSalva: 'Você tem uma mudança ainda não salva.',
   semContaTitulo: 'Entre para ver o ranking',
   semContaTexto:
     'O ranking é para quem tem conta no Fluengo. Entre ou crie uma conta para participar.',
@@ -53,8 +57,7 @@ const pt = {
   apareceNoRanking: 'Você aparece no ranking e nas dúvidas.',
   naoApareceNoRanking: 'Você ainda não aparece no ranking nem nas dúvidas.',
   suaIdentidade: 'Sua identidade na comunidade',
-  pessoasAjudadas: (n: number) =>
-    `Você já ajudou ${formatValue(n)} ${plural(n, 'pessoa', 'pessoas')}.`,
+  ajudasFeitas: (n: number) => `Você já deu ${formatValue(n)} ${plural(n, 'ajuda', 'ajudas')}.`,
   proximaAjuda: (xp: number) => `A próxima ajuda vale ${formatValue(xp)} XP.`,
   meusSelos: 'Seus selos',
   semSelos: 'Ainda não há selos. Eles chegam quando a semana fecha.',
@@ -111,6 +114,7 @@ const es: typeof pt = {
   suaPosicao: 'Tu posición',
   fazerLicao: 'Hacer una lección',
   listaVazia: 'Todavía nadie sumó puntos esta semana. ¡Haz una lección y aparece aquí!',
+  listaVaziaEncerrada: 'Nadie sumó puntos la semana pasada.',
   conviteTitulo: '¿Quieres aparecer en el ranking?',
   conviteTexto:
     'Quien participa aparece en el ranking y en las preguntas con el nombre de Flui, el ID público FL-…, el país elegido y los sellos. Tu correo y tu nombre real nunca aparecen. Puedes desactivarlo cuando quieras.',
@@ -119,6 +123,9 @@ const es: typeof pt = {
   agoraNoRanking: '¡Listo! Ya apareces en el ranking.',
   erroNoRanking: 'No pudimos ingresarte al ranking ahora. Inténtalo de nuevo.',
   naoDeuParaCarregarRanking: 'No pudimos cargar el ranking ahora.',
+  sessaoVencida: 'Tu sesión terminó. Inicia sesión de nuevo para continuar.',
+  entrarDeNovo: 'Volver a iniciar sesión',
+  mudancaNaoSalva: 'Tienes un cambio aún sin guardar.',
   semContaTitulo: 'Inicia sesión para ver el ranking',
   semContaTexto:
     'El ranking es para quienes tienen cuenta en Fluengo. Inicia sesión o crea una cuenta para participar.',
@@ -133,8 +140,7 @@ const es: typeof pt = {
   apareceNoRanking: 'Apareces en el ranking y en las preguntas.',
   naoApareceNoRanking: 'Todavía no apareces en el ranking ni en las preguntas.',
   suaIdentidade: 'Tu identidad en la comunidad',
-  pessoasAjudadas: (n: number) =>
-    `Has ayudado a ${formatValue(n)} ${plural(n, 'persona', 'personas')}.`,
+  ajudasFeitas: (n: number) => `Ya diste ${formatValue(n)} ${plural(n, 'ayuda', 'ayudas')}.`,
   proximaAjuda: (xp: number) => `La siguiente ayuda vale ${formatValue(xp)} XP.`,
   meusSelos: 'Tus sellos',
   semSelos: 'Todavía no hay sellos. Llegan cuando cierra la semana.',

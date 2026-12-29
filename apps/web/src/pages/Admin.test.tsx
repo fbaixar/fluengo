@@ -17,6 +17,10 @@ interface Call {
 let calls: Call[];
 let role: 'admin' | 'user' = 'admin';
 let queue: AdminQueueResponse;
+let queueError: { code: string; status: number } | undefined;
+let actionError: { code: string; status: number } | undefined;
+let gate: Promise<void> | undefined;
+let gatePath: string | undefined;
 const errorId = '11111111-1111-4111-8111-111111111111';
 const postKeep = '22222222-2222-4222-8222-222222222222';
 const postRemove = '33333333-3333-4333-8333-333333333333';
@@ -24,6 +28,10 @@ const postRemove = '33333333-3333-4333-8333-333333333333';
 beforeEach(() => {
   calls = [];
   role = 'admin';
+  queueError = undefined;
+  actionError = undefined;
+  gate = undefined;
+  gatePath = undefined;
   queue = {
     errors: [
       {
@@ -71,6 +79,7 @@ beforeEach(() => {
         headers: new Headers(init?.headers),
       };
       calls.push(call);
+      if (gate && path === gatePath) await gate;
       if (path === '/session')
         return Response.json({
           user: { id: 'conta-1', email: 'voce@example.com', role },
@@ -80,11 +89,30 @@ beforeEach(() => {
           deviceId: '55555555-5555-4555-8555-555555555555',
           visit: '55555555-5555-4555-8555-555555555555',
         });
-      if (path === '/admin/queue' && call.method === 'GET') return Response.json(queue);
-      if (path === `/admin/errors/${errorId}` && call.method === 'DELETE')
+      if (path === '/admin/queue' && call.method === 'GET') {
+        if (queueError)
+          return Response.json(
+            { error: { code: queueError.code, message: 'x' } },
+            { status: queueError.status },
+          );
+        return Response.json(queue);
+      }
+      if (path === `/admin/errors/${errorId}` && call.method === 'DELETE') {
+        if (actionError)
+          return Response.json(
+            { error: { code: actionError.code, message: 'x' } },
+            { status: actionError.status },
+          );
         return new Response(null, { status: 204 });
-      if (path.startsWith('/admin/posts/') && call.method === 'POST')
+      }
+      if (path.startsWith('/admin/posts/') && call.method === 'POST') {
+        if (actionError)
+          return Response.json(
+            { error: { code: actionError.code, message: 'x' } },
+            { status: actionError.status },
+          );
         return new Response(null, { status: 204 });
+      }
       if (path === '/flui') return new Response(null, { status: 500 });
       return new Response(null, { status: 204 });
     }),
@@ -162,6 +190,106 @@ describe('painel', () => {
     await waitFor(() => expect(screen.getByTestId('who').textContent).toBe('user'));
     expect(screen.queryByRole('heading', { name: 'Painel' })).toBeNull();
     expect(calls.some((call) => call.path === '/admin/queue')).toBe(false);
+  });
+
+  it('desliga todos os botões enquanto um aviso é tratado', async () => {
+    queue.errors.push({
+      ...queue.errors[0]!,
+      id: '44444444-4444-4444-8444-444444444444',
+      lessonId: 'en-pre-a1-u01-l02',
+      note: 'Outro aviso',
+    });
+    let release!: () => void;
+    gate = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    gatePath = `/admin/errors/${errorId}`;
+    render(
+      <MemoryRouter>
+        <SessionProvider>
+          <AdminPage />
+        </SessionProvider>
+      </MemoryRouter>,
+    );
+    await screen.findByText('Trocou a tradução');
+    fireEvent.click(screen.getAllByRole('button', { name: 'Fechar aviso' })[0]!);
+    await waitFor(() =>
+      expect(
+        (screen.getAllByRole('button', { name: 'Fechar aviso' }) as HTMLButtonElement[]).every(
+          (button) => button.disabled,
+        ),
+      ).toBe(true),
+    );
+    for (const name of ['Manter', 'Remover'])
+      for (const button of screen.getAllByRole('button', { name }) as HTMLButtonElement[])
+        expect(button.disabled).toBe(true);
+    release();
+    expect(await screen.findByText('Aviso fechado.')).toBeTruthy();
+    await waitFor(() =>
+      expect(
+        (screen.getByRole('button', { name: 'Fechar aviso' }) as HTMLButtonElement).disabled,
+      ).toBe(false),
+    );
+  });
+
+  it('desliga os outros botões enquanto uma mensagem é tratada', async () => {
+    let release!: () => void;
+    gate = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    gatePath = `/admin/posts/${postKeep}`;
+    render(
+      <MemoryRouter>
+        <SessionProvider>
+          <AdminPage />
+        </SessionProvider>
+      </MemoryRouter>,
+    );
+    await screen.findByText('Mensagem boa');
+    fireEvent.click(screen.getAllByRole('button', { name: 'Manter' })[0]!);
+    await waitFor(() =>
+      expect(
+        (screen.getByRole('button', { name: 'Fechar aviso' }) as HTMLButtonElement).disabled,
+      ).toBe(true),
+    );
+    for (const name of ['Manter', 'Remover'])
+      for (const button of screen.getAllByRole('button', { name }) as HTMLButtonElement[])
+        expect(button.disabled).toBe(true);
+    release();
+    expect(await screen.findByText('Mensagem mantida.')).toBeTruthy();
+  });
+
+  it('com sessão vencida ao carregar oferece entrar de novo', async () => {
+    queueError = { code: 'UNAUTHENTICATED', status: 401 };
+    render(
+      <MemoryRouter>
+        <SessionProvider>
+          <AdminPage />
+        </SessionProvider>
+      </MemoryRouter>,
+    );
+    expect((await screen.findByText(/Sua sessão terminou\./)).closest('[role=alert]')).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Entrar de novo' }).getAttribute('href')).toBe(
+      '/entrar',
+    );
+    expect(screen.queryByRole('button', { name: 'Tentar de novo' })).toBeNull();
+  });
+
+  it('com sessão vencida ao fechar aviso oferece entrar de novo', async () => {
+    actionError = { code: 'UNAUTHENTICATED', status: 401 };
+    render(
+      <MemoryRouter>
+        <SessionProvider>
+          <AdminPage />
+        </SessionProvider>
+      </MemoryRouter>,
+    );
+    await screen.findByText('Trocou a tradução');
+    fireEvent.click(screen.getByRole('button', { name: 'Fechar aviso' }));
+    expect((await screen.findByText(/Sua sessão terminou\./)).closest('[role=alert]')).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Entrar de novo' }).getAttribute('href')).toBe(
+      '/entrar',
+    );
   });
 
   it('sem conta também mostra não encontrado e não busca a fila', async () => {

@@ -54,6 +54,8 @@ export function ReportErrorButton({ course, lessonId, lessonVersion, stepId }: R
   const [error, setError] = useState('');
   const headingId = useId();
   const done = useRef<HTMLButtonElement>(null);
+  /** Conteúdo do último envio: mudou o conteúdo, muda o id; repetido, mantém. */
+  const lastContent = useRef<string | undefined>(undefined);
 
   useEffect(() => {
     if (sent) done.current?.focus();
@@ -65,6 +67,7 @@ export function ReportErrorButton({ course, lessonId, lessonVersion, stepId }: R
       setKind('answer');
       setNote('');
       setId(uuid());
+      lastContent.current = undefined;
       setSent(false);
     }
     setError('');
@@ -76,19 +79,37 @@ export function ReportErrorButton({ course, lessonId, lessonVersion, stepId }: R
     setSending(true);
     setError('');
     const trimmed = note.trim();
+    const content = `${kind}\n${trimmed}`;
+    let sendId = id;
+    if (lastContent.current !== undefined && lastContent.current !== content) {
+      sendId = uuid();
+      setId(sendId);
+    }
+    lastContent.current = content;
+    const body = {
+      id: sendId,
+      course,
+      lessonId,
+      lessonVersion,
+      ...(stepId ? { stepId } : {}),
+      kind,
+      ...(trimmed ? { note: trimmed } : {}),
+    };
+    const post = (owner: string) => communityApi.reportError(body, owner);
     try {
-      await communityApi.reportError(
-        {
-          id,
-          course,
-          lessonId,
-          lessonVersion,
-          ...(stepId ? { stepId } : {}),
-          kind,
-          ...(trimmed ? { note: trimmed } : {}),
-        },
-        source.owner,
-      );
+      try {
+        await post(source.owner);
+      } catch (failure) {
+        // A conta antiga não vale mais, mas o aviso vale sem conta: tenta uma vez como visitante.
+        if (
+          failure instanceof ApiFailure &&
+          (failure.code === 'UNAUTHENTICATED' || failure.code === 'ACCOUNT_CHANGED')
+        ) {
+          await post('guest');
+        } else {
+          throw failure;
+        }
+      }
       setSent(true);
     } catch (failure) {
       setError(errorMessage(failure));
@@ -126,6 +147,7 @@ export function ReportErrorButton({ course, lessonId, lessonVersion, stepId }: R
                       name={`${id}-kind`}
                       value={option}
                       checked={kind === option}
+                      disabled={sending}
                       onChange={() => setKind(option)}
                     />
                     <span>{kindLabel(option)}</span>
@@ -138,6 +160,7 @@ export function ReportErrorButton({ course, lessonId, lessonVersion, stepId }: R
                   maxLength={500}
                   rows={4}
                   value={note}
+                  disabled={sending}
                   onChange={(event) => setNote(event.target.value.slice(0, 500))}
                 />
               </label>
