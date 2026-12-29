@@ -9,6 +9,11 @@ const pt = {
     'Lições, respostas, revisões, histórias, metas e o seu Flui ficam no servidor, para continuar de onde você parou.',
   guardadoSemConta:
     'Sem conta, o progresso fica ligado só a este navegador e é apagado depois de 180 dias sem uso. Com conta, guardamos também o seu e-mail.',
+  comunidade: 'Comunidade',
+  comunidadeMostra:
+    'Se você aceitar aparecer no ranking e nas dúvidas, os outros veem o nome do seu Flui, o ID público FL-XXXXXX, o país que você escolher e os seus selos. Seu e-mail, nome real e id interno nunca aparecem.',
+  comunidadeGuarda:
+    'A comunidade guarda com a sua conta as perguntas e respostas que você publicar. Ao desligar a participação, você sai do ranking na hora e o que já publicou aparece sem autor. Você pode ligar e desligar quando quiser em Perfil.',
   suasEscolhas: 'Suas escolhas',
   voceDecide: 'Você decide',
   tudoFunciona: 'Tudo continua funcionando sem aceitar nada. Dá para mudar depois em Perfil.',
@@ -50,6 +55,11 @@ const es: typeof pt = {
     'Las lecciones, respuestas, repasos, historias, metas y tu Flui quedan en el servidor, para seguir donde quedaste.',
   guardadoSemConta:
     'Sin cuenta, el progreso queda ligado solo a este navegador y se borra después de 180 días sin uso. Con cuenta, guardamos también tu correo.',
+  comunidade: 'Comunidad',
+  comunidadeMostra:
+    'Si aceptas aparecer en el ranking y en las preguntas, los demás ven el nombre de tu Flui, el ID público FL-XXXXXX, el país que elijas y tus sellos. Tu correo, nombre real e id interno nunca aparecen.',
+  comunidadeGuarda:
+    'La comunidad guarda con tu cuenta las preguntas y respuestas que publiques. Si desactivas tu participación, sales del ranking al momento y lo que ya publicaste aparece sin autor. Puedes activarla y desactivarla cuando quieras en tu Perfil.',
   suasEscolhas: 'Tus decisiones',
   voceDecide: 'Tú decides',
   tudoFunciona: 'Todo sigue funcionando sin aceptar nada. Puedes cambiarlo después en Perfil.',

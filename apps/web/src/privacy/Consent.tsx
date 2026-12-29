@@ -190,6 +190,9 @@ export function PrivacyScreen({ api = siteApi, device = thisDevice }: Props) {
       <p>{copy().guardadoAparelho}</p>
       <p>{copy().guardadoProgresso}</p>
       <p>{copy().guardadoSemConta}</p>
+      <h2>{copy().comunidade}</h2>
+      <p>{copy().comunidadeMostra}</p>
+      <p>{copy().comunidadeGuarda}</p>
       <h2>{copy().suasEscolhas}</h2>
       <p>{copy().tudoFunciona}</p>
       {state === 'loading' ? (
