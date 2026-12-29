@@ -43,6 +43,7 @@ import {
 } from '@fluengo/learning';
 import { and, asc, eq } from 'drizzle-orm';
 import type { Catalog } from '../catalog.ts';
+import { enterWeek } from '../community/week.ts';
 import type { Orm } from '../db/client.ts';
 import {
   claimedVisits,
@@ -499,6 +500,7 @@ export function createProgress(db: Orm, catalog: Catalog, now: () => Date) {
 
   function locked<T>(userId: string, visit: Visit, work: (tx: Orm) => Promise<T>) {
     return db.transaction(async (tx) => {
+      await enterWeek(tx);
       const found = await tx
         .select({ id: users.id })
         .from(users)

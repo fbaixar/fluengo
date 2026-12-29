@@ -13,6 +13,7 @@ import { and, asc, desc, eq, gte, inArray, isNotNull, isNull, lt, or } from 'dri
 import { alias } from 'drizzle-orm/pg-core';
 import type { Catalog } from '../catalog.ts';
 import type { Profiles } from '../community/profile.ts';
+import { enterWeek } from '../community/week.ts';
 import type { Orm } from '../db/client.ts';
 import { postReports, posts, profiles as profileRows, users } from '../db/schema.ts';
 import { HttpError } from '../errors.ts';
@@ -199,6 +200,7 @@ export function createQuestions(
       if (!course) throw new HttpError('NOT_FOUND');
       const id = input.id.toLowerCase();
       return db.transaction(async (tx) => {
+        await enterWeek(tx);
         await lockUser(tx, userId);
         await requireCommunity(tx, userId);
         const existing = await findPost(tx, id);
@@ -246,6 +248,7 @@ export function createQuestions(
       const id = input.id.toLowerCase();
       const parentId = questionId.toLowerCase();
       return db.transaction(async (tx) => {
+        await enterWeek(tx);
         await lockUser(tx, userId);
         await requireCommunity(tx, userId);
         const existing = await findPost(tx, id);
@@ -292,6 +295,7 @@ export function createQuestions(
 
     async markHelped(userId: string, answerId: string, locale: LearnerLocale): Promise<AnswerPost> {
       return db.transaction(async (tx) => {
+        await enterWeek(tx);
         await requireCommunity(tx, userId);
         const [found] = await tx.select().from(posts).where(eq(posts.id, answerId));
         if (!found || found.questionId === null) throw new HttpError('NOT_FOUND');
@@ -316,7 +320,9 @@ export function createQuestions(
           .for('update');
         if (!helper) throw new HttpError('NOT_FOUND');
         const [answer] = await tx.select().from(posts).where(eq(posts.id, answerId)).for('update');
-        if (!answer || answer.questionId === null || !visibleToRow(answer, userId)) {
+        // O id vem do cliente: apagada na espera, a resposta pode ter voltado como outra.
+        const same = answer?.userId === found.userId && answer.questionId === question.id;
+        if (!answer || !same || !visibleToRow(answer, userId)) {
           throw new HttpError('NOT_FOUND');
         }
         if (answer.helpedAt !== null) return loadAnswer(tx, answerId, userId, locale);
