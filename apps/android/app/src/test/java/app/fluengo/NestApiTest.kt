@@ -25,6 +25,7 @@ import app.fluengo.data.nestWorn
 import app.fluengo.data.shop
 import app.fluengo.data.shopByCategory
 import app.fluengo.data.wear
+import app.fluengo.data.wireJson
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonNull
