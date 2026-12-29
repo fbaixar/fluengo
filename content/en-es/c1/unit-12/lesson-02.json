@@ -24,7 +24,7 @@
     {
       "id": "en-es-c1u12-waive",
       "target": "waive",
-      "pt": "condonar, eximir (un cargo o requisito)",
+      "pt": "condonar (un cargo), eximir a alguien de (un requisito)",
       "example": "The coordinator can waive the fee if the student explains the delay.",
       "examplePt": "El coordinador puede condonar el cargo si el estudiante explica el retraso."
     },
@@ -84,7 +84,7 @@
       "type": "teach",
       "target": "Send the request in writing. If you appeal, the coordinator may waive the fee.",
       "pt": "Envía la solicitud por escrito. Si apelas, el coordinador puede condonar el cargo.",
-      "note": "«In writing» es por escrito; «appeal» es apelar o presentar un recurso; «waive» es condonar o eximir un cargo."
+      "note": "«In writing» es por escrito, «appeal» es apelar o presentar un recurso y «waive the fee» es condonar el cargo o eximir a alguien de pagarlo."
     },
     {
       "id": "s04",
@@ -98,7 +98,7 @@
       "type": "tip",
       "kind": "gramatica",
       "title": "Derechos, obligaciones y consecuencias",
-      "body": "Obligación: «must comply with», «have to send». Derecho: «be entitled to». Consecuencia posible: «may waive», «may result in», «will incur a fee». Fíjate en el matiz: «may» deja la posibilidad abierta y «will» presenta una consecuencia segura según la regla."
+      "body": "Obligación: «must comply with», «have to send». Derecho: «be entitled to». Consecuencia posible: «may waive», «may result in». Consecuencia prevista como segura por la regla: «will incur a fee». «May» deja la posibilidad abierta y «will» presenta la consecuencia como segura."
     },
     {
       "id": "s06",
@@ -121,8 +121,8 @@
         },
         {
           "speaker": "Camilo",
-          "target": "You can send a request in writing. The coordinator may waive the absence if you explain the reason.",
-          "pt": "Puedes enviar una solicitud por escrito. El coordinador puede condonar la ausencia si explicas el motivo."
+          "target": "You can send a request in writing. The coordinator may excuse the absence if you explain the reason.",
+          "pt": "Puedes enviar una solicitud por escrito. El coordinador puede justificar la ausencia si explicas el motivo."
         },
         {
           "speaker": "Nora",
@@ -164,7 +164,7 @@
     {
       "id": "s07",
       "type": "listen",
-      "target": "Hi Nora, here is the summary of the materials fund. You are entitled to the grant if you comply with the attendance rule. If you miss a class for work, send a request in writing within five business days after you return to class, and the coordinator may waive the absence. Please return the equipment on time; if you are late, you will incur a fee. You can appeal a decision about non-compliance within ten business days.",
+      "target": "Hi Nora, here is the summary of the materials fund. You are entitled to the grant if you comply with the attendance rule. If you miss a class for work, send a request in writing within five business days after you return to class, and the coordinator may excuse the absence. Please return the equipment on time; if you are late, you will incur a fee. You can appeal a decision about non-compliance within ten business days.",
       "prompt": "¿Qué debes hacer si faltas a clase por trabajo, según el audio?",
       "options": [
         {
@@ -187,7 +187,7 @@
     {
       "id": "s08",
       "type": "choose",
-      "prompt": "Según el diálogo, ¿qué significa «to waive the absence»?",
+      "prompt": "Según el diálogo, ¿qué significa «to excuse the absence»?",
       "options": [
         {
           "id": "a",
@@ -204,7 +204,7 @@
       ],
       "answerId": "b",
       "hint": "Piensa en lo que el coordinador puede hacer con la ausencia si se explica el motivo.",
-      "explain": "«Waive» es condonar o eximir; en el diálogo, el coordinador puede aceptar la ausencia y no aplicar la consecuencia. No significa cobrar ni exigir repetir la clase."
+      "explain": "«Excuse the absence» significa justificar la ausencia y no aplicar la consecuencia correspondiente. No significa cobrar ni exigir repetir la clase."
     },
     {
       "id": "s09",
@@ -232,11 +232,67 @@
       "id": "s10",
       "type": "order",
       "pt": "Tienes derecho a apelar la decisión por escrito dentro de diez días hábiles.",
-      "tokens": ["within","appeal","writing","to","days","the","you","in","entitled","business","ten","decision","are"],
+      "tokens": [
+        "within",
+        "appeal",
+        "writing",
+        "to",
+        "days",
+        "the",
+        "you",
+        "in",
+        "entitled",
+        "business",
+        "ten",
+        "decision",
+        "are"
+      ],
       "answers": [
-        ["you","are","entitled","to","appeal","the","decision","in","writing","within","ten","business","days"],
-        ["within","ten","business","days","you","are","entitled","to","appeal","the","decision","in","writing"],
-        ["you","are","entitled","to","appeal","the","decision","within","ten","business","days","in","writing"]
+        [
+          "you",
+          "are",
+          "entitled",
+          "to",
+          "appeal",
+          "the",
+          "decision",
+          "in",
+          "writing",
+          "within",
+          "ten",
+          "business",
+          "days"
+        ],
+        [
+          "within",
+          "ten",
+          "business",
+          "days",
+          "you",
+          "are",
+          "entitled",
+          "to",
+          "appeal",
+          "the",
+          "decision",
+          "in",
+          "writing"
+        ],
+        [
+          "you",
+          "are",
+          "entitled",
+          "to",
+          "appeal",
+          "the",
+          "decision",
+          "within",
+          "ten",
+          "business",
+          "days",
+          "in",
+          "writing"
+        ]
       ],
       "hint": "Empieza con la estructura que expresa derecho o con el plazo; la expresión «por escrito» puede ir junto a «apelar» o al final.",
       "explain": "«Be entitled to appeal» expresa el derecho; «in writing» indica la forma y «within ten business days» marca el plazo."
@@ -250,26 +306,50 @@
         "If you do not comply with the rule, the coordinator cannot waive the fee. You have ten business days to submit your appeal in writing.",
         "If you do not comply with the rule, the coordinator cannot waive the fee. You have ten business days to file your appeal in writing.",
         "If you do not comply with the rule, the coordinator cannot waive the fee. You have ten business days to appeal in writing.",
+        "If you do not comply with the rule, the coordinator cannot waive the fee. You have ten working days to send your appeal in writing.",
+        "If you do not comply with the rule, the coordinator cannot waive the fee. You have ten working days to submit your appeal in writing.",
+        "If you do not comply with the rule, the coordinator cannot waive the fee. You have ten working days to file your appeal in writing.",
+        "If you do not comply with the rule, the coordinator cannot waive the fee. You have ten working days to appeal in writing.",
         "If you fail to comply with the rule, the coordinator cannot waive the fee. You have ten business days to send your appeal in writing.",
         "If you fail to comply with the rule, the coordinator cannot waive the fee. You have ten business days to submit your appeal in writing.",
         "If you fail to comply with the rule, the coordinator cannot waive the fee. You have ten business days to file your appeal in writing.",
         "If you fail to comply with the rule, the coordinator cannot waive the fee. You have ten business days to appeal in writing.",
+        "If you fail to comply with the rule, the coordinator cannot waive the fee. You have ten working days to send your appeal in writing.",
+        "If you fail to comply with the rule, the coordinator cannot waive the fee. You have ten working days to submit your appeal in writing.",
+        "If you fail to comply with the rule, the coordinator cannot waive the fee. You have ten working days to file your appeal in writing.",
+        "If you fail to comply with the rule, the coordinator cannot waive the fee. You have ten working days to appeal in writing.",
         "If you do not follow the rule, the coordinator cannot waive the fee. You have ten business days to send your appeal in writing.",
         "If you do not follow the rule, the coordinator cannot waive the fee. You have ten business days to submit your appeal in writing.",
         "If you do not follow the rule, the coordinator cannot waive the fee. You have ten business days to file your appeal in writing.",
         "If you do not follow the rule, the coordinator cannot waive the fee. You have ten business days to appeal in writing.",
+        "If you do not follow the rule, the coordinator cannot waive the fee. You have ten working days to send your appeal in writing.",
+        "If you do not follow the rule, the coordinator cannot waive the fee. You have ten working days to submit your appeal in writing.",
+        "If you do not follow the rule, the coordinator cannot waive the fee. You have ten working days to file your appeal in writing.",
+        "If you do not follow the rule, the coordinator cannot waive the fee. You have ten working days to appeal in writing.",
         "If you do not comply with the rule, the coordinator cannot waive the charge. You have ten business days to send your appeal in writing.",
         "If you do not comply with the rule, the coordinator cannot waive the charge. You have ten business days to submit your appeal in writing.",
         "If you do not comply with the rule, the coordinator cannot waive the charge. You have ten business days to file your appeal in writing.",
         "If you do not comply with the rule, the coordinator cannot waive the charge. You have ten business days to appeal in writing.",
+        "If you do not comply with the rule, the coordinator cannot waive the charge. You have ten working days to send your appeal in writing.",
+        "If you do not comply with the rule, the coordinator cannot waive the charge. You have ten working days to submit your appeal in writing.",
+        "If you do not comply with the rule, the coordinator cannot waive the charge. You have ten working days to file your appeal in writing.",
+        "If you do not comply with the rule, the coordinator cannot waive the charge. You have ten working days to appeal in writing.",
         "If you fail to comply with the rule, the coordinator cannot waive the charge. You have ten business days to send your appeal in writing.",
         "If you fail to comply with the rule, the coordinator cannot waive the charge. You have ten business days to submit your appeal in writing.",
         "If you fail to comply with the rule, the coordinator cannot waive the charge. You have ten business days to file your appeal in writing.",
         "If you fail to comply with the rule, the coordinator cannot waive the charge. You have ten business days to appeal in writing.",
+        "If you fail to comply with the rule, the coordinator cannot waive the charge. You have ten working days to send your appeal in writing.",
+        "If you fail to comply with the rule, the coordinator cannot waive the charge. You have ten working days to submit your appeal in writing.",
+        "If you fail to comply with the rule, the coordinator cannot waive the charge. You have ten working days to file your appeal in writing.",
+        "If you fail to comply with the rule, the coordinator cannot waive the charge. You have ten working days to appeal in writing.",
         "If you do not follow the rule, the coordinator cannot waive the charge. You have ten business days to send your appeal in writing.",
         "If you do not follow the rule, the coordinator cannot waive the charge. You have ten business days to submit your appeal in writing.",
         "If you do not follow the rule, the coordinator cannot waive the charge. You have ten business days to file your appeal in writing.",
-        "If you do not follow the rule, the coordinator cannot waive the charge. You have ten business days to appeal in writing."
+        "If you do not follow the rule, the coordinator cannot waive the charge. You have ten business days to appeal in writing.",
+        "If you do not follow the rule, the coordinator cannot waive the charge. You have ten working days to send your appeal in writing.",
+        "If you do not follow the rule, the coordinator cannot waive the charge. You have ten working days to submit your appeal in writing.",
+        "If you do not follow the rule, the coordinator cannot waive the charge. You have ten working days to file your appeal in writing.",
+        "If you do not follow the rule, the coordinator cannot waive the charge. You have ten working days to appeal in writing."
       ],
       "hint": "Empieza con una condición sobre el incumplimiento de la regla y luego expresa el plazo y la forma de enviar la apelación.",
       "explain": "«Comply with» es cumplir con; «cannot waive» expresa que el coordinador no puede condonar el cargo, y «ten business days… in writing» indica plazo y forma."
