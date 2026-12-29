@@ -131,13 +131,13 @@ function synonymsByTarget(course: CourseLike): Map<string, Set<string>> {
  */
 function compatibilityGraph(
   words: readonly GameWord[],
+  acceptedByTarget: ReadonlyMap<string, ReadonlySet<string>>,
   course: CourseLike,
 ): {
   compatible: ReadonlyArray<ReadonlySet<number>>;
   order: number[];
 } {
   const count = words.length;
-  const acceptedByTarget = acceptedTranslations(words);
   const targetKeys = words.map((word) => translationKey(word.target));
   const optionAlts = words.map((word) => translationAlternatives(word.pt));
   const synonyms = synonymsByTarget(course);
@@ -233,7 +233,9 @@ export function buildRounds(
 
   const random = seededRandom(seed);
   const shuffled = shuffle(unique, random).slice(0, MAX_WORDS);
-  const { compatible, order } = compatibilityGraph(shuffled, course);
+  // As traduções aceitas vêm de todo o vocabulário: a alternativa pode ter ficado fora do sorteio.
+  const accepted = acceptedTranslations(unique);
+  const { compatible, order } = compatibilityGraph(shuffled, accepted, course);
   let active = [...order];
   const rounds: GameRound[] = [];
   let tooFewHave = 0;
