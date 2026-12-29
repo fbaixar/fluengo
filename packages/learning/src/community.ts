@@ -71,7 +71,7 @@ export const helpXp = (helped: number): number =>
 
 type Help = Extract<LedgerEntry, { kind: 'help' }>;
 /**
- * Lança uma ajuda marcada por quem perguntou. O `eventId` é o id da resposta: marcar de novo não
+ * Lança uma ajuda marcada por quem perguntou. O `eventId` sai do id da resposta: marcar de novo não
  * soma. Passou do limite do dia ou da mesma dupla na semana, a ajuda conta, mas sem XP.
  * Ajudar não é dia de estudo: não mexe em marcos nem na meta semanal.
  */
@@ -111,11 +111,11 @@ export const postMessage = (problem: PostProblem) => postMessages[problem];
 const contacts = [
   /(?:https?:|www\.)/i,
   /\b[\w-]+\.(?:com|net|org|info|biz|edu|gov|br|co|mx|uk|io|tv|app|dev|gg|ly|link|site|online|store|shop|club|blog|chat|live|web|xyz)\b/i,
-  /\b[\w-]+\.[a-z]{2,}\/\S/i,
+  /\b[\w-]+\.[a-z]{2,}\//i,
   /\S@\S/,
   /(?:^|[^\p{L}\p{N}])@\s?[\p{L}\p{N}_]/u,
   // Oito algarismos ou mais, mesmo com espaços, pontos, traços ou parênteses no meio.
-  /\d(?:[\s().+-]*\d){7,}/,
+  /\d(?:[\s().+\p{Pd}]*\d){7,}/u,
 ];
 export function postProblem(input: string): PostProblem | null {
   const typed = input.normalize('NFKC').replace(/\p{Default_Ignorable_Code_Point}|\p{Cf}/gu, '');

@@ -110,6 +110,8 @@ describe('texto de uma dúvida', () => {
     'olha exemplo.info',
     'olha exemplo.museum/abc',
     'fala no wa.me/abc',
+    'entra em exemplo.me/',
+    'me liga no 11 98765–4321',
     'liga +57 300 123 4567',
   ])('recusa contato: %s', (text) => expect(postProblem(text)).toBe('contact'));
 
