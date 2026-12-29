@@ -70,6 +70,7 @@
   border: 1px solid var(--line);
 }
 .community-participation {
+  margin-top: 12px;
   color: var(--ink);
   font-weight: 700;
 }
@@ -83,7 +84,7 @@
 }
 .community-card h3 {
   font-size: 18px;
-  margin: 0;
+  margin: 12px 0 0;
 }
 .community-badge-list {
   list-style: none;
@@ -132,7 +133,6 @@
 }
 .ranking {
   max-width: 720px;
-  margin-inline: auto;
   display: grid;
   gap: 16px;
 }
@@ -278,6 +278,14 @@
   box-shadow: 0 6px 18px rgb(0 20 67 / 18%);
 }
 @media (max-width: 759px) {
+  .person-badge {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    row-gap: 4px;
+  }
+  .person-badges {
+    grid-column: 2;
+  }
   .ranking-sticky {
     bottom: calc(var(--dock, 0px) + 10px);
   }
