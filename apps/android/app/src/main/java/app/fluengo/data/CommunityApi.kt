@@ -81,7 +81,7 @@ suspend fun Api.setProfile(owner: String, country: String?, community: Boolean):
             "/profile",
             write(ProfileRequest.serializer(), ProfileRequest(element, community)),
             signed = true,
-            headers = mapOf("x-fluengo-expected-user" to owner),
+            headers = expectedUser(owner),
         ),
     )
 }
