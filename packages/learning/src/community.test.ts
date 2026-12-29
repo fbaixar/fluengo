@@ -96,6 +96,8 @@ describe('texto de uma dúvida', () => {
     'Em 2026, 10/12 é 12 de outubro ou 10 de dezembro?',
     'No entendí bien.Es ser o estar?',
     'O dia 10/12/2026 se lê como?',
+    'Como se lê 2026-12-29 em inglês?',
+    'Y 29.12.2026, ¿cómo se dice?',
     'Conta: 1, 2, 3, 4, 5, 6, 7, 8, 9',
     'Falta algo.Como digo isso?',
     'La diferencia entre ser y estar... ¿cuál es?',
