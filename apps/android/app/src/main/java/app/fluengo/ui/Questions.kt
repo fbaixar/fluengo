@@ -15,6 +15,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -362,13 +363,20 @@ fun QuestionsFlow(
             open = open,
             back = back,
             askText = askText,
-            onAskText = { askText = it },
+            // Texto novo é outro pedido: o id antigo pode já ter chegado ao servidor.
+            onAskText = {
+                askText = it
+                askId = null
+            },
             askId = askId,
             onAskId = { askId = it },
             replyTo = replyTo,
             onReplyTo = { replyTo = it },
             replyText = replyText,
-            onReplyText = { replyText = it },
+            onReplyText = {
+                replyText = it
+                replyId = null
+            },
             replyId = replyId,
             onReplyId = { replyId = it },
         )
@@ -400,6 +408,7 @@ private fun QuestionsLoaded(
     var error by remember { mutableStateOf<String?>(null) }
     var notice by remember { mutableStateOf<String?>(null) }
     var accountNeeded by remember { mutableStateOf(false) }
+    var deleting by rememberSaveable { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
     val offline = stringResource(R.string.offline_text)
     val serverError = stringResource(R.string.error_server)
@@ -596,10 +605,28 @@ private fun QuestionsLoaded(
             },
             more = { loadMore() },
             helped = { markHelped(it) },
-            delete = { removePost(it) },
+            delete = { deleting = it },
             report = { postId, reason -> sendReport(postId, reason) },
         ),
     )
+    deleting?.let { postId ->
+        AlertDialog(
+            onDismissRequest = { deleting = null },
+            title = { Text(stringResource(R.string.questions_delete_title)) },
+            text = { Text(stringResource(R.string.questions_delete_text)) },
+            confirmButton = {
+                LinkButton(
+                    stringResource(R.string.questions_delete),
+                    {
+                        deleting = null
+                        removePost(postId)
+                    },
+                    Modifier.testTag("delete-confirm"),
+                )
+            },
+            dismissButton = { LinkButton(stringResource(R.string.questions_cancel), { deleting = null }) },
+        )
+    }
 }
 
 @Composable
