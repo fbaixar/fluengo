@@ -1,5 +1,6 @@
 export * from './achievements.ts';
 export * from './calendar.ts';
+export * from './community.ts';
 export * from './config.ts';
 export * from './flui.ts';
 export * from './grade.ts';

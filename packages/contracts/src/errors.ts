@@ -26,6 +26,9 @@ export const errorCodeSchema = z.enum([
   // Função desligada ou IA fora do ar (chamada de voz).
   'UNAVAILABLE',
   'ACCOUNT_CHANGED',
+  // Comunidade: falta aceitar participar; dúvida ou resposta com contato ou palavrão.
+  'COMMUNITY_REQUIRED',
+  'POST_REFUSED',
 ]);
 
 export const apiErrorSchema = z.strictObject({

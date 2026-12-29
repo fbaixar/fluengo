@@ -55,6 +55,24 @@ export const learningConfig = {
     { id: 'abraco', affection: 40 },
     { id: 'cambalhota', affection: 80 },
   ],
+  community: {
+    /** XP por dia e idioma que conta no ranking: vinte lições novas. */
+    rankedXpPerDay: 400,
+    help: {
+      /** Quanto rende cada ajuda, conforme quantas a pessoa já deu. */
+      steps: [
+        { from: 0, xp: 5 },
+        { from: 5, xp: 8 },
+        { from: 15, xp: 12 },
+        { from: 40, xp: 15 },
+      ],
+      /** Ajudas que rendem XP por dia, e vindas da mesma pessoa por semana. */
+      perDay: 5,
+      perPersonWeek: 2,
+    },
+    /** Denúncias de pessoas diferentes que escondem uma mensagem até a revisão. */
+    reportsToHide: 3,
+  },
   name: { min: 2, max: 12, fallback: 'Meu' },
   /** Ordem de desempate das próximas conquistas. `metric` diz o que é contado. */
   achievements: [

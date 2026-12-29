@@ -1,5 +1,6 @@
 // Conta e sessão.
 import { z } from 'zod';
+import { countrySchema, badgeSchema, publicIdSchema } from './community.ts';
 import { courseIdSchema, text } from './content.ts';
 import { deviceDataSchema } from './device.ts';
 
@@ -96,6 +97,24 @@ export const accountExportResponseSchema = z.strictObject({
     }),
   ),
   timeZone: text,
+  /** O que a comunidade guarda da pessoa. */
+  community: z
+    .strictObject({
+      publicId: publicIdSchema,
+      country: countrySchema.nullable(),
+      community: z.boolean(),
+      badges: z.array(badgeSchema),
+      posts: z.array(
+        z.strictObject({
+          id: z.uuid(),
+          questionId: z.uuid().nullable(),
+          lessonId: text,
+          text: z.string(),
+          createdAt: isoDateTime,
+        }),
+      ),
+    })
+    .optional(),
   /** Aparelhos ligados à conta; ausente quando não há nenhum. */
   devices: z.array(deviceDataSchema).optional(),
 });

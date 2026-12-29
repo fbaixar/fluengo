@@ -2,6 +2,7 @@
 //
 // Todo pedido que grava trava a linha do usuário: os da mesma pessoa entram em fila, e o livro
 // lido depois da trava já tem o que o anterior gravou.
+import { createHash } from 'node:crypto';
 import {
   visitHeader,
   type CourseId,
@@ -24,6 +25,7 @@ import {
   newCard,
   nextAchievements,
   parseFluiName,
+  recordHelp,
   recordStudy,
   rename,
   reviewCard,
@@ -98,6 +100,8 @@ interface Person {
   seen: Map<string, { kind: string; receipt: Receipt }>;
   /** Quando existe, os eventos novos se juntam aqui para uma gravação só. */
   unsaved?: (typeof events.$inferInsert)[];
+  /** Só na passagem do visitante: a hora em que o servidor recebeu o evento original. */
+  recordedAt?: Date | null;
 }
 
 /** Na passagem, de quantos em quantos eventos o processo volta a atender os outros pedidos. */
@@ -110,6 +114,16 @@ const chunks = <T>(rows: T[]) =>
   );
 
 const nothing: Receipt = { xpAwarded: 0 };
+
+/**
+ * O id da resposta vem do cliente e pode repetir o de um evento da pessoa. O da ajuda é derivado
+ * dele, sempre o mesmo, para não disputar o lugar com lições e revisões.
+ */
+const helpEventId = (answerId: string) =>
+  createHash('sha256')
+    .update(`ajuda:${answerId.toLowerCase()}`)
+    .digest('hex')
+    .replace(/^(.{8})(.{4}).(.{3}).(.{3})(.{12}).*$/, '$1-$2-8$3-8$4-$5');
 
 /** O que o catálogo publicado diz sobre cursos, unidades e vocabulário. */
 function indexCatalog(catalog: Catalog) {
@@ -175,11 +189,12 @@ export function createProgress(db: Orm, catalog: Catalog, now: () => Date) {
   async function save(
     person: Person,
     eventId: string,
-    kind: SyncEvent['kind'],
+    kind: SyncEvent['kind'] | 'help',
     values: { entry?: LedgerEntry; receipt?: Receipt; timeZone?: string },
   ): Promise<Outcome> {
     const receipt = values.receipt ?? nothing;
-    const row = { userId: person.userId, eventId, kind, ...values, receipt };
+    const recordedAt = person.recordedAt === undefined ? now() : person.recordedAt;
+    const row = { userId: person.userId, eventId, kind, ...values, receipt, recordedAt };
     if (person.unsaved) person.unsaved.push(row);
     else await person.tx.insert(events).values(row);
     person.seen.set(eventId, { kind, receipt });
@@ -362,10 +377,14 @@ export function createProgress(db: Orm, catalog: Catalog, now: () => Date) {
   async function replay(person: Person, row: typeof events.$inferSelect, keepName: boolean) {
     const { eventId, entry, receipt } = row;
     const kind = row.kind as SyncEvent['kind'];
+    const own = {
+      ...person,
+      timeZone: row.timeZone ?? person.timeZone,
+      recordedAt: row.recordedAt,
+    };
     // Respostas e eventos sem efeito só precisam continuar reconhecidos no reenvio.
-    if (!entry) return save(person, eventId, kind, { receipt: receipt ?? nothing });
+    if (!entry) return save(own, eventId, kind, { receipt: receipt ?? nothing });
     const base = { eventId, occurredAt: entry.occurredAt };
-    const own = { ...person, timeZone: row.timeZone ?? person.timeZone };
     switch (entry.kind) {
       case 'lesson': {
         const { course, lessonId } = entry;
@@ -386,10 +405,13 @@ export function createProgress(db: Orm, catalog: Catalog, now: () => Date) {
           (e) => e.kind === 'review' && e.itemId === itemId && e.course === course && e.day === day,
         );
         if (repeated) {
-          return save(person, eventId, kind, { receipt: { xpAwarded: 0, ...extra } });
+          return save(own, eventId, kind, { receipt: { xpAwarded: 0, ...extra } });
         }
         return study(own, { ...base, kind: 'review', course, itemId }, extra);
       }
+      // Visitante não responde dúvida.
+      case 'help':
+        return save(own, eventId, 'help', {});
       default: {
         const result =
           entry.kind === 'name'
@@ -403,7 +425,7 @@ export function createProgress(db: Orm, catalog: Catalog, now: () => Date) {
                   itemId: entry.itemId,
                 });
         // Recusado na conta (saldo, item que ela já tem): fica registrado, sem efeito.
-        return save(person, eventId, kind, result?.ok ? { entry: result.ledger.at(-1)! } : {});
+        return save(own, eventId, kind, result?.ok ? { entry: result.ledger.at(-1)! } : {});
       }
     }
   }
@@ -578,6 +600,37 @@ export function createProgress(db: Orm, catalog: Catalog, now: () => Date) {
         }
         return results;
       });
+    },
+
+    /**
+     * XP de quem ajudou, na transação de quem marcou a resposta. Trava a linha de quem ajudou;
+     * `samePersonThisWeek` são as ajudas já marcadas pela mesma pessoa na semana.
+     */
+    async help(
+      tx: Orm,
+      userId: string,
+      event: { answerId: string; course: CourseId; samePersonThisWeek: number },
+    ) {
+      await tx.select({ id: users.id }).from(users).where(eq(users.id, userId)).for('update');
+      const person = await load(tx, userId);
+      const { course, samePersonThisWeek } = event;
+      const eventId = helpEventId(event.answerId);
+      // Só quem calculou esse id de propósito, na própria conta, o ocupa antes: fica sem o XP.
+      const taken = person.seen.get(eventId);
+      if (taken && taken.kind !== 'help') return 0;
+      // Uma leitura só do relógio: o dia do limite e a semana do ranking são os mesmos.
+      person.recordedAt = now();
+      const occurredAt = person.recordedAt.toISOString();
+      const { entry, duplicate } = recordHelp(person.ledger, {
+        eventId,
+        occurredAt,
+        course,
+        samePersonThisWeek,
+      });
+      if (!duplicate) {
+        await save(person, eventId, 'help', { entry, receipt: { xpAwarded: entry.xp } });
+      }
+      return entry.xp;
     },
 
     setTimeZone: (userId: string, visit: Visit, timeZone: string) =>

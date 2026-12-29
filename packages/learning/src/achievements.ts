@@ -12,6 +12,7 @@ export function achievementList(ledger: readonly LedgerEntry[], locale: LearnerL
   let reviews = 0;
   let xp = 0;
   for (const entry of ledger) {
+    if (entry.kind === 'help') xp += entry.xp;
     if (entry.kind !== 'lesson' && entry.kind !== 'review' && entry.kind !== 'story') continue;
     days.add(entry.day);
     xp += entry.xp;

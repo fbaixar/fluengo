@@ -37,6 +37,8 @@ const limits = {
   password: { seconds: 900, ip: 30, pair: undefined, total: 10 },
   // Pedidos que gravam progresso (um lote conta como um): só impede encher o banco.
   progress: { seconds: 3600, ip: 3000, pair: undefined, total: 1200 },
+  // Perguntar, responder, marcar e denunciar: folga para conversar, não para inundar.
+  community: { seconds: 3600, ip: 600, pair: undefined, total: 60 },
 } as const;
 export type LimitScope = keyof typeof limits;
 /**
@@ -48,6 +50,8 @@ const anonymousLimits = {
   'placement-answer': { seconds: 3600, ip: 6000 },
   // Registro de aparelho: cabe uma escola abrindo o app junto, não um robô.
   'device-register': { seconds: 3600, ip: 200 },
+  // Aviso de erro: vale sem conta, e uma turma pode avisar junto.
+  'error-report': { seconds: 3600, ip: 60 },
 } as const;
 
 export const deviceIdleDays = 180;

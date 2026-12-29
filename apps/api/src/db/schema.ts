@@ -1,11 +1,15 @@
 // O painel entra depois, com suas próprias tabelas e migrações.
 import type {
+  BadgeKind,
+  CommunityLanguage,
   CourseId,
   DevicePlatform,
+  ErrorReportKind,
   LearnerLocale,
   LedgerEntry,
   Lesson,
   Level,
+  PostReportReason,
 } from '@fluengo/contracts';
 import { sql } from 'drizzle-orm';
 import {
@@ -19,6 +23,7 @@ import {
   text,
   timestamp,
   uuid,
+  type AnyPgColumn,
 } from 'drizzle-orm/pg-core';
 
 const time = (name: string) => timestamp(name, { withTimezone: true }).notNull();
@@ -125,10 +130,16 @@ export const events = pgTable(
     receipt: jsonb('receipt').$type<Receipt>(),
     /** Evento de visitante que já passou para uma conta: só resta o identificador. */
     claimed: boolean('claimed').notNull().default(false),
+    /**
+     * Quando o servidor recebeu: é o que vale para a semana do ranking, porque a hora do aparelho
+     * pode estar errada. Vazio no que veio antes do ranking existir.
+     */
+    recordedAt: timestamp('recorded_at', { withTimezone: true }),
   },
   (table) => [
     primaryKey({ columns: [table.userId, table.eventId] }),
     index('events_user_seq').on(table.userId, table.seq),
+    index('events_recorded_at').on(table.recordedAt),
   ],
 );
 
@@ -267,3 +278,87 @@ export const dailyLessons = pgTable(
   },
   (table) => [primaryKey({ columns: [table.day, table.course] })],
 );
+
+/** O que os outros podem ver. Nasce no primeiro pedido da conta; visitante não tem. */
+export const profiles = pgTable('profiles', {
+  userId: owner().primaryKey(),
+  publicId: text('public_id').notNull().unique(),
+  country: text('country'),
+  /** Aceitou aparecer no ranking e nas dúvidas. */
+  community: boolean('community').notNull().default(false),
+});
+
+/** Dúvida (`questionId` vazio) ou resposta. O id nasce no cliente. */
+export const posts = pgTable(
+  'posts',
+  {
+    id: uuid('id').primaryKey(),
+    userId: owner(),
+    questionId: uuid('question_id').references((): AnyPgColumn => posts.id, {
+      onDelete: 'cascade',
+    }),
+    course: text('course').$type<CourseId>().notNull(),
+    lessonId: text('lesson_id').notNull(),
+    body: text('body').notNull(),
+    createdAt: time('created_at'),
+    /** Quem perguntou marcou "me ajudou". */
+    helpedAt: timestamp('helped_at', { withTimezone: true }),
+    /** Escondida por denúncias, à espera da revisão. */
+    hiddenAt: timestamp('hidden_at', { withTimezone: true }),
+    /** Revisada e mantida: denúncia nova não esconde de novo. */
+    reviewedAt: timestamp('reviewed_at', { withTimezone: true }),
+  },
+  (table) => [
+    index('posts_lesson').on(table.lessonId, table.createdAt),
+    index('posts_question').on(table.questionId),
+    index('posts_user').on(table.userId),
+    index('posts_created_at').on(table.createdAt),
+  ],
+);
+
+export const postReports = pgTable(
+  'post_reports',
+  {
+    postId: uuid('post_id')
+      .notNull()
+      .references(() => posts.id, { onDelete: 'cascade' }),
+    userId: owner(),
+    reason: text('reason').$type<PostReportReason>().notNull(),
+    createdAt: time('created_at'),
+  },
+  (table) => [primaryKey({ columns: [table.postId, table.userId] })],
+);
+
+/** Aviso de erro numa lição. Não guarda quem avisou. */
+export const errorReports = pgTable(
+  'error_reports',
+  {
+    id: uuid('id').primaryKey(),
+    course: text('course').$type<CourseId>().notNull(),
+    lessonId: text('lesson_id').notNull(),
+    lessonVersion: text('lesson_version').notNull(),
+    stepId: text('step_id'),
+    kind: text('kind').$type<ErrorReportKind>().notNull(),
+    note: text('note'),
+    createdAt: time('created_at'),
+  },
+  (table) => [index('error_reports_created_at').on(table.createdAt)],
+);
+
+/** Selos de semanas fechadas. `language` vazio é o selo sem idioma. */
+export const badges = pgTable(
+  'badges',
+  {
+    userId: owner(),
+    week: text('week').notNull(),
+    kind: text('kind').$type<BadgeKind>().notNull(),
+    language: text('language').$type<CommunityLanguage | ''>().notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.userId, table.week, table.kind, table.language] })],
+);
+
+/** Semanas já premiadas: fechar duas vezes não muda o resultado. */
+export const closedWeeks = pgTable('closed_weeks', {
+  week: text('week').primaryKey(),
+  closedAt: time('closed_at'),
+});

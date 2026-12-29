@@ -273,6 +273,8 @@ describe('contratos da API', () => {
       'NAME_REFUSED',
       'UNAVAILABLE',
       'ACCOUNT_CHANGED',
+      'COMMUNITY_REQUIRED',
+      'POST_REFUSED',
     ]);
     const error = { error: { code: 'NOT_FOUND', message: 'Lição não encontrada.' } };
     expect(apiErrorSchema.parse(error)).toEqual(error);

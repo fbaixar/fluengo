@@ -127,7 +127,7 @@ fun TrailScreen(
     progress: CourseProgress,
     onLesson: (String) -> Unit,
     onCourses: () -> Unit,
-    onAccount: () -> Unit,
+    onMenu: () -> Unit,
 ) {
     val rows = remember(detail) { rows(detail) }
     val current = rows.filterIsInstance<TrailRow.Stone>().firstOrNull { it.lesson.id !in progress.completed }?.lesson?.id
@@ -181,7 +181,7 @@ fun TrailScreen(
                 drawRect(Brush.verticalGradient(0.6f to p.skyTop.copy(alpha = 0.92f), 1f to Color.Transparent))
             }
         }
-        TrailHeader(detail, progress, onCourses, onAccount, Modifier.onSizeChanged { barHeight = it.height })
+        TrailHeader(detail, progress, onCourses, onMenu, Modifier.onSizeChanged { barHeight = it.height })
     }
 }
 
@@ -190,7 +190,7 @@ private fun TrailHeader(
     detail: CourseDetail,
     progress: CourseProgress,
     onCourses: () -> Unit,
-    onAccount: () -> Unit,
+    onMenu: () -> Unit,
     modifier: Modifier,
 ) {
     val stage = stringResource(
@@ -203,7 +203,7 @@ private fun TrailHeader(
         },
     )
     val colors = MaterialTheme.colorScheme
-    val account = stringResource(R.string.account)
+    val menu = stringResource(R.string.menu)
     Box(modifier.fillMaxWidth().statusBarsPadding().padding(12.dp, 4.dp), contentAlignment = Alignment.TopCenter) {
         Surface(
             shape = RoundedCornerShape(24.dp),
@@ -248,13 +248,13 @@ private fun TrailHeader(
                     }
                 }
                 Surface(
-                    onClick = onAccount,
+                    onClick = onMenu,
                     shape = CircleShape,
                     color = colors.surfaceVariant,
                     modifier = Modifier.padding(start = 8.dp).semantics { role = Role.Button },
                 ) {
                     Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
-                        Icon(Glyph.person, account, Modifier.size(24.dp))
+                        Icon(Glyph.menu, menu, Modifier.size(24.dp))
                     }
                 }
             }

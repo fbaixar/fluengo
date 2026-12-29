@@ -68,6 +68,17 @@ const errors = {
     'Muitas tentativas. Espere um pouco e tente de novo.',
     'Demasiados intentos. Espera un poco e inténtalo de nuevo.',
   ],
+  FORBIDDEN: [403, 'Você não tem acesso a isso.', 'No tienes acceso a eso.'],
+  COMMUNITY_REQUIRED: [
+    409,
+    'Aceite participar da comunidade para continuar.',
+    'Acepta participar en la comunidad para continuar.',
+  ],
+  POST_REFUSED: [
+    400,
+    'Não dá para publicar esse texto. Tente dizer de outro jeito.',
+    'No se puede publicar ese texto. Intenta decirlo de otra forma.',
+  ],
   UNAVAILABLE: [
     503,
     'O Flui não consegue conversar agora. Tente de novo daqui a pouco.',

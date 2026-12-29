@@ -51,7 +51,7 @@ import app.fluengo.device.onlineFlow
 import app.fluengo.domain.Answer
 import kotlinx.coroutines.launch
 
-private sealed interface Load<out T> {
+internal sealed interface Load<out T> {
     data object Waiting : Load<Nothing>
     data class Ready<T>(val value: T) : Load<T>
     data class Failed(val error: ApiException) : Load<Nothing>
@@ -59,7 +59,7 @@ private sealed interface Load<out T> {
 
 /** Carrega ao entrar; se falhar, tenta de novo quando a rede volta ou no botão. */
 @Composable
-private fun <T> loading(key: Any, reconnects: Int, block: suspend () -> T): Pair<Load<T>, () -> Unit> {
+internal fun <T> loading(key: Any, reconnects: Int, block: suspend () -> T): Pair<Load<T>, () -> Unit> {
     var attempt by remember(key) { mutableIntStateOf(0) }
     var state by remember(key) { mutableStateOf<Load<T>>(Load.Waiting) }
     LaunchedEffect(key, attempt) {
@@ -76,7 +76,7 @@ private fun <T> loading(key: Any, reconnects: Int, block: suspend () -> T): Pair
 }
 
 @Composable
-private fun <T> Loaded(load: Pair<Load<T>, () -> Unit>, back: (() -> Unit)? = null, content: @Composable (T) -> Unit) {
+internal fun <T> Loaded(load: Pair<Load<T>, () -> Unit>, back: (() -> Unit)? = null, content: @Composable (T) -> Unit) {
     when (val state = load.first) {
         Load.Waiting -> Loading()
         is Load.Ready -> content(state.value)
@@ -346,6 +346,14 @@ fun FluengoRoot(app: Fluengo, accountExtra: @Composable () -> Unit = {}) {
     fun home() {
         if (!navigation.popBackStack("trail", false)) navigation.navigate("trail")
     }
+    val screens = Screens(
+        app,
+        voice,
+        reconnects = { reconnects },
+        open = { navigation.navigate(it) { launchSingleTop = true } },
+        back = { navigation.popBackStack() },
+        home = ::home,
+    )
 
     // Calculado uma vez: mudar o início refaria a navegação.
     val start = remember {
@@ -422,7 +430,7 @@ fun FluengoRoot(app: Fluengo, accountExtra: @Composable () -> Unit = {}) {
                         progress,
                         onLesson = { navigation.navigate("lesson/$it") { launchSingleTop = true } },
                         onCourses = { navigation.navigate("courses") },
-                        onAccount = { navigation.navigate("account") },
+                        onMenu = { navigation.navigate("menu") { launchSingleTop = true } },
                     )
                 }
             }
@@ -435,6 +443,7 @@ fun FluengoRoot(app: Fluengo, accountExtra: @Composable () -> Unit = {}) {
                     LessonRoute(app, voice, course, content, ::home, account = { navigation.navigate("account") })
                 }
             }
+            features(screens)
             composable("account") { AccountRoute(app, accountExtra) { navigation.popBackStack() } }
         }
         }
