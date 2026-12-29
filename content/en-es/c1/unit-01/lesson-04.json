@@ -133,7 +133,7 @@
         },
         {
           "id": "b",
-          "text": "Hacer una prueba de seis semanas los jueves por la tarde, respaldar la propuesta con una encuesta y reconocer la limitación."
+          "text": "Hacer una prueba de seis semanas los jueves por la tarde, respaldar la afirmación con una encuesta y reconocer la limitación."
         },
         {
           "id": "c",
@@ -195,10 +195,11 @@
       "tokens": ["acknowledge", "we", "this", "should", "conclusion", "before", "limitation", "draw", "we", "a"],
       "answers": [
         ["before", "we", "draw", "a", "conclusion", "we", "should", "acknowledge", "this", "limitation"],
-        ["we", "should", "acknowledge", "this", "limitation", "before", "we", "draw", "a", "conclusion"]
+        ["we", "should", "acknowledge", "this", "limitation", "before", "we", "draw", "a", "conclusion"],
+        ["we", "should", "before", "we", "draw", "a", "conclusion", "acknowledge", "this", "limitation"]
       ],
       "hint": "Puedes empezar por la cláusula temporal o por la recomendación principal.",
-      "explain": "«Draw a conclusion» es llegar a una conclusión y «acknowledge this limitation» es reconocer esta limitación; las dos órdenes son naturales."
+      "explain": "«Draw a conclusion» es llegar a una conclusión y «acknowledge this limitation» es reconocer esta limitación; estas órdenes son naturales."
     },
     {
       "id": "s06",
@@ -207,10 +208,11 @@
       "tokens": ["mislead", "glance", "numbers", "first", "at", "can", "the"],
       "answers": [
         ["at", "first", "glance", "the", "numbers", "can", "mislead"],
-        ["the", "numbers", "can", "mislead", "at", "first", "glance"]
+        ["the", "numbers", "can", "mislead", "at", "first", "glance"],
+        ["the", "numbers", "at", "first", "glance", "can", "mislead"]
       ],
-      "hint": "La expresión de punto de vista puede abrir la oración o ir al final.",
-      "explain": "«At first glance» significa a primera vista y puede ir al principio o al final."
+      "hint": "La expresión de punto de vista puede abrir la oración, ir entre el sujeto y el verbo o ir al final.",
+      "explain": "«At first glance» significa a primera vista y puede ir al principio, entre el sujeto y el verbo o al final."
     },
     {
       "id": "s07",
@@ -218,13 +220,12 @@
       "pt": "Algunos vecinos están profundamente preocupados por el horario. Por eso recomendamos encarecidamente una prueba de seis semanas.",
       "accepted": [
         "Some neighbors are deeply concerned about the schedule. That's why we strongly recommend a six-week trial.",
-        "Some neighbors are deeply concerned about the schedule. That is why we strongly recommend a six-week trial.",
         "Some neighbors are deeply concerned about the schedule, so we strongly recommend a six-week trial.",
         "Some neighbors are deeply concerned about the schedule. Therefore, we strongly recommend a six-week trial.",
         "Some neighbors are deeply concerned about the schedule. For that reason, we strongly recommend a six-week trial.",
-        "Some neighbors are deeply concerned about the schedule. That's why we strongly recommend a trial of six weeks.",
-        "Some neighbors are deeply concerned about the schedule, so we strongly recommend a trial of six weeks.",
         "Several neighbors are deeply concerned about the schedule. That's why we strongly recommend a six-week trial.",
+        "Some neighbors are deeply concerned about the schedule, so we strongly recommend a trial of six weeks.",
+        "A few neighbors are deeply concerned about the schedule. That's why we strongly recommend a six-week trial.",
         "Some neighbors are very concerned about the schedule. That's why we strongly recommend a six-week trial.",
         "Some neighbors are deeply concerned about the schedule. That's why we strongly recommend a six-week test.",
         "Some neighbors are deeply worried about the schedule. That's why we strongly recommend a six-week trial.",
@@ -235,10 +236,16 @@
         "Some neighbors are very concerned about the schedule, so we strongly recommend a six-week trial.",
         "Some neighbors are very concerned about the schedule, so we strongly recommend a six-week test.",
         "Some neighbors are deeply concerned about the schedule, so we strongly recommend a six-week test.",
-        "Several neighbors are deeply concerned about the schedule, so we strongly recommend a six-week trial."
+        "Several neighbors are deeply concerned about the schedule, so we strongly recommend a six-week trial.",
+        "Because some neighbors are deeply concerned about the schedule, we strongly recommend a six-week trial.",
+        "Since some neighbors are deeply concerned about the schedule, we strongly recommend a six-week trial.",
+        "Some neighbors are deeply concerned about the schedule, which is why we strongly recommend a six-week trial.",
+        "We strongly recommend a six-week trial because some neighbors are deeply concerned about the schedule.",
+        "We strongly recommend a six-week trial since some neighbors are deeply concerned about the schedule.",
+        "Some neighbors are deeply concerned about the schedule, and therefore we strongly recommend a six-week trial."
       ],
-      "hint": "Expresa la preocupación con un adverbio de grado y la recomendación con otro; enlaza las dos ideas con un conector de consecuencia.",
-      "explain": "«Deeply concerned» expresa una preocupación profunda y «strongly recommend» una recomendación enfática; «that's why», «therefore» o «so» unen la causa con la consecuencia."
+      "hint": "Expresa la preocupación con un adverbio de grado y la recomendación con otro; puedes ordenar la causa y la consecuencia como prefieras.",
+      "explain": "«Deeply concerned» expresa una preocupación profunda y «strongly recommend» una recomendación enfática; «that's why», «therefore» y «so» introducen la consecuencia, y «because», «since» y «which is why» también son naturales."
     },
     {
       "id": "s08",
@@ -303,10 +310,7 @@
       "pt": "Es muy poco probable que el consejo apruebe un cambio permanente. No lo hará sin una prueba.",
       "accepted": [
         "It's highly unlikely that the board will approve a permanent change. It won't do that without a trial.",
-        "It is highly unlikely that the board will approve a permanent change. It won't do that without a trial.",
-        "It is highly unlikely that the board will approve a permanent change. It will not do that without a trial.",
         "It's highly unlikely that the board will approve a permanent change. It won't do it without a trial.",
-        "It's highly unlikely that the board will approve a permanent change. It will not do it without a trial.",
         "It's highly unlikely that the board will approve a permanent change. It won't approve it without a trial.",
         "It's highly unlikely that the board will approve a permanent change. It won't approve anything without a trial.",
         "It's highly unlikely that the board will approve a permanent change. It won't do that without a test.",
@@ -318,13 +322,20 @@
         "It's highly unlikely that the board approves a permanent change. It won't do that without a trial.",
         "It's highly unlikely that the board will approve a permanent change. It won't do so without a trial.",
         "It's highly unlikely that the board will approve a permanent change. The board won't do that without a trial.",
-        "It is highly unlikely that the board would approve a permanent change. It wouldn't do that without a trial.",
         "It's highly unlikely that the board would approve a permanent change. It won't do that without a trial.",
-        "It is highly unlikely that the board will approve a permanent change. It won't do it without a trial.",
-        "It's highly unlikely that the board will approve a permanent change. It wouldn't do that without a trial."
+        "It's highly unlikely that the board will approve a permanent change. It wouldn't do that without a trial.",
+        "The board is highly unlikely to approve a permanent change. It won't do that without a trial.",
+        "The board is very unlikely to approve a permanent change. It won't do that without a trial.",
+        "The board is extremely unlikely to approve a permanent change. It won't do that without a trial.",
+        "It's highly unlikely for the board to approve a permanent change. It won't do that without a trial.",
+        "It's highly unlikely that the board will approve a permanent change. It won't do it without a test.",
+        "It's highly unlikely that the board will approve a permanent change. It won't do it without a pilot.",
+        "It's highly unlikely that the board will approve a permanent change. It won't approve it without a test.",
+        "It's highly unlikely that the board will approve a permanent change. Without a trial, it won't do that.",
+        "It's highly unlikely that the board will approve a permanent change. The board won't approve it without a trial."
       ],
       "hint": "Usa la colocación de probabilidad y mantenla unida; después expresa la negativa con una segunda oración.",
-      "explain": "«Highly unlikely» es muy poco probable; «won't do that without a trial» expresa la negativa con matiz. También se aceptan «very unlikely», «extremely unlikely», «test» y «pilot» como equivalentes naturales."
+      "explain": "«Highly unlikely» es muy poco probable; «won't do that without a trial» expresa la negativa con matiz. También se aceptan «very unlikely», «extremely unlikely», «the board is highly unlikely to approve», «test» y «pilot» como equivalentes naturales."
     },
     {
       "id": "s12",
