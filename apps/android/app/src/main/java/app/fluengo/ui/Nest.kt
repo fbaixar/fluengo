@@ -23,7 +23,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
@@ -168,13 +168,13 @@ private fun NestLoaded(screens: Screens, initial: Pair<FluiResponse, ShopRespons
     var notice by remember(initial) { mutableStateOf("") }
     val commands = rememberSaveable(app.owner, saver = commandSaver()) { PendingCommands() }
     val scope = rememberCoroutineScope()
-    val context = LocalContext.current
+    val resources = LocalResources.current
 
     fun message(error: ApiException, fallback: Int): String =
         if (error.kind == ApiException.Kind.OFFLINE) {
-            context.getString(R.string.offline_text)
+            resources.getString(R.string.offline_text)
         } else {
-            error.detail ?: context.getString(fallback)
+            error.detail ?: resources.getString(fallback)
         }
 
     suspend fun refreshFlui() {
@@ -199,21 +199,21 @@ private fun NestLoaded(screens: Screens, initial: Pair<FluiResponse, ShopRespons
 
     fun pat() {
         notice = if (flui.stage == "ovo") {
-            context.getString(R.string.nest_pat_egg)
+            resources.getString(R.string.nest_pat_egg)
         } else {
-            context.getString(R.string.nest_pat_done, flui.displayName)
+            resources.getString(R.string.nest_pat_done, flui.displayName)
         }
     }
 
     fun feedItem(itemId: String) = runAction("feed:$itemId") {
         val slot = "feed:$itemId"
         val command = commands.command(slot, itemId)
-        notice = context.getString(R.string.nest_working)
+        notice = resources.getString(R.string.nest_working)
         try {
             val updated = app.api.feed(app.owner, FeedRequest(command.eventId, command.occurredAt, itemId))
             commands.done(slot)
             flui = updated
-            notice = context.getString(R.string.nest_affection, updated.affection)
+            notice = resources.getString(R.string.nest_affection, updated.affection)
         } catch (e: ApiException) {
             commands.failed(slot, e)
             notice = message(e, R.string.nest_feed_error)
@@ -224,7 +224,7 @@ private fun NestLoaded(screens: Screens, initial: Pair<FluiResponse, ShopRespons
     fun wearItem(category: String, itemId: String?) = runAction("wear:$category") {
         val slot = "wear:$category"
         val command = commands.command(slot, "$category:${itemId.orEmpty()}")
-        notice = context.getString(R.string.nest_working)
+        notice = resources.getString(R.string.nest_working)
         try {
             val updated = app.api.wear(
                 app.owner,
@@ -232,7 +232,7 @@ private fun NestLoaded(screens: Screens, initial: Pair<FluiResponse, ShopRespons
             )
             commands.done(slot)
             flui = updated
-            notice = context.getString(if (itemId == null) R.string.nest_item_removed else R.string.nest_item_worn)
+            notice = resources.getString(if (itemId == null) R.string.nest_item_removed else R.string.nest_item_worn)
         } catch (e: ApiException) {
             commands.failed(slot, e)
             notice = message(e, R.string.nest_wear_error)
@@ -243,7 +243,7 @@ private fun NestLoaded(screens: Screens, initial: Pair<FluiResponse, ShopRespons
     fun renameFlui(name: String) = runAction("name") {
         val slot = "name"
         val command = commands.command(slot, name)
-        notice = context.getString(R.string.nest_saving)
+        notice = resources.getString(R.string.nest_saving)
         try {
             val updated = app.api.fluiName(
                 app.owner,
@@ -251,13 +251,13 @@ private fun NestLoaded(screens: Screens, initial: Pair<FluiResponse, ShopRespons
             )
             commands.done(slot)
             flui = updated
-            notice = context.getString(R.string.nest_name_saved)
+            notice = resources.getString(R.string.nest_name_saved)
         } catch (e: ApiException) {
             commands.failed(slot, e)
             notice = when {
-                e.kind == ApiException.Kind.OFFLINE -> context.getString(R.string.offline_text)
-                e.code == "NAME_REFUSED" -> e.detail ?: context.getString(R.string.nest_name_refused)
-                else -> e.detail ?: context.getString(R.string.nest_name_error)
+                e.kind == ApiException.Kind.OFFLINE -> resources.getString(R.string.offline_text)
+                e.code == "NAME_REFUSED" -> e.detail ?: resources.getString(R.string.nest_name_refused)
+                else -> e.detail ?: resources.getString(R.string.nest_name_error)
             }
             if (keepsCommand(e) && e.kind != ApiException.Kind.OFFLINE) refreshFlui()
         }
@@ -288,13 +288,13 @@ private fun ShopLoaded(screens: Screens, initial: Pair<FluiResponse, ShopRespons
     var notice by remember(initial) { mutableStateOf("") }
     val commands = rememberSaveable(app.owner, saver = commandSaver()) { PendingCommands() }
     val scope = rememberCoroutineScope()
-    val context = LocalContext.current
+    val resources = LocalResources.current
 
     fun message(error: ApiException, fallback: Int): String =
         if (error.kind == ApiException.Kind.OFFLINE) {
-            context.getString(R.string.offline_text)
+            resources.getString(R.string.offline_text)
         } else {
-            error.detail ?: context.getString(fallback)
+            error.detail ?: resources.getString(fallback)
         }
 
     suspend fun refreshFlui() {
@@ -328,7 +328,7 @@ private fun ShopLoaded(screens: Screens, initial: Pair<FluiResponse, ShopRespons
     fun buyItem(itemId: String) = runAction("buy:$itemId") {
         val slot = "buy:$itemId"
         val command = commands.command(slot, itemId)
-        notice = context.getString(R.string.nest_buying)
+        notice = resources.getString(R.string.nest_buying)
         try {
             val updated = app.api.buy(
                 app.owner,
@@ -341,7 +341,7 @@ private fun ShopLoaded(screens: Screens, initial: Pair<FluiResponse, ShopRespons
             } catch (e: ApiException) {
                 shop = shop.copy(seeds = updated.seeds)
             }
-            notice = context.getString(R.string.nest_bought, updated.seeds)
+            notice = resources.getString(R.string.nest_bought, updated.seeds)
         } catch (e: ApiException) {
             commands.failed(slot, e)
             notice = message(e, R.string.nest_buy_error)
@@ -355,12 +355,12 @@ private fun ShopLoaded(screens: Screens, initial: Pair<FluiResponse, ShopRespons
     fun feedItem(itemId: String) = runAction("feed:$itemId") {
         val slot = "feed:$itemId"
         val command = commands.command(slot, itemId)
-        notice = context.getString(R.string.nest_working)
+        notice = resources.getString(R.string.nest_working)
         try {
             val updated = app.api.feed(app.owner, FeedRequest(command.eventId, command.occurredAt, itemId))
             commands.done(slot)
             flui = updated
-            notice = context.getString(R.string.nest_affection, updated.affection)
+            notice = resources.getString(R.string.nest_affection, updated.affection)
         } catch (e: ApiException) {
             commands.failed(slot, e)
             notice = message(e, R.string.nest_feed_error)
@@ -371,7 +371,7 @@ private fun ShopLoaded(screens: Screens, initial: Pair<FluiResponse, ShopRespons
     fun wearItem(category: String, itemId: String?) = runAction("wear:$category") {
         val slot = "wear:$category"
         val command = commands.command(slot, "$category:${itemId.orEmpty()}")
-        notice = context.getString(R.string.nest_working)
+        notice = resources.getString(R.string.nest_working)
         try {
             val updated = app.api.wear(
                 app.owner,
@@ -379,7 +379,7 @@ private fun ShopLoaded(screens: Screens, initial: Pair<FluiResponse, ShopRespons
             )
             commands.done(slot)
             flui = updated
-            notice = context.getString(if (itemId == null) R.string.nest_item_removed else R.string.nest_item_worn)
+            notice = resources.getString(if (itemId == null) R.string.nest_item_removed else R.string.nest_item_worn)
         } catch (e: ApiException) {
             commands.failed(slot, e)
             notice = message(e, R.string.nest_wear_error)
