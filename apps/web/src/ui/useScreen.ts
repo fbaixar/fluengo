@@ -17,6 +17,7 @@ const titles = (): [RegExp, string][] => [
   [/^\/historias\//, copy().historia],
   [/^\/ninho$/, copy().ninho],
   [/^\/ninho\/loja$/, copy().loja],
+  [/^\/ranking$/, copy().ranking],
   [/^\/perfil$/, copy().perfil],
   [/^\/perfil\/senha$/, copy().trocarSenha],
   [/^\/perfil\/dados$/, copy().baixarMeusDados],

@@ -44,7 +44,7 @@ afterEach(() => {
 });
 
 describe('rotas do site', () => {
-  it('mostra a navegação fixa com os cinco destinos, sempre com rótulo', async () => {
+  it('mostra a navegação fixa com os seis destinos, sempre com rótulo', async () => {
     guestStore.setCourse('en');
     open('/curso/en');
     const nav = await screen.findByRole('navigation', { name: 'Principal' });
@@ -52,7 +52,7 @@ describe('rotas do site', () => {
       within(nav)
         .getAllByRole('link')
         .map((link) => link.textContent),
-    ).toEqual(['Trilha', 'Praticar', 'Histórias', 'Ninho', 'Perfil']);
+    ).toEqual(['Trilha', 'Praticar', 'Histórias', 'Ninho', 'Ranking', 'Perfil']);
   });
 
   it('a trilha é a floresta, com o filhote e a lição interrompida como atual', async () => {

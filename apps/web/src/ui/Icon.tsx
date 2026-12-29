@@ -11,6 +11,7 @@ const paths = {
   praticar: 'M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v6l4 2',
   historia: 'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
   ninho: 'M2 13h20c-1 5-5 8-10 8S3 18 2 13Zm6 0c0-6 2-9 4-9s4 3 4 9',
+  ranking: 'M8 3h8v4a4 4 0 0 1-8 0V3Zm0 1H5v2a3 3 0 0 0 3 3m8-5h3v2a3 3 0 0 1-3 3m-4 4v5m-4 1h8',
   perfil: 'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21c1-5 4-7 8-7s7 2 8 7',
 };
 
