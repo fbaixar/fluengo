@@ -26,15 +26,19 @@ export const badgeKindSchema = z.enum([
   'helper',
   'full-week',
 ]);
-export const badgeSchema = z.strictObject({
-  kind: badgeKindSchema,
-  /** `null` só em `full-week`, que não é de um idioma. */
-  language: communityLanguageSchema.nullable(),
-  /** Segunda-feira da semana (horário de Brasília). */
-  week: z.iso.date(),
-  /** Semana ISO do ano, para escrever "semana 53". */
-  weekNumber: z.number().int().min(1).max(53),
-});
+export const badgeSchema = z
+  .strictObject({
+    kind: badgeKindSchema,
+    /** `null` só em `full-week`, que não é de um idioma. */
+    language: communityLanguageSchema.nullable(),
+    /** Segunda-feira da semana (horário de Brasília). */
+    week: z.iso.date(),
+    /** Semana ISO do ano, para escrever "semana 53". */
+    weekNumber: z.number().int().min(1).max(53),
+  })
+  .refine((badge) => (badge.kind === 'full-week') === (badge.language === null), {
+    message: 'só a semana completa não tem idioma',
+  });
 
 /** O que os outros veem de alguém que aceitou participar. */
 export const personSchema = z.strictObject({

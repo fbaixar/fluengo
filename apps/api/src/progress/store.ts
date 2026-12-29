@@ -366,14 +366,14 @@ export function createProgress(db: Orm, catalog: Catalog, now: () => Date) {
   async function replay(person: Person, row: typeof events.$inferSelect, keepName: boolean) {
     const { eventId, entry, receipt } = row;
     const kind = row.kind as SyncEvent['kind'];
-    // Respostas e eventos sem efeito só precisam continuar reconhecidos no reenvio.
-    if (!entry) return save(person, eventId, kind, { receipt: receipt ?? nothing });
-    const base = { eventId, occurredAt: entry.occurredAt };
     const own = {
       ...person,
       timeZone: row.timeZone ?? person.timeZone,
       recordedAt: row.recordedAt,
     };
+    // Respostas e eventos sem efeito só precisam continuar reconhecidos no reenvio.
+    if (!entry) return save(own, eventId, kind, { receipt: receipt ?? nothing });
+    const base = { eventId, occurredAt: entry.occurredAt };
     switch (entry.kind) {
       case 'lesson': {
         const { course, lessonId } = entry;
@@ -394,13 +394,13 @@ export function createProgress(db: Orm, catalog: Catalog, now: () => Date) {
           (e) => e.kind === 'review' && e.itemId === itemId && e.course === course && e.day === day,
         );
         if (repeated) {
-          return save(person, eventId, kind, { receipt: { xpAwarded: 0, ...extra } });
+          return save(own, eventId, kind, { receipt: { xpAwarded: 0, ...extra } });
         }
         return study(own, { ...base, kind: 'review', course, itemId }, extra);
       }
       // Visitante não responde dúvida.
       case 'help':
-        return save(person, eventId, 'help', {});
+        return save(own, eventId, 'help', {});
       default: {
         const result =
           entry.kind === 'name'
@@ -414,7 +414,7 @@ export function createProgress(db: Orm, catalog: Catalog, now: () => Date) {
                   itemId: entry.itemId,
                 });
         // Recusado na conta (saldo, item que ela já tem): fica registrado, sem efeito.
-        return save(person, eventId, kind, result?.ok ? { entry: result.ledger.at(-1)! } : {});
+        return save(own, eventId, kind, result?.ok ? { entry: result.ledger.at(-1)! } : {});
       }
     }
   }
@@ -603,6 +603,9 @@ export function createProgress(db: Orm, catalog: Catalog, now: () => Date) {
       await tx.select({ id: users.id }).from(users).where(eq(users.id, userId)).for('update');
       const person = await load(tx, userId);
       const { answerId: eventId, course, samePersonThisWeek } = event;
+      // O id da resposta vem do cliente: igual ao de outro evento da pessoa, a ajuda fica sem XP.
+      const before = person.seen.get(eventId);
+      if (before && before.kind !== 'help') return 0;
       const occurredAt = now().toISOString();
       const { entry, duplicate } = recordHelp(person.ledger, {
         eventId,

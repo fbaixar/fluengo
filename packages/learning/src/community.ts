@@ -110,9 +110,10 @@ export const postMessage = (problem: PostProblem) => postMessages[problem];
 /** Links, e-mails, @perfis e telefones: a comunidade não troca contato. */
 const contacts = [
   /(?:https?:|www\.)/i,
-  /\b[\w-]+\.(?:com|net|org|br|co|io|me|app|gg|ly|link|site|xyz)\b/i,
+  /\b[\w-]+\.(?:com|net|org|info|biz|edu|gov|br|co|mx|uk|io|tv|app|dev|gg|ly|link|site|online|store|shop|club|blog|chat|live|web|xyz)\b/i,
+  /\b[\w-]+\.[a-z]{2,}\/\S/i,
   /\S@\S/,
-  /(?:^|\s)@\w{2,}/,
+  /(?:^|[^\p{L}\p{N}])@\s?[\p{L}\p{N}_]/u,
   // Oito algarismos ou mais, mesmo com espaços, pontos, traços ou parênteses no meio.
   /\d(?:[\s().+-]*\d){7,}/,
 ];

@@ -94,6 +94,7 @@ describe('texto de uma dúvida', () => {
     'Por que é "an hour" e não "a hour"?',
     'O que rola se eu disser "I am agree"?',
     'Em 2026, 10/12 é 12 de outubro ou 10 de dezembro?',
+    'No entendí bien.Es ser o estar?',
     'La diferencia entre ser y estar... ¿cuál es?',
     'Qual é a diferença entre 1.000 e 1,000?',
   ])('aceita: %s', (text) => expect(postProblem(text)).toBeNull());
@@ -104,6 +105,11 @@ describe('texto de uma dúvida', () => {
     'entra em www.exemplo.org',
     'meu canal é exemplo.com/abc',
     'segue lá @ana_ingles',
+    'sou o (@a)',
+    'olha exemplo.dev',
+    'olha exemplo.info',
+    'olha exemplo.museum/abc',
+    'fala no wa.me/abc',
     'liga +57 300 123 4567',
   ])('recusa contato: %s', (text) => expect(postProblem(text)).toBe('contact'));
 
