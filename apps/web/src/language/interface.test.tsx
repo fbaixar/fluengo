@@ -190,7 +190,9 @@ it.each([
   const labels = Array.from(chrome.querySelectorAll('[aria-label],[alt],[title]'), (node) =>
     ['aria-label', 'alt', 'title'].map((key) => node.getAttribute(key)).join(' '),
   );
-  expect([document.title, chrome.textContent, ...labels].join(' ')).not.toMatch(portuguese);
+  // Os objetivos citam o português entre «aspas»: isso é conteúdo, não interface.
+  const text = [document.title, chrome.textContent, ...labels].join(' ');
+  expect(text.replace(/«[^»]*»/g, '')).not.toMatch(portuguese);
 });
 
 it('troca texto, título, idioma e cabeçalho da API na mesma aba', async () => {

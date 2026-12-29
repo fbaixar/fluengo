@@ -6,6 +6,8 @@ import { SYNONYM_GROUPS } from './synonyms.ts';
 export type GameWord = Pick<Vocabulary, 'id' | 'target' | 'pt'>;
 
 export const ROUND_SIZE = 5;
+/** Palavras sorteadas por partida: dá umas 60 rodadas sem travar o celular de quem já viu milhares. */
+export const MAX_WORDS = 400;
 
 /** Compara traduções ignorando caixa, espaços e pontuação. */
 export function translationKey(value: string): string {
@@ -230,7 +232,7 @@ export function buildRounds(
   }
 
   const random = seededRandom(seed);
-  const shuffled = shuffle(unique, random);
+  const shuffled = shuffle(unique, random).slice(0, MAX_WORDS);
   const { compatible, order } = compatibilityGraph(shuffled, course);
   let active = [...order];
   const rounds: GameRound[] = [];

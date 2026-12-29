@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   buildRounds,
+  MAX_WORDS,
   ROUND_SIZE,
   shuffle,
   seededRandom,
@@ -450,6 +451,22 @@ describe('embaralhamento do jogo', () => {
     expect(result.rounds.length).toBeGreaterThan(10);
     for (const round of result.rounds) expectUnambiguous(round, words);
     expect(elapsed).toBeLessThan(1500);
+  });
+
+  it('com milhares de palavras, sorteia até o limite e muda a escolha com a semente', () => {
+    const words = Array.from({ length: 2500 }, (_, index) =>
+      word(`w${index}`, `target-${index}`, `pt-${index}`),
+    );
+    const idsOf = (seed: number) => {
+      const result = buildRounds(words, seed);
+      if (result.status !== 'ready') throw new Error('sem rodadas');
+      return result.rounds.flatMap((round) => round.pairs.map((pair) => pair.id));
+    };
+    const first = idsOf(1);
+    expect(first).toHaveLength(MAX_WORDS);
+    expect(new Set(first).size).toBe(MAX_WORDS);
+    expect(idsOf(1)).toEqual(first);
+    expect(new Set([...first, ...idsOf(2)]).size).toBeGreaterThan(MAX_WORDS);
   });
 
   it('todas as lições reais ficam sem ligação cruzada em várias sementes', () => {

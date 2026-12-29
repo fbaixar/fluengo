@@ -39,7 +39,7 @@ A coluna de língua diz o ponto principal. **EN** vale para `en` e `en-es`; **ES
 3. Mídia e desinformação: verificar uma fonte e apontar exagero. EN passive reporting (it is said that). ES se dice que, condicional de rumor. PT diz-se que, teria + particípio.
 4. Ciência no cotidiano: explicar um estudo sem distorcer. EN cause and effect, noun phrases. ES causa y consecuencia. PT causa e consequência.
 5. Consumo e direitos: reclamação formal com provas. EN formal register, should have. ES registro formal, debería haber. PT registro formal, deveria ter.
-6. Saúde mental e rotina: falar de limites com cuidado. EN wish e if only. ES ojalá e subjuntivo de emoção. PT tomara que, que bom que + subjuntivo.
+6. Saúde mental e rotina: falar de limites com cuidado. EN wish e if only. ES ojalá e subjuntivo de emoção. PT tomara que + subjuntivo; que bom que + indicativo.
 7. Cidade e transporte: debater uma proposta pública. EN concessão even though, despite. ES a pesar de, por más que. PT apesar de, por mais que.
 8. Tecnologia e privacidade: pesar riscos e benefícios. EN modals of deduction. ES deber de, probabilidade com subjuntivo. PT deve ter, talvez + subjuntivo.
 9. Arte e crítica: resenhar um filme ou livro. EN participle clauses, cleft sentences. ES oraciones de relativo com subjuntivo. PT relativas com subjuntivo, cujo.
