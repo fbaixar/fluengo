@@ -335,7 +335,13 @@ private fun CommunityRoute(screens: Screens) {
             error = null
             scope.launch {
                 try {
-                    profile = app.api.setProfile(app.owner, country, community)
+                    // Só vai o que mudou aqui: o site pode ter mudado o resto, inclusive a participação.
+                    val fresh = app.api.profile()
+                    profile = app.api.setProfile(
+                        app.owner,
+                        if (country == profile.country) fresh.country else country,
+                        if (community == profile.community) fresh.community else community,
+                    )
                     notice = savedText
                 } catch (e: ApiException) {
                     error = if (e.kind == ApiException.Kind.OFFLINE) offline else e.detail ?: serverError
