@@ -147,7 +147,7 @@ describe('dúvidas da lição', () => {
     };
     renderDialog();
     expect(await screen.findByText('Como se diz bom dia?')).toBeTruthy();
-    expect(screen.getByText('Quem responde e ajuda ganha XP.')).toBeTruthy();
+    expect(screen.getByText('Quem responde e ajuda pode ganhar XP.')).toBeTruthy();
     expect(screen.getAllByText('Luna-Flui').length).toBeGreaterThan(0);
     expect(screen.getByLabelText('Sua dúvida')).toBeTruthy();
     expect(screen.getByText('Não escreva telefone, e-mail nem links')).toBeTruthy();
@@ -644,6 +644,46 @@ describe('dúvidas da lição', () => {
     const ids = calls.filter((call) => call.method === 'POST' && call.path.endsWith('/questions'));
     expect(ids).toHaveLength(2);
     expect(ids[1]!.body!.id).toBe(ids[0]!.body!.id);
+  });
+
+  it('mudar e desfazer a mudança depois de uma falha mantém o id', async () => {
+    let posts = 0;
+    handler = (call) => {
+      if (call.method === 'GET')
+        return Response.json({
+          questions: [makeQuestion(Q1, { answers: posts ? [saved()] : [] })],
+          more: false,
+        });
+      posts += 1;
+      if (posts === 1) return failure('INTERNAL_ERROR', 'falhou', 500);
+      return Response.json(saved());
+    };
+    const saved = () => {
+      const sent = calls.find((call) => call.path === `/questions/${Q1}/answers`)!.body as {
+        id: string;
+        text: string;
+      };
+      return makeAnswer(sent.id, { text: sent.text, mine: true });
+    };
+    const first = renderDialog();
+    fireEvent.click(await screen.findByRole('button', { name: 'Responder' }));
+    const type = (value: string) =>
+      fireEvent.change(screen.getByLabelText('Sua resposta'), { target: { value } });
+    type('Good morning');
+    fireEvent.click(screen.getByRole('button', { name: 'Enviar resposta' }));
+    expect(await screen.findByRole('alert')).toBeTruthy();
+    type('Good morning!');
+    type('Good morning');
+    first.unmount();
+    // A resposta tinha chegado: ao reabrir ela já está na lista, e reenviar não a repete.
+    renderDialog();
+    fireEvent.click(await screen.findByRole('button', { name: 'Responder' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Enviar resposta' }));
+    expect(await screen.findByText('Resposta publicada.')).toBeTruthy();
+    const ids = calls.filter((call) => call.path === `/questions/${Q1}/answers`);
+    expect(ids).toHaveLength(2);
+    expect(ids[1]!.body!.id).toBe(ids[0]!.body!.id);
+    expect(screen.getAllByText('Good morning')).toHaveLength(1);
   });
 
   it('confirmação atrasada não apaga o que foi reescrito depois de reabrir', async () => {

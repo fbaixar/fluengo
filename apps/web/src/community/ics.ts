@@ -67,7 +67,6 @@ export function buildReminderIcs({
   const hours = Number(match[1]);
   const minutes = Number(match[2]);
   const start = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hours, minutes, 0, 0);
-  const end = new Date(start.getTime() + 10 * 60 * 1000);
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
@@ -77,7 +76,8 @@ export function buildReminderIcs({
     'UID:fluengo-lembrete@fluengo.app',
     `DTSTAMP:${utcStamp(now)}`,
     `DTSTART:${localStamp(start)}`,
-    `DTEND:${localStamp(end)}`,
+    // Duração, e não hora do fim: no dia em que o relógio volta, o fim cairia antes do começo.
+    'DURATION:PT10M',
     `SUMMARY:${escapeText(summary)}`,
     `DESCRIPTION:${escapeText(description)}`,
     'RRULE:FREQ=DAILY',

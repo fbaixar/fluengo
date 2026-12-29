@@ -79,14 +79,16 @@ export function ProfileCard({ api: client = siteApi, owner }: ProfileCardProps) 
     void run(async () => {
       setFailed(false);
       setSavedOk(false);
-      const parsed = profileRequestSchema.safeParse({ country, community });
-      if (!parsed.success) {
-        setFailed(true);
-        focus('alert');
-        return;
-      }
       try {
-        const next = await client.setProfile(parsed.data, owner);
+        // Só vai o que mudou aqui: outra aba pode ter mudado o resto, inclusive a participação.
+        const fresh = await client.profile();
+        const next = await client.setProfile(
+          profileRequestSchema.parse({
+            country: country === profile.country ? fresh.country : country,
+            community: community === profile.community ? fresh.community : community,
+          }),
+          owner,
+        );
         setSaved(next);
         setDraft(null);
         setExpired(false);

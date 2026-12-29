@@ -29,7 +29,7 @@ describe('arquivo .ics do lembrete', () => {
       expect(line).not.toMatch(/[\r\n]/);
     }
     expect(lines).toContain('DTSTART:20261229T193000');
-    expect(lines).toContain('DTEND:20261229T194000');
+    expect(lines).toContain('DURATION:PT10M');
     expect(lines).toContain('RRULE:FREQ=DAILY');
     expect(lines).toContain('BEGIN:VALARM');
     expect(lines).toContain('ACTION:DISPLAY');

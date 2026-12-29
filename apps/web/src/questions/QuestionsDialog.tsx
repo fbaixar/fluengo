@@ -40,26 +40,36 @@ function saveDraft(key: string, value: string) {
   }
 }
 
-/** O último envio sem resposta: reaberto o diálogo, o mesmo texto vai com o mesmo id. */
-interface Sent {
-  id: string;
-  text: string;
-}
+/**
+ * Envios sem resposta, por texto: o mesmo texto vai sempre com o mesmo id, mesmo depois de mudar
+ * e desfazer a mudança ou de fechar e reabrir o diálogo.
+ */
 const sentKey = (key: string) => `${key}.sent`;
-function readSent(key: string): Sent | null {
+function readSent(key: string): Map<string, string> {
   try {
-    const saved = JSON.parse(readDraft(sentKey(key)) || 'null') as Partial<Sent> | null;
-    return typeof saved?.id === 'string' && typeof saved.text === 'string'
-      ? { id: saved.id, text: saved.text }
-      : null;
+    const saved: unknown = JSON.parse(readDraft(sentKey(key)) || '[]');
+    if (!Array.isArray(saved)) return new Map();
+    return new Map(
+      saved.filter(
+        (item): item is [string, string] =>
+          Array.isArray(item) &&
+          item.length === 2 &&
+          item.every((part) => typeof part === 'string'),
+      ),
+    );
   } catch {
-    return null;
+    return new Map();
   }
 }
+function saveSent(key: string, sent: Map<string, string>) {
+  saveDraft(sentKey(key), sent.size > 0 ? JSON.stringify([...sent]) : '');
+}
 /** Publicado: limpa só o que foi enviado; o que já foi reescrito em outra abertura fica. */
-function clearSent(key: string, sent: Sent) {
-  if (readSent(key)?.id === sent.id) saveDraft(sentKey(key), '');
-  if (readDraft(key).trim() === sent.text) saveDraft(key, '');
+function clearSent(key: string, text: string) {
+  const sent = readSent(key);
+  sent.delete(text);
+  saveSent(key, sent);
+  if (readDraft(key).trim() === text) saveDraft(key, '');
 }
 
 function reasonLabel(reason: PostReportReason) {
@@ -114,8 +124,7 @@ function TextForm<T>({
   const [draft, setDraft] = useState(() => readDraft(draftKey));
   const [error, setError] = useState('');
   const [sending, setSending] = useState(false);
-  const sentRef = useRef<Sent | null | undefined>(undefined);
-  if (sentRef.current === undefined) sentRef.current = readSent(draftKey);
+  const [sent] = useState(() => readSent(draftKey));
   const fieldRef = useRef<HTMLTextAreaElement>(null);
   const fieldId = useId();
   const hintId = useId();
@@ -133,16 +142,16 @@ function TextForm<T>({
       setError(copy().textoMuitoCurto);
       return;
     }
-    const sent = sentRef.current?.text === text ? sentRef.current : { id: uuid(), text };
-    sentRef.current = sent;
-    saveDraft(sentKey(draftKey), JSON.stringify(sent));
+    const id = sent.get(text) ?? uuid();
+    sent.set(text, id);
+    saveSent(draftKey, sent);
     setError('');
     setSending(true);
-    const result = await attempt(() => action(sent), setError);
+    const result = await attempt(() => action({ id, text }), setError);
     setSending(false);
     if (!result.ok) return;
-    sentRef.current = null;
-    clearSent(draftKey, sent);
+    sent.delete(text);
+    clearSent(draftKey, text);
     setDraft('');
     onSuccess(result.value);
   }
@@ -163,10 +172,6 @@ function TextForm<T>({
           setDraft(value);
           saveDraft(draftKey, value);
           setError('');
-          if (sentRef.current && value.trim() !== sentRef.current.text) {
-            sentRef.current = null;
-            saveDraft(sentKey(draftKey), '');
-          }
         }}
       />
       <div className="q-hint">
@@ -513,7 +518,10 @@ function QuestionCard({
             attempt={attempt}
             action={(body) => communityApi.reply(question.id, body, owner)}
             onSuccess={(answer) => {
-              onQuestion((current) => ({ ...current, answers: [...current.answers, answer] }));
+              onQuestion((current) => ({
+                ...current,
+                answers: [...current.answers.filter((item) => item.id !== answer.id), answer],
+              }));
               returnFocus.current = true;
               setReplying(false);
               onStatus(copy().respostaPublicada);

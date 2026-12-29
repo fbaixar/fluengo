@@ -82,6 +82,26 @@ describe('cartão da comunidade no Perfil', () => {
     expect(put!.owner).toBe('u1');
   });
 
+  it('mudar só o país não religa a participação desligada em outra aba', async () => {
+    applyLocale('pt-BR');
+    let current = { ...profile, community: true };
+    let sent: unknown;
+    const send = vi.fn<typeof fetch>(async (_input, init) => {
+      if (init?.method === 'PUT') {
+        sent = JSON.parse(String(init.body));
+        current = { ...current, ...(sent as { country: string; community: boolean }) };
+      }
+      return json(current);
+    });
+    render(<ProfileCard api={createApi(send)} owner="u1" />);
+    const country = await screen.findByLabelText('País (opcional)');
+    current = { ...current, community: false };
+    fireEvent.change(country, { target: { value: 'CO' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Salvar escolha' }));
+    expect(await screen.findByText('Escolha salva.')).toBeTruthy();
+    expect(sent).toEqual({ country: 'CO', community: false });
+  });
+
   it('avisa e mantém a escolha quando o salvamento falha', async () => {
     applyLocale('pt-BR');
     const send = vi.fn<typeof fetch>(async (_input, init) =>
