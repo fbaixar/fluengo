@@ -98,6 +98,7 @@ describe('texto de uma dúvida', () => {
     'O dia 10/12/2026 se lê como?',
     'Como se lê 2026-12-29 em inglês?',
     'Y 29.12.2026, ¿cómo se dice?',
+    'Como se lê 12-29-2026 em inglês?',
     'De 2026-12-01 a 2026-12-29 são quantos dias?',
     'Conta: 1, 2, 3, 4, 5, 6, 7, 8, 9',
     'Falta algo.Como digo isso?',

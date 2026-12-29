@@ -338,6 +338,7 @@ export function createQuestions(
           answerId,
           course: answer.course,
           samePersonThisWeek: marked.length,
+          at,
         });
         return loadAnswer(tx, answerId, userId, locale);
       });

@@ -103,34 +103,38 @@ export function createRanking(db: Orm, profilesStore: Profiles, now: () => Date)
     ): Promise<RankingResponse> {
       const current = communityWeek(now());
       const selected = query.week === 'last' ? weekOf(addDays(current.week, -7)) : current;
-      const ranked = await standingsForWeek(db, selected.week, query.language);
-      const [mine] = await db
-        .select({ community: profiles.community })
-        .from(profiles)
-        .where(eq(profiles.userId, userId));
-      const participating = mine?.community === true;
-      const top = ranked.slice(0, 50);
-      const people = await profilesStore.people(
-        db,
-        top.map((entry) => entry.userId),
-        locale,
-      );
-      const entries = top.flatMap((entry, index) => {
-        const person = people.get(entry.userId);
-        return person
-          ? [{ position: index + 1, xp: entry.score, person, me: entry.userId === userId }]
-          : [];
-      });
-      const place = participating ? ranked.findIndex((entry) => entry.userId === userId) : -1;
-      return {
-        language: query.language,
-        week: selected.week,
-        weekNumber: selected.weekNumber,
-        endsAt: selected.endsAt.toISOString(),
-        entries,
-        me: place >= 0 ? { position: place + 1, xp: ranked[place]!.score } : null,
-        participating,
+      // Classificação e perfis na mesma foto do banco: as posições não pulam.
+      const read = async (tx: Orm): Promise<RankingResponse> => {
+        const ranked = await standingsForWeek(tx, selected.week, query.language);
+        const [mine] = await tx
+          .select({ community: profiles.community })
+          .from(profiles)
+          .where(eq(profiles.userId, userId));
+        const participating = mine?.community === true;
+        const top = ranked.slice(0, 50);
+        const people = await profilesStore.people(
+          tx,
+          top.map((entry) => entry.userId),
+          locale,
+        );
+        const entries = top.flatMap((entry, index) => {
+          const person = people.get(entry.userId);
+          return person
+            ? [{ position: index + 1, xp: entry.score, person, me: entry.userId === userId }]
+            : [];
+        });
+        const place = participating ? ranked.findIndex((entry) => entry.userId === userId) : -1;
+        return {
+          language: query.language,
+          week: selected.week,
+          weekNumber: selected.weekNumber,
+          endsAt: selected.endsAt.toISOString(),
+          entries,
+          me: place >= 0 ? { position: place + 1, xp: ranked[place]!.score } : null,
+          participating,
+        };
       };
+      return db.transaction(read, { isolationLevel: 'repeatable read', accessMode: 'read only' });
     },
   };
 }

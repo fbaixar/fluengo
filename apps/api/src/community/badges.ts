@@ -147,10 +147,14 @@ async function award(tx: Orm, week: string) {
 export async function closeWeeks(db: Orm, now: () => Date) {
   const closedAt = now();
   const current = communityWeek(closedAt);
-  await db.transaction(async (tx) => {
+  const work = async (tx: Orm) => {
     const oldest = await oldestActivity(tx);
     if (!oldest) return;
+    const closed = new Set(
+      (await tx.select({ week: closedWeeks.week }).from(closedWeeks)).map((row) => row.week),
+    );
     for (let week = weekOfInstant(oldest); week < current.week; week = addDays(week, 7)) {
+      if (closed.has(week)) continue;
       // Quem consegue inserir a semana fecha; o outro processo cai no conflito e não duplica.
       const claimed = await tx
         .insert(closedWeeks)
@@ -159,5 +163,7 @@ export async function closeWeeks(db: Orm, now: () => Date) {
         .returning({ week: closedWeeks.week });
       if (claimed.length > 0) await award(tx, week);
     }
-  });
+  };
+  // Uma foto só do banco: quem desliga a participação no meio não recebe metade dos selos.
+  await db.transaction(work, { isolationLevel: 'repeatable read' });
 }
