@@ -82,10 +82,12 @@ internal fun Field(
     type: KeyboardType,
     autofill: ContentType,
     tag: String,
+    enabled: Boolean = true,
 ) {
     OutlinedTextField(
         value = value,
         onValueChange = change,
+        enabled = enabled,
         label = { Text(label) },
         singleLine = true,
         keyboardOptions = KeyboardOptions(keyboardType = type),
@@ -100,12 +102,14 @@ internal fun CheckRow(
     onChange: (Boolean) -> Unit,
     text: String,
     modifier: Modifier = Modifier,
+    enabled: Boolean = true,
 ) {
     Row(
-        modifier.fillMaxWidth().heightIn(min = 48.dp).toggleable(value = checked, role = Role.Checkbox, onValueChange = onChange),
+        modifier.fillMaxWidth().heightIn(min = 48.dp)
+            .toggleable(value = checked, enabled = enabled, role = Role.Checkbox, onValueChange = onChange),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Checkbox(checked = checked, onCheckedChange = null)
+        Checkbox(checked = checked, onCheckedChange = null, enabled = enabled)
         Text(text, Modifier.padding(start = 8.dp), style = MaterialTheme.typography.bodyMedium)
     }
 }
@@ -142,6 +146,7 @@ internal fun CountryPicker(
     language: String,
     onChange: (String?) -> Unit,
     modifier: Modifier = Modifier,
+    enabled: Boolean = true,
 ) {
     var open by remember { mutableStateOf(false) }
     val current = country?.let { countryName(it, language) }?.takeIf { it.isNotEmpty() }
@@ -151,6 +156,7 @@ internal fun CountryPicker(
         Text(stringResource(R.string.community_country_label), style = MaterialTheme.typography.labelLarge)
         Surface(
             onClick = { open = true },
+            enabled = enabled,
             shape = RoundedCornerShape(12.dp),
             color = MaterialTheme.colorScheme.surfaceVariant,
             contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -258,6 +264,7 @@ fun AccountScreen(state: AccountUi, actions: AccountActions, extra: @Composable 
                     KeyboardType.Email,
                     ContentType.EmailAddress,
                     "email",
+                    enabled = !state.busy,
                 )
                 state.error?.let { Status(it) }
                 PrimaryButton(
@@ -274,6 +281,7 @@ fun AccountScreen(state: AccountUi, actions: AccountActions, extra: @Composable 
                     KeyboardType.Number,
                     ContentType.SmsOtpCode,
                     "reset-code",
+                    enabled = !state.busy,
                 )
                 Field(
                     newPassword,
@@ -282,6 +290,7 @@ fun AccountScreen(state: AccountUi, actions: AccountActions, extra: @Composable 
                     KeyboardType.Password,
                     ContentType.NewPassword,
                     "reset-password",
+                    enabled = !state.busy,
                 )
                 state.error?.let { Status(it) }
                 PrimaryButton(
@@ -298,14 +307,14 @@ fun AccountScreen(state: AccountUi, actions: AccountActions, extra: @Composable 
                     resetCode = ""
                     newPassword = ""
                     actions.restart()
-                })
+                }, enabled = !state.busy)
             }
             LinkButton(stringResource(R.string.profile_reset_back), {
                 recovering = false
                 resetCode = ""
                 newPassword = ""
                 actions.restart()
-            })
+            }, enabled = !state.busy)
             extra()
             return@SceneScreen
         }
@@ -313,9 +322,9 @@ fun AccountScreen(state: AccountUi, actions: AccountActions, extra: @Composable 
         val waiting = creating && state.requestId != null
         if (waiting) {
             Status(stringResource(R.string.code_sent))
-            Field(code, { code = it.filter(Char::isDigit).take(6) }, stringResource(R.string.code), KeyboardType.Number, ContentType.SmsOtpCode, "code")
+            Field(code, { code = it.filter(Char::isDigit).take(6) }, stringResource(R.string.code), KeyboardType.Number, ContentType.SmsOtpCode, "code", !state.busy)
         } else {
-            Field(email, { email = it.trim() }, stringResource(R.string.email), KeyboardType.Email, ContentType.EmailAddress, "email")
+            Field(email, { email = it.trim() }, stringResource(R.string.email), KeyboardType.Email, ContentType.EmailAddress, "email", !state.busy)
         }
         if (!creating || waiting) {
             Field(
@@ -325,15 +334,17 @@ fun AccountScreen(state: AccountUi, actions: AccountActions, extra: @Composable 
                 KeyboardType.Password,
                 if (creating) ContentType.NewPassword else ContentType.Password,
                 "password",
+                enabled = !state.busy,
             )
         }
         if (waiting) {
-            CountryPicker(country, language, { country = it }, Modifier.fillMaxWidth())
+            CountryPicker(country, language, { country = it }, Modifier.fillMaxWidth(), enabled = !state.busy)
             CheckRow(
                 participate,
                 { participate = it },
                 stringResource(R.string.community_participate),
                 Modifier.testTag("signup-participate"),
+                enabled = !state.busy,
             )
             Text(stringResource(R.string.community_join_explain))
         }
@@ -352,7 +363,7 @@ fun AccountScreen(state: AccountUi, actions: AccountActions, extra: @Composable 
                     modifier = Modifier.testTag("confirm-signup"),
                     enabled = !state.busy && code.length == 6 && password.length >= 8,
                 )
-                LinkButton(stringResource(R.string.other_email), actions.restart)
+                LinkButton(stringResource(R.string.other_email), actions.restart, enabled = !state.busy)
             }
             else -> PrimaryButton(
                 stringResource(R.string.send_code),
@@ -366,13 +377,13 @@ fun AccountScreen(state: AccountUi, actions: AccountActions, extra: @Composable 
                 code = ""
                 password = ""
                 actions.restart()
-            })
+            }, enabled = !state.busy)
         }
         LinkButton(stringResource(if (creating) R.string.sign_in else R.string.sign_up), {
             creating = !creating
             actions.restart()
-        })
-        if (state.expired) LinkButton(stringResource(R.string.sign_out), actions.logout)
+        }, enabled = !state.busy)
+        if (state.expired) LinkButton(stringResource(R.string.sign_out), actions.logout, enabled = !state.busy)
         extra()
     }
 }

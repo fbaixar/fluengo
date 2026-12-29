@@ -15,6 +15,7 @@ import app.fluengo.data.countryOptions
 import app.fluengo.data.exportFileName
 import app.fluengo.data.flag
 import app.fluengo.data.formatDateTime
+import app.fluengo.data.profile
 import app.fluengo.data.setProfile
 import app.fluengo.data.wireJson
 import java.time.LocalDate
@@ -200,6 +201,8 @@ class ProfileCommunityTest {
                 "queue.u1.1" to "{}",
                 "lesson.u1.l1" to "{}",
                 "speech.u1.l1" to "texto",
+                "stories.u1.en.h1" to "read",
+                "stories.u2.en.h1" to "read",
                 "queue.guest.1" to "{}",
                 "language" to "pt-BR",
             ),
@@ -234,6 +237,8 @@ class ProfileCommunityTest {
         assertFalse(left.containsKey("queue.u1.1"))
         assertFalse(left.containsKey("lesson.u1.l1"))
         assertFalse(left.containsKey("speech.u1.l1"))
+        assertFalse(left.containsKey("stories.u1.en.h1"))
+        assertEquals("read", left["stories.u2.en.h1"])
         assertEquals("{}", left["queue.guest.1"])
         assertEquals("pt-BR", left["language"])
         assertEquals("DELETE", sent?.method)
@@ -242,6 +247,42 @@ class ProfileCommunityTest {
         assertEquals("u1", sent?.headers?.get("x-fluengo-expected-user"))
         val json = Json.parseToJsonElement(sent?.body!!).jsonObject
         assertEquals("segredo", json.getValue("password").jsonPrimitive.content)
+    }
+
+    @Test
+    fun recusaEmQualquerChamadaAssinadaVenceASessaoSemApagarAFila() = runBlocking {
+        val store = MemoryKeyValue(mapOf("account.id" to "u1", "queue.u1.1" to "{}"))
+        val vault = MemoryKeyValue(mapOf("session.token" to "velho"))
+        lateinit var app: Fluengo
+        val transport = Transport {
+            HttpResponse(401, """{"error":{"code":"UNAUTHENTICATED","message":"x"}}""")
+        }
+        app = Fluengo(
+            Api("https://api.test", transport, { "pt-BR" }, { app.token }, { app.knownDevice }),
+            store,
+            vault,
+        )
+        // Sem assinatura, a recusa não fala desta sessão.
+        assertTrue(runCatching { app.api.course("en") }.isFailure)
+        assertFalse(app.expired)
+        assertTrue(runCatching { app.api.profile() }.isFailure)
+        assertTrue(app.expired)
+        assertEquals("u1", app.userId)
+        assertEquals("{}", store.get("queue.u1.1"))
+
+        // Resposta atrasada da credencial antiga não derruba a sessão nova.
+        val login = Transport {
+            HttpResponse(200, """{"user":{"id":"u1","email":"a@example.com","role":"user"},"token":"novo"}""")
+        }
+        lateinit var again: Fluengo
+        again = Fluengo(
+            Api("https://api.test", login, { "pt-BR" }, { again.token }, { again.knownDevice }),
+            store,
+            vault,
+        )
+        again.login("a@example.com", "segredo-1")
+        again.api.refused!!("velho")
+        assertEquals("novo", again.token)
     }
 
     @Test

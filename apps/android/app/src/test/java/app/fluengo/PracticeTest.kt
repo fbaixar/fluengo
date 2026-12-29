@@ -389,14 +389,16 @@ class PracticeTest {
             ReviewAnswerRequest(id, "i$i", "hello", "2026-12-29T12:0$i:00Z").also(outbox::put)
         }
         val tried = mutableListOf<ReviewAnswerRequest>()
-        outbox.deliver { request ->
+        val refused = outbox.deliver { request ->
             tried += request
             if (request.eventId == "e2") throw ApiException(ApiException.Kind.SERVER, "NOT_FOUND")
             if (request.eventId == "e3") throw ApiException(ApiException.Kind.OFFLINE)
         }
         assertEquals(sent.take(3), tried)
         assertEquals(sent.drop(2), outbox.all())
+        assertEquals(1, refused)
     }
+
     @Test
     fun recusaDefinitivaDaRevisaoNaoGuardaMaisAResposta() {
         for (code in listOf("VALIDATION_FAILED", "EVENT_CONFLICT", "NOT_FOUND", "FORBIDDEN", "LESSON_CHANGED")) {

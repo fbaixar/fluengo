@@ -264,6 +264,27 @@ class QuestionsReminderTest {
     }
 
     @Test
+    fun duvidasComSessaoVencidaLevamParaConta() {
+        val transport = AskTransport()
+        val app = Fluengo(
+            Api("https://api.test", transport, { "pt-BR" }, { null }, { null }),
+            MemoryKeyValue(mapOf("account.id" to "u1")),
+            MemoryKeyValue(),
+        )
+        var opened: String? = null
+        compose.setContent {
+            FluengoTheme(reducedMotion = true) {
+                QuestionsFlow(app, "en-pre-a1-u01", 0, open = { opened = it }, back = {})
+            }
+        }
+        compose.onNodeWithText(text(R.string.sign_in)).performScrollTo().performClick()
+        compose.runOnIdle {
+            assertEquals("account", opened)
+            assertEquals(0, transport.requests.size)
+        }
+    }
+
+    @Test
     fun perguntaGuardaTextoEUsaOMesmoIdAoTentarDeNovo() {
         val transport = AskTransport()
         val app = Fluengo(

@@ -1,7 +1,6 @@
 // Histórias: lista com estado de leitura, leitura com tradução ao toque, áudio, perguntas e fim.
 package app.fluengo.ui
 
-import android.content.Context
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -32,7 +31,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -53,7 +51,6 @@ import app.fluengo.R
 import app.fluengo.data.ApiException
 import app.fluengo.data.Course
 import app.fluengo.data.Fluengo
-import app.fluengo.data.PrefsKeyValue
 import app.fluengo.data.Story
 import app.fluengo.data.StoryAnswer
 import app.fluengo.data.StoryCompletedRequest
@@ -86,19 +83,11 @@ private fun languageName(locale: String): String = stringResource(
     },
 )
 
-@Composable
-private fun rememberStoryMarks(): StoryMarks {
-    val context = LocalContext.current
-    return remember(context) {
-        StoryMarks(PrefsKeyValue(context.getSharedPreferences("fluengo", Context.MODE_PRIVATE)))
-    }
-}
-
 internal fun NavGraphBuilder.storiesRoutes(screens: Screens) {
     composable("stories") {
         val app = screens.app
         val courseId = app.courseId.orEmpty()
-        val journal = rememberStoryMarks()
+        val journal = remember(app) { app.storyMarks() }
         var revision by remember { mutableIntStateOf(0) }
         LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { revision++ }
         val load = loading("stories:$courseId:${app.owner}", screens.reconnects()) {
@@ -124,7 +113,7 @@ internal fun NavGraphBuilder.storiesRoutes(screens: Screens) {
         val app = screens.app
         val id = entry.arguments?.getString("id").orEmpty()
         val courseId = app.courseId.orEmpty()
-        val journal = rememberStoryMarks()
+        val journal = remember(app) { app.storyMarks() }
         val load = loading("story:$id:$courseId:${app.owner}", screens.reconnects()) {
             val detail = app.api.course(courseId)
             detail.course to app.api.story(id)
@@ -207,7 +196,7 @@ internal class StoryModel(private val app: Fluengo, private val content: StoryRe
 
     /** Ao voltar da conta, reenvia a conclusão guardada se a sessão tinha vencido. */
     fun resume() {
-        if (ui.delivery == StoryDelivery.FAILED && ui.signIn) send()
+        if (ui.delivery == StoryDelivery.FAILED && ui.signIn && app.signedIn) send()
     }
 
     private fun send() {

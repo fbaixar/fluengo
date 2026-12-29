@@ -211,6 +211,17 @@ class ProfileCommunityUiTest {
     }
 
     @Test
+    fun duranteOEnvioNadaMuda() {
+        compose.setContent {
+            FluengoTheme(reducedMotion = true) {
+                CommunityScreen(profile, true, null, null, communityActions)
+            }
+        }
+        compose.onNodeWithTag("community-participate").performScrollTo().assertIsNotEnabled()
+        compose.onNodeWithTag("country-picker").performScrollTo().assertIsNotEnabled()
+    }
+
+    @Test
     fun comunidadeMostraCartaoEAceitaParticipacao() {
         var country: String? = "mudou"
         var community: Boolean? = null

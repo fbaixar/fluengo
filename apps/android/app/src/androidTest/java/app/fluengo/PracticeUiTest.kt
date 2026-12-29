@@ -4,6 +4,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.DarkMode
 import androidx.compose.ui.test.DeviceConfigurationOverride
@@ -34,6 +37,8 @@ import app.fluengo.data.buildRounds
 import app.fluengo.ui.FluengoTheme
 import app.fluengo.ui.PairGameScreen
 import app.fluengo.ui.PracticeAccountNeeded
+import app.fluengo.ui.ReviewRun
+import app.fluengo.ui.ReviewRunScreen
 import app.fluengo.ui.ReviewScreen
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -203,6 +208,42 @@ class PracticeUiTest {
         assertEquals(2, requests.size)
         assertEquals(requests[0], requests[1])
         compose.onNodeWithText(text(R.string.practice_sent)).performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    fun revisaoVoltaDeOndeEstavaEContaARecusada() {
+        var shown by mutableStateOf(true)
+        lateinit var run: ReviewRun
+        compose.setContent {
+            val scope = rememberCoroutineScope()
+            run = remember {
+                ReviewRun(
+                    items = reviewItems().take(2),
+                    submit = { throw ApiException(ApiException.Kind.SERVER, "NOT_FOUND") },
+                    scope = scope,
+                )
+            }
+            FluengoTheme(reducedMotion = true) {
+                if (shown) ReviewRunScreen(course, run, { _, done -> done(true) }, {}, {})
+            }
+        }
+        compose.onNodeWithTag("practice-answer").performScrollTo().performTextInput("hello")
+        press(R.string.check)
+        waitFor(R.string.practice_refused_now)
+        press(R.string.continue_)
+        compose.onNodeWithTag("practice-answer").performScrollTo().performTextInput("resu")
+
+        compose.runOnIdle { shown = false }
+        compose.waitForIdle()
+        compose.runOnIdle { shown = true }
+
+        compose.onNodeWithText(text(R.string.practice_how_say, "currículo")).assertIsDisplayed()
+        compose.onNodeWithTag("practice-answer").performScrollTo().performTextReplacement("resume")
+        press(R.string.check)
+        waitFor(R.string.practice_refused_now)
+        press(R.string.continue_)
+        compose.onNodeWithText(text(R.string.practice_correct_count, 2)).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText(text(R.string.practice_refused_many, 2)).performScrollTo().assertIsDisplayed()
     }
 
     @Test

@@ -283,11 +283,12 @@ fun CommunityScreen(
             { participate = it },
             stringResource(R.string.community_participate),
             Modifier.testTag("community-participate"),
+            enabled = !busy,
         )
         if (profile.community) {
             Text(stringResource(R.string.community_participating), color = scheme.onSurfaceVariant)
         }
-        CountryPicker(country, language, { country = it }, Modifier.fillMaxWidth())
+        CountryPicker(country, language, { country = it }, Modifier.fillMaxWidth(), enabled = !busy)
         notice?.let { Status(it) }
         error?.let { Status(it) }
         PrimaryButton(

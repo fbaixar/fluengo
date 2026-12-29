@@ -99,16 +99,23 @@ class ReviewOutbox(private val store: KeyValue, private val owner: String) {
         store.commit(mapOf(prefix() + eventId to null))
     }
 
-    /** Reenvia com os mesmos ids; sai do aparelho o que o servidor aceitou ou recusou de vez. */
-    suspend fun deliver(submit: suspend (ReviewAnswerRequest) -> Unit) {
+    /**
+     * Reenvia com os mesmos ids; sai do aparelho o que o servidor aceitou ou recusou de vez.
+     * Devolve quantas foram recusadas, para a tela contar a quem respondeu.
+     */
+    suspend fun deliver(submit: suspend (ReviewAnswerRequest) -> Unit): Int {
+        var refused = 0
         for (request in all()) {
             try {
                 submit(request)
                 remove(request.eventId)
             } catch (e: ApiException) {
-                if (reviewRefused(e)) remove(request.eventId) else return
+                if (!reviewRefused(e)) return refused
+                remove(request.eventId)
+                refused++
             }
         }
+        return refused
     }
 }
 

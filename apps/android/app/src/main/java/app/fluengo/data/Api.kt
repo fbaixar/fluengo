@@ -80,6 +80,9 @@ class Api(
     private val token: () -> String?,
     private val device: () -> String?,
 ) {
+    /** Avisa qual credencial o servidor recusou numa chamada assinada. */
+    var refused: ((String) -> Unit)? = null
+
     // `call`, `read`, `write` e `segment` servem às rotas de cada parte (`data/*Api.kt`).
     internal suspend fun call(
         method: String,
@@ -88,10 +91,11 @@ class Api(
         signed: Boolean = false,
         headers: Map<String, String> = emptyMap(),
     ): String {
+        val bearer = if (signed) token() else null
         val all = buildMap {
             put("Accept-Language", language())
             put("Accept", "application/json")
-            if (signed) token()?.let { put("Authorization", "Bearer $it") }
+            bearer?.let { put("Authorization", "Bearer $it") }
             putAll(headers)
         }
         val response = try {
@@ -104,6 +108,7 @@ class Api(
         }
         if (response.code !in 200..299) {
             val error = runCatching { wireJson.decodeFromString(ApiError.serializer(), response.body).error }.getOrNull()
+            if (bearer != null && error?.code == "UNAUTHENTICATED") refused?.invoke(bearer)
             throw ApiException(ApiException.Kind.SERVER, error?.code, error?.message)
         }
         return response.body

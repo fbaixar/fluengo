@@ -399,6 +399,11 @@ fun QuestionsFlow(
         QuestionsNeedAccount(back) { open("account") }
         return
     }
+    // O que foi escrito fica guardado acima e volta depois de entrar.
+    if (app.expired) {
+        AccountExpired(back = back, signIn = { open("account") })
+        return
+    }
     val load = loading("questions:$lessonId", reconnects) { app.api.questions(lessonId) }
     Loaded(load, back = back) { first ->
         QuestionsLoaded(

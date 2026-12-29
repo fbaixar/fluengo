@@ -1,6 +1,9 @@
 // Meta semanal, senha, dados e aparelhos da conta.
 package app.fluengo.ui
 
+import android.content.Context
+import android.net.Uri
+import android.provider.DocumentsContract
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
@@ -35,11 +38,15 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import app.fluengo.R
 import app.fluengo.data.AccountDevice
 import app.fluengo.data.ApiException
+import app.fluengo.data.Fluengo
 import app.fluengo.data.ProgressResponse
 import app.fluengo.data.ProgressSummary
 import app.fluengo.data.exportFileName
@@ -164,7 +171,8 @@ fun ProfileScreen(
 ) {
     val scheme = MaterialTheme.colorScheme
     val courses = summary.courses
-    var drafts by remember(courses) { mutableStateOf(courses.associate { it.course to it.weeklyGoal }) }
+    // Só o que a pessoa mudou: salvar um curso não mexe na escolha dos outros.
+    var drafts by remember { mutableStateOf(emptyMap<String, Int>()) }
     Page {
         LinkButton(stringResource(R.string.back), actions.back)
         Title(stringResource(R.string.profile_title))
@@ -305,6 +313,7 @@ fun ChangePasswordScreen(busy: Boolean, notice: String?, error: String?, actions
             KeyboardType.Password,
             ContentType.Password,
             "current-password",
+            enabled = !busy,
         )
         Field(
             next,
@@ -313,6 +322,7 @@ fun ChangePasswordScreen(busy: Boolean, notice: String?, error: String?, actions
             KeyboardType.Password,
             ContentType.NewPassword,
             "new-password",
+            enabled = !busy,
         )
         notice?.let { Status(it) }
         error?.let { Status(it) }
@@ -510,58 +520,92 @@ fun ExportScreen(busy: Boolean, notice: String?, error: String?, actions: Export
     }
 }
 
+internal enum class ExportStep { IDLE, LOADING, READY, CHOOSING, SAVED, CANCELLED, NOT_WRITTEN }
+
+/** A exportação espera o seletor de arquivos, que pode recriar a atividade: o conteúdo mora aqui. */
+internal class ExportModel(private val app: Fluengo) : ViewModel() {
+    var step by mutableStateOf(ExportStep.IDLE)
+        private set
+    var failure by mutableStateOf<ApiException?>(null)
+        private set
+    private var content: String? = null
+
+    val busy get() = step == ExportStep.LOADING || step == ExportStep.READY || step == ExportStep.CHOOSING
+
+    fun start() {
+        if (busy) return
+        step = ExportStep.LOADING
+        failure = null
+        viewModelScope.launch {
+            step = try {
+                content = app.exportAccount()
+                ExportStep.READY
+            } catch (e: ApiException) {
+                failure = e
+                ExportStep.IDLE
+            }
+        }
+    }
+
+    /** O seletor abre uma vez só por pedido. */
+    fun choosing() {
+        step = ExportStep.CHOOSING
+    }
+
+    fun chosen(uri: Uri?, write: (Uri, String) -> Boolean, discard: (Uri) -> Unit) {
+        val data = content
+        content = null
+        step = when {
+            uri == null -> ExportStep.CANCELLED
+            // O processo morreu com o seletor aberto: sem conteúdo, não sobra arquivo vazio.
+            data == null || !write(uri, data) -> {
+                discard(uri)
+                ExportStep.NOT_WRITTEN
+            }
+            else -> ExportStep.SAVED
+        }
+    }
+}
+
+private fun writeDocument(context: Context, uri: Uri, data: String): Boolean = runCatching {
+    context.contentResolver.openOutputStream(uri)?.use { it.write(data.toByteArray(Charsets.UTF_8)) } != null
+}.getOrDefault(false)
+
 @Composable
 private fun ExportRoute(screens: Screens) {
+    val app = screens.app
+    val context = LocalContext.current
+    val model = viewModel(key = "export:${app.owner}") { ExportModel(app) }
+    // Fora do bloco da conta: o resultado do seletor chega mesmo se a sessão vencer enquanto isso.
+    val launcher = rememberLauncherForActivityResult(
+        ActivityResultContracts.CreateDocument("application/json"),
+    ) { uri ->
+        model.chosen(
+            uri,
+            write = { target, data -> writeDocument(context, target, data) },
+            discard = { runCatching { DocumentsContract.deleteDocument(context.contentResolver, it) } },
+        )
+    }
+    LaunchedEffect(model.step) {
+        if (model.step == ExportStep.READY) {
+            model.choosing()
+            launcher.launch(exportFileName(LocalDate.now()))
+        }
+    }
     SignedIn(screens) {
-        val app = screens.app
-        val context = LocalContext.current
-        var busy by remember { mutableStateOf(false) }
-        var content by remember { mutableStateOf<String?>(null) }
-        var notice by remember { mutableStateOf<String?>(null) }
-        var error by remember { mutableStateOf<String?>(null) }
-        val scope = rememberCoroutineScope()
-        val offline = stringResource(R.string.offline_text)
-        val serverError = stringResource(R.string.error_server)
-        val doneText = stringResource(R.string.profile_export_done)
-        val cancelledText = stringResource(R.string.profile_export_cancelled)
-        val writeErrorText = stringResource(R.string.profile_export_write_error)
-        val launcher = rememberLauncherForActivityResult(
-            ActivityResultContracts.CreateDocument("application/json"),
-        ) { uri ->
-            if (uri == null) {
-                busy = false
-                notice = cancelledText
-            } else {
-                val data = content
-                if (data == null) {
-                    busy = false
-                } else {
-                    val written = runCatching {
-                        context.contentResolver.openOutputStream(uri)?.use { stream ->
-                            stream.write(data.toByteArray(Charsets.UTF_8))
-                        } != null
-                    }.getOrDefault(false)
-                    busy = false
-                    if (written) notice = doneText else error = writeErrorText
-                }
-            }
+        val notice = when (model.step) {
+            ExportStep.SAVED -> stringResource(R.string.profile_export_done)
+            ExportStep.CANCELLED -> stringResource(R.string.profile_export_cancelled)
+            else -> null
         }
-        fun start() {
-            if (busy) return
-            busy = true
-            notice = null
-            error = null
-            scope.launch {
-                try {
-                    content = app.exportAccount()
-                    launcher.launch(exportFileName(LocalDate.now()))
-                } catch (e: ApiException) {
-                    busy = false
-                    error = if (e.kind == ApiException.Kind.OFFLINE) offline else e.detail ?: serverError
-                }
-            }
+        val failure = model.failure
+        val error = when {
+            model.step == ExportStep.NOT_WRITTEN -> stringResource(R.string.profile_export_write_error)
+            failure == null -> null
+            failure.kind == ApiException.Kind.OFFLINE -> stringResource(R.string.offline_text)
+            else -> failure.detail ?: stringResource(R.string.error_server)
         }
-        ExportScreen(busy, notice, error, ExportActions(back = screens.back, export = { start() }))
+        ExportScreen(model.busy, notice, error, ExportActions(back = screens.back, export = model::start))
     }
 }
 
@@ -592,12 +636,14 @@ fun DeleteAccountScreen(deleted: Boolean, busy: Boolean, error: String?, actions
             KeyboardType.Password,
             ContentType.Password,
             "delete-password",
+            enabled = !busy,
         )
         CheckRow(
             confirm,
             { confirm = it },
             stringResource(R.string.profile_delete_confirm),
             Modifier.testTag("delete-confirm"),
+            enabled = !busy,
         )
         PrimaryButton(
             stringResource(R.string.profile_delete_action),
