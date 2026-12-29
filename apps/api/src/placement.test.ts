@@ -96,7 +96,10 @@ describe.each(['en', 'es-CO'])('teste de nível de %s', (course) => {
     });
     expect(run.asked.length).toBeLessThanOrEqual(12);
     expect(new Set(run.asked).size).toBe(run.asked.length);
-    for (const text of run.texts) expect(text).not.toMatch(/answer|correct|unitId/i);
+    // Só nomes de campo: a palavra pode aparecer no texto de uma pergunta.
+    for (const text of run.texts) {
+      expect(text).not.toMatch(/"\w*(answer|correct|unitId)\w*":/i);
+    }
   });
 
   it.each<Mode>(['wrong', 'dontKnow'])('respostas %s levam ao começo', async (mode) => {
