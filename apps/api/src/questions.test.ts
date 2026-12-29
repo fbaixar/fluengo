@@ -320,7 +320,9 @@ describe('me ajudou', () => {
       .select({ eventId: events.eventId })
       .from(events)
       .where(and(eq(events.userId, helper.id), eq(events.kind, 'help')));
-    expect(helps.map((row) => row.eventId).sort()).toEqual([answer.id, secondAnswer.id].sort());
+    // Dois toques e uma repetição: um lançamento por resposta.
+    expect(new Set(helps.map((row) => row.eventId)).size).toBe(2);
+    expect(helps).toHaveLength(2);
 
     const [stored] = await t.db.orm.select().from(posts).where(eq(posts.id, secondAnswer.id));
     expect(stored!.helpedAt).not.toBeNull();

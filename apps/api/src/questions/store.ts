@@ -12,15 +12,11 @@ import { communityWeek, learningConfig, postMessage, postProblem } from '@flueng
 import { and, asc, desc, eq, gte, inArray, isNotNull, isNull, lt, or } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
 import type { Catalog } from '../catalog.ts';
+import type { Profiles } from '../community/profile.ts';
 import type { Orm } from '../db/client.ts';
 import { postReports, posts, profiles as profileRows, users } from '../db/schema.ts';
 import { HttpError } from '../errors.ts';
 import type { Progress } from '../progress/store.ts';
-
-export interface Profiles {
-  ensure(tx: Orm, userId: string): Promise<void>;
-  people(tx: Orm, userIds: string[], locale: LearnerLocale): Promise<Map<string, Person>>;
-}
 
 type PostRow = typeof posts.$inferSelect;
 type Actor = { id: string; role: 'user' | 'admin' };
