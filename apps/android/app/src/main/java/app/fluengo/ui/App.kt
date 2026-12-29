@@ -276,9 +276,11 @@ private fun LessonRoute(
 private fun AccountRoute(app: Fluengo, extra: @Composable () -> Unit, back: () -> Unit) {
     // O pedido de código sobrevive à troca de tema ou rotação; senha e código, não.
     var request by rememberSaveable { mutableStateOf<String?>(null) }
+    var resetRequest by rememberSaveable { mutableStateOf<String?>(null) }
     fun signed(requestId: String? = null) = AccountUi(
         email = app.email.takeIf { app.signedIn },
         requestId = requestId,
+        resetId = resetRequest,
         expired = app.expired,
         known = app.email,
     )
@@ -325,12 +327,35 @@ private fun AccountRoute(app: Fluengo, extra: @Composable () -> Unit, back: () -
             },
             restart = {
                 request = null
+                resetRequest = null
                 state = signed()
             },
             logout = {
                 act {
                     app.logout()
+                    request = null
+                    resetRequest = null
                     state = signed()
+                }
+            },
+            requestReset = { email ->
+                act {
+                    resetRequest = app.requestPasswordReset(email)
+                    state = state.copy(resetId = resetRequest)
+                }
+            },
+            confirmReset = { email, code, password ->
+                act {
+                    app.confirmPasswordReset(state.resetId.orEmpty(), email, code, password)
+                    app.flush()
+                    back()
+                }
+            },
+            confirmWithProfile = { email, code, password, country, community ->
+                act {
+                    app.confirm(state.requestId.orEmpty(), email, code, password, country, community)
+                    app.flush()
+                    back()
                 }
             },
         ),
