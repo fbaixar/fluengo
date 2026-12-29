@@ -1,0 +1,49 @@
+import { formatValue, uiLocale } from '../locale.ts';
+
+const pt = {
+  avisarErro: 'Avisar um erro',
+  titulo: 'Avisar um erro nesta lição',
+  instrucao: 'Conte o que aconteceu. Você pode avisar sem conta.',
+  tipo: 'Tipo de erro',
+  tipoResposta: 'Resposta certa não aceita',
+  tipoTraducao: 'Tradução',
+  tipoAudio: 'Áudio',
+  tipoTexto: 'Texto',
+  tipoOutro: 'Outro',
+  observacao: 'Observação (opcional)',
+  enviar: 'Enviar aviso',
+  enviando: 'Enviando…',
+  tentarDeNovo: 'Tentar de novo',
+  obrigado: 'Obrigado! Recebemos seu aviso.',
+  fechar: 'Fechar',
+  naoDeuParaEnviar: 'Não foi possível enviar o aviso agora. Tente de novo.',
+  semConexao: 'Sem conexão. Confira a internet e tente de novo.',
+  muitasTentativas: 'Muitas tentativas. Espere um pouco e tente de novo.',
+  muitasTentativasEm: (value: string | number) =>
+    `Muitas tentativas. Tente de novo em ${formatValue(value)} s.`,
+};
+
+const es: typeof pt = {
+  avisarErro: 'Avisar de un error',
+  titulo: 'Avisar de un error en esta lección',
+  instrucao: 'Cuenta lo que pasó. Puedes avisar sin cuenta.',
+  tipo: 'Tipo de error',
+  tipoResposta: 'Respuesta correcta no aceptada',
+  tipoTraducao: 'Traducción',
+  tipoAudio: 'Audio',
+  tipoTexto: 'Texto',
+  tipoOutro: 'Otro',
+  observacao: 'Observación (opcional)',
+  enviar: 'Enviar aviso',
+  enviando: 'Enviando…',
+  tentarDeNovo: 'Intentar de nuevo',
+  obrigado: '¡Gracias! Recibimos tu aviso.',
+  fechar: 'Cerrar',
+  naoDeuParaEnviar: 'No pudimos enviar el aviso ahora. Inténtalo de nuevo.',
+  semConexao: 'Sin conexión. Revisa internet e inténtalo de nuevo.',
+  muitasTentativas: 'Demasiados intentos. Espera un poco e inténtalo de nuevo.',
+  muitasTentativasEm: (value: string | number) =>
+    `Demasiados intentos. Vuelve a intentarlo en ${formatValue(value)} s.`,
+};
+
+export const copy = () => (uiLocale() === 'es-CO' ? es : pt);
