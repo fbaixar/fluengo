@@ -1,5 +1,6 @@
 import { courseTitle } from '../pages/levels.ts';
 import { copy } from '../language/messages/pages.ts';
+import { copy as questionsCopy } from '../language/messages/questions.ts';
 // A Trilha: a floresta do curso, com o filhote de quem estuda na lição atual.
 import {
   courseIdSchema,
@@ -16,6 +17,7 @@ import { useSynced } from '../data/useSync.ts';
 import { Companion } from '../flui/Companion.tsx';
 import { ForestMap } from '../forest/ForestMap.tsx';
 import { ConsentCard } from '../privacy/Consent.tsx';
+import { QuestionsDialog } from '../questions/QuestionsDialog.tsx';
 import { guestStore } from '../storage/guest.ts';
 import { Page } from '../ui/Page.tsx';
 import { Failure, Loading } from '../ui/States.tsx';
@@ -46,6 +48,7 @@ function Trail({
   const navigate = useNavigate();
   const arrived = useLocation().key !== 'default';
   const course = detail.course.id;
+  const [questionsOpen, setQuestionsOpen] = useState(false);
   // Referências estáveis: mudando a cada desenho, as cenas seriam refeitas na rolagem.
   const open = useCallback(
     (lessonId: string) => void navigate(`/curso/${course}/licao/${lessonId}`),
@@ -71,6 +74,8 @@ function Trail({
   }, []);
 
   if (detail.units.length === 0) return <Title>{copy().aindaNaoHaLicoesNesteCurso}</Title>;
+  const lessons = detail.units.flatMap((unit) => unit.lessons);
+  const doubtLesson = lessons.find((item) => item.id === interrupted) ?? lessons[0];
   return (
     <>
       <ForestMap
@@ -81,10 +86,22 @@ function Trail({
         companion={companion}
       />
       <div className="after-forest">
+        {doubtLesson && (
+          <button type="button" className="link" onClick={() => setQuestionsOpen(true)}>
+            {questionsCopy().duvidasDaLicao}
+          </button>
+        )}
         <Link className="link" to={`/nivel/${course}`}>
           {copy().jaSabeUmPoucoFazerO}
         </Link>
       </div>
+      {questionsOpen && doubtLesson && (
+        <QuestionsDialog
+          lessonId={doubtLesson.id}
+          lessonTitle={doubtLesson.title}
+          onClose={() => setQuestionsOpen(false)}
+        />
+      )}
     </>
   );
 }

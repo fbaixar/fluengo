@@ -1,7 +1,9 @@
 import { copy } from '../language/messages/lesson.ts';
+import { copy as questionsCopy } from '../language/messages/questions.ts';
 import type { Lesson } from '@fluengo/contracts';
-import type { MouseEvent } from 'react';
+import { useState, type MouseEvent, type ReactNode } from 'react';
 import { Link } from 'react-router';
+import { QuestionsDialog } from '../questions/QuestionsDialog.tsx';
 // Embutida: a conexão pode ter caído depois que a lição abriu.
 import celebrating from '../assets/flui-comemorando.webp?inline';
 import { useSession } from '../data/session.tsx';
@@ -21,10 +23,13 @@ interface Props {
   courseHref: string;
   nextHref: string | undefined;
   guard: (act: () => void) => (event: MouseEvent) => void;
+  /** Botão de avisar um erro da lição inteira. */
+  report?: ReactNode;
 }
 
-export function Completion({ lesson, saved, xp, courseHref, nextHref, guard }: Props) {
+export function Completion({ lesson, saved, xp, courseHref, nextHref, guard, report }: Props) {
   const { source } = useSession();
+  const [questionsOpen, setQuestionsOpen] = useState(false);
   return (
     <>
       <main className="narrow activity enter">
@@ -57,8 +62,19 @@ export function Completion({ lesson, saved, xp, courseHref, nextHref, guard }: P
             done={source.signedIn ? copy().licaoEnviadaParaASuaConta : copy().licaoGuardada}
           />
           {!saved && <p role="alert">{unsavedWarning()}</p>}
+          <button type="button" className="link" onClick={() => setQuestionsOpen(true)}>
+            {questionsCopy().duvidasDaLicao}
+          </button>
+          {report && <div className="report-slot">{report}</div>}
         </div>
       </main>
+      {questionsOpen && (
+        <QuestionsDialog
+          lessonId={lesson.id}
+          lessonTitle={lesson.title}
+          onClose={() => setQuestionsOpen(false)}
+        />
+      )}
       <Footer>
         {nextHref && (
           <Link className="link" to={courseHref} onClick={guard(() => {})}>
