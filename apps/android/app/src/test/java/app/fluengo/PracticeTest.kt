@@ -1,14 +1,18 @@
 package app.fluengo
 
 import app.fluengo.data.Api
+import app.fluengo.data.ApiException
+import app.fluengo.data.Fluengo
 import app.fluengo.data.GameWord
 import app.fluengo.data.HttpRequest
 import app.fluengo.data.HttpResponse
 import app.fluengo.data.MAX_WORDS
+import app.fluengo.data.MemoryKeyValue
 import app.fluengo.data.ROUND_SIZE
 import app.fluengo.data.ReadyRounds
 import app.fluengo.data.ReviewAnswerRequest
 import app.fluengo.data.ReviewItem
+import app.fluengo.data.ReviewOutbox
 import app.fluengo.data.TooFewWords
 import app.fluengo.data.Transport
 import app.fluengo.data.buildRounds
@@ -18,6 +22,7 @@ import app.fluengo.data.hintParts
 import app.fluengo.data.limitQueue
 import app.fluengo.data.reviewAnswer
 import app.fluengo.data.reviewQueue
+import app.fluengo.data.reviewRefused
 import app.fluengo.data.seededRandom
 import app.fluengo.data.shuffle
 import app.fluengo.data.translationAlternatives
@@ -26,6 +31,7 @@ import app.fluengo.data.wireGrade
 import app.fluengo.domain.Grade
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -355,5 +361,59 @@ class PracticeTest {
         assertEquals(MAX_WORDS, first.toSet().size)
         val second = (buildRounds(words, 1) as ReadyRounds).rounds.flatMap { round -> round.pairs.map { it.id } }
         assertEquals(first, second)
+    }
+
+    @Test
+    fun respostasPendentesDaRevisaoSobrevivemPorContaESomemQuandoEnviam() {
+        val store = MemoryKeyValue()
+        val first = ReviewAnswerRequest("e2", "i2", "water", "2026-12-29T12:01:00Z")
+        val second = ReviewAnswerRequest("e1", "i1", "hello", "2026-12-29T12:00:00Z")
+        ReviewOutbox(store, "u1").put(first)
+        ReviewOutbox(store, "u1").put(second)
+        ReviewOutbox(store, "u2").put(ReviewAnswerRequest("e3", "i3", "bye", "2026-12-29T12:02:00Z"))
+
+        val saved = ReviewOutbox(store, "u1").all()
+        assertEquals(listOf("e1", "e2"), saved.map { it.eventId })
+        assertEquals(second, saved.first())
+        assertEquals(listOf("e3"), ReviewOutbox(store, "u2").all().map { it.eventId })
+        assertTrue(store.keys("queue.").isEmpty())
+
+        ReviewOutbox(store, "u1").remove("e1")
+        assertEquals(listOf(first), ReviewOutbox(store, "u1").all())
+    }
+
+    @Test
+    fun recusaDefinitivaDaRevisaoNaoGuardaMaisAResposta() {
+        for (code in listOf("VALIDATION_FAILED", "EVENT_CONFLICT", "NOT_FOUND", "FORBIDDEN", "LESSON_CHANGED")) {
+            assertTrue(code, reviewRefused(ApiException(ApiException.Kind.SERVER, code)))
+        }
+        for (code in listOf(null, "UNAUTHENTICATED", "RATE_LIMITED", "INTERNAL_ERROR", "ACCOUNT_CHANGED", "UNAVAILABLE")) {
+            assertFalse("$code", reviewRefused(ApiException(ApiException.Kind.SERVER, code)))
+        }
+        assertFalse(reviewRefused(ApiException(ApiException.Kind.OFFLINE)))
+        assertFalse(reviewRefused(ApiException(ApiException.Kind.INVALID)))
+    }
+
+    @Test
+    fun excluirContaApagaRespostasPendentesDaRevisao() = runBlocking {
+        val store = MemoryKeyValue(
+            mapOf("account.id" to "u1", "account.email" to "a@example.com", "lesson.u1.l1" to "{}"),
+        )
+        val vault = MemoryKeyValue(mapOf("session.token" to "tok"))
+        val transport = PracticeTransport { HttpResponse(204, "") }
+        lateinit var app: Fluengo
+        app = Fluengo(
+            Api("https://api.test", transport, { "pt-BR" }, { app.token }, { app.knownDevice }),
+            store,
+            vault,
+        )
+        app.reviewOutbox().put(ReviewAnswerRequest("e1", "i1", "hello", "2026-12-29T12:00:00Z"))
+        app.reviewOutbox().put(ReviewAnswerRequest("e2", "i2", "water", "2026-12-29T12:01:00Z"))
+        assertEquals(2, ReviewOutbox(store, "u1").all().size)
+
+        app.deleteAccount("segredo")
+        assertTrue(ReviewOutbox(store, "u1").all().isEmpty())
+        assertTrue(store.keys("lesson.u1.").isEmpty())
+        assertEquals("DELETE", transport.requests.single().method)
     }
 }

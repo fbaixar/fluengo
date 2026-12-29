@@ -13,6 +13,7 @@ import app.fluengo.data.Transport
 import app.fluengo.data.completeStory
 import app.fluengo.data.stories
 import app.fluengo.data.story
+import app.fluengo.data.storyNeedsAccount
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonObject
@@ -120,6 +121,15 @@ class StoriesTest {
         marks.opened("guest", "en", "s1")
         assertEquals(StoryState.READ, marks.state("guest", "en", "s1"))
         assertEquals(StoryState.NEW, marks.state("u1", "en", "s1"))
+    }
+
+    @Test
+    fun conclusaoComSessaoVencidaPedeContaEFalhaComumNao() {
+        assertTrue(storyNeedsAccount(ApiException(ApiException.Kind.SERVER, "UNAUTHENTICATED")))
+        assertFalse(storyNeedsAccount(ApiException(ApiException.Kind.SERVER, "INTERNAL_ERROR")))
+        assertFalse(storyNeedsAccount(ApiException(ApiException.Kind.SERVER, "ACCOUNT_CHANGED")))
+        assertFalse(storyNeedsAccount(ApiException(ApiException.Kind.OFFLINE)))
+        assertFalse(storyNeedsAccount(ApiException(ApiException.Kind.INVALID)))
     }
 
     @Test

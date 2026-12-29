@@ -160,6 +160,9 @@ class Fluengo(
 
     fun pending() = queue(owner).size
 
+    /** Respostas da revisão que ainda não subiram, guardadas em nome de quem respondeu. */
+    fun reviewOutbox(who: String = owner) = ReviewOutbox(store, who)
+
     /** `true` quando não sobrou nada desta conta para enviar. */
     suspend fun flush(): Boolean = sending.withLock {
         while (true) {

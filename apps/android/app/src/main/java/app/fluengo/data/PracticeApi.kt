@@ -76,6 +76,39 @@ fun wireGrade(value: String): Grade? = when (value) {
     else -> null
 }
 
+/**
+ * Respostas da revisão ainda não enviadas, guardadas por dono no aparelho. Ficam sob o prefixo
+ * `lesson.<dono>.review.` para a exclusão da conta apagá-las; a lição lê a chave exata
+ * `lesson.<dono>.<id>`, então os dois não se misturam.
+ */
+class ReviewOutbox(private val store: KeyValue, private val owner: String) {
+    private fun prefix() = "lesson.$owner.review."
+
+    fun all(): List<ReviewAnswerRequest> = store.keys(prefix()).mapNotNull { key ->
+        store.get(key)?.let { saved ->
+            runCatching { wireJson.decodeFromString(ReviewAnswerRequest.serializer(), saved) }.getOrNull()
+        }
+    }.sortedWith(compareBy<ReviewAnswerRequest> { it.occurredAt }.thenBy { it.eventId })
+
+    fun put(request: ReviewAnswerRequest) {
+        val saved = wireJson.encodeToString(ReviewAnswerRequest.serializer(), request)
+        store.commit(mapOf(prefix() + request.eventId to saved))
+    }
+
+    fun remove(eventId: String) {
+        store.commit(mapOf(prefix() + eventId to null))
+    }
+}
+
+/** Recusa que não muda com nova tentativa: só ela apaga a resposta guardada. */
+fun reviewRefused(error: ApiException): Boolean {
+    if (error.kind != ApiException.Kind.SERVER) return false
+    return when (error.code) {
+        "VALIDATION_FAILED", "EVENT_CONFLICT", "NOT_FOUND", "FORBIDDEN", "LESSON_CHANGED" -> true
+        else -> false
+    }
+}
+
 private val hintLetters = Regex("[\\p{L}\\p{N}]")
 private val hintSpaces = Regex("\\s+")
 

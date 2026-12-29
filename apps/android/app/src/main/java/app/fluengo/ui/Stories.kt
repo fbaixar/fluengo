@@ -66,6 +66,7 @@ import app.fluengo.data.StorySummary
 import app.fluengo.data.completeStory
 import app.fluengo.data.stories
 import app.fluengo.data.story
+import app.fluengo.data.storyNeedsAccount
 import kotlinx.coroutines.launch
 
 internal val storiesMenu = listOf(
@@ -143,11 +144,13 @@ internal fun NavGraphBuilder.storiesRoutes(screens: Screens) {
     }
 }
 
-/** O que a tela desenha; o modelo abaixo guarda a cena e o envio durante a rotação. */
+/** O que a tela desenha; o modelo abaixo guarda a cena, a resposta e o envio durante a rotação. */
 data class StoryUi(
     val scene: Int = 0,
+    val answer: StoryAnswer = StoryAnswer(),
     val delivery: StoryDelivery? = null,
     val xp: Int? = null,
+    val signIn: Boolean = false,
 )
 
 enum class StoryDelivery { SENDING, SAVED, FAILED }
@@ -159,6 +162,7 @@ class StoryActions(
     val account: () -> Unit,
     val speak: (String, (Boolean) -> Unit) -> Unit,
     val stop: () -> Unit,
+    val answer: (StoryAnswer) -> Unit = {},
 )
 
 internal class StoryModel(private val app: Fluengo, private val content: StoryResponse) : ViewModel() {
@@ -172,10 +176,14 @@ internal class StoryModel(private val app: Fluengo, private val content: StoryRe
         if (ui.delivery != null || sending) return
         val scenes = content.story.scenes.size
         if (ui.scene + 1 < scenes) {
-            ui = ui.copy(scene = ui.scene + 1)
+            ui = ui.copy(scene = ui.scene + 1, answer = StoryAnswer())
         } else {
             finish()
         }
+    }
+
+    fun updateAnswer(value: StoryAnswer) {
+        if (ui.delivery == null) ui = ui.copy(answer = value)
     }
 
     private fun finish() {
@@ -197,17 +205,22 @@ internal class StoryModel(private val app: Fluengo, private val content: StoryRe
         if (ui.delivery == StoryDelivery.FAILED) send()
     }
 
+    /** Ao voltar da conta, reenvia a conclusão guardada se a sessão tinha vencido. */
+    fun resume() {
+        if (ui.delivery == StoryDelivery.FAILED && ui.signIn) send()
+    }
+
     private fun send() {
         val pending = request ?: return
         if (sending) return
         sending = true
-        ui = ui.copy(delivery = StoryDelivery.SENDING)
+        ui = ui.copy(delivery = StoryDelivery.SENDING, signIn = false)
         viewModelScope.launch {
             ui = try {
                 val response = app.api.completeStory(owner, pending)
                 ui.copy(delivery = StoryDelivery.SAVED, xp = response.xpAwarded)
             } catch (e: ApiException) {
-                ui.copy(delivery = StoryDelivery.FAILED)
+                ui.copy(delivery = StoryDelivery.FAILED, signIn = storyNeedsAccount(e))
             }
             sending = false
         }
@@ -224,6 +237,7 @@ private fun StoryRoute(app: Fluengo, screens: Screens, course: Course, content: 
     LaunchedEffect(model.ui.delivery) {
         if (model.ui.delivery == StoryDelivery.SAVED) journal.read(app.owner, story.course, story.id)
     }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { model.resume() }
     val voice = screens.voice
     DisposableEffect(voice) { onDispose { voice.stop() } }
     StoryScreen(
@@ -247,6 +261,7 @@ private fun StoryRoute(app: Fluengo, screens: Screens, course: Course, content: 
             },
             speak = { text, done -> voice.speak(text, course.locale, done) },
             stop = { voice.stop() },
+            answer = model::updateAnswer,
         ),
     )
 }
@@ -331,7 +346,7 @@ fun StoryScreen(
     }
     val scene = story.scenes.getOrNull(ui.scene) ?: return
     key(ui.scene) {
-        StorySceneView(story, scene, ui.scene, targetLocale, actions)
+        StorySceneView(story, scene, ui.scene, targetLocale, ui.answer, actions)
     }
 }
 
@@ -372,12 +387,18 @@ private fun StoryDone(
         }
         when {
             delivery == StoryDelivery.SENDING -> Status(stringResource(R.string.stories_saving))
+            delivery == StoryDelivery.FAILED && ui.signIn ->
+                Status(stringResource(R.string.stories_save_expired))
             delivery == StoryDelivery.FAILED -> Status(stringResource(R.string.stories_save_failed))
             !signedIn -> Status(stringResource(R.string.stories_guest_xp))
             else -> Status(stringResource(R.string.stories_saved_status))
         }
         if (delivery == StoryDelivery.FAILED) {
-            PrimaryButton(stringResource(R.string.stories_retry_send), actions.retry)
+            if (ui.signIn) {
+                PrimaryButton(stringResource(R.string.sign_in), actions.account)
+            } else {
+                PrimaryButton(stringResource(R.string.stories_retry_send), actions.retry)
+            }
             LinkButton(
                 stringResource(R.string.stories_back_to_stories),
                 actions.exit,
@@ -402,19 +423,25 @@ private fun StorySceneView(
     scene: StoryScene,
     sceneIndex: Int,
     targetLocale: String,
+    initialAnswer: StoryAnswer,
     actions: StoryActions,
 ) {
     val total = story.scenes.size
     val question: StoryQuestion? = scene.question
     var open by remember { mutableStateOf(setOf<Int>()) }
     var showGlossary by remember { mutableStateOf(false) }
-    var answer by remember { mutableStateOf(StoryAnswer()) }
+    var answer by remember { mutableStateOf(initialAnswer) }
     val resolved = question == null || answer.resolved
     var playing by remember { mutableStateOf<String?>(null) }
     var failed by remember { mutableStateOf<Pair<String, String>?>(null) }
     var run by remember { mutableIntStateOf(0) }
     val language = languageName(targetLocale)
     val progressLabel = stringResource(R.string.stories_scenes_read)
+
+    fun setAnswer(next: StoryAnswer) {
+        answer = next
+        actions.answer(next)
+    }
 
     fun halt() {
         run += 1
@@ -472,7 +499,7 @@ private fun StorySceneView(
                 ),
                 onClick = {
                     if (question != null && !resolved) {
-                        answer = answer.check(question.answerId)
+                        setAnswer(answer.check(question.answerId))
                     } else {
                         halt()
                         actions.next()
@@ -648,7 +675,7 @@ private fun StorySceneView(
                         enabled = !resolved,
                         modifier = Modifier.testTag("story-option-${option.id}"),
                     ) {
-                        answer = answer.choose(option.id)
+                        setAnswer(answer.choose(option.id))
                     }
                 }
             }

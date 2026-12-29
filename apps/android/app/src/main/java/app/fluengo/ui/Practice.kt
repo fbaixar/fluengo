@@ -30,6 +30,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -60,6 +61,7 @@ import app.fluengo.data.ReadyRounds
 import app.fluengo.data.ReviewAnswerRequest
 import app.fluengo.data.ReviewAnswerResponse
 import app.fluengo.data.ReviewItem
+import app.fluengo.data.ReviewOutbox
 import app.fluengo.data.TooFewWords
 import app.fluengo.data.buildRounds
 import app.fluengo.data.gameWords
@@ -69,6 +71,7 @@ import app.fluengo.data.limitQueue
 import app.fluengo.data.randomSeed
 import app.fluengo.data.reviewAnswer
 import app.fluengo.data.reviewQueue
+import app.fluengo.data.reviewRefused
 import app.fluengo.data.wireGrade
 import app.fluengo.domain.Grade
 import kotlinx.coroutines.launch
@@ -119,6 +122,7 @@ private fun PracticeReviewRoute(screens: Screens) {
     }
     val courseId = app.courseId.orEmpty()
     val reconnects = screens.reconnects()
+    val outbox = remember(app.owner) { app.reviewOutbox(app.owner) }
     val load = loading("practice:review:${app.owner}:$courseId", reconnects) {
         val course = app.api.course(courseId).course
         val items = app.api.reviewQueue(courseId)
@@ -135,6 +139,7 @@ private fun PracticeReviewRoute(screens: Screens) {
                 back = screens.back,
                 home = screens.home,
                 reconnects = reconnects,
+                outbox = outbox,
             )
         }
     }
@@ -192,21 +197,29 @@ fun ReviewScreen(
     back: () -> Unit,
     home: () -> Unit,
     reconnects: Int = 0,
+    outbox: ReviewOutbox? = null,
     createEventId: () -> String = { java.util.UUID.randomUUID().toString() },
     now: () -> String = { java.time.Instant.now().toString() },
 ) {
     val queue = remember(items) { limitQueue(items) }
     val total = queue.size
-    var index by remember { mutableIntStateOf(0) }
-    var input by remember { mutableStateOf("") }
-    var attempts by remember { mutableIntStateOf(0) }
-    var notice by remember { mutableStateOf(false) }
-    var outcome by remember { mutableStateOf<Grade?>(null) }
-    var resultInput by remember { mutableStateOf("") }
-    var resultEventId by remember { mutableStateOf<String?>(null) }
+    var index by rememberSaveable { mutableIntStateOf(0) }
+    var input by rememberSaveable { mutableStateOf("") }
+    var attempts by rememberSaveable { mutableIntStateOf(0) }
+    var notice by rememberSaveable { mutableStateOf(false) }
+    var outcome by rememberSaveable { mutableStateOf<Grade?>(null) }
+    var resultInput by rememberSaveable { mutableStateOf("") }
+    var resultEventId by rememberSaveable { mutableStateOf<String?>(null) }
     var answers by remember { mutableStateOf<Map<Int, Grade>>(emptyMap()) }
     var responses by remember { mutableStateOf<Map<Int, ReviewAnswerResponse>>(emptyMap()) }
-    var pending by remember { mutableStateOf<Map<String, PendingReview>>(emptyMap()) }
+    var pending by remember(outbox, queue) {
+        mutableStateOf(
+            outbox?.all().orEmpty().associate { request ->
+                val position = queue.indexOfFirst { it.itemId == request.itemId }
+                request.eventId to PendingReview(request, position)
+            },
+        )
+    }
     val inflight = remember { mutableSetOf<String>() }
     val scope = rememberCoroutineScope()
     val view = LocalView.current
@@ -225,9 +238,17 @@ fun ReviewScreen(
                 val response = submit(entry.request)
                 responses = responses + (entry.index to response)
                 pending = pending - id
+                outbox?.remove(id)
             } catch (e: ApiException) {
                 val current = pending[id]
-                if (current != null) pending = pending + (id to current.copy(sending = false, failure = e))
+                if (current != null) {
+                    if (reviewRefused(e)) {
+                        pending = pending - id
+                        outbox?.remove(id)
+                    } else {
+                        pending = pending + (id to current.copy(sending = false, failure = e))
+                    }
+                }
             } finally {
                 inflight.remove(id)
             }
@@ -243,6 +264,7 @@ fun ReviewScreen(
         resultEventId = id
         answers = answers + (index to grade)
         val entry = PendingReview(request, index)
+        outbox?.put(request)
         pending = pending + (id to entry)
         send(id, entry)
     }
@@ -286,6 +308,12 @@ fun ReviewScreen(
         attempts = 0
         notice = false
         index += 1
+    }
+
+    LaunchedEffect(Unit) {
+        for (entry in pending.values.toList()) {
+            if (!entry.sending && entry.failure == null) send(entry.request.eventId, entry)
+        }
     }
 
     LaunchedEffect(reconnects) {
