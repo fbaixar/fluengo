@@ -43,6 +43,7 @@ import {
 } from '@fluengo/learning';
 import { and, asc, eq } from 'drizzle-orm';
 import type { Catalog } from '../catalog.ts';
+import { enterWeek } from '../community/week.ts';
 import type { Orm } from '../db/client.ts';
 import {
   claimedVisits,
@@ -499,6 +500,7 @@ export function createProgress(db: Orm, catalog: Catalog, now: () => Date) {
 
   function locked<T>(userId: string, visit: Visit, work: (tx: Orm) => Promise<T>) {
     return db.transaction(async (tx) => {
+      await enterWeek(tx);
       const found = await tx
         .select({ id: users.id })
         .from(users)
@@ -609,18 +611,18 @@ export function createProgress(db: Orm, catalog: Catalog, now: () => Date) {
     async help(
       tx: Orm,
       userId: string,
-      event: { answerId: string; course: CourseId; samePersonThisWeek: number },
+      event: { answerId: string; course: CourseId; samePersonThisWeek: number; at: Date },
     ) {
       await tx.select({ id: users.id }).from(users).where(eq(users.id, userId)).for('update');
       const person = await load(tx, userId);
-      const { course, samePersonThisWeek } = event;
+      const { course, samePersonThisWeek, at } = event;
       const eventId = helpEventId(event.answerId);
       // Só quem calculou esse id de propósito, na própria conta, o ocupa antes: fica sem o XP.
       const taken = person.seen.get(eventId);
       if (taken && taken.kind !== 'help') return 0;
-      // Uma leitura só do relógio: o dia do limite e a semana do ranking são os mesmos.
-      person.recordedAt = now();
-      const occurredAt = person.recordedAt.toISOString();
+      // O instante é o da marca: cota, selo e ranking caem na mesma semana.
+      person.recordedAt = at;
+      const occurredAt = at.toISOString();
       const { entry, duplicate } = recordHelp(person.ledger, {
         eventId,
         occurredAt,

@@ -121,7 +121,7 @@ const contacts = [
   /\d(?:[^\p{L}\d/:,;]*\d){7,}/u,
 ];
 const dates =
-  /(?<![\d+][-. ]?)(?:[12]\d{3}([-.])(?:0?[1-9]|1[0-2])\1(?:0?[1-9]|[12]\d|3[01])|(?:0?[1-9]|[12]\d|3[01])([-.])(?:0?[1-9]|1[0-2])\2[12]\d{3})(?![-.]?\d)/g;
+  /(?<![\d+][-. ]?)(?:[12]\d{3}([-.])(?:0?[1-9]|1[0-2])\1(?:0?[1-9]|[12]\d|3[01])|(?:(?:0?[1-9]|[12]\d|3[01])([-.])(?:0?[1-9]|1[0-2])\2|(?:0?[1-9]|1[0-2])([-.])(?:0?[1-9]|[12]\d|3[01])\3)[12]\d{3})(?![-.]?\d)/g;
 export function postProblem(input: string): PostProblem | null {
   const typed = input.normalize('NFKC').replace(/\p{Default_Ignorable_Code_Point}|\p{Cf}/gu, '');
   // Data não é telefone: "2026-12-29" e "29.12.2026" também têm oito algarismos.

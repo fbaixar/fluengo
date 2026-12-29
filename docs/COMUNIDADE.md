@@ -43,7 +43,7 @@ Segurança, porque há menores aprendendo:
 - `postProblem` recusa os formatos comuns de link, e-mail, telefone e `@perfil`, e palavrão (`POST_REFUSED`, com `postMessage`). Contato disfarçado de propósito passa pelo filtro; para ele há a denúncia e a revisão.
 - O texto sai sempre como texto, nunca como HTML.
 - Três denúncias de pessoas diferentes escondem a mensagem até a revisão. Quem escreveu continua vendo a sua.
-- Quem escreveu apaga a sua; o papel `admin` apaga qualquer uma.
+- Quem escreveu apaga a sua; o papel `admin` remove qualquer uma denunciada, pelo painel.
 - Limite `community`: 60 envios por hora.
 
 ## Aviso de erro

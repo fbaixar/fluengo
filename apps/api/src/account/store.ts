@@ -6,6 +6,7 @@ import type { Orm } from '../db/client.ts';
 import {
   claimedVisits,
   devices,
+  errorReports,
   knownDevices,
   placementAttempts,
   rateLimits,
@@ -15,6 +16,8 @@ import {
 } from '../db/schema.ts';
 import { HttpError } from '../errors.ts';
 import { serverDay } from '../device/day.ts';
+import { lockPosts } from '../questions/locks.ts';
+import { errorReportRetentionDays } from '../reports/store.ts';
 import { hashSecret, ipKey, newCode, newToken, sha256, verifySecret } from '../security.ts';
 
 export const sessionSeconds = 30 * 24 * 60 * 60;
@@ -85,7 +88,10 @@ const asUser = (row: { id: string; email: string | null; role: User['role'] }): 
 /** Passa o progresso do visitante para a conta, dentro da transação da entrada. */
 export type Adopt = (tx: Orm, guestId: string, userId: string) => Promise<void>;
 
-/** Apaga aparelhos e os visitantes deles. */
+/**
+ * Apaga aparelhos e os visitantes deles. Quem chama pega `lockPosts` antes de tudo: apagar pessoa
+ * mexe em `posts` pela cascata, mesmo sem mensagem.
+ */
 export async function deleteDevices(tx: Orm, ids: string[]) {
   if (ids.length === 0) return;
   const gone = await tx
@@ -417,6 +423,8 @@ export function createStore(db: Orm, now: () => Date, adopt?: Adopt) {
       }
       const emailHash = sha256(user.email);
       await db.transaction(async (tx) => {
+        // As mensagens e as respostas a elas saem em cascata.
+        await lockPosts(tx);
         await tx.select({ id: users.id }).from(users).where(eq(users.id, user.id)).for('update');
         const linked = await tx
           .select({ id: sessions.deviceId })
@@ -439,11 +447,16 @@ export function createStore(db: Orm, now: () => Date, adopt?: Adopt) {
       await db.delete(knownDevices).where(lte(knownDevices.expiresAt, now()));
       await db.delete(rateLimits).where(lte(rateLimits.resetAt, now()));
       await db.delete(placementAttempts).where(lte(placementAttempts.expiresAt, now()));
+      const reportsCutoff = new Date(
+        now().getTime() - errorReportRetentionDays * 24 * 60 * 60 * 1000,
+      );
+      await db.delete(errorReports).where(lt(errorReports.createdAt, reportsCutoff));
       const forgotten = new Date(now().getTime() - idleDays * 24 * 60 * 60 * 1000);
       await db.delete(claimedVisits).where(lte(claimedVisits.claimedAt, forgotten));
       // Visitante parado: sem atividade no prazo e sem conta ligada (sessões vencidas já saíram).
       const cutoff = serverDay(forgotten);
       await db.transaction(async (tx) => {
+        await lockPosts(tx);
         const idle = await tx
           .select({ id: devices.id })
           .from(devices)
