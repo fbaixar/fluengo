@@ -6,6 +6,7 @@ import type { Orm } from '../db/client.ts';
 import {
   claimedVisits,
   devices,
+  errorReports,
   knownDevices,
   placementAttempts,
   rateLimits,
@@ -15,6 +16,7 @@ import {
 } from '../db/schema.ts';
 import { HttpError } from '../errors.ts';
 import { serverDay } from '../device/day.ts';
+import { errorReportRetentionDays } from '../reports/store.ts';
 import { hashSecret, ipKey, newCode, newToken, sha256, verifySecret } from '../security.ts';
 
 export const sessionSeconds = 30 * 24 * 60 * 60;
@@ -439,6 +441,10 @@ export function createStore(db: Orm, now: () => Date, adopt?: Adopt) {
       await db.delete(knownDevices).where(lte(knownDevices.expiresAt, now()));
       await db.delete(rateLimits).where(lte(rateLimits.resetAt, now()));
       await db.delete(placementAttempts).where(lte(placementAttempts.expiresAt, now()));
+      const reportsCutoff = new Date(
+        now().getTime() - errorReportRetentionDays * 24 * 60 * 60 * 1000,
+      );
+      await db.delete(errorReports).where(lt(errorReports.createdAt, reportsCutoff));
       const forgotten = new Date(now().getTime() - idleDays * 24 * 60 * 60 * 1000);
       await db.delete(claimedVisits).where(lte(claimedVisits.claimedAt, forgotten));
       // Visitante parado: sem atividade no prazo e sem conta ligada (sessões vencidas já saíram).

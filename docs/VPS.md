@@ -234,6 +234,12 @@ curl -i -X POST https://seudominio.com/api/account/registration \
   `docker compose -f infra/compose.yml logs --tail 30 api`. A frase `falha ao enviar e-mail` indica
   dados SMTP errados: corrija com `nano infra/.env` e repita o comando do passo 2.8.
 
+Para dar o papel `admin` a uma conta que já existe (é o que abre o painel), rode na VPS, dentro de
+`/opt/fluengo`, trocando o endereço pelo da conta:
+`docker compose -f infra/compose.yml exec api npm run admin -w @fluengo/api -- voce@seudominio.com`.
+Deve aparecer `Papel admin concedido.`; o comando não mostra o e-mail. Para tirar o papel, use o
+mesmo comando com `--remover` depois do e-mail: `... -- voce@seudominio.com --remover`.
+
 ## 4. Atualizar
 
 Primeiro o backup:

@@ -9,6 +9,10 @@ import Fastify, {
 import { accountRoutes, cookieName, installationCookieName, parseBody } from './account/routes.ts';
 import { createStore } from './account/store.ts';
 import type { Catalog, Entry } from './catalog.ts';
+import { closeWeeks } from './community/badges.ts';
+import { createProfiles } from './community/profile.ts';
+import { createRanking } from './community/ranking.ts';
+import { communityRoutes } from './community/routes.ts';
 import type { Config } from './config.ts';
 import { fakeProvider } from './conversation/fake.ts';
 import { geminiProvider } from './conversation/gemini.ts';
@@ -24,6 +28,10 @@ import { placementRoutes } from './placement/routes.ts';
 import { createPlacement } from './placement/store.ts';
 import { progressRoutes } from './progress/routes.ts';
 import { createProgress } from './progress/store.ts';
+import { reportRoutes } from './reports/routes.ts';
+import { createReports } from './reports/store.ts';
+import { questionRoutes } from './questions/routes.ts';
+import { createQuestions } from './questions/store.ts';
 import { verifySecret } from './security.ts';
 
 declare module 'fastify' {
@@ -92,6 +100,10 @@ export function buildApp(options: AppOptions) {
   const store = createStore(db.orm, now, progress.adopt);
   const devices = createDevices(db.orm, now);
   const placement = createPlacement(db.orm, catalog, now);
+  const profiles = createProfiles(db.orm, now);
+  const ranking = createRanking(db.orm, profiles, now);
+  const reports = createReports(db.orm, catalog, now);
+  const questions = createQuestions(db.orm, catalog, progress, profiles, now);
 
   const sending = new Set<Promise<void>>();
   function sendLater(mail: Mail) {
@@ -113,8 +125,17 @@ export function buildApp(options: AppOptions) {
     60 * 60 * 1000,
   );
   purge.unref();
+  const weeks = setInterval(
+    () =>
+      void closeWeeks(db.orm, now).catch((error: unknown) =>
+        app.log.error(describeError(error), 'falha ao fechar a semana'),
+      ),
+    60 * 60 * 1000,
+  );
+  weeks.unref();
   app.addHook('onClose', async () => {
     clearInterval(purge);
+    clearInterval(weeks);
     await Promise.all(sending);
   });
 
@@ -126,6 +147,11 @@ export function buildApp(options: AppOptions) {
     progress
       .recordVersions()
       .catch((error: unknown) => app.log.warn(describeError(error), 'versões não registradas')),
+  );
+  app.addHook('onReady', () =>
+    closeWeeks(db.orm, now).catch((error: unknown) =>
+      app.log.warn(describeError(error), 'semanas não fechadas'),
+    ),
   );
 
   // CSRF: navegador sempre manda Origin ao mudar estado. Sem ele, só passa quem não usa cookie.
@@ -174,7 +200,16 @@ export function buildApp(options: AppOptions) {
   });
 
   app.register(async (scope) => {
-    accountRoutes(scope, { config, store, progress, placement, devices, sendLater, now });
+    accountRoutes(scope, {
+      config,
+      store,
+      progress,
+      placement,
+      devices,
+      profiles,
+      sendLater,
+      now,
+    });
   });
   app.register(async (scope) => {
     placementRoutes(scope, { config, store, placement });
@@ -187,6 +222,15 @@ export function buildApp(options: AppOptions) {
   });
   app.register(async (scope) => {
     deviceRoutes(scope, { config, store, progress, devices, now });
+  });
+  app.register(async (scope) => {
+    communityRoutes(scope, { config, store, profiles, ranking });
+  });
+  app.register(async (scope) => {
+    reportRoutes(scope, { config, store, reports });
+  });
+  app.register(async (scope) => {
+    questionRoutes(scope, { config, store, questions });
   });
 
   const { provider, apiKey, model } = config.conversation;
