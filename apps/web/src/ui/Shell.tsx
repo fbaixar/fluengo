@@ -58,6 +58,10 @@ export function Shell({ children, home = '/', action, nav = true, onNamed }: She
             <Icon name="ninho" />
             {copy().ninho}
           </NavLink>
+          <NavLink to="/ranking">
+            <Icon name="ranking" />
+            {copy().ranking}
+          </NavLink>
           <NavLink to="/perfil">
             <Icon name="perfil" />
             {copy().perfil}

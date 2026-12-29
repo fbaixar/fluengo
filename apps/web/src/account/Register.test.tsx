@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import type { ComponentProps } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AccountRequestError } from './errors.ts';
@@ -10,6 +10,7 @@ import {
   otherCodeRequested,
   otherRequestId,
   session,
+  user,
 } from './test-utils.ts';
 
 afterEach(() => {
@@ -584,5 +585,66 @@ describe('Register', () => {
     expect(await screen.findByRole('heading', { name: 'Criar conta' })).toBeTruthy();
     expect(screen.queryByLabelText('Código de 6 dígitos')).toBeNull();
     expect(screen.queryByLabelText('Senha')).toBeNull();
+  });
+
+  it('mostra país opcional e a caixa de comunidade desmarcada depois do código', async () => {
+    setup({ onSaveProfile: vi.fn().mockResolvedValue({}) });
+    await goToCode();
+    const country = screen.getByLabelText('País (opcional)') as HTMLSelectElement;
+    const options = within(country).getAllByRole('option');
+    expect(options.slice(0, 3).map((option) => option.textContent)).toEqual([
+      'Prefiro não dizer',
+      'Brasil',
+      'Colômbia',
+    ]);
+    const box = screen.getByRole('checkbox', {
+      name: /Quero aparecer no ranking e nas dúvidas/,
+    }) as HTMLInputElement;
+    expect(box.checked).toBe(false);
+    expect(screen.getByText(/Os outros veem o nome do seu Flui/)).toBeTruthy();
+  });
+
+  it('ao criar a conta envia país e comunidade com setProfile e avisa quando salva', async () => {
+    const onSaveProfile = vi.fn().mockResolvedValue({});
+    setup({ onSaveProfile });
+    await goToCode();
+    fireEvent.change(screen.getByLabelText('País (opcional)'), { target: { value: 'CO' } });
+    fireEvent.click(screen.getByRole('checkbox', { name: /Quero aparecer/ }));
+    fillCode('123456', 'segredo123');
+    fireEvent.click(screen.getByRole('button', { name: 'Criar conta' }));
+
+    expect(await screen.findByRole('heading', { name: 'Conta criada' })).toBeTruthy();
+    await waitFor(() =>
+      expect(onSaveProfile).toHaveBeenCalledWith({ country: 'CO', community: true }, user.id),
+    );
+    expect(await screen.findByText('Sua escolha de comunidade foi salva.')).toBeTruthy();
+  });
+
+  it('sem escolher país nem marcar a caixa, chama setProfile com país nulo e comunidade falsa', async () => {
+    const onSaveProfile = vi.fn().mockResolvedValue({});
+    setup({ onSaveProfile });
+    await goToCode();
+    fillCode();
+    fireEvent.click(screen.getByRole('button', { name: 'Criar conta' }));
+    await screen.findByRole('heading', { name: 'Conta criada' });
+    await waitFor(() =>
+      expect(onSaveProfile).toHaveBeenCalledWith({ country: null, community: false }, user.id),
+    );
+  });
+
+  it('se setProfile falhar, a conta continua criada e avisa para tentar no Perfil', async () => {
+    const onSaveProfile = vi.fn().mockRejectedValue(new Error('rede'));
+    const { onSuccess } = setup({ onSaveProfile });
+    await goToCode();
+    fillCode();
+    fireEvent.click(screen.getByRole('button', { name: 'Criar conta' }));
+
+    expect(await screen.findByRole('heading', { name: 'Conta criada' })).toBeTruthy();
+    expect(onSuccess).toHaveBeenCalledWith(session);
+    expect(screen.getByText('Conta criada.')).toBeTruthy();
+    const alert = await screen.findByRole('alert');
+    expect(alert.textContent).toBe(
+      'Sua conta foi criada, mas não deu para salvar a escolha de comunidade agora. Você pode tentar de novo no Perfil.',
+    );
   });
 });

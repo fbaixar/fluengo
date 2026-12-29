@@ -81,6 +81,8 @@ export interface CodeFlowProps {
   client?: 'web' | 'android';
   initialRequest?: PendingCodeRequest | null | undefined;
   onRequestChange?: ((request: PendingCodeRequest | null) => void) | undefined;
+  /** Campos extras do passo do código (por exemplo, país e comunidade no cadastro). */
+  codeExtra?: ((pending: boolean) => ReactNode) | undefined;
   doneContent: ReactNode;
 }
 
@@ -116,6 +118,7 @@ export function CodeFlow({
   client = 'web',
   initialRequest,
   onRequestChange,
+  codeExtra,
   doneContent,
 }: CodeFlowProps) {
   const headingId = useUniqueId(`${texts.idPrefix}-title`);
@@ -432,6 +435,7 @@ export function CodeFlow({
                 fields.current.password = node;
               }}
             />
+            {codeExtra?.(pending)}
             <PrimaryButton
               pending={pending && action === 'confirm'}
               pendingLabel={texts.buttons.codePending}

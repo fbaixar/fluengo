@@ -37,6 +37,8 @@ interface Props {
   guard: (act: () => void) => (event: React.MouseEvent) => void;
   /** Sem resposta: passo sem correção. */
   onDone: (answer?: Answer) => void;
+  /** Botão de avisar um erro deste passo. */
+  report?: ReactNode;
 }
 
 function title(step: Step, course: CourseLike): string {
@@ -61,7 +63,7 @@ function title(step: Step, course: CourseLike): string {
   }
 }
 
-export function StepScreen({ step, course, kicker, focus, guard, onDone }: Props) {
+export function StepScreen({ step, course, kicker, focus, guard, onDone, report }: Props) {
   const [option, setOption] = useState<string>();
   /** Posições das peças já montadas (há peças repetidas). */
   const [built, setBuilt] = useState<number[]>([]);
@@ -363,6 +365,7 @@ export function StepScreen({ step, course, kicker, focus, guard, onDone }: Props
         </Title>
         {body()}
         <p role="status">{status}</p>
+        {report && <div className="report-slot">{report}</div>}
       </main>
       <Footer>
         {info ? (

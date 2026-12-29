@@ -48,9 +48,11 @@ interface Props {
   kicker: ReactNode;
   guard: (act: () => void) => (event: MouseEvent) => void;
   onNext: () => void;
+  /** Botão de avisar um erro deste passo. */
+  report?: ReactNode;
 }
 
-export function FeedbackScreen({ step, course, feedback, kicker, guard, onNext }: Props) {
+export function FeedbackScreen({ step, course, feedback, kicker, guard, onNext, report }: Props) {
   if (!('hint' in step)) return null;
   const right = feedback === 'correct' || feedback === 'accent';
   const hint = feedback === 'hint';
@@ -72,6 +74,7 @@ export function FeedbackScreen({ step, course, feedback, kicker, guard, onNext }
           {feedback === 'accent' && <span>{copy().atencaoAosAcentos}</span>}
         </div>
         {!hint && <p lang={audienceHtmlLang(course)}>{step.explain}</p>}
+        {report && <div className="report-slot">{report}</div>}
       </main>
       <Footer>
         <button type="button" className="btn primary" onClick={guard(onNext)}>

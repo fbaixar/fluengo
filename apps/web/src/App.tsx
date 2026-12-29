@@ -44,6 +44,9 @@ const LoginPage = screen(profile, 'LoginPage');
 const RegisterPage = screen(profile, 'RegisterPage');
 const ResetPage = screen(profile, 'ResetPage');
 const AccountPage = screen(profile, 'AccountPage');
+const RankingPage = lazy(() => import('./pages/Ranking.tsx'));
+const admin = () => import('./pages/Admin.tsx');
+const AdminPage = screen(admin, 'AdminPage');
 
 const Waiting = () => (
   <main className="narrow">
@@ -149,11 +152,13 @@ function AppContent({ pathname }: { pathname: string }) {
                   </ActivityGate>
                 }
               />
+              <Route path="/ranking" element={<RankingPage />} />
               <Route path="/perfil" element={<ProfilePage />} />
               <Route path="/perfil/:section" element={<AccountPage key={pathname} />} />
               <Route path="/entrar" element={<LoginPage />} />
               <Route path="/criar-conta" element={<RegisterPage />} />
               <Route path="/recuperar-senha" element={<ResetPage />} />
+              <Route path="/admin" element={<AdminPage />} />
               <Route
                 path="*"
                 element={

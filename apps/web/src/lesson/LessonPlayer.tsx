@@ -16,6 +16,7 @@ import { useState } from 'react';
 import { Link, useLocation } from 'react-router';
 import type { Source } from '../data/source.ts';
 import type { GuestStore } from '../storage/guest.ts';
+import { ReportErrorButton } from '../report/ReportError.tsx';
 import { HeaderControls } from '../ui/HeaderControls.tsx';
 import { Icon } from '../ui/Icon.tsx';
 import { playEffect } from '../ui/preferences.ts';
@@ -124,6 +125,9 @@ export function LessonPlayer({ lesson, version, detail, store, record }: Props) 
           courseHref={courseHref}
           nextHref={following && `${courseHref}/licao/${following.id}`}
           guard={guard}
+          report={
+            <ReportErrorButton course={course} lessonId={lesson.id} lessonVersion={version} />
+          }
         />
       ) : feedback ? (
         <FeedbackScreen
@@ -134,6 +138,14 @@ export function LessonPlayer({ lesson, version, detail, store, record }: Props) 
           kicker={kicker}
           guard={guard}
           onNext={proceed}
+          report={
+            <ReportErrorButton
+              course={course}
+              lessonId={lesson.id}
+              lessonVersion={version}
+              stepId={step!.id}
+            />
+          }
         />
       ) : (
         <StepScreen
@@ -144,6 +156,14 @@ export function LessonPlayer({ lesson, version, detail, store, record }: Props) 
           focus={screen > 0 || arrived}
           guard={guard}
           onDone={answer}
+          report={
+            <ReportErrorButton
+              course={course}
+              lessonId={lesson.id}
+              lessonVersion={version}
+              stepId={step!.id}
+            />
+          }
         />
       )}
     </>

@@ -394,6 +394,7 @@ test('axe', async ({ p, es, course, mail }) => {
     '/historias/' + course + '-story-good-night-samira',
     '/ninho',
     '/ninho/loja',
+    '/ranking',
     '/conversa',
     '/nivel/' + course,
     '/criar-conta',
@@ -533,6 +534,45 @@ test('limite', async ({ p, es }) => {
   await p.clock.fastForward(301000);
   await visible(p, es ? 'Se acabaron los cinco minutos.' : 'Os cinco minutos acabaram.');
   await visible(p, /Ligar de novo|Llamar de nuevo/);
+});
+test('comunidade', async ({ p, es, course, mail, db }) => {
+  await start(p, es);
+  await p.goto('/ranking');
+  await p.locator('main h1').waitFor();
+  await p.goto('/criar-conta');
+  await p.locator('[type=email]').fill('ajuda@example.invalid');
+  const n = mail.length;
+  await submit(p);
+  await expect.poll(() => mail.length).toBe(n + 1);
+  await p.locator('[autocomplete=one-time-code]').fill(mail.at(-1).text.match(/\b\d{6}\b/)[0]);
+  await p.locator('[type=password]').fill(randomUUID());
+  await p.locator('select').selectOption('CO');
+  await expect(p.getByRole('checkbox')).not.toBeChecked();
+  await p.getByRole('checkbox').check();
+  await submit(p);
+  await visible(p, /Conta criada|Cuenta creada/);
+  await p.goto('/perfil');
+  await visible(p, /^FL-[0-9A-Z]{6}$/);
+  await p.goto('/curso/' + course);
+  await button(p, /Dúvidas|Dudas/)
+    .first()
+    .click();
+  const dialog = p.getByRole('dialog');
+  const send = dialog.getByRole('button', { name: /^(Perguntar|Preguntar)$/ });
+  await dialog.getByRole('textbox').fill('me chama no (11) 98765-4321');
+  await send.click();
+  await dialog.getByText(/não escreva links|no escribas\s+enlaces/).waitFor();
+  await dialog.getByRole('textbox').fill('Hello <b>world</b>?');
+  await send.click();
+  await dialog.locator('.q-text').getByText('Hello <b>world</b>?', { exact: true }).waitFor();
+  const { posts, profiles } = await db.dump();
+  assert.equal(posts.length, 1);
+  assert.equal(profiles[0].country, 'CO');
+  await p.goto('/curso/' + course + '/licao/' + course + '-a1-u01-l01');
+  await click(p, /Avisar um erro|Avisar un error|Avisar de un error/);
+  await dialog.getByRole('radio').first().check();
+  await dialog.getByRole('button', { name: /Enviar/ }).click();
+  await expect.poll(async () => (await db.dump()).error_reports.length).toBe(1);
 });
 console.time('suíte');
 await run(async (env) => {

@@ -8,11 +8,13 @@ import {
   apiErrorSchema,
   apiRoutes,
   type CourseId,
+  type CommunityLanguage,
   type DeviceConsentRequest,
   type ErrorCode,
   type LearnerLocale,
   type LoginRequest,
   type PlacementAnswerRequest,
+  type ProfileRequest,
   type RegistrationConfirm,
   type ShopCategory,
 } from '@fluengo/contracts';
@@ -215,6 +217,13 @@ export function createApi(
     setDeviceConsent: (body: DeviceConsentRequest) => call(r.setDeviceConsent, { body }),
     accountDevices: () => call(r.accountDevices),
     disconnectDevice: (id: string) => call(r.disconnectDevice, { id }),
+
+    profile: () => call(r.profile),
+    setProfile: (body: ProfileRequest, owner: string) => call(r.setProfile, { body, owner }),
+    ranking: (query: { language: CommunityLanguage; week?: 'current' | 'last' }) =>
+      call(r.ranking, {
+        query: { language: query.language, week: query.week ?? 'current' },
+      }),
   };
 }
 
