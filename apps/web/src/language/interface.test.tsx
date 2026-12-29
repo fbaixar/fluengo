@@ -199,9 +199,11 @@ it.each([
   const labels = Array.from(chrome.querySelectorAll('[aria-label],[alt],[title]'), (node) =>
     ['aria-label', 'alt', 'title'].map((key) => node.getAttribute(key)).join(' '),
   );
+  expect([document.title, ...labels].join(' ')).not.toMatch(portuguese);
   // Os textos do curso citam o português entre «aspas»: só essas citações saem da conta.
-  const text = [document.title, chrome.textContent, ...labels].join(' ');
-  const interfaceOnly = text.replace(/«[^»]*»/g, (quote) => (courseQuotes.has(quote) ? '' : quote));
+  const interfaceOnly = (chrome.textContent ?? '').replace(/«[^»]*»/g, (quote) =>
+    courseQuotes.has(quote) ? '' : quote,
+  );
   expect(interfaceOnly).not.toMatch(portuguese);
 });
 
