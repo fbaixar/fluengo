@@ -125,7 +125,10 @@ private fun PracticeReviewRoute(screens: Screens) {
     val outbox = remember(app.owner) { app.reviewOutbox(app.owner) }
     val load = loading("practice:review:${app.owner}:$courseId", reconnects) {
         val course = app.api.course(courseId).course
-        val items = app.api.reviewQueue(courseId)
+        // O que ficou guardado sobe antes; o que ainda não subiu não é perguntado de novo.
+        outbox.deliver { app.api.reviewAnswer(app.owner, it) }
+        val waiting = outbox.all().map { it.itemId }.toSet()
+        val items = app.api.reviewQueue(courseId).filter { it.itemId !in waiting }
         course to limitQueue(items)
     }
     DisposableEffect(Unit) { onDispose { screens.voice.stop() } }

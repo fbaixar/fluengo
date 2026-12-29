@@ -98,6 +98,18 @@ class ReviewOutbox(private val store: KeyValue, private val owner: String) {
     fun remove(eventId: String) {
         store.commit(mapOf(prefix() + eventId to null))
     }
+
+    /** Reenvia com os mesmos ids; sai do aparelho o que o servidor aceitou ou recusou de vez. */
+    suspend fun deliver(submit: suspend (ReviewAnswerRequest) -> Unit) {
+        for (request in all()) {
+            try {
+                submit(request)
+                remove(request.eventId)
+            } catch (e: ApiException) {
+                if (reviewRefused(e)) remove(request.eventId) else return
+            }
+        }
+    }
 }
 
 /** Recusa que não muda com nova tentativa: só ela apaga a resposta guardada. */
