@@ -159,7 +159,11 @@ export const adminQueueResponseSchema = z.strictObject({
     }),
   ),
 });
-export const adminPostRequestSchema = z.strictObject({ action: z.enum(['keep', 'remove']) });
+/** `createdAt` diz qual mensagem foi lida: o id vem de quem escreve e pode voltar com outro texto. */
+export const adminPostRequestSchema = z.strictObject({
+  action: z.enum(['keep', 'remove']),
+  createdAt: z.iso.datetime(),
+});
 
 export type CommunityLanguage = z.infer<typeof communityLanguageSchema>;
 export type BadgeKind = z.infer<typeof badgeKindSchema>;

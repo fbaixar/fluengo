@@ -5,7 +5,7 @@ import type {
   ErrorReportRequest,
   PostReportReason,
 } from '@fluengo/contracts';
-import { asc, eq, exists, inArray, sql } from 'drizzle-orm';
+import { and, asc, eq, exists, inArray, sql } from 'drizzle-orm';
 import type { Catalog } from '../catalog.ts';
 import type { Orm } from '../db/client.ts';
 import { errorReports, postReports, posts } from '../db/schema.ts';
@@ -134,9 +134,10 @@ export function createReports(db: Orm, catalog: Catalog, now: () => Date) {
       if (gone.length === 0) throw new HttpError('NOT_FOUND');
     },
 
-    async moderatePost(id: string, action: 'keep' | 'remove') {
+    async moderatePost(id: string, createdAt: Date, action: 'keep' | 'remove') {
+      const read = and(eq(posts.id, id), eq(posts.createdAt, createdAt));
       if (action === 'remove') {
-        const gone = await db.delete(posts).where(eq(posts.id, id)).returning({ id: posts.id });
+        const gone = await db.delete(posts).where(read).returning({ id: posts.id });
         if (gone.length === 0) throw new HttpError('NOT_FOUND');
         return;
       }
@@ -144,7 +145,7 @@ export function createReports(db: Orm, catalog: Catalog, now: () => Date) {
         const kept = await tx
           .update(posts)
           .set({ reviewedAt: now(), hiddenAt: null })
-          .where(eq(posts.id, id))
+          .where(read)
           .returning({ id: posts.id });
         if (kept.length === 0) throw new HttpError('NOT_FOUND');
         await tx.delete(postReports).where(eq(postReports.postId, id));

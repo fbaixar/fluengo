@@ -320,8 +320,16 @@ export function createQuestions(
           .for('update');
         if (!helper) throw new HttpError('NOT_FOUND');
         const [answer] = await tx.select().from(posts).where(eq(posts.id, answerId)).for('update');
-        // O id vem do cliente: apagada na espera, a resposta pode ter voltado como outra.
-        const same = answer?.userId === found.userId && answer.questionId === question.id;
+        // O id vem do cliente: apagadas na espera, as duas podem ter voltado como outras.
+        const [asked] = await tx
+          .select()
+          .from(posts)
+          .where(eq(posts.id, question.id))
+          .for('key share');
+        const same =
+          answer?.userId === found.userId &&
+          answer.questionId === asked?.id &&
+          asked?.userId === userId;
         if (!answer || !same || !visibleToRow(answer, userId)) {
           throw new HttpError('NOT_FOUND');
         }

@@ -9,6 +9,7 @@ import {
   errorReports,
   knownDevices,
   placementAttempts,
+  posts,
   rateLimits,
   sessions,
   users,
@@ -420,6 +421,8 @@ export function createStore(db: Orm, now: () => Date, adopt?: Adopt) {
       const emailHash = sha256(user.email);
       await db.transaction(async (tx) => {
         await tx.select({ id: users.id }).from(users).where(eq(users.id, user.id)).for('update');
+        // Duas pessoas que se responderam podem sair juntas: uma exclusão de mensagens por vez.
+        await tx.execute(sql`lock table ${posts} in share row exclusive mode`);
         const linked = await tx
           .select({ id: sessions.deviceId })
           .from(sessions)
