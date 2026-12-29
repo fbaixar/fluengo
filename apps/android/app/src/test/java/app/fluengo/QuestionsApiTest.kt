@@ -6,9 +6,13 @@ import app.fluengo.data.ErrorReportRequest
 import app.fluengo.data.HttpRequest
 import app.fluengo.data.HttpResponse
 import app.fluengo.data.ReportReason
+import app.fluengo.data.ReplyDrafts
 import app.fluengo.data.Transport
 import app.fluengo.data.askQuestion
+import app.fluengo.data.canSendPost
 import app.fluengo.data.deletePost
+import app.fluengo.data.errorReportContent
+import app.fluengo.data.errorReportId
 import app.fluengo.data.markHelped
 import app.fluengo.data.questions
 import app.fluengo.data.replyToQuestion
@@ -205,5 +209,55 @@ class QuestionsApiTest {
         val full = Json.parseToJsonElement(transport.requests.last().body!!).jsonObject
         assertEquals("s03", full.getValue("stepId").jsonPrimitive.content)
         assertEquals("sem áudio", full.getValue("note").jsonPrimitive.content)
+    }
+
+    @Test
+    fun soEnviaApartirDeTresCaracteresSemEspacos() {
+        assertFalse(canSendPost(""))
+        assertFalse(canSendPost("   "))
+        assertFalse(canSendPost(" a "))
+        assertFalse(canSendPost("ab"))
+        assertFalse(canSendPost("  ab  "))
+        assertTrue(canSendPost("abc"))
+        assertTrue(canSendPost("  a b  "))
+    }
+
+    @Test
+    fun cadaDuvidaGuardaSeuRascunhoEId() {
+        var drafts = ReplyDrafts().show("q1").edit("primeira resposta")
+        assertEquals("primeira resposta", drafts.textFor())
+        drafts = drafts.withId("id-1")
+        drafts = drafts.show("q2").edit("outra")
+        assertEquals("outra", drafts.textFor())
+        assertNull(drafts.idFor())
+        drafts = drafts.close().show("q1")
+        assertEquals("primeira resposta", drafts.textFor())
+        assertEquals("id-1", drafts.idFor())
+        drafts = drafts.edit("texto novo")
+        assertNull(drafts.idFor())
+        drafts = drafts.edit("x".repeat(700))
+        assertEquals(600, drafts.textFor().length)
+    }
+
+    @Test
+    fun avisoDeErroSoMantemIdQuandoOConteudoNaoMuda() {
+        var next = 0
+        val newId = { next += 1; "id-$next" }
+        val first = errorReportContent("translation", " O áudio não toca ")
+        val firstSend = errorReportId(null, null, first, newId)
+        assertEquals("id-1" to first, firstSend)
+        val repeated = errorReportId(
+            firstSend.first,
+            firstSend.second,
+            errorReportContent("translation", "O áudio não toca"),
+            newId,
+        )
+        assertEquals("id-1" to first, repeated)
+        val otherKind = errorReportContent("audio", "O áudio não toca")
+        val changed = errorReportId(firstSend.first, firstSend.second, otherKind, newId)
+        assertEquals("id-2", changed.first)
+        val otherNote = errorReportContent("audio", "outra observação")
+        val changedNote = errorReportId(changed.first, changed.second, otherNote, newId)
+        assertEquals("id-3", changedNote.first)
     }
 }
