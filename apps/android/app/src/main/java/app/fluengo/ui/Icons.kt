@@ -26,6 +26,21 @@ private fun icon(name: String, fill: String? = null, line: String? = null): Imag
 
 object Glyph {
     val menu by lazy { icon("menu", line = "M4 7H20M4 12H20M4 17H20") }
+    val trail by lazy {
+        icon(
+            "trail",
+            line = "M7 7a2 2 0 1 1-4 0a2 2 0 1 1 4 0zM7 7h10a3 3 0 0 1 0 6H7a3 3 0 0 0 0 6h10" +
+                "M21 19a2 2 0 1 1-4 0a2 2 0 1 1 4 0z",
+        )
+    }
+    val nest by lazy { icon("nest", line = "M2 13h20c-1 5-5 8-10 8S3 18 2 13zM8 13c0-6 2-9 4-9s4 3 4 9") }
+    val trophy by lazy {
+        icon(
+            "trophy",
+            line = "M8 3h8v4a4 4 0 0 1-8 0V3zM8 4H5v2a3 3 0 0 0 3 3M16 4h3v2a3 3 0 0 1-3 3M12 13v5M8 19h8",
+        )
+    }
+    val book by lazy { icon("book", line = "M12 6Q7 3 2 5v14q5-2 10 1q5-3 10-1V5q-5-2-10 1v14") }
     val close by lazy { icon("close", line = "M6 6L18 18M18 6L6 18") }
     val check by lazy { icon("check", line = "M4.5 12.5L10 18L19.5 6.5") }
     val speaker by lazy {

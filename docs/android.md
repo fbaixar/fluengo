@@ -17,6 +17,8 @@ Dependências: Compose e AndroidX, coroutines, kotlinx.serialization e OkHttp (t
 
 Idioma de quem fala → curso → trilha da floresta → lição (os nove tipos de passo) → resultado → trilha. Conta: criar (com código por e-mail), entrar e sair. O gesto de voltar na lição faz o mesmo que o X do site: volta à trilha, e a lição é retomada depois.
 
+Trilha, Ninho, Ranking, Histórias e Menu ficam numa barra embaixo (`ui/Tabs.kt`); na lição ela some. Praticar, dúvidas, perfil, lembrete e o resto saem do Menu ou da lição.
+
 ## Quem decide o quê
 
 | Assunto | Decide | No aplicativo |
