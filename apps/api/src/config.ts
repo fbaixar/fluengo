@@ -19,6 +19,8 @@ export interface ConversationConfig {
   model: string;
   dailyLimit: number;
   ipLimit: number;
+  /** Pedidos à IA por conta em um dia. */
+  accountLimit: number;
   maxTurns: number;
   timeoutMs: number;
 }
@@ -109,6 +111,7 @@ function conversation(env: Env, production: boolean): ConversationConfig {
     model: env.GEMINI_MODEL || 'gemini-3.5-flash-lite',
     dailyLimit: positive(env, 'CONVERSATION_DAILY_LIMIT', 200, 100_000),
     ipLimit: positive(env, 'CONVERSATION_IP_LIMIT', 60, 100_000),
+    accountLimit: positive(env, 'CONVERSATION_ACCOUNT_LIMIT', 60, 100_000),
     maxTurns: positive(env, 'CONVERSATION_MAX_TURNS', 20, conversationPolicy.maxTurns),
     timeoutMs: positive(env, 'CONVERSATION_TIMEOUT_MS', 12_000, 60_000),
   };

@@ -1,0 +1,52 @@
+// Convite para criar conta no lugar do que o visitante não alcança. A regra é de learning
+// (`guestLessonIds`), e o servidor recusa o mesmo que estas telas.
+import { useEffect } from 'react';
+import { Link } from 'react-router';
+import { api } from '../api/client.ts';
+import { useSession } from '../data/session.tsx';
+import { copy } from '../language/messages/invite.ts';
+import { Flui } from '../ui/Flui.tsx';
+import { Page } from '../ui/Page.tsx';
+import { Title } from '../ui/Title.tsx';
+
+const invites = {
+  lesson: () => [copy().licaoTitulo, copy().licaoTexto, copy().voltarTrilha],
+  story: () => [copy().historiaTitulo, copy().historiaTexto, copy().voltarHistorias],
+  review: () => [copy().revisaoTitulo, copy().revisaoTexto, copy().voltarPraticar],
+  call: () => [copy().conversaTitulo, copy().conversaTexto, copy().voltarPraticar],
+} as const;
+
+export function Invite({ to, back }: { to: keyof typeof invites; back: string }) {
+  const [title, text, backLabel] = invites[to]();
+  const { signIn } = useSession();
+  useEffect(() => {
+    // O navegador pode ter perdido a lembrança da conta e guardado a sessão: aí não há convite.
+    let gone = false;
+    api.session().then(
+      ({ user }) => {
+        if (user && !gone) signIn(user);
+      },
+      () => {},
+    );
+    return () => void (gone = true);
+    // Só ao abrir o convite.
+  }, []);
+  return (
+    <Page narrow nav={false}>
+      <Title>{title}</Title>
+      <div className="speech">
+        <Flui pose="acenando" />
+        <div className="bubble">{text}</div>
+      </div>
+      <Link className="btn primary" to="/criar-conta">
+        {copy().criarConta}
+      </Link>
+      <Link className="btn" to="/entrar">
+        {copy().jaTenho}
+      </Link>
+      <Link className="link" to={back}>
+        {backLabel}
+      </Link>
+    </Page>
+  );
+}

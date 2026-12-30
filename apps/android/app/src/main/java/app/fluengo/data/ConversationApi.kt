@@ -1,4 +1,5 @@
-// Chamada com o Flui: o texto vai e volta, e nada fica guardado. As rotas não pedem conta.
+// Chamada com o Flui: o texto vai e volta, e nada fica guardado. Conversar pede conta; saber se o
+// serviço está ligado, não.
 package app.fluengo.data
 
 import app.fluengo.domain.CallMessage
@@ -39,10 +40,10 @@ suspend fun Api.conversationStatus(): ConversationStatus =
 
 suspend fun Api.conversationTurn(request: ConversationRequest): CallTurn = read(
     CallTurn.serializer(),
-    call("POST", "/conversation/turns", write(ConversationRequest.serializer(), request)),
+    call("POST", "/conversation/turns", write(ConversationRequest.serializer(), request), signed = true),
 )
 
 suspend fun Api.conversationSummary(request: ConversationRequest): CallSummary = read(
     CallSummary.serializer(),
-    call("POST", "/conversation/summary", write(ConversationRequest.serializer(), request)),
+    call("POST", "/conversation/summary", write(ConversationRequest.serializer(), request), signed = true),
 )

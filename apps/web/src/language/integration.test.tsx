@@ -366,10 +366,15 @@ describe('WrongAudience em link direto', () => {
 
   it('história com prefixo de curso permitido mas de outro curso não é exibida', async () => {
     localStorage.setItem('fluengo.language', 'pt-BR');
+    // Sem conta, viria o convite antes da história.
+    localStorage.setItem('fluengo.user', 'u1');
     vi.stubGlobal(
       'fetch',
       vi.fn(async (input: RequestInfo | URL) => {
         const url = String(input);
+        if (url.endsWith('/session')) {
+          return json({ user: { id: 'u1', email: 'ana@example.com', role: 'user' } });
+        }
         if (url.endsWith('/api/courses/en')) return json(details.en);
         if (url === '/api/stories/en-story-teste') return json({ story, version });
         return json({ error: { code: 'NOT_FOUND', message: 'x' } }, 404);

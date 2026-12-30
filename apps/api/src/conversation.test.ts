@@ -27,11 +27,17 @@ afterEach(async () => {
   await t?.close();
   t = undefined;
 });
-const up = async (options: TestAppOptions = {}) => (t = await startTestApp(options));
-const turn = (app: TestApp, payload: unknown) =>
-  app.request('POST', '/conversation/turns', { body: payload });
-const summary = (app: TestApp, payload: unknown) =>
-  app.request('POST', '/conversation/summary', { body: payload });
+let cookie: string | undefined;
+/** A API já com alguém dentro: a conversa pede conta. */
+const up = async (options: TestAppOptions = {}) => {
+  t = await startTestApp(options);
+  cookie = (await t.register('ana@example.com')).cookie;
+  return t;
+};
+const turn = (app: TestApp, payload: unknown, who = cookie) =>
+  app.request('POST', '/conversation/turns', { body: payload, cookie: who });
+const summary = (app: TestApp, payload: unknown, who = cookie) =>
+  app.request('POST', '/conversation/summary', { body: payload, cookie: who });
 
 describe('sem chave', () => {
   it('fica desligada: estado diz que não e as rotas respondem indisponível', async () => {
@@ -216,13 +222,21 @@ describe('um turno e o resumo', () => {
   it('os erros da conversa saem em espanhol para quem pede em espanhol', async () => {
     const headers = { 'accept-language': 'es-CO' };
     const off = await up();
-    const unavailable = await off.request('POST', '/conversation/turns', { body: body(), headers });
+    const unavailable = await off.request('POST', '/conversation/turns', {
+      body: body(),
+      cookie,
+      headers,
+    });
     expect(unavailable.body.error.message).toBe(
       'Flui no puede conversar ahora. Inténtalo de nuevo en un momento.',
     );
     await off.close();
     const app = await up({ conversation: fakeProvider() });
-    const refused = await app.request('POST', '/conversation/summary', { body: body(), headers });
+    const refused = await app.request('POST', '/conversation/summary', {
+      body: body(),
+      cookie,
+      headers,
+    });
     expect(refused.body.error.message).toBe('No hay un resumen pendiente para esta llamada.');
   });
 
@@ -287,6 +301,39 @@ describe('limites', () => {
     expect((await turn(app, body(4))).status).toBe(200);
   });
 
+  it('sem conta não conversa nem gasta a IA', async () => {
+    const { app, calls } = await limited({});
+    const install = await app.request('POST', '/device/registration', {
+      body: { client: 'web', appVersion: '1.0.0', locale: 'pt-BR' },
+    });
+    for (const who of ['', install.cookie!]) {
+      for (const reply of [await turn(app, body(), who), await summary(app, body(), who)]) {
+        expect(reply.status).toBe(401);
+        expect(reply.body.error.code).toBe('UNAUTHENTICATED');
+      }
+    }
+    expect(calls.n).toBe(0);
+  });
+
+  it('por conta a cada dia, sem tirar a vez de outra', async () => {
+    const { app } = await limited({ CONVERSATION_ACCOUNT_LIMIT: '2' });
+    const other = (await app.register('bia@example.com')).cookie;
+    await turn(app, body(1));
+    await turn(app, body(2));
+    expect429(await turn(app, body(3)));
+    expect((await turn(app, body(3), other)).status).toBe(200);
+    app.advance(24 * 3600);
+    expect((await turn(app, body(4))).status).toBe(200);
+  });
+
+  it('a chamada de uma conta não é alcançada por outra', async () => {
+    const { app } = await limited({});
+    const other = (await app.register('bia@example.com')).cookie;
+    await turn(app, body(1));
+    expect429(await summary(app, body(1), other));
+    expect((await summary(app, body(1))).status).toBe(200);
+  });
+
   it('por IP a cada hora', async () => {
     const { app } = await limited({
       CONVERSATION_IP_LIMIT: '1',
@@ -295,6 +342,7 @@ describe('limites', () => {
     const from = (ip: string, n: number) =>
       app.request('POST', '/conversation/turns', {
         body: body(n),
+        cookie,
         headers: { 'x-forwarded-for': ip },
       });
     expect((await from('198.51.100.1', 1)).status).toBe(200);

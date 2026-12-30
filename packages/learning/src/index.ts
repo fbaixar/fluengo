@@ -4,6 +4,7 @@ export * from './community.ts';
 export * from './config.ts';
 export * from './flui.ts';
 export * from './grade.ts';
+export * from './guest.ts';
 export * from './name.ts';
 export * from './placement.ts';
 export * from './progress.ts';

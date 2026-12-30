@@ -1,5 +1,7 @@
 import { courseIdSchema, type CourseDetail } from '@fluengo/contracts';
+import { guestLessonIds } from '@fluengo/learning';
 import { Navigate, useParams } from 'react-router';
+import { Invite } from '../account/Invite.tsx';
 import { api, ApiFailure } from '../api/client.ts';
 import { useResource } from '../api/useResource.ts';
 import { useSession } from '../data/session.tsx';
@@ -33,11 +35,20 @@ function LessonContent({ detail, lessonId }: { detail: CourseDetail; lessonId: s
   );
 }
 
+/** Lição do curso, fora das que se faz sem conta. A que não existe segue para o aviso de sempre. */
+const closedToGuest = (detail: CourseDetail, lessonId: string) =>
+  !guestLessonIds(detail).includes(lessonId) &&
+  detail.units.some((unit) => unit.lessons.some((item) => item.id === lessonId));
+
 export function LessonPage() {
+  const { source } = useSession();
   const params = useParams();
   const courseId = courseIdSchema.safeParse(params.courseId).data;
   const lessonId = params.lessonId!;
   const access = useCourseAccess(courseId);
+  if (access.status === 'ready' && !source.signedIn && closedToGuest(access.detail, lessonId)) {
+    return <Invite to="lesson" back={`/curso/${access.detail.course.id}`} />;
+  }
   if (access.status === 'ready') {
     return <LessonContent detail={access.detail} lessonId={lessonId} />;
   }

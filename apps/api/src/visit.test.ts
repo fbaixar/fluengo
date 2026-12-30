@@ -4,6 +4,8 @@ import { join } from 'node:path';
 import { deviceRegistrationResponseSchema, visitHeader } from '@fluengo/contracts';
 import { afterAll, beforeAll, beforeEach, expect, it, vi } from 'vitest';
 import { loadCatalog } from './catalog.ts';
+import { devices, events } from './db/schema.ts';
+import { guestEvents } from './progress/store.ts';
 import { startTestApp, type TestApp } from './testing.ts';
 
 vi.setConfig({ testTimeout: 30_000, hookTimeout: 60_000 });
@@ -153,4 +155,92 @@ it('a marca da visita passada é apagada depois do prazo de inatividade', async 
   t.advance(2 * DAY);
   await t.purge();
   expect(await rows('claimed_visits')).toHaveLength(0);
+});
+
+const courseLessons = (course: 'en' | 'es-CO') =>
+  catalog.course(course)!.body.units.flatMap((unit) => unit.lessons.map(({ id }) => id));
+const lessonDone = (id: string) => ({
+  ...done(),
+  lessonId: id,
+  lessonVersion: catalog.lesson(id)!.body.version,
+});
+
+it('sem conta, só as duas primeiras lições de cada curso contam', async () => {
+  const { install, visit } = await open();
+  for (const course of ['en', 'es-CO'] as const) {
+    const [first, second, third] = courseLessons(course);
+    expect((await asGuest(install, visit, lessonDone(first!))).status).toBe(200);
+    expect((await asGuest(install, visit, lessonDone(second!))).status).toBe(200);
+    expect(code(await asGuest(install, visit, lessonDone(third!)))).toEqual([
+      403,
+      'ACCOUNT_REQUIRED',
+    ]);
+  }
+  expect(await guestXp(install)).toBe(80);
+});
+
+it('no lote do visitante, a recusa de uma lição não perde as outras, e a conta aceita tudo', async () => {
+  await account('ana@example.com');
+  const { install, visit } = await open();
+  const [first, , third] = courseLessons('en');
+  const story = {
+    kind: 'story',
+    eventId: randomUUID(),
+    course: 'en',
+    storyId: catalog.stories('en')!.body.stories[0]!.id,
+    occurredAt: new Date().toISOString(),
+  };
+  const lessons = [first!, third!].map((id) => ({ kind: 'lessonCompleted', ...lessonDone(id) }));
+  const sync = (extra: object, cookie: string, headers: Record<string, string>) =>
+    t.request('POST', '/progress/sync', {
+      body: { ...extra, events: [...lessons, story] },
+      cookie,
+      headers,
+    });
+  const refused = await sync({}, install, guest(visit));
+  expect(
+    refused.body.results.map((r: { status: string; code?: string }) => r.code ?? r.status),
+  ).toEqual(['applied', 'ACCOUNT_REQUIRED', 'ACCOUNT_REQUIRED']);
+  // O que ficou no aparelho sobe com a conta, mesmo além das lições abertas.
+  const ana = await enter('ana@example.com', install);
+  const id = (await t.request('GET', '/session', { cookie: ana })).body.user.id as string;
+  const accepted = await sync({ guest: true }, ana, {
+    'x-fluengo-expected-user': id,
+    [visitHeader]: visit!,
+  });
+  expect(accepted.body.results.map((r: { status: string }) => r.status)).toEqual([
+    'duplicate',
+    'applied',
+    'applied',
+  ]);
+});
+
+it('revisão e história pedem conta; o nome do filhote, não', async () => {
+  const { install, visit } = await open();
+  const send = (method: string, path: string, body: object) =>
+    t.request(method, path, { body, cookie: install, headers: guest(visit) });
+  const base = () => ({ eventId: randomUUID(), occurredAt: new Date().toISOString() });
+  const review = await send('POST', '/review/answers', { ...base(), itemId: 'hello', text: 'x' });
+  expect(code(review)).toEqual([403, 'ACCOUNT_REQUIRED']);
+  await asGuest(install, visit);
+  expect((await send('PUT', '/flui/name', { ...base(), name: 'Bia' })).status).toBe(200);
+});
+
+it('o visitante para no teto dele, e o que já foi para uma conta não ocupa lugar', async () => {
+  await account('ana@example.com');
+  const { install, visit } = await open();
+  expect((await asGuest(install, visit)).status).toBe(200);
+  const [device] = await t.db.orm.select().from(devices);
+  await t.db.orm.insert(events).values(
+    Array.from({ length: guestEvents - 1 }, () => ({
+      userId: device!.guestId,
+      eventId: randomUUID(),
+      kind: 'answer',
+      recordedAt: new Date(),
+    })),
+  );
+  expect(code(await asGuest(install, visit))).toEqual([403, 'ACCOUNT_REQUIRED']);
+  await leave(await enter('ana@example.com', install));
+  const next = await open(install);
+  expect((await asGuest(install, next.visit)).status).toBe(200);
 });

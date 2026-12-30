@@ -25,6 +25,8 @@ const refuse = (...message: Message) => new HttpError('RATE_LIMITED', { message 
 export function createLimits(config: ConversationConfig, now: () => Date) {
   const calls = new Map<string, Call>();
   const ips = new Map<string, { since: number; count: number }>();
+  /** Pedidos de cada conta hoje. */
+  const accounts = new Map<string, number>();
   let day = '';
   let today = 0;
 
@@ -38,12 +40,16 @@ export function createLimits(config: ConversationConfig, now: () => Date) {
   }
 
   /** Reserva um pedido à IA; `done(ok)` libera a chamada. */
-  function reserve(kind: Kind, callId: string, ip: string) {
+  function reserve(kind: Kind, callId: string, who: { ip: string; account: string }) {
+    const { ip, account } = who;
     const time = now().getTime();
     for (const [id, call] of calls) if (time - call.started > forgetMs) calls.delete(id);
     for (const [id, window] of ips) if (time - window.since >= hourMs) ips.delete(id);
     const date = now().toISOString().slice(0, 10);
-    if (date !== day) [day, today] = [date, 0];
+    if (date !== day) {
+      [day, today] = [date, 0];
+      accounts.clear();
+    }
 
     const known = calls.get(callId);
     const call = known ?? {
@@ -71,6 +77,12 @@ export function createLimits(config: ConversationConfig, now: () => Date) {
         'O Flui já conversou muito hoje. Volte amanhã.',
         'Flui ya conversó mucho hoy. Vuelve mañana.',
       );
+    const mine = accounts.get(account) ?? 0;
+    if (mine >= config.accountLimit)
+      throw refuse(
+        'Você já conversou bastante hoje. Volte amanhã.',
+        'Ya conversaste bastante hoy. Vuelve mañana.',
+      );
     const window = ips.get(ip) ?? { since: time, count: 0 };
     if (window.count >= config.ipLimit)
       throw refuse(
@@ -79,6 +91,7 @@ export function createLimits(config: ConversationConfig, now: () => Date) {
       );
 
     today++;
+    accounts.set(account, mine + 1);
     window.count++;
     ips.set(ip, window);
     if (kind === 'turn') call.turns++;

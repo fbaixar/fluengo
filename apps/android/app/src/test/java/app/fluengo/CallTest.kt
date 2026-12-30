@@ -475,7 +475,7 @@ class CallTest {
     )
 
     @Test
-    fun rotasDaChamadaNaoLevamACredencial() = runBlocking {
+    fun rotasDaChamadaLevamAContaDeQuemLigou() = runBlocking {
         val requests = mutableListOf<HttpRequest>()
         val request = ConversationRequest("c1", "en", listOf(CallMessage("student", "hi")))
         val turn = api(requests) {
@@ -490,13 +490,15 @@ class CallTest {
         }.conversationSummary(request)
         assertEquals("b", summary.corrections[0].better)
         assertEquals(listOf("/conversation/turns", "/conversation/summary"), requests.map { it.url.removePrefix("https://api.test") })
-        assertTrue(requests.none { it.headers.containsKey("Authorization") })
+        assertTrue(requests.all { it.headers["Authorization"] == "Bearer segredo" })
         assertEquals("""{"callId":"c1","course":"en","messages":[{"from":"student","text":"hi"}]}""", requests[0].body)
     }
 
     @Test
     fun servicoComDefeitoContaComoDesligadoEFaltaDeRedeNao() = runBlocking {
-        assertTrue(api { HttpResponse(200, """{"enabled":true,"maxTurns":20,"maxSeconds":300}""") }.conversationStatus().enabled)
+        val status = mutableListOf<HttpRequest>()
+        assertTrue(api(status) { HttpResponse(200, """{"enabled":true,"maxTurns":20,"maxSeconds":300}""") }.conversationStatus().enabled)
+        assertFalse(status.single().headers.containsKey("Authorization"))
         assertFalse(api { HttpResponse(503, "") }.conversationStatus().enabled)
         val offline = runCatching { api { throw IOException("sem rede") }.conversationStatus() }.exceptionOrNull()
         assertEquals(ApiException.Kind.OFFLINE, (offline as ApiException).kind)
