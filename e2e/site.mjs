@@ -312,7 +312,7 @@ test('voz', async ({ p, es, mail }) => {
     await r.continue();
   });
   try {
-    await click(p, /Entendi, ligar|Entendido, llamar/);
+    await click(p, /Autorizar e ligar|Autorizar y llamar/);
     await expect.poll(() => count, { timeout: 14000 }).toBe(2);
     await visible(p, /Flui está pensando/);
     await visible(p, /Hello <b>world<\/b>/);
@@ -403,6 +403,8 @@ test('axe', async ({ p, es, course, mail }) => {
     '/praticar/revisao',
     '/perfil',
     '/perfil/privacidade',
+    '/privacidade',
+    '/termos',
     '/historias',
     '/historias/' + course + '-story-good-night-samira',
     '/ninho',
@@ -553,7 +555,7 @@ test('limite', async ({ p, es, mail }) => {
   await start(p, es);
   await register(p, mail, 'limite@example.invalid', randomUUID());
   await p.goto('/conversa');
-  await click(p, /Entendi, ligar|Entendido, llamar/);
+  await click(p, /Autorizar e ligar|Autorizar y llamar/);
   await visible(p, /5:00|4:59/);
   await p.clock.fastForward(301000);
   await visible(p, es ? 'Se acabaron los cinco minutos.' : 'Os cinco minutos acabaram.');

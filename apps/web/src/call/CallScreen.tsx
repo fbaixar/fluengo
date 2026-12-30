@@ -17,6 +17,8 @@ export function CallScreen({ course }: { course: Course }) {
   const [status, setStatus] = useState<ConversationStatus>();
   const [current, setCurrent] = useState<{ call: Call; callId: string }>();
   const active = useRef<Call>(undefined);
+  /** Quando voltou do resumo para o aviso; 0 na primeira vez. */
+  const [returned, setReturned] = useState(0);
 
   const online = useOnline();
   const [warning, setWarning] = useState('');
@@ -26,13 +28,22 @@ export function CallScreen({ course }: { course: Course }) {
   useEffect(() => {
     if (!online) return;
     let gone = false;
+    setWarning('');
     setStatus(undefined);
     void conversation.status().then((found) => !gone && setStatus(found));
     return () => void (gone = true);
   }, [online]);
 
-  /** Vale para a primeira chamada e para ligar de novo: confere antes de abrir voz e microfone. */
+  /** Cada chamada pede a própria autorização: ligar de novo volta ao aviso. */
+  function again() {
+    setCurrent(undefined);
+    setReturned(Date.now());
+  }
+
+  /** Confere antes de abrir voz e microfone. */
   function connect() {
+    // O segundo toque de um toque duplo em Ligar de novo não autoriza nada.
+    if (Date.now() - returned < 600) return;
     // Clique duplo: a chamada em andamento vale.
     const running = active.current?.state().phase;
     if (running && running !== 'ended') return;
@@ -47,7 +58,7 @@ export function CallScreen({ course }: { course: Course }) {
   }
 
   if (current) {
-    return <Running {...current} course={course.id} again={connect} warning={warning} />;
+    return <Running {...current} course={course.id} again={again} />;
   }
   if (!online) {
     return (
@@ -74,7 +85,7 @@ export function CallScreen({ course }: { course: Course }) {
   }
   return (
     <div className="call-intro">
-      <Title>
+      <Title focus={returned > 0}>
         {copy().conversarTitulo} <small>{copy().teste}</small>
       </Title>
       <img src={acenando} alt="" />
@@ -86,8 +97,12 @@ export function CallScreen({ course }: { course: Course }) {
         <li>{copy().avisoDadosPessoais}</li>
         <li>{copy().avisoIdade}</li>
       </ul>
+      <p>
+        <strong>{copy().autorizacao}</strong>
+      </p>
+      {warning && <p role="alert">{warning}</p>}
       <button type="button" className="btn primary" onClick={connect}>
-        {copy().entendiLigar}
+        {copy().autorizarLigar}
       </button>
       <Link className="link" to="/praticar">
         {copy().agoraNao}
@@ -101,13 +116,11 @@ function Running({
   callId,
   course,
   again,
-  warning,
 }: {
   call: Call;
   callId: string;
   course: CourseId;
   again(): void;
-  warning: string;
 }) {
   const state = useSyncExternalStore(call.subscribe, call.state);
   if (state.phase !== 'ended') return <CallView key={callId} call={call} />;
@@ -119,7 +132,6 @@ function Running({
       messages={call.messages()}
       reason={state.endReason!}
       again={again}
-      warning={warning}
     />
   );
 }

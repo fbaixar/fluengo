@@ -14,10 +14,12 @@ const pt = {
   antesDeLigar: 'Antes de ligar',
   avisoTranscricao: 'O navegador pode enviar a sua voz a um servidor para transcrever.',
   avisoGoogle:
-    'O texto vai para a IA do Google, que pode usá-lo para melhorar os produtos dela. Pessoas podem revisar o que foi enviado.',
+    'O texto vai para a IA do Google, nos Estados Unidos e em outros países. O Google pode usá-lo para melhorar os produtos dele, e pessoas podem revisar o que foi enviado.',
   avisoDadosPessoais: 'Não diga nem escreva dados pessoais.',
   avisoIdade: 'Só para maiores de 18 anos, como pedem os termos da IA.',
-  entendiLigar: 'Entendi, ligar',
+  autorizacao:
+    'Ao tocar em “Autorizar e ligar”, você autoriza o envio do texto da conversa, dos idiomas e dos níveis do curso ao Google, nos Estados Unidos e em outros países, para esta chamada e para gerar o resumo depois dela. Se não autorizar, o resto do Fluengo continua funcionando.',
+  autorizarLigar: 'Autorizar e ligar',
   agoraNao: 'Agora não',
   chamando: 'Chamando…',
   fluiFalando: 'O Flui está falando',
@@ -82,10 +84,12 @@ const es: typeof pt = {
   antesDeLigar: 'Antes de llamar',
   avisoTranscricao: 'El navegador puede enviar tu voz a un servidor para transcribirla.',
   avisoGoogle:
-    'El texto va a la IA de Google, que puede usarlo para mejorar sus productos. Personas pueden revisar lo enviado.',
+    'El texto va a la IA de Google, en Estados Unidos y en otros países. Google puede usarlo para mejorar sus productos, y personas pueden revisar lo enviado.',
   avisoDadosPessoais: 'No digas ni escribas datos personales.',
   avisoIdade: 'Solo para mayores de 18 años, como piden los términos de la IA.',
-  entendiLigar: 'Entendido, llamar',
+  autorizacao:
+    'Al tocar “Autorizar y llamar”, autorizas el envío del texto de la conversación, los idiomas y los niveles del curso a Google, en Estados Unidos y en otros países, para esta llamada y para generar el resumen después. Si no lo autorizas, el resto de Fluengo sigue funcionando.',
+  autorizarLigar: 'Autorizar y llamar',
   agoraNao: 'Ahora no',
   chamando: 'Llamando…',
   fluiFalando: 'Flui está hablando',
