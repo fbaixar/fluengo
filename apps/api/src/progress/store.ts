@@ -628,13 +628,14 @@ export function createProgress(db: Orm, catalog: Catalog, now: () => Date) {
         const ordered = items
           .flatMap((event, index) => (event ? [{ event, index }] : []))
           .sort((a, b) => Date.parse(a.event.occurredAt) - Date.parse(b.event.occurredAt));
-        let commands = 0;
+        const commands = new Set<string>();
         for (const [position, { event, index }] of ordered.entries()) {
           // Um lote pesado não segura os pedidos das outras pessoas.
           if (isCommand(event) || position % eventsPerTurn === 0) await new Promise(setImmediate);
           try {
-            const known = person.seen.has(event.eventId.toLowerCase());
-            if (isCommand(event) && !known && ++commands > commandsPerBatch) {
+            const id = event.eventId.toLowerCase();
+            if (isCommand(event) && !person.seen.has(id)) commands.add(id);
+            if (commands.size > commandsPerBatch && commands.has(id)) {
               throw new HttpError('RATE_LIMITED');
             }
             results[index] = await apply(person, event, keepName);
