@@ -117,7 +117,10 @@ const rowsPerInsert = 500;
  * muito longo fica abaixo da metade disto.
  */
 export const eventsPerDay = 5000;
-/** Loja, comida, roupa e nome num lote: cada um refaz as contas do livro inteiro. */
+/**
+ * Loja, comida, roupa e nome num lote: cada um refaz as contas do livro inteiro. O site e o app
+ * mandam comando um a um, fora do lote; só quem chama a API na mão chega aqui.
+ */
 export const commandsPerBatch = 50;
 const isCommand = (event: SyncEvent) => ['buy', 'feed', 'wear', 'name'].includes(event.kind);
 
@@ -195,9 +198,16 @@ export function createProgress(db: Orm, catalog: Catalog, now: () => Date) {
     return person;
   }
 
-  /** Recusa o pedido inteiro, sem gravar: o aparelho guarda os eventos e tenta depois. */
-  function checkRoom(person: Person) {
-    if (person.recent >= eventsPerDay) throw new HttpError('RATE_LIMITED', { retryAfter: 3600 });
+  /**
+   * Recusa o pedido inteiro, sem gravar: o aparelho guarda os eventos e tenta depois. O que já
+   * está gravado não ocupa lugar, e o reenvio dele é confirmado mesmo no teto.
+   */
+  function checkRoom(person: Person, sent: readonly (SyncEvent | undefined)[]) {
+    const ids = new Set(sent.flatMap((event) => (event ? [event.eventId.toLowerCase()] : [])));
+    const fresh = [...ids].filter((id) => !person.seen.has(id)).length;
+    if (fresh > 0 && person.recent + fresh > eventsPerDay) {
+      throw new HttpError('RATE_LIMITED', { retryAfter: 3600 });
+    }
   }
 
   function remember(person: Person, entry: LedgerEntry, timeZone: string | null) {
@@ -591,7 +601,7 @@ export function createProgress(db: Orm, catalog: Catalog, now: () => Date) {
     one(userId: string, visit: Visit, event: SyncEvent, locale: LearnerLocale = 'pt-BR') {
       return locked(userId, visit, async (tx) => {
         const person = await load(tx, userId);
-        checkRoom(person);
+        checkRoom(person, [event]);
         const outcome = await apply(person, event, false);
         return { ...outcome, flui: fluiState(person.ledger, learningConfig, locale) };
       });
@@ -610,7 +620,7 @@ export function createProgress(db: Orm, catalog: Catalog, now: () => Date) {
       return locked(userId, visit, async (tx) => {
         if (options.timeZone !== undefined) await setTimeZone(tx, userId, options.timeZone);
         const person = await load(tx, userId);
-        checkRoom(person);
+        checkRoom(person, items);
         const keepName = options.guest === true && fluiState(person.ledger).name !== null;
         const results: (Outcome | HttpError)[] = items.map(
           () => new HttpError('VALIDATION_FAILED'),
@@ -623,7 +633,8 @@ export function createProgress(db: Orm, catalog: Catalog, now: () => Date) {
           // Um lote pesado não segura os pedidos das outras pessoas.
           if (isCommand(event) || position % eventsPerTurn === 0) await new Promise(setImmediate);
           try {
-            if (isCommand(event) && ++commands > commandsPerBatch) {
+            const known = person.seen.has(event.eventId.toLowerCase());
+            if (isCommand(event) && !known && ++commands > commandsPerBatch) {
               throw new HttpError('RATE_LIMITED');
             }
             results[index] = await apply(person, event, keepName);

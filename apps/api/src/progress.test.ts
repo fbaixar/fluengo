@@ -659,7 +659,10 @@ describe('ninguém enche o banco nem ocupa a API sozinho', () => {
 
   it('para no teto do dia sem perder o evento e volta no dia seguinte', async () => {
     const recordedAt = new Date();
-    const full = Array.from({ length: eventsPerDay }, () => ({
+    const saved = done(first);
+    expect((await post('/progress/lessons', saved)).status).toBe(200);
+    // Sobra um lugar: um cabe, dois não.
+    const full = Array.from({ length: eventsPerDay - 2 }, () => ({
       userId: owner,
       eventId: randomUUID(),
       kind: 'answer',
@@ -670,16 +673,24 @@ describe('ninguém enche o banco nem ocupa a API sozinho', () => {
     }
     const late = done(first);
     const headers = { 'x-fluengo-expected-user': owner };
-    const send = () =>
+    const send = (...lessons: object[]) =>
       t.request('POST', '/progress/sync', {
-        body: { events: [{ kind: 'lessonCompleted', ...late }] },
+        body: { events: lessons.map((lesson) => ({ kind: 'lessonCompleted', ...lesson })) },
         cookie,
         headers,
       });
-    expect(code(await send())).toEqual([429, 'RATE_LIMITED']);
+    const status = async (...lessons: object[]) =>
+      syncResponseSchema
+        .parse((await send(...lessons)).body)
+        .results.map((result) => result.status);
+    expect(code(await send(late, done(first)))).toEqual([429, 'RATE_LIMITED']);
+    expect(await status(saved, done(first))).toEqual(['duplicate', 'applied']);
+    // No teto, o reenvio do que já foi gravado ainda é confirmado.
+    expect(await status(saved)).toEqual(['duplicate']);
+    expect(code(await send(late))).toEqual([429, 'RATE_LIMITED']);
     expect(code(await post('/progress/lessons', late))).toEqual([429, 'RATE_LIMITED']);
     t.advance(DAY + 60);
-    expect(syncResponseSchema.parse((await send()).body).results[0]!.status).toBe('applied');
+    expect(await status(late)).toEqual(['applied']);
   });
 
   it('limita as leituras de uma pessoa sem atingir outra', async () => {

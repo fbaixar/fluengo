@@ -387,7 +387,20 @@ Suba com os dois arquivos (use os dois também em todos os outros comandos deste
 
 ```sh
 docker compose -f infra/compose.yml -f infra/compose.proxy.yml up -d --build
-docker network connect fluengo_borda NOME-DO-CADDY-DE-FORA
+```
+
+No `docker-compose` do outro sistema, ligue **só o Caddy dele** à rede do Fluengo e suba de novo
+(ligar à mão, com `docker network connect`, se perde quando o contêiner é recriado):
+
+```yaml
+services:
+  caddy:
+    networks:
+      - fluengo_borda # acrescente às redes que ele já tem
+
+networks:
+  fluengo_borda:
+    external: true
 ```
 
 No Caddyfile do outro sistema, acrescente e recarregue:
