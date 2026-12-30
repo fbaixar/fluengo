@@ -23,7 +23,8 @@ android {
         applicationId = "app.fluengo"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
+        // O Android só atualiza para um número igual ou maior. No CI é o número da execução.
+        versionCode = providers.environmentVariable("FLUENGO_VERSION_CODE").orNull?.toInt() ?: 1
         versionName = "0.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -34,7 +35,8 @@ android {
             manifestPlaceholders["cleartext"] = "true"
         }
         release {
-            // Só HTTPS. A chave é a de depuração: publicar na loja fica para outra parte.
+            // Só HTTPS. Aqui a chave é a de depuração; na `main`, o CI troca a do APK de teste pela
+            // fixa (ci/assinar.sh). Publicar na loja fica para outra parte.
             val url = apiUrl.ifEmpty { "https://api.invalid" }
             buildConfigField("String", "API_URL", quoted(url))
             manifestPlaceholders["cleartext"] = "false"

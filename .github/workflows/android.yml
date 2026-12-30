@@ -64,6 +64,8 @@ jobs:
       # Nenhum endereço de servidor entra aqui: a versão de teste pede no aparelho.
       - name: APKs otimizados (teste e publicação)
         run: gradle -p apps/android --no-daemon :app:assemblePrevia :app:assembleRelease
+        env:
+          FLUENGO_VERSION_CODE: ${{ github.run_number }}
       - name: A tela do servidor só existe na versão de teste
         run: |
           out=apps/android/app/build/outputs/apk
@@ -81,9 +83,27 @@ jobs:
           size=$(stat -c %s apps/android/app/build/outputs/apk/previa/app-previa.apk)
           echo "APK de teste: $size bytes" | tee -a "$GITHUB_STEP_SUMMARY"
           test "$size" -lt 6000000
+      # Com uma chave descartável: a fixa só existe no trabalho `assinar`, na `main`.
+      - name: O script de assinatura aceita a chave certa e recusa outra
+        run: |
+          dir="$RUNNER_TEMP/assinatura"
+          mkdir -p "$dir"
+          cp apps/android/app/build/outputs/apk/previa/app-previa.apk "$dir/app.apk"
+          export ASSINATURA_SENHA=descartavel
+          keytool -genkeypair -keystore "$dir/chave.p12" -storetype PKCS12 -alias fluengo -keyalg RSA \
+            -keysize 2048 -dname CN=Teste -storepass "$ASSINATURA_SENHA"
+          ASSINATURA_P12=$(base64 -w0 "$dir/chave.p12")
+          export ASSINATURA_P12
+          keytool -exportcert -keystore "$dir/chave.p12" -storepass "$ASSINATURA_SENHA" -alias fluengo |
+            sha256sum | cut -d ' ' -f 1 >"$dir/certo.txt"
+          before=$(sha256sum "$dir/app.apk")
+          if sh apps/android/ci/assinar.sh "$dir/app.apk" apps/android/ci/certificado-sha256.txt; then exit 1; fi
+          test "$before" = "$(sha256sum "$dir/app.apk")"
+          sh apps/android/ci/assinar.sh "$dir/app.apk" "$dir/certo.txt"
+          test "$before" != "$(sha256sum "$dir/app.apk")"
       - uses: actions/upload-artifact@v7
         with:
-          name: fluengo-apk
+          name: fluengo-apk-chave-descartavel
           path: apps/android/app/build/outputs/apk/previa/app-previa.apk
           if-no-files-found: error
           retention-days: 5
@@ -92,6 +112,33 @@ jobs:
         with:
           name: relatorios-unidade
           path: apps/android/app/build/reports/
+          retention-days: 5
+
+  # Só na `main` e separado da compilação: nenhuma dependência do npm ou do Gradle roda perto da chave.
+  assinar:
+    needs: apk
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: assinatura
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: fluengo-apk-chave-descartavel
+          path: apk
+      - name: Assina com a chave fixa
+        run: sh apps/android/ci/assinar.sh apk/app-previa.apk apps/android/ci/certificado-sha256.txt
+        env:
+          ASSINATURA_P12: ${{ secrets.ASSINATURA_P12 }}
+          ASSINATURA_SENHA: ${{ secrets.ASSINATURA_SENHA }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: fluengo-apk
+          path: apk/app-previa.apk
+          if-no-files-found: error
           retention-days: 5
 
   # Testes de tela com capturas e medidas. Números de emulador só servem para comparar versões.
