@@ -634,9 +634,9 @@ export function createProgress(db: Orm, catalog: Catalog, now: () => Date) {
           if (isCommand(event) || position % eventsPerTurn === 0) await new Promise(setImmediate);
           try {
             const id = event.eventId.toLowerCase();
-            if (isCommand(event) && !person.seen.has(id)) commands.add(id);
-            if (commands.size > commandsPerBatch && commands.has(id)) {
-              throw new HttpError('RATE_LIMITED');
+            if (isCommand(event) && !person.seen.has(id) && !commands.has(id)) {
+              if (commands.size >= commandsPerBatch) throw new HttpError('RATE_LIMITED');
+              commands.add(id);
             }
             results[index] = await apply(person, event, keepName);
           } catch (error) {
