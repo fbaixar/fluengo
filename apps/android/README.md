@@ -20,7 +20,7 @@ O `fluengo-apk` instala por cima de outro `fluengo-apk` igual ou mais antigo, se
 
 ## Assinatura
 
-O trabalho `assinar` troca a assinatura com `ci/assinar.sh` e só entrega o APK se o certificado for o de `ci/certificado-sha256.txt`. A chave fica nos segredos `ASSINATURA_P12` (PKCS12 em base64, apelido `fluengo`) e `ASSINATURA_SENHA` do ambiente `assinatura` do GitHub, liberado só para a `main`. Os segredos não podem ser lidos de volta: quem mantém o projeto precisa guardar uma cópia da chave e da senha fora do GitHub. Sem ela, quem já instalou não consegue mais atualizar.
+O trabalho `assinar` troca a assinatura com `ci/assinar.sh` e só entrega o APK se o certificado for o de `ci/certificado-sha256.txt`. A chave fica nos segredos `ASSINATURA_P12` (PKCS12 em base64, apelido `fluengo`) e `ASSINATURA_SENHA` do ambiente `assinatura` do GitHub, liberado só para a `main`. Os segredos não podem ser lidos de volta: quem mantém o projeto precisa guardar uma cópia da chave e da senha fora do GitHub. Se a chave se perder nos dois lugares, quem já instalou não consegue mais atualizar.
 
 O número da versão (`versionCode`) é o da execução do workflow. A Play Store pede um pacote AAB, que ainda não é gerado.
 
