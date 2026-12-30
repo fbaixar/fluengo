@@ -314,14 +314,15 @@ export function createQuestions(
         if (question.userId !== userId) throw new HttpError('FORBIDDEN');
         if (found.userId === userId) throw new HttpError('FORBIDDEN');
 
-        // Ordem fixa: primeiro a pessoa que ajudou, depois a resposta. Não trava quem pergunta,
-        // para dois pedidos cruzados não ficarem um esperando o outro.
-        const [helper] = await tx
+        // Ordem fixa: as duas pessoas, pelo id, e depois a resposta. A marca aponta para as duas, e
+        // gravá-la espera por quem perguntou: sem a ordem, dois pedidos cruzados se travariam.
+        const people = await tx
           .select({ id: users.id })
           .from(users)
-          .where(eq(users.id, found.userId))
+          .where(inArray(users.id, [userId, found.userId]))
+          .orderBy(asc(users.id))
           .for('update');
-        if (!helper) throw new HttpError('NOT_FOUND');
+        if (people.length < 2) throw new HttpError('NOT_FOUND');
         const [answer] = await tx.select().from(posts).where(eq(posts.id, answerId)).for('update');
         if (!answer || !visibleToRow(answer, userId)) throw new HttpError('NOT_FOUND');
         if (answer.helpedAt !== null) return loadAnswer(tx, answerId, userId, locale);
