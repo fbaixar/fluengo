@@ -331,7 +331,7 @@ export function AccountPage() {
         />
       ) : (
         <DeleteAccount
-          onDelete={api.deleteAccount}
+          onDelete={(body) => api.deleteAccount(body, source.owner)}
           onDeleted={() => leave(() => deleted(source.owner))}
         />
       )}

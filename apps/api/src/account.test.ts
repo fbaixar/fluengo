@@ -352,6 +352,18 @@ describe('dados da pessoa', () => {
     expectError(await t.request('GET', '/account/export'), 401, 'UNAUTHENTICATED');
   });
 
+  it('não exclui se a sessão já é de outra conta, mesmo com a senha igual', async () => {
+    const mine = await t.register(ana);
+    const other = await t.register(bia);
+    const reply = await t.request('DELETE', '/account', {
+      cookie: other.cookie,
+      headers: { 'x-fluengo-expected-user': mine.body.user.id as string },
+      body: { password },
+    });
+    expectError(reply, 409, 'ACCOUNT_CHANGED');
+    expect((await login(bia)).status).toBe(200);
+  });
+
   it('excluir apaga conta, sessões, códigos e contadores', async () => {
     const mine = await t.register(ana);
     const app = await login(ana, password, 'android');

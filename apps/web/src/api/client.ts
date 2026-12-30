@@ -187,7 +187,8 @@ export function createApi(
     changePassword: (body: { currentPassword: string; newPassword: string }) =>
       call(r.changePassword, { body }),
     exportAccount: () => call(r.exportAccount),
-    deleteAccount: (body: { password: string }) => call(r.deleteAccount, { body }),
+    deleteAccount: (body: { password: string }, owner: string) =>
+      call(r.deleteAccount, { body, owner }),
 
     progress: (course: CourseId) => call(r.progress, { query: { course }, progress: true }),
     progressSummary: () => call(r.progressSummary, { progress: true }),

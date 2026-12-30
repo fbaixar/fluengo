@@ -245,6 +245,8 @@ export function accountRoutes(
 
   app.delete(apiRoutes.deleteAccount.path, async (request, reply) => {
     const { user } = await authenticated(request);
+    // O cookie pode ter mudado de conta em outra aba: só sai a que a tela mostrava.
+    checkExpectedUser(request, user.id);
     const body = parseBody(apiRoutes.deleteAccount.request, request.body);
     await store.limit('password', { ip: request.ip }, user.email);
     await store.deleteAccount(user, body.password);
