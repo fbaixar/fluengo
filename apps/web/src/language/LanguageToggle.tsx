@@ -15,8 +15,9 @@ export function LanguageToggle() {
   const navigate = useNavigate();
 
   const change = (next: LearnerLocale) => {
-    if (next === locale) return;
+    // Tocar no idioma atual também é escolher: a detecção pelo país não passa por cima.
     setLocale(next);
+    if (next === locale) return;
     // O curso aberto é de outro público; nas telas de conta e nos textos legais, fica onde está.
     if (!isAccountRoute(pathname)) void navigate('/idiomas');
   };
