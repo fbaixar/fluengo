@@ -17,7 +17,7 @@ it('troca o idioma com um toque', () => {
       <LanguageToggle />
     </MemoryRouter>,
   );
-  fireEvent.click(screen.getByRole('button', { name: 'Español' }));
+  fireEvent.click(screen.getByRole('button', { name: 'ES, Español' }));
   expect(readStoredLanguage()).toBe('es-CO');
 });
 

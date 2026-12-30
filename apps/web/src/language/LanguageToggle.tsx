@@ -29,7 +29,9 @@ export function LanguageToggle() {
           key={option.locale}
           type="button"
           lang={option.locale}
-          aria-label={option.name}
+          // O nome para o leitor de tela precisa conter o texto visível.
+          aria-label={`${option.short}, ${option.name}`}
+          title={option.name}
           aria-pressed={option.locale === locale}
           onClick={() => change(option.locale)}
         >
