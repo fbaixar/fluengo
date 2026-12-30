@@ -156,6 +156,7 @@ internal class CallModel(
             if (ended) summarize()
         }
         call = next
+        next.hidden(background || offline)
         next.start()
     }
 

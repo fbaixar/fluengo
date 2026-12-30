@@ -308,6 +308,51 @@ class CallTest {
     }
 
     @Test
+    fun ligarSemRedeOuEmSegundoPlanoNaoFalaNemOuve() {
+        val device = FakeDevice()
+        val call = call(device)
+        call.hidden(true)
+        call.start()
+        assertEquals(CallPhase.PAUSED, call.state.phase)
+        assertTrue(device.spoken.isEmpty() && device.mics.isEmpty())
+        call.hidden(false)
+        call.resume()
+        assertEquals(CallPhase.LISTENING, call.state.phase)
+    }
+
+    @Test
+    fun maisDevagarEmPausaNaoReabreOMicrofone() {
+        val device = FakeDevice()
+        val call = open(device)
+        call.hidden(true)
+        call.hidden(false)
+        call.toggleSlow()
+        assertTrue(call.state.slow)
+        assertEquals(CallPhase.PAUSED, call.state.phase)
+        assertEquals(1, device.spoken.size)
+        assertEquals(1, device.mics.size)
+    }
+
+    @Test
+    fun ultimaRespostaEmPausaEncerraAoRetomar() {
+        for (interrupted in listOf(false, true)) {
+            for (go in listOf(FluiCall::resume, FluiCall::write)) {
+                val device = FakeDevice()
+                val call = open(device)
+                device.mics[0].heard("bye")
+                if (!interrupted) call.hidden(true)
+                device.answer(turnsLeft = 0)
+                call.hidden(true)
+                call.hidden(false)
+                assertEquals(CallPhase.PAUSED, call.state.phase)
+                go(call)
+                assertEquals(CallEnd.TURNS, call.state.end)
+                assertEquals(1, device.sent.size)
+            }
+        }
+    }
+
+    @Test
     fun falhaEsperaUmToqueERepeteOMesmoTexto() {
         for (notice in listOf(CallNotice.OFFLINE, CallNotice.LIMIT, CallNotice.UNAVAILABLE)) {
             val device = FakeDevice()

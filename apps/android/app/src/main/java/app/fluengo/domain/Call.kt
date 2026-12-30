@@ -129,6 +129,8 @@ class FluiCall(
         quiet()
         if (over()) return
         if (away) return pause(CallNotice.BACKGROUND)
+        // A última resposta chegou em pausa: o servidor não aceita mais nenhuma fala.
+        if (turnsLeft <= 0) return end(CallEnd.TURNS)
         if (typing) return set(state.copy(phase = CallPhase.TYPING))
         if (state.muted) return pause(null)
         val current = generation
@@ -280,6 +282,11 @@ class FluiCall(
         history += CallMessage(FLUI, greeting.text)
         set(state.copy(phase = CallPhase.CALLING, notice = noMic))
         tick()
+        // A rede caiu, ou a tela sumiu, enquanto a permissão era pedida.
+        if (away) {
+            set(state.copy(caption = greeting))
+            return pause(CallNotice.BACKGROUND)
+        }
         say(greeting, ::openTurn)
     }
 
@@ -325,9 +332,9 @@ class FluiCall(
     fun toggleSlow() {
         if (over() || state.phase == CallPhase.IDLE) return
         set(state.copy(slow = !state.slow))
-        // Ligou: repete a última fala, se não houver pedido no ar nem frase por enviar.
+        // Ligou: repete a última fala. Em pausa, não: só um toque para falar reabre o microfone.
         val caption = state.caption ?: return
-        if (state.slow && state.phase != CallPhase.THINKING && !state.canRetry) say(caption, ::afterReply)
+        if (state.slow && state.phase != CallPhase.THINKING && state.phase != CallPhase.PAUSED) say(caption, ::afterReply)
     }
 
     /** Segundo plano, outra ligação ou sem internet. */
