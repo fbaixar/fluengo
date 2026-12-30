@@ -1,0 +1,306 @@
+{
+  "id": "pt-BR-story-o-tenis-com-dois-pes-esquerdos",
+  "course": "pt-BR",
+  "level": "a2",
+  "fromUnitId": "pt-BR-a2-u04",
+  "title": {
+    "target": "O tênis com dois pés esquerdos",
+    "pt": "El tenis con dos pies izquierdos"
+  },
+  "summary": "Rafa llega a una tienda a pedir el cambio de unos tenis que le llegaron mal. Nina busca una solución, pero no todo sale como él esperaba.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "characters": [
+    {
+      "id": "rafa",
+      "name": "Rafa",
+      "role": "Cliente que quiere cambiar unos tenis"
+    },
+    {
+      "id": "nina",
+      "name": "Nina",
+      "role": "Vendedora de la tienda"
+    },
+    {
+      "id": "marta",
+      "name": "Marta",
+      "role": "Otra cliente de la tienda"
+    }
+  ],
+  "glossary": [
+    {
+      "target": "esquerdos",
+      "pt": "izquierdos"
+    },
+    {
+      "target": "direitos",
+      "pt": "derechos"
+    },
+    {
+      "target": "par",
+      "pt": "par"
+    },
+    {
+      "target": "cadarços",
+      "pt": "cordones"
+    },
+    {
+      "target": "calçar",
+      "pt": "ponerse (un zapato)"
+    },
+    {
+      "target": "balcão",
+      "pt": "mostrador"
+    },
+    {
+      "target": "faixa",
+      "pt": "franja"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "c01",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "Rafa entra na loja com uma caixa debaixo do braço.",
+          "pt": "Rafa entra a la tienda con una caja debajo del brazo."
+        },
+        {
+          "speaker": "rafa",
+          "target": "Oi, Nina. Comprei esses tênis na promoção e chegaram dois pés esquerdos.",
+          "pt": "Hola, Nina. Compré estos tenis en promoción y me llegaron dos izquierdos."
+        },
+        {
+          "speaker": "nina",
+          "target": "Dois esquerdos? Deixa eu ver.",
+          "pt": "¿Dos izquierdos? Déjame ver."
+        },
+        {
+          "speaker": "rafa",
+          "target": "Preto, número 42. Os dois.",
+          "pt": "Negro, número 42. Los dos."
+        },
+        {
+          "speaker": "nina",
+          "target": "Você tem a nota fiscal?",
+          "pt": "¿Tienes la factura?"
+        },
+        {
+          "speaker": "rafa",
+          "target": "Tenho, está no e-mail. Quero pedir a troca.",
+          "pt": "Sí, está en el correo. Quiero pedir el cambio."
+        },
+        {
+          "speaker": "nina",
+          "target": "Deixa eu ver aqui... o último par preto 42 já foi vendido.",
+          "pt": "Déjame ver aquí... el último par negro 42 ya se vendió."
+        }
+      ],
+      "question": {
+        "id": "s01",
+        "type": "choose",
+        "prompt": "¿Por qué Rafa no puede llevarse otro par en ese momento?",
+        "options": [
+          {
+            "id": "a",
+            "text": "La factura no aparece en el correo de Rafa."
+          },
+          {
+            "id": "b",
+            "text": "El último par negro 42 ya se vendió."
+          },
+          {
+            "id": "c",
+            "text": "La tienda solo tiene el modelo en color blanco."
+          }
+        ],
+        "answerId": "b",
+        "hint": "Mira lo que Nina dice después de revisar lo que hay.",
+        "explain": "Nina dice «Deixa eu ver aqui... o último par preto 42 já foi vendido»: el último par negro 42 ya se vendió, por eso no puede darle otro a Rafa."
+      }
+    },
+    {
+      "id": "c02",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "A porta abre e Marta entra com outra caixa.",
+          "pt": "La puerta se abre y Marta entra con otra caja."
+        },
+        {
+          "speaker": "marta",
+          "target": "Oi, Nina. Os meus vieram errados: dois direitos.",
+          "pt": "Hola, Nina. Los míos me llegaron mal: dos derechos."
+        },
+        {
+          "speaker": "rafa",
+          "target": "Sério? Os meus são dois esquerdos, pretos, número 42.",
+          "pt": "¿En serio? Los míos son dos izquierdos, negros, talla 42."
+        },
+        {
+          "speaker": "rafa",
+          "target": "Quer trocar um tênis comigo?",
+          "pt": "¿Quieres intercambiar un tenis conmigo?"
+        },
+        {
+          "speaker": "marta",
+          "target": "Calma. Vamos conferir se é o mesmo modelo.",
+          "pt": "Calma. Revisemos si es el mismo modelo."
+        }
+      ],
+      "question": {
+        "id": "s02",
+        "type": "listen",
+        "target": "Os meus vieram errados: dois direitos.",
+        "prompt": "¿Qué problema tienen los tenis de Marta?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Los dos son del pie derecho."
+          },
+          {
+            "id": "b",
+            "text": "Los dos son del pie izquierdo."
+          },
+          {
+            "id": "c",
+            "text": "Los dos son de un número distinto."
+          }
+        ],
+        "answerId": "a",
+        "hint": "Escucha qué pie menciona Marta al final de la frase.",
+        "explain": "Marta dice «Os meus vieram errados: dois direitos»: los dos son del pie derecho."
+      }
+    },
+    {
+      "id": "c03",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "Nina coloca os quatro tênis no balcão.",
+          "pt": "Nina pone los cuatro tenis sobre el mostrador."
+        },
+        {
+          "speaker": "marta",
+          "target": "Eu também calço 42.",
+          "pt": "Yo también calzo 42."
+        },
+        {
+          "speaker": "rafa",
+          "target": "Então dá certo, né?",
+          "pt": "Entonces sí sirve, ¿no?"
+        },
+        {
+          "speaker": "marta",
+          "target": "Espera. Esses dois modelos são quase iguais.",
+          "pt": "Espera. Estos dos modelos son casi iguales."
+        },
+        {
+          "speaker": "nina",
+          "target": "Quase iguais como?",
+          "pt": "¿Casi iguales cómo?"
+        },
+        {
+          "speaker": "marta",
+          "target": "Olha a lateral. Um tem uma faixa cinza.",
+          "pt": "Mira el lado. Uno tiene una franja gris."
+        }
+      ],
+      "question": {
+        "id": "s03",
+        "type": "choose",
+        "prompt": "¿Qué hace que Marta frene el intercambio?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Se da cuenta de que los tenis son de otro número."
+          },
+          {
+            "id": "b",
+            "text": "Se da cuenta de que a la caja le falta un tenis."
+          },
+          {
+            "id": "c",
+            "text": "Se da cuenta de que los dos modelos son casi iguales."
+          }
+        ],
+        "answerId": "c",
+        "hint": "Fíjate en lo que Marta nota cuando mira los tenis en el mostrador.",
+        "explain": "Marta dice «Espera. Esses dois modelos são quase iguais»: los dos modelos se parecen mucho, por eso hay que revisarlos antes de intercambiar."
+      }
+    },
+    {
+      "id": "c04",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "Rafa aproxima dois tênis e compara os cadarços.",
+          "pt": "Rafa acerca dos tenis y compara los cordones."
+        },
+        {
+          "speaker": "rafa",
+          "target": "Este par aqui é do mesmo modelo. Olha os cadarços.",
+          "pt": "Este par de aquí es del mismo modelo. Mira los cordones."
+        },
+        {
+          "speaker": "marta",
+          "target": "Deixa eu calçar o meu antes.",
+          "pt": "Déjame probarme el mío antes."
+        },
+        {
+          "speaker": "nina",
+          "target": "Boa. Melhor conferir agora.",
+          "pt": "Bien. Mejor revisarlo ahora."
+        },
+        {
+          "speaker": "marta",
+          "target": "Agora sim. Esse é o meu.",
+          "pt": "Ahora sí. Este es el mío."
+        }
+      ],
+      "question": {
+        "id": "s04",
+        "type": "choose",
+        "prompt": "¿Qué hace Marta antes de aceptar el cambio?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Le pide a Nina que le traiga otro par del depósito."
+          },
+          {
+            "id": "b",
+            "text": "Se prueba el tenis para confirmar que le queda bien."
+          },
+          {
+            "id": "c",
+            "text": "Pide ver la factura antes de cerrar la caja."
+          }
+        ],
+        "answerId": "b",
+        "hint": "Mira qué hace Marta antes de decir que el tenis es el suyo.",
+        "explain": "Marta dice «Deixa eu calçar o meu antes»: se prueba el tenis antes de aceptar el intercambio."
+      }
+    },
+    {
+      "id": "c05",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "Nina puxa duas caixas vazias debaixo do balcão.",
+          "pt": "Nina saca dos cajas vacías de debajo del mostrador."
+        },
+        {
+          "speaker": "nina",
+          "target": "Querem caixas novas?",
+          "pt": "¿Quieren cajas nuevas?"
+        },
+        {
+          "speaker": "rafa",
+          "target": "Obrigado, mas eu vou levar os meus nos pés.",
+          "pt": "Gracias, pero me voy a llevar los míos puestos."
+        }
+      ]
+    }
+  ]
+}

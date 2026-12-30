@@ -1,0 +1,354 @@
+{
+  "id": "pt-BR-story-a-cobranca-de-sete-noventa",
+  "course": "pt-BR",
+  "level": "b1",
+  "fromUnitId": "pt-BR-b1-u04",
+  "title": {
+    "target": "A cobrança de R$ 7,90",
+    "pt": "El cobro de 7,90 reales"
+  },
+  "summary": "André reclama una suscripción de 7,90 reales en la factura de la tarjeta y termina encontrando algo que había olvidado.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "characters": [
+    {
+      "id": "andre",
+      "name": "André",
+      "role": "Cliente del banco"
+    },
+    {
+      "id": "marcela",
+      "name": "Marcela",
+      "role": "Atención al cliente"
+    },
+    {
+      "id": "renato",
+      "name": "Renato",
+      "role": "Gerente del banco"
+    },
+    {
+      "id": "jorge",
+      "name": "Jorge",
+      "role": "Papá de André"
+    }
+  ],
+  "glossary": [
+    {
+      "target": "autorização",
+      "pt": "la autorización"
+    },
+    {
+      "target": "cofrinho",
+      "pt": "la alcancía"
+    },
+    {
+      "target": "depósito",
+      "pt": "el depósito"
+    },
+    {
+      "target": "emergência",
+      "pt": "la emergencia"
+    },
+    {
+      "target": "engano",
+      "pt": "el error"
+    },
+    {
+      "target": "esqueceu",
+      "pt": "olvidó"
+    },
+    {
+      "target": "tela",
+      "pt": "la pantalla"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "c01",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "André olha a fatura do cartão no celular e para numa linha pequena.",
+          "pt": "André mira la factura de la tarjeta en el celular y se detiene en una línea pequeña."
+        },
+        {
+          "speaker": "andre",
+          "target": "Marcela, tem uma assinatura mensal aqui de sete e noventa. Eu não faço ideia do que seja.",
+          "pt": "Marcela, aquí hay una suscripción mensual de siete con noventa. No tengo ni idea de qué es."
+        },
+        {
+          "speaker": "marcela",
+          "target": "Deixa eu ver... você quer contestar a cobrança?",
+          "pt": "Déjame ver... ¿quieres reclamar el cobro?"
+        },
+        {
+          "speaker": "andre",
+          "target": "Quero, sim. Eu não reconheço essa assinatura.",
+          "pt": "Sí, quiero. No reconozco esa suscripción."
+        },
+        {
+          "speaker": "marcela",
+          "target": "Pronto, registrei. Anota o protocolo: quatro sete zero dois.",
+          "pt": "Listo, ya lo registré. Anota el número de radicado: cuatro siete cero dos."
+        },
+        {
+          "speaker": "marcela",
+          "target": "Só uma coisa: você reconhece o nome «Guarda-Grana»?",
+          "pt": "Solo una cosa: ¿reconoces el nombre «Guarda-Grana»?"
+        },
+        {
+          "speaker": "andre",
+          "target": "Guarda-Grana? Parece nome de cofrinho de criança.",
+          "pt": "¿Guarda-Grana? Suena a nombre de alcancía de niño."
+        }
+      ],
+      "question": {
+        "id": "s01",
+        "type": "choose",
+        "prompt": "¿Qué quiere André cuando habla con Marcela?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Cambiar la fecha de vencimiento de su factura de la tarjeta."
+          },
+          {
+            "id": "b",
+            "text": "Reclamar una suscripción mensual que no reconoce en la factura."
+          },
+          {
+            "id": "c",
+            "text": "Pedir el extracto de una cuenta de ahorros que ya conoce."
+          }
+        ],
+        "answerId": "b",
+        "hint": "Mira lo que André le pide a Marcela apenas ve el cobro en la factura.",
+        "explain": "André dice «tem uma assinatura mensal aqui de sete e noventa» y después confirma que quiere reclamar ese cobro, no cambiar la fecha ni pedir un extracto."
+      }
+    },
+    {
+      "id": "c02",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "No dia seguinte, Renato liga para André.",
+          "pt": "Al día siguiente, Renato llama a André."
+        },
+        {
+          "speaker": "renato",
+          "target": "André, achei a autorização dessa assinatura. Foi feita há três anos, pelo aplicativo.",
+          "pt": "André, encontré la autorización de esa suscripción. Se hizo hace tres años, por la aplicación."
+        },
+        {
+          "speaker": "andre",
+          "target": "Três anos? Eu nem lembrava desse aplicativo.",
+          "pt": "¿Tres años? Ni me acordaba de esa aplicación."
+        },
+        {
+          "speaker": "renato",
+          "target": "O nome antigo era Guarda-Grana. Ainda aparece assim no seu celular?",
+          "pt": "El nombre antiguo era Guarda-Grana. ¿Todavía te aparece así en el celular?"
+        },
+        {
+          "speaker": "andre",
+          "target": "Aparece... peraí, vou entrar aqui pra cancelar.",
+          "pt": "Sí aparece... espera, voy a entrar aquí para cancelar."
+        },
+        {
+          "speaker": "andre",
+          "target": "Renato? Tem uma conta poupança ligada a esse negócio. Eu tinha conta poupança?",
+          "pt": "¿Renato? Hay una cuenta de ahorros conectada a esta cosa. ¿Yo tenía cuenta de ahorros?"
+        },
+        {
+          "speaker": "renato",
+          "target": "Tinha. E pelo visto você esqueceu dela.",
+          "pt": "Sí. Y por lo visto te olvidaste de ella."
+        }
+      ],
+      "question": {
+        "id": "s02",
+        "type": "listen",
+        "target": "André, achei a autorização dessa assinatura. Foi feita há três anos, pelo aplicativo.",
+        "prompt": "¿Qué descubre Renato sobre la suscripción?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Que la suscripción se activó sola el mes pasado por un error."
+          },
+          {
+            "id": "b",
+            "text": "Que otra persona usó la tarjeta de André sin su permiso."
+          },
+          {
+            "id": "c",
+            "text": "Que la autorización se hizo hace tres años por la aplicación."
+          }
+        ],
+        "answerId": "c",
+        "hint": "Escucha lo que Renato dice sobre cuándo y por dónde se autorizó la suscripción.",
+        "explain": "Renato dice «André, achei a autorização dessa assinatura. Foi feita há três anos, pelo aplicativo.», así que la suscripción venía de una autorización antigua."
+      }
+    },
+    {
+      "id": "c03",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "André abre o extrato da conta poupança.",
+          "pt": "André abre el extracto de la cuenta de ahorros."
+        },
+        {
+          "speaker": "andre",
+          "target": "Não acredito. Tem um depósito de quinhentos reais aqui.",
+          "pt": "No lo puedo creer. Aquí hay un depósito de quinientos reales."
+        },
+        {
+          "speaker": "andre",
+          "target": "E o nome é... Jorge. Meu pai.",
+          "pt": "Y el nombre es... Jorge. Mi papá."
+        },
+        {
+          "speaker": "narration",
+          "target": "Ele liga na mesma hora.",
+          "pt": "Llama de inmediato."
+        },
+        {
+          "speaker": "andre",
+          "target": "Pai, você mandou quinhentos reais por engano pra minha conta?",
+          "pt": "Papá, ¿me mandaste quinientos reales por error a mi cuenta?"
+        },
+        {
+          "speaker": "jorge",
+          "target": "Por engano? Eu? Calma, menino.",
+          "pt": "¿Por error? ¿Yo? Calma, muchacho."
+        },
+        {
+          "speaker": "andre",
+          "target": "É que apareceu um depósito seu de três anos atrás numa conta que eu nem sabia que existia.",
+          "pt": "Es que apareció un depósito tuyo de hace tres años en una cuenta que yo ni sabía que existía."
+        }
+      ],
+      "question": {
+        "id": "s03",
+        "type": "choose",
+        "prompt": "¿Por qué André llama a Jorge?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Porque cree que el depósito de quinientos reales fue un error."
+          },
+          {
+            "id": "b",
+            "text": "Para pedirle que le abra una cuenta de ahorros en el banco."
+          },
+          {
+            "id": "c",
+            "text": "Para agradecerle por ayudarlo a cancelar la suscripción."
+          }
+        ],
+        "answerId": "a",
+        "hint": "Fíjate en la primera pregunta que André le hace a su papá por teléfono.",
+        "explain": "André pregunta «Pai, você mandou quinhentos reais por engano pra minha conta?», así que lo llama porque piensa que el depósito fue un error."
+      }
+    },
+    {
+      "id": "c04",
+      "lines": [
+        {
+          "speaker": "jorge",
+          "target": "Eu não errei nada. Deixei esse dinheiro aí pra uma emergência.",
+          "pt": "No me equivoqué en nada. Dejé ese dinero ahí para una emergencia."
+        },
+        {
+          "speaker": "andre",
+          "target": "Pra emergência? Há três anos?",
+          "pt": "¿Para una emergencia? ¿Hace tres años?"
+        },
+        {
+          "speaker": "jorge",
+          "target": "Emergência não avisa quando vem, André.",
+          "pt": "La emergencia no avisa cuándo llega, André."
+        },
+        {
+          "speaker": "andre",
+          "target": "Justo... então vou deixar a poupança quieta.",
+          "pt": "Tienes razón... entonces voy a dejar la cuenta de ahorros como está."
+        },
+        {
+          "speaker": "andre",
+          "target": "Mas essa assinatura de sete e noventa eu vou cancelar agora.",
+          "pt": "Pero esa suscripción de siete con noventa sí la voy a cancelar ahora."
+        },
+        {
+          "speaker": "jorge",
+          "target": "Faz bem. Sete e noventa todo mês também vira emergência.",
+          "pt": "Bien hecho. Siete con noventa cada mes también termina siendo una emergencia."
+        }
+      ],
+      "question": {
+        "id": "s04",
+        "type": "choose",
+        "prompt": "¿Para qué había dejado Jorge ese dinero en la cuenta?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Para pagar la suscripción mensual del aplicativo de André."
+          },
+          {
+            "id": "b",
+            "text": "Para cubrir una comisión mensual de la cuenta de ahorros."
+          },
+          {
+            "id": "c",
+            "text": "Para tener una reserva en caso de emergencia."
+          }
+        ],
+        "answerId": "c",
+        "hint": "Vuelve a la explicación que Jorge le da a André sobre ese dinero.",
+        "explain": "Jorge dice «Deixei esse dinheiro aí pra uma emergência.», así que el depósito era una reserva para una urgencia, no para pagar cargos de la cuenta."
+      }
+    },
+    {
+      "id": "c05",
+      "lines": [
+        {
+          "speaker": "jorge",
+          "target": "Mas afinal, pra que servia esse tal de Guarda-Grana?",
+          "pt": "Pero en serio, ¿para qué servía ese tal Guarda-Grana?"
+        },
+        {
+          "speaker": "andre",
+          "target": "Deixa eu ver aqui na tela...",
+          "pt": "Déjame ver aquí en la pantalla..."
+        },
+        {
+          "speaker": "andre",
+          "target": "Para me lembrar de onde eu guardava o dinheiro.",
+          "pt": "Para recordarme dónde guardaba el dinero."
+        }
+      ],
+      "question": {
+        "id": "s05",
+        "type": "listen",
+        "target": "Para me lembrar de onde eu guardava o dinheiro.",
+        "prompt": "¿Para qué servía la aplicación, según André?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Para hacer transferencias automáticas cada mes."
+          },
+          {
+            "id": "b",
+            "text": "Para recordarle dónde guardaba el dinero."
+          },
+          {
+            "id": "c",
+            "text": "Para avisarle cuando llegara un depósito nuevo."
+          }
+        ],
+        "answerId": "b",
+        "hint": "Escucha la respuesta que André da cuando mira la pantalla.",
+        "explain": "André dice «Para me lembrar de onde eu guardava o dinheiro.», así que la aplicación servía para eso y no para mover dinero ni mandar avisos."
+      }
+    }
+  ]
+}

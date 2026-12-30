@@ -1,0 +1,326 @@
+{
+  "id": "en-story-the-trip-that-changed-three-times",
+  "course": "en",
+  "level": "a2",
+  "fromUnitId": "en-a2-u15",
+  "title": {
+    "target": "The trip that changed three times",
+    "pt": "A viagem que mudou três vezes"
+  },
+  "summary": "Três amigos tentam encaixar uma viagem no orçamento antes de fechar a reserva.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "characters": [
+    {
+      "id": "ana",
+      "name": "Ana",
+      "role": "Viajante, 28 anos"
+    },
+    {
+      "id": "ben",
+      "name": "Ben",
+      "role": "Viajante, 31 anos"
+    },
+    {
+      "id": "clara",
+      "name": "Clara",
+      "role": "Viajante, 29 anos"
+    },
+    {
+      "id": "agent",
+      "name": "Mr. Park",
+      "role": "Agente de viagens"
+    }
+  ],
+  "glossary": [
+    {
+      "target": "airport",
+      "pt": "aeroporto"
+    },
+    {
+      "target": "asleep",
+      "pt": "dormindo"
+    },
+    {
+      "target": "bill",
+      "pt": "conta, recibo"
+    },
+    {
+      "target": "hero",
+      "pt": "herói, heroína"
+    },
+    {
+      "target": "math",
+      "pt": "conta, cálculo"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "c01",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "Ana, Ben, and Clara are at the travel agency with Mr. Park.",
+          "pt": "Ana, Ben e Clara estão na agência de viagens com o Sr. Park."
+        },
+        {
+          "speaker": "agent",
+          "target": "I have your quote. The flights and hotel come to nine hundred and fifty dollars per person.",
+          "pt": "Tenho o orçamento de vocês. As passagens e a hospedagem ficam em novecentos e cinquenta dólares por pessoa."
+        },
+        {
+          "speaker": "ana",
+          "target": "Nine hundred and fifty? Our budget is eight hundred dollars per person.",
+          "pt": "Novecentos e cinquenta? Nosso orçamento é de oitocentos dólares por pessoa."
+        },
+        {
+          "speaker": "ben",
+          "target": "We can't afford that. We have to cut something.",
+          "pt": "A gente não consegue pagar isso. Temos que cortar alguma coisa."
+        },
+        {
+          "speaker": "clara",
+          "target": "There's an early flight at five in the morning. It's cheaper.",
+          "pt": "Tem um voo cedo, às cinco da manhã. É mais barato."
+        },
+        {
+          "speaker": "ben",
+          "target": "Five a.m.? No way. I'm not taking that flight. I'll be asleep at the airport.",
+          "pt": "Cinco da manhã? Nem pensar. Não vou pegar esse voo. Vou estar dormindo no aeroporto."
+        }
+      ],
+      "question": {
+        "id": "s01",
+        "type": "choose",
+        "prompt": "Por que o grupo não aceita o primeiro orçamento?",
+        "options": [
+          {
+            "id": "a",
+            "text": "O voo sai cedo demais."
+          },
+          {
+            "id": "b",
+            "text": "O hotel não tem café da manhã."
+          },
+          {
+            "id": "c",
+            "text": "O preço por pessoa passa do orçamento."
+          }
+        ],
+        "answerId": "c",
+        "hint": "Compare os dois valores que aparecem no começo da conversa.",
+        "explain": "O agente apresenta novecentos e cinquenta dólares por pessoa, mas o orçamento do grupo é de oitocentos dólares por pessoa."
+      }
+    },
+    {
+      "id": "c02",
+      "lines": [
+        {
+          "speaker": "ana",
+          "target": "I'll take the five o'clock flight. That saves eighty dollars per person.",
+          "pt": "Eu aceito o voo das cinco. Isso economiza oitenta dólares por pessoa."
+        },
+        {
+          "speaker": "ben",
+          "target": "Fine, I'll take it too. But only if the hotel has breakfast.",
+          "pt": "Tá bom, eu também aceito. Mas só se o hotel tiver café da manhã."
+        },
+        {
+          "speaker": "clara",
+          "target": "If we get the early flight and breakfast, can we afford it?",
+          "pt": "Se a gente pegar o voo cedo e incluir o café da manhã, dá para pagar?"
+        },
+        {
+          "speaker": "agent",
+          "target": "With the early flight, that's eight hundred and seventy dollars per person. Breakfast at the hotel adds forty dollars per person.",
+          "pt": "Com o voo cedo, fica oitocentos e setenta dólares por pessoa. O café da manhã no hotel acrescenta quarenta dólares por pessoa."
+        },
+        {
+          "speaker": "clara",
+          "target": "So nine hundred and ten. Still over budget.",
+          "pt": "Então novecentos e dez. Ainda acima do orçamento."
+        }
+      ],
+      "question": {
+        "id": "s02",
+        "type": "listen",
+        "target": "I'll take the five o'clock flight. That saves eighty dollars per person.",
+        "prompt": "Quanto a escolha de Ana economiza por pessoa?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Oitenta dólares."
+          },
+          {
+            "id": "b",
+            "text": "Quarenta dólares."
+          },
+          {
+            "id": "c",
+            "text": "Trinta dólares."
+          }
+        ],
+        "answerId": "a",
+        "hint": "Ouça o valor mencionado depois de «saves».",
+        "explain": "Ana diz «That saves eighty dollars per person», ou seja, oitenta dólares por pessoa."
+      }
+    },
+    {
+      "id": "c03",
+      "lines": [
+        {
+          "speaker": "clara",
+          "target": "I found another hotel. No breakfast, but it's forty dollars less per person.",
+          "pt": "Achei outro hotel. Sem café da manhã, mas é quarenta dólares mais barato por pessoa."
+        },
+        {
+          "speaker": "ben",
+          "target": "Okay, I'll give up the hotel breakfast. But someone has to bring coffee.",
+          "pt": "Tá bom, eu abro mão do café da manhã do hotel. Mas alguém tem que levar café."
+        },
+        {
+          "speaker": "ana",
+          "target": "I'll bring coffee. Don't worry.",
+          "pt": "Eu levo o café. Pode deixar."
+        },
+        {
+          "speaker": "agent",
+          "target": "Then you're at eight hundred and thirty dollars per person.",
+          "pt": "Então vocês ficam em oitocentos e trinta dólares por pessoa."
+        },
+        {
+          "speaker": "ben",
+          "target": "Better. But that's still thirty over.",
+          "pt": "Melhor. Mas ainda são trinta a mais."
+        }
+      ],
+      "question": {
+        "id": "s03",
+        "type": "choose",
+        "prompt": "O que Ana se oferece para fazer?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Pagar o sinal na sexta."
+          },
+          {
+            "id": "b",
+            "text": "Levar café para o grupo."
+          },
+          {
+            "id": "c",
+            "text": "Procurar outro hotel."
+          }
+        ],
+        "answerId": "b",
+        "hint": "Releia a resposta curta de Ana nesta cena.",
+        "explain": "Ana diz «I'll bring coffee. Don't worry», ou seja, ela se oferece para levar café."
+      }
+    },
+    {
+      "id": "c04",
+      "lines": [
+        {
+          "speaker": "clara",
+          "target": "I'll give up the last night. We can fly back Sunday night instead.",
+          "pt": "Eu abro mão da última noite. A gente pode voltar no domingo à noite."
+        },
+        {
+          "speaker": "agent",
+          "target": "That saves thirty dollars per person. So the total cost is eight hundred dollars per person now.",
+          "pt": "Isso economiza trinta dólares por pessoa. Então o custo total agora é de oitocentos dólares por pessoa."
+        },
+        {
+          "speaker": "ana",
+          "target": "That fits our budget. Finally.",
+          "pt": "Isso cabe no nosso orçamento. Finalmente."
+        },
+        {
+          "speaker": "ben",
+          "target": "Great. From now on, we plan earlier.",
+          "pt": "Ótimo. De agora em diante, vamos planejar com mais antecedência."
+        },
+        {
+          "speaker": "agent",
+          "target": "Please pay the deposit by Friday.",
+          "pt": "Por favor, paguem o sinal até sexta-feira."
+        }
+      ],
+      "question": {
+        "id": "s04",
+        "type": "choose",
+        "prompt": "O que faz o preço chegar a oitocentos dólares por pessoa?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A desistência da última noite."
+          },
+          {
+            "id": "b",
+            "text": "Um desconto do agente."
+          },
+          {
+            "id": "c",
+            "text": "A troca para um voo mais tarde."
+          }
+        ],
+        "answerId": "a",
+        "hint": "Releia a proposta que Clara faz nesta cena.",
+        "explain": "Clara diz «I'll give up the last night. We can fly back Sunday night instead», e isso economiza os trinta dólares que faltavam."
+      }
+    },
+    {
+      "id": "c05",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "At the airport, four in the morning. Ben arrives with three coffees.",
+          "pt": "No aeroporto, quatro da manhã. Ben chega com três cafés."
+        },
+        {
+          "speaker": "ana",
+          "target": "You're a hero. How much were they?",
+          "pt": "Você é um herói. Quanto custaram?"
+        },
+        {
+          "speaker": "ben",
+          "target": "Wait, let me check the bill.",
+          "pt": "Espera, deixa eu ver a conta."
+        },
+        {
+          "speaker": "ana",
+          "target": "Ben?",
+          "pt": "Ben?"
+        },
+        {
+          "speaker": "ben",
+          "target": "Please don't do the math.",
+          "pt": "Por favor, não façam as contas."
+        }
+      ],
+      "question": {
+        "id": "s05",
+        "type": "listen",
+        "target": "Please don't do the math.",
+        "prompt": "O que Ben pede quando vê a conta?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Que Ana pague os cafés."
+          },
+          {
+            "id": "b",
+            "text": "Que esperem o próximo voo."
+          },
+          {
+            "id": "c",
+            "text": "Que ninguém refaça as contas."
+          }
+        ],
+        "answerId": "c",
+        "hint": "Ouça o pedido que ele faz no fim da cena.",
+        "explain": "Ben diz «Please don't do the math», ou seja, pede que ninguém refaça as contas."
+      }
+    }
+  ]
+}
