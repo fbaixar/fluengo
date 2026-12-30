@@ -9,7 +9,7 @@ const pt = {
   tenho18: 'Tenho 18 anos ou mais',
   marque18: 'Para criar a conta, confirme que você tem 18 anos ou mais.',
   queroNovidades:
-    'Quero receber novidades e ofertas do Fluengo por e-mail (opcional). Posso desmarcar no Perfil.',
+    'Quero receber novidades e ofertas do Fluengo por e-mail (opcional). O envio usa empresa dos Estados Unidos, para onde meus dados vão. Posso desmarcar no Perfil.',
   novidades: 'Novidades por e-mail',
   naoCarregouNovidades: 'Não deu para carregar esta escolha.',
 };
@@ -24,7 +24,7 @@ const es: typeof pt = {
   tenho18: 'Tengo 18 años o más',
   marque18: 'Para crear la cuenta, confirma que tienes 18 años o más.',
   queroNovidades:
-    'Quiero recibir novedades y ofertas de Fluengo por correo (opcional). Puedo desmarcarlo en el Perfil.',
+    'Quiero recibir novedades y ofertas de Fluengo por correo (opcional). El envío usa una empresa de Estados Unidos, adonde van mis datos. Puedo desmarcarlo en el Perfil.',
   novidades: 'Novedades por correo',
   naoCarregouNovidades: 'No se pudo cargar esta elección.',
 };
