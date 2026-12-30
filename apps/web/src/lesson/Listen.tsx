@@ -8,17 +8,18 @@ interface Props {
   text: string;
   course: CourseLike;
   label?: string;
+  speaker?: string;
 }
 
 /** Botão de áudio; se não der para falar, avisa e mostra o texto. */
-export function Listen({ text, course, label = copy().ouvir }: Props) {
+export function Listen({ text, course, label = copy().ouvir, speaker }: Props) {
   const [state, setState] = useState<'idle' | 'playing' | 'failed'>('idle');
   const cancel = useRef<() => void>(() => {});
   useEffect(() => () => cancel.current(), []);
   const play = () => {
     cancel.current();
     setState('playing');
-    cancel.current = speak(text, course, (ok) => setState(ok ? 'idle' : 'failed'));
+    cancel.current = speak(text, course, (ok) => setState(ok ? 'idle' : 'failed'), { speaker });
   };
   return (
     <>

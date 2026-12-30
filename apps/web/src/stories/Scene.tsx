@@ -46,7 +46,10 @@ export function SceneView({ story, courseInfo, index, speak, guard, onNext }: Pr
   const voice = useNarration(speak, course);
 
   const resolved = !question || right || misses >= learningConfig.lesson.attempts;
-  const spoken = (line: Scene['lines'][number]) => line.say ?? line.target;
+  const spoken = (line: Scene['lines'][number]) => ({
+    text: line.say ?? line.target,
+    speaker: line.speaker,
+  });
   const toggle = (at: number) => {
     const next = new Set(open);
     if (!next.delete(at)) next.add(at);
@@ -148,7 +151,13 @@ export function SceneView({ story, courseInfo, index, speak, guard, onNext }: Pr
               <button
                 type="button"
                 className="st-button st-small"
-                onClick={() => voice.play('question', [question.target])}
+                onClick={() => {
+                  // A pergunta repete uma fala da cena: toca com a voz de quem falou.
+                  const line = scene.lines.find((item) => item.target === question.target);
+                  voice.play('question', [
+                    line ? spoken(line) : { text: question.target, speaker: '' },
+                  ]);
+                }}
               >
                 {copy().ouvirAFrase}
               </button>

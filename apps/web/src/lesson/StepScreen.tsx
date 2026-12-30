@@ -179,6 +179,7 @@ export function StepScreen({ step, course, kicker, focus, guard, onDone, report 
                     </details>
                     <Listen
                       text={line.target}
+                      speaker={line.speaker}
                       course={course}
                       label={copy().ouvirPessoa(line.speaker)}
                     />
