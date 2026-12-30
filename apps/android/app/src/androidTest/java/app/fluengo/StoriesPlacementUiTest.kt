@@ -181,7 +181,7 @@ class StoriesPlacementUiTest {
         }
         compose.onNodeWithText("Manhã.").assertDoesNotExist()
         compose.onNodeWithTag("story-line-0").performScrollTo().performClick()
-        compose.onNodeWithText("Manhã.").assertIsDisplayed()
+        compose.onNodeWithText("Manhã.").performScrollTo().assertIsDisplayed()
     }
 
     @Test

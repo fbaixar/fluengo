@@ -19,7 +19,19 @@ fun voiceLocales(target: String): List<String> =
 
 private class Utterance(val id: String, val started: () -> Unit, val done: (Boolean) -> Unit)
 
+/** Velocidades oferecidas; a escolha fica só neste aparelho. */
+val SPEEDS = listOf(0.5f, 0.75f, 1f, 1.25f, 1.5f)
+
+private fun audioPreferences(context: Context) = context.getSharedPreferences("audio", Context.MODE_PRIVATE)
+
+fun readSpeed(context: Context): Float =
+    audioPreferences(context).getFloat("speed", 1f).takeIf { it in SPEEDS } ?: 1f
+
+fun saveSpeed(context: Context, speed: Float) =
+    audioPreferences(context).edit().putFloat("speed", speed).apply()
+
 class Voice(context: Context) {
+    private val app = context.applicationContext
     private val main = Handler(Looper.getMainLooper())
     private var ready: Boolean? = null
     private var waiting: (() -> Unit)? = null
@@ -79,7 +91,8 @@ class Voice(context: Context) {
                 if (!select(target)) return done(false)
                 val id = "fluengo-${++count}"
                 current = Utterance(id, started, done)
-                engine.setSpeechRate(rate)
+                // O "mais devagar" da ligação continua valendo em cima da escolha da pessoa.
+                engine.setSpeechRate(rate * readSpeed(app))
                 if (engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, id) != TextToSpeech.SUCCESS) finish(id, false)
             }
         }
