@@ -1,0 +1,302 @@
+{
+  "id": "en-story-the-wrong-clinic",
+  "course": "en",
+  "level": "a2",
+  "fromUnitId": "en-a2-u06",
+  "title": {
+    "target": "The wrong clinic",
+    "pt": "A clínica errada"
+  },
+  "summary": "Mara liga para uma clínica por causa dos sintomas e tenta chegar a uma consulta às três.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "characters": [
+    {
+      "id": "mara",
+      "name": "Mara",
+      "role": "Paciente, 32 anos"
+    },
+    {
+      "id": "receptionist",
+      "name": "Ana",
+      "role": "Recepcionista da clínica"
+    },
+    {
+      "id": "reception",
+      "name": "Sam",
+      "role": "Recepcionista da clínica veterinária"
+    },
+    {
+      "id": "vet",
+      "name": "Dr. Lee",
+      "role": "Veterinário"
+    }
+  ],
+  "glossary": [
+    {
+      "target": "rushes",
+      "pt": "entra apressada"
+    },
+    {
+      "target": "address",
+      "pt": "endereço"
+    },
+    {
+      "target": "building",
+      "pt": "prédio"
+    },
+    {
+      "target": "opposite",
+      "pt": "oposto, do outro lado"
+    },
+    {
+      "target": "patient",
+      "pt": "paciente"
+    },
+    {
+      "target": "cat",
+      "pt": "gato"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "c01",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "Mara wakes up sick. She calls a clinic.",
+          "pt": "Mara acorda doente. Ela liga para uma clínica."
+        },
+        {
+          "speaker": "mara",
+          "target": "Hi. I need to make an appointment. I have a fever and a headache.",
+          "pt": "Oi. Preciso marcar uma consulta. Estou com febre e dor de cabeça."
+        },
+        {
+          "speaker": "receptionist",
+          "target": "I'm sorry. Do you have any other symptoms?",
+          "pt": "Sinto muito. Você tem outros sintomas?"
+        },
+        {
+          "speaker": "mara",
+          "target": "Yeah. I've got a sore throat, a cough, and a runny nose. I feel dizzy too.",
+          "pt": "É. Estou com dor de garganta, tosse e nariz escorrendo. Também estou tonta."
+        },
+        {
+          "speaker": "receptionist",
+          "target": "Can you come in at three? We have an opening.",
+          "pt": "Você consegue vir às três? Temos um horário livre."
+        },
+        {
+          "speaker": "mara",
+          "target": "Three's fine. I'll be there.",
+          "pt": "Às três está ótimo. Estarei aí."
+        },
+        {
+          "speaker": "receptionist",
+          "target": "Great. The entrance is next to the pharmacy.",
+          "pt": "Ótimo. A entrada fica ao lado da farmácia."
+        }
+      ],
+      "question": {
+        "id": "s01",
+        "type": "listen",
+        "target": "Yeah. I've got a sore throat, a cough, and a runny nose. I feel dizzy too.",
+        "prompt": "Quais sintomas Mara menciona nessa fala?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Dor de garganta, tosse, nariz escorrendo e tontura"
+          },
+          {
+            "id": "b",
+            "text": "Dor de garganta, dor de barriga, tosse e tontura"
+          },
+          {
+            "id": "c",
+            "text": "Dor de cabeça, tosse, nariz escorrendo e tontura"
+          }
+        ],
+        "answerId": "a",
+        "hint": "Ouça a lista completa que Mara diz depois de “Yeah”.",
+        "explain": "Mara diz “I've got a sore throat, a cough, and a runny nose. I feel dizzy too.”. Ela não menciona “stomachache” (dor de barriga) nem “headache” (dor de cabeça) nessa fala."
+      }
+    },
+    {
+      "id": "c02",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "At three fifteen, Mara rushes in through the first door next to the pharmacy.",
+          "pt": "Às três e quinze, Mara entra apressada pela primeira porta ao lado da farmácia."
+        },
+        {
+          "speaker": "mara",
+          "target": "Hi. I have an appointment at three. Sorry I'm late.",
+          "pt": "Oi. Tenho uma consulta às três. Desculpa o atraso."
+        },
+        {
+          "speaker": "reception",
+          "target": "Name?",
+          "pt": "Nome?"
+        },
+        {
+          "speaker": "mara",
+          "target": "Mara.",
+          "pt": "Mara."
+        },
+        {
+          "speaker": "reception",
+          "target": "Hmm. I don't see an appointment. Are you the patient?",
+          "pt": "Hum. Não estou vendo nenhuma consulta marcada. Você é a paciente?"
+        }
+      ]
+    },
+    {
+      "id": "c03",
+      "lines": [
+        {
+          "speaker": "mara",
+          "target": "Yeah, that's me.",
+          "pt": "É, sou eu."
+        },
+        {
+          "speaker": "reception",
+          "target": "Okay. What address did the clinic give you?",
+          "pt": "Certo. Que endereço a clínica passou para você?"
+        },
+        {
+          "speaker": "mara",
+          "target": "12 Oak Street.",
+          "pt": "Rua Oak, 12."
+        },
+        {
+          "speaker": "reception",
+          "target": "Same building. But there are two clinics here, on opposite sides of the pharmacy.",
+          "pt": "Mesmo prédio. Mas há duas clínicas aqui, em lados opostos da farmácia."
+        },
+        {
+          "speaker": "mara",
+          "target": "Opposite sides? I just ran through the first door.",
+          "pt": "Lados opostos? Eu só entrei pela primeira porta."
+        }
+      ],
+      "question": {
+        "id": "s02",
+        "type": "choose",
+        "prompt": "Por que Sam não encontra a consulta de Mara?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Porque ela chegou tarde demais para o horário marcado"
+          },
+          {
+            "id": "b",
+            "text": "Porque ela entrou na clínica errada, no lado oposto"
+          },
+          {
+            "id": "c",
+            "text": "Porque ela informou um endereço errado no cadastro dela"
+          }
+        ],
+        "answerId": "b",
+        "hint": "Releia o que Sam explica sobre o prédio e a farmácia.",
+        "explain": "Sam explica que há duas clínicas no mesmo prédio, em lados opostos da farmácia: “there are two clinics here, on opposite sides of the pharmacy”. A consulta de Mara está na outra clínica."
+      }
+    },
+    {
+      "id": "c04",
+      "lines": [
+        {
+          "speaker": "vet",
+          "target": "Hey, Mara? Wrong clinic. The medical clinic is on the other side of the pharmacy.",
+          "pt": "Ei, Mara? Clínica errada. A clínica médica fica do outro lado da farmácia."
+        },
+        {
+          "speaker": "mara",
+          "target": "Oh, come on. Are they going to call the next patient?",
+          "pt": "Ah, não. Será que já vão chamar o próximo paciente?"
+        },
+        {
+          "speaker": "vet",
+          "target": "I don't know. Go, you might still have time.",
+          "pt": "Não sei. Vai, talvez ainda dê tempo."
+        },
+        {
+          "speaker": "narration",
+          "target": "Mara hurries past the pharmacy and reaches the right clinic before they call her name.",
+          "pt": "Mara passa correndo pela farmácia e chega à clínica certa antes de chamarem o nome dela."
+        }
+      ],
+      "question": {
+        "id": "s03",
+        "type": "choose",
+        "prompt": "O que o Dr. Lee diz para Mara fazer?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ir logo para a clínica médica do outro lado"
+          },
+          {
+            "id": "b",
+            "text": "Esperar ali até chamarem o nome dela na recepção"
+          },
+          {
+            "id": "c",
+            "text": "Voltar para casa e ligar para remarcar a consulta"
+          }
+        ],
+        "answerId": "a",
+        "hint": "Veja o que o Dr. Lee diz depois de mostrar a clínica certa.",
+        "explain": "O Dr. Lee indica a clínica certa e diz “Go, you might still have time.”, incentivando Mara a ir logo."
+      }
+    },
+    {
+      "id": "c05",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "At home, her cat sneezes.",
+          "pt": "Em casa, o gato dela espirra."
+        },
+        {
+          "speaker": "mara",
+          "target": "Oh no. Not you too.",
+          "pt": "Ah, não. Você também não."
+        },
+        {
+          "speaker": "narration",
+          "target": "Mara grabs her phone and looks at the two clinic numbers.",
+          "pt": "Mara pega o telefone e olha para os dois números de clínica."
+        },
+        {
+          "speaker": "mara",
+          "target": "Relax. This time I know exactly which number to call.",
+          "pt": "Relaxa. Desta vez eu sei exatamente para qual número ligar."
+        }
+      ],
+      "question": {
+        "id": "s04",
+        "type": "choose",
+        "prompt": "Por que Mara diz que sabe exatamente para qual número ligar?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Porque o veterinário anotou o número certo no telefone"
+          },
+          {
+            "id": "b",
+            "text": "Porque ela apagou o número errado do celular dela"
+          },
+          {
+            "id": "c",
+            "text": "Porque ela vê os dois números e sabe o certo"
+          }
+        ],
+        "answerId": "c",
+        "hint": "Veja o que Mara faz com o telefone antes de falar com o gato.",
+        "explain": "Mara olha os dois números de clínica no telefone e diz “This time I know exactly which number to call.”, mostrando que agora sabe qual é o certo."
+      }
+    }
+  ]
+}

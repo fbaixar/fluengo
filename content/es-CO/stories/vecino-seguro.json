@@ -1,0 +1,364 @@
+{
+  "id": "es-CO-story-vecino-seguro",
+  "course": "es-CO",
+  "level": "b2",
+  "fromUnitId": "es-co-b2-u08",
+  "title": {
+    "target": "Vecino Seguro",
+    "pt": "Vizinho Seguro"
+  },
+  "summary": "No condomínio, um aplicativo de segurança começa a fazer previsões certeiras demais sobre os moradores.",
+  "minutes": 8,
+  "review": "ai-reviewed",
+  "characters": [
+    {
+      "id": "juliana",
+      "name": "Juliana",
+      "role": "Moradora do condomínio, de Bogotá"
+    },
+    {
+      "id": "esteban",
+      "name": "Esteban",
+      "role": "Vizinho e técnico, de Medellín"
+    },
+    {
+      "id": "monica",
+      "name": "Mónica",
+      "role": "Presidente do comitê do condomínio, de Cali"
+    }
+  ],
+  "glossary": [
+    {
+      "target": "el portón",
+      "pt": "o portão"
+    },
+    {
+      "target": "la portería",
+      "pt": "a portaria"
+    },
+    {
+      "target": "la alerta",
+      "pt": "o alerta"
+    },
+    {
+      "target": "los registros",
+      "pt": "os registros"
+    },
+    {
+      "target": "renovar",
+      "pt": "renovar"
+    },
+    {
+      "target": "los contactos",
+      "pt": "os contatos"
+    },
+    {
+      "target": "el portero",
+      "pt": "o porteiro"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "c01",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "En la reunión del conjunto, Mónica propone renovar la suscripción de “Vecino Seguro”.",
+          "pt": "Na reunião do condomínio, Mónica propõe renovar a assinatura do “Vecino Seguro”."
+        },
+        {
+          "speaker": "monica",
+          "target": "El beneficio es claro: la aplicación avisa cuando algo pasa en el portón. Yo quiero renovar ya.",
+          "pt": "O benefício é claro: o aplicativo avisa quando algo acontece no portão. Quero renovar já."
+        },
+        {
+          "speaker": "juliana",
+          "target": "Yo no. Anoche me llegó esto: “Es probable que el vecino del 402 salga a la medianoche”.",
+          "pt": "Eu não. Ontem à noite recebi isto: “É provável que o morador do 402 saia à meia-noite”."
+        },
+        {
+          "speaker": "esteban",
+          "target": "¿Y cómo sabe eso? ¿La aplicación le puso reloj al vecino?",
+          "pt": "E como sabe disso? O aplicativo pôs relógio no morador?"
+        },
+        {
+          "speaker": "juliana",
+          "target": "No me da risa. Eso ya parece rastreo, no seguridad.",
+          "pt": "Não acho graça. Isso já parece rastreamento, não segurança."
+        },
+        {
+          "speaker": "monica",
+          "target": "Calma. Debe de ser una coincidencia. El informe solo usa datos del portón.",
+          "pt": "Calma. Deve ser uma coincidência. O relatório só usa dados do portão."
+        }
+      ],
+      "question": {
+        "id": "s01",
+        "type": "choose",
+        "prompt": "Por que Juliana se opõe a renovar o aplicativo?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Porque o aplicativo parou de funcionar no portão do condomínio"
+          },
+          {
+            "id": "b",
+            "text": "Porque recebeu um alerta prevendo a saída do morador do 402"
+          },
+          {
+            "id": "c",
+            "text": "Porque Mónica esqueceu de pagar a assinatura naquele mês"
+          }
+        ],
+        "answerId": "b",
+        "hint": "Releia a mensagem que Juliana recebeu no celular.",
+        "explain": "Juliana conta que recebeu um alerta em que o aplicativo diz «Es probable que el vecino del 402 salga a la medianoche» e por isso se opõe."
+      }
+    },
+    {
+      "id": "c02",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "Al día siguiente, Esteban abre el informe con las dos.",
+          "pt": "No dia seguinte, Esteban abre o relatório com as duas."
+        },
+        {
+          "speaker": "esteban",
+          "target": "Puede que el informe solo esté usando los registros del portón. Nada más.",
+          "pt": "Pode ser que o relatório esteja usando só os registros do portão. Nada mais."
+        },
+        {
+          "speaker": "juliana",
+          "target": "No, Esteban. Mira mi celular: me ubicó en la panadería y después en la farmacia.",
+          "pt": "Não, Esteban. Olha meu celular: me localizou na padaria e depois na farmácia."
+        },
+        {
+          "speaker": "monica",
+          "target": "¿Fuera del conjunto? Yo no autoricé eso.",
+          "pt": "Fora do condomínio? Eu não autorizei isso."
+        },
+        {
+          "speaker": "esteban",
+          "target": "Entonces también registra tus desplazamientos. No es solo el portón.",
+          "pt": "Então também registra seus deslocamentos. Não é só o portão."
+        },
+        {
+          "speaker": "juliana",
+          "target": "Tal cual. Y yo ni siquiera abrí la aplicación.",
+          "pt": "Exato. E eu nem abri o aplicativo."
+        }
+      ],
+      "question": {
+        "id": "s02",
+        "type": "listen",
+        "target": "Puede que el informe solo esté usando los registros del portón. Nada más.",
+        "prompt": "O que Esteban acha que o relatório está usando?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Apenas os registros do portão do conjunto"
+          },
+          {
+            "id": "b",
+            "text": "As mensagens privadas de todos os moradores"
+          },
+          {
+            "id": "c",
+            "text": "As fotos guardadas nos celulares do grupo"
+          }
+        ],
+        "answerId": "a",
+        "hint": "Ouça o que Esteban diz sobre a origem dos dados.",
+        "explain": "Esteban diz que «Puede que el informe solo esté usando los registros del portón»."
+      }
+    },
+    {
+      "id": "c03",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "Esa tarde, los tres se quedan en la portería para decidir qué hacer.",
+          "pt": "Naquela tarde, os três ficam na portaria para decidir o que fazer."
+        },
+        {
+          "speaker": "monica",
+          "target": "Yo no quiero cancelar el servicio sin una demostración. ¿Y si mañana pasa algo de verdad?",
+          "pt": "Eu não quero cancelar o serviço sem uma demonstração. E se amanhã acontecer algo de verdade?"
+        },
+        {
+          "speaker": "juliana",
+          "target": "¿Y si mientras tanto sigue guardando nuestros datos?",
+          "pt": "E se enquanto isso ele continuar guardando nossos dados?"
+        },
+        {
+          "speaker": "esteban",
+          "target": "Hagamos una prueba. Desactivemos la ubicación y los contactos en los tres celulares.",
+          "pt": "Vamos fazer um teste. Vamos desativar a localização e os contatos nos três celulares."
+        },
+        {
+          "speaker": "monica",
+          "target": "¿Y las alertas del portón?",
+          "pt": "E os alertas do portão?"
+        },
+        {
+          "speaker": "esteban",
+          "target": "Esas dependen de las notificaciones, no de tu ubicación. Si mi idea es buena, deben de seguir llegando.",
+          "pt": "Esses dependem das notificações, não da sua localização. Se a minha ideia estiver certa, devem continuar chegando."
+        },
+        {
+          "speaker": "juliana",
+          "target": "Listo. Yo ya quité la ubicación y los contactos.",
+          "pt": "Pronto. Eu já tirei a localização e os contatos."
+        },
+        {
+          "speaker": "monica",
+          "target": "Bueno... pero si se pierde una alerta, lo vuelvo a activar todo.",
+          "pt": "Bom... mas se perdermos um alerta, eu ativo tudo de novo."
+        }
+      ],
+      "question": {
+        "id": "s03",
+        "type": "choose",
+        "prompt": "O que Esteban propõe para testar o aplicativo?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Cancelar o serviço antes de avisar os outros moradores"
+          },
+          {
+            "id": "b",
+            "text": "Trocar a senha do portão e chamar a polícia local"
+          },
+          {
+            "id": "c",
+            "text": "Desativar localização e contatos nos celulares dos três"
+          }
+        ],
+        "answerId": "c",
+        "hint": "Veja o que Esteban sugere fazer com os três celulares.",
+        "explain": "Esteban propõe um teste e diz «Desactivemos la ubicación y los contactos en los tres celulares»."
+      }
+    },
+    {
+      "id": "c04",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "Al otro día, los tres llegan con la ubicación y los contactos desactivados.",
+          "pt": "No dia seguinte, os três chegam com a localização e os contatos desativados."
+        },
+        {
+          "speaker": "esteban",
+          "target": "Abran el portón. Vamos a ver si llega la alerta.",
+          "pt": "Abram o portão. Vamos ver se chega o alerta."
+        },
+        {
+          "speaker": "narration",
+          "target": "El portón suena y, segundos después, los tres celulares vibran.",
+          "pt": "O portão faz barulho e, segundos depois, os três celulares vibram."
+        },
+        {
+          "speaker": "juliana",
+          "target": "Bueno, la alerta del portón sí funciona.",
+          "pt": "Bom, o alerta do portão funciona, sim."
+        },
+        {
+          "speaker": "monica",
+          "target": "¿Ves? Entonces no era tan grave.",
+          "pt": "Viu? Então não era tão grave."
+        },
+        {
+          "speaker": "esteban",
+          "target": "Espera, acaba de llegar el informe nuevo.",
+          "pt": "Espera, acabou de chegar o relatório novo."
+        },
+        {
+          "speaker": "monica",
+          "target": "¿Y ahora qué dice?",
+          "pt": "E agora o que diz?"
+        },
+        {
+          "speaker": "esteban",
+          "target": "Sigue diciendo que es probable que el vecino del 402 salga a la medianoche.",
+          "pt": "Continua dizendo que é provável que o morador do 402 saia à meia-noite."
+        }
+      ],
+      "question": {
+        "id": "s04",
+        "type": "listen",
+        "target": "Sigue diciendo que es probable que el vecino del 402 salga a la medianoche.",
+        "prompt": "O que o novo relatório ainda prevê?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Que o portão vai ficar aberto a manhã toda"
+          },
+          {
+            "id": "b",
+            "text": "Que o morador do 402 vai sair à meia-noite"
+          },
+          {
+            "id": "c",
+            "text": "Que os três celulares vão perder o sinal"
+          }
+        ],
+        "answerId": "b",
+        "hint": "Ouça o que o relatório continua dizendo sobre o morador do 402.",
+        "explain": "Esteban diz «Sigue diciendo que es probable que el vecino del 402 salga a la medianoche». O relatório mantém a previsão de saída à meia-noite."
+      }
+    },
+    {
+      "id": "c05",
+      "lines": [
+        {
+          "speaker": "juliana",
+          "target": "¿Cómo? Si quitamos la ubicación y los contactos, ya no debería saber eso.",
+          "pt": "Como? Se tiramos a localização e os contatos, ele já não deveria saber disso."
+        },
+        {
+          "speaker": "esteban",
+          "target": "Tiene que haber otra explicación.",
+          "pt": "Tem que haver outra explicação."
+        },
+        {
+          "speaker": "monica",
+          "target": "Ay, no... el 402 está vacío hace un mes. La dueña está en Cartagena.",
+          "pt": "Ai, não... o 402 está vazio há um mês. A dona está em Cartagena."
+        },
+        {
+          "speaker": "juliana",
+          "target": "¿Vacío? Entonces, ¿a quién estaba siguiendo esa aplicación?",
+          "pt": "Vazio? Então a quem esse aplicativo estava seguindo?"
+        },
+        {
+          "speaker": "narration",
+          "target": "A la medianoche, el portón se abre. Es don Héctor, el portero, con las bolsas de basura.",
+          "pt": "À meia-noite, o portão se abre. É o seu Héctor, o porteiro, com os sacos de lixo."
+        }
+      ],
+      "question": {
+        "id": "s05",
+        "type": "choose",
+        "prompt": "O que Mónica revela sobre o apartamento 402?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Que está vazio há um mês e a dona viajou"
+          },
+          {
+            "id": "b",
+            "text": "Que tem um morador novo chegando de madrugada"
+          },
+          {
+            "id": "c",
+            "text": "Que foi vendido para outra família no mês passado"
+          }
+        ],
+        "answerId": "a",
+        "hint": "Releia o que Mónica conta sobre o 402.",
+        "explain": "Mónica revela que «el 402 está vacío hace un mes» e acrescenta que a dona está em Cartagena."
+      }
+    }
+  ]
+}

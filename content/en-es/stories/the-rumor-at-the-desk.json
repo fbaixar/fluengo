@@ -1,0 +1,318 @@
+{
+  "id": "en-es-story-the-rumor-at-the-desk",
+  "course": "en-es",
+  "level": "b2",
+  "fromUnitId": "en-es-b2-u03",
+  "title": {
+    "target": "The rumor at the desk",
+    "pt": "El rumor en la redacción"
+  },
+  "summary": "Un rumor sobre la venta del periódico pone a la redacción bajo presión antes de la hora de publicar.",
+  "minutes": 8,
+  "review": "ai-reviewed",
+  "characters": [
+    {
+      "id": "tessa",
+      "name": "Tessa",
+      "role": "Practicante del periódico, 24 años"
+    },
+    {
+      "id": "gideon",
+      "name": "Gideon",
+      "role": "Editor jefe del periódico"
+    },
+    {
+      "id": "jonah",
+      "name": "Jonah",
+      "role": "Reportero, 31 años"
+    }
+  ],
+  "glossary": [
+    {
+      "target": "chain",
+      "pt": "cadena (de empresas)"
+    },
+    {
+      "target": "buyer",
+      "pt": "comprador"
+    },
+    {
+      "target": "recording",
+      "pt": "grabación"
+    },
+    {
+      "target": "inbox",
+      "pt": "bandeja de entrada"
+    },
+    {
+      "target": "remark",
+      "pt": "comentario, observación"
+    },
+    {
+      "target": "investor",
+      "pt": "inversionista"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "c01",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "It's Monday morning at the city paper, and Tessa is scrolling through her phone.",
+          "pt": "Es lunes por la mañana en el periódico de la ciudad, y Tessa está revisando su celular."
+        },
+        {
+          "speaker": "tessa",
+          "target": "Jonah, look at this. A local blog says Gideon's selling the paper to a media chain.",
+          "pt": "Jonah, mira esto. Un blog local dice que Gideon está vendiendo el periódico a una cadena de medios."
+        },
+        {
+          "speaker": "jonah",
+          "target": "Already? If we don't post a note now, the competition will beat us to it.",
+          "pt": "¿Ya? Si no publicamos una nota ahora, la competencia se nos va a adelantar."
+        },
+        {
+          "speaker": "tessa",
+          "target": "A note saying what? We haven't even heard the full interview.",
+          "pt": "¿Una nota diciendo qué? Ni siquiera hemos oído la entrevista completa."
+        },
+        {
+          "speaker": "jonah",
+          "target": "The quote's right there. That's enough to get something out.",
+          "pt": "La cita está ahí mismo. Con eso alcanza para sacar algo."
+        },
+        {
+          "speaker": "tessa",
+          "target": "Give me an hour. I want to listen to the original recording before we publish anything.",
+          "pt": "Dame una hora. Quiero escuchar la grabación original antes de que publiquemos cualquier cosa."
+        }
+      ],
+      "question": {
+        "id": "s01",
+        "type": "choose",
+        "prompt": "¿Por qué Tessa pide una hora antes de publicar?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Para escuchar la grabación original de la entrevista"
+          },
+          {
+            "id": "b",
+            "text": "Para llamar a la competencia y confirmar el rumor"
+          },
+          {
+            "id": "c",
+            "text": "Para escribir de una vez una nota sobre la venta del periódico"
+          }
+        ],
+        "answerId": "a",
+        "hint": "Relee lo que Tessa le pide a Jonah al final de la escena.",
+        "explain": "Tessa dice «Give me an hour. I want to listen to the original recording before we publish anything»."
+      }
+    },
+    {
+      "id": "c02",
+      "lines": [
+        {
+          "speaker": "tessa",
+          "target": "Gideon, there's a post going around saying you're selling the paper.",
+          "pt": "Gideon, está circulando una publicación que dice que vas a vender el periódico."
+        },
+        {
+          "speaker": "gideon",
+          "target": "I'm not selling the paper. Put out a note denying it right now.",
+          "pt": "No estoy vendiendo el periódico. Saca una nota desmintiéndolo ya mismo."
+        },
+        {
+          "speaker": "jonah",
+          "target": "See? We should've moved faster.",
+          "pt": "¿Ves? Nos debimos haber movido más rápido."
+        },
+        {
+          "speaker": "tessa",
+          "target": "I was about to, but I found something in your inbox. It's an investment proposal.",
+          "pt": "Iba a hacerlo, pero encontré algo en tu bandeja de entrada. Es una propuesta de inversión."
+        },
+        {
+          "speaker": "gideon",
+          "target": "That's different. An investor isn't a buyer.",
+          "pt": "Eso es distinto. Un inversionista no es un comprador."
+        },
+        {
+          "speaker": "tessa",
+          "target": "Maybe. But you didn't mention it when you asked us to deny everything.",
+          "pt": "Tal vez. Pero no lo mencionaste cuando nos pediste negar todo."
+        }
+      ],
+      "question": {
+        "id": "s02",
+        "type": "listen",
+        "target": "I'm not selling the paper. Put out a note denying it right now.",
+        "prompt": "¿Qué quiere Gideon que el equipo haga de inmediato?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Que busque al inversionista mencionado en el correo"
+          },
+          {
+            "id": "b",
+            "text": "Que publique una nota negando la venta"
+          },
+          {
+            "id": "c",
+            "text": "Que escuche la entrevista completa con calma"
+          }
+        ],
+        "answerId": "b",
+        "hint": "Escucha la segunda frase de Gideon en esa intervención.",
+        "explain": "Gideon dice «I'm not selling the paper. Put out a note denying it right now»."
+      }
+    },
+    {
+      "id": "c03",
+      "lines": [
+        {
+          "speaker": "jonah",
+          "target": "Okay, I pulled the original recording. Here's the clip the blog used.",
+          "pt": "Listo, recuperé la grabación original. Este es el clip que usó el blog."
+        },
+        {
+          "speaker": "gideon",
+          "target": "We're looking for a buyer.",
+          "pt": "Estamos buscando un comprador."
+        },
+        {
+          "speaker": "tessa",
+          "target": "No wonder people panicked. That's all they heard?",
+          "pt": "Con razón la gente entró en pánico. ¿Eso fue todo lo que oyeron?"
+        },
+        {
+          "speaker": "jonah",
+          "target": "That's where they cut it. Now listen to the full sentence.",
+          "pt": "Ahí fue donde lo cortaron. Ahora escucha la frase completa."
+        },
+        {
+          "speaker": "gideon",
+          "target": "We're looking for a buyer for the old print shop building, not for the paper.",
+          "pt": "Estamos buscando un comprador para el antiguo edificio de la imprenta, no para el periódico."
+        },
+        {
+          "speaker": "tessa",
+          "target": "So the blog took one remark out of context. They didn't make it up, but they cut it in half.",
+          "pt": "Entonces el blog sacó un comentario de contexto. No se lo inventaron, pero cortaron la frase a la mitad."
+        }
+      ],
+      "question": {
+        "id": "s03",
+        "type": "listen",
+        "target": "So the blog took one remark out of context. They didn't make it up, but they cut it in half.",
+        "prompt": "¿De qué se da cuenta Tessa sobre el fragmento que usó el blog?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Que el blog inventó la entrevista completa"
+          },
+          {
+            "id": "b",
+            "text": "Que el blog cortó la frase, pero no inventó lo que dijo"
+          },
+          {
+            "id": "c",
+            "text": "Que el blog publicó la grabación completa sin cortes"
+          }
+        ],
+        "answerId": "b",
+        "hint": "Escucha lo que Tessa dice después de «out of context».",
+        "explain": "Tessa dice «They didn't make it up, but they cut it in half»."
+      }
+    },
+    {
+      "id": "c04",
+      "lines": [
+        {
+          "speaker": "tessa",
+          "target": "I called the real estate agent. The old print shop building really is for sale.",
+          "pt": "Llamé a la agente inmobiliaria. El antiguo edificio de la imprenta sí está en venta."
+        },
+        {
+          "speaker": "jonah",
+          "target": "And the paper?",
+          "pt": "¿Y el periódico?"
+        },
+        {
+          "speaker": "tessa",
+          "target": "The investment is still under negotiation. I have the emails to back that up.",
+          "pt": "La inversión todavía está en negociación. Tengo los correos para respaldarlo."
+        },
+        {
+          "speaker": "gideon",
+          "target": "Then run the building story. That's the real news here.",
+          "pt": "Entonces publica la historia del edificio. Esa es la noticia de verdad."
+        },
+        {
+          "speaker": "tessa",
+          "target": "And leave out the investment talks?",
+          "pt": "¿Y dejar por fuera las conversaciones sobre la inversión?"
+        },
+        {
+          "speaker": "gideon",
+          "target": "They're not final. If you include them, it'll just start another rumor.",
+          "pt": "No están cerradas. Si las incluyes, solo va a empezar otro rumor."
+        }
+      ],
+      "question": {
+        "id": "s04",
+        "type": "choose",
+        "prompt": "¿Qué había dejado por fuera la grabación difundida?",
+        "options": [
+          {
+            "id": "a",
+            "text": "La confirmación de que el periódico ya se había vendido"
+          },
+          {
+            "id": "b",
+            "text": "La mención del antiguo edificio de la imprenta como lo que estaba en venta"
+          },
+          {
+            "id": "c",
+            "text": "La prueba de que el blog había inventado toda la entrevista"
+          }
+        ],
+        "answerId": "b",
+        "hint": "Compara el fragmento que usó el blog con la frase completa de la grabación.",
+        "explain": "El fragmento difundido se cortaba en «We're looking for a buyer» y dejaba por fuera «for the old print shop building, not for the paper»."
+      }
+    },
+    {
+      "id": "c05",
+      "lines": [
+        {
+          "speaker": "jonah",
+          "target": "So we publish both facts: the building is for sale, and the paper is negotiating investment.",
+          "pt": "Entonces publicamos los dos hechos: el edificio está en venta y el periódico está negociando una inversión."
+        },
+        {
+          "speaker": "tessa",
+          "target": "Exactly. We can verify both.",
+          "pt": "Exacto. Podemos verificar los dos."
+        },
+        {
+          "speaker": "gideon",
+          "target": "Fine. Just keep it fair.",
+          "pt": "Listo. Solo asegúrense de que la nota sea imparcial."
+        },
+        {
+          "speaker": "narration",
+          "target": "An hour after the story goes up, Tessa's phone buzzes.",
+          "pt": "Una hora después de que la nota sale publicada, el celular de Tessa vibra."
+        },
+        {
+          "speaker": "tessa",
+          "target": "It's a reader asking about the building. He wants to know if it has parking.",
+          "pt": "Es un lector preguntando por el edificio. Quiere saber si tiene parqueadero."
+        }
+      ]
+    }
+  ]
+}
