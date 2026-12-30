@@ -1,6 +1,7 @@
 // Voz do aparelho, na ordem de idiomas do DESIGN.md. Ainda não há áudio gravado no conteúdo.
 import type { CourseId } from '@fluengo/contracts';
 import { courseTargetLocale, voiceLocales, type CourseLike } from '../language/course.ts';
+import { readSpeed } from './speed.ts';
 
 export const locales: Record<CourseId, string[]> = {
   en: ['en-US'],
@@ -38,7 +39,9 @@ export function speak(
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.lang = voice ? voice.lang.replaceAll('_', '-') : voiceLocales(course)[0]!;
   if (voice) utterance.voice = voice;
-  if (options.rate) utterance.rate = options.rate;
+  // O "mais devagar" da ligação continua valendo em cima da escolha da pessoa.
+  const rate = (options.rate ?? 1) * readSpeed();
+  if (rate !== 1) utterance.rate = rate;
   let started = false;
   let over = false;
   const finish = (spoken: boolean) => {

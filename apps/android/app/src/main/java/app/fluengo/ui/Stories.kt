@@ -549,6 +549,7 @@ private fun StorySceneView(
         if (sceneFailure != null && sceneFailure.first == sceneKey) {
             Status(stringResource(R.string.voice_failed, language, sceneFailure.second))
         }
+        SpeedPicker()
 
         scene.lines.forEachIndexed { index, line ->
             val speaker = if (line.speaker == "narration") {

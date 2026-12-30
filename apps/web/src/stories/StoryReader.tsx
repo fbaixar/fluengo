@@ -10,6 +10,7 @@ import {
   targetHtmlLang,
   type CourseLike,
 } from '../language/course.ts';
+import { SpeedPicker } from '../audio/SpeedPicker.tsx';
 import { markStoryRead } from './reading.ts';
 import { SceneView } from './Scene.tsx';
 import { useTapGuard } from './tapGuard.ts';
@@ -117,6 +118,7 @@ function Reader({
         max={story.scenes.length}
         value={delivery ? story.scenes.length : scene}
       />
+      {!delivery && <SpeedPicker />}
       {scene === 0 && !delivery && (
         <div className="st-intro">
           <img src={flui} alt="" />

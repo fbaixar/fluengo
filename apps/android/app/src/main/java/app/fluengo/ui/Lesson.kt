@@ -535,6 +535,7 @@ private fun StepPage(
             }
         }
         warning?.let { Status(stringResource(it)) }
+        if (step is Step.Teach || step is Step.Dialogue || step is Step.Listen || step is Step.Speak) SpeedPicker()
         LessonLinks(actions, step.id)
     }
 }

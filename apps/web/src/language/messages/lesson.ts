@@ -20,6 +20,7 @@ const pt = {
   passosConcluidosDaLicao: 'Passos concluídos da lição',
   reforco: 'Reforço',
   ouvir: 'Ouvir',
+  velocidade: 'Velocidade',
   audioIndisponivel: (value: string) =>
     `Não foi possível iniciar o áudio. Confira o volume de mídia e se há uma voz em ${value} instalada. Frase:`,
   gramatica: 'gramática',
@@ -75,6 +76,7 @@ const es: typeof pt = {
   passosConcluidosDaLicao: 'Pasos completados de la lección',
   reforco: 'Refuerzo',
   ouvir: 'Escuchar',
+  velocidade: 'Velocidad',
   audioIndisponivel: (value: string) =>
     `No pudimos reproducir el audio. Revisa el volumen multimedia y verifica si tienes una voz en ${value} instalada. Frase:`,
   gramatica: 'gramática',

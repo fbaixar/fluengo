@@ -13,6 +13,7 @@ import { playEffect } from '../ui/preferences.ts';
 import { Title } from '../ui/Title.tsx';
 import { Footer } from './Footer.tsx';
 import { Listen } from './Listen.tsx';
+import { SpeedPicker } from '../audio/SpeedPicker.tsx';
 import { listen } from './recognition.ts';
 
 const tipKind = {
@@ -364,6 +365,7 @@ export function StepScreen({ step, course, kicker, focus, guard, onDone, report 
           )}
         </Title>
         {body()}
+        {['teach', 'dialogue', 'listen', 'speak'].includes(step.type) && <SpeedPicker />}
         <p role="status">{status}</p>
         {report && <div className="report-slot">{report}</div>}
       </main>
