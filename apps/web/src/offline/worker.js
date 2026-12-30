@@ -12,16 +12,16 @@ self.addEventListener('install', (event) => {
             cache.addAll(
               FILES.map((path) => new Request(path, { cache: 'reload', credentials: 'omit' })),
             ),
-          ),
+          )
+          // A versão publicada vale na hora, sem esperar o toque em "atualizar".
+          .then(() => self.skipWaiting()),
   );
 });
-let updatingTab;
 self.addEventListener('message', (event) => {
-  if (event.data === 'activate') {
-    updatingTab = event.source?.id;
-    self.skipWaiting();
-  }
+  if (event.data === 'activate') self.skipWaiting();
 });
+/** Quem está numa lição não é recarregado: a resposta em andamento se perderia. */
+const inLesson = (tab) => String(tab.url).includes('/licao/');
 async function activate() {
   const tabs = await self.clients.matchAll({ includeUncontrolled: true });
   // Mesmo depois da troca outra aba pode pedir chunks da versão anterior.
@@ -31,12 +31,18 @@ async function activate() {
   );
   // A cópia pública antiga sai sempre: o site agora precisa de internet.
   const deletions = [caches.delete('fluengo-public-v1')];
-  if (DISABLED || tabs.every((tab) => tab.id === updatingTab)) {
+  if (DISABLED || !tabs.some(inLesson)) {
     deletions.push(...oldShells.map((name) => caches.delete(name)));
   }
   await Promise.all(deletions);
-  if (DISABLED) await self.registration.unregister();
-  else await self.clients.claim();
+  if (DISABLED) return self.registration.unregister();
+  await self.clients.claim();
+  // Só numa troca de versão (na primeira visita não há casca antiga).
+  if (!oldShells.length) return;
+  // Sem esperar: a navegação só termina depois que este worker acaba de ativar.
+  for (const tab of tabs) {
+    if (!inLesson(tab)) void tab.navigate?.(tab.url)?.catch(() => undefined);
+  }
 }
 self.addEventListener('activate', (event) => event.waitUntil(activate()));
 self.addEventListener('fetch', (event) => {

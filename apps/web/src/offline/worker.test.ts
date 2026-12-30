@@ -29,7 +29,31 @@ function loadWorker(overrides: { caches?: unknown; clients?: unknown; disabled?:
   return { events, skipWaiting, self };
 }
 
-it('deixa a API, HEAD do ScreenBoundary e POST fora do worker e espera o toque', () => {
+it('na troca de versão recarrega as abas, menos a que está numa lição', async () => {
+  const navigate = vi.fn(async () => null);
+  const lesson = vi.fn(async () => null);
+  const caches = {
+    keys: vi.fn(async () => ['fluengo-shell-antigo']),
+    delete: vi.fn(async () => true),
+  };
+  const clients = {
+    matchAll: vi.fn(async () => [
+      { url: 'https://example.org/curso/en', navigate },
+      { url: 'https://example.org/curso/en/licao/x', navigate: lesson },
+    ]),
+    claim: vi.fn(),
+  };
+  const { events } = loadWorker({ caches, clients });
+  let work: Promise<unknown> | undefined;
+  events.activate!({ waitUntil: (promise: Promise<unknown>) => (work = promise) });
+  await work;
+  expect(navigate).toHaveBeenCalledWith('https://example.org/curso/en');
+  expect(lesson).not.toHaveBeenCalled();
+  // A casca antiga fica enquanto houver uma lição aberta.
+  expect(caches.delete).not.toHaveBeenCalledWith('fluengo-shell-antigo');
+});
+
+it('deixa a API, HEAD do ScreenBoundary e POST fora do worker', () => {
   const { events, skipWaiting, self } = loadWorker();
   const respondWith = vi.fn();
   [
@@ -59,7 +83,7 @@ it('apaga a cópia pública antiga ao ativar, mesmo com outra aba aberta', async
     delete: remove,
   };
   const clients = {
-    matchAll: vi.fn(async () => [{ id: 'outra-aba' }]),
+    matchAll: vi.fn(async () => [{ url: 'https://example.org/curso/en/licao/x' }]),
     claim: vi.fn(),
   };
   const { events } = loadWorker({ caches, clients });
