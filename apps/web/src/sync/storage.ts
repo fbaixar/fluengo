@@ -95,6 +95,11 @@ export interface SyncStore {
   loadRetry(ownerId: string, now: number): RetryState | null;
   saveRetry(ownerId: string, state: RetryState): void;
   clearRetry(ownerId: string): void;
+  /**
+   * Conta excluída: larga as posses e o que só estava na memória. Devolve os eventos de visitante
+   * que eram dela, para saírem do aparelho; sem conseguir ler as posses, nenhum.
+   */
+  forget(ownerId: string, visitOf: (eventId: string) => string | undefined): string[];
 }
 const unknownAt = new Date(0).toISOString();
 
@@ -331,6 +336,30 @@ export function createSyncStore(
     `${syncRefusedPrefix}${encodePart(ownerId)}.${encodePart(visit)}`;
   const closedKey = (visit: string) => `${syncClosedPrefix}${encodePart(visit)}`;
 
+  /** De quem é cada evento de visitante com posse. */
+  function ownersOf(claims: Claim[], refused: (owner: string, eventId: string) => boolean) {
+    const owners = new Map<string, string>();
+    for (const claim of claims) {
+      for (const id of claim.ids)
+        if (!owners.has(id) && !refused(claim.owner, id)) owners.set(id, claim.owner);
+    }
+    return owners;
+  }
+
+  function forget(ownerId: string, visitOf: (eventId: string) => string | undefined): string[] {
+    const claims = readClaims() ?? [];
+    const owners = ownersOf(claims, (owner, eventId) => {
+      const visit = visitOf(eventId);
+      return visit !== undefined && marked(refusedKey(owner, visit));
+    });
+    for (const claim of claims) if (claim.owner === ownerId) removeDurable(claim.key);
+    for (const [key, record] of [...memoryEvents])
+      if (record.ownerId === ownerId) memoryEvents.delete(key);
+    for (const [key, record] of [...memoryRejected])
+      if (record.ownerId === ownerId) memoryRejected.delete(key);
+    return [...owners].flatMap(([id, owner]) => (owner === ownerId ? [id] : []));
+  }
+
   function guestQueue(
     ownerId: string,
     events: () => SyncEvent[],
@@ -347,11 +376,7 @@ export function createSyncStore(
         !unsettled.has(eventId) && !rejected.has(eventId) && !refused(ownerId, eventId),
     );
     if (!claims) return { mine: [], free: waiting, readable: false };
-    const owners = new Map<string, string>();
-    for (const claim of claims) {
-      for (const id of claim.ids)
-        if (!owners.has(id) && !refused(claim.owner, id)) owners.set(id, claim.owner);
-    }
+    const owners = ownersOf(claims, refused);
     return {
       mine: waiting.filter((event) => owners.get(event.eventId) === ownerId),
       free: waiting.filter((event) => !owners.has(event.eventId)),
@@ -533,5 +558,6 @@ export function createSyncStore(
     loadRetry,
     saveRetry,
     clearRetry,
+    forget,
   };
 }

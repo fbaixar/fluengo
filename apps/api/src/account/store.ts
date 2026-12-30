@@ -28,7 +28,8 @@ type Purpose = 'registration' | 'password-reset';
  * Tentativas por janela: `ip` (todas as contas), `pair` (conta + IP, ou conta + aparelho
  * conhecido) e `total` (a conta, somando os IPs; não vale para aparelho conhecido).
  * O total de confirmações limita a adivinhação de códigos: no máximo 25 janelas tocam um
- * dia, 750 palpites em 10^6, ou 0,075% por conta por dia, somando cadastro e recuperação.
+ * dia; com o teto de `dailyLimits`, são 200 palpites em 10^6 por conta por janela, somando
+ * cadastro e recuperação.
  * Na entrada, a senha certa devolve a vaga do IP e a do total (veja `release`): os dois
  * tetos contam erros, com folga para uma turma que entra ao mesmo tempo.
  */
@@ -44,6 +45,19 @@ const limits = {
   community: { seconds: 3600, ip: 600, pair: undefined, total: 60 },
 } as const;
 export type LimitScope = keyof typeof limits;
+const daySeconds = 24 * 60 * 60;
+/**
+ * Tetos de 24 h, além dos de cima. A janela começa no primeiro pedido e não desliza: 24 h que
+ * peguem a virada podem ter até o dobro. `pair` fica bem abaixo de `total`: um só IP não pode gastar o
+ * dia da conta de outra pessoa. `everyone` soma todas as contas e protege o envio de e-mail; `ip`
+ * é um décimo dele, para uma só rede não parar o cadastro de todos.
+ */
+const dailyLimits: Partial<
+  Record<LimitScope, { ip: number; pair: number; total: number; everyone?: number }>
+> = {
+  'code-request': { ip: 300, pair: 15, total: 50, everyone: 3000 },
+  'code-confirm': { ip: 600, pair: 40, total: 200 },
+};
 /**
  * Rotas sem conta: só há o IP. Folga para várias turmas de 40 na mesma rede, cada pessoa com um
  * começo e até 12 respostas, repetindo o teste.
@@ -56,6 +70,12 @@ const anonymousLimits = {
   // Aviso de erro: vale sem conta, e uma turma pode avisar junto.
   'error-report': { seconds: 3600, ip: 60 },
 } as const;
+/** Cada aviso pode virar uma linha guardada por 180 dias: há teto de 24 h por rede e no total. */
+const dailyAnonymousLimits: Partial<
+  Record<keyof typeof anonymousLimits, { ip: number; everyone: number }>
+> = {
+  'error-report': { ip: 200, everyone: 2000 },
+};
 
 export const deviceIdleDays = 180;
 export interface Requester {
@@ -225,7 +245,12 @@ export function createStore(db: Orm, now: () => Date, adopt?: Adopt) {
 
     async limitIp(scope: keyof typeof anonymousLimits, ip: string) {
       const { seconds, ip: max } = anonymousLimits[scope];
-      await hit(`${scope}:ip:${sha256(ipKey(ip))}`, max, seconds);
+      const daily = dailyAnonymousLimits[scope];
+      const key = `${scope}:ip:${sha256(ipKey(ip))}`;
+      await hit(key, max, seconds);
+      if (!daily) return;
+      await hit(`${key}:day`, daily.ip, daySeconds);
+      await hit(`${scope}:everyone:day`, daily.everyone, daySeconds);
     },
 
     /**
@@ -234,17 +259,24 @@ export function createStore(db: Orm, now: () => Date, adopt?: Adopt) {
      */
     async limit(scope: LimitScope, { ip, device }: Requester, email: string) {
       const { seconds, pair, total, ip: perIp } = limits[scope];
+      const daily = dailyLimits[scope];
+      const spend = async (key: string, max: number, perDay: number | undefined) => {
+        const slot = await hit(key, max, seconds);
+        if (perDay !== undefined) await hit(`${key}:day`, perDay, daySeconds);
+        return slot;
+      };
       const network = sha256(ipKey(ip));
-      const slots = [await hit(`${scope}:ip:${network}`, perIp, seconds)];
+      const slots = [await spend(`${scope}:ip:${network}`, perIp, daily?.ip)];
       const account = accountKey(scope, email);
+      const known =
+        pair !== undefined && device !== undefined && (await isKnownDevice(email, device));
       if (pair !== undefined) {
-        if (device && (await isKnownDevice(email, device))) {
-          await hit(`${account}:device:${sha256(device)}`, pair, seconds);
-          return slots;
-        }
-        await hit(`${account}:ip:${network}`, pair, seconds);
+        const own = known ? `device:${sha256(device)}` : `ip:${network}`;
+        await spend(`${account}:${own}`, pair, daily?.pair);
       }
-      slots.push(await hit(account, total, seconds));
+      if (!known) slots.push(await spend(account, total, daily?.total));
+      if (daily?.everyone !== undefined)
+        await hit(`${scope}:everyone:day`, daily.everyone, daySeconds);
       return slots;
     },
 

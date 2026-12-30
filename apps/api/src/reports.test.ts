@@ -12,7 +12,7 @@ import { eq } from 'drizzle-orm';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { loadCatalog } from './catalog.ts';
 import { openDatabase } from './db/client.ts';
-import { errorReports, postReports, posts, users } from './db/schema.ts';
+import { errorReports, postReports, posts, rateLimits, users } from './db/schema.ts';
 import {
   createTestDatabase,
   startTestApp,
@@ -242,6 +242,32 @@ describe('aviso de erro', () => {
     expect(await dumpedErrors()).toHaveLength(60);
     t.advance(3600);
     expect((await t.request('POST', '/error-reports', { body: reportBody() })).status).toBe(204);
+  });
+
+  it('para em 200 avisos por rede em 24 horas', async () => {
+    const sent = [];
+    for (let i = 0; i < 4; i++) {
+      for (let n = 0; n < 55; n++)
+        sent.push((await t.request('POST', '/error-reports', { body: reportBody() })).status);
+      t.advance(3601);
+    }
+    expect(sent.filter((status) => status === 204)).toHaveLength(200);
+    expect(sent.slice(200).every((status) => status === 429)).toBe(true);
+    t.advance(24 * 3600);
+    expect((await t.request('POST', '/error-reports', { body: reportBody() })).status).toBe(204);
+  });
+
+  it('para em 2000 avisos no total em 24 horas', async () => {
+    expect((await t.request('POST', '/error-reports', { body: reportBody() })).status).toBe(204);
+    await t.db.orm
+      .update(rateLimits)
+      .set({ count: 2000 })
+      .where(eq(rateLimits.key, 'error-report:everyone:day'));
+    expectError(
+      await t.request('POST', '/error-reports', { body: reportBody() }),
+      429,
+      'RATE_LIMITED',
+    );
   });
 
   it('avisos com mais de 180 dias saem na limpeza', async () => {

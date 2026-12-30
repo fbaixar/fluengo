@@ -88,6 +88,9 @@ aparelho recebe um identificador (cookie na web; `deviceToken` no Android, devol
 | Entrada, 15 min       | 100                | 10             | 40        |
 | Senha atual, 15 min   | 30                 |                | 10        |
 
+Em 24 horas há também: pedido de código, 300 por IP, 15 por conta e IP, 50 por conta e 3000 no
+total de todas as contas; confirmação, 600, 40 e 200; aviso de erro, 200 por IP e 2000 no total.
+
 Na entrada, a senha certa devolve a vaga do IP e a da conta: esses dois tetos contam erros.
 
 ### Progresso, revisão, loja e filhote

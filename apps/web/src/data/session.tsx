@@ -13,9 +13,10 @@ import {
 } from 'react';
 import { api, createApi, type Api } from '../api/client.ts';
 import { thisDevice, type Device, type Kept } from '../device/registration.ts';
-import { carryGuestStories, clearGuestStories, markStoryRead } from '../stories/reading.ts';
+import { carryGuestStories, clearStories, markStoryRead } from '../stories/reading.ts';
 import { guestStore } from '../storage/guest.ts';
 import type { Sync } from '../sync/index.ts';
+import { announceDeleted, deletedKey, forgetAccount } from './forgetAccount.ts';
 import { accountSource, guestSource, type Source } from './source.ts';
 import { deviceSync } from './sync.ts';
 
@@ -60,7 +61,7 @@ function forgetVisitor() {
   } catch {
     // Sem armazenamento, não há o que limpar.
   }
-  clearGuestStories();
+  clearStories('guest');
 }
 
 /** A meta inicial do servidor: outra qualquer foi escolhida por alguém depois. */
@@ -97,6 +98,8 @@ interface Session {
   kept: Kept;
   signIn(user: User): void;
   signOut(): void;
+  /** A conta foi excluída: sai dela, se ainda for a desta aba, e esquece o que era dela. */
+  deleted(userId: string): void;
 }
 
 const Context = createContext<Session>({
@@ -106,6 +109,7 @@ const Context = createContext<Session>({
   kept: 'unknown',
   signIn: () => {},
   signOut: () => {},
+  deleted: () => {},
 });
 
 export const useSession = () => useContext(Context);
@@ -161,6 +165,12 @@ export function SessionProvider({
     setUser(undefined);
     void device.renew();
   };
+  const deleted = (id: string) => {
+    // Enquanto o servidor respondia, outra aba pode ter entrado em outra conta.
+    if (owner.current === id && (!stored.current || remembered() === id)) signOut();
+    forgetAccount(id, sync);
+    announceDeleted(id);
+  };
   const latest = useRef(signIn);
   latest.current = signIn;
   /** A visita foi recusada: se há sessão neste navegador, é nela que se está. */
@@ -202,6 +212,7 @@ export function SessionProvider({
   }, []);
   useEffect(() => {
     function changed(event: StorageEvent) {
+      if (event.key === deletedKey && event.newValue) forgetAccount(event.newValue, sync);
       if (event.key !== key && event.key !== null) return;
       const next = remembered();
       if (next === owner.current) return;
@@ -233,7 +244,7 @@ export function SessionProvider({
     return accountSource(api, sync, userId, undefined, mine);
   }, [userId, sync, device, visitorApi]);
   return (
-    <Context.Provider value={{ source, user, sync, kept, signIn, signOut }}>
+    <Context.Provider value={{ source, user, sync, kept, signIn, signOut, deleted }}>
       <Fragment key={switched}>{children}</Fragment>
     </Context.Provider>
   );

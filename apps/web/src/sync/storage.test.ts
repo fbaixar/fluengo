@@ -4,6 +4,23 @@ import { lesson, version } from '../testing/lesson.ts';
 import { memoryStorage } from '../testing/memory.ts';
 import { createSyncStore, syncEventPrefix, syncRetryPrefix } from './storage.ts';
 
+it('conta excluída sai também da memória; a outra conta e a posse alheia ficam', () => {
+  const store = createSyncStore(undefined);
+  const event = (eventId: string) => ({
+    kind: 'story' as const,
+    eventId,
+    course: 'en' as const,
+    storyId: 'h1',
+    occurredAt: '2026-07-01T12:00:00.000Z',
+  });
+  const [a, b] = ['00000000-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000002'];
+  store.enqueueEvent('u1', event(a));
+  store.enqueueEvent('u2', event(b));
+  store.forget('u1', () => undefined);
+  expect(store.listEvents('u1')).toEqual([]);
+  expect(store.listEvents('u2')).toHaveLength(1);
+});
+
 const E1 = '11111111-1111-4111-8111-111111111111';
 const E2 = '22222222-2222-4222-8222-222222222222';
 const E3 = '33333333-3333-4333-8333-333333333333';

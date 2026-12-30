@@ -91,6 +91,8 @@ export interface Sync {
   setAccount(userId: string | null): void;
   /** Na entrada: o que o visitante ainda não enviou passa a ser desta conta, na hora. */
   adopt(userId: string): void;
+  /** Conta excluída: sai a fila dela, também a que ela herdou do visitante. */
+  forget(userId: string): void;
   /** A visita chegou: grava nos eventos de visitante feitos antes da resposta. */
   stamp(visit: string): void;
   /** Valida pelo contrato e guarda para quem está usando; `memory` quando só coube na memória. */
@@ -766,6 +768,11 @@ export function createSync(options: SyncOptions = {}): Sync {
     emit();
   }
 
+  function forget(userId: string): void {
+    for (const eventId of store.forget(userId, (id) => guest.visitOf(id))) guest.settle(eventId);
+    emit();
+  }
+
   function stamp(visit: string): void {
     if (owner !== guestOwner) return;
     for (const { eventId } of queueGuest(guestOwner).free) guest.stamp(eventId, visit);
@@ -891,6 +898,7 @@ export function createSync(options: SyncOptions = {}): Sync {
   return {
     setAccount,
     adopt,
+    forget,
     stamp,
     enqueue,
     flush,

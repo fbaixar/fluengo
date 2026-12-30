@@ -291,7 +291,7 @@ const sections = ['senha', 'dados', 'sessao', 'excluir', 'aparelhos'];
 
 export function AccountPage() {
   const section = useParams().section!;
-  const { source, signOut } = useSession();
+  const { source, signOut, deleted } = useSession();
   const navigate = useNavigate();
   /** Sair troca a fonte na hora; sem isto, a tela redirecionaria antes de ir ao início. */
   const [leaving, setLeaving] = useState(false);
@@ -310,9 +310,9 @@ export function AccountPage() {
     );
   if (!sections.includes(section)) return <Navigate to="/perfil" replace />;
   if (!source.signedIn && !leaving) return <Navigate to="/entrar" replace />;
-  const leave = () => {
+  const leave = (out = signOut) => {
     setLeaving(true);
-    signOut();
+    out();
     void navigate('/perfil');
   };
   return (
@@ -322,11 +322,18 @@ export function AccountPage() {
       ) : section === 'dados' ? (
         <ExportData onExport={api.exportAccount} />
       ) : section === 'aparelhos' ? (
-        <DevicesScreen onLeft={leave} />
+        <DevicesScreen onLeft={() => leave()} />
       ) : section === 'sessao' ? (
-        <SessionActions onLogout={api.logout} onLogoutAll={api.logoutAll} onSignedOut={leave} />
+        <SessionActions
+          onLogout={api.logout}
+          onLogoutAll={api.logoutAll}
+          onSignedOut={() => leave()}
+        />
       ) : (
-        <DeleteAccount onDelete={api.deleteAccount} onDeleted={leave} />
+        <DeleteAccount
+          onDelete={(body) => api.deleteAccount(body, source.owner)}
+          onDeleted={() => leave(() => deleted(source.owner))}
+        />
       )}
       {back}
     </Page>

@@ -30,6 +30,7 @@ const sync = {
   getState: () => idle,
   rejectedEvents: () => [],
   subscribe: () => () => {},
+  forget: () => {},
   dispose: () => {},
 } satisfies Sync;
 
