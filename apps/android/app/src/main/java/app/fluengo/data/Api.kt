@@ -79,6 +79,8 @@ class Api(
     private val language: () -> String,
     private val token: () -> String?,
     private val device: () -> String?,
+    /** Token do registro desta instalação; liga a sessão ao aparelho. */
+    private val installation: () -> String? = { null },
 ) {
     /** Avisa qual credencial o servidor recusou numa chamada assinada. */
     var refused: ((String) -> Unit)? = null
@@ -127,6 +129,8 @@ class Api(
 
     private fun known() = device()?.let { mapOf("x-fluengo-device" to it) }.orEmpty()
 
+    internal fun installed() = installationHeaders(installation())
+
     suspend fun courses(from: String) =
         read(CoursesResponse.serializer(), call("GET", "/courses?from=${segment(from)}")).courses
 
@@ -141,7 +145,7 @@ class Api(
 
     suspend fun login(email: String, password: String) = read(
         SessionResponse.serializer(),
-        call("POST", "/session", write(LoginRequest.serializer(), LoginRequest(email, password, "android")), headers = known()),
+        call("POST", "/session", write(LoginRequest.serializer(), LoginRequest(email, password, "android")), headers = known() + installed()),
     )
 
     suspend fun requestCode(email: String) = read(
@@ -155,11 +159,11 @@ class Api(
             "POST",
             "/account/registration/confirm",
             write(ConfirmRequest.serializer(), ConfirmRequest(requestId, email, code, password, "android")),
-            headers = known(),
+            headers = known() + installed(),
         ),
     )
 
-    suspend fun currentSession() = read(CurrentSession.serializer(), call("GET", "/session", signed = true))
+    suspend fun currentSession() = read(CurrentSession.serializer(), call("GET", "/session", signed = true, headers = installed()))
 
     suspend fun logout() {
         call("DELETE", "/session", signed = true)

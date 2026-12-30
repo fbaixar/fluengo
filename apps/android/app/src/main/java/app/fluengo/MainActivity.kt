@@ -48,8 +48,9 @@ class FluengoApp : Application() {
             { app.language ?: "pt-BR" },
             { app.token },
             { app.knownDevice },
+            { app.device.registrationToken },
         )
-        app = Fluengo(api, connection.store, connection.vault)
+        app = Fluengo(api, connection.store, connection.vault, version = identity.version)
         return app
     }
 }

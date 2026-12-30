@@ -2,6 +2,7 @@
 package app.fluengo.data
 
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import app.fluengo.domain.GuestLesson
@@ -44,9 +45,16 @@ class Fluengo(
     private val clock: () -> Instant = Instant::now,
     private val zone: () -> ZoneId = ZoneId::systemDefault,
     private val newId: () -> String = { java.util.UUID.randomUUID().toString() },
+    private val version: String = "0",
 ) {
     val device = DeviceCredentials(vault)
     private val sending = Mutex()
+    private val registering = Mutex()
+
+    /** Muda a cada entrada, saída e exclusão. Observado: a tela registra o aparelho de novo. */
+    var turn by mutableIntStateOf(0)
+        private set
+    private var registered: Pair<Int, String>? = null
     private var sequence = 0
 
     var language: String?
@@ -229,6 +237,26 @@ class Fluengo(
         return CourseProgress(server.xp, flui.stage, server.completedLessonIds.toSet() + waiting, flui.displayName)
     }
 
+    /**
+     * Registra esta instalação uma vez por abertura e por troca de conta ou de idioma. Nunca atrapalha: sem
+     * resposta, devolve `false` e a próxima chamada tenta de novo.
+     */
+    suspend fun register(): Boolean = registering.withLock {
+        val asked = turn
+        val locale = language ?: return@withLock false
+        if (registered == asked to locale) return@withLock true
+        val answer = try {
+            api.registerDevice(DeviceRegistration("android", version, locale), token, device.registrationToken)
+        } catch (e: ApiException) {
+            return@withLock false
+        }
+        // Alguém entrou, saiu ou excluiu a conta no meio: esta resposta não vale mais.
+        if (turn != asked) return@withLock false
+        device.registrationToken = answer.token
+        registered = asked to locale
+        true
+    }
+
     // Conta.
 
     suspend fun login(email: String, password: String) = adopt(api.login(email, password))
@@ -292,6 +320,7 @@ class Fluengo(
         store.commit(changes)
         device.knownDevice = null
         device.registrationToken = null
+        turn++
     }
 
     /** O que foi feito sem conta passa a ser desta, uma vez só e numa gravação só. */
@@ -312,6 +341,7 @@ class Fluengo(
         response.deviceToken?.let { device.knownDevice = it }
         // Se o processo morrer antes daqui, a conta fica como sessão vencida e pede a senha.
         token = fresh
+        turn++
     }
 
     /** Andamento e fala de uma lição andam juntos: fica um dos dois lados, nunca uma mistura. */
@@ -349,6 +379,7 @@ class Fluengo(
         token = null
         userId = null
         email = null
+        turn++
     }
 
     /** Confere na abertura se a sessão guardada ainda vale. Sem rede, continua como está. */
