@@ -31,6 +31,7 @@ jobs:
     timeout-minutes: 30
     outputs:
       sha256: ${{ steps.apk.outputs.sha256 }}
+      release-sha256: ${{ steps.apk.outputs.release-sha256 }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -63,11 +64,12 @@ jobs:
           result=apps/android/app/build/test-results/testDebugUnitTest/TEST-app.fluengo.LiveApiTest.xml
           head -n 2 "$result"
           grep -q 'tests="1" skipped="0" failures="0" errors="0"' "$result"
-      # Nenhum endereço de servidor entra aqui: a versão de teste pede no aparelho.
+      # A versão de publicação fala com o site oficial; a de teste continua pedindo no aparelho.
       - name: APKs otimizados (teste e publicação)
         run: gradle -p apps/android --no-daemon :app:assemblePrevia :app:assembleRelease
         env:
           FLUENGO_VERSION_CODE: ${{ github.run_number }}
+          FLUENGO_API_URL: https://fluengo.org
       - name: A tela do servidor só existe na versão de teste
         run: |
           out=apps/android/app/build/outputs/apk
@@ -109,6 +111,14 @@ jobs:
         run: |
           sum=$(sha256sum apps/android/app/build/outputs/apk/previa/app-previa.apk | cut -d ' ' -f 1)
           echo "sha256=$sum" >>"$GITHUB_OUTPUT"
+          sum=$(sha256sum apps/android/app/build/outputs/apk/release/app-release.apk | cut -d ' ' -f 1)
+          echo "release-sha256=$sum" >>"$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fluengo-oficial-chave-descartavel
+          path: apps/android/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
+          retention-days: 5
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: fluengo-apk-chave-descartavel
@@ -152,6 +162,24 @@ jobs:
           path: apk/app-previa.apk
           if-no-files-found: error
           retention-days: 5
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: fluengo-oficial-chave-descartavel
+          path: oficial
+      - name: Assina o app oficial (fluengo.org) com a chave fixa
+        run: |
+          echo "$EXPECTED  oficial/app-release.apk" | sha256sum --check --strict
+          sh apps/android/ci/assinar.sh oficial/app-release.apk apps/android/ci/certificado-sha256.txt
+        env:
+          EXPECTED: ${{ needs.apk.outputs.release-sha256 }}
+          ASSINATURA_P12: ${{ secrets.ASSINATURA_P12 }}
+          ASSINATURA_SENHA: ${{ secrets.ASSINATURA_SENHA }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fluengo-oficial
+          path: oficial/app-release.apk
+          if-no-files-found: error
+          retention-days: 30
 
   # Testes de tela com capturas e medidas. Números de emulador só servem para comparar versões.
   emulador:

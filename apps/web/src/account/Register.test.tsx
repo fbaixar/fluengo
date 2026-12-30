@@ -4,6 +4,7 @@ import type { ComponentProps } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AccountRequestError } from './errors.ts';
 import { marketingTextVersion } from './AccountChoices.tsx';
+import { identity } from '../legal/identity.ts';
 import { Register } from './Register.tsx';
 import {
   codeRequested,
@@ -217,6 +218,7 @@ describe('Register', () => {
         client: 'web',
         acceptance: {
           adult: true,
+          terms: identity.vigencia,
           marketing: { granted: false, textVersion: marketingTextVersion },
         },
       }),
@@ -617,6 +619,7 @@ describe('Register', () => {
         expect.objectContaining({
           acceptance: {
             adult: true,
+            terms: identity.vigencia,
             marketing: { granted: true, textVersion: marketingTextVersion },
           },
         }),

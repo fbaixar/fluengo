@@ -147,7 +147,8 @@ describe('rotas do site', () => {
     fireEvent.click(await screen.findByRole('link', { name: /Privacidade/ }));
     expect(await title('Privacidade')).toBeTruthy();
     expect(screen.queryByRole('link', { name: /Aparelhos/ })).toBeNull();
-  });
+    // A página inteira da política é grande para o jsdom.
+  }, 20000);
 
   it('a lista de aparelhos pede conta', async () => {
     open('/perfil/aparelhos');
