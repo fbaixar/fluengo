@@ -53,7 +53,9 @@ import app.fluengo.data.ProgressResponse
 import app.fluengo.data.ProgressSummary
 import app.fluengo.data.exportFileName
 import app.fluengo.data.formatDateTime
+import app.fluengo.data.marketing
 import app.fluengo.data.progressSummary
+import app.fluengo.data.setMarketing
 import app.fluengo.data.setWeeklyGoal
 import java.time.LocalDate
 import java.time.ZoneId
@@ -170,6 +172,7 @@ fun ProfileScreen(
     notice: String?,
     error: String?,
     actions: ProfileActions,
+    marketing: @Composable () -> Unit = {},
 ) {
     val scheme = MaterialTheme.colorScheme
     val courses = summary.courses
@@ -212,8 +215,47 @@ fun ProfileScreen(
         LinkButton(stringResource(R.string.profile_logout_all), actions.logoutAll, Modifier.fillMaxWidth(), enabled = !busy)
         LinkButton(stringResource(R.string.profile_devices), actions.devices, Modifier.fillMaxWidth())
         LinkButton(stringResource(R.string.profile_export), actions.export, Modifier.fillMaxWidth())
+        marketing()
         LinkButton(stringResource(R.string.profile_delete), actions.delete, Modifier.fillMaxWidth())
     }
+}
+
+/** Novidades por e-mail: a escolha é da conta, e desmarcar vale na hora. */
+@Composable
+private fun MarketingRow(app: Fluengo, reconnects: Int) {
+    var granted by remember { mutableStateOf<Boolean?>(null) }
+    var busy by remember { mutableStateOf(false) }
+    var failed by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+    LaunchedEffect(reconnects) {
+        if (granted != null) return@LaunchedEffect
+        try {
+            granted = app.api.marketing()
+            failed = false
+        } catch (e: ApiException) {
+            failed = true
+        }
+    }
+    CheckRow(
+        granted == true,
+        { next ->
+            busy = true
+            failed = false
+            scope.launch {
+                try {
+                    granted = app.api.setMarketing(app.owner, next)
+                } catch (e: ApiException) {
+                    failed = true
+                } finally {
+                    busy = false
+                }
+            }
+        },
+        stringResource(R.string.marketing_choice),
+        Modifier.testTag("profile-marketing"),
+        enabled = !busy && granted != null,
+    )
+    if (failed) Status(stringResource(R.string.marketing_failed))
 }
 
 @Composable
@@ -292,6 +334,7 @@ private fun ProfileRoute(screens: Screens) {
                         delete = { screens.open("profile/delete") },
                         logoutAll = { leaveAll() },
                     ),
+                    marketing = { MarketingRow(app, reconnects) },
                 )
             }
         }

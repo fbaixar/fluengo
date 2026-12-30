@@ -153,12 +153,12 @@ class Api(
         call("POST", "/account/registration", write(CodeRequest.serializer(), CodeRequest(email)), headers = known()),
     )
 
-    suspend fun confirm(requestId: String, email: String, code: String, password: String) = read(
+    suspend fun confirm(requestId: String, email: String, code: String, password: String, acceptance: Acceptance? = null) = read(
         SessionResponse.serializer(),
         call(
             "POST",
             "/account/registration/confirm",
-            write(ConfirmRequest.serializer(), ConfirmRequest(requestId, email, code, password, "android")),
+            write(ConfirmRequest.serializer(), ConfirmRequest(requestId, email, code, password, "android", acceptance)),
             headers = known() + installed(),
         ),
     )

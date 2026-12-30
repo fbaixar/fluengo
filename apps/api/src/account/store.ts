@@ -1,9 +1,16 @@
 // Operações de conta no banco. O que precisa ser atômico é atômico aqui.
 import { randomUUID } from 'node:crypto';
-import { verificationCodePolicy, type User } from '@fluengo/contracts';
+import {
+  verificationCodePolicy,
+  type Acceptance,
+  type MarketingChoice,
+  type MarketingRequest,
+  type User,
+} from '@fluengo/contracts';
 import { and, eq, gt, inArray, isNotNull, like, lt, lte, ne, notExists, sql } from 'drizzle-orm';
 import type { Orm } from '../db/client.ts';
 import {
+  accountConsents,
   claimedVisits,
   devices,
   errorReports,
@@ -103,6 +110,12 @@ const asUser = (row: { id: string; email: string | null; role: User['role'] }): 
   id: row.id,
   email: row.email!,
   role: row.role,
+});
+
+const marketingOf = (row: typeof accountConsents.$inferSelect | undefined): MarketingChoice => ({
+  granted: row?.marketing ?? false,
+  textVersion: row?.marketingVersion ?? null,
+  decidedAt: row?.marketingAt?.toISOString() ?? null,
 });
 
 /** Passa o progresso do visitante para a conta, dentro da transação da entrada. */
@@ -303,7 +316,13 @@ export function createStore(db: Orm, now: () => Date, adopt?: Adopt) {
      */
     async redeemCode(
       purpose: Purpose,
-      sent: { requestId: string; email: string; code: string; password: string },
+      sent: {
+        requestId: string;
+        email: string;
+        code: string;
+        password: string;
+        acceptance?: Acceptance | undefined;
+      },
       { device, installation }: Requester,
     ) {
       const { email, code, password } = sent;
@@ -347,6 +366,18 @@ export function createStore(db: Orm, now: () => Date, adopt?: Adopt) {
           .returning({ purpose: verificationCodes.purpose });
         if (spent.length === 0) throw new HttpError('INVALID_CODE');
         await tx.delete(verificationCodes).where(codeFilter(email, purpose));
+        if (purpose === 'registration' && sent.acceptance) {
+          const { terms, marketing } = sent.acceptance;
+          const at = now();
+          await tx.insert(accountConsents).values({
+            userId: user.id,
+            adultAt: at,
+            ...(terms && { termsVersion: terms, termsAt: at }),
+            marketing: marketing.granted,
+            marketingVersion: marketing.textVersion,
+            marketingAt: at,
+          });
+        }
         await tx.delete(sessions).where(eq(sessions.userId, user.id));
         await tx.delete(knownDevices).where(eq(knownDevices.userId, user.id));
         const account = asUser(user);
@@ -412,6 +443,41 @@ export function createStore(db: Orm, now: () => Date, adopt?: Adopt) {
         const deviceId = await claimDevice(tx, userId, installation);
         if (deviceId) await tx.update(sessions).set({ deviceId }).where(session);
       });
+    },
+
+    async marketing(userId: string) {
+      const [row] = await db
+        .select()
+        .from(accountConsents)
+        .where(eq(accountConsents.userId, userId));
+      return marketingOf(row);
+    },
+
+    async setMarketing(userId: string, { granted, textVersion }: MarketingRequest) {
+      const choice = { marketing: granted, marketingVersion: textVersion, marketingAt: now() };
+      const [row] = await db
+        .insert(accountConsents)
+        .values({ userId, ...choice })
+        .onConflictDoUpdate({ target: accountConsents.userId, set: choice })
+        .returning();
+      return marketingOf(row);
+    },
+
+    /** Para a exportação da conta; vazio se nada foi registrado. */
+    async acceptance(userId: string) {
+      const [row] = await db
+        .select()
+        .from(accountConsents)
+        .where(eq(accountConsents.userId, userId));
+      if (!row) return undefined;
+      return {
+        adultAt: row.adultAt?.toISOString() ?? null,
+        terms:
+          row.termsVersion && row.termsAt
+            ? { version: row.termsVersion, acceptedAt: row.termsAt.toISOString() }
+            : null,
+        marketing: marketingOf(row),
+      };
     },
 
     async logout(token: string) {

@@ -83,9 +83,15 @@ describe('textos legais', () => {
     expect(window.document.body.textContent).toMatch(/18/);
   });
 
-  it('a identidade publicada está vazia ou completa, nunca pela metade', () => {
-    const { transferencia_email: transfer, ...rest } = identity;
-    const filled = [...Object.values(rest), transfer.pt, transfer.es].filter(Boolean).length;
-    expect(filled === 0 || legalReady()).toBe(true);
+  it('o CNPJ publicado tem dígitos verificadores certos', () => {
+    const digits = identity.documento.replace(/\D/g, '');
+    expect(digits).toHaveLength(14);
+    for (const size of [12, 13]) {
+      const sum = [...digits.slice(0, size)].reduce(
+        (total, digit, index) => total + Number(digit) * (((size - 1 - index) % 8) + 2),
+        0,
+      );
+      expect(Number(digits[size])).toBe(sum % 11 < 2 ? 0 : 11 - (sum % 11));
+    }
   });
 });

@@ -1,9 +1,12 @@
 package app.fluengo
 
+import app.fluengo.data.Acceptance
 import app.fluengo.data.Api
 import app.fluengo.data.Fluengo
 import app.fluengo.data.HttpRequest
 import app.fluengo.data.HttpResponse
+import app.fluengo.data.MARKETING_TEXT_VERSION
+import app.fluengo.data.MarketingRequest
 import app.fluengo.data.MemoryKeyValue
 import app.fluengo.data.ProfileRequest
 import app.fluengo.data.ProfileResponse
@@ -180,7 +183,13 @@ class ProfileCommunityTest {
             MemoryKeyValue(),
             MemoryKeyValue(),
         )
-        app.confirm("req", "a@example.com", "123456", "senha-segura-1", "BR", true)
+        val acceptance = Acceptance(true, MarketingRequest(false, MARKETING_TEXT_VERSION))
+        app.confirm("req", "a@example.com", "123456", "senha-segura-1", "BR", true, acceptance)
+        val confirmed = requests.first { it.url.endsWith("/account/registration/confirm") }
+        assertEquals(
+            Json.parseToJsonElement("""{"adult":true,"marketing":{"granted":false,"textVersion":"2026-12-30"}}"""),
+            Json.parseToJsonElement(confirmed.body!!).jsonObject["acceptance"],
+        )
         assertEquals("u1", app.userId)
         assertEquals("tok", app.token)
         val put = requests.last()

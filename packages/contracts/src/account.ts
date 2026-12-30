@@ -66,7 +66,30 @@ const codeConfirmation = z.strictObject({ requestId: opaqueId, email, code, pass
 
 /** Se a conta já existe, o e-mail enviado explica como entrar e não leva código. */
 export const registrationRequestSchema = z.strictObject({ email });
-export const registrationConfirmSchema = codeConfirmation;
+/** Versão do texto mostrado, como `2026-12-30`. */
+const textVersion = z.string().regex(/^[\w.+-]{1,32}$/);
+/** Novidades por e-mail: só para quem aceitou; dá para mudar no Perfil. */
+export const marketingRequestSchema = z.strictObject({ granted: z.boolean(), textVersion });
+export const marketingResponseSchema = z.strictObject({
+  granted: z.boolean(),
+  /** Vazios enquanto não houve decisão. */
+  textVersion: text.nullable(),
+  decidedAt: isoDateTime.nullable(),
+});
+/**
+ * O que a pessoa marcou ao criar a conta; o servidor guarda com a data. `adult` é a declaração
+ * de 18 anos ou mais. `terms` é a versão dos textos legais mostrada, ausente enquanto não
+ * estiverem publicados.
+ */
+export const acceptanceSchema = z.strictObject({
+  adult: z.literal(true),
+  terms: textVersion.optional(),
+  marketing: marketingRequestSchema,
+});
+/** `acceptance` é opcional só por causa dos aplicativos instalados antes dela. */
+export const registrationConfirmSchema = codeConfirmation.extend({
+  acceptance: acceptanceSchema.optional(),
+});
 export const currentSessionResponseSchema = z.strictObject({ user: userSchema.nullable() });
 
 export const changePasswordRequestSchema = z.strictObject({
@@ -115,12 +138,24 @@ export const accountExportResponseSchema = z.strictObject({
       ),
     })
     .optional(),
+  /** Declarações e escolhas da conta; ausente quando nada foi registrado. */
+  acceptance: z
+    .strictObject({
+      adultAt: isoDateTime.nullable(),
+      terms: z.strictObject({ version: text, acceptedAt: isoDateTime }).nullable(),
+      marketing: marketingResponseSchema,
+    })
+    .optional(),
   /** Aparelhos ligados à conta; ausente quando não há nenhum. */
   devices: z.array(deviceDataSchema).optional(),
 });
 
 export type User = z.infer<typeof userSchema>;
 export type RegistrationConfirm = z.infer<typeof registrationConfirmSchema>;
+export type PasswordResetConfirm = z.infer<typeof passwordResetConfirmSchema>;
+export type Acceptance = z.infer<typeof acceptanceSchema>;
+export type MarketingRequest = z.infer<typeof marketingRequestSchema>;
+export type MarketingChoice = z.infer<typeof marketingResponseSchema>;
 export type LoginRequest = z.infer<typeof loginRequestSchema>;
 export type SessionResponse = z.infer<typeof sessionResponseSchema>;
 export type AccountExport = z.infer<typeof accountExportResponseSchema>;

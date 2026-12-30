@@ -232,6 +232,7 @@ export function accountRoutes(
   app.get(apiRoutes.exportAccount.path, async (request) => {
     const { user } = await authenticated(request);
     const { events, ...study } = await progress.export(user.id);
+    const acceptance = await store.acceptance(user.id);
     const linked = await Promise.all((await devices.listFor(user.id)).map(devices.dataOf));
     return {
       exportedAt: now().toISOString(),
@@ -239,8 +240,21 @@ export function accountRoutes(
       events: [...events, ...(await placement.export(user.id))],
       ...study,
       community: await profiles.export(user.id),
+      ...(acceptance && { acceptance }),
       ...(linked.length > 0 && { devices: linked }),
     };
+  });
+
+  app.get(apiRoutes.marketing.path, async (request) => {
+    const { user } = await authenticated(request);
+    return store.marketing(user.id);
+  });
+
+  app.put(apiRoutes.setMarketing.path, async (request) => {
+    const { user } = await authenticated(request);
+    // Outra aba pode ter trocado de conta: a escolha é de quem estava na tela.
+    checkExpectedUser(request, user.id);
+    return store.setMarketing(user.id, parseBody(apiRoutes.setMarketing.request, request.body));
   });
 
   app.delete(apiRoutes.deleteAccount.path, async (request, reply) => {

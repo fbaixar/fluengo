@@ -86,6 +86,7 @@ async function register(p, mail, email, password, reset = false) {
   await expect.poll(() => mail.length).toBe(n + 1);
   await p.locator('[autocomplete=one-time-code]').fill(mail.at(-1).text.match(/\b\d{6}\b/)[0]);
   await p.locator('[type=password]').fill(password);
+  if (!reset) await p.getByRole('checkbox', { name: /18/ }).check();
   await submit(p);
   await visible(p, reset ? /Senha alterada|Contraseña actualizada/ : /Conta criada|Cuenta creada/);
 }
@@ -573,8 +574,11 @@ test('comunidade', async ({ p, es, course, mail, db }) => {
   await p.locator('[autocomplete=one-time-code]').fill(mail.at(-1).text.match(/\b\d{6}\b/)[0]);
   await p.locator('[type=password]').fill(randomUUID());
   await p.locator('select').selectOption('CO');
-  await expect(p.getByRole('checkbox')).not.toBeChecked();
-  await p.getByRole('checkbox').check();
+  const boxes = p.getByRole('checkbox');
+  await expect(boxes).toHaveCount(3);
+  for (const box of await boxes.all()) await expect(box).not.toBeChecked();
+  await p.getByRole('checkbox', { name: /ranking/ }).check();
+  await p.getByRole('checkbox', { name: /18/ }).check();
   await submit(p);
   await visible(p, /Conta criada|Cuenta creada/);
   await p.goto('/perfil');

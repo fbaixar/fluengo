@@ -15,6 +15,8 @@ import {
   type LoginRequest,
   type PlacementAnswerRequest,
   type ProfileRequest,
+  type MarketingRequest,
+  type PasswordResetConfirm,
   type RegistrationConfirm,
   type ShopCategory,
 } from '@fluengo/contracts';
@@ -183,10 +185,12 @@ export function createApi(
     requestRegistration: (body: { email: string }) => call(r.requestRegistration, { body }),
     confirmRegistration: (body: RegistrationConfirm) => call(r.confirmRegistration, { body }),
     requestPasswordReset: (body: { email: string }) => call(r.requestPasswordReset, { body }),
-    confirmPasswordReset: (body: RegistrationConfirm) => call(r.confirmPasswordReset, { body }),
+    confirmPasswordReset: (body: PasswordResetConfirm) => call(r.confirmPasswordReset, { body }),
     changePassword: (body: { currentPassword: string; newPassword: string }) =>
       call(r.changePassword, { body }),
     exportAccount: () => call(r.exportAccount),
+    marketing: () => call(r.marketing),
+    setMarketing: (body: MarketingRequest, owner: string) => call(r.setMarketing, { body, owner }),
     deleteAccount: (body: { password: string }, owner: string) =>
       call(r.deleteAccount, { body, owner }),
 

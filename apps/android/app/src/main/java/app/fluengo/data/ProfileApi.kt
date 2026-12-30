@@ -98,6 +98,22 @@ suspend fun Api.logoutAll(owner: String) {
     call("DELETE", "/sessions", signed = true, headers = expectedUser(owner))
 }
 
+suspend fun Api.marketing() = read(
+    MarketingChoice.serializer(),
+    call("GET", "/account/marketing", signed = true),
+).granted
+
+suspend fun Api.setMarketing(owner: String, granted: Boolean) = read(
+    MarketingChoice.serializer(),
+    call(
+        "PUT",
+        "/account/marketing",
+        write(MarketingRequest.serializer(), MarketingRequest(granted, MARKETING_TEXT_VERSION)),
+        signed = true,
+        headers = expectedUser(owner),
+    ),
+).granted
+
 suspend fun Api.accountDevices() = read(
     AccountDevicesResponse.serializer(),
     call("GET", "/account/devices", signed = true, headers = installed()),

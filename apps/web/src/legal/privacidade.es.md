@@ -30,7 +30,7 @@ El responsable del tratamiento, que decide cómo y para qué se tratan los datos
 
 ### 2.1 Cuenta
 
-Tratamos tu correo, un identificador interno, la fecha de creación y el tipo de acceso de la cuenta. Recibimos la contraseña para crear y verificar el ingreso, pero guardamos solo un código irreversible de ella (hash). También usamos identificadores de sesión y de dispositivo conocido y códigos de confirmación, guardados igualmente en forma irreversible.
+Tratamos tu correo, un identificador interno, la fecha de creación y el tipo de acceso de la cuenta. Recibimos la contraseña para crear y verificar el ingreso, pero guardamos solo un código irreversible de ella (hash). También usamos identificadores de sesión y de dispositivo conocido y códigos de confirmación, guardados igualmente en forma irreversible. Registramos además la fecha en que declaraste tener 18 años o más y la fecha y la versión de los términos que aceptaste, para poder comprobarlo.
 
 Sirven para crear la cuenta, confirmar el correo, permitir el ingreso, recuperar el acceso y evitar fraudes.
 
@@ -106,6 +106,14 @@ Hoy no mostramos anuncios ni enviamos datos a anunciantes. La pantalla de privac
 
 Estadística y publicidad son decisiones separadas y valen para cada dispositivo. Guardamos la última decisión, la fecha y la versión del texto, también cuando rechazas, para respetarla y poder comprobarla.
 
+### 2.12 Novedades por correo
+
+Solo si marcas esa opción, en el registro o en el Perfil, usamos tu correo para enviarte novedades, consejos de estudio y ofertas de Fluengo. Viene desmarcada, y la cuenta funciona igual sin ella. No entregamos tu correo a anunciantes. Guardamos la última decisión, la fecha y la versión del texto.
+
+Para dejar de recibirlas, desmárcala en **Perfil > Privacidad** o escribe a {{email}}. Los mensajes necesarios para la cuenta, como el código de acceso, siguen llegando.
+
+**Base legal:** consentimiento (art. 7, I).
+
 ## 3. Cookies y almacenamiento en el dispositivo
 
 Usamos solo lo necesario:
@@ -122,7 +130,7 @@ No usamos cookies de publicidad ni de rastreo de terceros.
 ## 4. Con quién compartimos
 
 - **Alojamiento:** Contabo GmbH, empresa alemana, con servidor en Francia. Aloja los datos mantenidos en el servidor de Fluengo.
-- **Envío de correo:** {{provedor_email}}. Recibe tu correo y el mensaje con el código.
+- **Envío de correo:** {{provedor_email}}. Recibe tu correo y los mensajes que te enviamos.
 - **Inteligencia artificial:** Google. Recibe lo descrito en la sección 2.6, solo si conversas con Flui.
 
 Estos proveedores tratan datos para prestarnos el servicio. Algunos también pueden tratar información por cuenta propia, según sus reglas, como el proveedor del reconocimiento de voz de tu dispositivo.

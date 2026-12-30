@@ -405,7 +405,7 @@ class ProfileCommunityUiTest {
 
     @Test
     fun cadastroPerguntaPaisEParticipacao() {
-        var saved: Pair<String?, Boolean>? = null
+        var saved: List<Any?>? = null
         var ui by mutableStateOf(AccountUi(requestId = "req"))
         compose.setContent {
             FluengoTheme(reducedMotion = true) {
@@ -418,7 +418,9 @@ class ProfileCommunityUiTest {
                         confirm = { _, _, _ -> },
                         restart = {},
                         logout = {},
-                        confirmWithProfile = { _, _, _, country, community -> saved = country to community },
+                        confirmWithProfile = { _, _, _, country, community, marketing ->
+                            saved = listOf(country, community, marketing)
+                        },
                     ),
                 )
             }
@@ -429,7 +431,10 @@ class ProfileCommunityUiTest {
         compose.onNodeWithTag("signup-participate").performScrollTo().performClick()
         compose.onNodeWithTag("code").performScrollTo().performTextInput("123456")
         compose.onNodeWithTag("password").performScrollTo().performTextInput("senha-segura-1")
+        compose.onNodeWithTag("confirm-signup").performScrollTo().assertIsNotEnabled()
+        compose.onNodeWithTag("signup-adult").performScrollTo().performClick()
+        compose.onNodeWithTag("signup-marketing").performScrollTo().performClick()
         compose.onNodeWithTag("confirm-signup").performScrollTo().assertIsEnabled().performClick()
-        assertEquals("BR" to true, saved)
+        assertEquals(listOf("BR", true, true), saved)
     }
 }

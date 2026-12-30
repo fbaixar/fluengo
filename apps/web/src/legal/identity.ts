@@ -18,12 +18,13 @@ export interface LegalIdentity {
 }
 
 export const identity: LegalIdentity = {
-  responsavel: '',
-  documento: '',
-  endereco: '',
-  email: '',
-  telefone: '',
-  encarregado: '',
+  responsavel: 'CGR Serviços',
+  documento: '57.369.069/0001-04',
+  endereco: 'Avenida Paulista, 1015, sala 221, São Paulo (SP), Brasil',
+  email: 'contato@fluengo.org',
+  telefone: '+55 16 99793-1332',
+  encarregado: 'CGR Serviços',
+  // Faltam: o dia da publicação e a empresa de e-mail, ainda não escolhida.
   vigencia: '',
   provedor_email: '',
   transferencia_email: { pt: '', es: '' },

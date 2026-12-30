@@ -44,12 +44,15 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import app.fluengo.R
+import app.fluengo.data.Acceptance
 import app.fluengo.data.ApiException
 import app.fluengo.data.Course
 import app.fluengo.data.Fluengo
 import app.fluengo.data.LessonResponse
 import app.fluengo.data.LessonRun
 import app.fluengo.data.LessonState
+import app.fluengo.data.MARKETING_TEXT_VERSION
+import app.fluengo.data.MarketingRequest
 import app.fluengo.device.HearingFailure
 import app.fluengo.device.Recognizer
 import app.fluengo.device.Voice
@@ -360,9 +363,11 @@ private fun AccountRoute(app: Fluengo, extra: @Composable () -> Unit, back: () -
                     back()
                 }
             },
-            confirmWithProfile = { email, code, password, country, community ->
+            confirmWithProfile = { email, code, password, country, community, marketing ->
                 act {
-                    app.confirm(state.requestId.orEmpty(), email, code, password, country, community)
+                    // O botão só libera com a caixa dos 18 anos marcada.
+                    val acceptance = Acceptance(true, MarketingRequest(marketing, MARKETING_TEXT_VERSION))
+                    app.confirm(state.requestId.orEmpty(), email, code, password, country, community, acceptance)
                     app.flush()
                     back()
                 }

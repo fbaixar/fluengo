@@ -216,6 +216,7 @@ describe('rotas do site', () => {
     await title('Confirme seu e-mail');
     fireEvent.change(screen.getByLabelText(/Código/), { target: { value: '123456' } });
     fireEvent.change(screen.getByLabelText('Senha'), { target: { value: 'senha-de-teste-123' } });
+    fireEvent.click(screen.getByLabelText('Tenho 18 anos ou mais'));
     fireEvent.click(screen.getByRole('button', { name: 'Criar conta' }));
     await title('Conta criada');
     if (studied) {

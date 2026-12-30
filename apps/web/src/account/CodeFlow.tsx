@@ -83,6 +83,8 @@ export interface CodeFlowProps {
   onRequestChange?: ((request: PendingCodeRequest | null) => void) | undefined;
   /** Campos extras do passo do código (por exemplo, país e comunidade no cadastro). */
   codeExtra?: ((pending: boolean) => ReactNode) | undefined;
+  /** Confere os campos extras antes de gastar o código; `false` para o envio. */
+  checkExtra?: (() => boolean) | undefined;
   /** Antes de enviar o e-mail: no cadastro, o aceite dos termos. */
   beforeEmail?: ReactNode;
   doneContent: ReactNode;
@@ -121,6 +123,7 @@ export function CodeFlow({
   initialRequest,
   onRequestChange,
   codeExtra,
+  checkExtra,
   beforeEmail,
   doneContent,
 }: CodeFlowProps) {
@@ -301,6 +304,7 @@ export function CodeFlow({
         return;
       }
       setErrors({});
+      if (checkExtra?.() === false) return;
       let session: SessionResponse;
       try {
         session = await onConfirm(parsed.data);

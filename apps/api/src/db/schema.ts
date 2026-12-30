@@ -279,6 +279,18 @@ export const dailyLessons = pgTable(
   (table) => [primaryKey({ columns: [table.day, table.course] })],
 );
 
+/** Prova do que a pessoa declarou e escolheu na conta: a última decisão, com data e versão. */
+export const accountConsents = pgTable('account_consents', {
+  userId: owner().primaryKey(),
+  /** Declarou ter 18 anos ou mais. Vazio em contas criadas antes desta pergunta. */
+  adultAt: timestamp('adult_at', { withTimezone: true }),
+  termsVersion: text('terms_version'),
+  termsAt: timestamp('terms_at', { withTimezone: true }),
+  marketing: boolean('marketing').notNull().default(false),
+  marketingVersion: text('marketing_version'),
+  marketingAt: timestamp('marketing_at', { withTimezone: true }),
+});
+
 /** O que os outros podem ver. Nasce no primeiro pedido da conta; visitante não tem. */
 export const profiles = pgTable('profiles', {
   userId: owner().primaryKey(),

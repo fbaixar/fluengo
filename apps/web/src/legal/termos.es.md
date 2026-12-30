@@ -25,7 +25,7 @@ Las dos primeras lecciones de cada idioma y algunas otras funciones se pueden us
 
 ## 2. Quién puede usarlo
 
-El uso, con o sin cuenta, está permitido solo a personas de **18 años cumplidos o más** y con capacidad para aceptar este contrato. Esto incluye la conversación con Flui.
+El uso, con o sin cuenta, está permitido solo a personas de **18 años cumplidos o más** y con capacidad para aceptar este contrato. Esto incluye la conversación con Flui. Al crear la cuenta, lo declaras marcando una opción.
 
 Si sabemos que una persona menor de 18 años lo está usando, podremos interrumpir el acceso y cerrar la cuenta, con los cuidados que la ley exige.
 
@@ -34,6 +34,7 @@ Si sabemos que una persona menor de 18 años lo está usando, podremos interrump
 - Usa un correo tuyo y que funcione: con él recuperas el acceso.
 - Cuida la contraseña y no compartas la cuenta.
 - Avisa pronto a {{email}} si sospechas que alguien entró en ella.
+- Recibir novedades y ofertas por correo es opcional: lo eliges en el registro y lo cambias cuando quieras en **Perfil > Privacidad**.
 - Respondes por lo que hagas en la cuenta, pero no por el uso indebido de otra persona sin culpa tuya.
 
 El progreso hecho sin cuenta queda vinculado al dispositivo y puede perderse si borras los datos, cambias de dispositivo o pasas 180 días sin usarlo.

@@ -70,8 +70,9 @@ class AccountActions(
     val logout: () -> Unit,
     val requestReset: (String) -> Unit = { _ -> },
     val confirmReset: (String, String, String) -> Unit = { _, _, _ -> },
-    val confirmWithProfile: (String, String, String, String?, Boolean) -> Unit =
-        { email, code, password, _, _ -> confirm(email, code, password) },
+    /** E-mail, código, senha, país, participar da comunidade e receber novidades. */
+    val confirmWithProfile: (String, String, String, String?, Boolean, Boolean) -> Unit =
+        { email, code, password, _, _, _ -> confirm(email, code, password) },
 )
 
 @Composable
@@ -235,6 +236,8 @@ fun AccountScreen(state: AccountUi, actions: AccountActions, extra: @Composable 
     var newPassword by remember { mutableStateOf("") }
     var country by rememberSaveable { mutableStateOf<String?>(null) }
     var participate by rememberSaveable { mutableStateOf(false) }
+    var adult by rememberSaveable { mutableStateOf(false) }
+    var marketing by rememberSaveable { mutableStateOf(false) }
     val language = LocalConfiguration.current.locales[0].toLanguageTag()
     // Código novo invalida o anterior; a senha já digitada continua valendo.
     LaunchedEffect(state.resetId) {
@@ -348,6 +351,20 @@ fun AccountScreen(state: AccountUi, actions: AccountActions, extra: @Composable 
                 enabled = !state.busy,
             )
             Text(stringResource(R.string.community_join_explain))
+            CheckRow(
+                adult,
+                { adult = it },
+                stringResource(R.string.signup_adult),
+                Modifier.testTag("signup-adult"),
+                enabled = !state.busy,
+            )
+            CheckRow(
+                marketing,
+                { marketing = it },
+                stringResource(R.string.marketing_choice),
+                Modifier.testTag("signup-marketing"),
+                enabled = !state.busy,
+            )
         }
         if (state.expired) Status(stringResource(R.string.expired_text))
         state.error?.let { Status(it) }
@@ -360,9 +377,9 @@ fun AccountScreen(state: AccountUi, actions: AccountActions, extra: @Composable 
             waiting -> {
                 PrimaryButton(
                     stringResource(R.string.confirm_code),
-                    { actions.confirmWithProfile(email, code, password, country, participate) },
+                    { actions.confirmWithProfile(email, code, password, country, participate, marketing) },
                     modifier = Modifier.testTag("confirm-signup"),
-                    enabled = !state.busy && code.length == 6 && password.length >= 8,
+                    enabled = !state.busy && adult && code.length == 6 && password.length >= 8,
                 )
                 LinkButton(stringResource(R.string.other_email), actions.restart, enabled = !state.busy)
             }
