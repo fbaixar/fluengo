@@ -23,6 +23,8 @@ it('desmarcar as novidades salva na hora; se falhar, a caixa não mente', async 
   render(<Marketing owner="u1" api={createApi(send)} />);
   const box = await screen.findByRole<HTMLInputElement>('checkbox');
   expect(box.checked).toBe(true);
+  // Outra aba pode ter trocado de conta: a leitura também diz de quem é a tela.
+  expect(send.mock.calls[0]![1]?.headers).toMatchObject({ 'x-fluengo-expected-user': 'u1' });
   fireEvent.click(box);
   await screen.findByRole('status');
   expect(puts).toEqual([{ granted: false, textVersion: '2026-12-30' }]);

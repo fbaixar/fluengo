@@ -117,7 +117,7 @@ export function createApi(
         headers[visitHeader] = visit;
         body = rest;
       }
-    } else if (body !== undefined && owner !== undefined) headers[expectedUserHeader] = owner;
+    } else if (owner !== undefined) headers[expectedUserHeader] = owner;
     const path = id ? route.path.replace(/:\w+/, () => encodeURIComponent(id)) : route.path;
     const search = query ? `?${new URLSearchParams(query)}` : '';
     const request = async () => {
