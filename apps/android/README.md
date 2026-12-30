@@ -8,13 +8,21 @@ O workflow **Android** (`.github/workflows/android.yml`) roda em cada PR que mex
 
 O artefato `fluengo-apk` é a **versão de teste** (`app-previa.apk`): otimizada como a de publicação, mas pede o endereço do seu servidor na primeira abertura. Nenhum endereço passa pelo GitHub.
 
+Ele só sai das execuções na `main`, assinado com a chave fixa. Em PR, o artefato é o `fluengo-apk-chave-descartavel`, assinado com uma chave que muda a cada execução.
+
 ## Instalar no celular
 
 1. Na página da execução, baixe o artefato `fluengo-apk` (dura 5 dias) e extraia o `app-previa.apk`.
 2. No celular (Android 8 ou mais novo), abra o arquivo e autorize a instalação dessa origem; ou, com depuração USB, `adb install -r app-previa.apk`.
 3. Informe o endereço `https` do servidor. O aplicativo confere `/health` antes de guardar. O certificado precisa ser de uma autoridade que o Android já aceita; certificado próprio não funciona. Para trocar depois, use Conta → Trocar o servidor.
 
-O APK é assinado com a chave de depuração da máquina que o gerou, que muda a cada execução: para instalar por cima de outro, desinstale antes (o que não foi enviado se perde). Não serve para a Play Store.
+O `fluengo-apk` instala por cima de outro `fluengo-apk` igual ou mais antigo, sem perder nada. Para trocar entre ele e um APK de chave descartável (os de PR e os anteriores à chave fixa), desinstale antes: o que não foi enviado se perde.
+
+## Assinatura
+
+O trabalho `assinar` troca a assinatura com `ci/assinar.sh` e só entrega o APK se o certificado for o de `ci/certificado-sha256.txt`. A chave fica nos segredos `ASSINATURA_P12` (PKCS12 em base64, apelido `fluengo`) e `ASSINATURA_SENHA` do ambiente `assinatura` do GitHub, liberado só para a `main`. Os segredos não podem ser lidos de volta: quem mantém o projeto precisa guardar uma cópia da chave e da senha fora do GitHub. Sem ela, quem já instalou não consegue mais atualizar.
+
+O número da versão (`versionCode`) é o da execução do workflow. A Play Store pede um pacote AAB, que ainda não é gerado.
 
 ## Endereço nas outras versões
 
