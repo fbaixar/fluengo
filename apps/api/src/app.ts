@@ -218,7 +218,7 @@ export function buildApp(options: AppOptions) {
     speechRoutes(scope, { catalog, now });
   });
   app.register(async (scope) => {
-    progressRoutes(scope, { config, store, progress, devices });
+    progressRoutes(scope, { config, store, progress, devices, now });
   });
   app.register(async (scope) => {
     deviceRoutes(scope, { config, store, progress, devices, now });

@@ -1,5 +1,10 @@
 {
 	admin off
+	# De quem se aceita o IP do visitante. Sem compose.proxy.yml, de ninguém de fora.
+	servers {
+		trusted_proxies static {$TRUSTED_PROXIES:127.0.0.1/32}
+		trusted_proxies_strict
+	}
 }
 
 # Opcional: www.seudominio.com manda para o domínio. Sem WWW_ADDRESS, este bloco não atende nada.
@@ -23,13 +28,21 @@
 		-Server
 	}
 
-	# /api/session chega à API como /session. Sem proxies confiáveis configurados, o Caddy
-	# descarta o X-Forwarded-For que vier de fora e escreve o IP de quem se conectou.
+	# /api/session chega à API como /session. Ela recebe um IP só: o de quem se conectou ou, atrás
+	# de um proxy confiável, o que ele informou. O X-Forwarded-For de estranhos é descartado.
 	handle_path /api/* {
-		request_body {
+		# O lote de sincronização é o único corpo grande; o teto é o mesmo da API.
+		@sync path /progress/sync
+		@other not path /progress/sync
+		request_body @sync {
+			max_size 512KB
+		}
+		request_body @other {
 			max_size 64KB
 		}
-		reverse_proxy api:3000
+		reverse_proxy api:3000 {
+			header_up X-Forwarded-For {client_ip}
+		}
 	}
 
 	# Arquivos com hash no nome: nunca mudam. Se não existir, é 404, não o index.html.

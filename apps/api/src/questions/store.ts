@@ -10,12 +10,11 @@ import type {
 } from '@fluengo/contracts';
 import { communityWeek, learningConfig, postMessage, postProblem } from '@fluengo/learning';
 import { and, asc, desc, eq, gte, inArray, isNotNull, isNull, lt, or } from 'drizzle-orm';
-import { alias } from 'drizzle-orm/pg-core';
 import type { Catalog } from '../catalog.ts';
 import type { Profiles } from '../community/profile.ts';
 import { enterWeek } from '../community/week.ts';
 import type { Orm } from '../db/client.ts';
-import { postReports, posts, profiles as profileRows, users } from '../db/schema.ts';
+import { helpMarks, postReports, posts, profiles as profileRows, users } from '../db/schema.ts';
 import { HttpError } from '../errors.ts';
 import type { Progress } from '../progress/store.ts';
 import { enterPosts, lockPosts } from './locks.ts';
@@ -315,35 +314,36 @@ export function createQuestions(
         if (question.userId !== userId) throw new HttpError('FORBIDDEN');
         if (found.userId === userId) throw new HttpError('FORBIDDEN');
 
-        // Ordem fixa: primeiro a pessoa que ajudou, depois a resposta. Não trava quem pergunta,
-        // para dois pedidos cruzados não ficarem um esperando o outro.
-        const [helper] = await tx
+        // Ordem fixa: as duas pessoas, pelo id, e depois a resposta. A marca aponta para as duas, e
+        // gravá-la espera por quem perguntou: sem a ordem, dois pedidos cruzados se travariam.
+        const people = await tx
           .select({ id: users.id })
           .from(users)
-          .where(eq(users.id, found.userId))
+          .where(inArray(users.id, [userId, found.userId]))
+          .orderBy(asc(users.id))
           .for('update');
-        if (!helper) throw new HttpError('NOT_FOUND');
+        if (people.length < 2) throw new HttpError('NOT_FOUND');
         const [answer] = await tx.select().from(posts).where(eq(posts.id, answerId)).for('update');
         if (!answer || !visibleToRow(answer, userId)) throw new HttpError('NOT_FOUND');
         if (answer.helpedAt !== null) return loadAnswer(tx, answerId, userId, locale);
 
         const at = now();
         const week = communityWeek(at);
-        const parent = alias(posts, 'parent');
         const marked = await tx
-          .select({ id: posts.id })
-          .from(posts)
-          .innerJoin(parent, eq(parent.id, posts.questionId))
+          .select({ id: helpMarks.answerId })
+          .from(helpMarks)
           .where(
             and(
-              eq(parent.userId, userId),
-              eq(posts.userId, answer.userId),
-              isNotNull(posts.helpedAt),
-              gte(posts.helpedAt, week.startsAt),
-              lt(posts.helpedAt, week.endsAt),
+              eq(helpMarks.askerId, userId),
+              eq(helpMarks.helperId, answer.userId),
+              gte(helpMarks.markedAt, week.startsAt),
+              lt(helpMarks.markedAt, week.endsAt),
             ),
           );
         await tx.update(posts).set({ helpedAt: at }).where(eq(posts.id, answerId));
+        await tx
+          .insert(helpMarks)
+          .values({ answerId, askerId: userId, helperId: answer.userId, markedAt: at });
         await progress.help(tx, answer.userId, {
           answerId,
           course: answer.course,

@@ -14,7 +14,9 @@ import { learningConfig } from '@fluengo/learning';
 import pg from 'pg';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { loadCatalog, type Catalog } from './catalog.ts';
-import { createProgress } from './progress/store.ts';
+import { events as eventRows } from './db/schema.ts';
+import { readsPerMinute } from './progress/routes.ts';
+import { commandsPerBatch, createProgress, eventsPerDay } from './progress/store.ts';
 import { sha256 } from './security.ts';
 import { createTestDatabase, startTestApp, type TestApp, type TestDatabase } from './testing.ts';
 
@@ -636,5 +638,69 @@ describe('privacidade e conta', () => {
     for (const table of ['events', 'review_cards', 'weekly_goals', 'study_profiles']) {
       expect(await rows(table), table).toEqual([]);
     }
+  });
+});
+
+describe('ninguém enche o banco nem ocupa a API sozinho', () => {
+  const wear = () => ({ kind: 'wear', ...command({ category: 'pescoco', itemId: null }) });
+
+  it('tirar a roupa que não está vestida é aceito e não grava nada', async () => {
+    const results = await sync([wear(), wear(), wear()]);
+    expect(results.map((result) => result.status)).toEqual(['applied', 'applied', 'applied']);
+    expect(await rows('events')).toHaveLength(0);
+  });
+
+  it('recusa os comandos que passam do teto do lote e aceita o estudo', async () => {
+    const commands = Array.from({ length: commandsPerBatch + 5 }, wear);
+    const results = await sync([...commands, { kind: 'lessonCompleted', ...done(first, at(1)) }]);
+    expect(results.filter((r) => r.status === 'rejected')).toHaveLength(5);
+    expect(results.at(-1)!.status).toBe('applied');
+  });
+
+  it('para no teto do dia sem perder o evento e volta no dia seguinte', async () => {
+    const recordedAt = new Date();
+    const saved = done(first);
+    expect((await post('/progress/lessons', saved)).status).toBe(200);
+    // Sobra um lugar: um cabe, dois não.
+    const full = Array.from({ length: eventsPerDay - 2 }, () => ({
+      userId: owner,
+      eventId: randomUUID(),
+      kind: 'answer',
+      recordedAt,
+    }));
+    for (let i = 0; i < full.length; i += 1000) {
+      await t.db.orm.insert(eventRows).values(full.slice(i, i + 1000));
+    }
+    const late = done(first);
+    const headers = { 'x-fluengo-expected-user': owner };
+    const send = (...lessons: object[]) =>
+      t.request('POST', '/progress/sync', {
+        body: { events: lessons.map((lesson) => ({ kind: 'lessonCompleted', ...lesson })) },
+        cookie,
+        headers,
+      });
+    const status = async (...lessons: object[]) =>
+      syncResponseSchema
+        .parse((await send(...lessons)).body)
+        .results.map((result) => result.status);
+    expect(code(await send(late, done(first)))).toEqual([429, 'RATE_LIMITED']);
+    expect(await status(saved, done(first))).toEqual(['duplicate', 'applied']);
+    // No teto, o reenvio do que já foi gravado ainda é confirmado.
+    expect(await status(saved)).toEqual(['duplicate']);
+    expect(code(await send(late))).toEqual([429, 'RATE_LIMITED']);
+    expect(code(await post('/progress/lessons', late))).toEqual([429, 'RATE_LIMITED']);
+    t.advance(DAY + 60);
+    expect(await status(late)).toEqual(['applied']);
+  });
+
+  it('limita as leituras de uma pessoa sem atingir outra', async () => {
+    const b = await t.register('outra@example.com');
+    let refused = 0;
+    // Folga para o minuto virar no meio do teste.
+    for (let i = 0; i < readsPerMinute * 2 + 1; i++) {
+      if ((await get('/flui')).status === 429) refused++;
+    }
+    expect(refused).toBeGreaterThan(0);
+    expect((await get('/flui', b.cookie!)).status).toBe(200);
   });
 });

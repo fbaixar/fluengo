@@ -27,6 +27,25 @@ import type { Progress } from './store.ts';
 /** Um lote cheio, com respostas digitadas, passa do limite padrão das outras rotas. */
 const syncBodyLimit = 512 * 1024;
 
+/** Leituras por pessoa em um minuto. Uma tela pede duas ou três. */
+export const readsPerMinute = 120;
+
+/** Em memória, por processo: basta para ninguém ocupar a API sozinho. */
+function readLimit(now: () => Date) {
+  let minute = 0;
+  const counts = new Map<string, number>();
+  return (userId: string) => {
+    const current = Math.floor(now().getTime() / 60_000);
+    if (current !== minute) {
+      minute = current;
+      counts.clear();
+    }
+    const count = (counts.get(userId) ?? 0) + 1;
+    counts.set(userId, count);
+    if (count > readsPerMinute) throw new HttpError('RATE_LIMITED', { retryAfter: 60 });
+  };
+}
+
 /** Ausente é `undefined`; o que não for um identificador é recusado. */
 function parseVisit(header: unknown) {
   if (header === undefined) return undefined;
@@ -37,9 +56,16 @@ function parseVisit(header: unknown) {
 
 export function progressRoutes(
   app: FastifyInstance,
-  options: { config: Config; store: Store; progress: Progress; devices: Devices },
+  options: {
+    config: Config;
+    store: Store;
+    progress: Progress;
+    devices: Devices;
+    now: () => Date;
+  },
 ) {
   const { config, store, progress, devices } = options;
+  const checkReads = readLimit(options.now);
   /**
    * A conta da sessão ou, quando o pedido se diz `guest` e traz o token do aparelho, o visitante
    * dele. Sem o `guest` explícito, sessão vencida continua sendo 401.
@@ -61,7 +87,11 @@ export function progressRoutes(
     devices.count(device, studied).catch((error: unknown) => {
       request.log.warn({ name: (error as Error).name }, 'estatística não registrada');
     });
-  const reader = async (request: FastifyRequest) => (await principal(request)).id;
+  const reader = async (request: FastifyRequest) => {
+    const { id } = await principal(request);
+    checkReads(id);
+    return id;
+  };
   async function writer(request: FastifyRequest) {
     const who = await principal(request);
     if (!who.guest) checkExpectedUser(request, who.id);
