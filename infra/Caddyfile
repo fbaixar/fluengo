@@ -53,6 +53,14 @@
 		file_server
 	}
 
+	# Áudios gravados (ficam fora do Git). Se faltar, é 404: o site fala com a voz do aparelho.
+	handle /audio/* {
+		root * /srv
+		@exists file
+		header @exists Cache-Control "public, max-age=86400"
+		file_server
+	}
+
 	# index.html, service worker, manifesto e o resto: sempre conferir se mudou.
 	handle {
 		root * /srv

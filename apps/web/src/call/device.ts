@@ -15,7 +15,8 @@ export function createDeviceCall(course: Course, status: ConversationStatus) {
     greeting: greeting(course),
     nudges: nudges(course),
     // Voz e reconhecimento saem dos dados do curso. Trocar por voz gerada é mudar esta função.
-    voice: (text, _id, { rate, onStart, done }) => speak(text, course, done, { rate, onStart }),
+    voice: (text, _id, { rate, onStart, done }) =>
+      speak(text, course, done, { rate, onStart, recorded: false }),
     canListen,
     listen: (_id, events) => listen(course, events.heard, events.failed, events.speechEnd),
     send: conversation.turn,

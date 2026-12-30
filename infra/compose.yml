@@ -116,6 +116,7 @@ services:
     volumes:
       - caddy-data:/data
       - caddy-config:/config
+      - ${AUDIO_DIR:-./audio}:/srv/audio:ro
     mem_limit: 128m
     read_only: true
     tmpfs: [/tmp]

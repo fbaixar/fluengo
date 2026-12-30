@@ -5,8 +5,14 @@ import type { CourseLike } from '../language/course.ts';
 export type Speak = (
   text: string,
   course: CourseLike,
-  done: (spoken: boolean) => void,
+  done: (spoken: boolean, interrupted?: boolean) => void,
+  options?: { speaker?: string },
 ) => () => void;
+
+export interface Line {
+  text: string;
+  speaker: string;
+}
 
 /** Fala uma sequência de textos, um depois do outro; só uma sequência toca por vez. */
 export function useNarration(speak: Speak, course: CourseLike) {
@@ -27,7 +33,7 @@ export function useNarration(speak: Speak, course: CourseLike) {
     setPlaying(undefined);
   };
 
-  const play = (key: string, texts: readonly string[]) => {
+  const play = (key: string, lines: readonly Line[]) => {
     halt();
     const mine = run.current;
     let current = 0;
@@ -35,12 +41,18 @@ export function useNarration(speak: Speak, course: CourseLike) {
     setPlaying(key);
     const next = (index: number) => {
       current = index;
-      const stopThis = speak(texts[index]!, course, (ok) => {
-        if (mine !== run.current) return;
-        if (ok && index + 1 < texts.length) return next(index + 1);
-        setPlaying(undefined);
-        if (!ok) setFailed({ key, text: texts[index]! });
-      });
+      const { text, speaker } = lines[index]!;
+      const stopThis = speak(
+        text,
+        course,
+        (ok, interrupted) => {
+          if (mine !== run.current) return;
+          if (ok && !interrupted && index + 1 < lines.length) return next(index + 1);
+          setPlaying(undefined);
+          if (!ok) setFailed({ key, text });
+        },
+        { speaker },
+      );
       // `done` pode vir na hora, e então quem vale é o cancelamento da fala seguinte.
       if (current === index) cancel.current = stopThis;
     };

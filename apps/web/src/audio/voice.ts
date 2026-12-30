@@ -1,6 +1,7 @@
 // Voz do aparelho, na ordem de idiomas do DESIGN.md. Ainda não há áudio gravado no conteúdo.
 import type { CourseId } from '@fluengo/contracts';
 import { courseTargetLocale, voiceLocales, type CourseLike } from '../language/course.ts';
+import { playRecorded, recordedName } from './recorded.ts';
 import { readSpeed } from './speed.ts';
 
 export const locales: Record<CourseId, string[]> = {
@@ -21,12 +22,95 @@ export function pickVoice(voices: readonly SpeechSynthesisVoice[], course: Cours
   return voices.find((item) => normalize(item.lang).split('-')[0] === language);
 }
 
-/** `done(false)` quando não há como falar. Devolve o cancelamento. */
+/** Encerra a fala em andamento, de qualquer botão: nunca há duas ao mesmo tempo. */
+let interrupt: (() => void) | undefined;
+
+/**
+ * `done(false)` quando não há como falar; `done(true, true)` quando outra fala tomou o lugar.
+ * Devolve o cancelamento.
+ */
 export function speak(
   text: string,
   course: CourseLike,
+  done: (spoken: boolean, interrupted?: boolean) => void,
+  options: SpeakOptions = {},
+): () => void {
+  interrupt?.();
+  let over = false;
+  let stop = () => {};
+  const close = () => {
+    over = true;
+    if (interrupt === take) interrupt = undefined;
+  };
+  const cancel = () => {
+    if (over) return;
+    close();
+    stop();
+  };
+  const take = () => {
+    if (over) return;
+    cancel();
+    done(true, true);
+  };
+  interrupt = take;
+  stop = start(
+    text,
+    course,
+    (spoken) => {
+      if (over) return;
+      close();
+      done(spoken);
+    },
+    options,
+  );
+  return cancel;
+}
+
+function start(
+  text: string,
+  course: CourseLike,
   done: (spoken: boolean) => void,
-  options: { rate?: number; onStart?: () => void } = {},
+  options: SpeakOptions,
+): () => void {
+  // Só o curso de português tem áudio gravado por enquanto; o que faltar sai na voz do aparelho.
+  const locale = courseTargetLocale(course);
+  if (options.recorded === false || locale !== 'pt-BR' || !globalThis.Audio) {
+    return speakDevice(text, course, done, options);
+  }
+  let cancel = () => {};
+  let cancelled = false;
+  const stop = playRecorded(
+    `/audio/${locale}/${recordedName(text, options.speaker)}`,
+    (options.rate ?? 1) * readSpeed(),
+    {
+      started: () => options.onStart?.(),
+      ended: () => done(true),
+      missing: () => {
+        if (!cancelled) cancel = speakDevice(text, course, done, options);
+      },
+    },
+  );
+  return () => {
+    cancelled = true;
+    stop();
+    cancel();
+  };
+}
+
+export interface SpeakOptions {
+  rate?: number;
+  onStart?: () => void;
+  /** Personagem que fala; cada um tem a própria voz gravada. */
+  speaker?: string | undefined;
+  /** `false` para texto que nunca foi gravado, como as respostas da ligação. */
+  recorded?: boolean;
+}
+
+function speakDevice(
+  text: string,
+  course: CourseLike,
+  done: (spoken: boolean) => void,
+  options: SpeakOptions,
 ) {
   const synth = globalThis.speechSynthesis;
   const voices = synth?.getVoices() ?? [];
