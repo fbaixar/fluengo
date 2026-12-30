@@ -335,6 +335,13 @@ fun submit(lesson: Lesson, session: Session, stepId: String, grade: Submission):
     return save(if (comesBack) rest + stepId else rest, 0, feedback)
 }
 
+/** Espelha `guest.lessonsPerCourse` e `guestLessonIds` de `@fluengo/learning`. */
+const val GUEST_LESSONS = 2
+
+/** `lessonIds` na ordem da trilha. A que não é do curso não é barrada aqui: quem responde é a API. */
+fun needsAccount(signedIn: Boolean, lessonIds: List<String>, lessonId: String) =
+    !signedIn && lessonIds.indexOf(lessonId) >= GUEST_LESSONS
+
 // XP e fase de quem estuda sem conta. Com conta, quem decide é o servidor.
 
 @Serializable

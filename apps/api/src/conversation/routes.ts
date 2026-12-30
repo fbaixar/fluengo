@@ -1,4 +1,4 @@
-// Chamada de voz. Sem provedor, desligada. A conversa não é gravada em banco nem em log.
+// Chamada de voz, só com conta. Sem provedor, desligada. A conversa não é gravada em banco nem em log.
 import {
   apiRoutes,
   conversationAnswerSchema,
@@ -9,7 +9,8 @@ import {
 } from '@fluengo/contracts';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import { z } from 'zod';
-import { parseBody } from '../account/routes.ts';
+import { authenticate, parseBody } from '../account/routes.ts';
+import type { Store } from '../account/store.ts';
 import type { Catalog } from '../catalog.ts';
 import type { Config } from '../config.ts';
 import { HttpError } from '../errors.ts';
@@ -83,12 +84,13 @@ export function conversationRoutes(
   app: FastifyInstance,
   options: {
     config: Config;
+    store: Store;
     catalog: Catalog;
     provider: ConversationProvider | undefined;
     now: () => Date;
   },
 ) {
-  const { config, catalog, provider, now } = options;
+  const { config, store, catalog, provider, now } = options;
   const settings = config.conversation;
   const { reserve, settled } = createLimits(settings, now);
   /** Quanto o resumo espera o turno que foi cancelado ao encerrar. */
@@ -113,6 +115,7 @@ export function conversationRoutes(
     read: (raw: unknown, input: ConversationInput) => T,
   ) {
     if (!provider) throw new HttpError('UNAVAILABLE');
+    const { user } = await authenticate(request, config, store);
     const body: ConversationRequest = parseBody(schema, request.body);
     const { from, locale } = courseLocales[body.course];
     const input: ConversationInput = {
@@ -123,10 +126,12 @@ export function conversationRoutes(
     };
     // Encerrar enquanto o Flui pensa: o resumo pode chegar antes de o turno cancelado liberar a
     // chamada. Espera uma vez, com prazo.
-    if (kind === 'summary') await settled(body.callId, cancelWaitMs);
+    // A chamada é de quem ligou: o mesmo id em outra conta é outra chamada.
+    const callId = `${user.id}:${body.callId}`;
+    if (kind === 'summary') await settled(callId, cancelWaitMs);
     // Quem pediu já foi embora: não gasta o resumo da chamada.
     if (reply.raw.destroyed) throw new HttpError('UNAVAILABLE');
-    const slot = reserve(kind, body.callId, ipKey(request.ip));
+    const slot = reserve(kind, callId, { ip: ipKey(request.ip), account: user.id });
 
     // Desiste por tempo, ou quando quem pediu fecha a conexão.
     const gone = new AbortController();

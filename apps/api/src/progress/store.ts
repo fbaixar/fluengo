@@ -18,6 +18,7 @@ import {
   dailyQueue,
   feed,
   fluiState,
+  guestLessonIds,
   gradeStep,
   gradeText,
   learningConfig,
@@ -103,6 +104,10 @@ interface Person {
   recent: number;
   /** Quando existe, os eventos novos se juntam aqui para uma gravação só. */
   unsaved?: (typeof events.$inferInsert)[];
+  /** Visitante gravando sem conta: só alcança o que é aberto a ele. */
+  guest?: boolean;
+  /** O que já passou para uma conta: só o identificador ficou no visitante. */
+  claimed: number;
   /** Só na passagem do visitante: a hora em que o servidor recebeu o evento original. */
   recordedAt?: Date | null;
 }
@@ -122,6 +127,8 @@ export const eventsPerDay = 5000;
  * mandam comando um a um, fora do lote; só quem chama a API na mão chega aqui.
  */
 export const commandsPerBatch = 50;
+/** Tudo o que um visitante guarda antes de criar a conta. As lições abertas, repetidas várias vezes, cabem com folga. */
+export const guestEvents = 1000;
 const isCommand = (event: SyncEvent) => ['buy', 'feed', 'wear', 'name'].includes(event.kind);
 
 const chunks = <T>(rows: T[]) =>
@@ -148,6 +155,7 @@ function indexCatalog(catalog: Catalog) {
   const vocabulary = new Map<string, Vocabulary>();
   const units: StudyContext['units'][number][] = [];
   const levels = new Map<CourseId, { level: Level; lessons: string[] }[]>();
+  const open = new Set(courses.flatMap((course) => guestLessonIds(course)));
   for (const { course, units: found } of courses) {
     levels.set(course.id, []);
     for (const unit of found) {
@@ -161,7 +169,7 @@ function indexCatalog(catalog: Catalog) {
       }
     }
   }
-  return { lessons, vocabulary, units, levels };
+  return { lessons, vocabulary, units, levels, open };
 }
 
 export function createProgress(db: Orm, catalog: Catalog, now: () => Date) {
@@ -188,9 +196,11 @@ export function createProgress(db: Orm, catalog: Catalog, now: () => Date) {
       studied: [],
       seen: new Map(),
       recent: 0,
+      claimed: 0,
     };
     const since = now().getTime() - 24 * 60 * 60 * 1000;
     for (const row of rows) {
+      if (row.claimed) person.claimed++;
       if (row.recordedAt && row.recordedAt.getTime() > since) person.recent++;
       person.seen.set(row.eventId, { kind: row.kind, receipt: row.receipt ?? nothing });
       if (row.entry) remember(person, row.entry, row.timeZone);
@@ -356,6 +366,16 @@ export function createProgress(db: Orm, catalog: Catalog, now: () => Date) {
     return save(person, eventId, kind, { entry: r.ledger.at(-1)! });
   }
 
+  /** Sem conta: as primeiras lições de cada curso, e o filhote que elas alimentam. */
+  function checkGuest(person: Person, event: SyncEvent) {
+    const allowed =
+      event.kind === 'answer' || event.kind === 'lessonCompleted'
+        ? published.open.has(event.lessonId)
+        : isCommand(event);
+    const kept = person.seen.size - person.claimed;
+    if (!allowed || kept >= guestEvents) throw new HttpError('ACCOUNT_REQUIRED');
+  }
+
   /** `keepName` é o visitante subindo para uma conta que já deu nome ao filhote. */
   async function apply(person: Person, raw: SyncEvent, keepName: boolean): Promise<Outcome> {
     const event = { ...raw, occurredAt: clamp(raw.occurredAt) };
@@ -365,6 +385,7 @@ export function createProgress(db: Orm, catalog: Catalog, now: () => Date) {
       if (before.kind !== event.kind) throw new HttpError('EVENT_CONFLICT');
       return { status: 'duplicate', receipt: before.receipt };
     }
+    if (person.guest) checkGuest(person, event);
     const request = { eventId, occurredAt: event.occurredAt };
     switch (event.kind) {
       case 'answer':
@@ -600,7 +621,7 @@ export function createProgress(db: Orm, catalog: Catalog, now: () => Date) {
     /** Um evento; a recusa vira o erro da resposta. */
     one(userId: string, visit: Visit, event: SyncEvent, locale: LearnerLocale = 'pt-BR') {
       return locked(userId, visit, async (tx) => {
-        const person = await load(tx, userId);
+        const person = { ...(await load(tx, userId)), guest: visit.guest };
         checkRoom(person, [event]);
         const outcome = await apply(person, event, false);
         return { ...outcome, flui: fluiState(person.ledger, learningConfig, locale) };
@@ -619,7 +640,7 @@ export function createProgress(db: Orm, catalog: Catalog, now: () => Date) {
     ) {
       return locked(userId, visit, async (tx) => {
         if (options.timeZone !== undefined) await setTimeZone(tx, userId, options.timeZone);
-        const person = await load(tx, userId);
+        const person = { ...(await load(tx, userId)), guest: visit.guest };
         checkRoom(person, items);
         const keepName = options.guest === true && fluiState(person.ledger).name !== null;
         const results: (Outcome | HttpError)[] = items.map(

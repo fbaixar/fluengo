@@ -69,6 +69,11 @@ const errors = {
     'Demasiados intentos. Espera un poco e inténtalo de nuevo.',
   ],
   FORBIDDEN: [403, 'Você não tem acesso a isso.', 'No tienes acceso a eso.'],
+  ACCOUNT_REQUIRED: [
+    403,
+    'Crie sua conta grátis para continuar.',
+    'Crea tu cuenta gratis para continuar.',
+  ],
   COMMUNITY_REQUIRED: [
     409,
     'Aceite participar da comunidade para continuar.',

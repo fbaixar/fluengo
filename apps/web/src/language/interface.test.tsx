@@ -86,7 +86,7 @@ const json = (body: unknown) => Response.json(body);
 const portuguese =
   /você|senha|criar|ninho|loja|praticar|histórias|começar|tentar de novo|carregando|não|voltar|escolha|trilha|lição|inglês|revisão|história|carinho|semente|expressão|próxima|estudo|ovo do Flui|concluída|concluído|disponível|língua|usuário|dúvida|também|obrigado/i;
 
-function mockApi() {
+function mockApi(user: object | null = null) {
   return vi.fn(async (input: string) => {
     const url = String(input);
     const lesson = url.match(/\/api\/lessons\/([^/?]+)/);
@@ -104,7 +104,7 @@ function mockApi() {
     if (url.endsWith('/conversation/status')) {
       return json({ enabled: true, maxTurns: 20, maxSeconds: 300 });
     }
-    if (url.endsWith('/session')) return json({ user: null });
+    if (url.endsWith('/session')) return json({ user });
     return json({ courses: [] });
   });
 }
@@ -114,6 +114,9 @@ afterEach(() => {
   localStorage.clear();
   vi.unstubAllGlobals();
 });
+
+const ana = { id: 'u1', email: 'ana@example.com', role: 'user' };
+const needAccount = (path: string) => /licao|revisao|conversa$|historias\/./.test(path);
 
 it.each([
   '/',
@@ -134,10 +137,17 @@ it.each([
   '/historias',
   '/historias/en-es-story-good-night-samira',
   '/nao-existe',
-])('interface em espanhol %s', async (path) => {
+  'conta /curso/en-es/licao/en-es-a1-u01-l01',
+  'conta /praticar/revisao',
+  'conta /conversa',
+  'conta /historias/en-es-story-good-night-samira',
+])('interface em espanhol %s', async (name) => {
+  const path = name.replace('conta ', '');
+  const account = name !== path;
   localStorage.setItem('fluengo.language', 'es-CO');
+  if (account) localStorage.setItem('fluengo.user', ana.id);
   guestStore.setCourse('en-es');
-  vi.stubGlobal('fetch', mockApi());
+  vi.stubGlobal('fetch', mockApi(account ? ana : null));
   render(
     <MemoryRouter initialEntries={[path]}>
       <App />
@@ -153,6 +163,9 @@ it.each([
     },
   );
   expect(document.documentElement.lang).toBe('es-CO');
+  const open = account || path.endsWith('pre-a1-u01-l01');
+  if (needAccount(path))
+    expect(document.body.textContent?.includes('Crear cuenta gratis')).toBe(!open);
   if (path === '/idiomas')
     expect(fetch).toHaveBeenCalledWith(
       '/api/courses?from=es-CO',
@@ -180,8 +193,9 @@ it.each([
   '/historias/pt-BR-story-a-consulta-e-amanha',
 ])('curso real de português só mostra português no conteúdo em %s', async (path) => {
   localStorage.setItem('fluengo.language', 'es-CO');
+  localStorage.setItem('fluengo.user', ana.id);
   guestStore.setCourse('pt-BR');
-  vi.stubGlobal('fetch', mockApi());
+  vi.stubGlobal('fetch', mockApi(ana));
   render(
     <MemoryRouter initialEntries={[path]}>
       <App />

@@ -32,7 +32,8 @@ Monorepo com npm workspaces, TypeScript estrito, Node 26, ES modules.
 O CI repete os testes da API em um PostgreSQL real. Nada pode depender do Windows. Configuração só por variáveis de ambiente, com `.env.example`.
 
 ## Funções
-- **Entrada:** página inicial, escolha de idioma, experimentar a primeira unidade sem conta. Ao criar conta, o progresso feito como visitante é mantido.
+- **Entrada:** página inicial, escolha de idioma, experimentar sem conta. Ao criar conta, o progresso feito como visitante é mantido.
+- **Sem conta** (decisão do dono, 2026-12-30): as **duas primeiras lições de cada curso** são livres (`guest.lessonsPerCourse`, `guestLessonIds`), com o ninho, a loja, o jogo e o teste de nível. Da terceira em diante, e nas histórias, na revisão e na conversa com o Flui, o site e o aplicativo convidam a criar a conta, e o servidor recusa o mesmo (`ACCOUNT_REQUIRED`; na conversa, 401). O que já estava no aparelho sobe com a conta, mesmo além das duas lições.
 - **Conta:** e-mail e senha, sair, trocar senha, recuperar senha, exportar dados e excluir conta. Cadastro e recuperação em dois passos: o pedido responde sempre igual, exista ou não a conta, e a sessão só é emitida ao confirmar o código de 6 dígitos enviado por e-mail (com validade, limite de tentativas e uso único). O código fica preso ao pedido, por um identificador que o aparelho guarda, e não à rede: trocar de Wi-Fi para 4G não o invalida, e o pedido de outra pessoa não o afeta. Se a conta já existe, o e-mail explica como entrar. Sem provedor de e-mail, o envio usa SMTP por variável de ambiente; no desenvolvimento a mensagem vai para um arquivo local ignorado pelo Git.
 - **Dois cursos:** a troca de idioma fica no topo. Nível, progresso, revisão e palavras são separados; dias de estudo são da pessoa.
 - **Teste de nível:** até 12 perguntas, adaptativo, pode ser pulado. Sugere o ponto de partida, sem trancar as lições anteriores.
@@ -86,7 +87,7 @@ Manual em `brand/Fluengo-Manual.pdf` e páginas em `brand/manual/`.
 4. **Onda 4:** testes de ponta a ponta, segurança, acessibilidade, revisão de conteúdo, APK e roteiro guiado.
 
 ## Aceite
-- Visitante faz uma lição, cria conta e mantém o progresso, em cada idioma, no site.
+- Visitante faz uma lição, cria conta e mantém o progresso, em cada idioma, no site; na terceira lição, recebe o convite.
 - Testes verdes no CI, incluindo PostgreSQL real e construção da imagem Docker.
 - APK de teste gerado, com SHA-256 e roteiro guiado de instalação e teste. Sem aparelho conectado, consta como **não testado em aparelho**.
 - Conteúdo em espanhol marcado como pendente de revisão por pessoa colombiana até ela acontecer.

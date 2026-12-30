@@ -36,10 +36,12 @@ async function start(p, es) {
   await p.locator('a[href="/curso/' + (es ? 'en-es' : 'en') + '"]').click();
   await p.locator('a[href^="/nivel/"]').waitFor();
 }
+/** A primeira lição do curso, que se faz sem conta. */
+const first = (course) =>
+  JSON.parse(readFileSync('content/' + course + '/pre-a1/unit-01/lesson-01.json'));
+const invited = (p) => visible(p, /^Criar conta grátis$|^Crear cuenta gratis$/);
 async function lesson(p, course, cookies = true) {
-  const { id, steps } = JSON.parse(
-    readFileSync('content/' + course + '/a1/unit-01/lesson-01.json'),
-  );
+  const { id, steps } = first(course);
   await p.goto('/curso/' + course + '/licao/' + id);
   for (const step of steps) {
     if (step.type === 'speak') {
@@ -87,7 +89,7 @@ async function register(p, mail, email, password, reset = false) {
   await submit(p);
   await visible(p, reset ? /Senha alterada|Contraseña actualizada/ : /Conta criada|Cuenta creada/);
 }
-test('aula', async ({ p, es, course, time }) => {
+test('aula', async ({ p, es, course, time, mail }) => {
   await start(p, es);
   await lesson(p, course);
   await click(p, /^(Pular|Saltar)$/);
@@ -102,9 +104,7 @@ test('aula', async ({ p, es, course, time }) => {
   await p.goto('/praticar/jogo');
   await visible(p, /Ligue as palavras|Une las palabras/);
   await pause(p);
-  const { vocabulary } = JSON.parse(
-    readFileSync('content/' + course + '/a1/unit-01/lesson-01.json'),
-  );
+  const { vocabulary } = first(course);
   for (const { target, pt } of vocabulary) {
     if (await p.getByText(target, { exact: true }).isVisible()) {
       await p.getByText(target, { exact: true }).click();
@@ -114,6 +114,10 @@ test('aula', async ({ p, es, course, time }) => {
   await visible(p, /completou o jogo|Terminaste el juego/);
   time.offset = 7 * 86400000;
   await p.goto('/praticar/revisao');
+  await invited(p);
+  // A conta criada depois recebe a lição do visitante, e com ela a revisão.
+  await register(p, mail, 'aula@example.invalid', randomUUID());
+  await p.goto('/praticar/revisao');
   await p.getByRole('textbox').fill('test');
   await pause(p);
   await expect(p.getByRole('textbox')).toHaveValue('test');
@@ -122,6 +126,10 @@ test('aula', async ({ p, es, course, time }) => {
 });
 test('historia', async ({ p, es, course, mail }) => {
   await start(p, es);
+  await p.goto('/historias');
+  await p.getByText('Good night, Samira!', { exact: true }).click();
+  await invited(p);
+  await register(p, mail, 'leitora@example.invalid', randomUUID());
   await p.goto('/historias');
   await p.getByText('Good night, Samira!', { exact: true }).click();
   const { scenes } = JSON.parse(
@@ -137,9 +145,6 @@ test('historia', async ({ p, es, course, mail }) => {
     await button(p, /^(Continuar|Concluir|Finalizar)$/).press('Enter');
   }
   await visible(p, /História concluída|Historia completada/);
-  await p.goto('/historias');
-  await visible(p, /^Lida$|^Leída$/);
-  await register(p, mail, 'leitora@example.invalid', randomUUID());
   await p.goto('/historias');
   await visible(p, /^Lida$|^Leída$/);
   await p.goto('/perfil/sessao');
@@ -217,8 +222,9 @@ test('cookies', async ({ p, es, course }) => {
   await visible(p, /cookie de|cookie do/);
   await lesson(p, course, false);
 });
-test('rede', async ({ p, es, course, db }) => {
+test('rede', async ({ p, es, course, db, mail }) => {
   await start(p, es);
+  await register(p, mail, 'rede@example.invalid', randomUUID());
   await p.goto('/curso/' + course + '/licao/' + course + '-a1-u01-l01');
   await button(p, 'Continuar').press('Enter');
   await visible(p, 'I get up.');
@@ -279,7 +285,7 @@ test('nivel', async ({ p, course, es }) => {
   assert.ok(answered, 'O nivelamento terminou sem aceitar nenhuma resposta');
   await result.waitFor();
 });
-test('voz', async ({ p, es }) => {
+test('voz', async ({ p, es, mail }) => {
   await p.addInitScript(() => {
     window.speechSynthesis.getVoices = () => [];
     window.speechSynthesis.speak = (u) =>
@@ -295,6 +301,9 @@ test('voz', async ({ p, es }) => {
     };
   });
   await start(p, es);
+  await p.goto('/conversa');
+  await invited(p);
+  await register(p, mail, 'voz@example.invalid', randomUUID());
   await p.goto('/conversa');
   const signal = Promise.withResolvers();
   let count = 0;
@@ -353,9 +362,13 @@ test('flui', async ({ p }) => {
   console.log('XFAIL F1: GET /api/flui sem requestfinished');
 });
 
-test('abas', async ({ p, context, course, es }) => {
+test('abas', async ({ p, context, course, es, mail }) => {
   await start(p, es);
-  await p.goto('/curso/' + course + '/licao/' + course + '-a1-u01-l01');
+  const later = '/curso/' + course + '/licao/' + course + '-a1-u01-l01';
+  await p.goto(later);
+  await invited(p);
+  await register(p, mail, 'abas@example.invalid', randomUUID());
+  await p.goto(later);
   await button(p, 'Continuar').press('Enter');
   await visible(p, 'I get up.');
   const other = await context.newPage();
@@ -412,11 +425,21 @@ test('axe', async ({ p, es, course, mail }) => {
     await p.locator('main h1').first().waitFor();
     await scan();
   }
+  // Com conta, o conteúdo no lugar do convite.
+  const story = '/historias/' + course + '-story-good-night-samira';
+  for (const path of [
+    '/praticar/revisao',
+    story,
+    '/conversa',
+    '/curso/' + course + '/licao/' + course + '-a1-u01-l01',
+  ]) {
+    await p.goto(path);
+    await p.locator('main h1,main h2,main [role=progressbar]').first().waitFor();
+    await scan();
+  }
   assert.deepEqual(failures, [
     ['/curso/' + course, 'label-content-name-mismatch'],
-    ...['/historias', '/historias/' + course + '-story-good-night-samira', '/nivel/' + course].map(
-      (path) => [path, 'region', 'skip-link'],
-    ),
+    ...['/historias', '/nivel/' + course, story].map((path) => [path, 'region', 'skip-link']),
   ]);
   console.log('XFAIL F2/F3', JSON.stringify(failures));
 });
@@ -525,9 +548,10 @@ test('aparelho', async ({ p, es, db }) => {
   assert.equal(after.length, 1);
   assert.notEqual(after[0].id, before);
 });
-test('limite', async ({ p, es }) => {
+test('limite', async ({ p, es, mail }) => {
   await p.clock.install();
   await start(p, es);
+  await register(p, mail, 'limite@example.invalid', randomUUID());
   await p.goto('/conversa');
   await click(p, /Entendi, ligar|Entendido, llamar/);
   await visible(p, /5:00|4:59/);

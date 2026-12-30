@@ -2,6 +2,7 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { SessionProvider } from '../data/session.tsx';
 import { guestStore } from '../storage/guest.ts';
 import { courseDetail } from '../testing/lesson.ts';
 import { fakeApi } from '../testing/server.ts';
@@ -25,10 +26,15 @@ beforeEach(() => {
   broken = false;
   localStorage.clear();
   localStorage.setItem('fluengo.language', 'pt-BR');
+  // A revisão pede conta.
+  localStorage.setItem('fluengo.user', 'u1');
   vi.stubGlobal(
     'fetch',
     vi.fn(
       fakeApi((path) => {
+        if (path === '/session') {
+          return { user: { id: 'u1', email: 'ana@example.com', role: 'user' } };
+        }
         if (path !== '/review') return courseDetail;
         if (broken) throw new Error('sem rede');
         return { items: queue };
@@ -47,7 +53,9 @@ afterEach(() => {
 const open = () =>
   render(
     <MemoryRouter>
-      <ReviewPage />
+      <SessionProvider>
+        <ReviewPage />
+      </SessionProvider>
     </MemoryRouter>,
   );
 const asks = (pt: string) => screen.findByRole('heading', { level: 2, name: new RegExp(pt) });

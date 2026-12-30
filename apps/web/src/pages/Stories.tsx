@@ -1,6 +1,7 @@
 import { courseTitle } from '../pages/levels.ts';
 import type { CourseDetail, CourseId } from '@fluengo/contracts';
 import { useNavigate, useParams } from 'react-router';
+import { Invite } from '../account/Invite.tsx';
 import { api, ApiFailure } from '../api/client.ts';
 import { useResource } from '../api/useResource.ts';
 import { speak } from '../audio/voice.ts';
@@ -118,5 +119,6 @@ export function StoryPage() {
     );
   }
   if (access.status !== 'ready') return null;
+  if (!source.signedIn) return <Invite to="story" back="/historias" />;
   return <StoryContent key={id} id={id} detail={access.detail} complete={source.completeStory} />;
 }

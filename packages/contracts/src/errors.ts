@@ -29,6 +29,8 @@ export const errorCodeSchema = z.enum([
   // Comunidade: falta aceitar participar; dúvida ou resposta com contato ou palavrão.
   'COMMUNITY_REQUIRED',
   'POST_REFUSED',
+  // Passou do que dá para fazer sem conta.
+  'ACCOUNT_REQUIRED',
 ]);
 
 export const apiErrorSchema = z.strictObject({

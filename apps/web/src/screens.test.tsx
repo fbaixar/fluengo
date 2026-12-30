@@ -144,7 +144,7 @@ describe('título e foco ao trocar de tela', () => {
     ['/ninho', 'Ninho'],
     ['/ninho/loja', 'Loja'],
     ['/historias', 'Histórias'],
-    ['/praticar/revisao', 'Revisão do dia'],
+    ['/praticar/revisao', 'Crie sua conta para revisar'],
     ['/praticar/jogo', 'Ligar pares'],
     ['/entrar', 'Entrar'],
   ])('%s', async (path, title) => {

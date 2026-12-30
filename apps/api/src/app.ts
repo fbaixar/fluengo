@@ -242,7 +242,7 @@ export function buildApp(options: AppOptions) {
         ? geminiProvider({ key: apiKey!, model })
         : undefined);
   app.register(async (scope) => {
-    conversationRoutes(scope, { config, catalog, provider: ai, now });
+    conversationRoutes(scope, { config, store, catalog, provider: ai, now });
   });
 
   function cached<T>(request: FastifyRequest, reply: FastifyReply, found: Entry<T> | undefined) {

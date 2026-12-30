@@ -3,6 +3,7 @@ import type { CourseDetail, CourseId, ReviewItem } from '@fluengo/contracts';
 import { localDay } from '@fluengo/learning';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
+import { Invite } from '../account/Invite.tsx';
 import { useResource } from '../api/useResource.ts';
 import { useConnection } from '../connection/ConnectionProvider.tsx';
 import { useSession } from '../data/session.tsx';
@@ -105,9 +106,13 @@ export default function ReviewPage() {
   const { source } = useSession();
   return (
     <WithCourse>
-      {(course, detail) => (
-        <Review key={`${source.owner}:${course}`} course={course} detail={detail} />
-      )}
+      {(course, detail) =>
+        source.signedIn ? (
+          <Review key={`${source.owner}:${course}`} course={course} detail={detail} />
+        ) : (
+          <Invite to="review" back="/praticar" />
+        )
+      }
     </WithCourse>
   );
 }

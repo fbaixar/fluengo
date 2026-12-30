@@ -2,6 +2,10 @@
 // Mudar um valor vale para o que acontecer depois: o que já está no livro não é recalculado.
 
 export const learningConfig = {
+  guest: {
+    /** Primeiras lições de cada curso que dá para fazer sem conta. */
+    lessonsPerCourse: 2,
+  },
   lesson: {
     /** Tentativas por passagem: a primeira errada dá a pista, a última mostra a explicação. */
     attempts: 2,

@@ -56,6 +56,7 @@ import app.fluengo.device.Voice
 import app.fluengo.device.isOnline
 import app.fluengo.device.onlineFlow
 import app.fluengo.domain.Answer
+import app.fluengo.domain.needsAccount
 import kotlinx.coroutines.launch
 
 internal sealed interface Load<out T> {
@@ -502,18 +503,23 @@ fun FluengoRoot(app: Fluengo, accountExtra: @Composable () -> Unit = {}) {
             composable("lesson/{id}") { entry ->
                 val id = entry.arguments?.getString("id").orEmpty()
                 val load = loading(id, reconnects) {
-                    app.api.course(app.courseId.orEmpty()).course to app.api.lesson(id)
+                    app.api.course(app.courseId.orEmpty()) to app.api.lesson(id)
                 }
-                Loaded(load, back = ::home) { (course, content) ->
-                    LessonRoute(
-                        app,
-                        voice,
-                        course,
-                        content,
-                        ::home,
-                        account = { navigation.navigate("account") },
-                        questions = { navigation.navigate("questions/$id") { launchSingleTop = true } },
-                    )
+                Loaded(load, back = ::home) { (detail, content) ->
+                    val lessons = detail.units.flatMap { unit -> unit.lessons.map { it.id } }
+                    if (needsAccount(app.userId != null, lessons, id)) {
+                        InviteScreen(InviteTo.LESSON, { navigation.navigate("account") }, ::home)
+                    } else {
+                        LessonRoute(
+                            app,
+                            voice,
+                            detail.course,
+                            content,
+                            ::home,
+                            account = { navigation.navigate("account") },
+                            questions = { navigation.navigate("questions/$id") { launchSingleTop = true } },
+                        )
+                    }
                 }
             }
             features(screens)

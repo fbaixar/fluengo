@@ -114,6 +114,10 @@ internal fun NavGraphBuilder.storiesRoutes(screens: Screens) {
     }
     composable("story/{id}") { entry ->
         val app = screens.app
+        if (app.userId == null) {
+            InviteScreen(InviteTo.STORY, { screens.open("account") }, screens.back)
+            return@composable
+        }
         val id = entry.arguments?.getString("id").orEmpty()
         val courseId = app.courseId.orEmpty()
         val journal = remember(app) { app.storyMarks() }

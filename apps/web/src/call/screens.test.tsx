@@ -36,6 +36,9 @@ const fetched = vi.fn(async (url: string) => {
   if (url.endsWith('/conversation/status')) {
     return json({ enabled, maxTurns: 20, maxSeconds: 300 });
   }
+  if (url.endsWith('/session')) {
+    return json({ user: { id: 'u1', email: 'ana@example.com', role: 'user' } });
+  }
   if (url.endsWith('/conversation/turns')) return json(turn);
   if (url.endsWith('/conversation/summary')) return json(summary);
   return json({}, 401);
@@ -52,6 +55,8 @@ beforeEach(() => {
   localStorage.clear();
   guestStore.setCourse('en');
   localStorage.setItem('fluengo.language', 'pt-BR');
+  // A conversa pede conta.
+  localStorage.setItem('fluengo.user', 'u1');
   vi.stubGlobal('fetch', fetched);
 });
 afterEach(() => {
@@ -247,6 +252,8 @@ describe('curso e público', () => {
 
   it('curso de outro público mostra o aviso, sem microfone nem pedido à conversa', async () => {
     as('en-es', 'pt-BR');
+    // O aviso de público vem antes do convite para criar conta.
+    localStorage.removeItem('fluengo.user');
     const mics = recognition();
     open('/conversa');
     expect(await screen.findByText('Este curso é para quem fala espanhol')).toBeTruthy();

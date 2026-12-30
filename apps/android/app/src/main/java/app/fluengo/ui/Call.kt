@@ -252,9 +252,20 @@ internal class CallModel(
 @Composable
 private fun CallRoute(screens: Screens) {
     val app = screens.app
+    if (app.userId == null) {
+        InviteScreen(InviteTo.CALL, { screens.open("account") }, screens.back)
+        return
+    }
     val courseId = app.courseId.orEmpty()
     val context = LocalContext.current.applicationContext
-    val model = viewModel(key = "call:$courseId") { CallModel(app, courseId, context) }
+    // A chamada é de quem ligou: outra conta no aparelho começa outra.
+    val model = viewModel(key = "call:${app.owner}:$courseId") { CallModel(app, courseId, context) }
+    // No meio da chamada a tela fica, para dar para encerrar a voz e o microfone.
+    val calling = model.state?.let { it.phase != CallPhase.ENDED } ?: false
+    if (app.expired && !calling) {
+        AccountExpired(back = screens.back, signIn = { screens.open("account") })
+        return
+    }
     val status = model.status
     if (status == null) {
         val load = loading("call:$courseId", screens.reconnects()) { model.load() }
