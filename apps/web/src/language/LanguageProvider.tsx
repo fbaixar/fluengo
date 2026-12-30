@@ -22,6 +22,7 @@ import { LanguageChooser } from './LanguageChooser.tsx';
 import { courseMeta } from './course.ts';
 import {
   browserLanguages,
+  detectLanguage,
   isLearnerLocale,
   languageChangeEvent,
   languageStorageKey,
@@ -227,6 +228,18 @@ export function LanguageProvider({
     writeStoredLanguage(locale);
     setState((current) => ({ ...current, stored: locale }));
   }, []);
+
+  // Primeira visita: o país escolhe o idioma, se a pessoa ainda não escolheu.
+  useEffect(() => {
+    if (state.stored !== null) return;
+    let live = true;
+    void detectLanguage().then((found) => {
+      if (live && found && readStoredLanguage() === null) apply(found);
+    });
+    return () => {
+      live = false;
+    };
+  }, [state.stored, apply]);
 
   const value = useMemo<LanguageContextValue>(
     () => ({

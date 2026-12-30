@@ -88,6 +88,8 @@ Guardamos um identificador do aviso, o curso, a lição, a versão, o passo, o t
 
 O servidor pode registrar endereço IP, data, hora, tipo de pedido e endereço da função usada, que pode conter identificadores técnicos. O acesso a esses registros é restrito.
 
+Na primeira visita, o endereço IP também serve para descobrir o país e escolher o idioma do site. A consulta é feita no próprio servidor: o IP não é enviado a terceiros e o país não é guardado.
+
 Também contamos tentativas e envios para barrar abusos. Os contadores guardados usam códigos derivados do IP, do e-mail ou do aparelho, e não o dado em claro. Os da fala e da conversa ficam só na memória do servidor, por pouco tempo.
 
 **Base legal:** legítimo interesse em proteger o serviço (art. 7º, IX) e, quando a lei nos obrigar a guardar registros de acesso, dever legal (art. 7º, II, e Marco Civil da Internet, art. 15).
