@@ -59,6 +59,10 @@ Sem rede validada, a tela "Sem internet" cobre o que estiver aberto e sai sozinh
 
 Só pelo GitHub Actions (`.github/workflows/android.yml`); veja `apps/android/README.md`.
 
+## Chamada com o Flui
+
+As regras de `apps/web/src/call/machine.ts` estão repetidas em `domain/Call.kt`, sem depender do Android; `ui/Call.kt` liga a voz, o microfone e as rotas `/conversation/*`. O item do menu só aparece quando `GET /conversation/status` diz que o serviço está ligado, e nada é enviado antes do aviso ser aceito. O microfone é pedido nesse toque; negado, ou sem reconhecimento no aparelho, a conversa segue por escrito. Segundo plano, falta de rede e saída da tela calam a voz e fecham o microfone; girar o aparelho não interrompe. A conversa fica só na memória, até a tela fechar.
+
 ## Partes seguintes
 
-Praticar e revisão, Histórias, jogo, ninho e loja (com o filhote desenhado), teste de nível, perfil (senha, exportar, excluir, meta semanal), recuperar senha, chamada com o Flui, registro do aparelho (com consentimento e passagem do visitante).
+Registro do aparelho (com consentimento e passagem do visitante).
