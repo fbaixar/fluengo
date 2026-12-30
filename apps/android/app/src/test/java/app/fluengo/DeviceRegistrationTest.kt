@@ -75,6 +75,16 @@ class DeviceRegistrationTest {
     }
 
     @Test
+    fun trocarOIdiomaRegistraDeNovo() = runBlocking {
+        val app = app()
+        app.register()
+        app.language = "pt-BR"
+        assertTrue(app.register())
+        assertEquals(2, registrations().size)
+        assertTrue(registrations().last().body!!.contains("pt-BR"))
+    }
+
+    @Test
     fun entrarLevaOAparelhoERegistraDeNovoComASessao() = runBlocking {
         val app = app()
         app.register()

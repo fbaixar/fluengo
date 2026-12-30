@@ -54,7 +54,7 @@ class Fluengo(
     /** Muda a cada entrada, saída e exclusão. Observado: a tela registra o aparelho de novo. */
     var turn by mutableIntStateOf(0)
         private set
-    private var registered = -1
+    private var registered: Pair<Int, String>? = null
     private var sequence = 0
 
     var language: String?
@@ -238,13 +238,13 @@ class Fluengo(
     }
 
     /**
-     * Registra esta instalação uma vez por abertura e por troca de conta. Nunca atrapalha: sem
+     * Registra esta instalação uma vez por abertura e por troca de conta ou de idioma. Nunca atrapalha: sem
      * resposta, devolve `false` e a próxima chamada tenta de novo.
      */
     suspend fun register(): Boolean = registering.withLock {
         val asked = turn
-        if (registered == asked) return@withLock true
         val locale = language ?: return@withLock false
+        if (registered == asked to locale) return@withLock true
         val answer = try {
             api.registerDevice(DeviceRegistration("android", version, locale), token, device.registrationToken)
         } catch (e: ApiException) {
@@ -253,7 +253,7 @@ class Fluengo(
         // Alguém entrou, saiu ou excluiu a conta no meio: esta resposta não vale mais.
         if (turn != asked) return@withLock false
         device.registrationToken = answer.token
-        registered = asked
+        registered = asked to locale
         true
     }
 
