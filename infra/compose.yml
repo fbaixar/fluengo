@@ -17,7 +17,7 @@ x-database: &database # A senha vai em PGPASSWORD: assim ela pode ter qualquer c
 services:
   db:
     <<: *service
-    image: postgres:17.12-alpine
+    image: postgres:19.0-alpine
     environment:
       POSTGRES_USER: fluengo
       POSTGRES_DB: fluengo
