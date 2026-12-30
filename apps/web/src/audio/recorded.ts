@@ -27,7 +27,7 @@ export function recordedName(text: string, speaker = '') {
 /** Um só tocador: depois do primeiro toque, o navegador deixa as falas seguintes tocarem. */
 let player: HTMLAudioElement | undefined;
 
-const LOAD_LIMIT_MS = 6000;
+const STALL_LIMIT_MS = 6000;
 
 /** `missing` quando não há como tocar o arquivo. Devolve o cancelamento. */
 export function playRecorded(
@@ -44,19 +44,31 @@ export function playRecorded(
     clearTimeout(timer);
     event();
   };
-  // Carregamento travado não avisa nada: passa o prazo, desiste do arquivo.
-  const timer = setTimeout(
-    () =>
-      finish(() => {
-        audio.pause();
-        events.missing();
-      }),
-    LOAD_LIMIT_MS,
-  );
+  let heard = false;
+  let timer: ReturnType<typeof setTimeout>;
+  // Arquivo travado não avisa nada, nem no começo nem no meio: passou o prazo sem avançar,
+  // desiste. Quem já ouviu um pedaço não ouve a frase de novo na voz do aparelho.
+  const watch = () => {
+    clearTimeout(timer);
+    timer = setTimeout(
+      () =>
+        finish(() => {
+          audio.pause();
+          if (heard) events.ended();
+          else events.missing();
+        }),
+      STALL_LIMIT_MS,
+    );
+  };
+  watch();
   audio.onplaying = () => {
     if (over) return;
-    clearTimeout(timer);
+    heard = true;
+    watch();
     events.started();
+  };
+  audio.ontimeupdate = () => {
+    if (!over && heard) watch();
   };
   audio.onended = () => finish(events.ended);
   audio.onerror = () => finish(events.missing);

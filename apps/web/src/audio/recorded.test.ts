@@ -53,6 +53,33 @@ it('uma fala nova encerra a anterior, e arquivo travado cai na voz do aparelho',
   vi.resetModules();
 });
 
+it('arquivo que trava no meio encerra a fala sem repetir na voz do aparelho', async () => {
+  vi.resetModules();
+  const { playRecorded } = await import('./recorded.ts');
+  vi.useFakeTimers();
+  let audio: { onplaying?: () => void } = {};
+  vi.stubGlobal(
+    'Audio',
+    class {
+      constructor() {
+        audio = this;
+      }
+      play() {
+        return new Promise(() => {});
+      }
+      pause() {}
+    },
+  );
+  const events = { started: vi.fn(), ended: vi.fn(), missing: vi.fn() };
+  playRecorded('/a.mp3', 1, events);
+  audio.onplaying!();
+  vi.advanceTimersByTime(6000);
+  expect(events.ended).toHaveBeenCalledOnce();
+  expect(events.missing).not.toHaveBeenCalled();
+  vi.useRealTimers();
+  vi.resetModules();
+});
+
 it('toca o arquivo gravado e usa a voz do aparelho quando ele falta', async () => {
   const sources: string[] = [];
   const said: string[] = [];
