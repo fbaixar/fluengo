@@ -144,7 +144,7 @@ describe('rotas do site', () => {
   it('abre a privacidade pelo perfil, mesmo sem conta', async () => {
     guestStore.setCourse('en');
     open('/perfil');
-    fireEvent.click(await screen.findByRole('link', { name: /Privacidade/ }));
+    fireEvent.click(await screen.findByRole('link', { name: /^Privacidade/ }));
     expect(await title('Privacidade')).toBeTruthy();
     expect(screen.queryByRole('link', { name: /Aparelhos/ })).toBeNull();
     // A página inteira da política é grande para o jsdom.
