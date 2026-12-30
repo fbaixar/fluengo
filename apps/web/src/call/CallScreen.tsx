@@ -86,8 +86,11 @@ export function CallScreen({ course }: { course: Course }) {
         <li>{copy().avisoDadosPessoais}</li>
         <li>{copy().avisoIdade}</li>
       </ul>
+      <p>
+        <strong>{copy().autorizacao}</strong>
+      </p>
       <button type="button" className="btn primary" onClick={connect}>
-        {copy().entendiLigar}
+        {copy().autorizarLigar}
       </button>
       <Link className="link" to="/praticar">
         {copy().agoraNao}

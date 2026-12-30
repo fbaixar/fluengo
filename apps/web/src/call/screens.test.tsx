@@ -88,8 +88,9 @@ describe('tela da chamada', () => {
     open('/conversa');
     expect(await screen.findByText(/pode usá-lo para melhorar/)).toBeTruthy();
     expect(screen.getByText(/dados pessoais/)).toBeTruthy();
+    expect(screen.getByText(/autoriza o envio do texto ao Google fora do seu país/)).toBeTruthy();
     vi.useFakeTimers({ shouldAdvanceTime: true });
-    fireEvent.click(screen.getByRole('button', { name: 'Entendi, ligar' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Autorizar e ligar' }));
     expect(screen.getByText(/Hi! I’m Flui/)).toBeTruthy();
     await vi.advanceTimersByTimeAsync(8000);
     const face = () => document.querySelector('.call-flui img')!.getAttribute('src');
@@ -114,7 +115,7 @@ describe('tela da chamada', () => {
 
   /** Liga, fala uma frase digitando e encerra. */
   async function talkAndHangUp() {
-    fireEvent.click(await screen.findByRole('button', { name: 'Entendi, ligar' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Autorizar e ligar' }));
     await vi.advanceTimersByTimeAsync(8000);
     fireEvent.change(screen.getByLabelText('Sua resposta'), { target: { value: 'I has a dog' } });
     fireEvent.click(screen.getByRole('button', { name: 'Enviar' }));
@@ -149,7 +150,7 @@ describe('tela da chamada', () => {
     );
     vi.useFakeTimers({ shouldAdvanceTime: true });
     open('/conversa');
-    fireEvent.click(await screen.findByRole('button', { name: 'Entendi, ligar' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Autorizar e ligar' }));
     await vi.advanceTimersByTimeAsync(8000);
     expect(mics).toBe(1);
     fireEvent.click(screen.getByRole('button', { name: 'Encerrar' }));
@@ -180,10 +181,10 @@ describe('tela da chamada', () => {
     const online = vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
     open('/conversa');
     expect(await screen.findByText(/Sem internet/)).toBeTruthy();
-    expect(screen.queryByRole('button', { name: 'Entendi, ligar' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Autorizar e ligar' })).toBeNull();
     online.mockReturnValue(true);
     fireEvent(window, new Event('online'));
-    expect(await screen.findByRole('button', { name: 'Entendi, ligar' })).toBeTruthy();
+    expect(await screen.findByRole('button', { name: 'Autorizar e ligar' })).toBeTruthy();
     online.mockRestore();
   });
 
@@ -191,7 +192,7 @@ describe('tela da chamada', () => {
     enabled = false;
     open('/conversa');
     expect(await screen.findByText(/não está disponível/)).toBeTruthy();
-    expect(screen.queryByRole('button', { name: 'Entendi, ligar' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Autorizar e ligar' })).toBeNull();
   });
 });
 
@@ -225,7 +226,7 @@ describe('curso e público', () => {
       const mics = recognition();
       vi.useFakeTimers({ shouldAdvanceTime: true });
       open('/conversa');
-      fireEvent.click(await screen.findByRole('button', { name: 'Entendido, llamar' }));
+      fireEvent.click(await screen.findByRole('button', { name: 'Autorizar y llamar' }));
       expect(screen.getByText(hello)).toBeTruthy();
       fireEvent.click(screen.getByRole('button', { name: 'Traducción' }));
       expect(screen.getByText(translation)).toBeTruthy();
@@ -246,7 +247,7 @@ describe('curso e público', () => {
     cleanup();
     open('/conversa');
     expect(await screen.findByText('Antes de llamar')).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Entendido, llamar' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Autorizar y llamar' })).toBeTruthy();
     expect(screen.getByText(/puede usarlo para mejorar/)).toBeTruthy();
   });
 
@@ -257,7 +258,7 @@ describe('curso e público', () => {
     const mics = recognition();
     open('/conversa');
     expect(await screen.findByText('Este curso é para quem fala espanhol')).toBeTruthy();
-    expect(screen.queryByRole('button', { name: 'Entendi, ligar' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Autorizar e ligar' })).toBeNull();
     expect(fetched.mock.calls.filter(([url]) => url.includes('/conversation/'))).toEqual([]);
     expect(mics).toHaveLength(0);
   });

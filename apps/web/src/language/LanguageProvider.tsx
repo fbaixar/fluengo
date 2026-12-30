@@ -62,9 +62,16 @@ export function useLanguage(): LanguageContextValue {
   return value ?? fallback;
 }
 
-const accountRoutes = ['/entrar', '/criar-conta', '/recuperar-senha', '/perfil/:section'] as const;
+const accountRoutes = [
+  '/entrar',
+  '/criar-conta',
+  '/recuperar-senha',
+  '/perfil/:section',
+  '/privacidade',
+  '/termos',
+] as const;
 
-/** Telas de conta e senha não ficam presas à escolha de idioma (mesma regra do roteador). */
+/** Telas de conta, senha e textos legais não ficam presas à escolha de idioma (mesma regra do roteador). */
 export function isAccountRoute(pathname: string): boolean {
   const path = pathname.split(/[?#]/, 1)[0] ?? pathname;
   return accountRoutes.some((route) => matchPath({ path: route, end: true }, path) !== null);

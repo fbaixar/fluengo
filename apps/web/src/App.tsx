@@ -45,6 +45,9 @@ const RegisterPage = screen(profile, 'RegisterPage');
 const ResetPage = screen(profile, 'ResetPage');
 const AccountPage = screen(profile, 'AccountPage');
 const RankingPage = lazy(() => import('./pages/Ranking.tsx'));
+const legal = () => import('./pages/Legal.tsx');
+const PrivacyPolicyPage = screen(legal, 'PrivacyPolicyPage');
+const TermsPage = screen(legal, 'TermsPage');
 const admin = () => import('./pages/Admin.tsx');
 const AdminPage = screen(admin, 'AdminPage');
 
@@ -158,6 +161,8 @@ function AppContent({ pathname }: { pathname: string }) {
               <Route path="/entrar" element={<LoginPage />} />
               <Route path="/criar-conta" element={<RegisterPage />} />
               <Route path="/recuperar-senha" element={<ResetPage />} />
+              <Route path="/privacidade" element={<PrivacyPolicyPage />} />
+              <Route path="/termos" element={<TermsPage />} />
               <Route path="/admin" element={<AdminPage />} />
               <Route
                 path="*"

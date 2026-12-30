@@ -25,6 +25,7 @@ import { PrivacyScreen } from '../privacy/Consent.tsx';
 import { DevicesScreen } from '../privacy/Devices.tsx';
 import { guestStore } from '../storage/guest.ts';
 import { Icon } from '../ui/Icon.tsx';
+import { LegalLinks } from '../legal/LegalLinks.tsx';
 import { Page } from '../ui/Page.tsx';
 import { Loading } from '../ui/States.tsx';
 import { Title } from '../ui/Title.tsx';
@@ -158,6 +159,7 @@ function ProfileWithCourse({ course, detail }: { course: CourseId; detail: Cours
         </>
       )}
       <Account />
+      <LegalLinks />
     </Page>
   );
 }
@@ -192,6 +194,7 @@ export function ProfilePage() {
           </button>
         </p>
         <Account />
+        <LegalLinks />
       </Page>
     );
   }
@@ -212,6 +215,7 @@ export function ProfilePage() {
       <ProfileCommunity />
       <Reminder />
       <Account />
+      <LegalLinks />
     </Page>
   );
 }
@@ -305,6 +309,7 @@ export function AccountPage() {
     return (
       <Page narrow>
         <PrivacyScreen />
+        <LegalLinks />
         {back}
       </Page>
     );

@@ -83,6 +83,8 @@ export interface CodeFlowProps {
   onRequestChange?: ((request: PendingCodeRequest | null) => void) | undefined;
   /** Campos extras do passo do código (por exemplo, país e comunidade no cadastro). */
   codeExtra?: ((pending: boolean) => ReactNode) | undefined;
+  /** Antes do botão que confirma: no cadastro, o aceite dos termos. */
+  beforeConfirm?: ReactNode;
   doneContent: ReactNode;
 }
 
@@ -119,6 +121,7 @@ export function CodeFlow({
   initialRequest,
   onRequestChange,
   codeExtra,
+  beforeConfirm,
   doneContent,
 }: CodeFlowProps) {
   const headingId = useUniqueId(`${texts.idPrefix}-title`);
@@ -436,6 +439,7 @@ export function CodeFlow({
               }}
             />
             {codeExtra?.(pending)}
+            {beforeConfirm}
             <PrimaryButton
               pending={pending && action === 'confirm'}
               pendingLabel={texts.buttons.codePending}

@@ -17,6 +17,7 @@ import {
   type CodeRequested,
   type PendingCodeRequest,
 } from './CodeFlow.tsx';
+import { LegalAcceptance } from '../legal/LegalLinks.tsx';
 import { FormAlert } from './shared.tsx';
 import './Account.css';
 
@@ -140,6 +141,7 @@ export function Register({
           }}
         />
       )}
+      beforeConfirm={<LegalAcceptance />}
       doneContent={
         <>
           <FormAlert message={copy().avisoContaCriada} tone="success" />
