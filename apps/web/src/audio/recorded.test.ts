@@ -57,12 +57,13 @@ it('arquivo que trava no meio encerra a fala sem repetir na voz do aparelho', as
   vi.resetModules();
   const { playRecorded } = await import('./recorded.ts');
   vi.useFakeTimers();
-  let audio: { onplaying?: () => void } = {};
+  const made: { onplaying?: () => void }[] = [];
   vi.stubGlobal(
     'Audio',
     class {
+      onplaying?: () => void;
       constructor() {
-        audio = this;
+        made.push(this);
       }
       play() {
         return new Promise(() => {});
@@ -72,7 +73,7 @@ it('arquivo que trava no meio encerra a fala sem repetir na voz do aparelho', as
   );
   const events = { started: vi.fn(), ended: vi.fn(), missing: vi.fn() };
   playRecorded('/a.mp3', 1, events);
-  audio.onplaying!();
+  made[0]!.onplaying!();
   vi.advanceTimersByTime(6000);
   expect(events.ended).toHaveBeenCalledOnce();
   expect(events.missing).not.toHaveBeenCalled();
