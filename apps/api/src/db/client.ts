@@ -10,6 +10,7 @@ import { drizzle as liteDrizzle } from 'drizzle-orm/pglite';
 import { migrate as liteMigrate } from 'drizzle-orm/pglite/migrator';
 import pg from 'pg';
 import {
+  accountConsents,
   badges,
   claimedVisits,
   closedWeeks,
@@ -56,6 +57,7 @@ const tables = {
   error_reports: errorReports,
   badges,
   closed_weeks: closedWeeks,
+  account_consents: accountConsents,
 };
 
 export type Orm = PgDatabase<PgQueryResultHKT>;
@@ -92,7 +94,7 @@ function wrap(
         sql`truncate users, sessions, verification_codes, known_devices, rate_limits, events,
           review_cards, study_profiles, weekly_goals, placement_attempts, devices, device_days,
           daily_lessons, claimed_visits, profiles, posts, help_marks, post_reports, error_reports, badges,
-          closed_weeks`,
+          closed_weeks, account_consents`,
       );
     },
     async clearRateLimits() {

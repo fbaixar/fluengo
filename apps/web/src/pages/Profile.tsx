@@ -22,6 +22,7 @@ import { useLanguage } from '../language/LanguageProvider.tsx';
 import { LanguageSwitch } from '../language/LanguageSwitch.tsx';
 import { codeRequest } from '../storage/codeRequest.ts';
 import { PrivacyScreen } from '../privacy/Consent.tsx';
+import { Marketing } from '../privacy/Marketing.tsx';
 import { DevicesScreen } from '../privacy/Devices.tsx';
 import { guestStore } from '../storage/guest.ts';
 import { Icon } from '../ui/Icon.tsx';
@@ -309,6 +310,7 @@ export function AccountPage() {
     return (
       <Page narrow>
         <PrivacyScreen />
+        {source.signedIn && <Marketing key={source.owner} owner={source.owner} />}
         <LegalLinks />
         {back}
       </Page>

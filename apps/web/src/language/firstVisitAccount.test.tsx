@@ -67,6 +67,7 @@ describe('conta em espanhol na primeira visita', () => {
       target: { value: '123456' },
     });
     fireEvent.change(screen.getByLabelText('Contraseña'), { target: { value: 'segredo123' } });
+    fireEvent.click(screen.getByLabelText('Tengo 18 años o más'));
     fireEvent.click(screen.getByRole('button', { name: 'Crear cuenta' }));
 
     expect(await screen.findByRole('heading', { name: 'Cuenta creada' })).toBeTruthy();

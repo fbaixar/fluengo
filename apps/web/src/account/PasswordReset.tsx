@@ -2,7 +2,7 @@ import { copy } from '../language/messages/account.ts';
 import {
   passwordResetConfirmSchema,
   passwordResetRequestSchema,
-  type RegistrationConfirm,
+  type PasswordResetConfirm,
   type SessionResponse,
 } from '@fluengo/contracts';
 import {
@@ -14,8 +14,6 @@ import {
 } from './CodeFlow.tsx';
 import { FormAlert } from './shared.tsx';
 import './Account.css';
-
-type PasswordResetConfirm = RegistrationConfirm;
 
 export interface PasswordResetProps {
   onRequestCode: (request: CodeRequest) => Promise<CodeRequested>;

@@ -8,7 +8,7 @@ import {
   type RegistrationConfirm,
   type SessionResponse,
 } from '@fluengo/contracts';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { ProfileFields } from '../community/ProfileFields.tsx';
 import {
   CodeFlow,
@@ -17,7 +17,9 @@ import {
   type CodeRequested,
   type PendingCodeRequest,
 } from './CodeFlow.tsx';
+import { identity, legalReady } from '../legal/identity.ts';
 import { LegalAcceptance } from '../legal/LegalLinks.tsx';
+import { AccountChoices, marketingTextVersion } from './AccountChoices.tsx';
 import { FormAlert } from './shared.tsx';
 import './Account.css';
 
@@ -92,6 +94,34 @@ export function Register({
   const [community, setCommunity] = useState(false);
   const [profileState, setProfileState] = useState<'idle' | 'saving' | 'saved' | 'failed'>('idle');
 
+  const [adult, setAdult] = useState(false);
+  const [adultMissing, setAdultMissing] = useState(false);
+  const adultRef = useRef<HTMLInputElement>(null);
+  const [marketing, setMarketing] = useState(false);
+
+  const checkChoices = () => {
+    setAdultMissing(!adult);
+    if (!adult) adultRef.current?.focus();
+    return adult;
+  };
+  /** As escolhas são de um e-mail só: trocar o e-mail começa de novo. */
+  const clearChoices = () => {
+    setCountry(null);
+    setCommunity(false);
+    setAdult(false);
+    setAdultMissing(false);
+    setMarketing(false);
+  };
+  const confirm = (request: RegistrationConfirm) =>
+    onConfirm({
+      ...request,
+      acceptance: {
+        adult: true,
+        ...(legalReady() && { terms: identity.vigencia }),
+        marketing: { granted: marketing, textVersion: marketingTextVersion },
+      },
+    });
+
   const handleSuccess = (session: SessionResponse) => {
     onSuccess?.(session);
     if (!onSaveProfile) return;
@@ -123,23 +153,39 @@ export function Register({
       requestSchema={registrationRequestSchema}
       confirmSchema={registrationConfirmSchema}
       onRequestCode={onRequestCode}
-      onConfirm={onConfirm}
+      onConfirm={confirm}
+      checkExtra={checkChoices}
+      onBack={clearChoices}
       onSuccess={handleSuccess}
       onNavigateLogin={onNavigateLogin}
       client={client}
       initialRequest={initialRequest}
       onRequestChange={onRequestChange}
       codeExtra={(pending) => (
-        <ProfileFields
-          idPrefix="register-profile"
-          country={country}
-          community={community}
-          disabled={pending}
-          onChange={(nextCountry, nextCommunity) => {
-            setCountry(nextCountry);
-            setCommunity(nextCommunity);
-          }}
-        />
+        <>
+          <ProfileFields
+            idPrefix="register-profile"
+            country={country}
+            community={community}
+            disabled={pending}
+            onChange={(nextCountry, nextCommunity) => {
+              setCountry(nextCountry);
+              setCommunity(nextCommunity);
+            }}
+          />
+          <AccountChoices
+            adult={adult}
+            adultMissing={adultMissing}
+            adultRef={adultRef}
+            marketing={marketing}
+            disabled={pending}
+            onAdult={(next) => {
+              setAdult(next);
+              setAdultMissing(false);
+            }}
+            onMarketing={setMarketing}
+          />
+        </>
       )}
       beforeEmail={<LegalAcceptance />}
       doneContent={

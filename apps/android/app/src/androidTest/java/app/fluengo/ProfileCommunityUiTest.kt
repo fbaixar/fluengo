@@ -13,6 +13,7 @@ import androidx.compose.ui.test.ForcedSize
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -405,7 +406,7 @@ class ProfileCommunityUiTest {
 
     @Test
     fun cadastroPerguntaPaisEParticipacao() {
-        var saved: Pair<String?, Boolean>? = null
+        var saved: List<Any?>? = null
         var ui by mutableStateOf(AccountUi(requestId = "req"))
         compose.setContent {
             FluengoTheme(reducedMotion = true) {
@@ -418,7 +419,9 @@ class ProfileCommunityUiTest {
                         confirm = { _, _, _ -> },
                         restart = {},
                         logout = {},
-                        confirmWithProfile = { _, _, _, country, community -> saved = country to community },
+                        confirmWithProfile = { _, _, _, country, community, marketing ->
+                            saved = listOf(country, community, marketing)
+                        },
                     ),
                 )
             }
@@ -429,7 +432,17 @@ class ProfileCommunityUiTest {
         compose.onNodeWithTag("signup-participate").performScrollTo().performClick()
         compose.onNodeWithTag("code").performScrollTo().performTextInput("123456")
         compose.onNodeWithTag("password").performScrollTo().performTextInput("senha-segura-1")
+        compose.onNodeWithTag("confirm-signup").performScrollTo().assertIsNotEnabled()
+        compose.onNodeWithTag("signup-adult").performScrollTo().performClick()
+        compose.onNodeWithTag("signup-marketing").performScrollTo().performClick()
         compose.onNodeWithTag("confirm-signup").performScrollTo().assertIsEnabled().performClick()
-        assertEquals("BR" to true, saved)
+        assertEquals(listOf("BR", true, true), saved)
+        // Outro e-mail: nada do que foi marcado para o anterior continua.
+        compose.runOnIdle { ui = AccountUi() }
+        compose.waitForIdle()
+        compose.runOnIdle { ui = AccountUi(requestId = "outro") }
+        compose.onNodeWithTag("signup-adult").performScrollTo().assertIsOff()
+        compose.onNodeWithTag("signup-marketing").performScrollTo().assertIsOff()
+        compose.onNodeWithTag("signup-participate").performScrollTo().assertIsOff()
     }
 }

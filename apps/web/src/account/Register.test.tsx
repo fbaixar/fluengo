@@ -3,6 +3,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testi
 import type { ComponentProps } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AccountRequestError } from './errors.ts';
+import { marketingTextVersion } from './AccountChoices.tsx';
 import { Register } from './Register.tsx';
 import {
   codeRequested,
@@ -47,6 +48,8 @@ function fillCode(code = '123456', password = 'segredo123') {
     target: { value: code },
   });
   fireEvent.change(screen.getByLabelText('Senha'), { target: { value: password } });
+  const adult = screen.getByLabelText<HTMLInputElement>('Tenho 18 anos ou mais');
+  if (!adult.checked) fireEvent.click(adult);
 }
 
 describe('Register', () => {
@@ -212,6 +215,10 @@ describe('Register', () => {
         code: '123456',
         password: 'segredo123',
         client: 'web',
+        acceptance: {
+          adult: true,
+          marketing: { granted: false, textVersion: marketingTextVersion },
+        },
       }),
     );
     await waitFor(() => expect(onSuccess).toHaveBeenCalledWith(session));
@@ -585,6 +592,49 @@ describe('Register', () => {
     expect(await screen.findByRole('heading', { name: 'Criar conta' })).toBeTruthy();
     expect(screen.queryByLabelText('Código de 6 dígitos')).toBeNull();
     expect(screen.queryByLabelText('Senha')).toBeNull();
+  });
+
+  it('sem marcar 18 anos não gasta o código; novidades vão só se marcadas', async () => {
+    const { onConfirm } = setup();
+    await goToCode();
+    fillCode();
+    const adult = screen.getByLabelText<HTMLInputElement>('Tenho 18 anos ou mais');
+    fireEvent.click(adult);
+    expect(adult.checked).toBe(false);
+    fireEvent.click(screen.getByRole('button', { name: 'Criar conta' }));
+    expect((await screen.findByRole('alert')).textContent).toContain('18 anos ou mais');
+    expect(document.activeElement).toBe(adult);
+    expect(onConfirm).not.toHaveBeenCalled();
+
+    fireEvent.click(adult);
+    expect(screen.queryByRole('alert')).toBeNull();
+    const news = screen.getByLabelText<HTMLInputElement>(/Quero receber novidades/);
+    expect(news.checked).toBe(false);
+    fireEvent.click(news);
+    fireEvent.click(screen.getByRole('button', { name: 'Criar conta' }));
+    await waitFor(() =>
+      expect(onConfirm).toHaveBeenCalledWith(
+        expect.objectContaining({
+          acceptance: {
+            adult: true,
+            marketing: { granted: true, textVersion: marketingTextVersion },
+          },
+        }),
+      ),
+    );
+  });
+
+  it('trocar o e-mail desmarca as escolhas feitas para o anterior', async () => {
+    setup();
+    await goToCode();
+    const boxes = () => screen.getAllByRole<HTMLInputElement>('checkbox');
+    expect(boxes()).toHaveLength(3);
+    for (const box of boxes()) fireEvent.click(box);
+    expect(boxes().every((box) => box.checked)).toBe(true);
+    fireEvent.click(screen.getByRole('button', { name: 'Usar outro e-mail' }));
+    await screen.findByRole('heading', { name: 'Criar conta' });
+    await goToCode();
+    expect(boxes().some((box) => box.checked)).toBe(false);
   });
 
   it('mostra país opcional e a caixa de comunidade desmarcada depois do código', async () => {

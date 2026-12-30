@@ -109,7 +109,21 @@ data class ConfirmRequest(
     val code: String,
     val password: String,
     val client: String,
+    val acceptance: Acceptance? = null,
 )
+
+/** O que a pessoa marcou ao criar a conta. `adult` só vai verdadeiro. */
+@Serializable
+data class Acceptance(val adult: Boolean, val marketing: MarketingRequest)
+
+@Serializable
+data class MarketingRequest(val granted: Boolean, val textVersion: String)
+
+@Serializable
+data class MarketingChoice(val granted: Boolean)
+
+/** Muda quando o texto das novidades mudar de sentido. */
+const val MARKETING_TEXT_VERSION = "2026-12-30"
 
 @Serializable
 data class SpeechRequest(val lessonId: String, val lessonVersion: String, val stepId: String, val transcript: String)

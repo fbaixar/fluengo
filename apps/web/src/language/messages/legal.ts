@@ -6,6 +6,12 @@ const pt = {
   aoContinuar: 'Ao continuar, você declara que tem 18 anos ou mais, aceita os',
   eLeu: 'e leu a',
   autoriza: '',
+  tenho18: 'Tenho 18 anos ou mais',
+  marque18: 'Para criar a conta, confirme que você tem 18 anos ou mais.',
+  queroNovidades:
+    'Quero receber novidades e ofertas do Fluengo por e-mail (opcional). Posso desmarcar no Perfil.',
+  novidades: 'Novidades por e-mail',
+  naoCarregouNovidades: 'Não deu para carregar esta escolha.',
 };
 const es: typeof pt = {
   privacidade: 'Política de Privacidad',
@@ -15,5 +21,11 @@ const es: typeof pt = {
   eLeu: 'y leíste la',
   // A lei colombiana (1581 de 2012, art. 9) pede autorização antes da coleta.
   autoriza: ', y autorizas el tratamiento de tus datos como ella lo describe',
+  tenho18: 'Tengo 18 años o más',
+  marque18: 'Para crear la cuenta, confirma que tienes 18 años o más.',
+  queroNovidades:
+    'Quiero recibir novedades y ofertas de Fluengo por correo (opcional). Puedo desmarcarlo en el Perfil.',
+  novidades: 'Novedades por correo',
+  naoCarregouNovidades: 'No se pudo cargar esta elección.',
 };
 export const copy = () => (uiLocale() === 'es-CO' ? es : pt);

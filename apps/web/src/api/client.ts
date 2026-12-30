@@ -15,6 +15,8 @@ import {
   type LoginRequest,
   type PlacementAnswerRequest,
   type ProfileRequest,
+  type MarketingRequest,
+  type PasswordResetConfirm,
   type RegistrationConfirm,
   type ShopCategory,
 } from '@fluengo/contracts';
@@ -115,7 +117,7 @@ export function createApi(
         headers[visitHeader] = visit;
         body = rest;
       }
-    } else if (body !== undefined && owner !== undefined) headers[expectedUserHeader] = owner;
+    } else if (owner !== undefined) headers[expectedUserHeader] = owner;
     const path = id ? route.path.replace(/:\w+/, () => encodeURIComponent(id)) : route.path;
     const search = query ? `?${new URLSearchParams(query)}` : '';
     const request = async () => {
@@ -183,10 +185,12 @@ export function createApi(
     requestRegistration: (body: { email: string }) => call(r.requestRegistration, { body }),
     confirmRegistration: (body: RegistrationConfirm) => call(r.confirmRegistration, { body }),
     requestPasswordReset: (body: { email: string }) => call(r.requestPasswordReset, { body }),
-    confirmPasswordReset: (body: RegistrationConfirm) => call(r.confirmPasswordReset, { body }),
+    confirmPasswordReset: (body: PasswordResetConfirm) => call(r.confirmPasswordReset, { body }),
     changePassword: (body: { currentPassword: string; newPassword: string }) =>
       call(r.changePassword, { body }),
     exportAccount: () => call(r.exportAccount),
+    marketing: (owner: string) => call(r.marketing, { owner }),
+    setMarketing: (body: MarketingRequest, owner: string) => call(r.setMarketing, { body, owner }),
     deleteAccount: (body: { password: string }, owner: string) =>
       call(r.deleteAccount, { body, owner }),
 

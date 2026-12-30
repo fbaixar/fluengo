@@ -180,6 +180,8 @@ const sourceFiles = import.meta.glob(
     '!../language/**',
     '!../**/testing.{ts,tsx}',
     '!../**/test-utils.ts',
+    // Nome próprio e endereço de quem responde pelo Fluengo: não se traduzem.
+    '!../legal/identity.ts',
   ],
   { query: '?raw', import: 'default', eager: true },
 );

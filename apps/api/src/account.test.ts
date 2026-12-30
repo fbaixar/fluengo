@@ -335,6 +335,75 @@ describe('dados da pessoa', () => {
     expect(reply.text).not.toContain('scrypt');
   });
 
+  it('guarda com data o que foi marcado no cadastro e deixa sair das novidades', async () => {
+    const asked = await t.request('POST', '/account/registration', { body: { email: ana } });
+    const confirm = async (acceptance: unknown) =>
+      t.request('POST', '/account/registration/confirm', {
+        body: {
+          requestId: asked.body.requestId,
+          email: ana,
+          code: await t.codeFor(ana),
+          password,
+          client: 'web',
+          acceptance,
+        },
+      });
+    const marketing = { granted: true, textVersion: '2026-12-30' };
+    expectError(await confirm({ adult: false, marketing }), 400, 'VALIDATION_FAILED');
+    expectError(await confirm({ marketing }), 400, 'VALIDATION_FAILED');
+    const { cookie } = await confirm({ adult: true, terms: '2027-01-15', marketing });
+
+    const exported = async () =>
+      accountExportResponseSchema.parse(
+        (await t.request('GET', '/account/export', { cookie })).body,
+      ).acceptance;
+    const first = await exported();
+    expect(first?.adultAt).toBeTruthy();
+    expect(first?.terms?.version).toBe('2027-01-15');
+    expect(first?.marketing).toMatchObject(marketing);
+
+    const off = await t.request('PUT', '/account/marketing', {
+      cookie,
+      body: { granted: false, textVersion: '2026-12-30' },
+    });
+    expect(off.body.granted).toBe(false);
+    expect((await t.request('GET', '/account/marketing', { cookie })).body).toEqual(off.body);
+    // Sair das novidades não apaga a declaração nem o aceite.
+    expect(await exported()).toEqual({ ...first, marketing: off.body });
+  });
+
+  it('novidades começam desligadas, valem por conta e exigem a sessão certa', async () => {
+    const mine = await t.register(ana);
+    const other = await t.register(bia);
+    const get = async (cookie = mine.cookie) =>
+      (await t.request('GET', '/account/marketing', { cookie })).body;
+    const none = { granted: false, textVersion: null, decidedAt: null };
+    expect(await get()).toEqual(none);
+    const body = { granted: true, textVersion: '2026-12-30' };
+    expectError(await t.request('PUT', '/account/marketing', { body }), 401, 'UNAUTHENTICATED');
+    expectError(
+      await t.request('PUT', '/account/marketing', {
+        cookie: mine.cookie,
+        body,
+        headers: { 'x-fluengo-expected-user': other.body.user.id },
+      }),
+      409,
+      'ACCOUNT_CHANGED',
+    );
+    expectError(
+      await t.request('GET', '/account/marketing', {
+        cookie: mine.cookie,
+        headers: { 'x-fluengo-expected-user': other.body.user.id },
+      }),
+      409,
+      'ACCOUNT_CHANGED',
+    );
+    expect(await get()).toEqual(none);
+    await t.request('PUT', '/account/marketing', { cookie: mine.cookie, body });
+    expect((await get()).granted).toBe(true);
+    expect(await get(other.cookie)).toEqual(none);
+  });
+
   it('não lê nem altera outra pessoa sem a sessão e a senha dela', async () => {
     const mine = await t.register(ana);
     await t.register(bia, 'senha-da-bia-9');

@@ -55,6 +55,18 @@ const routes = {
     request: null,
     response: account.accountExportResponseSchema,
   },
+  marketing: {
+    method: 'GET',
+    path: '/account/marketing',
+    request: null,
+    response: account.marketingResponseSchema,
+  },
+  setMarketing: {
+    method: 'PUT',
+    path: '/account/marketing',
+    request: account.marketingRequestSchema,
+    response: account.marketingResponseSchema,
+  },
   deleteAccount: {
     method: 'DELETE',
     path: '/account',

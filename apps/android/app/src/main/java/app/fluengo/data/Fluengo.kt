@@ -275,8 +275,9 @@ class Fluengo(
         password: String,
         country: String? = null,
         community: Boolean = false,
+        acceptance: Acceptance? = null,
     ) {
-        adopt(api.confirm(requestId, email, code, password))
+        adopt(api.confirm(requestId, email, code, password, acceptance))
         // O perfil público nasce aqui; se falhar, a conta continua valendo e o Perfil oferece de novo.
         try {
             api.setProfile(owner, country, community)
