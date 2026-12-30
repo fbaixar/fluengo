@@ -14,6 +14,7 @@ import { createProfiles } from './community/profile.ts';
 import { createRanking } from './community/ranking.ts';
 import { communityRoutes } from './community/routes.ts';
 import type { Config } from './config.ts';
+import { localeForIp } from './geo.ts';
 import { fakeProvider } from './conversation/fake.ts';
 import { geminiProvider } from './conversation/gemini.ts';
 import type { ConversationProvider } from './conversation/provider.ts';
@@ -189,6 +190,10 @@ export function buildApp(options: AppOptions) {
   app.setNotFoundHandler((_request, reply) => sendError(reply, new HttpError('NOT_FOUND')));
 
   app.get(apiRoutes.health.path, async () => ({ status: 'ok' }));
+  app.get('/locale', async (request, reply) => {
+    reply.header('cache-control', 'private, no-store');
+    return { locale: localeForIp(request.ip) };
+  });
   app.get('/ready', async (request, reply) => {
     try {
       await db.ping();

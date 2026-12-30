@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { Link, NavLink } from 'react-router';
 import logoDark from '../assets/logo-escuro.svg';
 import logo from '../assets/logo.svg';
+import { LanguageToggle } from '../language/LanguageToggle.tsx';
 import { guestStore } from '../storage/guest.ts';
 import { Growth } from './Growth.tsx';
 import { HeaderControls } from './HeaderControls.tsx';
@@ -36,6 +37,7 @@ export function Shell({ children, home = '/', action, nav = true, onNamed }: She
           </Link>
           <div className="row">
             {action}
+            {nav && <LanguageToggle />}
             <HeaderControls />
           </div>
         </div>

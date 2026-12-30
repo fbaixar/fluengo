@@ -39,6 +39,17 @@ export function writeStoredLanguage(locale: LearnerLocale): void {
   }
 }
 
+/** Sugestão do servidor pelo país do visitante; sem resposta, segue a escolha na tela. */
+export async function detectLanguage(): Promise<LearnerLocale | null> {
+  try {
+    const response = await fetch('/api/locale');
+    const body = (await response.json()) as { locale?: unknown };
+    return isLearnerLocale(body.locale) ? body.locale : null;
+  } catch {
+    return null;
+  }
+}
+
 export function browserLanguages(): readonly string[] {
   try {
     if (navigator.languages?.length) return navigator.languages;
