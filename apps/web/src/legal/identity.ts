@@ -25,10 +25,10 @@ export const identity: LegalIdentity = {
   telefone: '+55 16 99793-1332',
   encarregado: 'CGR Serviços',
   vigencia: '2026-12-30',
-  provedor_email: 'Resend, empresa dos Estados Unidos',
+  provedor_email: 'Resend',
   transferencia_email: {
-    pt: 'A Resend pode tratar e guardar os dados das mensagens nos Estados Unidos. O envio dos códigos e avisos da conta é necessário para cumprir o contrato que você pediu (LGPD, art. 33, IX, com o art. 7º, V). As novidades só são enviadas se você autorizar, e a autorização pode ser retirada a qualquer momento.',
-    es: 'Resend puede tratar y conservar los datos de los mensajes en Estados Unidos. El envío de los códigos y avisos de la cuenta es necesario para cumplir el contrato que pediste (LGPD, art. 33, IX, con el art. 7, V). Las novedades solo se envían si lo autorizas, y puedes retirar la autorización en cualquier momento.',
+    pt: 'A Resend pode tratar e guardar os dados das mensagens nos Estados Unidos. O envio dos códigos e avisos da conta é necessário para cumprir o contrato que você pediu (LGPD, art. 33, IX, com o art. 7º, V). As novidades dependem da sua autorização específica, pedida em caixa própria que avisa que os dados vão para os Estados Unidos (art. 33, VIII); ela pode ser retirada a qualquer momento.',
+    es: 'Resend puede tratar y conservar los datos de los mensajes en Estados Unidos. El envío de los códigos y avisos de la cuenta es necesario para cumplir el contrato que pediste (LGPD, art. 33, IX, con el art. 7, V). Las novedades dependen de tu autorización específica, pedida en una casilla propia que avisa que los datos van a Estados Unidos (art. 33, VIII); puedes retirarla en cualquier momento.',
   },
 };
 
