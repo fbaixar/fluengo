@@ -9,7 +9,13 @@ import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.only
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -35,6 +41,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import app.fluengo.R
 import app.fluengo.data.ApiException
@@ -400,6 +407,10 @@ fun FluengoRoot(app: Fluengo, accountExtra: @Composable () -> Unit = {}) {
         home = ::home,
     )
 
+    val route = navigation.currentBackStackEntryAsState().value?.destination?.route
+    // Sem rede a tela é coberta: a barra sai, para o teclado não chegar nela.
+    val tab = online && isTab(route)
+
     // Calculado uma vez: mudar o início refaria a navegação.
     val start = remember {
         when {
@@ -412,10 +423,19 @@ fun FluengoRoot(app: Fluengo, accountExtra: @Composable () -> Unit = {}) {
     Box(Modifier.fillMaxSize()) {
         // Coberta pela tela sem internet, nada se mexe por baixo.
         CompositionLocalProvider(LocalReducedMotion provides (LocalReducedMotion.current || !online)) {
+        Column(if (online) Modifier else Modifier.clearAndSetSemantics {}) {
         NavHost(
             navigation,
             startDestination = start,
-            modifier = if (online) Modifier else Modifier.clearAndSetSemantics {},
+            // A barra já ocupa o espaço de baixo da navegação do sistema; deitado, o lado continua livre.
+            modifier = Modifier.weight(1f)
+                .then(
+                    if (tab) {
+                        Modifier.consumeWindowInsets(WindowInsets.navigationBars.only(WindowInsetsSides.Bottom))
+                    } else {
+                        Modifier
+                    },
+                ),
         ) {
             composable("language") {
                 LanguageScreen { language ->
@@ -498,6 +518,21 @@ fun FluengoRoot(app: Fluengo, accountExtra: @Composable () -> Unit = {}) {
             }
             features(screens)
             composable("account") { AccountRoute(app, accountExtra) { navigation.popBackStack() } }
+        }
+        if (tab) {
+            TabBar(route) { next ->
+                if (next == route) {
+                    // Já está nela: empilhar outra igual prenderia o Voltar.
+                } else if (next == "trail") {
+                    home()
+                } else {
+                    navigation.navigate(next) {
+                        popUpTo("trail")
+                        launchSingleTop = true
+                    }
+                }
+            }
+        }
         }
         }
         if (!online) {
