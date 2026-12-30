@@ -141,7 +141,7 @@ export function Register({
           }}
         />
       )}
-      beforeConfirm={<LegalAcceptance />}
+      beforeEmail={<LegalAcceptance />}
       doneContent={
         <>
           <FormAlert message={copy().avisoContaCriada} tone="success" />

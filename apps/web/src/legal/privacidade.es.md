@@ -147,7 +147,7 @@ Podemos entregar datos por orden judicial u obligación legal, o para defender d
 - **Contadores contra abusos:** hasta 24 horas.
 - **Avisos de error:** hasta que se resuelvan o cumplan 180 días.
 - **Registros técnicos:** se reemplazan según el volumen. Cuando la ley nos obligue a guardar registros de acceso, quedarán 6 meses, bajo reserva.
-- **Copias de seguridad:** la referencia es 14 días. La limpieza ocurre cuando termina una nueva copia, así que puede pasar un poco de ese plazo. Una copia extra, hecha antes de restaurar el sistema, queda solo el tiempo de confirmar que todo volvió bien.
+- **Copias de seguridad:** la referencia es 14 días. La limpieza ocurre cuando termina una nueva copia, así que puede pasar un poco de ese plazo. Las copias extra, hechas antes de una restauración, no entran en la limpieza automática: quedan con acceso restringido para confirmar que todo volvió bien y se eliminan manualmente cuando dejan de ser necesarias.
 
 Lo que vence se borra en la limpieza siguiente, que se hace cada cierto tiempo.
 
@@ -207,13 +207,13 @@ Si hay un incidente que pueda causar riesgo o daño relevante, avisaremos a la A
 
 Cuando se aplique la ley colombiana (Ley 1581 de 2012 y sus normas):
 
-- **Autorización:** pedimos tu autorización previa e informada cuando esa ley la exija. Las bases legales brasileñas citadas arriba no la reemplazan.
+- **Autorización:** cuando esa ley lo exija, antes de recopilar tus datos te diremos cómo se usarán y pediremos tu autorización previa, expresa e informada. Las bases legales brasileñas citadas arriba no la reemplazan.
 - **Tus derechos:** conocer, actualizar, rectificar y suprimir tus datos, pedir prueba de la autorización, saber cómo se usaron los datos y revocar la autorización, si no hay un deber legal o contractual de mantenerlos.
 - **Quién atiende:** {{responsavel}}, en {{email}}.
 - **Cómo pedirlo:** di quién eres, qué deseas y cómo encontrar el registro. En un reclamo, cuenta los hechos, indica una dirección para la respuesta y adjunta los documentos que tengas. Si falta algo, te lo pediremos.
 - **Consultas:** respuesta en hasta 10 días hábiles. Si no es posible, diremos el motivo y la nueva fecha, en hasta 5 días hábiles más.
 - **Reclamos:** respuesta en hasta 15 días hábiles, contados desde el día siguiente a la recepción. Si no es posible, diremos el motivo y la nueva fecha, en hasta 8 días hábiles más.
-- **Autoridad:** después de acudir a nosotros, puedes presentar una queja ante la Superintendencia de Industria y Comercio (sic.gov.co).
+- **Autoridad:** una vez agotado el trámite de consulta o reclamo ante nosotros, puedes presentar una queja ante la Superintendencia de Industria y Comercio (sic.gov.co).
 - **Vigencia de la base de datos:** mientras exista Fluengo, con los plazos de la sección 6.
 
 Tus datos se tratan fuera de Colombia, en los lugares de la sección 5.

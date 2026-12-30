@@ -88,7 +88,9 @@ describe('tela da chamada', () => {
     open('/conversa');
     expect(await screen.findByText(/pode usá-lo para melhorar/)).toBeTruthy();
     expect(screen.getByText(/dados pessoais/)).toBeTruthy();
-    expect(screen.getByText(/autoriza o envio do texto ao Google fora do seu país/)).toBeTruthy();
+    expect(
+      screen.getByText(/autoriza o envio do texto da conversa.*nos Estados Unidos.*gerar o resumo/),
+    ).toBeTruthy();
     vi.useFakeTimers({ shouldAdvanceTime: true });
     fireEvent.click(screen.getByRole('button', { name: 'Autorizar e ligar' }));
     expect(screen.getByText(/Hi! I’m Flui/)).toBeTruthy();
@@ -158,20 +160,23 @@ describe('tela da chamada', () => {
     const online = vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
     fireEvent.click(screen.getByRole('button', { name: 'Ligar de novo' }));
     await vi.advanceTimersByTimeAsync(8000);
+    expect(screen.queryByRole('button', { name: 'Autorizar e ligar' })).toBeNull();
     expect(screen.getByRole('alert').textContent).toContain('Sem internet');
     expect(screen.queryByRole('button', { name: 'Encerrar' })).toBeNull();
     expect(mics).toBe(1);
     online.mockRestore();
   });
 
-  it('toque duplo em Ligar de novo não encerra a chamada nova', async () => {
+  it('ligar de novo volta ao aviso, e o toque duplo não autoriza', async () => {
     vi.useFakeTimers({ shouldAdvanceTime: true });
     open('/conversa');
     await talkAndHangUp();
     fireEvent.click(screen.getByRole('button', { name: 'Ligar de novo' }));
-    // No celular, o segundo toque cai em Encerrar, que ocupa o mesmo lugar.
-    fireEvent.click(screen.getByRole('button', { name: 'Encerrar' }));
-    expect(screen.queryByRole('button', { name: 'Ligar de novo' })).toBeNull();
+    expect(screen.getByText(/você autoriza o envio/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Autorizar e ligar' }));
+    expect(screen.queryByRole('button', { name: 'Encerrar' })).toBeNull();
+    await vi.advanceTimersByTimeAsync(1000);
+    fireEvent.click(screen.getByRole('button', { name: 'Autorizar e ligar' }));
     await vi.advanceTimersByTimeAsync(1000);
     fireEvent.click(screen.getByRole('button', { name: 'Encerrar' }));
     expect(screen.getByRole('button', { name: 'Ligar de novo' })).toBeTruthy();

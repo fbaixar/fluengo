@@ -120,6 +120,7 @@ internal class CallModel(
     private var callId = ""
     private var call: FluiCall? = null
     private var startedAt = 0L
+    private var returnedAt = 0L
     private var background = false
     private var offline = false
 
@@ -136,6 +137,16 @@ internal class CallModel(
         course = app.api.course(courseId).course
         status = app.api.conversationStatus()
     }
+
+    /** Cada chamada pede a própria autorização: ligar de novo volta ao aviso. */
+    fun again() {
+        call = null
+        state = null
+        returnedAt = now()
+    }
+
+    /** O segundo toque de um toque duplo em Ligar de novo não autoriza nada. */
+    fun canAccept() = now() - returnedAt >= 600
 
     fun connect(noMic: CallNotice?, help: String) {
         val course = course ?: return
@@ -291,6 +302,7 @@ private fun CallRoute(screens: Screens) {
     }
     // O microfone só é pedido neste toque, depois do aviso.
     fun connect() {
+        if (!model.canAccept()) return
         val granted = ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) ==
             PackageManager.PERMISSION_GRANTED
         when {
@@ -303,7 +315,7 @@ private fun CallRoute(screens: Screens) {
     val state = model.state
     when {
         state == null -> CallIntroScreen(::connect, screens.back)
-        state.phase == CallPhase.ENDED -> CallSummaryScreen(state.end, model.summary, model::summarize, ::connect, screens.back)
+        state.phase == CallPhase.ENDED -> CallSummaryScreen(state.end, model.summary, model::summarize, model::again, screens.back)
         else -> {
             val view = LocalView.current
             // Sem toque na tela, ela apagaria no meio da conversa.

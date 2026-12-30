@@ -34,13 +34,19 @@ export type LegalLanguage = 'pt' | 'es';
 /** Os valores de um idioma, ou `undefined` se faltar algum. */
 export function legalValues(from: LegalIdentity, language: LegalLanguage) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(from.vigencia)) return undefined;
+  const date = new Date(`${from.vigencia}T12:00:00Z`);
+  // 30 de fevereiro viraria março.
+  if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== from.vigencia)
+    return undefined;
   const values: Record<string, string> = {
     ...from,
     transferencia_email: from.transferencia_email[language],
-    vigencia: new Date(`${from.vigencia}T12:00:00Z`).toLocaleDateString(
-      language === 'es' ? 'es-CO' : 'pt-BR',
-      { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' },
-    ),
+    vigencia: date.toLocaleDateString(language === 'es' ? 'es-CO' : 'pt-BR', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+      timeZone: 'UTC',
+    }),
   };
   return Object.values(values).every((value) => value.trim()) ? values : undefined;
 }

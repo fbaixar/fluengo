@@ -93,7 +93,7 @@ Las respuestas son de otros estudiantes y pueden estar equivocadas.
 
 **Niños, niñas y adolescentes:** el contenido con señales de explotación, abuso sexual, secuestro o captación será retirado y comunicado a las autoridades. Guardaremos, con acceso restringido, lo que la ley mande preservar.
 
-**Decisión y recurso:** si retiramos tu publicación o limitamos tu cuenta, informaremos el motivo y si el análisis fue humano o automático, salvo cuando la ley lo impida. Puedes recurrir en {{email}} en hasta 15 días. Una persona analizará y responderá en hasta 15 días, sin perjuicio de plazos legales más favorables para ti.
+**Decisión y recurso:** si retiramos tu publicación o limitamos tu cuenta, te informaremos el motivo, los fundamentos de la decisión y si la infracción la identificó una persona o un medio automático, salvo cuando la ley lo impida. Puedes presentar un recurso a {{email}} dentro de los 15 días siguientes al aviso. Una persona lo revisará y responderá dentro de los 15 días siguientes a su recepción, sin perjuicio de plazos legales más favorables para ti.
 
 ## 10. Lo que no está permitido
 

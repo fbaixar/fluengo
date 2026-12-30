@@ -18,8 +18,6 @@ interface Props {
   messages: ConversationMessage[];
   reason: 'user' | 'time' | 'turns';
   again(): void;
-  /** Por que não deu para ligar de novo. */
-  warning: string;
 }
 
 const reasons = {
@@ -34,7 +32,7 @@ const reasons = {
   },
 };
 
-export function Summary({ callId, course, messages, reason, again, warning }: Props) {
+export function Summary({ callId, course, messages, reason, again }: Props) {
   const spoke = messages.some((message) => message.from === 'student');
   const [attempt, setAttempt] = useState(0);
   const [result, setResult] = useState<ConversationSummary | string | null>(null);
@@ -108,7 +106,6 @@ export function Summary({ callId, course, messages, reason, again, warning }: Pr
           )}
         </>
       )}
-      {warning && <p role="alert">{warning}</p>}
       <button type="button" className="btn primary" onClick={again}>
         {copy().ligarDeNovo}
       </button>

@@ -63,7 +63,10 @@ describe('textos legais', () => {
       };
       expect(legalReady(missing), key).toBe(false);
     }
-    show('termos', { ...complete, documento: '' });
+    for (const vigencia of ['2027-02-30', '2027-13-01', '15/01/2027'])
+      expect(legalReady({ ...complete, vigencia }), vigencia).toBe(false);
+    localStorage.setItem('fluengo-locale', 'pt-BR');
+    show('termos', { ...complete, transferencia_email: { pt: 'só um idioma', es: '' } });
     expect(screen.getByText(/em preparação|en preparación/)).toBeTruthy();
     cleanup();
     render(<LegalAcceptance ready={false} />);

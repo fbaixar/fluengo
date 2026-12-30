@@ -18,7 +18,7 @@ const pt = {
   avisoDadosPessoais: 'Não diga nem escreva dados pessoais.',
   avisoIdade: 'Só para maiores de 18 anos, como pedem os termos da IA.',
   autorizacao:
-    'Ao tocar em “Autorizar e ligar”, você autoriza o envio do texto ao Google fora do seu país, só para esta conversa. Sem isso, o resto do Fluengo funciona igual.',
+    'Ao tocar em “Autorizar e ligar”, você autoriza o envio do texto da conversa, dos idiomas e dos níveis do curso ao Google, nos Estados Unidos e em outros países, para esta chamada e para gerar o resumo depois dela. Se não autorizar, o resto do Fluengo continua funcionando.',
   autorizarLigar: 'Autorizar e ligar',
   agoraNao: 'Agora não',
   chamando: 'Chamando…',
@@ -88,7 +88,7 @@ const es: typeof pt = {
   avisoDadosPessoais: 'No digas ni escribas datos personales.',
   avisoIdade: 'Solo para mayores de 18 años, como piden los términos de la IA.',
   autorizacao:
-    'Al tocar “Autorizar y llamar”, autorizas el envío del texto a Google fuera de tu país, solo para esta conversación. Sin eso, el resto de Fluengo funciona igual.',
+    'Al tocar “Autorizar y llamar”, autorizas el envío del texto de la conversación, los idiomas y los niveles del curso a Google, en Estados Unidos y en otros países, para esta llamada y para generar el resumen después. Si no lo autorizas, el resto de Fluengo sigue funcionando.',
   autorizarLigar: 'Autorizar y llamar',
   agoraNao: 'Ahora no',
   chamando: 'Llamando…',

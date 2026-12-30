@@ -3,7 +3,7 @@ import { uiLocale } from '../language/locale.ts';
 import { copy } from '../language/messages/legal.ts';
 import { Page } from '../ui/Page.tsx';
 import { Title } from '../ui/Title.tsx';
-import { identity as current, legalValues, type LegalIdentity } from './identity.ts';
+import { identity as current, legalReady, legalValues, type LegalIdentity } from './identity.ts';
 import { bold, parse } from './markdown.ts';
 import privacidadeEs from './privacidade.es.md?raw';
 import privacidadePt from './privacidade.pt.md?raw';
@@ -29,7 +29,7 @@ export function LegalPage({
 }) {
   const language = uiLocale() === 'es-CO' ? 'es' : 'pt';
   const values = legalValues(identity, language);
-  if (!values)
+  if (!values || !legalReady(identity))
     return (
       <Page narrow>
         <Title>{document === 'termos' ? copy().termos : copy().privacidade}</Title>

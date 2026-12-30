@@ -93,7 +93,7 @@ As respostas são de outros alunos e podem estar erradas.
 
 **Crianças e adolescentes:** conteúdo com sinais de exploração, abuso sexual, sequestro ou aliciamento será removido e comunicado às autoridades. Guardaremos, com acesso restrito, o que a lei mandar preservar.
 
-**Decisão e recurso:** se removermos sua publicação ou limitarmos sua conta, informaremos o motivo e se a análise foi humana ou automática, salvo quando a lei impedir. Você pode recorrer pelo {{email}} em até 15 dias. Uma pessoa vai analisar e responder em até 15 dias, sem prejuízo de prazos legais mais favoráveis a você.
+**Decisão e recurso:** se removermos sua publicação ou limitarmos sua conta, informaremos o motivo, os fundamentos da decisão e se a infração foi identificada por uma pessoa ou de forma automática, salvo quando a lei impedir. Você pode recorrer pelo {{email}} em até 15 dias a partir do aviso. Uma pessoa vai analisar e responder em até 15 dias a partir do recebimento, sem prejuízo de prazos legais mais favoráveis a você.
 
 ## 10. O que não é permitido
 

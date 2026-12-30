@@ -83,8 +83,8 @@ export interface CodeFlowProps {
   onRequestChange?: ((request: PendingCodeRequest | null) => void) | undefined;
   /** Campos extras do passo do código (por exemplo, país e comunidade no cadastro). */
   codeExtra?: ((pending: boolean) => ReactNode) | undefined;
-  /** Antes do botão que confirma: no cadastro, o aceite dos termos. */
-  beforeConfirm?: ReactNode;
+  /** Antes de enviar o e-mail: no cadastro, o aceite dos termos. */
+  beforeEmail?: ReactNode;
   doneContent: ReactNode;
 }
 
@@ -121,7 +121,7 @@ export function CodeFlow({
   initialRequest,
   onRequestChange,
   codeExtra,
-  beforeConfirm,
+  beforeEmail,
   doneContent,
 }: CodeFlowProps) {
   const headingId = useUniqueId(`${texts.idPrefix}-title`);
@@ -381,6 +381,7 @@ export function CodeFlow({
                 fields.current.email = node;
               }}
             />
+            {beforeEmail}
             <PrimaryButton pending={pending} pendingLabel={texts.buttons.emailPending}>
               {texts.buttons.email}
             </PrimaryButton>
@@ -439,7 +440,6 @@ export function CodeFlow({
               }}
             />
             {codeExtra?.(pending)}
-            {beforeConfirm}
             <PrimaryButton
               pending={pending && action === 'confirm'}
               pendingLabel={texts.buttons.codePending}
