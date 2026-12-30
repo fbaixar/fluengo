@@ -313,6 +313,11 @@ export function createGuestStore(
       }
       for (const key of guestSessionKeys()) put(key, null);
     },
+    /** Conta excluída: saem as lições em andamento e as metas dela, também as que não couberam. */
+    forgetOwner(owner: string) {
+      const mine = `@${encodeURIComponent(owner)}.`;
+      for (const key of [...keys(sessionPrefix + mine), ...keys(goalPrefix + mine)]) put(key, null);
+    },
     syncBatches(zone: string = timeZone()) {
       const all = events();
       return Array.from({ length: Math.ceil(all.length / batchSize) }, (_, index) => ({

@@ -124,11 +124,11 @@ export function carryGuestStories(owner: string) {
   save(next);
 }
 
-/** Limpa só as marcas do visitante; as contas continuam com as suas. */
-export function clearGuestStories() {
+/** Limpa só as marcas de um dono (`guest` é o visitante); os outros continuam com as suas. */
+export function clearStories(owner: string) {
   const journal = load();
-  if (!('guest' in journal)) return;
+  if (!(owner in journal)) return;
   const next = { ...journal };
-  delete next.guest;
+  delete next[owner];
   save(next);
 }

@@ -31,6 +31,7 @@ function fakeSync(state: Partial<SyncState> = {}) {
     getState: () => current,
     rejectedEvents: () => [],
     subscribe: () => () => {},
+    forget: vi.fn(),
     dispose: () => {},
   } satisfies Sync;
 }
@@ -53,12 +54,13 @@ const user = { id: 'u1', email: 'voce@example.com', role: 'user' as const };
 const otherUser = { id: 'u2', email: 'outra@example.com', role: 'user' as const };
 
 function Buttons() {
-  const { signIn, signOut } = useSession();
+  const { signIn, signOut, deleted } = useSession();
   return (
     <>
       <button onClick={() => signIn(user)}>entrar</button>
       <button onClick={() => signIn(otherUser)}>entrar b</button>
       <button onClick={signOut}>sair</button>
+      <button onClick={() => deleted('u1')}>excluir</button>
     </>
   );
 }
@@ -432,6 +434,94 @@ describe('marcas de história seguem a posse do progresso do visitante', () => {
     press('sair');
     expect(storyState('guest', 'en', story)).toBe('new');
     expect(storyState('u2', 'en', story)).toBe('new');
+  });
+});
+
+describe('conta excluída', () => {
+  const keys = (storage: Storage) =>
+    Array.from({ length: storage.length }, (_, index) => storage.key(index)!);
+  function leaveTraces(id: string) {
+    for (const key of [
+      `fluengo.stage.${id}`,
+      `fluengo.command.${id}.buy.maca`,
+      `fluengo.review.held.${id}.e1`,
+      `fluengo.guest.v1.session.@${id}.a`,
+      `fluengo.guest.v1.goal.@${id}.en`,
+      `fluengo.sync.rejected.v2.${id}.e1`,
+      `fluengo.sync.retry.v2.${id}`,
+    ])
+      localStorage.setItem(key, '1');
+    sessionStorage.setItem(`fluengo.questions.draft.v1.${id}.question.a`, 'rascunho');
+    sessionStorage.setItem(`fluengo.questions.draft.v1.${id}.question.a.sent`, '[]');
+    markStoryRead(id, 'en', 'h1');
+  }
+  const traces = (id: string) =>
+    [...keys(localStorage), ...keys(sessionStorage)].filter((key) =>
+      key.split(/[.@]/).includes(id),
+    );
+  beforeEach(() => sessionStorage.clear());
+
+  it('esquece só o que era dela; tema e a outra conta ficam', () => {
+    open(fakeSync());
+    press('entrar');
+    leaveTraces('u1');
+    leaveTraces('u2');
+    localStorage.setItem('fluengo.theme', 'dark');
+    press('excluir');
+    expect(traces('u1')).toEqual([]);
+    expect(traces('u2')).toHaveLength(9);
+    expect(journal()).toEqual({ u2: { en: { h1: 'read' } } });
+    expect(localStorage.getItem('fluengo.theme')).toBe('dark');
+    expect(localStorage.getItem('fluengo.user')).toBeNull();
+  });
+
+  it('se outra conta entrou enquanto o servidor respondia, ela continua e só a excluída some', () => {
+    open(fakeSync());
+    press('entrar');
+    leaveTraces('u1');
+    press('entrar b');
+    leaveTraces('u2');
+    press('excluir');
+    expect(localStorage.getItem('fluengo.user')).toBe('u2');
+    expect(traces('u1')).toEqual([]);
+    expect(traces('u2')).toHaveLength(9);
+  });
+
+  it('a outra aba também esquece os rascunhos dela', () => {
+    const sync = fakeSync();
+    open(sync);
+    leaveTraces('u1');
+    act(() => {
+      window.dispatchEvent(
+        new StorageEvent('storage', { key: 'fluengo.deleted-account', newValue: 'u1' }),
+      );
+    });
+    expect(sync.forget).toHaveBeenCalledWith('u1');
+    expect(traces('u1')).toEqual([]);
+  });
+
+  it('sair sem excluir guarda tudo', () => {
+    open(fakeSync());
+    press('entrar');
+    leaveTraces('u1');
+    press('sair');
+    expect(traces('u1')).toHaveLength(9);
+  });
+
+  it('o que ela fez como visitante e não subiu não fica livre para a próxima pessoa', async () => {
+    const { sync, net } = realSync();
+    net.failSync = true;
+    open(sync);
+    finishStory('h1');
+    press('entrar');
+    await flush(sync);
+    expect(guestStore.unsent()).toBe(1);
+    press('excluir');
+    expect(guestStore.unsent()).toBe(0);
+    expect(keys(localStorage).filter((key) => key.includes('.claim.'))).toEqual([]);
+    // O que um visitante novo fizer depois continua valendo.
+    finishStory('h2');
+    expect(guestStore.unsent()).toBe(1);
   });
 });
 

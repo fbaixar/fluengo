@@ -1,6 +1,8 @@
 // Limites de tentativas e aparelho conhecido, com IPs diferentes atrás de um proxy de confiança.
 import { deviceHeader } from '@fluengo/contracts';
+import { eq } from 'drizzle-orm';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { rateLimits } from './db/schema.ts';
 import { startTestApp, type Reply, type RequestOptions, type TestApp } from './testing.ts';
 
 vi.setConfig({ testTimeout: 90_000, hookTimeout: 30_000 });
@@ -132,6 +134,66 @@ describe('teto total por conta', () => {
     expect((await confirm(victim, 'registration', guess('x'.repeat(43)))).status).toBe(429);
     t.advance(3601);
     expect((await confirm(victim, 'registration', guess('x'.repeat(43)))).status).toBe(400);
+  });
+});
+
+describe('teto de 24 horas', () => {
+  const hour = () => t.advance(3601);
+
+  it('um só IP para no próprio teto e não gasta o dia da conta de outra pessoa', async () => {
+    await t.register(ana);
+    await t.db.clearRateLimits();
+    const asked = [];
+    for (let i = 0; i < 5; i++) {
+      asked.push(...(await statuses(5, () => requestCode(attacker, 'password-reset'))));
+      hour();
+    }
+    expect(asked).toEqual([...times(15, 202), ...times(10, 429)]);
+    const sent = await ask(victim, 'password-reset');
+    expect((await confirm(victim, 'password-reset', sent)).status).toBe(200);
+    t.advance(24 * 3600);
+    expect((await requestCode(attacker, 'password-reset')).status).toBe(202);
+  });
+
+  it('vários IPs param em 50 códigos por conta; o aparelho conhecido continua', async () => {
+    await t.register(ana);
+    const device = { cookie: deviceCookie(await login(victim)) };
+    await t.db.clearRateLimits();
+    const asked = [];
+    for (let i = 0; i < 3; i++) {
+      asked.push(
+        ...(await statuses(20, (n) =>
+          requestCode(other(i * 4 + Math.floor(n / 5)), 'password-reset'),
+        )),
+      );
+      hour();
+    }
+    expect(asked).toEqual([...times(50, 202), ...times(10, 429)]);
+    expect((await requestCode(victim, 'password-reset')).status).toBe(429);
+    expect((await requestCode(victim, 'password-reset', device)).status).toBe(202);
+  });
+
+  it('os palpites de código param em 200 por conta', async () => {
+    const tried = [];
+    for (let i = 0; i < 7; i++) {
+      tried.push(
+        ...(await statuses(30, (n) =>
+          confirm(other(i * 3 + Math.floor(n / 10)), 'password-reset', guess('x'.repeat(43))),
+        )),
+      );
+      hour();
+    }
+    expect(tried).toEqual([...times(200, 400), ...times(10, 429)]);
+  });
+
+  it('o total de códigos enviados no dia vale para todas as contas', async () => {
+    expect((await requestCode(victim, 'registration')).status).toBe(202);
+    const total = eq(rateLimits.key, 'code-request:everyone:day');
+    await t.db.orm.update(rateLimits).set({ count: 2999 }).where(total);
+    const next = (i: number) => requestCode(other(i), 'registration', {}, `p${i}@example.com`);
+    expect(await statuses(2, next)).toEqual([202, 429]);
+    t.advance(24 * 3600 + 1);
+    expect((await next(3)).status).toBe(202);
   });
 });
 
