@@ -46,13 +46,13 @@ describe('cliente da API', () => {
   });
   it('manda corpo em JSON com o método do contrato e aceita resposta sem corpo', async () => {
     const send = vi.fn(async () => reply(undefined, 204));
-    await createApi(send).deleteAccount({ password: 'segredo-123' });
+    await createApi(send).deleteAccount({ password: 'segredo-123' }, 'u1');
     expect(send).toHaveBeenCalledWith(
       '/api/account',
       expect.objectContaining({
         method: 'DELETE',
         body: JSON.stringify({ password: 'segredo-123' }),
-        headers: { 'content-type': 'application/json' },
+        headers: { 'content-type': 'application/json', 'x-fluengo-expected-user': 'u1' },
       }),
     );
   });
