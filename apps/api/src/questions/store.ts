@@ -10,12 +10,11 @@ import type {
 } from '@fluengo/contracts';
 import { communityWeek, learningConfig, postMessage, postProblem } from '@fluengo/learning';
 import { and, asc, desc, eq, gte, inArray, isNotNull, isNull, lt, or } from 'drizzle-orm';
-import { alias } from 'drizzle-orm/pg-core';
 import type { Catalog } from '../catalog.ts';
 import type { Profiles } from '../community/profile.ts';
 import { enterWeek } from '../community/week.ts';
 import type { Orm } from '../db/client.ts';
-import { postReports, posts, profiles as profileRows, users } from '../db/schema.ts';
+import { helpMarks, postReports, posts, profiles as profileRows, users } from '../db/schema.ts';
 import { HttpError } from '../errors.ts';
 import type { Progress } from '../progress/store.ts';
 import { enterPosts, lockPosts } from './locks.ts';
@@ -329,21 +328,21 @@ export function createQuestions(
 
         const at = now();
         const week = communityWeek(at);
-        const parent = alias(posts, 'parent');
         const marked = await tx
-          .select({ id: posts.id })
-          .from(posts)
-          .innerJoin(parent, eq(parent.id, posts.questionId))
+          .select({ id: helpMarks.answerId })
+          .from(helpMarks)
           .where(
             and(
-              eq(parent.userId, userId),
-              eq(posts.userId, answer.userId),
-              isNotNull(posts.helpedAt),
-              gte(posts.helpedAt, week.startsAt),
-              lt(posts.helpedAt, week.endsAt),
+              eq(helpMarks.askerId, userId),
+              eq(helpMarks.helperId, answer.userId),
+              gte(helpMarks.markedAt, week.startsAt),
+              lt(helpMarks.markedAt, week.endsAt),
             ),
           );
         await tx.update(posts).set({ helpedAt: at }).where(eq(posts.id, answerId));
+        await tx
+          .insert(helpMarks)
+          .values({ answerId, askerId: userId, helperId: answer.userId, markedAt: at });
         await progress.help(tx, answer.userId, {
           answerId,
           course: answer.course,

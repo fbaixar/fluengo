@@ -124,41 +124,10 @@ free -h
 
 ### 2.6 Baixar o Fluengo
 
-O repositório é privado. A VPS ganha uma **chave só de leitura** (*deploy key*): ela baixa o
-programa e não consegue alterar nada. Crie a chave:
+O repositório é público: baixar não pede senha. Nunca coloque nele uma senha ou o `infra/.env`.
 
 ```sh
-ssh-keygen -t ed25519 -f /root/.ssh/fluengo -N '' -C fluengo-vps
-cat /root/.ssh/fluengo.pub
-```
-
-- **Deve aparecer:** um desenho de letras e, no fim, uma linha que começa com `ssh-ed25519` e
-  termina com `fluengo-vps`. **Copie essa linha inteira.**
-- **Se não aparecer:** `already exists ... Overwrite?` quer dizer que a chave já foi criada.
-  Responda `n` e rode só o `cat`.
-
-No navegador do seu computador, com a sua conta do GitHub:
-
-1. Abra <https://github.com/fbaixar/fluengo/settings/keys>.
-2. Clique em **Add deploy key**.
-3. Em **Title** escreva `VPS`; em **Key** cole a linha.
-4. **Deixe desmarcado** "Allow write access" e clique em **Add key**.
-
-De volta à VPS, diga ao SSH para usar essa chave e teste:
-
-```sh
-printf 'Host github.com\n  IdentityFile /root/.ssh/fluengo\n  IdentitiesOnly yes\n' >> /root/.ssh/config
-ssh -T git@github.com
-```
-
-- **Deve aparecer:** na primeira vez, uma pergunta com um código. Só responda `yes` se ele for
-  `SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU` (o do GitHub). Depois:
-  `Hi fbaixar/fluengo! You've successfully authenticated, but GitHub does not provide shell access.`
-- **Se não aparecer:** `Permission denied (publickey)` é chave não cadastrada ou colada pela
-  metade: repita o cadastro.
-
-```sh
-git clone git@github.com:fbaixar/fluengo.git /opt/fluengo
+git clone https://github.com/fbaixar/fluengo.git /opt/fluengo
 cd /opt/fluengo
 ls infra
 ```
@@ -166,7 +135,7 @@ ls infra
 - **Deve aparecer:** `Cloning into '/opt/fluengo'...` e, na lista, `compose.yml`, `backup.sh`,
   `restore.sh`.
 - **Se não aparecer:** `already exists and is not an empty directory` quer dizer que já foi
-  baixado: rode só `cd /opt/fluengo`. `Repository not found` é a chave do passo anterior.
+  baixado: rode só `cd /opt/fluengo`.
 
 **Todos os comandos daqui para frente são dados dentro de `/opt/fluengo`.** Depois de entrar na
 VPS de novo, comece com `cd /opt/fluengo`.
@@ -203,7 +172,7 @@ docker compose -f infra/compose.yml up -d --build
 - **Deve aparecer:** muitas linhas de construção e, no fim, `Container fluengo-db-1 Healthy`,
   `fluengo-api-1 Healthy` e `fluengo-caddy-1 Started`.
 - **Se não aparecer:** `preencha ... em infra/.env` é um campo vazio. `address already in use` é o
-  passo 2.4. Outros casos: item 9.
+  passo 2.4. Outros casos: item 10.
 
 ## 3. Primeiro acesso
 
@@ -212,13 +181,13 @@ docker compose -f infra/compose.yml ps
 ```
 
 - **Deve aparecer:** três linhas, `db`, `api` e `caddy`, com `Up` no estado.
-- **Se não aparecer:** veja o item 9.
+- **Se não aparecer:** veja o item 10.
 
 No navegador, abra `https://seudominio.com` e depois `https://seudominio.com/api/ready`.
 
 - **Deve aparecer:** o site com o nome Fluengo e, no segundo endereço, `{"status":"ok"}`. O
   certificado HTTPS é criado sozinho e pode levar um minuto.
-- **Se não aparecer:** confira o registro A (pode demorar algumas horas para valer) e o item 9.
+- **Se não aparecer:** confira o registro A (pode demorar algumas horas para valer) e o item 10.
 
 Teste o e-mail, trocando os dois endereços:
 
@@ -250,7 +219,7 @@ sh infra/backup.sh
 ```
 
 - **Deve aparecer:** `Backup gravado em ...`.
-- **Se aparecer `Erro:`, não atualize.** Resolva antes (item 9); sem backup não há como voltar.
+- **Se aparecer `Erro:`, não atualize.** Resolva antes (item 10); sem backup não há como voltar.
 
 ```sh
 git log -1 --oneline
@@ -260,7 +229,9 @@ git log -1 --oneline
 
 ```sh
 git pull --ff-only
-docker compose -f infra/compose.yml up -d --build
+docker compose -f infra/compose.yml pull db
+docker compose -f infra/compose.yml build --pull
+docker compose -f infra/compose.yml up -d
 ```
 
 - **Deve aparecer:** a lista do que mudou (ou `Already up to date.`) e, no fim, os contêineres
@@ -268,6 +239,17 @@ docker compose -f infra/compose.yml up -d --build
   sozinho.
 - **Se não aparecer:** se o `git pull` falhar, nada mudou. Se a construção falhar, volte a versão
   (item 5).
+
+**Uma vez por mês**, mesmo sem novidade no Fluengo, atualize o sistema e o Docker. O site para por
+um minuto:
+
+```sh
+apt-get update && apt-get -y upgrade
+[ ! -e /var/run/reboot-required ] || reboot
+```
+
+O GitHub abre sozinho pedidos de atualização das bibliotecas (`.github/dependabot.yml`). Os de
+segurança são para juntar e publicar no mesmo dia.
 
 ## 5. Voltar uma versão
 
@@ -325,13 +307,14 @@ São guardados 14 dias (`BACKUP_RETENTION_DAYS` no `.env`). Um backup que fica s
 junto com ela: de tempos em tempos, **no seu computador**, rode:
 
 ```sh
-scp "root@IP-DA-VPS:/opt/fluengo/infra/backups/*.dump" .
-scp root@IP-DA-VPS:/opt/fluengo/infra/.env env-da-vps.txt
+mkdir ~/fluengo-segredos
+scp "root@IP-DA-VPS:/opt/fluengo/infra/backups/*.dump" ~/fluengo-segredos/
+scp root@IP-DA-VPS:/opt/fluengo/infra/.env ~/fluengo-segredos/env-da-vps.txt
 ```
 
 - **Deve aparecer:** o nome de cada arquivo com `100%`.
 
-Eles têm e-mails e senhas: guarde em local protegido.
+Eles têm e-mails e senhas: guarde em local protegido, nunca dentro da pasta do projeto.
 
 ## 7. Restaurar
 
@@ -343,7 +326,7 @@ sh infra/restore.sh infra/backups/NOME-DO-ARQUIVO.dump
 - **Deve aparecer:** a pergunta `Digite RESTAURAR para continuar:` e, no fim,
   `Restauração concluída.`
 - **Se não aparecer:** leia a linha que começa com `Erro:`. `não é um backup válido`: escolha outro
-  arquivo. `a API NÃO voltou`: o banco foi trocado, mas o site está sem a API; veja o item 9.
+  arquivo. `a API NÃO voltou`: o banco foi trocado, mas o site está sem a API; veja o item 10.
 
 O script confere o arquivo, para a API, guarda o estado atual em `antes-restauracao-...` e só então
 troca o banco. Se algo falhar ao carregar, o banco atual continua como estava. Se a conexão cair no
@@ -373,6 +356,7 @@ Na VPS, crie a pasta:
 
 ```sh
 mkdir -p /opt/fluengo/infra/backups
+chmod 700 /opt/fluengo/infra/backups
 ```
 
 No PC, na pasta do projeto, envie o arquivo:
@@ -390,7 +374,38 @@ sh infra/restore.sh infra/backups/NOME-DO-ARQUIVO.dump
 
 - **Deve aparecer:** `100%` no envio e `Restauração concluída.` no fim.
 
-## 9. Se algo falhar
+## 9. VPS com outro site
+
+Se outro sistema já usa as portas 80 e 443 com um Caddy próprio, em contêiner, o Fluengo fica atrás
+dele, sem publicar porta. Pule o passo 2.4 e, no `infra/.env`, escreva também:
+
+```
+EDGE_PROXY_CIDR=172.30.12.0/24
+```
+
+Suba com os dois arquivos (use os dois também em todos os outros comandos deste guia):
+
+```sh
+docker compose -f infra/compose.yml -f infra/compose.proxy.yml up -d --build
+docker network connect fluengo_borda NOME-DO-CADDY-DE-FORA
+```
+
+No Caddyfile do outro sistema, acrescente e recarregue:
+
+```
+seudominio.com {
+	reverse_proxy fluengo-web:80
+}
+```
+
+- **Confira o IP:** abra o site pelo celular, fora do Wi-Fi, e veja
+  `docker compose -f infra/compose.yml logs --tail 5 api`. O `remoteAddress` precisa ser o IP do
+  celular. Se for `172.…`, **não abra ao público**: todos dividiriam o mesmo limite de tentativas e
+  uma pessoa bloquearia a entrada das outras.
+- **Isolamento:** a rede `fluengo_borda` é só do Fluengo e do Caddy de fora. Não ligue nela os
+  contêineres dos outros sistemas.
+
+## 10. Se algo falhar
 
 Primeiro, veja o estado e as mensagens:
 

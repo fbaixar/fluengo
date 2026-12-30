@@ -91,7 +91,7 @@ function wrap(
       await orm.execute(
         sql`truncate users, sessions, verification_codes, known_devices, rate_limits, events,
           review_cards, study_profiles, weekly_goals, placement_attempts, devices, device_days,
-          daily_lessons, claimed_visits, profiles, posts, post_reports, error_reports, badges,
+          daily_lessons, claimed_visits, profiles, posts, help_marks, post_reports, error_reports, badges,
           closed_weeks`,
       );
     },

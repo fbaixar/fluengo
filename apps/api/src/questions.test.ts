@@ -603,3 +603,23 @@ describe('página de dúvidas', () => {
     expectError(await list(author, lessonId, randomUUID()), 404, 'NOT_FOUND');
   });
 });
+
+it('apagar a dúvida não devolve a cota semanal de ajudas da mesma dupla', async () => {
+  const asker = await signUp();
+  const helper = await signUp();
+  for (let i = 0; i < 4; i++) {
+    const question = await newQuestion(asker, `Dúvida número ${i}`);
+    const answer = await newAnswer(helper, question.id);
+    parseAnswer(await mark(asker, answer.id));
+    expect((await remove(asker, question.id)).status).toBeLessThan(300);
+  }
+  const paid = await t.db.orm
+    .select({ entry: events.entry })
+    .from(events)
+    .where(and(eq(events.userId, helper.id), eq(events.kind, 'help')))
+    .orderBy(asc(events.seq));
+  const { perPersonWeek } = learningConfig.community.help;
+  expect(paid.map(({ entry }) => (entry as { xp: number }).xp > 0)).toEqual(
+    Array.from({ length: 4 }, (_, i) => i < perPersonWeek),
+  );
+});

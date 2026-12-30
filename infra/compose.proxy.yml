@@ -1,0 +1,20 @@
+# Para uma VPS que já tem outro proxy (Caddy) nas portas 80 e 443, dividida com outros sistemas.
+# Veja "VPS com outro site" em docs/VPS.md. Uso:
+#   docker compose -f infra/compose.yml -f infra/compose.proxy.yml up -d --build
+# Nenhuma porta é publicada: o proxy de fora chega em http://fluengo-web pela rede `borda`.
+services:
+  caddy:
+    ports: !reset []
+    environment:
+      SITE_ADDRESS: ':80'
+      TRUSTED_PROXIES: ${EDGE_PROXY_CIDR:?preencha EDGE_PROXY_CIDR em infra/.env}
+    networks:
+      borda:
+        aliases: [fluengo-web]
+
+networks:
+  # Só do Fluengo e do proxy de fora: os outros sistemas da VPS não entram nela.
+  borda:
+    ipam:
+      config:
+        - subnet: ${EDGE_PROXY_CIDR:?preencha EDGE_PROXY_CIDR em infra/.env}

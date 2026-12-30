@@ -27,6 +27,12 @@ services:
       - db-data:/var/lib/postgresql/data
     shm_size: 128mb
     mem_limit: 512m
+    # Direto como o usuário do banco: sem root, sem poderes e sem gravar fora dos dados.
+    user: '70:70'
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    read_only: true
+    tmpfs: [/tmp, '/run/postgresql:uid=70,gid=70,mode=0775']
     networks: [db]
     healthcheck:
       # Por TCP: o servidor provisório da primeira partida só atende no socket.
@@ -46,6 +52,8 @@ services:
     healthcheck:
       disable: true
     mem_limit: 256m
+    read_only: true
+    tmpfs: [/tmp]
     cap_drop: [ALL]
     security_opt: ['no-new-privileges:true']
     networks: [db]
@@ -75,7 +83,11 @@ services:
       SMTP_USER: ${SMTP_USER:-}
       SMTP_PASSWORD: ${SMTP_PASSWORD:-}
       MAIL_FROM: ${MAIL_FROM:?preencha MAIL_FROM em infra/.env}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      CONVERSATION_DAILY_LIMIT: ${CONVERSATION_DAILY_LIMIT:-}
     mem_limit: 512m
+    read_only: true
+    tmpfs: [/tmp]
     cap_drop: [ALL]
     security_opt: ['no-new-privileges:true']
     networks: [db, web]
@@ -105,6 +117,8 @@ services:
       - caddy-data:/data
       - caddy-config:/config
     mem_limit: 128m
+    read_only: true
+    tmpfs: [/tmp]
     cap_drop: [ALL]
     cap_add: [NET_BIND_SERVICE]
     networks:

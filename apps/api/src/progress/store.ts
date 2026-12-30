@@ -99,6 +99,8 @@ interface Person {
   ledger: LedgerEntry[];
   studied: StudiedDay[];
   seen: Map<string, { kind: string; receipt: Receipt }>;
+  /** Quantos eventos o servidor recebeu desta pessoa nas últimas 24 horas. */
+  recent: number;
   /** Quando existe, os eventos novos se juntam aqui para uma gravação só. */
   unsaved?: (typeof events.$inferInsert)[];
   /** Só na passagem do visitante: a hora em que o servidor recebeu o evento original. */
@@ -108,6 +110,16 @@ interface Person {
 /** Na passagem, de quantos em quantos eventos o processo volta a atender os outros pedidos. */
 const eventsPerTurn = 25;
 const rowsPerInsert = 500;
+
+/**
+ * Teto de eventos novos por pessoa em 24 horas, contado pela hora do servidor. Cada pedido lê
+ * tudo o que é da pessoa: sem teto, uma só encheria o banco e travaria a API. Um dia de estudo
+ * muito longo fica abaixo da metade disto.
+ */
+export const eventsPerDay = 5000;
+/** Loja, comida, roupa e nome num lote: cada um refaz as contas do livro inteiro. */
+export const commandsPerBatch = 50;
+const isCommand = (event: SyncEvent) => ['buy', 'feed', 'wear', 'name'].includes(event.kind);
 
 const chunks = <T>(rows: T[]) =>
   Array.from({ length: Math.ceil(rows.length / rowsPerInsert) }, (_, i) =>
@@ -172,12 +184,20 @@ export function createProgress(db: Orm, catalog: Catalog, now: () => Date) {
       ledger: [],
       studied: [],
       seen: new Map(),
+      recent: 0,
     };
+    const since = now().getTime() - 24 * 60 * 60 * 1000;
     for (const row of rows) {
+      if (row.recordedAt && row.recordedAt.getTime() > since) person.recent++;
       person.seen.set(row.eventId, { kind: row.kind, receipt: row.receipt ?? nothing });
       if (row.entry) remember(person, row.entry, row.timeZone);
     }
     return person;
+  }
+
+  /** Recusa o pedido inteiro, sem gravar: o aparelho guarda os eventos e tenta depois. */
+  function checkRoom(person: Person) {
+    if (person.recent >= eventsPerDay) throw new HttpError('RATE_LIMITED', { retryAfter: 3600 });
   }
 
   function remember(person: Person, entry: LedgerEntry, timeZone: string | null) {
@@ -356,6 +376,10 @@ export function createProgress(db: Orm, catalog: Catalog, now: () => Date) {
       }
       case 'wear': {
         const { category, itemId } = event;
+        // Tirar o que não está vestido não muda nada, e por isso não é guardado.
+        if (itemId === null && !fluiState(person.ledger).wearing[category]) {
+          return { status: 'applied', receipt: nothing };
+        }
         const result = wear(person.ledger, { ...request, category, itemId });
         return command(person, eventId, 'wear', result);
       }
@@ -567,6 +591,7 @@ export function createProgress(db: Orm, catalog: Catalog, now: () => Date) {
     one(userId: string, visit: Visit, event: SyncEvent, locale: LearnerLocale = 'pt-BR') {
       return locked(userId, visit, async (tx) => {
         const person = await load(tx, userId);
+        checkRoom(person);
         const outcome = await apply(person, event, false);
         return { ...outcome, flui: fluiState(person.ledger, learningConfig, locale) };
       });
@@ -585,6 +610,7 @@ export function createProgress(db: Orm, catalog: Catalog, now: () => Date) {
       return locked(userId, visit, async (tx) => {
         if (options.timeZone !== undefined) await setTimeZone(tx, userId, options.timeZone);
         const person = await load(tx, userId);
+        checkRoom(person);
         const keepName = options.guest === true && fluiState(person.ledger).name !== null;
         const results: (Outcome | HttpError)[] = items.map(
           () => new HttpError('VALIDATION_FAILED'),
@@ -592,8 +618,14 @@ export function createProgress(db: Orm, catalog: Catalog, now: () => Date) {
         const ordered = items
           .flatMap((event, index) => (event ? [{ event, index }] : []))
           .sort((a, b) => Date.parse(a.event.occurredAt) - Date.parse(b.event.occurredAt));
-        for (const { event, index } of ordered) {
+        let commands = 0;
+        for (const [position, { event, index }] of ordered.entries()) {
+          // Um lote pesado não segura os pedidos das outras pessoas.
+          if (isCommand(event) || position % eventsPerTurn === 0) await new Promise(setImmediate);
           try {
+            if (isCommand(event) && ++commands > commandsPerBatch) {
+              throw new HttpError('RATE_LIMITED');
+            }
             results[index] = await apply(person, event, keepName);
           } catch (error) {
             if (!(error instanceof HttpError)) throw error;

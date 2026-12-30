@@ -289,6 +289,25 @@ export const profiles = pgTable('profiles', {
 });
 
 /** Dúvida (`questionId` vazio) ou resposta. O id nasce no cliente. */
+/**
+ * Quem marcou a ajuda de quem, e quando. Fica mesmo se a dúvida for apagada: a cota semanal da
+ * mesma dupla não recomeça. Só ids, sem o texto.
+ */
+export const helpMarks = pgTable(
+  'help_marks',
+  {
+    answerId: uuid('answer_id').primaryKey(),
+    askerId: uuid('asker_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    helperId: uuid('helper_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    markedAt: timestamp('marked_at', { withTimezone: true }).notNull(),
+  },
+  (table) => [index('help_marks_pair').on(table.askerId, table.helperId, table.markedAt)],
+);
+
 export const posts = pgTable(
   'posts',
   {
