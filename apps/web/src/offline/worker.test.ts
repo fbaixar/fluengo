@@ -40,6 +40,7 @@ it('na troca de versão recarrega as abas, menos a que está numa lição', asyn
     matchAll: vi.fn(async () => [
       { url: 'https://example.org/curso/en', navigate },
       { url: 'https://example.org/curso/en/licao/x', navigate: lesson },
+      { url: 'https://example.org/nivel/en', navigate: lesson },
     ]),
     claim: vi.fn(),
   };

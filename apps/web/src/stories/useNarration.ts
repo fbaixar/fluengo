@@ -5,7 +5,7 @@ import type { CourseLike } from '../language/course.ts';
 export type Speak = (
   text: string,
   course: CourseLike,
-  done: (spoken: boolean) => void,
+  done: (spoken: boolean, interrupted?: boolean) => void,
   options?: { speaker?: string },
 ) => () => void;
 
@@ -45,9 +45,9 @@ export function useNarration(speak: Speak, course: CourseLike) {
       const stopThis = speak(
         text,
         course,
-        (ok) => {
+        (ok, interrupted) => {
           if (mine !== run.current) return;
-          if (ok && index + 1 < lines.length) return next(index + 1);
+          if (ok && !interrupted && index + 1 < lines.length) return next(index + 1);
           setPlaying(undefined);
           if (!ok) setFailed({ key, text });
         },

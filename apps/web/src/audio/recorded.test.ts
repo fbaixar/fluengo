@@ -13,6 +13,46 @@ it('o nome depende de quem fala e do texto, sem contar acento no nome', () => {
   expect(recordedName('Bom dia!', 'Nora')).toMatch(/^[0-9a-f]{16}\.mp3$/);
 });
 
+it('uma fala nova encerra a anterior, e arquivo travado cai na voz do aparelho', async () => {
+  // O tocador é um só por página: módulo novo para não herdar o de outro teste.
+  vi.resetModules();
+  const { speak } = await import('./voice.ts');
+  vi.useFakeTimers();
+  const said: string[] = [];
+  vi.stubGlobal(
+    'Audio',
+    class {
+      play() {
+        return new Promise(() => {});
+      }
+      pause() {}
+    },
+  );
+  vi.stubGlobal(
+    'SpeechSynthesisUtterance',
+    class {
+      text: string;
+      constructor(text: string) {
+        this.text = text;
+      }
+    },
+  );
+  vi.stubGlobal('speechSynthesis', {
+    getVoices: () => [],
+    speak: (utterance: { text: string }) => said.push(utterance.text),
+    cancel: () => {},
+  });
+  const first = vi.fn();
+  speak('Um', 'pt-BR', first);
+  const stop = speak('Dois', 'pt-BR', () => {});
+  expect(first).toHaveBeenCalledWith(true, true);
+  vi.advanceTimersByTime(6000);
+  expect(said).toEqual(['Dois']);
+  stop();
+  vi.useRealTimers();
+  vi.resetModules();
+});
+
 it('toca o arquivo gravado e usa a voz do aparelho quando ele falta', async () => {
   const sources: string[] = [];
   const said: string[] = [];

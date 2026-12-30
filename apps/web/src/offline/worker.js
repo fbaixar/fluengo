@@ -20,8 +20,13 @@ self.addEventListener('install', (event) => {
 self.addEventListener('message', (event) => {
   if (event.data === 'activate') self.skipWaiting();
 });
-/** Quem está numa lição não é recarregado: a resposta em andamento se perderia. */
-const inLesson = (tab) => String(tab.url).includes('/licao/');
+/**
+ * Só telas sem nada em andamento podem ser recarregadas. Lição, teste de nível, jogo,
+ * história, conversa e formulários guardam o que a pessoa está fazendo só na memória.
+ */
+const idlePaths =
+  /^\/(?:idiomas|curso\/[^/]+|praticar|historias|ninho|ranking|privacidade|termos)?\/?$/;
+const busy = (tab) => !idlePaths.test(new URL(tab.url).pathname);
 async function activate() {
   const tabs = await self.clients.matchAll({ includeUncontrolled: true });
   // Mesmo depois da troca outra aba pode pedir chunks da versão anterior.
@@ -31,7 +36,7 @@ async function activate() {
   );
   // A cópia pública antiga sai sempre: o site agora precisa de internet.
   const deletions = [caches.delete('fluengo-public-v1')];
-  if (DISABLED || !tabs.some(inLesson)) {
+  if (DISABLED || !tabs.some(busy)) {
     deletions.push(...oldShells.map((name) => caches.delete(name)));
   }
   await Promise.all(deletions);
@@ -41,7 +46,7 @@ async function activate() {
   if (!oldShells.length) return;
   // Sem esperar: a navegação só termina depois que este worker acaba de ativar.
   for (const tab of tabs) {
-    if (!inLesson(tab)) void tab.navigate?.(tab.url)?.catch(() => undefined);
+    if (!busy(tab)) void tab.navigate?.(tab.url)?.catch(() => undefined);
   }
 }
 self.addEventListener('activate', (event) => event.waitUntil(activate()));

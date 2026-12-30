@@ -22,12 +22,55 @@ export function pickVoice(voices: readonly SpeechSynthesisVoice[], course: Cours
   return voices.find((item) => normalize(item.lang).split('-')[0] === language);
 }
 
-/** `done(false)` quando não há como falar. Devolve o cancelamento. */
+/** Encerra a fala em andamento, de qualquer botão: nunca há duas ao mesmo tempo. */
+let interrupt: (() => void) | undefined;
+
+/**
+ * `done(false)` quando não há como falar; `done(true, true)` quando outra fala tomou o lugar.
+ * Devolve o cancelamento.
+ */
 export function speak(
   text: string,
   course: CourseLike,
-  done: (spoken: boolean) => void,
+  done: (spoken: boolean, interrupted?: boolean) => void,
   options: SpeakOptions = {},
+): () => void {
+  interrupt?.();
+  let over = false;
+  let stop = () => {};
+  const close = () => {
+    over = true;
+    if (interrupt === take) interrupt = undefined;
+  };
+  const cancel = () => {
+    if (over) return;
+    close();
+    stop();
+  };
+  const take = () => {
+    if (over) return;
+    cancel();
+    done(true, true);
+  };
+  interrupt = take;
+  stop = start(
+    text,
+    course,
+    (spoken) => {
+      if (over) return;
+      close();
+      done(spoken);
+    },
+    options,
+  );
+  return cancel;
+}
+
+function start(
+  text: string,
+  course: CourseLike,
+  done: (spoken: boolean) => void,
+  options: SpeakOptions,
 ): () => void {
   // Só o curso de português tem áudio gravado por enquanto; o que faltar sai na voz do aparelho.
   const locale = courseTargetLocale(course);
