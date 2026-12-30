@@ -13,6 +13,7 @@ import androidx.compose.ui.test.ForcedSize
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -436,5 +437,12 @@ class ProfileCommunityUiTest {
         compose.onNodeWithTag("signup-marketing").performScrollTo().performClick()
         compose.onNodeWithTag("confirm-signup").performScrollTo().assertIsEnabled().performClick()
         assertEquals(listOf("BR", true, true), saved)
+        // Outro e-mail: nada do que foi marcado para o anterior continua.
+        compose.runOnIdle { ui = AccountUi() }
+        compose.waitForIdle()
+        compose.runOnIdle { ui = AccountUi(requestId = "outro") }
+        compose.onNodeWithTag("signup-adult").performScrollTo().assertIsOff()
+        compose.onNodeWithTag("signup-marketing").performScrollTo().assertIsOff()
+        compose.onNodeWithTag("signup-participate").performScrollTo().assertIsOff()
     }
 }

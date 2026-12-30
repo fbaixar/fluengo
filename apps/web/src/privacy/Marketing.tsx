@@ -8,7 +8,7 @@ import { copy } from '../language/messages/privacy.ts';
 import '../account/Account.css';
 
 export function Marketing({ owner, api = siteApi }: { owner: string; api?: Api }) {
-  const { resource, retry } = useResource(`marketing:${owner}`, () => api.marketing());
+  const { resource, retry } = useResource(`marketing:${owner}`, () => api.marketing(owner));
   const [changed, setChanged] = useState<boolean>();
   const [state, setState] = useState<'idle' | 'saving' | 'saved' | 'failed'>('idle');
   const granted = changed ?? (resource.status === 'ready' && resource.data.granted);

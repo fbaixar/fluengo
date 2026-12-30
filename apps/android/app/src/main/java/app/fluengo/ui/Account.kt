@@ -244,6 +244,15 @@ fun AccountScreen(state: AccountUi, actions: AccountActions, extra: @Composable 
         resetCode = ""
         if (state.resetId == null) newPassword = ""
     }
+    // As escolhas do cadastro são de um e-mail só: trocar o e-mail começa de novo.
+    LaunchedEffect(state.requestId) {
+        if (state.requestId == null) {
+            country = null
+            participate = false
+            adult = false
+            marketing = false
+        }
+    }
     SceneScreen(
         hero = { Flui(R.drawable.flui_acenando, 168.dp) },
         scene = sceneFor("en-pre-a1-u02"),

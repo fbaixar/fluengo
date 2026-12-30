@@ -189,7 +189,7 @@ export function createApi(
     changePassword: (body: { currentPassword: string; newPassword: string }) =>
       call(r.changePassword, { body }),
     exportAccount: () => call(r.exportAccount),
-    marketing: () => call(r.marketing),
+    marketing: (owner: string) => call(r.marketing, { owner }),
     setMarketing: (body: MarketingRequest, owner: string) => call(r.setMarketing, { body, owner }),
     deleteAccount: (body: { password: string }, owner: string) =>
       call(r.deleteAccount, { body, owner }),

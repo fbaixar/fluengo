@@ -110,7 +110,7 @@ Estatística e publicidade são escolhas separadas e valem para cada aparelho. G
 
 Só se você marcar essa opção, no cadastro ou no Perfil, usamos seu e-mail para enviar novidades, dicas de estudo e ofertas do Fluengo. Ela vem desmarcada, e a conta funciona igual sem ela. Não entregamos seu e-mail a anunciantes. Guardamos a última decisão, a data e a versão do texto.
 
-Para parar, desmarque em **Perfil > Privacidade** ou escreva para {{email}}. As mensagens necessárias para a conta, como o código de acesso, continuam chegando.
+Para parar, desmarque no Perfil (no site, em **Perfil > Privacidade**) ou escreva para {{email}}. As mensagens necessárias para a conta, como o código de acesso, continuam chegando.
 
 **Base legal:** consentimento (art. 7º, I).
 

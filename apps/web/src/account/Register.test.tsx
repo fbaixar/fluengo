@@ -624,6 +624,19 @@ describe('Register', () => {
     );
   });
 
+  it('trocar o e-mail desmarca as escolhas feitas para o anterior', async () => {
+    setup();
+    await goToCode();
+    const boxes = () => screen.getAllByRole<HTMLInputElement>('checkbox');
+    expect(boxes()).toHaveLength(3);
+    for (const box of boxes()) fireEvent.click(box);
+    expect(boxes().every((box) => box.checked)).toBe(true);
+    fireEvent.click(screen.getByRole('button', { name: 'Usar outro e-mail' }));
+    await screen.findByRole('heading', { name: 'Criar conta' });
+    await goToCode();
+    expect(boxes().some((box) => box.checked)).toBe(false);
+  });
+
   it('mostra país opcional e a caixa de comunidade desmarcada depois do código', async () => {
     setup({ onSaveProfile: vi.fn().mockResolvedValue({}) });
     await goToCode();

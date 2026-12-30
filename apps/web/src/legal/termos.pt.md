@@ -34,7 +34,7 @@ Se soubermos que uma pessoa com menos de 18 anos está usando, poderemos interro
 - Use um e-mail seu e que funcione: é por ele que você recupera o acesso.
 - Guarde a senha com cuidado e não divida a conta.
 - Avise logo pelo {{email}} se suspeitar que alguém entrou nela.
-- Receber novidades e ofertas por e-mail é opcional: você escolhe no cadastro e muda quando quiser em **Perfil > Privacidade**.
+- Receber novidades e ofertas por e-mail é opcional: você escolhe no cadastro e muda quando quiser no Perfil (no site, em **Perfil > Privacidade**).
 - Você responde pelo que fizer na conta, mas não pelo uso indevido de outra pessoa sem culpa sua.
 
 O progresso feito sem conta fica ligado ao aparelho e pode se perder se você apagar os dados, trocar de aparelho ou ficar 180 dias sem usar.

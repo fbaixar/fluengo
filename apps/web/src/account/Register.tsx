@@ -104,6 +104,14 @@ export function Register({
     if (!adult) adultRef.current?.focus();
     return adult;
   };
+  /** As escolhas são de um e-mail só: trocar o e-mail começa de novo. */
+  const clearChoices = () => {
+    setCountry(null);
+    setCommunity(false);
+    setAdult(false);
+    setAdultMissing(false);
+    setMarketing(false);
+  };
   const confirm = (request: RegistrationConfirm) =>
     onConfirm({
       ...request,
@@ -147,6 +155,7 @@ export function Register({
       onRequestCode={onRequestCode}
       onConfirm={confirm}
       checkExtra={checkChoices}
+      onBack={clearChoices}
       onSuccess={handleSuccess}
       onNavigateLogin={onNavigateLogin}
       client={client}

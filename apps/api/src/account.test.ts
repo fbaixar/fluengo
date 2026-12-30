@@ -390,6 +390,14 @@ describe('dados da pessoa', () => {
       409,
       'ACCOUNT_CHANGED',
     );
+    expectError(
+      await t.request('GET', '/account/marketing', {
+        cookie: mine.cookie,
+        headers: { 'x-fluengo-expected-user': other.body.user.id },
+      }),
+      409,
+      'ACCOUNT_CHANGED',
+    );
     expect(await get()).toEqual(none);
     await t.request('PUT', '/account/marketing', { cookie: mine.cookie, body });
     expect((await get()).granted).toBe(true);

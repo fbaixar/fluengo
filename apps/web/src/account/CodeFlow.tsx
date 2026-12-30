@@ -85,6 +85,8 @@ export interface CodeFlowProps {
   codeExtra?: ((pending: boolean) => ReactNode) | undefined;
   /** Confere os campos extras antes de gastar o código; `false` para o envio. */
   checkExtra?: (() => boolean) | undefined;
+  /** Voltou para trocar o e-mail: os campos extras eram do anterior. */
+  onBack?: (() => void) | undefined;
   /** Antes de enviar o e-mail: no cadastro, o aceite dos termos. */
   beforeEmail?: ReactNode;
   doneContent: ReactNode;
@@ -124,6 +126,7 @@ export function CodeFlow({
   onRequestChange,
   codeExtra,
   checkExtra,
+  onBack,
   beforeEmail,
   doneContent,
 }: CodeFlowProps) {
@@ -348,6 +351,7 @@ export function CodeFlow({
 
   const backToEmail = () => {
     if (pending) return;
+    onBack?.();
     setStep('email');
     setRequest(null);
     expiredNotified.current = null;

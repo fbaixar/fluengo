@@ -247,6 +247,7 @@ export function accountRoutes(
 
   app.get(apiRoutes.marketing.path, async (request) => {
     const { user } = await authenticated(request);
+    checkExpectedUser(request, user.id);
     return store.marketing(user.id);
   });
 

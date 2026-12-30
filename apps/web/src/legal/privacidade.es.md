@@ -110,7 +110,7 @@ Estadística y publicidad son decisiones separadas y valen para cada dispositivo
 
 Solo si marcas esa opción, en el registro o en el Perfil, usamos tu correo para enviarte novedades, consejos de estudio y ofertas de Fluengo. Viene desmarcada, y la cuenta funciona igual sin ella. No entregamos tu correo a anunciantes. Guardamos la última decisión, la fecha y la versión del texto.
 
-Para dejar de recibirlas, desmárcala en **Perfil > Privacidad** o escribe a {{email}}. Los mensajes necesarios para la cuenta, como el código de acceso, siguen llegando.
+Para dejar de recibirlas, desmárcala en el Perfil (en el sitio, en **Perfil > Privacidad**) o escribe a {{email}}. Los mensajes necesarios para la cuenta, como el código de acceso, siguen llegando.
 
 **Base legal:** consentimiento (art. 7, I).
 

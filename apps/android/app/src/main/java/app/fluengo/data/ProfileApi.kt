@@ -98,9 +98,9 @@ suspend fun Api.logoutAll(owner: String) {
     call("DELETE", "/sessions", signed = true, headers = expectedUser(owner))
 }
 
-suspend fun Api.marketing() = read(
+suspend fun Api.marketing(owner: String) = read(
     MarketingChoice.serializer(),
-    call("GET", "/account/marketing", signed = true),
+    call("GET", "/account/marketing", signed = true, headers = expectedUser(owner)),
 ).granted
 
 suspend fun Api.setMarketing(owner: String, granted: Boolean) = read(

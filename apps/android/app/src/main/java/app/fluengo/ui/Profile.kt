@@ -230,7 +230,7 @@ private fun MarketingRow(app: Fluengo, reconnects: Int) {
     LaunchedEffect(reconnects) {
         if (granted != null) return@LaunchedEffect
         try {
-            granted = app.api.marketing()
+            granted = app.api.marketing(app.owner)
             failed = false
         } catch (e: ApiException) {
             failed = true

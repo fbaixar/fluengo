@@ -34,7 +34,7 @@ Si sabemos que una persona menor de 18 años lo está usando, podremos interrump
 - Usa un correo tuyo y que funcione: con él recuperas el acceso.
 - Cuida la contraseña y no compartas la cuenta.
 - Avisa pronto a {{email}} si sospechas que alguien entró en ella.
-- Recibir novedades y ofertas por correo es opcional: lo eliges en el registro y lo cambias cuando quieras en **Perfil > Privacidad**.
+- Recibir novedades y ofertas por correo es opcional: lo eliges en el registro y lo cambias cuando quieras en el Perfil (en el sitio, en **Perfil > Privacidad**).
 - Respondes por lo que hagas en la cuenta, pero no por el uso indebido de otra persona sin culpa tuya.
 
 El progreso hecho sin cuenta queda vinculado al dispositivo y puede perderse si borras los datos, cambias de dispositivo o pasas 180 días sin usarlo.
