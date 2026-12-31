@@ -27,6 +27,8 @@ class EnglishLocaleTest {
         assertFalse(api("""{"locale":"pt-BR"}""").locale("pt-BR").englishEnabled)
         assertFalse(api("""{"locale":"pt-BR","englishEnabled":false}""").locale("pt-BR").englishEnabled)
         assertTrue(api("""{"locale":"en-US","englishEnabled":true}""").locale("en-US").englishEnabled)
+        // Sem saber o pais, o servidor responde locale null.
+        assertTrue(api("""{"locale":null,"englishEnabled":true}""").locale("pt-BR").englishEnabled)
         try {
             api("{}", 500).locale("pt-BR")
             throw AssertionError("Expected API error")
