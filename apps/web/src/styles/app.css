@@ -11,18 +11,108 @@
 .skip:focus {
   top: 8px;
 }
-@media (max-width: 480px) {
+.bar .effects {
+  min-width: 54px;
+}
+@media (max-width: 620px) {
+  .bar:has(.lang-toggle) {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    grid-template-areas:
+      'logo course course'
+      'languages effects theme';
+    height: auto;
+    gap: 2px 10px;
+    padding-block: 4px;
+  }
+  .bar:has(.lang-toggle) > .row {
+    display: contents;
+  }
   .bar > .logo {
-    flex: none;
+    justify-self: start;
   }
-  .bar > .logo + .row {
-    min-width: 0;
-    flex-wrap: nowrap;
+  .bar .row > .link {
+    grid-area: course;
+    justify-self: end;
+    gap: 4px;
   }
-  .bar .course-name {
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
+  .bar .lang-toggle {
+    grid-area: languages;
+    justify-self: start;
+  }
+  .bar:has(.lang-toggle) .effects {
+    grid-area: effects;
+    justify-self: end;
+  }
+  .bar:has(.lang-toggle) .theme {
+    grid-area: theme;
+  }
+}
+.guest-invite {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: min(100% - 24px, 640px);
+  margin: 10px auto;
+  padding: 8px 4px 10px 10px;
+  background: var(--gold);
+  color: var(--navy);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 0 var(--line);
+  font:
+    700 14px/1.3 Nunito,
+    sans-serif;
+}
+.guest-invite img {
+  width: 54px;
+}
+.guest-invite div {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.guest-invite p {
+  flex: 1 1 200px;
+  color: inherit;
+}
+.guest-invite .btn {
+  width: auto;
+  min-height: 40px;
+  padding: 0 12px;
+  font-size: 14px;
+}
+.guest-invite button {
+  align-self: start;
+  color: inherit;
+}
+.guest-invite :focus-visible {
+  outline-color: var(--navy);
+}
+.guest-invite + .ff-map {
+  margin-top: 0;
+  --ff-height: calc(100dvh - 300px);
+}
+@media (max-width: 620px) {
+  .forest-page .ff-map {
+    --ff-height: calc(100dvh - 235px);
+  }
+  .guest-invite + .ff-map {
+    --ff-height: calc(100dvh - 365px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .guest-invite img {
+    animation: invite-wave 1.5s ease-in-out 3;
+  }
+  .forest-page:has(.ff-map.still) .guest-invite img {
+    animation-play-state: paused;
+  }
+}
+@keyframes invite-wave {
+  50% {
+    transform: translateY(-5px) rotate(-8deg);
   }
 }
 .sr-only {

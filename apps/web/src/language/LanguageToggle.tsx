@@ -35,6 +35,7 @@ export function LanguageToggle() {
           aria-pressed={option.locale === locale}
           onClick={() => change(option.locale)}
         >
+          <img src={`/flags/${option.locale.slice(-2)}.svg`} alt="" width="22" height="16" />
           {option.short}
         </button>
       ))}
