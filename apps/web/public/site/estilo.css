@@ -537,9 +537,6 @@ footer {
     padding: 10px;
     font-size: 13px;
   }
-  .flag img {
-    display: none;
-  }
   .quiz {
     width: 100%;
   }
@@ -633,4 +630,28 @@ footer {
 .hint {
   display: block;
   margin-top: 6px;
+}
+.langs {
+  display: flex;
+  gap: 2px;
+  background: #ffffff55;
+  border-radius: 14px;
+  padding: 3px;
+}
+.langs .flag {
+  gap: 5px;
+  min-height: 40px;
+  padding: 0 8px;
+  border-radius: 11px;
+  opacity: 0.75;
+}
+.langs .flag.on {
+  background: #fff;
+  opacity: 1;
+  box-shadow: 0 2px #00144322;
+}
+@media (max-width: 499px) {
+  nav .btn {
+    display: none;
+  }
 }
