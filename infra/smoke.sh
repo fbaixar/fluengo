@@ -113,6 +113,10 @@ login() {
 curl -fsS -A okhttp/5.0.0 "$site/courses?from=pt-BR" | grep -q '"courses":\[{'
 curl -fsS -A okhttp/5.0.0 "$site/health" | grep -q '"status"'
 curl -fsS "$site/courses" | grep -q '<div id="root">'
+# POST tambem chega a API (senha errada: 401), e o app nao manda Origin.
+[ "$(curl -s -o /dev/null -w '%{http_code}' -A okhttp/5.0.0 -H 'Content-Type: application/json' \
+  -d '{"email":"ninguem@example.invalid","password":"senha-falsa-123","client":"android"}' "$site/session")" = 401 ]
+[ "$(curl -s -o /dev/null -w '%{http_code}' -A okhttp/5.0.0 "$site/audio/pt-BR/nao-existe.mp3")" = 404 ]
 
 step 'API e banco sem porta pública, processos sem root'
 # Cada verificação devolve erro quando acha o problema. (`! comando` não serve: o set -e o ignora.)

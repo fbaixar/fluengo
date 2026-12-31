@@ -35,6 +35,9 @@
 		not path /api/* /audio/* /baixar/*
 	}
 	rewrite @app /api{uri}
+	# O mesmo endereco responde diferente para o app: caches no meio precisam saber.
+	@rotas not path /api/* /audio/* /assets/* /baixar/*
+	header @rotas +Vary User-Agent
 
 	# /api/session chega à API como /session. Ela recebe um IP só: o de quem se conectou ou, atrás
 	# de um proxy confiável, o que ele informou. O X-Forwarded-For de estranhos é descartado.
