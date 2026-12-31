@@ -14,7 +14,9 @@ import { Title } from '../ui/Title.tsx';
 const dismissedKey = 'fluengo.invite.dismissed';
 
 export function GuestInvite() {
-  const { source } = useSession();
+  const { source, signIn } = useSession();
+  // So convida depois de confirmar que nao ha sessao guardada so no cookie.
+  const [visitor, setVisitor] = useState(false);
   const [dismissed, setDismissed] = useState(() => {
     try {
       return sessionStorage.getItem(dismissedKey) === '1';
@@ -22,7 +24,21 @@ export function GuestInvite() {
       return false;
     }
   });
-  if (source.signedIn || dismissed) return null;
+  const hidden = source.signedIn || dismissed;
+  useEffect(() => {
+    if (hidden) return;
+    let gone = false;
+    api.session().then(
+      ({ user }) => {
+        if (gone) return;
+        if (user) signIn(user);
+        else setVisitor(true);
+      },
+      () => !gone && setVisitor(true),
+    );
+    return () => void (gone = true);
+  }, [hidden]);
+  if (hidden || !visitor) return null;
 
   function dismiss() {
     setDismissed(true);

@@ -270,8 +270,10 @@ describe('aviso de erro', () => {
     const { dialog } = open();
     fireEvent.click(within(dialog).getByRole('button', { name: 'Enviar aviso' }));
     expect(await within(dialog).findByText('Obrigado! Recebemos seu aviso.')).toBeTruthy();
-    expect(calls[0]!.body).toEqual(expect.objectContaining({ course: 'en', lessonId }));
-    expect(calls[0]!.body).not.toHaveProperty('stepId');
+    // Sem conta, o convite confere a sessao antes: o aviso nao e o primeiro pedido.
+    const report = calls.find((call) => call.url.endsWith('/api/error-reports'))!;
+    expect(report.body).toEqual(expect.objectContaining({ course: 'en', lessonId }));
+    expect(report.body).not.toHaveProperty('stepId');
   });
 
   it('abrir e enviar o aviso não muda o passo nem o XP da lição', async () => {
