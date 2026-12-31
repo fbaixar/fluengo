@@ -1,5 +1,8 @@
 import { uiLocale } from '../locale.ts';
 const pt = {
+  conviteGratis: 'Criar conta grátis',
+  beneficio: 'Guarde seu progresso e continue após as 2 lições grátis.',
+  fecharConvite: 'Fechar convite',
   licaoTitulo: 'Crie sua conta para continuar',
   licaoTexto:
     'As duas primeiras lições de cada idioma são livres. Com uma conta grátis você segue a trilha, e o que já fez vai junto.',
@@ -18,6 +21,9 @@ const pt = {
   voltarPraticar: 'Voltar a praticar',
 };
 const es: typeof pt = {
+  conviteGratis: 'Crear mi cuenta gratis',
+  beneficio: 'Guarda tu progreso y sigue después de las 2 lecciones gratis.',
+  fecharConvite: 'Cerrar invitación',
   licaoTitulo: 'Crea tu cuenta para continuar',
   licaoTexto:
     'Las dos primeras lecciones de cada idioma son libres. Con una cuenta gratis sigues la ruta, y lo que ya hiciste va contigo.',

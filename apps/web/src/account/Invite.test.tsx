@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 // Sem conta: duas lições por curso; a terceira, as histórias, a revisão e a conversa convidam.
-import { cleanup, configure, render, screen } from '@testing-library/react';
+import { cleanup, configure, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { App } from '../App.tsx';
@@ -26,6 +26,7 @@ const open = (path: string) =>
   );
 
 beforeEach(() => {
+  sessionStorage.clear();
   localStorage.clear();
   localStorage.setItem('fluengo.language', 'pt-BR');
   guestStore.setCourse('en');
@@ -55,6 +56,50 @@ afterEach(() => {
 it.each([first!.id, second!.id])('a lição %s abre sem conta', async (id) => {
   open(`/curso/en/licao/${id}`);
   expect(await screen.findByRole('heading', { name: 'Nova expressão' })).toBeTruthy();
+  expect(
+    (await screen.findByRole('link', { name: 'Criar conta grátis' })).getAttribute('href'),
+  ).toBe('/criar-conta');
+});
+
+it('não mostra o convite na demonstração com conta', async () => {
+  session = true;
+  localStorage.setItem('fluengo.user', 'u1');
+  open(`/curso/en/licao/${first!.id}`);
+  await screen.findByRole('heading', { name: 'Nova expressão' });
+  expect(screen.queryByText('Criar conta grátis')).toBeNull();
+});
+
+it.each([`/curso/en/licao/${first!.id}`, '/curso/en'])(
+  'com a sessão só no cookie, %s não convida',
+  async (path) => {
+    session = true;
+    open(path);
+    await waitFor(() => expect(localStorage.getItem('fluengo.user')).toBe('u1'));
+    expect(screen.queryByText('Criar conta grátis')).toBeNull();
+  },
+);
+
+it.each([
+  ['demora', () => new Promise<Response>(() => {})],
+  ['falha', () => Promise.reject(new TypeError('sem rede'))],
+])('não convida enquanto a consulta da sessão %s', async (_name, answer) => {
+  const normal = fetch;
+  vi.stubGlobal('fetch', (input: string, init?: RequestInit) =>
+    String(input).endsWith('/session') ? answer() : normal(input, init),
+  );
+  open(`/curso/en/licao/${first!.id}`);
+  await screen.findByRole('heading', { name: 'Nova expressão' });
+  expect(screen.queryByText('Criar conta grátis')).toBeNull();
+});
+
+it('fecha o convite na trilha pelo restante da visita', async () => {
+  open('/curso/en');
+  fireEvent.click(await screen.findByRole('button', { name: 'Fechar convite' }));
+  expect(screen.queryByText('Criar conta grátis')).toBeNull();
+  cleanup();
+  open(`/curso/en/licao/${first!.id}`);
+  await screen.findByRole('heading', { name: 'Nova expressão' });
+  expect(screen.queryByText('Criar conta grátis')).toBeNull();
 });
 
 it.each([
@@ -80,4 +125,5 @@ it.each([
   if (remembered) localStorage.setItem('fluengo.user', 'u1');
   open(`/curso/en/licao/${third.id}`);
   expect(await screen.findByRole('heading', { name: 'Nova expressão' })).toBeTruthy();
+  expect(screen.queryByText('Criar conta grátis')).toBeNull();
 });
