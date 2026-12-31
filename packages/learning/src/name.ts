@@ -20,6 +20,17 @@ const spanish: Record<NameProblem, string> = {
   offensive: '¿Qué tal otro nombre para tu polluelo?',
   suffix: 'Escribe un nombre antes de "-Flui".',
 };
+
+export const nameMessagesEn: Record<NameProblem, string> = {
+  length: 'Choose a name with 2 to 12 letters.',
+  characters: 'Use only letters, with a space or hyphen between them.',
+  offensive: 'How about another name for your pet?',
+  suffix: 'Type a name before "-Flui".',
+};
+
+/** Prefixo do nome exibido quando a pessoa ainda não escolheu um, em inglês. */
+export const fluiNameFallbackEn = 'My';
+
 export function nameMessage(reason: NameProblem, locale: LearnerLocale) {
   return (locale === 'es-CO' ? spanish : messages)[reason];
 }
