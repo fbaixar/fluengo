@@ -100,8 +100,8 @@ class Voice(context: Context, private val audioBase: String? = null) {
     }
 
     /**
-     * `done(false)` quando não há como falar. Só o curso de português tem áudio gravado por
-     * enquanto; o que faltar sai na voz do aparelho. `recorded = false` para texto nunca gravado.
+     * `done(false)` quando não há como falar. Todo curso pede o áudio gravado ao servidor; o
+     * que faltar sai na voz do aparelho. `recorded = false` para texto nunca gravado.
      */
     fun speak(
         text: String,
@@ -113,7 +113,7 @@ class Voice(context: Context, private val audioBase: String? = null) {
         recorded: Boolean = true,
     ) {
         val base = audioBase
-        if (!recorded || target != "pt-BR" || base == null) return speakDevice(text, target, done, rate, started)
+        if (!recorded || base == null) return speakDevice(text, target, done, rate, started)
         stop()
         val url = "$base/audio/$target/${recordedName(text, speaker)}"
         play(url, rate * readSpeed(app), done, started) { speakDevice(text, target, done, rate, started) }

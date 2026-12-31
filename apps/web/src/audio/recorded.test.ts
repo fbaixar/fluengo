@@ -57,11 +57,12 @@ it('arquivo que trava no meio encerra a fala sem repetir na voz do aparelho', as
   vi.resetModules();
   const { playRecorded } = await import('./recorded.ts');
   vi.useFakeTimers();
-  const made: { onplaying?: () => void }[] = [];
+  const made: { onplaying?: () => void; onerror?: () => void }[] = [];
   vi.stubGlobal(
     'Audio',
     class {
       onplaying?: () => void;
+      onerror?: () => void;
       constructor() {
         made.push(this);
       }
@@ -76,6 +77,12 @@ it('arquivo que trava no meio encerra a fala sem repetir na voz do aparelho', as
   made[0]!.onplaying!();
   vi.advanceTimersByTime(6000);
   expect(events.ended).toHaveBeenCalledOnce();
+  expect(events.missing).not.toHaveBeenCalled();
+  // Erro depois de começar a tocar também não repete.
+  playRecorded('/b.mp3', 1, events);
+  made[0]!.onplaying!();
+  made[0]!.onerror!();
+  expect(events.ended).toHaveBeenCalledTimes(2);
   expect(events.missing).not.toHaveBeenCalled();
   vi.useRealTimers();
   vi.resetModules();
@@ -113,6 +120,9 @@ it('toca o arquivo gravado e usa a voz do aparelho quando ele falta', async () =
   speak('Olá', 'pt-BR', () => {}, { speaker: 'Nora' })();
   expect(sources[0]).toBe(`/audio/pt-BR/${recordedName('Olá', 'Nora')}`);
   expect(said).toEqual([]);
+  // Curso ainda sem gravação também pergunta ao servidor: basta subir os arquivos.
+  speak('Hola', 'es-CO', () => {})();
+  expect(sources[1]).toBe(`/audio/es-CO/${recordedName('Hola')}`);
   fail = true;
   const stop = speak('Tchau', 'pt-BR', () => {});
   await Promise.resolve();

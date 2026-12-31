@@ -71,7 +71,8 @@ export function playRecorded(
     if (!over && heard) watch();
   };
   audio.onended = () => finish(events.ended);
-  audio.onerror = () => finish(events.missing);
+  // Quebrou no meio: quem já ouviu um pedaço não ouve a frase de novo.
+  audio.onerror = () => finish(heard ? events.ended : events.missing);
   audio.src = url;
   audio.defaultPlaybackRate = rate;
   audio.playbackRate = rate;
