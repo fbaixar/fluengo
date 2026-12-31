@@ -105,7 +105,8 @@ internal fun NavGraphBuilder.storiesRoutes(screens: Screens) {
                 stories = stories,
                 marks = marks,
                 onOpen = { id ->
-                    journal.opened(app.owner, courseId, id)
+                    // Sem conta a história fica bloqueada: não marca como começada.
+                    if (app.userId != null) journal.opened(app.owner, courseId, id)
                     screens.open("story/$id")
                 },
                 onBack = screens.back,

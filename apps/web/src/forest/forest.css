@@ -42,8 +42,14 @@
     gap: 8px;
     padding-inline: 10px;
   }
+  /* O título segue para leitores de tela; na tela estreita o nome da unidade precisa do espaço. */
   .ff-compass h1 {
-    font-size: 20px;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
   .ff-compass select {
     font-size: 14px;

@@ -44,6 +44,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -212,11 +214,32 @@ private fun Kicker(course: Course, lessonTitle: String) {
 @Composable
 private fun ListenButton(label: String, text: String, language: String, listen: (String, (Boolean) -> Unit) -> Unit) {
     var failed by remember(text) { mutableStateOf(false) }
+    var playing by remember(text) { mutableStateOf(false) }
+    // Tocar de novo encerra o anterior; só o aviso do último toque apaga o destaque.
+    var turn by remember(text) { mutableIntStateOf(0) }
+    val playingState = stringResource(R.string.audio_playing)
+    val colors = MaterialTheme.colorScheme
     Column {
-        TextButton(onClick = {
-            failed = false
-            listen(text) { ok -> failed = !ok }
-        }) {
+        TextButton(
+            onClick = {
+                failed = false
+                val mine = ++turn
+                playing = true
+                listen(text) { ok ->
+                    failed = !ok
+                    if (mine == turn) playing = false
+                }
+            },
+            modifier = Modifier.semantics { if (playing) stateDescription = playingState },
+            colors = if (playing) {
+                ButtonDefaults.textButtonColors(
+                    containerColor = colors.primaryContainer,
+                    contentColor = colors.onPrimaryContainer,
+                )
+            } else {
+                ButtonDefaults.textButtonColors()
+            },
+        ) {
             Icon(Glyph.speaker, null)
             Text(label, Modifier.padding(start = 8.dp))
         }
@@ -356,6 +379,7 @@ private fun StepPage(
                     Text(step.pt)
                 }
                 ListenButton(stringResource(R.string.listen), step.target, language, actions.listen)
+                SpeedPicker()
                 step.note?.let { Text(it) }
             }
             is Step.Tip -> {
@@ -374,6 +398,7 @@ private fun StepPage(
             }
             is Step.Dialogue -> {
                 Text(stringResource(R.string.dialogue_hint))
+                SpeedPicker()
                 step.lines.forEach { line ->
                     var open by rememberSaveable(line.target) { mutableStateOf(false) }
                     Column(
@@ -401,6 +426,7 @@ private fun StepPage(
                     Speech(R.drawable.flui_lendo) {
                         ListenButton(stringResource(R.string.listen_phrase), step.target, language, actions.listen)
                     }
+                    SpeedPicker()
                 } else {
                     Speech(R.drawable.flui_pensando) { Text(stringResource(R.string.choose_hint)) }
                 }
@@ -531,6 +557,7 @@ private fun StepPage(
                     Text(step.pt)
                 }
                 ListenButton(stringResource(R.string.listen_example), step.target, language, actions.listen)
+                SpeedPicker()
                 Text(stringResource(R.string.speak_notice), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 if (speech.listening) Status(stringResource(R.string.listening))
                 if (speech.checking) Status(stringResource(R.string.checking))
@@ -539,7 +566,6 @@ private fun StepPage(
             }
         }
         warning?.let { Status(stringResource(it)) }
-        if (step is Step.Teach || step is Step.Dialogue || step is Step.Listen || step is Step.Speak) SpeedPicker()
         LessonLinks(actions, step.id)
     }
 }
