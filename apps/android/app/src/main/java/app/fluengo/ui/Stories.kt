@@ -159,6 +159,8 @@ class StoryActions(
     val speak: (String, (Boolean) -> Unit) -> Unit,
     val stop: () -> Unit,
     val answer: (StoryAnswer) -> Unit = {},
+    /** Como `speak`, dizendo qual personagem fala: cada um tem a própria voz gravada. */
+    val speakAs: (String, String, (Boolean) -> Unit) -> Unit = { text, _, done -> speak(text, done) },
 )
 
 internal class StoryModel(private val app: Fluengo, private val content: StoryResponse) : ViewModel() {
@@ -258,6 +260,7 @@ private fun StoryRoute(app: Fluengo, screens: Screens, course: Course, content: 
             speak = { text, done -> voice.speak(text, course.locale, done) },
             stop = { voice.stop() },
             answer = model::updateAnswer,
+            speakAs = { text, speaker, done -> voice.speak(text, course.locale, done, speaker = speaker) },
         ),
     )
 }
@@ -457,7 +460,8 @@ private fun StorySceneView(
         failed = null
     }
 
-    fun play(key: String, texts: List<String>) {
+    /** Cada par é o texto e quem o diz. */
+    fun play(key: String, texts: List<Pair<String, String>>) {
         halt()
         val mine = run
         playing = key
@@ -468,8 +472,8 @@ private fun StorySceneView(
                 playing = null
                 return
             }
-            val text = texts[index]
-            actions.speak(text) { ok ->
+            val (text, speaker) = texts[index]
+            actions.speakAs(text, speaker) { ok ->
                 if (mine == run) {
                     if (ok && index + 1 < texts.size) {
                         say(index + 1)
@@ -533,7 +537,7 @@ private fun StorySceneView(
         TextButton(
             onClick = {
                 if (playing == sceneKey) stop()
-                else play(sceneKey, scene.lines.map { it.say ?: it.target })
+                else play(sceneKey, scene.lines.map { (it.say ?: it.target) to it.speaker })
             },
             modifier = Modifier.testTag("story-scene-audio"),
         ) {
@@ -596,7 +600,7 @@ private fun StorySceneView(
                 TextButton(
                     onClick = {
                         if (playing == lineKey) stop()
-                        else play(lineKey, listOf(line.say ?: line.target))
+                        else play(lineKey, listOf((line.say ?: line.target) to line.speaker))
                     },
                     modifier = Modifier.testTag("story-listen-$index"),
                 ) {
@@ -651,7 +655,12 @@ private fun StorySceneView(
                 TextButton(
                     onClick = {
                         if (playing == questionKey) stop()
-                        else play(questionKey, listOf(questionText))
+                        else {
+                            // A pergunta repete uma fala da cena: toca com a voz de quem falou.
+                            val line = scene.lines.firstOrNull { it.target == question.target }
+                            val said = if (line == null) questionText to "" else (line.say ?: line.target) to line.speaker
+                            play(questionKey, listOf(said))
+                        }
                     },
                     modifier = Modifier.testTag("story-question-audio"),
                 ) {

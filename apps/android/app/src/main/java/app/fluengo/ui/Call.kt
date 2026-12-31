@@ -228,7 +228,8 @@ internal class CallModel(
     }
 
     override fun speak(text: String, slow: Boolean, started: () -> Unit, done: (Boolean) -> Unit): () -> Unit {
-        voice.speak(text, course?.locale.orEmpty(), done, if (slow) 0.7f else 1f, started)
+        // As respostas da conversa nunca foram gravadas.
+        voice.speak(text, course?.locale.orEmpty(), done, if (slow) 0.7f else 1f, started, recorded = false)
         return voice::stop
     }
 
