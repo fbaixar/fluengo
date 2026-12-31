@@ -32,7 +32,7 @@ async function enter() {
   // Quem tem conta ou abriu o app instalado vai direto estudar.
   if (stored('fluengo.user') || installed) return location.replace('/idiomas');
   // Quem veio de outra página do site já escolheu onde quer estar, mesmo sem armazenamento.
-  if (document.referrer.startsWith(```/```)) return;
+  if (document.referrer.startsWith(`${location.origin}/`)) return;
   let language = stored(languageKey);
   if (!language) {
     try {
