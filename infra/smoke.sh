@@ -76,7 +76,7 @@ curl -fsS "$site/es/como-funciona" | grep -q '<h1>'
 curl -fsS "$site/robots.txt" | grep -q '^Sitemap:'
 [ "$(curl -s -o /dev/null -w '%{http_code}' "$site/es/")" = 301 ]
 [ "$(curl -s -o /dev/null -w '%{http_code}' "$site/como-funciona/")" = 301 ]
-[ "$(curl -s -o /dev/null -w '%{http_code}' "$site/baixar/fluengo.apk")" = 404 ]
+[ "$(curl -s -o /dev/null -w '%{http_code}' "$site/baixar/nao-existe.apk")" = 404 ]
 cat "$work/headers"
 grep -qi "^content-security-policy: default-src 'self'" "$work/headers"
 grep -qi '^x-content-type-options: nosniff' "$work/headers"
