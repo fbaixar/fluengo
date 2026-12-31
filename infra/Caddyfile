@@ -28,6 +28,14 @@
 		-Server
 	}
 
+	# O app Android publicado chama a API na raiz (/courses, /session...), sem o /api. Os pedidos
+	# dele (OkHttp) vao para a API; audio e APK continuam como arquivos.
+	@app {
+		header User-Agent okhttp/*
+		not path /api/* /audio/* /baixar/*
+	}
+	rewrite @app /api{uri}
+
 	# /api/session chega à API como /session. Ela recebe um IP só: o de quem se conectou ou, atrás
 	# de um proxy confiável, o que ele informou. O X-Forwarded-For de estranhos é descartado.
 	handle_path /api/* {

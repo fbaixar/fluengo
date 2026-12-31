@@ -109,6 +109,11 @@ login() {
 [ "$(login https://localhost)" = 401 ]
 [ "$(login https://intruso.example)" = 403 ]
 
+# O app Android chama sem o /api; o navegador, no mesmo endereco, continua recebendo o site.
+curl -fsS -A okhttp/5.0.0 "$site/courses?from=pt-BR" | grep -q '"courses":\[{'
+curl -fsS -A okhttp/5.0.0 "$site/health" | grep -q '"status"'
+curl -fsS "$site/courses" | grep -q '<div id="root">'
+
 step 'API e banco sem porta pública, processos sem root'
 # Cada verificação devolve erro quando acha o problema. (`! comando` não serve: o set -e o ignora.)
 no_bindings() {
