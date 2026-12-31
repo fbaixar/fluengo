@@ -74,7 +74,8 @@ val wireJson = Json {
 }
 
 class Api(
-    private val base: String,
+    /** Endereço do site; os áudios gravados ficam nele, fora de `/api`. */
+    val base: String,
     private val transport: Transport,
     private val language: () -> String,
     private val token: () -> String?,

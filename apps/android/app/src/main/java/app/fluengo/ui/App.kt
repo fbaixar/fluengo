@@ -263,6 +263,7 @@ private fun LessonRoute(
                 model.skip()
             },
             listen = { text, done -> voice.speak(text, course.locale, done) },
+            listenAs = { text, speaker, done -> voice.speak(text, course.locale, done, speaker = speaker) },
             account = account,
             questions = questions,
             report = { stepId ->
@@ -385,7 +386,7 @@ fun FluengoRoot(app: Fluengo, accountExtra: @Composable () -> Unit = {}) {
     val scope = rememberCoroutineScope()
     var online by remember { mutableStateOf(context.isOnline()) }
     var reconnects by remember { mutableIntStateOf(0) }
-    val voice = remember { Voice(context) }
+    val voice = remember { Voice(context, app.api.base) }
     DisposableEffect(voice) { onDispose { voice.shutdown() } }
     LaunchedEffect(Unit) { context.onlineFlow().collect { online = it } }
     LaunchedEffect(online) {

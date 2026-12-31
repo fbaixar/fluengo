@@ -1,8 +1,10 @@
-// Voz (TextToSpeech) e reconhecimento (SpeechRecognizer) do Android, na ordem de idiomas do DESIGN.md.
+// Voz (áudio gravado ou TextToSpeech) e reconhecimento (SpeechRecognizer) do Android, na ordem de
+// idiomas do DESIGN.md.
 package app.fluengo.device
 
 import android.content.Context
 import android.content.Intent
+import android.media.MediaPlayer
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -11,6 +13,8 @@ import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
+import app.fluengo.domain.recordedName
+import java.io.IOException
 import java.util.Locale
 
 /** Idiomas aceitos para o idioma-alvo do curso, do preferido ao último. */
@@ -30,19 +34,33 @@ fun readSpeed(context: Context): Float =
 fun saveSpeed(context: Context, speed: Float) =
     audioPreferences(context).edit().putFloat("speed", speed).apply()
 
-class Voice(context: Context) {
+/** Fala que chegou antes de o motor de voz ficar pronto. */
+private class Pending(val done: (Boolean) -> Unit, val run: () -> Unit)
+
+/** Um arquivo tocando. */
+private class Clip(val player: MediaPlayer, val done: (Boolean) -> Unit) {
+    var watch: Runnable? = null
+}
+
+/** Prazo sem avançar até desistir de um arquivo, igual ao do site. */
+private const val STALL_MS = 6000L
+
+/** `audioBase` é o endereço do site, onde estão os áudios gravados. */
+class Voice(context: Context, private val audioBase: String? = null) {
+    private var clip: Clip? = null
     private val app = context.applicationContext
     private val main = Handler(Looper.getMainLooper())
     private var ready: Boolean? = null
-    private var waiting: (() -> Unit)? = null
+    private var waiting: Pending? = null
     private var current: Utterance? = null
     private var count = 0
 
     private val engine: TextToSpeech = TextToSpeech(context.applicationContext) { status ->
         main.post {
             ready = status == TextToSpeech.SUCCESS
-            waiting?.invoke()
+            val pending = waiting
             waiting = null
+            pending?.run?.invoke()
         }
     }
 
@@ -81,10 +99,90 @@ class Voice(context: Context) {
             engine.setLanguage(base) >= TextToSpeech.LANG_AVAILABLE
     }
 
-    /** `done(false)` quando o aparelho não consegue falar no idioma. */
-    fun speak(text: String, target: String, done: (Boolean) -> Unit, rate: Float = 1f, started: () -> Unit = {}) {
+    /**
+     * `done(false)` quando não há como falar. Só o curso de português tem áudio gravado por
+     * enquanto; o que faltar sai na voz do aparelho. `recorded = false` para texto nunca gravado.
+     */
+    fun speak(
+        text: String,
+        target: String,
+        done: (Boolean) -> Unit,
+        rate: Float = 1f,
+        started: () -> Unit = {},
+        speaker: String = "",
+        recorded: Boolean = true,
+    ) {
+        val base = audioBase
+        if (!recorded || target != "pt-BR" || base == null) return speakDevice(text, target, done, rate, started)
+        stop()
+        val url = "$base/audio/$target/${recordedName(text, speaker)}"
+        play(url, rate * readSpeed(app), done, started) { speakDevice(text, target, done, rate, started) }
+    }
+
+    private fun release(running: Clip) {
+        running.watch?.let(main::removeCallbacks)
+        running.player.release()
+    }
+
+    private fun play(url: String, rate: Float, done: (Boolean) -> Unit, started: () -> Unit, missing: () -> Unit) {
+        val player = MediaPlayer()
+        val running = Clip(player, done)
+        clip = running
+        var prepared = false
+        var position = -1
+        fun end(then: () -> Unit) {
+            if (clip !== running) return
+            clip = null
+            release(running)
+            then()
+        }
+        // Arquivo travado não avisa nada. Quem já ouviu um pedaço não ouve a frase de novo.
+        val watch = object : Runnable {
+            override fun run() {
+                if (clip !== running) return
+                if (prepared && player.currentPosition != position) {
+                    position = player.currentPosition
+                    main.postDelayed(this, STALL_MS)
+                } else {
+                    // Só conta como ouvido o que chegou a avançar.
+                    end { if (position > 0) done(true) else missing() }
+                }
+            }
+        }
+        running.watch = watch
+        player.setOnPreparedListener {
+            if (clip === running) {
+                // Aparelho que recusa mudar a velocidade toca na normal.
+                runCatching { player.playbackParams = player.playbackParams.setSpeed(rate) }
+                player.start()
+                prepared = true
+                started()
+            }
+        }
+        player.setOnCompletionListener { end { done(true) } }
+        player.setOnErrorListener { _, _, _ ->
+            // Quem ja ouviu um pedaco nao ouve a frase de novo. A posicao e lida antes de liberar.
+            val played = position > 0 || prepared && runCatching { player.currentPosition }.getOrDefault(0) > 0
+            end { if (played) done(false) else missing() }
+            true
+        }
+        main.postDelayed(watch, STALL_MS)
+        try {
+            player.setDataSource(url)
+            player.prepareAsync()
+        } catch (e: IOException) {
+            end(missing)
+        } catch (e: IllegalArgumentException) {
+            end(missing)
+        }
+    }
+
+    private fun speakDevice(text: String, target: String, done: (Boolean) -> Unit, rate: Float, started: () -> Unit) {
         when (ready) {
-            null -> waiting = { speak(text, target, done, rate, started) }
+            null -> {
+                stop()
+                waiting = Pending(done) { speakDevice(text, target, done, rate, started) }
+            }
             false -> done(false)
             true -> {
                 stop()
@@ -99,11 +197,17 @@ class Voice(context: Context) {
     }
 
     fun stop() {
+        val pending = waiting
         waiting = null
         val running = current
         current = null
+        val playing = clip
+        clip = null
+        playing?.let(::release)
         if (ready == true) engine.stop()
         running?.done?.invoke(true)
+        playing?.done?.invoke(true)
+        pending?.done?.invoke(true)
     }
 
     fun shutdown() {

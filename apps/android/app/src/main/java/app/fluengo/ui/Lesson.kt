@@ -103,6 +103,8 @@ class LessonActions(
     val questions: () -> Unit = {},
     /** Leva o passo em que a pessoa está; `null` no fim da lição. */
     val report: (String?) -> Unit = {},
+    /** Como `listen`, dizendo qual personagem fala: cada um tem a própria voz gravada. */
+    val listenAs: (String, String, (Boolean) -> Unit) -> Unit = { text, _, done -> listen(text, done) },
 )
 
 @Composable
@@ -388,8 +390,7 @@ private fun StepPage(
                             stringResource(R.string.listen_speaker, line.speaker),
                             line.target,
                             language,
-                            actions.listen,
-                        )
+                        ) { text, done -> actions.listenAs(text, line.speaker, done) }
                     }
                 }
             }
