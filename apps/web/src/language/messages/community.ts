@@ -167,4 +167,92 @@ const es: typeof pt = {
   lembreteDescricao: 'Recordatorio diario para hacer una lección en Fluengo.',
   lembreteAlarme: '¡Hora de practicar en Fluengo!',
 };
+export const en: typeof pt = {
+  ranking: 'Leaderboard',
+  carregando: 'Loading…',
+  tentarDeNovo: 'Try again',
+  alguemDoFluengo: 'Someone from Fluengo',
+  voce: 'You',
+  lugar: (n: number) => `Rank ${formatValue(n)}`,
+  posicao: (n: number) => `#${formatValue(n)}`,
+  xp: (n: number) => `${formatValue(n)} XP`,
+  idioma: { en: 'English', es: 'Spanish', pt: 'Portuguese' },
+  idiomasDoRanking: 'Leaderboard language',
+  semana: 'Week',
+  estaSemana: 'This week',
+  semanaPassada: 'Last week',
+  semanaNumero: (n: number) => `Week ${formatValue(n)}`,
+  semanaEncerrada: 'Week over.',
+  viraEm: (tempo: string) => `The week resets in ${tempo}.`,
+  tempoRestante: (dias: number, horas: number, minutos: number) => {
+    const partes: string[] = [];
+    if (dias > 0) partes.push(`${formatValue(dias)} ${dias === 1 ? 'day' : 'days'}`);
+    if (horas > 0) partes.push(`${formatValue(horas)} ${horas === 1 ? 'hour' : 'hours'}`);
+    if (minutos > 0 || partes.length === 0)
+      partes.push(
+        `${formatValue(Math.max(1, minutos))} ${Math.max(1, minutos) === 1 ? 'minute' : 'minutes'}`,
+      );
+    return partes.reduce(
+      (acc, part, i) =>
+        i === 0 ? part : i === partes.length - 1 ? `${acc} and ${part}` : `${acc}, ${part}`,
+      '',
+    );
+  },
+  listaDoRanking: (idioma: string) => `${idioma} leaderboard`,
+  suaPosicao: 'Your rank',
+  fazerLicao: 'Do a lesson',
+  listaVazia: 'Nobody has scored this week yet. Do a lesson and show up here!',
+  listaVaziaEncerrada: 'Nobody scored last week.',
+  conviteTitulo: 'Want to appear on the leaderboard?',
+  conviteTexto:
+    "People who join appear on the leaderboard and in questions with their Flui's name, public ID FL-…, chosen country, and badges. Your email and real name never appear. You can turn this off anytime.",
+  conviteBotao: 'I want to appear on the leaderboard',
+  entrandoNoRanking: 'Joining the leaderboard…',
+  agoraNoRanking: 'Done! You now appear on the leaderboard.',
+  erroNoRanking: "Couldn't join the leaderboard right now. Try again.",
+  naoDeuParaCarregarRanking: "Couldn't load the leaderboard right now.",
+  sessaoVencida: 'Your session ended. Log in to continue.',
+  entrarDeNovo: 'Log in again',
+  mudancaNaoSalva: "You have a change that hasn't been saved yet.",
+  semContaTitulo: 'Log in to see the leaderboard',
+  semContaTexto:
+    'The leaderboard is for people with a Fluengo account. Log in or create an account to join.',
+  entrar: 'Log in',
+  criarConta: 'Create account',
+  paisOpcional: 'Country (optional)',
+  prefiroNaoDizer: 'I prefer not to say',
+  queroAparecer: 'I want to appear on the leaderboard and in questions',
+  oQueOsOutrosVeem:
+    "Others see your Flui's name, your public ID FL-…, the country you choose, and your badges. Your email and real name never appear.",
+  comunidade: 'Community',
+  apareceNoRanking: 'You appear on the leaderboard and in questions.',
+  naoApareceNoRanking: "You don't appear on the leaderboard or in questions yet.",
+  suaIdentidade: 'Your community identity',
+  ajudasFeitas: (n: number) =>
+    `You've already helped ${formatValue(n)} ${plural(n, 'time', 'times')}.`,
+  proximaAjuda: (xp: number) => `The next help is worth up to ${formatValue(xp)} XP.`,
+  meusSelos: 'Your badges',
+  semSelos: 'No badges yet. They arrive when the week closes.',
+  salvarEscolha: 'Save choice',
+  salvando: 'Saving…',
+  escolhaSalva: 'Choice saved.',
+  naoDeuParaSalvarComunidade: "Couldn't save right now. Try again.",
+  naoDeuParaCarregarComunidade: "Couldn't load your community right now.",
+  salvandoComunidade: 'Saving your community choice…',
+  comunidadeSalva: 'Your community choice has been saved.',
+  comunidadeNaoSalva:
+    "Your account was created, but we couldn't save your community choice right now. You can try again in Profile.",
+  lembreteTitulo: 'Daily reminder',
+  lembreteTexto:
+    'Get a daily reminder at the time you choose to practice on Fluengo. The file works with your phone or computer calendar.',
+  horario: 'Reminder time',
+  porNaAgenda: 'Add to my calendar',
+  lembreteArquivo: 'fluengo-reminder.ics',
+  lembreteBaixado: 'Calendar file downloaded. Open it to add the reminder to your calendar.',
+  lembreteErro: "Couldn't prepare the file. Try again.",
+  horarioInvalido: 'Choose a time.',
+  lembreteResumo: 'Practice languages on Fluengo',
+  lembreteDescricao: 'Daily reminder to do a lesson on Fluengo.',
+  lembreteAlarme: 'Time to practice on Fluengo!',
+};
 export const copy = () => (uiLocale() === 'es-CO' ? es : pt);

@@ -1,5 +1,6 @@
 import { uiLocale, formatValue, plural } from '../locale.ts';
 const registros = (n: number) => `${formatValue(n)} ${plural(n, 'registro', 'registros')}`;
+const registrosEn = (n: number) => `${formatValue(n)} ${plural(n, 'record', 'records')}`;
 const pt = {
   carregando: 'Carregando…',
   trocarSenha: 'Trocar senha',
@@ -160,5 +161,83 @@ const es: typeof pt = {
   idiomas: 'Idiomas',
   licao: 'Lección',
   historia: 'Historia',
+};
+export const en: typeof pt = {
+  carregando: 'Loading…',
+  trocarSenha: 'Change password',
+  excluirConta: 'Delete account',
+  baixarMeusDados: 'Download my data',
+  entrar: 'Log in',
+  criarConta: 'Create account',
+  recuperarSenha: 'Reset password',
+  continuar: 'Continue',
+  sair: 'Log out',
+  escolhaONomeDoFlui: "Choose Flui's name",
+  salvarNome: 'Save name',
+  loja: 'Shop',
+  trilha: 'Path',
+  tentarDeNovo: 'Try again',
+  ligarPares: 'Match pairs',
+  praticar: 'Practice',
+  revisaoDoDia: "Today's review",
+  testeDeNivel: 'Level test',
+  perfil: 'Profile',
+  tentarEnviarDeNovo: 'Try sending again',
+  historias: 'Stories',
+  ranking: 'Leaderboard',
+  oi: 'Hi!',
+  interagirComOFlui: 'Interact with Flui',
+  naoDeuParaSalvarAgoraVoce: "Couldn't save right now. You can choose the name in the Nest.",
+  oOvoAbriu: 'The egg hatched!',
+  seuFluiCresceu: 'Your Flui grew!',
+  esteFilhoteESeu: 'This hatchling is yours.',
+  agoraE: (v0: string | number) => `Now it's ${formatValue(v0)}.`,
+  pular: 'Skip',
+  soEfeitosEVibracao: 'Effects and vibration only',
+  efeitos: 'Effects',
+  usarTemaClaro: 'Use light theme',
+  usarTemaEscuro: 'Use dark theme',
+  aindaSemConexaoTenteDeNovo: "Still offline. Try again when you're back online.",
+  semResposta: 'no answer',
+  pularParaOConteudo: 'Skip to content',
+  fluengo: 'Fluengo',
+  principal: 'Home',
+  ninho: 'Nest',
+  preparando: 'Getting ready…',
+  pausarAnimacoes: 'Pause animations',
+  jaEstamosChegando: "We're almost there!",
+  cancelar: 'Cancel',
+  voceEstaSemConexao: "You're offline",
+  confiraAInternetVamosTentarDe: "Check your internet connection. We'll try again when it's back.",
+  paginaNaoEncontrada: 'Page not found',
+  esseEnderecoNaoExisteOuSaiu: "This address doesn't exist or is no longer available.",
+  naoDeuParaAbrir: "Couldn't open the page",
+  oServidorNaoRespondeuVamosTentar: "The server didn't respond. Want to try again?",
+  aRespostaVeioDiferenteDoEsperado:
+    'The response was different from what we expected. Want to try again?',
+  voltarAoInicio: 'Back to home',
+  aContaDesteNavegadorMudouOu: (n: number) =>
+    `The account on this browser changed or the session ended. ${registrosEn(n)} ${n === 1 ? 'is' : 'are'} still waiting to be sent, saved on this device.`,
+  semConexaoFaltaEnviarGuardadoNeste: (n: number) =>
+    `You're offline. ${registrosEn(n)} ${n === 1 ? 'is' : 'are'} still waiting to be sent, saved on this device.`,
+  naoDeuParaEnviarAgoraFalta: (n: number) =>
+    `Couldn't send right now. ${registrosEn(n)} ${n === 1 ? 'is' : 'are'} still waiting to be sent.`,
+  enviando: (n: number) => `Sending ${registrosEn(n)}…`,
+  esperandoEnvio: (n: number) => `${registrosEn(n)} waiting to be sent.`,
+  oAparelhoNaoDeixouGuardarO:
+    "The device wouldn't let us save. Anything not yet sent will be lost if you close the page.",
+  oNavegadorNaoGuardaOCookie:
+    "This browser isn't saving the Fluengo cookie, so your progress isn't being saved. Lessons work, but what you do may be lost when you close the page. Allow cookies for this site and reload.",
+  registrosParados: (n: number) =>
+    n === 1
+      ? "1 old record from this browser couldn't be sent. It's still saved here."
+      : `${formatValue(n)} old records from this browser couldn't be sent. They're still saved here.`,
+  registros: registrosEn,
+  contaRecusou: (n: number) => `The account rejected ${registrosEn(n)}.`,
+  servidorRecusou: (n: number) => `The server rejected ${registrosEn(n)}.`,
+  entrarDeNovo: 'Log in again',
+  idiomas: 'Languages',
+  licao: 'Lesson',
+  historia: 'Story',
 };
 export const copy = () => (uiLocale() === 'es-CO' ? es : pt);

@@ -127,4 +127,67 @@ const es: typeof pt = {
   faltamSoConquistasParaCompletarAs: (v0: string | number) =>
     `Solo te faltan 2 logros para completar los ${formatValue(v0)}.`,
 };
+export const en: typeof pt = {
+  dia: 'day',
+  dias: 'days',
+  criarConta: 'Create account',
+  preA: 'Pre-A1',
+  de: 'of',
+  conta: 'Account',
+  diaDeEstudo: 'study day',
+  diasDeEstudo: 'study days',
+  licao: 'lesson',
+  licoes: 'lessons',
+  seuProgresso: 'Your progress',
+  aindaNaoHaProgressoNesteCurso: 'There is no progress in this course yet.',
+  metaDaSemanaConcluida: (v0: string | number, v1: string | number) =>
+    `Weekly goal met · ${formatValue(v0)} ${formatValue(v1)}`,
+  deNestaSemana: (v0: string | number, v1: string | number, v2: string | number) =>
+    `${formatValue(v0)} of ${formatValue(v1)} ${formatValue(v2)} this week`,
+  voceEstaComoVisitanteSeQuiser:
+    "You're browsing as a guest. If you want, create an account to take your progress with you.",
+  tituloDiasDeEstudo: 'Study days',
+  soAumentamCadaDiaContaUma: 'They only go up. Each day counts once.',
+  diasDeEstudoSoAumentamCada: (v0: string | number) =>
+    `Study days: ${formatValue(v0)}. They only go up. Each day counts once.`,
+  xpNesteCurso: 'XP in this course',
+  naoSeGasta: "It doesn't get spent.",
+  xpNesteCursoNaoSeGasta: (v0: string | number) =>
+    `XP in this course: ${formatValue(v0)}. It doesn't get spent.`,
+  sementes: 'Seeds',
+  cuidarDoFlui: 'To take care of Flui.',
+  sementesParaCuidarDoFlui: (v0: string | number) =>
+    `Seeds: ${formatValue(v0)}. To take care of Flui.`,
+  progressoConquista: (title: string, current: number, target: number) =>
+    `${title}: ${formatValue(current)} of ${formatValue(target)}`,
+  metaSemanal: 'Weekly goal',
+  diasDeEstudoNestaSemana: 'Study days this week',
+  escolhaDeADiasORitmo: 'Choose 1 to 7 days. You set the pace.',
+  diasDeEstudoPorSemana: 'Study days per week',
+  porSemana: (v0: string | number, v1: string | number) =>
+    `${formatValue(v0)} ${formatValue(v1)} per week`,
+  salvarMeta: 'Save goal',
+  salvandoMeta: 'Saving goal…',
+  metaSalva: 'Goal saved.',
+  naoDeuParaSalvarAMeta: "Couldn't save the goal right now. Try again.",
+  niveis: 'Levels',
+  voceConcluiuTodosOsNiveisDeste: 'You completed all the levels in this course.',
+  semLicoes: 'No lessons',
+  concluido: '✓ Complete',
+  nivelAtual: 'Current level',
+  emAndamento: 'In progress',
+  naoIniciado: 'Not started',
+  deConcluidas: (
+    v0: string | number,
+    v1: string | number,
+    v2: string | number,
+    v3: string | number,
+  ) => `${formatValue(v0)}: ${formatValue(v1)} of ${formatValue(v2)} ${formatValue(v3)} completed`,
+  proximasConquistas: 'Upcoming achievements',
+  todasConquistas: (n: number) => `You've earned all ${formatValue(n)} available achievements.`,
+  faltaSoConquistaParaCompletarAs: (v0: string | number) =>
+    `You're just 1 achievement away from completing all ${formatValue(v0)}.`,
+  faltamSoConquistasParaCompletarAs: (v0: string | number) =>
+    `You're just 2 achievements away from completing all ${formatValue(v0)}.`,
+};
 export const copy = () => (uiLocale() === 'es-CO' ? es : pt);

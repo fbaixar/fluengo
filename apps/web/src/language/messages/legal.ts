@@ -28,4 +28,18 @@ const es: typeof pt = {
   novidades: 'Novedades por correo',
   naoCarregouNovidades: 'No se pudo cargar esta elección.',
 };
+export const en: typeof pt = {
+  privacidade: 'Privacy Policy',
+  termos: 'Terms of Use',
+  emPreparacao: 'This text is being prepared and will be published here.',
+  aoContinuar: 'By continuing, you confirm that you are 18 or older, accept the',
+  eLeu: 'and have read the',
+  autoriza: '',
+  tenho18: 'I am 18 or older',
+  marque18: 'To create an account, confirm that you are 18 or older.',
+  queroNovidades:
+    'I want to receive news and offers from Fluengo by email (optional). Sending uses a company in the United States, where my data goes. I can uncheck this in Profile.',
+  novidades: 'News by email',
+  naoCarregouNovidades: "Couldn't load this choice.",
+};
 export const copy = () => (uiLocale() === 'es-CO' ? es : pt);

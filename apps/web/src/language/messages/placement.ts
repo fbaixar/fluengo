@@ -57,4 +57,34 @@ const es: typeof pt = {
   comecarPorAqui: 'Empezar aquí',
   escolherOutroPonto: 'Elegir otro punto',
 };
+export const en: typeof pt = {
+  continuar: 'Continue',
+  algoDeuErradoDoNossoLado: 'Something went wrong on our end. Try again.',
+  tentarDeNovo: 'Try again',
+  testeDeNivel: 'Level test',
+  semConexaoQuandoAInternetVoltar: "You're offline. Try again when the internet is back.",
+  muitasTentativasSeguidasEspereAlgunsMinutos:
+    'Too many attempts in a row. Wait a few minutes and try again.',
+  estaTentativaVenceuRecomeceERapidinho:
+    'This attempt expired. Start over, it only takes a minute.',
+  oTesteNaoEstaDisponivelAgora: "The test isn't available right now. You can start without it.",
+  recomecarOTeste: 'Restart the test',
+  enviarDeNovo: 'Send again',
+  introducao: (value: number) =>
+    `It's optional: you can skip it and start from the beginning. There are up to ${formatValue(value)} questions, one at a time, to suggest where to start. It doesn't count toward a grade.`,
+  preparandoOTeste: 'Preparing the test…',
+  fazerOTeste: 'Take the test',
+  pularEComecarDoInicio: 'Skip and start from the beginning',
+  pularOTeste: 'Skip the test',
+  pergunta: 'Question',
+  deAte: 'of',
+  naoSei: "I don't know",
+  escolhaUmaAlternativaOuToqueEm: "Choose an option or tap “I don't know”.",
+  enviando: 'Sending…',
+  sugestaoDeComeco: 'Suggested starting point',
+  nivel: 'Level',
+  eSoUmaSugestaoVocePode: "It's just a suggestion. You can start wherever you like.",
+  comecarPorAqui: 'Start here',
+  escolherOutroPonto: 'Choose another point',
+};
 export const copy = () => (uiLocale() === 'es-CO' ? es : pt);

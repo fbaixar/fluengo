@@ -42,4 +42,26 @@ const es: typeof pt = {
   voltarHistorias: 'Volver a las historias',
   voltarPraticar: 'Volver a practicar',
 };
+export const en: typeof pt = {
+  conviteGratis: 'Create a free account',
+  beneficio: 'Save your progress and keep going after the 2 free lessons.',
+  fecharConvite: 'Close invitation',
+  licaoTitulo: 'Create your account to continue',
+  licaoTexto:
+    'The first two lessons in each language are free. With a free account you can follow the path, and what you have already done comes with you.',
+  historiaTitulo: 'Create your account to read',
+  historiaTexto:
+    'Stories are for people with an account. It is free, and what you have already done comes with you.',
+  revisaoTitulo: 'Create your account to review',
+  revisaoTexto:
+    'With a free account, Flui reminds you of words at just the right time. What you have already done comes with you.',
+  conversaTitulo: 'Create your account to talk',
+  conversaTexto:
+    'Talking with Flui is for people with an account. It is free, and what you have already done comes with you.',
+  criarConta: 'Create a free account',
+  jaTenho: 'I already have an account',
+  voltarTrilha: 'Back to the path',
+  voltarHistorias: 'Back to stories',
+  voltarPraticar: 'Back to practice',
+};
 export const copy = () => (uiLocale() === 'es-CO' ? es : pt);

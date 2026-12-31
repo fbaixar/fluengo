@@ -53,4 +53,31 @@ const es: typeof pt = {
   jogarDeNovo: 'Jugar de nuevo',
   proximaRodada: 'Siguiente ronda',
 };
+export const en: typeof pt = {
+  parCertoE: (v0: string | number, v1: string | number) =>
+    `Nice match! “${formatValue(v0)}” means “${formatValue(v1)}”.`,
+  aindaNaoTenteDeNovo: 'Not yet. Try again.',
+  aindaFaltamPalavras: 'Still missing words',
+  rodadaMinima: (n: number) =>
+    `For a round of ${formatValue(n)} pairs, you need ${formatValue(n)} words with different translations.`,
+  faltam: (have: number, need: number) =>
+    `You have ${formatValue(have)} ${plural(have, 'different translation', 'different translations')} and you need ${formatValue(need)}.`,
+  facaUmaLicaoParaAprenderMais: 'Do a lesson to learn more words, then come back to play.',
+  sugestaoDeLicao: 'Suggested lesson:',
+  irParaALicao: 'Go to the lesson',
+  ligueAsPalavras: 'Match the words',
+  rodada: 'Round',
+  de: 'of',
+  praticaLivre: 'Free practice',
+  paresDaRodada: 'Round pairs',
+  toqueOuUseOTecladoEscolha:
+    'Tap or use the keyboard: pick one word from each column to match the pairs.',
+  em: 'In',
+  voceCompletouOJogo: 'You completed the game!',
+  rodadaCompleta: 'Round complete!',
+  queTalJogarDeNovoPara: 'How about playing again to lock in the words?',
+  muitoBemVamosParaAProxima: "Great job! Let's go to the next round.",
+  jogarDeNovo: 'Play again',
+  proximaRodada: 'Next round',
+};
 export const copy = () => (uiLocale() === 'es-CO' ? es : pt);

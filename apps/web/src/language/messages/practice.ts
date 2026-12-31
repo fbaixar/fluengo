@@ -41,4 +41,24 @@ const es: typeof pt = {
   vencendo: (n: number) =>
     `${formatValue(n)} ${plural(n, 'repaso pendiente', 'repasos pendientes')}`,
 };
+export const en: typeof pt = {
+  mensagemInicial: 'Hi! Choose a place in the forest to practice.',
+  revisaoTitulo: "Today's review",
+  revisaoTexto: 'Remember words at just the right time.',
+  revisaoFoco: 'Shall we review what you have already learned?',
+  revisaoToque: 'Nice! Reviewing means remembering at the right time.',
+  paresTitulo: 'Match pairs',
+  paresTexto: 'A game with what you have already studied.',
+  paresFoco: 'How about matching the words that go together?',
+  paresToque: "Let's play!",
+  nivelTitulo: 'Level test',
+  nivelTexto: 'Optional, to help you choose where to start.',
+  nivelFoco: 'Want to find out where to start?',
+  nivelToque: 'Ready to find out your level?',
+  conversaFoco: 'Shall we have a quick chat?',
+  conversaToque: "Let's talk!",
+  cenaRotulo: 'Practice clearing in the forest',
+  lugaresRotulo: 'Places to practice',
+  vencendo: (n: number) => `${formatValue(n)} ${plural(n, 'review due', 'reviews due')}`,
+};
 export const copy = () => (uiLocale() === 'es-CO' ? es : pt);

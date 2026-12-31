@@ -13,4 +13,11 @@ const es: typeof pt = {
   aRespostaAindaNaoFoiAceita: 'Aún no se ha aceptado la respuesta.',
   travaEntreAbas: 'No pudimos reservar el turno entre pestañas.',
 };
+export const en: typeof pt = {
+  semArmazenamento: 'no storage',
+  oAparelhoNaoDeixouGuardar: "The device didn't allow saving.",
+  aContaDesteNavegadorMudou: 'The account on this browser changed.',
+  aRespostaAindaNaoFoiAceita: "The answer hasn't been accepted yet.",
+  travaEntreAbas: "Couldn't reserve the cross-tab lock.",
+};
 export const copy = () => (uiLocale() === 'es-CO' ? es : pt);

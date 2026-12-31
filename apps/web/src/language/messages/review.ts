@@ -108,4 +108,57 @@ const es: typeof pt = {
   comecaComETem: (v0: string | number, v1: string | number) =>
     `Empieza con “${formatValue(v0)}” y tiene ${formatValue(v1)}.`,
 };
+export const en: typeof pt = {
+  enviando: 'Sending...',
+  continuar: 'Continue',
+  de: 'of',
+  tentarDeNovo: 'Try again',
+  digiteUmaResposta: 'Type an answer.',
+  conferir: 'Check',
+  revisaoDoDia: "Today's review",
+  acerto: 'Correct!',
+  quase: 'Almost!',
+  significa: (v0: string | number, v1: string | number) =>
+    `“${formatValue(v0)}” means “${formatValue(v1)}”.`,
+  soFaltouOAcentoSignifica: (v0: string | number, v1: string | number, v2: string | number) =>
+    `You just missed the accent: “${formatValue(v0)}”. “${formatValue(v1)}” means “${formatValue(v2)}”.`,
+  aindaNao: 'Not yet',
+  aRespostaCertaESignifica: (v0: string | number, v1: string | number, v2: string | number) =>
+    `The correct answer is “${formatValue(v0)}”. “${formatValue(v1)}” means “${formatValue(v2)}”.`,
+  suaRespostaEstaGuardadaParaEnviar: 'Your answer is saved to send later.',
+  naoFoiPossivelSalvarSuaResposta:
+    "Couldn't save your answer on this device. Try again when the connection is back.",
+  naoDeuParaEnviarAgoraSua: "Couldn't send right now. Your answer is saved.",
+  naoDeuParaEnviarNemSalvar: "Couldn't send or save your answer on this device. Try again.",
+  voceEstaSemConexaoPodeResponder: "You're offline. You can answer and try sending later.",
+  nadaParaRevisarHoje: 'Nothing to review today',
+  respostasAguardandoEnvio: 'Answers waiting to be sent',
+  voceEstaEmDiaVolteAmanha:
+    "You're all caught up. Come back tomorrow or do a lesson to keep practicing.",
+  respostaAguardandoEnvio: '1 answer waiting to be sent.',
+  totalPendente: (v0: string | number) => `${formatValue(v0)} answers waiting to be sent.`,
+  enviandoSuaResposta: 'Sending your answer...',
+  voltar: 'Back',
+  revisaoConcluida: 'Review complete',
+  voceRevisou: (n: number) => `You reviewed ${formatValue(n)} ${plural(n, 'word', 'words')}.`,
+  letras: (n: number) => `${formatValue(n)} ${plural(n, 'letter', 'letters')}`,
+  acertos: 'Correct:',
+  paraRever: 'To review again:',
+  xpRecebido: 'XP received:',
+  semConexaoParteDasRespostasNao: "You're offline. Some answers weren't saved on this device.",
+  semConexaoElasSeraoEnviadasQuando: "You're offline. They'll be sent when the connection is back.",
+  tentarEnviarDeNovo: 'Try sending again',
+  comoSeDiz: 'How do you say',
+  progressoDaRevisao: 'Review progress',
+  escrevaEm: 'Write in',
+  suaRespostaEm: 'Your answer in',
+  dica: 'Hint',
+  suaResposta: 'Your answer: “',
+  preparandoSuaResposta: 'Preparing your answer...',
+  respostaEnviada: 'Answer sent.',
+  palavrasE: (v0: string | number, v1: string | number) =>
+    `${formatValue(v0)} words and ${formatValue(v1)}`,
+  comecaComETem: (v0: string | number, v1: string | number) =>
+    `Starts with “${formatValue(v0)}” and has ${formatValue(v1)}.`,
+};
 export const copy = () => (uiLocale() === 'es-CO' ? es : pt);

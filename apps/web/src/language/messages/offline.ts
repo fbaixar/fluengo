@@ -7,4 +7,8 @@ const es: typeof pt = {
   novaVersaoDisponivel: 'Hay una nueva versión.',
   atualizarAgora: 'Actualizar ahora',
 };
+export const en: typeof pt = {
+  novaVersaoDisponivel: 'A new version is available.',
+  atualizarAgora: 'Update now',
+};
 export const copy = () => (uiLocale() === 'es-CO' ? es : pt);
