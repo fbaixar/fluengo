@@ -528,6 +528,8 @@ const courseLanguages: Record<CourseId, LanguageCode> = {
   'es-CO': 'es',
   'en-es': 'en',
   'pt-BR': 'pt',
+  'es-en': 'es',
+  'pt-en': 'pt',
 };
 
 const languages: Record<LanguageCode, Language> = {

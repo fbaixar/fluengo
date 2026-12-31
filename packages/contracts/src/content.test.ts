@@ -76,10 +76,12 @@ describe('contratos de conteúdo', () => {
     ['es-CO', 'pt-BR', 'es-CO'],
     ['en-es', 'es-CO', 'en-US'],
     ['pt-BR', 'es-CO', 'pt-BR'],
+    ['es-en', 'en-US', 'es-CO'],
+    ['pt-en', 'en-US', 'pt-BR'],
   ] as const;
   it('define os quatro ids e os dois idiomas do aluno', () => {
-    expect(courseIdSchema.options).toEqual(['en', 'es-CO', 'en-es', 'pt-BR']);
-    expect(learnerLocaleSchema.options).toEqual(['pt-BR', 'es-CO']);
+    expect(courseIdSchema.options).toEqual(['en', 'es-CO', 'en-es', 'pt-BR', 'es-en', 'pt-en']);
+    expect(learnerLocaleSchema.options).toEqual(['pt-BR', 'es-CO', 'en-US']);
   });
 
   it('define os níveis até C1 sem avançar para C2', () => {

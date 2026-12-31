@@ -44,7 +44,7 @@ export async function detectLanguage(): Promise<LearnerLocale | null> {
   try {
     const response = await fetch('/api/locale');
     const body = (await response.json()) as { locale?: unknown };
-    return isLearnerLocale(body.locale) ? body.locale : null;
+    return isLearnerLocale(body.locale) && body.locale !== 'en-US' ? body.locale : null;
   } catch {
     return null;
   }

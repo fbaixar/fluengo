@@ -14,6 +14,7 @@ const otherOf = (locale: LearnerLocale): LearnerLocale => (locale === 'pt-BR' ? 
 const languageName: Record<LearnerLocale, string> = {
   'pt-BR': 'Português',
   'es-CO': 'Español',
+  'en-US': 'English',
 };
 
 const text = {
@@ -41,7 +42,7 @@ export function LanguageSwitch({ current, onChange }: LanguageSwitchProps) {
   const [confirming, setConfirming] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const confirmRef = useRef<HTMLButtonElement>(null);
-  const t = text[current];
+  const t = text[current === 'en-US' ? 'pt-BR' : current];
   const next = otherOf(current);
 
   useEffect(() => {

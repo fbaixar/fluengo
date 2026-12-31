@@ -49,7 +49,11 @@ const entry = <T>(body: T, hash = sha256(JSON.stringify(body))): Entry<T> => ({
 
 /** As regras são as do `content:check`; aqui só se lê o que passou por elas. */
 function assertValid(root: string) {
-  const { errors } = checkContent(root);
+  const report = checkContent(root);
+  const errors =
+    process.env.FLUENGO_ENGLISH === '1'
+      ? report.errors
+      : report.errors.filter(({ file }) => !/^(es-en|pt-en)\//.test(file));
   if (errors.length === 0) return;
   const lines = errors
     .slice(0, 20)
@@ -77,6 +81,7 @@ export function loadCatalog(root: string): Catalog {
   const banks = new Map<string, { bank: PlacementBank; version: string }>();
 
   for (const file of paths) {
+    if (process.env.FLUENGO_ENGLISH !== '1' && /^(es-en|pt-en)\//.test(file)) continue;
     const name = file.slice(file.lastIndexOf('/') + 1);
     if (name === 'course.json') {
       const course = load(root, file, courseSchema);
@@ -149,10 +154,12 @@ export function loadCatalog(root: string): Catalog {
 
   const all = entry({ courses: [...courses.values()] });
   const byLearner = new Map<LearnerLocale, Entry<{ courses: Course[] }>>(
-    learnerLocaleSchema.options.map((from) => [
-      from,
-      entry({ courses: all.body.courses.filter((course) => course.from === from) }),
-    ]),
+    learnerLocaleSchema.options
+      .filter((from) => from !== 'en-US' || process.env.FLUENGO_ENGLISH === '1')
+      .map((from) => [
+        from,
+        entry({ courses: all.body.courses.filter((course) => course.from === from) }),
+      ]),
   );
   return {
     courses: (from = 'pt-BR') => byLearner.get(from)!,

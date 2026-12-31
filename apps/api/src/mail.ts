@@ -152,5 +152,5 @@ If you didn't request it, you can ignore this email: your password stays the sam
 };
 
 export function messagesFor(locale: LearnerLocale = 'pt-BR') {
-  return locale === 'es-CO' ? spanish : messages;
+  return locale === 'en-US' ? messagesEn : locale === 'es-CO' ? spanish : messages;
 }

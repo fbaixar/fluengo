@@ -32,7 +32,7 @@ export const nameMessagesEn: Record<NameProblem, string> = {
 export const fluiNameFallbackEn = 'My';
 
 export function nameMessage(reason: NameProblem, locale: LearnerLocale) {
-  return (locale === 'es-CO' ? spanish : messages)[reason];
+  return (locale === 'en-US' ? nameMessagesEn : locale === 'es-CO' ? spanish : messages)[reason];
 }
 
 // Lista curta e local. Compara palavras inteiras, nunca trechos ("Cunha" e "Dickson" passam).
@@ -107,7 +107,7 @@ export function fluiDisplayName(
   name: string | null | undefined,
   locale: LearnerLocale = 'pt-BR',
 ): string {
-  return `${name ?? (locale === 'es-CO' ? 'Mi' : learningConfig.name.fallback)}-Flui`;
+  return `${name ?? (locale === 'en-US' ? fluiNameFallbackEn : locale === 'es-CO' ? 'Mi' : learningConfig.name.fallback)}-Flui`;
 }
 
 /** Sugestão a partir do nome da conta. A pessoa precisa confirmar: nada é preenchido sozinho. */

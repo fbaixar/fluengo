@@ -1,6 +1,6 @@
 // XP, sementes e dias de estudo. Cada lançamento é definitivo: nada é recalculado depois,
 // então XP só aumenta mesmo com evento atrasado ou troca de fuso.
-import type { CourseId, LedgerEntry, ShopItem } from '@fluengo/contracts';
+import { courseLocales, type CourseId, type LedgerEntry, type ShopItem } from '@fluengo/contracts';
 import { localDay, weekStart } from './calendar.ts';
 import { learningConfig } from './config.ts';
 import { reachedStage } from './stage.ts';
@@ -121,7 +121,10 @@ export function recordStudy(
       if (!unlock || owned.has(id)) return false;
       if (unlock.type === 'unit') return unlock.unitId === unit?.id;
       if (unlock.type === 'milestone') return reached.some((m) => m.id === unlock.milestoneId);
-      return unlock.course === event.course && lessonIds.size >= learningConfig.cultureLessons;
+      return (
+        courseLocales[unlock.course].locale === courseLocales[event.course].locale &&
+        lessonIds.size >= learningConfig.cultureLessons
+      );
     })
     .map((item) => item.id);
 

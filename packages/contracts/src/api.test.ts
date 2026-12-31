@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+﻿import { describe, expect, it } from 'vitest';
 import { sampleSteps } from './fixtures.ts';
 import {
   answerRequestSchema,
@@ -241,7 +241,7 @@ describe('contratos da API', () => {
     expect(coursesQuerySchema.parse({ from: 'pt-BR' })).toEqual({ from: 'pt-BR' });
     expect(coursesQuerySchema.parse({ from: 'es-CO' })).toEqual({ from: 'es-CO' });
     expect(apiRoutes.courses.request).toBe(coursesQuerySchema);
-    for (const from of ['', 'pt', 'PT-BR', 'es', 'en-US', null]) {
+    for (const from of ['', 'pt', 'PT-BR', 'es', 'en-GB', null]) {
       expect(coursesQuerySchema.safeParse({ from }).success).toBe(false);
     }
     expect(coursesQuerySchema.safeParse({ from: 'pt-BR', extra: 'x' }).success).toBe(false);

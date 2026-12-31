@@ -51,7 +51,7 @@ export function WrongAudience({
 }: WrongAudienceProps) {
   const titleId = useId();
   if (current === courseFrom) return null;
-  const t = text[current];
+  const t = text[current === 'en-US' ? 'pt-BR' : current];
   const copy = courseFrom === 'pt-BR' ? t.whenPortuguese : t.whenSpanish;
   return (
     <section className="lang-wrong" lang={current} aria-labelledby={titleId}>

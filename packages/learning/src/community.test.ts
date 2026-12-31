@@ -33,7 +33,7 @@ describe('semana da comunidade', () => {
 it('junta os cursos do mesmo idioma', () => {
   expect(languageOf('en-es')).toBe('en');
   expect(coursesOf('en')).toEqual(['en', 'en-es']);
-  expect(coursesOf('pt')).toEqual(['pt-BR']);
+  expect(coursesOf('pt')).toEqual(['pt-BR', 'pt-en']);
 });
 
 describe('classificação', () => {

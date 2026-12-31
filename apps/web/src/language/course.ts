@@ -11,6 +11,8 @@ const fallback: Record<CourseId, CourseLanguageData> = {
   'es-CO': { from: 'pt-BR', locale: 'es-CO' },
   'en-es': { from: 'es-CO', locale: 'en-US' },
   'pt-BR': { from: 'es-CO', locale: 'pt-BR' },
+  'es-en': { from: 'en-US', locale: 'es-CO' },
+  'pt-en': { from: 'en-US', locale: 'pt-BR' },
 };
 
 export function courseMeta(course: CourseLike): CourseLanguageData {

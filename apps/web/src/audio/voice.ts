@@ -9,6 +9,8 @@ export const locales: Record<CourseId, string[]> = {
   'es-CO': ['es-CO', 'es-MX', 'es-US', 'es-419'],
   'en-es': ['en-US'],
   'pt-BR': ['pt-BR'],
+  'es-en': ['es-CO', 'es-MX', 'es-US', 'es-419'],
+  'pt-en': ['pt-BR'],
 };
 
 const normalize = (lang: string) => lang.replaceAll('_', '-').toLowerCase();

@@ -24,5 +24,5 @@ export const shopCatalogEn = shopCatalogSchema.parse({
   }),
 }).items;
 export function shopCatalogFor(locale: LearnerLocale = 'pt-BR') {
-  return locale === 'es-CO' ? translated : shopCatalog;
+  return locale === 'en-US' ? shopCatalogEn : locale === 'es-CO' ? translated : shopCatalog;
 }

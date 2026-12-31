@@ -156,7 +156,9 @@ export class HttpError extends Error {
     const spanish = locale === 'es-CO';
     const message = this.reason
       ? nameMessage(this.reason, locale)
-      : (this.custom?.[spanish ? 1 : 0] ?? errors[this.code][spanish ? 2 : 1]);
+      : locale === 'en-US'
+        ? errorsEn[this.code]
+        : (this.custom?.[spanish ? 1 : 0] ?? errors[this.code][spanish ? 2 : 1]);
     return { error: { code: this.code, message, ...(this.fields ? { fields: this.fields } : {}) } };
   }
 }

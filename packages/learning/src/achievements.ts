@@ -1,6 +1,6 @@
 // Conquistas calculadas a partir do livro; nada é guardado à parte.
 import type { LedgerEntry, LearnerLocale } from '@fluengo/contracts';
-import { achievementTitlesEs, learningConfig } from './config.ts';
+import { achievementTitlesEn, achievementTitlesEs, learningConfig } from './config.ts';
 
 type Metric = (typeof learningConfig.achievements)[number]['metric'];
 
@@ -33,7 +33,12 @@ export function achievementList(ledger: readonly LedgerEntry[], locale: LearnerL
   };
   return learningConfig.achievements.map(({ id, title, metric, target }) => ({
     id,
-    title: locale === 'es-CO' ? achievementTitlesEs[id] : title,
+    title:
+      locale === 'en-US'
+        ? achievementTitlesEn[id]
+        : locale === 'es-CO'
+          ? achievementTitlesEs[id]
+          : title,
     current: Math.min(counts[metric], target),
     target,
     unlocked: counts[metric] >= target,

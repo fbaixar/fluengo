@@ -29,11 +29,13 @@ const options = [
 const greetings: Record<LearnerLocale, string> = {
   'pt-BR': 'Oi!',
   'es-CO': '¡Hola!',
+  'en-US': 'Hello!',
 };
 
 const goCalls: Record<LearnerLocale, string> = {
   'pt-BR': 'Vamos!',
   'es-CO': '¡Vamos!',
+  'en-US': 'Let’s go!',
 };
 
 const pauseLabel = 'Pausar animações / Pausar animaciones';
