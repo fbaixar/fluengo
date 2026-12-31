@@ -34,7 +34,8 @@ export function GuestInvite() {
         if (user) signIn(user);
         else setVisitor(true);
       },
-      () => !gone && setVisitor(true),
+      // Sem resposta nao da para saber quem e (nem criar conta): nao convida.
+      () => {},
     );
     return () => void (gone = true);
   }, [hidden]);

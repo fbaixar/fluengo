@@ -79,6 +79,19 @@ it.each([`/curso/en/licao/${first!.id}`, '/curso/en'])(
   },
 );
 
+it.each([
+  ['demora', () => new Promise<Response>(() => {})],
+  ['falha', () => Promise.reject(new TypeError('sem rede'))],
+])('não convida enquanto a consulta da sessão %s', async (_name, answer) => {
+  const normal = fetch;
+  vi.stubGlobal('fetch', (input: string, init?: RequestInit) =>
+    String(input).endsWith('/session') ? answer() : normal(input, init),
+  );
+  open(`/curso/en/licao/${first!.id}`);
+  await screen.findByRole('heading', { name: 'Nova expressão' });
+  expect(screen.queryByText('Criar conta grátis')).toBeNull();
+});
+
 it('fecha o convite na trilha pelo restante da visita', async () => {
   open('/curso/en');
   fireEvent.click(await screen.findByRole('button', { name: 'Fechar convite' }));
