@@ -139,3 +139,13 @@ export const badgeTitles: Record<BadgeKind, Record<LearnerLocale, string>> = {
   helper: { 'pt-BR': 'Mais ativo na ajuda', 'es-CO': 'Quien más participa' },
   'full-week': { 'pt-BR': 'Semana completa', 'es-CO': 'Semana completa' },
 };
+
+/** Títulos dos selos em inglês (en-US). */
+export const badgeTitlesEn: Record<BadgeKind, string> = {
+  gold: 'Gold of the week',
+  silver: 'Silver of the week',
+  bronze: 'Bronze of the week',
+  teacher: 'Best teacher',
+  helper: 'Top helper',
+  'full-week': 'Full week',
+};

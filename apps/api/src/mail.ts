@@ -110,6 +110,47 @@ ${severalEs}
 Si no lo pediste, puedes ignorar este mensaje. Tu contraseña sigue siendo la misma.${signEs}`,
   }),
 };
+export const subjectsEn = {
+  registrationCode: 'Your code to sign in to Fluengo',
+  alreadyRegistered: 'You already have a Fluengo account',
+  passwordResetCode: 'Your code to create a new password',
+} as const;
+
+const severalEn =
+  "Got more than one code? If one doesn't work, try the other one or request a new one.";
+const signEn = '\n\nSee you soon,\nFlui, from Fluengo';
+export const messagesEn: typeof messages = {
+  registrationCode: (to, code) => ({
+    to,
+    subject: subjectsEn.registrationCode,
+    text: `Hi! Glad to have you here.
+
+Your sign-up code is ${code}. It's valid for 15 minutes and can only be used once.
+${severalEn}
+
+If you didn't request this code, you can ignore this email.${signEn}`,
+  }),
+  alreadyRegistered: (to) => ({
+    to,
+    subject: subjectsEn.alreadyRegistered,
+    text: `Hi! Someone tried to sign up with this email, but you already have an account.
+
+Just sign in with your email and password. If you don't remember your password, tap "Forgot my password" on the sign-in screen.
+
+If this wasn't you, you can ignore this email: nothing has changed.${signEn}`,
+  }),
+  passwordResetCode: (to, code) => ({
+    to,
+    subject: subjectsEn.passwordResetCode,
+    text: `Hi! Let's create a new password.
+
+Your code is ${code}. It's valid for 15 minutes and can only be used once.
+${severalEn}
+
+If you didn't request it, you can ignore this email: your password stays the same.${signEn}`,
+  }),
+};
+
 export function messagesFor(locale: LearnerLocale = 'pt-BR') {
   return locale === 'es-CO' ? spanish : messages;
 }

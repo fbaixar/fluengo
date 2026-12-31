@@ -96,6 +96,34 @@ const errors = {
   ],
 } as const satisfies Partial<Record<ErrorCode, readonly [number, string, string]>>;
 
+/** Mensagens de erro em inglês (en-US), por código. */
+export const errorsEn = {
+  ACCOUNT_CHANGED: 'The account in this browser has changed.',
+  VALIDATION_FAILED: 'Check the details and try again.',
+  UNAUTHENTICATED: 'Sign in to your account to continue.',
+  INVALID_CREDENTIALS: "Your email or password doesn't match.",
+  INVALID_CODE: 'This code is invalid or has expired. Request a new one.',
+  ORIGIN_NOT_ALLOWED: 'We rejected the request because it came from another address.',
+  NOT_FOUND: "We couldn't find that.",
+  EVENT_CONFLICT: 'This ID has already been used for something else.',
+  LESSON_CHANGED: 'This lesson has changed. Open it again to continue.',
+  NOT_FOR_SALE: "This item isn't for sale. You earn it by studying.",
+  ALREADY_OWNED: 'You already own this item.',
+  STAGE_REQUIRED: 'Your pet still needs to grow a little more for that.',
+  ACHIEVEMENT_REQUIRED: "This item requires an achievement you haven't unlocked yet.",
+  INSUFFICIENT_SEEDS: 'Not enough seeds. A lesson earns you a few more.',
+  NOT_OWNED: "You don't own this item yet.",
+  WRONG_CATEGORY: "This item won't work for that.",
+  NAME_REFUSED: 'How about another name for your pet?',
+  RATE_LIMITED: 'Too many attempts. Wait a moment and try again.',
+  FORBIDDEN: "You don't have access to that.",
+  ACCOUNT_REQUIRED: 'Create your free account to continue.',
+  COMMUNITY_REQUIRED: 'Accept to join the community to continue.',
+  POST_REFUSED: "We can't post that text. Try saying it another way.",
+  UNAVAILABLE: "Flui can't chat right now. Try again in a little while.",
+  INTERNAL_ERROR: 'Something went wrong on our end. Try again.',
+} as const satisfies Record<keyof typeof errors, string>;
+
 /** Mensagem própria de uma recusa: português e espanhol. */
 export type Message = readonly [pt: string, es: string];
 
