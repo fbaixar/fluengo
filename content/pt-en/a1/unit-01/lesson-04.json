@@ -1,0 +1,301 @@
+{
+  "id": "pt-en-a1-u01-l04",
+  "unitId": "pt-en-a1-u01",
+  "order": 4,
+  "title": "Review · Visiting colleagues",
+  "goal": "Welcome guests and introduce your family and your home.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v092",
+      "target": "Minha mãe",
+      "pt": "My mom",
+      "example": "Minha mãe põe a mesa.",
+      "examplePt": "My mom sets the table."
+    },
+    {
+      "id": "pt-en-v093",
+      "target": "Meu pai",
+      "pt": "My dad",
+      "example": "Meu pai trabalha no escritório.",
+      "examplePt": "My dad works in the office."
+    },
+    {
+      "id": "pt-en-v095",
+      "target": "Meus irmãos",
+      "pt": "My siblings",
+      "example": "Meus irmãos moram em Belo Horizonte.",
+      "examplePt": "My siblings live in Belo Horizonte."
+    },
+    {
+      "id": "pt-en-v098",
+      "target": "A gente",
+      "pt": "We (informal)",
+      "example": "A gente põe a mesa.",
+      "examplePt": "We set the table."
+    },
+    {
+      "id": "pt-en-v099",
+      "target": "Põe a mesa",
+      "pt": "Sets the table",
+      "example": "Minha mãe põe a mesa.",
+      "examplePt": "My mom sets the table."
+    },
+    {
+      "id": "pt-en-v100",
+      "target": "Ele é alto",
+      "pt": "He is tall",
+      "example": "Meu irmão é alto.",
+      "examplePt": "My brother is tall."
+    },
+    {
+      "id": "pt-en-v104",
+      "target": "Usa óculos",
+      "pt": "Wears glasses",
+      "example": "Meu pai usa óculos no escritório.",
+      "examplePt": "My dad wears glasses at the office."
+    },
+    {
+      "id": "pt-en-v112",
+      "target": "O vaso de flores",
+      "pt": "The vase",
+      "example": "O vaso de flores está na sala.",
+      "examplePt": "The vase is in the living room."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Lívia",
+          "target": "Mateo, a chave está na mesa?",
+          "pt": "Mateo, is the key on the table?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Não. A chave está na sala.",
+          "pt": "No. The key is in the living room."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "E o copo?",
+          "pt": "And the glass?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "O copo está na cozinha. E o vaso de flores está na sala.",
+          "pt": "The glass is in the kitchen. And the vase is in the living room."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Sua mãe põe a mesa?",
+          "pt": "Does your mom set the table?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Minha mãe está na cozinha. Meu pai e meus irmãos põem a mesa.",
+          "pt": "My mom is in the kitchen. My dad and my siblings set the table."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "E a gente?",
+          "pt": "And us?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "A gente põe a mesa também.",
+          "pt": "We set the table too."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Tudo bem. Obrigada, Mateo!",
+          "pt": "Okay. Thanks, Mateo!"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "De nada!",
+          "pt": "You're welcome!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Meu pai é alto e usa óculos.",
+      "prompt": "What is the dad like?",
+      "options": [
+        {
+          "id": "a",
+          "text": "He is short and wears glasses"
+        },
+        {
+          "id": "b",
+          "text": "He is tall and wears a blue t-shirt"
+        },
+        {
+          "id": "c",
+          "text": "He is tall and wears glasses"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Listen for the adjective and the accessory it mentions.",
+      "explain": "«Alto» means tall and «óculos» means glasses."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "You want water in a glass, not the vase. What do you ask for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Um copo, por favor."
+        },
+        {
+          "id": "b",
+          "text": "Um vaso, por favor."
+        },
+        {
+          "id": "c",
+          "text": "O vaso de flores, por favor."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Remember the difference between «copo» and «vaso».",
+      "explain": "«Copo» is the drinking glass; «vaso» is the vase."
+    },
+    {
+      "id": "s04",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Minha mãe",
+          "pt": "My mom"
+        },
+        {
+          "target": "Meu pai",
+          "pt": "My dad"
+        },
+        {
+          "target": "Põe a mesa",
+          "pt": "Sets the table"
+        },
+        {
+          "target": "Usa óculos",
+          "pt": "Wears glasses"
+        },
+        {
+          "target": "O vaso de flores",
+          "pt": "The vase"
+        }
+      ],
+      "hint": "Match each expression with its meaning.",
+      "explain": "«Põe a mesa» means 'sets the table' and «usa óculos» means 'wears glasses'."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "O vaso de flores",
+      "pt": "The vase",
+      "note": "Remember: «copo» is the drinking glass and «vaso» is the vase."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "My mom sets the table.",
+      "tokens": [
+        "põe",
+        "mãe",
+        "Minha",
+        "a",
+        "mesa"
+      ],
+      "answers": [
+        [
+          "Minha",
+          "mãe",
+          "põe",
+          "a",
+          "mesa"
+        ]
+      ],
+      "hint": "Start with the person and end with «a mesa».",
+      "explain": "«Minha mãe» means 'my mom'; «põe a mesa» means 'sets the table'."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Write in Portuguese: 'My sister is short.'",
+      "accepted": [
+        "Minha irmã é baixa.",
+        "A minha irmã é baixa.",
+        "Minha irmã é baixinha.",
+        "A minha irmã é baixinha."
+      ],
+      "hint": "Use the feminine possessive and the feminine adjective.",
+      "explain": "«Minha irmã» means 'my sister'; «baixa» means 'short'."
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "Your grandmother sets the table. How do you say it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Meu avô põe a mesa."
+        },
+        {
+          "id": "b",
+          "text": "Minha avó põe a mesa."
+        },
+        {
+          "id": "c",
+          "text": "Minha irmã põe a mesa."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Remember how the open and closed o changes in «avó» and «avô».",
+      "explain": "«Avó» means grandmother; «avô» means grandfather."
+    },
+    {
+      "id": "s09",
+      "type": "speak",
+      "target": "A gente põe a mesa.",
+      "pt": "We set the table.",
+      "hint": "In «a gente põe», the verb is in the third-person singular; the «õe» of «põe» is nasal.",
+      "explain": "«A gente» means 'we', but with a singular verb."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "falso-cognato",
+      "title": "Review of home and family",
+      "body": "«Avó» has an open o and «avô» has a closed o. In «chave», the ch sounds like the English 'sh'. «Copo» is the drinking glass and «vaso» is the vase. In «usa», the s between vowels is voiced (zzz)."
+    },
+    {
+      "id": "s11",
+      "type": "listen",
+      "target": "O copo está na cozinha.",
+      "prompt": "Where is the glass?",
+      "options": [
+        {
+          "id": "a",
+          "text": "In the living room"
+        },
+        {
+          "id": "b",
+          "text": "In the bathroom"
+        },
+        {
+          "id": "c",
+          "text": "In the kitchen"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Listen for the place at the end.",
+      "explain": "«Na cozinha» means 'in the kitchen'."
+    }
+  ]
+}

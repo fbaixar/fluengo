@@ -1,0 +1,245 @@
+{
+  "id": "pt-en-a1-u05-l01",
+  "unitId": "pt-en-a1-u05",
+  "order": 1,
+  "title": "At the doctor's office",
+  "goal": "Describe symptoms at the doctor's office.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v180",
+      "target": "Não estou me sentindo bem",
+      "pt": "I don't feel well",
+      "example": "Bom dia, doutora. Não estou me sentindo bem.",
+      "examplePt": "Good morning, doctor. I don't feel well."
+    },
+    {
+      "id": "pt-en-v181",
+      "target": "Estou com dor de cabeça",
+      "pt": "I have a headache",
+      "example": "Estou com dor de cabeça e febre.",
+      "examplePt": "I have a headache and a fever."
+    },
+    {
+      "id": "pt-en-v182",
+      "target": "Estou com febre",
+      "pt": "I have a fever",
+      "example": "Estou com febre e dor de cabeça.",
+      "examplePt": "I have a fever and a headache."
+    },
+    {
+      "id": "pt-en-v183",
+      "target": "Estou gripado",
+      "pt": "I have the flu (said by a man)",
+      "example": "Estou gripado desde ontem.",
+      "examplePt": "I've had the flu since yesterday."
+    },
+    {
+      "id": "pt-en-v184",
+      "target": "Estou gripada",
+      "pt": "I have the flu (said by a woman)",
+      "example": "Estou gripada desde ontem.",
+      "examplePt": "I've had the flu since yesterday."
+    },
+    {
+      "id": "pt-en-v185",
+      "target": "Desde ontem",
+      "pt": "Since yesterday",
+      "example": "Estou com febre desde ontem.",
+      "examplePt": "I've had a fever since yesterday."
+    },
+    {
+      "id": "pt-en-v186",
+      "target": "Preciso de um atestado?",
+      "pt": "Do I need a sick note?",
+      "example": "Doutora, preciso de um atestado?",
+      "examplePt": "Doctor, do I need a sick note?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Não estou me sentindo bem",
+      "pt": "I don't feel well"
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Estou com dor de cabeça",
+      "pt": "I have a headache"
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "Estou com febre",
+      "pt": "I have a fever"
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "At the doctor's office you say you have a fever. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Estou com dor de cabeça."
+        },
+        {
+          "id": "b",
+          "text": "Estou com febre."
+        },
+        {
+          "id": "c",
+          "text": "Estou gripado."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Think of the symptom that matches a high temperature.",
+      "explain": "«Estou com febre» means I have a fever."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Estou gripado",
+      "pt": "I have the flu (said by a man)",
+      "note": "You can also say «estou com gripe»."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Estou gripada",
+      "pt": "I have the flu (said by a woman)"
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "«Estar com» and gender",
+      "body": "For symptoms we use «estar com»: estou com febre, estou com dor de cabeça. «Estou gripado» is said by a man and «estou gripada» by a woman; in English, both mean I have the flu. «Desde ontem» means since yesterday."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "Desde ontem",
+      "pt": "Since yesterday"
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "Preciso de um atestado?",
+      "pt": "Do I need a sick note?"
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "The nasal sound in «bem» and «ontem»",
+      "body": "In «bem» and «ontem», the vowel is nasal: air comes out through the nose. The final o in «gripado» sounds like u."
+    },
+    {
+      "id": "s11",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Mateo",
+          "target": "Bom dia, doutora. Não estou me sentindo bem.",
+          "pt": "Good morning, doctor. I don't feel well."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Bom dia! Está com febre?",
+          "pt": "Good morning! Do you have a fever?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Estou com febre e dor de cabeça desde ontem.",
+          "pt": "I've had a fever and a headache since yesterday."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "E está gripado?",
+          "pt": "And do you have the flu?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Estou gripado. Preciso de um atestado?",
+          "pt": "I have the flu. Do I need a sick note?"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Precisa.",
+          "pt": "Yes, you need one."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Obrigado!",
+          "pt": "Thanks!"
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "type": "listen",
+      "target": "Estou com febre e dor de cabeça desde ontem.",
+      "prompt": "What symptoms does the person have?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Headache and fever starting today"
+        },
+        {
+          "id": "b",
+          "text": "Only fever"
+        },
+        {
+          "id": "c",
+          "text": "Fever and headache since yesterday"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Listen for the two symptoms and since when.",
+      "explain": "«Febre e dor de cabeça» means fever and headache; «desde ontem» means since yesterday."
+    },
+    {
+      "id": "s13",
+      "type": "order",
+      "pt": "I've had a fever since yesterday.",
+      "tokens": [
+        "desde",
+        "com",
+        "Estou",
+        "febre",
+        "ontem",
+        "Desde",
+        "estou"
+      ],
+      "answers": [
+        [
+          "Estou",
+          "com",
+          "febre",
+          "desde",
+          "ontem"
+        ],
+        [
+          "Desde",
+          "ontem",
+          "estou",
+          "com",
+          "febre"
+        ]
+      ],
+      "hint": "You can start with how the person feels or with the timing.",
+      "explain": "«Estou com febre desde ontem» means I've had a fever since yesterday."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Não estou me sentindo bem. Estou gripada.",
+      "pt": "I don't feel well. I have the flu.",
+      "hint": "Make the vowel in «bem» nasal and say «gripada» with the stress on «pa».",
+      "explain": "«Bem» sounds nasal; «gripada» is the form a woman uses. English doesn't mark gender this way, so this detail is specific to Portuguese."
+    }
+  ]
+}

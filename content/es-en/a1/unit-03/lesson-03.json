@@ -1,0 +1,272 @@
+{
+  "id": "es-en-a1-u03-l03",
+  "unitId": "es-en-a1-u03",
+  "order": 3,
+  "title": "Hybrid work in Cali",
+  "goal": "Say how often you work outside the home.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-en-v110",
+      "target": "siempre",
+      "pt": "always",
+      "example": "Siempre desayuno en casa.",
+      "examplePt": "I always have breakfast at home."
+    },
+    {
+      "id": "es-en-v111",
+      "target": "a veces",
+      "pt": "sometimes",
+      "example": "A veces salgo temprano.",
+      "examplePt": "Sometimes I leave early."
+    },
+    {
+      "id": "es-en-v112",
+      "target": "nunca",
+      "pt": "nunca",
+      "example": "Nunca desayuno en la oficina.",
+      "examplePt": "I never have breakfast at the office."
+    },
+    {
+      "id": "es-en-v113",
+      "target": "desde casa",
+      "pt": "from home",
+      "example": "Hoy trabajo desde casa.",
+      "examplePt": "Today I'm working from home."
+    },
+    {
+      "id": "es-en-v114",
+      "target": "los martes",
+      "pt": "on Tuesdays",
+      "example": "Los martes hay reunión.",
+      "examplePt": "On Tuesdays there's a meeting."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Lina",
+          "target": "¿Vas a la oficina todos los días?",
+          "pt": "Do you go to the office every day?"
+        },
+        {
+          "speaker": "Tomás",
+          "target": "No. Los martes trabajo desde casa.",
+          "pt": "No. On Tuesdays I work from home."
+        },
+        {
+          "speaker": "Lina",
+          "target": "¿Y los viernes?",
+          "pt": "And on Fridays?"
+        },
+        {
+          "speaker": "Tomás",
+          "target": "A veces voy. Los lunes siempre estoy allá.",
+          "pt": "Sometimes I do. On Mondays I'm always there."
+        },
+        {
+          "speaker": "Lina",
+          "target": "Entonces la reunión es el lunes.",
+          "pt": "So the meeting is on Monday."
+        },
+        {
+          "speaker": "Tomás",
+          "target": "¡Listo!",
+          "pt": "Sounds good!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "los martes",
+      "pt": "on Tuesdays",
+      "note": "Los martes hay reunión. — There’s a meeting on Tuesdays."
+    },
+    {
+      "id": "s03",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "El martes or los martes?",
+      "body": "El martes refers to one Tuesday: La reunión es el martes. Los martes refers to something that repeats: Los martes trabajo desde casa. Martes doesn't change; only the article becomes plural."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "desde casa",
+      "pt": "from home",
+      "note": "Hoy trabajo desde casa. — I’m working from home today."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "siempre",
+      "pt": "always",
+      "note": "Siempre desayuno en casa. — I always have breakfast at home."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "a veces",
+      "pt": "sometimes",
+      "note": "A veces salgo temprano. — I sometimes leave early."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "nunca",
+      "pt": "nunca",
+      "note": "Nunca desayuno en la oficina. — I never have breakfast at the office. With nunca before the verb, don’t use no."
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "Los martes trabajo desde casa. A veces salgo por la tarde.",
+      "prompt": "What does the person do every Tuesday?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Goes to the office"
+        },
+        {
+          "id": "b",
+          "text": "Leaves in the afternoon"
+        },
+        {
+          "id": "c",
+          "text": "Works from home"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Separate what's routine from what happens only once in a while.",
+      "explain": "Los martes marks the habit of working from home. Leaving in the afternoon comes with a veces."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "You only go to the office once in a while. How do you say that?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Siempre voy a la oficina."
+        },
+        {
+          "id": "b",
+          "text": "A veces voy a la oficina."
+        },
+        {
+          "id": "c",
+          "text": "Nunca voy a la oficina."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Compare the frequency described in each sentence with your situation.",
+      "explain": "A veces means sometimes."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "On Tuesdays I work from home.",
+      "tokens": [
+        "casa",
+        "martes",
+        "trabajo",
+        "los",
+        "desde"
+      ],
+      "answers": [
+        [
+          "los",
+          "martes",
+          "trabajo",
+          "desde",
+          "casa"
+        ],
+        [
+          "trabajo",
+          "desde",
+          "casa",
+          "los",
+          "martes"
+        ],
+        [
+          "trabajo",
+          "los",
+          "martes",
+          "desde",
+          "casa"
+        ]
+      ],
+      "hint": "Make two groups: the day and the place.",
+      "explain": "Los martes indicates a habit, without en. Desde casa tells where you work from."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "I never arrive late.",
+      "accepted": [
+        "Nunca llego tarde.",
+        "Yo nunca llego tarde.",
+        "No llego tarde nunca.",
+        "Yo no llego tarde nunca.",
+        "No llego nunca tarde.",
+        "Yo no llego nunca tarde.",
+        "Jamás llego tarde.",
+        "Yo jamás llego tarde.",
+        "No llego tarde jamás.",
+        "Yo no llego tarde jamás.",
+        "No llego jamás tarde.",
+        "Yo no llego jamás tarde."
+      ],
+      "hint": "The verb is the same one you used to say you arrive in ten minutes.",
+      "explain": "When nunca comes before the verb, don't use no. If nunca comes after, no appears before the verb: No llego tarde nunca."
+    },
+    {
+      "id": "s12",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "siempre",
+          "pt": "always"
+        },
+        {
+          "target": "a veces",
+          "pt": "sometimes"
+        },
+        {
+          "target": "nunca",
+          "pt": "nunca"
+        },
+        {
+          "target": "desde casa",
+          "pt": "from home"
+        },
+        {
+          "target": "los martes",
+          "pt": "on Tuesdays"
+        }
+      ],
+      "hint": "Separate frequency, place, and day.",
+      "explain": "Siempre, a veces, and nunca go from most to least frequent. Los martes repeats every week."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "The v in a veces",
+      "body": "The v in a veces sounds like a soft b, without touching your teeth to your lip. In Colombia, the c before e sounds like an s."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "A veces trabajo desde casa.",
+      "pt": "Sometimes I work from home.",
+      "hint": "Say a veces in one go, with a soft b sound.",
+      "explain": "A veces opens the sentence with the frequency, and desde casa tells where you work from."
+    }
+  ]
+}

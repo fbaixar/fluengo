@@ -1,0 +1,252 @@
+{
+  "id": "es-en-a1-u10-l02",
+  "unitId": "es-en-a1-u10",
+  "order": 2,
+  "title": "Reschedule politely",
+  "goal": "Apologize for not being able to go and suggest another day.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-en-v229",
+      "target": "el domingo",
+      "pt": "Sunday",
+      "example": "El domingo no trabajo.",
+      "examplePt": "I don’t work on Sundays."
+    },
+    {
+      "id": "es-en-v230",
+      "target": "se me complicó",
+      "pt": "it got complicated for me",
+      "example": "Se me complicó el sábado.",
+      "examplePt": "Saturday got complicated for me."
+    },
+    {
+      "id": "es-en-v231",
+      "target": "me salió un viaje",
+      "pt": "a trip came up",
+      "example": "Me salió un viaje de trabajo.",
+      "examplePt": "A work trip came up."
+    },
+    {
+      "id": "es-en-v232",
+      "target": "¿lo dejamos para…?",
+      "pt": "shall we move it to…?",
+      "example": "¿Lo dejamos para el domingo?",
+      "examplePt": "Shall we move it to Sunday?"
+    },
+    {
+      "id": "es-en-v233",
+      "target": "te aviso",
+      "pt": "I’ll let you know",
+      "example": "Te aviso mañana.",
+      "examplePt": "I’ll let you know tomorrow."
+    },
+    {
+      "id": "es-en-v234",
+      "target": "lo siento",
+      "pt": "I’m sorry",
+      "example": "Lo siento, no puedo ir.",
+      "examplePt": "I’m sorry, I can’t make it."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Paula",
+          "target": "Nico, ¿la cena del sábado sigue en pie?",
+          "pt": "Nico, is dinner on Saturday still on?"
+        },
+        {
+          "speaker": "Nico",
+          "target": "Paula, lo siento. Se me complicó el sábado: me salió un viaje de trabajo.",
+          "pt": "Paula, I’m sorry. Saturday got complicated for me: a work trip came up."
+        },
+        {
+          "speaker": "Paula",
+          "target": "¡Qué pena! ¿Y el domingo? ¿Te queda bien el domingo?",
+          "pt": "What a shame! How about Sunday? Does Sunday work for you?"
+        },
+        {
+          "speaker": "Nico",
+          "target": "El domingo sí. ¿Lo dejamos para el domingo a la misma hora?",
+          "pt": "Sunday works. Shall we move it to Sunday at the same time?"
+        },
+        {
+          "speaker": "Paula",
+          "target": "Perfecto. Te aviso si algo cambia.",
+          "pt": "Perfect. I’ll let you know if anything changes."
+        },
+        {
+          "speaker": "Nico",
+          "target": "Gracias. Nos vemos el domingo.",
+          "pt": "Thanks. See you Sunday."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "el domingo",
+      "pt": "Sunday",
+      "note": "El domingo no trabajo. — I don't work on Sunday."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "se me complicó",
+      "pt": "it got complicated for me",
+      "note": "Se me complicó el sábado. — Saturday got complicated for me."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "me salió un viaje",
+      "pt": "a trip came up",
+      "note": "Me salió un viaje de trabajo. — A work trip came up."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "¿lo dejamos para…?",
+      "pt": "shall we move it to…?",
+      "note": "¿Lo dejamos para el domingo? — Shall we make it Sunday?"
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "te aviso",
+      "pt": "I’ll let you know",
+      "note": "Te aviso mañana. — I'll let you know tomorrow."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "lo siento",
+      "pt": "I’m sorry",
+      "note": "Lo siento, no puedo ir. — I'm sorry, I can't go."
+    },
+    {
+      "id": "s08",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Lo siento and se me complicó",
+      "body": "To apologize, use lo siento: Lo siento, no puedo. To explain an unexpected problem, use se me complicó: Se me complicó el sábado. To suggest another day, use ¿Lo dejamos para el domingo? The other person can reply el domingo sí or te aviso."
+    },
+    {
+      "id": "s09",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Siento and salió",
+      "body": "In lo siento, ie stays together in one syllable: SIEN-to. In me salió, the stress is on the final ó: sa-lió. These expressions are widely used in Colombia to decline or change plans politely."
+    },
+    {
+      "id": "s10",
+      "type": "listen",
+      "target": "Lo siento, se me complicó el sábado. Me salió un viaje de trabajo. ¿Lo dejamos para el domingo?",
+      "prompt": "Why can’t the person make it on Saturday?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Because they’re traveling for work"
+        },
+        {
+          "id": "b",
+          "text": "Because they’re working on Sunday"
+        },
+        {
+          "id": "c",
+          "text": "Because they don’t like dinner"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Me salió un viaje de trabajo explains the reason.",
+      "explain": "Me salió un viaje de trabajo means a work trip came up, so Saturday got complicated. The person suggests rescheduling for Sunday."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "You can’t make it Saturday because something came up. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lo siento, se me complicó el domingo."
+        },
+        {
+          "id": "b",
+          "text": "Lo siento, se me complicó el sábado."
+        },
+        {
+          "id": "c",
+          "text": "Te mando la dirección por mensaje."
+        }
+      ],
+      "answerId": "b",
+      "hint": "The unexpected problem is on Saturday, the day of the invitation.",
+      "explain": "Se me complicó el sábado explains that Saturday got difficult. The other options refer to Sunday or the address."
+    },
+    {
+      "id": "s12",
+      "type": "order",
+      "pt": "Should we move it to Sunday?",
+      "tokens": [
+        "domingo",
+        "lo",
+        "el",
+        "para",
+        "dejamos"
+      ],
+      "answers": [
+        [
+          "lo",
+          "dejamos",
+          "para",
+          "el",
+          "domingo"
+        ],
+        [
+          "para",
+          "el",
+          "domingo",
+          "lo",
+          "dejamos"
+        ]
+      ],
+      "hint": "Lo comes before dejamos; para el domingo indicates the new day.",
+      "explain": "¿Lo dejamos para el domingo? is the most common question. It’s also natural to start with the day: ¿Para el domingo lo dejamos?."
+    },
+    {
+      "id": "s13",
+      "type": "type",
+      "pt": "I’m sorry, a trip came up. I’ll let you know.",
+      "accepted": [
+        "Lo siento, me salió un viaje. Te aviso.",
+        "Lo siento. Me salió un viaje. Te aviso.",
+        "Lo siento, me salió un viaje. Yo te aviso.",
+        "Lo siento, me salió un viaje y te aviso.",
+        "Lo siento, me salió un viaje y yo te aviso.",
+        "Lo siento, surgió un viaje. Te aviso.",
+        "Lo siento, surgió un viaje. Yo te aviso.",
+        "Lo siento, surgió un viaje y te aviso.",
+        "Lo siento, surgió un viaje y yo te aviso.",
+        "Lo siento, me surgió un viaje. Te aviso.",
+        "Lo siento, me surgió un viaje. Yo te aviso.",
+        "Lo siento, me surgió un viaje y te aviso.",
+        "Lo siento, me surgió un viaje y yo te aviso."
+      ],
+      "hint": "Use lo siento to apologize and me salió un viaje for the unexpected situation.",
+      "explain": "Lo siento starts the apology, me salió un viaje explains the reason, and te aviso says you’ll follow up."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Lo siento, se me complicó el sábado. ¿Lo dejamos para el domingo?",
+      "pt": "I’m sorry, Saturday got complicated for me. Should we move it to Sunday?",
+      "hint": "Start with lo siento in a gentle tone and suggest Sunday.",
+      "explain": "Se me complicó el sábado explains the unexpected problem, and ¿Lo dejamos para el domingo? suggests the new day."
+    }
+  ]
+}

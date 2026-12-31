@@ -1,0 +1,426 @@
+{
+  "id": "es-en-b1-u04-l04",
+  "unitId": "es-en-b1-u04",
+  "order": 4,
+  "title": "Review · The double charge",
+  "goal": "Resolve a double charge: read the statement, talk to the bank, and confirm the refund.",
+  "minutes": 8,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "es-en-v1102",
+      "target": "abrir una cuenta",
+      "pt": "to open an account",
+      "example": "Quiero abrir una cuenta en este banco.",
+      "examplePt": "I want to open an account at this bank."
+    },
+    {
+      "id": "es-en-v1108",
+      "target": "el cobro",
+      "pt": "the charge",
+      "example": "No reconozco este cobro en mi tarjeta.",
+      "examplePt": "I don’t recognize this charge on my card."
+    },
+    {
+      "id": "es-en-v1110",
+      "target": "reclamar",
+      "pt": "to complain, to dispute",
+      "example": "Voy a reclamar en el banco.",
+      "examplePt": "I’m going to dispute it with the bank."
+    },
+    {
+      "id": "es-en-v1114",
+      "target": "el estado de cuenta",
+      "pt": "the account statement",
+      "example": "Descargué el estado de cuenta del mes.",
+      "examplePt": "I downloaded this month’s statement."
+    },
+    {
+      "id": "es-en-v1115",
+      "target": "el asesor",
+      "pt": "the representative, the advisor",
+      "example": "El asesor del banco me atendió muy bien.",
+      "examplePt": "The bank representative treated me very well."
+    },
+    {
+      "id": "es-en-v1116",
+      "target": "la solicitud",
+      "pt": "the request",
+      "example": "Hice la solicitud de devolución en la sucursal.",
+      "examplePt": "I requested a refund at the branch."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Paola",
+          "target": "Buenos días, Iván. Vengo por un cobro doble en mi estado de cuenta.",
+          "pt": "Good morning, Iván. I’m here about a double charge on my statement."
+        },
+        {
+          "speaker": "Iván",
+          "target": "Buenos días, Paola. ¿Me lo puede mostrar, por favor?",
+          "pt": "Good morning, Paola. Could you show it to me, please?"
+        },
+        {
+          "speaker": "Paola",
+          "target": "Sí, aquí está. El mismo cobro aparece el lunes y el martes.",
+          "pt": "Yes, here it is. The same charge appears on Monday and Tuesday."
+        },
+        {
+          "speaker": "Iván",
+          "target": "Tiene razón. ¿Quiere reclamar solo el cobro repetido o los dos?",
+          "pt": "You’re right. Do you want to dispute only the duplicate charge or both?"
+        },
+        {
+          "speaker": "Paola",
+          "target": "Solo el repetido. El otro sí corresponde a un pago que hice yo.",
+          "pt": "Only the duplicate. The other one is for a payment I made."
+        },
+        {
+          "speaker": "Iván",
+          "target": "Perfecto. Llene esta solicitud y firme aquí. Se la envío al asesor por correo.",
+          "pt": "Perfect. Fill out this request and sign here. I’ll email it to the advisor."
+        },
+        {
+          "speaker": "Paola",
+          "target": "Listo. ¿Me lo confirma por escrito cuando esté aprobada?",
+          "pt": "Done. Can you confirm in writing when it’s approved?"
+        },
+        {
+          "speaker": "Iván",
+          "target": "Claro. Se lo confirmo hoy mismo y la devolución llega en tres días hábiles.",
+          "pt": "Of course. I’ll confirm it for you today, and the refund will arrive in three business days."
+        },
+        {
+          "speaker": "Paola",
+          "target": "Gracias. ¿Tengo que avisarle a alguien más?",
+          "pt": "Thank you. Do I need to notify anyone else?"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "el cobro",
+          "pt": "the charge"
+        },
+        {
+          "target": "el estado de cuenta",
+          "pt": "the account statement"
+        },
+        {
+          "target": "el asesor",
+          "pt": "the representative, the advisor"
+        },
+        {
+          "target": "la solicitud",
+          "pt": "the request"
+        },
+        {
+          "target": "reclamar",
+          "pt": "to complain, to dispute"
+        }
+      ],
+      "hint": "Review the vocabulary for charges, statements, and customer service.",
+      "explain": "“El cobro” means a charge; “el estado de cuenta” means an account statement; “el asesor” is the representative who helps you; “la solicitud” means a request; “reclamar” means to dispute a charge."
+    },
+    {
+      "id": "s03",
+      "type": "listen",
+      "target": "Buenos días. Llamo por un cobro doble en mi estado de cuenta: el mismo cobro aparece el lunes y el martes. Solo quiero reclamar el cobro repetido, porque el otro sí corresponde a un pago que hice yo. ¿Me lo pueden confirmar por escrito?",
+      "prompt": "What’s the problem, and what does Paola want?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The same charge appears on Monday and Tuesday; she wants to dispute only the duplicate and receive written confirmation."
+        },
+        {
+          "id": "b",
+          "text": "The same charge appears on Monday and Wednesday; she wants to dispute both charges and ask the bank for a loan."
+        },
+        {
+          "id": "c",
+          "text": "The same charge appears once; she wants to open an account and ask for a debit card."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen for the days the charge appears, which of the two charges she wants to dispute, and her final request.",
+      "explain": "Paola says the same charge appears on Monday and Tuesday; she wants to dispute only the duplicate because the other one is for a payment she made, and she asks for written confirmation. The other options change the days, the charges, or the request."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "What message should Paola send to dispute the double charge and ask for written confirmation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hola. No reconozco ningún cobro de mi estado de cuenta y quiero cerrar mi cuenta hoy mismo."
+        },
+        {
+          "id": "b",
+          "text": "Hola. Quiero reclamar los dos cobros y que me los devuelvan todos, aunque uno de ellos corresponde a un pago que hice yo."
+        },
+        {
+          "id": "c",
+          "text": "Hola. Quiero reclamar solo el cobro repetido de mi estado de cuenta y que me lo confirmen por escrito."
+        }
+      ],
+      "answerId": "c",
+      "hint": "She recognizes that one of the charges is for a payment she made and only disputes the duplicate.",
+      "explain": "Option c disputes only the duplicate charge and asks for written confirmation. Option a denies all the charges and asks to close the account; option b asks for a refund for both, including the one for a payment Paola made."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "I want to dispute the duplicate charge because I made the other payment.",
+      "tokens": [
+        "repetido",
+        "porque",
+        "reclamar",
+        "hice",
+        "el",
+        "el",
+        "quiero",
+        "sí",
+        "otro",
+        "cobro",
+        "lo",
+        "yo",
+        "pago"
+      ],
+      "answers": [
+        [
+          "quiero",
+          "reclamar",
+          "el",
+          "cobro",
+          "repetido",
+          "porque",
+          "el",
+          "otro",
+          "pago",
+          "sí",
+          "lo",
+          "hice",
+          "yo"
+        ],
+        [
+          "quiero",
+          "reclamar",
+          "el",
+          "cobro",
+          "repetido",
+          "porque",
+          "el",
+          "otro",
+          "pago",
+          "yo",
+          "sí",
+          "lo",
+          "hice"
+        ],
+        [
+          "porque",
+          "el",
+          "otro",
+          "pago",
+          "sí",
+          "lo",
+          "hice",
+          "yo",
+          "quiero",
+          "reclamar",
+          "el",
+          "cobro",
+          "repetido"
+        ],
+        [
+          "porque",
+          "el",
+          "otro",
+          "pago",
+          "yo",
+          "sí",
+          "lo",
+          "hice",
+          "quiero",
+          "reclamar",
+          "el",
+          "cobro",
+          "repetido"
+        ]
+      ],
+      "hint": "Say what you want to dispute and then the reason, or start with the reason.",
+      "explain": "The reason can come after the request or before it, separated by “porque”; “yo” can go before or after “sí.” Both positions are natural."
+    },
+    {
+      "id": "s06",
+      "type": "type",
+      "pt": "The same charge appears on Monday and Tuesday. I only want to dispute the duplicate.",
+      "accepted": [
+        "El mismo cobro aparece el lunes y el martes. Solo quiero reclamar el repetido.",
+        "El mismo cobro aparece el lunes y el martes. Quiero reclamar solo el repetido.",
+        "El mismo cobro aparece lunes y martes. Solo quiero reclamar el repetido.",
+        "El mismo cobro aparece lunes y martes. Quiero reclamar solo el repetido.",
+        "El mismo cobro aparece el lunes y el martes. Solo quiero reclamar el cobro repetido.",
+        "El mismo cobro aparece el lunes y el martes. Quiero reclamar solo el cobro repetido.",
+        "El mismo cobro aparece lunes y martes. Solo quiero reclamar el cobro repetido.",
+        "El mismo cobro aparece lunes y martes. Quiero reclamar solo el cobro repetido.",
+        "El mismo cobro aparece el lunes y el martes. Solamente quiero reclamar el repetido.",
+        "El mismo cobro aparece el lunes y el martes. Solamente quiero reclamar el cobro repetido.",
+        "El mismo cobro aparece lunes y martes. Solamente quiero reclamar el repetido.",
+        "El mismo cobro aparece lunes y martes. Solamente quiero reclamar el cobro repetido."
+      ],
+      "hint": "Say when the charge appears and which of the two charges you want to dispute.",
+      "explain": "“El mismo cobro aparece el lunes y el martes” establishes the repeated charge; “solo quiero reclamar el repetido” says what you’re asking for. We also accept either position for “solo,” “solamente,” “el cobro repetido,” and “lunes y martes” without articles."
+    },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Iván",
+          "target": "Hola, Paola. Le confirmo que la solicitud quedó aprobada.",
+          "pt": "Hi, Paola. I’m confirming that the request was approved."
+        },
+        {
+          "speaker": "Paola",
+          "target": "¡Qué bueno! ¿Cuándo me devuelven el dinero?",
+          "pt": "That’s great! When will I get my money back?"
+        },
+        {
+          "speaker": "Iván",
+          "target": "La devolución se hace en tres días hábiles. Se lo confirmo por mensaje.",
+          "pt": "The refund will be issued in three business days. I’ll confirm it for you by message."
+        },
+        {
+          "speaker": "Paola",
+          "target": "Gracias. ¿Me puede enviar el comprobante de la devolución?",
+          "pt": "Thank you. Can you send me the refund receipt?"
+        },
+        {
+          "speaker": "Iván",
+          "target": "Sí, se lo envío ahora a su correo electrónico.",
+          "pt": "Yes, I’ll send it to your email now."
+        },
+        {
+          "speaker": "Paola",
+          "target": "Perfecto. ¿Y no me van a cobrar comisión por la devolución?",
+          "pt": "Perfect. And you won’t charge me a fee for the refund?"
+        },
+        {
+          "speaker": "Iván",
+          "target": "No, no hay ninguna comisión. Quedo atento a cualquier duda.",
+          "pt": "No, there’s no fee. Let me know if you have any questions."
+        },
+        {
+          "speaker": "Paola",
+          "target": "Muy amable. Hasta luego.",
+          "pt": "That’s very kind of you. Goodbye."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "Buenos días, Paola. Le confirmo que su solicitud quedó aprobada. La devolución del cobro repetido se hace en tres días hábiles y no tiene ninguna comisión. Le envío el comprobante a su correo electrónico ahora y se lo confirmo también por mensaje.",
+      "prompt": "What was approved, how long will the refund take, and which channels will the confirmation come through?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The request was approved; the refund will be issued in five business days, and the confirmation will come only by phone."
+        },
+        {
+          "id": "b",
+          "text": "The request was approved; the refund will be issued in three business days with no fee, and the confirmation will come by email and message."
+        },
+        {
+          "id": "c",
+          "text": "The request was denied; the refund will be issued in three business days with a fee, and the confirmation will come through the app."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Listen for the refund timeline, whether there’s a fee, and the channels Iván mentions at the end.",
+      "explain": "Iván confirms that the request was approved, the duplicate charge will be refunded in three business days with no fee, and the receipt will be emailed, with confirmation also sent by message. The other options change the status, timeline, fee, or channels."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "Which response from Iván confirms that he’ll send Paola the receipt now?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sí, lo se envío ahora a su correo electrónico."
+        },
+        {
+          "id": "b",
+          "text": "Sí, se le envío ahora a su correo electrónico."
+        },
+        {
+          "id": "c",
+          "text": "Sí, se lo envío ahora a su correo electrónico."
+        }
+      ],
+      "answerId": "c",
+      "hint": "With two pronouns, the person receiving it comes first, followed by the receipt.",
+      "explain": "“Se lo envío” combines “se” (to you) and “lo” (the receipt), in that order. “Lo se” reverses the pronouns, and “se le” doesn’t represent the receipt."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Disputing a charge with double object pronouns",
+      "body": "To dispute a charge: “Quiero reclamar el cobro repetido”. To request a refund: “Quiero que me devuelvan el dinero del cobro repetido”. To ask for written confirmation: “¿Me lo puede confirmar por escrito?”. In “Se lo confirmo hoy,” “se” marks who receives it and “lo” marks what’s being confirmed."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "There’s no fee for the refund.",
+      "tokens": [
+        "devolución",
+        "ninguna",
+        "hay",
+        "la",
+        "comisión",
+        "no",
+        "por"
+      ],
+      "answers": [
+        [
+          "no",
+          "hay",
+          "ninguna",
+          "comisión",
+          "por",
+          "la",
+          "devolución"
+        ],
+        [
+          "por",
+          "la",
+          "devolución",
+          "no",
+          "hay",
+          "ninguna",
+          "comisión"
+        ]
+      ],
+      "hint": "Say there’s no fee and mention the transaction; the phrase can go at the beginning or end.",
+      "explain": "“No hay ninguna comisión por la devolución” and “Por la devolución no hay ninguna comisión” mean the same thing; the phrase with “por” can go at the beginning or end of the sentence."
+    },
+    {
+      "id": "s12",
+      "type": "speak",
+      "target": "Vengo por un cobro doble en mi estado de cuenta: el mismo cobro aparece el lunes y el martes, y solo quiero reclamar el repetido. Ya llené la solicitud, el asesor me dijo que la devolución llega en tres días hábiles y quiero que me lo confirmen por escrito.",
+      "pt": "I’m here about a double charge on my statement: the same charge appears on Monday and Tuesday, and I only want to dispute the duplicate. I’ve already filled out the request, the advisor told me the refund would arrive in three business days, and I want you to confirm that for me in writing.",
+      "hint": "Explain the double charge, which one you want to dispute, what you’ve already done, and ask for written confirmation.",
+      "explain": "“Vengo por un cobro doble en mi estado de cuenta” introduces the problem; “solo quiero reclamar el repetido” states what you’re asking for; “ya llené la solicitud” says what you’ve done; the last part uses “quiero que me lo confirmen por escrito”."
+    }
+  ]
+}

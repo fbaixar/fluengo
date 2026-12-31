@@ -1,0 +1,269 @@
+{
+  "id": "es-en-a1-u08-l02",
+  "unitId": "es-en-a1-u08",
+  "order": 2,
+  "title": "Checking the bill",
+  "goal": "Check the price on the tag and point out a difference.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-en-v189",
+      "target": "este",
+      "pt": "este",
+      "example": "Este cuaderno cuesta cuatro mil pesos.",
+      "examplePt": "This notebook costs four thousand pesos."
+    },
+    {
+      "id": "es-en-v190",
+      "target": "ese",
+      "pt": "that",
+      "example": "Ese bolígrafo cuesta dos mil pesos.",
+      "examplePt": "That pen costs two thousand pesos."
+    },
+    {
+      "id": "es-en-v191",
+      "target": "la etiqueta",
+      "pt": "the price tag",
+      "example": "El precio está en la etiqueta.",
+      "examplePt": "The price is on the tag."
+    },
+    {
+      "id": "es-en-v192",
+      "target": "está mal",
+      "pt": "it's wrong",
+      "example": "El precio está mal.",
+      "examplePt": "The price is wrong."
+    },
+    {
+      "id": "es-en-v193",
+      "target": "me cobra",
+      "pt": "me cobra",
+      "example": "Me cobra cinco mil pesos.",
+      "examplePt": "You're charging me five thousand pesos."
+    },
+    {
+      "id": "es-en-v194",
+      "target": "la diferencia",
+      "pt": "the difference",
+      "example": "La diferencia es de mil pesos.",
+      "examplePt": "The difference is one thousand pesos."
+    },
+    {
+      "id": "es-en-v195",
+      "target": "¿me puede dar…?",
+      "pt": "can you give me…?",
+      "example": "¿Me puede dar el recibo, por favor?",
+      "examplePt": "Can you give me the receipt, please?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Vendedor",
+          "target": "Este cuaderno cuesta cuatro mil pesos.",
+          "pt": "This notebook costs four thousand pesos."
+        },
+        {
+          "speaker": "Cliente",
+          "target": "¿Y ese bolígrafo azul?",
+          "pt": "And this blue pen?"
+        },
+        {
+          "speaker": "Vendedor",
+          "target": "Ese cuesta dos mil. En total son siete mil pesos.",
+          "pt": "That one costs two thousand. The total is seven thousand pesos."
+        },
+        {
+          "speaker": "Cliente",
+          "target": "Disculpe, ¿me cobra siete mil? La etiqueta dice cuatro mil por el cuaderno y dos mil por el bolígrafo.",
+          "pt": "Excuse me, are you charging me seven thousand? The tag says four thousand for the notebook and two thousand for the pen."
+        },
+        {
+          "speaker": "Vendedor",
+          "target": "Déjeme revisar. Tiene razón, está mal. Son seis mil pesos.",
+          "pt": "Let me check. You're right, it's wrong. It's six thousand pesos."
+        },
+        {
+          "speaker": "Cliente",
+          "target": "Entonces la diferencia es de mil pesos. ¿Me puede dar el recibo, por favor?",
+          "pt": "So the difference is one thousand pesos. Can you give me the receipt, please?"
+        },
+        {
+          "speaker": "Vendedor",
+          "target": "Con gusto. Aquí está.",
+          "pt": "With pleasure. Here you go."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "este",
+      "pt": "este",
+      "note": "Este cuaderno cuesta cuatro mil pesos. — This notebook costs four thousand pesos. It points to something close to the speaker."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "ese",
+      "pt": "that",
+      "note": "Ese bolígrafo cuesta dos mil pesos. — That pen costs two thousand pesos. In Colombia, «bolígrafo» is understood, but the usual terms are «esfero» (in Bogotá) or «lapicero». It points to something closer to the listener."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "la etiqueta",
+      "pt": "the price tag",
+      "note": "El precio está en la etiqueta. — The price is on the tag."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "está mal",
+      "pt": "it's wrong",
+      "note": "El precio está mal. — The price is wrong."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "me cobra",
+      "pt": "me cobra",
+      "note": "Me cobra cinco mil pesos. — You're charging me five thousand pesos."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "la diferencia",
+      "pt": "the difference",
+      "note": "La diferencia es de mil pesos. — The difference is one thousand pesos."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "¿me puede dar…?",
+      "pt": "can you give me…?",
+      "note": "¿Me puede dar el recibo, por favor? — Could I have the receipt, please?"
+    },
+    {
+      "id": "s09",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Este, ese, and the price tag",
+      "body": "Este points to something close to the speaker; ese points to something closer to the listener: este cuaderno, ese bolígrafo. The feminine forms are esta and esa; the plural forms are estos, estas, esos, and esas. La etiqueta is feminine."
+    },
+    {
+      "id": "s10",
+      "type": "listen",
+      "target": "Este cuaderno cuesta cuatro mil pesos. ¿Me cobra cinco mil? La etiqueta dice cuatro mil.",
+      "prompt": "What's the problem with the price?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The tag says four thousand, but they're charging five thousand"
+        },
+        {
+          "id": "b",
+          "text": "The tag says five thousand, but they're charging four thousand"
+        },
+        {
+          "id": "c",
+          "text": "The notebook costs six thousand, and the tag says three thousand"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Compare the price on the tag with the amount the person charges.",
+      "explain": "La etiqueta dice cuatro mil, but the question ¿Me cobra cinco mil? shows that they're charging one thousand more."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "The tag says four thousand pesos, but they're charging five thousand. How do you point out the mistake?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Disculpe, la etiqueta dice cuatro mil y me cobra cuatro mil."
+        },
+        {
+          "id": "b",
+          "text": "Disculpe, la etiqueta dice cuatro mil y me cobra cinco mil."
+        },
+        {
+          "id": "c",
+          "text": "Disculpe, la etiqueta dice cinco mil y me cobra cuatro mil."
+        }
+      ],
+      "answerId": "b",
+      "hint": "The tag shows the correct price, and the bill came to more.",
+      "explain": "La etiqueta dice cuatro mil y me cobra cinco mil points out the one-thousand-peso difference. The other options either repeat the amount or switch the numbers."
+    },
+    {
+      "id": "s12",
+      "type": "order",
+      "pt": "Can you give me the receipt, please?",
+      "tokens": [
+        "recibo",
+        "me",
+        "favor",
+        "dar",
+        "por",
+        "el",
+        "puede"
+      ],
+      "answers": [
+        [
+          "me",
+          "puede",
+          "dar",
+          "el",
+          "recibo",
+          "por",
+          "favor"
+        ],
+        [
+          "por",
+          "favor",
+          "me",
+          "puede",
+          "dar",
+          "el",
+          "recibo"
+        ],
+        [
+          "me",
+          "puede",
+          "dar",
+          "por",
+          "favor",
+          "el",
+          "recibo"
+        ]
+      ],
+      "hint": "Me comes before puede, and por favor can go at the beginning, in the middle, or at the end of the question.",
+      "explain": "¿Me puede dar el recibo, por favor? is the most common word order. You can also start with por favor or put it in the middle."
+    },
+    {
+      "id": "s13",
+      "type": "type",
+      "pt": "The difference is one thousand pesos.",
+      "accepted": [
+        "La diferencia es de mil pesos.",
+        "La diferencia son mil pesos.",
+        "La diferencia es mil pesos."
+      ],
+      "hint": "Use la diferencia and the verb ser.",
+      "explain": "La diferencia es de mil pesos is the most complete form. You also hear son mil pesos, with the verb agreeing with pesos."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Disculpe, ¿me cobra cinco mil? La etiqueta dice cuatro mil.",
+      "pt": "Excuse me, are you charging me five thousand? The tag says four thousand.",
+      "hint": "Say disculpe calmly and emphasize the two amounts.",
+      "explain": "¿Me cobra...? points to the amount on the bill, and la etiqueta dice... shows the correct price."
+    }
+  ]
+}

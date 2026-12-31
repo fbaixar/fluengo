@@ -1,0 +1,362 @@
+{
+  "id": "es-en-a2-u09-l04",
+  "unitId": "es-en-a2-u09",
+  "order": 4,
+  "title": "Review · Plans in Bucaramanga",
+  "goal": "Compare plans, politely decline an invitation, and confirm the plan you chose.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-en-v391",
+      "target": "el plan",
+      "pt": "the plan, the outing",
+      "example": "El plan del viernes es ir al cine.",
+      "examplePt": "The plan for Friday is to go to the movies."
+    },
+    {
+      "id": "es-en-v393",
+      "target": "la función",
+      "pt": "the showing (at a movie theater or theater)",
+      "example": "La función empieza a las ocho.",
+      "examplePt": "The showing starts at eight."
+    },
+    {
+      "id": "es-en-v394",
+      "target": "la boleta",
+      "pt": "the ticket",
+      "example": "¿Cuánto cuesta la boleta?",
+      "examplePt": "How much is the ticket?"
+    },
+    {
+      "id": "es-en-v403",
+      "target": "¿te animas?",
+      "pt": "are you up for it?",
+      "example": "¿Te animas a ir al concierto?",
+      "examplePt": "Are you up for going to the show?"
+    },
+    {
+      "id": "es-en-v404",
+      "target": "me queda mal",
+      "pt": "that doesn't work for me",
+      "example": "El sábado me queda mal.",
+      "examplePt": "Saturday doesn't work for me."
+    },
+    {
+      "id": "es-en-v405",
+      "target": "el compromiso",
+      "pt": "the commitment",
+      "example": "Tengo un compromiso familiar el domingo.",
+      "examplePt": "I have a family commitment on Sunday."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Lina",
+          "target": "Hola, Mauricio. ¿Te animas a ir al concierto de vallenato el viernes a las ocho de la noche?",
+          "pt": "Hi, Mauricio. Are you up for going to the vallenato show on Friday at eight p.m.?"
+        },
+        {
+          "speaker": "Mauricio",
+          "target": "Gracias por la invitación, pero el viernes me queda mal: tengo un compromiso familiar.",
+          "pt": "Thanks for the invitation, but Friday doesn't work for me: I have a family commitment."
+        },
+        {
+          "speaker": "Lina",
+          "target": "¿Y el sábado? Hay una obra de teatro a las siete y media y una función de cine a las nueve.",
+          "pt": "And on Saturday? There's a play at seven thirty and a movie showing at nine."
+        },
+        {
+          "speaker": "Mauricio",
+          "target": "El sábado también está complicado. ¿Lo pasamos para el domingo?",
+          "pt": "Saturday is complicated too. Should we move it to Sunday?"
+        },
+        {
+          "speaker": "Lina",
+          "target": "El domingo en la tarde hay un concierto de música clásica a las cuatro y una obra de teatro a las cinco.",
+          "pt": "There's a classical music concert at four and a play at five on Sunday afternoon."
+        },
+        {
+          "speaker": "Mauricio",
+          "target": "¿Cuánto cuesta la boleta del concierto?",
+          "pt": "How much is the concert ticket?"
+        },
+        {
+          "speaker": "Lina",
+          "target": "La boleta del concierto cuesta cuarenta mil pesos; la entrada del teatro cuesta veinticinco mil.",
+          "pt": "The concert ticket costs forty thousand pesos; the theater ticket costs twenty-five thousand."
+        },
+        {
+          "speaker": "Mauricio",
+          "target": "La entrada del teatro es más barata y la obra me interesa más. ¿Vamos a la obra de las cinco?",
+          "pt": "The theater ticket is cheaper, and I'm more interested in the play. Shall we go to the five o'clock show?"
+        },
+        {
+          "speaker": "Lina",
+          "target": "Me queda bien. Otra vez será el vallenato.",
+          "pt": "That works for me. Vallenato can wait until next time."
+        },
+        {
+          "speaker": "Mauricio",
+          "target": "Confirmado: domingo a las cinco en el teatro.",
+          "pt": "Confirmed: Sunday at five at the theater."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "el plan",
+          "pt": "the plan, the outing"
+        },
+        {
+          "target": "la función",
+          "pt": "the showing"
+        },
+        {
+          "target": "la boleta",
+          "pt": "the ticket"
+        },
+        {
+          "target": "¿te animas?",
+          "pt": "are you up for it?"
+        },
+        {
+          "target": "me queda mal",
+          "pt": "that doesn't work for me"
+        }
+      ],
+      "hint": "Think about the plans, tickets, and responses to the invitation.",
+      "explain": "El plan, la función, la boleta, ¿te animas? and me queda mal appear in choosing the plan and declining the invitation."
+    },
+    {
+      "id": "s03",
+      "type": "listen",
+      "target": "El viernes hay un concierto de vallenato a las ocho de la noche. El sábado hay una obra de teatro a las siete y media y una función de cine a las nueve. El domingo hay un concierto de música clásica a las cuatro y la obra de teatro a las cinco. La boleta del concierto clásico cuesta cuarenta mil pesos y la entrada del teatro cuesta veinticinco mil pesos.",
+      "prompt": "Which Sunday plan is cheaper, and what time does it start?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The classical music concert at four, for forty thousand"
+        },
+        {
+          "id": "b",
+          "text": "The play at five, for twenty-five thousand"
+        },
+        {
+          "id": "c",
+          "text": "The movie showing at nine, for twenty-five thousand"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Listen to both Sunday plans and their prices, then choose the cheaper one.",
+      "explain": "On Sunday, the classical music concert is at four and costs forty thousand pesos. The play is at five and costs twenty-five thousand pesos. The play is cheaper. Option A is more expensive, and C is the movie showing on Saturday, not Sunday."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Mauricio wants to politely decline Friday's invitation and suggest Sunday. Which sentence does that?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Gracias por la invitación, pero el viernes me queda mal. ¿Lo pasamos para el domingo?"
+        },
+        {
+          "id": "b",
+          "text": "No puedo. Otro día."
+        },
+        {
+          "id": "c",
+          "text": "El viernes me queda mal. Otra vez será."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Thank them, explain that Friday doesn't work, and suggest Sunday.",
+      "explain": "Option A says thanks, uses me queda mal to decline, and suggests Sunday with ¿Lo pasamos para...?. B is abrupt and doesn't suggest a date, and C neither accepts nor suggests another day."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "The play is Sunday at five, and the ticket costs twenty-five thousand pesos.",
+      "tokens": [
+        "teatro",
+        "cinco",
+        "domingo",
+        "obra",
+        "veinticinco",
+        "es",
+        "entrada",
+        "las",
+        "de",
+        "la",
+        "el",
+        "y",
+        "mil",
+        "cuesta",
+        "pesos",
+        "a",
+        "la"
+      ],
+      "answers": [
+        [
+          "la",
+          "obra",
+          "de",
+          "teatro",
+          "es",
+          "el",
+          "domingo",
+          "a",
+          "las",
+          "cinco",
+          "y",
+          "la",
+          "entrada",
+          "cuesta",
+          "veinticinco",
+          "mil",
+          "pesos"
+        ],
+        [
+          "la",
+          "entrada",
+          "cuesta",
+          "veinticinco",
+          "mil",
+          "pesos",
+          "y",
+          "la",
+          "obra",
+          "de",
+          "teatro",
+          "es",
+          "el",
+          "domingo",
+          "a",
+          "las",
+          "cinco"
+        ]
+      ],
+      "hint": "Use la obra de teatro es el domingo a las cinco for the day and time, and la entrada cuesta... for the price; you can put the two parts in either order.",
+      "explain": "La obra de teatro es el domingo a las cinco gives the day and time; la entrada cuesta veinticinco mil pesos gives the price. You can put the two pieces of information in either order."
+    },
+    {
+      "id": "s06",
+      "type": "type",
+      "pt": "Sorry, Sunday afternoon doesn't work for me; should we leave it for another day?",
+      "accepted": [
+        "Lo siento, el domingo en la tarde me queda mal. ¿Lo dejamos para otro día?",
+        "Lo siento, el domingo en la tarde me queda mal; ¿lo dejamos para otro día?",
+        "Perdón, el domingo en la tarde me queda mal. ¿Lo dejamos para otro día?",
+        "Lo siento, el domingo en la tarde me queda mal. ¿Lo pasamos para otro día?",
+        "Lo siento, el domingo por la tarde me queda mal. ¿Lo dejamos para otro día?",
+        "Perdón, el domingo por la tarde me queda mal. ¿Lo dejamos para otro día?",
+        "Lo siento, el domingo por la tarde me queda mal. ¿Lo pasamos para otro día?",
+        "Perdón, el domingo en la tarde me queda mal. ¿Lo pasamos para otro día?",
+        "Perdón, el domingo por la tarde me queda mal. ¿Lo pasamos para otro día?",
+        "Disculpa, el domingo en la tarde me queda mal. ¿Lo dejamos para otro día?",
+        "Disculpa, el domingo por la tarde me queda mal. ¿Lo dejamos para otro día?",
+        "Disculpa, el domingo en la tarde me queda mal. ¿Lo pasamos para otro día?",
+        "Disculpa, el domingo por la tarde me queda mal. ¿Lo pasamos para otro día?",
+        "Disculpe, el domingo en la tarde me queda mal. ¿Lo dejamos para otro día?",
+        "Disculpe, el domingo en la tarde me queda mal. ¿Lo pasamos para otro día?",
+        "Disculpe, el domingo por la tarde me queda mal. ¿Lo dejamos para otro día?",
+        "Disculpe, el domingo por la tarde me queda mal. ¿Lo pasamos para otro día?"
+      ],
+      "hint": "Soften the refusal with lo siento, disculpa, or disculpe, say that el domingo en la tarde me queda mal, and suggest postponing with ¿lo dejamos...?",
+      "explain": "Lo siento softens the refusal. El domingo en la tarde me queda mal says the time doesn't work. ¿Lo dejamos para otro día? suggests postponing. It's also natural to say ¿Lo pasamos para otro día?"
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Comparing and declining plans",
+      "body": "To compare plans, use the time, price, and what you like: la obra es a las cinco y la entrada es más barata; la función de las nueve es más tarde. To decline politely, say thanks, explain with me queda mal, and suggest: ¿Lo pasamos para el domingo? Otra vez será."
+    },
+    {
+      "id": "s08",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Lina",
+          "target": "Hola, Mauricio. Confirmado: la obra de teatro es el domingo a las cinco. ¿Te queda bien?",
+          "pt": "Hi, Mauricio. Confirmed: the play is Sunday at five. Does that work for you?"
+        },
+        {
+          "speaker": "Mauricio",
+          "target": "Sí, me queda bien. ¿Cuánto cuesta la entrada?",
+          "pt": "Yes, that works for me. How much is the ticket?"
+        },
+        {
+          "speaker": "Lina",
+          "target": "Veinticinco mil pesos. Yo compro las boletas en línea y te mando la confirmación por escrito.",
+          "pt": "Twenty-five thousand pesos. I'll buy the tickets online and send the written confirmation."
+        },
+        {
+          "speaker": "Mauricio",
+          "target": "Perfecto. Otra vez será el vallenato.",
+          "pt": "Perfect. Maybe another time for vallenato."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Confirmado: la obra de teatro es el domingo a las cinco en el teatro del centro. La entrada cuesta veinticinco mil pesos y Lina compra las boletas en línea. El concierto de vallenato queda para otra vez.",
+      "prompt": "What was confirmed, and what's the price?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The play on Sunday at five, at the downtown theater, for twenty-five thousand; vallenato can wait until another time"
+        },
+        {
+          "id": "b",
+          "text": "The vallenato concert on Sunday at five, downtown, for twenty-five thousand; the play can wait until another time"
+        },
+        {
+          "id": "c",
+          "text": "The play on Saturday at five, at the downtown theater, for forty thousand"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen for the confirmed plan, the day and time, the place, and the price.",
+      "explain": "The play is Sunday at five, at the downtown theater, for twenty-five thousand pesos. Vallenato can wait until another time. Option B switches the plans, and C switches the day and price."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Lina wants to confirm Sunday's plan in writing. Which message is correct and complete?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La obra de teatro es el sábado a las cinco y la entrada cuesta veinticinco mil pesos."
+        },
+        {
+          "id": "b",
+          "text": "El concierto de vallenato es el domingo a las ocho y la boleta cuesta cuarenta mil pesos."
+        },
+        {
+          "id": "c",
+          "text": "La obra de teatro es el domingo a las cinco y la entrada cuesta veinticinco mil pesos."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Check the chosen plan, day, time, and price.",
+      "explain": "The play was set for Sunday at five, and the ticket costs twenty-five thousand pesos. Option A changes the day, and B still has the vallenato concert, which was left for another time."
+    },
+    {
+      "id": "s11",
+      "type": "speak",
+      "target": "Gracias por la invitación al concierto, pero el viernes me queda mal. ¿Lo pasamos para el domingo? Me queda bien la obra de teatro a las cinco. Otra vez será el vallenato.",
+      "pt": "Thanks for the invitation to the concert, but Friday doesn't work for me. Should we move it to Sunday? The play at five works for me. Vallenato can wait until another time.",
+      "hint": "Thank them, politely decline Friday, suggest Sunday, and confirm the play at five.",
+      "explain": "Gracias por la invitación... el viernes me queda mal politely declines; ¿Lo pasamos para el domingo? suggests the new day; me queda bien la obra de teatro a las cinco confirms the plan; otra vez será el vallenato wraps up nicely."
+    }
+  ]
+}

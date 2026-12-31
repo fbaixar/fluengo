@@ -1,0 +1,290 @@
+{
+  "id": "pt-en-pre-a1-u04-l04",
+  "unitId": "pt-en-pre-a1-u04",
+  "order": 4,
+  "title": "Review · Changing the Appointment Time at the Clinic",
+  "goal": "Reschedule an appointment with a day and time, and let them know you're running late.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v068",
+      "target": "Que horas são?",
+      "pt": "What time is it?",
+      "example": "Que horas são?",
+      "examplePt": "What time is it?"
+    },
+    {
+      "id": "pt-en-v071",
+      "target": "E meia",
+      "pt": "Half past",
+      "example": "São duas e meia.",
+      "examplePt": "It's two thirty."
+    },
+    {
+      "id": "pt-en-v076",
+      "target": "A consulta",
+      "pt": "The medical appointment",
+      "example": "A consulta é na quarta-feira.",
+      "examplePt": "The medical appointment is on Wednesday."
+    },
+    {
+      "id": "pt-en-v079",
+      "target": "Quarta-feira",
+      "pt": "Wednesday",
+      "example": "A consulta é na quarta-feira.",
+      "examplePt": "The medical appointment is on Wednesday."
+    },
+    {
+      "id": "pt-en-v080",
+      "target": "Quinta-feira",
+      "pt": "Thursday",
+      "example": "A consulta é na quinta-feira.",
+      "examplePt": "The medical appointment is on Thursday."
+    },
+    {
+      "id": "pt-en-v084",
+      "target": "Pode ser?",
+      "pt": "Would that work?",
+      "example": "Pode ser às três?",
+      "examplePt": "Would three o'clock work?"
+    },
+    {
+      "id": "pt-en-v088",
+      "target": "Estou atrasado",
+      "pt": "I'm running late (said by a man)",
+      "example": "Estou atrasado.",
+      "examplePt": "I'm running late."
+    },
+    {
+      "id": "pt-en-v091",
+      "target": "Desculpa",
+      "pt": "Sorry",
+      "example": "Desculpa, estou atrasado.",
+      "examplePt": "Sorry, I'm running late."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Mateo",
+          "target": "Oi! Desculpa, estou atrasado. A consulta é hoje?",
+          "pt": "Hi! Sorry, I'm running late. Is the appointment today?"
+        },
+        {
+          "speaker": "Beatriz",
+          "target": "Tudo bem. Hoje é quarta-feira e a consulta é às nove horas da manhã.",
+          "pt": "That's okay. Today is Wednesday, and the appointment is at nine in the morning."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Pode ser na quinta-feira, às quatro e meia?",
+          "pt": "Would Thursday at four thirty work?"
+        },
+        {
+          "speaker": "Beatriz",
+          "target": "Pode ser. Até logo!",
+          "pt": "That works. See you later!"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Até logo!",
+          "pt": "See you later!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Hoje é quarta-feira e a consulta é às nove horas da manhã.",
+      "prompt": "When is the appointment?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Thursday at four thirty"
+        },
+        {
+          "id": "b",
+          "text": "Wednesday at two thirty"
+        },
+        {
+          "id": "c",
+          "text": "Wednesday at nine in the morning"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Listen for the day and time mentioned.",
+      "explain": "«Hoje é quarta-feira e a consulta é às nove horas da manhã» means “today is Wednesday, and the appointment is at nine in the morning.”"
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Mateo says «Estou atrasado». If Ana says it, what does she say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Estou atrasada."
+        },
+        {
+          "id": "b",
+          "text": "Estou atrasado."
+        },
+        {
+          "id": "c",
+          "text": "Já estou indo."
+        }
+      ],
+      "answerId": "a",
+      "hint": "The adjective agrees with the speaker.",
+      "explain": "Ana says «estou atrasada»; Mateo says «estou atrasado»."
+    },
+    {
+      "id": "s04",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "A consulta",
+          "pt": "The medical appointment"
+        },
+        {
+          "target": "Quarta-feira",
+          "pt": "Wednesday"
+        },
+        {
+          "target": "Quinta-feira",
+          "pt": "Thursday"
+        },
+        {
+          "target": "Pode ser?",
+          "pt": "Would that work?"
+        },
+        {
+          "target": "Estou atrasado",
+          "pt": "I'm running late"
+        }
+      ],
+      "hint": "Match each expression with its meaning.",
+      "explain": "«Quarta-feira» means Wednesday, and «quinta-feira» means Thursday."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "A consulta",
+      "pt": "The medical appointment",
+      "note": "Remember: in Brazil, people commonly say «a consulta» for a medical appointment."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "The medical appointment is on Wednesday.",
+      "tokens": [
+        "quarta-feira",
+        "é",
+        "A",
+        "na",
+        "consulta"
+      ],
+      "answers": [
+        [
+          "A",
+          "consulta",
+          "é",
+          "na",
+          "quarta-feira"
+        ]
+      ],
+      "hint": "Start with the article and the appointment; the day takes «na».",
+      "explain": "«Na» = em + a: na quarta-feira."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Write in Portuguese: “Would Thursday at four thirty work?”",
+      "accepted": [
+        "Pode ser na quinta-feira, às quatro e meia?",
+        "Pode ser na quinta-feira, às quatro e meia",
+        "Pode ser quinta-feira, às quatro e meia?",
+        "Pode ser quinta-feira, às quatro e meia",
+        "Pode ser na quinta-feira às quatro e meia?",
+        "Pode ser na quinta-feira às quatro e meia",
+        "Pode ser na quinta, às quatro e meia?",
+        "Pode ser na quinta, às quatro e meia",
+        "Pode ser às quatro e meia na quinta-feira?",
+        "Pode ser às quatro e meia na quinta-feira",
+        "Pode ser às quatro e meia, na quinta-feira?",
+        "Pode ser às quatro e meia, na quinta-feira",
+        "Pode ser quinta às quatro e meia?",
+        "Pode ser quinta às quatro e meia",
+        "Pode ser na quinta às quatro e meia?",
+        "Pode ser na quinta às quatro e meia",
+        "Pode ser às quatro e meia na quinta?",
+        "Pode ser às quatro e meia na quinta"
+      ],
+      "hint": "Use «pode ser», the day with «na», and the time with «às».",
+      "explain": "«Pode ser na quinta-feira, às quatro e meia?» suggests the day and time."
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "You want to move the appointment from Wednesday to Thursday. What do you ask?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A consulta é na quarta-feira?"
+        },
+        {
+          "id": "b",
+          "text": "Pode ser na quinta-feira?"
+        },
+        {
+          "id": "c",
+          "text": "Que horas são?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Think of the new day: Thursday.",
+      "explain": "«Pode ser na quinta-feira?» suggests moving the appointment to Thursday."
+    },
+    {
+      "id": "s09",
+      "type": "speak",
+      "target": "Desculpa, estou atrasado. Pode ser às quatro e meia?",
+      "pt": "Sorry, I'm running late. Would four thirty work?",
+      "hint": "Pronounce the s in «atrasado» with your voice on, then raise your voice at the end of the question.",
+      "explain": "In «atrasado», the s between vowels is voiced, like a buzzing bee (zzz); «pode ser?» suggests a time."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Unit Sound Review",
+      "body": "In «já», the j sounds like the s in “measure.” In «atrasado», the s between vowels is voiced (zzz). In «segunda», «quinta», and «domingo», the stressed syllable is nasal. In «são», the ending «ão» is nasal; for half past, say «meia»."
+    },
+    {
+      "id": "s11",
+      "type": "listen",
+      "target": "Pode ser às quatro e meia?",
+      "prompt": "What time does the person suggest?",
+      "options": [
+        {
+          "id": "a",
+          "text": "At three"
+        },
+        {
+          "id": "b",
+          "text": "At five thirty"
+        },
+        {
+          "id": "c",
+          "text": "At four thirty"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Listen for the number after «às» and whether the speaker says «meia».",
+      "explain": "«Às quatro e meia» means at four thirty."
+    }
+  ]
+}

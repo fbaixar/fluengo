@@ -1,0 +1,289 @@
+{
+  "id": "pt-en-a2-u10-l02",
+  "unitId": "pt-en-a2-u10",
+  "order": 2,
+  "title": "The discrepancy in the reservation",
+  "goal": "Read the confirmation, compare what you requested with what appears, and ask for the change.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v543",
+      "target": "Aparece na reserva",
+      "pt": "Appears on the reservation",
+      "example": "No comprovante aparece um quarto de casal.",
+      "examplePt": "The confirmation shows a room with a double bed."
+    },
+    {
+      "id": "pt-en-v544",
+      "target": "Eu pedi",
+      "pt": "I requested",
+      "example": "Eu pedi um quarto com duas camas de solteiro.",
+      "examplePt": "I requested a room with two single beds."
+    },
+    {
+      "id": "pt-en-v545",
+      "target": "Duas camas de solteiro",
+      "pt": "Two single beds",
+      "example": "Precisamos de um quarto com duas camas de solteiro.",
+      "examplePt": "We need a room with two single beds."
+    },
+    {
+      "id": "pt-en-v546",
+      "target": "Houve um erro",
+      "pt": "There was an error",
+      "example": "Houve um erro na reserva: o quarto está errado.",
+      "examplePt": "There was a mistake in the reservation: the room is wrong."
+    },
+    {
+      "id": "pt-en-v547",
+      "target": "Queria trocar o quarto",
+      "pt": "I'd like to change the room",
+      "example": "Queria trocar o quarto por um com duas camas.",
+      "examplePt": "I'd like to change the room to one with two beds."
+    },
+    {
+      "id": "pt-en-v548",
+      "target": "Sem custo extra",
+      "pt": "No extra charge",
+      "example": "A troca é sem custo extra.",
+      "examplePt": "The change is at no extra charge."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Eu pedi",
+      "pt": "I requested",
+      "note": "«Eu pedi» means I requested; «pedi» is the past tense of pedir."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Aparece na reserva",
+      "pt": "Appears on the reservation",
+      "note": "«Aparece na reserva» means appears on the reservation; «aparece» means appears."
+    },
+    {
+      "id": "s03",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Lívia",
+          "target": "Bruno, boa tarde. Recebi o comprovante da reserva, mas tem um problema.",
+          "pt": "Bruno, good afternoon. I received the booking confirmation, but there's a problem."
+        },
+        {
+          "speaker": "Bruno",
+          "target": "Boa tarde, Lívia! O que aconteceu?",
+          "pt": "Good afternoon, Lívia! What happened?"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Eu pedi um quarto com duas camas de solteiro, mas no comprovante aparece um quarto de casal.",
+          "pt": "I requested a room with two single beds, but the confirmation shows a room with a double bed."
+        },
+        {
+          "speaker": "Bruno",
+          "target": "Verdade, houve um erro na reserva. Desculpa! Você quer trocar o quarto?",
+          "pt": "You're right, there was an error on the booking. I'm sorry! Would you like to change the room?"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Sim, queria trocar o quarto por um com duas camas de solteiro.",
+          "pt": "Yes, I'd like to change the room to one with two single beds."
+        },
+        {
+          "speaker": "Bruno",
+          "target": "Tudo bem! Temos um quarto disponível no mesmo andar. A troca é sem custo extra.",
+          "pt": "Okay! We have a room available on the same floor. The change is at no extra charge."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Ótimo! Pode mandar o comprovante novo?",
+          "pt": "Great! Can you send the new confirmation?"
+        },
+        {
+          "speaker": "Bruno",
+          "target": "Claro! Vou enviar agora por e-mail. O check-in continua na sexta, às duas da tarde.",
+          "pt": "Sure! I'll send it by email now. Check-in is still Friday at 2 p.m."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Perfeito, obrigada!",
+          "pt": "Perfect, thanks!"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "type": "listen",
+      "target": "Eu pedi um quarto com duas camas de solteiro, mas no comprovante aparece um quarto de casal.",
+      "prompt": "What's the difference between what Lívia requested and what the reservation shows?",
+      "options": [
+        {
+          "id": "a",
+          "text": "She requested a room with a double bed, and the reservation shows one with two single beds."
+        },
+        {
+          "id": "b",
+          "text": "She requested a room with two single beds, and the reservation shows one with a double bed."
+        },
+        {
+          "id": "c",
+          "text": "She requested a double room, and no reservation appears."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Listen for the words after «pedi» and «aparece».",
+      "explain": "«Pedi duas camas de solteiro» is what she requested, and «aparece um quarto de casal» is what the reservation shows: a room with a double bed. Common mistake: reversing the details; pay attention to the contrast introduced by «mas»."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Duas camas de solteiro",
+      "pt": "Two single beds",
+      "note": "«Camas de solteiro» are single beds; «quarto de casal» is a room with a double bed."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Houve um erro",
+      "pt": "There was an error",
+      "note": "«Houve um erro» means there was an error; «houve» is the past form of «haver»."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "«Eu pedi» and «houve um erro»",
+      "body": "To describe what happened: «eu pedi» (I requested), «pedimos» (we requested), «houve um erro» (there was an error). Contrast what you requested with what appears: «pedi duas camas, mas aparece um quarto de casal». «Queria trocar o quarto» means I'd like to change the room."
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "The confirmation shows a room with a double bed, but you requested two single beds. What do you say to resolve it politely?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Vocês erraram. Quero outro quarto agora."
+        },
+        {
+          "id": "b",
+          "text": "Eu pedi duas camas de solteiro, mas no comprovante aparece um quarto de casal. Queria trocar o quarto."
+        },
+        {
+          "id": "c",
+          "text": "O quarto está ótimo, obrigado."
+        }
+      ],
+      "answerId": "b",
+      "hint": "First explain the difference, then ask for the room change.",
+      "explain": "Option b explains what you requested, points out the difference, and asks for the change; a sounds aggressive, and c accepts the mistake. Common mistake: just saying «está errado» without explaining which room you requested."
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "Queria trocar o quarto",
+      "pt": "I'd like to change the room",
+      "note": "«Queria trocar o quarto» means I'd like to change the room; «trocar» means to change."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "I'd like to change the room to one with two beds.",
+      "tokens": [
+        "por",
+        "Queria",
+        "com",
+        "quarto",
+        "trocar",
+        "duas",
+        "o",
+        "camas",
+        "um"
+      ],
+      "answers": [
+        [
+          "Queria",
+          "trocar",
+          "o",
+          "quarto",
+          "por",
+          "um",
+          "com",
+          "duas",
+          "camas"
+        ]
+      ],
+      "hint": "Start with «Queria trocar» and end with «duas camas».",
+      "explain": "«Queria trocar o quarto por um com duas camas» means I'd like to change the room to one with two beds; «um» replaces «quarto»."
+    },
+    {
+      "id": "s11",
+      "type": "teach",
+      "target": "Sem custo extra",
+      "pt": "No extra charge",
+      "note": "«Sem custo extra» means no extra charge; «extra» means additional."
+    },
+    {
+      "id": "s12",
+      "type": "choose",
+      "prompt": "The employee confirms they can change the room without charging more. Which sentence sums up his answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A troca é sem custo extra."
+        },
+        {
+          "id": "b",
+          "text": "A diária aumentou: agora são trezentos reais."
+        },
+        {
+          "id": "c",
+          "text": "O erro foi seu, não nosso."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Find the sentence that confirms the change costs nothing extra.",
+      "explain": "«A troca é sem custo extra» confirms the change has no extra cost; the other options contradict the arrangement or blame the customer. Common mistake: reading «sem custo» as «with a cost»; «sem» means «without»."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Boa tarde! Eu pedi um quarto com duas camas de solteiro, mas no comprovante aparece um quarto de casal. Houve um erro?",
+      "pt": "Good afternoon! I requested a room with two single beds, but the confirmation shows a room with a double bed. Was there a mistake?",
+      "hint": "Nasalize the stressed syllable of «comprovante», the «van» part.",
+      "explain": "«Comprovante» is stressed on «van», with a nasal vowel, and the first syllable «com» is also nasal."
+    },
+    {
+      "id": "s14",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Eu pedi",
+          "pt": "I requested"
+        },
+        {
+          "target": "Aparece na reserva",
+          "pt": "Appears on the reservation"
+        },
+        {
+          "target": "Duas camas de solteiro",
+          "pt": "Two single beds"
+        },
+        {
+          "target": "Houve um erro",
+          "pt": "There was an error"
+        },
+        {
+          "target": "Sem custo extra",
+          "pt": "No extra charge"
+        }
+      ],
+      "hint": "Match each expression with its meaning in English.",
+      "explain": "«Houve um erro» means there was an error, and «sem custo extra» means no extra charge; «eu pedi» means I requested, and «aparece na reserva» means appears on the reservation."
+    }
+  ]
+}

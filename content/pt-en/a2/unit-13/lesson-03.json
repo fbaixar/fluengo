@@ -1,0 +1,349 @@
+{
+  "id": "pt-en-a2-u13-l03",
+  "unitId": "pt-en-a2-u13",
+  "order": 3,
+  "title": "Complaining and proposing",
+  "goal": "Make a polite complaint by phone and clearly propose an improvement.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v813",
+      "target": "Gostaria de fazer uma reclamação.",
+      "pt": "I'd like to make a complaint.",
+      "example": "Bom dia, gostaria de fazer uma reclamação sobre a coleta de lixo.",
+      "examplePt": "Good morning, I'd like to make a complaint about trash collection."
+    },
+    {
+      "id": "pt-en-v814",
+      "target": "Faz três dias que...",
+      "pt": "It's been three days since...",
+      "example": "Faz três dias que o lixo não é recolhido.",
+      "examplePt": "It's been three days since they've picked up the trash."
+    },
+    {
+      "id": "pt-en-v815",
+      "target": "Vocês poderiam resolver isso?",
+      "pt": "Could you resolve that?",
+      "example": "Vocês poderiam resolver isso até sexta-feira?",
+      "examplePt": "Could you resolve that by Friday at the latest?"
+    },
+    {
+      "id": "pt-en-v816",
+      "target": "Sugiro que coloquem mais lixeiras.",
+      "pt": "I suggest you put out more trash cans.",
+      "example": "Sugiro que coloquem mais lixeiras na esquina.",
+      "examplePt": "I suggest you put out more trash cans on the corner."
+    },
+    {
+      "id": "pt-en-v817",
+      "target": "Seria ótimo se vocês melhorassem a iluminação.",
+      "pt": "It would be excellent if you improved the lighting.",
+      "example": "Seria ótimo se vocês melhorassem a iluminação da rua.",
+      "examplePt": "It would be excellent if you improved the street lighting."
+    },
+    {
+      "id": "pt-en-v818",
+      "target": "Me avisem quando puderem.",
+      "pt": "Please let me know when you can.",
+      "example": "Por favor, me avisem quando puderem resolver.",
+      "examplePt": "Please let me know when you can resolve it."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Gostaria de fazer uma reclamação.",
+      "pt": "I'd like to make a complaint.",
+      "note": "«Gostaria de» means I'd like to and softens the request; «reclamação» means complaint."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Faz três dias que...",
+      "pt": "It's been three days since...",
+      "note": "«Faz ... que» indicates elapsed time; «há ... que» is also used."
+    },
+    {
+      "id": "s03",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Atendente",
+          "target": "Prefeitura, bom dia. Setor de obras, posso ajudar?",
+          "pt": "City hall, good morning. Public works department, how can I help you?"
+        },
+        {
+          "speaker": "Renata",
+          "target": "Bom dia. Gostaria de fazer uma reclamação sobre a coleta de lixo da minha rua.",
+          "pt": "Good morning. I'd like to make a complaint about trash collection on my street."
+        },
+        {
+          "speaker": "Atendente",
+          "target": "Pois não. O que está acontecendo?",
+          "pt": "Of course. What's going on?"
+        },
+        {
+          "speaker": "Renata",
+          "target": "Faz três dias que o lixo não é recolhido. A rua está com muito lixo e a calçada está quebrada.",
+          "pt": "It's been three days since they picked up the trash. The street is full of trash and the sidewalk is damaged."
+        },
+        {
+          "speaker": "Atendente",
+          "target": "Entendi. Vou abrir um protocolo. O prazo é de até cinco dias úteis.",
+          "pt": "I understand. I'm going to open a case. The deadline is up to five business days."
+        },
+        {
+          "speaker": "Renata",
+          "target": "Vocês poderiam resolver isso antes de sexta-feira? Vai chover e o lixo na calçada pode piorar.",
+          "pt": "Could you resolve it before Friday? It's going to rain, and the trash on the sidewalk could get worse."
+        },
+        {
+          "speaker": "Atendente",
+          "target": "Vou pedir prioridade para a equipe. Algo mais?",
+          "pt": "I'll request priority for the team. Anything else?"
+        },
+        {
+          "speaker": "Renata",
+          "target": "Sim. Sugiro que coloquem mais lixeiras na esquina. Seria ótimo se vocês melhorassem a iluminação também.",
+          "pt": "Yes. I suggest you put out more trash cans on the corner. It would be excellent if you also improved the lighting."
+        },
+        {
+          "speaker": "Atendente",
+          "target": "Anotado. O protocolo é o 4821. Você recebe uma mensagem quando o serviço for concluído.",
+          "pt": "Noted. The case number is 4821. You'll get a message when the service is completed."
+        },
+        {
+          "speaker": "Renata",
+          "target": "Por favor, me avisem quando puderem resolver. Obrigada!",
+          "pt": "Please let me know when you can resolve it. Thank you!"
+        },
+        {
+          "speaker": "Atendente",
+          "target": "Pode deixar. Bom dia!",
+          "pt": "You can count on it. Have a great day!"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "type": "listen",
+      "target": "Sugiro que coloquem mais lixeiras na esquina. Seria ótimo se vocês melhorassem a iluminação.",
+      "prompt": "What two improvements does the neighbor propose?",
+      "options": [
+        {
+          "id": "a",
+          "text": "More trash cans and better lighting."
+        },
+        {
+          "id": "b",
+          "text": "More trash cans and fixing the sidewalk."
+        },
+        {
+          "id": "c",
+          "text": "A new lamppost and more trash pickup days."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen for the keywords that come after «sugiro que» and «melhorassem».",
+      "explain": "«Sugiro que coloquem mais lixeiras» means I suggest you put out more trash cans, and «seria ótimo se vocês melhorassem a iluminação» means it would be excellent if you improved the lighting. That sentence doesn't mention the sidewalk or trash pickup."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Vocês poderiam resolver isso?",
+      "pt": "Could you resolve that?",
+      "note": "«Vocês» means you (plural) in Brazil; «poderiam» means could, a polite form."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Sugiro que coloquem mais lixeiras.",
+      "pt": "I suggest you put out more trash cans.",
+      "note": "After «sugiro que», we use the subjunctive: «coloquem», «ponham»."
+    },
+    {
+      "id": "s07",
+      "type": "choose",
+      "prompt": "The trash hasn't been picked up for three days. You want to complain politely and ask for a solution. Which sentence opens the call?",
+      "options": [
+        {
+          "id": "a",
+          "text": "O lixo não foi recolhido! Resolvam isso agora!"
+        },
+        {
+          "id": "b",
+          "text": "Bom dia. Gostaria de fazer uma reclamação sobre a coleta de lixo."
+        },
+        {
+          "id": "c",
+          "text": "Bom dia. Queria saber se o lixo foi recolhido hoje."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Look for the phrase that starts with a greeting and presents the reason politely.",
+      "explain": "«Gostaria de fazer uma reclamação» is polite and announces the reason; the first sounds abrupt, and the third only asks whether the trash was picked up without presenting a complaint."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "Seria ótimo se vocês melhorassem a iluminação.",
+      "pt": "It would be excellent if you improved the lighting.",
+      "note": "«Seria ótimo se» + imperfect subjunctive expresses a wish; «melhorassem» means «you improved» in this context."
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "Me avisem quando puderem.",
+      "pt": "Please let me know when you can.",
+      "note": "«Me avisem» means let me know; «quando puderem» means when you can, with the future subjunctive."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "Could you resolve that before Friday?",
+      "tokens": [
+        "antes",
+        "Vocês",
+        "resolver",
+        "de",
+        "poderiam",
+        "isso",
+        "sexta-feira"
+      ],
+      "answers": [
+        [
+          "Vocês",
+          "poderiam",
+          "resolver",
+          "isso",
+          "antes",
+          "de",
+          "sexta-feira"
+        ],
+        [
+          "antes",
+          "de",
+          "sexta-feira",
+          "Vocês",
+          "poderiam",
+          "resolver",
+          "isso"
+        ],
+        [
+          "poderiam",
+          "resolver",
+          "isso",
+          "antes",
+          "de",
+          "sexta-feira"
+        ],
+        [
+          "antes",
+          "de",
+          "sexta-feira",
+          "poderiam",
+          "resolver",
+          "isso"
+        ],
+        [
+          "Vocês",
+          "poderiam",
+          "resolver",
+          "antes",
+          "de",
+          "sexta-feira"
+        ],
+        [
+          "antes",
+          "de",
+          "sexta-feira",
+          "Vocês",
+          "poderiam",
+          "resolver"
+        ],
+        [
+          "poderiam",
+          "resolver",
+          "antes",
+          "de",
+          "sexta-feira"
+        ],
+        [
+          "antes",
+          "de",
+          "sexta-feira",
+          "poderiam",
+          "resolver"
+        ]
+      ],
+      "hint": "Start with «Vocês poderiam», «Poderiam» or «Antes de sexta-feira», and end with the deadline or the request.",
+      "explain": "«Vocês poderiam resolver isso antes de sexta-feira?» is the polite request; the time phrase can go first («Antes de sexta-feira, vocês poderiam resolver isso?») and «Vocês» can be dropped."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "Write in Portuguese: «I suggest you put out more trash cans on the corner».",
+      "accepted": [
+        "Sugiro que coloquem mais lixeiras na esquina.",
+        "Sugiro que ponham mais lixeiras na esquina.",
+        "Eu sugiro que coloquem mais lixeiras na esquina.",
+        "Eu sugiro que ponham mais lixeiras na esquina.",
+        "Sugiro que vocês coloquem mais lixeiras na esquina.",
+        "Sugiro que vocês ponham mais lixeiras na esquina.",
+        "Eu sugiro que vocês coloquem mais lixeiras na esquina.",
+        "Eu sugiro que vocês ponham mais lixeiras na esquina.",
+        "Sugiro colocar mais lixeiras na esquina.",
+        "Sugiro pôr mais lixeiras na esquina.",
+        "Sugiro que se coloquem mais lixeiras na esquina.",
+        "Sugiro que se ponham mais lixeiras na esquina."
+      ],
+      "hint": "Use «sugiro que» + verb in the subjunctive and «lixeiras» for the trash cans.",
+      "explain": "«Sugiro que coloquem mais lixeiras na esquina» uses the subjunctive «coloquem»; «ponham» is also natural. «Lixeiras» are the trash cans."
+    },
+    {
+      "id": "s12",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Gostaria de fazer uma reclamação.",
+          "pt": "I'd like to make a complaint."
+        },
+        {
+          "target": "Faz três dias que...",
+          "pt": "It's been three days since..."
+        },
+        {
+          "target": "Vocês poderiam resolver isso?",
+          "pt": "Could you resolve that?"
+        },
+        {
+          "target": "Sugiro que coloquem mais lixeiras.",
+          "pt": "I suggest you put out more trash cans."
+        },
+        {
+          "target": "Me avisem quando puderem.",
+          "pt": "Please let me know when you can."
+        }
+      ],
+      "hint": "Match each sentence with its meaning in English.",
+      "explain": "«Gostaria de fazer uma reclamação» means I'd like to make a complaint, and «me avisem quando puderem» means let me know when you can; notice the verbs in the subjunctive."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Asking politely by phone",
+      "body": "In Brazil, «gostaria de» softens the request: «gostaria de fazer uma reclamação». «Vocês poderiam...?» means «could you...?» and «me avisem» means «let me know». With «sugiro que» and «seria ótimo se» we use the subjunctive: «coloquem», «melhorassem»."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Bom dia! Gostaria de fazer uma reclamação. Faz três dias que o lixo não é recolhido. Vocês poderiam resolver isso antes de sexta-feira?",
+      "pt": "Good morning! I'd like to make a complaint. The trash hasn't been picked up for three days. Could you resolve it before Friday?",
+      "hint": "Pronounce the «ç» of «reclamação» as s and the final «o» of «lixo» as u.",
+      "explain": "The «ç» of «reclamação» sounds like s and the ending «ção» is nasal; the final «o» of «lixo» sounds like u."
+    }
+  ]
+}

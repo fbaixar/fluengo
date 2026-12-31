@@ -1,0 +1,406 @@
+{
+  "id": "es-en-a1-u08-l04",
+  "unitId": "es-en-a1-u08",
+  "order": 4,
+  "title": "Review · Ordering in Pereira",
+  "goal": "Check the price and order, correct anything that needs fixing, and arrange pickup.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-en-v185",
+      "target": "¿cuánto cuesta?",
+      "pt": "how much does it cost?",
+      "example": "¿Cuánto cuesta este bolígrafo?",
+      "examplePt": "How much does this pen cost?"
+    },
+    {
+      "id": "es-en-v186",
+      "target": "el precio",
+      "pt": "the price",
+      "example": "¿Cuál es el precio de la agenda?",
+      "examplePt": "What's the price of the planner?"
+    },
+    {
+      "id": "es-en-v191",
+      "target": "la etiqueta",
+      "pt": "the price tag",
+      "example": "El precio está en la etiqueta.",
+      "examplePt": "The price is on the tag."
+    },
+    {
+      "id": "es-en-v192",
+      "target": "está mal",
+      "pt": "it's wrong",
+      "example": "El precio está mal.",
+      "examplePt": "The price is wrong."
+    },
+    {
+      "id": "es-en-v197",
+      "target": "el pedido",
+      "pt": "the order",
+      "example": "¿Puedo cambiar el pedido?",
+      "examplePt": "Can I change the order?"
+    },
+    {
+      "id": "es-en-v200",
+      "target": "¿me lo cambia?",
+      "pt": "can you exchange this for me?",
+      "example": "¿Me lo cambia, por favor?",
+      "examplePt": "Can you exchange this for me, please?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Vendedora",
+          "target": "Buenos días. ¿Qué le doy?",
+          "pt": "Good morning. What would you like?"
+        },
+        {
+          "speaker": "Clara",
+          "target": "Busco dos jugos de mora y una arepa sin queso.",
+          "pt": "I'm looking for two blackberry juices and an arepa without cheese."
+        },
+        {
+          "speaker": "Vendedora",
+          "target": "Listo. ¿Algo más?",
+          "pt": "All right. Anything else?"
+        },
+        {
+          "speaker": "Clara",
+          "target": "No, solo eso. ¿Cuánto cuesta?",
+          "pt": "No, that's all. How much does it cost?"
+        },
+        {
+          "speaker": "Vendedora",
+          "target": "Son seis mil pesos.",
+          "pt": "It's six thousand pesos."
+        },
+        {
+          "speaker": "Clara",
+          "target": "Disculpe, la etiqueta dice dos mil por el jugo y mil por la arepa. ¿Me cobra seis mil?",
+          "pt": "Excuse me, the tag says two thousand for the juice and one thousand for the arepa. Are you charging me six thousand?"
+        },
+        {
+          "speaker": "Vendedora",
+          "target": "Déjeme revisar. Tiene razón, está mal. Son cinco mil pesos.",
+          "pt": "Let me check. You're right, it's wrong. It's five thousand pesos."
+        },
+        {
+          "speaker": "Clara",
+          "target": "Entonces la diferencia es de mil pesos. ¿Me puede dar el recibo, por favor?",
+          "pt": "So the difference is one thousand pesos. Can you give me the receipt, please?"
+        },
+        {
+          "speaker": "Vendedora",
+          "target": "Con gusto. ¿A qué hora quiere el pedido?",
+          "pt": "With pleasure. What time would you like the order?"
+        },
+        {
+          "speaker": "Clara",
+          "target": "¿A las cinco y cuarto está listo?",
+          "pt": "Will it be ready at five fifteen?"
+        },
+        {
+          "speaker": "Vendedora",
+          "target": "Sí, a las cinco y cuarto está listo.",
+          "pt": "Yes, it will be ready at five fifteen."
+        },
+        {
+          "speaker": "Clara",
+          "target": "¿Puedo cambiar una cosa? En vez de la arepa, quiero un tinto.",
+          "pt": "Can I change something? Instead of the arepa, I'd like a coffee."
+        },
+        {
+          "speaker": "Vendedora",
+          "target": "Claro. Un tinto y dos jugos de mora. Son cinco mil pesos.",
+          "pt": "Of course. One coffee and two blackberry juices. That's five thousand pesos."
+        },
+        {
+          "speaker": "Clara",
+          "target": "De acuerdo. Le confirmo a las cuatro. ¡Gracias!",
+          "pt": "Sounds good. I'll confirm with you at four. Thanks!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "¿cuánto cuesta?",
+          "pt": "how much does it cost?"
+        },
+        {
+          "target": "el precio",
+          "pt": "the price"
+        },
+        {
+          "target": "la etiqueta",
+          "pt": "the price tag"
+        },
+        {
+          "target": "está mal",
+          "pt": "it's wrong"
+        },
+        {
+          "target": "en vez de",
+          "pt": "instead of"
+        }
+      ],
+      "hint": "Think about what Clara checks before paying.",
+      "explain": "¿Cuánto cuesta? and el precio are about the amount, la etiqueta shows the printed price, está mal points out the mistake, and en vez de replaces an item."
+    },
+    {
+      "id": "s03",
+      "type": "listen",
+      "target": "Este jugo cuesta dos mil pesos. ¿Me cobra seis mil? La etiqueta dice dos mil.",
+      "prompt": "What's the problem with the price?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They're charging six thousand for the juice, but the tag says two thousand"
+        },
+        {
+          "id": "b",
+          "text": "The tag says six thousand, but they're charging two thousand"
+        },
+        {
+          "id": "c",
+          "text": "The juice costs two thousand, and the tag says six thousand"
+        }
+      ],
+      "answerId": "a",
+      "hint": "The amount charged is higher than the price on the tag.",
+      "explain": "¿Me cobra seis mil? shows the amount on the bill; la etiqueta dice dos mil shows the correct price."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "You want to swap the arepa for a tinto. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "En lugar la arepa, quiero un tinto."
+        },
+        {
+          "id": "b",
+          "text": "En vez de la arepa, quiero un tinto."
+        },
+        {
+          "id": "c",
+          "text": "En vez del tinto, quiero una arepa."
+        }
+      ],
+      "answerId": "b",
+      "hint": "The expression en vez de needs de.",
+      "explain": "En vez de la arepa, quiero un tinto swaps one item for the other. En lugar needs de, and en vez del tinto, quiero una arepa reverses the exchange."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Excuse me, the order is wrong. Can you exchange this for me?",
+      "tokens": [
+        "equivocado",
+        "pedido",
+        "disculpe",
+        "lo",
+        "está",
+        "me",
+        "el",
+        "cambia"
+      ],
+      "answers": [
+        [
+          "disculpe",
+          "el",
+          "pedido",
+          "está",
+          "equivocado",
+          "me",
+          "lo",
+          "cambia"
+        ]
+      ],
+      "hint": "Start with the apology, and put the request to exchange it at the end.",
+      "explain": "Disculpe, el pedido está equivocado. ¿Me lo cambia? is the most common order: first the apology, then the problem, and finally the request to exchange it."
+    },
+    {
+      "id": "s06",
+      "type": "type",
+      "pt": "The tag says four thousand, and you're charging me five thousand.",
+      "accepted": [
+        "La etiqueta dice cuatro mil y me cobra cinco mil.",
+        "La etiqueta dice cuatro mil, pero me cobra cinco mil.",
+        "La etiqueta dice cuatro mil y usted me cobra cinco mil.",
+        "La etiqueta dice cuatro mil, pero usted me cobra cinco mil.",
+        "La etiqueta dice cuatro mil y me cobras cinco mil.",
+        "La etiqueta dice cuatro mil, pero me cobras cinco mil.",
+        "La etiqueta dice cuatro mil y tú me cobras cinco mil.",
+        "La etiqueta dice cuatro mil, pero tú me cobras cinco mil.",
+        "La etiqueta dice cuatro mil y me está cobrando cinco mil.",
+        "La etiqueta dice cuatro mil, pero me está cobrando cinco mil.",
+        "La etiqueta dice cuatro mil y usted me está cobrando cinco mil.",
+        "La etiqueta dice cuatro mil, pero usted me está cobrando cinco mil.",
+        "La etiqueta dice cuatro mil y me estás cobrando cinco mil.",
+        "La etiqueta dice cuatro mil, pero me estás cobrando cinco mil.",
+        "La etiqueta dice cuatro mil y tú me estás cobrando cinco mil.",
+        "La etiqueta dice cuatro mil, pero tú me estás cobrando cinco mil."
+      ],
+      "hint": "Use la etiqueta dice... and me cobra...",
+      "explain": "La etiqueta dice cuatro mil y me cobra cinco mil compares the printed price with the amount charged. Pero also works to show contrast."
+    },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Clara",
+          "target": "¿A qué hora está listo el pedido?",
+          "pt": "What time will the order be ready?"
+        },
+        {
+          "speaker": "Vendedora",
+          "target": "A las cinco y cuarto. ¿Sigue en pie?",
+          "pt": "At five fifteen. Does that still work?"
+        },
+        {
+          "speaker": "Clara",
+          "target": "Sí. ¿Nos vemos en la entrada del café?",
+          "pt": "Yes. Shall we meet at the entrance to the café?"
+        },
+        {
+          "speaker": "Vendedora",
+          "target": "De acuerdo.",
+          "pt": "Sounds good."
+        },
+        {
+          "speaker": "Clara",
+          "target": "Le confirmo a las cuatro.",
+          "pt": "I'll confirm with you at four."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "¿A qué hora está listo el pedido? A las cinco y cuarto. Nos vemos en la entrada del café.",
+      "prompt": "What time will the order be ready, and where will you meet?",
+      "options": [
+        {
+          "id": "a",
+          "text": "At five fifteen, at the entrance to the café"
+        },
+        {
+          "id": "b",
+          "text": "At five forty-five, at the entrance to the café"
+        },
+        {
+          "id": "c",
+          "text": "At five fifteen, inside the café"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Y cuarto means fifteen minutes past the hour.",
+      "explain": "A las cinco y cuarto means 5:15, and en la entrada del café is the meeting spot."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "The vendor gives you the order with ice, but you asked for no ice. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Disculpe, el pedido está bien. ¿Me lo cambia?"
+        },
+        {
+          "id": "b",
+          "text": "Disculpe, la etiqueta está equivocada. ¿Me lo cambia?"
+        },
+        {
+          "id": "c",
+          "text": "Disculpe, el pedido está equivocado. ¿Me lo cambia, por favor?"
+        }
+      ],
+      "answerId": "c",
+      "hint": "The problem is with the order you received, not the tag.",
+      "explain": "El pedido está equivocado points out that the order came out wrong, and ¿Me lo cambia, por favor? asks for an exchange."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Checking the price and order",
+      "body": "When checking the bill, compare the tag with what the person charges: La etiqueta dice cuatro mil y me cobra cinco mil. If the item is wrong, say el pedido está equivocado and ask ¿me lo cambia? To swap something, use en vez de. If the price is wrong, ask ¿me lo puede revisar?."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "The difference is one thousand pesos.",
+      "tokens": [
+        "de",
+        "pesos",
+        "la",
+        "es",
+        "mil",
+        "diferencia"
+      ],
+      "answers": [
+        [
+          "la",
+          "diferencia",
+          "es",
+          "de",
+          "mil",
+          "pesos"
+        ],
+        [
+          "es",
+          "de",
+          "mil",
+          "pesos",
+          "la",
+          "diferencia"
+        ]
+      ],
+      "hint": "La diferencia is the subject; es de mil pesos completes the sentence.",
+      "explain": "La diferencia es de mil pesos is the most common word order. You can also start with the amount: es de mil pesos la diferencia."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "The order is wrong. Can you exchange this for me, please?",
+      "accepted": [
+        "El pedido está equivocado. ¿Me lo cambia, por favor?",
+        "El pedido está mal. ¿Me lo cambia, por favor?",
+        "El pedido está equivocado. ¿Me lo cambias, por favor?",
+        "El pedido está mal. ¿Me lo cambias, por favor?",
+        "El pedido está equivocado. ¿Me lo puede cambiar, por favor?",
+        "El pedido está mal. ¿Me lo puede cambiar, por favor?",
+        "El pedido está equivocado. ¿Me lo puedes cambiar, por favor?",
+        "El pedido está mal. ¿Me lo puedes cambiar, por favor?"
+      ],
+      "hint": "Use está equivocado or está mal and ask for an exchange.",
+      "explain": "El pedido está equivocado shows the mistake, and ¿Me lo cambia, por favor? asks for an exchange politely."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "At the store or market",
+      "body": "In Colombia, disculpe, perdón, and con gusto come up all the time when shopping. If the price is wrong, it's natural to point to the tag and calmly ask them to check it: La etiqueta dice cuatro mil. Tiene razón sounds good when acknowledging the mistake."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Disculpe, la etiqueta dice cuatro mil y me cobra cinco mil. ¿Me lo puede revisar?",
+      "pt": "Excuse me, the tag says four thousand, and you're charging me five thousand. Can you check this for me?",
+      "hint": "Say both amounts calmly and ask them to check at the end.",
+      "explain": "La etiqueta dice... y me cobra... shows the price difference, and ¿Me lo puede revisar? asks them to check the bill before you pay."
+    }
+  ]
+}

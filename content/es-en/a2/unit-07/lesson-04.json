@@ -1,0 +1,381 @@
+{
+  "id": "es-en-a2-u07-l04",
+  "unitId": "es-en-a2-u07",
+  "order": 4,
+  "title": "Review · Month-end close",
+  "goal": "Negotiate a shift swap, assign tasks, and reschedule the meeting.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-en-v355",
+      "target": "el turno",
+      "pt": "the work shift",
+      "example": "Me cambiaron el turno de la tarde.",
+      "examplePt": "They changed my afternoon shift."
+    },
+    {
+      "id": "es-en-v356",
+      "target": "cubrir el turno",
+      "pt": "to cover the shift",
+      "example": "¿Me cubres el turno del jueves?",
+      "examplePt": "Can you cover my Thursday shift?"
+    },
+    {
+      "id": "es-en-v361",
+      "target": "el horario",
+      "pt": "the time",
+      "example": "El horario de la reunión cambió.",
+      "examplePt": "The meeting time changed."
+    },
+    {
+      "id": "es-en-v364",
+      "target": "el informe",
+      "pt": "the report",
+      "example": "El informe tiene diez páginas.",
+      "examplePt": "The report has ten pages."
+    },
+    {
+      "id": "es-en-v365",
+      "target": "a cargo de",
+      "pt": "under the responsibility of",
+      "example": "El informe está a cargo de Lucía.",
+      "examplePt": "The report is Lucía's responsibility."
+    },
+    {
+      "id": "es-en-v367",
+      "target": "el pendiente",
+      "pt": "the pending item, the outstanding issue",
+      "example": "Tengo dos pendientes para hoy.",
+      "examplePt": "I have two outstanding items for today."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Marta",
+          "target": "Luis, ¿me puedes cubrir el turno del sábado? Tengo que acompañar a mi mamá a una cita médica a las nueve.",
+          "pt": "Luis, can you cover my Saturday shift? I need to take my mother to a medical appointment at nine."
+        },
+        {
+          "speaker": "Luis",
+          "target": "Sí, puedo cubrirlo. Pero tengo que entregar un informe el lunes. ¿Me ayudas con los pendientes del equipo?",
+          "pt": "Yes, I can cover it. But I have to turn in a report on Monday. Can you help me with the team's outstanding items?"
+        },
+        {
+          "speaker": "Marta",
+          "target": "Claro. ¿Tú estás a cargo del informe?",
+          "pt": "Of course. Are you responsible for the report?"
+        },
+        {
+          "speaker": "Luis",
+          "target": "Sí, yo estoy a cargo del informe del inventario. Tengo que terminar la primera parte antes del sábado.",
+          "pt": "Yes, I'm responsible for the inventory report. I have to finish the first part before Saturday."
+        },
+        {
+          "speaker": "Marta",
+          "target": "Yo te ayudo el jueves en la tarde. ¿Y el horario de la reunión del viernes?",
+          "pt": "I'll help you Thursday afternoon. And what about the Friday meeting time?"
+        },
+        {
+          "speaker": "Luis",
+          "target": "Se me complicó la reunión del viernes. ¿La pasamos para el lunes a las nueve?",
+          "pt": "Friday's meeting doesn't work well for me. Can we move it to Monday at nine?"
+        },
+        {
+          "speaker": "Marta",
+          "target": "Mejor el lunes a las diez y media. Así terminamos el informe el lunes en la mañana.",
+          "pt": "Monday at ten thirty would be better. That way we can finish the report Monday morning."
+        },
+        {
+          "speaker": "Luis",
+          "target": "De acuerdo. Entonces confirmo el turno del sábado y la reunión del lunes a las diez y media.",
+          "pt": "Sounds good. Then I'll confirm the Saturday shift and Monday's meeting at ten thirty."
+        },
+        {
+          "speaker": "Marta",
+          "target": "Listo. Te mando la confirmación por escrito.",
+          "pt": "Okay. I'll send the confirmation in writing."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "el turno",
+          "pt": "the work shift"
+        },
+        {
+          "target": "cubrir el turno",
+          "pt": "to cover the shift"
+        },
+        {
+          "target": "el horario",
+          "pt": "the time"
+        },
+        {
+          "target": "el informe",
+          "pt": "the report"
+        },
+        {
+          "target": "a cargo de",
+          "pt": "under the responsibility of"
+        }
+      ],
+      "hint": "Think about the shift swap, the report, and the change to the meeting time.",
+      "explain": "El turno, cubrir el turno, el horario, el informe, and a cargo de appear in the shift swap request and task planning."
+    },
+    {
+      "id": "s03",
+      "type": "listen",
+      "target": "Marta necesita que le cubran el turno del sábado por una cita médica a las nueve. Luis se lo cubre, pero el informe del inventario está a cargo de él y la entrega es el lunes. La reunión del viernes se pasa al lunes a las diez y media.",
+      "prompt": "What does Marta need, what is Luis responsible for, and what's the new meeting time?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Marta needs coverage for her Saturday shift; Marta is responsible for the report; the meeting stays on Friday"
+        },
+        {
+          "id": "b",
+          "text": "Marta needs coverage for her Saturday shift; Luis is responsible for the report; the meeting moves to Monday at nine"
+        },
+        {
+          "id": "c",
+          "text": "Marta needs coverage for her Saturday shift; Luis is responsible for the report; the meeting moves to Monday at ten thirty"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Listen for who needs shift coverage, who's responsible for the report, and the meeting's new day and time.",
+      "explain": "La cita médica a las nueve hace que le cubran el turno del sábado a Marta; el informe está a cargo de Luis y la reunión del viernes se pasa al lunes a las diez y media. The medical appointment at nine explains why Marta needs someone to cover her Saturday shift; Luis is responsible for the report, and Friday's meeting is moved to Monday at ten thirty. Option A assigns the report to Marta and keeps the meeting on Friday; B gives the wrong meeting time."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Marta wants to confirm that Luis will cover her Saturday shift and that she'll help with the outstanding items. Which sentence is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Entonces confirmado: yo te cubro el turno del sábado y tú me ayudas con los pendientes."
+        },
+        {
+          "id": "b",
+          "text": "Entonces confirmado: tú me cubres el turno del sábado y yo te ayudo con los pendientes."
+        },
+        {
+          "id": "c",
+          "text": "Entonces confirmado: tú me cubres el turno del sábado y yo te ayudo con la reunión del lunes a las nueve."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Check each person's role and what Marta offers to do.",
+      "explain": "Tú me cubres el turno del sábado means Luis covers Marta's Saturday shift; yo te ayudo con los pendientes is the help she offers. Option A switches the roles, and C changes the help to the meeting and also gives the wrong time."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Friday's meeting was moved to Monday at ten thirty.",
+      "tokens": [
+        "viernes",
+        "lunes",
+        "pasó",
+        "la",
+        "a",
+        "reunión",
+        "las",
+        "del",
+        "se",
+        "diez",
+        "al",
+        "y",
+        "media"
+      ],
+      "answers": [
+        [
+          "la",
+          "reunión",
+          "del",
+          "viernes",
+          "se",
+          "pasó",
+          "al",
+          "lunes",
+          "a",
+          "las",
+          "diez",
+          "y",
+          "media"
+        ],
+        [
+          "la",
+          "reunión",
+          "se",
+          "pasó",
+          "del",
+          "viernes",
+          "al",
+          "lunes",
+          "a",
+          "las",
+          "diez",
+          "y",
+          "media"
+        ]
+      ],
+      "hint": "Use la reunión se pasó del viernes al lunes... and remember a las diez y media.",
+      "explain": "Se pasó indicates the change; del viernes al lunes shows from when to when; a las diez y media gives the new time."
+    },
+    {
+      "id": "s06",
+      "type": "type",
+      "pt": "Can you confirm in writing whether you can turn in the report on Monday?",
+      "accepted": [
+        "¿Me confirmas por escrito si puedes entregar el informe el lunes?",
+        "¿Me confirmas por escrito si puedes entregar el informe el lunes, por favor?",
+        "¿Me confirmas por escrito si puedes entregar el reporte el lunes?",
+        "¿Me confirmas por escrito si puedes entregar el reporte el lunes, por favor?",
+        "¿Me confirmas por escrito si puedes entregar el lunes el informe?",
+        "¿Me confirmas por escrito si puedes entregar el lunes el informe, por favor?",
+        "¿Me confirmas por escrito si puedes entregar el lunes el reporte?",
+        "¿Me confirmas por escrito si puedes entregar el lunes el reporte, por favor?",
+        "¿Me confirmas por escrito si el lunes puedes entregar el informe?",
+        "¿Me confirmas por escrito si el lunes puedes entregar el informe, por favor?",
+        "¿Me confirmas por escrito si el lunes puedes entregar el reporte?",
+        "¿Me confirmas por escrito si el lunes puedes entregar el reporte, por favor?",
+        "¿Me puedes confirmar por escrito si puedes entregar el informe el lunes?",
+        "¿Me puedes confirmar por escrito si puedes entregar el informe el lunes, por favor?",
+        "¿Me puedes confirmar por escrito si puedes entregar el reporte el lunes?",
+        "¿Me puedes confirmar por escrito si puedes entregar el reporte el lunes, por favor?",
+        "¿Me puedes confirmar por escrito si puedes entregar el lunes el informe?",
+        "¿Me puedes confirmar por escrito si puedes entregar el lunes el informe, por favor?",
+        "¿Me puedes confirmar por escrito si puedes entregar el lunes el reporte?",
+        "¿Me puedes confirmar por escrito si puedes entregar el lunes el reporte, por favor?",
+        "¿Me puedes confirmar por escrito si el lunes puedes entregar el informe?",
+        "¿Me puedes confirmar por escrito si el lunes puedes entregar el informe, por favor?",
+        "¿Me puedes confirmar por escrito si el lunes puedes entregar el reporte?",
+        "¿Me puedes confirmar por escrito si el lunes puedes entregar el reporte, por favor?",
+        "¿Me confirma por escrito si puede entregar el informe el lunes?",
+        "¿Me confirma por escrito si puede entregar el informe el lunes, por favor?",
+        "¿Me confirma por escrito si puede entregar el reporte el lunes?",
+        "¿Me confirma por escrito si puede entregar el reporte el lunes, por favor?",
+        "¿Me confirma por escrito si puede entregar el lunes el informe?",
+        "¿Me confirma por escrito si puede entregar el lunes el informe, por favor?",
+        "¿Me confirma por escrito si puede entregar el lunes el reporte?",
+        "¿Me confirma por escrito si puede entregar el lunes el reporte, por favor?",
+        "¿Me confirma por escrito si el lunes puede entregar el informe?",
+        "¿Me confirma por escrito si el lunes puede entregar el informe, por favor?",
+        "¿Me confirma por escrito si el lunes puede entregar el reporte?",
+        "¿Me confirma por escrito si el lunes puede entregar el reporte, por favor?",
+        "¿Me puede confirmar por escrito si puede entregar el informe el lunes?",
+        "¿Me puede confirmar por escrito si puede entregar el informe el lunes, por favor?",
+        "¿Me puede confirmar por escrito si puede entregar el reporte el lunes?",
+        "¿Me puede confirmar por escrito si puede entregar el reporte el lunes, por favor?",
+        "¿Me puede confirmar por escrito si puede entregar el lunes el informe?",
+        "¿Me puede confirmar por escrito si puede entregar el lunes el informe, por favor?",
+        "¿Me puede confirmar por escrito si puede entregar el lunes el reporte?",
+        "¿Me puede confirmar por escrito si puede entregar el lunes el reporte, por favor?",
+        "¿Me puede confirmar por escrito si el lunes puede entregar el informe?",
+        "¿Me puede confirmar por escrito si el lunes puede entregar el informe, por favor?",
+        "¿Me puede confirmar por escrito si el lunes puede entregar el reporte?",
+        "¿Me puede confirmar por escrito si el lunes puede entregar el reporte, por favor?"
+      ],
+      "hint": "Use ¿me confirmas...? with por escrito and el informe el lunes.",
+      "explain": "¿Me confirmas por escrito...? asks for written confirmation; si puedes entregar el informe el lunes asks whether the person can turn in the report on Monday. With usted, use confirma and puede."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Finalizing a shift swap and a deliverable",
+      "body": "To confirm a shift swap, say tú me cubres el sábado y yo te cubro el jueves. For tasks, use estar a cargo de and entregar: El informe está a cargo de Luis; hay que entregarlo el lunes. To reschedule, use ¿la pasamos para...? with the new day and time."
+    },
+    {
+      "id": "s08",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Luis",
+          "target": "Hola, Marta. La reunión del viernes se pasó al lunes a las diez y media. ¿Te queda bien?",
+          "pt": "Hi, Marta. Friday's meeting was moved to Monday at ten thirty. Does that work for you?"
+        },
+        {
+          "speaker": "Marta",
+          "target": "Sí, me queda bien. ¿Ya avisaste al equipo?",
+          "pt": "Yes, that works for me. Have you told the team yet?"
+        },
+        {
+          "speaker": "Luis",
+          "target": "Sí. Y el informe queda a cargo de los dos.",
+          "pt": "Yes. And the report is the responsibility of both of us."
+        },
+        {
+          "speaker": "Marta",
+          "target": "Perfecto. Te mando la confirmación por escrito.",
+          "pt": "Perfect. I'll send the confirmation in writing."
+        },
+        {
+          "speaker": "Luis",
+          "target": "Gracias.",
+          "pt": "Thanks."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "La reunión del viernes se pasó al lunes a las diez y media. El informe del inventario queda a cargo de Marta y de Luis; hay que entregarlo el lunes antes de la reunión.",
+      "prompt": "When is the meeting, who's responsible for the report, and when is it due?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Monday at nine; the report is Marta and Luis's and must be turned in Monday before the meeting"
+        },
+        {
+          "id": "b",
+          "text": "Friday at ten thirty; the report is Marta and Luis's and must be turned in Monday after the meeting"
+        },
+        {
+          "id": "c",
+          "text": "Monday at ten thirty; the report is Marta and Luis's and must be turned in Monday before the meeting"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Listen for the meeting's new day and time, and the report deadline.",
+      "explain": "La reunión del viernes se pasó al lunes a las diez y media; el informe queda a cargo de Marta y de Luis y hay que entregarlo el lunes antes de la reunión. Friday's meeting was moved to Monday at ten thirty; Marta and Luis are responsible for the report, and it has to be turned in Monday before the meeting. Option A gives the wrong time; B keeps Friday and says the report is due after the meeting."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Marta wants to confirm that the meeting was moved to Monday at ten thirty and that the report must be ready before the meeting. Which sentence is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La reunión se pasó al lunes a las diez y media; el informe es para antes de la reunión."
+        },
+        {
+          "id": "b",
+          "text": "La reunión se pasó al lunes a las nueve; el informe es para después de la reunión."
+        },
+        {
+          "id": "c",
+          "text": "La reunión se pasó al viernes a las diez y media; el informe es para antes de la reunión."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Check the new day and time, and whether the report is due before or after the meeting.",
+      "explain": "La reunión se pasó al lunes a las diez y media; el informe es para antes de la reunión keeps the new time and agreed deadline. Option B gives the wrong time and reverses the deadline, and C keeps Friday."
+    },
+    {
+      "id": "s11",
+      "type": "speak",
+      "target": "Hola, equipo. La reunión del viernes se pasó al lunes a las diez y media. El informe del inventario está a cargo de Marta y de Luis y hay que entregarlo antes de la reunión.",
+      "pt": "Hi, team. Friday's meeting was moved to Monday at ten thirty. Marta and Luis are responsible for the inventory report, and it has to be turned in before the meeting.",
+      "hint": "Announce the meeting change, say who's responsible for the report, and give the deadline.",
+      "explain": "La reunión del viernes se pasó al lunes a las diez y media announces the change; el informe está a cargo de Marta y de Luis names the people responsible; hay que entregarlo antes de la reunión gives the deadline."
+    }
+  ]
+}

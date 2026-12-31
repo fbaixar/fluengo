@@ -1,0 +1,260 @@
+{
+  "id": "pt-en-pre-a1-u01-l03",
+  "unitId": "pt-en-pre-a1-u01",
+  "order": 3,
+  "title": "Where are you from?",
+  "goal": "Ask where someone is from and talk about work and school.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v017",
+      "target": "De onde você é?",
+      "pt": "Where are you from?",
+      "example": "De onde você é, Mateo?",
+      "examplePt": "Where are you from, Mateo?"
+    },
+    {
+      "id": "pt-en-v018",
+      "target": "Eu trabalho no escritório.",
+      "pt": "I work at the office.",
+      "example": "Eu trabalho no escritório.",
+      "examplePt": "I work at the office."
+    },
+    {
+      "id": "pt-en-v019",
+      "target": "Estudo na faculdade.",
+      "pt": "I study at the university.",
+      "example": "Estudo na faculdade.",
+      "examplePt": "I study at the university."
+    },
+    {
+      "id": "pt-en-v020",
+      "target": "Qual é o seu sobrenome?",
+      "pt": "What’s your last name?",
+      "example": "Qual é o seu sobrenome?",
+      "examplePt": "What’s your last name?"
+    },
+    {
+      "id": "pt-en-v021",
+      "target": "Meu apelido é...",
+      "pt": "My nickname is...",
+      "example": "Meu apelido é Teo.",
+      "examplePt": "My nickname is Teo."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "De onde você é?",
+      "pt": "Where are you from?",
+      "note": "«De onde» asks where someone is from; «onde» also means “where.”"
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Eu trabalho no escritório.",
+      "pt": "I work at the office.",
+      "note": "«no» = em + o. With «você», the verb takes the third person form: você trabalha."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "Estudo na faculdade.",
+      "pt": "I study at the university.",
+      "note": "«na» = em + a. With a masculine word, use «no»: no escritório."
+    },
+    {
+      "id": "s04",
+      "type": "tip",
+      "kind": "falso-cognato",
+      "title": "Escritório, oficina, apelido",
+      "body": "«Escritório» means office; «oficina» means auto repair shop. «Apelido» means nickname; «sobrenome» means family last name."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Qual é o seu sobrenome?",
+      "pt": "What’s your last name?"
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Meu apelido é...",
+      "pt": "My nickname is..."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "The «lh» in «trabalho»",
+      "body": "In «trabalho», make the lh sound with your tongue broad against the roof of your mouth, like saying “ly” very quickly in one syllable: «trabálio». It’s similar to the sound in the middle of “million” in some English accents."
+    },
+    {
+      "id": "s08",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Ana",
+          "target": "Oi, Mateo! De onde você é?",
+          "pt": "Hi, Mateo! Where are you from?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Sou da Colômbia. Moro em São Paulo.",
+          "pt": "I’m from Colombia. I live in São Paulo."
+        },
+        {
+          "speaker": "Ana",
+          "target": "Você trabalha no escritório?",
+          "pt": "Do you work at the office?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Eu trabalho no escritório. Estudo na faculdade também.",
+          "pt": "I work at the office. I also study at the university."
+        },
+        {
+          "speaker": "Ana",
+          "target": "Qual é o seu sobrenome?",
+          "pt": "What’s your last name?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Meu sobrenome é Rojas. Meu apelido é Teo. Até logo!",
+          "pt": "My last name is Rojas. My nickname is Teo. See you later!"
+        },
+        {
+          "speaker": "Ana",
+          "target": "Até logo, Teo!",
+          "pt": "See you later, Teo!"
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Qual é o seu sobrenome?",
+      "prompt": "What information is the person asking for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Your nickname"
+        },
+        {
+          "id": "b",
+          "text": "Your city"
+        },
+        {
+          "id": "c",
+          "text": "Your last name"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Pay attention to the noun that comes after «seu».",
+      "explain": "«Sobrenome» means last name; «apelido» means nickname."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "I work at the office.",
+      "tokens": [
+        "trabalho",
+        "escritório",
+        "Eu",
+        "no"
+      ],
+      "answers": [
+        [
+          "Eu",
+          "trabalho",
+          "no",
+          "escritório"
+        ],
+        [
+          "trabalho",
+          "no",
+          "escritório"
+        ]
+      ],
+      "hint": "The subject «Eu» is optional; the place takes «no».",
+      "explain": "«No» is the contraction of «em» + «o» before «escritório»."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "Write “I study at the university” in Portuguese.",
+      "accepted": [
+        "Estudo na faculdade.",
+        "Estudo na faculdade",
+        "Eu estudo na faculdade.",
+        "Eu estudo na faculdade",
+        "Estudo na universidade.",
+        "Estudo na universidade",
+        "Eu estudo na universidade.",
+        "Eu estudo na universidade",
+        "Faço faculdade.",
+        "Faço faculdade",
+        "Eu faço faculdade.",
+        "Eu faço faculdade"
+      ],
+      "hint": "Use the first person form of the verb and the contraction of em + a.",
+      "explain": "«Na» = em + a; the subject «eu» can be omitted."
+    },
+    {
+      "id": "s12",
+      "type": "choose",
+      "prompt": "What does «Meu apelido é Teo» mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "My nickname is Teo"
+        },
+        {
+          "id": "b",
+          "text": "My last name is Teo"
+        },
+        {
+          "id": "c",
+          "text": "My name is Teo"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Distinguish «apelido» from «sobrenome».",
+      "explain": "«Apelido» means nickname; last name is «sobrenome»."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "De onde você é?",
+      "pt": "Where are you from?",
+      "hint": "Make the first syllable of «onde» nasal and keep a questioning tone; questions with «onde» don’t need to rise at the end.",
+      "explain": "«De onde você é?» is used to ask where someone is from."
+    },
+    {
+      "id": "s14",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Eu trabalho no escritório.",
+          "pt": "I work at the office."
+        },
+        {
+          "target": "Estudo na faculdade.",
+          "pt": "I study at the university."
+        },
+        {
+          "target": "Sobrenome",
+          "pt": "Last name"
+        },
+        {
+          "target": "Apelido",
+          "pt": "Nickname"
+        }
+      ],
+      "hint": "Watch out for these two false friends.",
+      "explain": "«Escritório» means office; «oficina» means auto repair shop. «Sobrenome» means last name."
+    }
+  ]
+}

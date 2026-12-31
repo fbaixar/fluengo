@@ -1,0 +1,314 @@
+{
+  "id": "pt-en-a2-u02-l04",
+  "unitId": "pt-en-a2-u02",
+  "order": 4,
+  "title": "Mission: Choose Between Two Apartments",
+  "goal": "Compare two apartments, understand a visit time change caused by something unexpected, and justify your choice.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v322",
+      "target": "Aluguel",
+      "pt": "The rent",
+      "example": "O aluguel é de mil e oitocentos reais.",
+      "examplePt": "The rent is 1,800 reais."
+    },
+    {
+      "id": "pt-en-v324",
+      "target": "Tudo incluído",
+      "pt": "Everything included",
+      "example": "O aluguel é dois mil e duzentos, tudo incluído.",
+      "examplePt": "The rent is 2,200 reais, everything included."
+    },
+    {
+      "id": "pt-en-v327",
+      "target": "Mais barato",
+      "pt": "Cheaper",
+      "example": "O apartamento do centro é mais barato.",
+      "examplePt": "The downtown apartment is cheaper."
+    },
+    {
+      "id": "pt-en-v328",
+      "target": "Mais espaçoso",
+      "pt": "More spacious",
+      "example": "O de São José é mais espaçoso.",
+      "examplePt": "The one on São José is more spacious."
+    },
+    {
+      "id": "pt-en-v334",
+      "target": "Prefiro",
+      "pt": "I prefer",
+      "example": "Prefiro o apartamento mais perto do trabalho.",
+      "examplePt": "I prefer the apartment closer to work."
+    },
+    {
+      "id": "pt-en-v336",
+      "target": "Apesar de",
+      "pt": "Despite",
+      "example": "Apesar de ser mais caro, ele fica perto do trabalho.",
+      "examplePt": "Despite being more expensive, it's close to work."
+    },
+    {
+      "id": "pt-en-v301",
+      "target": "Surgiu um imprevisto",
+      "pt": "Something unexpected came up",
+      "example": "Surgiu um imprevisto no trabalho.",
+      "examplePt": "Something unexpected came up at work."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Paulo",
+          "target": "Oi, Renata! Surgiu um imprevisto com o proprietário do apartamento do centro. A visita das dez passou para as onze e meia.",
+          "pt": "Hi, Renata! Something unexpected came up with the owner of the downtown apartment. The 10 o'clock visit has been moved to 11:30."
+        },
+        {
+          "speaker": "Renata",
+          "target": "Tudo bem. E a visita do apartamento da rua tranquila continua às catorze?",
+          "pt": "No problem. Is the quiet-street apartment visit still at 2 in the afternoon?"
+        },
+        {
+          "speaker": "Paulo",
+          "target": "Continua. Só para lembrar: o do centro é mais barato e fica perto do seu trabalho, mas é menor. O da rua tranquila é mais espaçoso, tem tudo incluído e custa duzentos reais a mais.",
+          "pt": "It's still on. Just to remind you: the downtown one is cheaper and close to your work, but it's smaller. The quiet-street one is more spacious, includes everything, and costs 200 reais more."
+        },
+        {
+          "speaker": "Renata",
+          "target": "Entendi. O do centro é mais barato, mas prefiro o da rua tranquila, porque é mais silencioso e eu trabalho em casa três dias por semana.",
+          "pt": "Got it. The downtown one is cheaper, but I prefer the quiet-street one, because it's quieter and I work from home three days a week."
+        },
+        {
+          "speaker": "Paulo",
+          "target": "Boa escolha! Então você visita o do centro às onze e meia e o da rua tranquila às catorze.",
+          "pt": "Good choice! So you're visiting the downtown one at 11:30 and the quiet-street one at 2 p.m."
+        },
+        {
+          "speaker": "Renata",
+          "target": "Isso. Vou decidir depois das duas visitas, mas o da rua tranquila já é o meu preferido.",
+          "pt": "Exactly. I'll decide after both visits, but the quiet-street one is already my favorite."
+        },
+        {
+          "speaker": "Paulo",
+          "target": "Combinado. Te encontro às onze e vinte na portaria do primeiro.",
+          "pt": "Deal. I'll see you at 11:20 in the lobby of the first building."
+        },
+        {
+          "speaker": "Renata",
+          "target": "Perfeito. Até sábado!",
+          "pt": "Perfect. See you Saturday!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Surgiu um imprevisto com o proprietário. A visita das dez passou para as onze e meia.",
+      "prompt": "What changed about the visit to the first apartment?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The time: it moved from 10:00 to 11:30."
+        },
+        {
+          "id": "b",
+          "text": "The day: it moved to Sunday."
+        },
+        {
+          "id": "c",
+          "text": "The location: now it's on the quiet street."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen for the time that comes after «passou para».",
+      "explain": "«Passou para as onze e meia» gives the new time, 11:30. The audio doesn't mention a change of day or location."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "Surgiu um imprevisto",
+      "pt": "Something unexpected came up",
+      "note": "Unit 1 review: used to explain the reason for a change of plans."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Renata explains why she prefers the quiet-street apartment. What reason does she give?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It's cheaper and closer to work."
+        },
+        {
+          "id": "b",
+          "text": "It's quieter, and she works from home three days a week."
+        },
+        {
+          "id": "c",
+          "text": "It's smaller and has fewer bedrooms."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Look for the reason Renata mentions in the conversation.",
+      "explain": "Renata prefers the quiet-street one because of the quiet and because she works from home three days. «mais barato» and «perto do trabalho» describe the downtown one."
+    },
+    {
+      "id": "s05",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Aluguel",
+          "pt": "The rent"
+        },
+        {
+          "target": "Tudo incluído",
+          "pt": "Everything included"
+        },
+        {
+          "target": "Mais espaçoso",
+          "pt": "More spacious"
+        },
+        {
+          "target": "Prefiro",
+          "pt": "I prefer"
+        },
+        {
+          "target": "Apesar de",
+          "pt": "Despite"
+        }
+      ],
+      "hint": "Match each expression with its meaning in English.",
+      "explain": "Review: «aluguel» means rent, «tudo incluído» means everything included, and «apesar de» means despite."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "Even though it's more expensive, I prefer the quiet-street apartment.",
+      "tokens": [
+        "de",
+        "caro",
+        "Apesar",
+        "prefiro",
+        "rua",
+        "ser",
+        "o",
+        "mais",
+        "apartamento",
+        "da",
+        "tranquila"
+      ],
+      "answers": [
+        [
+          "Apesar",
+          "de",
+          "ser",
+          "mais",
+          "caro",
+          "prefiro",
+          "o",
+          "apartamento",
+          "da",
+          "rua",
+          "tranquila"
+        ]
+      ],
+      "hint": "Start with the concessive expression and save the choice for the end.",
+      "explain": "«Apesar de ser mais caro» means even though it's more expensive; «prefiro o apartamento da rua tranquila» states the choice."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "Apesar de",
+      "pt": "Despite",
+      "note": "Review: «apesar de» is followed by an infinitive or a noun, and it acknowledges a drawback before the main opinion."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "Write in Portuguese: «The rent is cheaper, but the building fee is separate.»",
+      "accepted": [
+        "O aluguel é mais barato, mas o condomínio é à parte.",
+        "O aluguel é mais barato, porém o condomínio é à parte.",
+        "O aluguel é mais barato, mas o condomínio fica à parte.",
+        "O aluguel é mais barato, porém o condomínio fica à parte.",
+        "O aluguel é mais barato, mas o condomínio é pago à parte.",
+        "O aluguel é mais barato, porém o condomínio é pago à parte.",
+        "O aluguel é mais barato, mas o condomínio é cobrado à parte.",
+        "O aluguel é mais barato, porém o condomínio é cobrado à parte."
+      ],
+      "hint": "Use the comparison from the unit and the expression for saying that something is not included in the price.",
+      "explain": "«Mas» and «porém» are equivalent here. «à parte» means separately, not included in the rent."
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "Mais barato",
+      "pt": "Cheaper",
+      "note": "Review: «mais barato» means cheaper and is the opposite of «mais caro». To compare, use «(do) que»."
+    },
+    {
+      "id": "s10",
+      "type": "listen",
+      "target": "O apartamento da rua tranquila é mais espaçoso, tem tudo incluído e custa duzentos reais a mais.",
+      "prompt": "What does the price of the quiet-street apartment include?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Just the rent, without the building fee."
+        },
+        {
+          "id": "b",
+          "text": "Everything included, although it costs 200 reais more."
+        },
+        {
+          "id": "c",
+          "text": "Everything included, but it costs 200 reais less."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Listen for the expression that comes after «tem» and the extra amount mentioned.",
+      "explain": "«Tem tudo incluído» means the price already covers everything, and the audio says it costs 200 reais more."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "At the end of the dialogue, what is agreed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Renata decides on the quiet-street apartment now."
+        },
+        {
+          "id": "b",
+          "text": "Paulo visits the quiet street at 10."
+        },
+        {
+          "id": "c",
+          "text": "Renata visits both, and Paulo waits for her at 11:20 in the lobby."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Review: Renata wants to see both apartments before deciding, and when they meet.",
+      "explain": "Renata decides after both visits. Paulo waits for her at 11:20 in the lobby, before the visit that was moved to 11:30."
+    },
+    {
+      "id": "s12",
+      "type": "speak",
+      "target": "Apesar de ser mais caro, prefiro o apartamento da rua tranquila, porque é mais espaçoso e silencioso.",
+      "pt": "Even though it's more expensive, I prefer the quiet-street apartment, because it's more spacious and quieter.",
+      "hint": "Speak calmly and pause briefly after «mais caro». Pronounce the word «tranquila» clearly.",
+      "explain": "The sentence justifies the choice with «porque» and acknowledges the price objection with «apesar de ser mais caro»."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Negotiating Rent in Brazil",
+      "body": "In Brazil, the advertised price is usually monthly. The building fee (condomínio) may be included in the rent or charged separately. Before deciding, ask «o condomínio está incluído?» and compare the total."
+    }
+  ]
+}

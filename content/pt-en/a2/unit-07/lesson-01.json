@@ -1,0 +1,342 @@
+{
+  "id": "pt-en-a2-u07-l01",
+  "unitId": "pt-en-a2-u07",
+  "order": 1,
+  "title": "Shift change",
+  "goal": "Understand a shift-change proposal, tell morning and afternoon shifts apart, and respond about your availability.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v737",
+      "target": "O turno",
+      "pt": "The shift",
+      "example": "Meu turno na farmácia começa às sete.",
+      "examplePt": "My shift at the pharmacy starts at seven."
+    },
+    {
+      "id": "pt-en-v738",
+      "target": "Turno da manhã",
+      "pt": "Morning shift",
+      "example": "Trabalho no turno da manhã, das sete às três.",
+      "examplePt": "I work the morning shift, from seven to three."
+    },
+    {
+      "id": "pt-en-v739",
+      "target": "Cobrir o turno",
+      "pt": "Cover the shift",
+      "example": "Você pode cobrir o meu turno na sexta?",
+      "examplePt": "Can you cover my shift on Friday?"
+    },
+    {
+      "id": "pt-en-v740",
+      "target": "Ficar até mais tarde",
+      "pt": "Stay later",
+      "example": "Hoje vou ficar até mais tarde no trabalho.",
+      "examplePt": "Today I'm going to stay later at work."
+    },
+    {
+      "id": "pt-en-v741",
+      "target": "A folga",
+      "pt": "The day off",
+      "example": "Minha folga é na quarta-feira.",
+      "examplePt": "My day off is Wednesday."
+    },
+    {
+      "id": "pt-en-v742",
+      "target": "Mudar de turno",
+      "pt": "Switch shifts",
+      "example": "Preciso mudar de turno na próxima semana.",
+      "examplePt": "I need to switch shifts next week."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "O turno",
+      "pt": "The shift",
+      "note": "«O turno» is the work shift. It's masculine: o turno, meu turno."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Turno da manhã",
+      "pt": "Morning shift",
+      "note": "«Turno da manhã» is the morning shift; «turno da tarde» is the afternoon shift, and «turno da noite» is the night shift."
+    },
+    {
+      "id": "s03",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Marcos",
+          "target": "Oi, Juliana. Preciso te pedir um favor: a Renata está de folga na sexta, e eu preciso de alguém para cobrir o turno da tarde.",
+          "pt": "Hi, Juliana. I need to ask you a favor: Renata is off on Friday, and I need someone to cover the afternoon shift."
+        },
+        {
+          "speaker": "Juliana",
+          "target": "Sexta-feira eu trabalho no turno da manhã, das sete às três. Se eu cobrir a tarde, vou fazer das sete da manhã às onze da noite. Fica muito longo.",
+          "pt": "On Friday I work the morning shift, from seven to three. If I cover the afternoon, I'll work from seven in the morning to eleven at night. That's really long."
+        },
+        {
+          "speaker": "Marcos",
+          "target": "Eu sei. Por isso posso te dar uma folga na terça-feira em troca.",
+          "pt": "I know. That's why I can give you a day off on Tuesday in return."
+        },
+        {
+          "speaker": "Juliana",
+          "target": "Na terça eu queria mesmo resolver umas coisas. Então eu cubro o turno da tarde na sexta, das três às onze, e fico de folga na terça?",
+          "pt": "On Tuesday I wanted to take care of a few things. So, I cover the afternoon shift on Friday, from three to eleven, and I get Tuesday off?"
+        },
+        {
+          "speaker": "Marcos",
+          "target": "Isso. Fica combinado assim: sexta você emenda os dois turnos e terça é sua folga.",
+          "pt": "That's right. Here's the deal: on Friday you work both shifts back to back, and Tuesday is your day off."
+        },
+        {
+          "speaker": "Juliana",
+          "target": "Combinado! Vou anotar para não esquecer.",
+          "pt": "Great! I'll write it down so I don't forget."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "type": "listen",
+      "target": "Oi, Juliana! Na sexta-feira a Renata está de folga. Você pode cobrir o turno da tarde, das três às onze? Em troca, eu te dou uma folga na terça.",
+      "prompt": "What does Marcos ask Juliana for, and what does he offer in return?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cover Friday's morning shift in exchange for a day off on Tuesday."
+        },
+        {
+          "id": "b",
+          "text": "Cover Friday's afternoon shift, from 3 to 11, in exchange for a day off on Tuesday."
+        },
+        {
+          "id": "c",
+          "text": "Stay later on Thursday in exchange for a day off on Wednesday."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Listen for the shift that comes after «cobrir» and the day of the «folga».",
+      "explain": "«Cobrir o turno da tarde, das três às onze» means to cover the afternoon shift, from 3 to 11; «em troca» means in exchange; «folga na terça» means a day off on Tuesday. Common mistake: confusing «manhã» (morning) with «tarde» (afternoon)."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Cobrir o turno",
+      "pt": "Cover the shift",
+      "note": "«Cobrir o turno» means to cover someone else's shift; «você pode cobrir o meu turno?» means can you cover my shift?"
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Ficar até mais tarde",
+      "pt": "Stay later",
+      "note": "«Ficar até mais tarde» means to stay later at work; «até» marks the limit: «até as oito», «até mais tarde»."
+    },
+    {
+      "id": "s07",
+      "type": "choose",
+      "prompt": "Your boss asks you: «Você pode ficar até mais tarde hoje?». If you agree, what do you answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pode ser, eu fico até mais tarde."
+        },
+        {
+          "id": "b",
+          "text": "Não, hoje eu saio às seis em ponto."
+        },
+        {
+          "id": "c",
+          "text": "Minha folga é na quarta."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Look for the answer that accepts staying longer.",
+      "explain": "«Pode ser, eu fico até mais tarde» accepts the request. Option b turns it down, and option c talks about the day off without answering. You can also accept by simply saying «sim»."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "A folga",
+      "pt": "The day off",
+      "note": "«A folga» is the day off; it's feminine: «a folga», «minha folga». «Estar de folga» means to be off work."
+    },
+    {
+      "id": "s09",
+      "type": "order",
+      "pt": "Can you cover my shift on Friday?",
+      "tokens": [
+        "na",
+        "pode",
+        "Pode",
+        "o",
+        "cobrir",
+        "Você",
+        "turno",
+        "meu",
+        "sexta"
+      ],
+      "answers": [
+        [
+          "Você",
+          "pode",
+          "cobrir",
+          "o",
+          "meu",
+          "turno",
+          "na",
+          "sexta"
+        ],
+        [
+          "Pode",
+          "cobrir",
+          "o",
+          "meu",
+          "turno",
+          "na",
+          "sexta"
+        ],
+        [
+          "Você",
+          "pode",
+          "cobrir",
+          "meu",
+          "turno",
+          "na",
+          "sexta"
+        ],
+        [
+          "Pode",
+          "cobrir",
+          "meu",
+          "turno",
+          "na",
+          "sexta"
+        ],
+        [
+          "Você",
+          "pode",
+          "cobrir",
+          "o",
+          "meu",
+          "turno",
+          "sexta"
+        ],
+        [
+          "Pode",
+          "cobrir",
+          "o",
+          "meu",
+          "turno",
+          "sexta"
+        ],
+        [
+          "Você",
+          "pode",
+          "cobrir",
+          "meu",
+          "turno",
+          "sexta"
+        ],
+        [
+          "Pode",
+          "cobrir",
+          "meu",
+          "turno",
+          "sexta"
+        ]
+      ],
+      "hint": "Start with «você pode» or «pode» and end with the day.",
+      "explain": "«Você pode cobrir o meu turno na sexta?» is the full form; in Brazilian speech you also hear it without «você» or without «o». In this context, the most common choice is putting the possessive before the noun: «o meu turno»."
+    },
+    {
+      "id": "s10",
+      "type": "teach",
+      "target": "Mudar de turno",
+      "pt": "Switch shifts",
+      "note": "«Mudar de turno» means to switch shifts; «trocar de turno» also works. It's said «mudar de turno», with the preposition «de»."
+    },
+    {
+      "id": "s11",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "O turno",
+          "pt": "The shift"
+        },
+        {
+          "target": "Turno da manhã",
+          "pt": "Morning shift"
+        },
+        {
+          "target": "Cobrir o turno",
+          "pt": "Cover the shift"
+        },
+        {
+          "target": "Ficar até mais tarde",
+          "pt": "Stay later"
+        },
+        {
+          "target": "A folga",
+          "pt": "The day off"
+        }
+      ],
+      "hint": "Match each expression with its meaning in English.",
+      "explain": "«O turno» is the shift; «cobrir o turno» is to cover the shift, and «a folga» is the day off."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Write in Portuguese: «I need to switch shifts on Thursday.»",
+      "accepted": [
+        "Preciso mudar de turno na quinta.",
+        "Preciso mudar de turno na quinta-feira.",
+        "Eu preciso mudar de turno na quinta.",
+        "Eu preciso mudar de turno na quinta-feira.",
+        "Preciso trocar de turno na quinta.",
+        "Preciso trocar de turno na quinta-feira.",
+        "Eu preciso trocar de turno na quinta.",
+        "Eu preciso trocar de turno na quinta-feira.",
+        "Tenho que mudar de turno na quinta.",
+        "Tenho que mudar de turno na quinta-feira.",
+        "Eu tenho que mudar de turno na quinta.",
+        "Eu tenho que mudar de turno na quinta-feira.",
+        "Tenho que trocar de turno na quinta.",
+        "Tenho que trocar de turno na quinta-feira.",
+        "Eu tenho que trocar de turno na quinta.",
+        "Eu tenho que trocar de turno na quinta-feira.",
+        "Na quinta preciso mudar de turno.",
+        "Preciso mudar de turno quinta.",
+        "Na quinta-feira preciso mudar de turno.",
+        "Preciso mudar de turno quinta-feira.",
+        "Na quinta preciso trocar de turno.",
+        "Preciso trocar de turno quinta.",
+        "Na quinta-feira preciso trocar de turno.",
+        "Preciso trocar de turno quinta-feira."
+      ],
+      "hint": "Start with «preciso» and say the day of the week with «na» + day.",
+      "explain": "«Preciso mudar de turno na quinta-feira» is the most direct; «trocar de turno» is a natural synonym. Common mistake: saying «mudar o turno»; to switch shifts you use «mudar de turno»."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Sexta eu posso cobrir o turno da tarde, mas preciso de uma folga na terça.",
+      "pt": "On Friday I can cover the afternoon shift, but I need a day off on Tuesday.",
+      "hint": "The «g» in «folga» sounds like the g in 'go', and the «x» in «sexta» sounds like an s.",
+      "explain": "In «folga», the g sounds like the g in 'go'; the x in «sexta» sounds like s."
+    },
+    {
+      "id": "s14",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Shifts and days off",
+      "body": "«O turno» can be «da manhã», «da tarde» or «da noite». «Cobrir o turno» is to cover the shift; «ficar até mais tarde» is to stay later. «A folga» is the day off (it's feminine: «minha folga»), and «mudar de turno» is to switch shifts."
+    }
+  ]
+}

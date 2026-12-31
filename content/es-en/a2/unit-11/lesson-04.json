@@ -1,0 +1,405 @@
+{
+  "id": "es-en-a2-u11-l04",
+  "unitId": "es-en-a2-u11",
+  "order": 4,
+  "title": "Review · The Lunch That Changed Days",
+  "goal": "Retell a family lunch that changed days, in order and with the reason.",
+  "minutes": 7,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-en-v475",
+      "target": "el cumpleaños",
+      "pt": "el cumpleaños",
+      "example": "El cumpleaños de mi abuela fue el sábado.",
+      "examplePt": "El cumpleaños de mi abuela fue el sábado."
+    },
+    {
+      "id": "es-en-v479",
+      "target": "la semana pasada",
+      "pt": "la semana pasada",
+      "example": "La semana pasada fue el cumpleaños de mi abuela.",
+      "examplePt": "La semana pasada fue el cumpleaños de mi abuela."
+    },
+    {
+      "id": "es-en-v482",
+      "target": "al final",
+      "pt": "al final",
+      "example": "Al final, todos nos quedamos hablando hasta las ocho.",
+      "examplePt": "Al final, todos nos quedamos conversando hasta las ocho."
+    },
+    {
+      "id": "es-en-v486",
+      "target": "¿qué pasó?",
+      "pt": "¿qué pasó?",
+      "example": "¿Qué pasó después de la reunión?",
+      "examplePt": "¿Qué pasó después de la reunión?"
+    },
+    {
+      "id": "es-en-v490",
+      "target": "el regalo",
+      "pt": "el regalo",
+      "example": "Mi abuela abrió los regalos después de la comida.",
+      "examplePt": "Mi abuela abrió los regalos después de la comida."
+    },
+    {
+      "id": "es-en-v492",
+      "target": "la pasamos muy bien",
+      "pt": "la pasamos muy bien",
+      "example": "En la reunión la pasamos muy bien.",
+      "examplePt": "En la reunión la pasamos muy bien."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Óscar",
+          "target": "Buenos días. Restaurante El Buen Sabor. ¿En qué le puedo ayudar?",
+          "pt": "Good morning. El Buen Sabor Restaurant. How can I help you?"
+        },
+        {
+          "speaker": "Daniela",
+          "target": "Buenos días. Tengo una reserva a nombre de Daniela Ruiz para el almuerzo del cumpleaños de mi abuela, el sábado a la una.",
+          "pt": "Good morning. I have a reservation under Daniela Ruiz for my grandma’s birthday lunch, Saturday at one."
+        },
+        {
+          "speaker": "Óscar",
+          "target": "Un momento... Sí, aquí está: reserva para diez personas, sábado a la una.",
+          "pt": "One moment... Yes, here it is: a reservation for ten people, Saturday at one."
+        },
+        {
+          "speaker": "Daniela",
+          "target": "Me salió un imprevisto: mi tía tiene que trabajar el sábado. ¿Lo pasamos para el domingo a la una?",
+          "pt": "Something came up: my aunt has to work on Saturday. Can we move it to Sunday at one?"
+        },
+        {
+          "speaker": "Óscar",
+          "target": "Déjeme revisar... El domingo a la una tenemos espacio. La reserva queda para diez personas, domingo a la una.",
+          "pt": "Let me check... We have room Sunday at one. The reservation is now for ten people, Sunday at one."
+        },
+        {
+          "speaker": "Daniela",
+          "target": "¿Y el precio acordado se mantiene?",
+          "pt": "And will the agreed price stay the same?"
+        },
+        {
+          "speaker": "Óscar",
+          "target": "Sí, el precio acordado no cambia. Le mando una nueva confirmación por mensaje.",
+          "pt": "Yes, the agreed price won’t change. I’ll send a new confirmation by text."
+        },
+        {
+          "speaker": "Daniela",
+          "target": "Perfecto. Muchas gracias.",
+          "pt": "Perfect. Thank you very much."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "un imprevisto",
+          "pt": "an unexpected problem"
+        },
+        {
+          "target": "¿lo pasamos para…?",
+          "pt": "can we move it to…?"
+        },
+        {
+          "target": "la confirmación",
+          "pt": "the confirmation"
+        },
+        {
+          "target": "el precio acordado",
+          "pt": "the agreed price"
+        },
+        {
+          "target": "nos reunimos",
+          "pt": "we got together"
+        }
+      ],
+      "hint": "Think about the reason for the change, the restaurant’s response, and the family gathering.",
+      "explain": "Un imprevisto means something unexpected came up; ¿Lo pasamos para...? suggests the new day; la confirmación arrives by text; el precio acordado doesn’t change; nos reunimos describes the gathering."
+    },
+    {
+      "id": "s03",
+      "type": "listen",
+      "target": "Hola, familia. Les cuento que el almuerzo del cumpleaños de mi abuela fue el domingo a la una. Primero hubo un imprevisto: mi tía tenía que trabajar el sábado, así que lo pasamos para el domingo. Mientras mi tía llegaba, nosotros poníamos la mesa. Después de la comida, mi abuela abrió los regalos. Al final nos tomamos una foto y la pasamos muy bien.",
+      "prompt": "What came up, when did they move the lunch to, and what happened after the meal?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The aunt had to work Saturday; they moved it to Sunday at one; after the meal, Grandma opened the gifts"
+        },
+        {
+          "id": "b",
+          "text": "Grandma had to work Saturday; they moved it to Sunday at one; after the meal, the aunt opened the gifts"
+        },
+        {
+          "id": "c",
+          "text": "The aunt had to work Sunday; they moved it to Saturday at one; after the meal, everyone left"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen for who had to work, the day after lo pasamos para, and who opened the gifts.",
+      "explain": "The aunt had to work Saturday, so they moved it to Sunday at one. After the meal, Grandma opened the gifts."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "What message does Daniela send the restaurant to confirm the change and keep the price?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hola. Confirmo la reserva para el sábado a la una. El precio acordado no cambia."
+        },
+        {
+          "id": "b",
+          "text": "Hola. Confirmo la reserva para el domingo a la una. ¿El precio acordado sigue igual? ¿Me manda la nueva confirmación?"
+        },
+        {
+          "id": "c",
+          "text": "Hola. Quiero cancelar la reserva del domingo y pedir el reembolso completo."
+        }
+      ],
+      "answerId": "b",
+      "hint": "She wants to confirm Sunday at one, keep the agreed price, and receive the new confirmation.",
+      "explain": "The message confirms Sunday at one, asks whether the agreed price is still the same, and requests the new confirmation. The Saturday message doesn’t change the day, and canceling goes against the agreement."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "First something came up, and then we moved the lunch to Sunday.",
+      "tokens": [
+        "domingo",
+        "imprevisto",
+        "después",
+        "primero",
+        "el",
+        "pasamos",
+        "y",
+        "hubo",
+        "para",
+        "almuerzo",
+        "el",
+        "un"
+      ],
+      "answers": [
+        [
+          "primero",
+          "hubo",
+          "un",
+          "imprevisto",
+          "y",
+          "después",
+          "pasamos",
+          "el",
+          "almuerzo",
+          "para",
+          "el",
+          "domingo"
+        ]
+      ],
+      "hint": "Start with primero hubo un imprevisto and continue with y después pasamos.",
+      "explain": "Primero hubo un imprevisto introduces the cause; después pasamos el almuerzo para el domingo shows the change."
+    },
+    {
+      "id": "s06",
+      "type": "type",
+      "pt": "I’m telling you, we got together on Sunday. My grandma opened the gifts, and then we were all together.",
+      "accepted": [
+        "Te cuento que nos reunimos el domingo. Mi abuela abrió los regalos y después estuvimos todos juntos.",
+        "Te cuento que nos reunimos el domingo. Mi abuela abrió los regalos y después todos estuvimos juntos.",
+        "Te cuento que nos reunimos el domingo: mi abuela abrió los regalos y después estuvimos todos juntos.",
+        "Te cuento que nos reunimos el domingo; mi abuela abrió los regalos y después todos estuvimos juntos.",
+        "Te cuento que nos reunimos el domingo. Mi abuela abrió los regalos y luego estuvimos todos juntos.",
+        "Te cuento que nos reunimos el domingo. Mi abuela abrió los regalos y luego todos estuvimos juntos.",
+        "Te cuento que nos juntamos el domingo. Mi abuela abrió los regalos y después estuvimos todos juntos.",
+        "Te cuento que nos juntamos el domingo. Mi abuela abrió los regalos y después todos estuvimos juntos.",
+        "Te cuento que nos juntamos el domingo. Mi abuela abrió los regalos y luego estuvimos todos juntos.",
+        "Te cuento que nos juntamos el domingo. Mi abuela abrió los regalos y luego todos estuvimos juntos.",
+        "Te cuento que el domingo nos reunimos. Mi abuela abrió los regalos y después estuvimos todos juntos.",
+        "Te cuento que el domingo nos reunimos. Mi abuela abrió los regalos y después todos estuvimos juntos.",
+        "Te cuento que el domingo nos reunimos. Mi abuela abrió los regalos y luego estuvimos todos juntos.",
+        "Te cuento que el domingo nos reunimos. Mi abuela abrió los regalos y luego todos estuvimos juntos.",
+        "Te cuento que el domingo nos juntamos. Mi abuela abrió los regalos y después estuvimos todos juntos.",
+        "Te cuento que el domingo nos juntamos. Mi abuela abrió los regalos y después todos estuvimos juntos.",
+        "Te cuento que el domingo nos juntamos. Mi abuela abrió los regalos y luego estuvimos todos juntos.",
+        "Te cuento que el domingo nos juntamos. Mi abuela abrió los regalos y luego todos estuvimos juntos."
+      ],
+      "hint": "Open with te cuento que nos reunimos el domingo..., say that Grandma opened the gifts, and end with después estuvimos todos juntos.",
+      "explain": "Te cuento que opens the story; nos reunimos el domingo sets the scene; «abrió los regalos y después estuvimos todos juntos» puts the events in order."
+    },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Tomás",
+          "target": "Daniela, ¿esta foto es del cumpleaños de la abuela?",
+          "pt": "Daniela, is this photo from your grandma’s birthday?"
+        },
+        {
+          "speaker": "Daniela",
+          "target": "Sí, es del domingo. Por eso la tengo aquí.",
+          "pt": "Yes, it’s from Sunday. That’s why she’s here."
+        },
+        {
+          "speaker": "Tomás",
+          "target": "¿Y qué pasó con el almuerzo del sábado?",
+          "pt": "And what happened with Saturday’s lunch?"
+        },
+        {
+          "speaker": "Daniela",
+          "target": "Lo pasamos para el domingo porque mi tía tenía que trabajar el sábado. Mi tía llegó tarde por el trancón, pero la pasamos muy bien.",
+          "pt": "We moved it to Sunday because my aunt had to work on Saturday. My aunt arrived late because of traffic, but we had a great time."
+        },
+        {
+          "speaker": "Tomás",
+          "target": "Perfecto. La próxima vez voy yo.",
+          "pt": "Perfect! I’ll come next time."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "Sí, es del domingo. Mi tía llegó tarde por el trancón, pero al final estuvimos todos juntos y la pasamos muy bien.",
+      "prompt": "What happened to the aunt on the way, and how did lunch end?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The aunt didn’t come because of traffic; in the end, everyone went to Grandma’s house"
+        },
+        {
+          "id": "b",
+          "text": "The aunt arrived late because of traffic; in the end, everyone was together and had a great time"
+        },
+        {
+          "id": "c",
+          "text": "The aunt arrived early; in the end, she opened the gifts by herself"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Listen for why the aunt arrived late and what comes after al final.",
+      "explain": "The aunt arrived late because of traffic; in the end, everyone was together and had a great time."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "Which of Daniela’s sentences accepts that the aunt was late and still highlights the good gathering?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mi tía llegó tarde por el trancón, por eso no estuvimos todos juntos."
+        },
+        {
+          "id": "b",
+          "text": "Mi tía llegó temprano, aunque no la pasamos muy bien."
+        },
+        {
+          "id": "c",
+          "text": "Mi tía llegó tarde por el trancón, pero al final estuvimos todos juntos y la pasamos muy bien."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Recognize that the aunt was late, but keep the detail that everyone was together and had a great time.",
+      "explain": "Pero al final estuvimos todos juntos y la pasamos muy bien shows the contrast between the delay and the good gathering. The other options deny that everyone was there or that they had a good time."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Combine a plan change with the past",
+      "body": "Give the reason and the new day: Mi tía tenía que trabajar el sábado, por eso lo pasamos para el domingo. Then put events in order with primero, mientras, después, and al final. To wrap up, say how it went: la pasamos muy bien."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "My aunt arrived late, but in the end we were all together.",
+      "tokens": [
+        "juntos",
+        "tarde",
+        "al",
+        "mi",
+        "pero",
+        "estuvimos",
+        "llegó",
+        "final",
+        "tía",
+        "todos"
+      ],
+      "answers": [
+        [
+          "mi",
+          "tía",
+          "llegó",
+          "tarde",
+          "pero",
+          "al",
+          "final",
+          "estuvimos",
+          "todos",
+          "juntos"
+        ],
+        [
+          "mi",
+          "tía",
+          "llegó",
+          "tarde",
+          "pero",
+          "al",
+          "final",
+          "todos",
+          "estuvimos",
+          "juntos"
+        ],
+        [
+          "mi",
+          "tía",
+          "llegó",
+          "tarde",
+          "pero",
+          "todos",
+          "estuvimos",
+          "juntos",
+          "al",
+          "final"
+        ],
+        [
+          "mi",
+          "tía",
+          "llegó",
+          "tarde",
+          "pero",
+          "estuvimos",
+          "todos",
+          "juntos",
+          "al",
+          "final"
+        ]
+      ],
+      "hint": "In the ending, todos can go before or after estuvimos, and al final can go at the beginning or end.",
+      "explain": "Mi tía llegó tarde describes the delay; pero al final estuvimos todos juntos contrasts the delay with the gathering."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Family lunches in Colombia",
+      "body": "At family lunches in Colombia, it’s common to arrive a little after the scheduled time and spend a long time talking. When inviting people, give the time and confirm who’s coming: ¿Me confirma si viene el domingo? That way, you can figure out how many people to include in the restaurant reservation."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Te cuento que el almuerzo del cumpleaños de mi abuela fue el domingo a la una. Primero hubo un imprevisto: mi tía tenía que trabajar el sábado, por eso lo pasamos para el domingo. Después de la comida, mi abuela abrió los regalos y al final estuvimos todos juntos. La pasamos muy bien.",
+      "pt": "I’m telling you, my grandma’s birthday lunch was Sunday at one. First, something came up: my aunt had to work Saturday, so we moved it to Sunday. After the meal, my grandma opened the gifts, and in the end we were all together. We had a great time.",
+      "hint": "Describe what came up, the move to Sunday, and what happened after the meal.",
+      "explain": "Te cuento que opens the story; primero hubo un imprevisto and por eso lo pasamos para el domingo explain the change; después de la comida and al final put the rest in order."
+    }
+  ]
+}

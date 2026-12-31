@@ -1,0 +1,306 @@
+{
+  "id": "pt-en-story-o-tenis-com-dois-pes-esquerdos",
+  "course": "pt-en",
+  "level": "a2",
+  "fromUnitId": "pt-en-a2-u04",
+  "title": {
+    "target": "O tênis com dois pés esquerdos",
+    "pt": "Tennis Shoes with Two Left Feet"
+  },
+  "summary": "Rafa comes to a store to exchange a pair of tennis shoes that arrived with the wrong shoes in the box. Nina looks for a solution, but things don’t go quite as he expected.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "characters": [
+    {
+      "id": "rafa",
+      "name": "Rafa",
+      "role": "Customer who wants to exchange a pair of tennis shoes"
+    },
+    {
+      "id": "nina",
+      "name": "Nina",
+      "role": "Store clerk"
+    },
+    {
+      "id": "marta",
+      "name": "Marta",
+      "role": "Another customer at the store"
+    }
+  ],
+  "glossary": [
+    {
+      "target": "esquerdos",
+      "pt": "left"
+    },
+    {
+      "target": "direitos",
+      "pt": "right"
+    },
+    {
+      "target": "par",
+      "pt": "par"
+    },
+    {
+      "target": "cadarços",
+      "pt": "laces"
+    },
+    {
+      "target": "calçar",
+      "pt": "to put on (a shoe)"
+    },
+    {
+      "target": "balcão",
+      "pt": "counter"
+    },
+    {
+      "target": "faixa",
+      "pt": "stripe"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "c01",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "Rafa entra na loja com uma caixa debaixo do braço.",
+          "pt": "Rafa walks into the store with a box tucked under his arm."
+        },
+        {
+          "speaker": "rafa",
+          "target": "Oi, Nina. Comprei esses tênis na promoção e chegaram dois pés esquerdos.",
+          "pt": "Hi, Nina. I bought these tennis shoes on sale, and I got two left shoes."
+        },
+        {
+          "speaker": "nina",
+          "target": "Dois esquerdos? Deixa eu ver.",
+          "pt": "Two left shoes? Let me see."
+        },
+        {
+          "speaker": "rafa",
+          "target": "Preto, número 42. Os dois.",
+          "pt": "Black, size 42. Both of them."
+        },
+        {
+          "speaker": "nina",
+          "target": "Você tem a nota fiscal?",
+          "pt": "Do you have the receipt?"
+        },
+        {
+          "speaker": "rafa",
+          "target": "Tenho, está no e-mail. Quero pedir a troca.",
+          "pt": "Yeah, it’s in my email. I want to exchange them."
+        },
+        {
+          "speaker": "nina",
+          "target": "Deixa eu ver aqui... o último par preto 42 já foi vendido.",
+          "pt": "Let me check... the last black pair in size 42 has already sold."
+        }
+      ],
+      "question": {
+        "id": "s01",
+        "type": "choose",
+        "prompt": "Why can’t Rafa take another pair right then?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Rafa can’t find the receipt in his email."
+          },
+          {
+            "id": "b",
+            "text": "The last black pair in size 42 has already sold."
+          },
+          {
+            "id": "c",
+            "text": "The store only has the model in white."
+          }
+        ],
+        "answerId": "b",
+        "hint": "Look at what Nina says after checking what’s available.",
+        "explain": "Nina says «Deixa eu ver aqui... o último par preto 42 já foi vendido»: the last black pair in size 42 has already sold, so she can’t give Rafa another pair."
+      }
+    },
+    {
+      "id": "c02",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "A porta abre e Marta entra com outra caixa.",
+          "pt": "The door opens, and Marta walks in carrying another box."
+        },
+        {
+          "speaker": "marta",
+          "target": "Oi, Nina. Os meus vieram errados: dois direitos.",
+          "pt": "Hi, Nina. Mine arrived with the wrong shoes: two right shoes."
+        },
+        {
+          "speaker": "rafa",
+          "target": "Sério? Os meus são dois esquerdos, pretos, número 42.",
+          "pt": "Seriously? Mine are two left shoes, black, size 42."
+        },
+        {
+          "speaker": "rafa",
+          "target": "Quer trocar um tênis comigo?",
+          "pt": "Want to trade one shoe with me?"
+        },
+        {
+          "speaker": "marta",
+          "target": "Calma. Vamos conferir se é o mesmo modelo.",
+          "pt": "Easy. Let’s check whether it’s the same model."
+        }
+      ],
+      "question": {
+        "id": "s02",
+        "type": "listen",
+        "target": "Os meus vieram errados: dois direitos.",
+        "prompt": "What’s wrong with Marta’s tennis shoes?",
+        "options": [
+          {
+            "id": "a",
+            "text": "They’re both right shoes."
+          },
+          {
+            "id": "b",
+            "text": "They’re both left shoes."
+          },
+          {
+            "id": "c",
+            "text": "They’re both a different size."
+          }
+        ],
+        "answerId": "a",
+        "hint": "Listen for which foot Marta mentions at the end of the sentence.",
+        "explain": "Marta says «Os meus vieram errados: dois direitos»: both shoes are for the right foot."
+      }
+    },
+    {
+      "id": "c03",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "Nina coloca os quatro tênis no balcão.",
+          "pt": "Nina puts all four shoes on the counter."
+        },
+        {
+          "speaker": "marta",
+          "target": "Eu também calço 42.",
+          "pt": "I wear a 42 too."
+        },
+        {
+          "speaker": "rafa",
+          "target": "Então dá certo, né?",
+          "pt": "Then it’ll work, right?"
+        },
+        {
+          "speaker": "marta",
+          "target": "Espera. Esses dois modelos são quase iguais.",
+          "pt": "Hold on. These two models are almost identical."
+        },
+        {
+          "speaker": "nina",
+          "target": "Quase iguais como?",
+          "pt": "Almost identical how?"
+        },
+        {
+          "speaker": "marta",
+          "target": "Olha a lateral. Um tem uma faixa cinza.",
+          "pt": "Look at the side. One has a gray stripe."
+        }
+      ],
+      "question": {
+        "id": "s03",
+        "type": "choose",
+        "prompt": "What makes Marta pause the exchange?",
+        "options": [
+          {
+            "id": "a",
+            "text": "She realizes the shoes are a different size."
+          },
+          {
+            "id": "b",
+            "text": "She realizes the box is missing a shoe."
+          },
+          {
+            "id": "c",
+            "text": "She realizes the two models are almost identical."
+          }
+        ],
+        "answerId": "c",
+        "hint": "Pay attention to what Marta notices when she looks at the shoes on the counter.",
+        "explain": "Marta says «Espera. Esses dois modelos são quase iguais»: the two models look a lot alike, so they need to be checked before they’re exchanged."
+      }
+    },
+    {
+      "id": "c04",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "Rafa aproxima dois tênis e compara os cadarços.",
+          "pt": "Rafa brings two shoes closer together and compares the laces."
+        },
+        {
+          "speaker": "rafa",
+          "target": "Este par aqui é do mesmo modelo. Olha os cadarços.",
+          "pt": "This pair here is the same model. Look at the laces."
+        },
+        {
+          "speaker": "marta",
+          "target": "Deixa eu calçar o meu antes.",
+          "pt": "Let me try mine on first."
+        },
+        {
+          "speaker": "nina",
+          "target": "Boa. Melhor conferir agora.",
+          "pt": "Good. Better to check now."
+        },
+        {
+          "speaker": "marta",
+          "target": "Agora sim. Esse é o meu.",
+          "pt": "Now I’m sure. This one is mine."
+        }
+      ],
+      "question": {
+        "id": "s04",
+        "type": "choose",
+        "prompt": "What does Marta do before accepting the exchange?",
+        "options": [
+          {
+            "id": "a",
+            "text": "She asks Nina to bring her another pair from the back."
+          },
+          {
+            "id": "b",
+            "text": "She tries the shoe on to make sure it fits."
+          },
+          {
+            "id": "c",
+            "text": "She asks to see the receipt before closing the box."
+          }
+        ],
+        "answerId": "b",
+        "hint": "Look at what Marta does before saying the shoe is hers.",
+        "explain": "Marta says «Deixa eu calçar o meu antes»: she tries on the shoe before accepting the exchange."
+      }
+    },
+    {
+      "id": "c05",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "Nina puxa duas caixas vazias debaixo do balcão.",
+          "pt": "Nina pulls two empty boxes from under the counter."
+        },
+        {
+          "speaker": "nina",
+          "target": "Querem caixas novas?",
+          "pt": "Do you want new boxes?"
+        },
+        {
+          "speaker": "rafa",
+          "target": "Obrigado, mas eu vou levar os meus nos pés.",
+          "pt": "Thanks, but I’m going to wear mine out."
+        }
+      ]
+    }
+  ]
+}

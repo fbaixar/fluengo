@@ -1,0 +1,231 @@
+{
+  "id": "pt-en-pre-a1-u04-l02",
+  "unitId": "pt-en-pre-a1-u04",
+  "order": 2,
+  "title": "Days of the Week",
+  "goal": "Talk about the days of the week and ask for an appointment.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v076",
+      "target": "A consulta",
+      "pt": "The medical appointment",
+      "example": "A consulta é na quarta-feira.",
+      "examplePt": "The medical appointment is on Wednesday."
+    },
+    {
+      "id": "pt-en-v077",
+      "target": "Segunda-feira",
+      "pt": "Monday",
+      "example": "A consulta é na segunda-feira.",
+      "examplePt": "The medical appointment is on Monday."
+    },
+    {
+      "id": "pt-en-v078",
+      "target": "Terça-feira",
+      "pt": "Tuesday",
+      "example": "A consulta é na terça-feira.",
+      "examplePt": "The medical appointment is on Tuesday."
+    },
+    {
+      "id": "pt-en-v079",
+      "target": "Quarta-feira",
+      "pt": "Wednesday",
+      "example": "A consulta é na quarta-feira.",
+      "examplePt": "The medical appointment is on Wednesday."
+    },
+    {
+      "id": "pt-en-v080",
+      "target": "Quinta-feira",
+      "pt": "Thursday",
+      "example": "A consulta é na quinta-feira.",
+      "examplePt": "The medical appointment is on Thursday."
+    },
+    {
+      "id": "pt-en-v081",
+      "target": "Sexta-feira",
+      "pt": "Friday",
+      "example": "A consulta é na sexta-feira.",
+      "examplePt": "The medical appointment is on Friday."
+    },
+    {
+      "id": "pt-en-v082",
+      "target": "Sábado",
+      "pt": "Sábado",
+      "example": "A consulta é no sábado.",
+      "examplePt": "The medical appointment is on Saturday."
+    },
+    {
+      "id": "pt-en-v083",
+      "target": "Domingo",
+      "pt": "Domingo",
+      "example": "A consulta é no domingo.",
+      "examplePt": "The medical appointment is on Sunday."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "A consulta",
+      "pt": "The medical appointment"
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Segunda-feira",
+      "pt": "Monday",
+      "note": "In everyday speech, people just say «segunda». The syllable «gun» is nasal."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "Terça-feira",
+      "pt": "Tuesday",
+      "note": "The «ç» sounds like s."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "Quarta-feira",
+      "pt": "Wednesday",
+      "note": "«Hoje» means today: hoje é quarta-feira."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "The medical appointment is on Wednesday.",
+      "tokens": [
+        "quarta-feira",
+        "é",
+        "A",
+        "na",
+        "consulta"
+      ],
+      "answers": [
+        [
+          "A",
+          "consulta",
+          "é",
+          "na",
+          "quarta-feira"
+        ]
+      ],
+      "hint": "Start with the article and the appointment; the day takes «na».",
+      "explain": "«Na» = em + a: na quarta-feira."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "A Trick for Remembering the Days",
+      "body": "Sunday is first; segunda is second; quarta is fourth. Monday through Friday are feminine: na quarta-feira, na sexta-feira; Saturday and Sunday are masculine: no sábado, no domingo. In everyday speech, people just say «segunda», «terça», «quarta»."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "Quinta-feira",
+      "pt": "Thursday",
+      "note": "In everyday speech, people say «quinta». The syllable «quin» is nasal."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "Sexta-feira",
+      "pt": "Friday"
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "Sábado",
+      "pt": "Sábado"
+    },
+    {
+      "id": "s10",
+      "type": "teach",
+      "target": "Domingo",
+      "pt": "Domingo",
+      "note": "The syllable «min» in «domingo» is nasal."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "If Sunday is the first day of the week, which is the second?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Terça"
+        },
+        {
+          "id": "b",
+          "text": "Segunda"
+        },
+        {
+          "id": "c",
+          "text": "Quinta"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Match each day name with its ordinal number.",
+      "explain": "«Segunda» is the second day if the week starts on Sunday."
+    },
+    {
+      "id": "s12",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Cláudia",
+          "target": "Bom dia! A consulta é na quarta-feira?",
+          "pt": "Good morning! Is the medical appointment on Wednesday?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Bom dia! Não, é na quinta-feira.",
+          "pt": "Good morning! No, it's on Thursday."
+        },
+        {
+          "speaker": "Cláudia",
+          "target": "Quinta-feira. Obrigada!",
+          "pt": "Thursday. Thank you!"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "De nada!",
+          "pt": "You're welcome!"
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "type": "listen",
+      "target": "A consulta é na quinta-feira.",
+      "prompt": "When is the appointment?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Wednesday"
+        },
+        {
+          "id": "b",
+          "text": "Friday"
+        },
+        {
+          "id": "c",
+          "text": "Thursday"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Listen for the day that comes after «na».",
+      "explain": "«Quinta-feira» means Thursday."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "A consulta é na quarta-feira.",
+      "pt": "The medical appointment is on Wednesday.",
+      "hint": "Start with «A consulta é» and stress «fei» in «quarta-feira».",
+      "explain": "«Quarta-feira» means Wednesday; in «segunda», «quinta», and «domingo», the stressed syllable is nasal."
+    }
+  ]
+}

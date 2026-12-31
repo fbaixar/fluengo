@@ -1,0 +1,361 @@
+{
+  "id": "pt-en-pre-a1-u02-l04",
+  "unitId": "pt-en-pre-a1-u02",
+  "order": 4,
+  "title": "Review · Saturday in the neighborhood",
+  "goal": "Handle orders and payments on a Saturday morning.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v022",
+      "target": "Bom dia",
+      "pt": "Good morning",
+      "example": "Bom dia! Um café com leite, por favor.",
+      "examplePt": "Good morning! A coffee with milk, please."
+    },
+    {
+      "id": "pt-en-v023",
+      "target": "Pão de queijo",
+      "pt": "Cheese bread",
+      "example": "Um pão de queijo, por favor.",
+      "examplePt": "One cheese bread, please."
+    },
+    {
+      "id": "pt-en-v024",
+      "target": "Café com leite",
+      "pt": "Coffee with milk",
+      "example": "Um café com leite, por favor.",
+      "examplePt": "A coffee with milk, please."
+    },
+    {
+      "id": "pt-en-v029",
+      "target": "Quanto custa?",
+      "pt": "How much does it cost?",
+      "example": "Quanto custa o café?",
+      "examplePt": "How much does the coffee cost?"
+    },
+    {
+      "id": "pt-en-v031",
+      "target": "Um quilo de tomate",
+      "pt": "A kilo of tomatoes",
+      "example": "Um quilo de tomate, por favor.",
+      "examplePt": "A kilo of tomatoes, please."
+    },
+    {
+      "id": "pt-en-v036",
+      "target": "No cartão",
+      "pt": "By card",
+      "example": "No cartão, por favor.",
+      "examplePt": "By card, please."
+    },
+    {
+      "id": "pt-en-v037",
+      "target": "Um barulho esquisito",
+      "pt": "A strange noise",
+      "example": "O carro está com um barulho esquisito.",
+      "examplePt": "The car is making a strange noise."
+    },
+    {
+      "id": "pt-en-v041",
+      "target": "Amanhã de manhã",
+      "pt": "Tomorrow morning",
+      "example": "Amanhã de manhã, por favor.",
+      "examplePt": "Tomorrow morning, please."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Mateo",
+          "target": "Bom dia! Um pão de queijo e um café com leite, por favor.",
+          "pt": "Good morning! A cheese bread and a coffee with milk, please."
+        },
+        {
+          "speaker": "Lúcia",
+          "target": "Bom dia! Com açúcar?",
+          "pt": "Good morning! With sugar?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Sem açúcar, por favor.",
+          "pt": "Without sugar, please."
+        },
+        {
+          "speaker": "Lúcia",
+          "target": "Um pão de queijo e um café com leite sem açúcar.",
+          "pt": "A cheese bread and a coffee with milk without sugar."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "No cartão, por favor.",
+          "pt": "By card, please."
+        },
+        {
+          "speaker": "Lúcia",
+          "target": "Tudo bem.",
+          "pt": "All right."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Obrigado! Até logo!",
+          "pt": "Thanks! See you later!"
+        },
+        {
+          "speaker": "Lúcia",
+          "target": "De nada! Até logo!",
+          "pt": "You're welcome! See you later!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Amanhã de manhã o carro já fica pronto.",
+      "prompt": "When will the car be ready?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tomorrow night"
+        },
+        {
+          "id": "b",
+          "text": "Today"
+        },
+        {
+          "id": "c",
+          "text": "Tomorrow morning"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Listen to the first three words: they indicate the day and time of day.",
+      "explain": "“Amanhã de manhã” means tomorrow morning."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "At the bakery, you order a coffee with milk without sugar. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Um café com leite, por favor."
+        },
+        {
+          "id": "b",
+          "text": "Um café sem leite, por favor."
+        },
+        {
+          "id": "c",
+          "text": "Um café com leite sem açúcar, por favor."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Think about how to say “without sugar” in Portuguese.",
+      "explain": "“Sem açúcar” means without sugar."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "What does “um barulho esquisito” mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A strange noise"
+        },
+        {
+          "id": "b",
+          "text": "A delicious noise"
+        },
+        {
+          "id": "c",
+          "text": "A crowd of people"
+        }
+      ],
+      "answerId": "a",
+      "hint": "“Esquisito” does not mean exquisite.",
+      "explain": "“Esquisito” means odd or strange; “barulho” means noise."
+    },
+    {
+      "id": "s05",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Pão de queijo",
+          "pt": "Cheese bread"
+        },
+        {
+          "target": "Café com leite",
+          "pt": "Coffee with milk"
+        },
+        {
+          "target": "Um quilo de tomate",
+          "pt": "A kilo of tomatoes"
+        },
+        {
+          "target": "No cartão",
+          "pt": "By card"
+        },
+        {
+          "target": "Amanhã de manhã",
+          "pt": "Tomorrow morning"
+        }
+      ],
+      "hint": "Match each expression with its meaning.",
+      "explain": "“No cartão” means by card, and “amanhã de manhã” means tomorrow morning."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Um barulho esquisito",
+      "pt": "A strange noise",
+      "note": "Remember: “esquisito” means odd or strange."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Write in Portuguese: “A kilo of tomatoes, please.”",
+      "accepted": [
+        "Um quilo de tomate, por favor.",
+        "Um quilo de tomate, por favor",
+        "Um quilo de tomates, por favor.",
+        "Um quilo de tomates, por favor",
+        "Por favor, um quilo de tomate.",
+        "Por favor, um quilo de tomate",
+        "Por favor, um quilo de tomates.",
+        "Por favor, um quilo de tomates",
+        "Me vê um quilo de tomate, por favor.",
+        "Me vê um quilo de tomate, por favor",
+        "Me dá um quilo de tomate, por favor.",
+        "Me dá um quilo de tomate, por favor",
+        "Quero um quilo de tomate, por favor.",
+        "Quero um quilo de tomate, por favor",
+        "Me vê um quilo de tomates, por favor.",
+        "Me vê um quilo de tomates, por favor",
+        "Me dá um quilo de tomates, por favor.",
+        "Me dá um quilo de tomates, por favor",
+        "Quero um quilo de tomates, por favor.",
+        "Quero um quilo de tomates, por favor",
+        "Por favor, me vê um quilo de tomate.",
+        "Por favor, me vê um quilo de tomate",
+        "Por favor, me vê um quilo de tomates.",
+        "Por favor, me vê um quilo de tomates",
+        "Por favor, me dá um quilo de tomate.",
+        "Por favor, me dá um quilo de tomate",
+        "Por favor, me dá um quilo de tomates.",
+        "Por favor, me dá um quilo de tomates",
+        "Por favor, quero um quilo de tomate.",
+        "Por favor, quero um quilo de tomate",
+        "Por favor, quero um quilo de tomates.",
+        "Por favor, quero um quilo de tomates"
+      ],
+      "hint": "Express the quantity with “de” and put “por favor” at the beginning or end.",
+      "explain": "After the quantity, use “de”: um quilo de tomate."
+    },
+    {
+      "id": "s08",
+      "type": "order",
+      "pt": "How much does the coffee with milk cost?",
+      "tokens": [
+        "café",
+        "custa",
+        "Quanto",
+        "leite",
+        "com",
+        "o",
+        "O",
+        "quanto"
+      ],
+      "answers": [
+        [
+          "Quanto",
+          "custa",
+          "o",
+          "café",
+          "com",
+          "leite"
+        ],
+        [
+          "O",
+          "café",
+          "com",
+          "leite",
+          "quanto",
+          "custa"
+        ],
+        [
+          "O",
+          "café",
+          "com",
+          "leite",
+          "custa",
+          "quanto"
+        ]
+      ],
+      "hint": "You can start with “quanto custa” or with the item.",
+      "explain": "You can ask «Quanto custa o café com leite?», «O café com leite, quanto custa?» or «O café com leite custa quanto?»."
+    },
+    {
+      "id": "s09",
+      "type": "speak",
+      "target": "Um pão de queijo e um café com leite, por favor.",
+      "pt": "A cheese bread and a coffee with milk, please.",
+      "hint": "Make “um” and “pão” nasal, and link “café com leite” smoothly.",
+      "explain": "“Pão” has a nasal “ão”; “um” and “com” also sound nasal."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Review of the unit's sounds",
+      "body": "The “ão” in “pão” and “não” is nasal. The nh in “dinheiro” and “amanhã” sounds like the “ny” in “canyon.” The lh in “barulho” is made with the tongue broad against the roof of the mouth, like a quick “ly.” In much of Brazil, the final o in “quilo” usually sounds like “oo.”"
+    },
+    {
+      "id": "s11",
+      "type": "listen",
+      "target": "Quanto custa o quilo de tomate?",
+      "prompt": "What is the customer asking?",
+      "options": [
+        {
+          "id": "a",
+          "text": "How much does a kilo of tomatoes cost?"
+        },
+        {
+          "id": "b",
+          "text": "How much does half a kilo of bananas cost?"
+        },
+        {
+          "id": "c",
+          "text": "Where is the open-air market?"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Pay attention to the first word and the quantity mentioned.",
+      "explain": "“Quilo de tomate” means a kilo of tomatoes."
+    },
+    {
+      "id": "s12",
+      "type": "choose",
+      "prompt": "You want to pay by card. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Em dinheiro, por favor."
+        },
+        {
+          "id": "b",
+          "text": "No cartão, por favor."
+        },
+        {
+          "id": "c",
+          "text": "Sem açúcar, por favor."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Remember the Portuguese word for “card.”",
+      "explain": "“No cartão” means by card."
+    }
+  ]
+}

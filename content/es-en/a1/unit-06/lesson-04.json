@@ -1,0 +1,360 @@
+{
+  "id": "es-en-a1-u06-l04",
+  "unitId": "es-en-a1-u06",
+  "order": 4,
+  "title": "Review · Movies in Cali",
+  "goal": "Wrap up the outing by text.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-en-v148",
+      "target": "al cine",
+      "pt": "to the movies",
+      "example": "Hoy voy al cine.",
+      "examplePt": "Today I'm going to the movies."
+    },
+    {
+      "id": "es-en-v151",
+      "target": "el sábado",
+      "pt": "on Saturday",
+      "example": "El sábado no trabajo.",
+      "examplePt": "I don't work on Saturday."
+    },
+    {
+      "id": "es-en-v154",
+      "target": "prefiero",
+      "pt": "I prefer",
+      "example": "Prefiero el jugo de mora.",
+      "examplePt": "I prefer blackberry juice."
+    },
+    {
+      "id": "es-en-v155",
+      "target": "más tarde",
+      "pt": "later",
+      "example": "Salgo más tarde.",
+      "examplePt": "I'm leaving later."
+    },
+    {
+      "id": "es-en-v158",
+      "target": "nos vemos",
+      "pt": "see you",
+      "example": "Nos vemos el lunes.",
+      "examplePt": "See you on Monday."
+    },
+    {
+      "id": "es-en-v162",
+      "target": "taquilla",
+      "pt": "ticket booth",
+      "example": "La taquilla está cerrada.",
+      "examplePt": "The ticket booth is closed."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Laura",
+          "target": "¿Qué más, Mateo? ¿Quieres ir al cine hoy?",
+          "pt": "Hey, Mateo! Want to go to the movies today?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Hoy no puedo, me duele la cabeza desde ayer.",
+          "pt": "I can't today, I've had a headache since yesterday."
+        },
+        {
+          "speaker": "Laura",
+          "target": "¡Ay, no! ¿Y el sábado a las dos?",
+          "pt": "Oh no! What about Saturday at two?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Los sábados trabajo hasta las tres. Prefiero más tarde.",
+          "pt": "On Saturdays I work until three. I'd rather go later."
+        },
+        {
+          "speaker": "Laura",
+          "target": "A las siete, ¿te parece?",
+          "pt": "How about seven?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "¡Listo! Nos vemos frente a la taquilla.",
+          "pt": "Sounds good! See you in front of the ticket booth."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "choose",
+      "prompt": "Why isn't Mateo going to the movies today?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Because he works until three"
+        },
+        {
+          "id": "b",
+          "text": "Because he has a headache"
+        },
+        {
+          "id": "c",
+          "text": "Because he prefers to go to the park"
+        }
+      ],
+      "answerId": "b",
+      "hint": "He gives two reasons in the conversation, one for each day.",
+      "explain": "Hoy no puedo, me duele la cabeza explains today. Work is the reason he can't go at two on Saturday."
+    },
+    {
+      "id": "s03",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "al cine",
+          "pt": "to the movies"
+        },
+        {
+          "target": "el sábado",
+          "pt": "on Saturday"
+        },
+        {
+          "target": "prefiero",
+          "pt": "I prefer"
+        },
+        {
+          "target": "más tarde",
+          "pt": "later"
+        },
+        {
+          "target": "taquilla",
+          "pt": "ticket booth"
+        }
+      ],
+      "hint": "Remember what Laura suggests and what Mateo changes.",
+      "explain": "Al cine and taquilla talk about place. El sábado and más tarde talk about time, and prefiero shows a choice."
+    },
+    {
+      "id": "s04",
+      "type": "order",
+      "pt": "See you on Saturday in front of the movie theater.",
+      "tokens": [
+        "cine",
+        "nos",
+        "el",
+        "frente",
+        "vemos",
+        "sábado",
+        "al"
+      ],
+      "answers": [
+        [
+          "nos",
+          "vemos",
+          "el",
+          "sábado",
+          "frente",
+          "al",
+          "cine"
+        ],
+        [
+          "el",
+          "sábado",
+          "nos",
+          "vemos",
+          "frente",
+          "al",
+          "cine"
+        ],
+        [
+          "nos",
+          "vemos",
+          "frente",
+          "al",
+          "cine",
+          "el",
+          "sábado"
+        ],
+        [
+          "frente",
+          "al",
+          "cine",
+          "nos",
+          "vemos",
+          "el",
+          "sábado"
+        ],
+        [
+          "el",
+          "sábado",
+          "frente",
+          "al",
+          "cine",
+          "nos",
+          "vemos"
+        ],
+        [
+          "frente",
+          "al",
+          "cine",
+          "el",
+          "sábado",
+          "nos",
+          "vemos"
+        ]
+      ],
+      "hint": "Form three groups: the meeting, the day, and the place.",
+      "explain": "Nos comes before vemos. The day takes only el, and frente a joins with el to make frente al cine."
+    },
+    {
+      "id": "s05",
+      "type": "type",
+      "pt": "I'd rather go later.",
+      "accepted": [
+        "Prefiero ir más tarde.",
+        "Yo prefiero ir más tarde."
+      ],
+      "hint": "The two verbs stay together, just like in quieres ir.",
+      "explain": "After prefiero, ir stays in the infinitive, with nothing in between."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "nos vemos",
+      "pt": "see you",
+      "note": "Nos vemos el lunes. — See you Monday."
+    },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Mateo",
+          "target": "Laura, voy a llegar en diez minutos.",
+          "pt": "Laura, I'll be there in ten minutes."
+        },
+        {
+          "speaker": "Laura",
+          "target": "Listo. Hay mucha gente en la entrada.",
+          "pt": "Sounds good. There are a lot of people at the entrance."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "¿Dónde estás?",
+          "pt": "Where are you?"
+        },
+        {
+          "speaker": "Laura",
+          "target": "Al lado de la taquilla. Llevo una camisa azul.",
+          "pt": "Next to the ticket booth. I'm wearing a blue shirt."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "¡Ya te veo!",
+          "pt": "I see you!"
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "Estoy en el cine con mi hermano. Él es alto y lleva gafas.",
+      "prompt": "What does the brother look like?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tall, in a blue shirt"
+        },
+        {
+          "id": "b",
+          "text": "Short, wearing glasses"
+        },
+        {
+          "id": "c",
+          "text": "Tall, wearing glasses"
+        }
+      ],
+      "answerId": "c",
+      "hint": "There are two details, and both need to match.",
+      "explain": "Alto tells you the height, and lleva gafas tells you he wears glasses."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "You pay at the ticket booth and don't get enough change back. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Perdón, me faltan dos mil pesos."
+        },
+        {
+          "id": "b",
+          "text": "Perdón, ¿cuánto vale?"
+        },
+        {
+          "id": "c",
+          "text": "Perdón, necesito el recibo."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Go back to what you would say at the market in this situation.",
+      "explain": "Me faltan agrees with dos mil pesos and lets them know some money is missing."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "A complete plan",
+      "body": "Give the day, the time, and the place: El sábado a las siete, frente al cine. The day takes el, the time takes a las (or a la una), and a plus el becomes al."
+    },
+    {
+      "id": "s11",
+      "type": "listen",
+      "target": "La taquilla está cerrada. ¿Quieres ir al parque?",
+      "prompt": "What is the person suggesting?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Wait for the ticket booth to open"
+        },
+        {
+          "id": "b",
+          "text": "Go to the park"
+        },
+        {
+          "id": "c",
+          "text": "Come back on Saturday"
+        }
+      ],
+      "answerId": "b",
+      "hint": "The first sentence explains the problem. The new idea comes in the question.",
+      "explain": "La taquilla está cerrada explains the change, and ¿quieres ir al parque? makes the suggestion."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Just one syllable",
+      "body": "In prefiero and quieres, the ie stays in one syllable. In puedo and duele, the ue does too. In all four, the stress is on the e."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "El sábado voy al cine con mis hermanos.",
+      "pt": "On Saturday I'm going to the movies with my siblings.",
+      "hint": "Start with the day and make a short pause.",
+      "explain": "El sábado says when, al cine says where to, and mis hermanos says with whom."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "¡Listo! Nos vemos el sábado.",
+      "pt": "Sounds good! See you on Saturday.",
+      "hint": "Say listo with energy, like someone closing a plan.",
+      "explain": "Listo confirms the plan, and nos vemos says goodbye until you meet up."
+    }
+  ]
+}

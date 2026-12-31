@@ -1,0 +1,267 @@
+{
+  "id": "pt-en-a1-u07-l01",
+  "unitId": "pt-en-a1-u07",
+  "order": 1,
+  "title": "Make plans to meet",
+  "goal": "Propose a day and a time to meet someone.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v225",
+      "target": "Marcar de se ver",
+      "pt": "Make plans to meet",
+      "example": "Vamos marcar de se ver na sexta?",
+      "examplePt": "Shall we meet up on Friday?"
+    },
+    {
+      "id": "pt-en-v226",
+      "target": "Você está livre?",
+      "pt": "Are you free?",
+      "example": "Oi, você está livre na sexta à noite?",
+      "examplePt": "Hi, are you free Friday night?"
+    },
+    {
+      "id": "pt-en-v227",
+      "target": "Na sexta à noite",
+      "pt": "Friday night",
+      "example": "Na sexta à noite eu não trabalho.",
+      "examplePt": "I don't work on Friday night."
+    },
+    {
+      "id": "pt-en-v228",
+      "target": "Que tal às sete?",
+      "pt": "How about seven?",
+      "example": "Que tal às sete no café?",
+      "examplePt": "How about seven at the café?"
+    },
+    {
+      "id": "pt-en-v229",
+      "target": "Pode ser às oito?",
+      "pt": "Could it be eight?",
+      "example": "Só saio às sete. Pode ser às oito?",
+      "examplePt": "I only get off work at seven. Could it be eight?"
+    },
+    {
+      "id": "pt-en-v230",
+      "target": "Fica combinado",
+      "pt": "It's settled",
+      "example": "Então fica combinado às oito.",
+      "examplePt": "Then it's settled for eight."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Marcar de se ver",
+      "pt": "Make plans to meet",
+      "note": "«Marcar de se ver» means setting a day and time to see each other. Among friends you can also say «combinar de sair»; «marcar um encontro» sounds like a romantic date."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Você está livre?",
+      "pt": "Are you free?",
+      "note": "«Estar livre» means having free time; «você» is the polite and common form in Brazil."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "Na sexta à noite",
+      "pt": "Friday night",
+      "note": "«Na sexta à noite» combines the day with the time of day: de manhã, à tarde, à noite."
+    },
+    {
+      "id": "s04",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Lívia",
+          "target": "Oi, Mateo! Você está livre na sexta à noite?",
+          "pt": "Hi, Mateo! Are you free Friday night?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Estou, sim. Que tal às sete?",
+          "pt": "Yes, I am. How about seven?"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Pode ser às oito? Só saio do trabalho às sete.",
+          "pt": "Could it be eight? I only get off work at seven."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Pode ser às oito, sim. Onde a gente vai?",
+          "pt": "Eight works, yes. Where should we go?"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "No café da praça, você conhece?",
+          "pt": "To the café in the square, do you know it?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Conheço! Fica combinado às oito.",
+          "pt": "I know it! It's settled for eight."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Até sexta!",
+          "pt": "See you Friday!"
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "type": "listen",
+      "target": "Você está livre na sexta à noite?",
+      "prompt": "What is the person asking?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Are you free Friday night?"
+        },
+        {
+          "id": "b",
+          "text": "Are you free Saturday night?"
+        },
+        {
+          "id": "c",
+          "text": "Are you free Friday morning?"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen for the day of the week and the time of day.",
+      "explain": "«Sexta» means Friday and «à noite» means at night, so the question is about Friday night."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Que tal às sete?",
+      "pt": "How about seven?",
+      "note": "«Que tal…?» is used to suggest a plan or a time."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "Pode ser às oito?",
+      "pt": "Could it be eight?",
+      "note": "«Pode ser…?» asks whether another option is possible."
+    },
+    {
+      "id": "s08",
+      "type": "order",
+      "pt": "How about seven on Friday?",
+      "tokens": [
+        "sete",
+        "sexta",
+        "Que",
+        "às",
+        "tal",
+        "na"
+      ],
+      "answers": [
+        [
+          "Que",
+          "tal",
+          "às",
+          "sete",
+          "na",
+          "sexta"
+        ],
+        [
+          "Que",
+          "tal",
+          "na",
+          "sexta",
+          "às",
+          "sete"
+        ],
+        [
+          "na",
+          "sexta",
+          "Que",
+          "tal",
+          "às",
+          "sete"
+        ]
+      ],
+      "hint": "Start with «Que tal» or «na sexta», and complete it with the day and time.",
+      "explain": "«Que tal às sete na sexta?», «Que tal na sexta às sete?» and «Na sexta, que tal às sete?» are all correct. In Portuguese, «na» is the contraction of «em» and «a»."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "You want to suggest Friday night to a friend. Which question makes sense?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Você está livre na sexta de manhã?"
+        },
+        {
+          "id": "b",
+          "text": "Fica combinado na sexta?"
+        },
+        {
+          "id": "c",
+          "text": "Você está livre na sexta à noite?"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Think about asking whether the person has free time Friday night.",
+      "explain": "«Você está livre na sexta à noite?» asks whether you're free Friday night. The first option mentions the morning, and the second doesn't specify the time of day."
+    },
+    {
+      "id": "s10",
+      "type": "teach",
+      "target": "Fica combinado",
+      "pt": "It's settled",
+      "note": "Used at the end when the day, time, and place are already confirmed."
+    },
+    {
+      "id": "s11",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Marcar de se ver",
+          "pt": "Make plans to meet"
+        },
+        {
+          "target": "Você está livre?",
+          "pt": "Are you free?"
+        },
+        {
+          "target": "Na sexta à noite",
+          "pt": "Friday night"
+        },
+        {
+          "target": "Que tal às sete?",
+          "pt": "How about seven?"
+        },
+        {
+          "target": "Fica combinado",
+          "pt": "It's settled"
+        }
+      ],
+      "hint": "Match each expression with its meaning in English.",
+      "explain": "«Marcar de se ver» means making plans to see each other («combinar de sair» is also natural among friends); «fica combinado» is said when everything is settled."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "«De manhã», «à tarde», «à noite»",
+      "body": "To express the time of day: «de manhã» is in the morning, «à tarde» is in the afternoon, and «à noite» is at night. With a day of the week, «em» contracts with the article: «na sexta à noite», «no sábado à tarde»."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Oi! Você está livre na sexta à noite? Que tal às oito?",
+      "pt": "Hi! Are you free Friday night? How about eight?",
+      "hint": "Mark the stressed syllable of «sexta» and the last syllable of «está».",
+      "explain": "In «está», the stressed syllable is «tá». In many regions of Brazil, the initial e is pronounced like an i, and «livre» sounds like «LÍ-vri»."
+    }
+  ]
+}

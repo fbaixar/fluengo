@@ -1,0 +1,274 @@
+{
+  "id": "es-en-a2-u04-l01",
+  "unitId": "es-en-a2-u04",
+  "order": 1,
+  "title": "The shirt that arrived defective",
+  "goal": "Describe a garment defect and ask for an exchange.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-en-v301",
+      "target": "el defecto",
+      "pt": "the defect",
+      "example": "La camisa tiene un defecto en la costura.",
+      "examplePt": "The shirt has a seam defect."
+    },
+    {
+      "id": "es-en-v302",
+      "target": "la costura",
+      "pt": "the seam",
+      "example": "La costura de la manga está mal hecha.",
+      "examplePt": "The sleeve seam is poorly sewn."
+    },
+    {
+      "id": "es-en-v303",
+      "target": "se descosió",
+      "pt": "came unstitched",
+      "example": "La camisa se descosió en la manga.",
+      "examplePt": "The shirt came unstitched at the sleeve."
+    },
+    {
+      "id": "es-en-v304",
+      "target": "el botón",
+      "pt": "the button",
+      "example": "Falta un botón de la camisa.",
+      "examplePt": "A button is missing from the shirt."
+    },
+    {
+      "id": "es-en-v305",
+      "target": "la talla",
+      "pt": "the size (of clothing or shoes)",
+      "example": "Pedí la talla mediana.",
+      "examplePt": "I asked for a medium."
+    },
+    {
+      "id": "es-en-v306",
+      "target": "el cambio",
+      "pt": "the exchange",
+      "example": "Quisiera hacer el cambio de la camisa.",
+      "examplePt": "I’d like to exchange the shirt."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Camila",
+          "target": "Buenos días. El sábado compré esta camisa aquí y tiene un defecto.",
+          "pt": "Good morning. I bought this shirt here on Saturday, and it has a defect."
+        },
+        {
+          "speaker": "Andrés",
+          "target": "¿Qué le pasó? ¿Se descosió o le falta algún botón?",
+          "pt": "What happened? Did it come unstitched, or is a button missing?"
+        },
+        {
+          "speaker": "Camila",
+          "target": "Se descosió en la manga y además le falta un botón. Mire.",
+          "pt": "It came unstitched at the sleeve, and it’s also missing a button. Look."
+        },
+        {
+          "speaker": "Andrés",
+          "target": "Tiene razón, lo siento. ¿Tiene el recibo de compra?",
+          "pt": "You’re right, ma’am. I’m sorry. Do you have the receipt?"
+        },
+        {
+          "speaker": "Camila",
+          "target": "Sí, aquí está. Es talla mediana y la compré por noventa mil pesos.",
+          "pt": "Yes, here it is. It’s a medium, and I bought it for ninety thousand pesos."
+        },
+        {
+          "speaker": "Andrés",
+          "target": "El mismo modelo en talla mediana no está disponible por ahora. ¿Le parece si hacemos el cambio por otro modelo del mismo precio?",
+          "pt": "The same style in a medium isn’t available right now. How about exchanging it for another style at the same price?"
+        },
+        {
+          "speaker": "Camila",
+          "target": "¿Tiene talla mediana?",
+          "pt": "Do you have it in a medium?"
+        },
+        {
+          "speaker": "Andrés",
+          "target": "Sí, este otro modelo en talla mediana. ¿Se la empaco?",
+          "pt": "Yes, this other style in a medium. Would you like me to wrap it for you?"
+        },
+        {
+          "speaker": "Camila",
+          "target": "Sí, por favor. Muchas gracias.",
+          "pt": "Yes, please. Thank you very much."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "el defecto",
+      "pt": "the defect",
+      "note": "La camisa tiene un defecto en la costura. — The shirt has a flaw in the stitching."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "la costura",
+      "pt": "the seam",
+      "note": "La costura de la manga está mal hecha. — The stitching on the sleeve is poorly done."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "se descosió",
+      "pt": "came unstitched",
+      "note": "La camisa se descosió en la manga. — The shirt came unstitched at the sleeve. The verb is descoserse; se me descosió is also heard."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "el botón",
+      "pt": "the button",
+      "note": "Falta un botón de la camisa. — A button is missing from the shirt."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "la talla",
+      "pt": "the size (of clothing or shoes)",
+      "note": "Pedí la talla mediana. — I asked for a medium. To indicate clothing and shoe sizes, use talla."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "el cambio",
+      "pt": "the exchange",
+      "note": "Quisiera hacer el cambio de la camisa. — I’d like to exchange the shirt."
+    },
+    {
+      "id": "s08",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Describe the defect",
+      "body": "To describe a garment problem, use the verb with se for what happened to it (La camisa se descosió en la manga) and le falta for what’s missing (le falta un botón). To ask for an exchange, use hacer el cambio or ¿me la puede cambiar por...?"
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "La camisa se descosió en la manga y le falta un botón. Es talla mediana. No tenemos el mismo modelo en esa talla, pero puedo hacer el cambio por otro modelo del mismo precio.",
+      "prompt": "What’s wrong with the shirt, and what solution does the store offer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The sleeve seam came undone and a button is missing; exchange it for another style at the same price"
+        },
+        {
+          "id": "b",
+          "text": "The sleeve seam came undone and a button is missing; exchange it for the same shirt in another size"
+        },
+        {
+          "id": "c",
+          "text": "The sleeve is torn and a button is missing; an immediate refund"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen for the defect after se descosió and the solution after pero puedo.",
+      "explain": "Se descosió en la manga y le falta un botón are the defects. Since the same shirt isn’t available in a medium, the store offers another style at the same price. The other choices switch the size or invent a cash refund."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "You need a medium, and the store only has another style in that size at the same price. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "De acuerdo, pero prefiero el mismo modelo en talla grande."
+        },
+        {
+          "id": "b",
+          "text": "De acuerdo. ¿Me la puede cambiar por otro modelo en talla mediana?"
+        },
+        {
+          "id": "c",
+          "text": "De acuerdo, pero necesito que me devuelvan el dinero."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Think about what the store offers and which size you need.",
+      "explain": "¿Me la puede cambiar por otro modelo en talla mediana? accepts the exchange while keeping the size. Option A chooses a size that doesn’t fit, and C asks for a refund, which the store doesn’t offer."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "The shirt came unstitched at the sleeve, and a button is missing.",
+      "tokens": [
+        "botón",
+        "manga",
+        "le",
+        "camisa",
+        "se",
+        "la",
+        "descosió",
+        "falta",
+        "la",
+        "y",
+        "en",
+        "un"
+      ],
+      "answers": [
+        [
+          "la",
+          "camisa",
+          "se",
+          "descosió",
+          "en",
+          "la",
+          "manga",
+          "y",
+          "le",
+          "falta",
+          "un",
+          "botón"
+        ],
+        [
+          "se",
+          "descosió",
+          "la",
+          "camisa",
+          "en",
+          "la",
+          "manga",
+          "y",
+          "le",
+          "falta",
+          "un",
+          "botón"
+        ]
+      ],
+      "hint": "Start with la camisa or se descosió and connect the two parts with y.",
+      "explain": "La camisa se descosió en la manga y le falta un botón uses se descosió for the defect that happened and le falta for the missing button. Starting with se descosió la camisa is also natural."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "I bought this shirt on Saturday, and it came unstitched at the sleeve.",
+      "accepted": [
+        "Compré esta camisa el sábado y se descosió en la manga.",
+        "Compré esta camisa el sábado y se me descosió en la manga.",
+        "El sábado compré esta camisa y se descosió en la manga.",
+        "El sábado compré esta camisa y se me descosió en la manga.",
+        "Esta camisa la compré el sábado y se descosió en la manga.",
+        "Esta camisa la compré el sábado y se me descosió en la manga."
+      ],
+      "hint": "Use compré... el sábado and the past tense of descoserse.",
+      "explain": "Compré esta camisa el sábado says when you bought it; se descosió (or se me descosió) describes the defect that appeared afterward."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Buenos días. Compré esta camisa el sábado y se descosió en la manga. Además, le falta un botón. Quisiera hacer el cambio.",
+      "pt": "Good morning. I bought this shirt on Saturday, and it came unstitched at the sleeve. Also, a button is missing. I’d like to exchange it.",
+      "hint": "Greet them, say when you bought it, describe both defects, and ask for an exchange.",
+      "explain": "Compré... el sábado, se descosió en la manga y le falta un botón describe the defect; quisiera hacer el cambio politely asks for an exchange."
+    }
+  ]
+}

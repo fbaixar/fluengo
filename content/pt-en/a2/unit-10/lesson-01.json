@@ -1,0 +1,260 @@
+{
+  "id": "pt-en-a2-u10-l01",
+  "unitId": "pt-en-a2-u10",
+  "order": 1,
+  "title": "The Inn Reservation",
+  "goal": "Confirm the details of a booking by phone: dates, room, breakfast, and price.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v537",
+      "target": "A reserva",
+      "pt": "The reservation",
+      "example": "Fiz uma reserva para três noites na pousada.",
+      "examplePt": "I made a reservation for three nights at the inn."
+    },
+    {
+      "id": "pt-en-v538",
+      "target": "O check-in",
+      "pt": "Check-in",
+      "example": "O check-in é a partir das duas da tarde.",
+      "examplePt": "Check-in is from 2 p.m. on."
+    },
+    {
+      "id": "pt-en-v539",
+      "target": "O café da manhã está incluso",
+      "pt": "Breakfast is included",
+      "example": "O café da manhã está incluso na diária.",
+      "examplePt": "Breakfast is included in the nightly rate."
+    },
+    {
+      "id": "pt-en-v540",
+      "target": "Quarto para duas pessoas",
+      "pt": "Room for two people",
+      "example": "Reservei um quarto para duas pessoas.",
+      "examplePt": "I booked a room for two people."
+    },
+    {
+      "id": "pt-en-v541",
+      "target": "A diária sai por",
+      "pt": "The nightly rate is",
+      "example": "A diária sai por duzentos e cinquenta reais.",
+      "examplePt": "The nightly rate is 250 reais."
+    },
+    {
+      "id": "pt-en-v542",
+      "target": "O comprovante",
+      "pt": "The booking confirmation",
+      "example": "Manda o comprovante da reserva, por favor.",
+      "examplePt": "Please send the booking confirmation."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "A reserva",
+      "pt": "The reservation",
+      "note": "«Reserva» means reservation; «fiz uma reserva» means I made a reservation."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "O check-in",
+      "pt": "Check-in",
+      "note": "«Check-in» is the arrival and registration at the lodging; «a partir das duas» means from two o'clock on."
+    },
+    {
+      "id": "s03",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Bruno",
+          "target": "Pousada Mar Azul, boa tarde! Em que posso ajudar?",
+          "pt": "Mar Azul Inn, good afternoon! How can I help you?"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Boa tarde! Fiz uma reserva para duas noites e queria confirmar. O check-in é na sexta-feira, às duas da tarde?",
+          "pt": "Good afternoon! I made a reservation for two nights and wanted to confirm. Is check-in Friday at 2 p.m.?"
+        },
+        {
+          "speaker": "Bruno",
+          "target": "Vou verificar. Qual é o nome da reserva?",
+          "pt": "Let me check. Whose name is the reservation under?"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Está no meu nome: Lívia Martins.",
+          "pt": "It's under my name: Lívia Martins."
+        },
+        {
+          "speaker": "Bruno",
+          "target": "Hmm, não achei nenhuma reserva no seu nome. Você tem o comprovante?",
+          "pt": "Hmm, I can't find any reservation under your name. Do you have the confirmation?"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Tenho, sim. Ah, a reserva está no nome da minha amiga Marina Souza! Chegou agora por e-mail.",
+          "pt": "Yes, I have it. Oh, the reservation is under my friend Marina Souza's name! It just came in by email."
+        },
+        {
+          "speaker": "Bruno",
+          "target": "Achei! Quarto para duas pessoas, duas noites, de sexta a domingo. A diária sai por duzentos e cinquenta reais e o café da manhã está incluso.",
+          "pt": "Found it! Room for two people, two nights, Friday to Sunday. The nightly rate is 250 reais, and breakfast is included."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Perfeito! Então faço o check-in às duas da tarde de sexta. Obrigada!",
+          "pt": "Perfect! Then I'll check in at 2 p.m. on Friday. Thanks!"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "type": "listen",
+      "target": "Quarto para duas pessoas, duas noites. A diária sai por duzentos e cinquenta reais e o café da manhã está incluso.",
+      "prompt": "How much is one night, and what's included?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A night costs 250 reais, and breakfast is included."
+        },
+        {
+          "id": "b",
+          "text": "A night costs 200 reais, and breakfast is not included."
+        },
+        {
+          "id": "c",
+          "text": "A night costs 250 reais, and breakfast costs extra."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen for the amount after «sai por» and the phrase that starts with «o café da manhã».",
+      "explain": "«A diária sai por duzentos e cinquenta reais» means 250 reais a night, and «o café da manhã está incluso» means breakfast is included. Common mistake: confusing «incluso» with an extra charge."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "O café da manhã está incluso",
+      "pt": "Breakfast is included",
+      "note": "«Está incluso» means is included; in Brazil, breakfast is called «café da manhã»."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Quarto para duas pessoas",
+      "pt": "Room for two people",
+      "note": "«Quarto» means room; «quarto para duas pessoas» means a room for two people."
+    },
+    {
+      "id": "s07",
+      "type": "choose",
+      "prompt": "You call the inn and want to confirm how many people the room is for. Which question sounds natural?",
+      "options": [
+        {
+          "id": "a",
+          "text": "O café da manhã está incluso?"
+        },
+        {
+          "id": "b",
+          "text": "O quarto é para quantas pessoas?"
+        },
+        {
+          "id": "c",
+          "text": "Qual é o código da reserva?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Asks about the room's capacity.",
+      "explain": "«O quarto é para quantas pessoas?» asks how many people the room is for; the other options ask about breakfast or the code. Common mistake: saying «quantas pessoas o quarto tem?», which sounds odd when asking about capacity."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "A diária sai por",
+      "pt": "The nightly rate is",
+      "note": "«Diária» means the nightly rate; «sai por» means costs or comes to."
+    },
+    {
+      "id": "s09",
+      "type": "order",
+      "pt": "The nightly rate is 250 reais.",
+      "tokens": [
+        "por",
+        "A",
+        "reais",
+        "diária",
+        "duzentos",
+        "sai",
+        "e",
+        "cinquenta"
+      ],
+      "answers": [
+        [
+          "A",
+          "diária",
+          "sai",
+          "por",
+          "duzentos",
+          "e",
+          "cinquenta",
+          "reais"
+        ]
+      ],
+      "hint": "Start with «A diária» and end with the currency.",
+      "explain": "«A diária sai por duzentos e cinquenta reais» means the nightly rate is 250 reais; «duzentos e cinquenta» uses «e» between the hundreds and the tens."
+    },
+    {
+      "id": "s10",
+      "type": "teach",
+      "target": "O comprovante",
+      "pt": "The booking confirmation",
+      "note": "«Comprovante» means receipt or confirmation; it's the paper or file that confirms the booking."
+    },
+    {
+      "id": "s11",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "A reserva",
+          "pt": "The reservation"
+        },
+        {
+          "target": "O check-in",
+          "pt": "Check-in"
+        },
+        {
+          "target": "O café da manhã está incluso",
+          "pt": "Breakfast is included"
+        },
+        {
+          "target": "Quarto para duas pessoas",
+          "pt": "Room for two people"
+        },
+        {
+          "target": "A diária sai por",
+          "pt": "The nightly rate is"
+        }
+      ],
+      "hint": "Match each expression with its meaning in English.",
+      "explain": "«A reserva» means the reservation, and «o check-in» means check-in; «a diária sai por» means the nightly rate is; and «o café da manhã está incluso» means breakfast is included."
+    },
+    {
+      "id": "s12",
+      "type": "speak",
+      "target": "Boa tarde! Fiz uma reserva para duas noites. O check-in é às duas da tarde e o café da manhã está incluso?",
+      "pt": "Good afternoon! I made a reservation for two nights. Is check-in at 2 p.m., and is breakfast included?",
+      "hint": "Say «check-in» as «tchequin»: the «ch» sounds like the «ch» in «cheese».",
+      "explain": "In Brazil, «check-in» is pronounced «tchequin», with the «ch» sound of «cheese» (not «sh»); «está incluso» has clear vowels."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Confirm a booking by phone",
+      "body": "To confirm: «fiz uma reserva», «o check-in é…», «o café da manhã está incluso», «a diária sai por…». «Quarto para duas pessoas» means a room for two people. «Comprovante» means the booking confirmation."
+    }
+  ]
+}

@@ -1,0 +1,261 @@
+{
+  "id": "es-en-a1-u06-l02",
+  "unitId": "es-en-a1-u06",
+  "order": 2,
+  "title": "Another time in Cali",
+  "goal": "Negotiate a plan.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-en-v152",
+      "target": "no puedo",
+      "pt": "I can't",
+      "example": "Hoy no puedo.",
+      "examplePt": "I can't today."
+    },
+    {
+      "id": "es-en-v153",
+      "target": "de pronto",
+      "pt": "maybe",
+      "example": "De pronto voy el sábado.",
+      "examplePt": "Maybe I'll go on Saturday."
+    },
+    {
+      "id": "es-en-v154",
+      "target": "prefiero",
+      "pt": "I prefer",
+      "example": "Prefiero el jugo de mora.",
+      "examplePt": "I prefer blackberry juice."
+    },
+    {
+      "id": "es-en-v155",
+      "target": "más tarde",
+      "pt": "later",
+      "example": "Salgo más tarde.",
+      "examplePt": "I'm leaving later."
+    },
+    {
+      "id": "es-en-v156",
+      "target": "¿te parece?",
+      "pt": "does that work? (with tú)",
+      "example": "A las dos, ¿te parece?",
+      "examplePt": "At two, does that work?"
+    },
+    {
+      "id": "es-en-v157",
+      "target": "¿le parece?",
+      "pt": "does that work? (with usted)",
+      "example": "El lunes, ¿le parece?",
+      "examplePt": "On Monday, does that work?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "no puedo",
+      "pt": "I can't",
+      "note": "Hoy no puedo. — I can't today."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "más tarde",
+      "pt": "later",
+      "note": "Salgo más tarde. — I'll leave later."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "prefiero",
+      "pt": "I prefer",
+      "note": "Prefiero el jugo de mora. — I prefer blackberry juice."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "de pronto",
+      "pt": "maybe",
+      "note": "De pronto voy el sábado. — Maybe I'll go on Saturday."
+    },
+    {
+      "id": "s05",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "De pronto means maybe",
+      "body": "In conversations in Colombia, de pronto often means \"maybe\": De pronto voy. It may look similar to \"suddenly,\" but in this kind of context it usually means \"maybe.\" In other contexts, it can mean something happens without warning."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "¿te parece?",
+      "pt": "does that work? (with tú)",
+      "note": "A las dos, ¿te parece? — Would two o’clock work?"
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "¿le parece?",
+      "pt": "does that work? (with usted)",
+      "note": "El lunes, ¿le parece? — Would Monday work?"
+    },
+    {
+      "id": "s08",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Andrea",
+          "target": "Felipe, ¿quieres ir al parque a las dos?",
+          "pt": "Felipe, do you want to go to the park at two?"
+        },
+        {
+          "speaker": "Felipe",
+          "target": "A las dos no puedo. De pronto más tarde.",
+          "pt": "I can't at two. Maybe later."
+        },
+        {
+          "speaker": "Andrea",
+          "target": "A las cinco, ¿te parece?",
+          "pt": "At five, does that work?"
+        },
+        {
+          "speaker": "Felipe",
+          "target": "Sí, a las cinco puedo. ¿Y después un tinto?",
+          "pt": "Yes, I can at five. And after that, coffee?"
+        },
+        {
+          "speaker": "Andrea",
+          "target": "Prefiero un jugo.",
+          "pt": "I prefer juice."
+        },
+        {
+          "speaker": "Felipe",
+          "target": "¡Listo! Un jugo de mora.",
+          "pt": "Deal! Blackberry juice."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "¿Te parece? or ¿le parece?",
+      "body": "Make a suggestion and ask if the person agrees. With tú, use te: El sábado, ¿te parece? With usted, use le, as in ¿le duele?: El sábado, ¿le parece?"
+    },
+    {
+      "id": "s10",
+      "type": "listen",
+      "target": "El viernes no puedo. El lunes, ¿le parece?",
+      "prompt": "What day is the person suggesting?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Monday"
+        },
+        {
+          "id": "b",
+          "text": "Friday"
+        },
+        {
+          "id": "c",
+          "text": "Saturday"
+        }
+      ],
+      "answerId": "a",
+      "hint": "There are two days. One is turned down, and the other comes with a question.",
+      "explain": "El lunes, ¿le parece? suggests Monday to someone addressed as usted. No puedo turns down Friday."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "A friend suggests two o'clock. You want to go, but later than that. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No puedo ir, gracias."
+        },
+        {
+          "id": "b",
+          "text": "Prefiero más tarde."
+        },
+        {
+          "id": "c",
+          "text": "A las dos, ¿te parece?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "You accept the plan, but you want to change the time.",
+      "explain": "Prefiero más tarde keeps the plan and asks for a different time."
+    },
+    {
+      "id": "s12",
+      "type": "order",
+      "pt": "Maybe I'll go later.",
+      "tokens": [
+        "tarde",
+        "de",
+        "voy",
+        "más",
+        "pronto"
+      ],
+      "answers": [
+        [
+          "de",
+          "pronto",
+          "voy",
+          "más",
+          "tarde"
+        ],
+        [
+          "más",
+          "tarde",
+          "de",
+          "pronto",
+          "voy"
+        ],
+        [
+          "de",
+          "pronto",
+          "más",
+          "tarde",
+          "voy"
+        ]
+      ],
+      "hint": "Find the two words that, together, mean maybe.",
+      "explain": "De pronto comes with voy in the present tense. Más tarde can move around in the sentence."
+    },
+    {
+      "id": "s13",
+      "type": "type",
+      "pt": "I can't go today.",
+      "accepted": [
+        "Hoy no puedo ir.",
+        "No puedo ir hoy.",
+        "Yo no puedo ir hoy.",
+        "Hoy yo no puedo ir.",
+        "Yo hoy no puedo ir.",
+        "Hoy no voy a poder ir.",
+        "No voy a poder ir hoy.",
+        "Yo no voy a poder ir hoy.",
+        "Hoy yo no voy a poder ir.",
+        "Yo hoy no voy a poder ir.",
+        "Hoy no podré ir.",
+        "No podré ir hoy.",
+        "Yo no podré ir hoy.",
+        "Hoy yo no podré ir.",
+        "Yo hoy no podré ir."
+      ],
+      "hint": "The negative goes where you already used it in no funciona.",
+      "explain": "No comes before puedo, and ir stays in the infinitive. Hoy can open or close the sentence."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Prefiero el sábado, ¿te parece?",
+      "pt": "I prefer Saturday, does that work?",
+      "hint": "Raise your intonation only on the question at the end.",
+      "explain": "Prefiero introduces your choice, and ¿te parece? opens the door for an answer."
+    }
+  ]
+}

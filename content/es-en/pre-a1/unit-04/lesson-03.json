@@ -1,0 +1,288 @@
+{
+  "id": "es-en-pre-a1-u04-l03",
+  "unitId": "es-en-pre-a1-u04",
+  "order": 3,
+  "title": "Messages in Barranquilla",
+  "goal": "Let someone know you’ll be late.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-en-v063",
+      "target": "voy tarde",
+      "pt": "I’m late",
+      "example": "Perdón, voy tarde.",
+      "examplePt": "Sorry, I’m late."
+    },
+    {
+      "id": "es-en-v064",
+      "target": "ya voy",
+      "pt": "I’m on my way",
+      "example": "Ya voy, Ana.",
+      "examplePt": "I’m on my way, Ana."
+    },
+    {
+      "id": "es-en-v065",
+      "target": "llego",
+      "pt": "I’ll arrive",
+      "example": "Llego a las dos.",
+      "examplePt": "I’ll arrive at two."
+    },
+    {
+      "id": "es-en-v066",
+      "target": "en diez minutos",
+      "pt": "in ten minutes",
+      "example": "Llego en diez minutos.",
+      "examplePt": "I’ll arrive in ten minutes."
+    },
+    {
+      "id": "es-en-v067",
+      "target": "perdón",
+      "pt": "sorry",
+      "example": "Perdón, Luis.",
+      "examplePt": "Sorry, Luis."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "perdón",
+      "pt": "sorry"
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "voy tarde",
+      "pt": "I’m late",
+      "note": "It’s the usual way to let someone know you’re running late for an appointment."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "llego",
+      "pt": "I’ll arrive"
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "en diez minutos",
+      "pt": "in ten minutes"
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "ya voy",
+      "pt": "I’m on my way",
+      "note": "Here, ya shows that the person is leaving now or is already on the way. Its meaning changes in other contexts."
+    },
+    {
+      "id": "s06",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Valentina",
+          "target": "Hola, ¿dónde estás? Ya son las dos.",
+          "pt": "Hi, where are you? It’s already two."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Perdón, voy tarde.",
+          "pt": "Sorry, I’m late."
+        },
+        {
+          "speaker": "Valentina",
+          "target": "¿En cuánto llegas?",
+          "pt": "How long until you get here?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Llego en diez minutos.",
+          "pt": "I’ll be there in ten minutes."
+        },
+        {
+          "speaker": "Valentina",
+          "target": "Listo, aquí te espero.",
+          "pt": "Sounds good, I’ll wait here for you."
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Voy and llego",
+      "body": "Voy comes from ir: ya voy means you’re on your way. Llego comes from llegar and refers to arriving: Llego en diez minutos."
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "Llego en diez minutos.",
+      "prompt": "When will the person arrive?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They’ve already arrived"
+        },
+        {
+          "id": "b",
+          "text": "In ten minutes"
+        },
+        {
+          "id": "c",
+          "text": "At ten o’clock"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Notice the word before the number.",
+      "explain": "En diez minutos counts the time from now."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "You realize you won’t arrive on time. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Llego en punto."
+        },
+        {
+          "id": "b",
+          "text": "Es la una."
+        },
+        {
+          "id": "c",
+          "text": "Voy tarde."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Look for the phrase that acknowledges being late.",
+      "explain": "Voy tarde says you’re late. Llego en punto means the opposite."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "I’ll arrive in ten minutes.",
+      "tokens": [
+        "diez",
+        "en",
+        "minutos",
+        "llego"
+      ],
+      "answers": [
+        [
+          "llego",
+          "en",
+          "diez",
+          "minutos"
+        ],
+        [
+          "en",
+          "diez",
+          "minutos",
+          "llego"
+        ]
+      ],
+      "hint": "The preposition comes before the number.",
+      "explain": "Llego already tells you who is arriving, so you don’t need yo."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "Sorry, I’m going to be late.",
+      "accepted": [
+        "Perdón, voy tarde.",
+        "Perdón, voy a llegar tarde.",
+        "Perdón, llego tarde.",
+        "Voy tarde, perdón.",
+        "Voy a llegar tarde, perdón.",
+        "Perdón, voy retrasado.",
+        "Perdón, voy retrasada.",
+        "Disculpa, voy tarde.",
+        "Disculpe, voy tarde.",
+        "Disculpa, voy a llegar tarde.",
+        "Disculpe, voy a llegar tarde.",
+        "Llego tarde, perdón.",
+        "Voy retrasado, perdón.",
+        "Voy retrasada, perdón.",
+        "Voy tarde, disculpa.",
+        "Voy a llegar tarde, disculpa.",
+        "Disculpa, llego tarde.",
+        "Llego tarde, disculpa.",
+        "Disculpa, voy retrasado.",
+        "Voy retrasado, disculpa.",
+        "Disculpa, voy retrasada.",
+        "Voy retrasada, disculpa.",
+        "Voy tarde, disculpe.",
+        "Voy a llegar tarde, disculpe.",
+        "Disculpe, llego tarde.",
+        "Llego tarde, disculpe.",
+        "Disculpe, voy retrasado.",
+        "Voy retrasado, disculpe.",
+        "Disculpe, voy retrasada.",
+        "Voy retrasada, disculpe.",
+        "Perdona, voy tarde.",
+        "Voy tarde, perdona.",
+        "Perdona, voy a llegar tarde.",
+        "Voy a llegar tarde, perdona.",
+        "Perdona, llego tarde.",
+        "Llego tarde, perdona.",
+        "Perdona, voy retrasado.",
+        "Voy retrasado, perdona.",
+        "Perdona, voy retrasada.",
+        "Voy retrasada, perdona.",
+        "Perdone, voy tarde.",
+        "Voy tarde, perdone.",
+        "Perdone, voy a llegar tarde.",
+        "Voy a llegar tarde, perdone.",
+        "Perdone, llego tarde.",
+        "Llego tarde, perdone.",
+        "Perdone, voy retrasado.",
+        "Voy retrasado, perdone.",
+        "Perdone, voy retrasada.",
+        "Voy retrasada, perdone."
+      ],
+      "hint": "Start with the apology.",
+      "explain": "Perdón apologizes, and voy tarde lets them know you’re late."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Llego",
+      "body": "The ll in llego often sounds like the y in “yes.” Then g before o sounds like the g in “go.”"
+    },
+    {
+      "id": "s13",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "voy tarde",
+          "pt": "I’m late"
+        },
+        {
+          "target": "ya voy",
+          "pt": "I’m on my way"
+        },
+        {
+          "target": "llego",
+          "pt": "I’ll arrive"
+        },
+        {
+          "target": "perdón",
+          "pt": "sorry"
+        }
+      ],
+      "hint": "Start with the apology.",
+      "explain": "Ya voy responds to someone calling; voy tarde lets them know you’re late."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Ya voy. Llego en diez minutos.",
+      "pt": "I’m on my way. I’ll be there in ten minutes.",
+      "hint": "Pause briefly between the two sentences.",
+      "explain": "Ya voy reassures them, and the second sentence gives the timing."
+    }
+  ]
+}

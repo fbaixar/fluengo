@@ -1,0 +1,283 @@
+{
+  "id": "pt-en-a2-u05-l03",
+  "unitId": "pt-en-a2-u05",
+  "order": 3,
+  "title": "A meat-free option",
+  "goal": "Ask for meat-free or vegetarian options, suggest a substitution with «sugiro trocar… por…», and ask for the sauce on the side.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v713",
+      "target": "Tem opção sem carne?",
+      "pt": "Is there a meat-free option?",
+      "example": "Boa tarde! Tem opção sem carne?",
+      "examplePt": "Good afternoon! Is there a meat-free option?"
+    },
+    {
+      "id": "pt-en-v714",
+      "target": "Prato vegetariano",
+      "pt": "Vegetarian dish",
+      "example": "O risoto de cogumelos é um prato vegetariano.",
+      "examplePt": "The mushroom risotto is a vegetarian dish."
+    },
+    {
+      "id": "pt-en-v715",
+      "target": "Cogumelos",
+      "pt": "Mushrooms",
+      "example": "O risoto leva cogumelos frescos.",
+      "examplePt": "The risotto has fresh mushrooms."
+    },
+    {
+      "id": "pt-en-v716",
+      "target": "Berinjela",
+      "pt": "Eggplant",
+      "example": "Prefiro berinjela grelhada em vez de frango.",
+      "examplePt": "I prefer grilled eggplant instead of chicken."
+    },
+    {
+      "id": "pt-en-v717",
+      "target": "Molho à parte",
+      "pt": "Sauce on the side",
+      "example": "Pode mandar o molho à parte, por favor?",
+      "examplePt": "Can you send the sauce on the side, please?"
+    },
+    {
+      "id": "pt-en-v718",
+      "target": "Sugiro",
+      "pt": "I suggest",
+      "example": "Sugiro trocar o frango por berinjela grelhada.",
+      "examplePt": "I suggest swapping the chicken for grilled eggplant."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Tem opção sem carne?",
+      "pt": "Is there a meat-free option?",
+      "note": "«Opção» means option; «sem carne» means without meat. This question is used to ask for vegetarian alternatives at a restaurant."
+    },
+    {
+      "id": "s02",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Garçom Caio",
+          "target": "Boa tarde! O prato do dia é frango ao molho de cogumelos, com arroz e legumes.",
+          "pt": "Good afternoon! The dish of the day is chicken in mushroom sauce, with rice and vegetables."
+        },
+        {
+          "speaker": "Daniel",
+          "target": "Boa tarde! Tem opção sem carne? Eu prefiro um prato vegetariano.",
+          "pt": "Good afternoon! Is there a meat-free option? I prefer a vegetarian dish."
+        },
+        {
+          "speaker": "Caio",
+          "target": "Temos sim. Sugiro trocar o frango por berinjela grelhada. O molho de cogumelos pode ir à parte, se você preferir.",
+          "pt": "Yes, we do. I suggest swapping the chicken for grilled eggplant. The mushroom sauce can come on the side, if you prefer."
+        },
+        {
+          "speaker": "Daniel",
+          "target": "Pode mandar o molho à parte, por favor. Então fico com a berinjela grelhada com arroz e legumes. Quanto fica?",
+          "pt": "Can you send the sauce on the side, please? Then I'll go with the grilled eggplant with rice and vegetables. How much is it?"
+        },
+        {
+          "speaker": "Caio",
+          "target": "Fica 32 reais, o mesmo preço do prato do dia.",
+          "pt": "It costs 32 reais, the same price as the dish of the day."
+        },
+        {
+          "speaker": "Daniel",
+          "target": "Perfeito, obrigado!",
+          "pt": "Perfect, thanks!"
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "type": "listen",
+      "target": "Sugiro trocar o frango por berinjela grelhada. O molho de cogumelos pode ir à parte.",
+      "prompt": "What substitution does the server suggest?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Swap the eggplant for chicken."
+        },
+        {
+          "id": "b",
+          "text": "Serve the chicken without sauce."
+        },
+        {
+          "id": "c",
+          "text": "Swap the chicken for grilled eggplant."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Listen for what comes after «trocar o frango por».",
+      "explain": "«Sugiro trocar o frango por berinjela grelhada» means I suggest swapping the chicken for grilled eggplant; «molho à parte» means sauce on the side. Common mistake: confusing «berinjela grelhada» (grilled eggplant) with «berinjela frita» (fried eggplant), or thinking the chicken stays."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "Prato vegetariano",
+      "pt": "Vegetarian dish",
+      "note": "«Prato vegetariano» is a dish without meat. «Vegetariano» agrees in gender and number: o prato vegetariano, a opção vegetariana, os pratos vegetarianos."
+    },
+    {
+      "id": "s05",
+      "type": "choose",
+      "prompt": "You're at a restaurant and don't eat meat. Which sentence is the most natural way to ask for an option?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tem opção sem carne?"
+        },
+        {
+          "id": "b",
+          "text": "Tem carne?"
+        },
+        {
+          "id": "c",
+          "text": "Você come carne?"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Look for the question that asks for a meat-free alternative.",
+      "explain": "«Tem opção sem carne?» asks for a meat-free option; b asks the opposite, and c is a personal question. Common mistake: using «não como carne» to ask the server; that sentence is about you and doesn't ask what options there are."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Cogumelos",
+      "pt": "Mushrooms",
+      "note": "«Cogumelo» means mushroom; it's often used in the plural: «cogumelos». The g has a hard sound, like the g in “go.”"
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "Berinjela",
+      "pt": "Eggplant",
+      "note": "«Berinjela» means eggplant. The Portuguese j has the /ʒ/ sound, similar to the French j."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "Molho à parte",
+      "pt": "Sauce on the side",
+      "note": "«Molho» means sauce; «à parte» means separately. «Pode mandar o molho à parte?» is a polite way to ask for it."
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "Sugiro",
+      "pt": "I suggest",
+      "note": "«Sugiro» means I suggest. It's used with an infinitive: «sugiro trocar… por…»; also «sugiro pedir…»."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "I suggest swapping the chicken for grilled eggplant.",
+      "tokens": [
+        "por",
+        "grelhada",
+        "Sugiro",
+        "frango",
+        "o",
+        "berinjela",
+        "trocar",
+        "pela"
+      ],
+      "answers": [
+        [
+          "Sugiro",
+          "trocar",
+          "o",
+          "frango",
+          "por",
+          "berinjela",
+          "grelhada"
+        ],
+        [
+          "Sugiro",
+          "trocar",
+          "o",
+          "frango",
+          "pela",
+          "berinjela",
+          "grelhada"
+        ]
+      ],
+      "hint": "Start with «sugiro trocar» and end with «grelhada».",
+      "explain": "«Sugiro trocar o frango por berinjela grelhada» can also be said «pela berinjela grelhada» (por + a). Common mistake: saying «sugiro trocar o frango com berinjela»; the preposition is «por» or «pela»."
+    },
+    {
+      "id": "s11",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Tem opção sem carne?",
+          "pt": "Is there a meat-free option?"
+        },
+        {
+          "target": "Prato vegetariano",
+          "pt": "Vegetarian dish"
+        },
+        {
+          "target": "Cogumelos",
+          "pt": "Mushrooms"
+        },
+        {
+          "target": "Berinjela",
+          "pt": "Eggplant"
+        },
+        {
+          "target": "Molho à parte",
+          "pt": "Sauce on the side"
+        }
+      ],
+      "hint": "Match each expression with its meaning in English.",
+      "explain": "«Tem opção sem carne?» asks for a vegetarian option; «cogumelos» are mushrooms, «berinjela» is eggplant, and «molho à parte» is sauce on the side."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Write in Portuguese: «Is there a meat-free option? I prefer a vegetarian dish.»",
+      "accepted": [
+        "Tem opção sem carne? Prefiro um prato vegetariano.",
+        "Tem opção sem carne? Eu prefiro um prato vegetariano.",
+        "Tem alguma opção sem carne? Prefiro um prato vegetariano.",
+        "Tem alguma opção sem carne? Eu prefiro um prato vegetariano.",
+        "Você tem opção sem carne? Prefiro um prato vegetariano.",
+        "Você tem opção sem carne? Eu prefiro um prato vegetariano.",
+        "Você tem alguma opção sem carne? Prefiro um prato vegetariano.",
+        "Você tem alguma opção sem carne? Eu prefiro um prato vegetariano.",
+        "Há opção sem carne? Prefiro um prato vegetariano.",
+        "Há opção sem carne? Eu prefiro um prato vegetariano.",
+        "Há alguma opção sem carne? Prefiro um prato vegetariano.",
+        "Há alguma opção sem carne? Eu prefiro um prato vegetariano.",
+        "Vocês têm alguma opção sem carne? Prefiro um prato vegetariano.",
+        "Vocês têm opção sem carne? Prefiro um prato vegetariano.",
+        "Vocês têm alguma opção sem carne? Eu prefiro um prato vegetariano.",
+        "Vocês têm opção sem carne? Eu prefiro um prato vegetariano."
+      ],
+      "hint": "Start by asking if there's a meat-free option, and end by saying what you prefer.",
+      "explain": "«Tem opção sem carne? Prefiro um prato vegetariano» is the natural translation; «alguma» and «você» are optional and sound natural. Common mistake: saying «prefiro de um prato vegetariano»; «prefiro» doesn't take a preposition."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Boa tarde! Tem opção sem carne? Pode mandar o molho à parte?",
+      "pt": "Good afternoon! Is there a meat-free option? Can you send the sauce on the side?",
+      "hint": "The «lh» in «molho» is pronounced with the broad part of the tongue against the palate, like a quick “lli” as in “million,” and the final o sounds like “oo.”",
+      "explain": "In «molho», the «lh» is pronounced with the broad part of the tongue against the palate, like a quick “lli” as in “million”; the final o of «molho» is pronounced like “oo.”"
+    },
+    {
+      "id": "s14",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Suggest a meat-free swap",
+      "body": "«Sugiro trocar X por Y» suggests a swap: «sugiro trocar o frango por berinjela grelhada». «Prato vegetariano» is meat-free. Ask for the sauce with «pode mandar o molho à parte?». «Cogumelos» are mushrooms and «berinjela» is eggplant."
+    }
+  ]
+}

@@ -1,0 +1,242 @@
+{
+  "id": "es-en-pre-a1-u03-l02",
+  "unitId": "es-en-pre-a1-u03",
+  "order": 2,
+  "title": "Walking through downtown Tunja",
+  "goal": "Follow directions on foot.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-en-v041",
+      "target": "derecho",
+      "pt": "straight ahead",
+      "example": "Siga derecho.",
+      "examplePt": "Go straight ahead."
+    },
+    {
+      "id": "es-en-v042",
+      "target": "a la derecha",
+      "pt": "to the right",
+      "example": "La esquina queda a la derecha.",
+      "examplePt": "The corner is on the right."
+    },
+    {
+      "id": "es-en-v043",
+      "target": "a la izquierda",
+      "pt": "to the left",
+      "example": "Queda a la izquierda.",
+      "examplePt": "It’s on the left."
+    },
+    {
+      "id": "es-en-v044",
+      "target": "cuadra",
+      "pt": "block",
+      "example": "Queda a una cuadra.",
+      "examplePt": "It’s one block away."
+    },
+    {
+      "id": "es-en-v045",
+      "target": "siga",
+      "pt": "siga",
+      "example": "Siga dos cuadras.",
+      "examplePt": "Go straight for two blocks."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "siga",
+      "pt": "siga",
+      "note": "Form used when speaking to someone as usted."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "derecho",
+      "pt": "straight ahead",
+      "note": "Siga derecho means keep going without turning."
+    },
+    {
+      "id": "s03",
+      "type": "tip",
+      "kind": "falso-cognato",
+      "title": "Derecho doesn’t mean right",
+      "body": "Derecho means straight ahead. To say to the right, use a la derecha, with an a at the end. One letter can change the direction."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "a la derecha",
+      "pt": "to the right"
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "a la izquierda",
+      "pt": "to the left"
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "cuadra",
+      "pt": "block",
+      "note": "It’s the distance from one corner to the next: a una cuadra, a dos cuadras."
+    },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Rosa",
+          "target": "Buenos días. ¿Dónde queda la Plaza de Bolívar?",
+          "pt": "Good morning. Where is Plaza de Bolívar?"
+        },
+        {
+          "speaker": "Andrés",
+          "target": "Siga derecho dos cuadras.",
+          "pt": "Go straight for two blocks."
+        },
+        {
+          "speaker": "Rosa",
+          "target": "¿Y después?",
+          "pt": "And then?"
+        },
+        {
+          "speaker": "Andrés",
+          "target": "Después, a la izquierda. Ahí queda la plaza.",
+          "pt": "Then turn left. The plaza is right there."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "Siga derecho una cuadra.",
+      "prompt": "What direction did you hear?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn right after one block"
+        },
+        {
+          "id": "b",
+          "text": "Go straight for one block"
+        },
+        {
+          "id": "c",
+          "text": "Go straight for two blocks"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Pay attention to the direction and the number of blocks.",
+      "explain": "Siga derecho means go straight, and una cuadra means one block."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "Someone needs to turn right. Which direction works?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Siga derecho."
+        },
+        {
+          "id": "b",
+          "text": "A la izquierda."
+        },
+        {
+          "id": "c",
+          "text": "A la derecha."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Read each direction all the way through before choosing.",
+      "explain": "A la derecha means to the right. Siga derecho means go straight."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "Go straight for two blocks.",
+      "tokens": [
+        "dos",
+        "derecho",
+        "cuadras",
+        "Siga"
+      ],
+      "answers": [
+        [
+          "Siga",
+          "derecho",
+          "dos",
+          "cuadras"
+        ],
+        [
+          "Siga",
+          "dos",
+          "cuadras",
+          "derecho"
+        ]
+      ],
+      "hint": "Start with the verb that tells you to keep going.",
+      "explain": "The number comes before cuadras. Spanish doesn’t need por in this direction."
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Siga, for usted",
+      "body": "Siga is the form for giving directions to someone you address as usted. Between people who use tú, you may hear sigue."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "It’s one block away, on the left.",
+      "accepted": [
+        "Queda a una cuadra, a la izquierda.",
+        "Queda a la izquierda, a una cuadra.",
+        "Queda a una cuadra a mano izquierda.",
+        "Está a una cuadra, a la izquierda.",
+        "Está a la izquierda, a una cuadra.",
+        "Queda a mano izquierda, a una cuadra.",
+        "Está a una cuadra, a mano izquierda.",
+        "Está a mano izquierda, a una cuadra."
+      ],
+      "hint": "To locate a place, start with the verb quedar. Use a for the distance.",
+      "explain": "Queda a una cuadra gives the distance, and a la izquierda gives the direction."
+    },
+    {
+      "id": "s13",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "derecho",
+          "pt": "straight ahead"
+        },
+        {
+          "target": "a la derecha",
+          "pt": "to the right"
+        },
+        {
+          "target": "a la izquierda",
+          "pt": "to the left"
+        },
+        {
+          "target": "cuadra",
+          "pt": "block"
+        }
+      ],
+      "hint": "Sort out the two sides before figuring out the rest.",
+      "explain": "Derecho means go straight; derecha and izquierda mean the sides."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Siga derecho dos cuadras.",
+      "pt": "Go straight for two blocks.",
+      "hint": "The ch sounds like the “ch” in “church.”",
+      "explain": "In derecho, ch sounds like the “ch” in “church.”"
+    }
+  ]
+}

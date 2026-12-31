@@ -1,0 +1,254 @@
+{
+  "id": "pt-en-a1-u08-l03",
+  "unitId": "pt-en-a1-u08",
+  "order": 3,
+  "title": "Correct the order",
+  "goal": "Fix a wrong order, explain the problem, and ask for a change.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v255",
+      "target": "Trocar",
+      "pt": "Change",
+      "example": "Pode trocar o meu pedido?",
+      "examplePt": "Can you change my order?"
+    },
+    {
+      "id": "pt-en-v256",
+      "target": "Pedi errado",
+      "pt": "I ordered wrong",
+      "example": "Desculpa, pedi errado.",
+      "examplePt": "Sorry, I ordered wrong."
+    },
+    {
+      "id": "pt-en-v257",
+      "target": "Não pedi isso",
+      "pt": "I didn't order that",
+      "example": "Com licença, não pedi isso.",
+      "examplePt": "Excuse me, I didn't order that."
+    },
+    {
+      "id": "pt-en-v258",
+      "target": "Faltou uma cerveja",
+      "pt": "A beer is missing",
+      "example": "Faltou uma cerveja no pedido.",
+      "examplePt": "A beer is missing from the order."
+    },
+    {
+      "id": "pt-en-v259",
+      "target": "Desculpa pelo erro",
+      "pt": "Sorry for the mistake",
+      "example": "Desculpa pelo erro, já vou corrigir.",
+      "examplePt": "Sorry for the mistake, I'll fix it right away."
+    },
+    {
+      "id": "pt-en-v260",
+      "target": "Já vou trazer",
+      "pt": "I'll bring it right away",
+      "example": "Já vou trazer a sua cerveja.",
+      "examplePt": "I'll bring your beer right away."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Pedi errado",
+      "pt": "I ordered wrong",
+      "note": "«Pedi errado» is used to admit that the wrong order was your fault."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Trocar",
+      "pt": "Change",
+      "note": "«Trocar» means to exchange one thing for another: pode trocar o pedido?"
+    },
+    {
+      "id": "s03",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Mateo",
+          "target": "Com licença, não pedi isso. Eu pedi uma porção de batata sem cebola.",
+          "pt": "Excuse me, I didn't order that. I ordered a portion of fries without onion."
+        },
+        {
+          "speaker": "Garçom",
+          "target": "Desculpa pelo erro. Essa porção tem cebola?",
+          "pt": "Sorry for the mistake. Does this portion have onion?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Tem, sim. E faltou uma cerveja.",
+          "pt": "Yes, it does. And a beer is missing."
+        },
+        {
+          "speaker": "Garçom",
+          "target": "Já vou trazer a batata sem cebola e a cerveja. Pode ser?",
+          "pt": "I'll bring the fries without onion and the beer right away. Is that okay?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Pode ser. Obrigado!",
+          "pt": "That works. Thanks!"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "type": "listen",
+      "target": "Faltou uma cerveja e não pedi isso.",
+      "prompt": "What does the customer say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "That a beer is missing and that they didn't order that."
+        },
+        {
+          "id": "b",
+          "text": "That a beer is missing and that they ordered fries with onion."
+        },
+        {
+          "id": "c",
+          "text": "That the bill is missing and that they didn't order that."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen to the word after «faltou» and to what comes after «não pedi».",
+      "explain": "«Faltou uma cerveja» means 'a beer is missing' and «não pedi isso» means 'I didn't order that': the customer says both things."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Não pedi isso",
+      "pt": "I didn't order that",
+      "note": "It's used with «com licença» to correct the order without sounding rude."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Faltou uma cerveja",
+      "pt": "A beer is missing",
+      "note": "«Faltou» means 'was missing'; it's used to say that something ordered was missing."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "Desculpa pelo erro",
+      "pt": "Sorry for the mistake",
+      "note": "It's the reply from the person who made the mistake: «desculpa pelo erro»."
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "You received fries with onion, but you ordered them without onion. What do you say to the waiter?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Desculpa pelo erro. Faltou uma cerveja."
+        },
+        {
+          "id": "b",
+          "text": "Não pedi isso. Eu pedi sem cebola."
+        },
+        {
+          "id": "c",
+          "text": "Fica combinado. Pode ser às oito?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Explain the difference between what arrived and what you ordered.",
+      "explain": "«Não pedi isso. Eu pedi sem cebola» corrects the order clearly; the other sentences don't describe the onion problem."
+    },
+    {
+      "id": "s09",
+      "type": "order",
+      "pt": "Sorry for the mistake, I'll bring it right away.",
+      "tokens": [
+        "erro",
+        "vou",
+        "Desculpa",
+        "trazer",
+        "pelo",
+        "já"
+      ],
+      "answers": [
+        [
+          "Desculpa",
+          "pelo",
+          "erro",
+          "já",
+          "vou",
+          "trazer"
+        ]
+      ],
+      "hint": "Start with the apology and end with «já vou trazer».",
+      "explain": "«Desculpa pelo erro, já vou trazer» means 'Sorry for the mistake, I'll bring it right away'; «pelo» is the contraction of «por» + «o» and means 'for the'."
+    },
+    {
+      "id": "s10",
+      "type": "teach",
+      "target": "Já vou trazer",
+      "pt": "I'll bring it right away",
+      "note": "«Já» means 'right away'; «vou trazer» means 'I'm going to bring'. It's a short, reassuring reply."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "Write in Portuguese: «I didn't order that. A beer is missing».",
+      "accepted": [
+        "Não pedi isso. Faltou uma cerveja.",
+        "Eu não pedi isso. Faltou uma cerveja.",
+        "Faltou uma cerveja. Não pedi isso.",
+        "Faltou uma cerveja. Eu não pedi isso."
+      ],
+      "hint": "Use «não pedi isso» + «faltou uma cerveja».",
+      "explain": "«Não pedi isso» means 'I didn't order that' and «faltou uma cerveja» means 'a beer is missing'; both sentences come from the customer complaining about the order."
+    },
+    {
+      "id": "s12",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Trocar",
+          "pt": "Change"
+        },
+        {
+          "target": "Não pedi isso",
+          "pt": "I didn't order that"
+        },
+        {
+          "target": "Faltou uma cerveja",
+          "pt": "A beer is missing"
+        },
+        {
+          "target": "Desculpa pelo erro",
+          "pt": "Sorry for the mistake"
+        },
+        {
+          "target": "Já vou trazer",
+          "pt": "I'll bring it right away"
+        }
+      ],
+      "hint": "Match each expression with its meaning.",
+      "explain": "«Trocar» means 'to change' and «faltou uma cerveja» means 'a beer is missing'; «já vou trazer» reassures the customer."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Correct politely",
+      "body": "To correct an order in Brazil, people use «com licença» and «desculpa»: «não pedi isso», «faltou uma cerveja», «pode trocar?». «Pode trocar?» means 'Can you change it?' and «já vou trazer» means 'I'll bring it right away'."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Com licença, não pedi isso. Pedi uma porção de batata sem cebola. Faltou uma cerveja.",
+      "pt": "Excuse me, I didn't order that. I ordered a portion of fries without onion. A beer is missing.",
+      "hint": "Make the final o of «isso» sound like u, and pronounce the ç in «porção» clearly.",
+      "explain": "The final o in «isso» sounds like u; «porção» has a ç that sounds like a clear s."
+    }
+  ]
+}

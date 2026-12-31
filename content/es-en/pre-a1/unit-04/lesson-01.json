@@ -1,0 +1,230 @@
+{
+  "id": "es-en-pre-a1-u04-l01",
+  "unitId": "es-en-pre-a1-u04",
+  "order": 1,
+  "title": "The station clock",
+  "goal": "Ask what time it is.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-en-v052",
+      "target": "¿qué hora es?",
+      "pt": "what time is it?",
+      "example": "Señor, ¿qué hora es?",
+      "examplePt": "Sir, what time is it?"
+    },
+    {
+      "id": "es-en-v053",
+      "target": "es la una",
+      "pt": "it’s one o’clock",
+      "example": "Es la una en punto.",
+      "examplePt": "It’s exactly one o’clock."
+    },
+    {
+      "id": "es-en-v054",
+      "target": "son las dos",
+      "pt": "it’s two o’clock",
+      "example": "Son las dos y media.",
+      "examplePt": "It’s two thirty."
+    },
+    {
+      "id": "es-en-v055",
+      "target": "y media",
+      "pt": "half past",
+      "example": "Es la una y media.",
+      "examplePt": "It’s one thirty."
+    },
+    {
+      "id": "es-en-v056",
+      "target": "en punto",
+      "pt": "exactly",
+      "example": "Son las dos en punto.",
+      "examplePt": "It’s exactly two o’clock."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "¿qué hora es?",
+      "pt": "what time is it?",
+      "note": "In Colombia, you’ll also often hear ¿Qué horas son?"
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "es la una",
+      "pt": "it’s one o’clock"
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "son las dos",
+      "pt": "it’s two o’clock"
+    },
+    {
+      "id": "s04",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Es or son",
+      "body": "For one o’clock, say es la una. For two, three, and the other hours on a 12-hour clock, use son las followed by the number."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "y media",
+      "pt": "half past"
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "en punto",
+      "pt": "exactly"
+    },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Sara",
+          "target": "Señor, ¿qué hora es?",
+          "pt": "Sir, what time is it?"
+        },
+        {
+          "speaker": "Germán",
+          "target": "Son las dos y media.",
+          "pt": "It’s two thirty."
+        },
+        {
+          "speaker": "Sara",
+          "target": "¿Las dos y media? Gracias.",
+          "pt": "Two thirty? Thank you."
+        },
+        {
+          "speaker": "Germán",
+          "target": "Con gusto.",
+          "pt": "You’re welcome."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "Es la una y media.",
+      "prompt": "What time did you hear?",
+      "options": [
+        {
+          "id": "a",
+          "text": "12:30"
+        },
+        {
+          "id": "b",
+          "text": "1:30"
+        },
+        {
+          "id": "c",
+          "text": "2:30"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Listen for the time before y media.",
+      "explain": "Es la una means it’s one o’clock, and y media adds half an hour."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "The station clock shows exactly 2:00. Which sentence fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Son las dos en punto."
+        },
+        {
+          "id": "b",
+          "text": "Es la una en punto."
+        },
+        {
+          "id": "c",
+          "text": "Son las dos y media."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Check the hour and the minutes too.",
+      "explain": "Exactly two o’clock is son las dos en punto."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "It’s one thirty.",
+      "tokens": [
+        "media",
+        "la",
+        "Es",
+        "y",
+        "una"
+      ],
+      "answers": [
+        [
+          "Es",
+          "la",
+          "una",
+          "y",
+          "media"
+        ]
+      ],
+      "hint": "Say the hour first, then the minutes.",
+      "explain": "With one o’clock, the verb is es and the article is la."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "It’s exactly two o’clock.",
+      "accepted": [
+        "Son las dos en punto.",
+        "Son las 2 en punto."
+      ],
+      "hint": "The hour is plural.",
+      "explain": "Son las goes with hours starting at two, and en punto means exactly."
+    },
+    {
+      "id": "s12",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "es la una",
+          "pt": "it’s one o’clock"
+        },
+        {
+          "target": "son las dos",
+          "pt": "it’s two o’clock"
+        },
+        {
+          "target": "y media",
+          "pt": "half past"
+        },
+        {
+          "target": "en punto",
+          "pt": "exactly"
+        }
+      ],
+      "hint": "Separate the two full hours from the add-ons.",
+      "explain": "Y media and en punto complete the time."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Silent h",
+      "body": "The h in hora is silent: say it as if the word started with o. The same goes for hasta."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "¿Qué hora es?",
+      "pt": "What time is it?",
+      "hint": "Start hora right away with the vowel sound.",
+      "explain": "The h has no sound, and this form of the Spanish question uses the singular."
+    }
+  ]
+}

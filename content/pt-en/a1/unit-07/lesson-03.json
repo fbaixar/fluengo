@@ -1,0 +1,289 @@
+{
+  "id": "pt-en-a1-u07-l03",
+  "unitId": "pt-en-a1-u07",
+  "order": 3,
+  "title": "Reschedule the meetup",
+  "goal": "Propose, confirm, and change the time of a meetup.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v237",
+      "target": "Remarcar",
+      "pt": "Reschedule",
+      "example": "Preciso remarcar o encontro de sexta.",
+      "examplePt": "I need to reschedule the Friday meetup."
+    },
+    {
+      "id": "pt-en-v238",
+      "target": "Mudar o horário",
+      "pt": "Change the time",
+      "example": "Você pode mudar o horário?",
+      "examplePt": "Can you change the time?"
+    },
+    {
+      "id": "pt-en-v239",
+      "target": "Tudo bem para você?",
+      "pt": "Does that work for you?",
+      "example": "Às oito e meia, tudo bem para você?",
+      "examplePt": "At eight-thirty, does that work for you?"
+    },
+    {
+      "id": "pt-en-v240",
+      "target": "Prefiro mais tarde",
+      "pt": "I'd prefer later",
+      "example": "Sete é muito cedo. Prefiro mais tarde.",
+      "examplePt": "Seven is too early. I'd prefer later."
+    },
+    {
+      "id": "pt-en-v241",
+      "target": "Mais cedo",
+      "pt": "Earlier",
+      "example": "Pode ser mais cedo, às sete?",
+      "examplePt": "Could it be earlier, at seven?"
+    },
+    {
+      "id": "pt-en-v242",
+      "target": "Só posso depois das seis",
+      "pt": "I can only do after six",
+      "example": "Só posso depois das seis, desculpa.",
+      "examplePt": "I can only do after six, sorry."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Remarcar",
+      "pt": "Reschedule",
+      "note": "«Remarcar» means to set the date or time of a meetup again."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Mudar o horário",
+      "pt": "Change the time",
+      "note": "«O horário» means the time or schedule; «mudar» means to change."
+    },
+    {
+      "id": "s03",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Lívia",
+          "target": "Oi, Mateo! Preciso remarcar o encontro de sexta. Pode ser?",
+          "pt": "Hi, Mateo! I need to reschedule the Friday meetup. Could that work?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Claro! Você quer mudar o horário?",
+          "pt": "Sure! Do you want to change the time?"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Sim. Preciso mudar para mais tarde. Pode ser às oito?",
+          "pt": "Yes. I need to change it to later. Could it be eight?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Às oito ainda estou no trabalho. Só posso depois das oito e meia.",
+          "pt": "At eight I'm still at work. I can only do after eight-thirty."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Então às nove, tudo bem para você?",
+          "pt": "Then nine, does that work for you?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Tudo bem! Fica combinado às nove.",
+          "pt": "That works for me! It's settled for nine."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "type": "listen",
+      "target": "Só posso depois das oito e meia.",
+      "prompt": "From what time can the person do it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "After eight-thirty."
+        },
+        {
+          "id": "b",
+          "text": "After nine-thirty."
+        },
+        {
+          "id": "c",
+          "text": "Before eight."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Pay attention to the time that follows «depois das» and to «e meia».",
+      "explain": "«Depois das oito e meia» means after eight-thirty; «e meia» adds the half hour."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Tudo bem para você?",
+      "pt": "Does that work for you?",
+      "note": "It's used to check whether the time or plan works for the other person."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Prefiro mais tarde",
+      "pt": "I'd prefer later",
+      "note": "«Prefiro» means I prefer; «mais tarde» means later."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "Mais cedo",
+      "pt": "Earlier",
+      "note": "«Cedo» means early; «mais cedo» means earlier."
+    },
+    {
+      "id": "s08",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "«Mais cedo» and «mais tarde»",
+      "body": "«Mais cedo» means earlier; «mais tarde» means later. «Prefiro» means I prefer. «Só posso depois das oito» means I can only do after eight. In «depois das oito», the s of «depois» sounds like a Portuguese z or j depending on the region; the s in «das» sounds like a Portuguese z."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "The meetup was at seven, but you can only do after eight. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Prefiro mais cedo, às seis."
+        },
+        {
+          "id": "b",
+          "text": "Só posso depois das oito. Tudo bem?"
+        },
+        {
+          "id": "c",
+          "text": "Fica combinado às sete."
+        }
+      ],
+      "answerId": "b",
+      "hint": "You're only available after eight. Find the option that explains it and asks whether it's okay.",
+      "explain": "«Só posso depois das oito. Tudo bem?» explains the limit and asks for confirmation; the other options propose an impossible time or confirm the old time."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "I'd prefer earlier. Does seven work for you?",
+      "tokens": [
+        "para",
+        "Prefiro",
+        "às",
+        "Tudo",
+        "cedo",
+        "bem",
+        "mais",
+        "sete",
+        "você"
+      ],
+      "answers": [
+        [
+          "Prefiro",
+          "mais",
+          "cedo",
+          "Tudo",
+          "bem",
+          "para",
+          "você",
+          "às",
+          "sete"
+        ],
+        [
+          "Prefiro",
+          "mais",
+          "cedo",
+          "Tudo",
+          "bem",
+          "às",
+          "sete",
+          "para",
+          "você"
+        ],
+        [
+          "Prefiro",
+          "mais",
+          "cedo",
+          "às",
+          "sete",
+          "Tudo",
+          "bem",
+          "para",
+          "você"
+        ]
+      ],
+      "hint": "Start with «Prefiro» and complete it with «Tudo bem», the time, and «para você».",
+      "explain": "«Prefiro mais cedo. Tudo bem para você às sete?» means I'd prefer earlier. Does seven work for you?"
+    },
+    {
+      "id": "s11",
+      "type": "teach",
+      "target": "Só posso depois das seis",
+      "pt": "I can only do after six",
+      "note": "«Só» means only; «depois das seis» means after six."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Write in Portuguese: «I'd prefer later».",
+      "accepted": [
+        "Prefiro mais tarde.",
+        "Eu prefiro mais tarde.",
+        "Prefiro mais tarde, sim.",
+        "Sim, prefiro mais tarde.",
+        "Eu prefiro mais tarde, sim.",
+        "Sim, eu prefiro mais tarde."
+      ],
+      "hint": "Use «prefiro» + «mais tarde».",
+      "explain": "«Prefiro mais tarde» means I'd prefer later; «mais» with an s means more, so don't confuse it with «mas» (but)."
+    },
+    {
+      "id": "s13",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Remarcar",
+          "pt": "Reschedule"
+        },
+        {
+          "target": "Mudar o horário",
+          "pt": "Change the time"
+        },
+        {
+          "target": "Tudo bem para você?",
+          "pt": "Does that work for you?"
+        },
+        {
+          "target": "Mais cedo",
+          "pt": "Earlier"
+        },
+        {
+          "target": "Só posso depois das seis",
+          "pt": "I can only do after six"
+        }
+      ],
+      "hint": "Match each expression with its meaning.",
+      "explain": "«Remarcar» means to reschedule, and «mudar o horário» means to change the time; «mais cedo» means earlier."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Oi! Preciso remarcar o encontro. Só posso depois das oito. Tudo bem para você?",
+      "pt": "Hi! I need to reschedule the meetup. I can only do after eight. Does that work for you?",
+      "hint": "Open the first o of «posso» well and link «das» to «oito».",
+      "explain": "In connected speech, the s of «das» before «oito» usually sounds like a Portuguese z. In «posso», the first o is open, and the double s sounds like a regular s."
+    }
+  ]
+}

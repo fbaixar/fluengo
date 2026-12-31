@@ -1,0 +1,301 @@
+{
+  "id": "es-en-pre-a1-u04-l04",
+  "unitId": "es-en-pre-a1-u04",
+  "order": 4,
+  "title": "Review · Rescheduling in Cali",
+  "goal": "Reschedule an appointment.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-en-v062",
+      "target": "cita",
+      "pt": "appointment, scheduled time",
+      "example": "¿Me da una cita, por favor?",
+      "examplePt": "Can you schedule an appointment for me, please?"
+    },
+    {
+      "id": "es-en-v058",
+      "target": "mañana",
+      "pt": "tomorrow",
+      "example": "La cita es mañana.",
+      "examplePt": "The appointment is tomorrow."
+    },
+    {
+      "id": "es-en-v059",
+      "target": "el lunes",
+      "pt": "on Monday",
+      "example": "La cita es el lunes.",
+      "examplePt": "The appointment is on Monday."
+    },
+    {
+      "id": "es-en-v061",
+      "target": "por la tarde",
+      "pt": "in the afternoon",
+      "example": "Mañana por la tarde.",
+      "examplePt": "Tomorrow afternoon."
+    },
+    {
+      "id": "es-en-v055",
+      "target": "y media",
+      "pt": "and a half",
+      "example": "Es la una y media.",
+      "examplePt": "It’s one thirty."
+    },
+    {
+      "id": "es-en-v067",
+      "target": "perdón",
+      "pt": "sorry",
+      "example": "Perdón, Luis.",
+      "examplePt": "Sorry, Luis."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Paula",
+          "target": "Buenos días, ¿en qué le puedo ayudar?",
+          "pt": "Good morning, how can I help you?"
+        },
+        {
+          "speaker": "Hugo",
+          "target": "Perdón, hoy no puedo ir. ¿Me puede cambiar la cita?",
+          "pt": "I’m sorry, I can’t make it today. Can I reschedule the appointment?"
+        },
+        {
+          "speaker": "Paula",
+          "target": "Claro. ¿Mañana por la tarde?",
+          "pt": "Of course. Tomorrow afternoon?"
+        },
+        {
+          "speaker": "Hugo",
+          "target": "Mañana no puedo. ¿El lunes?",
+          "pt": "I can’t do tomorrow. Monday?"
+        },
+        {
+          "speaker": "Paula",
+          "target": "El lunes a las dos y media.",
+          "pt": "Monday at two thirty."
+        },
+        {
+          "speaker": "Hugo",
+          "target": "Listo, gracias.",
+          "pt": "Sounds good, thank you."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "choose",
+      "prompt": "When was Hugo’s appointment scheduled for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tomorrow afternoon"
+        },
+        {
+          "id": "b",
+          "text": "Monday at two thirty"
+        },
+        {
+          "id": "c",
+          "text": "Monday at one thirty"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Go with what they agreed on at the end of the conversation.",
+      "explain": "El lunes a las dos y media means Monday at two thirty."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "y media",
+      "pt": "and a half"
+    },
+    {
+      "id": "s04",
+      "type": "listen",
+      "target": "Mañana por la tarde.",
+      "prompt": "What time did you hear?",
+      "options": [
+        {
+          "id": "a",
+          "text": "This afternoon"
+        },
+        {
+          "id": "b",
+          "text": "Monday afternoon"
+        },
+        {
+          "id": "c",
+          "text": "Tomorrow afternoon"
+        }
+      ],
+      "answerId": "c",
+      "hint": "The first word tells you the day.",
+      "explain": "Mañana means tomorrow, and por la tarde means in the afternoon."
+    },
+    {
+      "id": "s05",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "cita",
+          "pt": "appointment"
+        },
+        {
+          "target": "mañana",
+          "pt": "tomorrow"
+        },
+        {
+          "target": "por la tarde",
+          "pt": "in the afternoon"
+        },
+        {
+          "target": "perdón",
+          "pt": "sorry"
+        }
+      ],
+      "hint": "Separate the time expressions from the apology.",
+      "explain": "Cita means the scheduled appointment, and perdón opens an apology."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Day and time",
+      "body": "For the day, use el: el lunes. For the appointment time, use a las: a las dos y media. For one o’clock, use a la una."
+    },
+    {
+      "id": "s07",
+      "type": "order",
+      "pt": "The appointment is Monday afternoon.",
+      "tokens": [
+        "tarde",
+        "el",
+        "cita",
+        "por",
+        "la",
+        "es",
+        "la",
+        "lunes"
+      ],
+      "answers": [
+        [
+          "la",
+          "cita",
+          "es",
+          "el",
+          "lunes",
+          "por",
+          "la",
+          "tarde"
+        ],
+        [
+          "el",
+          "lunes",
+          "por",
+          "la",
+          "tarde",
+          "es",
+          "la",
+          "cita"
+        ],
+        [
+          "el",
+          "lunes",
+          "la",
+          "cita",
+          "es",
+          "por",
+          "la",
+          "tarde"
+        ],
+        [
+          "la",
+          "cita",
+          "es",
+          "por",
+          "la",
+          "tarde",
+          "el",
+          "lunes"
+        ]
+      ],
+      "hint": "One option is to say the day first, then the time of day.",
+      "explain": "Before lunes, use only el, without en."
+    },
+    {
+      "id": "s08",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "ñ and ll",
+      "body": "In mañana, ñ sounds like the ny in canyon. In llego, ll sounds like the y in yes."
+    },
+    {
+      "id": "s09",
+      "type": "type",
+      "pt": "Sorry, is the appointment tomorrow?",
+      "accepted": [
+        "Perdón, ¿la cita es mañana?",
+        "Perdón, ¿mañana es la cita?",
+        "Perdón, ¿es mañana la cita?",
+        "Disculpe, ¿la cita es mañana?",
+        "Perdone, ¿la cita es mañana?",
+        "Disculpa, ¿la cita es mañana?",
+        "Disculpa, ¿mañana es la cita?",
+        "Disculpa, ¿es mañana la cita?",
+        "Disculpe, ¿mañana es la cita?",
+        "Disculpe, ¿es mañana la cita?",
+        "Perdona, ¿la cita es mañana?",
+        "Perdona, ¿mañana es la cita?",
+        "Perdona, ¿es mañana la cita?",
+        "Perdone, ¿mañana es la cita?",
+        "Perdone, ¿es mañana la cita?"
+      ],
+      "hint": "Apologize first, then ask the question with la cita.",
+      "explain": "Perdón politely gets someone’s attention, and la cita é mañana asks about the date."
+    },
+    {
+      "id": "s10",
+      "type": "speak",
+      "target": "Perdón, ¿me da una cita para el lunes?",
+      "pt": "Sorry, can you schedule an appointment for me on Monday?",
+      "hint": "Pause after perdón.",
+      "explain": "Para el lunes indicates the day you want."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "You prefer Monday afternoon. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "El lunes por la tarde."
+        },
+        {
+          "id": "b",
+          "text": "El viernes por la tarde."
+        },
+        {
+          "id": "c",
+          "text": "Mañana por la tarde."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Check the day’s name.",
+      "explain": "Lunes means Monday. Viernes means Friday."
+    },
+    {
+      "id": "s12",
+      "type": "speak",
+      "target": "Son las dos y media.",
+      "pt": "It’s two thirty.",
+      "hint": "Start with the plural form and end with the minutes.",
+      "explain": "Son las agrees with dos, and y media adds thirty minutes."
+    }
+  ]
+}

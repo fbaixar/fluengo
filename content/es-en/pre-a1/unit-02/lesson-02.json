@@ -1,0 +1,207 @@
+{
+  "id": "es-en-pre-a1-u02-l02",
+  "unitId": "es-en-pre-a1-u02",
+  "order": 2,
+  "title": "At the juice stand",
+  "goal": "Choose a container and say where you’ll have the juice.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-en-v024",
+      "target": "el jugo",
+      "pt": "the juice",
+      "example": "Un jugo de mora, por favor.",
+      "examplePt": "A blackberry juice, please."
+    },
+    {
+      "id": "es-en-v025",
+      "target": "la mora",
+      "pt": "the blackberry",
+      "example": "Un jugo de mora.",
+      "examplePt": "A blackberry juice."
+    },
+    {
+      "id": "es-en-v026",
+      "target": "la jarra",
+      "pt": "the pitcher",
+      "example": "Una jarra de jugo.",
+      "examplePt": "A pitcher of juice."
+    },
+    {
+      "id": "es-en-v027",
+      "target": "el vaso",
+      "pt": "the glass",
+      "example": "Un vaso de jugo.",
+      "examplePt": "A glass of juice."
+    },
+    {
+      "id": "es-en-v028",
+      "target": "para llevar",
+      "pt": "to go",
+      "example": "Un jugo para llevar.",
+      "examplePt": "A juice to go."
+    },
+    {
+      "id": "es-en-v029",
+      "target": "para tomar aquí",
+      "pt": "for here",
+      "example": "Un tinto para tomar aquí.",
+      "examplePt": "A black coffee for here."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "el jugo",
+      "pt": "the juice"
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "la mora",
+      "pt": "the blackberry"
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "la jarra",
+      "pt": "the pitcher"
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "el vaso",
+      "pt": "the glass"
+    },
+    {
+      "id": "s05",
+      "type": "tip",
+      "kind": "falso-cognato",
+      "title": "At the table",
+      "body": "El vaso means a drinking glass. In English, “vase” is usually a container for flowers. To serve several people, ask for a pitcher."
+    },
+    {
+      "id": "s06",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Leo",
+          "target": "¿En vaso o en jarra?",
+          "pt": "In a glass or a pitcher?"
+        },
+        {
+          "speaker": "Ana",
+          "target": "Un vaso de jugo de mora, por favor.",
+          "pt": "A glass of blackberry juice, please."
+        },
+        {
+          "speaker": "Leo",
+          "target": "¿Para llevar?",
+          "pt": "To go?"
+        },
+        {
+          "speaker": "Ana",
+          "target": "Para tomar aquí.",
+          "pt": "For here."
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "para llevar",
+      "pt": "to go"
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "para tomar aquí",
+      "pt": "for here"
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Para tomar aquí.",
+      "prompt": "Where will Ana drink the juice?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Outside the stand"
+        },
+        {
+          "id": "b",
+          "text": "She didn’t say"
+        },
+        {
+          "id": "c",
+          "text": "At the stand"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Listen for the word that indicates a place.",
+      "explain": "Aquí indicates the place where the conversation is happening."
+    },
+    {
+      "id": "s10",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "el jugo",
+          "pt": "the juice"
+        },
+        {
+          "target": "la mora",
+          "pt": "the blackberry"
+        },
+        {
+          "target": "la jarra",
+          "pt": "the pitcher"
+        },
+        {
+          "target": "el vaso",
+          "pt": "the glass"
+        }
+      ],
+      "hint": "Sort the fruit, the drink, and the two containers.",
+      "explain": "Mora is the fruit and jugo is the drink. Vaso is for one person, while a jarra is for sharing."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "Blackberry juice",
+      "tokens": [
+        "mora",
+        "El",
+        "de",
+        "jugo"
+      ],
+      "answers": [
+        [
+          "El",
+          "jugo",
+          "de",
+          "mora"
+        ]
+      ],
+      "hint": "Think about the relationship between the drink and the fruit.",
+      "explain": "De connects jugo to the name of the fruit."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Mora and jarra",
+      "body": "In mora, quickly touch the tip of your tongue behind your upper teeth. In jarra, try to make it vibrate more than once."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Una jarra, por favor.",
+      "pt": "A pitcher, please.",
+      "hint": "Let air out for the j and vibrate your tongue for the rr.",
+      "explain": "In the rr in jarra, the tip of your tongue vibrates several times. For the single r in mora, it taps just once."
+    }
+  ]
+}

@@ -1,0 +1,282 @@
+{
+  "id": "pt-en-pre-a1-u02-l02",
+  "unitId": "pt-en-pre-a1-u02",
+  "order": 2,
+  "title": "At the open-air market",
+  "goal": "Shop for fruit, compare prices, and choose how to pay.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v030",
+      "target": "Feira",
+      "pt": "Open-air market",
+      "example": "Na feira, o tomate está caro.",
+      "examplePt": "At the market, the tomatoes are expensive."
+    },
+    {
+      "id": "pt-en-v031",
+      "target": "Um quilo de tomate",
+      "pt": "A kilo of tomatoes",
+      "example": "Um quilo de tomate, por favor.",
+      "examplePt": "A kilo of tomatoes, please."
+    },
+    {
+      "id": "pt-en-v032",
+      "target": "Meio quilo de banana",
+      "pt": "Half a kilo of bananas",
+      "example": "Meio quilo de banana, por favor.",
+      "examplePt": "Half a kilo of bananas, please."
+    },
+    {
+      "id": "pt-en-v033",
+      "target": "Está caro",
+      "pt": "Está caro",
+      "example": "O tomate está caro.",
+      "examplePt": "The tomatoes are expensive."
+    },
+    {
+      "id": "pt-en-v034",
+      "target": "Mais barato?",
+      "pt": "Cheaper?",
+      "example": "O tomate está mais barato?",
+      "examplePt": "Are the tomatoes cheaper?"
+    },
+    {
+      "id": "pt-en-v035",
+      "target": "Em dinheiro",
+      "pt": "In cash",
+      "example": "Em dinheiro, por favor.",
+      "examplePt": "In cash, please."
+    },
+    {
+      "id": "pt-en-v036",
+      "target": "No cartão",
+      "pt": "By card",
+      "example": "No cartão, por favor.",
+      "examplePt": "By card, please."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Feira",
+      "pt": "Open-air market",
+      "note": "At the “feira” (open-air market), people buy fruit, vegetables, and fresh food."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Um quilo de tomate",
+      "pt": "A kilo of tomatoes",
+      "note": "The quantity is joined with “de”: um quilo de…"
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "Meio quilo de banana",
+      "pt": "Half a kilo of bananas",
+      "note": "“Meio quilo” is 500 grams. To compare prices: “está caro” means it's expensive, and “mais barato?” means cheaper?; “mais” means more."
+    },
+    {
+      "id": "s04",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Quantities with “de”",
+      "body": "After a quantity, use “de”: um quilo de tomate, meio quilo de banana. “Quilo” means kilo and “meio” means half; the noun usually stays singular."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Em dinheiro",
+      "pt": "In cash",
+      "note": "“Dinheiro” means money in bills and coins."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "No cartão",
+      "pt": "By card",
+      "note": "“Cartão” means card; you can also say “cartão de crédito” or “cartão de débito.”"
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "The “nh” in “dinheiro”",
+      "body": "In “dinheiro,” nh sounds like the “ny” in “canyon”: “di-nyei-ru.” In most of Brazil, d before i sounds like “dj,” and t before i sounds like “tch”: “dji-nyei-ru.” In much of the Northeast, d and t sound more like the d in “day” and the t in “stay.”"
+    },
+    {
+      "id": "s08",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Mateo",
+          "target": "Bom dia! O quilo de tomate está caro?",
+          "pt": "Good morning! Is a kilo of tomatoes expensive?"
+        },
+        {
+          "speaker": "Rosa",
+          "target": "Bom dia! Está caro.",
+          "pt": "Good morning! They're expensive."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "E o quilo de banana?",
+          "pt": "And how about a kilo of bananas?"
+        },
+        {
+          "speaker": "Rosa",
+          "target": "O quilo de banana está mais barato.",
+          "pt": "A kilo of bananas is cheaper."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Um quilo de tomate e meio quilo de banana, por favor.",
+          "pt": "A kilo of tomatoes and half a kilo of bananas, please."
+        },
+        {
+          "speaker": "Rosa",
+          "target": "Em dinheiro ou no cartão?",
+          "pt": "Cash or card?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Em dinheiro, obrigado.",
+          "pt": "In cash, thanks."
+        },
+        {
+          "speaker": "Rosa",
+          "target": "De nada!",
+          "pt": "You're welcome!"
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "O quilo de banana está mais barato.",
+      "prompt": "Which of these products is cheaper?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The bananas"
+        },
+        {
+          "id": "b",
+          "text": "The tomatoes"
+        },
+        {
+          "id": "c",
+          "text": "The orange"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen for which product comes before “está mais barato.”",
+      "explain": "A kilo of bananas is cheaper."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "At the market, the vendor says: “O tomate está caro.” What does it mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The tomatoes are cheap"
+        },
+        {
+          "id": "b",
+          "text": "The tomatoes are expensive"
+        },
+        {
+          "id": "c",
+          "text": "The tomatoes are ripe"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Think about the price, not the condition.",
+      "explain": "“Está caro” means the price is high."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "At the market, you want to pay by card. Which word do you use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "cartón"
+        },
+        {
+          "id": "b",
+          "text": "carta"
+        },
+        {
+          "id": "c",
+          "text": "cartão"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Think about how to spell “card” in Portuguese.",
+      "explain": "“Cartão” means card in Portuguese; “cartón” isn't used with that meaning."
+    },
+    {
+      "id": "s12",
+      "type": "order",
+      "pt": "A kilo of tomatoes, please.",
+      "tokens": [
+        "tomate",
+        "Um",
+        "favor",
+        "quilo",
+        "de",
+        "por"
+      ],
+      "answers": [
+        [
+          "Um",
+          "quilo",
+          "de",
+          "tomate",
+          "por",
+          "favor"
+        ],
+        [
+          "por",
+          "favor",
+          "Um",
+          "quilo",
+          "de",
+          "tomate"
+        ]
+      ],
+      "hint": "The quantity comes before “de”; “por favor” can go at the beginning or end.",
+      "explain": "“Um quilo de tomate” is a quantity phrase with “de.”"
+    },
+    {
+      "id": "s13",
+      "type": "type",
+      "pt": "Write in Portuguese: “Half a kilo of bananas, please.”",
+      "accepted": [
+        "Meio quilo de banana, por favor.",
+        "Meio quilo de banana, por favor",
+        "Meio quilo de bananas, por favor.",
+        "Meio quilo de bananas, por favor",
+        "Por favor, meio quilo de banana.",
+        "Por favor, meio quilo de banana",
+        "Por favor, meio quilo de bananas.",
+        "Por favor, meio quilo de bananas"
+      ],
+      "hint": "Express the quantity with “de” and put “por favor” at the beginning or end.",
+      "explain": "“Meio quilo” means half a kilo and is joined to “banana” with “de.”"
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Quanto custa meio quilo de banana?",
+      "pt": "How much does half a kilo of bananas cost?",
+      "hint": "Use a question intonation and pronounce the final o in “quilo” like “oo.”",
+      "explain": "“Quilo” ends in an o pronounced like “oo”; a question with “quanto” doesn't need a rising tone at the end."
+    }
+  ]
+}

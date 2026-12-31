@@ -1,0 +1,404 @@
+{
+  "id": "es-en-a2-u10-l04",
+  "unitId": "es-en-a2-u10",
+  "order": 4,
+  "title": "Review · Incorrect reservation in Medellín",
+  "goal": "Resolve a reservation with the wrong date and room while keeping the agreed price and time.",
+  "minutes": 7,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-en-v451",
+      "target": "la confirmación",
+      "pt": "the confirmation",
+      "example": "¿Me manda la confirmación de la reserva?",
+      "examplePt": "Can you send me the booking confirmation?"
+    },
+    {
+      "id": "es-en-v453",
+      "target": "la fecha de entrada",
+      "pt": "the check-in date",
+      "example": "La fecha de entrada es el viernes.",
+      "examplePt": "The check-in date is Friday."
+    },
+    {
+      "id": "es-en-v456",
+      "target": "la habitación doble",
+      "pt": "the double room",
+      "example": "Reservé una habitación doble.",
+      "examplePt": "I booked a double room."
+    },
+    {
+      "id": "es-en-v463",
+      "target": "el cargo",
+      "pt": "the charge",
+      "example": "Hay un cargo extra en la factura.",
+      "examplePt": "There's an extra charge on the bill."
+    },
+    {
+      "id": "es-en-v467",
+      "target": "hay un error en la reserva",
+      "pt": "there’s an error in the reservation",
+      "example": "Hay un error en la reserva: yo pedí una habitación doble.",
+      "examplePt": "There’s an error in the reservation: I requested a double room."
+    },
+    {
+      "id": "es-en-v471",
+      "target": "el precio acordado",
+      "pt": "the agreed price",
+      "example": "Quiero pagar el precio acordado.",
+      "examplePt": "I want to pay the agreed price."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Nicolás",
+          "target": "Buenas tardes. ¿Su reserva está a nombre de Valentina Gómez?",
+          "pt": "Good afternoon. Is your reservation under the name Valentina Gómez?"
+        },
+        {
+          "speaker": "Valentina",
+          "target": "Sí. La confirmación dice fecha de entrada, viernes; fecha de salida, domingo; habitación doble.",
+          "pt": "Yes. The confirmation says check-in date, Friday; check-out date, Sunday; double room."
+        },
+        {
+          "speaker": "Nicolás",
+          "target": "Lo siento: hubo un error en el sistema. Muestra entrada el sábado y habitación individual. Y el hotel está lleno hoy.",
+          "pt": "I’m sorry: there was an error in the system. It shows check-in on Saturday and a single room. And the hotel is full today."
+        },
+        {
+          "speaker": "Valentina",
+          "target": "Es un imprevisto. Mañana tengo una reunión y me toca trabajar temprano.",
+          "pt": "It's an unexpected situation. I have a meeting tomorrow and need to work early."
+        },
+        {
+          "speaker": "Nicolás",
+          "target": "Le doy una solución: un hotel de la misma empresa cerca de aquí tiene una habitación disponible hoy, sin costo adicional. Mañana vuelve a su habitación doble aquí.",
+          "pt": "I can offer a solution: a hotel from the same company nearby has a room available tonight at no extra cost. Tomorrow, you can return to your double room here."
+        },
+        {
+          "speaker": "Valentina",
+          "target": "¿El desayuno y la tarifa se mantienen?",
+          "pt": "Do breakfast and the rate stay the same?"
+        },
+        {
+          "speaker": "Nicolás",
+          "target": "Sí. La tarifa incluye el desayuno y el precio acordado no cambia: doscientos cincuenta mil pesos por noche. Quitamos el cargo extra.",
+          "pt": "Yes. The rate includes breakfast, and the agreed price stays the same: two hundred and fifty thousand pesos per night. We removed the extra charge."
+        },
+        {
+          "speaker": "Nicolás",
+          "target": "Si prefiere, también puede pedir el reembolso o la pasamos para el sábado.",
+          "pt": "If you prefer, you can also request a refund, or we can move the reservation to Saturday."
+        },
+        {
+          "speaker": "Valentina",
+          "target": "No, gracias. Prefiero la alternativa del hotel cerca. ¿Me lo confirma por mensaje?",
+          "pt": "No, thank you. I prefer the nearby hotel option. Can you confirm by text?"
+        },
+        {
+          "speaker": "Nicolás",
+          "target": "Claro. Le mando la confirmación y el comprobante ahora.",
+          "pt": "Of course. I’ll send the confirmation and receipt now."
+        },
+        {
+          "speaker": "Valentina",
+          "target": "Perfecto. Gracias.",
+          "pt": "Perfect. Thank you."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "se equivocaron",
+          "pt": "they made a mistake"
+        },
+        {
+          "target": "el precio acordado",
+          "pt": "the agreed price"
+        },
+        {
+          "target": "sin costo",
+          "pt": "at no cost"
+        },
+        {
+          "target": "¿lo pasamos para…?",
+          "pt": "shall we move it to…?"
+        },
+        {
+          "target": "el reembolso",
+          "pt": "the refund"
+        }
+      ],
+      "hint": "Think about the hotel’s mistake, the price, and the options Nicolás offers.",
+      "explain": "Se equivocaron is the system error; el precio acordado is the agreed amount; sin costo appears in the solution; ¿Lo pasamos para...? is the option to change the date; el reembolso is the money being returned."
+    },
+    {
+      "id": "s03",
+      "type": "listen",
+      "target": "Se equivocaron con la reserva de Valentina. La confirmación es del viernes al domingo, por dos noches, en habitación doble. El hotel está lleno hoy, pero hay una habitación en otro hotel de la misma empresa, sin costo adicional. El precio acordado no cambia e incluye el desayuno.",
+      "prompt": "What is Valentina’s problem, and what solution is offered?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The hotel is full today; they offer another hotel today at no extra cost and keep the price and breakfast"
+        },
+        {
+          "id": "b",
+          "text": "The hotel is full today; they offer to change the reservation to Saturday and charge for an extra night"
+        },
+        {
+          "id": "c",
+          "text": "The hotel is full today; they offer another hotel today, but without breakfast"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen for what comes after sin costo adicional and what happens to breakfast and the agreed price.",
+      "explain": "The hotel is full today; the solution is another hotel at no extra cost, and the rate includes breakfast without changing the agreed price."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "What message should Valentina send to accept the solution and get everything in writing?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Se equivocaron con la reserva. ¿La pasamos para el sábado? Así no necesito hotel hoy."
+        },
+        {
+          "id": "b",
+          "text": "Se equivocaron con la reserva. Quiero el reembolso completo, por favor."
+        },
+        {
+          "id": "c",
+          "text": "Se equivocaron con la reserva. Acepto el hotel cerca de aquí por hoy, sin costo adicional. ¿Me manda la confirmación por escrito?"
+        }
+      ],
+      "answerId": "c",
+      "hint": "She wants to stay at the nearby hotel today and receive written confirmation.",
+      "explain": "The message accepts the alternative hotel for today, keeps the no-extra-cost condition, and asks for written confirmation. Moving it to Saturday conflicts with her meeting, and she declined the refund."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "The rate includes breakfast, and the agreed price stays the same.",
+      "tokens": [
+        "cambia",
+        "precio",
+        "desayuno",
+        "la",
+        "y",
+        "acordado",
+        "incluye",
+        "no",
+        "tarifa",
+        "el",
+        "el"
+      ],
+      "answers": [
+        [
+          "la",
+          "tarifa",
+          "incluye",
+          "el",
+          "desayuno",
+          "y",
+          "el",
+          "precio",
+          "acordado",
+          "no",
+          "cambia"
+        ],
+        [
+          "el",
+          "precio",
+          "acordado",
+          "no",
+          "cambia",
+          "y",
+          "la",
+          "tarifa",
+          "incluye",
+          "el",
+          "desayuno"
+        ]
+      ],
+      "hint": "Start with la tarifa incluye el desayuno and connect the two ideas with y.",
+      "explain": "La tarifa incluye el desayuno states the benefit; el precio acordado no cambia guarantees that the agreed amount stays the same."
+    },
+    {
+      "id": "s06",
+      "type": "type",
+      "pt": "There’s an error in the reservation. Can you fix it for me? I’d like the confirmation by text.",
+      "accepted": [
+        "Hay un error en la reserva. ¿Me lo pueden corregir? Quiero la confirmación por mensaje.",
+        "Hay un error en la reserva. ¿Me lo pueden corregir, por favor? Quiero la confirmación por mensaje.",
+        "Hay un error en la reserva. ¿Pueden corregírmelo? Quiero la confirmación por mensaje.",
+        "Hay un error en la reserva. ¿Pueden corregírmelo, por favor? Quiero la confirmación por mensaje.",
+        "Hay un error en la reserva. ¿Ustedes me lo pueden corregir? Quiero la confirmación por mensaje.",
+        "Hay un error en la reserva. ¿Ustedes me lo pueden corregir, por favor? Quiero la confirmación por mensaje.",
+        "Hay un error en la reserva. ¿Ustedes pueden corregírmelo? Quiero la confirmación por mensaje.",
+        "Hay un error en la reserva. ¿Ustedes pueden corregírmelo, por favor? Quiero la confirmación por mensaje."
+      ],
+      "hint": "Start with hay un error en la reserva, ask for the correction with ¿me lo pueden...?, and say you want the confirmation por mensaje.",
+      "explain": "Hay un error en la reserva points out the problem; ¿Me lo pueden corregir? asks for the correction; quiero la confirmación por mensaje specifies how Valentina wants to receive it."
+    },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Nicolás",
+          "target": "Valentina, ya está: el hotel que queda cerca la espera con la habitación doble.",
+          "pt": "Valentina, you’re all set: the nearby hotel is expecting you with a double room."
+        },
+        {
+          "speaker": "Valentina",
+          "target": "Perfecto. ¿A qué hora es el desayuno?",
+          "pt": "Perfect. What time is breakfast?"
+        },
+        {
+          "speaker": "Nicolás",
+          "target": "De siete a diez, cerca de la entrada.",
+          "pt": "From seven to ten, near the entrance."
+        },
+        {
+          "speaker": "Valentina",
+          "target": "Gracias. ¿Y mañana me esperan aquí a las tres?",
+          "pt": "Thanks. And will you be waiting for me here tomorrow at three?"
+        },
+        {
+          "speaker": "Nicolás",
+          "target": "Sí, su habitación doble aquí está disponible mañana a las tres.",
+          "pt": "Yes, your double room here will be available tomorrow at three."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "El hotel que queda cerca la espera para la llegada. El desayuno es de siete a diez, cerca de la entrada. La habitación doble aquí está disponible mañana a las tres.",
+      "prompt": "What should Valentina know about breakfast and returning to the original hotel?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Breakfast is from eight to ten; the double room is available tomorrow at three"
+        },
+        {
+          "id": "b",
+          "text": "Breakfast is from seven to ten; the double room is available tomorrow at three"
+        },
+        {
+          "id": "c",
+          "text": "Breakfast isn’t included; the double room is available today at three"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Listen for the time after el desayuno es and the day and time after está disponible.",
+      "explain": "Breakfast is from seven to ten, and the double room is available tomorrow at three: Saturday afternoon, when the second night begins."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "Valentina arrives at the alternative hotel and needs to confirm that the reservation is under her name and is for a double room. What does she say at reception?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Buenas tardes. La reserva está a nombre de Valentina Gómez y la habitación es doble. ¿Me lo confirma, por favor?"
+        },
+        {
+          "id": "b",
+          "text": "Buenas tardes. La reserva está a nombre de Valentina Gómez y la habitación es individual. ¿Me lo confirma, por favor?"
+        },
+        {
+          "id": "c",
+          "text": "Buenas tardes. ¿Me puede dar el reembolso de la tarifa? La habitación es doble."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Confirm the name and room type from the original confirmation.",
+      "explain": "The reservation is under Valentina Gómez’s name and the room is a double, as in the original confirmation. The single room option contradicts the correction, and a refund wasn’t the agreed solution."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Putting the problem and solution together",
+      "body": "When there’s a reservation error, state the problem clearly: Se equivocaron con la reserva; el hotel está lleno hoy. To keep the agreement, use sin costo adicional, el precio acordado no cambia, and ask for everything in writing: ¿Me lo confirma por mensaje?"
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "They made a mistake in the system, but the rate includes breakfast.",
+      "tokens": [
+        "tarifa",
+        "con",
+        "equivocaron",
+        "desayuno",
+        "pero",
+        "se",
+        "la",
+        "sistema",
+        "incluye",
+        "el",
+        "el"
+      ],
+      "answers": [
+        [
+          "se",
+          "equivocaron",
+          "con",
+          "el",
+          "sistema",
+          "pero",
+          "la",
+          "tarifa",
+          "incluye",
+          "el",
+          "desayuno"
+        ]
+      ],
+      "hint": "Start with se equivocaron con el sistema; pero introduces what hasn’t changed.",
+      "explain": "Se equivocaron con el sistema states the error; pero la tarifa incluye el desayuno shows what remains the same."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "I can’t do Saturday because I have a meeting. So I prefer today’s option.",
+      "accepted": [
+        "No puedo el sábado porque tengo una reunión. Entonces prefiero la alternativa de hoy.",
+        "No puedo el sábado porque tengo una reunión, así que prefiero la alternativa de hoy.",
+        "No puedo el sábado porque tengo una reunión. Así que prefiero la alternativa de hoy.",
+        "No puedo el sábado porque tengo una reunión; así que prefiero la alternativa de hoy.",
+        "El sábado no puedo porque tengo una reunión. Entonces prefiero la alternativa de hoy.",
+        "El sábado no puedo porque tengo una reunión, así que prefiero la alternativa de hoy.",
+        "No puedo el sábado porque tengo una reunión. Por eso prefiero la alternativa de hoy.",
+        "El sábado no puedo porque tengo una reunión. Por eso prefiero la alternativa de hoy."
+      ],
+      "hint": "Use no puedo el sábado porque... and connect the consequence with entonces, por eso, or así que.",
+      "explain": "Porque tengo una reunión explains why she declines Saturday; entonces prefiero la alternativa de hoy shows her choice. Por eso and así que also express the consequence."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "A mistaken hotel reservation in Colombia",
+      "body": "When the hotel is full because of a system error, ask for the correction in writing and confirm the rate and what’s included: La tarifa incluye el desayuno. If they offer another hotel, ask whether it’s sin costo adicional and keep the receipt and new confirmation."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Hay un error en la reserva. Se equivocaron con la fecha y con el tipo de habitación. Prefiero la alternativa del hotel que queda cerca, sin costo adicional. ¿Me lo confirma por mensaje?",
+      "pt": "There’s an error in the reservation. They got the date and room type wrong. I prefer the nearby hotel option, at no extra cost. Can you confirm by text?",
+      "hint": "Say what the error was, state your preference for the alternative hotel at no extra cost, and ask for confirmation by message.",
+      "explain": "Hay un error en la reserva... states the error; prefiero la alternativa... chooses the solution; ¿Me lo confirma por mensaje? asks for a written record."
+    }
+  ]
+}

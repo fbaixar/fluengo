@@ -1,0 +1,324 @@
+{
+  "id": "pt-en-a2-u05-l02",
+  "unitId": "pt-en-a2-u05",
+  "order": 2,
+  "title": "Changing the side dish",
+  "goal": "Read a menu, understand what a dish includes, and ask to change a side dish using «trocar por», «em vez de», and «no lugar de».",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v707",
+      "target": "O acompanhamento",
+      "pt": "The side dish",
+      "example": "O acompanhamento do prato do dia é arroz e salada.",
+      "examplePt": "The side dish with the dish of the day is rice and salad."
+    },
+    {
+      "id": "pt-en-v708",
+      "target": "Em vez de",
+      "pt": "Instead of",
+      "example": "Em vez de batata frita, queria salada.",
+      "examplePt": "Instead of french fries, I'd like salad."
+    },
+    {
+      "id": "pt-en-v709",
+      "target": "No lugar de",
+      "pt": "In place of",
+      "example": "Pode colocar legumes no lugar do arroz?",
+      "examplePt": "Can you put vegetables in place of the rice?"
+    },
+    {
+      "id": "pt-en-v710",
+      "target": "Trocar por",
+      "pt": "Swap for",
+      "example": "Posso trocar a batata frita por salada?",
+      "examplePt": "Can I swap the french fries for salad?"
+    },
+    {
+      "id": "pt-en-v711",
+      "target": "Cozido",
+      "pt": "Cooked",
+      "example": "Prefiro legumes cozidos.",
+      "examplePt": "I prefer cooked vegetables."
+    },
+    {
+      "id": "pt-en-v712",
+      "target": "Fazer uma substituição",
+      "pt": "Make a substitution",
+      "example": "Posso fazer uma substituição no acompanhamento?",
+      "examplePt": "Can I make a substitution for the side dish?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "O acompanhamento",
+      "pt": "The side dish",
+      "note": "«O acompanhamento» is the side dish that comes with a meal: «arroz, salada, batata frita». It's masculine: «o acompanhamento»."
+    },
+    {
+      "id": "s02",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Garçom Bruno",
+          "target": "Boa tarde! Hoje o prato do dia é frango assado. O acompanhamento é arroz, feijão e batata frita. Custa 34 reais.",
+          "pt": "Good afternoon! Today's dish of the day is roast chicken. The side dishes are rice, beans, and french fries. It costs 34 reais."
+        },
+        {
+          "speaker": "Patrícia",
+          "target": "Boa tarde! Eu queria o prato do dia, mas pode trocar a batata frita por legumes cozidos?",
+          "pt": "Good afternoon! I'd like the dish of the day, but can you swap the french fries for cooked vegetables?"
+        },
+        {
+          "speaker": "Bruno",
+          "target": "Pode, sim. Em vez de batata frita, eu coloco legumes cozidos. O preço continua 34 reais.",
+          "pt": "Yes, you can. Instead of french fries, I'll put in cooked vegetables. The price stays at 34 reais."
+        },
+        {
+          "speaker": "Patrícia",
+          "target": "Ótimo! E no lugar do arroz, pode ser uma salada?",
+          "pt": "Great! And instead of the rice, could it be a salad?"
+        },
+        {
+          "speaker": "Bruno",
+          "target": "No lugar do arroz, pode ser salada, sim. Claro!",
+          "pt": "Instead of the rice, it can be salad, yes. Of course!"
+        },
+        {
+          "speaker": "Patrícia",
+          "target": "Então fica frango assado com feijão, salada e legumes cozidos, por favor.",
+          "pt": "So it's roast chicken with beans, salad, and cooked vegetables, please."
+        },
+        {
+          "speaker": "Bruno",
+          "target": "Fica 34 reais. Já trago!",
+          "pt": "It's 34 reais. I'll bring it right over!"
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Patrícia reads the restaurant's board: «Prato do dia: frango assado, arroz, feijão e batata frita — R$ 34». What does the dish of the day include?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Roast chicken with rice, beans, and salad."
+        },
+        {
+          "id": "b",
+          "text": "Roast chicken with rice, beans, and french fries."
+        },
+        {
+          "id": "c",
+          "text": "Just roast chicken and french fries."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Look for the foods that come after «frango assado».",
+      "explain": "The menu says «frango assado, arroz, feijão e batata frita»; the salad is a change Patrícia asks for later. Common mistake: confusing «batata frita» (french fries) with «batata cozida» (boiled potato)."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "Trocar por",
+      "pt": "Swap for",
+      "note": "The structure is «trocar uma coisa por outra»: «trocar a batata frita por salada». «Com» isn't used in this structure."
+    },
+    {
+      "id": "s05",
+      "type": "listen",
+      "target": "Pode, sim: pode trocar a batata frita por legumes cozidos. O preço continua 34 reais.",
+      "prompt": "According to the audio, what can Patrícia swap, and at what price?",
+      "options": [
+        {
+          "id": "a",
+          "text": "She can swap the french fries for salad, and the dish costs 36 reais."
+        },
+        {
+          "id": "b",
+          "text": "She can't change anything, and the dish costs 34 reais."
+        },
+        {
+          "id": "c",
+          "text": "She can swap the french fries for cooked vegetables, and the price stays at 34 reais."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Listen for the food that comes after «por» and the price that stays the same.",
+      "explain": "«Trocar a batata frita por legumes cozidos» means swapping the french fries for cooked vegetables; the price stays at 34 reais. Don't confuse Portuguese «legumes» (vegetables) with English “legumes” (beans and similar plants)."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Em vez de",
+      "pt": "Instead of",
+      "note": "«Em vez de» + noun or infinitive verb: «em vez de batata frita, legumes cozidos»; «em vez de pedir batata, pedi salada»."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "No lugar de",
+      "pt": "In place of",
+      "note": "«No lugar de» is a synonym of «em vez de»: «no lugar do arroz, salada». With an article: «no lugar do arroz», «no lugar da batata»."
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "You want to swap the french fries for salad. Which sentence asks for the change naturally?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pode trocar a salada com a batata frita?"
+        },
+        {
+          "id": "b",
+          "text": "Em vez de salada, quero batata frita."
+        },
+        {
+          "id": "c",
+          "text": "Pode trocar a batata frita por salada?"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Look for the sentence that takes out the french fries and puts in salad.",
+      "explain": "«Pode trocar a batata frita por salada?» is the natural way to ask for the change; option a uses «com», and option b asks for the opposite. Common mistake: saying «trocar a batata frita com salada»; the correct preposition is «por»."
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "Cozido",
+      "pt": "Cooked",
+      "note": "«Cozido» means cooked (boiled); «frito» means fried, and «grelhado» means grilled. «Legumes cozidos» are cooked vegetables."
+    },
+    {
+      "id": "s10",
+      "type": "teach",
+      "target": "Fazer uma substituição",
+      "pt": "Make a substitution",
+      "note": "«Fazer uma substituição» means to make a substitution; «substituir» means to substitute. At restaurants, «trocar X por Y» is also used."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "Can you swap the french fries for cooked vegetables?",
+      "tokens": [
+        "batata",
+        "por",
+        "cozidos",
+        "Pode",
+        "pode",
+        "trocar",
+        "legumes",
+        "a",
+        "frita",
+        "Você",
+        "Dá",
+        "para"
+      ],
+      "answers": [
+        [
+          "Pode",
+          "trocar",
+          "a",
+          "batata",
+          "frita",
+          "por",
+          "legumes",
+          "cozidos"
+        ],
+        [
+          "Você",
+          "pode",
+          "trocar",
+          "a",
+          "batata",
+          "frita",
+          "por",
+          "legumes",
+          "cozidos"
+        ],
+        [
+          "Dá",
+          "para",
+          "trocar",
+          "a",
+          "batata",
+          "frita",
+          "por",
+          "legumes",
+          "cozidos"
+        ]
+      ],
+      "hint": "Start with «pode», «você pode», or «dá para» and use «trocar… por…».",
+      "explain": "«Pode trocar a batata frita por legumes cozidos?» asks for the swap; it can also be said with «você» or «dá para». Common mistake: using «com» instead of «por»."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Write in Portuguese: «Instead of french fries, I prefer salad.»",
+      "accepted": [
+        "Em vez de batata frita, prefiro salada.",
+        "Em vez de batatas fritas, prefiro salada.",
+        "Em vez de batata frita, eu prefiro salada.",
+        "Em vez de batatas fritas, eu prefiro salada.",
+        "Em vez de batata frita, prefiro uma salada.",
+        "Em vez de batatas fritas, prefiro uma salada.",
+        "Em vez de batata frita, eu prefiro uma salada.",
+        "Em vez de batatas fritas, eu prefiro uma salada.",
+        "No lugar de batata frita, prefiro salada.",
+        "No lugar de batatas fritas, prefiro salada.",
+        "No lugar de batata frita, eu prefiro salada.",
+        "No lugar de batatas fritas, eu prefiro salada.",
+        "No lugar de batata frita, prefiro uma salada.",
+        "No lugar de batatas fritas, prefiro uma salada.",
+        "No lugar de batata frita, eu prefiro uma salada.",
+        "No lugar de batatas fritas, eu prefiro uma salada.",
+        "Prefiro salada em vez de batata frita.",
+        "Prefiro salada em vez de batatas fritas.",
+        "Eu prefiro salada em vez de batata frita.",
+        "Eu prefiro salada em vez de batatas fritas.",
+        "Prefiro uma salada em vez de batata frita.",
+        "Prefiro uma salada em vez de batatas fritas.",
+        "Eu prefiro uma salada em vez de batata frita.",
+        "Eu prefiro uma salada em vez de batatas fritas.",
+        "Prefiro salada no lugar de batata frita.",
+        "Prefiro salada no lugar de batatas fritas.",
+        "Eu prefiro salada no lugar de batata frita.",
+        "Eu prefiro salada no lugar de batatas fritas.",
+        "Prefiro uma salada no lugar de batata frita.",
+        "Prefiro uma salada no lugar de batatas fritas.",
+        "Eu prefiro uma salada no lugar de batata frita.",
+        "Eu prefiro uma salada no lugar de batatas fritas.",
+        "No lugar da batata frita, prefiro salada.",
+        "No lugar das batatas fritas, prefiro salada.",
+        "No lugar da batata frita, prefiro uma salada.",
+        "No lugar das batatas fritas, prefiro uma salada.",
+        "Em vez da batata frita, prefiro salada.",
+        "Em vez das batatas fritas, prefiro salada.",
+        "Em vez da batata frita, prefiro uma salada.",
+        "Em vez das batatas fritas, prefiro uma salada."
+      ],
+      "hint": "Use an alternative expression («em vez de» or «no lugar de») and the verb for preference in the first person.",
+      "explain": "«Em vez de batata frita, prefiro salada» means instead of french fries, I prefer salad; «no lugar de» is also natural. Common mistake: saying «prefiro de salada»; «prefiro» takes the noun directly."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Boa tarde! Pode trocar a batata frita por legumes cozidos, por favor?",
+      "pt": "Good afternoon! Can you swap the french fries for cooked vegetables, please?",
+      "hint": "The «g» in «legumes» sounds like the g in “go,” and the «u» is pronounced: le-GU-mes; the z in «cozidos» sounds like the z in “zoo.”",
+      "explain": "In «legumes», the g sounds like the g in “go” and the u is pronounced; the z in «cozidos» sounds like the z in “zoo.”"
+    },
+    {
+      "id": "s14",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "«Trocar por», «em vez de», and «no lugar de»",
+      "body": "To swap a food: «trocar X por Y» («trocar a batata frita por salada»), not «trocar X com Y». «Em vez de» and «no lugar de» present the alternative: «em vez de batata frita, legumes cozidos». «Fazer uma substituição» means to ask for a swap."
+    }
+  ]
+}

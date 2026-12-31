@@ -1,0 +1,280 @@
+{
+  "id": "pt-en-a2-u09-l03",
+  "unitId": "pt-en-a2-u09",
+  "order": 3,
+  "title": "Declining politely",
+  "goal": "Politely decline a plan, thank the person for the invitation, and suggest another time.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v531",
+      "target": "Que pena",
+      "pt": "What a shame",
+      "example": "Que pena, não vou poder ir.",
+      "examplePt": "What a shame, I won't be able to go."
+    },
+    {
+      "id": "pt-en-v532",
+      "target": "Da próxima vez eu vou",
+      "pt": "Next time I'll definitely go",
+      "example": "Da próxima vez eu vou, com certeza!",
+      "examplePt": "Next time I'll definitely go, no doubt!"
+    },
+    {
+      "id": "pt-en-v533",
+      "target": "Obrigado pelo convite",
+      "pt": "Thanks for the invitation",
+      "example": "Obrigado pelo convite! Mas já tenho outro compromisso.",
+      "examplePt": "Thanks for the invitation! But I already have plans."
+    },
+    {
+      "id": "pt-en-v534",
+      "target": "Já tenho outro compromisso",
+      "pt": "I already have plans",
+      "example": "Sábado à noite já tenho outro compromisso.",
+      "examplePt": "Saturday night I already have plans."
+    },
+    {
+      "id": "pt-en-v535",
+      "target": "Se mudar de ideia, me avisa",
+      "pt": "If you change your mind, let me know",
+      "example": "Se mudar de ideia, me avisa!",
+      "examplePt": "If you change your mind, let me know!"
+    },
+    {
+      "id": "pt-en-v536",
+      "target": "A gente se vê na próxima",
+      "pt": "See you next time",
+      "example": "A gente se vê na próxima, pode ser?",
+      "examplePt": "See you next time, okay?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Que pena",
+      "pt": "What a shame",
+      "note": "«Que pena» means 'what a shame.' It's used to express disappointment about a plan you can't make."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Da próxima vez eu vou",
+      "pt": "Next time I'll definitely go",
+      "note": "«Da próxima vez eu vou» means 'next time I'll definitely go.' «Próxima» means 'next.'"
+    },
+    {
+      "id": "s03",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Mateo",
+          "target": "Oi, Camila! Tem show na Praça da Estação no sábado, às nove da noite. A entrada custa quarenta reais, mas eu tenho um desconto: fica vinte. Você quer ir comigo?",
+          "pt": "Hi, Camila! There's a concert at Station Plaza Saturday at nine at night. Admission costs forty reais, but I have a discount: it's down to twenty. Do you want to go with me?"
+        },
+        {
+          "speaker": "Camila",
+          "target": "Oi, Mateo! Obrigada pelo convite! Que pena, mas sábado à noite já tenho outro compromisso: é o aniversário da minha irmã, às oito.",
+          "pt": "Hi, Mateo! Thanks for the invitation! What a shame, but Saturday night I already have plans: it's my sister's birthday, at eight."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Ah, tudo bem! Se mudar de ideia, me avisa! O show começa às nove.",
+          "pt": "Oh, okay! If you change your mind, let me know! The concert starts at nine."
+        },
+        {
+          "speaker": "Camila",
+          "target": "Combinado! Da próxima vez eu vou, com certeza!",
+          "pt": "Sounds good! Next time I'll definitely go, no doubt!"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Ótimo! Então eu te aviso do próximo show.",
+          "pt": "Great! Then I'll let you know about the next concert."
+        },
+        {
+          "speaker": "Camila",
+          "target": "Pode ser! A gente se vê na próxima. Divirta-se no sábado!",
+          "pt": "Sounds good! See you next time. Have fun Saturday!"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Obrigado! Até mais!",
+          "pt": "Thanks! See you later!"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "type": "listen",
+      "target": "Que pena, sábado à noite já tenho outro compromisso. Obrigada pelo convite!",
+      "prompt": "Why can't Camila go to the concert?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Because she already has plans Saturday night."
+        },
+        {
+          "id": "b",
+          "text": "Because she doesn't like concerts."
+        },
+        {
+          "id": "c",
+          "text": "Because the admission is too expensive."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen for what she says after «sábado à noite».",
+      "explain": "«Já tenho outro compromisso» means she already has other plans. It doesn't say she doesn't like concerts or that admission is expensive. Common mistake: confusing a polite excuse with lack of interest."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Obrigado pelo convite",
+      "pt": "Thanks for the invitation",
+      "note": "«Obrigado pelo convite» means 'thanks for the invitation.' Women say «obrigada»."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Já tenho outro compromisso",
+      "pt": "I already have plans",
+      "note": "«Já tenho outro compromisso» means 'I already have other plans.' «Já» emphasizes that the speaker already has a commitment."
+    },
+    {
+      "id": "s07",
+      "type": "choose",
+      "prompt": "Mateo invites you to a concert, but you already have a family dinner. Which reply politely declines?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Não vou. Tchau."
+        },
+        {
+          "id": "b",
+          "text": "Que pena, mas já tenho outro compromisso. Obrigado pelo convite! Da próxima vez eu vou."
+        },
+        {
+          "id": "c",
+          "text": "Prefiro cinema. O show é chato."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Look for the reply that thanks him, gives a reason, and leaves the door open for another plan.",
+      "explain": "Option b thanks him, explains the commitment, and suggests going next time. The other two are blunt or criticize the plan. Common mistake: saying only «não posso» without thanks, which sounds cold in a message."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "Se mudar de ideia, me avisa",
+      "pt": "If you change your mind, let me know",
+      "note": "«Se mudar de ideia, me avisa» means 'if you change your mind, let me know.'"
+    },
+    {
+      "id": "s09",
+      "type": "order",
+      "pt": "If you change your mind, let me know.",
+      "tokens": [
+        "ideia",
+        "Se",
+        "avisa",
+        "mudar",
+        "me",
+        "de"
+      ],
+      "answers": [
+        [
+          "Se",
+          "mudar",
+          "de",
+          "ideia",
+          "me",
+          "avisa"
+        ]
+      ],
+      "hint": "Start with «Se» and end by asking the person to let you know.",
+      "explain": "«Se mudar de ideia, me avisa» means 'if you change your mind, let me know.' «Mudar de ideia» means 'to change one's mind.'"
+    },
+    {
+      "id": "s10",
+      "type": "teach",
+      "target": "A gente se vê na próxima",
+      "pt": "See you next time",
+      "note": "«A gente se vê na próxima» means 'see you next time.' It's used to say goodbye while leaving another meeting for later."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "Write in Portuguese: 'Next time I'll definitely go.'",
+      "accepted": [
+        "Da próxima vez eu vou.",
+        "Da próxima vez eu vou!",
+        "Da próxima vez, eu vou.",
+        "Da próxima vez, eu vou!",
+        "Da próxima vez eu vou, com certeza.",
+        "Da próxima vez eu vou sim.",
+        "Da próxima vez eu vou, sim.",
+        "Na próxima vez eu vou.",
+        "Na próxima vez eu vou!",
+        "Na próxima vez, eu vou.",
+        "Da próxima vez vou, sim.",
+        "Na próxima vez vou, sim.",
+        "Na próxima vez eu vou, sim.",
+        "Na próxima eu vou.",
+        "Na próxima eu vou, sim.",
+        "Na próxima eu vou, com certeza.",
+        "Na próxima vez eu vou, com certeza.",
+        "Eu vou na próxima.",
+        "Da próxima vez vou.",
+        "Na próxima vez vou.",
+        "Eu vou da próxima vez.",
+        "Eu vou na próxima vez.",
+        "Eu vou sim da próxima vez.",
+        "Eu vou sim na próxima vez.",
+        "Da próxima eu vou.",
+        "Da próxima eu vou, sim."
+      ],
+      "hint": "Start with «Da próxima vez» and use the future with «vou».",
+      "explain": "«Da próxima vez eu vou» means 'next time I'll definitely go.' In Brazil you also say «na próxima vez eu vou». Common mistake: saying only «próxima vez vou», which sounds incomplete without «da» or «na»."
+    },
+    {
+      "id": "s12",
+      "type": "choose",
+      "prompt": "Your friend just canceled the plan. You want to sound understanding and make it clear that you can get together another day. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Que pena, mas tudo bem. Da próxima vez eu vou!"
+        },
+        {
+          "id": "b",
+          "text": "Não acredito. Você sempre cancela."
+        },
+        {
+          "id": "c",
+          "text": "Tudo bem. Nunca mais me chama."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Choose the phrase that shows understanding and leaves room to see each other another time.",
+      "explain": "Option a expresses disappointment, accepts the cancellation, and shows willingness for next time. The other two are complaints. Common mistake: responding with a reproach when the other person canceled with notice."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Obrigada pelo convite! Que pena, mas já tenho outro compromisso. Da próxima vez eu vou!",
+      "pt": "Thanks for the invitation! What a shame, but I already have plans. Next time I'll definitely go!",
+      "hint": "Mark the stressed syllable of «compromisso» on «mis» and make the «o» in «próxima» open. The «on» in «convite» is nasal.",
+      "explain": "«Compromisso» is stressed on «mis». The «o» in «próxima» is open, and in «convite» the «on» is nasal."
+    },
+    {
+      "id": "s14",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Turning down a plan politely",
+      "body": "To decline: «que pena» (what a shame), «obrigado pelo convite» (thanks for the invitation), and a reason, «já tenho outro compromisso» (I already have other plans). Leave the door open with «da próxima vez eu vou» (next time I'll go) or «a gente se vê na próxima» (see you next time). The person who invited you can reply «se mudar de ideia, me avisa» (if you change your mind, let me know). That way you stay friendly without stringing them along."
+    }
+  ]
+}

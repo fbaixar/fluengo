@@ -1,0 +1,302 @@
+{
+  "id": "pt-en-pre-a1-u01-l04",
+  "unitId": "pt-en-pre-a1-u01",
+  "order": 4,
+  "title": "Review · First day at the office",
+  "goal": "Introduce yourself and meet a colleague on your first day at work.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v001",
+      "target": "Oi",
+      "pt": "Hi (informal)",
+      "example": "Oi, Ana!",
+      "examplePt": "Hi, Ana!"
+    },
+    {
+      "id": "pt-en-v003",
+      "target": "Tudo bem?",
+      "pt": "How are you? / How’s it going?",
+      "example": "Oi, tudo bem?",
+      "examplePt": "Hi, how are you?"
+    },
+    {
+      "id": "pt-en-v007",
+      "target": "Prazer",
+      "pt": "Nice to meet you",
+      "example": "Prazer, Ana.",
+      "examplePt": "Nice to meet you, Ana."
+    },
+    {
+      "id": "pt-en-v009",
+      "target": "Meu nome é",
+      "pt": "My name is",
+      "example": "Meu nome é Mateo.",
+      "examplePt": "My name is Mateo."
+    },
+    {
+      "id": "pt-en-v010",
+      "target": "Qual é o seu nome?",
+      "pt": "What’s your name?",
+      "example": "Qual é o seu nome?",
+      "examplePt": "What’s your name?"
+    },
+    {
+      "id": "pt-en-v011",
+      "target": "Sou da Colômbia",
+      "pt": "I’m from Colombia",
+      "example": "Eu sou da Colômbia.",
+      "examplePt": "I’m from Colombia."
+    },
+    {
+      "id": "pt-en-v020",
+      "target": "Qual é o seu sobrenome?",
+      "pt": "What’s your last name?",
+      "example": "Qual é o seu sobrenome?",
+      "examplePt": "What’s your last name?"
+    },
+    {
+      "id": "pt-en-v016",
+      "target": "Até logo",
+      "pt": "See you later",
+      "example": "Até logo, Ana!",
+      "examplePt": "See you later, Ana!"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Lívia",
+          "target": "Oi, tudo bem? Meu nome é Lívia.",
+          "pt": "Hi, how are you? My name is Lívia."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Olá, Lívia. Prazer. Meu nome é Mateo.",
+          "pt": "Hi, Lívia. Nice to meet you. My name is Mateo."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Prazer, Mateo. Qual é o seu sobrenome?",
+          "pt": "Nice to meet you, Mateo. What’s your last name?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Meu sobrenome é Rojas. Sou da Colômbia.",
+          "pt": "My last name is Rojas. I’m from Colombia."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Até logo, Mateo!",
+          "pt": "See you later, Mateo!"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Até logo, Lívia!",
+          "pt": "See you later, Lívia!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Qual é o seu nome?",
+      "prompt": "What information does the question you just heard ask for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Your last name"
+        },
+        {
+          "id": "b",
+          "text": "Your first name"
+        },
+        {
+          "id": "c",
+          "text": "Your nickname"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Listen for the word that comes after «seu».",
+      "explain": "«Qual é o seu nome?» asks for someone’s name."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Mateo says: «Sou da Colômbia». What is he telling you?",
+      "options": [
+        {
+          "id": "a",
+          "text": "That he’s from Colombia"
+        },
+        {
+          "id": "b",
+          "text": "That he lives in Colombia"
+        },
+        {
+          "id": "c",
+          "text": "That he works in Colombia"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Pay attention to «sou de».",
+      "explain": "«Sou da Colômbia» expresses origin, not residence."
+    },
+    {
+      "id": "s04",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Meu nome é",
+          "pt": "My name is"
+        },
+        {
+          "target": "Tudo bem?",
+          "pt": "How are you?"
+        },
+        {
+          "target": "Prazer",
+          "pt": "Nice to meet you"
+        },
+        {
+          "target": "Sobrenome",
+          "pt": "Last name"
+        },
+        {
+          "target": "Até logo",
+          "pt": "See you later"
+        }
+      ],
+      "hint": "Review the expressions from the unit.",
+      "explain": "«Prazer» is used when meeting someone, and «até logo» when saying goodbye."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Meu nome é",
+      "pt": "My name is",
+      "note": "You can also introduce yourself with «Sou a Ana» or «Sou o Mateo»."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "My name is Mateo.",
+      "tokens": [
+        "Mateo",
+        "nome",
+        "é",
+        "Meu"
+      ],
+      "answers": [
+        [
+          "Meu",
+          "nome",
+          "é",
+          "Mateo"
+        ]
+      ],
+      "hint": "The phrase starts with the possessive.",
+      "explain": "«Meu nome é Mateo» is a complete introduction."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Write “My name is Ana” in Portuguese.",
+      "accepted": [
+        "Meu nome é Ana.",
+        "Meu nome é Ana",
+        "Sou a Ana.",
+        "Sou a Ana",
+        "Sou Ana.",
+        "Sou Ana",
+        "Eu sou a Ana.",
+        "Eu sou a Ana",
+        "Eu sou Ana.",
+        "Eu sou Ana",
+        "Me chamo Ana.",
+        "Me chamo Ana",
+        "Eu me chamo Ana.",
+        "Eu me chamo Ana",
+        "Chamo-me Ana.",
+        "Chamo-me Ana",
+        "O meu nome é Ana.",
+        "O meu nome é Ana"
+      ],
+      "hint": "Use the possessive or the verb ser.",
+      "explain": "«Meu nome é Ana» and «Sou a Ana» are natural; using the article with names is common in Brazil."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "Qual é o seu sobrenome?",
+      "pt": "What’s your last name?",
+      "note": "Remember: «apelido» means nickname, not last name."
+    },
+    {
+      "id": "s09",
+      "type": "speak",
+      "target": "Muito prazer, meu nome é Mateo.",
+      "pt": "Nice to meet you, my name is Mateo.",
+      "hint": "Make the first syllable of «muito» nasal, and pronounce the z in «prazer» with your voice turned on, like a buzzing bee.",
+      "explain": "«Muito» sounds nasal; the z in «prazer» is pronounced like the z in “zoo” (zzz)."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "falso-cognato",
+      "title": "Review: escritório and workshop",
+      "body": "«Escritório» means office; «oficina» means auto repair shop. «Apelido» means nickname; «sobrenome» means last name. In «trabalho», make the lh sound with your tongue broad against the roof of your mouth, like a quick “ly” sound."
+    },
+    {
+      "id": "s11",
+      "type": "listen",
+      "target": "De onde você é?",
+      "prompt": "What is the person asking you?",
+      "options": [
+        {
+          "id": "a",
+          "text": "What’s your name?"
+        },
+        {
+          "id": "b",
+          "text": "Where do you work?"
+        },
+        {
+          "id": "c",
+          "text": "Where are you from?"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Pay attention to the first two words of the question.",
+      "explain": "«De onde você é?» asks where someone is from."
+    },
+    {
+      "id": "s12",
+      "type": "order",
+      "pt": "See you later, Mateo!",
+      "tokens": [
+        "Mateo",
+        "logo",
+        "Até"
+      ],
+      "answers": [
+        [
+          "Até",
+          "logo",
+          "Mateo"
+        ],
+        [
+          "Mateo",
+          "Até",
+          "logo"
+        ]
+      ],
+      "hint": "It’s a farewell; the name can go before or after it.",
+      "explain": "«Até logo» is used when saying goodbye; the second word order is «Mateo, até logo»."
+    }
+  ]
+}

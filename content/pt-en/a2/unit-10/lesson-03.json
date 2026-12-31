@@ -1,0 +1,355 @@
+{
+  "id": "pt-en-a2-u10-l03",
+  "unitId": "pt-en-a2-u10",
+  "order": 3,
+  "title": "Resolving the discrepancy",
+  "goal": "Call to dispute a double charge, ask for verification, and confirm the fix by phone.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v549",
+      "target": "Gostaria de resolver",
+      "pt": "I'd like to resolve",
+      "example": "Gostaria de resolver um problema com a minha reserva.",
+      "examplePt": "I'd like to resolve a problem with my reservation."
+    },
+    {
+      "id": "pt-en-v550",
+      "target": "Pelo telefone",
+      "pt": "By phone",
+      "example": "Prefiro falar pelo telefone.",
+      "examplePt": "I'd prefer to talk by phone."
+    },
+    {
+      "id": "pt-en-v551",
+      "target": "Pode verificar?",
+      "pt": "Can you check?",
+      "example": "Pode verificar a minha reserva, por favor?",
+      "examplePt": "Can you check my reservation, please?"
+    },
+    {
+      "id": "pt-en-v552",
+      "target": "O código da reserva",
+      "pt": "The reservation code",
+      "example": "Qual é o código da reserva?",
+      "examplePt": "What is the reservation code?"
+    },
+    {
+      "id": "pt-en-v553",
+      "target": "Cobraram duas vezes",
+      "pt": "They charged me twice",
+      "example": "Cobraram duas vezes no cartão.",
+      "examplePt": "They charged me twice on my card."
+    },
+    {
+      "id": "pt-en-v554",
+      "target": "O estorno",
+      "pt": "The refund",
+      "example": "Quando vai sair o estorno?",
+      "examplePt": "When will the refund go through?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Gostaria de resolver",
+      "pt": "I'd like to resolve",
+      "note": "«Gostaria de resolver» means I'd like to resolve; «gostaria» softens the request."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Pelo telefone",
+      "pt": "By phone",
+      "note": "«Pelo telefone» means by phone; «pelo» is por + o (por + the)."
+    },
+    {
+      "id": "s03",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Bruno",
+          "target": "Pousada Mar Azul, boa tarde!",
+          "pt": "Mar Azul Inn, good afternoon!"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Boa tarde. Gostaria de resolver um problema com a minha reserva. Vi na fatura do cartão que cobraram duas vezes.",
+          "pt": "Good afternoon. I'd like to resolve a problem with my reservation. I saw on my card statement that they charged me twice."
+        },
+        {
+          "speaker": "Bruno",
+          "target": "Pode me passar o código da reserva, por favor?",
+          "pt": "Could you give me the reservation code, please?"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Claro. O código é 4827.",
+          "pt": "Sure. The code is 4827."
+        },
+        {
+          "speaker": "Bruno",
+          "target": "Obrigado. Vou verificar... Aqui está: cobraram duas vezes, sim. Desculpa pelo erro!",
+          "pt": "Thanks. Let me check... Here it is: they did charge you twice. Sorry about the mistake!"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Tudo bem. E quando vai sair o estorno?",
+          "pt": "Okay. And when will the refund go through?"
+        },
+        {
+          "speaker": "Bruno",
+          "target": "O estorno sai em no máximo cinco dias úteis. Vou mandar o comprovante atualizado por e-mail hoje.",
+          "pt": "The refund takes up to five business days. I'll email you the updated confirmation today."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Ótimo! Pode verificar se o quarto com duas camas de solteiro já aparece no comprovante?",
+          "pt": "Great! Can you check whether the room with two single beds now appears on the confirmation?"
+        },
+        {
+          "speaker": "Bruno",
+          "target": "Pode deixar! Já está trocado. Prefere falar pelo telefone amanhã para confirmar?",
+          "pt": "Done! It's changed now. Would you prefer to talk by phone tomorrow to confirm?"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Pode ser! Prefiro resolver pelo telefone. Obrigada!",
+          "pt": "Great! I'd prefer to resolve this by phone. Thanks!"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "type": "listen",
+      "target": "Cobraram duas vezes no cartão. O estorno sai em no máximo cinco dias úteis.",
+      "prompt": "What problem does Lívia have, and when does she get the refund?",
+      "options": [
+        {
+          "id": "a",
+          "text": "She was charged twice, and the refund takes up to five business days."
+        },
+        {
+          "id": "b",
+          "text": "She was charged twice, and the refund comes the same day."
+        },
+        {
+          "id": "c",
+          "text": "She was charged only once and doesn't need a refund."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen for the number of times before «no cartão» and the time frame after «no máximo».",
+      "explain": "«Cobraram duas vezes» means they charged her twice, and «em no máximo cinco dias úteis» means within a maximum of five business days; the other options change the number or the time frame. Common mistake: confusing «dias úteis» (business days) with calendar days."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Pode verificar?",
+      "pt": "Can you check?",
+      "note": "«Pode verificar?» means Can you check?; it's used to ask someone to review a detail."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "O código da reserva",
+      "pt": "The reservation code",
+      "note": "«Código da reserva» means reservation code; it's the number that identifies the booking."
+    },
+    {
+      "id": "s07",
+      "type": "choose",
+      "prompt": "You call the inn because you were charged twice. Which request is clearest and most polite?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Vocês cobraram errado. Manda o dinheiro!"
+        },
+        {
+          "id": "b",
+          "text": "Gostaria de resolver um problema: cobraram duas vezes no cartão. Pode verificar?"
+        },
+        {
+          "id": "c",
+          "text": "Quero cancelar tudo. Não quero mais falar com vocês."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Find the sentence that explains the problem and politely asks for verification.",
+      "explain": "Option b explains the problem and asks them to check; a is aggressive, and c reacts without giving them a chance to fix it. Common mistake: using the imperative «manda» in a complaint, which sounds aggressive."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "Cobraram duas vezes",
+      "pt": "They charged me twice",
+      "note": "«Cobraram duas vezes» means they charged me twice; «cobraram» is the past tense of cobrar."
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "O estorno",
+      "pt": "The refund",
+      "note": "«Estorno» is the refund of money to the payment method; «sair» is used for when it will come through."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "When will the refund go through?",
+      "tokens": [
+        "vai",
+        "Quando",
+        "sair",
+        "estorno",
+        "o"
+      ],
+      "answers": [
+        [
+          "Quando",
+          "vai",
+          "sair",
+          "o",
+          "estorno"
+        ],
+        [
+          "Quando",
+          "o",
+          "estorno",
+          "vai",
+          "sair"
+        ]
+      ],
+      "hint": "Start with «Quando» and use «vai sair» to ask about the refund.",
+      "explain": "«Quando vai sair o estorno?» means When will the refund go through?; «vai sair» expresses the near future."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "Write in Portuguese: «Can you check my reservation, please?»",
+      "accepted": [
+        "Pode verificar a minha reserva, por favor?",
+        "Você pode verificar a minha reserva, por favor?",
+        "Pode verificar minha reserva, por favor?",
+        "Você pode verificar minha reserva, por favor?",
+        "Pode conferir a minha reserva, por favor?",
+        "Você pode conferir a minha reserva, por favor?",
+        "Pode conferir minha reserva, por favor?",
+        "Você pode conferir minha reserva, por favor?",
+        "Por favor, pode verificar a minha reserva?",
+        "Por favor, você pode verificar a minha reserva?",
+        "Por favor, pode verificar minha reserva?",
+        "Por favor, você pode verificar minha reserva?",
+        "Por favor, pode conferir a minha reserva?",
+        "Por favor, você pode conferir a minha reserva?",
+        "Por favor, pode conferir minha reserva?",
+        "Por favor, você pode conferir minha reserva?",
+        "Você pode, por favor, verificar a minha reserva?",
+        "Pode, por favor, verificar a minha reserva?",
+        "Você pode, por favor, conferir a minha reserva?",
+        "Pode, por favor, conferir a minha reserva?",
+        "Você verifica a minha reserva, por favor?",
+        "Você confere a minha reserva, por favor?",
+        "Você pode, por favor, verificar minha reserva?",
+        "Pode, por favor, verificar minha reserva?",
+        "Você pode, por favor, conferir minha reserva?",
+        "Pode, por favor, conferir minha reserva?",
+        "Você verifica minha reserva, por favor?",
+        "Você confere minha reserva, por favor?",
+        "Poderia verificar a minha reserva, por favor?",
+        "Poderia verificar minha reserva, por favor?",
+        "Poderia verificar a minha reserva? Por favor.",
+        "Poderia verificar minha reserva? Por favor.",
+        "Você poderia verificar a minha reserva, por favor?",
+        "Você poderia verificar minha reserva, por favor?",
+        "Você poderia verificar a minha reserva? Por favor.",
+        "Você poderia verificar minha reserva? Por favor.",
+        "Por favor, poderia verificar a minha reserva?",
+        "Por favor, poderia verificar minha reserva?",
+        "Por favor, você poderia verificar a minha reserva?",
+        "Por favor, você poderia verificar minha reserva?",
+        "Poderia, por favor, verificar a minha reserva?",
+        "Poderia, por favor, verificar minha reserva?",
+        "Você poderia, por favor, verificar a minha reserva?",
+        "Você poderia, por favor, verificar minha reserva?",
+        "Poderia conferir a minha reserva, por favor?",
+        "Poderia conferir minha reserva, por favor?",
+        "Poderia conferir a minha reserva? Por favor.",
+        "Poderia conferir minha reserva? Por favor.",
+        "Você poderia conferir a minha reserva, por favor?",
+        "Você poderia conferir minha reserva, por favor?",
+        "Você poderia conferir a minha reserva? Por favor.",
+        "Você poderia conferir minha reserva? Por favor.",
+        "Por favor, poderia conferir a minha reserva?",
+        "Por favor, poderia conferir minha reserva?",
+        "Por favor, você poderia conferir a minha reserva?",
+        "Por favor, você poderia conferir minha reserva?",
+        "Poderia, por favor, conferir a minha reserva?",
+        "Poderia, por favor, conferir minha reserva?",
+        "Você poderia, por favor, conferir a minha reserva?",
+        "Você poderia, por favor, conferir minha reserva?"
+      ],
+      "hint": "Use «pode verificar» with «minha reserva» and end politely.",
+      "explain": "«Pode verificar a minha reserva, por favor?» is a polite request. You can also use «conferir» or ask «Você verifica minha reserva, por favor?»."
+    },
+    {
+      "id": "s12",
+      "type": "choose",
+      "prompt": "The employee asks for your reservation number. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pode verificar o código da reserva?"
+        },
+        {
+          "id": "b",
+          "text": "O código da reserva é 4827."
+        },
+        {
+          "id": "c",
+          "text": "Prefiro falar pelo telefone."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Answer with the information they asked for.",
+      "explain": "«O código da reserva é 4827» gives the number they asked for. Option a asks them to check the code, and c changes the subject. Common mistake: confusing «código» with «comprovante»."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Boa tarde! Gostaria de resolver um problema com a minha reserva. Cobraram duas vezes no cartão. Pode verificar?",
+      "pt": "Good afternoon! I'd like to resolve a problem with my reservation. They charged me twice on my card. Can you check?",
+      "hint": "Nasalize the end of «cartão» and stress the «bra» syllable of «cobraram».",
+      "explain": "«Cartão» ends in the nasal diphthong «ão»; «cobraram» is stressed on «bra», and the «-ram» ending sounds nasal."
+    },
+    {
+      "id": "s14",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Gostaria de resolver",
+          "pt": "I'd like to resolve"
+        },
+        {
+          "target": "Pode verificar?",
+          "pt": "Can you check?"
+        },
+        {
+          "target": "O código da reserva",
+          "pt": "The reservation code"
+        },
+        {
+          "target": "Cobraram duas vezes",
+          "pt": "They charged me twice"
+        },
+        {
+          "target": "O estorno",
+          "pt": "The refund"
+        }
+      ],
+      "hint": "Match each expression with its meaning in English.",
+      "explain": "«Cobraram duas vezes» means they charged me twice, «o estorno» means the refund, and «gostaria de resolver» means I'd like to resolve."
+    }
+  ]
+}

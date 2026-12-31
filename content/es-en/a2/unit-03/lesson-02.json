@@ -1,0 +1,262 @@
+{
+  "id": "es-en-a2-u03-l02",
+  "unitId": "es-en-a2-u03",
+  "order": 2,
+  "title": "Has it left yet?",
+  "goal": "Understand departure times and schedules with ya, todavía no, and hace.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-en-v283",
+      "target": "ya salió",
+      "pt": "already left",
+      "example": "El bus de las dos ya salió.",
+      "examplePt": "The two o’clock bus has already left."
+    },
+    {
+      "id": "es-en-v284",
+      "target": "todavía no",
+      "pt": "not yet",
+      "example": "¿Ya salió el próximo bus? Todavía no.",
+      "examplePt": "Has the next bus left yet? Not yet."
+    },
+    {
+      "id": "es-en-v285",
+      "target": "hace… minutos",
+      "pt": "… minutes ago",
+      "example": "El bus salió hace diez minutos.",
+      "examplePt": "The bus left ten minutes ago."
+    },
+    {
+      "id": "es-en-v286",
+      "target": "con tiempo",
+      "pt": "in advance",
+      "example": "Es mejor llegar con tiempo.",
+      "examplePt": "It’s best to arrive early."
+    },
+    {
+      "id": "es-en-v287",
+      "target": "la plataforma",
+      "pt": "the platform",
+      "example": "El bus sale de la plataforma cuatro.",
+      "examplePt": "The bus leaves from platform four."
+    },
+    {
+      "id": "es-en-v288",
+      "target": "la sala de espera",
+      "pt": "the waiting room",
+      "example": "Espere en la sala de espera.",
+      "examplePt": "Wait in the waiting room."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Empleado",
+          "target": "¿Busca el bus de las dos y media?",
+          "pt": "Are you looking for the two-thirty bus?"
+        },
+        {
+          "speaker": "Cliente",
+          "target": "Sí, ¿ya salió?",
+          "pt": "Yes, has it left yet?"
+        },
+        {
+          "speaker": "Empleado",
+          "target": "Todavía no. Sale de la plataforma cuatro.",
+          "pt": "Not yet. It leaves from platform four."
+        },
+        {
+          "speaker": "Cliente",
+          "target": "Menos mal. Llegué con tiempo.",
+          "pt": "That’s a relief. I arrived early."
+        },
+        {
+          "speaker": "Empleado",
+          "target": "El bus anterior salió hace diez minutos.",
+          "pt": "The previous bus left ten minutes ago."
+        },
+        {
+          "speaker": "Cliente",
+          "target": "¿Dónde espero?",
+          "pt": "Where should I wait?"
+        },
+        {
+          "speaker": "Empleado",
+          "target": "En la sala de espera, cerca de la plataforma cuatro.",
+          "pt": "In the waiting room, near platform four."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "ya salió",
+      "pt": "already left",
+      "note": "El bus de las dos ya salió. — The two o’clock bus has already left."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "todavía no",
+      "pt": "not yet",
+      "note": "¿Ya salió el próximo bus? Todavía no. — Has the next bus left yet? Not yet. People also say todavía no ha salido: Todavía no ha salido el próximo bus."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "hace… minutos",
+      "pt": "… minutes ago",
+      "note": "El bus salió hace diez minutos. — The bus left ten minutes ago. Hace indicates time that has already passed."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "con tiempo",
+      "pt": "in advance",
+      "note": "Es mejor llegar con tiempo. — It’s best to arrive early."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "la plataforma",
+      "pt": "the platform",
+      "note": "El bus sale de la plataforma cuatro. — The bus leaves from platform four."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "la sala de espera",
+      "pt": "the waiting room",
+      "note": "Espere en la sala de espera. — Wait in the waiting room."
+    },
+    {
+      "id": "s08",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Ya, todavía, and hace",
+      "body": "Use ya for something that has already happened and todavía no for something that hasn’t happened yet: ¿Ya salió el bus? Todavía no. To say how much time has passed, use hace: Salió hace diez minutos. And con tiempo means early."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "El bus de las dos ya salió, hace cinco minutos. Todavía no sale el de las dos y media; espere en la sala de espera.",
+      "prompt": "Which bus has already left, and where should you wait for the next one?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The two o’clock bus left five minutes ago; wait in the waiting room"
+        },
+        {
+          "id": "b",
+          "text": "The two-thirty bus has already left; wait on the platform"
+        },
+        {
+          "id": "c",
+          "text": "The two o’clock bus hasn’t left yet; wait in the waiting room"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ya salió marks something that has already departed; todavía no marks something that hasn’t happened yet.",
+      "explain": "El bus de las dos ya salió, hace cinco minutos means the two o’clock bus already left five minutes ago; el de las dos y media todavía no sale means the two-thirty bus hasn’t left yet, and the waiting room is where you wait."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Which sentence says the bus left ten minutes ago?",
+      "options": [
+        {
+          "id": "a",
+          "text": "El bus sale hace diez minutos."
+        },
+        {
+          "id": "b",
+          "text": "El bus salió hace diez minutos."
+        },
+        {
+          "id": "c",
+          "text": "El bus salió en diez minutos."
+        }
+      ],
+      "answerId": "b",
+      "hint": "The verb salir takes the past tense with hace.",
+      "explain": "Salió hace diez minutos uses salir in the past tense with hace, meaning the bus left ten minutes ago. Sale and en don’t indicate past time."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "The next bus hasn’t left yet.",
+      "tokens": [
+        "sale",
+        "próximo",
+        "todavía",
+        "bus",
+        "no",
+        "el"
+      ],
+      "answers": [
+        [
+          "el",
+          "próximo",
+          "bus",
+          "todavía",
+          "no",
+          "sale"
+        ],
+        [
+          "todavía",
+          "no",
+          "sale",
+          "el",
+          "próximo",
+          "bus"
+        ],
+        [
+          "el",
+          "próximo",
+          "bus",
+          "no",
+          "sale",
+          "todavía"
+        ]
+      ],
+      "hint": "El próximo bus can start or end the sentence. Use todavía no sale or no sale todavía.",
+      "explain": "El próximo bus todavía no sale is the most common word order. It’s also natural to start with todavía no sale or say no sale todavía."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "The previous bus left ten minutes ago. I arrived early.",
+      "accepted": [
+        "El bus anterior salió hace diez minutos. Llegué con tiempo.",
+        "El bus anterior salió hace diez minutos, llegué con tiempo.",
+        "El bus anterior salió hace diez minutos; llegué con tiempo.",
+        "El bus anterior salió hace diez minutos. Llegué con anticipación.",
+        "El bus anterior salió hace diez minutos. Llegué con antelación.",
+        "El bus anterior salió hace diez minutos. Llegué temprano.",
+        "Hace diez minutos salió el bus anterior. Llegué con tiempo.",
+        "Hace diez minutos salió el bus anterior. Llegué con anticipación.",
+        "Hace diez minutos salió el bus anterior. Llegué con antelación.",
+        "Hace diez minutos salió el bus anterior. Llegué temprano.",
+        "Hace diez minutos que salió el bus anterior. Llegué con tiempo.",
+        "Hace diez minutos que salió el bus anterior. Llegué con anticipación.",
+        "Hace diez minutos que salió el bus anterior. Llegué con antelación.",
+        "Hace diez minutos que salió el bus anterior. Llegué temprano."
+      ],
+      "hint": "Use salió hace diez minutos and llegué con tiempo.",
+      "explain": "Salió hace diez minutos says when the bus left; llegué con tiempo shows that you arrived early."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "¿Ya salió el bus de las dos y media? Todavía no. Sale de la plataforma cuatro y espero en la sala de espera.",
+      "pt": "Has the two-thirty bus left yet? Not yet. It leaves from platform four, and I’ll wait in the waiting room.",
+      "hint": "Ask the question and answer with todavía no, with a clear pause.",
+      "explain": "¿Ya salió...? asks whether the bus has left; todavía no says it hasn’t; sale de la plataforma cuatro gives the boarding location, and the waiting room is where you wait."
+    }
+  ]
+}

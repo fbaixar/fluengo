@@ -1,0 +1,262 @@
+{
+  "id": "es-en-a1-u10-l03",
+  "unitId": "es-en-a1-u10",
+  "order": 3,
+  "title": "A new day, a new message",
+  "goal": "Work out a new day and confirm the plan by text.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-en-v235",
+      "target": "la próxima semana",
+      "pt": "next week",
+      "example": "La próxima semana no tengo trabajo.",
+      "examplePt": "I don’t have work next week."
+    },
+    {
+      "id": "es-en-v236",
+      "target": "el fin de semana",
+      "pt": "the weekend",
+      "example": "El fin de semana voy al parque con mis hermanos.",
+      "examplePt": "On the weekend, I’m going to the park with my siblings."
+    },
+    {
+      "id": "es-en-v237",
+      "target": "más adelante",
+      "pt": "later on",
+      "example": "Más adelante te aviso.",
+      "examplePt": "I’ll let you know later on."
+    },
+    {
+      "id": "es-en-v238",
+      "target": "cambiar de día",
+      "pt": "change the day",
+      "example": "¿Podemos cambiar de día?",
+      "examplePt": "Can we change the day?"
+    },
+    {
+      "id": "es-en-v239",
+      "target": "¿quedamos así?",
+      "pt": "is that settled?",
+      "example": "¿Quedamos así, el viernes a las siete?",
+      "examplePt": "So, Friday at seven?"
+    },
+    {
+      "id": "es-en-v240",
+      "target": "por ahora",
+      "pt": "for now",
+      "example": "Por ahora no puedo.",
+      "examplePt": "I can’t at the moment."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Lina",
+          "target": "Hola, Tomás. ¿Podemos cambiar de día? Me salió un viaje el sábado.",
+          "pt": "Hi, Tomás. Can we change the day? A trip came up on Saturday."
+        },
+        {
+          "speaker": "Tomás",
+          "target": "Claro. ¿Te parece el domingo en la tarde?",
+          "pt": "Sure. How about Sunday afternoon?"
+        },
+        {
+          "speaker": "Lina",
+          "target": "El domingo trabajo. ¿Lo dejamos para la próxima semana?",
+          "pt": "I work on Sunday. Shall we move it to next week?"
+        },
+        {
+          "speaker": "Tomás",
+          "target": "¿El viernes? A las seis me queda bien.",
+          "pt": "Friday? Six works for me."
+        },
+        {
+          "speaker": "Lina",
+          "target": "Mejor más tarde, a las siete y media. ¿Quedamos así?",
+          "pt": "Later would be better, at seven thirty. Is that settled?"
+        },
+        {
+          "speaker": "Tomás",
+          "target": "Sí, quedamos así. Por ahora todo bien. Te aviso el lunes.",
+          "pt": "Yes, that’s settled. Everything is fine for now. I’ll let you know on Monday."
+        },
+        {
+          "speaker": "Lina",
+          "target": "Perfecto. ¡Gracias!",
+          "pt": "Perfect. Thank you!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "la próxima semana",
+      "pt": "next week",
+      "note": "La próxima semana no tengo trabajo. — I don't have work next week."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "el fin de semana",
+      "pt": "the weekend",
+      "note": "El fin de semana voy al parque con mis hermanos. — On the weekend, I'm going to the park with my siblings."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "más adelante",
+      "pt": "later on",
+      "note": "Más adelante te aviso. — I'll let you know later."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "cambiar de día",
+      "pt": "change the day",
+      "note": "¿Podemos cambiar de día? — Can we change the day?"
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "¿quedamos así?",
+      "pt": "is that settled?",
+      "note": "¿Quedamos así, el viernes a las siete? — So, Friday at seven?"
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "por ahora",
+      "pt": "for now",
+      "note": "Por ahora no puedo. — I can't at the moment."
+    },
+    {
+      "id": "s08",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Talking about time",
+      "body": "To talk about a future period, use la próxima semana, el fin de semana, más adelante. To ask if the new plan is set, say ¿Quedamos así? The reply can be Sí, quedamos así or Por ahora, sí."
+    },
+    {
+      "id": "s09",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Próxima and semana",
+      "body": "In próxima, the stress is on pró: PRÓK-si-ma. The x sounds like ks. In semana, the stress is on ma: se-MA-na. Say the two words together without pausing: la próxima semana."
+    },
+    {
+      "id": "s10",
+      "type": "listen",
+      "target": "¿Podemos cambiar de día? ¿Lo dejamos para la próxima semana? El viernes a las siete y media me queda bien.",
+      "prompt": "What day and time does the person suggest meeting?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Next week, Friday at seven thirty"
+        },
+        {
+          "id": "b",
+          "text": "Next week, Friday at six"
+        },
+        {
+          "id": "c",
+          "text": "Sunday afternoon"
+        }
+      ],
+      "answerId": "a",
+      "hint": "El viernes means Friday, and siete y media means seven thirty.",
+      "explain": "La próxima semana gives the time frame, el viernes means Friday, and a las siete y media is the time that works."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "You want to confirm that the new plan is set. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "¿Por ahora?"
+        },
+        {
+          "id": "b",
+          "text": "¿Quedamos así?"
+        },
+        {
+          "id": "c",
+          "text": "¿Cambiar de día?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "The question refers back to the plan you just made.",
+      "explain": "¿Quedamos así? confirms that the final plan is set. Por ahora and cambiar de día don’t finalize the plan."
+    },
+    {
+      "id": "s12",
+      "type": "order",
+      "pt": "Can we change the day? Next week would be better.",
+      "tokens": [
+        "semana",
+        "de",
+        "podemos",
+        "próxima",
+        "día",
+        "cambiar",
+        "la",
+        "mejor"
+      ],
+      "answers": [
+        [
+          "podemos",
+          "cambiar",
+          "de",
+          "día",
+          "mejor",
+          "la",
+          "próxima",
+          "semana"
+        ],
+        [
+          "mejor",
+          "la",
+          "próxima",
+          "semana",
+          "podemos",
+          "cambiar",
+          "de",
+          "día"
+        ]
+      ],
+      "hint": "Put the two ideas together: the question and the suggestion.",
+      "explain": "¿Podemos cambiar de día? Mejor la próxima semana is the order of the two sentences. You can also start with the suggestion."
+    },
+    {
+      "id": "s13",
+      "type": "type",
+      "pt": "For now, I can’t. I’ll let you know later on.",
+      "accepted": [
+        "Por ahora no puedo. Te aviso más adelante.",
+        "Por ahora no puedo, te aviso más adelante.",
+        "Por ahora no puedo. Yo te aviso más adelante.",
+        "Por ahora no puedo. Más adelante te aviso.",
+        "Por ahora no puedo. Más adelante yo te aviso.",
+        "Por el momento no puedo. Te aviso más adelante.",
+        "Por el momento no puedo. Yo te aviso más adelante.",
+        "Por el momento no puedo. Más adelante te aviso.",
+        "Por el momento no puedo. Más adelante yo te aviso."
+      ],
+      "hint": "Use por ahora (or por el momento), no puedo, and te aviso más adelante.",
+      "explain": "Por ahora (or por el momento) no puedo shows the current limitation, and te aviso más adelante promises to follow up later."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "¿Podemos cambiar de día? Mejor la próxima semana, el viernes a las siete y media. ¿Quedamos así?",
+      "pt": "Can we change the day? Next week would be better, Friday at seven thirty. Is that settled?",
+      "hint": "Ask the opening question, suggest a day, and finish by confirming the plan.",
+      "explain": "¿Podemos cambiar de día? opens the rescheduling conversation, mejor la próxima semana makes a suggestion, and ¿Quedamos así? confirms the plan."
+    }
+  ]
+}

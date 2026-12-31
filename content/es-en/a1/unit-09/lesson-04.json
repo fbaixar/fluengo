@@ -1,0 +1,415 @@
+{
+  "id": "es-en-a1-u09-l04",
+  "unitId": "es-en-a1-u09",
+  "order": 4,
+  "title": "Review · Service downtown",
+  "goal": "Find the service, follow the instructions, and check the price.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-en-v203",
+      "target": "la oficina de correos",
+      "pt": "the post office",
+      "example": "¿Dónde queda la oficina de correos?",
+      "examplePt": "Where is the post office?"
+    },
+    {
+      "id": "es-en-v207",
+      "target": "la ventanilla",
+      "pt": "the counter",
+      "example": "El turno es para la ventanilla tres.",
+      "examplePt": "Your number is for counter three."
+    },
+    {
+      "id": "es-en-v211",
+      "target": "llene este formulario",
+      "pt": "fill out this form",
+      "example": "Llene este formulario, por favor.",
+      "examplePt": "Fill out this form, please."
+    },
+    {
+      "id": "es-en-v213",
+      "target": "la cédula",
+      "pt": "ID (identity document)",
+      "example": "¿Me da su cédula, por favor?",
+      "examplePt": "Could you give me your ID, please?"
+    },
+    {
+      "id": "es-en-v219",
+      "target": "la estampilla",
+      "pt": "the stamp",
+      "example": "¿Cuánto cuesta la estampilla?",
+      "examplePt": "How much does the stamp cost?"
+    },
+    {
+      "id": "es-en-v220",
+      "target": "al fondo",
+      "pt": "in the back",
+      "example": "La ventanilla está al fondo, a la derecha.",
+      "examplePt": "The counter is in the back, on the right."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Diego",
+          "target": "Buenos días. ¿Dónde queda la oficina de correos?",
+          "pt": "Good morning. Where is the post office?"
+        },
+        {
+          "speaker": "Vigilante",
+          "target": "Está al fondo, al lado del banco.",
+          "pt": "It's in the back, next to the bank."
+        },
+        {
+          "speaker": "Diego",
+          "target": "Gracias. Necesito enviar un paquete.",
+          "pt": "Thank you. I need to send a package."
+        },
+        {
+          "speaker": "Empleada",
+          "target": "Buenos días. Pase a la ventanilla uno, por favor.",
+          "pt": "Good morning. Please go to counter one."
+        },
+        {
+          "speaker": "Diego",
+          "target": "¿Tengo que hacer la fila?",
+          "pt": "Do I have to get in line?"
+        },
+        {
+          "speaker": "Empleada",
+          "target": "No, ya es su turno. ¿Me da su cédula, por favor?",
+          "pt": "No, it’s your turn now. Could you give me your ID, please?"
+        },
+        {
+          "speaker": "Diego",
+          "target": "Sí, aquí está. También necesito dos estampillas.",
+          "pt": "Yes, here it is. I also need two stamps."
+        },
+        {
+          "speaker": "Empleada",
+          "target": "Muy bien. Llene este formulario y firme aquí.",
+          "pt": "Very well. Fill out this form and sign here."
+        },
+        {
+          "speaker": "Diego",
+          "target": "Listo. ¿Cuánto cuesta todo?",
+          "pt": "Done. How much is everything?"
+        },
+        {
+          "speaker": "Empleada",
+          "target": "Son diez mil pesos.",
+          "pt": "That’s ten thousand pesos."
+        },
+        {
+          "speaker": "Diego",
+          "target": "Disculpe, ¿me cobra diez mil? La etiqueta dice ocho mil.",
+          "pt": "Excuse me, are you charging me ten thousand? The label says eight thousand."
+        },
+        {
+          "speaker": "Empleada",
+          "target": "Tiene razón, está mal. Son ocho mil pesos.",
+          "pt": "You’re right, that’s wrong. It’s eight thousand pesos."
+        },
+        {
+          "speaker": "Diego",
+          "target": "Perfecto. ¿Me da el comprobante, por favor?",
+          "pt": "Perfect. Could you give me the receipt, please?"
+        },
+        {
+          "speaker": "Empleada",
+          "target": "Con gusto. Aquí está.",
+          "pt": "Gladly. Here you go."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "la oficina de correos",
+          "pt": "the post office"
+        },
+        {
+          "target": "la ventanilla",
+          "pt": "the counter"
+        },
+        {
+          "target": "la cédula",
+          "pt": "ID (identity document)"
+        },
+        {
+          "target": "la estampilla",
+          "pt": "the stamp"
+        },
+        {
+          "target": "al fondo",
+          "pt": "in the back"
+        }
+      ],
+      "hint": "Think about the place and the items used during the service.",
+      "explain": "La ventanilla is where you’re helped, la cédula is an ID, la estampilla is a stamp, and al fondo indicates the location."
+    },
+    {
+      "id": "s03",
+      "type": "listen",
+      "target": "Primero llene este formulario y firme aquí. Después pase a la ventanilla tres, al fondo.",
+      "prompt": "What is the order of the instructions?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fill it out and sign; then go to window three at the back"
+        },
+        {
+          "id": "b",
+          "text": "Go to window three; then fill it out and sign"
+        },
+        {
+          "id": "c",
+          "text": "Fill it out and sign; then go to window three at the entrance"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Primero announces the first action; después announces the next one.",
+      "explain": "Primero llene este formulario y firme aquí comes before después pase a la ventanilla tres, al fondo."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "You want to know how much the stamp costs. What do you ask?",
+      "options": [
+        {
+          "id": "a",
+          "text": "¿Dónde está el sobre?"
+        },
+        {
+          "id": "b",
+          "text": "¿Cuánto cuesta la estampilla?"
+        },
+        {
+          "id": "c",
+          "text": "¿Me da su cédula?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Ask the price with cuánto cuesta and use the Colombian word for stamp.",
+      "explain": "¿Cuánto cuesta? asks the price, and la estampilla is the Colombian word for stamp. The other options ask for a location or request an ID."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Fill out this form and sign here, please.",
+      "tokens": [
+        "aquí",
+        "este",
+        "favor",
+        "firme",
+        "formulario",
+        "llene",
+        "y",
+        "por"
+      ],
+      "answers": [
+        [
+          "llene",
+          "este",
+          "formulario",
+          "y",
+          "firme",
+          "aquí",
+          "por",
+          "favor"
+        ],
+        [
+          "por",
+          "favor",
+          "llene",
+          "este",
+          "formulario",
+          "y",
+          "firme",
+          "aquí"
+        ]
+      ],
+      "hint": "Por favor can go at the beginning or the end.",
+      "explain": "Llene este formulario y firme aquí, por favor is the most common word order. It’s also natural to start with por favor."
+    },
+    {
+      "id": "s06",
+      "type": "type",
+      "pt": "Fill out this form, please.",
+      "accepted": [
+        "Llene este formulario, por favor.",
+        "Llene este formulario.",
+        "Por favor, llene este formulario.",
+        "Complete este formulario, por favor.",
+        "Complete este formulario.",
+        "Por favor, complete este formulario.",
+        "Diligencie este formulario, por favor.",
+        "Diligencie este formulario.",
+        "Por favor, diligencie este formulario.",
+        "Llena este formulario, por favor.",
+        "Llena este formulario.",
+        "Por favor, llena este formulario.",
+        "Completa este formulario, por favor.",
+        "Completa este formulario.",
+        "Por favor, completa este formulario.",
+        "Diligencia este formulario, por favor.",
+        "Diligencia este formulario.",
+        "Por favor, diligencia este formulario."
+      ],
+      "hint": "With usted, use llene, complete, or diligencie. With tú, use llena, completa, or diligencia.",
+      "explain": "Llene este formulario is the instruction to fill it out; complete and diligencie are synonyms. Por favor can go at the beginning or the end."
+    },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Diego",
+          "target": "Disculpe, ¿el cajero está cerrado?",
+          "pt": "Excuse me, is the ATM closed?"
+        },
+        {
+          "speaker": "Vigilante",
+          "target": "Sí, pero puede usar la ventanilla.",
+          "pt": "Yes, but you can use the counter."
+        },
+        {
+          "speaker": "Diego",
+          "target": "¿Tengo que hacer la fila?",
+          "pt": "Do I have to get in line?"
+        },
+        {
+          "speaker": "Vigilante",
+          "target": "No, espere un momento y pase.",
+          "pt": "No, wait a moment and go ahead."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "El cajero está cerrado. Use la ventanilla dos, al fondo. Espere un momento.",
+      "prompt": "Where is the window the person should use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "At the entrance"
+        },
+        {
+          "id": "b",
+          "text": "In the back"
+        },
+        {
+          "id": "c",
+          "text": "Next to the park"
+        }
+      ],
+      "answerId": "b",
+      "hint": "After ventanilla dos comes the location.",
+      "explain": "Use la ventanilla dos, al fondo to indicate that the window is at the back. “At the entrance” would be en la entrada."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "The clerk asks, \"¿Me da su cédula?\" What’s the appropriate response?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No, gracias."
+        },
+        {
+          "id": "b",
+          "text": "Sí, aquí está."
+        },
+        {
+          "id": "c",
+          "text": "Al fondo, a la derecha."
+        }
+      ],
+      "answerId": "b",
+      "hint": "You need to hand over the requested ID.",
+      "explain": "Sí, aquí está hands over the ID. No, gracias would decline the request, and al fondo, a la derecha indicates a location."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Step-by-step service",
+      "body": "During a service interaction, instructions often come in three parts: where to go (pase a la ventanilla tres, al fondo), what to do (llene este formulario, firme aquí), and what to show (¿me da su cédula?). Use por favor to soften the request."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "How much does the stamp cost?",
+      "tokens": [
+        "cuesta",
+        "estampilla",
+        "cuánto",
+        "la"
+      ],
+      "answers": [
+        [
+          "cuánto",
+          "cuesta",
+          "la",
+          "estampilla"
+        ],
+        [
+          "la",
+          "estampilla",
+          "cuánto",
+          "cuesta"
+        ]
+      ],
+      "hint": "La estampilla can open the question or go at the end.",
+      "explain": "¿Cuánto cuesta la estampilla? is the most common question. You may also hear la estampilla, ¿cuánto cuesta?."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Sorry, the label says eight thousand, but you’re charging me ten thousand.",
+      "accepted": [
+        "Disculpe, la etiqueta dice ocho mil y me cobra diez mil.",
+        "Disculpe, la etiqueta dice ocho mil, pero me cobra diez mil.",
+        "Disculpe, la etiqueta dice ocho mil y usted me cobra diez mil.",
+        "Disculpe, la etiqueta dice ocho mil, pero usted me cobra diez mil.",
+        "Disculpe, la etiqueta dice ocho mil y me está cobrando diez mil.",
+        "Disculpe, la etiqueta dice ocho mil, pero me está cobrando diez mil.",
+        "Disculpe, la etiqueta dice ocho mil y usted me está cobrando diez mil.",
+        "Disculpe, la etiqueta dice ocho mil, pero usted me está cobrando diez mil.",
+        "Disculpa, la etiqueta dice ocho mil y me cobras diez mil.",
+        "Disculpa, la etiqueta dice ocho mil, pero me cobras diez mil.",
+        "Disculpa, la etiqueta dice ocho mil y tú me cobras diez mil.",
+        "Disculpa, la etiqueta dice ocho mil, pero tú me cobras diez mil.",
+        "Disculpa, la etiqueta dice ocho mil y me estás cobrando diez mil.",
+        "Disculpa, la etiqueta dice ocho mil, pero me estás cobrando diez mil.",
+        "Disculpa, la etiqueta dice ocho mil y tú me estás cobrando diez mil.",
+        "Disculpa, la etiqueta dice ocho mil, pero tú me estás cobrando diez mil."
+      ],
+      "hint": "Compare the two amounts with la etiqueta dice... and me cobra (or me está cobrando)...",
+      "explain": "Disculpe softens the complaint; la etiqueta dice ocho mil y me cobra diez mil shows the price difference."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Lines and turns in Colombia",
+      "body": "At banks, post offices, and clinics, it’s common to get un turno (a numbered ticket) and wait to be called. When it’s busy, the line may be outside the building. Keep an eye on the number on the screen or listen for the clerk’s announcement."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Disculpe, ¿dónde queda la ventanilla tres? Necesito enviar este paquete y comprar dos estampillas.",
+      "pt": "Sorry, where is counter three? I need to send this package and buy two stamps.",
+      "hint": "Ask your question first, then say what you need.",
+      "explain": "¿Dónde queda...? asks where the window is, and necesito enviar... says what service you need."
+    }
+  ]
+}

@@ -1,0 +1,351 @@
+{
+  "id": "pt-en-a2-u15-l03",
+  "unitId": "pt-en-a2-u15",
+  "order": 3,
+  "title": "Reply and confirm",
+  "goal": "Reply to a message about the trip, ask for written confirmation, and confirm the details by phone.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v849",
+      "target": "Fico com a opção do hotel mais simples.",
+      "pt": "I'll go with the simpler hotel option.",
+      "example": "Fico com a opção do hotel mais simples e mantenho o voo.",
+      "examplePt": "I'll go with the simpler hotel option and keep the flight."
+    },
+    {
+      "id": "pt-en-v850",
+      "target": "Pode remarcar a passagem para sexta-feira?",
+      "pt": "Can you reschedule the ticket for Friday?",
+      "example": "Pode remarcar a passagem para sexta-feira, por favor?",
+      "examplePt": "Can you reschedule the ticket for Friday, please?"
+    },
+    {
+      "id": "pt-en-v851",
+      "target": "O valor total",
+      "pt": "The total amount",
+      "example": "O valor total com a taxa é de mil duzentos e trinta reais.",
+      "examplePt": "The total with the additional charge is one thousand two hundred thirty reais."
+    },
+    {
+      "id": "pt-en-v852",
+      "target": "Me confirma por escrito?",
+      "pt": "Can you confirm it in writing?",
+      "example": "Me confirma por escrito o novo horário e o valor?",
+      "examplePt": "Can you confirm the new schedule and the amount in writing?"
+    },
+    {
+      "id": "pt-en-v853",
+      "target": "A gente fecha assim.",
+      "pt": "Let's leave it at that.",
+      "example": "Então a gente fecha assim: voo na sexta-feira e hotel até domingo.",
+      "examplePt": "So let's leave it at that: flight on Friday and hotel through Sunday."
+    },
+    {
+      "id": "pt-en-v854",
+      "target": "Enviar a confirmação",
+      "pt": "Send the confirmation",
+      "example": "Pode enviar a confirmação por mensagem?",
+      "examplePt": "Can you send the confirmation by message?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Fico com a opção do hotel mais simples.",
+      "pt": "I'll go with the simpler hotel option.",
+      "note": "«Ficar com» means to go with or choose; «opção» means option."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Pode remarcar a passagem para sexta-feira?",
+      "pt": "Can you reschedule the ticket for Friday?",
+      "note": "«Pode remarcar» means can reschedule; «para sexta-feira» means for Friday."
+    },
+    {
+      "id": "s03",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Atendente",
+          "target": "Agência Horizonte, bom dia. Lucas falando.",
+          "pt": "Horizonte Agency, good morning. This is Lucas."
+        },
+        {
+          "speaker": "Sofia",
+          "target": "Bom dia, Lucas. Sou a Sofia, a da viagem para Salvador. O horário do voo mudou para as dezoito horas e a diária do hotel subiu.",
+          "pt": "Good morning, Lucas. This is Sofía, from the trip to Salvador. The flight's schedule changed to 6 p.m. and the hotel rate went up."
+        },
+        {
+          "speaker": "Atendente",
+          "target": "Isso mesmo. A companhia confirmou a mudança. Você quer manter a viagem?",
+          "pt": "That's right. The airline confirmed the change. Do you want to keep the trip?"
+        },
+        {
+          "speaker": "Sofia",
+          "target": "Quero manter. Fico com a opção do hotel mais simples que vocês enviaram por mensagem.",
+          "pt": "I want to keep it. I'll go with the simpler hotel option you sent by message."
+        },
+        {
+          "speaker": "Atendente",
+          "target": "Perfeito. O hotel mais simples fica perto do aeroporto e cabe no orçamento. O valor total fica em mil duzentos e trinta reais.",
+          "pt": "Perfect. The simpler hotel is near the airport and fits the budget. The total amount comes to one thousand two hundred thirty reais."
+        },
+        {
+          "speaker": "Sofia",
+          "target": "Pode remarcar a passagem para sexta-feira, por favor? E me confirma por escrito o novo horário e o valor?",
+          "pt": "Can you reschedule the ticket for Friday, please? And can you confirm the new schedule and the amount in writing?"
+        },
+        {
+          "speaker": "Atendente",
+          "target": "Claro. Envio a confirmação por mensagem agora. Você quer algum extra?",
+          "pt": "Sure. I'm sending the confirmation by message now. Would you like any additional service?"
+        },
+        {
+          "speaker": "Sofia",
+          "target": "Não, obrigada. Então a gente fecha assim: voo na sexta-feira às dezoito horas e hotel até domingo.",
+          "pt": "No, thanks. So let's leave it at that: flight Friday at 6 p.m. and hotel through Sunday."
+        },
+        {
+          "speaker": "Atendente",
+          "target": "Exatamente. Você recebe a confirmação em um minuto. Bom dia!",
+          "pt": "Exactly. You'll get the confirmation in a minute. Have a great day!"
+        },
+        {
+          "speaker": "Sofia",
+          "target": "Obrigada, Lucas. Bom dia!",
+          "pt": "Thanks, Lucas. Have a great day!"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "type": "listen",
+      "target": "Fico com a opção do hotel mais simples. O valor total fica em mil duzentos e trinta reais.",
+      "prompt": "What does Sofía decide, and what's the total amount?",
+      "options": [
+        {
+          "id": "a",
+          "text": "She goes with the simpler hotel; the total is 1,230 reais."
+        },
+        {
+          "id": "b",
+          "text": "She goes with the downtown hotel; the total is 1,320 reais."
+        },
+        {
+          "id": "c",
+          "text": "She cancels the trip; the total is 1,230 reais."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen to the hotel after «fico com a opção» and the number after «valor total».",
+      "explain": "«Fico com a opção do hotel mais simples» means she goes with the simpler hotel, and the total amount is one thousand two hundred thirty (1,230) reais; the other options change the hotel, the number, or the decision."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "O valor total",
+      "pt": "The total amount",
+      "note": "«Valor total» means total amount; «com a taxa» means with the fee."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Me confirma por escrito?",
+      "pt": "Can you confirm it in writing?",
+      "note": "«Por escrito» means in writing; «me confirma» is a polite way to ask for confirmation."
+    },
+    {
+      "id": "s07",
+      "type": "choose",
+      "prompt": "The agent offers to send you the information. You want to confirm the new schedule and the price in writing. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pode remarcar a passagem para sexta-feira?"
+        },
+        {
+          "id": "b",
+          "text": "Me confirma por escrito o novo horário e o valor?"
+        },
+        {
+          "id": "c",
+          "text": "A gente fecha assim?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Find the question asking for written confirmation of the schedule and the price.",
+      "explain": "«Me confirma por escrito...?» asks for written confirmation; the first asks to change the date, and the third closes the deal without asking for details."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "A gente fecha assim.",
+      "pt": "Let's leave it at that.",
+      "note": "«Fechar» here means to close a deal; «a gente fecha assim» is a natural way to confirm."
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "Enviar a confirmação",
+      "pt": "Send the confirmation",
+      "note": "«Confirmação» means confirmation; «por mensagem» means by message."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "Can you confirm the new schedule in writing, please?",
+      "tokens": [
+        "escrito",
+        "Me",
+        "por",
+        "confirma",
+        "novo",
+        "favor",
+        "o",
+        "horário",
+        "por"
+      ],
+      "answers": [
+        [
+          "Me",
+          "confirma",
+          "por",
+          "escrito",
+          "o",
+          "novo",
+          "horário",
+          "por",
+          "favor"
+        ],
+        [
+          "por",
+          "favor",
+          "Me",
+          "confirma",
+          "por",
+          "escrito",
+          "o",
+          "novo",
+          "horário"
+        ],
+        [
+          "Me",
+          "confirma",
+          "o",
+          "novo",
+          "horário",
+          "por",
+          "escrito",
+          "por",
+          "favor"
+        ],
+        [
+          "Me",
+          "confirma",
+          "por",
+          "favor",
+          "o",
+          "novo",
+          "horário",
+          "por",
+          "escrito"
+        ],
+        [
+          "Me",
+          "confirma",
+          "por",
+          "favor",
+          "por",
+          "escrito",
+          "o",
+          "novo",
+          "horário"
+        ],
+        [
+          "por",
+          "favor",
+          "Me",
+          "confirma",
+          "o",
+          "novo",
+          "horário",
+          "por",
+          "escrito"
+        ],
+        [
+          "Me",
+          "confirma",
+          "o",
+          "novo",
+          "horário",
+          "por",
+          "favor",
+          "por",
+          "escrito"
+        ]
+      ],
+      "hint": "Start with «Me confirma» or «Por favor»; «por escrito» can go before or after «o novo horário».",
+      "explain": "«Me confirma por escrito o novo horário, por favor?» is the polite request; «por escrito» asks for written confirmation and «por favor» softens it."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "Write in Portuguese: “I'll go with the simpler hotel option.”",
+      "accepted": [
+        "Fico com a opção do hotel mais simples.",
+        "Eu fico com a opção do hotel mais simples.",
+        "Vou ficar com a opção do hotel mais simples.",
+        "Eu vou ficar com a opção do hotel mais simples."
+      ],
+      "hint": "Use «fico com» + «a opção do hotel mais simples».",
+      "explain": "«Fico com a opção do hotel mais simples» translates “I'll go with the simpler hotel option”; «ficar com» means to go with or choose."
+    },
+    {
+      "id": "s12",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Fico com a opção do hotel mais simples.",
+          "pt": "I'll go with the simpler hotel option."
+        },
+        {
+          "target": "Pode remarcar a passagem para sexta-feira?",
+          "pt": "Can you reschedule the ticket for Friday?"
+        },
+        {
+          "target": "O valor total",
+          "pt": "The total amount"
+        },
+        {
+          "target": "Me confirma por escrito?",
+          "pt": "Can you confirm it in writing?"
+        },
+        {
+          "target": "A gente fecha assim.",
+          "pt": "Let's leave it at that."
+        }
+      ],
+      "hint": "Match each sentence with its meaning in English.",
+      "explain": "«Me confirma por escrito?» means can you confirm it in writing? and «a gente fecha assim» means let's leave it at that; «fico com a opção» means I'll go with the option."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Confirming by phone and by message in Brazil",
+      "body": "When closing a deal by phone, people say «a gente fecha assim» or «fica combinado». Ask for details in writing with «me confirma por escrito?» and «pode enviar a confirmação?». To choose an option, «fico com a opção...» is very natural."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Bom dia! Fico com a opção do hotel mais simples. Pode remarcar a passagem para sexta-feira, por favor? Me confirma por escrito o novo horário e o valor?",
+      "pt": "Good morning! I'll go with the simpler hotel option. Can you reschedule the ticket for Friday, please? Can you confirm the new schedule and the amount in writing?",
+      "hint": "The ç in «opção» sounds like s, and the ending «ção» is nasal; the final o in «novo» sounds like u.",
+      "explain": "The ç in «opção» sounds like s, and the ending «ção» is nasal; the final o in «novo» sounds like u."
+    }
+  ]
+}

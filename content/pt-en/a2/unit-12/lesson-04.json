@@ -1,0 +1,317 @@
+{
+  "id": "pt-en-a2-u12-l04",
+  "unitId": "pt-en-a2-u12",
+  "order": 4,
+  "title": "Mission · Pay for the booking through the app",
+  "goal": "Fix an app problem so you can pay the deposit for a booking before the deadline, then send the receipt.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v573",
+      "target": "O aplicativo",
+      "pt": "The app",
+      "example": "O aplicativo do banco não está abrindo.",
+      "examplePt": "The banking app won't open."
+    },
+    {
+      "id": "pt-en-v575",
+      "target": "A tela travou",
+      "pt": "The screen froze",
+      "example": "A tela travou na hora de pagar.",
+      "examplePt": "The screen froze when it was time to pay."
+    },
+    {
+      "id": "pt-en-v577",
+      "target": "A internet caiu",
+      "pt": "The internet went down",
+      "example": "A internet caiu no meio do pagamento.",
+      "examplePt": "The internet dropped in the middle of the payment."
+    },
+    {
+      "id": "pt-en-v579",
+      "target": "Abra o aplicativo",
+      "pt": "Open the app",
+      "example": "Abra o aplicativo do banco.",
+      "examplePt": "Open the banking app."
+    },
+    {
+      "id": "pt-en-v583",
+      "target": "Reinicie o celular",
+      "pt": "Restart your phone",
+      "example": "Reinicie o celular e abra o aplicativo de novo.",
+      "examplePt": "Restart your phone and open the app again."
+    },
+    {
+      "id": "pt-en-v585",
+      "target": "Não consigo entrar",
+      "pt": "I can't get in",
+      "example": "Não consigo entrar na minha conta.",
+      "examplePt": "I can't log into my account."
+    },
+    {
+      "id": "pt-en-v537",
+      "target": "A reserva",
+      "pt": "The booking",
+      "example": "Fiz uma reserva para três noites na pousada.",
+      "examplePt": "I made a booking for three nights at the inn."
+    },
+    {
+      "id": "pt-en-v542",
+      "target": "O comprovante",
+      "pt": "The receipt",
+      "example": "Manda o comprovante da reserva, por favor.",
+      "examplePt": "Send the booking receipt, please."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Bruno",
+          "target": "Pousada Mar Azul, boa tarde!",
+          "pt": "Mar Azul Inn, good afternoon!"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Boa tarde! Só para confirmar: preciso pagar o sinal da reserva hoje, certo?",
+          "pt": "Good afternoon! Just to confirm: I need to pay the booking deposit today, right?"
+        },
+        {
+          "speaker": "Bruno",
+          "target": "Isso mesmo, até as seis da tarde. O código de pagamento é 7315.",
+          "pt": "That's right, no later than six in the evening. The payment code is 7315."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Estou tentando pelo aplicativo do banco, mas a tela travou...",
+          "pt": "I'm trying through the banking app, but the screen froze..."
+        },
+        {
+          "speaker": "Bruno",
+          "target": "Caso não funcione, feche o aplicativo e abra de novo. Depois digite a senha.",
+          "pt": "If it doesn't work, close the app and open it again. Then type in the password."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Já tentei, mas não consigo entrar. E a internet caiu duas vezes!",
+          "pt": "I already tried, but I can't get in. And the internet dropped twice!"
+        },
+        {
+          "speaker": "Bruno",
+          "target": "Calma! Reinicie o celular e tente mais uma vez. Ainda tem uma hora até as seis.",
+          "pt": "Calm down! Restart your phone and try once more. You still have an hour before six."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Pronto, reiniciei... consegui entrar e paguei! Vou mandar o comprovante por e-mail.",
+          "pt": "Done, I restarted it... I got in and paid! I'll send the receipt by email."
+        },
+        {
+          "speaker": "Bruno",
+          "target": "Perfeito! Recebi o comprovante. A reserva está confirmada. Obrigado!",
+          "pt": "Perfect! I got the receipt. The booking is confirmed. Thanks!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "A reserva",
+      "pt": "The booking",
+      "note": "Review: «a reserva» means the booking; here it's confirmed by paying a «sinal», that is, a deposit."
+    },
+    {
+      "id": "s03",
+      "type": "listen",
+      "target": "Preciso pagar o sinal da reserva hoje, até as seis da tarde.",
+      "prompt": "What's the deadline to pay the booking deposit?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No later than six in the evening today."
+        },
+        {
+          "id": "b",
+          "text": "No later than eight at night today."
+        },
+        {
+          "id": "c",
+          "text": "No later than six in the morning tomorrow."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen to the time that comes after «até».",
+      "explain": "«Até as seis da tarde» sets the limit today at six; the other options change the time or the day. Common mistake: confusing «seis da tarde» with «seis da manhã»."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "Só para confirmar",
+      "pt": "Just to confirm",
+      "note": "Review: «só para confirmar» means just to confirm; it's used to check a detail before acting."
+    },
+    {
+      "id": "s05",
+      "type": "choose",
+      "prompt": "Lívia can't log into the banking app and has already tried. What does she tell support?",
+      "options": [
+        {
+          "id": "a",
+          "text": "O aplicativo está ótimo, obrigada."
+        },
+        {
+          "id": "b",
+          "text": "Tenho um problema: a tela travou e não consigo entrar. Já tentei, mas o problema continua."
+        },
+        {
+          "id": "c",
+          "text": "A internet está boa e a reserva está paga."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Look for the phrase that describes the problem and the attempts.",
+      "explain": "Option b describes what failed and that she already tried; the other two say the opposite. Common mistake: writing «não consigo entrar» without mentioning the screen or the previous attempts."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Reinicie o celular",
+      "pt": "Restart the phone",
+      "note": "Review: «reinicie o celular» means restart the phone; it's used when the app keeps failing."
+    },
+    {
+      "id": "s07",
+      "type": "order",
+      "pt": "Open the app and type in the password.",
+      "tokens": [
+        "a",
+        "digite",
+        "Abra",
+        "senha",
+        "e",
+        "aplicativo",
+        "o"
+      ],
+      "answers": [
+        [
+          "Abra",
+          "o",
+          "aplicativo",
+          "e",
+          "digite",
+          "a",
+          "senha"
+        ]
+      ],
+      "hint": "It starts with «Abra o aplicativo» and ends with «a senha».",
+      "explain": "«Abra o aplicativo e digite a senha» means open the app and type in the password; the verbs are in the imperative."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "Abra o aplicativo",
+      "pt": "Open the app",
+      "note": "Review: «abra o aplicativo» means open the app; it's the first step to fix the problem."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "Which support step fixes the problem when the app won't open?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Restart the phone and open the app again."
+        },
+        {
+          "id": "b",
+          "text": "Pay the deposit without a receipt."
+        },
+        {
+          "id": "c",
+          "text": "Change the booking to another day."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Look for the technical step you already practiced in the previous lesson.",
+      "explain": "Restarting the phone and reopening the app is the technical step; paying without a receipt or changing the booking doesn't fix the problem. Common mistake: confusing «reiniciar» (turn off and back on) with «desligar» (just turn off)."
+    },
+    {
+      "id": "s10",
+      "type": "teach",
+      "target": "O comprovante",
+      "pt": "The receipt",
+      "note": "Review: «comprovante» is the receipt that confirms the payment or booking."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "Write in Portuguese: «I can't get into the app».",
+      "accepted": [
+        "Não consigo entrar no aplicativo.",
+        "Não consigo entrar no app.",
+        "Eu não consigo entrar no aplicativo.",
+        "Eu não consigo entrar no app.",
+        "Não consigo acessar o aplicativo.",
+        "Não consigo acessar o app.",
+        "Eu não consigo acessar o aplicativo.",
+        "Eu não consigo acessar o app.",
+        "Não estou conseguindo entrar no aplicativo.",
+        "Não estou conseguindo entrar no app.",
+        "Não estou conseguindo acessar o aplicativo.",
+        "Não estou conseguindo acessar o app.",
+        "Eu não estou conseguindo entrar no aplicativo.",
+        "Eu não estou conseguindo entrar no app.",
+        "Eu não estou conseguindo acessar o aplicativo.",
+        "Eu não estou conseguindo acessar o app."
+      ],
+      "hint": "It starts with «não consigo entrar» and ends with «no aplicativo».",
+      "explain": "«Não consigo entrar no aplicativo» means I can't get into the app; in Brazil people also say «no app». Common mistake: saying «não posso entrar», which sounds like you're not allowed to, not like a technical problem."
+    },
+    {
+      "id": "s12",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "A reserva",
+          "pt": "The booking"
+        },
+        {
+          "target": "O comprovante",
+          "pt": "The receipt"
+        },
+        {
+          "target": "O aplicativo",
+          "pt": "The app"
+        },
+        {
+          "target": "A tela travou",
+          "pt": "The screen froze"
+        },
+        {
+          "target": "Não consigo entrar",
+          "pt": "I can't get in"
+        }
+      ],
+      "hint": "Match each expression with its meaning in English.",
+      "explain": "«A reserva» means the booking and «o comprovante» means the receipt; «a tela travou» means the screen froze and «não consigo entrar» means I can't get in."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Só para confirmar: não consigo entrar no aplicativo, a tela travou e a internet caiu. Pode me ajudar?",
+      "pt": "Just to confirm: I can't get into the app, the screen froze, and the internet dropped. Can you help me?",
+      "hint": "Nasalize the first syllable of «confirmar» and the first syllable of «consigo».",
+      "explain": "In «confirmar» and «consigo», the «con» syllables come out nasal; «não» ends in a nasal diphthong."
+    },
+    {
+      "id": "s14",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Review: app problems and booking",
+      "body": "For a problem: «não consigo entrar», «a tela travou», «a internet caiu», «já tentei várias vezes». Steps: «abra o aplicativo», «digite a senha», «reinicie o celular». For the booking: «só para confirmar», «o comprovante», «pagar o sinal até as seis»."
+    }
+  ]
+}

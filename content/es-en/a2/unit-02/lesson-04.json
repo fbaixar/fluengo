@@ -1,0 +1,336 @@
+{
+  "id": "es-en-a2-u02-l04",
+  "unitId": "es-en-a2-u02",
+  "order": 4,
+  "title": "Review · Choosing in Bucaramanga",
+  "goal": "Compare two listings, justify your choice, and confirm the visit.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-en-v259",
+      "target": "el arriendo",
+      "pt": "the rent",
+      "example": "El arriendo incluye el agua.",
+      "examplePt": "The rent includes water."
+    },
+    {
+      "id": "es-en-v261",
+      "target": "amoblado",
+      "pt": "furnished",
+      "example": "El apartamento está amoblado.",
+      "examplePt": "The apartment is furnished."
+    },
+    {
+      "id": "es-en-v262",
+      "target": "cerca de",
+      "pt": "near",
+      "example": "Queda cerca del parque.",
+      "examplePt": "It’s near the park."
+    },
+    {
+      "id": "es-en-v266",
+      "target": "la alcoba",
+      "pt": "the bedroom (in Colombia)",
+      "example": "El apartamento tiene dos alcobas.",
+      "examplePt": "The apartment has two bedrooms."
+    },
+    {
+      "id": "es-en-v268",
+      "target": "los servicios",
+      "pt": "utilities (water, electricity, etc.)",
+      "example": "El arriendo incluye los servicios.",
+      "examplePt": "The rent includes utilities."
+    },
+    {
+      "id": "es-en-v271",
+      "target": "me conviene",
+      "pt": "works for me, suits me",
+      "example": "Me conviene el apartamento cerca del trabajo.",
+      "examplePt": "The apartment near work works for me."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Paula",
+          "target": "Estoy comparando dos apartamentos. ¿Cuál me conviene?",
+          "pt": "I’m comparing two apartments. Which one works for me?"
+        },
+        {
+          "speaker": "Carlos",
+          "target": "¿Cómo son?",
+          "pt": "What are they like?"
+        },
+        {
+          "speaker": "Paula",
+          "target": "El primero está amoblado, tiene dos alcobas y queda cerca de la universidad. El arriendo incluye los servicios.",
+          "pt": "The first one is furnished, has two bedrooms, and is near the university. The rent includes utilities."
+        },
+        {
+          "speaker": "Carlos",
+          "target": "¿Y el segundo?",
+          "pt": "And the second one?"
+        },
+        {
+          "speaker": "Paula",
+          "target": "El segundo es más grande que el primero, pero no está amoblado y el arriendo no incluye los servicios.",
+          "pt": "The second one is bigger than the first one, but it isn’t furnished and the rent doesn’t include utilities."
+        },
+        {
+          "speaker": "Carlos",
+          "target": "Entonces el primero te conviene más. Lo bueno es que ya está amoblado.",
+          "pt": "Then the first one works better for you. The good thing is that it’s already furnished."
+        },
+        {
+          "speaker": "Paula",
+          "target": "Sí. Lo malo es que la cocina es pequeña, pero la zona tiene banco y droguería. ¿Me acompañas a verlo el sábado?",
+          "pt": "Yes. The bad thing is that the kitchen is small, but the neighborhood has a bank and a pharmacy. Will you come with me to see it on Saturday?"
+        },
+        {
+          "speaker": "Carlos",
+          "target": "Claro. ¿A las diez? ¿Te queda bien?",
+          "pt": "Sure. At ten? Does that work for you?"
+        },
+        {
+          "speaker": "Paula",
+          "target": "Sí. Nos vemos en la entrada a las diez.",
+          "pt": "Yes. I’ll see you at the entrance at ten."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "el arriendo",
+          "pt": "the rent"
+        },
+        {
+          "target": "amoblado",
+          "pt": "furnished"
+        },
+        {
+          "target": "cerca de",
+          "pt": "near"
+        },
+        {
+          "target": "la alcoba",
+          "pt": "the bedroom"
+        },
+        {
+          "target": "los servicios",
+          "pt": "utilities"
+        }
+      ],
+      "hint": "Think about what Paula compares in the two listings.",
+      "explain": "El arriendo, amoblado, cerca de, la alcoba, and los servicios are the details that appear in the apartment comparison."
+    },
+    {
+      "id": "s03",
+      "type": "listen",
+      "target": "El primer apartamento está amoblado, tiene dos alcobas y queda cerca de la universidad. El arriendo incluye los servicios.",
+      "prompt": "What are the features of the first apartment?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Furnished, two bedrooms, near the university, and utilities included"
+        },
+        {
+          "id": "b",
+          "text": "Unfurnished, two bedrooms, far from the university, and utilities included"
+        },
+        {
+          "id": "c",
+          "text": "Furnished, three bedrooms, near the university, and utilities not included"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Check the furnishings, number of bedrooms, location, and utilities.",
+      "explain": "Está amoblado, tiene dos alcobas, queda cerca de la universidad, and incluye los servicios are the four details."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "You want to justify choosing the first apartment. Which sentence gives all three reasons?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Me conviene el segundo porque es más grande, aunque no está amoblado."
+        },
+        {
+          "id": "b",
+          "text": "Me conviene el primero porque está amoblado, queda cerca de la universidad y el arriendo incluye los servicios."
+        },
+        {
+          "id": "c",
+          "text": "Me conviene el primero porque no incluye los servicios y queda lejos."
+        }
+      ],
+      "answerId": "b",
+      "hint": "The choice is the first one, with furnishings, proximity, and utilities included.",
+      "explain": "Me conviene el primero porque... gives the choice and the reasons: furnishings, location, and utilities included. The other options choose the second one or contradict the details."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "The first one includes utilities and is more affordable.",
+      "tokens": [
+        "económico",
+        "primero",
+        "servicios",
+        "el",
+        "más",
+        "es",
+        "incluye",
+        "los",
+        "y"
+      ],
+      "answers": [
+        [
+          "el",
+          "primero",
+          "incluye",
+          "los",
+          "servicios",
+          "y",
+          "es",
+          "más",
+          "económico"
+        ]
+      ],
+      "hint": "Start with el primero and connect the two advantages with y.",
+      "explain": "El primero incluye los servicios y es más económico combines the first apartment’s two advantages."
+    },
+    {
+      "id": "s06",
+      "type": "type",
+      "pt": "The first one works for me because it’s more affordable and furnished.",
+      "accepted": [
+        "El primero me conviene porque es más económico y está amoblado.",
+        "Me conviene el primero porque es más económico y está amoblado.",
+        "El primero me conviene porque es más económico y ya está amoblado.",
+        "Me conviene el primero porque es más económico y ya está amoblado.",
+        "El primero me conviene porque es más barato y está amoblado.",
+        "Me conviene el primero porque es más barato y está amoblado.",
+        "El primero me conviene porque es más barato y ya está amoblado.",
+        "Me conviene el primero porque es más barato y ya está amoblado."
+      ],
+      "hint": "Use me conviene, porque, and más económico.",
+      "explain": "El primero me conviene porque... states the choice and gives the two reasons connected by porque and y."
+    },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Paula",
+          "target": "Disculpe, ¿el agua caliente funciona?",
+          "pt": "Excuse me, does the hot water work?"
+        },
+        {
+          "speaker": "Dueño",
+          "target": "Sí, funciona bien. ¿Quiere visitar el apartamento el sábado?",
+          "pt": "Yes, it works well. Do you want to see the apartment on Saturday?"
+        },
+        {
+          "speaker": "Paula",
+          "target": "Sí, ¿me lo puede mostrar a las diez?",
+          "pt": "Yes, can you show it to me at ten?"
+        },
+        {
+          "speaker": "Dueño",
+          "target": "Claro. La espero en la entrada.",
+          "pt": "Sure. I’ll wait for you at the entrance."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "¿El agua caliente funciona? Sí, funciona bien. La espero a las diez en la entrada.",
+      "prompt": "What does Paula want to confirm before the visit?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Whether the hot water works"
+        },
+        {
+          "id": "b",
+          "text": "Whether the rent includes electricity"
+        },
+        {
+          "id": "c",
+          "text": "Whether the apartment is furnished"
+        }
+      ],
+      "answerId": "a",
+      "hint": "The first question is about a utility in the home.",
+      "explain": "¿El agua caliente funciona? asks whether the hot water works; the visit is set for ten at the entrance."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "You call the owner and want to confirm Saturday’s visit at ten. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "¿Me lo puede mostrar el sábado a las nueve?"
+        },
+        {
+          "id": "b",
+          "text": "¿Me puede llamar el sábado a las diez?"
+        },
+        {
+          "id": "c",
+          "text": "¿Me lo puede mostrar el sábado a las diez?"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Showing the apartment keeps the visit and the scheduled time.",
+      "explain": "¿Me lo puede mostrar...? asks to see the apartment; el sábado a las diez keeps the day and time."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Justifying a choice",
+      "body": "To justify a choice between two places, use prefiero... a..., me conviene, and lo bueno es que / lo malo es que. Connect the reasons with porque, aunque, and además: Me conviene el primero porque está amoblado, aunque es más pequeño."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "The listing says the rent includes utilities, but the apartment isn’t furnished.",
+      "accepted": [
+        "El anuncio dice que el arriendo incluye los servicios, pero no está amoblado.",
+        "El anuncio dice que el arriendo incluye los servicios, aunque no está amoblado.",
+        "El anuncio dice que el arriendo incluye los servicios; sin embargo, no está amoblado.",
+        "El anuncio dice que el arriendo incluye los servicios, pero el apartamento no está amoblado.",
+        "El anuncio dice que el arriendo incluye los servicios, aunque el apartamento no está amoblado.",
+        "El anuncio dice que el arriendo incluye los servicios; sin embargo, el apartamento no está amoblado.",
+        "El anuncio dice que el arriendo incluye los servicios, pero el apartamento no está amoblado."
+      ],
+      "hint": "Use el anuncio dice que... and connect the contrast with pero or aunque.",
+      "explain": "El anuncio dice que el arriendo incluye los servicios gives the advantage; pero no está amoblado or aunque no está amoblado adds the limitation."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Renting in Colombia",
+      "body": "In Colombia, it’s common to ask whether rent includes utilities (water, electricity, and gas) and whether the apartment comes furnished. «Alcoba» is the most common word for a bedroom, but «habitación» is also commonly used for a room in a home."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Me conviene el primero porque está amoblado y queda cerca de la universidad. Lo bueno es que incluye los servicios; lo malo es que la cocina es pequeña.",
+      "pt": "The first one works for me because it’s furnished and near the university. The good thing is that it includes utilities; the bad thing is that the kitchen is small.",
+      "hint": "Justify the choice, then state the advantage and the limitation.",
+      "explain": "Me conviene el primero porque... states the choice and the reasons; lo bueno es que and lo malo es que wrap up with an advantage and a limitation."
+    }
+  ]
+}

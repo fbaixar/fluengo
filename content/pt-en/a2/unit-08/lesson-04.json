@@ -1,0 +1,329 @@
+{
+  "id": "pt-en-a2-u08-l04",
+  "unitId": "pt-en-a2-u08",
+  "order": 4,
+  "title": "Mission · Signing up for the TA position",
+  "goal": "Understand a notice about a TA position, clarify the deadline, and confirm by message how to sign up.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v501",
+      "target": "O aviso",
+      "pt": "The notice",
+      "example": "Saiu um aviso novo no grupo do curso.",
+      "examplePt": "A new notice came out in the class group chat."
+    },
+    {
+      "id": "pt-en-v504",
+      "target": "Ficou marcada para",
+      "pt": "Is scheduled for",
+      "example": "A entrega ficou marcada para quarta-feira.",
+      "examplePt": "The submission is scheduled for Wednesday."
+    },
+    {
+      "id": "pt-en-v511",
+      "target": "O que significa",
+      "pt": "What does it mean?",
+      "example": "O que significa «monitoria»?",
+      "examplePt": "What does «monitoría» mean?"
+    },
+    {
+      "id": "pt-en-v512",
+      "target": "Enviar por e-mail",
+      "pt": "Send by email",
+      "example": "Tem que enviar o formulário por e-mail.",
+      "examplePt": "The form has to be sent by email."
+    },
+    {
+      "id": "pt-en-v515",
+      "target": "Só para confirmar",
+      "pt": "Just to confirm",
+      "example": "Só para confirmar: o prazo é sexta, certo?",
+      "examplePt": "Just to confirm: the deadline is Friday, right?"
+    },
+    {
+      "id": "pt-en-v518",
+      "target": "Fico no aguardo",
+      "pt": "I'll wait to hear back",
+      "example": "Fico no aguardo da sua resposta.",
+      "examplePt": "I look forward to your reply."
+    },
+    {
+      "id": "pt-en-v154",
+      "target": "O prazo",
+      "pt": "The deadline",
+      "example": "O prazo é na sexta-feira.",
+      "examplePt": "The deadline is Friday."
+    },
+    {
+      "id": "pt-en-v152",
+      "target": "A prova",
+      "pt": "The exam",
+      "example": "A prova é na sexta-feira.",
+      "examplePt": "The exam is Friday."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Rafael",
+          "target": "Oi, professora Renata. Vi o aviso da monitoria de matemática, mas não ficou claro o prazo. As inscrições vão até quarta ou até sexta?",
+          "pt": "Hi, Professor Renata. I saw the notice about the math TA position, but the deadline wasn't clear. Is registration open until Wednesday or until Friday?"
+        },
+        {
+          "speaker": "Renata",
+          "target": "Oi, Rafael! O aviso saiu ontem: as inscrições vão até sexta-feira, às cinco da tarde.",
+          "pt": "Hi, Rafael! The notice went out yesterday: registration is open until Friday at five in the afternoon."
+        },
+        {
+          "speaker": "Rafael",
+          "target": "Só para confirmar: o formulário vai por e-mail, certo?",
+          "pt": "Just to confirm: the form goes by email, right?"
+        },
+        {
+          "speaker": "Renata",
+          "target": "Isso mesmo, só por e-mail, até sexta às cinco. A entrega dos formulários ficou marcada para sexta-feira.",
+          "pt": "That's right, by email only, no later than Friday at five. Form submissions are scheduled for Friday."
+        },
+        {
+          "speaker": "Rafael",
+          "target": "E a reunião com os monitores? Quando é?",
+          "pt": "And the meeting with the TAs? When is it?"
+        },
+        {
+          "speaker": "Renata",
+          "target": "Ficou marcada para segunda-feira, às dez da manhã. Se você tiver dúvida, pergunte com antecedência.",
+          "pt": "It's scheduled for Monday at ten in the morning. If you have questions, ask in advance."
+        },
+        {
+          "speaker": "Rafael",
+          "target": "Perfeito! Vou enviar o formulário hoje. Fico no aguardo. Obrigado!",
+          "pt": "Perfect! I'll send the form today. I look forward to your reply. Thanks!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "O que significa",
+      "pt": "What does it mean?",
+      "note": "Review: «o que significa…?» asks what a word or expression means."
+    },
+    {
+      "id": "s03",
+      "type": "listen",
+      "target": "As inscrições para a monitoria vão até sexta-feira, às cinco da tarde.",
+      "prompt": "What is the registration deadline for the TA position?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No later than Thursday at five in the afternoon."
+        },
+        {
+          "id": "b",
+          "text": "No later than Friday at five in the afternoon."
+        },
+        {
+          "id": "c",
+          "text": "No later than Friday at ten in the morning."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Listen for the day that comes after «até» and the time that goes with it.",
+      "explain": "«Até sexta-feira, às cinco da tarde» sets the deadline: no later than Friday at five. The other options change the day or the time. Common mistake: confusing «sexta» (Friday) with «quinta» (Thursday)."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "Só para confirmar",
+      "pt": "Just to confirm",
+      "note": "Review: used to verify a detail before acting: «só para confirmar, o prazo é sexta?» (Just to confirm, the deadline is Friday?)."
+    },
+    {
+      "id": "s05",
+      "type": "choose",
+      "prompt": "Rafael isn't sure whether the form is submitted in person or by email. What message does he write to the professor?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Professora, o formulário vai por e-mail ou tem que entregar na coordenação?"
+        },
+        {
+          "id": "b",
+          "text": "Professora, já mandei tudo. Qualquer coisa me avisa."
+        },
+        {
+          "id": "c",
+          "text": "Professora, não entendi nada. Depois eu explico."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Look for the question that mentions the two possible ways to submit.",
+      "explain": "Option a asks whether the form goes by email or is handed in at the coordination office. Option b assumes he has already sent everything, and option c doesn't ask anything. Common mistake: saying «já mandei tudo» when you don't yet know how to submit."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Não ficou claro",
+      "pt": "Not clear",
+      "note": "Review: «não ficou claro» means 'it wasn't clear.'"
+    },
+    {
+      "id": "s07",
+      "type": "order",
+      "pt": "Just to confirm: the form goes by email.",
+      "tokens": [
+        "formulário",
+        "Só",
+        "por",
+        "confirmar",
+        "vai",
+        "e-mail",
+        "o",
+        "para"
+      ],
+      "answers": [
+        [
+          "Só",
+          "para",
+          "confirmar",
+          "o",
+          "formulário",
+          "vai",
+          "por",
+          "e-mail"
+        ]
+      ],
+      "hint": "Start with the verification phrase and end with the way it's sent.",
+      "explain": "«Só para confirmar: o formulário vai por e-mail» means 'Just to confirm: the form goes by email.' Common mistake: saying «vai no e-mail» instead of «vai por e-mail»."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "Fico no aguardo",
+      "pt": "I'll wait to hear back",
+      "note": "Review: «fico no aguardo» means 'I'll wait to hear back.'"
+    },
+    {
+      "id": "s09",
+      "type": "type",
+      "pt": "Write in Portuguese: 'The deadline wasn't clear. Can you explain it better?'",
+      "accepted": [
+        "Não ficou claro o prazo. Pode explicar melhor?",
+        "Não ficou claro o prazo. Você pode explicar melhor?",
+        "Não ficou claro o prazo, pode explicar melhor?",
+        "Não ficou claro o prazo, você pode explicar melhor?",
+        "O prazo não ficou claro. Pode explicar melhor?",
+        "O prazo não ficou claro. Você pode explicar melhor?",
+        "O prazo não ficou claro, pode explicar melhor?",
+        "O prazo não ficou claro, você pode explicar melhor?",
+        "Não ficou claro o prazo. Pode me explicar melhor?",
+        "Não ficou claro o prazo. Você pode me explicar melhor?",
+        "O prazo não ficou claro. Pode me explicar melhor?",
+        "O prazo não ficou claro. Você pode me explicar melhor?",
+        "Não ficou claro o prazo. Poderia explicar melhor?",
+        "Não ficou claro o prazo. Você poderia explicar melhor?",
+        "Não ficou claro o prazo. Poderia me explicar melhor?",
+        "Não ficou claro o prazo. Você poderia me explicar melhor?",
+        "O prazo não ficou claro. Poderia explicar melhor?",
+        "O prazo não ficou claro. Você poderia explicar melhor?",
+        "O prazo não ficou claro. Poderia me explicar melhor?",
+        "O prazo não ficou claro. Você poderia me explicar melhor?"
+      ],
+      "hint": "Start by saying what wasn't clear and end by asking for a better explanation.",
+      "explain": "«Não ficou claro o prazo. Pode explicar melhor?» is the natural way to say the deadline wasn't clear; adding «você» doesn't change the meaning."
+    },
+    {
+      "id": "s10",
+      "type": "listen",
+      "target": "O formulário vai por e-mail, até sexta-feira às cinco da tarde.",
+      "prompt": "How is the form submitted and what is the deadline?",
+      "options": [
+        {
+          "id": "a",
+          "text": "At the coordination office, no later than Friday at five."
+        },
+        {
+          "id": "b",
+          "text": "By email, no later than Thursday at five."
+        },
+        {
+          "id": "c",
+          "text": "By email, no later than Friday at five."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Listen for the submission method that comes after «vai» and the day that follows «até».",
+      "explain": "«Por e-mail, até sexta-feira às cinco da tarde» means by email, no later than Friday at five. The other options change the method or the day. Common mistake: focusing only on «formulário» and assuming it's handed in person."
+    },
+    {
+      "id": "s11",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "O aviso",
+          "pt": "The notice"
+        },
+        {
+          "target": "Ficou marcada para",
+          "pt": "Is scheduled for"
+        },
+        {
+          "target": "Enviar por e-mail",
+          "pt": "Send by email"
+        },
+        {
+          "target": "Só para confirmar",
+          "pt": "Just to confirm"
+        },
+        {
+          "target": "Fico no aguardo",
+          "pt": "I'll wait to hear back"
+        }
+      ],
+      "hint": "Match each expression with its meaning in English.",
+      "explain": "«O aviso» means 'the notice,' and «enviar por e-mail» means 'send by email.' «Só para confirmar» and «fico no aguardo» are used when verifying details by message."
+    },
+    {
+      "id": "s12",
+      "type": "choose",
+      "prompt": "Rafael wants to politely confirm the day and time of the deadline before sending the form. Which phrase does he use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "O prazo é sexta ou não? Responde."
+        },
+        {
+          "id": "b",
+          "text": "Só para confirmar: o prazo é sexta, às cinco?"
+        },
+        {
+          "id": "c",
+          "text": "Já enviei o formulário. Obrigado."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Choose the phrase that politely verifies the detail.",
+      "explain": "«Só para confirmar: o prazo é sexta, às cinco?» politely verifies the deadline. Option a sounds demanding, and option c doesn't ask anything. Common mistake: forgetting tone in short messages and sounding rushed."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Professora, não ficou claro se o formulário vai por e-mail. Pode explicar melhor? Fico no aguardo.",
+      "pt": "Professor, it wasn't clear whether the form goes by email. Can you explain better? I look forward to your reply.",
+      "hint": "Nasalize the final diphthong of «não» and pronounce «e-mail» as «imeiu».",
+      "explain": "«Não» ends in a nasal diphthong, «ão», which sounds like an 'ow' with air through the nose. In Brazil, «e-mail» is pronounced «imeiu»."
+    },
+    {
+      "id": "s14",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Review: notices, deadlines, and clarifications",
+      "body": "For deadlines: «até sexta» (no later than Friday), «às cinco», «antes do prazo» (before the deadline). «Prorrogaram o prazo» announces a change. «Não ficou claro», «pode explicar melhor?» and «só para confirmar» ask for clarification. «Fico no aguardo» closes by waiting for a reply."
+    }
+  ]
+}

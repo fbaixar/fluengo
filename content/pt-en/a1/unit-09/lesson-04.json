@@ -1,0 +1,314 @@
+{
+  "id": "pt-en-a1-u09-l04",
+  "unitId": "pt-en-a1-u09",
+  "order": 4,
+  "title": "Review · Downtown services",
+  "goal": "Find the library, understand the directions, and confirm the hours.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v046",
+      "target": "Onde fica?",
+      "pt": "Where is it?",
+      "example": "Onde fica a padaria?",
+      "examplePt": "Where is the bakery?"
+    },
+    {
+      "id": "pt-en-v054",
+      "target": "Vire à direita",
+      "pt": "Turn right",
+      "example": "Vire à direita na esquina.",
+      "examplePt": "Turn right at the corner."
+    },
+    {
+      "id": "pt-en-v057",
+      "target": "O semáforo",
+      "pt": "The traffic light",
+      "example": "Vire à esquerda no semáforo.",
+      "examplePt": "Turn left at the traffic light."
+    },
+    {
+      "id": "pt-en-v267",
+      "target": "A biblioteca",
+      "pt": "The library",
+      "example": "A biblioteca fica no centro comercial.",
+      "examplePt": "The library is in the shopping mall."
+    },
+    {
+      "id": "pt-en-v270",
+      "target": "O horário de funcionamento",
+      "pt": "Business hours",
+      "example": "Qual é o horário de funcionamento?",
+      "examplePt": "What are the business hours?"
+    },
+    {
+      "id": "pt-en-v274",
+      "target": "Pode repetir?",
+      "pt": "Could you repeat that?",
+      "example": "Pode repetir? Não entendi.",
+      "examplePt": "Could you repeat that? I didn't understand."
+    },
+    {
+      "id": "pt-en-v278",
+      "target": "Fica a duas quadras",
+      "pt": "It's two blocks away",
+      "example": "A biblioteca fica a duas quadras.",
+      "examplePt": "The library is two blocks away."
+    },
+    {
+      "id": "pt-en-v279",
+      "target": "Do outro lado da rua",
+      "pt": "Across the street",
+      "example": "O correio fica do outro lado da rua.",
+      "examplePt": "The post office is across the street."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Mateo",
+          "target": "Com licença, onde fica a biblioteca?",
+          "pt": "Excuse me, where is the library?"
+        },
+        {
+          "speaker": "Atendente",
+          "target": "Fica a duas quadras. Siga reto até o semáforo e vire à direita.",
+          "pt": "It's two blocks away. Go straight to the traffic light and turn right."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Pode repetir? Não entendi bem.",
+          "pt": "Could you repeat that? I didn't quite understand."
+        },
+        {
+          "speaker": "Atendente",
+          "target": "Claro! Siga reto até o semáforo, vire à direita. A biblioteca fica do outro lado da rua.",
+          "pt": "Sure! Go straight to the traffic light, then turn right. The library is across the street."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "E qual é o horário de funcionamento?",
+          "pt": "And what are the business hours?"
+        },
+        {
+          "speaker": "Atendente",
+          "target": "Abre às oito e fecha às seis. Hoje é domingo, então está fechada.",
+          "pt": "It opens at eight and closes at six. Today is Sunday, so it's closed."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Ah, obrigado! Volto amanhã.",
+          "pt": "Oh, thanks! I'll come back tomorrow."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Siga reto até o semáforo e vire à direita.",
+      "prompt": "What should the person do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Go straight to the traffic light and turn right."
+        },
+        {
+          "id": "b",
+          "text": "Go straight to the traffic light and turn left."
+        },
+        {
+          "id": "c",
+          "text": "Turn right and then go straight for two blocks."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen for the direction that follows «vire à».",
+      "explain": "«Vire à direita» means \"turn right\"; the audio first says «siga reto até o semáforo» and then «vire à direita»."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "The library is closed on Sundays. What did you understand?",
+      "options": [
+        {
+          "id": "a",
+          "text": "That it opens at eight on Sunday."
+        },
+        {
+          "id": "b",
+          "text": "That it closes at six on Sunday."
+        },
+        {
+          "id": "c",
+          "text": "That it doesn't open on Sunday."
+        }
+      ],
+      "answerId": "c",
+      "hint": "If it's closed on Sunday, it doesn't open that day.",
+      "explain": "«Está fechada» (as in «Hoje é domingo, então está fechada») means it doesn't open on Sunday; the other options are about opening or closing times."
+    },
+    {
+      "id": "s04",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Onde fica?",
+          "pt": "Where is it?"
+        },
+        {
+          "target": "Vire à direita",
+          "pt": "Turn right"
+        },
+        {
+          "target": "O semáforo",
+          "pt": "The traffic light"
+        },
+        {
+          "target": "Pode repetir?",
+          "pt": "Could you repeat that?"
+        },
+        {
+          "target": "Do outro lado da rua",
+          "pt": "Across the street"
+        }
+      ],
+      "hint": "Match each expression with its meaning.",
+      "explain": "«Onde fica?» means \"Where is it?\" and «do outro lado da rua» means \"across the street\"; review the directions."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Pode repetir?",
+      "pt": "Could you repeat that?",
+      "note": "Review: used when you didn't understand an instruction; it's usually paired with «mais devagar, por favor»."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "The library is across the street.",
+      "tokens": [
+        "outro",
+        "A",
+        "rua",
+        "fica",
+        "lado",
+        "biblioteca",
+        "do",
+        "da"
+      ],
+      "answers": [
+        [
+          "A",
+          "biblioteca",
+          "fica",
+          "do",
+          "outro",
+          "lado",
+          "da",
+          "rua"
+        ]
+      ],
+      "hint": "Start with «A biblioteca» and use «do outro lado da rua».",
+      "explain": "«A biblioteca fica do outro lado da rua» means \"the library is across the street\"; «do» and «da» are contractions of «de»."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Write in Portuguese: «What are the business hours?».",
+      "accepted": [
+        "Qual é o horário de funcionamento?",
+        "Qual o horário de funcionamento?",
+        "Qual é o horário de atendimento?",
+        "Qual o horário de atendimento?"
+      ],
+      "hint": "Use «qual é» + «o horário de funcionamento».",
+      "explain": "«Qual é o horário de funcionamento?» means \"What are the business hours?\" In Brazil, people also say «qual o horário…?» without «é»."
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "You didn't understand the directions. Which request is more polite?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fala rápido demais! Repete."
+        },
+        {
+          "id": "b",
+          "text": "Pode repetir mais devagar, por favor?"
+        },
+        {
+          "id": "c",
+          "text": "Não entendi nada. Tchau."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Look for the sentence with «por favor» and «mais devagar».",
+      "explain": "«Pode repetir mais devagar, por favor?» is polite and clear; the other options sound rude or end the conversation."
+    },
+    {
+      "id": "s09",
+      "type": "speak",
+      "target": "Com licença, onde fica a biblioteca? Pode repetir mais devagar, por favor?",
+      "pt": "Excuse me, where is the library? Could you repeat that more slowly, please?",
+      "hint": "Make the final a in «biblioteca» sound short and relaxed, and clearly pronounce the nasal sounds in «onde» and «com».",
+      "explain": "The final a in «biblioteca» is short and relaxed; «onde» and «com» have nasal vowels."
+    },
+    {
+      "id": "s10",
+      "type": "listen",
+      "target": "A biblioteca abre às oito e fecha às seis.",
+      "prompt": "When is the library open?",
+      "options": [
+        {
+          "id": "a",
+          "text": "From eight to six."
+        },
+        {
+          "id": "b",
+          "text": "From six to eight."
+        },
+        {
+          "id": "c",
+          "text": "Only in the morning."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen for the opening time and the closing time.",
+      "explain": "«Abre às oito e fecha às seis» means it opens at eight and closes at six; the other options reverse the times or limit it to the morning."
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Review: services, directions, and hours",
+      "body": "«Tem…?» asks whether there is a service, and «onde tem…?» asks where one is. «Dobre à direita na esquina», «vire à direita» and «siga reto» guide the route. «Abre às oito», «fecha às seis» and «está fechado» are about hours. «Pode repetir?» asks for help."
+    },
+    {
+      "id": "s12",
+      "type": "choose",
+      "prompt": "You ask about a clinic and the person replies: «Fica a duas quadras, do outro lado da rua». What does it mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "That it's two blocks away, across the street."
+        },
+        {
+          "id": "b",
+          "text": "That it's next to the square."
+        },
+        {
+          "id": "c",
+          "text": "That it's closed on Sundays."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Pay attention to the distance and to «do outro lado da rua».",
+      "explain": "«A duas quadras» means \"two blocks away\" and «do outro lado da rua» means \"across the street\"; the other options change the location or the hours."
+    }
+  ]
+}

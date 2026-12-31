@@ -1,0 +1,342 @@
+{
+  "id": "pt-en-a2-u15-l01",
+  "unitId": "pt-en-a2-u15",
+  "order": 1,
+  "title": "Changes to the trip",
+  "goal": "Understand a change in schedule and price for a trip and name the additional costs.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v837",
+      "target": "A passagem",
+      "pt": "The ticket",
+      "example": "Comprei a passagem de avião ontem.",
+      "examplePt": "I bought the plane ticket yesterday."
+    },
+    {
+      "id": "pt-en-v838",
+      "target": "O horário mudou",
+      "pt": "The schedule changed",
+      "example": "Atenção: o horário do voo mudou para as dezoito horas.",
+      "examplePt": "Attention: the flight's schedule changed to 6 p.m."
+    },
+    {
+      "id": "pt-en-v839",
+      "target": "A diária do hotel",
+      "pt": "The hotel's nightly rate",
+      "example": "A diária do hotel subiu sessenta reais.",
+      "examplePt": "The hotel's nightly rate went up sixty reais."
+    },
+    {
+      "id": "pt-en-v840",
+      "target": "A taxa de remarcação",
+      "pt": "The date change fee",
+      "example": "A taxa de remarcação é de cem reais.",
+      "examplePt": "The date change fee is one hundred reais."
+    },
+    {
+      "id": "pt-en-v841",
+      "target": "O reembolso",
+      "pt": "The refund",
+      "example": "Se cancelar agora, o reembolso demora cinco dias úteis.",
+      "examplePt": "If you cancel now, the refund takes five business days."
+    },
+    {
+      "id": "pt-en-v842",
+      "target": "Estourar o orçamento",
+      "pt": "Going over budget",
+      "example": "Com a nova diária, vamos estourar o orçamento.",
+      "examplePt": "With the new nightly rate, we're going to go over budget."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "A passagem",
+      "pt": "The ticket",
+      "note": "«Passagem» means ticket, whether for a plane or a bus."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "O horário mudou",
+      "pt": "The schedule changed",
+      "note": "«Mudou» means changed; «voo» means flight. «As dezoito horas» means 6:00 p.m."
+    },
+    {
+      "id": "s03",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Sofia",
+          "target": "Tiago, olha esse e-mail da companhia aérea. O horário do voo mudou para as dezoito horas.",
+          "pt": "Tiago, look at this email from the airline. The flight's schedule changed to 6 p.m."
+        },
+        {
+          "speaker": "Tiago",
+          "target": "Nossa! A gente ia sair de casa às oito da manhã. Agora o voo chega bem mais tarde.",
+          "pt": "Oops! We were going to leave the house at 8 in the morning. Now the flight arrives much later."
+        },
+        {
+          "speaker": "Sofia",
+          "target": "Pois é. O preço da passagem continua o mesmo, mas a conexão em Brasília mudou também.",
+          "pt": "Right. The ticket price stays the same, but the connection in Brasília changed too."
+        },
+        {
+          "speaker": "Tiago",
+          "target": "E o hotel? A diária do hotel subiu?",
+          "pt": "And the hotel? Did the nightly rate go up?"
+        },
+        {
+          "speaker": "Sofia",
+          "target": "Subiu sessenta reais. Com isso, vamos estourar o orçamento da viagem.",
+          "pt": "It went up sixty reais. With that, we're going to go over the trip budget."
+        },
+        {
+          "speaker": "Tiago",
+          "target": "Quanto custa a taxa de remarcação se a gente mudar a data?",
+          "pt": "How much does the date change fee cost if we change the date?"
+        },
+        {
+          "speaker": "Sofia",
+          "target": "Cem reais por pessoa. E se cancelar, o reembolso demora cinco dias úteis.",
+          "pt": "One hundred reais per person. And if we cancel, the refund takes five business days."
+        },
+        {
+          "speaker": "Tiago",
+          "target": "Melhor ligar para a agência e remarcar para o dia seguinte. Assim a gente aproveita o hotel.",
+          "pt": "Better to call the agency and reschedule for the next day. That way we still make use of the hotel."
+        },
+        {
+          "speaker": "Sofia",
+          "target": "Vou ligar agora. Eles podem remarcar sem taxa se o voo mudou de horário?",
+          "pt": "I'm going to call now. Can they reschedule without an additional charge if the flight changed times?"
+        },
+        {
+          "speaker": "Tiago",
+          "target": "Boa pergunta. Pede para explicar isso na mensagem também.",
+          "pt": "Good question. Ask them to explain that in the message too."
+        },
+        {
+          "speaker": "Sofia",
+          "target": "Combinado. Já ligo.",
+          "pt": "Agreed. I'm calling right now."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "type": "listen",
+      "target": "O horário do voo mudou para as dezoito horas e a diária do hotel subiu sessenta reais.",
+      "prompt": "What changes does the person mention?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The flight's schedule changed and the hotel rate went up."
+        },
+        {
+          "id": "b",
+          "text": "The flight date changed and the hotel rate went down."
+        },
+        {
+          "id": "c",
+          "text": "The airport changed and the date change fee went up."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen to the new flight time and how much the hotel rate went up.",
+      "explain": "«O horário do voo mudou» means the flight schedule changed, and «a diária subiu sessenta reais» means the rate went up sixty reais. The speaker doesn't mention a change of date, a price decrease, or the airport."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "A diária do hotel",
+      "pt": "The hotel's nightly rate",
+      "note": "«Diária» is the nightly or daily rate; «subiu» means went up."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "A taxa de remarcação",
+      "pt": "The date change fee",
+      "note": "«Taxa» is an extra fee or charge; «remarcação» is the date change."
+    },
+    {
+      "id": "s07",
+      "type": "choose",
+      "prompt": "The airline changed your flight's schedule. You want to know how much it costs to change the date. What do you ask?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Qual é o prazo para entregar a proposta?"
+        },
+        {
+          "id": "b",
+          "text": "Quanto custa a taxa de remarcação?"
+        },
+        {
+          "id": "c",
+          "text": "Quando chega o reembolso?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Find the question about the cost of changing the date.",
+      "explain": "«Quanto custa a taxa de remarcação?» asks the cost of changing the date; the first is about a delivery deadline and the third is about the refund."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "O reembolso",
+      "pt": "The refund",
+      "note": "«Reembolso» means refund; «dias úteis» means business days."
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "Estourar o orçamento",
+      "pt": "Going over budget",
+      "note": "«Estourar o orçamento» means going over budget, spending more than planned."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "The hotel's nightly rate went up sixty reais.",
+      "tokens": [
+        "subiu",
+        "hotel",
+        "A",
+        "reais",
+        "diária",
+        "sessenta",
+        "do"
+      ],
+      "answers": [
+        [
+          "A",
+          "diária",
+          "do",
+          "hotel",
+          "subiu",
+          "sessenta",
+          "reais"
+        ]
+      ],
+      "hint": "Start with «A diária do hotel» and end with the amount.",
+      "explain": "«A diária do hotel subiu sessenta reais» means the hotel's nightly rate went up sixty reais; «subiu» means went up."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "Write in Portuguese: “With the new nightly rate, we're going to go over budget.”",
+      "accepted": [
+        "Com a nova diária, vamos estourar o orçamento.",
+        "Com a nova diária, a gente vai estourar o orçamento.",
+        "Com a nova diária, vamos estourar o orçamento da viagem.",
+        "Com a nova diária, nós vamos estourar o orçamento.",
+        "Com a nova diária, vamos passar do orçamento.",
+        "Com a diária nova, vamos estourar o orçamento.",
+        "Com a diária nova, vamos passar do orçamento.",
+        "Com a nova tarifa, vamos estourar o orçamento.",
+        "Com a nova tarifa, vamos passar do orçamento.",
+        "Com a tarifa nova, vamos estourar o orçamento.",
+        "Com a tarifa nova, vamos passar do orçamento.",
+        "Com a diária nova, a gente vai estourar o orçamento.",
+        "Com a nova tarifa, a gente vai estourar o orçamento.",
+        "Com a tarifa nova, a gente vai estourar o orçamento.",
+        "Com a diária nova, vamos estourar o orçamento da viagem.",
+        "Com a nova tarifa, vamos estourar o orçamento da viagem.",
+        "Com a tarifa nova, vamos estourar o orçamento da viagem.",
+        "Com a nova diária, nós vamos passar do orçamento.",
+        "Com a diária nova, nós vamos estourar o orçamento.",
+        "Com a diária nova, nós vamos passar do orçamento.",
+        "Com a nova tarifa, nós vamos estourar o orçamento.",
+        "Com a nova tarifa, nós vamos passar do orçamento.",
+        "Com a tarifa nova, nós vamos estourar o orçamento.",
+        "Com a tarifa nova, nós vamos passar do orçamento.",
+        "Com a nova diária, a gente vai passar do orçamento.",
+        "Com a diária nova, a gente vai passar do orçamento.",
+        "Com a nova tarifa, a gente vai passar do orçamento.",
+        "Com a tarifa nova, a gente vai passar do orçamento.",
+        "Com a nova diária, vamos passar do orçamento da viagem.",
+        "Com a nova diária, a gente vai estourar o orçamento da viagem.",
+        "Com a nova diária, a gente vai passar do orçamento da viagem.",
+        "Com a nova diária, nós vamos estourar o orçamento da viagem.",
+        "Com a nova diária, nós vamos passar do orçamento da viagem.",
+        "Com a diária nova, vamos passar do orçamento da viagem.",
+        "Com a diária nova, a gente vai estourar o orçamento da viagem.",
+        "Com a diária nova, a gente vai passar do orçamento da viagem.",
+        "Com a diária nova, nós vamos estourar o orçamento da viagem.",
+        "Com a diária nova, nós vamos passar do orçamento da viagem.",
+        "Com a nova tarifa, vamos passar do orçamento da viagem.",
+        "Com a nova tarifa, a gente vai estourar o orçamento da viagem.",
+        "Com a nova tarifa, a gente vai passar do orçamento da viagem.",
+        "Com a nova tarifa, nós vamos estourar o orçamento da viagem.",
+        "Com a nova tarifa, nós vamos passar do orçamento da viagem.",
+        "Com a tarifa nova, vamos passar do orçamento da viagem.",
+        "Com a tarifa nova, a gente vai estourar o orçamento da viagem.",
+        "Com a tarifa nova, a gente vai passar do orçamento da viagem.",
+        "Com a tarifa nova, nós vamos estourar o orçamento da viagem.",
+        "Com a tarifa nova, nós vamos passar do orçamento da viagem.",
+        "Vamos estourar o orçamento com a nova diária.",
+        "A gente vai estourar o orçamento com a nova diária.",
+        "Nós vamos estourar o orçamento com a nova diária.",
+        "Vamos passar do orçamento com a nova diária.",
+        "A gente vai passar do orçamento com a nova diária.",
+        "Nós vamos passar do orçamento com a nova diária.",
+        "Vamos estourar o orçamento com a nova tarifa.",
+        "A gente vai estourar o orçamento com a nova tarifa.",
+        "Nós vamos estourar o orçamento com a nova tarifa.",
+        "Vamos passar do orçamento com a nova tarifa.",
+        "A gente vai passar do orçamento com a nova tarifa.",
+        "Nós vamos passar do orçamento com a nova tarifa."
+      ],
+      "hint": "Use «com a nova diária» + «vamos estourar o orçamento».",
+      "explain": "«Estourar o orçamento» means going over budget; «diária» is the nightly rate. «A gente vai estourar» is another natural way to say it in Brazil."
+    },
+    {
+      "id": "s12",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "A passagem",
+          "pt": "The ticket"
+        },
+        {
+          "target": "O horário mudou",
+          "pt": "The schedule changed"
+        },
+        {
+          "target": "A diária do hotel",
+          "pt": "The hotel's nightly rate"
+        },
+        {
+          "target": "A taxa de remarcação",
+          "pt": "The date change fee"
+        },
+        {
+          "target": "O reembolso",
+          "pt": "The refund"
+        }
+      ],
+      "hint": "Match each expression with its meaning in English.",
+      "explain": "«A diária do hotel» is the hotel's nightly rate and «a taxa de remarcação» is the date change fee; «o reembolso» is the refund."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "«Passagem», «diária» and «orçamento»",
+      "body": "«Passagem» is the plane or bus ticket. «Diária» is a hotel's nightly rate. «Taxa» is an extra fee, like the «taxa de remarcação». «Estourar o orçamento» means going over budget; «reembolso» is the money you get back."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Atenção: o horário do voo mudou para as dezoito horas e a diária do hotel subiu sessenta reais. Vamos estourar o orçamento.",
+      "pt": "Attention: the flight's schedule changed to 6 p.m. and the hotel rate went up sixty reais. We're going to go over budget.",
+      "hint": "The final o of «dezoito» and «orçamento» sounds like u; the ç in «orçamento» sounds like s.",
+      "explain": "The final o of «dezoito» and «orçamento» sounds like u; the ç in «orçamento» sounds like s."
+    }
+  ]
+}

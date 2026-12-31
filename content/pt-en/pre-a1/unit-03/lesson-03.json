@@ -1,0 +1,250 @@
+{
+  "id": "pt-en-pre-a1-u03-l03",
+  "unitId": "pt-en-pre-a1-u03",
+  "order": 3,
+  "title": "On the bus",
+  "goal": "Take the bus, ask which line it is, and count from one to four.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v060",
+      "target": "O ônibus",
+      "pt": "The bus",
+      "example": "O ônibus está no ponto.",
+      "examplePt": "The bus is at the bus stop."
+    },
+    {
+      "id": "pt-en-v061",
+      "target": "O ponto",
+      "pt": "The bus stop",
+      "example": "O ponto fica perto da padaria.",
+      "examplePt": "The bus stop is near the bakery."
+    },
+    {
+      "id": "pt-en-v062",
+      "target": "Que linha é?",
+      "pt": "Which line is it?",
+      "example": "Que linha é?",
+      "examplePt": "Which line is it?"
+    },
+    {
+      "id": "pt-en-v063",
+      "target": "Pode me avisar?",
+      "pt": "Can you let me know?",
+      "example": "Pode me avisar?",
+      "examplePt": "Can you let me know?"
+    },
+    {
+      "id": "pt-en-v064",
+      "target": "Um",
+      "pt": "One",
+      "example": "Um ônibus está no ponto.",
+      "examplePt": "A bus is at the bus stop."
+    },
+    {
+      "id": "pt-en-v065",
+      "target": "Dois",
+      "pt": "Two",
+      "example": "Dois ônibus.",
+      "examplePt": "Two buses."
+    },
+    {
+      "id": "pt-en-v066",
+      "target": "Três",
+      "pt": "Three",
+      "example": "É a linha três.",
+      "examplePt": "It's line three."
+    },
+    {
+      "id": "pt-en-v067",
+      "target": "Quatro",
+      "pt": "Four",
+      "example": "Quatro ônibus.",
+      "examplePt": "Four buses."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "O ônibus",
+      "pt": "The bus",
+      "note": "«Ônibus» has the same form in the singular and plural: o ônibus, os ônibus."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "O ponto",
+      "pt": "The bus stop",
+      "note": "«Parada» is also used in Portuguese and looks similar to the Spanish word; in many regions of Brazil, «o ponto» is more common. The phrase is «ponto de ônibus», with «de»: o ponto de ônibus."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "Que linha é?",
+      "pt": "Which line is it?"
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "Um",
+      "pt": "One",
+      "note": "Before a feminine word, say «uma»: uma linha."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Dois",
+      "pt": "Two",
+      "note": "Before a feminine word, say «duas»: duas linhas."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Três",
+      "pt": "Three"
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "Quatro",
+      "pt": "Four"
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "Pode me avisar?",
+      "pt": "Can you let me know?"
+    },
+    {
+      "id": "s09",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "The «nh» in «linha» and the «s» in «avisar»",
+      "body": "In «linha», nh sounds like the ny in “canyon.” In «avisar», the s between vowels sounds like the z in “zoo,” like a bee buzzing (zzz)."
+    },
+    {
+      "id": "s10",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Mateo",
+          "target": "Com licença, onde fica o ponto de ônibus?",
+          "pt": "Excuse me, where is the bus stop?"
+        },
+        {
+          "speaker": "Rosa",
+          "target": "Fica perto da padaria.",
+          "pt": "It's near the bakery."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Que linha é?",
+          "pt": "Which line is it?"
+        },
+        {
+          "speaker": "Rosa",
+          "target": "É a linha três.",
+          "pt": "It's line three."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Pode me avisar?",
+          "pt": "Can you let me know?"
+        },
+        {
+          "speaker": "Rosa",
+          "target": "Tudo bem.",
+          "pt": "All right."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Obrigado!",
+          "pt": "Thank you!"
+        },
+        {
+          "speaker": "Rosa",
+          "target": "De nada!",
+          "pt": "You're welcome!"
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "type": "listen",
+      "target": "É a linha três.",
+      "prompt": "Which line is it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Line 3"
+        },
+        {
+          "id": "b",
+          "text": "Line 2"
+        },
+        {
+          "id": "c",
+          "text": "Line 4"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen for the number after «linha».",
+      "explain": "«É a linha três» means it's line three."
+    },
+    {
+      "id": "s12",
+      "type": "choose",
+      "prompt": "You're at the bus stop and want to know which bus line it is. What do you ask?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pode me avisar?"
+        },
+        {
+          "id": "b",
+          "text": "Que linha é?"
+        },
+        {
+          "id": "c",
+          "text": "Onde fica o ponto?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Focus on what you want to know: the bus number.",
+      "explain": "«Que linha é?» asks which bus line it is."
+    },
+    {
+      "id": "s13",
+      "type": "order",
+      "pt": "The bus is at the bus stop.",
+      "tokens": [
+        "no",
+        "está",
+        "O",
+        "ponto",
+        "ônibus"
+      ],
+      "answers": [
+        [
+          "O",
+          "ônibus",
+          "está",
+          "no",
+          "ponto"
+        ]
+      ],
+      "hint": "Start with the article and the word for bus; the location uses «no».",
+      "explain": "«No» = em + o: no ponto."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Que linha é? Pode me avisar?",
+      "pt": "Which line is it? Can you let me know?",
+      "hint": "Make the nh in «linha» sound like the ny in “canyon,” and voice the s in «avisar» like a bee buzzing.",
+      "explain": "In «linha», nh sounds like the ny in “canyon”; in «avisar», the s between vowels sounds like the z in “zoo” (zzz)."
+    }
+  ]
+}

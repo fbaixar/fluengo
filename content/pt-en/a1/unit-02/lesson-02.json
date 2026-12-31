@@ -1,0 +1,244 @@
+{
+  "id": "pt-en-a1-u02-l02",
+  "unitId": "pt-en-a1-u02",
+  "order": 2,
+  "title": "At the supermarket",
+  "goal": "Shop at the supermarket and use «tem» to say that something is available.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v122",
+      "target": "Tem leite?",
+      "pt": "Is there any milk?",
+      "example": "Com licença, tem leite?",
+      "examplePt": "Excuse me, is there any milk?"
+    },
+    {
+      "id": "pt-en-v123",
+      "target": "Não tem",
+      "pt": "There isn't any",
+      "example": "Não tem leite.",
+      "examplePt": "There isn't any milk."
+    },
+    {
+      "id": "pt-en-v124",
+      "target": "Só tem integral",
+      "pt": "There's only whole milk",
+      "example": "Não tem desnatado. Só tem integral.",
+      "examplePt": "There's no skim milk. There's only whole milk."
+    },
+    {
+      "id": "pt-en-v125",
+      "target": "Tem bastante",
+      "pt": "There's plenty",
+      "example": "Tem bastante leite.",
+      "examplePt": "There's plenty of milk."
+    },
+    {
+      "id": "pt-en-v126",
+      "target": "Falta pão?",
+      "pt": "Are we out of bread?",
+      "example": "Falta pão na cozinha.",
+      "examplePt": "We're out of bread in the kitchen."
+    },
+    {
+      "id": "pt-en-v127",
+      "target": "O corredor",
+      "pt": "The aisle",
+      "example": "O leite fica no corredor.",
+      "examplePt": "The milk is in the aisle."
+    },
+    {
+      "id": "pt-en-v128",
+      "target": "A prateleira",
+      "pt": "The shelf",
+      "example": "O leite está na prateleira.",
+      "examplePt": "The milk is on the shelf."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Tem leite?",
+      "pt": "Is there any milk?"
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Não tem",
+      "pt": "There isn't any"
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "Só tem integral",
+      "pt": "There's only whole milk",
+      "note": "«O leite» is masculine in Portuguese. «Desnatado» means skim (nonfat); «integral» means whole."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "At the supermarket, you want to know whether there's any milk. What do you ask?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Está leite?"
+        },
+        {
+          "id": "b",
+          "text": "Tem leite?"
+        },
+        {
+          "id": "c",
+          "text": "É leite?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Think about the verb we use to say that something exists.",
+      "explain": "«Tem leite?» asks whether there's any milk."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Tem bastante",
+      "pt": "There's plenty"
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Falta pão?",
+      "pt": "Are we out of bread?"
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "«Tem» = there is / there are",
+      "body": "At the supermarket, «tem» means «there is» or «there are»: Tem leite? Não tem. Tem bastante. «Falta pão?» asks whether we're out of bread. «Só» means «only»: Só tem integral."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "O corredor",
+      "pt": "The aisle"
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "A prateleira",
+      "pt": "The shelf"
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "The nasal sound in «tem» and the stress in «prateleira»",
+      "body": "In «tem», the vowel is nasal: the air flows through your nose. In «prateleira», the stressed syllable is «lei»; the r is pronounced with a single tap of the tongue."
+    },
+    {
+      "id": "s11",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Mateo",
+          "target": "Com licença, tem leite desnatado?",
+          "pt": "Excuse me, is there any skim milk?"
+        },
+        {
+          "speaker": "Bia",
+          "target": "Não tem. Só tem integral.",
+          "pt": "No, there isn't. There's only whole milk."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Pode ser o integral. Tem bastante?",
+          "pt": "Whole milk is fine. Is there plenty?"
+        },
+        {
+          "speaker": "Bia",
+          "target": "Tem bastante. Fica no corredor, na prateleira.",
+          "pt": "There's plenty. It's on the shelf in the aisle."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "E pão, tem?",
+          "pt": "And bread, is there any?"
+        },
+        {
+          "speaker": "Bia",
+          "target": "Tem bastante pão.",
+          "pt": "There's plenty of bread."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Obrigado!",
+          "pt": "Thanks!"
+        },
+        {
+          "speaker": "Bia",
+          "target": "De nada!",
+          "pt": "You're welcome!"
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "type": "listen",
+      "target": "Tem leite desnatado? Não tem. Só tem integral.",
+      "prompt": "What's going on with the milk?",
+      "options": [
+        {
+          "id": "a",
+          "text": "There's a lot of skim milk"
+        },
+        {
+          "id": "b",
+          "text": "We're out of bread"
+        },
+        {
+          "id": "c",
+          "text": "There's no skim milk; there's only whole milk"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Listen for «desnatado» and «só tem».",
+      "explain": "«Não tem» means «there isn't»; «só tem integral» means «there's only whole milk»."
+    },
+    {
+      "id": "s13",
+      "type": "order",
+      "pt": "There isn't any milk.",
+      "tokens": [
+        "leite",
+        "tem",
+        "Não",
+        "Leite",
+        "não"
+      ],
+      "answers": [
+        [
+          "Não",
+          "tem",
+          "leite"
+        ],
+        [
+          "Leite",
+          "não",
+          "tem"
+        ]
+      ],
+      "hint": "You can start with «Não» or «Leite».",
+      "explain": "«Não tem leite» means «there isn't any milk»."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Tem bastante leite?",
+      "pt": "Is there plenty of milk?",
+      "hint": "Nasalize the vowel in «tem» and stress «bastante» on «tan».",
+      "explain": "«Tem bastante» means «there's plenty»; in «tem», the vowel is nasal."
+    }
+  ]
+}

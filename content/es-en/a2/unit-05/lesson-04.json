@@ -1,0 +1,406 @@
+{
+  "id": "es-en-a2-u05-l04",
+  "unitId": "es-en-a2-u05",
+  "order": 4,
+  "title": "Review · Team Lunch in Cali",
+  "goal": "Plan a lunch around dietary restrictions, suggest substitutions, and reschedule the time.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-en-v319",
+      "target": "los ingredientes",
+      "pt": "the ingredients",
+      "example": "¿Me dice los ingredientes de la sopa?",
+      "examplePt": "Can you tell me what’s in the soup?"
+    },
+    {
+      "id": "es-en-v322",
+      "target": "el maní",
+      "pt": "the peanuts",
+      "example": "La salsa tiene maní.",
+      "examplePt": "The dressing has peanuts."
+    },
+    {
+      "id": "es-en-v323",
+      "target": "la lactosa",
+      "pt": "the lactose",
+      "example": "El queso tiene lactosa.",
+      "examplePt": "The cheese has lactose."
+    },
+    {
+      "id": "es-en-v329",
+      "target": "por separado",
+      "pt": "on the side",
+      "example": "¿Me trae la salsa por separado?",
+      "examplePt": "Can you bring me the dressing on the side?"
+    },
+    {
+      "id": "es-en-v331",
+      "target": "el corrientazo",
+      "pt": "the Colombian lunch special",
+      "example": "Pedí un corrientazo para el almuerzo.",
+      "examplePt": "I ordered a corrientazo for lunch."
+    },
+    {
+      "id": "es-en-v332",
+      "target": "la porción",
+      "pt": "the serving",
+      "example": "La porción de arroz es pequeña.",
+      "examplePt": "The serving of rice is small."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Natalia",
+          "target": "Buenas tardes. Quiero reservar un almuerzo para seis personas el viernes a la una.",
+          "pt": "Good afternoon. I’d like to reserve lunch for six people on Friday at one."
+        },
+        {
+          "speaker": "Camilo",
+          "target": "Claro. ¿Alguna preferencia o restricción?",
+          "pt": "Of course. Any preferences or dietary restrictions?"
+        },
+        {
+          "speaker": "Natalia",
+          "target": "Una persona tiene alergia al maní y otra no tolera la lactosa. ¿Qué platos tienen?",
+          "pt": "One person has a peanut allergy, and another can’t tolerate lactose. What dishes do you have?"
+        },
+        {
+          "speaker": "Camilo",
+          "target": "El corrientazo incluye sopa, arroz, pollo, ensalada y jugo. La sopa no lleva maní ni lactosa.",
+          "pt": "The corrientazo comes with soup, rice, chicken, salad, and juice. The soup has no peanuts or lactose."
+        },
+        {
+          "speaker": "Natalia",
+          "target": "¿Y el postre?",
+          "pt": "What about dessert?"
+        },
+        {
+          "speaker": "Camilo",
+          "target": "El postre lleva lactosa, pero se lo podemos cambiar por fruta.",
+          "pt": "The dessert has lactose, but we can replace it with fruit."
+        },
+        {
+          "speaker": "Natalia",
+          "target": "Perfecto. ¿El aderezo de la ensalada va por separado?",
+          "pt": "Perfect. Does the salad dressing come on the side?"
+        },
+        {
+          "speaker": "Camilo",
+          "target": "Sí, lo entregamos por separado y sin maní.",
+          "pt": "Yes, we serve it on the side and without peanuts."
+        },
+        {
+          "speaker": "Natalia",
+          "target": "Muy bien. Entonces reservo para el viernes a la una.",
+          "pt": "Great. Then I’ll reserve for Friday at one."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "los ingredientes",
+          "pt": "the ingredients"
+        },
+        {
+          "target": "el maní",
+          "pt": "the peanuts"
+        },
+        {
+          "target": "la lactosa",
+          "pt": "the lactose"
+        },
+        {
+          "target": "por separado",
+          "pt": "on the side"
+        },
+        {
+          "target": "el corrientazo",
+          "pt": "the lunch special"
+        }
+      ],
+      "hint": "Think about the dietary restrictions and the dishes discussed in the conversation.",
+      "explain": "Los ingredientes, el maní, la lactosa, por separado and el corrientazo come up in the reservation and the solutions for the dietary restrictions."
+    },
+    {
+      "id": "s03",
+      "type": "listen",
+      "target": "El corrientazo incluye sopa, arroz, pollo, ensalada y jugo. La sopa no lleva maní ni lactosa. El aderezo va por separado y el postre se puede cambiar por fruta.",
+      "prompt": "What are the restrictions, and what solutions does the restaurant offer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No peanuts or lactose; soup without either, dressing on the side, and fruit instead of dessert"
+        },
+        {
+          "id": "b",
+          "text": "No peanuts or lactose; soup with peanuts, dressing on the side, and fruit instead of dessert"
+        },
+        {
+          "id": "c",
+          "text": "No lactose; soup without lactose, dressing mixed in, and regular dessert"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen for which ingredients come after no lleva, how the dressing is served, and what dessert can be replaced with.",
+      "explain": "La sopa no lleva maní ni lactosa covers both restrictions; el aderezo va por separado y el postre se puede cambiar por fruta complete the solutions. Option B still has peanuts, and C overlooks the peanut allergy and keeps the dessert."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "You want to confirm whether you can have fruit instead of dessert. Which question sounds natural?",
+      "options": [
+        {
+          "id": "a",
+          "text": "¿Me puede dar postre en vez de la fruta?"
+        },
+        {
+          "id": "b",
+          "text": "¿Me da el postre por separado y sin fruta?"
+        },
+        {
+          "id": "c",
+          "text": "¿Me puede dar fruta en vez del postre?"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Think about what you want to get and what you want to pass on.",
+      "explain": "En vez del postre indicates what’s being replaced; fruta is what takes its place. Option A reverses the substitution, and B only asks for dessert on the side without swapping anything."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "The soup has no peanuts or lactose, and the dressing is served on the side.",
+      "tokens": [
+        "lactosa",
+        "por",
+        "sopa",
+        "va",
+        "lleva",
+        "y",
+        "maní",
+        "separado",
+        "la",
+        "aderezo",
+        "no",
+        "ni",
+        "el"
+      ],
+      "answers": [
+        [
+          "la",
+          "sopa",
+          "no",
+          "lleva",
+          "maní",
+          "ni",
+          "lactosa",
+          "y",
+          "el",
+          "aderezo",
+          "va",
+          "por",
+          "separado"
+        ],
+        [
+          "el",
+          "aderezo",
+          "va",
+          "por",
+          "separado",
+          "y",
+          "la",
+          "sopa",
+          "no",
+          "lleva",
+          "maní",
+          "ni",
+          "lactosa"
+        ],
+        [
+          "la",
+          "sopa",
+          "no",
+          "lleva",
+          "lactosa",
+          "ni",
+          "maní",
+          "y",
+          "el",
+          "aderezo",
+          "va",
+          "por",
+          "separado"
+        ],
+        [
+          "el",
+          "aderezo",
+          "va",
+          "por",
+          "separado",
+          "y",
+          "la",
+          "sopa",
+          "no",
+          "lleva",
+          "lactosa",
+          "ni",
+          "maní"
+        ]
+      ],
+      "hint": "Use no lleva maní ni lactosa and say that el aderezo va por separado.",
+      "explain": "No lleva maní ni lactosa means neither ingredient is in the soup. Por separado means the dressing is served on the side."
+    },
+    {
+      "id": "s06",
+      "type": "type",
+      "pt": "I’m allergic to peanuts. Can the dish be made without them?",
+      "accepted": [
+        "Tengo alergia al maní. ¿El plato se puede preparar sin maní?",
+        "Tengo alergia al maní. ¿El plato puede prepararse sin maní?",
+        "Tengo alergia al maní. ¿Me lo puede preparar sin maní?",
+        "Tengo alergia al maní. ¿Se puede preparar el plato sin maní?",
+        "Tengo alergia al maní. ¿El plato se puede preparar sin él?",
+        "Tengo alergia al maní. ¿El plato puede prepararse sin él?",
+        "Tengo alergia al maní. ¿Me lo puede preparar sin él?",
+        "Tengo alergia al maní. ¿Se puede preparar el plato sin él?",
+        "Tengo alergia al maní. ¿Puede preparármelo sin maní?",
+        "Tengo alergia al maní. ¿Puede preparármelo sin él?",
+        "Tengo alergia al maní. ¿Me puede preparar el plato sin maní?",
+        "Tengo alergia al maní. ¿Me puede preparar el plato sin él?",
+        "Tengo alergia al maní. ¿Puede prepararme el plato sin maní?",
+        "Tengo alergia al maní. ¿Puede prepararme el plato sin él?",
+        "Tengo alergia al maní. ¿Puede prepararse el plato sin maní?",
+        "Tengo alergia al maní. ¿Puede prepararse el plato sin él?",
+        "Soy alérgico al maní. ¿El plato se puede preparar sin maní?",
+        "Soy alérgico al maní. ¿El plato puede prepararse sin maní?",
+        "Soy alérgico al maní. ¿Me lo puede preparar sin maní?",
+        "Soy alérgico al maní. ¿Se puede preparar el plato sin maní?",
+        "Soy alérgico al maní. ¿El plato se puede preparar sin él?",
+        "Soy alérgico al maní. ¿El plato puede prepararse sin él?",
+        "Soy alérgico al maní. ¿Me lo puede preparar sin él?",
+        "Soy alérgico al maní. ¿Se puede preparar el plato sin él?",
+        "Soy alérgico al maní. ¿Puede preparármelo sin maní?",
+        "Soy alérgico al maní. ¿Puede preparármelo sin él?",
+        "Soy alérgico al maní. ¿Me puede preparar el plato sin maní?",
+        "Soy alérgico al maní. ¿Me puede preparar el plato sin él?",
+        "Soy alérgico al maní. ¿Puede prepararme el plato sin maní?",
+        "Soy alérgico al maní. ¿Puede prepararme el plato sin él?",
+        "Soy alérgico al maní. ¿Puede prepararse el plato sin maní?",
+        "Soy alérgico al maní. ¿Puede prepararse el plato sin él?",
+        "Soy alérgica al maní. ¿El plato se puede preparar sin maní?",
+        "Soy alérgica al maní. ¿El plato puede prepararse sin maní?",
+        "Soy alérgica al maní. ¿Me lo puede preparar sin maní?",
+        "Soy alérgica al maní. ¿Se puede preparar el plato sin maní?",
+        "Soy alérgica al maní. ¿El plato se puede preparar sin él?",
+        "Soy alérgica al maní. ¿El plato puede prepararse sin él?",
+        "Soy alérgica al maní. ¿Me lo puede preparar sin él?",
+        "Soy alérgica al maní. ¿Se puede preparar el plato sin él?",
+        "Soy alérgica al maní. ¿Puede preparármelo sin maní?",
+        "Soy alérgica al maní. ¿Puede preparármelo sin él?",
+        "Soy alérgica al maní. ¿Me puede preparar el plato sin maní?",
+        "Soy alérgica al maní. ¿Me puede preparar el plato sin él?",
+        "Soy alérgica al maní. ¿Puede prepararme el plato sin maní?",
+        "Soy alérgica al maní. ¿Puede prepararme el plato sin él?",
+        "Soy alérgica al maní. ¿Puede prepararse el plato sin maní?",
+        "Soy alérgica al maní. ¿Puede prepararse el plato sin él?"
+      ],
+      "hint": "Say tengo alergia al maní and ask the question with se puede preparar sin...?",
+      "explain": "Tengo alergia al maní lets them know about the allergy; ¿El plato se puede preparar sin maní? asks whether the dish can be modified. With pronouns, ¿Me lo puede preparar sin maní? and ¿Puede preparármelo sin maní? are also natural."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Asking to leave out ingredients and make a substitution",
+      "body": "To leave out ingredients, say sin maní ni lactosa. With a negated verb, say no lleva ni maní ni lactosa. To suggest a substitution, use cambiar... por... or en vez de: ¿Me lo puede cambiar por fruta? / ¿Me puede dar fruta en vez del postre?"
+    },
+    {
+      "id": "s08",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Natalia",
+          "target": "Hola, Camilo. Se me complicó la reunión del viernes. ¿Lo pasamos para el jueves a la una y media?",
+          "pt": "Hi, Camilo. Friday’s meeting isn’t going to work for me. Can we move it to Thursday at one thirty?"
+        },
+        {
+          "speaker": "Camilo",
+          "target": "Claro, sin problema. El jueves a la una y media los esperamos.",
+          "pt": "Of course, no problem. We’ll be expecting you Thursday at one thirty."
+        },
+        {
+          "speaker": "Natalia",
+          "target": "Gracias. Somos seis personas y mantenemos las dos restricciones: sin maní y sin lactosa.",
+          "pt": "Thanks. There are six of us, and we still have the same two restrictions: no peanuts and no lactose."
+        },
+        {
+          "speaker": "Camilo",
+          "target": "Perfecto. Anotado.",
+          "pt": "Perfect. I’ve got it down."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Hola, Camilo. Se me complicó la reunión del viernes. ¿Lo pasamos para el jueves a la una y media? Somos seis personas y mantenemos las dos restricciones: sin maní y sin lactosa.",
+      "prompt": "When does Natalia suggest moving the lunch to, and which restrictions still apply?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Friday at one; no peanuts and no lactose"
+        },
+        {
+          "id": "b",
+          "text": "Thursday at one thirty; no peanuts and no lactose"
+        },
+        {
+          "id": "c",
+          "text": "Thursday at one thirty; no peanuts only"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Listen for the day and time after para and the two restrictions after sin.",
+      "explain": "El jueves a la una y media is the proposed day and time; sin maní y sin lactosa keeps both restrictions. Friday is the original day, and option C leaves out the lactose restriction."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Camilo confirms the new time and keeps the restrictions. Which response is complete?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Claro. El jueves a la una y media los esperamos. Mantenemos la sopa sin maní ni lactosa."
+        },
+        {
+          "id": "b",
+          "text": "Claro. El viernes a la una y media los esperamos. Mantenemos la sopa sin maní ni lactosa."
+        },
+        {
+          "id": "c",
+          "text": "Claro. El jueves a la una los esperamos. Mantenemos la sopa sin maní ni lactosa."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Check the day and time Natalia suggested.",
+      "explain": "Natalia proposed el jueves a la una y media. Option B keeps Friday, and C changes the time to one o’clock."
+    },
+    {
+      "id": "s11",
+      "type": "speak",
+      "target": "Hola, Camilo. Se me complicó la reunión del viernes. ¿Lo pasamos para el jueves a la una y media? Somos seis y mantenemos las dos restricciones: sin maní y sin lactosa.",
+      "pt": "Hi, Camilo. Friday’s meeting isn’t going to work for me. Can we move it to Thursday at one thirty? There are six of us, and we still have the same two restrictions: no peanuts and no lactose.",
+      "hint": "Let him know about the change, suggest Thursday at one thirty, and confirm both restrictions.",
+      "explain": "Se me complicó la reunión del viernes explains the reason; ¿Lo pasamos para el jueves a la una y media? suggests the new time; sin maní y sin lactosa confirms the restrictions."
+    }
+  ]
+}

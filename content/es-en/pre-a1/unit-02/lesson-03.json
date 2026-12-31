@@ -1,0 +1,183 @@
+{
+  "id": "es-en-pre-a1-u02-l03",
+  "unitId": "es-en-pre-a1-u02",
+  "order": 3,
+  "title": "When it’s time to pay",
+  "goal": "Check a price in pesos and say how you’ll pay.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-en-v030",
+      "target": "¿Cuánto vale?",
+      "pt": "How much does it cost?",
+      "example": "¿Cuánto vale el jugo?",
+      "examplePt": "How much does the juice cost?"
+    },
+    {
+      "id": "es-en-v031",
+      "target": "mil pesos",
+      "pt": "mil pesos",
+      "example": "Vale mil pesos.",
+      "examplePt": "It costs one thousand pesos."
+    },
+    {
+      "id": "es-en-v032",
+      "target": "dos mil pesos",
+      "pt": "two thousand pesos",
+      "example": "Son dos mil pesos.",
+      "examplePt": "It’s two thousand pesos."
+    },
+    {
+      "id": "es-en-v033",
+      "target": "en efectivo",
+      "pt": "in cash",
+      "example": "Pago en efectivo.",
+      "examplePt": "I’ll pay in cash."
+    },
+    {
+      "id": "es-en-v034",
+      "target": "con tarjeta",
+      "pt": "by card",
+      "example": "Pago con tarjeta.",
+      "examplePt": "I’ll pay by card."
+    },
+    {
+      "id": "es-en-v035",
+      "target": "pago",
+      "pt": "pago",
+      "example": "Pago en efectivo.",
+      "examplePt": "I’ll pay in cash."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "¿Cuánto vale?",
+      "pt": "How much does it cost?"
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "mil pesos",
+      "pt": "mil pesos"
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "dos mil pesos",
+      "pt": "two thousand pesos"
+    },
+    {
+      "id": "s04",
+      "type": "listen",
+      "target": "Dos mil pesos.",
+      "prompt": "What price did you hear?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Two thousand pesos"
+        },
+        {
+          "id": "b",
+          "text": "One thousand pesos"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Compare the rhythm of the two prices you learned.",
+      "explain": "Dos mil means two groups of one thousand pesos."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "en efectivo",
+      "pt": "in cash"
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "con tarjeta",
+      "pt": "by card"
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "pago",
+      "pt": "pago"
+    },
+    {
+      "id": "s08",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Luis",
+          "target": "¿Cuánto vale la arepa?",
+          "pt": "How much does the arepa cost?"
+        },
+        {
+          "speaker": "Luz",
+          "target": "Dos mil pesos.",
+          "pt": "Two thousand pesos."
+        },
+        {
+          "speaker": "Luis",
+          "target": "Pago en efectivo.",
+          "pt": "I’ll pay in cash."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "How are you paying?",
+      "body": "For cash, say en efectivo. Use con before tarjeta. The verb pago already tells you who’s speaking."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "Two thousand pesos",
+      "tokens": [
+        "pesos",
+        "mil",
+        "Dos"
+      ],
+      "answers": [
+        [
+          "Dos",
+          "mil",
+          "pesos"
+        ]
+      ],
+      "hint": "Think about how you’d say this amount in pesos.",
+      "explain": "In Spanish, mil doesn’t change after dos."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "Luis only has bills and coins. Which phrase works?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pago con tarjeta."
+        },
+        {
+          "id": "b",
+          "text": "Pago en efectivo."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Think about the payment method available.",
+      "explain": "Efectivo includes bills and coins."
+    },
+    {
+      "id": "s12",
+      "type": "speak",
+      "target": "Pago con tarjeta.",
+      "pt": "I’ll pay by card.",
+      "hint": "Let a little air out for the j.",
+      "explain": "Tarjeta has its stress on the middle syllable."
+    }
+  ]
+}

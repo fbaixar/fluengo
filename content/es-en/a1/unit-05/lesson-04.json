@@ -1,0 +1,296 @@
+{
+  "id": "es-en-a1-u05-l04",
+  "unitId": "es-en-a1-u05",
+  "order": 4,
+  "title": "Review · At the clinic reception",
+  "goal": "Describe your complaint at the reception desk.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-en-v142",
+      "target": "turno",
+      "pt": "ticket, turn",
+      "example": "Tengo el turno diez.",
+      "examplePt": "I have number ten."
+    },
+    {
+      "id": "es-en-v140",
+      "target": "desde ayer",
+      "pt": "since yesterday",
+      "example": "Me duele la espalda desde ayer.",
+      "examplePt": "I've had back pain since yesterday."
+    },
+    {
+      "id": "es-en-v131",
+      "target": "me duele",
+      "pt": "it hurts",
+      "example": "Me duele aquí.",
+      "examplePt": "It hurts here."
+    },
+    {
+      "id": "es-en-v133",
+      "target": "cabeza",
+      "pt": "head",
+      "example": "Me duele la cabeza.",
+      "examplePt": "I have a headache."
+    },
+    {
+      "id": "es-en-v136",
+      "target": "tengo fiebre",
+      "pt": "I have a fever",
+      "example": "Hoy tengo fiebre.",
+      "examplePt": "I have a fever today."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Recepção",
+          "target": "Turno diez, por favor.",
+          "pt": "Number ten, please."
+        },
+        {
+          "speaker": "Álvaro",
+          "target": "Soy yo. Buenas tardes.",
+          "pt": "That's me. Good afternoon."
+        },
+        {
+          "speaker": "Recepção",
+          "target": "Buenas tardes. ¿Qué tiene?",
+          "pt": "Good afternoon. What are you feeling?"
+        },
+        {
+          "speaker": "Álvaro",
+          "target": "Me duele la cabeza desde ayer, y desde hoy tengo fiebre.",
+          "pt": "I've had a headache since yesterday, and my fever started today."
+        },
+        {
+          "speaker": "Recepção",
+          "target": "¿También tiene tos?",
+          "pt": "Do you also have a cough?"
+        },
+        {
+          "speaker": "Álvaro",
+          "target": "No, tos no.",
+          "pt": "No, no cough."
+        },
+        {
+          "speaker": "Recepção",
+          "target": "Listo. El médico lo llama en diez minutos.",
+          "pt": "Okay. The doctor will see you in ten minutes."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "choose",
+      "prompt": "What started today?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The headache"
+        },
+        {
+          "id": "b",
+          "text": "The cough"
+        },
+        {
+          "id": "c",
+          "text": "The fever"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Álvaro links each symptom to a time. Reread his longest answer.",
+      "explain": "Desde hoy tengo fiebre shows that the fever started today. The headache has been going on since yesterday."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "me duele",
+      "pt": "it hurts",
+      "note": "Me duele aquí. — It hurts here."
+    },
+    {
+      "id": "s04",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "turno",
+          "pt": "ticket, turn"
+        },
+        {
+          "target": "desde ayer",
+          "pt": "since yesterday"
+        },
+        {
+          "target": "me duele",
+          "pt": "it hurts"
+        },
+        {
+          "target": "cabeza",
+          "pt": "head"
+        },
+        {
+          "target": "tengo fiebre",
+          "pt": "I have a fever"
+        }
+      ],
+      "hint": "Remember Álvaro's conversation, from the ticket number to the symptoms.",
+      "explain": "Turno is the number for someone waiting in line. Me duele talks about pain, tengo fiebre talks about a fever, and desde ayer says since when."
+    },
+    {
+      "id": "s05",
+      "type": "listen",
+      "target": "Mi mamá tiene fiebre. Yo tengo mareo.",
+      "prompt": "What is the speaker feeling?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dizziness"
+        },
+        {
+          "id": "b",
+          "text": "Fever"
+        },
+        {
+          "id": "c",
+          "text": "Cough"
+        }
+      ],
+      "answerId": "a",
+      "hint": "There are two people. Pay attention to who appears in each sentence.",
+      "explain": "Yo tengo mareo: the speaker feels dizzy. The fever is the mother's."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Pain or symptom?",
+      "body": "To say where it hurts, use me duele and the body part: me duele la cabeza. For a symptom like a fever or a cough, use tengo: tengo fiebre. Desde ayer works with both."
+    },
+    {
+      "id": "s07",
+      "type": "order",
+      "pt": "I've had a fever since yesterday.",
+      "tokens": [
+        "ayer",
+        "fiebre",
+        "desde",
+        "tengo"
+      ],
+      "answers": [
+        [
+          "tengo",
+          "fiebre",
+          "desde",
+          "ayer"
+        ],
+        [
+          "desde",
+          "ayer",
+          "tengo",
+          "fiebre"
+        ]
+      ],
+      "hint": "Desde stays next to the word that says when it started.",
+      "explain": "Tengo stays in the present because the fever is still going on. Desde ayer can come after or before."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "I've had a headache since yesterday.",
+      "accepted": [
+        "Me duele la cabeza desde ayer.",
+        "Desde ayer me duele la cabeza.",
+        "A mí me duele la cabeza desde ayer.",
+        "Desde ayer a mí me duele la cabeza.",
+        "Tengo dolor de cabeza desde ayer.",
+        "Desde ayer tengo dolor de cabeza.",
+        "Tengo un dolor de cabeza desde ayer.",
+        "Desde ayer tengo un dolor de cabeza.",
+        "Yo tengo dolor de cabeza desde ayer.",
+        "Desde ayer yo tengo dolor de cabeza.",
+        "Estoy con dolor de cabeza desde ayer.",
+        "Desde ayer estoy con dolor de cabeza.",
+        "Yo estoy con dolor de cabeza desde ayer.",
+        "Desde ayer yo estoy con dolor de cabeza.",
+        "Me está doliendo la cabeza desde ayer.",
+        "Desde ayer me está doliendo la cabeza.",
+        "La cabeza me duele desde ayer.",
+        "Desde ayer la cabeza me duele.",
+        "La cabeza me está doliendo desde ayer.",
+        "Desde ayer la cabeza me está doliendo.",
+        "Me duele desde ayer la cabeza.",
+        "Tengo desde ayer dolor de cabeza.",
+        "Estoy desde ayer con dolor de cabeza.",
+        "Llevo desde ayer con dolor de cabeza."
+      ],
+      "hint": "Put together the pain and when it started.",
+      "explain": "Me duele la cabeza says where it hurts, and desde ayer says since when. The verb stays in the present."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Tengo el turno diez. Me duele la espalda desde el viernes.",
+      "prompt": "Since when has their back been hurting?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Since Monday"
+        },
+        {
+          "id": "b",
+          "text": "Since Friday"
+        },
+        {
+          "id": "c",
+          "text": "Since yesterday"
+        }
+      ],
+      "answerId": "b",
+      "hint": "The ticket number doesn't answer the question. Listen to the end.",
+      "explain": "Desde el viernes means since Friday. Diez is the ticket number."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Duele and fiebre",
+      "body": "In duele, the ue stays in one syllable: due-le. In fiebre, the ie does too: fie-bre. In both cases, the stress is on the e."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "You arrive without an appointment, and the clinic sees people in order of arrival. What do you ask for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Una cita para el lunes, por favor."
+        },
+        {
+          "id": "b",
+          "text": "El recibo, por favor."
+        },
+        {
+          "id": "c",
+          "text": "Un turno, por favor."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Think about what shows your place in today's line.",
+      "explain": "El turno is the number for someone waiting in line. Una cita is a scheduled appointment."
+    },
+    {
+      "id": "s12",
+      "type": "speak",
+      "target": "Me duele la cabeza desde ayer.",
+      "pt": "I've had a headache since yesterday.",
+      "hint": "Say the sentence in two parts: the pain and the time.",
+      "explain": "Desde ayer says when the pain started, and me duele shows that it's still going on."
+    }
+  ]
+}

@@ -1,0 +1,405 @@
+{
+  "id": "es-en-story-el-culpable-inesperado",
+  "course": "es-en",
+  "level": "b2",
+  "fromUnitId": "es-en-b2-u05",
+  "title": {
+    "target": "El culpable inesperado",
+    "pt": "The Unexpected Culprit"
+  },
+  "summary": "Laura goes to the store to demand an exchange for a new washing machine, but a service visit reveals an unexpected cause.",
+  "minutes": 8,
+  "review": "ai-reviewed",
+  "characters": [
+    {
+      "id": "laura",
+      "name": "Laura",
+      "role": "Customer from Bogotá"
+    },
+    {
+      "id": "mejia",
+      "name": "Señor Mejía",
+      "role": "Store manager from Bogotá"
+    },
+    {
+      "id": "rios",
+      "name": "Técnico Ríos",
+      "role": "Service technician"
+    },
+    {
+      "id": "carlos",
+      "name": "Carlos",
+      "role": "Laura’s husband"
+    }
+  ],
+  "glossary": [
+    {
+      "target": "hilos",
+      "pt": "threads"
+    },
+    {
+      "target": "inspección",
+      "pt": "inspection"
+    },
+    {
+      "target": "bolsillo",
+      "pt": "pocket"
+    },
+    {
+      "target": "goma",
+      "pt": "rubber seal"
+    },
+    {
+      "target": "tela",
+      "pt": "fabric"
+    },
+    {
+      "target": "altavoz",
+      "pt": "speakerphone"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "c01",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "Laura llega a la tienda con una carpeta y el celular en la mano.",
+          "pt": "Laura arrives at the store with a folder and her phone in hand."
+        },
+        {
+          "speaker": "laura",
+          "target": "Buenos días, señor Mejía. Vengo por la lavadora que compré hace dos semanas, pedido 723.",
+          "pt": "Good morning, Mr. Mejía. I’m here about the washing machine I bought two weeks ago, order 723."
+        },
+        {
+          "speaker": "mejia",
+          "target": "Buenos días, señora Laura. ¿Qué pasó?",
+          "pt": "Good morning, Ms. Laura. What happened?"
+        },
+        {
+          "speaker": "laura",
+          "target": "La lavadora nueva les está sacando hilos a mis camisas. Quiero el cambio del equipo.",
+          "pt": "The new washing machine is pulling threads from my shirts. I want to exchange it."
+        },
+        {
+          "speaker": "mejia",
+          "target": "¿Trae alguna prueba del daño?",
+          "pt": "Did you bring any proof of the damage?"
+        },
+        {
+          "speaker": "laura",
+          "target": "Sí. Mire las fotos: el tambor les sacó hilos a tres camisas.",
+          "pt": "Yes. Look at these photos: the drum pulled threads from three shirts."
+        },
+        {
+          "speaker": "mejia",
+          "target": "Veo las fotos, pero con esto no puedo determinar la causa.",
+          "pt": "I see the photos, but I can’t determine the cause from these alone."
+        },
+        {
+          "speaker": "laura",
+          "target": "¿La causa? La máquina es nueva y mis camisas quedaron dañadas.",
+          "pt": "The cause? The machine is new, and my shirts were damaged."
+        }
+      ],
+      "question": {
+        "id": "s01",
+        "type": "choose",
+        "prompt": "Why does Laura ask to exchange the washing machine?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Because the new machine is pulling threads from her shirts"
+          },
+          {
+            "id": "b",
+            "text": "Because delivery arrived two weeks late"
+          },
+          {
+            "id": "c",
+            "text": "Because she wants a larger model for her home"
+          }
+        ],
+        "answerId": "a",
+        "hint": "Look at the problem Laura shows in the photos.",
+        "explain": "Laura says «La lavadora nueva les está sacando hilos a mis camisas» and asks to exchange it for that reason."
+      }
+    },
+    {
+      "id": "c02",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "Laura abre la carpeta sobre el mostrador.",
+          "pt": "Laura opens the folder on the counter."
+        },
+        {
+          "speaker": "laura",
+          "target": "Y no es solo el daño. El servicio técnico debía venir ayer a las dos.",
+          "pt": "And it’s not just the damage. The service technician was supposed to come yesterday at two."
+        },
+        {
+          "speaker": "mejia",
+          "target": "¿Tenían una visita agendada?",
+          "pt": "Was a visit scheduled?"
+        },
+        {
+          "speaker": "laura",
+          "target": "Sí. Esperé toda la tarde y nadie llegó. Tengo el registro de la llamada.",
+          "pt": "Yes. I waited all afternoon, and no one showed up. I have the call record."
+        },
+        {
+          "speaker": "mejia",
+          "target": "Eso sí es un incumplimiento. Déjeme revisar.",
+          "pt": "That is a service failure. Let me check."
+        },
+        {
+          "speaker": "laura",
+          "target": "El plazo de respuesta ya pasó. Yo no quiero más promesas.",
+          "pt": "The response deadline has already passed. I don’t want any more promises."
+        },
+        {
+          "speaker": "mejia",
+          "target": "Tiene razón. Voy a llamar al asesor ahora mismo.",
+          "pt": "You’re right. I’ll call the representative right now."
+        },
+        {
+          "speaker": "mejia",
+          "target": "Listo. Ríos puede pasar por su casa esta tarde a hacer la inspección.",
+          "pt": "All set. Ríos can come to your home this afternoon to do the inspection."
+        }
+      ],
+      "question": {
+        "id": "s02",
+        "type": "listen",
+        "target": "Esperé toda la tarde y nadie llegó. Tengo el registro de la llamada.",
+        "prompt": "What does Laura say about the service visit?",
+        "options": [
+          {
+            "id": "a",
+            "text": "That the technician came but didn’t fix the machine"
+          },
+          {
+            "id": "b",
+            "text": "That she waited all afternoon, and no one showed up"
+          },
+          {
+            "id": "c",
+            "text": "That she canceled the visit because she ran out of time"
+          }
+        ],
+        "answerId": "b",
+        "hint": "Listen to what Laura says about waiting.",
+        "explain": "Laura says «Esperé toda la tarde y nadie llegó», showing that the scheduled visit never happened."
+      }
+    },
+    {
+      "id": "c03",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "Esa tarde, en casa de Laura, Ríos revisa la lavadora.",
+          "pt": "That afternoon, at Laura’s home, Ríos inspects the washing machine."
+        },
+        {
+          "speaker": "rios",
+          "target": "Señora Laura, ya revisé el tambor. Por fuera se ve bien.",
+          "pt": "Ms. Laura, I’ve checked the drum. It looks normal from the outside."
+        },
+        {
+          "speaker": "laura",
+          "target": "Entonces mire bien la puerta. Por ahí sale la ropa.",
+          "pt": "Then take a close look at the door. That’s where the clothes come out."
+        },
+        {
+          "speaker": "narration",
+          "target": "Ríos pasa la mano por la goma de la puerta y saca algo pequeño.",
+          "pt": "Ríos runs a hand over the door seal and pulls out something small."
+        },
+        {
+          "speaker": "rios",
+          "target": "Aquí hay algo. Una moneda, presionada contra la goma.",
+          "pt": "There’s something here. A coin, stuck against the seal."
+        },
+        {
+          "speaker": "laura",
+          "target": "¿Una moneda? ¿Y eso les saca hilos a las camisas?",
+          "pt": "A coin? And that pulls threads from the shirts?"
+        },
+        {
+          "speaker": "rios",
+          "target": "Puede rozar la tela cuando la lavadora gira.",
+          "pt": "It could rub against the fabric when the machine spins."
+        },
+        {
+          "speaker": "laura",
+          "target": "Un momento.",
+          "pt": "One moment."
+        },
+        {
+          "speaker": "narration",
+          "target": "Laura llama a su esposo, lista para cobrarle el daño.",
+          "pt": "Laura calls her husband, ready to blame him for the damage."
+        }
+      ],
+      "question": {
+        "id": "s03",
+        "type": "choose",
+        "prompt": "What does Ríos find in the machine?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A loose screw inside the drum"
+          },
+          {
+            "id": "b",
+            "text": "A coin stuck against the door seal"
+          },
+          {
+            "id": "c",
+            "text": "A broken button caught in the filter"
+          }
+        ],
+        "answerId": "b",
+        "hint": "Look at what Ríos pulls out of the washer door.",
+        "explain": "Ríos shows what he found and says «Una moneda, presionada contra la goma»."
+      }
+    },
+    {
+      "id": "c04",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "Laura pone el teléfono en altavoz.",
+          "pt": "Laura puts the phone on speakerphone."
+        },
+        {
+          "speaker": "carlos",
+          "target": "¿Qué pasó? Estoy entrando a una reunión.",
+          "pt": "What’s up? I’m walking into a meeting."
+        },
+        {
+          "speaker": "laura",
+          "target": "Carlos, apareció una moneda en la lavadora. Las camisas están dañadas por tu culpa.",
+          "pt": "Carlos, a coin turned up in the washing machine. The shirts are damaged because of you."
+        },
+        {
+          "speaker": "carlos",
+          "target": "Laura, esas camisas las lavaste solas. Yo ni las toqué.",
+          "pt": "Laura, you washed those shirts by themselves. I didn’t even touch them."
+        },
+        {
+          "speaker": "laura",
+          "target": "¿Solas?",
+          "pt": "By themselves?"
+        },
+        {
+          "speaker": "rios",
+          "target": "Señora, mire la moneda. Parece extranjera.",
+          "pt": "Ma’am, look at the coin. It looks foreign."
+        },
+        {
+          "speaker": "laura",
+          "target": "A ver... Esta moneda la compré en Cusco. Es un recuerdo del viaje.",
+          "pt": "Let me see... I bought this coin in Cusco. It’s a souvenir from the trip."
+        },
+        {
+          "speaker": "carlos",
+          "target": "¿Ves? Esa moneda tampoco es mía.",
+          "pt": "See? That coin isn’t mine either."
+        }
+      ],
+      "question": {
+        "id": "s04",
+        "type": "listen",
+        "target": "Laura, esas camisas las lavaste solas. Yo ni las toqué.",
+        "prompt": "What does Carlos say in his defense?",
+        "options": [
+          {
+            "id": "a",
+            "text": "That he had already checked the pockets"
+          },
+          {
+            "id": "b",
+            "text": "That the machine had been defective since they bought it"
+          },
+          {
+            "id": "c",
+            "text": "That Laura washed those shirts by themselves"
+          }
+        ],
+        "answerId": "c",
+        "hint": "Listen to what Carlos remembers about how the shirts were washed.",
+        "explain": "Carlos says «Laura, esas camisas las lavaste solas. Yo ni las toqué», denying that it was his fault."
+      }
+    },
+    {
+      "id": "c05",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "Laura busca entre las camisas dañadas que dejó junto a la lavadora.",
+          "pt": "Laura searches among the damaged shirts she left beside the machine."
+        },
+        {
+          "speaker": "laura",
+          "target": "La camisa que usé en ese viaje... está aquí.",
+          "pt": "The shirt I wore on that trip... here it is."
+        },
+        {
+          "speaker": "rios",
+          "target": "¿Y el bolsillo?",
+          "pt": "And the pocket?"
+        },
+        {
+          "speaker": "laura",
+          "target": "Tiene un hueco. Por aquí se salió la moneda.",
+          "pt": "There’s a hole. That’s how the coin got out."
+        },
+        {
+          "speaker": "narration",
+          "target": "Laura respira hondo y llama al señor Mejía.",
+          "pt": "Laura takes a deep breath and calls Mr. Mejía."
+        },
+        {
+          "speaker": "laura",
+          "target": "Señor Mejía, le hablé muy duro. Retire solo la primera parte del reclamo.",
+          "pt": "Mr. Mejía, I spoke to you too harshly. Please remove just the first part of the complaint."
+        },
+        {
+          "speaker": "mejia",
+          "target": "¿Solo la primera parte, señora Laura?",
+          "pt": "Just the first part, Ms. Laura?"
+        },
+        {
+          "speaker": "laura",
+          "target": "Sí. La lavadora no tiene la culpa. Pero el técnico sí debería haber venido ayer.",
+          "pt": "Yes. The machine isn’t at fault. But the technician should have come yesterday."
+        }
+      ],
+      "question": {
+        "id": "s05",
+        "type": "choose",
+        "prompt": "What does Laura decide to do in the end?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Withdraw the entire complaint and apologize to her husband"
+          },
+          {
+            "id": "b",
+            "text": "Keep the entire complaint and demand a new machine"
+          },
+          {
+            "id": "c",
+            "text": "Withdraw only the first part of the complaint about the machine"
+          }
+        ],
+        "answerId": "c",
+        "hint": "Look at what Laura asks Mejía to remove.",
+        "explain": "Laura asks «Retire solo la primera parte del reclamo», but keeps the complaint about the missed service visit."
+      }
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "id": "es-en-a2-u03-l01",
+  "unitId": "es-en-a2-u03",
+  "order": 1,
+  "title": "I Missed My Connection",
+  "goal": "Explain that you missed your connection and ask about another bus.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-en-v277",
+      "target": "perdí la conexión",
+      "pt": "I missed my connection",
+      "example": "Perdí la conexión en Bogotá.",
+      "examplePt": "I missed my connection in Bogotá."
+    },
+    {
+      "id": "es-en-v278",
+      "target": "el próximo bus",
+      "pt": "the next bus",
+      "example": "¿A qué hora sale el próximo bus?",
+      "examplePt": "What time does the next bus leave?"
+    },
+    {
+      "id": "es-en-v279",
+      "target": "¿hay otro…?",
+      "pt": "is there another…?",
+      "example": "¿Hay otro bus más tarde?",
+      "examplePt": "Is there another bus later?"
+    },
+    {
+      "id": "es-en-v280",
+      "target": "me quedé varado",
+      "pt": "I got stranded",
+      "example": "Me quedé varado en el terminal.",
+      "examplePt": "I got stranded at the bus terminal."
+    },
+    {
+      "id": "es-en-v281",
+      "target": "el retraso",
+      "pt": "the delay",
+      "example": "Perdí la conexión por el retraso del bus.",
+      "examplePt": "I missed my connection because of the bus delay."
+    },
+    {
+      "id": "es-en-v282",
+      "target": "el pasaje",
+      "pt": "the ticket",
+      "example": "¿Me da su pasaje, por favor?",
+      "examplePt": "Could you give me your ticket, please?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Cliente",
+          "target": "Disculpe, perdí la conexión a Medellín por el retraso del bus.",
+          "pt": "Excuse me, I missed my connection to Medellín because of the bus delay."
+        },
+        {
+          "speaker": "Empleada",
+          "target": "Lo siento. El próximo bus directo sale a las cuatro de la tarde.",
+          "pt": "I’m sorry. The next direct bus leaves at four in the afternoon."
+        },
+        {
+          "speaker": "Cliente",
+          "target": "¿Hay otro bus más temprano? Me quedé varado en el terminal.",
+          "pt": "Is there another bus earlier? I got stranded at the bus terminal."
+        },
+        {
+          "speaker": "Empleada",
+          "target": "Sí, hay uno a las dos y media, pero llega a las siete.",
+          "pt": "Yes, there’s one at two thirty, but it arrives at seven."
+        },
+        {
+          "speaker": "Cliente",
+          "target": "¿Me puede cambiar el pasaje?",
+          "pt": "Can you change my ticket?"
+        },
+        {
+          "speaker": "Empleada",
+          "target": "Claro. ¿Me da su pasaje? Lo cambio para el bus de las dos y media.",
+          "pt": "Of course. Could you give me your ticket? I’ll switch it to the two thirty bus."
+        },
+        {
+          "speaker": "Cliente",
+          "target": "Aquí está. ¿Tengo que pagar algo más?",
+          "pt": "Here it is. Do I have to pay anything else?"
+        },
+        {
+          "speaker": "Empleada",
+          "target": "No, no tiene que pagar nada más. Pase a la ventanilla tres.",
+          "pt": "No, you don’t have to pay anything else. Go to counter three."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "perdí la conexión",
+      "pt": "I missed my connection",
+      "note": "Perdí la conexión en Bogotá. — I missed my connection in Bogotá."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "el próximo bus",
+      "pt": "the next bus",
+      "note": "¿A qué hora sale el próximo bus? — What time does the next bus leave?"
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "¿hay otro…?",
+      "pt": "is there another…?",
+      "note": "¿Hay otro bus más tarde? — Is there another bus later?"
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "me quedé varado",
+      "pt": "I got stranded",
+      "note": "Me quedé varado en el terminal. — I got stuck at the terminal. For the feminine, me quedé varada."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "el retraso",
+      "pt": "the delay",
+      "note": "Perdí la conexión por el retraso del bus. — I missed my connection because the bus was delayed."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "el pasaje",
+      "pt": "the ticket",
+      "note": "¿Me da su pasaje, por favor? — Could you give me your ticket, please?"
+    },
+    {
+      "id": "s08",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Explaining what happened",
+      "body": "To explain the problem, use perdí la conexión and me quedé varado: Perdí la conexión en Bogotá y me quedé varado en el terminal. To ask about another option, use ¿Hay otro bus? and el próximo bus."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Perdí la conexión por el retraso del bus. ¿Hay otro bus más temprano? El próximo sale a las dos y media.",
+      "prompt": "What happened, and what is the next option?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Missed the connection because of the bus delay; there’s another bus at two thirty"
+        },
+        {
+          "id": "b",
+          "text": "Missed the connection because of the bus delay; the next bus is at four"
+        },
+        {
+          "id": "c",
+          "text": "Missed the bus because of the rain; there’s another one at two thirty"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen for the reason after por and the time after sale.",
+      "explain": "Por el retraso del bus is the reason; el próximo sale a las dos y media is the next option. The other choices change one detail."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "You missed your connection and want to ask if there’s another bus earlier. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "¿El próximo bus ya salió?"
+        },
+        {
+          "id": "b",
+          "text": "¿Hay otro bus más temprano?"
+        },
+        {
+          "id": "c",
+          "text": "¿Hay otro bus más tarde?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Earlier is más temprano.",
+      "explain": "¿Hay otro bus más temprano? asks about an earlier option. Más tarde means later, and ya salió asks whether it has already left."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "I missed my connection because of the bus delay.",
+      "tokens": [
+        "bus",
+        "la",
+        "el",
+        "perdí",
+        "retraso",
+        "conexión",
+        "por",
+        "del"
+      ],
+      "answers": [
+        [
+          "perdí",
+          "la",
+          "conexión",
+          "por",
+          "el",
+          "retraso",
+          "del",
+          "bus"
+        ],
+        [
+          "por",
+          "el",
+          "retraso",
+          "del",
+          "bus",
+          "perdí",
+          "la",
+          "conexión"
+        ]
+      ],
+      "hint": "Por el retraso del bus can start the sentence or explain the reason at the end.",
+      "explain": "Perdí la conexión por el retraso del bus is the most common word order. It’s also natural to start with the reason."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Excuse me, I missed my connection. Is there another bus earlier?",
+      "accepted": [
+        "Disculpe, perdí la conexión. ¿Hay otro bus más temprano?",
+        "Disculpe, perdí la conexión. ¿Hay otro autobús más temprano?",
+        "Disculpa, perdí la conexión. ¿Hay otro bus más temprano?",
+        "Disculpa, perdí la conexión. ¿Hay otro autobús más temprano?",
+        "Perdón, perdí la conexión. ¿Hay otro bus más temprano?",
+        "Perdón, perdí la conexión. ¿Hay otro autobús más temprano?",
+        "Lo siento, perdí la conexión. ¿Hay otro bus más temprano?",
+        "Lo siento, perdí la conexión. ¿Hay otro autobús más temprano?"
+      ],
+      "hint": "Use disculpe or perdón, perdí la conexión, and ¿hay otro bus...?",
+      "explain": "Perdí la conexión explains the problem, and ¿Hay otro bus más temprano? asks about another earlier option."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Disculpe, perdí la conexión por el retraso del bus. ¿Hay otro bus más temprano?",
+      "pt": "Excuse me, I missed my connection because of the bus delay. Is there another bus earlier?",
+      "hint": "Start with disculpe and emphasize el retraso del bus.",
+      "explain": "Perdí la conexión por el retraso del bus explains the problem, and ¿Hay otro bus más temprano? asks about another option."
+    }
+  ]
+}

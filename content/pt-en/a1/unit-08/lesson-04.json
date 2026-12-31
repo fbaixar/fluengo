@@ -1,0 +1,324 @@
+{
+  "id": "pt-en-a1-u08-l04",
+  "unitId": "pt-en-a1-u08",
+  "order": 4,
+  "title": "Review · Wrong order and bill",
+  "goal": "Fix a wrong order, confirm the total, and ask for a change.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v121",
+      "target": "A conta",
+      "pt": "The bill",
+      "example": "A conta, por favor.",
+      "examplePt": "The bill, please."
+    },
+    {
+      "id": "pt-en-v243",
+      "target": "Fazer um pedido",
+      "pt": "Place an order",
+      "example": "Vamos fazer um pedido no balcão?",
+      "examplePt": "Shall we place an order at the counter?"
+    },
+    {
+      "id": "pt-en-v249",
+      "target": "Quanto deu?",
+      "pt": "How much was it?",
+      "example": "Garçom, quanto deu?",
+      "examplePt": "Waiter, how much was it?"
+    },
+    {
+      "id": "pt-en-v252",
+      "target": "O total",
+      "pt": "The total",
+      "example": "O total é cinquenta reais.",
+      "examplePt": "The total is fifty reais."
+    },
+    {
+      "id": "pt-en-v255",
+      "target": "Trocar",
+      "pt": "Change",
+      "example": "Pode trocar o meu pedido?",
+      "examplePt": "Can you change my order?"
+    },
+    {
+      "id": "pt-en-v257",
+      "target": "Não pedi isso",
+      "pt": "I didn't order that",
+      "example": "Com licença, não pedi isso.",
+      "examplePt": "Excuse me, I didn't order that."
+    },
+    {
+      "id": "pt-en-v258",
+      "target": "Faltou uma cerveja",
+      "pt": "A beer is missing",
+      "example": "Faltou uma cerveja no pedido.",
+      "examplePt": "A beer is missing from the order."
+    },
+    {
+      "id": "pt-en-v131",
+      "target": "O troco",
+      "pt": "The change",
+      "example": "O troco está certo?",
+      "examplePt": "Is the change correct?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Caixa",
+          "target": "Boa tarde! Querem pagar a conta?",
+          "pt": "Good afternoon! Would you like to pay the bill?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Sim, por favor. Quanto deu no total?",
+          "pt": "Yes, please. How much was it in total?"
+        },
+        {
+          "speaker": "Caixa",
+          "target": "O total é sessenta reais.",
+          "pt": "The total is sixty reais."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Mas faltou uma cerveja e eu não pedi a batata com cebola. Pode trocar?",
+          "pt": "But a beer is missing, and I didn't order the fries with onion. Can you change it?"
+        },
+        {
+          "speaker": "Caixa",
+          "target": "Claro! Desculpa pelo erro. Vou trocar o pedido agora.",
+          "pt": "Of course! Sorry for the mistake. I'll change the order now."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Obrigado. E o troco, por favor.",
+          "pt": "Thanks. And the change, please."
+        },
+        {
+          "speaker": "Caixa",
+          "target": "Aqui está.",
+          "pt": "Here you go."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "O total deu cinquenta reais, mas faltou uma cerveja.",
+      "prompt": "What happened with the order?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A beer was missing, and the total was fifty reais."
+        },
+        {
+          "id": "b",
+          "text": "A beer was missing, and the total was sixty reais."
+        },
+        {
+          "id": "c",
+          "text": "Two beers were missing, and the total was fifty reais."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen to the number after «deu» and to how many beers were missing.",
+      "explain": "«Sessenta reais» means sixty reais and «faltou uma cerveja» means a beer was missing; the other options change one or both details."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "You want to correct the order without sounding rude. Which sentence is better?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Você errou tudo! Quero falar com o gerente."
+        },
+        {
+          "id": "b",
+          "text": "Com licença, não pedi isso. Pode trocar, por favor?"
+        },
+        {
+          "id": "c",
+          "text": "Não gostei. Não vou pagar."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Look for the option that corrects the order with «com licença» and «por favor».",
+      "explain": "«Com licença, não pedi isso. Pode trocar, por favor?» corrects politely; the other options are rude or don't ask for a change."
+    },
+    {
+      "id": "s04",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Trocar",
+          "pt": "Change"
+        },
+        {
+          "target": "Quanto deu?",
+          "pt": "How much was it?"
+        },
+        {
+          "target": "O total",
+          "pt": "The total"
+        },
+        {
+          "target": "Faltou uma cerveja",
+          "pt": "A beer is missing"
+        },
+        {
+          "target": "A conta",
+          "pt": "The bill"
+        }
+      ],
+      "hint": "Match each expression with its meaning.",
+      "explain": "«Quanto deu?» means 'how much was it?' and «a conta» means 'the bill'; remember that «trocar» means 'to change'."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Não pedi isso",
+      "pt": "I didn't order that",
+      "note": "Review: it's used with «com licença» to correct a wrong order."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "How much was the total? A beer is missing.",
+      "tokens": [
+        "deu",
+        "cerveja",
+        "Quanto",
+        "uma",
+        "no",
+        "total",
+        "Faltou"
+      ],
+      "answers": [
+        [
+          "Quanto",
+          "deu",
+          "no",
+          "total",
+          "Faltou",
+          "uma",
+          "cerveja"
+        ]
+      ],
+      "hint": "Start by asking for the total and end by saying what's missing.",
+      "explain": "«Quanto deu no total? Faltou uma cerveja» means 'How much was the total? A beer was missing'; «no total» means 'in total'."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Write in Portuguese: «I didn't order that, can you change it?».",
+      "accepted": [
+        "Não pedi isso, pode trocar?",
+        "Eu não pedi isso, pode trocar?",
+        "Pode trocar? Não pedi isso.",
+        "Pode trocar? Eu não pedi isso.",
+        "Não pedi isso, pode trocar o pedido?",
+        "Eu não pedi isso, pode trocar o pedido?",
+        "Pode trocar o pedido? Não pedi isso.",
+        "Pode trocar o pedido? Eu não pedi isso.",
+        "Não pedi isso, você pode trocar?",
+        "Eu não pedi isso, você pode trocar?",
+        "Não pedi isso, você pode trocar o pedido?",
+        "Eu não pedi isso, você pode trocar o pedido?",
+        "Você pode trocar? Não pedi isso.",
+        "Você pode trocar? Eu não pedi isso.",
+        "Você pode trocar o pedido? Não pedi isso.",
+        "Você pode trocar o pedido? Eu não pedi isso."
+      ],
+      "hint": "Use «não pedi isso» + «pode trocar?».",
+      "explain": "«Não pedi isso, pode trocar?» means 'I didn't order that, can you change it?'; «trocar» means 'to change'."
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "The waiter asks: «Faltou alguma coisa?». You didn't receive the beer. What do you answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Não, está tudo certo."
+        },
+        {
+          "id": "b",
+          "text": "Sim, o total é cinquenta reais."
+        },
+        {
+          "id": "c",
+          "text": "Sim, faltou uma cerveja."
+        }
+      ],
+      "answerId": "c",
+      "hint": "The question is whether anything is missing; answer with what didn't arrive.",
+      "explain": "«Sim, faltou uma cerveja» directly answers what's missing; «está tudo certo» says the opposite, and «o total é…» talks about the price."
+    },
+    {
+      "id": "s09",
+      "type": "speak",
+      "target": "Com licença! Quanto deu no total? Não pedi isso, faltou uma cerveja. Pode trocar?",
+      "pt": "Excuse me! How much was the total? I didn't order that, a beer is missing. Can you change it?",
+      "hint": "Make the final o of «isso» sound like u, make the final l of «total» sound like u, and pronounce the nasal sound of «quanto» clearly.",
+      "explain": "The final o in «isso» sounds like u, and the final l in «total» also sounds like u («to-TAU»); in «quanto», the nasal vowel is «an», and the s in «isso» is voiceless."
+    },
+    {
+      "id": "s10",
+      "type": "listen",
+      "target": "Desculpa pelo erro, já vou trocar o pedido.",
+      "prompt": "What is the waiter going to do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "He's going to bring the bill."
+        },
+        {
+          "id": "b",
+          "text": "He's going to change the order."
+        },
+        {
+          "id": "c",
+          "text": "He's going to change the table."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Listen to the verb that follows «já vou».",
+      "explain": "«Já vou trocar o pedido» means 'I'm going to change the order right away'; «trocar» means 'to change'."
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Review: orders, prices, and corrections",
+      "body": "«Eu queria» means 'I would like'; «uma porção de batata sem cebola» means 'a portion of fries without onion'. «Quanto deu?» means 'how much was it?'; «o total» means 'the total'. «Não pedi isso», «faltou uma cerveja», «pode trocar?» and «já vou trazer» are used to correct things."
+    },
+    {
+      "id": "s12",
+      "type": "choose",
+      "prompt": "You received the bill, but the amount is wrong. What do you say to point out the problem?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fica combinado?"
+        },
+        {
+          "id": "b",
+          "text": "Acho que a conta está errada."
+        },
+        {
+          "id": "c",
+          "text": "Você está livre?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Say that you think the amount on the bill is not correct.",
+      "explain": "«Acho que a conta está errada» says you think the bill is wrong; «fica combinado» confirms a plan, and «você está livre?» asks whether someone is free."
+    }
+  ]
+}

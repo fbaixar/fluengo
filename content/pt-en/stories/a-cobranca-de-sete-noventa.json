@@ -1,0 +1,354 @@
+{
+  "id": "pt-en-story-a-cobranca-de-sete-noventa",
+  "course": "pt-en",
+  "level": "b1",
+  "fromUnitId": "pt-en-b1-u04",
+  "title": {
+    "target": "A cobrança de R$ 7,90",
+    "pt": "The 7.90-Real Charge"
+  },
+  "summary": "André disputes a 7.90-real subscription charge on his credit card statement and ends up finding something he had forgotten.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "characters": [
+    {
+      "id": "andre",
+      "name": "André",
+      "role": "Bank customer"
+    },
+    {
+      "id": "marcela",
+      "name": "Marcela",
+      "role": "Customer service representative"
+    },
+    {
+      "id": "renato",
+      "name": "Renato",
+      "role": "Bank manager"
+    },
+    {
+      "id": "jorge",
+      "name": "Jorge",
+      "role": "André’s dad"
+    }
+  ],
+  "glossary": [
+    {
+      "target": "autorização",
+      "pt": "authorization"
+    },
+    {
+      "target": "cofrinho",
+      "pt": "piggy bank"
+    },
+    {
+      "target": "depósito",
+      "pt": "deposit"
+    },
+    {
+      "target": "emergência",
+      "pt": "emergency"
+    },
+    {
+      "target": "engano",
+      "pt": "error"
+    },
+    {
+      "target": "esqueceu",
+      "pt": "forgot"
+    },
+    {
+      "target": "tela",
+      "pt": "screen"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "c01",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "André olha a fatura do cartão no celular e para numa linha pequena.",
+          "pt": "André looks at his credit card statement on his phone and stops at a small line item."
+        },
+        {
+          "speaker": "andre",
+          "target": "Marcela, tem uma assinatura mensal aqui de sete e noventa. Eu não faço ideia do que seja.",
+          "pt": "Marcela, there’s a monthly subscription charge of seven ninety here. I have no idea what it’s for."
+        },
+        {
+          "speaker": "marcela",
+          "target": "Deixa eu ver... você quer contestar a cobrança?",
+          "pt": "Let me take a look... Do you want to dispute the charge?"
+        },
+        {
+          "speaker": "andre",
+          "target": "Quero, sim. Eu não reconheço essa assinatura.",
+          "pt": "Yes, I do. I don’t recognize this subscription."
+        },
+        {
+          "speaker": "marcela",
+          "target": "Pronto, registrei. Anota o protocolo: quatro sete zero dois.",
+          "pt": "All set, I’ve filed the claim. Write down the case number: four seven zero two."
+        },
+        {
+          "speaker": "marcela",
+          "target": "Só uma coisa: você reconhece o nome «Guarda-Grana»?",
+          "pt": "One thing: do you recognize the name «Guarda-Grana»?"
+        },
+        {
+          "speaker": "andre",
+          "target": "Guarda-Grana? Parece nome de cofrinho de criança.",
+          "pt": "«Guarda-Grana»? Sounds like a kid’s piggy bank."
+        }
+      ],
+      "question": {
+        "id": "s01",
+        "type": "choose",
+        "prompt": "What does André want when he talks to Marcela?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Change the due date on his credit card bill."
+          },
+          {
+            "id": "b",
+            "text": "Dispute a monthly subscription charge he doesn’t recognize on his statement."
+          },
+          {
+            "id": "c",
+            "text": "Request a statement for a savings account he already knows about."
+          }
+        ],
+        "answerId": "b",
+        "hint": "Look at what André asks Marcela as soon as he sees the charge on his statement.",
+        "explain": "André says «tem uma assinatura mensal aqui de sete e noventa» and then confirms that he wants to dispute the charge, not change the due date or request a statement."
+      }
+    },
+    {
+      "id": "c02",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "No dia seguinte, Renato liga para André.",
+          "pt": "The next day, Renato calls André."
+        },
+        {
+          "speaker": "renato",
+          "target": "André, achei a autorização dessa assinatura. Foi feita há três anos, pelo aplicativo.",
+          "pt": "André, I found the authorization for that subscription. It was made three years ago through the app."
+        },
+        {
+          "speaker": "andre",
+          "target": "Três anos? Eu nem lembrava desse aplicativo.",
+          "pt": "Three years? I don’t even remember that app."
+        },
+        {
+          "speaker": "renato",
+          "target": "O nome antigo era Guarda-Grana. Ainda aparece assim no seu celular?",
+          "pt": "The old name was Guarda-Grana. Does it still show up like that on your phone?"
+        },
+        {
+          "speaker": "andre",
+          "target": "Aparece... peraí, vou entrar aqui pra cancelar.",
+          "pt": "It does... wait, I’m going to open it here to cancel."
+        },
+        {
+          "speaker": "andre",
+          "target": "Renato? Tem uma conta poupança ligada a esse negócio. Eu tinha conta poupança?",
+          "pt": "Renato? There’s a savings account linked to this thing. Did I have a savings account?"
+        },
+        {
+          "speaker": "renato",
+          "target": "Tinha. E pelo visto você esqueceu dela.",
+          "pt": "Yes. And it looks like you forgot about it."
+        }
+      ],
+      "question": {
+        "id": "s02",
+        "type": "listen",
+        "target": "André, achei a autorização dessa assinatura. Foi feita há três anos, pelo aplicativo.",
+        "prompt": "What does Renato discover about the subscription?",
+        "options": [
+          {
+            "id": "a",
+            "text": "That the subscription activated itself last month because of an error."
+          },
+          {
+            "id": "b",
+            "text": "That someone else used André’s card without his permission."
+          },
+          {
+            "id": "c",
+            "text": "That the authorization was made three years ago through the app."
+          }
+        ],
+        "answerId": "c",
+        "hint": "Listen to what Renato says about when and how the subscription was authorized.",
+        "explain": "Renato says «André, achei a autorização dessa assinatura. Foi feita há três anos, pelo aplicativo.», so the subscription came from an old authorization."
+      }
+    },
+    {
+      "id": "c03",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "André abre o extrato da conta poupança.",
+          "pt": "André opens the savings account statement."
+        },
+        {
+          "speaker": "andre",
+          "target": "Não acredito. Tem um depósito de quinhentos reais aqui.",
+          "pt": "I can’t believe it. There’s a deposit of five hundred reais here."
+        },
+        {
+          "speaker": "andre",
+          "target": "E o nome é... Jorge. Meu pai.",
+          "pt": "And the name is... Jorge. My dad."
+        },
+        {
+          "speaker": "narration",
+          "target": "Ele liga na mesma hora.",
+          "pt": "Call him right away."
+        },
+        {
+          "speaker": "andre",
+          "target": "Pai, você mandou quinhentos reais por engano pra minha conta?",
+          "pt": "Dad, did you send five hundred reais to my account by mistake?"
+        },
+        {
+          "speaker": "jorge",
+          "target": "Por engano? Eu? Calma, menino.",
+          "pt": "By mistake? Me? Take it easy, son."
+        },
+        {
+          "speaker": "andre",
+          "target": "É que apareceu um depósito seu de três anos atrás numa conta que eu nem sabia que existia.",
+          "pt": "A deposit from you showed up from three years ago in an account I didn’t even know existed."
+        }
+      ],
+      "question": {
+        "id": "s03",
+        "type": "choose",
+        "prompt": "Why does André call Jorge?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Because he thinks the five hundred-real deposit was a mistake."
+          },
+          {
+            "id": "b",
+            "text": "To ask him to open a savings account for him at the bank."
+          },
+          {
+            "id": "c",
+            "text": "To thank him for helping cancel the subscription."
+          }
+        ],
+        "answerId": "a",
+        "hint": "Pay attention to the first question André asks his dad on the phone.",
+        "explain": "André asks «Pai, você mandou quinhentos reais por engano pra minha conta?», so he calls because he thinks the deposit was an error."
+      }
+    },
+    {
+      "id": "c04",
+      "lines": [
+        {
+          "speaker": "jorge",
+          "target": "Eu não errei nada. Deixei esse dinheiro aí pra uma emergência.",
+          "pt": "I didn’t make a mistake. I left that money there for an emergency."
+        },
+        {
+          "speaker": "andre",
+          "target": "Pra emergência? Há três anos?",
+          "pt": "For an emergency? Three years ago?"
+        },
+        {
+          "speaker": "jorge",
+          "target": "Emergência não avisa quando vem, André.",
+          "pt": "An emergency doesn’t tell you when it’s coming, André."
+        },
+        {
+          "speaker": "andre",
+          "target": "Justo... então vou deixar a poupança quieta.",
+          "pt": "You’re right... then I’ll leave the savings account as it is."
+        },
+        {
+          "speaker": "andre",
+          "target": "Mas essa assinatura de sete e noventa eu vou cancelar agora.",
+          "pt": "But I am going to cancel that seven ninety subscription now."
+        },
+        {
+          "speaker": "jorge",
+          "target": "Faz bem. Sete e noventa todo mês também vira emergência.",
+          "pt": "Good call. Seven ninety every month can turn into an emergency too."
+        }
+      ],
+      "question": {
+        "id": "s04",
+        "type": "choose",
+        "prompt": "Why had Jorge left that money in the account?",
+        "options": [
+          {
+            "id": "a",
+            "text": "To pay for André’s monthly app subscription."
+          },
+          {
+            "id": "b",
+            "text": "To cover a monthly fee for the savings account."
+          },
+          {
+            "id": "c",
+            "text": "To keep money available in case of an emergency."
+          }
+        ],
+        "answerId": "c",
+        "hint": "Go back to Jorge’s explanation to André about that money.",
+        "explain": "Jorge says «Deixei esse dinheiro aí pra uma emergência.», so the deposit was an emergency reserve, not money to cover account fees."
+      }
+    },
+    {
+      "id": "c05",
+      "lines": [
+        {
+          "speaker": "jorge",
+          "target": "Mas afinal, pra que servia esse tal de Guarda-Grana?",
+          "pt": "But seriously, what was this Guarda-Grana thing for?"
+        },
+        {
+          "speaker": "andre",
+          "target": "Deixa eu ver aqui na tela...",
+          "pt": "Let me check the screen here..."
+        },
+        {
+          "speaker": "andre",
+          "target": "Para me lembrar de onde eu guardava o dinheiro.",
+          "pt": "To remind me where I kept the money."
+        }
+      ],
+      "question": {
+        "id": "s05",
+        "type": "listen",
+        "target": "Para me lembrar de onde eu guardava o dinheiro.",
+        "prompt": "What was the app for, according to André?",
+        "options": [
+          {
+            "id": "a",
+            "text": "To make automatic transfers every month."
+          },
+          {
+            "id": "b",
+            "text": "To remind him where he kept the money."
+          },
+          {
+            "id": "c",
+            "text": "To notify him when a new deposit came in."
+          }
+        ],
+        "answerId": "b",
+        "hint": "Listen to André’s answer when he looks at the screen.",
+        "explain": "André says «Para me lembrar de onde eu guardava o dinheiro.», so that was what the app was for, not moving money or sending alerts."
+      }
+    }
+  ]
+}

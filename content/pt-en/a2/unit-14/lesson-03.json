@@ -1,0 +1,281 @@
+{
+  "id": "pt-en-a2-u14-l03",
+  "unitId": "pt-en-a2-u14",
+  "order": 3,
+  "title": "Presenting a project",
+  "goal": "Present your project with its intention, deadline, and condition, and ask about the details of someone else's project.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v831",
+      "target": "Qual é o prazo?",
+      "pt": "What's the deadline?",
+      "example": "Qual é o prazo para entregar a proposta?",
+      "examplePt": "What's the deadline for submitting the proposal?"
+    },
+    {
+      "id": "pt-en-v832",
+      "target": "A meta",
+      "pt": "The goal",
+      "example": "A nossa meta é abrir em março.",
+      "examplePt": "Our goal is to open in March."
+    },
+    {
+      "id": "pt-en-v833",
+      "target": "O orçamento",
+      "pt": "The budget",
+      "example": "O orçamento está apertado, mas dá para começar.",
+      "examplePt": "The budget is tight, but we can get started."
+    },
+    {
+      "id": "pt-en-v834",
+      "target": "Vai depender de...",
+      "pt": "It's going to depend on...",
+      "example": "Vai depender do preço do aluguel.",
+      "examplePt": "It's going to depend on the rent price."
+    },
+    {
+      "id": "pt-en-v835",
+      "target": "Só se o aluguel couber no orçamento.",
+      "pt": "Only if the rent fits the budget.",
+      "example": "Assinamos o contrato só se o aluguel couber no orçamento.",
+      "examplePt": "We'll sign the contract only if the rent fits the budget."
+    },
+    {
+      "id": "pt-en-v836",
+      "target": "Assinar o contrato",
+      "pt": "Sign the contract",
+      "example": "Vamos assinar o contrato na segunda-feira.",
+      "examplePt": "We're going to sign the contract on Monday."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Qual é o prazo?",
+      "pt": "What's the deadline?",
+      "note": "«Qual» means which, and «proposta» means proposal."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "A meta",
+      "pt": "The goal",
+      "note": "«Meta» means goal or target."
+    },
+    {
+      "id": "s03",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Sr. Campos",
+          "target": "Boa tarde, Juliana. Você pode apresentar o seu projeto?",
+          "pt": "Good afternoon, Juliana. Can you present your project?"
+        },
+        {
+          "speaker": "Juliana",
+          "target": "Boa tarde! Pretendo abrir uma cafeteria perto da praça. A nossa meta é abrir em novembro.",
+          "pt": "Good afternoon! I plan to open a café near the plaza. Our goal is to open in November."
+        },
+        {
+          "speaker": "Sr. Campos",
+          "target": "Qual é o orçamento total?",
+          "pt": "What's the total budget?"
+        },
+        {
+          "speaker": "Juliana",
+          "target": "O orçamento é de oitenta mil reais. Tenho quarenta mil e preciso de um empréstimo.",
+          "pt": "The budget is eighty thousand reais. I have forty thousand, and I need a loan."
+        },
+        {
+          "speaker": "Sr. Campos",
+          "target": "E o prazo? Até quando você precisa do dinheiro?",
+          "pt": "And the deadline? When do you need the money by?"
+        },
+        {
+          "speaker": "Juliana",
+          "target": "Tenho até setembro. Vai depender do banco aprovar o empréstimo até lá.",
+          "pt": "I need it by September at the latest. It's going to depend on the bank approving the loan by then."
+        },
+        {
+          "speaker": "Sr. Campos",
+          "target": "Certo. O banco aprova o empréstimo só se o aluguel couber no orçamento. Você já tem o contrato do local?",
+          "pt": "Good. The bank approves the loan only if the rent fits the budget. Do you already have the lease for the space?"
+        },
+        {
+          "speaker": "Juliana",
+          "target": "Ainda não, mas vou visitar dois locais esta semana.",
+          "pt": "Not yet, but I'm going to visit two spaces this week."
+        },
+        {
+          "speaker": "Sr. Campos",
+          "target": "Ótimo. Envie a proposta até quinta-feira e eu levo para análise.",
+          "pt": "Great. Send the proposal by Thursday at the latest, and I'll take it in for review."
+        },
+        {
+          "speaker": "Juliana",
+          "target": "Combinado. Envio a proposta hoje ainda. Obrigada!",
+          "pt": "Agreed. I'll send the proposal today. Thanks!"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "type": "listen",
+      "target": "O orçamento é de oitenta mil reais. Tenho quarenta mil e preciso de um empréstimo.",
+      "prompt": "How much money does Juliana need to request?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Eighty thousand reais."
+        },
+        {
+          "id": "b",
+          "text": "Forty thousand reais."
+        },
+        {
+          "id": "c",
+          "text": "One hundred thousand reais."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Listen for how much she already has and how much is missing to complete the budget.",
+      "explain": "The budget is eighty thousand reais, and Juliana has forty thousand. That's why she needs a loan of forty thousand. Eighty thousand is the total, and one hundred thousand doesn't appear."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "O orçamento",
+      "pt": "The budget",
+      "note": "«Orçamento» means budget, and «apertado» here means tight."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Vai depender de...",
+      "pt": "It's going to depend on...",
+      "note": "«Aluguel» means rent or lease, and «vai depender de» means it's going to depend on."
+    },
+    {
+      "id": "s07",
+      "type": "choose",
+      "prompt": "The manager asks you «Qual é o prazo?». What's the right answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tenho até setembro."
+        },
+        {
+          "id": "b",
+          "text": "A meta é abrir em novembro."
+        },
+        {
+          "id": "c",
+          "text": "O orçamento está apertado."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Look for the answer that talks about the time limit.",
+      "explain": "«Qual é o prazo?» asks about the deadline, and «tenho até setembro» answers that she needs it by September at the latest. The other sentences talk about the goal or the budget."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "Só se o aluguel couber no orçamento.",
+      "pt": "Only if the rent fits the budget.",
+      "note": "«Só se» means only if, and «couber» is the future subjunctive of «caber»."
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "Assinar o contrato",
+      "pt": "Sign the contract",
+      "note": "«Assinar» means to sign, and «contrato» means contract."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "Only if the rent fits the budget.",
+      "tokens": [
+        "no",
+        "Só",
+        "aluguel",
+        "se",
+        "orçamento",
+        "couber",
+        "o"
+      ],
+      "answers": [
+        [
+          "Só",
+          "se",
+          "o",
+          "aluguel",
+          "couber",
+          "no",
+          "orçamento"
+        ]
+      ],
+      "hint": "Start with «Só se» and end with «no orçamento».",
+      "explain": "«Só se o aluguel couber no orçamento» means only if the rent fits the budget. «Couber» is the future subjunctive of «caber»."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "Write in Portuguese: “Our goal is to open in March.”",
+      "accepted": [
+        "A nossa meta é abrir em março.",
+        "Nossa meta é abrir em março.",
+        "O nosso objetivo é abrir em março.",
+        "Nosso objetivo é abrir em março."
+      ],
+      "hint": "Use «a nossa meta é» + infinitive and the month «março».",
+      "explain": "«A nossa meta é abrir em março» translates “our goal is to open in March.” «Março» is written with ç."
+    },
+    {
+      "id": "s12",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Qual é o prazo?",
+          "pt": "What's the deadline?"
+        },
+        {
+          "target": "A meta",
+          "pt": "The goal"
+        },
+        {
+          "target": "O orçamento",
+          "pt": "The budget"
+        },
+        {
+          "target": "Vai depender de...",
+          "pt": "It's going to depend on..."
+        },
+        {
+          "target": "Assinar o contrato",
+          "pt": "Sign the contract"
+        }
+      ],
+      "hint": "Match each expression with its meaning in English.",
+      "explain": "«Orçamento» means budget, and «meta» means goal or target. «Qual é o prazo?» asks about the deadline, and «assinar o contrato» means to sign the contract."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Presenting a project in Brazil",
+      "body": "When presenting a project, first state the intention («pretendo...», «a nossa meta é...»), then the deadline («tenho até setembro») and the condition («só se...», «vai depender de...»). «Orçamento» means budget, and «aluguel» means the rent for the space."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Boa tarde! Pretendo abrir uma cafeteria. A nossa meta é abrir em novembro e o orçamento é de oitenta mil reais. Tenho até setembro.",
+      "pt": "Good afternoon! I plan to open a café. Our goal is to open in November, and the budget is eighty thousand reais. My deadline is September.",
+      "hint": "Make the final “o” in «pretendo» and «orçamento» sound like “oo.” The ç in «orçamento» sounds like s.",
+      "explain": "The ç in «orçamento» sounds like s, and the final “o”s in «pretendo» and «orçamento» sound like “oo.”"
+    }
+  ]
+}

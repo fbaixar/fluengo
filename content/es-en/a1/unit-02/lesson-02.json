@@ -1,0 +1,241 @@
+{
+  "id": "es-en-a1-u02-l02",
+  "unitId": "es-en-a1-u02",
+  "order": 2,
+  "title": "A guesthouse in Boyacá",
+  "goal": "Check out the room.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-en-v088",
+      "target": "cama",
+      "pt": "cama",
+      "example": "Hay una cama.",
+      "examplePt": "There is a bed."
+    },
+    {
+      "id": "es-en-v089",
+      "target": "almohada",
+      "pt": "pillow",
+      "example": "La almohada está en la cama.",
+      "examplePt": "The pillow is on the bed."
+    },
+    {
+      "id": "es-en-v090",
+      "target": "cobija",
+      "pt": "blanket",
+      "example": "¿Me da otra cobija?",
+      "examplePt": "Can I have another blanket?"
+    },
+    {
+      "id": "es-en-v091",
+      "target": "baño",
+      "pt": "bathroom",
+      "example": "¿Dónde queda el baño?",
+      "examplePt": "Where is the bathroom?"
+    },
+    {
+      "id": "es-en-v092",
+      "target": "ducha",
+      "pt": "shower",
+      "example": "El baño tiene ducha.",
+      "examplePt": "The bathroom has a shower."
+    },
+    {
+      "id": "es-en-v093",
+      "target": "llave",
+      "pt": "key",
+      "example": "Aquí está la llave.",
+      "examplePt": "Here is the key."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "cama",
+      "pt": "cama",
+      "note": "Hay una cama. — There’s a bed."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "almohada",
+      "pt": "pillow",
+      "note": "La almohada está en la cama. — The pillow is on the bed."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "cobija",
+      "pt": "blanket",
+      "note": "¿Me da otra cobija? — Could you give me another blanket?"
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "baño",
+      "pt": "bathroom",
+      "note": "¿Dónde queda el baño? — Where is the bathroom?"
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "ducha",
+      "pt": "shower",
+      "note": "El baño tiene ducha. — The bathroom has a shower."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "llave",
+      "pt": "key",
+      "note": "Aquí está la llave. — Here’s the key."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Bedroom objects",
+      "body": "Say la cama, la almohada, and la cobija. Even though in English \"the pillow\" and \"the blanket\" don't have grammatical gender, in Spanish both words are feminine. Compare with el baño, la ducha, and la llave."
+    },
+    {
+      "id": "s08",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Hugo",
+          "target": "¿El baño tiene ducha?",
+          "pt": "Does the bathroom have a shower?"
+        },
+        {
+          "speaker": "Rosa",
+          "target": "Sí. Aquí está la llave de la habitación.",
+          "pt": "Yes. Here is the room key."
+        },
+        {
+          "speaker": "Hugo",
+          "target": "Gracias. ¿Y la cobija?",
+          "pt": "Thanks. And the blanket?"
+        },
+        {
+          "speaker": "Rosa",
+          "target": "Está en la cama, con la almohada.",
+          "pt": "It's on the bed, along with the pillow."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "La llave está en la cama.",
+      "prompt": "What was left on the bed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The pillow"
+        },
+        {
+          "id": "b",
+          "text": "The key"
+        },
+        {
+          "id": "c",
+          "text": "The blanket"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Listen for which object is mentioned before the place.",
+      "explain": "La llave means the key. En la cama tells you where it is."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "The room key",
+      "body": "The ll in llave sounds like the \"y\" in \"yes.\" At the front desk, la llave de la habitación is the room key."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "It got chilly at night. How do you ask for another blanket?",
+      "options": [
+        {
+          "id": "a",
+          "text": "¿Me da otra llave?"
+        },
+        {
+          "id": "b",
+          "text": "¿Me da otra almohada?"
+        },
+        {
+          "id": "c",
+          "text": "¿Me da otra cobija?"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Think about what you would use to cover yourself.",
+      "explain": "In Colombia, una cobija is a blanket."
+    },
+    {
+      "id": "s12",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "cama",
+          "pt": "cama"
+        },
+        {
+          "target": "almohada",
+          "pt": "pillow"
+        },
+        {
+          "target": "cobija",
+          "pt": "blanket"
+        },
+        {
+          "target": "baño",
+          "pt": "bathroom"
+        },
+        {
+          "target": "ducha",
+          "pt": "shower"
+        }
+      ],
+      "hint": "Mentally go through the bedroom and the bathroom.",
+      "explain": "cama — bed • almohada — pillow • cobija — blanket • baño — bathroom • ducha — shower"
+    },
+    {
+      "id": "s13",
+      "type": "order",
+      "pt": "The room key.",
+      "tokens": [
+        "habitación",
+        "la",
+        "de",
+        "llave",
+        "La"
+      ],
+      "answers": [
+        [
+          "La",
+          "llave",
+          "de",
+          "la",
+          "habitación"
+        ]
+      ],
+      "hint": "Think about the relationship between the object and the room.",
+      "explain": "\"De\" links la llave to the room it belongs to."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "¿El baño tiene ducha?",
+      "pt": "Does the bathroom have a shower?",
+      "hint": "Practice the \"ny\" sound before repeating the question.",
+      "explain": "The ñ in baño sounds like the \"ny\" in \"canyon.\" Tiene is used here to ask about a feature of the bathroom."
+    }
+  ]
+}

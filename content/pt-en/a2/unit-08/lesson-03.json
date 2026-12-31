@@ -1,0 +1,284 @@
+{
+  "id": "pt-en-a2-u08-l03",
+  "unitId": "pt-en-a2-u08",
+  "order": 3,
+  "title": "Asking for clarification",
+  "goal": "Write and speak to ask for clarification on a notice and confirm the deadline.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v513",
+      "target": "Você quis dizer",
+      "pt": "Did you mean",
+      "example": "Você quis dizer que a entrega é em grupo?",
+      "examplePt": "Did you mean that the assignment is to be submitted as a group?"
+    },
+    {
+      "id": "pt-en-v514",
+      "target": "Ou é individual?",
+      "pt": "Or is it individual?",
+      "example": "O trabalho é em grupo ou é individual?",
+      "examplePt": "Is the project a group project or an individual one?"
+    },
+    {
+      "id": "pt-en-v515",
+      "target": "Só para confirmar",
+      "pt": "Just to confirm",
+      "example": "Só para confirmar: o prazo é sexta, certo?",
+      "examplePt": "Just to confirm: the deadline is Friday, right?"
+    },
+    {
+      "id": "pt-en-v516",
+      "target": "Me confirma isso?",
+      "pt": "Can you confirm that for me?",
+      "example": "Me confirma isso até amanhã?",
+      "examplePt": "Can you confirm that for me by tomorrow at the latest?"
+    },
+    {
+      "id": "pt-en-v517",
+      "target": "Com antecedência",
+      "pt": "In advance",
+      "example": "Manda a dúvida com antecedência.",
+      "examplePt": "Send your question in advance."
+    },
+    {
+      "id": "pt-en-v518",
+      "target": "Fico no aguardo",
+      "pt": "I'll wait to hear back",
+      "example": "Fico no aguardo da sua resposta.",
+      "examplePt": "I'll wait to hear back from you."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Você quis dizer",
+      "pt": "Did you mean",
+      "note": "«Você quis dizer…?» means did you mean…?; it's used to check whether you understood what the other person meant."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Ou é individual?",
+      "pt": "Or is it individual?",
+      "note": "«Ou» means or; «ou é individual?» means or is it individual?"
+    },
+    {
+      "id": "s03",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Camila",
+          "target": "Bruno, preciso mandar uma mensagem para o professor Renato. Não ficou claro se o trabalho é em grupo ou individual.",
+          "pt": "Bruno, I need to message Professor Renato. It wasn't clear whether the project is a group or individual assignment."
+        },
+        {
+          "speaker": "Bruno",
+          "target": "Começa com «Só para confirmar» e pergunta: «Você quis dizer que o trabalho é em grupo, certo?»",
+          "pt": "Start with «Just to confirm» and ask: «Did you mean that the project is a group project?»"
+        },
+        {
+          "speaker": "Camila",
+          "target": "Boa ideia! E depois eu faço o quê?",
+          "pt": "Good idea! And then what do I do?"
+        },
+        {
+          "speaker": "Bruno",
+          "target": "Pede para ele explicar melhor e termina com «fico no aguardo».",
+          "pt": "Ask them to explain better and end with «I'll wait to hear back»."
+        },
+        {
+          "speaker": "Camila",
+          "target": "Professor, só para confirmar: o trabalho é em grupo ou é individual? Fico no aguardo. Obrigada!",
+          "pt": "Professor, just to confirm: is the project a group project or an individual one? I'll wait to hear back. Thanks!"
+        },
+        {
+          "speaker": "Renato",
+          "target": "Oi, Camila! É em grupo, de três pessoas. Desculpa pela confusão. Se tiver dúvida, pergunte com antecedência.",
+          "pt": "Hi, Camila! It's a group project, three people. Sorry for the confusion. If you have questions, ask in advance."
+        },
+        {
+          "speaker": "Camila",
+          "target": "Agora ficou claro! Obrigada, professor.",
+          "pt": "Now it's clear! Thanks, professor."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "type": "listen",
+      "target": "Só para confirmar: o trabalho é em grupo ou é individual?",
+      "prompt": "What does Camila want to clarify?",
+      "options": [
+        {
+          "id": "a",
+          "text": "When the test is."
+        },
+        {
+          "id": "b",
+          "text": "Whether the project is a group or individual assignment."
+        },
+        {
+          "id": "c",
+          "text": "Who the history professor is."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Listen to the two possibilities, one before «ou» and another after.",
+      "explain": "«Em grupo ou individual» asks whether the project is a group or individual assignment; the other options are about the test and the professor. Common mistake: holding on to the first keyword and not listening to the alternative."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Só para confirmar",
+      "pt": "Just to confirm",
+      "note": "«Só para confirmar» means just to confirm; it opens a question to verify a detail."
+    },
+    {
+      "id": "s06",
+      "type": "choose",
+      "prompt": "You're going to write to the professor to confirm the project deadline. Which message is natural and respectful?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Professor, é sexta ou não? Responde logo."
+        },
+        {
+          "id": "b",
+          "text": "Professor, não entendi nada. Explique tudo de novo."
+        },
+        {
+          "id": "c",
+          "text": "Professor, só para confirmar: o prazo é sexta, às cinco, certo? Obrigada!"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Look at the greeting, the formula for verifying a detail, and the friendly tone.",
+      "explain": "Option c confirms with «só para confirmar» and asks with «certo?»; the others sound rushed or rude. Common mistake: thinking a direct question with no greeting is clearer, when in messages to a professor it sounds demanding."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "Me confirma isso?",
+      "pt": "Can you confirm that for me?",
+      "note": "«Me confirma isso?» means can you confirm that for me?; with «você» the verb takes the third-person form: «você confirma», «me confirma»."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "Com antecedência",
+      "pt": "In advance",
+      "note": "«Com antecedência» means in advance; «com» means with and «antecedência» means advance."
+    },
+    {
+      "id": "s09",
+      "type": "order",
+      "pt": "Just to confirm: is the project a group project?",
+      "tokens": [
+        "trabalho",
+        "Só",
+        "em",
+        "confirmar",
+        "é",
+        "grupo",
+        "o",
+        "para"
+      ],
+      "answers": [
+        [
+          "Só",
+          "para",
+          "confirmar",
+          "o",
+          "trabalho",
+          "é",
+          "em",
+          "grupo"
+        ]
+      ],
+      "hint": "Start with the confirmation formula and end with «em grupo».",
+      "explain": "«Só para confirmar: o trabalho é em grupo?» means just to confirm: is the project a group project? Common mistake: forgetting the article «o» before «trabalho»."
+    },
+    {
+      "id": "s10",
+      "type": "type",
+      "pt": "Write in Portuguese, for your professor: «Can you confirm that for me?»",
+      "accepted": [
+        "Me confirma isso?",
+        "Você me confirma isso?",
+        "Você pode me confirmar isso?",
+        "Pode me confirmar isso?",
+        "Me confirma isso, por favor?",
+        "Você me confirma isso, por favor?",
+        "Pode confirmar isso para mim?",
+        "Você pode confirmar isso para mim?",
+        "Pode confirmar isso pra mim?",
+        "Você pode confirmar isso pra mim?",
+        "Confirma isso para mim?",
+        "Você confirma isso para mim?",
+        "Confirma isso pra mim?",
+        "Você confirma isso pra mim?",
+        "Você poderia me confirmar isso?",
+        "Poderia me confirmar isso?",
+        "Você pode me confirmar isso, por favor?",
+        "Pode me confirmar isso, por favor?",
+        "Poderia me confirmar isso, por favor?",
+        "Você poderia me confirmar isso, por favor?"
+      ],
+      "hint": "Use the verb «confirmar» with «você» and the pronoun «me» in front.",
+      "explain": "«Me confirma isso?» is the most natural form; «você pode me confirmar isso?» softens the request. Common mistake: writing «confirme isso?» as a question, which sounds like an order rather than a request."
+    },
+    {
+      "id": "s11",
+      "type": "teach",
+      "target": "Fico no aguardo",
+      "pt": "I'll wait to hear back",
+      "note": "«Fico no aguardo» means I'll wait to hear back; it's used at the end of a message when you're waiting for a reply."
+    },
+    {
+      "id": "s12",
+      "type": "speak",
+      "target": "Professor, só para confirmar: o trabalho é em grupo ou é individual? Fico no aguardo. Obrigada!",
+      "pt": "Professor, just to confirm: is the project a group project or an individual one? I'll wait to hear back. Thanks!",
+      "hint": "Pronounce clearly the nasal vowel in «confirmar» and the open sound of «é».",
+      "explain": "In «confirmar», the syllable «con» comes out with nasal air; the «é» in «é em grupo» is an open e."
+    },
+    {
+      "id": "s13",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Você quis dizer",
+          "pt": "Did you mean"
+        },
+        {
+          "target": "Ou é individual?",
+          "pt": "Or is it individual?"
+        },
+        {
+          "target": "Só para confirmar",
+          "pt": "Just to confirm"
+        },
+        {
+          "target": "Me confirma isso?",
+          "pt": "Can you confirm that for me?"
+        },
+        {
+          "target": "Com antecedência",
+          "pt": "In advance"
+        }
+      ],
+      "hint": "Match each expression with its meaning in English.",
+      "explain": "«Você quis dizer» means did you mean and «me confirma isso?» means can you confirm that for me?; «com antecedência» means in advance and «só para confirmar» means just to confirm."
+    },
+    {
+      "id": "s14",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Asking for clarification by message",
+      "body": "In messages, «só para confirmar…», «você quis dizer que…?» and «me confirma isso?» soften the question. «Com antecedência» means to do it in advance. «Fico no aguardo» closes a message while awaiting a reply; once you understand, you can say «agora ficou claro»."
+    }
+  ]
+}

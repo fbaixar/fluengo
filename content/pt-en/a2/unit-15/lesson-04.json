@@ -1,0 +1,482 @@
+{
+  "id": "pt-en-a2-u15-l04",
+  "unitId": "pt-en-a2-u15",
+  "order": 4,
+  "title": "Final mission · Reorganize the trip",
+  "goal": "Reorganize a trip with schedule and budget changes, reply to the agency's message, and confirm the plan by phone.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v838",
+      "target": "O horário mudou",
+      "pt": "The schedule changed",
+      "example": "Atenção: o horário do voo mudou para as dezoito horas.",
+      "examplePt": "Attention: the flight time changed to six in the evening."
+    },
+    {
+      "id": "pt-en-v839",
+      "target": "A diária do hotel",
+      "pt": "The hotel's nightly rate",
+      "example": "A diária do hotel subiu sessenta reais.",
+      "examplePt": "The hotel's nightly rate went up sixty reais."
+    },
+    {
+      "id": "pt-en-v840",
+      "target": "A taxa de remarcação",
+      "pt": "The date change fee",
+      "example": "A taxa de remarcação é de cem reais.",
+      "examplePt": "The date change fee is one hundred reais."
+    },
+    {
+      "id": "pt-en-v842",
+      "target": "Estourar o orçamento",
+      "pt": "Going over budget",
+      "example": "Com a nova diária, vamos estourar o orçamento.",
+      "examplePt": "With the new rate, we're going to go over budget."
+    },
+    {
+      "id": "pt-en-v843",
+      "target": "Cabe no orçamento",
+      "pt": "Fits in the budget",
+      "example": "Um hotel mais simples ainda cabe no orçamento.",
+      "examplePt": "A simpler hotel still fits in the budget."
+    },
+    {
+      "id": "pt-en-v848",
+      "target": "Remarcar a passagem",
+      "pt": "Reschedule the ticket",
+      "example": "Dá para remarcar a passagem sem taxa?",
+      "examplePt": "Can the ticket be rescheduled without an extra fee?"
+    },
+    {
+      "id": "pt-en-v849",
+      "target": "Fico com a opção do hotel mais simples.",
+      "pt": "I'll go with the simpler hotel option.",
+      "example": "Fico com a opção do hotel mais simples e mantenho o voo.",
+      "examplePt": "I'll go with the simpler hotel option and keep the flight."
+    },
+    {
+      "id": "pt-en-v852",
+      "target": "Me confirma por escrito?",
+      "pt": "Can you confirm that in writing?",
+      "example": "Me confirma por escrito o novo horário e o valor?",
+      "examplePt": "Can you confirm the new time and price in writing?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Diego",
+          "target": "Camila, a agência mandou a mensagem. O voo de sábado mudou das oito da manhã para as três da tarde.",
+          "pt": "Camila, the agency sent the message. The Saturday flight changed from eight in the morning to three in the afternoon."
+        },
+        {
+          "speaker": "Camila",
+          "target": "E o hotel? A diária do hotel subiu de trezentos para trezentos e cinquenta reais.",
+          "pt": "And the hotel? The nightly rate went up from three hundred to three hundred fifty reais."
+        },
+        {
+          "speaker": "Diego",
+          "target": "Com três noites, o hotel fica em mil e cinquenta e o total vai para dois mil trezentos e cinquenta. O nosso orçamento é dois mil e trezentos.",
+          "pt": "With three nights, the hotel comes to one thousand fifty and the total rises to two thousand three hundred fifty. Our budget is two thousand three hundred."
+        },
+        {
+          "speaker": "Camila",
+          "target": "Então vamos estourar o orçamento. E a passagem para sexta-feira? Qual é a taxa de remarcação?",
+          "pt": "So we're going over budget. And what about the Friday flight? What's the date change fee?"
+        },
+        {
+          "speaker": "Diego",
+          "target": "Cem reais por pessoa, mas aí o total passa de dois mil e quinhentos. Não cabe no orçamento.",
+          "pt": "One hundred reais per person, but then the total goes over two thousand five hundred. It doesn't fit in the budget."
+        },
+        {
+          "speaker": "Camila",
+          "target": "Então fico com a opção do hotel mais simples no centro: a diária é duzentos e noventa reais; com três noites, o total fica em dois mil cento e setenta.",
+          "pt": "Then I'll go with the simpler hotel downtown: the rate is two hundred ninety reais; with three nights, the total comes to two thousand one hundred seventy."
+        },
+        {
+          "speaker": "Diego",
+          "target": "Boa. Assim sobra dinheiro para os passeios. Você responde para a agência e eu confirmo por telefone?",
+          "pt": "Good. That way there's money left over for outings. Can you reply to the agency, and I'll confirm by phone?"
+        },
+        {
+          "speaker": "Camila",
+          "target": "Combinado. Vou responder agora e você liga para confirmar.",
+          "pt": "Sounds good. I'll reply now, and you call to confirm."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Com isso, o total ficou em dois mil trezentos e cinquenta reais. O nosso orçamento é dois mil e trezentos.",
+      "prompt": "How much does the total exceed the budget by?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fifty reais."
+        },
+        {
+          "id": "b",
+          "text": "One hundred reais."
+        },
+        {
+          "id": "c",
+          "text": "Two hundred reais."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Compare the two values in the sentence and calculate the difference.",
+      "explain": "The total is 2,350 reais and the budget is 2,300; the difference is 50 reais. One hundred and two hundred don't match the difference between the total and the budget."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Which of these options fits in the 2,300 reais budget?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Rebook the Friday flights: total 2,550 reais."
+        },
+        {
+          "id": "b",
+          "text": "Keep the Saturday flight and switch to a simpler hotel: total 2,170 reais."
+        },
+        {
+          "id": "c",
+          "text": "Keep the current hotel at the new price: total 2,350 reais."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Compare each total with the 2,300 reais budget and choose the one that doesn't go over it.",
+      "explain": "Only the 2,170 reais option fits in the 2,300 reais budget. The 2,350 and 2,550 reais options go over it."
+    },
+    {
+      "id": "s04",
+      "type": "order",
+      "pt": "Can you confirm the new time and total price in writing, please?",
+      "tokens": [
+        "valor",
+        "Me",
+        "horário",
+        "por",
+        "o",
+        "confirma",
+        "total",
+        "escrito",
+        "novo",
+        "e",
+        "favor",
+        "o",
+        "por"
+      ],
+      "answers": [
+        [
+          "Me",
+          "confirma",
+          "por",
+          "escrito",
+          "o",
+          "novo",
+          "horário",
+          "e",
+          "o",
+          "valor",
+          "total",
+          "por",
+          "favor"
+        ],
+        [
+          "por",
+          "favor",
+          "Me",
+          "confirma",
+          "por",
+          "escrito",
+          "o",
+          "novo",
+          "horário",
+          "e",
+          "o",
+          "valor",
+          "total"
+        ],
+        [
+          "Me",
+          "confirma",
+          "o",
+          "novo",
+          "horário",
+          "e",
+          "o",
+          "valor",
+          "total",
+          "por",
+          "escrito",
+          "por",
+          "favor"
+        ],
+        [
+          "Me",
+          "confirma",
+          "por",
+          "favor",
+          "o",
+          "novo",
+          "horário",
+          "e",
+          "o",
+          "valor",
+          "total",
+          "por",
+          "escrito"
+        ],
+        [
+          "Me",
+          "confirma",
+          "por",
+          "favor",
+          "por",
+          "escrito",
+          "o",
+          "novo",
+          "horário",
+          "e",
+          "o",
+          "valor",
+          "total"
+        ],
+        [
+          "por",
+          "favor",
+          "Me",
+          "confirma",
+          "o",
+          "novo",
+          "horário",
+          "e",
+          "o",
+          "valor",
+          "total",
+          "por",
+          "escrito"
+        ],
+        [
+          "Me",
+          "confirma",
+          "o",
+          "novo",
+          "horário",
+          "e",
+          "o",
+          "valor",
+          "total",
+          "por",
+          "favor",
+          "por",
+          "escrito"
+        ]
+      ],
+      "hint": "Start with «Me confirma» or «Por favor»; «por escrito» can go before or after the details.",
+      "explain": "«Me confirma por escrito o novo horário e o valor total, por favor?» asks for written confirmation of all the details; «por favor» can go at the beginning or the end."
+    },
+    {
+      "id": "s05",
+      "type": "type",
+      "pt": "Write in Portuguese: «So let's leave it like this: flight on Saturday at three in the afternoon and hotel until Tuesday».",
+      "accepted": [
+        "Então a gente fecha assim: voo no sábado às três da tarde e hotel até terça-feira.",
+        "Então fechamos assim: voo no sábado às três da tarde e hotel até terça-feira.",
+        "Então a gente fecha assim: voo no sábado às 15h e hotel até terça-feira.",
+        "Então fechamos assim: voo no sábado às 15h e hotel até terça-feira.",
+        "Então a gente fecha assim: voo no sábado às quinze horas e hotel até terça-feira.",
+        "Então fechamos assim: voo no sábado às quinze horas e hotel até terça-feira.",
+        "Então a gente fecha assim: voo no sábado às três da tarde e hotel até terça.",
+        "Então fechamos assim: voo no sábado às três da tarde e hotel até terça.",
+        "Então a gente fecha assim: voo no sábado às 15h e hotel até terça.",
+        "Então fechamos assim: voo no sábado às 15h e hotel até terça.",
+        "Então a gente fecha assim: voo no sábado às quinze horas e hotel até terça.",
+        "Então fechamos assim: voo no sábado às quinze horas e hotel até terça.",
+        "Então fica assim: voo no sábado às três da tarde e hotel até terça-feira.",
+        "Então fica assim: voo no sábado às 15h e hotel até terça-feira.",
+        "Então fica assim: voo no sábado às quinze horas e hotel até terça-feira.",
+        "Então fica assim: voo no sábado às três da tarde e hotel até terça.",
+        "Então fica assim: voo no sábado às 15h e hotel até terça.",
+        "Então fica assim: voo no sábado às quinze horas e hotel até terça.",
+        "Então fica combinado: voo no sábado às três da tarde e hotel até terça-feira.",
+        "Então fica combinado: voo no sábado às 15h e hotel até terça-feira.",
+        "Então fica combinado: voo no sábado às quinze horas e hotel até terça-feira.",
+        "Então fica combinado: voo no sábado às três da tarde e hotel até terça.",
+        "Então fica combinado: voo no sábado às 15h e hotel até terça.",
+        "Então fica combinado: voo no sábado às quinze horas e hotel até terça.",
+        "Então a gente fecha assim: voo no sábado às 15:00 e hotel até terça-feira.",
+        "Então fechamos assim: voo no sábado às 15:00 e hotel até terça-feira.",
+        "Então a gente fecha assim: voo no sábado às 15:00 e hotel até terça.",
+        "Então fechamos assim: voo no sábado às 15:00 e hotel até terça.",
+        "Então fica assim: voo no sábado às 15:00 e hotel até terça-feira.",
+        "Então fica assim: voo no sábado às 15:00 e hotel até terça.",
+        "Então fica combinado: voo no sábado às 15:00 e hotel até terça-feira.",
+        "Então fica combinado: voo no sábado às 15:00 e hotel até terça.",
+        "Então a gente fecha assim: voo de sábado às três da tarde e hotel até terça-feira.",
+        "Então a gente fecha assim: voo de sábado às três da tarde e hotel até terça.",
+        "Então a gente fecha assim: voo de sábado às 15h e hotel até terça-feira.",
+        "Então a gente fecha assim: voo de sábado às 15h e hotel até terça.",
+        "Então a gente fecha assim: voo de sábado às quinze horas e hotel até terça-feira.",
+        "Então a gente fecha assim: voo de sábado às quinze horas e hotel até terça.",
+        "Então fechamos assim: voo de sábado às três da tarde e hotel até terça-feira.",
+        "Então fechamos assim: voo de sábado às três da tarde e hotel até terça.",
+        "Então fechamos assim: voo de sábado às 15h e hotel até terça-feira.",
+        "Então fechamos assim: voo de sábado às 15h e hotel até terça.",
+        "Então fechamos assim: voo de sábado às quinze horas e hotel até terça-feira.",
+        "Então fechamos assim: voo de sábado às quinze horas e hotel até terça.",
+        "Então fica assim: voo de sábado às três da tarde e hotel até terça-feira.",
+        "Então fica assim: voo de sábado às três da tarde e hotel até terça.",
+        "Então fica assim: voo de sábado às 15h e hotel até terça-feira.",
+        "Então fica assim: voo de sábado às 15h e hotel até terça.",
+        "Então fica assim: voo de sábado às quinze horas e hotel até terça-feira.",
+        "Então fica assim: voo de sábado às quinze horas e hotel até terça.",
+        "Então fica combinado: voo de sábado às três da tarde e hotel até terça-feira.",
+        "Então fica combinado: voo de sábado às três da tarde e hotel até terça.",
+        "Então fica combinado: voo de sábado às 15h e hotel até terça-feira.",
+        "Então fica combinado: voo de sábado às 15h e hotel até terça.",
+        "Então fica combinado: voo de sábado às quinze horas e hotel até terça-feira.",
+        "Então fica combinado: voo de sábado às quinze horas e hotel até terça.",
+        "Então deixamos assim: voo no sábado às três da tarde e hotel até terça-feira.",
+        "Então deixamos assim: voo no sábado às três da tarde e hotel até terça.",
+        "Então a gente deixa assim: voo no sábado às três da tarde e hotel até terça-feira.",
+        "Então a gente deixa assim: voo no sábado às três da tarde e hotel até terça."
+      ],
+      "hint": "Use «então a gente fecha assim» + «voo no sábado» + «hotel até terça-feira».",
+      "explain": "«A gente fecha assim» is a natural way to close the agreement; «às três da tarde» can also be written «às 15h». «Até terça-feira», or just «até terça», means until Tuesday, after three nights starting Saturday."
+    },
+    {
+      "id": "s06",
+      "type": "listen",
+      "target": "Fico com a opção do hotel mais simples no centro. A diária é duzentos e noventa reais; com três noites, o total fica em dois mil cento e setenta.",
+      "prompt": "Which option did Camila choose, and what's the total?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The current hotel; total 2,350 reais."
+        },
+        {
+          "id": "b",
+          "text": "Rebook the Friday flights; total 2,550 reais."
+        },
+        {
+          "id": "c",
+          "text": "The simpler hotel downtown; total 2,170 reais."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Listen for the hotel mentioned after «fico com a opção» and the total at the end.",
+      "explain": "«Hotel mais simples no centro» is the simpler hotel downtown and «dois mil cento e setenta» is 2,170 reais; the other options change the hotel or the total."
+    },
+    {
+      "id": "s07",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "A taxa de remarcação",
+          "pt": "The date change fee"
+        },
+        {
+          "target": "Estourar o orçamento",
+          "pt": "Going over budget"
+        },
+        {
+          "target": "Cabe no orçamento",
+          "pt": "Fits in the budget"
+        },
+        {
+          "target": "Remarcar a passagem",
+          "pt": "Reschedule the ticket"
+        },
+        {
+          "target": "A gente fecha assim.",
+          "pt": "So let's leave it at that."
+        }
+      ],
+      "hint": "Match each expression with its meaning in English.",
+      "explain": "«Estourar o orçamento» means going over budget and «cabe no orçamento» means fits in the budget; «a gente fecha assim» closes the agreement."
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "You're going to reply to the agency's message. Which message includes the decision and the time, and asks for written confirmation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fico com a opção do hotel mais simples no centro. Mantenho o voo de sábado às 15h. Me confirma por escrito o novo valor total?"
+        },
+        {
+          "id": "b",
+          "text": "Fico com a opção do hotel mais simples. Tchau."
+        },
+        {
+          "id": "c",
+          "text": "A gente fecha assim: hotel mais simples, total 2.170 reais."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Find the message that says which option is chosen, what time the flight is, and asks for written confirmation.",
+      "explain": "The first option includes the decision («fico com a opção do hotel mais simples»), the time («voo de sábado às 15h») and asks for written confirmation; the second gives no details, and the third doesn't mention the time or ask for confirmation."
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "A gente fecha assim.",
+      "pt": "So let's leave it at that.",
+      "note": "Quick review: used to close an agreement when both people have already confirmed the details. You can also say «fica combinado»."
+    },
+    {
+      "id": "s10",
+      "type": "teach",
+      "target": "Se tudo der certo...",
+      "pt": "If everything goes well...",
+      "note": "Unit 14 review: with «se» for a possible condition, we use the future subjunctive: «se tudo der certo», «se o voo atrasar». The condition can go at the beginning or the end."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "The decision depends on the agency being able to confirm the hotel. Which sentence expresses that condition with «só se»?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Só se a agência pode confirmar o hotel, a gente mantém o voo."
+        },
+        {
+          "id": "b",
+          "text": "Só se a agência puder confirmar o hotel, a gente mantém o voo."
+        },
+        {
+          "id": "c",
+          "text": "Só se a agência podia confirmar o hotel, a gente mantém o voo."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Think about the future subjunctive of the verb «poder».",
+      "explain": "With «só se» for a future condition, we use the future subjunctive: «puder». «Pode» is the present indicative and «podia» is the imperfect indicative; neither works for a future condition."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Final review: condition, budget, and confirmation",
+      "body": "For a possible condition: «se tudo der certo», «só se a agência puder confirmar», «a não ser que o voo atrase». For the budget: «cabe no orçamento», «estourar o orçamento». When closing: «a gente fecha assim» and «me confirma por escrito?»."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Alô! Então a gente fecha assim: fico com o hotel mais simples, mantenho o voo de sábado às três da tarde e o total fica em dois mil cento e setenta reais. Me confirma por escrito, por favor?",
+      "pt": "Hello? So let's leave it like this: I'll go with the simpler hotel, keep the Saturday flight at three in the afternoon, and the total comes to two thousand one hundred seventy reais. Can you confirm that in writing, please?",
+      "hint": "The final o in «fico» sounds like a u, and «então» ends in a nasal diphthong. If you say «simples, mantenho» without a pause, the final s of «simples» is voiced.",
+      "explain": "The final o in «fico» sounds like a u, and «então» ends in a nasal diphthong. If you say «simples, mantenho» without a pause, the final s of «simples» is voiced."
+    }
+  ]
+}

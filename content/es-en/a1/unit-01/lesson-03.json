@@ -1,0 +1,228 @@
+{
+  "id": "es-en-a1-u01-l03",
+  "unitId": "es-en-a1-u01",
+  "order": 3,
+  "title": "Friends in Medellín",
+  "goal": "Recognize a greeting between friends.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-en-v078",
+      "target": "¿Qué más?",
+      "pt": "What's up?",
+      "example": "¿Qué más, Nico?",
+      "examplePt": "What's up, Nico?"
+    },
+    {
+      "id": "es-en-v079",
+      "target": "parce",
+      "pt": "dude (between friends)",
+      "example": "Hola, parce.",
+      "examplePt": "Hey, dude."
+    },
+    {
+      "id": "es-en-v080",
+      "target": "¿y vos?",
+      "pt": "and you? (using vos)",
+      "example": "Muy bien, ¿y vos?",
+      "examplePt": "Very well, and you?"
+    },
+    {
+      "id": "es-en-v081",
+      "target": "¿cómo vas?",
+      "pt": "how are you?",
+      "example": "Hola, ¿cómo vas?",
+      "examplePt": "Hi, how are you?"
+    },
+    {
+      "id": "es-en-v082",
+      "target": "todo bien",
+      "pt": "all good",
+      "example": "Todo bien, gracias.",
+      "examplePt": "All good, thanks."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "¿Qué más?",
+      "pt": "What's up?",
+      "note": "¿Qué más, Nico? — What's up, Nico?"
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "parce",
+      "pt": "dude (between friends)",
+      "note": "Hola, parce. — Hi, man."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "¿y vos?",
+      "pt": "and you? (using vos)",
+      "note": "Muy bien, ¿y vos? — Very well, and you?"
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "¿cómo vas?",
+      "pt": "how are you?",
+      "note": "Hola, ¿cómo vas? — Hi, how are you?"
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "todo bien",
+      "pt": "all good",
+      "note": "Todo bien, gracias. — I’m fine, thank you."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "A meetup between friends",
+      "body": "When you run into a friend, ¿Qué más? can work like “What's up?”. Parce is informal and suggests closeness. But at a counter, after an order, ¿Qué más? can mean “Anything else?”"
+    },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Nico",
+          "target": "¿Qué más, parce? ¿Cómo vas?",
+          "pt": "What's up, dude? How are you?"
+        },
+        {
+          "speaker": "Fede",
+          "target": "Todo bien, ¿y vos?",
+          "pt": "All good, and you?"
+        },
+        {
+          "speaker": "Nico",
+          "target": "Muy bien. ¿Un tinto?",
+          "pt": "Very well. A coffee?"
+        },
+        {
+          "speaker": "Fede",
+          "target": "¡Listo!",
+          "pt": "Let's go!"
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "Todo bien, ¿y vos?",
+      "prompt": "What does the person do after saying they're doing well?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Returns the question"
+        },
+        {
+          "id": "b",
+          "text": "Asks for a coffee"
+        },
+        {
+          "id": "c",
+          "text": "Says thank you"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Pay attention to the end of the line.",
+      "explain": "¿Y vos? passes the turn to the friend to say how they're doing."
+    },
+    {
+      "id": "s09",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Careful listening",
+      "body": "In ¿Cómo vas?, listen for the s at the end of vas. In Medellín and Cali, you may hear vos instead of tú. Usage varies depending on the person and the relationship. Just recognize it."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Two friends have just run into each other. What does “¿Qué más, parce?” mean here?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Do you want anything else, dude?"
+        },
+        {
+          "id": "b",
+          "text": "How much is it, dude?"
+        },
+        {
+          "id": "c",
+          "text": "What's up, dude?"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Think about the moment in the conversation.",
+      "explain": "When greeting someone, ¿Qué más? works as a greeting between friends."
+    },
+    {
+      "id": "s11",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "¿Qué más?",
+          "pt": "What's up?"
+        },
+        {
+          "target": "parce",
+          "pt": "dude (between friends)"
+        },
+        {
+          "target": "¿y vos?",
+          "pt": "and you? (using vos)"
+        },
+        {
+          "target": "¿cómo vas?",
+          "pt": "how are you?"
+        },
+        {
+          "target": "todo bien",
+          "pt": "all good"
+        }
+      ],
+      "hint": "Recall the exchange of greetings before the coffee invitation.",
+      "explain": "¿Qué más? — What's up? • parce — dude (between friends) • ¿y vos? — and you? (using vos) • ¿cómo vas? — how are you? • todo bien — all good"
+    },
+    {
+      "id": "s12",
+      "type": "order",
+      "pt": "All good, thanks.",
+      "tokens": [
+        "gracias",
+        "bien",
+        "Todo"
+      ],
+      "answers": [
+        [
+          "Todo",
+          "bien",
+          "gracias"
+        ],
+        [
+          "gracias",
+          "Todo",
+          "bien"
+        ]
+      ],
+      "hint": "Think about how to say you're doing well and thank someone.",
+      "explain": "Todo bien tells how you're doing. Gracias thanks the person for their attention."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Hola, ¿cómo vas?",
+      "pt": "Hi, how are you?",
+      "hint": "Pause between the greeting and the question.",
+      "explain": "Hola opens the conversation and ¿cómo vas? asks how the person is doing."
+    }
+  ]
+}

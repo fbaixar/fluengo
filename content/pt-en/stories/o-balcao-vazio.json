@@ -1,0 +1,303 @@
+{
+  "id": "pt-en-story-o-balcao-vazio",
+  "course": "pt-en",
+  "level": "a2",
+  "fromUnitId": "pt-en-a2-u07",
+  "title": {
+    "target": "O balcão vazio",
+    "pt": "The Empty Counter"
+  },
+  "summary": "Renato needs to leave early on a Friday and arranges a shift swap with Tatiana at the pharmacy.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "characters": [
+    {
+      "id": "renato",
+      "name": "Renato",
+      "role": "Pharmacy employee"
+    },
+    {
+      "id": "tatiana",
+      "name": "Tatiana",
+      "role": "Coworker on the same shift"
+    },
+    {
+      "id": "gustavo",
+      "name": "Gustavo",
+      "role": "Pharmacy manager"
+    }
+  ],
+  "glossary": [
+    {
+      "target": "balcão",
+      "pt": "counter"
+    },
+    {
+      "target": "carteira",
+      "pt": "wallet"
+    },
+    {
+      "target": "gaveta",
+      "pt": "drawer"
+    },
+    {
+      "target": "fila",
+      "pt": "fila"
+    },
+    {
+      "target": "óculos",
+      "pt": "glasses"
+    },
+    {
+      "target": "cabeça",
+      "pt": "head"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "c01",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "Quarta-feira, na farmácia. Renato chama Tatiana no balcão.",
+          "pt": "Wednesday, at the pharmacy. Renato calls Tatiana over to the counter."
+        },
+        {
+          "speaker": "renato",
+          "target": "Tatiana, você pode cobrir meu turno na sexta à tarde? Tenho uma consulta.",
+          "pt": "Tatiana, can you cover my shift Friday afternoon? I have a doctor's appointment."
+        },
+        {
+          "speaker": "tatiana",
+          "target": "Posso, sim. Mas no sábado de manhã você fica no meu lugar?",
+          "pt": "Sure, I can. But can you take my place Saturday morning?"
+        },
+        {
+          "speaker": "renato",
+          "target": "Fechado. No sábado de manhã eu cubro você.",
+          "pt": "Sounds good. I'll cover your shift Saturday morning."
+        },
+        {
+          "speaker": "gustavo",
+          "target": "Beleza, eu anoto essa troca de turno aqui.",
+          "pt": "Sounds good. I'll write down the shift swap here."
+        }
+      ],
+      "question": {
+        "id": "s01",
+        "type": "choose",
+        "prompt": "What do Renato and Tatiana agree to?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Renato covers Friday afternoon, and Tatiana works Saturday morning."
+          },
+          {
+            "id": "b",
+            "text": "Tatiana covers Friday afternoon, and Renato works Saturday morning."
+          },
+          {
+            "id": "c",
+            "text": "Tatiana covers Friday afternoon, and Renato works Saturday afternoon."
+          }
+        ],
+        "answerId": "b",
+        "hint": "Notice who asks for the favor and what they offer in return.",
+        "explain": "Renato asks, «você pode cobrir meu turno na sexta à tarde?» and offers, «No sábado de manhã eu cubro você»; so Tatiana covers Friday afternoon, and Renato works Saturday morning."
+      }
+    },
+    {
+      "id": "c02",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "Sexta-feira, três da tarde.",
+          "pt": "Friday, three in the afternoon."
+        },
+        {
+          "speaker": "renato",
+          "target": "Gustavo, já são três. Preciso ir para a consulta.",
+          "pt": "Gustavo, it's three o'clock. I have to get to my appointment."
+        },
+        {
+          "speaker": "gustavo",
+          "target": "E a Tatiana?",
+          "pt": "What about Tatiana?"
+        },
+        {
+          "speaker": "renato",
+          "target": "Ainda não chegou. Mandei mensagem e nada.",
+          "pt": "She hasn't arrived yet. I texted her, but nothing."
+        },
+        {
+          "speaker": "gustavo",
+          "target": "Vai tranquilo. Eu atendo aqui sozinho até ela chegar.",
+          "pt": "Go ahead. I'll handle the counter by myself until she gets here."
+        },
+        {
+          "speaker": "renato",
+          "target": "Sério? Então eu vou. Valeu!",
+          "pt": "Really? Then I'm heading out. Thanks!"
+        }
+      ],
+      "question": {
+        "id": "s02",
+        "type": "listen",
+        "target": "Vai tranquilo. Eu atendo aqui sozinho até ela chegar.",
+        "prompt": "What does Gustavo decide to do so Renato can leave?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ask Renato to stay a little longer."
+          },
+          {
+            "id": "b",
+            "text": "Handle the counter by himself until she gets here."
+          },
+          {
+            "id": "c",
+            "text": "Close the pharmacy and leave with Renato."
+          }
+        ],
+        "answerId": "b",
+        "hint": "Listen to what Gustavo promises Renato.",
+        "explain": "Gustavo says, «Vai tranquilo. Eu atendo aqui sozinho até ela chegar»; so Renato can leave for his appointment."
+      }
+    },
+    {
+      "id": "c03",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "O telefone do balcão toca.",
+          "pt": "The counter phone rings."
+        },
+        {
+          "speaker": "tatiana",
+          "target": "Gustavo? Sou eu. Estou na clínica com a minha mãe, não consigo ir agora.",
+          "pt": "Gustavo? It's me. I'm at the clinic with my mom. I can't come in right now."
+        },
+        {
+          "speaker": "gustavo",
+          "target": "Tatiana, a gente combinou hoje, às três!",
+          "pt": "Tatiana, we agreed it was today, at three!"
+        },
+        {
+          "speaker": "tatiana",
+          "target": "Mas na foto da escala que eu recebi meu nome está no sábado.",
+          "pt": "But the photo of the work schedule I got shows me on Saturday."
+        },
+        {
+          "speaker": "gustavo",
+          "target": "No sábado? Pera.",
+          "pt": "Saturday? Wait."
+        },
+        {
+          "speaker": "narration",
+          "target": "Gustavo abre a gaveta do balcão.",
+          "pt": "Gustavo opens the counter drawer."
+        },
+        {
+          "speaker": "gustavo",
+          "target": "Tem duas escalas aqui, Tatiana.",
+          "pt": "There are two work schedules here, Tatiana."
+        }
+      ],
+      "question": {
+        "id": "s03",
+        "type": "choose",
+        "prompt": "Why did Tatiana think she didn't have to come in on Friday?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Because the work schedule photo showed her on Saturday."
+          },
+          {
+            "id": "b",
+            "text": "Because Gustavo told her Saturday was her shift."
+          },
+          {
+            "id": "c",
+            "text": "Because Renato asked her to switch shifts to another day."
+          }
+        ],
+        "answerId": "a",
+        "hint": "Notice what Tatiana says about the photo she received.",
+        "explain": "Tatiana says, «Mas na foto da escala que eu recebi meu nome está no sábado»; so she thought she wasn't scheduled to come in on Friday."
+      }
+    },
+    {
+      "id": "c04",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "Renato volta correndo para a farmácia.",
+          "pt": "Renato runs back to the pharmacy."
+        },
+        {
+          "speaker": "renato",
+          "target": "Esqueci minha carteira!",
+          "pt": "I forgot my wallet!"
+        },
+        {
+          "speaker": "narration",
+          "target": "Tem fila no balcão. Gustavo mexe nos papéis, sem os óculos.",
+          "pt": "There's a line at the counter. Gustavo looks through the papers without his glasses."
+        },
+        {
+          "speaker": "renato",
+          "target": "Gustavo, cadê seus óculos? Você não está lendo nada.",
+          "pt": "Gustavo, where are your glasses? You can't read anything."
+        },
+        {
+          "speaker": "gustavo",
+          "target": "Não acho. E a Tatiana jura que o nome dela está no sábado.",
+          "pt": "I can't find them. And Tatiana swears her name is on Saturday."
+        }
+      ]
+    },
+    {
+      "id": "c05",
+      "lines": [
+        {
+          "speaker": "renato",
+          "target": "Gustavo... seus óculos estão na sua cabeça.",
+          "pt": "Gustavo... your glasses are on your head."
+        },
+        {
+          "speaker": "narration",
+          "target": "Gustavo toca a testa, põe os óculos e lê o papel de cima.",
+          "pt": "Gustavo touches his forehead, puts on his glasses, and reads the top sheet."
+        },
+        {
+          "speaker": "gustavo",
+          "target": "Ah. Hoje era minha folga.",
+          "pt": "Oh. Today was my day off."
+        }
+      ],
+      "question": {
+        "id": "s04",
+        "type": "listen",
+        "target": "Ah. Hoje era minha folga.",
+        "prompt": "What does Gustavo discover when he reads the top sheet?",
+        "options": [
+          {
+            "id": "a",
+            "text": "That Tatiana had to work Saturday morning."
+          },
+          {
+            "id": "b",
+            "text": "That it was his day off and he wasn't scheduled to work."
+          },
+          {
+            "id": "c",
+            "text": "That Renato had to return to the counter that afternoon."
+          }
+        ],
+        "answerId": "b",
+        "hint": "Listen to what Gustavo says after reading the paper.",
+        "explain": "Gustavo reads the top sheet and says, «Ah. Hoje era minha folga»; he discovers it was his day off and he wasn't scheduled to work."
+      }
+    }
+  ]
+}

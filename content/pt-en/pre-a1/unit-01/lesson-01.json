@@ -1,0 +1,233 @@
+{
+  "id": "pt-en-pre-a1-u01-l01",
+  "unitId": "pt-en-pre-a1-u01",
+  "order": 1,
+  "title": "Hi, how are you?",
+  "goal": "Greet someone, ask how they’re doing, and say goodbye.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v001",
+      "target": "Oi",
+      "pt": "Hi (informal)",
+      "example": "Oi, Ana!",
+      "examplePt": "Hi, Ana!"
+    },
+    {
+      "id": "pt-en-v002",
+      "target": "Olá",
+      "pt": "Hi",
+      "example": "Olá, Mateo!",
+      "examplePt": "Hi, Mateo!"
+    },
+    {
+      "id": "pt-en-v003",
+      "target": "Tudo bem?",
+      "pt": "How are you? / How’s it going?",
+      "example": "Oi, tudo bem?",
+      "examplePt": "Hi, how are you?"
+    },
+    {
+      "id": "pt-en-v004",
+      "target": "Bem",
+      "pt": "Good",
+      "example": "Bem, obrigado.",
+      "examplePt": "Good, thanks."
+    },
+    {
+      "id": "pt-en-v005",
+      "target": "Obrigado",
+      "pt": "Thank you (said by a man)",
+      "example": "Bem, obrigado.",
+      "examplePt": "Good, thanks."
+    },
+    {
+      "id": "pt-en-v006",
+      "target": "Obrigada",
+      "pt": "Thank you (said by a woman)",
+      "example": "Bem, obrigada.",
+      "examplePt": "Good, thanks."
+    },
+    {
+      "id": "pt-en-v007",
+      "target": "Prazer",
+      "pt": "Nice to meet you",
+      "example": "Prazer, Ana.",
+      "examplePt": "Nice to meet you, Ana."
+    },
+    {
+      "id": "pt-en-v008",
+      "target": "Tchau",
+      "pt": "Bye",
+      "example": "Tchau, Mateo!",
+      "examplePt": "Bye, Mateo!"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Oi",
+      "pt": "Hi (informal)",
+      "note": "Used among friends, colleagues, and people you know well."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Olá",
+      "pt": "Hi",
+      "note": "It’s a neutral greeting that works with anyone."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "Tudo bem?",
+      "pt": "How are you? / How’s it going?",
+      "note": "Used as a greeting and also to ask how the other person is doing."
+    },
+    {
+      "id": "s04",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "The final «o» often sounds like «u»",
+      "body": "In much of Brazil, an unstressed final o often sounds like u: «tudo» sounds like «tudu» and «obrigado» sounds like «obrigadu»."
+    },
+    {
+      "id": "s05",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "The voiced «z» and «s» sounds",
+      "body": "The z in «prazer» and the s between vowels, as in «casa», are pronounced like the z in “zoo”: they sound like a buzzing bee (zzz). The s in “sip” is voiceless: it comes out without that buzz."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Bem",
+      "pt": "Good"
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "Obrigado",
+      "pt": "Thank you (said by a man)",
+      "note": "A woman says «obrigada»."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "Prazer",
+      "pt": "Nice to meet you"
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "Tchau",
+      "pt": "Bye"
+    },
+    {
+      "id": "s10",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Ana",
+          "target": "Oi, tudo bem?",
+          "pt": "Hi, how are you?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Olá, Ana! Tudo bem, obrigado. Tudo bem?",
+          "pt": "Hi, Ana! I’m doing well, thanks. And you?"
+        },
+        {
+          "speaker": "Ana",
+          "target": "Tudo bem, obrigada. Tchau, Mateo!",
+          "pt": "I’m doing well, thanks. Bye, Mateo!"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Tchau!",
+          "pt": "Bye!"
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "type": "listen",
+      "target": "Oi, tudo bem?",
+      "prompt": "What did you just hear?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A goodbye"
+        },
+        {
+          "id": "b",
+          "text": "A greeting and a question about how you’re doing"
+        },
+        {
+          "id": "c",
+          "text": "A thank-you"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Pay attention to the questioning intonation at the end.",
+      "explain": "«Tudo bem?» is a common everyday greeting that asks how you’re doing."
+    },
+    {
+      "id": "s12",
+      "type": "order",
+      "pt": "Hi, how are you?",
+      "tokens": [
+        "bem",
+        "Oi",
+        "tudo"
+      ],
+      "answers": [
+        [
+          "Oi",
+          "tudo",
+          "bem"
+        ]
+      ],
+      "hint": "Start with the greeting.",
+      "explain": "«Oi, tudo bem?» is a complete and very common greeting."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Oi, tudo bem?",
+      "pt": "Hi, how are you?",
+      "hint": "Make the final o in «tudo» sound like u, and give the question a rising intonation at the end.",
+      "explain": "«Tudo» ends with a u sound; «bem» sounds nasal."
+    },
+    {
+      "id": "s14",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Oi",
+          "pt": "Hi (informal)"
+        },
+        {
+          "target": "Olá",
+          "pt": "Hi"
+        },
+        {
+          "target": "Bem",
+          "pt": "Good"
+        },
+        {
+          "target": "Obrigado",
+          "pt": "Thank you (said by a man)"
+        },
+        {
+          "target": "Prazer",
+          "pt": "Nice to meet you"
+        }
+      ],
+      "hint": "Match each word with its meaning in English.",
+      "explain": "«Oi» is more informal than «olá»; a man says «obrigado» and a woman says «obrigada»."
+    }
+  ]
+}

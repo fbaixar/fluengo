@@ -1,0 +1,375 @@
+{
+  "id": "es-en-b1-u08-l04",
+  "unitId": "es-en-b1-u08",
+  "order": 4,
+  "title": "Review · Reimbursement for Lost Luggage",
+  "goal": "Handle a travel mishap at the counter and organize a reimbursement claim.",
+  "minutes": 8,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "es-en-v1224",
+      "target": "el mostrador",
+      "pt": "the counter",
+      "example": "Pregunta en el mostrador principal.",
+      "examplePt": "Ask at the main counter."
+    },
+    {
+      "id": "es-en-v1225",
+      "target": "el extravío",
+      "pt": "the loss",
+      "example": "El extravío de la maleta se reporta en el aeropuerto.",
+      "examplePt": "The loss of the suitcase is reported at the airport."
+    },
+    {
+      "id": "es-en-v1230",
+      "target": "el reclamo",
+      "pt": "the complaint",
+      "example": "Hice el reclamo en el mostrador.",
+      "examplePt": "I filed the complaint at the counter."
+    },
+    {
+      "id": "es-en-v1231",
+      "target": "el trámite",
+      "pt": "the procedure",
+      "example": "El trámite para el reembolso es sencillo.",
+      "examplePt": "The reimbursement procedure is simple."
+    },
+    {
+      "id": "es-en-v1237",
+      "target": "el seguro de viaje",
+      "pt": "travel insurance",
+      "example": "El seguro de viaje cubre la pérdida del equipaje.",
+      "examplePt": "Travel insurance covers lost luggage."
+    },
+    {
+      "id": "es-en-v1238",
+      "target": "el formato",
+      "pt": "the form",
+      "example": "Llené el formato de reclamo en la ventanilla.",
+      "examplePt": "I filled out the complaint form at the counter."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Hugo",
+          "target": "Buenas tardes. ¿En qué le puedo ayudar?",
+          "pt": "Good afternoon. How can I help you?"
+        },
+        {
+          "speaker": "Elena",
+          "target": "Buenas tardes. Mi equipaje no llegó y necesito reportar el extravío.",
+          "pt": "Good afternoon. My luggage didn’t arrive, and I need to report it missing."
+        },
+        {
+          "speaker": "Hugo",
+          "target": "¿En qué vuelo viajó? ¿Hizo alguna escala?",
+          "pt": "What flight did you travel on? Did you have a layover?"
+        },
+        {
+          "speaker": "Elena",
+          "target": "Viajé en un vuelo que hizo escala en otra ciudad. Había hecho la conexión sin problema.",
+          "pt": "I traveled on a flight that had a layover in another city. I had made the connection without a problem."
+        },
+        {
+          "speaker": "Hugo",
+          "target": "¿Ya llenó el formato en el mostrador?",
+          "pt": "Have you already filled out the form at the counter?"
+        },
+        {
+          "speaker": "Elena",
+          "target": "Todavía no. Solo hablé con una agente, pero no había presentado el reclamo escrito.",
+          "pt": "Not yet. I only spoke with an agent, but I hadn’t filed the complaint in writing."
+        },
+        {
+          "speaker": "Hugo",
+          "target": "Perfecto. Aquí está el formato. ¿Había comprado el seguro de viaje?",
+          "pt": "Perfect. Here’s the form. Had you purchased travel insurance?"
+        },
+        {
+          "speaker": "Elena",
+          "target": "Sí, lo había comprado antes del viaje. También había guardado los recibos de lo que compré esta mañana.",
+          "pt": "Yes, I had bought it before the trip. I had also saved the receipts for what I bought this morning."
+        },
+        {
+          "speaker": "Hugo",
+          "target": "Muy bien. Con el formato y los recibos, el trámite queda completo.",
+          "pt": "Very good. With the form and the receipts, the procedure is complete."
+        },
+        {
+          "speaker": "Elena",
+          "target": "Gracias. ¿Y la compensación demora mucho?",
+          "pt": "Thank you. And does the compensation take long?"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "el extravío",
+          "pt": "the loss"
+        },
+        {
+          "target": "el mostrador",
+          "pt": "the counter"
+        },
+        {
+          "target": "el reclamo",
+          "pt": "the complaint"
+        },
+        {
+          "target": "el trámite",
+          "pt": "the procedure"
+        },
+        {
+          "target": "el formato",
+          "pt": "the form"
+        }
+      ],
+      "hint": "Think about the luggage problem, where it’s reported, the claim, and the reimbursement paperwork.",
+      "explain": "“El extravío” means the loss of luggage; “el mostrador” means the counter; “el reclamo” means the complaint; “el trámite” means the procedure; “el formato” means the form."
+    },
+    {
+      "id": "s03",
+      "type": "listen",
+      "target": "Hola, Elena. Somos del seguro de viaje. Recibimos su formato y los recibos de los gastos. Como usted había comprado el seguro antes del viaje, la compensación está confirmada. El trámite termina en tres días y le escribimos al correo.",
+      "prompt": "What did the insurance company confirm for Elena, and how long will it take?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The insurance company received the form and receipts. Since she had purchased the insurance beforehand, the compensation is confirmed, and the procedure will be completed in three days."
+        },
+        {
+          "id": "b",
+          "text": "The insurance company didn’t receive the receipts for the expenses; the compensation will take longer, and the procedure will be completed in five days."
+        },
+        {
+          "id": "c",
+          "text": "The insurance company asked her to buy another policy; the procedure will be completed today."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen for what the insurance company received, the requirement she met, and the timeline.",
+      "explain": "The insurance company received the form and the receipts. Since Elena had purchased the insurance before the trip, the compensation is confirmed, and the procedure will be completed in three days."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Which sentence sums up Elena’s situation at the counter?",
+      "options": [
+        {
+          "id": "a",
+          "text": "She didn’t have insurance and hadn’t spoken with any agent yet."
+        },
+        {
+          "id": "b",
+          "text": "She had purchased the insurance and saved the receipts; now she needs to fill out the form to complete the procedure."
+        },
+        {
+          "id": "c",
+          "text": "She had already filed the written complaint and didn’t need the form."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Think about what Elena had already done and what she still needs to do.",
+      "explain": "Elena had purchased the insurance before the trip and saved the receipts; at the counter, she still needs to fill out the form to complete the procedure."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "I had purchased travel insurance before leaving.",
+      "tokens": [
+        "salir",
+        "seguro",
+        "de",
+        "comprado",
+        "antes",
+        "el",
+        "viaje",
+        "había",
+        "de"
+      ],
+      "answers": [
+        [
+          "había",
+          "comprado",
+          "el",
+          "seguro",
+          "de",
+          "viaje",
+          "antes",
+          "de",
+          "salir"
+        ],
+        [
+          "antes",
+          "de",
+          "salir",
+          "había",
+          "comprado",
+          "el",
+          "seguro",
+          "de",
+          "viaje"
+        ],
+        [
+          "había",
+          "comprado",
+          "antes",
+          "de",
+          "salir",
+          "el",
+          "seguro",
+          "de",
+          "viaje"
+        ]
+      ],
+      "hint": "Say what she had purchased and when; use the pluperfect.",
+      "explain": "“Había comprado el seguro de viaje” says what she had purchased; “antes de salir” tells when."
+    },
+    {
+      "id": "s06",
+      "type": "type",
+      "pt": "She had saved the receipts, and the form was at the counter.",
+      "accepted": [
+        "Había guardado los recibos y el formato estaba en el mostrador.",
+        "Había guardado los recibos y el formulario estaba en el mostrador.",
+        "Ella había guardado los recibos y el formato estaba en el mostrador.",
+        "Ella había guardado los recibos y el formulario estaba en el mostrador.",
+        "El formato estaba en el mostrador y había guardado los recibos.",
+        "El formato estaba en el mostrador y ella había guardado los recibos.",
+        "El formulario estaba en el mostrador y había guardado los recibos.",
+        "El formulario estaba en el mostrador y ella había guardado los recibos.",
+        "Había guardado los recibos y el formato estaba sobre el mostrador.",
+        "Había guardado los recibos y el formulario estaba sobre el mostrador.",
+        "Ella había guardado los recibos y el formato estaba sobre el mostrador.",
+        "Ella había guardado los recibos y el formulario estaba sobre el mostrador.",
+        "El formato estaba sobre el mostrador y había guardado los recibos.",
+        "El formato estaba sobre el mostrador y ella había guardado los recibos.",
+        "El formulario estaba sobre el mostrador y había guardado los recibos.",
+        "El formulario estaba sobre el mostrador y ella había guardado los recibos."
+      ],
+      "hint": "Say what she had saved and where the form was, linking the two ideas with “y”.",
+      "explain": "“Había guardado los recibos” says what she had saved; “el formato estaba en el mostrador” says where the form was."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "The pluperfect in action",
+      "body": "Use “había” + a past participle for something that had already happened before another past event: “Había comprado el seguro antes del viaje”. For what happened afterward, use the preterite: “Recibimos su formato”. In a conversation, “¿Había guardado los recibos?” asks what had already been done."
+    },
+    {
+      "id": "s08",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Elena",
+          "target": "Hugo, ya llené el formato y adjunté los recibos.",
+          "pt": "Hugo, I’ve already filled out the form and attached the receipts."
+        },
+        {
+          "speaker": "Hugo",
+          "target": "Gracias. ¿También adjuntó una copia del documento?",
+          "pt": "Thanks. Did you also attach a copy of your ID?"
+        },
+        {
+          "speaker": "Elena",
+          "target": "Sí, aquí está. ¿El trámite ya está completo?",
+          "pt": "Yes, here it is. Is the procedure complete now?"
+        },
+        {
+          "speaker": "Hugo",
+          "target": "Sí. La aerolínea revisa el reclamo y le responde al correo electrónico.",
+          "pt": "Yes. The airline will review the complaint and email you with a response."
+        },
+        {
+          "speaker": "Elena",
+          "target": "¿Y cuánto dinero cubre la compensación?",
+          "pt": "And how much money does the compensation cover?"
+        },
+        {
+          "speaker": "Hugo",
+          "target": "Cubre los gastos de los que usted había guardado los recibos.",
+          "pt": "It covers the expenses for which you had saved the receipts."
+        },
+        {
+          "speaker": "Elena",
+          "target": "Perfecto. Muchas gracias por la ayuda.",
+          "pt": "Perfect. Thank you so much for your help."
+        },
+        {
+          "speaker": "Hugo",
+          "target": "Con gusto. Le escribimos hoy con la respuesta.",
+          "pt": "You’re welcome. We’ll email you with the response today."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Elena ya había llenado el formato y había adjuntado los recibos. El agente le dijo que el trámite quedó completo. La compensación cubre los gastos que ella había comprobado con los recibos y la aerolínea responde hoy al correo electrónico. Elena ya puede volver al hotel.",
+      "prompt": "What was decided about Elena’s claim?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The procedure was incomplete because she didn’t have the receipts for the expenses at home."
+        },
+        {
+          "id": "b",
+          "text": "The procedure is complete; the compensation covers the expenses she documented with receipts, and the company will respond today."
+        },
+        {
+          "id": "c",
+          "text": "The company denied the compensation and asked for another form."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Listen for whether the procedure is complete, what the compensation covers, and when they’ll respond.",
+      "explain": "The procedure is complete; the compensation covers the expenses Elena documented with receipts, and the airline will respond by email today."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Which message can Elena send to confirm that everything was submitted?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hola, Hugo. No había comprado el seguro y no tengo los recibos. ¿Puedo entregar los recibos después?"
+        },
+        {
+          "id": "b",
+          "text": "Hola, Hugo. El formato estaba en la cinta de equipaje, pero mi maleta ya llegó."
+        },
+        {
+          "id": "c",
+          "text": "Hola, Hugo. Ya había guardado los recibos y hoy entregué el formato en el mostrador. ¿Me confirma que el trámite quedó completo?"
+        }
+      ],
+      "answerId": "c",
+      "hint": "The correct message confirms the receipts and the form submission, then asks whether the procedure is complete.",
+      "explain": "Elena’s message confirms that she had already saved the receipts, that she submitted the form at the counter, and asks whether the procedure is complete. The other messages contradict what she has already done."
+    },
+    {
+      "id": "s11",
+      "type": "speak",
+      "target": "Había comprado el seguro de viaje y había guardado los recibos. Ya llené el formato en el mostrador y quiero saber si el trámite está completo.",
+      "pt": "I had purchased travel insurance and saved the receipts. I’ve already filled out the form at the counter, and I want to know if the procedure is complete.",
+      "hint": "Say what you had purchased and saved, what you’ve already filled out, and what you want to confirm.",
+      "explain": "“Había comprado” and “había guardado” show what had already happened. “Ya llené el formato” says that you’ve already filled out the form. “Quiero saber si el trámite está completo” asks for confirmation."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Receipts and timelines for reimbursement",
+      "body": "For a lost luggage reimbursement claim, save receipts for expenses and make copies of documents before submitting them. Write down the procedure number and confirm the response timeline in writing. If they ask for a form, read it carefully and attach only what they requested."
+    }
+  ]
+}

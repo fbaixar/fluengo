@@ -1,0 +1,323 @@
+{
+  "id": "pt-en-a1-u10-l04",
+  "unitId": "pt-en-a1-u10",
+  "order": 4,
+  "title": "Final review · Party and change of plans",
+  "goal": "Invite, accept, change the date, and confirm the details in a complete situation.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v121",
+      "target": "A conta",
+      "pt": "The check",
+      "example": "A conta, por favor.",
+      "examplePt": "The check, please."
+    },
+    {
+      "id": "pt-en-v280",
+      "target": "Te convido",
+      "pt": "I'm inviting you",
+      "example": "Te convido para o meu aniversário!",
+      "examplePt": "I'm inviting you to my birthday party!"
+    },
+    {
+      "id": "pt-en-v281",
+      "target": "Vamos comemorar",
+      "pt": "Let's celebrate",
+      "example": "Vamos comemorar no sábado!",
+      "examplePt": "Let's celebrate on Saturday!"
+    },
+    {
+      "id": "pt-en-v286",
+      "target": "Não vou poder ir",
+      "pt": "I won't be able to go",
+      "example": "Desculpa, não vou poder ir.",
+      "examplePt": "Sorry, I won't be able to go."
+    },
+    {
+      "id": "pt-en-v289",
+      "target": "A gente remarca?",
+      "pt": "Shall we reschedule?",
+      "example": "A gente remarca para domingo?",
+      "examplePt": "Shall we reschedule for Sunday?"
+    },
+    {
+      "id": "pt-en-v292",
+      "target": "Adoraria",
+      "pt": "I'd love to",
+      "example": "Adoraria ir ao cinema com você.",
+      "examplePt": "I'd love to go to the movies with you."
+    },
+    {
+      "id": "pt-en-v296",
+      "target": "Conta comigo",
+      "pt": "Count on me",
+      "example": "Pode contar comigo!",
+      "examplePt": "You can count on me!"
+    },
+    {
+      "id": "pt-en-v228",
+      "target": "Que tal às sete?",
+      "pt": "How about seven?",
+      "example": "Que tal às sete no café?",
+      "examplePt": "How about seven at the café?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Lívia",
+          "target": "Oi, Mateo! No sábado vou comemorar o meu aniversário no restaurante. Te convido!",
+          "pt": "Hi, Mateo! On Saturday I'm going to celebrate my birthday at the restaurant. You're invited!"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Adoraria ir, mas não vou poder no sábado. Tive um imprevisto.",
+          "pt": "I'd love to go, but I can't make it on Saturday. Something came up."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Tudo bem. A gente remarca para domingo?",
+          "pt": "That's fine. Shall we reschedule for Sunday?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Pode ser! Que tal às sete no domingo?",
+          "pt": "Sure! How about seven on Sunday?"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Pode ser às oito? Só saio do trabalho às sete. Fica combinado às oito.",
+          "pt": "How about eight? I only get off work at seven. Eight it is."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Fica combinado! Conta comigo.",
+          "pt": "It's settled! Count on me."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Ótimo! E no restaurante a gente divide a conta, pode ser?",
+          "pt": "Great! And at the restaurant we'll split the bill, does that work?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Pode ser! Até domingo!",
+          "pt": "Sounds good! See you Sunday!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Adoraria ir, mas não vou poder no sábado. A gente remarca para domingo?",
+      "prompt": "What does the person propose?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reschedule for Sunday."
+        },
+        {
+          "id": "b",
+          "text": "Cancel the birthday."
+        },
+        {
+          "id": "c",
+          "text": "Change the place to the plaza."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen for the day that comes after «remarca para».",
+      "explain": "«A gente remarca para domingo?» proposes rescheduling for Sunday; it doesn't cancel or change the place."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "You got the invitation, but you have a commitment on Saturday. Which reply keeps the friendship and proposes another day?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Não vou. Tchau."
+        },
+        {
+          "id": "b",
+          "text": "Desculpa, não vou poder ir. A gente remarca para domingo?"
+        },
+        {
+          "id": "c",
+          "text": "Fica combinado às sete?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Apologize, explain that you can't, and propose changing the day.",
+      "explain": "«Desculpa, não vou poder ir. A gente remarca para domingo?» apologizes and proposes another day; the other options are blunt or confirm a time without addressing the problem."
+    },
+    {
+      "id": "s04",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Te convido",
+          "pt": "I'm inviting you"
+        },
+        {
+          "target": "Adoraria",
+          "pt": "I'd love to"
+        },
+        {
+          "target": "A gente remarca?",
+          "pt": "Shall we reschedule?"
+        },
+        {
+          "target": "Conta comigo",
+          "pt": "Count on me"
+        },
+        {
+          "target": "Que tal às sete?",
+          "pt": "How about seven?"
+        }
+      ],
+      "hint": "Match each expression with its meaning.",
+      "explain": "«Te convido» means 'I'm inviting you,' and «a gente remarca?» means 'shall we reschedule?'; review the expressions for inviting and accepting."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Fica combinado",
+      "pt": "It's settled",
+      "note": "Review: it's used when both people have already confirmed the time and place."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "Shall we celebrate my birthday on Sunday?",
+      "tokens": [
+        "meu",
+        "comemorar",
+        "Vamos",
+        "no",
+        "aniversário",
+        "o",
+        "domingo"
+      ],
+      "answers": [
+        [
+          "Vamos",
+          "comemorar",
+          "o",
+          "meu",
+          "aniversário",
+          "no",
+          "domingo"
+        ]
+      ],
+      "hint": "Start with «Vamos comemorar» and end with the day.",
+      "explain": "«Vamos comemorar o meu aniversário no domingo?» means 'Shall we celebrate my birthday on Sunday?'; «no domingo» means 'on Sunday.'"
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Write in Portuguese: «I won't be able to go, shall we reschedule?».",
+      "accepted": [
+        "Não vou poder ir, a gente remarca?",
+        "Não vou poder ir. A gente remarca?",
+        "Eu não vou poder ir, a gente remarca?",
+        "Eu não vou poder ir. A gente remarca?",
+        "Não vou poder ir, nós remarcamos?",
+        "Não vou poder ir. Nós remarcamos?",
+        "Não vou poder ir, vamos remarcar?",
+        "Eu não vou poder ir, vamos remarcar?",
+        "Não vou poder ir. Remarcamos?",
+        "Eu não vou poder ir. Remarcamos?"
+      ],
+      "hint": "Use «não vou poder ir» + «a gente remarca?».",
+      "explain": "«Não vou poder ir, a gente remarca?» means 'I won't be able to go, shall we reschedule?'; «a gente remarca?» is informal and very common in Brazil."
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "At the restaurant you want to know how much you'll pay. Which question makes sense?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Quanto deu no total?"
+        },
+        {
+          "id": "b",
+          "text": "Você pode ir?"
+        },
+        {
+          "id": "c",
+          "text": "Fica a duas quadras?"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Asks for the total amount of the bill.",
+      "explain": "«Quanto deu no total?» asks for the total amount of the bill; «você pode ir?» is an invitation (asking whether you can come), and «fica a duas quadras?» asks for directions."
+    },
+    {
+      "id": "s09",
+      "type": "speak",
+      "target": "Oi! Te convido para o meu aniversário no domingo. Que tal às sete? Fica combinado?",
+      "pt": "Hi! I'm inviting you to my birthday party on Sunday. How about seven? Is it settled?",
+      "hint": "Make the final o of «domingo» sound like a u, and clearly pronounce the nasal sound of «con» in «convido» and the nasal sound of «com» in «combinado».",
+      "explain": "The final o of «domingo» sounds like a u; «convido» has a nasal vowel in «con», and «combinado» has the nasal sound in «com», not in «bin»."
+    },
+    {
+      "id": "s10",
+      "type": "listen",
+      "target": "Não vou poder ir no sábado, mas adoraria ir no domingo.",
+      "prompt": "What does the person want to do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Go on Saturday."
+        },
+        {
+          "id": "b",
+          "text": "Never go."
+        },
+        {
+          "id": "c",
+          "text": "Go on Sunday."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Listen for the day that comes after «mas adoraria ir».",
+      "explain": "«Adoraria ir no domingo» shows they want to go on Sunday; they can't go on Saturday."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "The meetup was set for seven, but the person can only do eight. Which phrase confirms the new time?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Prefiro mais cedo, às seis."
+        },
+        {
+          "id": "b",
+          "text": "Não vou poder ir."
+        },
+        {
+          "id": "c",
+          "text": "Pode ser às oito. Fica combinado."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Confirm the new time that was proposed.",
+      "explain": "«Pode ser às oito. Fica combinado» accepts and confirms eight; the other options propose another time or cancel."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Integrated A1 review",
+      "body": "In A1 you can already invite, accept, politely decline, and reschedule: «te convido», «adoraria ir!», «conta comigo!», «não vou poder ir», «a gente remarca?». You also confirm time and place: «que tal às sete?», «fica combinado», «na porta do restaurante»."
+    }
+  ]
+}

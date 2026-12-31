@@ -1,0 +1,262 @@
+{
+  "id": "es-en-a1-u06-l01",
+  "unitId": "es-en-a1-u06",
+  "order": 1,
+  "title": "An invitation in Bogotá",
+  "goal": "Invite someone to go out.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-en-v146",
+      "target": "¿quieres ir?",
+      "pt": "want to go? (with tú)",
+      "example": "¿Quieres ir mañana?",
+      "examplePt": "Do you want to go tomorrow?"
+    },
+    {
+      "id": "es-en-v147",
+      "target": "¿quiere ir?",
+      "pt": "want to go? (with usted)",
+      "example": "Señora, ¿quiere ir hoy?",
+      "examplePt": "Ma'am, do you want to go today?"
+    },
+    {
+      "id": "es-en-v148",
+      "target": "al cine",
+      "pt": "to the movies",
+      "example": "Hoy voy al cine.",
+      "examplePt": "Today I'm going to the movies."
+    },
+    {
+      "id": "es-en-v149",
+      "target": "al parque",
+      "pt": "to the park",
+      "example": "A veces voy al parque.",
+      "examplePt": "Sometimes I go to the park."
+    },
+    {
+      "id": "es-en-v150",
+      "target": "conmigo",
+      "pt": "with me",
+      "example": "Mi mamá vive conmigo.",
+      "examplePt": "My mom lives with me."
+    },
+    {
+      "id": "es-en-v151",
+      "target": "el sábado",
+      "pt": "on Saturday",
+      "example": "El sábado no trabajo.",
+      "examplePt": "I don't work on Saturday."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Camilo",
+          "target": "Juana, ¿quieres ir al cine conmigo?",
+          "pt": "Juana, do you want to go to the movies with me?"
+        },
+        {
+          "speaker": "Juana",
+          "target": "¡Claro! ¿Cuándo?",
+          "pt": "Sure! When?"
+        },
+        {
+          "speaker": "Camilo",
+          "target": "El sábado por la tarde.",
+          "pt": "On Saturday afternoon."
+        },
+        {
+          "speaker": "Juana",
+          "target": "El sábado voy al parque con mi mamá. ¿Y el viernes?",
+          "pt": "On Saturday I'm going to the park with my mom. How about Friday?"
+        },
+        {
+          "speaker": "Camilo",
+          "target": "¡Listo! El viernes a las siete.",
+          "pt": "It's a plan! On Friday, at seven."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "¿quieres ir?",
+      "pt": "want to go? (with tú)",
+      "note": "¿Quieres ir mañana? — Do you want to go tomorrow?"
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "¿quiere ir?",
+      "pt": "want to go? (with usted)",
+      "note": "Señora, ¿quiere ir hoy? — Ma’am, do you want to go today?"
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "al cine",
+      "pt": "to the movies",
+      "note": "Hoy voy al cine. — I'm going to the movies today."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "al parque",
+      "pt": "to the park",
+      "note": "A veces voy al parque. — Sometimes I go to the park."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "A and el become al",
+      "body": "After ir, the place takes a. With a masculine place, a and el combine: al cine, al parque. With a feminine place, nothing combines: a la oficina."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "el sábado",
+      "pt": "on Saturday",
+      "note": "El sábado no trabajo. — I don't work on Saturday. As with el lunes, you don't use en."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "conmigo",
+      "pt": "with me",
+      "note": "Mi mamá vive conmigo. — My mother lives with me. Conmigo means “with me” and is one word in Spanish. With tú, say contigo."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "¿Quiere ir al parque el viernes?",
+      "prompt": "Where is the invitation to?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To the movies"
+        },
+        {
+          "id": "b",
+          "text": "To the park"
+        },
+        {
+          "id": "c",
+          "text": "To the office"
+        }
+      ],
+      "answerId": "b",
+      "hint": "The place comes right after ir.",
+      "explain": "Al parque means to the park. El viernes tells you the day."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "You want to invite a neighbor you address as usted. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "¿Quieres ir al cine?"
+        },
+        {
+          "id": "b",
+          "text": "Voy al cine con usted."
+        },
+        {
+          "id": "c",
+          "text": "¿Quiere ir al cine?"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Check the form of address and see if the sentence is actually an invitation.",
+      "explain": "Quiere goes with usted, and quieres goes with tú. Voy al cine con usted states a plan, it doesn't ask anything."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "Do you want to go to the movies with me? (with tú)",
+      "tokens": [
+        "conmigo",
+        "cine",
+        "quieres",
+        "al",
+        "ir"
+      ],
+      "answers": [
+        [
+          "quieres",
+          "ir",
+          "al",
+          "cine",
+          "conmigo"
+        ],
+        [
+          "quieres",
+          "ir",
+          "conmigo",
+          "al",
+          "cine"
+        ]
+      ],
+      "hint": "The verb that shows desire comes before ir.",
+      "explain": "Quieres goes with ir, with nothing in between. Conmigo can come before or after the place."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "On Saturday I'm going to the park.",
+      "accepted": [
+        "El sábado voy al parque.",
+        "El sábado yo voy al parque.",
+        "Voy al parque el sábado.",
+        "Yo voy al parque el sábado.",
+        "Yo el sábado voy al parque.",
+        "El sábado voy a ir al parque.",
+        "El sábado yo voy a ir al parque.",
+        "Voy a ir al parque el sábado.",
+        "Yo voy a ir al parque el sábado.",
+        "Yo el sábado voy a ir al parque.",
+        "El sábado voy para el parque.",
+        "El sábado yo voy para el parque.",
+        "Voy para el parque el sábado.",
+        "Yo voy para el parque el sábado.",
+        "Yo el sábado voy para el parque.",
+        "Voy el sábado al parque.",
+        "Yo voy el sábado al parque.",
+        "Voy el sábado para el parque.",
+        "Yo voy el sábado para el parque.",
+        "Voy a ir el sábado al parque.",
+        "Yo voy a ir el sábado al parque.",
+        "El sábado iré al parque.",
+        "El sábado yo iré al parque.",
+        "Iré al parque el sábado.",
+        "Yo iré al parque el sábado.",
+        "Yo el sábado iré al parque.",
+        "Iré el sábado al parque.",
+        "Yo iré el sábado al parque."
+      ],
+      "hint": "The day takes only the article, like in el lunes.",
+      "explain": "El sábado goes without en. Al combines a and el before parque. In Colombia, you'll also hear voy para el parque."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "The u in quieres is silent",
+      "body": "In quieres and quiere, the qu sounds like k: say kie-res, with ie as a single syllable. The final s shows you're speaking with tú."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "¿Quieres ir al cine el sábado?",
+      "pt": "Do you want to go to the movies on Saturday?",
+      "hint": "Make sure to pronounce the s at the end of quieres.",
+      "explain": "Quieres ir makes the invitation, al cine gives the place, and el sábado gives the day."
+    }
+  ]
+}

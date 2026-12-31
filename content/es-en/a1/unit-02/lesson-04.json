@@ -1,0 +1,281 @@
+{
+  "id": "es-en-a1-u02-l04",
+  "unitId": "es-en-a1-u02",
+  "order": 4,
+  "title": "Review · Help in Pasto",
+  "goal": "Ask for help in your room.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-en-v093",
+      "target": "llave",
+      "pt": "key",
+      "example": "Aquí está la llave.",
+      "examplePt": "Here is the key."
+    },
+    {
+      "id": "es-en-v083",
+      "target": "habitación",
+      "pt": "room",
+      "example": "La habitación es para dos.",
+      "examplePt": "The room is for two people."
+    },
+    {
+      "id": "es-en-v092",
+      "target": "ducha",
+      "pt": "shower",
+      "example": "El baño tiene ducha.",
+      "examplePt": "The bathroom has a shower."
+    },
+    {
+      "id": "es-en-v094",
+      "target": "no funciona",
+      "pt": "doesn't work",
+      "example": "La ducha no funciona.",
+      "examplePt": "The shower doesn't work."
+    },
+    {
+      "id": "es-en-v098",
+      "target": "¿puede revisar?",
+      "pt": "can you check?",
+      "example": "¿Puede revisar la ducha?",
+      "examplePt": "Can you check the shower?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "A request at the front desk",
+      "body": "In ¿Puede revisar la ducha?, puede goes with the formal usted. The second verb stays in the infinitive, revisar. To report the problem, say la ducha no funciona."
+    },
+    {
+      "id": "s02",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Saúl",
+          "target": "Buenos días. La llave de la habitación no funciona.",
+          "pt": "Good morning. The room key doesn't work."
+        },
+        {
+          "speaker": "Recepção",
+          "target": "¿Ya probó otra vez?",
+          "pt": "Have you tried again?"
+        },
+        {
+          "speaker": "Saúl",
+          "target": "Sí, pero no funciona. ¿Puede revisar, por favor?",
+          "pt": "Yes, but it doesn't work. Can you check, please?"
+        },
+        {
+          "speaker": "Recepção",
+          "target": "Claro. ¿Está en la habitación?",
+          "pt": "Of course. Are you in the room, sir?"
+        },
+        {
+          "speaker": "Saúl",
+          "target": "Sí, aquí lo espero.",
+          "pt": "Yes, I'll wait for you here."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "type": "listen",
+      "target": "La llave funciona. La ducha no funciona.",
+      "prompt": "What's broken?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The light"
+        },
+        {
+          "id": "b",
+          "text": "The key"
+        },
+        {
+          "id": "c",
+          "text": "The shower"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Notice where the negation appears in the sentence.",
+      "explain": "The first sentence confirms that the key works. The second points out the problem with the shower."
+    },
+    {
+      "id": "s04",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "From the shower to the key",
+      "body": "The ch in ducha sounds like the ch in \"church.\" To ask for the room key, notice the ll in llave, which in many accents sounds like the y in \"yes.\""
+    },
+    {
+      "id": "s05",
+      "type": "choose",
+      "prompt": "What does Saúl ask the front desk to do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Check the problem"
+        },
+        {
+          "id": "b",
+          "text": "Book a room"
+        },
+        {
+          "id": "c",
+          "text": "Tell him the price"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Go back to the question Saúl asks after answering the front desk.",
+      "explain": "¿Puede revisar? asks someone to check the situation."
+    },
+    {
+      "id": "s06",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "llave",
+          "pt": "key"
+        },
+        {
+          "target": "habitación",
+          "pt": "room"
+        },
+        {
+          "target": "ducha",
+          "pt": "shower"
+        },
+        {
+          "target": "no funciona",
+          "pt": "doesn't work"
+        },
+        {
+          "target": "¿puede revisar?",
+          "pt": "can you check?"
+        }
+      ],
+      "hint": "Remember the conversation with the front desk about the problem.",
+      "explain": "llave — key • habitación — room • ducha — shower • no funciona — doesn't work • ¿puede revisar? — can you check?"
+    },
+    {
+      "id": "s07",
+      "type": "order",
+      "pt": "Can you check the key?",
+      "tokens": [
+        "llave",
+        "la",
+        "revisar",
+        "Puede"
+      ],
+      "answers": [
+        [
+          "Puede",
+          "revisar",
+          "la",
+          "llave"
+        ]
+      ],
+      "hint": "Think about how to make a request with two verbs.",
+      "explain": "Puede is followed by revisar in the infinitive. La llave shows what to check."
+    },
+    {
+      "id": "s08",
+      "type": "speak",
+      "target": "La ducha no funciona.",
+      "pt": "The shower doesn't work.",
+      "hint": "Focus on the part that shows the problem.",
+      "explain": "No before funciona shows that the shower is broken."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Falta una almohada en la habitación.",
+      "prompt": "What's missing?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A key"
+        },
+        {
+          "id": "b",
+          "text": "A pillow"
+        },
+        {
+          "id": "c",
+          "text": "A blanket"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Pay attention to the object mentioned right after falta.",
+      "explain": "Una almohada is a pillow. En la habitación indicates the place."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "How do you report that the key is broken?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Falta una llave."
+        },
+        {
+          "id": "b",
+          "text": "Aquí está la llave."
+        },
+        {
+          "id": "c",
+          "text": "La llave no funciona."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Remember how Saúl started the conversation with the front desk.",
+      "explain": "No funciona shows that the key isn't working."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "The bathroom light doesn't work.",
+      "tokens": [
+        "funciona",
+        "no",
+        "baño",
+        "del",
+        "luz",
+        "La"
+      ],
+      "answers": [
+        [
+          "La",
+          "luz",
+          "del",
+          "baño",
+          "no",
+          "funciona"
+        ],
+        [
+          "no",
+          "funciona",
+          "La",
+          "luz",
+          "del",
+          "baño"
+        ]
+      ],
+      "hint": "Group the light and the place it belongs to.",
+      "explain": "Del combines de and el in la luz del baño. No comes before funciona. You can also say No funciona la luz del baño."
+    },
+    {
+      "id": "s12",
+      "type": "speak",
+      "target": "¿Puede revisar la luz del baño?",
+      "pt": "Can you check the bathroom light?",
+      "hint": "Practice the part that identifies the place first.",
+      "explain": "Del baño specifies which light needs to be checked."
+    }
+  ]
+}
