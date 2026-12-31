@@ -1,4 +1,5 @@
 import { courseTitle } from '../pages/levels.ts';
+import { GuestInvite } from '../account/Invite.tsx';
 import { copy } from '../language/messages/pages.ts';
 import { copy as questionsCopy } from '../language/messages/questions.ts';
 // A Trilha: a floresta do curso, com o filhote de quem estuda na lição atual.
@@ -81,6 +82,7 @@ function Trail({
     lessons.at(-1);
   return (
     <>
+      <GuestInvite />
       <ForestMap
         detail={detail}
         completedLessonIds={done}

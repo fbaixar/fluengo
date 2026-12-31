@@ -1,4 +1,5 @@
 import { courseTitle } from '../pages/levels.ts';
+import { GuestInvite } from '../account/Invite.tsx';
 import { copy } from '../language/messages/lesson.ts';
 // Uma lição do começo ao fim. As regras (pista, explicação, reforço, retomada) são de learning;
 // o que é feito vai para a fonte de quem estuda; a lição em andamento fica no aparelho.
@@ -110,6 +111,7 @@ export function LessonPlayer({ lesson, version, detail, store, record }: Props) 
           <HeaderControls />
         </div>
       </header>
+      <GuestInvite />
       {!saved &&
         // Na conclusão o aviso já está na própria tela.
         !finished && (

@@ -1,13 +1,53 @@
 // Convite para criar conta no lugar do que o visitante não alcança. A regra é de learning
 // (`guestLessonIds`), e o servidor recusa o mesmo que estas telas.
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { api } from '../api/client.ts';
 import { useSession } from '../data/session.tsx';
 import { copy } from '../language/messages/invite.ts';
 import { Flui } from '../ui/Flui.tsx';
+import waving from '../assets/flui-acenando.webp';
+import { Icon } from '../ui/Icon.tsx';
 import { Page } from '../ui/Page.tsx';
 import { Title } from '../ui/Title.tsx';
+
+const dismissedKey = 'fluengo.invite.dismissed';
+
+export function GuestInvite() {
+  const { source } = useSession();
+  const [dismissed, setDismissed] = useState(() => {
+    try {
+      return sessionStorage.getItem(dismissedKey) === '1';
+    } catch {
+      return false;
+    }
+  });
+  if (source.signedIn || dismissed) return null;
+
+  function dismiss() {
+    setDismissed(true);
+    try {
+      sessionStorage.setItem(dismissedKey, '1');
+    } catch {
+      // Sem armazenamento, vale enquanto a tela estiver aberta.
+    }
+  }
+
+  return (
+    <aside className="guest-invite" aria-label={copy().conviteGratis}>
+      <img src={waving} alt="" />
+      <div>
+        <p>{copy().beneficio}</p>
+        <Link className="btn primary" to="/criar-conta">
+          {copy().conviteGratis}
+        </Link>
+      </div>
+      <button type="button" aria-label={copy().fecharConvite} onClick={dismiss}>
+        <Icon name="close" />
+      </button>
+    </aside>
+  );
+}
 
 const invites = {
   lesson: () => [copy().licaoTitulo, copy().licaoTexto, copy().voltarTrilha],
