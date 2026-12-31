@@ -557,8 +557,8 @@ private fun StepPage(
                     Text(step.pt)
                 }
                 ListenButton(stringResource(R.string.listen_example), step.target, language, actions.listen)
-                SpeedPicker()
                 Text(stringResource(R.string.speak_notice), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                SpeedPicker()
                 if (speech.listening) Status(stringResource(R.string.listening))
                 if (speech.checking) Status(stringResource(R.string.checking))
                 if (state.heard != null && !speech.checking) Status(stringResource(R.string.speak_pending))
