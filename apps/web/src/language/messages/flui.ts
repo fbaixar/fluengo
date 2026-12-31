@@ -236,4 +236,4 @@ export const en: typeof pt = {
     `${formatValue(v0)} lessons in ${formatValue(v1)}`,
   primeiraUnidadeDe: (v0: string | number) => `First unit of ${formatValue(v0)}`,
 };
-export const copy = () => (uiLocale() === 'es-CO' ? es : pt);
+export const copy = () => (uiLocale() === 'en-US' ? en : uiLocale() === 'es-CO' ? es : pt);

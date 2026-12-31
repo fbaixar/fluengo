@@ -161,4 +161,4 @@ export const en: typeof pt = {
   comecaComETem: (v0: string | number, v1: string | number) =>
     `Starts with “${formatValue(v0)}” and has ${formatValue(v1)}.`,
 };
-export const copy = () => (uiLocale() === 'es-CO' ? es : pt);
+export const copy = () => (uiLocale() === 'en-US' ? en : uiLocale() === 'es-CO' ? es : pt);

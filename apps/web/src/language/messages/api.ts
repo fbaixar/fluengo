@@ -6,4 +6,4 @@ const es: typeof pt = {
 export const en: typeof pt = {
   falhaNaAPI: (v0: string | number) => `API error: ${formatValue(v0)}`,
 };
-export const copy = () => (uiLocale() === 'es-CO' ? es : pt);
+export const copy = () => (uiLocale() === 'en-US' ? en : uiLocale() === 'es-CO' ? es : pt);

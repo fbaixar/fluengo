@@ -167,4 +167,4 @@ export const en: typeof pt = {
   falarAgora: 'Speak now',
   conferir: 'Check',
 };
-export const copy = () => (uiLocale() === 'es-CO' ? es : pt);
+export const copy = () => (uiLocale() === 'en-US' ? en : uiLocale() === 'es-CO' ? es : pt);

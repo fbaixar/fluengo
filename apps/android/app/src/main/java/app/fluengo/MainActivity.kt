@@ -36,6 +36,7 @@ class FluengoApp : Application() {
     /** Depois de trocar o servidor. */
     fun rebuild() {
         built = null
+        MainActivity.englishAllowed = false
     }
 
     private fun build(): Fluengo {
@@ -45,7 +46,7 @@ class FluengoApp : Application() {
         val api = Api(
             connection.base,
             OkHttpTransport(),
-            { app.language ?: "pt-BR" },
+            { app.language?.takeUnless { it == "en-US" && !app.englishEnabled } ?: "pt-BR" },
             { app.token },
             { app.knownDevice },
             { app.device.registrationToken },
@@ -56,12 +57,14 @@ class FluengoApp : Application() {
 }
 
 class MainActivity : ComponentActivity() {
+    companion object { var englishAllowed = false }
     /** As telas seguem o idioma escolhido no Fluengo; antes da escolha, o do aparelho. */
     override fun attachBaseContext(base: Context) {
         val language = base.getSharedPreferences(PREFS, MODE_PRIVATE).getString("language", null)
-        if (language == null) return super.attachBaseContext(base)
+        val selected = language ?: base.resources.configuration.locales[0].toLanguageTag()
+        val safe = if (selected.startsWith("en", ignoreCase = true) && !englishAllowed) "pt-BR" else selected
         val config = Configuration(base.resources.configuration)
-        config.setLocale(Locale.forLanguageTag(language))
+        config.setLocale(Locale.forLanguageTag(safe))
         super.attachBaseContext(base.createConfigurationContext(config))
     }
 

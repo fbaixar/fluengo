@@ -88,8 +88,8 @@ private fun SignedIn(screens: Screens, content: @Composable () -> Unit) {
 private fun courseLabel(course: String): String = when (course) {
     "en" -> stringResource(R.string.profile_course_en)
     "en-es" -> stringResource(R.string.profile_course_en_es)
-    "es-CO" -> stringResource(R.string.profile_course_es_co)
-    "pt-BR" -> stringResource(R.string.profile_course_pt_br)
+    "es-CO", "es-en" -> stringResource(R.string.profile_course_es_co)
+    "pt-BR", "pt-en" -> stringResource(R.string.profile_course_pt_br)
     else -> course
 }
 
@@ -640,7 +640,7 @@ private fun ExportRoute(screens: Screens) {
     LaunchedEffect(model.step) {
         if (model.step == ExportStep.READY) {
             model.choosing()
-            launcher.launch(exportFileName(LocalDate.now()))
+            launcher.launch(exportFileName(LocalDate.now(), context.resources.configuration.locales[0]))
         }
     }
     SignedIn(screens) {

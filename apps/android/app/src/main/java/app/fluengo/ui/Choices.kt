@@ -36,11 +36,12 @@ private fun Choice(text: String, onClick: () -> Unit) {
 }
 
 @Composable
-fun LanguageScreen(onChoose: (String) -> Unit) {
+fun LanguageScreen(englishEnabled: Boolean = false, onChoose: (String) -> Unit) {
     SceneScreen(hero = { Logo(); Flui(R.drawable.flui_acenando, 222.dp) }) {
         Title(stringResource(R.string.language_title), centered = true)
         Choice(stringResource(R.string.language_pt)) { onChoose("pt-BR") }
         Choice(stringResource(R.string.language_es)) { onChoose("es-CO") }
+        if (englishEnabled) Choice(stringResource(R.string.language_en)) { onChoose("en-US") }
         Text(stringResource(R.string.language_hint), Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
     }
 }

@@ -42,4 +42,4 @@ export const en: typeof pt = {
   novidades: 'News by email',
   naoCarregouNovidades: "Couldn't load this choice.",
 };
-export const copy = () => (uiLocale() === 'es-CO' ? es : pt);
+export const copy = () => (uiLocale() === 'en-US' ? en : uiLocale() === 'es-CO' ? es : pt);

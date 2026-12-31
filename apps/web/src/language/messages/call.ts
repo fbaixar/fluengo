@@ -209,4 +209,4 @@ export const en: typeof pt = {
   palavrasDaConversa: 'Words from the conversation',
   ligarDeNovo: 'Call again',
 };
-export const copy = () => (uiLocale() === 'es-CO' ? es : pt);
+export const copy = () => (uiLocale() === 'en-US' ? en : uiLocale() === 'es-CO' ? es : pt);

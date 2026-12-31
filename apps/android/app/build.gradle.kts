@@ -76,7 +76,7 @@ android {
         buildConfig = true
     }
     androidResources {
-        localeFilters += listOf("pt", "es")
+        localeFilters += listOf("pt", "es", "en")
     }
     packaging {
         resources.excludes += listOf("/META-INF/{AL2.0,LGPL2.1}", "DebugProbesKt.bin")

@@ -20,4 +20,4 @@ export const en: typeof pt = {
   aRespostaAindaNaoFoiAceita: "The answer hasn't been accepted yet.",
   travaEntreAbas: "Couldn't reserve the cross-tab lock.",
 };
-export const copy = () => (uiLocale() === 'es-CO' ? es : pt);
+export const copy = () => (uiLocale() === 'en-US' ? en : uiLocale() === 'es-CO' ? es : pt);

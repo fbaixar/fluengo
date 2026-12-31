@@ -83,7 +83,7 @@ export function shuffle<T>(items: readonly T[], random: () => number): T[] {
 export function translationAlternatives(value: string): string[] {
   const cleaned = value.replace(/\([^)]*\)/g, ' ');
   const parts = cleaned
-    .split(/[,/;|]+|\s+ou\s+/i)
+    .split(/[,/;|]+|\s+(?:ou|or)\s+/i)
     .map(translationKey)
     .filter(Boolean);
   const full = translationKey(value);

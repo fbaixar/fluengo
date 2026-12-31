@@ -106,6 +106,7 @@ services:
       dockerfile: infra/Dockerfile
       target: web
     environment:
+      FLUENGO_ENGLISH: ${FLUENGO_ENGLISH:-0}
       SITE_ADDRESS: ${SITE_ADDRESS:-${DOMAIN:?preencha DOMAIN em infra/.env}}
       DOMAIN: ${DOMAIN}
       # Só atende o www (redirecionando) se o dono preencher WWW_ADDRESS.

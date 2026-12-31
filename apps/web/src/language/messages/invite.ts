@@ -64,4 +64,4 @@ export const en: typeof pt = {
   voltarHistorias: 'Back to stories',
   voltarPraticar: 'Back to practice',
 };
-export const copy = () => (uiLocale() === 'es-CO' ? es : pt);
+export const copy = () => (uiLocale() === 'en-US' ? en : uiLocale() === 'es-CO' ? es : pt);

@@ -190,4 +190,4 @@ export const en: typeof pt = {
   faltamSoConquistasParaCompletarAs: (v0: string | number) =>
     `You're just 2 achievements away from completing all ${formatValue(v0)}.`,
 };
-export const copy = () => (uiLocale() === 'es-CO' ? es : pt);
+export const copy = () => (uiLocale() === 'en-US' ? en : uiLocale() === 'es-CO' ? es : pt);

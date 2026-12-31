@@ -61,4 +61,4 @@ export const en: typeof pt = {
   lugaresRotulo: 'Places to practice',
   vencendo: (n: number) => `${formatValue(n)} ${plural(n, 'review due', 'reviews due')}`,
 };
-export const copy = () => (uiLocale() === 'es-CO' ? es : pt);
+export const copy = () => (uiLocale() === 'en-US' ? en : uiLocale() === 'es-CO' ? es : pt);

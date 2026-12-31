@@ -44,6 +44,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import app.fluengo.R
+import app.fluengo.MainActivity
 import app.fluengo.data.Acceptance
 import app.fluengo.data.ApiException
 import app.fluengo.data.Course
@@ -380,6 +381,42 @@ private fun AccountRoute(app: Fluengo, extra: @Composable () -> Unit, back: () -
 
 @Composable
 fun FluengoRoot(app: Fluengo, accountExtra: @Composable () -> Unit = {}) {
+    val activity = LocalActivity.current as ComponentActivity
+    var ready by remember(app) { mutableStateOf(app.localeChecked) }
+    LaunchedEffect(app) {
+        if (!app.localeChecked) {
+            val deviceLanguage = android.content.res.Resources.getSystem().configuration.locales[0].toLanguageTag()
+            val result = try { app.api.locale("pt-BR") } catch (e: ApiException) { null }
+            app.englishEnabled = result?.englishEnabled == true
+            val detected = if (app.englishEnabled && deviceLanguage.startsWith("en", true)) {
+                val response = try { app.api.locale(deviceLanguage) } catch (e: ApiException) { null }
+                app.englishEnabled = response?.englishEnabled == true
+                response?.locale
+            } else {
+                null
+            }
+            app.localeChecked = true
+            val wasAllowed = MainActivity.englishAllowed
+            MainActivity.englishAllowed = app.englishEnabled
+            if (!app.englishEnabled && app.language == "en-US") {
+                app.language = null
+                app.courseId = null
+            } else if (app.englishEnabled && app.language == null && detected == "en-US") {
+                app.language = "en-US"
+            }
+            if (wasAllowed != app.englishEnabled && (app.language == "en-US" || deviceLanguage.startsWith("en", true))) {
+                activity.recreate()
+            } else {
+                ready = true
+            }
+        }
+    }
+    if (!ready) return
+    FluengoContent(app, accountExtra)
+}
+
+@Composable
+private fun FluengoContent(app: Fluengo, accountExtra: @Composable () -> Unit) {
     val context = LocalContext.current
     val activity = LocalActivity.current as ComponentActivity
     val navigation = rememberNavController()
@@ -445,7 +482,7 @@ fun FluengoRoot(app: Fluengo, accountExtra: @Composable () -> Unit = {}) {
                 ),
         ) {
             composable("language") {
-                LanguageScreen { language ->
+                LanguageScreen(app.englishEnabled) { language ->
                     app.language = language
                     app.courseId = null
                     navigation.navigate("courses") { popUpTo(0) }

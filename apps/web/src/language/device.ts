@@ -3,8 +3,28 @@ import type { LearnerLocale } from '@fluengo/contracts';
 /** Escolha de idioma guardada no aparelho. */
 export const languageStorageKey = 'fluengo.language';
 
+/** Guardado no aparelho só enquanto o servidor disser que o inglês está ligado. */
+export const englishStorageKey = 'fluengo.english';
+
+export function englishEnabled(): boolean {
+  try {
+    return deviceStorage()?.getItem(englishStorageKey) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function writeEnglish(on: boolean): void {
+  try {
+    if (on) deviceStorage()?.setItem(englishStorageKey, '1');
+    else deviceStorage()?.removeItem(englishStorageKey);
+  } catch {
+    // Sem armazenamento, o inglês fica escondido.
+  }
+}
+
 export function isLearnerLocale(value: unknown): value is LearnerLocale {
-  return value === 'pt-BR' || value === 'es-CO';
+  return value === 'pt-BR' || value === 'es-CO' || (value === 'en-US' && englishEnabled());
 }
 
 function deviceStorage(): Storage | undefined {
@@ -43,8 +63,9 @@ export function writeStoredLanguage(locale: LearnerLocale): void {
 export async function detectLanguage(): Promise<LearnerLocale | null> {
   try {
     const response = await fetch('/api/locale');
-    const body = (await response.json()) as { locale?: unknown };
-    return isLearnerLocale(body.locale) && body.locale !== 'en-US' ? body.locale : null;
+    const body = (await response.json()) as { locale?: unknown; englishEnabled?: unknown };
+    writeEnglish(body.englishEnabled === true);
+    return isLearnerLocale(body.locale) ? body.locale : null;
   } catch {
     return null;
   }

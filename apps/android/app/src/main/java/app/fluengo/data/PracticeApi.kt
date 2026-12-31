@@ -171,7 +171,7 @@ private val separators = Regex("[^\\p{L}\\p{M}\\p{N}]+")
 /** Compara traduções ignorando caixa, espaços e pontuação. */
 fun translationKey(value: String): String =
     Normalizer.normalize(value, Normalizer.Form.NFC)
-        .lowercase(Locale.forLanguageTag("pt-BR"))
+        .lowercase(Locale.ROOT)
         .replace(apostrophes, "")
         .replace(separators, " ")
         .trim()
@@ -202,7 +202,7 @@ fun <T> shuffle(items: List<T>, random: () -> Double): List<T> {
 }
 
 private val parentheses = Regex("\\([^)]*\\)")
-private val alternativesSplit = Regex("[,/;|]+|\\s+ou\\s+", RegexOption.IGNORE_CASE)
+private val alternativesSplit = Regex("[,/;|]+|\\s+(?:ou|or)\\s+", RegexOption.IGNORE_CASE)
 
 /** Alternativas de uma tradução (ex.: "obrigado, obrigada" → obrigado / obrigada). */
 fun translationAlternatives(value: String): List<String> {

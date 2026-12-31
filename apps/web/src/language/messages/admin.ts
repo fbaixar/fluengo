@@ -120,4 +120,4 @@ export const en: typeof pt = {
   muitasTentativas: 'Too many attempts. Wait a bit and try again.',
 };
 
-export const copy = () => (uiLocale() === 'es-CO' ? es : pt);
+export const copy = () => (uiLocale() === 'en-US' ? en : uiLocale() === 'es-CO' ? es : pt);

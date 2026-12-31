@@ -327,4 +327,4 @@ export const en: typeof pt = {
   oCodigoValePor: 'The code is valid for',
   aguarde: 'Please wait...',
 };
-export const copy = () => (uiLocale() === 'es-CO' ? es : pt);
+export const copy = () => (uiLocale() === 'en-US' ? en : uiLocale() === 'es-CO' ? es : pt);

@@ -5,16 +5,18 @@ import { Page } from '../ui/Page.tsx';
 import { Title } from '../ui/Title.tsx';
 import { identity as current, legalReady, legalValues, type LegalIdentity } from './identity.ts';
 import { bold, parse } from './markdown.ts';
+import privacidadeEn from './privacidade.en.md?raw';
 import privacidadeEs from './privacidade.es.md?raw';
 import privacidadePt from './privacidade.pt.md?raw';
+import termosEn from './termos.en.md?raw';
 import termosEs from './termos.es.md?raw';
 import termosPt from './termos.pt.md?raw';
 import './legal.css';
 
 export type LegalDocument = 'privacidade' | 'termos';
 export const legalSources = {
-  privacidade: { pt: privacidadePt, es: privacidadeEs },
-  termos: { pt: termosPt, es: termosEs },
+  privacidade: { pt: privacidadePt, es: privacidadeEs, en: privacidadeEn },
+  termos: { pt: termosPt, es: termosEs, en: termosEn },
 };
 
 const Text = ({ children }: { children: string }) =>
@@ -27,7 +29,8 @@ export function LegalPage({
   document: LegalDocument;
   identity?: LegalIdentity;
 }) {
-  const language = uiLocale() === 'es-CO' ? 'es' : 'pt';
+  const locale = uiLocale();
+  const language = locale === 'en-US' ? 'en' : locale === 'es-CO' ? 'es' : 'pt';
   const values = legalValues(identity, language);
   if (!values || !legalReady(identity))
     return (

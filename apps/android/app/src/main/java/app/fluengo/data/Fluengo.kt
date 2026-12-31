@@ -47,6 +47,8 @@ class Fluengo(
     private val newId: () -> String = { java.util.UUID.randomUUID().toString() },
     private val version: String = "0",
 ) {
+    var englishEnabled = false
+    var localeChecked = false
     val device = DeviceCredentials(vault)
     private val sending = Mutex()
     private val registering = Mutex()

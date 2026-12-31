@@ -138,4 +138,4 @@ export const en: typeof pt = {
   desconectando: 'Signing out…',
   naoDeuParaDesconectar: "Couldn't sign out right now.",
 };
-export const copy = () => (uiLocale() === 'es-CO' ? es : pt);
+export const copy = () => (uiLocale() === 'en-US' ? en : uiLocale() === 'es-CO' ? es : pt);

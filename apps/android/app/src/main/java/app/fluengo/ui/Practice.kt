@@ -186,7 +186,11 @@ private fun courseLanguage(course: Course): String = stringResource(
 
 @Composable
 private fun audienceLanguage(course: Course): String = stringResource(
-    if (course.from == "pt-BR") R.string.language_pt_name else R.string.language_es_name,
+    when (course.from) {
+        "pt-BR" -> R.string.language_pt_name
+        "en-US" -> R.string.language_en
+        else -> R.string.language_es_name
+    },
 )
 
 @Composable

@@ -87,4 +87,4 @@ export const en: typeof pt = {
   comecarPorAqui: 'Start here',
   escolherOutroPonto: 'Choose another point',
 };
-export const copy = () => (uiLocale() === 'es-CO' ? es : pt);
+export const copy = () => (uiLocale() === 'en-US' ? en : uiLocale() === 'es-CO' ? es : pt);

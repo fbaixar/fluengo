@@ -255,4 +255,4 @@ export const en: typeof pt = {
   lembreteDescricao: 'Daily reminder to do a lesson on Fluengo.',
   lembreteAlarme: 'Time to practice on Fluengo!',
 };
-export const copy = () => (uiLocale() === 'es-CO' ? es : pt);
+export const copy = () => (uiLocale() === 'en-US' ? en : uiLocale() === 'es-CO' ? es : pt);
