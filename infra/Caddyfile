@@ -32,7 +32,7 @@
 	# dele (OkHttp) vao para a API; audio e APK continuam como arquivos.
 	@app {
 		header User-Agent okhttp/*
-		not path /api/* /audio/* /baixar/*
+		not path /api/* /audio/* /assets/* /baixar/*
 	}
 	rewrite @app /api{uri}
 	# O mesmo endereco responde diferente para o app: caches no meio precisam saber.
