@@ -161,7 +161,9 @@ class Voice(context: Context, private val audioBase: String? = null) {
         }
         player.setOnCompletionListener { end { done(true) } }
         player.setOnErrorListener { _, _, _ ->
-            end(missing)
+            // Quem ja ouviu um pedaco nao ouve a frase de novo. A posicao e lida antes de liberar.
+            val played = prepared && runCatching { player.currentPosition }.getOrDefault(0) > 0
+            end { if (played) done(false) else missing() }
             true
         }
         main.postDelayed(watch, STALL_MS)
