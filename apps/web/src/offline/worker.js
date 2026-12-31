@@ -26,6 +26,8 @@ self.addEventListener('message', (event) => {
  */
 const idlePaths =
   /^\/(?:idiomas|curso\/[^/]+|praticar|historias|ninho|ranking|privacidade|termos)?\/?$/;
+const presentation =
+  /^\/(?:aprender-ingles|aprender-espanhol-colombiano|como-funciona|perguntas-frequentes|es(?:\/[a-z-]+)?)?\/?$/;
 const busy = (tab) => !idlePaths.test(new URL(tab.url).pathname);
 async function activate() {
   const tabs = await self.clients.matchAll({ includeUncontrolled: true });
@@ -55,6 +57,15 @@ self.addEventListener('fetch', (event) => {
   if (DISABLED || request.method !== 'GET') return;
   const { origin, pathname } = new URL(request.url);
   if (origin !== self.location.origin || /^\/api(?:\/|$)/.test(pathname)) return;
+  // Arquivos das páginas de apresentação e o APK vêm sempre do servidor.
+  if (/^\/(?:site\/|baixar\/|robots\.txt|sitemap\.xml)/.test(pathname)) return;
+  // As páginas de apresentação também; sem internet, cai no app, que avisa.
+  if (request.mode === 'navigate' && presentation.test(pathname)) {
+    event.respondWith(
+      fetch(request).catch(() => caches.match('/index.html', { cacheName: current })),
+    );
+    return;
+  }
   const path = request.mode === 'navigate' ? '/index.html' : pathname;
   const known = FILES.includes(path);
   if (!known && !path.startsWith('/assets/')) return;

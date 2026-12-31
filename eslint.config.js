@@ -7,5 +7,8 @@ export default tseslint.config(
   js.configs.recommended,
   ...tseslint.configs.recommended,
   { languageOptions: { globals: globals.node } },
-  { files: ['apps/web/src/**'], languageOptions: { globals: globals.browser } },
+  {
+    files: ['apps/web/src/**', 'apps/web/public/site/**'],
+    languageOptions: { globals: globals.browser },
+  },
 );

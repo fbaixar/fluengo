@@ -117,6 +117,7 @@ services:
       - caddy-data:/data
       - caddy-config:/config
       - ${AUDIO_DIR:-./audio}:/srv/audio:ro
+      - ${APK_DIR:-./apk}:/srv/baixar:ro
     mem_limit: 128m
     read_only: true
     tmpfs: [/tmp]
