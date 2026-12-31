@@ -72,9 +72,9 @@ function start(
   done: (spoken: boolean) => void,
   options: SpeakOptions,
 ): () => void {
-  // Só o curso de português tem áudio gravado por enquanto; o que faltar sai na voz do aparelho.
+  // Todo curso pede o áudio gravado ao servidor; o que faltar sai na voz do aparelho.
   const locale = courseTargetLocale(course);
-  if (options.recorded === false || locale !== 'pt-BR' || !globalThis.Audio) {
+  if (options.recorded === false || !globalThis.Audio) {
     return speakDevice(text, course, done, options);
   }
   let cancel = () => {};

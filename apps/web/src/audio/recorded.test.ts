@@ -113,6 +113,9 @@ it('toca o arquivo gravado e usa a voz do aparelho quando ele falta', async () =
   speak('Olá', 'pt-BR', () => {}, { speaker: 'Nora' })();
   expect(sources[0]).toBe(`/audio/pt-BR/${recordedName('Olá', 'Nora')}`);
   expect(said).toEqual([]);
+  // Curso ainda sem gravação também pergunta ao servidor: basta subir os arquivos.
+  speak('Hola', 'es-CO', () => {})();
+  expect(sources[1]).toBe(`/audio/es-CO/${recordedName('Hola')}`);
   fail = true;
   const stop = speak('Tchau', 'pt-BR', () => {});
   await Promise.resolve();
