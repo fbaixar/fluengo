@@ -74,6 +74,8 @@ grep -q '<div id="root">' "$work/index.html"
 curl -fsS "$site/" | grep -q '<h1>'
 curl -fsS "$site/es/como-funciona" | grep -q '<h1>'
 curl -fsS "$site/robots.txt" | grep -q '^Sitemap:'
+[ "$(curl -s -o /dev/null -w '%{http_code}' "$site/es/")" = 301 ]
+[ "$(curl -s -o /dev/null -w '%{http_code}' "$site/como-funciona/")" = 301 ]
 [ "$(curl -s -o /dev/null -w '%{http_code}' "$site/baixar/fluengo.apk")" = 404 ]
 cat "$work/headers"
 grep -qi "^content-security-policy: default-src 'self'" "$work/headers"

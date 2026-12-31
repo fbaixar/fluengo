@@ -61,6 +61,10 @@
 		file_server
 	}
 
+	# Com barra no fim, um endereço só: o sem barra.
+	@barra path_regexp barra ^(/(?:aprender-ingles|aprender-espanhol-colombiano|como-funciona|perguntas-frequentes|es(?:/[a-z-]+)?))/$
+	redir @barra {re.barra.1} permanent
+
 	# Páginas de apresentação, HTML pronto para o Google ler. O app continua nas outras rotas.
 	@paginas path / /aprender-ingles /aprender-espanhol-colombiano /como-funciona /perguntas-frequentes /es /es/aprender-ingles /es/aprender-portugues /es/como-funciona
 	handle @paginas {
