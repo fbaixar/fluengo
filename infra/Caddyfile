@@ -61,6 +61,34 @@
 		file_server
 	}
 
+	# Com barra no fim, um endereço só: o sem barra.
+	@barra path_regexp barra ^(/(?:aprender-ingles|aprender-espanhol-colombiano|como-funciona|perguntas-frequentes|es(?:/[a-z-]+)?))/$
+	redir @barra {re.barra.1} permanent
+
+	# Páginas de apresentação, HTML pronto para o Google ler. O app continua nas outras rotas.
+	@paginas path / /aprender-ingles /aprender-espanhol-colombiano /como-funciona /perguntas-frequentes /es /es/aprender-ingles /es/aprender-portugues /es/como-funciona
+	handle @paginas {
+		root * /srv
+		header Cache-Control "no-cache"
+		rewrite / /site/inicio.html
+		rewrite /es /site/es/inicio.html
+		try_files /site{path}.html {path}
+		file_server
+	}
+
+	# O APK publicado (fica fora do Git). Se faltar, é 404.
+	handle /baixar/* {
+		root * /srv
+		@exists file
+		header @exists {
+			Content-Type application/vnd.android.package-archive
+			# Sem aspas: e2e/server.mjs copia os cabeçalhos entre aspas para o site inteiro.
+			Content-Disposition attachment
+			Cache-Control no-cache
+		}
+		file_server
+	}
+
 	# index.html, service worker, manifesto e o resto: sempre conferir se mudou.
 	handle {
 		root * /srv

@@ -68,8 +68,15 @@ wait_ready() {
 wait_ready
 
 step 'site pelo Caddy: cabeçalhos, cache e compressão'
-curl -fsS -D "$work/headers" "$site/" >"$work/index.html"
+curl -fsS -D "$work/headers" "$site/idiomas" >"$work/index.html"
 grep -q '<div id="root">' "$work/index.html"
+# A página inicial e as de apresentação saem prontas; o APK que não existe é 404.
+curl -fsS "$site/" | grep -q '<h1>'
+curl -fsS "$site/es/como-funciona" | grep -q '<h1>'
+curl -fsS "$site/robots.txt" | grep -q '^Sitemap:'
+[ "$(curl -s -o /dev/null -w '%{http_code}' "$site/es/")" = 301 ]
+[ "$(curl -s -o /dev/null -w '%{http_code}' "$site/como-funciona/")" = 301 ]
+[ "$(curl -s -o /dev/null -w '%{http_code}' "$site/baixar/nao-existe.apk")" = 404 ]
 cat "$work/headers"
 grep -qi "^content-security-policy: default-src 'self'" "$work/headers"
 grep -qi '^x-content-type-options: nosniff' "$work/headers"
