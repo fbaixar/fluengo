@@ -1,6 +1,11 @@
 // Voz do aparelho, na ordem de idiomas do DESIGN.md. Ainda não há áudio gravado no conteúdo.
-import type { CourseId } from '@fluengo/contracts';
-import { courseTargetLocale, voiceLocales, type CourseLike } from '../language/course.ts';
+import type { CourseId, LearnerLocale } from '@fluengo/contracts';
+import {
+  courseMeta,
+  courseTargetLocale,
+  voiceLocales,
+  type CourseLike,
+} from '../language/course.ts';
 import { playRecorded, recordedName } from './recorded.ts';
 import { readSpeed } from './speed.ts';
 
@@ -22,6 +27,13 @@ export function pickVoice(voices: readonly SpeechSynthesisVoice[], course: Cours
   }
   const language = courseTargetLocale(course).split('-')[0]!;
   return voices.find((item) => normalize(item.lang).split('-')[0] === language);
+}
+
+/** Carta de um par: a palavra estudada sai na voz do curso; a tradução, na de quem fala. */
+export function speakPair(course: CourseLike, side: 'target' | 'translation', text: string) {
+  const { from, locale } = courseMeta(course);
+  const voiceFor = side === 'target' ? course : { from: locale as LearnerLocale, locale: from };
+  return speak(text, voiceFor, () => {});
 }
 
 /** Encerra a fala em andamento, de qualquer botão: nunca há duas ao mesmo tempo. */

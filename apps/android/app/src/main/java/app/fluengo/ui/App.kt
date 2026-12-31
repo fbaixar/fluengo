@@ -265,6 +265,7 @@ private fun LessonRoute(
             },
             listen = { text, done -> voice.speak(text, course.locale, done) },
             listenAs = { text, speaker, done -> voice.speak(text, course.locale, done, speaker = speaker) },
+            say = { text, studied -> voice.speak(text, if (studied) course.locale else course.from, {}) },
             account = account,
             questions = questions,
             report = { stepId ->

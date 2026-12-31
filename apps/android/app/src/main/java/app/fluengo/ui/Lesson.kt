@@ -105,6 +105,8 @@ class LessonActions(
     val report: (String?) -> Unit = {},
     /** Como `listen`, dizendo qual personagem fala: cada um tem a própria voz gravada. */
     val listenAs: (String, String, (Boolean) -> Unit) -> Unit = { text, _, done -> listen(text, done) },
+    /** Carta de um par: `true` fala no idioma estudado, `false` no de quem usa. */
+    val say: (String, Boolean) -> Unit = { _, _ -> },
 )
 
 @Composable
@@ -514,6 +516,7 @@ private fun StepPage(
                                         ).semantics { if (done) stateDescription = linked },
                                         enabled = !done,
                                     ) {
+                                        actions.say(if (left) pair.target else pair.pt, left)
                                         if (left) match(index, pickedPt) else match(pickedTarget, index)
                                     }
                                 }
