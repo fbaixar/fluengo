@@ -626,6 +626,7 @@ private fun writeDocument(context: Context, uri: Uri, data: String): Boolean = r
 private fun ExportRoute(screens: Screens) {
     val app = screens.app
     val context = LocalContext.current
+    val locale = LocalConfiguration.current.locales[0]
     val model = viewModel(key = "export:${app.owner}") { ExportModel(app) }
     // Fora do bloco da conta: o resultado do seletor chega mesmo se a sessão vencer enquanto isso.
     val launcher = rememberLauncherForActivityResult(
@@ -640,7 +641,7 @@ private fun ExportRoute(screens: Screens) {
     LaunchedEffect(model.step) {
         if (model.step == ExportStep.READY) {
             model.choosing()
-            launcher.launch(exportFileName(LocalDate.now(), context.resources.configuration.locales[0]))
+            launcher.launch(exportFileName(LocalDate.now(), locale))
         }
     }
     SignedIn(screens) {
