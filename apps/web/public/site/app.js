@@ -1,6 +1,13 @@
 // Páginas de apresentação (fora do app): entrada de quem já usa, idioma e miniaula.
 const spanish = document.documentElement.lang === 'es-CO';
 const languageKey = 'fluengo.language';
+const portuguese = [
+  '/',
+  '/aprender-ingles',
+  '/aprender-espanhol-colombiano',
+  '/como-funciona',
+  '/perguntas-frequentes',
+];
 const home = location.pathname === '/' || /^\/es\/?$/.test(location.pathname);
 
 function stored(key) {
@@ -43,7 +50,8 @@ document.addEventListener('click', (event) => {
   const href = link.getAttribute('href');
   // O link de idioma é uma escolha; criar conta e começar levam o idioma da página.
   if (href === '/es' || href.startsWith('/es/')) choose('es-CO');
-  else if (link.classList.contains('flag')) choose('pt-BR');
+  // Qualquer link de uma página em espanhol para uma em português também é escolha.
+  else if (spanish && portuguese.includes(href)) choose('pt-BR');
   else if (href === '/criar-conta' || href === '/idiomas') choose(spanish ? 'es-CO' : 'pt-BR');
 });
 
