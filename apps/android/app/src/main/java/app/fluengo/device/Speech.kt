@@ -34,6 +34,9 @@ fun readSpeed(context: Context): Float =
 fun saveSpeed(context: Context, speed: Float) =
     audioPreferences(context).edit().putFloat("speed", speed).apply()
 
+/** Fala que chegou antes de o motor de voz ficar pronto. */
+private class Pending(val done: (Boolean) -> Unit, val run: () -> Unit)
+
 /** Um arquivo tocando. */
 private class Clip(val player: MediaPlayer, val done: (Boolean) -> Unit) {
     var watch: Runnable? = null
@@ -48,15 +51,16 @@ class Voice(context: Context, private val audioBase: String? = null) {
     private val app = context.applicationContext
     private val main = Handler(Looper.getMainLooper())
     private var ready: Boolean? = null
-    private var waiting: (() -> Unit)? = null
+    private var waiting: Pending? = null
     private var current: Utterance? = null
     private var count = 0
 
     private val engine: TextToSpeech = TextToSpeech(context.applicationContext) { status ->
         main.post {
             ready = status == TextToSpeech.SUCCESS
-            waiting?.invoke()
+            val pending = waiting
             waiting = null
+            pending?.run?.invoke()
         }
     }
 
@@ -124,7 +128,7 @@ class Voice(context: Context, private val audioBase: String? = null) {
         val player = MediaPlayer()
         val running = Clip(player, done)
         clip = running
-        var heard = false
+        var prepared = false
         var position = -1
         fun end(then: () -> Unit) {
             if (clip !== running) return
@@ -136,11 +140,12 @@ class Voice(context: Context, private val audioBase: String? = null) {
         val watch = object : Runnable {
             override fun run() {
                 if (clip !== running) return
-                if (heard && player.currentPosition != position) {
+                if (prepared && player.currentPosition != position) {
                     position = player.currentPosition
                     main.postDelayed(this, STALL_MS)
                 } else {
-                    end { if (heard) done(true) else missing() }
+                    // Só conta como ouvido o que chegou a avançar.
+                    end { if (position > 0) done(true) else missing() }
                 }
             }
         }
@@ -150,13 +155,13 @@ class Voice(context: Context, private val audioBase: String? = null) {
                 // Aparelho que recusa mudar a velocidade toca na normal.
                 runCatching { player.playbackParams = player.playbackParams.setSpeed(rate) }
                 player.start()
-                heard = true
+                prepared = true
                 started()
             }
         }
         player.setOnCompletionListener { end { done(true) } }
         player.setOnErrorListener { _, _, _ ->
-            end { if (heard) done(false) else missing() }
+            end(missing)
             true
         }
         main.postDelayed(watch, STALL_MS)
@@ -172,7 +177,10 @@ class Voice(context: Context, private val audioBase: String? = null) {
 
     private fun speakDevice(text: String, target: String, done: (Boolean) -> Unit, rate: Float, started: () -> Unit) {
         when (ready) {
-            null -> waiting = { speakDevice(text, target, done, rate, started) }
+            null -> {
+                stop()
+                waiting = Pending(done) { speakDevice(text, target, done, rate, started) }
+            }
             false -> done(false)
             true -> {
                 stop()
@@ -187,6 +195,7 @@ class Voice(context: Context, private val audioBase: String? = null) {
     }
 
     fun stop() {
+        val pending = waiting
         waiting = null
         val running = current
         current = null
@@ -196,6 +205,7 @@ class Voice(context: Context, private val audioBase: String? = null) {
         if (ready == true) engine.stop()
         running?.done?.invoke(true)
         playing?.done?.invoke(true)
+        pending?.done?.invoke(true)
     }
 
     fun shutdown() {
