@@ -125,8 +125,8 @@ class LessonActions(
     /** Baixa os tempos por palavra de todas as falas; `null` se faltar algum ou não conferir. */
     val timings: suspend (List<Line>) -> List<List<WordTiming>>? = { null },
     /** Toca todas as falas em ordem, avisando a fala atual e a posição no arquivo. */
-    val listenDialogue: (List<Line>, (Int) -> Unit, (Int, Double) -> Unit, () -> Unit) -> Unit =
-        { _, _, _, done -> done() },
+    val listenDialogue: (List<Line>, (Int) -> Unit, (Int, Double) -> Unit, (Boolean) -> Unit) -> Unit =
+        { _, _, _, done -> done(false) },
     /** Interrompe qualquer áudio em curso. */
     val stopAudio: () -> Unit = {},
     /** Carta de um par: `true` fala no idioma estudado, `false` no de quem usa. */
@@ -480,6 +480,8 @@ private fun StepPage(
             is Step.Dialogue -> {
                 var timings by remember(step.id) { mutableStateOf<List<List<WordTiming>>?>(null) }
                 var playing by remember(step.id) { mutableStateOf(false) }
+                // A conversa já tocou até o fim: o botão passa a oferecer repetir.
+                var heard by remember(step.id) { mutableStateOf(false) }
                 var activeLine by remember(step.id) { mutableStateOf<Int?>(null) }
                 var linePosition by remember(step.id) { mutableStateOf<Double?>(null) }
                 var turn by remember(step.id) { mutableIntStateOf(0) }
@@ -518,8 +520,9 @@ private fun StepPage(
                                     { index, seconds ->
                                         if (turn == mine && activeLine == index) linePosition = seconds
                                     },
-                                    {
+                                    { completed ->
                                         if (turn == mine) {
+                                            if (completed) heard = true
                                             playing = false
                                             activeLine = null
                                             linePosition = null
@@ -540,7 +543,13 @@ private fun StepPage(
                     ) {
                         Icon(Glyph.speaker, null)
                         Text(
-                            stringResource(if (playing) R.string.stop_audio else R.string.listen_conversation),
+                            stringResource(
+                                when {
+                                    playing -> R.string.stop_audio
+                                    heard -> R.string.repeat_conversation
+                                    else -> R.string.listen_conversation
+                                },
+                            ),
                             Modifier.padding(start = 8.dp),
                         )
                     }

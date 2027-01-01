@@ -50,7 +50,7 @@ private class DialogueRun(
     val target: String,
     val onLine: (Int) -> Unit,
     val onPosition: (Int, Double) -> Unit,
-    val onDone: () -> Unit,
+    val onDone: (Boolean) -> Unit,
 ) {
     var index = 0
 }
@@ -148,10 +148,10 @@ class Voice(context: Context, private val audioBase: String? = null) {
         target: String,
         onLine: (Int) -> Unit,
         onPosition: (Int, Double) -> Unit,
-        onDone: () -> Unit,
+        onDone: (Boolean) -> Unit,
     ) {
         stop()
-        if (lines.isEmpty()) return onDone()
+        if (lines.isEmpty()) return onDone(false)
         val run = DialogueRun(lines, target, onLine, onPosition, onDone)
         dialogue = run
         playDialogueLine(run)
@@ -161,7 +161,7 @@ class Voice(context: Context, private val audioBase: String? = null) {
         if (dialogue !== run) return
         if (run.index >= run.lines.size) {
             dialogue = null
-            run.onDone()
+            run.onDone(true)
             return
         }
         val index = run.index
@@ -175,7 +175,7 @@ class Voice(context: Context, private val audioBase: String? = null) {
                     playDialogueLine(run)
                 } else {
                     dialogue = null
-                    run.onDone()
+                    run.onDone(false)
                 }
             }
         }
@@ -315,7 +315,7 @@ class Voice(context: Context, private val audioBase: String? = null) {
         val running = dialogue
         dialogue = null
         halt()
-        running?.onDone()
+        running?.onDone?.invoke(false)
     }
 
     fun shutdown() {
