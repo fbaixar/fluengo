@@ -38,6 +38,28 @@ export const linesEn: Record<'es-CO' | 'pt-BR', [string, string, string, string]
   ],
 };
 
+/** Falas de italiano com a tradução no idioma de quem estuda. */
+export const linesIt: Record<'pt-BR' | 'es-CO' | 'en-US', [string, string, string, string]> = {
+  'pt-BR': [
+    'Che bello! Cosa ti piace fare?',
+    'Que legal! O que você gosta de fazer?',
+    'Mi piace la musica.',
+    'Eu gosto de música.',
+  ],
+  'es-CO': [
+    'Che bello! Cosa ti piace fare?',
+    '¡Qué chévere! ¿Qué te gusta hacer?',
+    'Mi piace la musica.',
+    'Me gusta la música.',
+  ],
+  'en-US': [
+    'Che bello! Cosa ti piace fare?',
+    'Nice! What do you like to do?',
+    'Mi piace la musica.',
+    'I like music.',
+  ],
+};
+
 /** Textos de exemplo do resumo, por idioma do aluno. */
 export const summaryExamples = {
   'pt-BR': { why: 'Exemplo do provedor de teste.', translation: 'exemplo' },
@@ -49,9 +71,11 @@ export function fakeProvider(): ConversationProvider {
   return {
     async turn({ target, learner }) {
       const selected =
-        learner === 'en-US' && (target === 'es-CO' || target === 'pt-BR')
-          ? linesEn[target as 'es-CO' | 'pt-BR']
-          : lines[target];
+        target === 'it-IT'
+          ? linesIt[learner as keyof typeof linesIt]
+          : learner === 'en-US' && (target === 'es-CO' || target === 'pt-BR')
+            ? linesEn[target as 'es-CO' | 'pt-BR']
+            : lines[target];
       const [text, translation, answer, answerTranslation] = selected ?? lines['en-US']!;
       return {
         reply: { text, translation },

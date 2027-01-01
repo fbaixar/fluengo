@@ -45,10 +45,12 @@ const badgeOrder = (a: Badge, b: Badge) =>
 type ProfileRow = typeof profiles.$inferSelect;
 type BadgeRow = typeof badges.$inferSelect;
 
-function toBadge(row: BadgeRow): Badge {
+function toBadge(row: BadgeRow): Badge | undefined {
+  const language = row.language === '' ? null : row.language;
+  if (language === 'it' && process.env.FLUENGO_ITALIAN !== '1') return undefined;
   return {
     kind: row.kind,
-    language: row.language === '' ? null : row.language,
+    language,
     week: row.week,
     weekNumber: weekNumber(row.week),
   };
@@ -59,8 +61,10 @@ async function badgesOf(tx: Orm, userIds: string[]) {
   if (userIds.length === 0) return map;
   const rows = await tx.select().from(badges).where(inArray(badges.userId, userIds));
   for (const row of rows) {
+    const badge = toBadge(row);
+    if (!badge) continue;
     const list = map.get(row.userId) ?? [];
-    list.push(toBadge(row));
+    list.push(badge);
     map.set(row.userId, list);
   }
   for (const list of map.values()) list.sort(badgeOrder);

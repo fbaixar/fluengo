@@ -5,6 +5,7 @@ const languages: Record<string, string> = {
   'en-US': 'American English (en-US)',
   'es-CO': 'Colombian Spanish (es-CO), with everyday Colombian vocabulary and treatment',
   'pt-BR': 'Brazilian Portuguese (pt-BR)',
+  'it-IT': 'Italian (it-IT)',
 };
 const name = (tag: string) => languages[tag] ?? tag;
 

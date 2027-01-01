@@ -46,6 +46,9 @@ const slug: Record<CourseId, string> = {
   'pt-BR': 'pt-br',
   'es-en': 'es-en',
   'pt-en': 'pt-en',
+  it: 'it',
+  'it-es': 'it-es',
+  'it-en': 'it-en',
 };
 const planned = (course: CourseId) =>
   ['pre-a1-u01', 'pre-a1-u02', 'pre-a1-u03', 'pre-a1-u04']

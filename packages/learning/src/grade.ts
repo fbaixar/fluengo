@@ -113,7 +113,7 @@ function expandEnglish(value: string, nouns = false): string[] {
 
 const words = (list: string) => new Set(list.split(' '));
 const beforeVerb = words(
-  'não no nao também también tambien já ya nunca siempre sempre nos me te se lo la los las le les lhe o a os as solo sólo só ainda aún aun todavía realmente',
+  'não no nao também también tambien já ya nunca siempre sempre nos me te se lo la los las le les lhe o a os as solo sólo só ainda aún aun todavía realmente piu più anche già gia ancora appena proprio veramente non mai',
 );
 const firstPerson = new Map([
   [
@@ -138,12 +138,25 @@ const firstPerson = new Map([
       others: words('foi vai sai cai dói veio quando quanto aqui ali'),
     },
   ],
+  [
+    'it-IT',
+    {
+      pronoun: 'io',
+      ending: /([^i]o|avo|evo|ivo|etti|ai|i)$/,
+      verbs: words(
+        'sono ho sto vado faccio dico vengo tengo posso voglio devo so do esco bevo metto leggo scrivo dormo parlo mangio abito lavoro studio gioco feci vidi dissi presi misi',
+      ),
+      others: words(
+        'io no oggi domani poi qui qua così cosi mai lui lei noi voi molto poco tutto questo quello adesso dopo prima subito quando quanto dove come perché perche cio ciò non anche',
+      ),
+    },
+  ],
 ]);
 
 // "No, yo puedo ir" é o contrário de "No puedo ir": depois de negação o pronome sempre conta.
-const negation = words('no não nao nunca jamás jamas jamais tampoco nem ni');
+const negation = words('no não nao nunca jamás jamas jamais tampoco nem ni non mai nessuno niente');
 const clauseStart = words(
-  'y e mas pero porque que então entonces cuando quando si aunque embora hoy hoje ayer ontem mañana amanhã ahora agora después depois luego também también siempre sempre ya já',
+  'y e mas ma pero perché perche porque que então entonces allora cuando quando si aunque embora hoy hoje oggi ayer ontem ieri mañana amanhã domani ahora agora adesso después depois dopo luego poi também también anche siempre sempre ya já già se',
 );
 
 // Em espanhol e português, "yo" e "eu" são opcionais antes de verbo na primeira pessoa: "Yo quiero

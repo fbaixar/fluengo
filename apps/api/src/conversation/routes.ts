@@ -118,7 +118,12 @@ export function conversationRoutes(
     const { user } = await authenticate(request, config, store);
     checkExpectedUser(request, user.id);
     const body: ConversationRequest = parseBody(schema, request.body);
-    if (process.env.FLUENGO_ENGLISH !== '1' && (body.course === 'es-en' || body.course === 'pt-en'))
+    if (
+      (process.env.FLUENGO_ENGLISH !== '1' &&
+        (body.course === 'es-en' || body.course === 'pt-en')) ||
+      (process.env.FLUENGO_ITALIAN !== '1' &&
+        (body.course === 'it' || body.course === 'it-es' || body.course === 'it-en'))
+    )
       throw new HttpError('NOT_FOUND');
     const { from, locale } = courseLocales[body.course];
     const input: ConversationInput = {
