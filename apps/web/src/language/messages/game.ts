@@ -16,6 +16,7 @@ const pt = {
   de: 'de',
   praticaLivre: 'Prática livre',
   paresDaRodada: 'Pares da rodada',
+  par: (n: number) => `Par ${formatValue(n)}`,
   toqueOuUseOTecladoEscolha:
     'Toque ou use o teclado: escolha uma palavra de cada coluna para ligar os pares.',
   em: 'Em',
@@ -43,6 +44,7 @@ const es: typeof pt = {
   de: 'de',
   praticaLivre: 'Práctica libre',
   paresDaRodada: 'Pares de la ronda',
+  par: (n: number) => `Pareja ${formatValue(n)}`,
   toqueOuUseOTecladoEscolha:
     'Toca o usa el teclado. Elige una palabra de cada columna para formar pares.',
   em: 'En',
@@ -70,6 +72,7 @@ export const en: typeof pt = {
   de: 'of',
   praticaLivre: 'Free practice',
   paresDaRodada: 'Round pairs',
+  par: (n: number) => `Pair ${formatValue(n)}`,
   toqueOuUseOTecladoEscolha:
     'Tap or use the keyboard: pick one word from each column to match the pairs.',
   em: 'In',

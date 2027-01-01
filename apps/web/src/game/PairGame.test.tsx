@@ -29,9 +29,8 @@ describe('PairGame', () => {
     fireEvent.click(screen.getByRole('button', { name: 'olá' }));
 
     expect(screen.getByText(/Par certo!/)).toBeTruthy();
-    expect((screen.getByRole('button', { name: 'hello' }) as HTMLButtonElement).disabled).toBe(
-      true,
-    );
+    const hello = screen.getByRole('button', { name: 'Par 1 hello' });
+    expect((hello as HTMLButtonElement).disabled).toBe(true);
     const path = container.querySelector('.fg-line');
     expect(path).toBeTruthy();
     expect(LINE_ANIMATION_MS).toBe(260);
@@ -39,6 +38,15 @@ describe('PairGame', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'bye' }));
     fireEvent.click(screen.getByRole('button', { name: 'tchau' }));
+    for (const [word, number] of [
+      ['hello', 1],
+      ['olá', 1],
+      ['bye', 2],
+      ['tchau', 2],
+    ] as const) {
+      const card = screen.getByRole('button', { name: `Par ${number} ${word}` });
+      expect(card.textContent).toContain(`✓\u00a0${number}`);
+    }
     fireEvent.click(screen.getByRole('button', { name: 'thanks' }));
     fireEvent.click(screen.getByRole('button', { name: 'obrigado' }));
     fireEvent.click(screen.getByRole('button', { name: 'water' }));
@@ -58,6 +66,7 @@ describe('PairGame', () => {
     fireEvent.click(screen.getByRole('button', { name: 'tchau' }));
 
     expect(screen.getByText(/Ainda não/)).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /^Par \d/ })).toBeNull();
     expect((screen.getByRole('button', { name: 'hello' }) as HTMLButtonElement).disabled).toBe(
       false,
     );
@@ -66,6 +75,7 @@ describe('PairGame', () => {
     fireEvent.click(screen.getByRole('button', { name: 'hello' }));
     fireEvent.click(screen.getByRole('button', { name: 'olá' }));
     expect(screen.getByText(/Par certo!/)).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Par 1 olá' })).toBeTruthy();
   });
 
   it('funciona por teclado com Enter e Espaço', () => {

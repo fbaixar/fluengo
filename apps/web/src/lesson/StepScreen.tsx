@@ -314,6 +314,8 @@ export function StepScreen({ step, course, kicker, focus, guard, onDone, report 
           <div className="column">
             {order.map((index) => {
               const done = matched.includes(index);
+              const pairNumber = matched.indexOf(index) + 1;
+              const word = step.pairs[index]![side];
               return (
                 <button
                   type="button"
@@ -321,11 +323,17 @@ export function StepScreen({ step, course, kicker, focus, guard, onDone, report 
                   key={index}
                   lang={side === 'target' ? targetLang : audienceLang}
                   disabled={done}
+                  aria-label={done ? `${copy().par(pairNumber)} ${word}` : undefined}
                   aria-pressed={picked?.side === side && picked.index === index}
                   onClick={() => pick(side, index)}
                 >
-                  {done && <span aria-hidden="true">✓</span>}
-                  {step.pairs[index]![side]}
+                  {done && (
+                    <span aria-hidden="true">
+                      {'✓\u00a0'}
+                      {pairNumber}
+                    </span>
+                  )}
+                  {word}
                 </button>
               );
             })}

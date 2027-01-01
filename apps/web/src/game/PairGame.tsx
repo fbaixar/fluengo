@@ -252,6 +252,8 @@ export function PairGame({
   const renderCard = (side: Side, pair: GamePair) => {
     const key = cardKey(side, pair.id);
     const isMatched = matched.includes(pair.id);
+    const pairNumber = matched.indexOf(pair.id) + 1;
+    const word = side === 'target' ? pair.target : pair.pt;
     const isSelected = selection?.side === side && selection.pairId === pair.id;
     const isWrong = wrong.includes(key);
     const state = isMatched ? 'matched' : isWrong ? 'wrong' : isSelected ? 'selected' : 'idle';
@@ -265,6 +267,7 @@ export function PairGame({
         type="button"
         className="fg-card"
         lang={side === 'target' ? targetLang : translationLang}
+        aria-label={isMatched ? `${copy().par(pairNumber)} ${word}` : undefined}
         aria-pressed={isMatched || isSelected}
         data-state={state}
         disabled={isMatched}
@@ -273,7 +276,8 @@ export function PairGame({
       >
         {isMatched && (
           <span className="fg-mark" aria-hidden="true">
-            ✓
+            {'✓\u00a0'}
+            {pairNumber}
           </span>
         )}
         {isWrong && (
@@ -281,7 +285,7 @@ export function PairGame({
             ×
           </span>
         )}
-        <span>{side === 'target' ? pair.target : pair.pt}</span>
+        <span>{word}</span>
       </button>
     );
   };

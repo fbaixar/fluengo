@@ -798,6 +798,7 @@ fun PairGameScreen(
                     GameCard(
                         text = pair.target,
                         state = cardState(Side.TARGET, pair.id, matched, selection, wrong),
+                        pairNumber = matched.indexOf(pair.id).takeIf { it >= 0 }?.plus(1),
                         tag = "game-target-" + pair.id,
                         onClick = {
                             say(pair.target, true)
@@ -817,6 +818,7 @@ fun PairGameScreen(
                     GameCard(
                         text = pair.pt,
                         state = cardState(Side.TRANSLATION, pair.id, matched, selection, wrong),
+                        pairNumber = matched.indexOf(pair.id).takeIf { it >= 0 }?.plus(1),
                         tag = "game-translation-" + pair.id,
                         onClick = {
                             say(pair.pt, false)
@@ -843,7 +845,13 @@ fun PairGameScreen(
 }
 
 @Composable
-private fun GameCard(text: String, state: CardState, tag: String, onClick: () -> Unit) {
+private fun GameCard(
+    text: String,
+    state: CardState,
+    pairNumber: Int?,
+    tag: String,
+    onClick: () -> Unit,
+) {
     val colors = MaterialTheme.colorScheme
     val matched = state == CardState.MATCHED
     val wrong = state == CardState.WRONG
@@ -862,11 +870,14 @@ private fun GameCard(text: String, state: CardState, tag: String, onClick: () ->
         CardState.WRONG -> colors.error
         CardState.IDLE -> colors.outline
     }
-    val stateLabel = when (state) {
-        CardState.MATCHED -> stringResource(R.string.practice_state_matched)
-        CardState.SELECTED -> stringResource(R.string.practice_state_selected)
-        CardState.WRONG -> stringResource(R.string.practice_state_wrong)
-        CardState.IDLE -> null
+    val stateLabel = if (matched && pairNumber != null) {
+        stringResource(R.string.matched, pairNumber)
+    } else {
+        when (state) {
+            CardState.SELECTED -> stringResource(R.string.practice_state_selected)
+            CardState.WRONG -> stringResource(R.string.practice_state_wrong)
+            else -> null
+        }
     }
     Surface(
         onClick = onClick,
@@ -884,7 +895,7 @@ private fun GameCard(text: String, state: CardState, tag: String, onClick: () ->
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
-            if (matched) Icon(Glyph.check, null, Modifier.size(18.dp))
+            if (matched && pairNumber != null) PairMark(pairNumber)
             if (wrong) Icon(Glyph.close, null, Modifier.size(18.dp))
             Text(text, textAlign = TextAlign.Center)
         }

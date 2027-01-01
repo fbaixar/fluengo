@@ -249,13 +249,23 @@ private fun ListenButton(label: String, text: String, language: String, listen: 
 
 /** Alternativa marcável, com o estado lido pelo TalkBack. */
 @Composable
+internal fun PairMark(number: Int) {
+    // A carta já anuncia o número na descrição do estado.
+    Row(Modifier.clearAndSetSemantics {}, verticalAlignment = Alignment.CenterVertically) {
+        Icon(Glyph.check, null, Modifier.size(18.dp))
+        Text(number.toString(), style = MaterialTheme.typography.titleSmall)
+    }
+}
+
+@Composable
 private fun Pick(
     text: String,
     selected: Boolean,
     modifier: Modifier = Modifier,
-    enabled: Boolean = true,
+    pairNumber: Int? = null,
     onClick: () -> Unit,
 ) {
+    val enabled = pairNumber == null
     val colors = MaterialTheme.colorScheme
     val still = LocalReducedMotion.current
     val pulse = remember { Animatable(0f) }
@@ -275,8 +285,8 @@ private fun Pick(
         }.selectable(selected = selected, enabled = enabled, role = Role.RadioButton, onClick = onClick),
     ) {
         Box(Modifier.heightIn(min = 56.dp).padding(12.dp), contentAlignment = Alignment.Center) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                if (!enabled) Icon(Glyph.check, null, Modifier.size(20.dp))
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                if (pairNumber != null) PairMark(pairNumber)
                 Text(text, textAlign = TextAlign.Center)
             }
         }
@@ -515,7 +525,6 @@ private fun StepPage(
             }
             is Step.Match -> {
                 Text(stringResource(R.string.match_hint))
-                val linked = stringResource(R.string.matched)
                 val places = remember { mutableMapOf<Int, Rect>() }
                 val count = step.pairs.size
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -524,7 +533,9 @@ private fun StepPage(
                             repeat(count) { i ->
                                 val index = if (left) i else (i + 1) % count
                                 val id = if (left) index else index + count
-                                val done = index in matched
+                                val pairNumber = matched.indexOf(index).takeIf { it >= 0 }?.plus(1)
+                                val done = pairNumber != null
+                                val linked = pairNumber?.let { stringResource(R.string.matched, it) }
                                 Piece(id, places, !done, drop = { point ->
                                     val other = (0 until count).firstOrNull {
                                         it !in matched && places[if (left) it + count else it]?.contains(point) == true
@@ -539,8 +550,8 @@ private fun StepPage(
                                         (if (left) pickedTarget else pickedPt) == index,
                                         Modifier.fillMaxWidth().testTag(
                                             if (!left) "pair-pt-$index" else if (done) "linked-$index" else "pair-$index",
-                                        ).semantics { if (done) stateDescription = linked },
-                                        enabled = !done,
+                                        ).semantics { if (linked != null) stateDescription = linked },
+                                        pairNumber = pairNumber,
                                     ) {
                                         actions.say(if (left) pair.target else pair.pt, left)
                                         if (left) match(index, pickedPt) else match(pickedTarget, index)

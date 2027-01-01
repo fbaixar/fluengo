@@ -189,15 +189,23 @@ describe('exercícios', () => {
     expect(events(store)[0]).toMatchObject({ answer: { type: 'type', text: 'Hello' } });
   });
 
-  it('pares: liga os três e confere', () => {
+  it('pares: numera as duas cartas na ordem dos acertos e confere', () => {
     setup(['match']);
-    for (const [target, pt] of [
-      ['hello', 'olá'],
+    const pairs = [
       ['bye', 'tchau'],
+      ['hello', 'olá'],
       ['thanks', 'obrigado'],
-    ]) {
-      press(target!);
-      press(pt!);
+    ] as const;
+    for (const [target, pt] of pairs) {
+      press(pt);
+      press(target);
+    }
+    for (const [index, pair] of pairs.entries()) {
+      for (const word of pair) {
+        const card = screen.getByRole('button', { name: `Par ${index + 1} ${word}` });
+        expect(card.hasAttribute('disabled')).toBe(true);
+        expect(card.textContent).toContain(`✓\u00a0${index + 1}`);
+      }
     }
     press('Conferir');
     expect(heading()).toBe('Acertou!');
