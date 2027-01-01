@@ -1,0 +1,285 @@
+{
+  "id": "it-story-l-ascensore",
+  "course": "it",
+  "level": "pre-a1",
+  "fromUnitId": "it-pre-a1-u02",
+  "title": {
+    "target": "L'ascensore",
+    "pt": "O elevador"
+  },
+  "summary": "O elevador para com três pessoas dentro. Quem vai conseguir abrir a porta?",
+  "minutes": 3,
+  "review": "draft",
+  "characters": [
+    {
+      "id": "lorenzo",
+      "name": "Lorenzo",
+      "role": "Morador novo, 29 anos"
+    },
+    {
+      "id": "giulia",
+      "name": "Giulia",
+      "role": "Visitante, 41 anos"
+    },
+    {
+      "id": "elena",
+      "name": "Elena",
+      "role": "Senhora calma, 78 anos"
+    }
+  ],
+  "glossary": [
+    {
+      "target": "ascensore",
+      "pt": "elevador"
+    },
+    {
+      "target": "si ferma",
+      "pt": "para (de parar)"
+    },
+    {
+      "target": "aiuto",
+      "pt": "socorro, ajuda"
+    },
+    {
+      "target": "software",
+      "pt": "software, programas"
+    },
+    {
+      "target": "autobus",
+      "pt": "ônibus"
+    },
+    {
+      "target": "pulsante",
+      "pt": "botão"
+    },
+    {
+      "target": "porta",
+      "pt": "porta"
+    },
+    {
+      "target": "si apre",
+      "pt": "abre (se abre)"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "c01",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "Lorenzo, Giulia e Elena. Bum! L'ascensore si ferma.",
+          "pt": "Lorenzo, Giulia e Elena. Tum! O elevador para."
+        },
+        {
+          "speaker": "lorenzo",
+          "target": "Aiuto!",
+          "pt": "Socorro!"
+        },
+        {
+          "speaker": "giulia",
+          "target": "Ciao. Mi chiamo Giulia. Come ti chiami?",
+          "pt": "Oi. Eu sou a Giulia. Qual é o seu nome?"
+        },
+        {
+          "speaker": "lorenzo",
+          "target": "Mi chiamo Lorenzo. Sono nuovo qui.",
+          "pt": "Eu sou o Lorenzo. Sou novo aqui."
+        },
+        {
+          "speaker": "giulia",
+          "target": "Che lavoro fai, Lorenzo?",
+          "pt": "O que você faz, Lorenzo?"
+        },
+        {
+          "speaker": "lorenzo",
+          "target": "Sono ingegnere.",
+          "pt": "Sou engenheiro."
+        },
+        {
+          "speaker": "giulia",
+          "target": "Ingegnere? Benissimo! Grazie!",
+          "pt": "Engenheiro? Ótimo! Obrigada!"
+        }
+      ],
+      "question": {
+        "id": "s01",
+        "type": "choose",
+        "prompt": "Por que Giulia agradece a Lorenzo?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ele já chamou ajuda"
+          },
+          {
+            "id": "b",
+            "text": "Ela acha que ele vai consertar o elevador"
+          },
+          {
+            "id": "c",
+            "text": "Ele também mora no prédio dela"
+          }
+        ],
+        "answerId": "b",
+        "hint": "Pense no problema dos três e na profissão de Lorenzo.",
+        "explain": "Ao ouvir “ingegnere”, Giulia imagina que Lorenzo entende de elevadores e agradece antes da hora."
+      }
+    },
+    {
+      "id": "c02",
+      "lines": [
+        {
+          "speaker": "lorenzo",
+          "target": "No, no! Sono ingegnere del software. Lavoro a casa.",
+          "pt": "Não, não! Sou engenheiro de software. Trabalho em casa."
+        },
+        {
+          "speaker": "giulia",
+          "target": "Ah.",
+          "pt": "Ah."
+        },
+        {
+          "speaker": "lorenzo",
+          "target": "E tu? Che lavoro fai?",
+          "pt": "E você? O que você faz?"
+        },
+        {
+          "speaker": "giulia",
+          "target": "Sono autista.",
+          "pt": "Sou motorista."
+        },
+        {
+          "speaker": "lorenzo",
+          "target": "Ah! Autista di ascensore?",
+          "pt": "Ah! Motorista de elevador?"
+        },
+        {
+          "speaker": "giulia",
+          "target": "No, Lorenzo. Autista di autobus.",
+          "pt": "Não, Lorenzo. Motorista de ônibus."
+        }
+      ],
+      "question": {
+        "id": "s02",
+        "type": "listen",
+        "target": "Sono ingegnere del software. Lavoro a casa.",
+        "prompt": "Por que essa resposta não ajuda os três?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Lorenzo está de folga hoje"
+          },
+          {
+            "id": "b",
+            "text": "Lorenzo é novo na profissão"
+          },
+          {
+            "id": "c",
+            "text": "Lorenzo não trabalha com elevadores"
+          }
+        ],
+        "answerId": "c",
+        "hint": "Que tipo de engenheiro ele é?",
+        "explain": "Lorenzo é engenheiro, mas de software: entende de programas, não de elevadores."
+      }
+    },
+    {
+      "id": "c03",
+      "lines": [
+        {
+          "speaker": "elena",
+          "target": "Buongiorno. Mi chiamo Elena.",
+          "pt": "Olá. Eu sou a Elena."
+        },
+        {
+          "speaker": "lorenzo",
+          "target": "Ciao, Elena. Sei ingegnere?",
+          "pt": "Oi, Elena. A senhora é engenheira?"
+        },
+        {
+          "speaker": "elena",
+          "target": "No, non sono. Sono studentessa.",
+          "pt": "Não, não sou. Sou estudante."
+        },
+        {
+          "speaker": "giulia",
+          "target": "Oh, no.",
+          "pt": "Ah, não."
+        },
+        {
+          "speaker": "narration",
+          "target": "Elena. Un pulsante. Click! La porta si apre.",
+          "pt": "Elena. Um botão. Clique! A porta abre."
+        }
+      ],
+      "question": {
+        "id": "s03",
+        "type": "choose",
+        "prompt": "O que resolve o problema?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Um gesto simples de Elena"
+          },
+          {
+            "id": "b",
+            "text": "O conhecimento de Lorenzo"
+          },
+          {
+            "id": "c",
+            "text": "A chegada de um técnico"
+          }
+        ],
+        "answerId": "a",
+        "hint": "Veja o que acontece logo antes do “Click!”.",
+        "explain": "Elena aperta um pulsante e a porta se abre (si apre)."
+      }
+    },
+    {
+      "id": "c04",
+      "lines": [
+        {
+          "speaker": "giulia",
+          "target": "Elena! Sei ingegnere di ascensore?",
+          "pt": "Elena! A senhora é engenheira de elevador?"
+        },
+        {
+          "speaker": "elena",
+          "target": "No, no. Abito qui.",
+          "pt": "Não, não. Eu moro aqui."
+        },
+        {
+          "speaker": "lorenzo",
+          "target": "Grazie, Elena!",
+          "pt": "Obrigado, Elena!"
+        },
+        {
+          "speaker": "elena",
+          "target": "Arrivederci, ingegnere!",
+          "pt": "Até logo, engenheiro!"
+        }
+      ],
+      "question": {
+        "id": "s04",
+        "type": "choose",
+        "prompt": "O que a resposta de Elena a Giulia dá a entender?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ela estuda para ser engenheira"
+          },
+          {
+            "id": "b",
+            "text": "Ela já conhece as manias desse elevador"
+          },
+          {
+            "id": "c",
+            "text": "Ela está com pressa de chegar em casa"
+          }
+        ],
+        "answerId": "b",
+        "hint": "Elena responde à pergunta sobre profissão falando de quê?",
+        "explain": "“Abito qui” explica tudo: Elena mora no prédio e já sabe qual pulsante apertar."
+      }
+    }
+  ]
+}

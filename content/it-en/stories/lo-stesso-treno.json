@@ -1,0 +1,377 @@
+{
+  "id": "it-en-story-lo-stesso-treno",
+  "course": "it-en",
+  "level": "a2",
+  "fromUnitId": "it-en-a2-u03",
+  "title": {
+    "target": "Lo stesso treno",
+    "pt": "The same train"
+  },
+  "summary": "Sara misses her connection in Bologna and shares the wait with Enrico, who says he missed the same train yesterday.",
+  "minutes": 5,
+  "review": "draft",
+  "characters": [
+    {
+      "id": "sara",
+      "name": "Sara",
+      "role": "Passenger, 30 years old, from Bologna"
+    },
+    {
+      "id": "enrico",
+      "name": "Enrico",
+      "role": "Passenger, 46 years old, from Parma"
+    },
+    {
+      "id": "grazia",
+      "name": "Grazia",
+      "role": "Station attendant"
+    }
+  ],
+  "glossary": [
+    {
+      "target": "binario",
+      "pt": "platform, track"
+    },
+    {
+      "target": "panchina",
+      "pt": "bench"
+    },
+    {
+      "target": "correre",
+      "pt": "to run"
+    },
+    {
+      "target": "garantito",
+      "pt": "guaranteed"
+    },
+    {
+      "target": "distrutto",
+      "pt": "exhausted"
+    },
+    {
+      "target": "stessa barca",
+      "pt": "same boat, same situation"
+    },
+    {
+      "target": "si siede",
+      "pt": "sits down"
+    },
+    {
+      "target": "pieno",
+      "pt": "full, crowded"
+    },
+    {
+      "target": "come le mie tasche",
+      "pt": "like the back of my hand"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "c01",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "Sara è alla stazione di Bologna. Il suo treno per Firenze è partito.",
+          "pt": "Sara is at the station in Bologna. Her train to Florence has already left."
+        },
+        {
+          "speaker": "sara",
+          "target": "Scusi, ho perso la coincidenza per Firenze.",
+          "pt": "Excuse me, I missed my connection to Florence."
+        },
+        {
+          "speaker": "grazia",
+          "target": "Mi dispiace. Il primo treno è partito in ritardo.",
+          "pt": "I'm sorry. The first train left late."
+        },
+        {
+          "speaker": "sara",
+          "target": "Quando parte il prossimo treno?",
+          "pt": "When does the next train leave?"
+        },
+        {
+          "speaker": "grazia",
+          "target": "C'è un treno alle otto, ma è pieno. Posso metterla in lista d'attesa.",
+          "pt": "There's one at eight, but it's full. I can put you on the waiting list."
+        },
+        {
+          "speaker": "grazia",
+          "target": "O può prendere il treno delle dieci. Quel posto è garantito.",
+          "pt": "Or you can take the ten o'clock train. That seat is guaranteed."
+        },
+        {
+          "speaker": "sara",
+          "target": "Preferisco quello delle otto. Può mettermi in lista d'attesa?",
+          "pt": "I prefer the eight o'clock one. Can you put me on the waiting list?"
+        },
+        {
+          "speaker": "grazia",
+          "target": "Certo. Posso vedere il suo biglietto?",
+          "pt": "Of course. Can I see your ticket?"
+        },
+        {
+          "speaker": "sara",
+          "target": "Ecco il biglietto.",
+          "pt": "Here's my ticket."
+        },
+        {
+          "speaker": "grazia",
+          "target": "Grazie, Sara. Lei è la numero tre.",
+          "pt": "Thank you, Sara. You're number three."
+        }
+      ],
+      "question": {
+        "id": "s01",
+        "type": "choose",
+        "prompt": "What does Sara decide to do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Take the guaranteed seat on the ten o'clock train"
+          },
+          {
+            "id": "b",
+            "text": "Get on the waiting list for the eight o'clock train"
+          },
+          {
+            "id": "c",
+            "text": "Give up the trip to Florence"
+          }
+        ],
+        "answerId": "b",
+        "hint": "Look at which option Sara chooses after hearing Grazia.",
+        "explain": "Sara says “Preferisco quello delle otto. Può mettermi in lista d'attesa?”, meaning she chooses to wait for a spot on the eight o'clock train."
+      }
+    },
+    {
+      "id": "c02",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "Enrico si siede accanto a Sara su una panchina. Sembra distrutto.",
+          "pt": "Enrico sits down next to Sara on a bench. He looks exhausted."
+        },
+        {
+          "speaker": "enrico",
+          "target": "Giornata difficile? Hai perso anche tu un treno?",
+          "pt": "Hard day? Did you miss a train too?"
+        },
+        {
+          "speaker": "sara",
+          "target": "Sì. La mia coincidenza per Firenze.",
+          "pt": "Yes. My connection to Florence."
+        },
+        {
+          "speaker": "enrico",
+          "target": "Anche io. Ho perso questo treno ieri.",
+          "pt": "Me too. I missed this train yesterday."
+        },
+        {
+          "speaker": "sara",
+          "target": "Ieri? Sei qui da ieri?",
+          "pt": "Yesterday? Have you been here since yesterday?"
+        },
+        {
+          "speaker": "enrico",
+          "target": "No, sono tornato questa mattina. Conosco questa stazione come le mie tasche.",
+          "pt": "No, I came back this morning. I know this station like the back of my hand."
+        },
+        {
+          "speaker": "sara",
+          "target": "Allora adesso siamo nella stessa barca. Tutti e due aspettiamo un posto.",
+          "pt": "Well, now we're in the same boat. We're both waiting for a seat."
+        }
+      ],
+      "question": {
+        "id": "s02",
+        "type": "listen",
+        "target": "Anche io. Ho perso questo treno ieri.",
+        "prompt": "What does Enrico say about the train?",
+        "options": [
+          {
+            "id": "a",
+            "text": "He missed that train this morning"
+          },
+          {
+            "id": "b",
+            "text": "He missed another train last night"
+          },
+          {
+            "id": "c",
+            "text": "He missed that train yesterday"
+          }
+        ],
+        "answerId": "c",
+        "hint": "Pay attention to when it happened.",
+        "explain": "Enrico says “Anche io. Ho perso questo treno ieri.”, meaning he says he missed that train yesterday."
+      }
+    },
+    {
+      "id": "c03",
+      "lines": [
+        {
+          "speaker": "grazia",
+          "target": "Sara? Enrico? Ci sono due posti liberi sul treno delle otto.",
+          "pt": "Sara? Enrico? Two seats just opened up on the eight o'clock train."
+        },
+        {
+          "speaker": "sara",
+          "target": "Davvero? Un posto finestrino, per favore.",
+          "pt": "Really? A window seat, please."
+        },
+        {
+          "speaker": "enrico",
+          "target": "Può mettermi su quel treno? Ho il biglietto.",
+          "pt": "Can you put me on that train too? I have a ticket."
+        },
+        {
+          "speaker": "grazia",
+          "target": "Sì. Finestrino per lei, Sara, corridoio per lei, Enrico. Controllino il binario sui biglietti.",
+          "pt": "Yes. Window for you, Sara, aisle for you, Enrico. Check the platform on your tickets."
+        },
+        {
+          "speaker": "enrico",
+          "target": "Perfetto. Andiamo, Sara. È il binario quattro. Ieri ho aspettato qui tutta la mattina. Vieni con me.",
+          "pt": "Perfect. Let's go, Sara. It's platform four. Yesterday I waited here all morning. Come with me."
+        }
+      ],
+      "question": {
+        "id": "s03",
+        "type": "choose",
+        "prompt": "What does Grazia announce now?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Two seats on the eight o'clock train"
+          },
+          {
+            "id": "b",
+            "text": "A guaranteed seat on the ten o'clock train"
+          },
+          {
+            "id": "c",
+            "text": "Two spots on the eight o'clock waiting list"
+          }
+        ],
+        "answerId": "a",
+        "hint": "Look at what Grazia says has opened up on the eight o'clock train.",
+        "explain": "Grazia announces “Ci sono due posti liberi sul treno delle otto.”, meaning two seats on the eight o'clock train."
+      }
+    },
+    {
+      "id": "c04",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "Sul binario, Sara controlla il biglietto.",
+          "pt": "On the platform, Sara checks her ticket."
+        },
+        {
+          "speaker": "sara",
+          "target": "Enrico, aspetta. Il mio biglietto dice binario sette.",
+          "pt": "Enrico, wait. My ticket says platform seven."
+        },
+        {
+          "speaker": "enrico",
+          "target": "Sette? No. È qui che ho aspettato ieri.",
+          "pt": "Seven? No. This is where I waited yesterday."
+        },
+        {
+          "speaker": "sara",
+          "target": "E il tuo treno ieri non è mai arrivato, vero?",
+          "pt": "And your train never came yesterday, right?"
+        },
+        {
+          "speaker": "enrico",
+          "target": "Oh no. Dobbiamo correre! Parte tra due minuti!",
+          "pt": "Oh no. We have to run! It leaves in two minutes!"
+        },
+        {
+          "speaker": "narration",
+          "target": "Corrono verso il binario sette e salgono in tempo.",
+          "pt": "They run to platform seven and get on in time."
+        }
+      ],
+      "question": {
+        "id": "s04",
+        "type": "choose",
+        "prompt": "Why do the two of them run?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Because the eight o'clock train was delayed"
+          },
+          {
+            "id": "b",
+            "text": "Because they're on the wrong platform"
+          },
+          {
+            "id": "c",
+            "text": "Because they left their tickets on the bench"
+          }
+        ],
+        "answerId": "b",
+        "hint": "Reread what Sara notices when she checks her ticket.",
+        "explain": "Sara says “Enrico, aspetta. Il mio biglietto dice binario sette.”, meaning she realizes they are on the wrong platform."
+      }
+    },
+    {
+      "id": "c05",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "Sul treno, Enrico si siede e guarda dalla finestra.",
+          "pt": "On the train, Enrico sits down and looks out the window."
+        },
+        {
+          "speaker": "enrico",
+          "target": "Sara, guarda. Vedi quella panchina sul binario quattro?",
+          "pt": "Sara, look. Do you see that bench on platform four?"
+        },
+        {
+          "speaker": "sara",
+          "target": "Quella vicino alla porta?",
+          "pt": "The one near the door?"
+        },
+        {
+          "speaker": "enrico",
+          "target": "Sì. Ieri ho aspettato lì tutta la mattina.",
+          "pt": "Yes. Yesterday I waited there all morning."
+        },
+        {
+          "speaker": "sara",
+          "target": "Quindi il treno era sul binario sette per tutto il tempo?",
+          "pt": "So the train was on platform seven the whole time?"
+        },
+        {
+          "speaker": "enrico",
+          "target": "Sì, era lì. Adesso capisco. Il treno è partito dal binario sette, non dal quattro.",
+          "pt": "Yes, it was there. Now I get it. The train left from platform seven, not from four."
+        }
+      ],
+      "question": {
+        "id": "s05",
+        "type": "listen",
+        "target": "Adesso capisco. Il treno è partito dal binario sette, non dal quattro.",
+        "prompt": "What does Enrico finally understand?",
+        "options": [
+          {
+            "id": "a",
+            "text": "That yesterday's train was very late"
+          },
+          {
+            "id": "b",
+            "text": "That yesterday's train was canceled"
+          },
+          {
+            "id": "c",
+            "text": "That yesterday's train left from platform seven"
+          }
+        ],
+        "answerId": "c",
+        "hint": "Listen to what Enrico says about the platform of yesterday's train.",
+        "explain": "Enrico says “Adesso capisco. Il treno è partito dal binario sette, non dal quattro.”, meaning he finally understands that the train left from platform seven."
+      }
+    }
+  ]
+}

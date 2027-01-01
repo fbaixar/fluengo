@@ -1,0 +1,326 @@
+{
+  "id": "it-story-il-viaggio-cambiato-tre-volte",
+  "course": "it",
+  "level": "a2",
+  "fromUnitId": "it-a2-u15",
+  "title": {
+    "target": "Il viaggio che è cambiato tre volte",
+    "pt": "A viagem que mudou três vezes"
+  },
+  "summary": "Três amigos tentam encaixar uma viagem no orçamento antes de fechar a reserva.",
+  "minutes": 5,
+  "review": "draft",
+  "characters": [
+    {
+      "id": "luca",
+      "name": "Luca",
+      "role": "Viajante, 28 anos"
+    },
+    {
+      "id": "giulia",
+      "name": "Giulia",
+      "role": "Viajante, 30 anos"
+    },
+    {
+      "id": "marco",
+      "name": "Marco",
+      "role": "Viajante, 31 anos"
+    },
+    {
+      "id": "conti",
+      "name": "Signora Conti",
+      "role": "Agente de viagens"
+    }
+  ],
+  "glossary": [
+    {
+      "target": "aeroporto",
+      "pt": "aeroporto"
+    },
+    {
+      "target": "addormentato",
+      "pt": "dormindo, adormecido"
+    },
+    {
+      "target": "notte",
+      "pt": "noite"
+    },
+    {
+      "target": "eroe",
+      "pt": "herói"
+    },
+    {
+      "target": "calcoli",
+      "pt": "contas, cálculos"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "c01",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "Luca, Giulia e Marco sono nell'ufficio della signora Conti.",
+          "pt": "Luca, Giulia e Marco estão no escritório da senhora Conti."
+        },
+        {
+          "speaker": "conti",
+          "target": "Ecco il vostro preventivo. I voli e l'hotel costano 780 euro a persona.",
+          "pt": "Aqui está o orçamento de vocês. As passagens e a hospedagem ficam em 780 euros por pessoa."
+        },
+        {
+          "speaker": "luca",
+          "target": "780 euro? Non possiamo pagare più di 650 euro a persona.",
+          "pt": "780 euros? Não podemos pagar mais de 650 euros por pessoa."
+        },
+        {
+          "speaker": "marco",
+          "target": "Non possiamo permettercelo. Dobbiamo togliere qualcosa.",
+          "pt": "A gente não consegue pagar isso. Temos que cortar alguma coisa."
+        },
+        {
+          "speaker": "giulia",
+          "target": "C'è un volo di prima mattina, alle 6:40. È più economico.",
+          "pt": "Tem um voo cedo, às seis e quarenta. É mais barato."
+        },
+        {
+          "speaker": "luca",
+          "target": "Alle sei e quaranta? Ma dai! Non prendo quel volo. In aeroporto sarò ancora addormentato.",
+          "pt": "Seis e quarenta? Nem pensar. Não vou pegar esse voo. Vou estar dormindo no aeroporto."
+        }
+      ],
+      "question": {
+        "id": "s01",
+        "type": "choose",
+        "prompt": "Por que o grupo não aceita o primeiro orçamento?",
+        "options": [
+          {
+            "id": "a",
+            "text": "O voo sai cedo demais."
+          },
+          {
+            "id": "b",
+            "text": "O hotel não tem café da manhã."
+          },
+          {
+            "id": "c",
+            "text": "O preço por pessoa passa do orçamento."
+          }
+        ],
+        "answerId": "c",
+        "hint": "Compare os dois valores que aparecem no começo da conversa.",
+        "explain": "A agente apresenta 780 euros por pessoa, mas o grupo só pode pagar 650 euros por pessoa."
+      }
+    },
+    {
+      "id": "c02",
+      "lines": [
+        {
+          "speaker": "giulia",
+          "target": "Prendo io il volo delle 6:40: risparmiamo 70 euro a persona.",
+          "pt": "Eu pego o voo das 6h40. Isso economiza 70 euros por pessoa."
+        },
+        {
+          "speaker": "luca",
+          "target": "Va bene, lo prendo anch'io. Ma solo se la colazione è inclusa.",
+          "pt": "Tá bom, eu também pego. Mas só se o café da manhã estiver incluído."
+        },
+        {
+          "speaker": "giulia",
+          "target": "Se prendiamo il volo di prima mattina con la colazione, possiamo permettercelo?",
+          "pt": "Se a gente pegar o voo cedo com o café da manhã, dá para pagar?"
+        },
+        {
+          "speaker": "conti",
+          "target": "Con il volo di prima mattina sono 710 euro a persona. La colazione in hotel aggiunge 40 euro a persona.",
+          "pt": "Com o voo cedo, fica 710 euros por pessoa. O café da manhã no hotel acrescenta 40 euros por pessoa."
+        },
+        {
+          "speaker": "giulia",
+          "target": "Quindi 750 euro. È ancora troppo caro per noi.",
+          "pt": "Então 750 euros. Ainda está caro demais para nós."
+        }
+      ],
+      "question": {
+        "id": "s02",
+        "type": "listen",
+        "target": "Prendo io il volo delle 6:40: risparmiamo 70 euro a persona.",
+        "prompt": "Quanto a escolha de Giulia economiza por pessoa?",
+        "options": [
+          {
+            "id": "a",
+            "text": "70 euros."
+          },
+          {
+            "id": "b",
+            "text": "40 euros."
+          },
+          {
+            "id": "c",
+            "text": "30 euros."
+          }
+        ],
+        "answerId": "a",
+        "hint": "Ouça o valor que aparece depois de «risparmiamo».",
+        "explain": "Giulia diz «risparmiamo 70 euro a persona», ou seja, 70 euros por pessoa."
+      }
+    },
+    {
+      "id": "c03",
+      "lines": [
+        {
+          "speaker": "giulia",
+          "target": "Ho trovato un altro hotel. Senza colazione, ma è 40 euro più economico a persona.",
+          "pt": "Achei outro hotel. Sem café da manhã, mas é 40 euros mais barato por pessoa."
+        },
+        {
+          "speaker": "marco",
+          "target": "Va bene, non prendo la colazione in hotel. Ma qualcuno deve portare il caffè.",
+          "pt": "Tá bom, eu abro mão do café da manhã do hotel. Mas alguém tem que levar café."
+        },
+        {
+          "speaker": "luca",
+          "target": "Il caffè lo porto io. Nessun problema.",
+          "pt": "Eu levo o café. Sem problema."
+        },
+        {
+          "speaker": "conti",
+          "target": "Allora il costo totale è di 670 euro a persona.",
+          "pt": "Então o custo total fica em 670 euros por pessoa."
+        },
+        {
+          "speaker": "marco",
+          "target": "Meglio. Ma sono ancora 20 euro in più.",
+          "pt": "Melhor. Mas ainda são 20 euros a mais."
+        }
+      ],
+      "question": {
+        "id": "s03",
+        "type": "choose",
+        "prompt": "O que Luca se oferece para fazer?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Pagar o sinal na sexta."
+          },
+          {
+            "id": "b",
+            "text": "Levar café para o grupo."
+          },
+          {
+            "id": "c",
+            "text": "Procurar outro hotel."
+          }
+        ],
+        "answerId": "b",
+        "hint": "Releia a resposta curta de Luca nesta cena.",
+        "explain": "Luca diz «Il caffè lo porto io. Nessun problema», ou seja, ele se oferece para levar o café."
+      }
+    },
+    {
+      "id": "c04",
+      "lines": [
+        {
+          "speaker": "giulia",
+          "target": "Togliamo l'ultima notte. Possiamo tornare domenica sera invece.",
+          "pt": "A gente abre mão da última noite. Podemos voltar no domingo à noite."
+        },
+        {
+          "speaker": "conti",
+          "target": "Così risparmiate 20 euro a persona. Il costo totale ora è di 650 euro a persona.",
+          "pt": "Assim vocês economizam 20 euros por pessoa. O custo total agora é de 650 euros por pessoa."
+        },
+        {
+          "speaker": "luca",
+          "target": "Questo sì che va bene. Finalmente possiamo permettercelo.",
+          "pt": "Isso sim está bom. Finalmente podemos pagar."
+        },
+        {
+          "speaker": "marco",
+          "target": "Ottimo. D'ora in poi prenotiamo prima.",
+          "pt": "Ótimo. De agora em diante, vamos reservar com mais antecedência."
+        },
+        {
+          "speaker": "conti",
+          "target": "Per favore, pagate l'acconto entro venerdì.",
+          "pt": "Por favor, paguem o sinal até sexta-feira."
+        }
+      ],
+      "question": {
+        "id": "s04",
+        "type": "choose",
+        "prompt": "O que faz o preço chegar a 650 euros por pessoa?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A desistência da última noite."
+          },
+          {
+            "id": "b",
+            "text": "Um desconto da agente."
+          },
+          {
+            "id": "c",
+            "text": "A troca para um voo mais tarde."
+          }
+        ],
+        "answerId": "a",
+        "hint": "Releia a proposta que Giulia faz nesta cena.",
+        "explain": "Giulia propõe deixar a última noite e voltar no domingo à noite, o que economiza os 20 euros que faltavam."
+      }
+    },
+    {
+      "id": "c05",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "All'aeroporto, alle quattro. Marco arriva con tre caffè.",
+          "pt": "No aeroporto, às quatro. Marco chega com três cafés."
+        },
+        {
+          "speaker": "luca",
+          "target": "Sei un eroe! Quanto sono costati?",
+          "pt": "Você é um herói! Quanto custaram?"
+        },
+        {
+          "speaker": "marco",
+          "target": "Aspetta, fammi vedere lo scontrino.",
+          "pt": "Espera, deixa eu ver o recibo."
+        },
+        {
+          "speaker": "luca",
+          "target": "Marco?",
+          "pt": "Marco?"
+        },
+        {
+          "speaker": "marco",
+          "target": "Per favore, non fate i calcoli.",
+          "pt": "Por favor, não façam as contas."
+        }
+      ],
+      "question": {
+        "id": "s05",
+        "type": "listen",
+        "target": "Per favore, non fate i calcoli.",
+        "prompt": "O que Marco pede quando vê a conta?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Que Luca pague os cafés."
+          },
+          {
+            "id": "b",
+            "text": "Que esperem o próximo voo."
+          },
+          {
+            "id": "c",
+            "text": "Que ninguém refaça as contas."
+          }
+        ],
+        "answerId": "c",
+        "hint": "Ouça o pedido que ele faz no fim da cena.",
+        "explain": "Marco diz «Per favore, non fate i calcoli», ou seja, pede que ninguém refaça as contas."
+      }
+    }
+  ]
+}
