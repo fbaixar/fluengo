@@ -137,7 +137,7 @@ class LessonModel(
         viewModelScope.launch { sent = app.flush() }
     }
 
-    fun seen() = run.seen()
+    fun seen(stepId: String) = run.seen(stepId)
     fun answer(answer: Answer) = run.answer(answer)
     fun skip() {
         speech = SpeechUi()
@@ -171,6 +171,7 @@ private fun LessonRoute(
     content: LessonResponse,
     exit: () -> Unit,
     account: () -> Unit,
+    signUp: () -> Unit,
     questions: () -> Unit,
 ) {
     val model = viewModel(key = content.version) { LessonModel(app, course.id, content) }
@@ -240,9 +241,9 @@ private fun LessonRoute(
         Outcome(app.userId != null, model.sent, app.expired),
         LessonActions(
             exit = exit,
-            seen = {
+            seen = { stepId ->
                 voice.stop()
-                model.seen()
+                model.seen(stepId)
             },
             answer = model::answer,
             proceed = {
@@ -270,6 +271,7 @@ private fun LessonRoute(
             listenAs = { text, speaker, done -> voice.speak(text, course.locale, done, speaker = speaker) },
             say = { text, studied -> voice.speak(text, if (studied) course.locale else course.from, {}) },
             account = account,
+            signUp = signUp,
             questions = questions,
             report = { stepId ->
                 reportStep = stepId
@@ -291,18 +293,25 @@ private fun LessonRoute(
 }
 
 @Composable
-private fun AccountRoute(app: Fluengo, extra: @Composable () -> Unit, back: () -> Unit) {
+private fun AccountRoute(
+    app: Fluengo,
+    extra: @Composable () -> Unit,
+    back: () -> Unit,
+    startCreating: Boolean = false,
+) {
     // O pedido de código sobrevive à troca de tema ou rotação; senha e código, não.
     var request by rememberSaveable { mutableStateOf<String?>(null) }
+    var requestDeadline by rememberSaveable { mutableStateOf<Long?>(null) }
     var resetRequest by rememberSaveable { mutableStateOf<String?>(null) }
-    fun signed(requestId: String? = null) = AccountUi(
+    fun signed(requestId: String? = null, deadline: Long? = null) = AccountUi(
         email = app.email.takeIf { app.signedIn },
         requestId = requestId,
+        requestDeadline = deadline,
         resetId = resetRequest,
         expired = app.expired,
         known = app.email,
     )
-    var state by remember { mutableStateOf(signed(request)) }
+    var state by remember { mutableStateOf(signed(request, requestDeadline)) }
     val scope = rememberCoroutineScope()
     val offline = stringResource(R.string.offline_text)
     val serverError = stringResource(R.string.error_server)
@@ -332,8 +341,13 @@ private fun AccountRoute(app: Fluengo, extra: @Composable () -> Unit, back: () -
             },
             requestCode = { email ->
                 act {
-                    request = app.requestCode(email)
-                    state = state.copy(requestId = request)
+                    val requested = app.requestCodeWithValidity(email)
+                    request = requested.requestId
+                    requestDeadline = System.currentTimeMillis() + requested.expiresInSeconds * 1000L
+                    state = state.copy(
+                        requestId = request,
+                        requestDeadline = requestDeadline,
+                    )
                 }
             },
             confirm = { email, code, password ->
@@ -345,6 +359,7 @@ private fun AccountRoute(app: Fluengo, extra: @Composable () -> Unit, back: () -
             },
             restart = {
                 request = null
+                requestDeadline = null
                 resetRequest = null
                 state = signed()
             },
@@ -352,6 +367,7 @@ private fun AccountRoute(app: Fluengo, extra: @Composable () -> Unit, back: () -
                 act {
                     app.logout()
                     request = null
+                    requestDeadline = null
                     resetRequest = null
                     state = signed()
                 }
@@ -380,6 +396,7 @@ private fun AccountRoute(app: Fluengo, extra: @Composable () -> Unit, back: () -
             },
         ),
         extra,
+        startCreating = startCreating,
     )
 }
 
@@ -559,6 +576,7 @@ private fun FluengoContent(app: Fluengo, accountExtra: @Composable () -> Unit) {
                         onLesson = { navigation.navigate("lesson/$it") { launchSingleTop = true } },
                         onCourses = { navigation.navigate("courses") },
                         onMenu = { navigation.navigate("menu") { launchSingleTop = true } },
+                        guest = app.userId == null,
                     )
                 }
             }
@@ -570,7 +588,7 @@ private fun FluengoContent(app: Fluengo, accountExtra: @Composable () -> Unit) {
                 Loaded(load, back = ::home) { (detail, content) ->
                     val lessons = detail.units.flatMap { unit -> unit.lessons.map { it.id } }
                     if (needsAccount(app.userId != null, lessons, id)) {
-                        InviteScreen(InviteTo.LESSON, { navigation.navigate("account") }, ::home)
+                        InviteScreen(InviteTo.LESSON, { navigation.navigate("account-create") }, ::home)
                     } else {
                         LessonRoute(
                             app,
@@ -579,13 +597,17 @@ private fun FluengoContent(app: Fluengo, accountExtra: @Composable () -> Unit) {
                             content,
                             ::home,
                             account = { navigation.navigate("account") },
+                            signUp = { navigation.navigate("account-create") },
                             questions = { navigation.navigate("questions/$id") { launchSingleTop = true } },
                         )
                     }
                 }
             }
             features(screens)
-            composable("account") { AccountRoute(app, accountExtra) { navigation.popBackStack() } }
+            composable("account") { AccountRoute(app, accountExtra, { navigation.popBackStack() }) }
+            composable("account-create") {
+                AccountRoute(app, accountExtra, { navigation.popBackStack() }, startCreating = true)
+            }
         }
         if (tab) {
             TabBar(route) { next ->

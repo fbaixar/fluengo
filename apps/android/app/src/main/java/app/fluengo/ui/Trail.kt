@@ -95,6 +95,7 @@ import app.fluengo.data.CourseDetail
 import app.fluengo.data.CourseProgress
 import app.fluengo.data.CourseUnit
 import app.fluengo.data.LessonSummary
+import app.fluengo.domain.needsAccount
 import kotlin.math.PI
 import kotlin.math.sin
 import kotlinx.coroutines.delay
@@ -128,8 +129,10 @@ fun TrailScreen(
     onLesson: (String) -> Unit,
     onCourses: () -> Unit,
     onMenu: () -> Unit,
+    guest: Boolean = false,
 ) {
     val rows = remember(detail) { rows(detail) }
+    val lessonIds = remember(detail) { detail.units.flatMap { unit -> unit.lessons.map { it.id } } }
     val current = rows.filterIsInstance<TrailRow.Stone>().firstOrNull { it.lesson.id !in progress.completed }?.lesson?.id
     val at = rows.indexOfFirst { it.key == current }
     // Perto do começo, abre no céu; depois, duas linhas acima de onde se parou.
@@ -164,7 +167,14 @@ fun TrailScreen(
                     TrailRow.Sky -> SkyRow(first, sharp, with(LocalDensity.current) { barHeight.toDp() }, list, time)
                     is TrailRow.Head -> UnitHead(row)
                     is TrailRow.Stone ->
-                        StoneRow(row, row.lesson.id in progress.completed, row.lesson.id == current, time, onLesson)
+                        StoneRow(
+                            row,
+                            row.lesson.id in progress.completed,
+                            row.lesson.id == current,
+                            guest && needsAccount(false, lessonIds, row.lesson.id),
+                            time,
+                            onLesson,
+                        )
                     is TrailRow.End -> EndRow(row, time)
                 }
             }
@@ -407,6 +417,7 @@ private fun StoneRow(
     row: TrailRow.Stone,
     done: Boolean,
     current: Boolean,
+    locked: Boolean,
     time: FloatState,
     onLesson: (String) -> Unit,
 ) {
@@ -417,6 +428,7 @@ private fun StoneRow(
     val focused by touch.collectIsFocusedAsState()
     val label = stringResource(
         when {
+            locked -> R.string.lesson_requires_account
             done -> R.string.lesson_done
             current -> R.string.lesson_current
             else -> R.string.lesson_open
@@ -491,12 +503,23 @@ private fun StoneRow(
                 border = if (focused) BorderStroke(3.dp, MaterialTheme.colorScheme.onSurface) else null,
                 modifier = Modifier.padding(top = 4.dp),
             ) {
-                Text(
-                    row.lesson.title,
+                Column(
                     Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
-                    style = MaterialTheme.typography.labelMedium,
-                    textAlign = TextAlign.Center,
-                )
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Text(
+                        row.lesson.title,
+                        style = MaterialTheme.typography.labelMedium,
+                        textAlign = TextAlign.Center,
+                    )
+                    if (locked) {
+                        Text(
+                            stringResource(R.string.account),
+                            style = MaterialTheme.typography.labelSmall,
+                            textAlign = TextAlign.Center,
+                        )
+                    }
+                }
             }
         }
         if (current) {

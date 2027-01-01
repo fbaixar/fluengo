@@ -8,10 +8,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.DarkMode
 import androidx.compose.ui.test.DeviceConfigurationOverride
 import androidx.compose.ui.test.FontScale
 import androidx.compose.ui.test.ForcedSize
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -328,9 +331,17 @@ class PracticeUiTest {
         compose.onNodeWithTag("game-target-hello").assertIsNotEnabled()
         compose.onNodeWithTag("game-translation-hello").assertIsNotEnabled()
 
-        for (id in listOf("bye", "thanks", "water", "coffee")) {
-            tapTag("game-target-$id")
-            tapTag("game-translation-$id")
+        for ((index, id) in listOf("hello", "bye", "thanks", "water", "coffee").withIndex()) {
+            if (index > 0) {
+                tapTag("game-target-$id")
+                tapTag("game-translation-$id")
+            }
+            val description = text(R.string.matched, index + 1)
+            assertTrue(description.contains((index + 1).toString()))
+            for (side in listOf("target", "translation")) {
+                compose.onNodeWithTag("game-$side-$id")
+                    .assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, description))
+            }
         }
         compose.onNodeWithText(text(R.string.practice_game_complete)).performScrollTo().assertIsDisplayed()
         press(R.string.practice_play_again)

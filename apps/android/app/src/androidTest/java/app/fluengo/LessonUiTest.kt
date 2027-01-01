@@ -3,7 +3,11 @@ package app.fluengo
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -96,7 +100,19 @@ class LessonUiTest {
         press(R.string.check)
         press(R.string.continue_)
 
-        for (word in listOf("hello", "olá", "bye", "tchau", "thanks", "obrigado")) tap(word)
+        val pairs = listOf("bye" to "tchau", "hello" to "olá", "thanks" to "obrigado")
+        for ((target, translation) in pairs) {
+            tap(translation)
+            tap(target)
+        }
+        for ((index, pair) in pairs.withIndex()) {
+            val description = text(R.string.matched, index + 1)
+            assertEquals(true, description.contains((index + 1).toString()))
+            for (word in pair.toList()) {
+                compose.onNodeWithText(word).assertIsNotEnabled()
+                    .assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, description))
+            }
+        }
         press(R.string.check)
         press(R.string.continue_)
 

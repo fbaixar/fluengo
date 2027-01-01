@@ -61,6 +61,8 @@ export interface UnitSceneProps {
   continues?: boolean;
   /** Pausa também a caminhada do filhote (Web Animations). */
   paused?: boolean;
+  /** Lições que só abrem com conta; o visitante já as vê identificadas. */
+  lockedLessonIds?: ReadonlySet<string> | undefined;
 }
 
 export function UnitScene({
@@ -74,6 +76,7 @@ export function UnitScene({
   skyBelow,
   continues = false,
   paused = false,
+  lockedLessonIds,
 }: UnitSceneProps) {
   const scene = sceneFor(unit.id);
   const bloom =
@@ -107,11 +110,14 @@ export function UnitScene({
         {unit.lessons.map((lesson, index) => {
           const done = completedLessonIds.has(lesson.id);
           const current = lesson.id === currentLessonId;
-          const state = current
-            ? copy().atualContinuar
-            : done
-              ? copy().concluida
-              : copy().disponivel;
+          const locked = lockedLessonIds?.has(lesson.id) ?? false;
+          const state = locked
+            ? copy().precisaDeConta
+            : current
+              ? copy().atualContinuar
+              : done
+                ? copy().concluida
+                : copy().disponivel;
           const x = offset(index);
           return (
             <li
@@ -126,8 +132,9 @@ export function UnitScene({
               )}
               <button
                 type="button"
-                className={done ? 'ff-stone ff-done' : 'ff-stone'}
+                className={`ff-stone${done ? ' ff-done' : ''}${locked ? ' ff-locked' : ''}`}
                 data-lesson={lesson.id}
+                data-requires-account={locked ? 'true' : undefined}
                 aria-current={current ? 'step' : undefined}
                 aria-label={`${lesson.title} · ${state}`}
                 onClick={() => onOpenLesson(lesson.id, unit.id)}
@@ -135,7 +142,8 @@ export function UnitScene({
                 <b aria-hidden="true">{done ? '✓' : index + 1}</b>
                 <span>
                   {lesson.title}
-                  {current && <small>{copy().continuar}</small>}
+                  {current && !locked && <small>{copy().continuar}</small>}
+                  {locked && <small>{copy().precisaDeConta}</small>}
                 </span>
               </button>
             </li>

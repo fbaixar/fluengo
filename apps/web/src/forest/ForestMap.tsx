@@ -16,6 +16,8 @@ export interface ForestMapProps {
   onOpenLesson: (lessonId: string, unitId: string) => void;
   /** O filhote de quem estuda, já desenhado. A trilha só o posiciona e anima. */
   companion?: ReactNode;
+  /** Lições que exigem conta, para o visitante saber antes de tocar. */
+  lockedLessonIds?: ReadonlySet<string> | undefined;
 }
 
 /** Camadas de fundo e de frente andam em ritmos diferentes da rolagem. */
@@ -34,6 +36,7 @@ function Trail({
   currentLessonId,
   onOpenLesson,
   companion,
+  lockedLessonIds,
 }: ForestMapProps) {
   const { units } = detail;
   // Guarda a leitura: mesmo que chegue um iterável de uso único em tempo de execução,
@@ -159,9 +162,10 @@ function Trail({
           petLessonId={current?.lesson.id ?? lessons.at(-1)?.lesson.id}
           companion={companion}
           paused={paused}
+          lockedLessonIds={lockedLessonIds}
         />
       )),
-    [units, doneKey, current?.lesson.id, onOpenLesson, companion, paused],
+    [units, doneKey, current?.lesson.id, onOpenLesson, companion, paused, lockedLessonIds],
   );
 
   return (

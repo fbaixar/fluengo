@@ -350,18 +350,20 @@ export function SecondaryButton({
   pending,
   pendingLabel,
   disabled,
+  attention,
   ...props
 }: {
   children: ReactNode;
   pending?: boolean | undefined;
   pendingLabel?: string | undefined;
   disabled?: boolean | undefined;
+  attention?: boolean | undefined;
 } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'className' | 'type'>) {
   return (
     <button
       {...props}
       type="button"
-      className="flu-account-button flu-account-button--secondary"
+      className={`flu-account-button flu-account-button--secondary${attention ? ' flu-account-button--attention' : ''}`}
       disabled={disabled || pending}
       aria-busy={pending || undefined}
     >

@@ -1,4 +1,5 @@
 import { copy } from '../language/messages/pages.ts';
+import { copy as accountCopy } from '../language/messages/account.ts';
 import { copy as privacyCopy } from '../language/messages/privacy.ts';
 import type { CourseDetail, CourseId, LearnerLocale } from '@fluengo/contracts';
 import { useState } from 'react';
@@ -254,6 +255,7 @@ export function RegisterPage() {
       : sync.pending > 0
         ? 'sending'
         : 'sent';
+  const course = guestStore.course();
   return (
     <Page narrow>
       <Register
@@ -262,6 +264,11 @@ export function RegisterPage() {
         initialRequest={initial}
         onRequestChange={pending.save}
         onSaveProfile={api.setProfile}
+        onContinue={
+          course
+            ? { href: `/curso/${course}`, label: accountCopy().continuarMinhaLicao }
+            : { href: '/', label: accountCopy().comecarPrimeiraLicao }
+        }
         {...(carried && { progressState: progress })}
         onSuccess={({ user }) => {
           setCarried(guestStore.unsent() > 0);

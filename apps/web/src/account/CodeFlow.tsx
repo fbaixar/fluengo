@@ -280,6 +280,11 @@ export function CodeFlow({
         focus('alert');
         return;
       }
+      if (remaining <= 0) {
+        setFormError(copy().oCodigoVenceuPecaOutroCodigo);
+        focus('alert');
+        return;
+      }
       const cleanEmail = email.trim();
       const parsed = confirmSchema.safeParse({
         requestId: request.requestId,
@@ -451,13 +456,14 @@ export function CodeFlow({
             <PrimaryButton
               pending={pending && action === 'confirm'}
               pendingLabel={texts.buttons.codePending}
-              disabled={pending}
+              disabled={pending || remaining <= 0}
             >
               {texts.buttons.code}
             </PrimaryButton>
             <SecondaryButton
               pending={pending && action === 'resend'}
               disabled={pending}
+              attention={remaining <= 0}
               pendingLabel={texts.buttons.resendPending}
               onClick={resend}
             >

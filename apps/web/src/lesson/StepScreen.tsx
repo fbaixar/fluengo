@@ -74,6 +74,7 @@ export function StepScreen({ step, course, kicker, focus, guard, onDone, report 
   const [matched, setMatched] = useState<number[]>([]);
   const [status, setStatus] = useState('');
   const stop = useRef<() => void>(() => {});
+  const pendingFocus = useRef<number | null>(null);
   useEffect(() => () => stop.current(), []);
 
   const info = step.type === 'teach' || step.type === 'tip' || step.type === 'dialogue';
@@ -106,11 +107,18 @@ export function StepScreen({ step, course, kicker, focus, guard, onDone, report 
     if (picked && picked.side !== side && picked.index === index && effectsOn())
       setTimeout(say, 180);
     else say();
-    if (!picked || picked.side === side) return setPicked({ side, index });
+    if (!picked || picked.side === side) {
+      setStatus('');
+      return setPicked({ side, index });
+    }
     setPicked(undefined);
     if (picked.index === index) {
       playEffect('win');
-      return setMatched([...matched, index]);
+      const next = [...matched, index];
+      setMatched(next);
+      const remaining = step.pairs.length - next.length;
+      setStatus(remaining > 0 ? copy().parCertoFaltam(remaining) : copy().todosOsParesLigados);
+      return;
     }
     const [target, pt] = side === 'target' ? [index, picked.index] : [picked.index, index];
     onDone({
@@ -244,10 +252,27 @@ export function StepScreen({ step, course, kicker, focus, guard, onDone, report 
             className="btn chip token"
             lang={targetLang}
             key={index}
+            ref={(node) => {
+              if (node && pendingFocus.current === index) {
+                pendingFocus.current = null;
+                node.focus();
+              }
+            }}
             onClick={() => {
-              setStatus('');
-              setBuilt((list) =>
-                list.includes(index) ? list.filter((i) => i !== index) : [...list, index],
+              const next = built.includes(index)
+                ? built.filter((i) => i !== index)
+                : [...built, index];
+              pendingFocus.current = index;
+              setBuilt(next);
+              setStatus(
+                next.length
+                  ? copy().fraseMontada(
+                      next
+                        .map((i) => step.tokens[i])
+                        .filter((token): token is string => token !== undefined)
+                        .join(' '),
+                    )
+                  : copy().fraseVazia,
               );
             }}
           >
@@ -314,6 +339,8 @@ export function StepScreen({ step, course, kicker, focus, guard, onDone, report 
           <div className="column">
             {order.map((index) => {
               const done = matched.includes(index);
+              const pairNumber = matched.indexOf(index) + 1;
+              const word = step.pairs[index]![side];
               return (
                 <button
                   type="button"
@@ -321,11 +348,18 @@ export function StepScreen({ step, course, kicker, focus, guard, onDone, report 
                   key={index}
                   lang={side === 'target' ? targetLang : audienceLang}
                   disabled={done}
+                  aria-label={done ? `${copy().par(pairNumber)} ${word}` : undefined}
                   aria-pressed={picked?.side === side && picked.index === index}
                   onClick={() => pick(side, index)}
                 >
-                  {done && <span aria-hidden="true">✓</span>}
-                  {step.pairs[index]![side]}
+                  {done && (
+                    <span aria-hidden="true">
+                      {'✓\u00a0'}
+                      {pairNumber}
+                    </span>
+                  )}
+                  {done && <span className="sr-only"> {copy().parMarcado}</span>}
+                  {word}
                 </button>
               );
             })}

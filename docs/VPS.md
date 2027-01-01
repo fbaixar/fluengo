@@ -156,7 +156,8 @@ Ande com as setas e escreva depois de cada `=`, sem espaços. Para **salvar**: `
 Para **sair**: `Ctrl+X`.
 
 Preencha `DOMAIN`, `POSTGRES_PASSWORD`, `SMTP_HOST`, `MAIL_FROM`, e também **`SMTP_USER` e
-`SMTP_PASSWORD`**.
+`SMTP_PASSWORD`**. Para receber um aviso se o backup diário falhar, preencha também
+`BACKUP_ALERT_TO` com o seu e-mail (opcional; usa o mesmo SMTP).
 
 > **Atenção ao SMTP:** sem usuário ou senha o Fluengo **sobe sem avisar nada**, e o problema só
 > aparece quando alguém pede um cadastro e o e-mail não chega. Faça o teste do item 3.
@@ -293,7 +294,13 @@ e saia (`Ctrl+X`):
 
 - **Deve aparecer:** `crontab: installing new crontab`.
 
-**O backup agendado falha em silêncio.** No dia seguinte, e depois uma vez por semana, confira:
+Com `BACKUP_ALERT_TO` preenchido no `infra/.env`, se o backup agendado falhar você recebe um
+e-mail de aviso pelo mesmo SMTP dos códigos. O aviso não depende da API estar no ar: ele sobe um
+contêiner temporário da API só para enviar a mensagem. Se o próprio envio falhar, o erro do backup
+continua no log (`não foi possível enviar o alerta`). Sem `BACKUP_ALERT_TO` (ou em branco), o
+backup agendado falha em silêncio.
+
+No dia seguinte, e depois uma vez por semana, confira:
 
 ```sh
 ls -lt /opt/fluengo/infra/backups | head -n 4
