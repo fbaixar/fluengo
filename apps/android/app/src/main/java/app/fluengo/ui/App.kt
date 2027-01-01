@@ -44,7 +44,9 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import app.fluengo.R
-import app.fluengo.MainActivity
+import kotlinx.coroutines.delay
+import app.fluengo.data.LocaleResponse
+import app.fluengo.ENGLISH_SCREENS
 import app.fluengo.data.Acceptance
 import app.fluengo.data.ApiException
 import app.fluengo.data.Course
@@ -383,33 +385,42 @@ private fun AccountRoute(app: Fluengo, extra: @Composable () -> Unit, back: () -
 @Composable
 fun FluengoRoot(app: Fluengo, accountExtra: @Composable () -> Unit = {}) {
     val activity = LocalActivity.current as ComponentActivity
-    var ready by remember(app) { mutableStateOf(app.localeChecked) }
+    val deviceLanguage = android.content.res.Resources.getSystem().configuration.locales[0].toLanguageTag()
+    val deviceEnglish = deviceLanguage.startsWith("en", true)
+    // Só espera o servidor quem tem o aparelho em inglês e ainda não tem resposta guardada.
+    var ready by remember(app) { mutableStateOf(app.localeChecked || app.englishEnabled || !deviceEnglish) }
     LaunchedEffect(app) {
-        if (!app.localeChecked) {
-            val deviceLanguage = android.content.res.Resources.getSystem().configuration.locales[0].toLanguageTag()
-            val result = try { app.api.locale("pt-BR") } catch (e: ApiException) { null }
-            app.englishEnabled = result?.englishEnabled == true
-            val detected = if (app.englishEnabled && deviceLanguage.startsWith("en", true)) {
-                val response = try { app.api.locale(deviceLanguage) } catch (e: ApiException) { null }
-                app.englishEnabled = response?.englishEnabled == true
-                response?.locale
-            } else {
+        if (app.localeChecked) return@LaunchedEffect
+        launch {
+            delay(3_000)
+            ready = true
+        }
+        var result: LocaleResponse? = null
+        while (result == null) {
+            result = try {
+                app.api.locale(deviceLanguage)
+            } catch (e: ApiException) {
+                // Sem resposta, vale o que já se sabia; tenta de novo.
+                ready = true
+                delay(30_000)
                 null
             }
-            app.localeChecked = true
-            val wasAllowed = MainActivity.englishAllowed
-            MainActivity.englishAllowed = app.englishEnabled
-            if (!app.englishEnabled && app.language == "en-US") {
-                app.language = null
-                app.courseId = null
-            } else if (app.englishEnabled && app.language == null && detected == "en-US") {
-                app.language = "en-US"
-            }
-            if (wasAllowed != app.englishEnabled && (app.language == "en-US" || deviceLanguage.startsWith("en", true))) {
-                activity.recreate()
-            } else {
-                ready = true
-            }
+        }
+        app.localeChecked = true
+        app.englishEnabled = result.englishEnabled
+        val preferences = activity.getSharedPreferences("fluengo", android.content.Context.MODE_PRIVATE)
+        val wasAllowed = preferences.getString(ENGLISH_SCREENS, null) == "1"
+        preferences.edit().putString(ENGLISH_SCREENS, if (result.englishEnabled) "1" else null).apply()
+        if (!result.englishEnabled && app.language == "en-US") {
+            app.language = null
+            app.courseId = null
+        } else if (result.englishEnabled && app.language == null && result.locale == "en-US") {
+            app.language = "en-US"
+        }
+        if (wasAllowed != result.englishEnabled && (app.language == "en-US" || deviceEnglish)) {
+            activity.recreate()
+        } else {
+            ready = true
         }
     }
     if (!ready) return

@@ -121,10 +121,12 @@ export function recordStudy(
       if (!unlock || owned.has(id)) return false;
       if (unlock.type === 'unit') return unlock.unitId === unit?.id;
       if (unlock.type === 'milestone') return reached.some((m) => m.id === unlock.milestoneId);
-      return (
-        courseLocales[unlock.course].locale === courseLocales[event.course].locale &&
-        lessonIds.size >= learningConfig.cultureLessons
-      );
+      // Só os cursos para quem fala inglês herdam o prêmio do curso do mesmo idioma.
+      const here = courseLocales[event.course];
+      const sameReward =
+        unlock.course === event.course ||
+        (here.from === 'en-US' && courseLocales[unlock.course].locale === here.locale);
+      return sameReward && lessonIds.size >= learningConfig.cultureLessons;
     })
     .map((item) => item.id);
 

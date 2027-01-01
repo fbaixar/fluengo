@@ -21,6 +21,9 @@ import java.util.Locale
 
 private const val PREFS = "fluengo"
 
+/** Cópia para `attachBaseContext`, que roda antes de existir o resto do aplicativo. */
+const val ENGLISH_SCREENS = "english.screens"
+
 /** Onde está a API e onde se guarda o que é dela. */
 data class Connection(val base: String, val store: KeyValue, val vault: KeyValue)
 
@@ -36,7 +39,7 @@ class FluengoApp : Application() {
     /** Depois de trocar o servidor. */
     fun rebuild() {
         built = null
-        MainActivity.englishAllowed = false
+        store.put(ENGLISH_SCREENS, null)
     }
 
     private fun build(): Fluengo {
@@ -57,10 +60,11 @@ class FluengoApp : Application() {
 }
 
 class MainActivity : ComponentActivity() {
-    companion object { var englishAllowed = false }
     /** As telas seguem o idioma escolhido no Fluengo; antes da escolha, o do aparelho. */
     override fun attachBaseContext(base: Context) {
-        val language = base.getSharedPreferences(PREFS, MODE_PRIVATE).getString("language", null)
+        val preferences = base.getSharedPreferences(PREFS, MODE_PRIVATE)
+        val language = preferences.getString("language", null)
+        val englishAllowed = preferences.getString(ENGLISH_SCREENS, null) == "1"
         val selected = language ?: base.resources.configuration.locales[0].toLanguageTag()
         val safe = if (selected.startsWith("en", ignoreCase = true) && !englishAllowed) "pt-BR" else selected
         val config = Configuration(base.resources.configuration)
