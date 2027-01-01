@@ -411,13 +411,15 @@ fun FluengoRoot(app: Fluengo, accountExtra: @Composable () -> Unit = {}) {
         val preferences = activity.getSharedPreferences("fluengo", android.content.Context.MODE_PRIVATE)
         val wasAllowed = preferences.getString(ENGLISH_SCREENS, null) == "1"
         preferences.edit().putString(ENGLISH_SCREENS, if (result.englishEnabled) "1" else null).apply()
-        if (!result.englishEnabled && app.language == "en-US") {
+        // Lido antes de apagar a escolha: a tela que está em inglês precisa ser recriada.
+        val wasEnglish = app.language == "en-US"
+        if (!result.englishEnabled && wasEnglish) {
             app.language = null
             app.courseId = null
-        } else if (result.englishEnabled && app.language == null && result.locale == "en-US") {
+        } else if (result.englishEnabled && app.language == null && deviceEnglish && result.locale == "en-US") {
             app.language = "en-US"
         }
-        if (wasAllowed != result.englishEnabled && (app.language == "en-US" || deviceEnglish)) {
+        if (wasAllowed != result.englishEnabled && (wasEnglish || app.language == "en-US" || deviceEnglish)) {
             activity.recreate()
         } else {
             ready = true
