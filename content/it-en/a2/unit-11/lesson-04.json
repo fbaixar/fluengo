@@ -1,0 +1,379 @@
+{
+  "id": "it-en-a2-u11-l04",
+  "unitId": "it-en-a2-u11",
+  "order": 4,
+  "title": "Review: the wedding anniversary",
+  "goal": "Tell a family event in sequence, reviewing family and travel.",
+  "minutes": 7,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "it-en-a2-u11-l04-matrimonio",
+      "target": "matrimonio",
+      "pt": "wedding (ceremony)",
+      "example": "Il matrimonio di mia sorella è stato il mese scorso.",
+      "examplePt": "My sister's wedding was last month."
+    },
+    {
+      "id": "it-en-a2-u11-l04-festa-a-sorpresa",
+      "target": "festa a sorpresa",
+      "pt": "surprise party",
+      "example": "Abbiamo organizzato una festa a sorpresa per mia madre.",
+      "examplePt": "We organized a surprise party for my mother."
+    },
+    {
+      "id": "it-en-a2-u11-l04-parenti",
+      "target": "parenti",
+      "pt": "relatives",
+      "example": "Tutti i nostri parenti sono venuti alla festa.",
+      "examplePt": "All our relatives came to the party."
+    },
+    {
+      "id": "it-en-a2-u11-l04-prima",
+      "target": "prima",
+      "pt": "first, before",
+      "example": "Prima, abbiamo pranzato in giardino.",
+      "examplePt": "First, we had lunch in the garden."
+    },
+    {
+      "id": "it-en-a2-u11-l04-dopo-di-che",
+      "target": "dopo di che",
+      "pt": "after that",
+      "example": "Dopo di che, abbiamo tagliato la torta.",
+      "examplePt": "After that, we cut the cake."
+    },
+    {
+      "id": "it-en-a2-u11-l04-festeggiare",
+      "target": "festeggiare",
+      "pt": "to celebrate",
+      "example": "Festeggiamo il compleanno di mia nonna ogni dicembre.",
+      "examplePt": "We celebrate my grandmother's birthday every December."
+    },
+    {
+      "id": "it-en-a2-u11-l04-spegnere-le-candeline",
+      "target": "spegnere le candeline",
+      "pt": "to blow out the candles",
+      "example": "Mia nonna ha spento le candeline e tutti hanno cantato.",
+      "examplePt": "My grandmother blew out the candles and everyone sang."
+    },
+    {
+      "id": "it-en-a2-u11-l04-fare-un-brindisi",
+      "target": "fare un brindisi",
+      "pt": "to make a toast",
+      "example": "Mio padre ha fatto un brindisi alla famiglia.",
+      "examplePt": "My father made a toast to the family."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Giorgia",
+          "target": "La tua famiglia ha festeggiato l'anniversario di matrimonio dei tuoi genitori?",
+          "pt": "Did your family celebrate your parents' wedding anniversary?"
+        },
+        {
+          "speaker": "Davide",
+          "target": "Sì! Abbiamo organizzato una festa a sorpresa in un piccolo hotel.",
+          "pt": "Yes! We organized a surprise party in a small hotel."
+        },
+        {
+          "speaker": "Giorgia",
+          "target": "In un hotel? Come avete fatto?",
+          "pt": "In a hotel? How did you do it?"
+        },
+        {
+          "speaker": "Davide",
+          "target": "Prima, mia sorella ha prenotato una camera doppia per due notti, con la colazione inclusa.",
+          "pt": "First, my sister booked a double room for two nights, with breakfast included."
+        },
+        {
+          "speaker": "Giorgia",
+          "target": "I tuoi genitori sapevano?",
+          "pt": "Did your parents know?"
+        },
+        {
+          "speaker": "Davide",
+          "target": "No! Mio padre pensava che fosse un viaggio di lavoro. Poi, quando sono arrivati, tutti i nostri parenti erano alla reception.",
+          "pt": "No! My father thought it was a business trip. Then, when they arrived, all our relatives were at the front desk."
+        },
+        {
+          "speaker": "Giorgia",
+          "target": "Che bella sorpresa! E dopo di che?",
+          "pt": "What a great surprise! And after that?"
+        },
+        {
+          "speaker": "Davide",
+          "target": "Dopo di che, hanno cenato, e mio padre ha raccontato la storia del loro matrimonio. Alla fine, abbiamo fatto un brindisi e tutti hanno ballato.",
+          "pt": "After that, they had dinner, and my father told the story of their wedding. In the end, we made a toast and everyone danced."
+        },
+        {
+          "speaker": "Giorgia",
+          "target": "Che bella festa!",
+          "pt": "What a lovely party!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Prima, mia sorella ha prenotato una camera in un piccolo hotel. Poi, i miei genitori sono arrivati e tutti i nostri parenti erano in giardino. Dopo di che, abbiamo cenato e mio padre ha raccontato la storia del loro matrimonio. Alla fine, tutti hanno fatto delle foto e sono tornati a casa a mezzanotte.",
+      "prompt": "What is the order of the account?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Booking the hotel, the parents' arrival with the relatives already in the garden, dinner and the wedding story, photos and farewell."
+        },
+        {
+          "id": "b",
+          "text": "The parents' arrival, booking the hotel, the wedding story, dinner."
+        },
+        {
+          "id": "c",
+          "text": "Booking the hotel, dinner, the parents' arrival, photos and farewell."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Follow the connectors and match each stage to who did what.",
+      "explain": "The sequence is: booking (“prima”), arrival (“poi”), dinner and story (“dopo di che”), photos and farewell (“alla fine”)."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Complete: “Prima, mia sorella ___ un piccolo hotel.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "prenota"
+        },
+        {
+          "id": "b",
+          "text": "ha prenotato"
+        },
+        {
+          "id": "c",
+          "text": "prenotato"
+        }
+      ],
+      "answerId": "b",
+      "hint": "The account is in the past.",
+      "explain": "“Ha prenotato” is the passato prossimo of prenotare; “prenota” is present and “prenotato” alone has no auxiliary."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Complete: “Dopo di che, abbiamo cenato e mio padre ___ una storia divertente.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "racconta"
+        },
+        {
+          "id": "b",
+          "text": "raccontare"
+        },
+        {
+          "id": "c",
+          "text": "ha raccontato"
+        }
+      ],
+      "answerId": "c",
+      "hint": "The story happened in the past, inside the sequence.",
+      "explain": "“Ha raccontato” is the past of raccontare; “racconta” and “raccontare” would be out of place in a past account."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "My parents celebrated their wedding anniversary in a small hotel.",
+      "tokens": [
+        "piccolo",
+        "hanno",
+        "hotel",
+        "i",
+        "matrimonio",
+        "in",
+        "miei",
+        "l'anniversario",
+        "un",
+        "celebrato",
+        "genitori",
+        "di"
+      ],
+      "answers": [
+        [
+          "i",
+          "miei",
+          "genitori",
+          "hanno",
+          "celebrato",
+          "l'anniversario",
+          "di",
+          "matrimonio",
+          "in",
+          "un",
+          "piccolo",
+          "hotel"
+        ],
+        [
+          "in",
+          "un",
+          "piccolo",
+          "hotel",
+          "i",
+          "miei",
+          "genitori",
+          "hanno",
+          "celebrato",
+          "l'anniversario",
+          "di",
+          "matrimonio"
+        ],
+        [
+          "i",
+          "miei",
+          "genitori",
+          "hanno",
+          "celebrato",
+          "in",
+          "un",
+          "piccolo",
+          "hotel",
+          "l'anniversario",
+          "di",
+          "matrimonio"
+        ]
+      ],
+      "hint": "Use “in un piccolo hotel” at the end or at the beginning of the sentence.",
+      "explain": "The most common order is “I miei genitori hanno celebrato l'anniversario di matrimonio in un piccolo hotel”; the place can also open the sentence."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "My sister booked for two nights.",
+      "tokens": [
+        "notti",
+        "ha",
+        "per",
+        "mia",
+        "prenotato",
+        "due",
+        "sorella"
+      ],
+      "answers": [
+        [
+          "mia",
+          "sorella",
+          "ha",
+          "prenotato",
+          "per",
+          "due",
+          "notti"
+        ]
+      ],
+      "hint": "Use the past of prenotare and say for how many nights.",
+      "explain": "The order is “Mia sorella ha prenotato per due notti”."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "First, all our relatives arrived at the hotel.",
+      "accepted": [
+        "Prima, tutti i nostri parenti sono arrivati all'hotel.",
+        "Prima, tutti i nostri parenti sono arrivati all'hotel",
+        "Prima, i nostri parenti sono tutti arrivati all'hotel.",
+        "Prima, tutti i nostri parenti sono arrivati all'albergo.",
+        "Prima tutti i nostri parenti sono arrivati all'hotel."
+      ],
+      "hint": "Use the opening marker and the past of arrivare with essere.",
+      "explain": "“Prima” opens the sequence and arrivare uses essere: “sono arrivati”. Before “hotel”, which starts with a vowel, you use “all'hotel”."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "After that, my father told the story of their wedding.",
+      "accepted": [
+        "Dopo di che, mio padre ha raccontato la storia del loro matrimonio.",
+        "Dopo di che, mio padre ha raccontato la storia del loro matrimonio",
+        "Dopo di che, mio papà ha raccontato la storia del loro matrimonio.",
+        "In seguito, mio padre ha raccontato la storia del loro matrimonio.",
+        "Dopo, mio padre ha raccontato la storia del loro matrimonio."
+      ],
+      "hint": "Use the connector that comes after “poi” and the past of raccontare.",
+      "explain": "“Dopo di che” marks the next stage; “ha raccontato” is the past of raccontare."
+    },
+    {
+      "id": "s09",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "matrimonio",
+          "pt": "wedding"
+        },
+        {
+          "target": "anniversario",
+          "pt": "wedding anniversary"
+        },
+        {
+          "target": "parenti",
+          "pt": "relatives"
+        },
+        {
+          "target": "festa a sorpresa",
+          "pt": "surprise party"
+        },
+        {
+          "target": "alla fine",
+          "pt": "in the end"
+        }
+      ],
+      "hint": "Match each family and time word to its meaning.",
+      "explain": "These words appear when telling a family event in order."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "You want to start the account with the relatives' arrival and then say that you had dinner. Which sentence marks the arrival as the first event and the dinner as the next one?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Alla fine, i miei parenti sono arrivati, e dopo di che abbiamo cenato."
+        },
+        {
+          "id": "b",
+          "text": "Prima, i miei parenti sono arrivati, e dopo di che abbiamo cenato."
+        },
+        {
+          "id": "c",
+          "text": "Dopo di che, i miei parenti sono arrivati, e prima abbiamo cenato."
+        }
+      ],
+      "answerId": "b",
+      "hint": "See which connector opens the story and which one continues the account.",
+      "explain": "“Prima” opens the sequence and “dopo di che” links the dinner to the arrival. “Alla fine” would indicate that the wait is over, not that the arrival was the first step."
+    },
+    {
+      "id": "s11",
+      "type": "speak",
+      "target": "Prima, mia sorella ha prenotato una camera in un piccolo hotel. Poi, i miei genitori sono arrivati e tutti i nostri parenti erano in giardino. Dopo di che, abbiamo cenato e mio padre ha raccontato la storia del loro matrimonio. Alla fine, tutti hanno fatto delle foto.",
+      "pt": "First, my sister booked a room in a small hotel. Then, my parents arrived and all our relatives were in the garden. After that, we had dinner and my father told the story of their wedding. In the end, everyone took photos.",
+      "hint": "Tell the whole story in order, with a pause after each connector.",
+      "explain": "You bring back the travel booking and narrate the party in sequence."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Narrating in order",
+      "body": "Open with “Prima” or “Sabato scorso”, link with “Poi” and “Dopo di che”, and close with “Alla fine”. Keep the verbs in the past (“ha prenotato”, “ha raccontato”, “sono arrivati”, “hanno fatto”) and use the imperfect for the scene: “erano in giardino”."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Story sounds",
+      "body": "Repeat “prenotato”, “parenti”, “matrimonio” and “anniversario”. The stress falls on “TA” in prenotato, “REN” in parenti, “MO” in matrimonio and “SA” in anniversario. And remember: “gli” sounds like the “lli” in “million”, and “gn” like the “ny” in “canyon”."
+    }
+  ]
+}

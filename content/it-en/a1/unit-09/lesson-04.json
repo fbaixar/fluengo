@@ -1,0 +1,352 @@
+{
+  "id": "it-en-a1-u09-l04",
+  "unitId": "it-en-a1-u09",
+  "order": 4,
+  "title": "Review: going to the town hall",
+  "goal": "Locate a service and follow short instructions, reviewing the neighborhood and the service counter.",
+  "minutes": 6,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "it-en-a1-u09-l01-ufficio-postale",
+      "target": "ufficio postale",
+      "pt": "post office",
+      "example": "Scusi, dov'è l'ufficio postale?",
+      "examplePt": "Excuse me, where is the post office?"
+    },
+    {
+      "id": "it-en-a1-u09-l01-municipio",
+      "target": "municipio",
+      "pt": "town hall",
+      "example": "Il municipio è accanto alla stazione.",
+      "examplePt": "The town hall is next to the station."
+    },
+    {
+      "id": "it-en-a1-u09-l01-dallaltra-parte-della-strada",
+      "target": "dall'altra parte della strada",
+      "pt": "across the street, on the other side of the street",
+      "example": "La stazione è dall'altra parte della strada.",
+      "examplePt": "The station is across the street."
+    },
+    {
+      "id": "it-en-a1-u09-l02-prendere-lascensore",
+      "target": "prendere l'ascensore",
+      "pt": "to take the elevator",
+      "example": "Prenda l'ascensore fino al primo piano.",
+      "examplePt": "Take the elevator to the second floor."
+    },
+    {
+      "id": "it-en-a1-u09-l02-primo-piano",
+      "target": "primo piano",
+      "pt": "second floor (the floor right above the ground floor)",
+      "example": "L'ufficio è al primo piano.",
+      "examplePt": "The office is on the second floor."
+    },
+    {
+      "id": "it-en-a1-u09-l03-compilare",
+      "target": "compilare",
+      "pt": "to fill out (a form)",
+      "example": "Compili questo modulo, per favore.",
+      "examplePt": "Please fill out this form."
+    },
+    {
+      "id": "it-en-a1-u09-l03-prossimo-sportello",
+      "target": "prossimo sportello",
+      "pt": "next counter",
+      "example": "Vada al prossimo sportello.",
+      "examplePt": "Go to the next counter."
+    },
+    {
+      "id": "it-en-a1-u09-l03-puo-ripetere",
+      "target": "può ripetere?",
+      "pt": "can you repeat?",
+      "example": "Scusi, può ripetere?",
+      "examplePt": "Excuse me, can you repeat?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Rita",
+          "target": "Scusi, il municipio è qui vicino?",
+          "pt": "Excuse me, is the town hall near here?"
+        },
+        {
+          "speaker": "Caio",
+          "target": "Sì, è dall'altra parte della strada, accanto all'ufficio postale.",
+          "pt": "Yes, it's across the street, next to the post office."
+        },
+        {
+          "speaker": "Rita",
+          "target": "Grazie. L'ufficio è al piano terra?",
+          "pt": "Thank you. Is the office on the ground floor?"
+        },
+        {
+          "speaker": "Caio",
+          "target": "No, è al primo piano. Prenda l'ascensore e salga.",
+          "pt": "No, it's on the second floor. Take the elevator and go up."
+        },
+        {
+          "speaker": "Rita",
+          "target": "E il bagno?",
+          "pt": "And the bathroom?"
+        },
+        {
+          "speaker": "Caio",
+          "target": "È al primo piano, in fondo al corridoio, a destra.",
+          "pt": "It's on the second floor, at the end of the hallway, on the right."
+        },
+        {
+          "speaker": "Rita",
+          "target": "Perfetto. E il modulo?",
+          "pt": "Perfect. And the form?"
+        },
+        {
+          "speaker": "Caio",
+          "target": "È lì. Compili il modulo e vada al prossimo sportello.",
+          "pt": "It's there. Fill out the form and go to the next counter."
+        },
+        {
+          "speaker": "Rita",
+          "target": "Scusi, non capisco. Può ripetere?",
+          "pt": "Sorry, I don't understand. Can you repeat?"
+        },
+        {
+          "speaker": "Caio",
+          "target": "Certo. Compili il modulo e vada al prossimo sportello.",
+          "pt": "Of course. Fill out the form and go to the next counter."
+        },
+        {
+          "speaker": "Rita",
+          "target": "Grazie mille!",
+          "pt": "Thank you very much!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Prenda l'ascensore e salga al primo piano.",
+      "prompt": "Which instruction did you hear?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Go down and look for the bathroom."
+        },
+        {
+          "id": "b",
+          "text": "Take the elevator and go up to the second floor."
+        },
+        {
+          "id": "c",
+          "text": "Take the elevator and go up to the third floor."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Listen for the floor and the direction.",
+      "explain": "“Prenda l'ascensore” means take the elevator; “salga al primo piano” means go up to the second floor, the floor right above the ground floor."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Complete with the meaning of “across the street”: “Il municipio è ___ strada.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "dall'altra parte della"
+        },
+        {
+          "id": "b",
+          "text": "accanto alla"
+        },
+        {
+          "id": "c",
+          "text": "in fondo alla"
+        }
+      ],
+      "answerId": "a",
+      "hint": "The expression talks about the other side of the street.",
+      "explain": "“Dall'altra parte della strada” means across the street."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "The clerk says “Compili il modulo e vada al prossimo sportello.” What should you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pay for the form and go home."
+        },
+        {
+          "id": "b",
+          "text": "Wait at the entrance without filling out anything."
+        },
+        {
+          "id": "c",
+          "text": "Fill out the form and go to the next counter."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Understand “compili il modulo” and “prossimo sportello”.",
+      "explain": "“Compili il modulo” means fill out the form; “prossimo sportello” is the next counter."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "The bathroom is on the second floor.",
+      "tokens": [
+        "primo",
+        "bagno",
+        "al",
+        "il",
+        "è",
+        "piano"
+      ],
+      "answers": [
+        [
+          "il",
+          "bagno",
+          "è",
+          "al",
+          "primo",
+          "piano"
+        ],
+        [
+          "al",
+          "primo",
+          "piano",
+          "è",
+          "il",
+          "bagno"
+        ]
+      ],
+      "hint": "Use “al primo piano”.",
+      "explain": "Both orders are possible: “Il bagno è al primo piano” and “Al primo piano è il bagno”."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "Fill out the form.",
+      "tokens": [
+        "modulo",
+        "compili",
+        "il"
+      ],
+      "answers": [
+        [
+          "compili",
+          "il",
+          "modulo"
+        ]
+      ],
+      "hint": "Start with the verb, in the polite form.",
+      "explain": "“Compili” is the polite imperative of “compilare”; “il modulo” is the form."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Where is the town hall?",
+      "accepted": [
+        "Dov'è il municipio?",
+        "Dove si trova il municipio?",
+        "Dove è il municipio?",
+        "Dov'è il comune?",
+        "Dove si trova il comune?",
+        "Scusi, dov'è il municipio?",
+        "Scusi, dove si trova il municipio?",
+        "Mi scusi, dov'è il municipio?",
+        "Scusi, dov'è il comune?",
+        "Scusi, dove si trova il comune?"
+      ],
+      "hint": "Use “dov'è” or “dove si trova”.",
+      "explain": "“Municipio” is the town hall; in Italian people also say “comune”."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "Can you repeat?",
+      "accepted": [
+        "Può ripetere?",
+        "Puoi ripetere?",
+        "Può ripetere, per favore?",
+        "Puoi ripetere, per favore?",
+        "Scusi, può ripetere?",
+        "Scusi, puoi ripetere?",
+        "Scusi, può ripetere, per favore?",
+        "Scusi, puoi ripetere, per favore?",
+        "Mi può ripetere?",
+        "Mi può ripetere, per favore?",
+        "Può ripetere quello?",
+        "Può ripetere questo?",
+        "Può ripetere quello, per favore?",
+        "Può ripetere questo, per favore?",
+        "Puoi ripetere quello?",
+        "Puoi ripetere questo?",
+        "Puoi ripetere quello, per favore?",
+        "Puoi ripetere questo, per favore?",
+        "Mi puoi ripetere?",
+        "Mi puoi ripetere, per favore?",
+        "Scusi, mi può ripetere?",
+        "Scusi, mi può ripetere, per favore?",
+        "Me lo può ripetere?",
+        "Me lo può ripetere, per favore?",
+        "Scusi, me lo può ripetere?"
+      ],
+      "hint": "Politely ask for a repeat.",
+      "explain": "“Può ripetere?” is the polite request to repeat."
+    },
+    {
+      "id": "s09",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "ufficio postale",
+          "pt": "post office"
+        },
+        {
+          "target": "primo piano",
+          "pt": "second floor"
+        },
+        {
+          "target": "prossimo sportello",
+          "pt": "next counter"
+        },
+        {
+          "target": "compilare",
+          "pt": "to fill out"
+        },
+        {
+          "target": "dall'altra parte della strada",
+          "pt": "across the street"
+        }
+      ],
+      "hint": "Match each place or instruction to its meaning.",
+      "explain": "These expressions appear when locating a service and following instructions."
+    },
+    {
+      "id": "s10",
+      "type": "speak",
+      "target": "Scusi, dov'è il bagno? È al primo piano?",
+      "pt": "Excuse me, where is the bathroom? Is it on the second floor?",
+      "hint": "Ask where it is and confirm the floor.",
+      "explain": "You ask about the bathroom and confirm whether it's on the second floor."
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "From the address to the counter",
+      "body": "To find a service, ask “Scusi, dov'è l'ufficio postale?” or “C'è un'edicola qui vicino?”. Then follow the instruction: “Prenda l'ascensore fino al primo piano”, “Compili il modulo”, “Vada al prossimo sportello”."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Sounds at the service counter",
+      "body": "Practice “ufficio”, “ascensore”, “modulo”, and “sportello”. In “ufficio”, hold the double “ff” and say “ci” like “ch” in “church”: oof-FEE-choh. In “ascensore”, “sc” sounds like “sh”; in “sportello”, hold both “l” sounds. In “modulo”, stress the first syllable: MOH-doo-loh."
+    }
+  ]
+}

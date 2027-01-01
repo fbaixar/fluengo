@@ -1,0 +1,372 @@
+{
+  "id": "it-b1-u03-l04",
+  "unitId": "it-b1-u03",
+  "order": 4,
+  "title": "Revisão: a notícia do bairro",
+  "goal": "Contar uma notícia do bairro, reagir e revisar a voz passiva.",
+  "minutes": 7,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "it-b1-u03-l04-titolo",
+      "target": "il titolo",
+      "pt": "manchete, título",
+      "example": "Leggo solo i titoli al mattino.",
+      "examplePt": "Só leio as manchetes de manhã."
+    },
+    {
+      "id": "it-b1-u03-l04-fonte",
+      "target": "la fonte",
+      "pt": "fonte",
+      "example": "Ci serve una buona fonte per questa notizia.",
+      "examplePt": "Precisamos de uma boa fonte para esta notícia."
+    },
+    {
+      "id": "it-b1-u03-l04-giornalista",
+      "target": "il giornalista",
+      "pt": "jornalista",
+      "example": "Il giornalista mi ha fatto tre domande.",
+      "examplePt": "O jornalista me fez três perguntas."
+    },
+    {
+      "id": "it-b1-u03-l04-arrestare",
+      "target": "arrestare",
+      "pt": "prender",
+      "example": "La polizia ha arrestato due persone ieri sera.",
+      "examplePt": "A polícia prendeu duas pessoas ontem à noite."
+    },
+    {
+      "id": "it-b1-u03-l04-salvare",
+      "target": "salvare",
+      "pt": "resgatar, salvar",
+      "example": "I vigili del fuoco hanno salvato due persone dall'ascensore.",
+      "examplePt": "Os bombeiros resgataram duas pessoas do elevador."
+    },
+    {
+      "id": "it-b1-u03-l04-ferito",
+      "target": "ferito",
+      "pt": "ferido, ferida",
+      "example": "Il guidatore è rimasto ferito, ma ora sta bene.",
+      "examplePt": "O motorista ficou ferido, mas agora está bem."
+    },
+    {
+      "id": "it-b1-u03-l04-secondo",
+      "target": "secondo",
+      "pt": "segundo, de acordo com",
+      "example": "Secondo l'articolo, il mercato riaprirà lunedì.",
+      "examplePt": "Segundo o artigo, o mercado vai reabrir na segunda-feira."
+    },
+    {
+      "id": "it-b1-u03-l04-sollievo",
+      "target": "il sollievo",
+      "pt": "alívio",
+      "example": "È stato un sollievo sentire che stanno bene.",
+      "examplePt": "Foi um alívio ouvir que estão bem."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Nina",
+          "target": "Bentornati. Paolo, qual è il titolo di oggi?",
+          "pt": "Bem-vindos de volta. Paolo, qual é a manchete de hoje?"
+        },
+        {
+          "speaker": "Paolo",
+          "target": "Un piccolo incendio è scoppiato al vecchio supermercato, e alcuni lavoratori sono rimasti feriti.",
+          "pt": "Um pequeno incêndio começou no antigo supermercado, e alguns trabalhadores ficaram feridos."
+        },
+        {
+          "speaker": "Nina",
+          "target": "È scioccante. Stanno bene?",
+          "pt": "É chocante. Eles estão bem?"
+        },
+        {
+          "speaker": "Paolo",
+          "target": "Sì, due lavoratori sono rimasti feriti, ma ora stanno bene, secondo la polizia.",
+          "pt": "Sim, dois trabalhadores ficaram feridos, mas agora estão bem, segundo a polícia."
+        },
+        {
+          "speaker": "Nina",
+          "target": "Come hanno reagito le persone?",
+          "pt": "Como as pessoas reagiram?"
+        },
+        {
+          "speaker": "Paolo",
+          "target": "C'è stata molta preoccupazione, ma la polizia ha salvato tutti i lavoratori dal supermercato.",
+          "pt": "Houve muita preocupação, mas a polícia resgatou todos os trabalhadores do supermercado."
+        },
+        {
+          "speaker": "Nina",
+          "target": "La polizia ha arrestato la persona che ha provocato l'incendio?",
+          "pt": "A polícia prendeu a pessoa que provocou o incêndio?"
+        },
+        {
+          "speaker": "Paolo",
+          "target": "Sì. Un testimone ha aiutato la polizia, e la persona ora è al commissariato.",
+          "pt": "Sim. Uma testemunha ajudou a polícia, e a pessoa agora está na delegacia."
+        },
+        {
+          "speaker": "Nina",
+          "target": "Quando riaprirà il supermercato?",
+          "pt": "Quando o supermercado vai reabrir?"
+        },
+        {
+          "speaker": "Paolo",
+          "target": "Il direttore pubblicherà un piano domani. Secondo la nostra fonte, riaprirà lunedì prossimo.",
+          "pt": "O gerente vai publicar um plano amanhã. Segundo a nossa fonte, vai reabrir na próxima segunda-feira."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Ecco le notizie di mezzogiorno. Un incendio ha danneggiato il vecchio supermercato stamattina. Due lavoratori sono rimasti feriti, e tutti i lavoratori sono stati salvati dalla polizia. Secondo un giornalista sul posto, un testimone ha aiutato la polizia ad arrestare una persona. Il direttore pubblicherà un piano domani.",
+      "prompt": "O que aconteceu com os trabalhadores do supermercado?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Todos ficaram feridos e foram levados ao hospital."
+        },
+        {
+          "id": "b",
+          "text": "Dois ficaram feridos, mas todos foram salvos pela polícia."
+        },
+        {
+          "id": "c",
+          "text": "Ninguém foi salvo porque o fogo era pequeno."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Ouça o que aconteceu com dois trabalhadores e com os outros.",
+      "explain": "O áudio diz «Due lavoratori sono rimasti feriti, e tutti i lavoratori sono stati salvati dalla polizia»."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Complete: «Tutti i lavoratori ___ stati salvati dalla polizia.»",
+      "options": [
+        {
+          "id": "a",
+          "text": "è"
+        },
+        {
+          "id": "b",
+          "text": "sono"
+        },
+        {
+          "id": "c",
+          "text": "ha"
+        }
+      ],
+      "answerId": "b",
+      "hint": "O sujeito está no plural e a frase está no passado.",
+      "explain": "«Tutti i lavoratori» é plural, então a passiva usa «sono stati salvati»."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Complete: «Un testimone ha aiutato la polizia ___ una persona.»",
+      "options": [
+        {
+          "id": "a",
+          "text": "ad arrestare"
+        },
+        {
+          "id": "b",
+          "text": "ha arrestato"
+        },
+        {
+          "id": "c",
+          "text": "arrestato"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Depois de «aiutare» use «a» + infinitivo; antes de palavra que começa com «a», «a» vira «ad».",
+      "explain": "«Aiutare a» + infinitivo: «ha aiutato la polizia ad arrestare una persona». «Ad» evita o encontro de dois «a»."
+    },
+    {
+      "id": "s05",
+      "type": "choose",
+      "prompt": "Qual palavra significa «alívio»?",
+      "options": [
+        {
+          "id": "a",
+          "text": "preoccupazione"
+        },
+        {
+          "id": "b",
+          "text": "sollievo"
+        },
+        {
+          "id": "c",
+          "text": "voce"
+        }
+      ],
+      "answerId": "b",
+      "hint": "É o que sentimos quando um problema termina bem.",
+      "explain": "«Sollievo» é alívio; «preoccupazione» é preocupação e «voce» é boato."
+    },
+    {
+      "id": "s06",
+      "type": "choose",
+      "prompt": "Qual frase está correta?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Il piano è stato annunciato dal Comune ieri."
+        },
+        {
+          "id": "b",
+          "text": "Il piano è stato annunciare dal Comune ieri."
+        },
+        {
+          "id": "c",
+          "text": "Il piano ha stato annunciato dal Comune ieri."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Confira o particípio depois de «è stato» na voz passiva.",
+      "explain": "A passiva é «è stato» + particípio: «è stato annunciato». «Annunciare» é o infinitivo, e «ha stato» não existe."
+    },
+    {
+      "id": "s07",
+      "type": "order",
+      "pt": "O plano foi publicado pelo jornalista ontem.",
+      "tokens": [
+        "pubblicato",
+        "dal",
+        "il",
+        "giornalista",
+        "è",
+        "piano",
+        "stato",
+        "ieri"
+      ],
+      "answers": [
+        [
+          "il",
+          "piano",
+          "è",
+          "stato",
+          "pubblicato",
+          "dal",
+          "giornalista",
+          "ieri"
+        ],
+        [
+          "il",
+          "piano",
+          "è",
+          "stato",
+          "pubblicato",
+          "ieri",
+          "dal",
+          "giornalista"
+        ],
+        [
+          "ieri",
+          "il",
+          "piano",
+          "è",
+          "stato",
+          "pubblicato",
+          "dal",
+          "giornalista"
+        ]
+      ],
+      "hint": "Você pode começar por «ieri» ou pelo sujeito; «dal giornalista» vem depois do verbo.",
+      "explain": "Estas ordens são naturais: «Il piano è stato pubblicato dal giornalista ieri», «Il piano è stato pubblicato ieri dal giornalista» e «Ieri, il piano è stato pubblicato dal giornalista»."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "Dois trabalhadores ficaram feridos, mas foram salvos pela polícia.",
+      "accepted": [
+        "Due lavoratori sono rimasti feriti, ma sono stati salvati dalla polizia.",
+        "Due lavoratori sono rimasti feriti, ma la polizia li ha salvati.",
+        "Due lavoratori sono stati feriti, ma sono stati salvati dalla polizia.",
+        "Due lavoratori sono stati feriti, ma la polizia li ha salvati.",
+        "Due lavoratori si sono feriti, ma sono stati salvati dalla polizia.",
+        "Due lavoratori si sono feriti, ma la polizia li ha salvati."
+      ],
+      "hint": "Ligue as duas ideias com «ma» e conte o que aconteceu com os trabalhadores.",
+      "explain": "«Due lavoratori sono rimasti feriti, ma sono stati salvati dalla polizia» usa a passiva com «sono stati salvati». Também se diz «... ma la polizia li ha salvati», com o pronome «li»."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "Complete: «Il direttore ___ il nuovo piano domani.»",
+      "options": [
+        {
+          "id": "a",
+          "text": "salverà"
+        },
+        {
+          "id": "b",
+          "text": "arrester?"
+        },
+        {
+          "id": "c",
+          "text": "pubblicherà"
+        }
+      ],
+      "answerId": "c",
+      "hint": "O diretor vai tornar o plano público.",
+      "explain": "«Pubblicare» é publicar: «Il direttore pubblicherà il nuovo piano domani»."
+    },
+    {
+      "id": "s10",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "il titolo",
+          "pt": "manchete"
+        },
+        {
+          "target": "la fonte",
+          "pt": "fonte"
+        },
+        {
+          "target": "il giornalista",
+          "pt": "jornalista"
+        },
+        {
+          "target": "ferito",
+          "pt": "ferido"
+        },
+        {
+          "target": "salvare",
+          "pt": "resgatar, salvar"
+        }
+      ],
+      "hint": "Ligue cada palavra de notícia ao sentido em português.",
+      "explain": "Essas palavras aparecem nas notícias da unidade."
+    },
+    {
+      "id": "s11",
+      "type": "speak",
+      "target": "Secondo un giornalista, un incendio ha danneggiato il vecchio supermercato stamattina. Due lavoratori sono rimasti feriti, ma ora stanno bene, e la polizia ha arrestato una persona.",
+      "pt": "Segundo um jornalista, um incêndio danificou o antigo supermercado hoje de manhã. Dois trabalhadores ficaram feridos, mas agora estão bem, e a polícia prendeu uma pessoa.",
+      "hint": "Conte a notícia do supermercado: o que aconteceu, quem foi afetado e o que a polícia fez.",
+      "explain": "Você relata o fato na passiva e usa «secondo» para citar a fonte."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Voz passiva e reação à notícia",
+      "body": "Na passiva, use «essere» + particípio com concordância: «Il piano è stato annunciato», «Due lavoratori sono rimasti feriti». O agente vem com «da»: «dalla polizia». Para a fonte, use «secondo»; para reagir, «scioccante», «sollievo», «preoccupazione» e «reagire a»."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Titolo, secondo e salvare",
+      "body": "Em «titolo» (TÌ-to-lo), a força cai na primeira sílaba. Em «secondo» (se-CÒN-do), o «nd» é bem marcado. Em «salvare» (sal-VÀ-re) e «evacuare» (e-va-cu-À-re), a força cai na sílaba antes do final. Em «annunciato» (an-nun-CIÀ-to), o «ci» soa como o «tch» de «tchau»."
+    }
+  ]
+}

@@ -1,0 +1,275 @@
+{
+  "id": "it-es-pre-a1-u04-l04",
+  "unitId": "it-es-pre-a1-u04",
+  "order": 4,
+  "title": "Repaso: fotos y llaves",
+  "goal": "Mostrar fotos y encontrar cosas en casa.",
+  "minutes": 5,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "it-es-pre-a1-u04-l01-madre",
+      "target": "madre",
+      "pt": "madre",
+      "example": "Questa è mia madre.",
+      "examplePt": "Esta es mi madre."
+    },
+    {
+      "id": "it-es-pre-a1-u04-l02-amico",
+      "target": "amico, amica",
+      "pt": "amigo, amiga",
+      "example": "Questa è la mia amica.",
+      "examplePt": "Esta es mi amiga."
+    },
+    {
+      "id": "it-es-pre-a1-u04-l02-suo",
+      "target": "suo, sua",
+      "pt": "de él, de ella",
+      "example": "Sua figlia si chiama Lia.",
+      "examplePt": "La hija de ella se llama Lia."
+    },
+    {
+      "id": "it-es-pre-a1-u04-l02-si-chiama",
+      "target": "si chiama",
+      "pt": "se llama",
+      "example": "Si chiama Davi.",
+      "examplePt": "Él se llama Davi."
+    },
+    {
+      "id": "it-es-pre-a1-u04-l01-e",
+      "target": "è",
+      "pt": "es",
+      "example": "È mia sorella.",
+      "examplePt": "Ella es mi hermana."
+    },
+    {
+      "id": "it-es-pre-a1-u04-l03-chiave",
+      "target": "una chiave",
+      "pt": "una llave",
+      "example": "È una chiave.",
+      "examplePt": "Es una llave."
+    },
+    {
+      "id": "it-es-pre-a1-u04-l03-dove",
+      "target": "dov'è…?",
+      "pt": "¿dónde está…?",
+      "example": "Dov'è la mia borsa?",
+      "examplePt": "¿Dónde está mi bolsa?"
+    },
+    {
+      "id": "it-es-pre-a1-u04-l03-sul-tavolo",
+      "target": "sul tavolo",
+      "pt": "en la mesa, sobre la mesa",
+      "example": "È sul tavolo.",
+      "examplePt": "Está en la mesa."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Lucas",
+          "target": "Dov'è il mio telefono?",
+          "pt": "¿Dónde está mi teléfono?"
+        },
+        {
+          "speaker": "Gabi",
+          "target": "È sul tavolo.",
+          "pt": "Está en la mesa."
+        },
+        {
+          "speaker": "Lucas",
+          "target": "Grazie. Questa è mia madre. Si chiama Vera.",
+          "pt": "Gracias. Esta es mi madre. Se llama Vera."
+        },
+        {
+          "speaker": "Gabi",
+          "target": "E tua sorella?",
+          "pt": "¿Y tu hermana?"
+        },
+        {
+          "speaker": "Lucas",
+          "target": "Questa è mia sorella. E questo è suo marito. Si chiama Ugo.",
+          "pt": "Esta es mi hermana. Y este es su marido. Se llama Ugo."
+        },
+        {
+          "speaker": "Gabi",
+          "target": "Che bella famiglia!",
+          "pt": "¡Qué linda familia!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "È sul tavolo.",
+      "prompt": "¿Qué escuchaste?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Está en la mesa."
+        },
+        {
+          "id": "b",
+          "text": "Es un libro."
+        },
+        {
+          "id": "c",
+          "text": "Es una bolsa."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha el final de la frase.",
+      "explain": "“Sul tavolo” es “en la mesa”."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "En una foto muestras a tu madre. Completa: “Questa è mia madre. ___ insegnante.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "È"
+        },
+        {
+          "id": "b",
+          "text": "Sono"
+        },
+        {
+          "id": "c",
+          "text": "Questa è"
+        }
+      ],
+      "answerId": "a",
+      "hint": "La segunda frase habla de tu madre.",
+      "explain": "Para ella se usa “È”: “È insegnante”. En italiano, la profesión va sin artículo."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Quieres encontrar tu llave. ¿Qué preguntas?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Che cos'è?"
+        },
+        {
+          "id": "b",
+          "text": "È la mia chiave."
+        },
+        {
+          "id": "c",
+          "text": "Dov'è la mia chiave?"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Piensa en lo que todavía no sabes de la llave.",
+      "explain": "“Dov'è” pregunta dónde está algo."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "¿Dónde está mi libro?",
+      "tokens": [
+        "libro",
+        "mio",
+        "il",
+        "dov'è"
+      ],
+      "answers": [
+        [
+          "dov'è",
+          "il",
+          "mio",
+          "libro"
+        ]
+      ],
+      "hint": "Empieza por la pregunta de lugar.",
+      "explain": "El orden es “dov'è”, después “il mio libro”."
+    },
+    {
+      "id": "s06",
+      "type": "type",
+      "pt": "Este es mi hermano. Se llama Rafael.",
+      "accepted": [
+        "Questo è mio fratello. Si chiama Rafael.",
+        "Questo è mio fratello. Lui si chiama Rafael.",
+        "Questo è mio fratello e si chiama Rafael.",
+        "Questo è mio fratello. Il suo nome è Rafael.",
+        "Questo è mio fratello e il suo nome è Rafael."
+      ],
+      "hint": "Son dos frases: la presentación y el nombre.",
+      "explain": "“Questo è” presenta, “mio fratello” no lleva artículo y “si chiama” dice el nombre."
+    },
+    {
+      "id": "s07",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "figlia",
+          "pt": "hija"
+        },
+        {
+          "target": "moglie",
+          "pt": "esposa"
+        },
+        {
+          "target": "una borsa",
+          "pt": "una bolsa"
+        },
+        {
+          "target": "un telefono",
+          "pt": "un teléfono"
+        }
+      ],
+      "hint": "Separa a las personas de las cosas.",
+      "explain": "“Figlia” y “moglie” son personas; “borsa” y “telefono” son cosas."
+    },
+    {
+      "id": "s08",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Repasa el género",
+      "body": "Antes de completar, mira la palabra: “Questo è mio padre”, “Questa è mia madre”; “È un telefono”, “È una borsa”. El artículo y el posesivo cambian con el género, y “sul” ya trae el artículo: “sul tavolo”."
+    },
+    {
+      "id": "s09",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Mamma y papà",
+      "body": "En el día a día, los italianos dicen “mamma” y “papà” mucho más que “madre” y “padre”. Las dos formas son correctas: “madre” y “padre” aparecen en textos, documentos y en la escuela."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Alguien señala una bolsa y pregunta “Che cos'è?”. ¿Qué respondes?",
+      "options": [
+        {
+          "id": "a",
+          "text": "È una chiave."
+        },
+        {
+          "id": "b",
+          "text": "È una borsa."
+        },
+        {
+          "id": "c",
+          "text": "È sul tavolo."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Mira bien lo que la persona está señalando.",
+      "explain": "Bolsa es “borsa”, y para cosas se usa “È”."
+    },
+    {
+      "id": "s11",
+      "type": "speak",
+      "target": "Questa è la mia amica. Si chiama Carla.",
+      "pt": "Esta es mi amiga. Se llama Carla.",
+      "hint": "Empieza por “questa” y di “si chiama” de corrido.",
+      "explain": "Es una buena leyenda hablada para mostrar una foto."
+    }
+  ]
+}

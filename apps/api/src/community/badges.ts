@@ -7,7 +7,8 @@ import { badges, closedWeeks, events, posts, profiles } from '../db/schema.ts';
 import { standingsForWeek } from './ranking.ts';
 import { lockWeeks } from './week.ts';
 
-const languages: readonly CommunityLanguage[] = ['en', 'es', 'pt'];
+const languagesNow = (): readonly CommunityLanguage[] =>
+  process.env.FLUENGO_ITALIAN === '1' ? ['en', 'es', 'pt', 'it'] : ['en', 'es', 'pt'];
 const offsetMs = 3 * 60 * 60 * 1000;
 
 const weekOfInstant = (instant: Date) =>
@@ -64,7 +65,7 @@ async function award(tx: Orm, week: string) {
   const { startsAt, endsAt } = weekOf(week);
   const rows: (typeof badges.$inferInsert)[] = [];
 
-  for (const language of languages) {
+  for (const language of languagesNow()) {
     const ranked = await standingsForWeek(tx, week, language);
     for (const [index, entry] of ranked.slice(0, 3).entries()) {
       const kind = podium[index];
@@ -79,6 +80,9 @@ async function award(tx: Orm, week: string) {
     when 'en-es' then 'en'
     when 'es-CO' then 'es'
     when 'es-en' then 'es'
+    when 'it' then 'it'
+    when 'it-es' then 'it'
+    when 'it-en' then 'it'
     else 'pt'
   end`;
   const teacher = rowsOf<TallyRow>(

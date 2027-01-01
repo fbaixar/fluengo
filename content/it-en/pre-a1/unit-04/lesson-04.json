@@ -1,0 +1,275 @@
+{
+  "id": "it-en-pre-a1-u04-l04",
+  "unitId": "it-en-pre-a1-u04",
+  "order": 4,
+  "title": "Review: photos and keys",
+  "goal": "Show photos and find things at home.",
+  "minutes": 5,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "it-en-pre-a1-u04-l01-madre",
+      "target": "madre",
+      "pt": "mother",
+      "example": "Questa è mia madre.",
+      "examplePt": "This is my mother."
+    },
+    {
+      "id": "it-en-pre-a1-u04-l02-amico",
+      "target": "amico, amica",
+      "pt": "friend (masc.), friend (fem.)",
+      "example": "Questa è la mia amica.",
+      "examplePt": "This is my friend."
+    },
+    {
+      "id": "it-en-pre-a1-u04-l02-suo",
+      "target": "suo, sua",
+      "pt": "his/her (masc.), his/her (fem.)",
+      "example": "Sua figlia si chiama Lia.",
+      "examplePt": "Her daughter's name is Lia."
+    },
+    {
+      "id": "it-en-pre-a1-u04-l02-si-chiama",
+      "target": "si chiama",
+      "pt": "his/her name is; is called",
+      "example": "Si chiama Davi.",
+      "examplePt": "His name is Davi."
+    },
+    {
+      "id": "it-en-pre-a1-u04-l01-e",
+      "target": "è",
+      "pt": "is",
+      "example": "È mia sorella.",
+      "examplePt": "She is my sister."
+    },
+    {
+      "id": "it-en-pre-a1-u04-l03-chiave",
+      "target": "una chiave",
+      "pt": "a key",
+      "example": "È una chiave.",
+      "examplePt": "It is a key."
+    },
+    {
+      "id": "it-en-pre-a1-u04-l03-dove",
+      "target": "dov'è…?",
+      "pt": "where is…?",
+      "example": "Dov'è la mia borsa?",
+      "examplePt": "Where is my bag?"
+    },
+    {
+      "id": "it-en-pre-a1-u04-l03-sul-tavolo",
+      "target": "sul tavolo",
+      "pt": "on the table",
+      "example": "È sul tavolo.",
+      "examplePt": "It is on the table."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Lucas",
+          "target": "Dov'è il mio telefono?",
+          "pt": "Where is my phone?"
+        },
+        {
+          "speaker": "Gabi",
+          "target": "È sul tavolo.",
+          "pt": "It is on the table."
+        },
+        {
+          "speaker": "Lucas",
+          "target": "Grazie. Questa è mia madre. Si chiama Vera.",
+          "pt": "Thanks. This is my mother. Her name is Vera."
+        },
+        {
+          "speaker": "Gabi",
+          "target": "E tua sorella?",
+          "pt": "And your sister?"
+        },
+        {
+          "speaker": "Lucas",
+          "target": "Questa è mia sorella. E questo è suo marito. Si chiama Ugo.",
+          "pt": "This is my sister. And this is her husband. His name is Ugo."
+        },
+        {
+          "speaker": "Gabi",
+          "target": "Che bella famiglia!",
+          "pt": "What a beautiful family!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "È sul tavolo.",
+      "prompt": "What did you hear?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is on the table."
+        },
+        {
+          "id": "b",
+          "text": "It is a book."
+        },
+        {
+          "id": "c",
+          "text": "It is a bag."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen to the end of the sentence.",
+      "explain": "“Sul tavolo” means “on the table”."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "In a photo, you show your mother. Complete: “Questa è mia madre. ___ insegnante.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "È"
+        },
+        {
+          "id": "b",
+          "text": "Sono"
+        },
+        {
+          "id": "c",
+          "text": "Questa è"
+        }
+      ],
+      "answerId": "a",
+      "hint": "The second sentence is about your mother.",
+      "explain": "For her, you use “È”: “È insegnante”. In Italian, a profession comes with no article."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "You want to find your key. What do you ask?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Che cos'è?"
+        },
+        {
+          "id": "b",
+          "text": "È la mia chiave."
+        },
+        {
+          "id": "c",
+          "text": "Dov'è la mia chiave?"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Think about what you do not know yet about the key.",
+      "explain": "“Dov'è” asks where something is."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Where is my book?",
+      "tokens": [
+        "libro",
+        "mio",
+        "il",
+        "dov'è"
+      ],
+      "answers": [
+        [
+          "dov'è",
+          "il",
+          "mio",
+          "libro"
+        ]
+      ],
+      "hint": "Start with the question word for place.",
+      "explain": "The order is “dov'è”, then “il mio libro”."
+    },
+    {
+      "id": "s06",
+      "type": "type",
+      "pt": "This is my brother. His name is Rafael.",
+      "accepted": [
+        "Questo è mio fratello. Si chiama Rafael.",
+        "Questo è mio fratello. Lui si chiama Rafael.",
+        "Questo è mio fratello e si chiama Rafael.",
+        "Questo è mio fratello. Il suo nome è Rafael.",
+        "Questo è mio fratello e il suo nome è Rafael."
+      ],
+      "hint": "There are two sentences: the introduction and the name.",
+      "explain": "“Questo è” introduces, “mio fratello” drops the article, and “si chiama” gives the name."
+    },
+    {
+      "id": "s07",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "figlia",
+          "pt": "daughter"
+        },
+        {
+          "target": "moglie",
+          "pt": "wife"
+        },
+        {
+          "target": "una borsa",
+          "pt": "a bag"
+        },
+        {
+          "target": "un telefono",
+          "pt": "a phone"
+        }
+      ],
+      "hint": "Separate the people from the things.",
+      "explain": "“Figlia” and “moglie” are people; “borsa” and “telefono” are things."
+    },
+    {
+      "id": "s08",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Check the gender",
+      "body": "Before you fill in the blank, look at the word: “Questo è mio padre”, “Questa è mia madre”; “È un telefono”, “È una borsa”. The article and the possessive change with gender, and “sul” already includes the article: “sul tavolo”."
+    },
+    {
+      "id": "s09",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Mamma and papà",
+      "body": "In everyday speech, Italians say “mamma” and “papà” much more often than “madre” and “padre”. Both forms are correct: “madre” and “padre” appear in texts, documents, and at school."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Someone points to a bag and asks “Che cos'è?”. What do you answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "È una chiave."
+        },
+        {
+          "id": "b",
+          "text": "È una borsa."
+        },
+        {
+          "id": "c",
+          "text": "È sul tavolo."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Look closely at what the person is pointing to.",
+      "explain": "A bag is “borsa”, and for things you use “È”."
+    },
+    {
+      "id": "s11",
+      "type": "speak",
+      "target": "Questa è la mia amica. Si chiama Carla.",
+      "pt": "This is my friend. Her name is Carla.",
+      "hint": "Start with “questa” and say “si chiama” in one smooth go.",
+      "explain": "It is a good spoken caption for showing a photo."
+    }
+  ]
+}

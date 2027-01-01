@@ -2,7 +2,7 @@
 // A chave é a palavra-alvo, então a lista serve a qualquer língua de apoio (pt-BR, es...).
 // O vocabulário não diz quais são sinônimos; acrescente um grupo ao criar lições com novos pares.
 
-export const SYNONYM_GROUPS: Record<'en' | 'es' | 'pt', readonly (readonly string[])[]> = {
+export const SYNONYM_GROUPS: Record<'en' | 'es' | 'pt' | 'it', readonly (readonly string[])[]> = {
   en: [
     ['hi', 'hello'],
     // Dois pares, e não um trio: "see you" (até mais) não troca com "bye" (tchau).
@@ -23,4 +23,5 @@ export const SYNONYM_GROUPS: Record<'en' | 'es' | 'pt', readonly (readonly strin
     ['Hola', '¿Qué más?'],
   ],
   pt: [],
+  it: [],
 };

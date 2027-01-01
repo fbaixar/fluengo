@@ -1,0 +1,213 @@
+{
+  "id": "it-pre-a1-u02-l01",
+  "unitId": "it-pre-a1-u02",
+  "order": 1,
+  "title": "De onde você é?",
+  "goal": "Dizer de onde é e onde mora.",
+  "minutes": 5,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "it-pre-a1-u02-l01-di-dove-sei",
+      "target": "Di dove sei?",
+      "pt": "De onde você é?",
+      "example": "Ciao! Di dove sei?",
+      "examplePt": "Oi! De onde você é?"
+    },
+    {
+      "id": "it-pre-a1-u02-l01-sono-di",
+      "target": "Sono di",
+      "pt": "eu sou de",
+      "example": "Sono di Recife.",
+      "examplePt": "Eu sou de Recife."
+    },
+    {
+      "id": "it-pre-a1-u02-l01-brasile",
+      "target": "Brasile",
+      "pt": "Brasil",
+      "example": "Sono del Brasile.",
+      "examplePt": "Eu sou do Brasil."
+    },
+    {
+      "id": "it-pre-a1-u02-l01-italia",
+      "target": "Italia",
+      "pt": "Itália",
+      "example": "Sono dell'Italia.",
+      "examplePt": "Eu sou da Itália."
+    },
+    {
+      "id": "it-pre-a1-u02-l01-francia",
+      "target": "Francia",
+      "pt": "França",
+      "example": "Sono della Francia.",
+      "examplePt": "Eu sou da França."
+    },
+    {
+      "id": "it-pre-a1-u02-l01-abito",
+      "target": "Abito",
+      "pt": "eu moro",
+      "example": "Abito a San Paolo.",
+      "examplePt": "Eu moro em São Paulo."
+    },
+    {
+      "id": "it-pre-a1-u02-l01-qui",
+      "target": "qui",
+      "pt": "aqui",
+      "example": "Abito qui.",
+      "examplePt": "Eu moro aqui."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Di dove sei?",
+      "pt": "De onde você é?",
+      "note": "“Di” indica origem e “dove” é onde."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Sono di Recife.",
+      "pt": "Eu sou de Recife.",
+      "note": "Para cidade, use “sono di”."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "Sono del Brasile.",
+      "pt": "Eu sou do Brasil.",
+      "note": "“Di” + “il” vira “del”: sono del Brasile."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "Sono dell'Italia.",
+      "pt": "Eu sou da Itália.",
+      "note": "“Di” + “l'Italia” vira “dell'Italia”, com apóstrofo."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Abito a San Paolo.",
+      "pt": "Eu moro em São Paulo.",
+      "note": "Para cidade, use “a”. “Vivo” também significa morar."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Abito in Brasile.",
+      "pt": "Eu moro no Brasil.",
+      "note": "Para país, use “in”, sem artigo: in Brasile, in Italia."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "Abito qui.",
+      "pt": "Eu moro aqui."
+    },
+    {
+      "id": "s08",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Del, dell' e in",
+      "body": "Di + il vira del: “Sono del Brasile”. Di + l'Italia vira “dell'Italia”. Cidade pede a (“Abito a San Paolo”); país pede in, sem artigo (“Abito in Italia”). Para França, di + la vira “della”."
+    },
+    {
+      "id": "s09",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Luca",
+          "target": "Ciao! Di dove sei?",
+          "pt": "Oi! De onde você é?"
+        },
+        {
+          "speaker": "Marina",
+          "target": "Sono del Brasile. E tu?",
+          "pt": "Sou do Brasil. E você?"
+        },
+        {
+          "speaker": "Luca",
+          "target": "Sono dell'Italia. Abito qui.",
+          "pt": "Sou da Itália. Moro aqui."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "type": "listen",
+      "target": "Sono dell'Italia.",
+      "prompt": "O que a pessoa disse?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Eu moro na Itália."
+        },
+        {
+          "id": "b",
+          "text": "Eu sou da Itália."
+        },
+        {
+          "id": "c",
+          "text": "Eu sou do Brasil."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Preste atenção se a frase fala de origem ou de moradia.",
+      "explain": "“Sono dell'Italia” diz a origem. Para moradia seria “Abito in Italia”."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "Você é do Brasil e hoje mora na Itália. Qual opção diz isso?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sono dell'Italia. Abito in Brasile."
+        },
+        {
+          "id": "b",
+          "text": "Sono del Brasile. Abito in Brasile."
+        },
+        {
+          "id": "c",
+          "text": "Sono del Brasile. Abito in Italia."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Separe as duas informações: de onde você é e onde mora.",
+      "explain": "“Sono del Brasile” é a origem e “abito in Italia” é onde você mora."
+    },
+    {
+      "id": "s12",
+      "type": "order",
+      "pt": "De onde você é?",
+      "tokens": ["dove", "sei", "Di"],
+      "answers": [["Di", "dove", "sei"]],
+      "hint": "A pergunta começa pela preposição que indica origem.",
+      "explain": "Em italiano, “Di dove” vem junto no início e o verbo “sei” fecha a pergunta."
+    },
+    {
+      "id": "s13",
+      "type": "type",
+      "pt": "Eu moro no Brasil.",
+      "accepted": [
+        "Abito in Brasile.",
+        "Io abito in Brasile.",
+        "Vivo in Brasile.",
+        "Io vivo in Brasile."
+      ],
+      "hint": "Use “abito” ou “vivo” e não ponha artigo depois de “in”.",
+      "explain": "País vai com “in” sem artigo: “in Brasile”. “Abito in Brasile” e “Vivo in Brasile” estão certas."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Sono del Brasile e abito in Italia.",
+      "pt": "Sou do Brasil e moro na Itália.",
+      "hint": "Lembre que “del” é di + il e que “in Italia” não leva artigo.",
+      "explain": "A frase junta origem e moradia numa apresentação."
+    }
+  ]
+}

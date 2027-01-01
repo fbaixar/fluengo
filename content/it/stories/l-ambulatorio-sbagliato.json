@@ -1,0 +1,318 @@
+{
+  "id": "it-story-l-ambulatorio-sbagliato",
+  "course": "it",
+  "level": "a2",
+  "fromUnitId": "it-a2-u06",
+  "title": {
+    "target": "L'ambulatorio sbagliato",
+    "pt": "A clínica errada"
+  },
+  "summary": "Marta acorda doente, liga para um ambulatório por causa dos sintomas e tenta chegar à consulta das três.",
+  "minutes": 5,
+  "review": "draft",
+  "characters": [
+    {
+      "id": "marta",
+      "name": "Marta",
+      "role": "Paciente, 32 anos"
+    },
+    {
+      "id": "receptionist",
+      "name": "Chiara",
+      "role": "Recepcionista do ambulatório"
+    },
+    {
+      "id": "reception",
+      "name": "Luca",
+      "role": "Recepcionista da clínica veterinária"
+    },
+    {
+      "id": "vet",
+      "name": "Dott. Ricci",
+      "role": "Veterinário"
+    }
+  ],
+  "glossary": [
+    {
+      "target": "di corsa",
+      "pt": "correndo, apressada"
+    },
+    {
+      "target": "indirizzo",
+      "pt": "endereço"
+    },
+    {
+      "target": "palazzo",
+      "pt": "prédio"
+    },
+    {
+      "target": "stesso",
+      "pt": "mesmo"
+    },
+    {
+      "target": "lati opposti",
+      "pt": "lados opostos"
+    },
+    {
+      "target": "dall'altra parte",
+      "pt": "do outro lado"
+    },
+    {
+      "target": "gatto",
+      "pt": "gato"
+    },
+    {
+      "target": "starnutisce",
+      "pt": "espirra"
+    },
+    {
+      "target": "fai in tempo",
+      "pt": "dá tempo, chega a tempo"
+    },
+    {
+      "target": "stavolta",
+      "pt": "desta vez"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "c01",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "Marta si sveglia malata. Chiama un ambulatorio.",
+          "pt": "Marta acorda doente. Liga para um ambulatório."
+        },
+        {
+          "speaker": "marta",
+          "target": "Buongiorno. Devo prendere un appuntamento. Ho la febbre e mal di testa.",
+          "pt": "Bom dia. Preciso marcar uma consulta. Estou com febre e dor de cabeça."
+        },
+        {
+          "speaker": "receptionist",
+          "target": "Mi dispiace. Ha altri sintomi?",
+          "pt": "Sinto muito. Você tem outros sintomas?"
+        },
+        {
+          "speaker": "marta",
+          "target": "Sì. Ho mal di gola, la tosse e il naso che cola. Ho anche le vertigini.",
+          "pt": "Sim. Estou com dor de garganta, tosse e nariz escorrendo. Também estou com tontura."
+        },
+        {
+          "speaker": "receptionist",
+          "target": "Può venire alle tre? Abbiamo un orario libero.",
+          "pt": "Você consegue vir às três? Temos um horário livre."
+        },
+        {
+          "speaker": "marta",
+          "target": "Alle tre va bene. Vengo.",
+          "pt": "Às três está ótimo. Eu vou."
+        },
+        {
+          "speaker": "receptionist",
+          "target": "Perfetto. L'ingresso è accanto alla farmacia.",
+          "pt": "Ótimo. A entrada fica ao lado da farmácia."
+        }
+      ],
+      "question": {
+        "id": "s01",
+        "type": "listen",
+        "target": "Sì. Ho mal di gola, la tosse e il naso che cola. Ho anche le vertigini.",
+        "prompt": "Quais sintomas Marta menciona nessa fala?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Dor de garganta, tosse, nariz escorrendo e tontura"
+          },
+          {
+            "id": "b",
+            "text": "Dor de garganta, dor de barriga, tosse e tontura"
+          },
+          {
+            "id": "c",
+            "text": "Dor de cabeça, tosse, nariz escorrendo e tontura"
+          }
+        ],
+        "answerId": "a",
+        "hint": "Ouça a lista completa que Marta diz depois de “Sì”.",
+        "explain": "Marta diz “Ho mal di gola, la tosse e il naso che cola. Ho anche le vertigini.”. Ela não menciona “mal di pancia” (dor de barriga) nem “mal di testa” (dor de cabeça) nessa fala."
+      }
+    },
+    {
+      "id": "c02",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "Alle tre e un quarto, Marta entra di corsa dalla prima porta accanto alla farmacia.",
+          "pt": "Às três e quinze, Marta entra correndo pela primeira porta ao lado da farmácia."
+        },
+        {
+          "speaker": "marta",
+          "target": "Buongiorno. Ho un appuntamento alle tre. Scusi, sono in ritardo.",
+          "pt": "Bom dia. Tenho uma consulta às três. Desculpe o atraso."
+        },
+        {
+          "speaker": "reception",
+          "target": "Nome?",
+          "pt": "Nome?"
+        },
+        {
+          "speaker": "marta",
+          "target": "Marta.",
+          "pt": "Marta."
+        },
+        {
+          "speaker": "reception",
+          "target": "Mmm. Non vedo nessun appuntamento. Lei è la paziente?",
+          "pt": "Hum. Não estou vendo nenhuma consulta marcada. Você é a paciente?"
+        }
+      ]
+    },
+    {
+      "id": "c03",
+      "lines": [
+        {
+          "speaker": "marta",
+          "target": "Sì, sono io.",
+          "pt": "Sim, sou eu."
+        },
+        {
+          "speaker": "reception",
+          "target": "Va bene. Che indirizzo le ha dato l'ambulatorio?",
+          "pt": "Certo. Que endereço o ambulatório passou para você?"
+        },
+        {
+          "speaker": "marta",
+          "target": "Via Garibaldi 12.",
+          "pt": "Via Garibaldi, 12."
+        },
+        {
+          "speaker": "reception",
+          "target": "È lo stesso palazzo. Ma qui ci sono due ambulatori, ai lati opposti della farmacia.",
+          "pt": "É o mesmo prédio. Mas há dois ambulatórios aqui, em lados opostos da farmácia."
+        },
+        {
+          "speaker": "marta",
+          "target": "Lati opposti? Io sono entrata solo dalla prima porta.",
+          "pt": "Lados opostos? Eu só entrei pela primeira porta."
+        }
+      ],
+      "question": {
+        "id": "s02",
+        "type": "choose",
+        "prompt": "Por que Luca não encontra a consulta de Marta?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Porque ela chegou tarde demais para o horário marcado"
+          },
+          {
+            "id": "b",
+            "text": "Porque ela entrou no ambulatório errado, do lado oposto"
+          },
+          {
+            "id": "c",
+            "text": "Porque ela informou um endereço errado no cadastro dela"
+          }
+        ],
+        "answerId": "b",
+        "hint": "Releia o que Luca explica sobre o prédio e a farmácia.",
+        "explain": "Luca explica que há dois ambulatórios no mesmo prédio, em lados opostos da farmácia: “ci sono due ambulatori, ai lati opposti della farmacia”. A consulta de Marta é no outro ambulatório."
+      }
+    },
+    {
+      "id": "c04",
+      "lines": [
+        {
+          "speaker": "vet",
+          "target": "Ehi, Marta? Ambulatorio sbagliato. L'ambulatorio medico è dall'altra parte della farmacia.",
+          "pt": "Ei, Marta? Ambulatório errado. O ambulatório médico fica do outro lado da farmácia."
+        },
+        {
+          "speaker": "marta",
+          "target": "Oh, no. E adesso chiamano il prossimo paziente?",
+          "pt": "Ah, não. Será que já vão chamar o próximo paciente?"
+        },
+        {
+          "speaker": "vet",
+          "target": "Non so. Vai, fai in tempo!",
+          "pt": "Não sei. Vai, dá tempo!"
+        },
+        {
+          "speaker": "narration",
+          "target": "Marta passa di corsa davanti alla farmacia e arriva all'ambulatorio giusto prima che chiamino il suo nome.",
+          "pt": "Marta passa correndo na frente da farmácia e chega ao ambulatório certo antes de chamarem o nome dela."
+        }
+      ],
+      "question": {
+        "id": "s03",
+        "type": "choose",
+        "prompt": "O que o Dott. Ricci diz para Marta fazer?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Esperar ali até chamarem o nome dela na recepção"
+          },
+          {
+            "id": "b",
+            "text": "Voltar para casa e ligar para remarcar a consulta"
+          },
+          {
+            "id": "c",
+            "text": "Ir logo para o ambulatório médico do outro lado"
+          }
+        ],
+        "answerId": "c",
+        "hint": "Veja o que o Dott. Ricci diz depois de indicar o ambulatório certo.",
+        "explain": "O Dott. Ricci indica o ambulatório certo e diz “Vai, fai in tempo!”, incentivando Marta a ir logo."
+      }
+    },
+    {
+      "id": "c05",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "A casa, il gatto di Marta starnutisce.",
+          "pt": "Em casa, o gato de Marta espirra."
+        },
+        {
+          "speaker": "marta",
+          "target": "Oh no. Anche tu no.",
+          "pt": "Ah, não. Você também não."
+        },
+        {
+          "speaker": "narration",
+          "target": "Marta prende il telefono e guarda i due numeri degli ambulatori.",
+          "pt": "Marta pega o telefone e olha para os dois números dos ambulatórios."
+        },
+        {
+          "speaker": "marta",
+          "target": "Va bene. Stavolta so esattamente quale numero chiamare.",
+          "pt": "Tudo bem. Desta vez eu sei exatamente qual número ligar."
+        }
+      ],
+      "question": {
+        "id": "s04",
+        "type": "choose",
+        "prompt": "Por que Marta diz que sabe exatamente para qual número ligar?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Porque ela vê os dois números e sabe qual é o certo"
+          },
+          {
+            "id": "b",
+            "text": "Porque o veterinário anotou o número certo no telefone dela"
+          },
+          {
+            "id": "c",
+            "text": "Porque ela apagou o número errado do celular dela"
+          }
+        ],
+        "answerId": "a",
+        "hint": "Veja o que Marta faz com o telefone antes de dizer que sabe qual número chamar.",
+        "explain": "Marta olha para os dois números dos ambulatórios no telefone e diz “Stavolta so esattamente quale numero chiamare.”, mostrando que agora sabe qual é o certo."
+      }
+    }
+  ]
+}

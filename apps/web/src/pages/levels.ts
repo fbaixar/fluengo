@@ -27,6 +27,15 @@ export const courseName: Record<CourseId, string> = {
   },
   'es-en': 'Spanish',
   'pt-en': 'Portuguese',
+  get it() {
+    return copy().italiano;
+  },
+  get 'it-es'() {
+    return copy().italiano;
+  },
+  get 'it-en'() {
+    return copy().italiano;
+  },
 };
 /** Nome do idioma-alvo; use os dados do curso quando disponíveis. */
 export const language: Record<CourseId, string> = {
@@ -47,6 +56,15 @@ export const language: Record<CourseId, string> = {
   },
   get 'pt-en'() {
     return copy().portugues;
+  },
+  get it() {
+    return copy().italianoIdioma;
+  },
+  get 'it-es'() {
+    return copy().italianoIdioma;
+  },
+  get 'it-en'() {
+    return copy().italianoIdioma;
   },
 };
 

@@ -380,6 +380,10 @@ private fun callTexts(locale: String) = when (locale) {
         "Oi! Eu sou o Flui. Sobre o que você quer conversar hoje?",
         listOf({ "Sem pressa. Estou ouvindo." }, { "Pode ser uma palavra só. Ou toque em $it." }),
     )
+    "it-IT" -> CallTexts(
+        "Ciao! Sono Flui. Di cosa vuoi parlare oggi?",
+        listOf({ "Con calma. Ti ascolto." }, { "Va bene anche una parola sola. Oppure tocca $it." }),
+    )
     else -> CallTexts(
         "Hi! I’m Flui. What would you like to talk about today?",
         listOf({ "Take your time. I’m listening." }, { "One word is fine. Or tap $it." }),

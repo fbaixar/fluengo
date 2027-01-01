@@ -1,0 +1,343 @@
+{
+  "id": "it-a2-u05-l04",
+  "unitId": "it-a2-u05",
+  "order": 4,
+  "title": "Revisão: o jantar de sábado",
+  "goal": "Esclarecer ingredientes, propor substituições e resolver um imprevisto no pedido, revendo alimentação e pedidos.",
+  "minutes": 7,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "it-a2-u05-l04-ingredienti",
+      "target": "ingredienti",
+      "pt": "ingredientes",
+      "example": "Quali sono gli ingredienti di questo piatto?",
+      "examplePt": "Quais são os ingredientes deste prato?"
+    },
+    {
+      "id": "it-a2-u05-l04-allergico-a",
+      "target": "allergico a",
+      "pt": "alérgico a",
+      "example": "Sono allergica ai latticini.",
+      "examplePt": "Sou alérgica a laticínios."
+    },
+    {
+      "id": "it-a2-u05-l04-frutta-a-guscio",
+      "target": "frutta a guscio",
+      "pt": "castanhas e nozes (frutos de casca rígida)",
+      "example": "La salsa contiene frutta a guscio?",
+      "examplePt": "O molho contém castanhas e nozes?"
+    },
+    {
+      "id": "it-a2-u05-l04-senza-glutine",
+      "target": "senza glutine",
+      "pt": "sem glúten",
+      "example": "Il pane è senza glutine?",
+      "examplePt": "O pão é sem glúten?"
+    },
+    {
+      "id": "it-a2-u05-l04-sostituire",
+      "target": "sostituire",
+      "pt": "substituir, trocar",
+      "example": "Posso sostituire le patatine con un'insalata?",
+      "examplePt": "Posso trocar as batatas fritas por uma salada?"
+    },
+    {
+      "id": "it-a2-u05-l04-a-parte",
+      "target": "a parte",
+      "pt": "à parte, separado do prato",
+      "example": "Posso avere la salsa a parte?",
+      "examplePt": "Pode trazer o molho à parte?"
+    },
+    {
+      "id": "it-a2-u05-l04-disponibile",
+      "target": "disponibile",
+      "pt": "disponível",
+      "example": "Il curry di pollo non è disponibile oggi.",
+      "examplePt": "O curry de frango não está disponível hoje."
+    },
+    {
+      "id": "it-a2-u05-l04-vegetariano",
+      "target": "vegetariano",
+      "pt": "vegetariano (sem carne)",
+      "example": "La pasta al pomodoro è vegetariana.",
+      "examplePt": "O macarrão ao tomate é vegetariano."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Luca",
+          "target": "Buonasera. Benvenuti. Avete già scelto?",
+          "pt": "Boa noite. Bem-vindos. Já escolheram?"
+        },
+        {
+          "speaker": "Renata",
+          "target": "Quasi. Mia sorella è allergica alla frutta a guscio e ai latticini. Quali sono gli ingredienti della zuppa di verdure?",
+          "pt": "Quase. Minha irmã é alérgica a castanhas e nozes e a laticínios. Quais são os ingredientes da sopa de legumes?"
+        },
+        {
+          "speaker": "Luca",
+          "target": "Ha verdura, riso e panna, quindi contiene latticini.",
+          "pt": "Tem legumes, arroz e creme, portanto contém laticínios."
+        },
+        {
+          "speaker": "Renata",
+          "target": "Va bene. Il curry di pollo è disponibile?",
+          "pt": "Tudo bem. O curry de frango está disponível?"
+        },
+        {
+          "speaker": "Luca",
+          "target": "Mi dispiace, oggi non è disponibile. Il pesce alla griglia è senza glutine.",
+          "pt": "Sinto muito, hoje não está disponível. O peixe grelhado é sem glúten."
+        },
+        {
+          "speaker": "Renata",
+          "target": "Ottimo. Può sostituire il riso con un'insalata? E possiamo avere la salsa a parte?",
+          "pt": "Ótimo. Pode trocar o arroz por uma salada? E pode trazer o molho à parte?"
+        },
+        {
+          "speaker": "Luca",
+          "target": "Certo. Il pesce, l'insalata e la salsa non contengono frutta a guscio né latticini. Portiamo la salsa a parte.",
+          "pt": "Claro. O peixe, a salada e o molho não contêm castanhas e nozes nem laticínios. Trazemos o molho à parte."
+        },
+        {
+          "speaker": "Renata",
+          "target": "Perfetto. Due pesci alla griglia con insalata, per favore.",
+          "pt": "Perfeito. Dois peixes grelhados com salada, por favor."
+        },
+        {
+          "speaker": "Luca",
+          "target": "Da bere?",
+          "pt": "Para beber?"
+        },
+        {
+          "speaker": "Renata",
+          "target": "Acqua, per favore.",
+          "pt": "Água, por favor."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Buonasera. Questo è un messaggio di Luca dal ristorante. Il curry di pollo non è disponibile oggi. La zuppa di verdure contiene latticini e il pesce è senza glutine. Possiamo sostituire il riso con un'insalata e portare la salsa a parte. L'insalata non contiene frutta a guscio.",
+      "prompt": "Qual é a situação do curry e quais mudanças podem ser feitas no acompanhamento e no molho do peixe?",
+      "options": [
+        {
+          "id": "a",
+          "text": "O curry está disponível; a sopa é sem laticínios e leva castanhas e nozes."
+        },
+        {
+          "id": "b",
+          "text": "O curry não está disponível hoje; o peixe é sem glúten, pode trocar o arroz por salada e o molho vem à parte."
+        },
+        {
+          "id": "c",
+          "text": "O curry não está disponível; o peixe contém laticínios e o molho vem misturado."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Ouça qual prato acabou, qual é sem glúten e como ficam a salada e o molho.",
+      "explain": "“Non è disponibile oggi” é o curry; “senza glutine” é o peixe; “sostituire il riso con un'insalata” e “salsa a parte” completam as opções."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Complete: “Sono allergica ___ latticini.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "ai"
+        },
+        {
+          "id": "b",
+          "text": "al"
+        },
+        {
+          "id": "c",
+          "text": "alla"
+        }
+      ],
+      "answerId": "a",
+      "hint": "“Latticini” é plural masculino.",
+      "explain": "a + i = ai: ai latticini. “Al” é a + il, singular masculino, e “alla” é a + la, singular feminino."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "O prato veio com o molho por cima, mas você pediu separado. O que diz?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Il piatto è senza glutine?"
+        },
+        {
+          "id": "b",
+          "text": "Posso avere la salsa a parte, per favore?"
+        },
+        {
+          "id": "c",
+          "text": "Posso aggiungere frutta a guscio?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Peça para o molho vir separado, como você tinha pedido.",
+      "explain": "“A parte” é à parte, separado. “Senza glutine” é sobre glúten, e “aggiungere frutta a guscio” pediria para acrescentar castanhas e nozes."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Você pode sugerir um prato sem castanhas e nozes?",
+      "tokens": [
+        "senza",
+        "suggerire",
+        "può",
+        "frutta",
+        "mi",
+        "piatto",
+        "un",
+        "a",
+        "guscio"
+      ],
+      "answers": [
+        [
+          "mi",
+          "può",
+          "suggerire",
+          "un",
+          "piatto",
+          "senza",
+          "frutta",
+          "a",
+          "guscio"
+        ]
+      ],
+      "hint": "Comece com “Mi può suggerire” e use “senza” para dizer sem o ingrediente.",
+      "explain": "A ordem é “Mi può suggerire un piatto senza frutta a guscio?”. “Senza frutta a guscio” fica depois de “piatto”."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "Por favor, traga o molho à parte.",
+      "tokens": [
+        "a",
+        "portate",
+        "salsa",
+        "favore",
+        "la",
+        "per",
+        "parte"
+      ],
+      "answers": [
+        [
+          "per",
+          "favore",
+          "portate",
+          "la",
+          "salsa",
+          "a",
+          "parte"
+        ],
+        [
+          "portate",
+          "la",
+          "salsa",
+          "a",
+          "parte",
+          "per",
+          "favore"
+        ]
+      ],
+      "hint": "Monte o pedido educado com o verbo “portate” e a expressão de lugar.",
+      "explain": "A ordem é “Per favore, portate la salsa a parte” ou “Portate la salsa a parte, per favore”. As duas são naturais; “per favore” pode abrir ou fechar o pedido."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Sou vegetariana e alérgica a castanhas e nozes.",
+      "accepted": [
+        "Sono vegetariana e allergica alla frutta a guscio.",
+        "Sono vegetariana e sono allergica alla frutta a guscio.",
+        "Sono vegetariana e allergica alla frutta secca.",
+        "Sono vegetariana e sono allergica alla frutta secca.",
+        "Sono allergica alla frutta a guscio e sono vegetariana.",
+        "Sono allergica alla frutta a guscio e vegetariana.",
+        "Sono allergica alla frutta secca e sono vegetariana.",
+        "Sono allergica alla frutta secca e vegetariana."
+      ],
+      "hint": "Diga que não come carne e a que tem alergia.",
+      "explain": "“Vegetariana” concorda com quem fala no feminino, e “allergica alla frutta a guscio” usa a + la = alla. “Frutta a guscio” é o termo geral para castanhas e nozes."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "Este prato contém laticínios?",
+      "accepted": [
+        "Questo piatto contiene latticini?",
+        "Questo piatto contiene dei latticini?",
+        "Questo piatto ha latticini?",
+        "Questo piatto ha dei latticini?",
+        "Contiene latticini questo piatto?",
+        "In questo piatto ci sono latticini?",
+        "Ci sono latticini in questo piatto?",
+        "Questo piatto contiene prodotti lattiero-caseari?"
+      ],
+      "hint": "Pergunte se há laticínios no prato.",
+      "explain": "“Questo piatto contiene latticini?” usa il verbo contenere na terceira pessoa. “Latticini” é plural masculino; também se diz “questo piatto ha latticini?”."
+    },
+    {
+      "id": "s09",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "ingredienti",
+          "pt": "ingredientes"
+        },
+        {
+          "target": "allergico a",
+          "pt": "alérgico a"
+        },
+        {
+          "target": "senza glutine",
+          "pt": "sem glúten"
+        },
+        {
+          "target": "a parte",
+          "pt": "à parte"
+        },
+        {
+          "target": "sostituire",
+          "pt": "substituir"
+        }
+      ],
+      "hint": "Ligue cada termo à sua função no pedido.",
+      "explain": "Esses termos ajudam a perguntar pelos ingredientes e a pedir mudanças no prato."
+    },
+    {
+      "id": "s10",
+      "type": "speak",
+      "target": "Sono allergica alla frutta a guscio e ai latticini. Mi può suggerire un piatto senza frutta a guscio? Posso avere la salsa a parte?",
+      "pt": "Sou alérgica a castanhas e nozes e a laticínios. Você pode sugerir um prato sem castanhas e nozes? Pode trazer o molho à parte?",
+      "hint": "Explique a alergia, peça uma sugestão e faça o pedido do molho.",
+      "explain": "Você avisa a restrição, pede uma sugestão e pede o molho separado."
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Um pedido com restrições",
+      "body": "Avise a restrição com “Sono allergico a…” ou “Sono vegetariano”. Pergunte “Contiene…?” e “È senza glutine?”. Se algo acabou, “Mi dispiace, non è disponibile”. Para trocar: “sostituire A con B”. Para o molho: “a parte”."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Sons do pedido",
+      "body": "Repita “ingredienti”, “allergica” e “senza glutine”. “Allergica” tem dois l longos. Em “guscio”, “sci” soa como o “ch” de “chave”: gú-shio. E em “gnocchi” e “lasagne”, o “gn” soa como o “nh” de “banho”."
+    }
+  ]
+}

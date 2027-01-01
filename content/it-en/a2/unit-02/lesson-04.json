@@ -1,0 +1,316 @@
+{
+  "id": "it-en-a2-u02-l04",
+  "unitId": "it-en-a2-u02",
+  "order": 4,
+  "title": "Review: choosing an apartment",
+  "goal": "Compare two listings and justify your choice, reviewing housing and changes of plans.",
+  "minutes": 7,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "it-en-a2-u02-l01-in-affitto",
+      "target": "in affitto",
+      "pt": "for rent",
+      "example": "C'è un bilocale in affitto vicino alla stazione.",
+      "examplePt": "There's a two-room apartment for rent near the train station."
+    },
+    {
+      "id": "it-en-a2-u02-l01-arredato",
+      "target": "arredato",
+      "pt": "furnished",
+      "example": "L'appartamento è arredato.",
+      "examplePt": "The apartment is furnished."
+    },
+    {
+      "id": "it-en-a2-u02-l01-balcone",
+      "target": "balcone",
+      "pt": "balcony",
+      "example": "C'è un balcone piccolo.",
+      "examplePt": "There's a small balcony."
+    },
+    {
+      "id": "it-en-a2-u02-l01-garage",
+      "target": "garage",
+      "pt": "garage",
+      "example": "L'appartamento ha il garage.",
+      "examplePt": "The apartment has a garage."
+    },
+    {
+      "id": "it-en-a2-u02-l02-piu-spazioso",
+      "target": "più spazioso",
+      "pt": "more spacious",
+      "example": "Questo bilocale è più spazioso dell'altro.",
+      "examplePt": "This two-room apartment is more spacious than the other one."
+    },
+    {
+      "id": "it-en-a2-u02-l02-piu-economico",
+      "target": "più economico",
+      "pt": "cheaper, more affordable",
+      "example": "Il bilocale vicino alla banca è più economico.",
+      "examplePt": "The apartment near the bank is cheaper."
+    },
+    {
+      "id": "it-en-a2-u02-l02-piu-caro",
+      "target": "più caro",
+      "pt": "more expensive",
+      "example": "Il bilocale arredato è più caro.",
+      "examplePt": "The furnished apartment is more expensive."
+    },
+    {
+      "id": "it-en-a2-u02-l03-preferisco",
+      "target": "preferisco",
+      "pt": "I prefer",
+      "example": "Preferisco l'appartamento con il balcone.",
+      "examplePt": "I prefer the apartment with the balcony."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Giulia",
+          "target": "Abbiamo due appartamenti in affitto. Questo vicino al centro è arredato e ha un balcone.",
+          "pt": "We have two apartments for rent. This one near downtown is furnished and has a balcony."
+        },
+        {
+          "speaker": "Marco",
+          "target": "E quello vicino alla banca?",
+          "pt": "And the one near the bank?"
+        },
+        {
+          "speaker": "Giulia",
+          "target": "È più economico di quello vicino al centro e ha il garage.",
+          "pt": "It's cheaper than the one near downtown and has a garage."
+        },
+        {
+          "speaker": "Marco",
+          "target": "Quello vicino al centro è più grande e più vicino al lavoro, ma è più caro.",
+          "pt": "The one near downtown is bigger and closer to work, but it's more expensive."
+        },
+        {
+          "speaker": "Giulia",
+          "target": "D'altra parte, il quartiere vicino alla banca è più tranquillo e sicuro.",
+          "pt": "On the other hand, the neighborhood near the bank is quieter and safer."
+        },
+        {
+          "speaker": "Marco",
+          "target": "Preferisco l'appartamento vicino alla banca per il garage e per l'affitto.",
+          "pt": "I prefer the apartment near the bank because of the garage and the rent."
+        },
+        {
+          "speaker": "Giulia",
+          "target": "È una buona opzione. C'è abbastanza spazio anche per noi.",
+          "pt": "It's a good option. There's enough space for us too."
+        },
+        {
+          "speaker": "Marco",
+          "target": "Ottimo. Chiamiamo questo pomeriggio.",
+          "pt": "Great. Let's call this afternoon."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Preferisco l'appartamento vicino alla banca perché è più economico e ha il garage. È più piccolo dell'altro, e il quartiere è tranquillo.",
+      "prompt": "What is the choice, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The one near downtown, because it's bigger and has a balcony."
+        },
+        {
+          "id": "b",
+          "text": "The one near the bank, because it's cheaper and has a garage."
+        },
+        {
+          "id": "c",
+          "text": "The one near the bank, because it's more expensive and close to work."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Listen for the reason with «perché» and the features.",
+      "explain": "The speaker explains the preference with «perché è più economico e ha il garage». They also mention that the apartment is smaller and the neighborhood is quiet."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Complete: «L'appartamento vicino al centro è ___ caro dell'altro.»",
+      "options": [
+        {
+          "id": "a",
+          "text": "più"
+        },
+        {
+          "id": "b",
+          "text": "molto"
+        },
+        {
+          "id": "c",
+          "text": "troppo"
+        }
+      ],
+      "answerId": "a",
+      "hint": "The comparative needs a word before the adjective.",
+      "explain": "In Italian, the comparative is «più + adjective + di»: «più caro dell'altro»."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "You prefer a bigger apartment, even if it costs more. Which sentence justifies your choice?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Preferisco quello più piccolo, perché è più economico."
+        },
+        {
+          "id": "b",
+          "text": "Quello più piccolo è più caro."
+        },
+        {
+          "id": "c",
+          "text": "Preferisco quello più grande. C'è abbastanza spazio per noi."
+        }
+      ],
+      "answerId": "c",
+      "hint": "The choice is about space, even though it costs more.",
+      "explain": "The sentence chooses the bigger one and justifies it with enough space."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "This apartment is cheaper than the other one.",
+      "tokens": [
+        "economico",
+        "appartamento",
+        "dell'altro",
+        "è",
+        "più",
+        "questo"
+      ],
+      "answers": [
+        [
+          "questo",
+          "appartamento",
+          "è",
+          "più",
+          "economico",
+          "dell'altro"
+        ]
+      ],
+      "hint": "Use «più economico dell'altro».",
+      "explain": "The order is «Questo appartamento è più economico» + «dell'altro»."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "I prefer the furnished apartment.",
+      "tokens": [
+        "arredato",
+        "preferisco",
+        "l'appartamento"
+      ],
+      "answers": [
+        [
+          "preferisco",
+          "l'appartamento",
+          "arredato"
+        ]
+      ],
+      "hint": "Start with «preferisco».",
+      "explain": "The order is «Preferisco l'appartamento arredato»."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "The apartment has a garage and a balcony.",
+      "accepted": [
+        "L'appartamento ha il garage e il balcone.",
+        "L'appartamento ha il garage e un balcone.",
+        "L'appartamento ha un garage e un balcone.",
+        "L'appartamento ha un garage e il balcone.",
+        "L'appartamento ha il balcone e il garage.",
+        "L'appartamento ha un balcone e il garage.",
+        "L'appartamento ha il balcone e un garage.",
+        "L'appartamento ha un balcone e un garage.",
+        "Il bilocale ha il garage e il balcone.",
+        "Il bilocale ha il garage e un balcone.",
+        "Il bilocale ha un garage e un balcone.",
+        "Il bilocale ha un garage e il balcone.",
+        "Il bilocale ha il balcone e il garage.",
+        "Il bilocale ha un balcone e il garage.",
+        "Il bilocale ha il balcone e un garage.",
+        "Il bilocale ha un balcone e un garage.",
+        "L'appartamento ha garage e balcone.",
+        "Il bilocale ha garage e balcone."
+      ],
+      "hint": "Use «ha» and the two features of the property.",
+      "explain": "«Ha il garage e il balcone» states what the property offers."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "Why do you prefer this apartment?",
+      "accepted": [
+        "Perché preferisci questo appartamento?",
+        "Perché preferisci questo bilocale?",
+        "Come mai preferisci questo appartamento?",
+        "Come mai preferisci questo bilocale?"
+      ],
+      "hint": "Ask with «perché» and «preferisci».",
+      "explain": "«Perché preferisci questo appartamento?» asks the reason for the choice."
+    },
+    {
+      "id": "s09",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "in affitto",
+          "pt": "for rent"
+        },
+        {
+          "target": "arredato",
+          "pt": "furnished"
+        },
+        {
+          "target": "garage",
+          "pt": "garage"
+        },
+        {
+          "target": "più economico",
+          "pt": "cheaper"
+        },
+        {
+          "target": "per questo",
+          "pt": "so, that's why"
+        }
+      ],
+      "hint": "Match each word to its meaning in the listing.",
+      "explain": "These words appear when comparing and choosing a property."
+    },
+    {
+      "id": "s10",
+      "type": "speak",
+      "target": "Preferisco l'appartamento vicino alla banca perché è più economico e ha il garage.",
+      "pt": "I prefer the apartment near the bank because it's cheaper and has a garage.",
+      "hint": "State the choice and justify it with «perché».",
+      "explain": "You justify the preference with price and garage."
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "How to choose between two listings",
+      "body": "To compare, use «più grande di», «più economico di», and «più caro di»; before an article, «di» becomes del, dell', della, dei, degli, delle. To justify, use «perché è tranquillo», «per il garage», «per questo», and «d'altra parte» to see the other side."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Sounds of comparison",
+      "body": "Repeat «più economico dell'altro», «più caro», and «più grande». In «più», the stress is on the u: piú. In «economico», the stressed syllable is «NO»: e-co-NO-mi-co. In «garage», the h is silent: ga-RÀ-ge. Hold the double consonants in «annuncio» and «affitto»."
+    }
+  ]
+}

@@ -166,6 +166,11 @@ const contractions: [CourseId, string, string, 'correct' | 'accent' | 'incorrect
   ['es-CO', 'Yo ya se lo dije', 'Ya se lo dije', 'correct'],
   ['es-CO', 'Yo no había comido', 'No había comido', 'correct'],
   ['es-CO', 'Yó trabajo en una oficina.', 'Yo trabajo en una oficina.', 'accent'],
+  ['it', 'Parlo italiano', 'Io parlo italiano', 'correct'],
+  ['it', 'Io non parlo', 'Non parlo', 'correct'],
+  ['it', 'Ieri io sono andato', 'Ieri sono andato', 'correct'],
+  ['it', 'Io ha parlato', 'Ha parlato', 'incorrect'],
+  ['it', 'No io posso', 'No posso', 'incorrect'],
 ];
 
 const grades: [course: CourseId, step: Step, answer: Answer][] = [

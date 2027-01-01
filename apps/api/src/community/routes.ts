@@ -5,6 +5,7 @@ import { authenticate, checkExpectedUser, parseBody } from '../account/routes.ts
 import type { Store } from '../account/store.ts';
 import type { Config } from '../config.ts';
 import { responseLocale } from '../locale.ts';
+import { HttpError } from '../errors.ts';
 import type { Profiles } from './profile.ts';
 import type { Ranking } from './ranking.ts';
 
@@ -35,6 +36,8 @@ export function communityRoutes(
     const { user } = await authenticate(request, config, store);
     checkExpectedUser(request, user.id);
     const query = parseBody(apiRoutes.ranking.request, request.query);
+    if (query.language === 'it' && process.env.FLUENGO_ITALIAN !== '1')
+      throw new HttpError('VALIDATION_FAILED', { fields: ['language'] });
     return ranking.week(user.id, query, responseLocale(reply));
   });
 }

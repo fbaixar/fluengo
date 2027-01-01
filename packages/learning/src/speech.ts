@@ -62,6 +62,107 @@ const ptHundreds = new Map(
   ].flatMap((stem, i) => [`${stem}os`, `${stem}as`].map((word) => [word, (i + 2) * 100])),
 );
 
+// Italiano sem acentos, como os tokens chegam depois de `stripAccents`.
+const itDigit = table('zero uno due tre quattro cinque sei sette otto nove');
+const itSimple = [
+  'zero',
+  'uno',
+  'due',
+  'tre',
+  'quattro',
+  'cinque',
+  'sei',
+  'sette',
+  'otto',
+  'nove',
+  'dieci',
+  'undici',
+  'dodici',
+  'tredici',
+  'quattordici',
+  'quindici',
+  'sedici',
+  'diciassette',
+  'diciotto',
+  'diciannove',
+] as const;
+const itTensWords = [
+  'venti',
+  'trenta',
+  'quaranta',
+  'cinquanta',
+  'sessanta',
+  'settanta',
+  'ottanta',
+  'novanta',
+] as const;
+const itFused = new Map<string, number>();
+itSimple.forEach((word, value) => itFused.set(word, value));
+const itBelow100: string[] = [...itSimple];
+for (const [index, tens] of itTensWords.entries()) {
+  const base = (index + 2) * 10;
+  itBelow100[base] = tens;
+  itFused.set(tens, base);
+  for (let unit = 1; unit <= 9; unit++) {
+    const word = (unit === 1 || unit === 8 ? tens.slice(0, -1) : tens) + itSimple[unit]!;
+    itBelow100[base + unit] = word;
+    itFused.set(word, base + unit);
+  }
+}
+const itHundreds = [
+  'cento',
+  'duecento',
+  'trecento',
+  'quattrocento',
+  'cinquecento',
+  'seicento',
+  'settecento',
+  'ottocento',
+  'novecento',
+] as const;
+for (const [index, hundreds] of itHundreds.entries()) {
+  const base = (index + 1) * 100;
+  itFused.set(hundreds, base);
+  for (let unit = 1; unit <= 99; unit++) {
+    const rest = itBelow100[unit]!;
+    const fused = hundreds + rest;
+    itFused.set(fused, base + unit);
+    if (/^[aeiou]/.test(rest)) itFused.set(hundreds.slice(0, -1) + rest, base + unit);
+  }
+}
+
+function parseItalianWord(token: string): number | undefined {
+  const exact = itFused.get(token);
+  if (exact !== undefined) return exact;
+  if (token === 'mille') return 1000;
+  if (token.startsWith('mille') && token.length > 5) {
+    const rest = parseItalianWord(token.slice(5));
+    return rest !== undefined && rest < 1000 ? 1000 + rest : undefined;
+  }
+  const at = token.lastIndexOf('mila');
+  if (at > 0) {
+    const times = parseItalianWord(token.slice(0, at));
+    const tail = token.slice(at + 4);
+    const rest = tail === '' ? 0 : parseItalianWord(tail);
+    return times !== undefined && times > 1 && times < 1000 && rest !== undefined && rest < 1000
+      ? times * 1000 + rest
+      : undefined;
+  }
+  return undefined;
+}
+
+const parseItalian: Parse = (words) => {
+  if (words.length === 0) return undefined;
+  if (words.length === 1) return parseItalianWord(words[0]!);
+  let total = 0;
+  for (const word of words) {
+    const value = parseItalianWord(word);
+    if (value === undefined) return undefined;
+    total += value;
+  }
+  return total;
+};
+
 const digits: Parse = ([word, ...rest]) =>
   rest.length === 0 && /^\d+$/.test(word ?? '') ? Number(word) : undefined;
 
@@ -178,6 +279,42 @@ const parsePortuguese: Parse = (words) => {
 
 /** Chave de hora ou preço: "five thirty" e "5:30" são `t:5:30`. */
 const clock = (hour: number, minutes: number) => `t:${hour}:${String(minutes).padStart(2, '0')}`;
+
+function italianTimes(words: Words): string[] {
+  const keys: string[] = [];
+  const add = (hour: number | undefined, minutes: number | undefined) => {
+    if (
+      hour !== undefined &&
+      hour >= 0 &&
+      hour <= 23 &&
+      minutes !== undefined &&
+      minutes >= 0 &&
+      minutes < 60
+    )
+      keys.push(clock(hour, minutes));
+  };
+  const endsWith = (...tail: string[]) =>
+    words.length > tail.length &&
+    tail.every((word, index) => words[words.length - tail.length + index] === word);
+  if (endsWith('e', 'mezza') || endsWith('e', 'mezzo')) add(parseItalian(words.slice(0, -2)), 30);
+  if (endsWith('e', 'quarto') || endsWith('e', 'un', 'quarto'))
+    add(parseItalian(words.slice(0, words.at(-2) === 'un' ? -3 : -2)), 15);
+  if (endsWith('e', 'tre', 'quarti')) add(parseItalian(words.slice(0, -3)), 45);
+  if (endsWith('meno', 'un', 'quarto')) {
+    const hour = parseItalian(words.slice(0, -3));
+    if (hour !== undefined) add(hour === 0 ? 23 : hour - 1, 45);
+  }
+  for (let at = 1; at < words.length - 1; at++) {
+    if (words[at] !== 'e') continue;
+    const rest = words.slice(at + 1);
+    if (rest.length === 1 && (rest[0] === 'mezza' || rest[0] === 'mezzo')) continue;
+    const hour = parseItalian(words.slice(0, at));
+    const minutes = parseItalian(rest);
+    if (hour !== undefined && minutes !== undefined && minutes >= 1 && minutes < 60)
+      add(hour, minutes);
+  }
+  return keys;
+}
 
 function englishTimes(words: Words): string[] {
   const keys: string[] = [];
@@ -520,7 +657,7 @@ interface Language {
   currency: [one: string, many: string];
 }
 
-type LanguageCode = 'en' | 'es' | 'pt';
+type LanguageCode = 'en' | 'es' | 'pt' | 'it';
 
 /** O idioma-alvo do curso decide como ler números e sinais na fala. */
 const courseLanguages: Record<CourseId, LanguageCode> = {
@@ -530,6 +667,9 @@ const courseLanguages: Record<CourseId, LanguageCode> = {
   'pt-BR': 'pt',
   'es-en': 'es',
   'pt-en': 'pt',
+  it: 'it',
+  'it-es': 'it',
+  'it-en': 'it',
 };
 
 const languages: Record<LanguageCode, Language> = {
@@ -567,6 +707,17 @@ const languages: Record<LanguageCode, Language> = {
     percent: 'por cento',
     and: 'e',
     currency: ['real', 'reais'],
+  },
+  it: {
+    code: 'it',
+    cardinal: parseItalian,
+    times: italianTimes,
+    digit: (word) => itDigit.get(word),
+    minus: 'meno',
+    plus: 'piu',
+    percent: 'per cento',
+    and: 'e',
+    currency: ['euro', 'euro'],
   },
 };
 
@@ -715,6 +866,19 @@ function joinPhones(value: string): string {
   );
 }
 
+function italianMoney(amount: string): string {
+  const grouped = /^\d{1,3}(?:\.\d{3})+$/.test(amount);
+  const clean = grouped ? amount.replaceAll('.', '') : amount;
+  const found = /^(\d+)(?:[.,](\d{1,2}))?$/.exec(clean);
+  if (!found) return `${amount} euro`;
+  const [, wholeText = '0', fraction = ''] = found;
+  const whole = Number(wholeText);
+  const cents = fraction === '' ? 0 : Number(fraction.padEnd(2, '0'));
+  if (cents === 0) return `${whole} euro`;
+  if (whole === 0) return `${cents} centesimi`;
+  return `${whole} euro e ${cents} centesimi`;
+}
+
 /** Sinais com significado viram palavras; os demais viram um marcador que só iguala a si mesmo. */
 function spellSymbols(value: string, language: Language): string {
   const { plus, percent, and, currency } = language;
@@ -725,11 +889,21 @@ function spellSymbols(value: string, language: Language): string {
           /(?<!\p{L})R\$\s*(\d+(?:[.,]\d+)*)(\s*(?:reais|real)(?!\p{L}))?/giu,
           '$1 reais',
         )
-      : value.replace(
-          /\$\s?(\d+(?:[.,]\d+)*)(\s*(?:dollars?|pesos?)(?!\p{L}))?/giu,
-          (_match, amount: string, unit?: string) =>
-            `${amount} ${unit ?? currency[amount === '1' ? 0 : 1]}`,
-        );
+      : language.code === 'it'
+        ? value
+            .replace(
+              /€\s*(\d+(?:[.,]\d+)*)/gu,
+              (_match, amount: string) => ` ${italianMoney(amount)} `,
+            )
+            .replace(
+              /(\d+(?:[.,]\d+)*)\s*(?:€|(?:euro|eur)(?!\p{L}))/giu,
+              (_match, amount: string) => ` ${italianMoney(amount)} `,
+            )
+        : value.replace(
+            /\$\s?(\d+(?:[.,]\d+)*)(\s*(?:dollars?|pesos?)(?!\p{L}))?/giu,
+            (_match, amount: string, unit?: string) =>
+              `${amount} ${unit ?? currency[amount === '1' ? 0 : 1]}`,
+          );
   return spellDashes(priced, language)
     .replace(/%/g, ` ${percent} `)
     .replace(/\+/g, ` ${plus} `)

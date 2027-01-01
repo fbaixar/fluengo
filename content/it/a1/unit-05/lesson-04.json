@@ -1,0 +1,235 @@
+{
+  "id": "it-a1-u05-l04",
+  "unitId": "it-a1-u05",
+  "order": 4,
+  "title": "Revisão: um programa a dois",
+  "goal": "Combinar um programa para o fim de semana.",
+  "minutes": 5,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "it-a1-u05-l01-so",
+      "target": "so",
+      "pt": "eu sei",
+      "example": "So cucinare.",
+      "examplePt": "Eu sei cozinhar."
+    },
+    {
+      "id": "it-a1-u05-l01-molto-bene",
+      "target": "molto bene",
+      "pt": "muito bem",
+      "example": "Mio fratello cucina molto bene.",
+      "examplePt": "Meu irmão cozinha muito bem."
+    },
+    {
+      "id": "it-a1-u05-l02-in-questo-momento",
+      "target": "in questo momento",
+      "pt": "agora, neste momento",
+      "example": "Sono al supermercato in questo momento.",
+      "examplePt": "Estou no supermercado agora."
+    },
+    {
+      "id": "it-a1-u05-l02-cosa-stai-facendo",
+      "target": "cosa stai facendo?",
+      "pt": "o que você está fazendo?",
+      "example": "Ciao, Leo! Cosa stai facendo?",
+      "examplePt": "Oi, Leo! O que você está fazendo?"
+    },
+    {
+      "id": "it-a1-u05-l03-andiamo-al-cinema",
+      "target": "andiamo al cinema",
+      "pt": "vamos ao cinema",
+      "example": "Andiamo al cinema sabato!",
+      "examplePt": "Vamos ao cinema no sábado!"
+    },
+    {
+      "id": "it-a1-u05-l03-ti-va-di",
+      "target": "ti va di…?",
+      "pt": "você quer…? (convite para fazer algo)",
+      "example": "Ti va di andare al cinema?",
+      "examplePt": "Você quer ir ao cinema?"
+    },
+    {
+      "id": "it-a1-u05-l03-va-bene",
+      "target": "va bene",
+      "pt": "boa ideia, combinado",
+      "example": "Alle sette? Va bene!",
+      "examplePt": "Às sete? Combinado!"
+    },
+    {
+      "id": "it-a1-u05-l03-sono-occupato",
+      "target": "sono occupato",
+      "pt": "estou ocupado, estou ocupada",
+      "example": "Sono occupato sabato.",
+      "examplePt": "Estou ocupado no sábado."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Elena",
+          "target": "Ciao, Paolo! Cosa stai facendo?",
+          "pt": "Oi, Paolo! O que você está fazendo?"
+        },
+        {
+          "speaker": "Paolo",
+          "target": "Sto leggendo. E tu?",
+          "pt": "Estou lendo. E você?"
+        },
+        {
+          "speaker": "Elena",
+          "target": "Sto guardando la TV. Ti va di andare al cinema sabato?",
+          "pt": "Estou vendo TV. Você quer ir ao cinema no sábado?"
+        },
+        {
+          "speaker": "Paolo",
+          "target": "Mi dispiace, non posso. Lavoro sabato. Andiamo a pranzo domenica! So cucinare.",
+          "pt": "Desculpe, não posso. Eu trabalho no sábado. Vamos almoçar no domingo! Eu sei cozinhar."
+        },
+        {
+          "speaker": "Elena",
+          "target": "Va bene! A che ora?",
+          "pt": "Combinado! A que horas?"
+        },
+        {
+          "speaker": "Paolo",
+          "target": "All'una.",
+          "pt": "À uma hora."
+        },
+        {
+          "speaker": "Elena",
+          "target": "Perfetto! Ci vediamo domenica.",
+          "pt": "Ótimo! Até domingo."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Mia sorella sa cucinare molto bene.",
+      "prompt": "O que você ouviu?",
+      "options": [
+        { "id": "a", "text": "Minha irmã está cozinhando agora." },
+        { "id": "b", "text": "Minha irmã sabe dirigir muito bem." },
+        { "id": "c", "text": "Minha irmã sabe cozinhar muito bem." }
+      ],
+      "answerId": "c",
+      "hint": "Ouça a ação e o fim da frase.",
+      "explain": "«Sa cucinare» é sabe cozinhar, e «molto bene» é muito bem."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Complete: «Mio marito lavora ogni giorno. In questo momento ___ la TV a casa.»",
+      "options": [
+        { "id": "a", "text": "sta guardando" },
+        { "id": "b", "text": "guarda" },
+        { "id": "c", "text": "guardando" }
+      ],
+      "answerId": "a",
+      "hint": "Compare os dois momentos: um é rotina, e o outro, não.",
+      "explain": "«In questo momento» pede stare + gerúndio: «sta guardando»."
+    },
+    {
+      "id": "s04",
+      "type": "order",
+      "pt": "Você quer nadar no domingo?",
+      "tokens": ["domenica", "nuotare", "di", "ti", "va"],
+      "answers": [
+        ["ti", "va", "di", "nuotare", "domenica"],
+        ["domenica", "ti", "va", "di", "nuotare"]
+      ],
+      "hint": "É um convite para uma ação. Pense no que vem antes do verbo.",
+      "explain": "«Ti va di» convida, e «domenica» não leva preposição."
+    },
+    {
+      "id": "s05",
+      "type": "choose",
+      "prompt": "Uma amiga escreve «Andiamo a pranzo domenica!». Você está livre e adorou o convite. O que responde?",
+      "options": [
+        { "id": "a", "text": "Mi dispiace, sono occupato." },
+        { "id": "b", "text": "Va bene!" },
+        { "id": "c", "text": "No, grazie." }
+      ],
+      "answerId": "b",
+      "hint": "Você quer dizer sim ao convite.",
+      "explain": "«Va bene!» aceita o convite. As outras duas recusam."
+    },
+    {
+      "id": "s06",
+      "type": "type",
+      "pt": "O que você está fazendo? Estou cozinhando.",
+      "accepted": [
+        "Cosa stai facendo? Sto cucinando.",
+        "Che cosa stai facendo? Sto cucinando.",
+        "Che stai facendo? Sto cucinando.",
+        "Cosa stai facendo? Io sto cucinando.",
+        "Che cosa stai facendo? Io sto cucinando.",
+        "Che stai facendo? Io sto cucinando."
+      ],
+      "hint": "Pergunta e resposta falam deste momento. As duas usam stare + gerúndio.",
+      "explain": "«Stai facendo» vira «sto cucinando» na resposta."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Rotina ou agora?",
+      "body": "«Cucino ogni giorno» fala de rotina. «Sto cucinando in questo momento» fala do que acontece agora. Palavras como «ogni giorno» e «in questo momento» ajudam a escolher entre o presente simples e stare + gerúndio."
+    },
+    {
+      "id": "s08",
+      "type": "match",
+      "pairs": [
+        { "target": "cucino ogni giorno", "pt": "eu cozinho todos os dias" },
+        { "target": "sto cucinando", "pt": "estou cozinhando" },
+        { "target": "so cucinare", "pt": "eu sei cozinhar" },
+        { "target": "non so cucinare", "pt": "eu não sei cozinhar" },
+        { "target": "andiamo a cucinare", "pt": "vamos cozinhar" }
+      ],
+      "hint": "O verbo é sempre o mesmo. Olhe o que vem antes ou depois dele.",
+      "explain": "As palavras em volta de «cucinare» mostram se é rotina, ação de agora, habilidade ou convite."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Mi dispiace, sono occupata domenica.",
+      "prompt": "O que a pessoa disse?",
+      "options": [
+        { "id": "a", "text": "Desculpe, estou ocupada no sábado." },
+        { "id": "b", "text": "Desculpe, estou ocupada no domingo." },
+        { "id": "c", "text": "Desculpe, eu trabalho no domingo." }
+      ],
+      "answerId": "b",
+      "hint": "Ouça o motivo e depois o dia.",
+      "explain": "«Sono occupata» é estou ocupada, e «domenica» é no domingo."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "Meu marido não sabe tocar violão.",
+      "tokens": ["chitarra", "sa", "marito", "non", "la", "mio", "suonare"],
+      "answers": [["mio", "marito", "non", "sa", "suonare", "la", "chitarra"]],
+      "hint": "Diga quem é a pessoa antes de dizer o que ela não sabe fazer.",
+      "explain": "«Non» vem antes de «sa», e «suonare la chitarra» é tocar violão."
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Aperitivo à italiana",
+      "body": "Na Itália, o aperitivo é um encontro no fim da tarde, antes do jantar: uma bebida e petiscos no bar, geralmente com os amigos. «Ti va un aperitivo?» é um convite comum, e o jantar vem depois, mais para a noite."
+    },
+    {
+      "id": "s12",
+      "type": "speak",
+      "target": "Non posso sabato. Andiamo domenica!",
+      "pt": "Não posso no sábado. Vamos no domingo!",
+      "hint": "Diga «sabato» e «domenica» sem preposição antes e faça uma pausa entre as frases.",
+      "explain": "Você recusa um dia e já propõe outro."
+    }
+  ]
+}

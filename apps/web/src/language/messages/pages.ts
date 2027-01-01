@@ -1,6 +1,7 @@
 import { uiLocale, formatValue } from '../locale.ts';
 const pt = {
   espanholIdioma: 'espanhol',
+  italianoIdioma: 'italiano',
   carregando: 'Carregando…',
   trocarSenha: 'Trocar senha',
   excluirConta: 'Excluir conta',
@@ -55,6 +56,7 @@ const pt = {
   voltarAoPerfil: 'Voltar ao perfil',
   tituloIngles: 'Inglês',
   espanhol: 'Espanhol',
+  italiano: 'Italiano',
   inglesParaQuemFalaEspanhol: 'Inglês para quem fala espanhol',
   portuguesParaQuemFalaEspanhol: 'Português para quem fala espanhol',
   idioma: 'Idioma',
@@ -62,6 +64,7 @@ const pt = {
 };
 const es: typeof pt = {
   espanholIdioma: 'español',
+  italianoIdioma: 'italiano',
   carregando: 'Cargando…',
   trocarSenha: 'Cambiar contraseña',
   excluirConta: 'Eliminar cuenta',
@@ -116,6 +119,7 @@ const es: typeof pt = {
   voltarAoPerfil: 'Volver al perfil',
   tituloIngles: 'Inglés',
   espanhol: 'Español',
+  italiano: 'Italiano',
   inglesParaQuemFalaEspanhol: 'Inglés',
   portuguesParaQuemFalaEspanhol: 'Portugués de Brasil',
   idioma: 'Idioma',
@@ -123,6 +127,7 @@ const es: typeof pt = {
 };
 export const en: typeof pt = {
   espanholIdioma: 'Spanish',
+  italianoIdioma: 'Italian',
   carregando: 'Loading…',
   trocarSenha: 'Change password',
   excluirConta: 'Delete account',
@@ -177,6 +182,7 @@ export const en: typeof pt = {
   voltarAoPerfil: 'Back to profile',
   tituloIngles: 'English',
   espanhol: 'Spanish',
+  italiano: 'Italian',
   inglesParaQuemFalaEspanhol: 'English for Spanish speakers',
   portuguesParaQuemFalaEspanhol: 'Portuguese for Spanish speakers',
   idioma: 'Language',

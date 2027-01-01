@@ -1,0 +1,338 @@
+{
+  "id": "it-story-riso-fagioli-e-te",
+  "course": "it",
+  "level": "a1",
+  "fromUnitId": "it-a1-u03",
+  "title": {
+    "target": "Riso, fagioli e tè",
+    "pt": "Arroz, feijão e chá"
+  },
+  "summary": "Rosa entra numa pequena trattoria com muita fome. O almoço não sai como ela esperava.",
+  "minutes": 5,
+  "review": "draft",
+  "characters": [
+    {
+      "id": "rosa",
+      "name": "Rosa",
+      "role": "Cliente com fome, 70 anos"
+    },
+    {
+      "id": "davide",
+      "name": "Davide",
+      "role": "Garçom no primeiro dia de trabalho"
+    },
+    {
+      "id": "paolo",
+      "name": "Paolo",
+      "role": "Cliente que chega depois"
+    }
+  ],
+  "glossary": [
+    {
+      "target": "fame",
+      "pt": "fome"
+    },
+    {
+      "target": "cameriere",
+      "pt": "garçom"
+    },
+    {
+      "target": "spiacente",
+      "pt": "desculpe"
+    },
+    {
+      "target": "niente",
+      "pt": "nada"
+    },
+    {
+      "target": "cuoca",
+      "pt": "cozinheira"
+    },
+    {
+      "target": "bambina",
+      "pt": "bebê"
+    },
+    {
+      "target": "pranzo",
+      "pt": "almoço"
+    },
+    {
+      "target": "soldi",
+      "pt": "dinheiro"
+    },
+    {
+      "target": "primo",
+      "pt": "primeiro"
+    },
+    {
+      "target": "caldo",
+      "pt": "quente"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "c01",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "È l'una. Rosa è in una piccola trattoria e ha fame. Davide è il cameriere.",
+          "pt": "É uma hora. Rosa está numa pequena trattoria e está com fome. Davide é o garçom."
+        },
+        {
+          "speaker": "davide",
+          "target": "Buongiorno! Questo è il menù.",
+          "pt": "Bom dia! Este é o cardápio."
+        },
+        {
+          "speaker": "rosa",
+          "target": "Grazie. Oh, è un menù grande! Vorrei il pollo, per favore.",
+          "pt": "Obrigada. Ah, é um cardápio grande! Eu queria o frango, por favor."
+        },
+        {
+          "speaker": "davide",
+          "target": "Spiacente. Non c'è pollo.",
+          "pt": "Desculpe. Não tem frango."
+        },
+        {
+          "speaker": "rosa",
+          "target": "Posso avere il pesce?",
+          "pt": "Pode me trazer o peixe?"
+        },
+        {
+          "speaker": "davide",
+          "target": "Spiacente. Non c'è pesce.",
+          "pt": "Desculpe. Não tem peixe."
+        },
+        {
+          "speaker": "rosa",
+          "target": "Un'insalata? Un panino?",
+          "pt": "Uma salada? Um sanduíche?"
+        },
+        {
+          "speaker": "davide",
+          "target": "Spiacente. E... non c'è niente.",
+          "pt": "Desculpe. E... não tem nada."
+        }
+      ],
+      "question": {
+        "id": "s01",
+        "type": "choose",
+        "prompt": "O que Rosa vai percebendo a cada pedido?",
+        "options": [
+          {
+            "id": "a",
+            "text": "O garçom não entende o que ela diz"
+          },
+          {
+            "id": "b",
+            "text": "Os pratos são caros demais"
+          },
+          {
+            "id": "c",
+            "text": "O cardápio promete mais do que a cozinha tem"
+          }
+        ],
+        "answerId": "c",
+        "hint": "O menù é grande. E as respostas de Davide?",
+        "explain": "Ela pede quatro coisas, e nenhuma está disponível, apesar do menù grande (è un menù grande!)."
+      }
+    },
+    {
+      "id": "c02",
+      "lines": [
+        {
+          "speaker": "rosa",
+          "target": "Che c'è in cucina?",
+          "pt": "O que tem na cozinha?"
+        },
+        {
+          "speaker": "davide",
+          "target": "Riso, fagioli e acqua. La cuoca non è qui.",
+          "pt": "Arroz, feijão e água. A cozinheira não está aqui."
+        },
+        {
+          "speaker": "rosa",
+          "target": "Dov'è?",
+          "pt": "Onde ela está?"
+        },
+        {
+          "speaker": "davide",
+          "target": "È con sua figlia. È nata una bambina!",
+          "pt": "Está com a filha. Nasceu uma bebê!"
+        },
+        {
+          "speaker": "rosa",
+          "target": "Oh, fantastico! E tu? Lavori in cucina?",
+          "pt": "Ah, fantástico! E você? Trabalha na cozinha?"
+        },
+        {
+          "speaker": "davide",
+          "target": "No, sono studente. E sono nuovo qui. Molto nuovo. Comincio... all'una.",
+          "pt": "Não, sou estudante. E sou novo aqui. Muito novo. Eu começo... à uma."
+        }
+      ],
+      "question": {
+        "id": "s02",
+        "type": "listen",
+        "target": "È con sua figlia. È nata una bambina!",
+        "prompt": "Por que a cozinheira não foi trabalhar?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ela está doente"
+          },
+          {
+            "id": "b",
+            "text": "A família dela cresceu"
+          },
+          {
+            "id": "c",
+            "text": "Ela tirou férias"
+          }
+        ],
+        "answerId": "b",
+        "hint": "Releia o que Davide diz sobre a cozinheira.",
+        "explain": "A filha da cozinheira teve uma bebê (è nata una bambina), e ela foi ficar com a filha."
+      }
+    },
+    {
+      "id": "c03",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "Rosa si alza e va in cucina.",
+          "pt": "Rosa se levanta e vai para a cozinha."
+        },
+        {
+          "speaker": "davide",
+          "target": "Scusi! Il bagno è di fronte, a sinistra!",
+          "pt": "Com licença! O banheiro fica em frente, à esquerda!"
+        },
+        {
+          "speaker": "rosa",
+          "target": "No, grazie. Sono una cuoca. Riso e fagioli per due?",
+          "pt": "Não, obrigada. Eu sou cozinheira. Arroz e feijão para dois?"
+        },
+        {
+          "speaker": "narration",
+          "target": "All'una e mezza, il pranzo è sul tavolo.",
+          "pt": "À uma e meia, o almoço está na mesa."
+        },
+        {
+          "speaker": "davide",
+          "target": "Oh! Mi piace!",
+          "pt": "Ah! Eu gostei!"
+        },
+        {
+          "speaker": "paolo",
+          "target": "Scusi! Posso avere il riso e i fagioli, per favore?",
+          "pt": "Com licença! Pode me trazer o arroz e feijão, por favor?"
+        },
+        {
+          "speaker": "rosa",
+          "target": "Sì! Qualcos'altro?",
+          "pt": "Sim! Mais alguma coisa?"
+        }
+      ],
+      "question": {
+        "id": "s03",
+        "type": "choose",
+        "prompt": "O que Davide imagina quando Rosa se levanta?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Que ela procura o banheiro"
+          },
+          {
+            "id": "b",
+            "text": "Que ela vai embora sem pagar"
+          },
+          {
+            "id": "c",
+            "text": "Que ela vai reclamar com a cozinheira"
+          }
+        ],
+        "answerId": "a",
+        "hint": "Ele tenta ajudar com uma informação. Qual?",
+        "explain": "Davide explica onde fica o banheiro (il bagno), mas Rosa vai mesmo é cozinhar."
+      }
+    },
+    {
+      "id": "c04",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "Sono le quattro. Ci sono venti clienti nella trattoria.",
+          "pt": "São quatro horas. Há vinte clientes na trattoria."
+        },
+        {
+          "speaker": "rosa",
+          "target": "Sono stanca! Posso avere il conto, per favore?",
+          "pt": "Estou cansada! Pode me trazer a conta, por favor?"
+        },
+        {
+          "speaker": "davide",
+          "target": "Il conto? No! Lei è la cuoca! I soldi sono per lei!",
+          "pt": "A conta? Não! A senhora é a cozinheira! O dinheiro é para a senhora!"
+        },
+        {
+          "speaker": "rosa",
+          "target": "No, grazie. Vorrei un tè, per favore.",
+          "pt": "Não, obrigada. Eu queria um chá, por favor."
+        },
+        {
+          "speaker": "narration",
+          "target": "Davide va in cucina. Il suo primo tè per un cliente!",
+          "pt": "Davide vai para a cozinha. O primeiro chá que ele prepara para um cliente!"
+        },
+        {
+          "speaker": "narration",
+          "target": "Rosa prende il tè. È orribile. È molto, molto orribile.",
+          "pt": "Rosa toma o chá. Está horrível. Está muito, muito horrível."
+        },
+        {
+          "speaker": "davide",
+          "target": "Le piace?",
+          "pt": "A senhora gostou?"
+        },
+        {
+          "speaker": "rosa",
+          "target": "È... caldo!",
+          "pt": "Está... quente!"
+        },
+        {
+          "speaker": "davide",
+          "target": "Grazie! Qualcos'altro?",
+          "pt": "Obrigado! Mais alguma coisa?"
+        },
+        {
+          "speaker": "rosa",
+          "target": "Sì, per favore. Un'acqua. Un'acqua molto grande!",
+          "pt": "Sim, por favor. Uma água. Uma água bem grande!"
+        }
+      ],
+      "question": {
+        "id": "s04",
+        "type": "choose",
+        "prompt": "Por que Rosa só diz que o tè está quente?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ela queimou a língua"
+          },
+          {
+            "id": "b",
+            "text": "Ela pediu um chá gelado"
+          },
+          {
+            "id": "c",
+            "text": "Ela não quer magoar Davide"
+          }
+        ],
+        "answerId": "c",
+        "hint": "Ela acha o tè bom? E o que ela diz a Davide?",
+        "explain": "O tè está horrível (orribile), mas é o primeiro de Davide. Rosa escolhe a única verdade gentil e pede uma água bem grande."
+      }
+    }
+  ]
+}

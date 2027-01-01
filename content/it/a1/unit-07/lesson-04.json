@@ -1,0 +1,305 @@
+{
+  "id": "it-a1-u07-l04",
+  "unitId": "it-a1-u07",
+  "order": 4,
+  "title": "Revisão: encontro no shopping",
+  "goal": "Combinar, confirmar e cumprir um encontro, revendo convites e planos.",
+  "minutes": 6,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "it-a1-u07-l01-sei-libero",
+      "target": "sei libero?",
+      "pt": "você está livre?",
+      "example": "Sei libero venerdì dopo il lavoro?",
+      "examplePt": "Você está livre na sexta depois do trabalho?"
+    },
+    {
+      "id": "it-a1-u07-l02-ti-va-bene",
+      "target": "ti va bene…?",
+      "pt": "fica bom para você…?",
+      "example": "Ti va bene alle sette?",
+      "examplePt": "Fica bom para você às sete?"
+    },
+    {
+      "id": "it-a1-u07-l02-ti-aspetto",
+      "target": "ti aspetto",
+      "pt": "eu te espero, espero por você",
+      "example": "Ti aspetto all'ingresso del centro commerciale.",
+      "examplePt": "Eu te espero na entrada do shopping."
+    },
+    {
+      "id": "it-a1-u07-l01-davanti-al-bar",
+      "target": "davanti al bar",
+      "pt": "em frente ao bar",
+      "example": "Ci incontriamo davanti al bar.",
+      "examplePt": "Nos encontramos em frente ao bar."
+    },
+    {
+      "id": "it-a1-u07-l03-solo-per-confermare",
+      "target": "solo per confermare",
+      "pt": "só para confirmar",
+      "example": "Solo per confermare: venerdì alle sette?",
+      "examplePt": "Só para confirmar: sexta às sete?"
+    },
+    {
+      "id": "it-a1-u07-l03-arrivo-in-orario",
+      "target": "arrivo in orario",
+      "pt": "chego na hora certa, chego pontualmente",
+      "example": "Arrivo in orario, alle sette in punto.",
+      "examplePt": "Chego na hora certa, às sete em ponto."
+    },
+    {
+      "id": "it-a1-u07-l03-a-dopo",
+      "target": "a dopo",
+      "pt": "até já, até mais tarde",
+      "example": "Perfetto, a dopo!",
+      "examplePt": "Perfeito, até já!"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Carla",
+          "target": "Ciao, Luca! Domenica sei libero?",
+          "pt": "Oi, Luca! No domingo você está livre?"
+        },
+        {
+          "speaker": "Luca",
+          "target": "Sì, sono libero. Che ne dici di un caffè al centro commerciale?",
+          "pt": "Sim, estou livre. Que tal um café no shopping?"
+        },
+        {
+          "speaker": "Carla",
+          "target": "Va bene! A che ora ti va bene?",
+          "pt": "Combinado! A que horas fica bom para você?"
+        },
+        {
+          "speaker": "Luca",
+          "target": "Domenica sto con mia madre a pranzo. Ci incontriamo verso le cinque?",
+          "pt": "No domingo estou com minha mãe no almoço. Nos encontramos por volta das cinco?"
+        },
+        {
+          "speaker": "Carla",
+          "target": "Per me va bene. Solo per confermare: domenica alle cinque?",
+          "pt": "Para mim está bem. Só para confirmar: domingo às cinco?"
+        },
+        {
+          "speaker": "Luca",
+          "target": "Sì. Ti aspetto all'ingresso del centro commerciale.",
+          "pt": "Sim. Eu te espero na entrada do shopping."
+        },
+        {
+          "speaker": "Carla",
+          "target": "Perfetto. Arrivo in orario. A dopo!",
+          "pt": "Perfeito. Chego na hora certa. Até já!"
+        },
+        {
+          "speaker": "Luca",
+          "target": "A dopo!",
+          "pt": "Até já!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Domenica sto con mia madre a pranzo.",
+      "prompt": "O que Luca faz no domingo antes do encontro?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Almoça com a mãe."
+        },
+        {
+          "id": "b",
+          "text": "Trabalha em casa."
+        },
+        {
+          "id": "c",
+          "text": "Toma café com a mãe."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ouça com quem ele está e qual é a refeição.",
+      "explain": "«Sto con mia madre a pranzo» é estou com minha mãe no almoço."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Carla pergunta «Domenica sei libero?». Luca aceita e sugere um lugar. Qual resposta combina?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sì, sono libero. Che ne dici di un caffè al centro commerciale?"
+        },
+        {
+          "id": "b",
+          "text": "No, sono occupato. Lavoro domenica."
+        },
+        {
+          "id": "c",
+          "text": "Sì, sono libero. Scusa il ritardo!"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Aceite o convite e sugira onde tomar o café.",
+      "explain": "«Sì, sono libero» responde à pergunta, e «Che ne dici di…?» sugere o lugar."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Luca diz «Ti aspetto all'ingresso del centro commerciale». O que ele combinou fazer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Esperar Carla dentro do café."
+        },
+        {
+          "id": "b",
+          "text": "Sair do shopping às cinco."
+        },
+        {
+          "id": "c",
+          "text": "Esperar Carla na entrada do shopping."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Pense no lugar exato que «all'ingresso» indica.",
+      "explain": "«All'ingresso» é na entrada, e «ti aspetto» é eu te espero."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Você está livre no domingo?",
+      "tokens": [
+        "domenica",
+        "libero",
+        "sei"
+      ],
+      "answers": [
+        [
+          "sei",
+          "libero",
+          "domenica"
+        ],
+        [
+          "domenica",
+          "sei",
+          "libero"
+        ]
+      ],
+      "hint": "Comece pelo verbo ou pelo dia; «domenica» vai sem preposição.",
+      "explain": "A pergunta é «sei libero» + «domenica»; o dia não leva preposição."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "Vamos nos encontrar no shopping.",
+      "tokens": [
+        "centro",
+        "incontriamo",
+        "commerciale",
+        "ci",
+        "al"
+      ],
+      "answers": [
+        [
+          "ci",
+          "incontriamo",
+          "al",
+          "centro",
+          "commerciale"
+        ]
+      ],
+      "hint": "Use «ci incontriamo» e junte a + il em «al».",
+      "explain": "«Al centro commerciale» é no shopping; a + il vira al numa palavra só."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Chego na hora certa.",
+      "accepted": [
+        "Arrivo in orario.",
+        "Arrivo puntuale.",
+        "Io arrivo in orario.",
+        "Io arrivo puntuale.",
+        "Sono in orario.",
+        "Sono puntuale.",
+        "Io sono in orario.",
+        "Io sono puntuale."
+      ],
+      "hint": "Use a expressão com «in» ou o adjetivo «puntuale».",
+      "explain": "«In orario» é na hora certa, pontualmente; «puntuale» tem o mesmo sentido."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "Que horário fica bom para você?",
+      "accepted": [
+        "A che ora ti va bene?",
+        "Ti va bene a che ora?",
+        "A che ora va bene per te?",
+        "A che ora per te va bene?",
+        "Per te va bene a che ora?",
+        "Che ora ti va bene?",
+        "A che ora ti andrebbe bene?"
+      ],
+      "hint": "Pergunte pelo horário com «a che ora» e use «ti va bene».",
+      "explain": "«A che ora ti va bene?» junta a pergunta de hora com «ti va bene», que pergunta se o horário serve."
+    },
+    {
+      "id": "s09",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "sei libero?",
+          "pt": "você está livre?"
+        },
+        {
+          "target": "ti va bene?",
+          "pt": "fica bom para você?"
+        },
+        {
+          "target": "solo per confermare",
+          "pt": "só para confirmar"
+        },
+        {
+          "target": "arrivo in orario",
+          "pt": "chego na hora certa"
+        },
+        {
+          "target": "a dopo",
+          "pt": "até já"
+        }
+      ],
+      "hint": "Ligue cada expressão ao sentido no encontro.",
+      "explain": "Todas essas expressões aparecem ao combinar e confirmar um encontro."
+    },
+    {
+      "id": "s10",
+      "type": "speak",
+      "target": "Domenica sei libero? Ci incontriamo all'ingresso del centro commerciale verso le cinque.",
+      "pt": "Domingo você está livre? Nos encontramos por volta das cinco na entrada do shopping.",
+      "hint": "Faça do convite uma pergunta e diga «all'ingresso» de uma vez só.",
+      "explain": "Você convida, sugere a hora e diz o lugar do encontro."
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "O encontro em três partes",
+      "body": "Primeiro pergunte «Sei libero venerdì?» ou «Ti va bene venerdì?»; depois sugira lugar e hora, «Che ne dici di un caffè al bar verso le sette?»; por fim confirme, «Solo per confermare: venerdì alle sette?», e despeça com «A dopo!»."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Sons do encontro",
+      "body": "Repita em voz alta: «venerdì», «caffè», «appuntamento» e «all'ingresso». A consoante dupla dura mais em «caffè», «appuntamento» e «aspetto». Em «gli», como em «gli amici», não diga «gueli»: soa como o «lh» de «filho»; e «gn» soa como o «nh» de «banho»."
+    }
+  ]
+}

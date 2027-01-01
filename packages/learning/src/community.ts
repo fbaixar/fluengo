@@ -18,6 +18,9 @@ const languages: Record<CourseId, CommunityLanguage> = {
   'pt-BR': 'pt',
   'es-en': 'es',
   'pt-en': 'pt',
+  it: 'it',
+  'it-es': 'it',
+  'it-en': 'it',
 };
 export const languageOf = (course: CourseId) => languages[course];
 export const coursesOf = (language: CommunityLanguage) =>

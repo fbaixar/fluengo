@@ -93,7 +93,11 @@ val wireJson = Json {
 }
 
 @Serializable
-data class LocaleResponse(val locale: String? = null, val englishEnabled: Boolean = false)
+data class LocaleResponse(
+    val locale: String? = null,
+    val englishEnabled: Boolean = false,
+    val italianEnabled: Boolean = false,
+)
 
 class Api(
     /** Endereço do site; os áudios gravados ficam nele, fora de `/api`. */

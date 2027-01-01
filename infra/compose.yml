@@ -73,6 +73,7 @@ services:
       HOST: 0.0.0.0
       PORT: '3000'
       FLUENGO_ENGLISH: ${FLUENGO_ENGLISH:-0}
+      FLUENGO_ITALIAN: ${FLUENGO_ITALIAN:-0}
       CONTENT_DIR: /app/content
       APP_ORIGIN: ${APP_ORIGIN:-https://${DOMAIN:?preencha DOMAIN em infra/.env}}
       # Só o Caddy, no endereço fixo abaixo, pode dizer qual é o IP do visitante.
@@ -107,6 +108,7 @@ services:
       target: web
     environment:
       FLUENGO_ENGLISH: ${FLUENGO_ENGLISH:-0}
+      FLUENGO_ITALIAN: ${FLUENGO_ITALIAN:-0}
       SITE_ADDRESS: ${SITE_ADDRESS:-${DOMAIN:?preencha DOMAIN em infra/.env}}
       DOMAIN: ${DOMAIN}
       # Só atende o www (redirecionando) se o dono preencher WWW_ADDRESS.

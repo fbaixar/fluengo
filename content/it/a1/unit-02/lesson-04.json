@@ -1,0 +1,250 @@
+{
+  "id": "it-a1-u02-l04",
+  "unitId": "it-a1-u02",
+  "order": 4,
+  "title": "Revisão: uma visita em casa",
+  "goal": "Orientar uma visita até a sua casa e mostrar os cômodos.",
+  "minutes": 5,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "it-a1-u02-l04-cucina",
+      "target": "cucina",
+      "pt": "cozinha",
+      "example": "La cucina è piccola.",
+      "examplePt": "A cozinha é pequena."
+    },
+    {
+      "id": "it-a1-u02-l04-camera",
+      "target": "camera",
+      "pt": "quarto",
+      "example": "Ci sono due camere.",
+      "examplePt": "Tem dois quartos."
+    },
+    {
+      "id": "it-a1-u02-l04-soggiorno",
+      "target": "soggiorno",
+      "pt": "sala de estar",
+      "example": "Il soggiorno è grande.",
+      "examplePt": "A sala de estar é grande."
+    },
+    {
+      "id": "it-a1-u02-l04-supermercato",
+      "target": "supermercato",
+      "pt": "supermercado",
+      "example": "C'è un supermercato qui vicino.",
+      "examplePt": "Tem um supermercado aqui perto."
+    },
+    {
+      "id": "it-a1-u02-l04-accanto-a",
+      "target": "accanto a",
+      "pt": "ao lado de",
+      "example": "La farmacia è accanto al supermercato.",
+      "examplePt": "A farmácia fica ao lado do supermercado."
+    },
+    {
+      "id": "it-a1-u02-l04-giri-a-destra",
+      "target": "giri a destra",
+      "pt": "vire à direita",
+      "example": "Giri a destra all'angolo.",
+      "examplePt": "Vire à direita na esquina."
+    },
+    {
+      "id": "it-a1-u02-l04-di-fronte-a",
+      "target": "di fronte a",
+      "pt": "em frente a",
+      "example": "Abito di fronte al supermercato.",
+      "examplePt": "Eu moro em frente ao supermercado."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Marco",
+          "target": "Ciao, Giulia! Sono alla fermata dell'autobus vicino alla banca.",
+          "pt": "Oi, Giulia! Estou no ponto de ônibus perto do banco."
+        },
+        {
+          "speaker": "Giulia",
+          "target": "Bene! Vai sempre dritto e gira a destra all'angolo.",
+          "pt": "Ótimo! Siga em frente e vire à direita na esquina."
+        },
+        {
+          "speaker": "Marco",
+          "target": "C'è un supermercato vicino?",
+          "pt": "Tem um supermercado por perto?"
+        },
+        {
+          "speaker": "Giulia",
+          "target": "Sì, c'è. Abito di fronte al supermercato.",
+          "pt": "Sim, tem. Eu moro em frente ao supermercado."
+        },
+        {
+          "speaker": "Marco",
+          "target": "Bene, ci vediamo!",
+          "pt": "Ótimo, até já!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Abito di fronte al supermercato.",
+      "prompt": "O que você ouviu?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Eu moro ao lado do supermercado."
+        },
+        {
+          "id": "b",
+          "text": "Eu moro perto do supermercado."
+        },
+        {
+          "id": "c",
+          "text": "Eu moro em frente ao supermercado."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Preste atenção nas palavras entre “abito” e “supermercato”.",
+      "explain": "“Di fronte a” é em frente; com o artigo “il”, vira “al”."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Você vê uma casa com dois banheiros. Como descreve a casa?",
+      "options": [
+        {
+          "id": "a",
+          "text": "C'è un bagno."
+        },
+        {
+          "id": "b",
+          "text": "Ci sono due bagni."
+        },
+        {
+          "id": "c",
+          "text": "Ci sono due camere."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Repare na quantidade e no cômodo.",
+      "explain": "São dois banheiros: “ci sono due bagni”."
+    },
+    {
+      "id": "s04",
+      "type": "order",
+      "pt": "Vire à esquerda na esquina.",
+      "tokens": ["all'angolo", "sinistra", "giri", "a"],
+      "answers": [
+        ["giri", "a", "sinistra", "all'angolo"]
+      ],
+      "hint": "A instrução tem um verbo, um lado e um lugar.",
+      "explain": "“Giri a sinistra” é a ação e “all'angolo” diz onde."
+    },
+    {
+      "id": "s05",
+      "type": "choose",
+      "prompt": "A visita pergunta “C'è una fermata dell'autobus qui vicino?”. Há uma parada ao lado do supermercado. Qual resposta ajuda?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sì, c'è. È accanto al supermercato."
+        },
+        {
+          "id": "b",
+          "text": "Sì, c'è. È accanto alla banca."
+        },
+        {
+          "id": "c",
+          "text": "Sì, sono. Sono al supermercato."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Releia a pergunta e compare com a situação.",
+      "explain": "“C'è…?” se responde com “sì, c'è”, e a parada está ao lado do supermercado."
+    },
+    {
+      "id": "s06",
+      "type": "type",
+      "pt": "A sala de estar é grande e a cozinha é pequena.",
+      "accepted": [
+        "Il soggiorno è grande e la cucina è piccola.",
+        "La sala è grande e la cucina è piccola.",
+        "Il salotto è grande e la cucina è piccola.",
+        "Il soggiorno è ampio e la cucina è piccola."
+      ],
+      "hint": "São duas frases ligadas por “e”. Cada uma tem artigo, cômodo, verbo e tamanho.",
+      "explain": "Em italiano, o artigo e o verbo aparecem nas duas partes: “il soggiorno è…”, “la cucina è…”."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "A praça e o bar",
+      "body": "Na Itália, a piazza e o bar são pontos de referência do bairro: o bar abre cedo, para o café da manhã, e a piazza recebe a feira e os encontros. Ao dar ou pedir uma direção, cite um desses lugares: “accanto al bar”, “di fronte alla piazza”."
+    },
+    {
+      "id": "s08",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "accanto a",
+          "pt": "ao lado de"
+        },
+        {
+          "target": "di fronte a",
+          "pt": "em frente a"
+        },
+        {
+          "target": "vicino",
+          "pt": "perto"
+        },
+        {
+          "target": "giri a destra",
+          "pt": "vire à direita"
+        },
+        {
+          "target": "giri a sinistra",
+          "pt": "vire à esquerda"
+        }
+      ],
+      "hint": "Separe as instruções das expressões de lugar.",
+      "explain": "“Giri” é para mudar de direção; as outras três dizem onde algo fica."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Giri a sinistra all'angolo.",
+      "prompt": "Que direção deram?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Vire à esquerda na esquina."
+        },
+        {
+          "id": "b",
+          "text": "Vire à direita na esquina."
+        },
+        {
+          "id": "c",
+          "text": "Vire à esquerda na farmácia."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ouça o lado e o ponto de referência.",
+      "explain": "“Sinistra” é esquerda e “all'angolo” é na esquina."
+    },
+    {
+      "id": "s10",
+      "type": "speak",
+      "target": "Vada sempre dritto e giri a destra all'angolo.",
+      "pt": "Siga em frente e vire à direita na esquina.",
+      "hint": "Segure o “tt” de “dritto” e o “ll” de “all'angolo”.",
+      "explain": "É uma instrução completa para guiar a sua visita."
+    }
+  ]
+}

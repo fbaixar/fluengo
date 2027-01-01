@@ -5,6 +5,7 @@ import { useCallback, type ReactNode } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router';
 import { api } from '../api/client.ts';
 import { useResource } from '../api/useResource.ts';
+import { italianEnabled } from '../language/device.ts';
 import { isCourseForAudience } from '../language/language.ts';
 import { useLanguage } from '../language/LanguageProvider.tsx';
 import { WrongAudience } from '../language/WrongAudience.tsx';
@@ -21,9 +22,12 @@ export function CourseSwitch({
   course: CourseId | undefined;
   title?: string | undefined;
 }) {
+  const hiddenItalian =
+    course === 'it' || course === 'it-es' || course === 'it-en' ? !italianEnabled() : false;
+  const name = title ?? (course && !hiddenItalian ? courseName[course] : copy().idioma);
   return (
     <Link className="link" to="/idiomas">
-      <span className="course-name">{title ?? (course ? courseName[course] : copy().idioma)}</span>
+      <span className="course-name">{name}</span>
       <Icon name="down" />
       <span className="sr-only">{copy().trocarIdioma}</span>
     </Link>

@@ -1,0 +1,344 @@
+{
+  "id": "it-en-a2-u04-l04",
+  "unitId": "it-en-a2-u04",
+  "order": 4,
+  "title": "Review: exchanging the coffee maker",
+  "goal": "Handle an exchange in a store, explaining the fault, checking the policy and arranging payment of the difference, reviewing purchases and deadlines.",
+  "minutes": 7,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "it-en-a2-u04-l01-difettoso",
+      "target": "difettoso",
+      "pt": "faulty, defective",
+      "example": "Questo modello è difettoso.",
+      "examplePt": "This model is faulty."
+    },
+    {
+      "id": "it-en-a2-u04-l01-cambiare",
+      "target": "cambiare",
+      "pt": "to exchange (a product)",
+      "example": "Posso cambiarla con una nuova?",
+      "examplePt": "Can I exchange it for a new one?"
+    },
+    {
+      "id": "it-en-a2-u04-l01-cerniera",
+      "target": "cerniera",
+      "pt": "zipper",
+      "example": "La cerniera è rotta.",
+      "examplePt": "The zipper is broken."
+    },
+    {
+      "id": "it-en-a2-u04-l02-politica-di-reso",
+      "target": "politica di reso",
+      "pt": "return policy",
+      "example": "La nostra politica di reso è di trenta giorni.",
+      "examplePt": "Our return policy is thirty days."
+    },
+    {
+      "id": "it-en-a2-u04-l02-entro-trenta-giorni",
+      "target": "entro trenta giorni",
+      "pt": "within thirty days",
+      "example": "Può restituire l'articolo entro trenta giorni.",
+      "examplePt": "You can return the item within thirty days."
+    },
+    {
+      "id": "it-en-a2-u04-l02-buono-acquisto",
+      "target": "buono acquisto",
+      "pt": "store credit (voucher)",
+      "example": "Dopo trenta giorni diamo solo un buono acquisto.",
+      "examplePt": "After thirty days, we only give store credit."
+    },
+    {
+      "id": "it-en-a2-u04-l03-differenza-di-prezzo",
+      "target": "differenza di prezzo",
+      "pt": "price difference",
+      "example": "C'è una differenza di prezzo di dodici euro.",
+      "examplePt": "There is a price difference of twelve euros."
+    },
+    {
+      "id": "it-en-a2-u04-l03-pagare-la-differenza",
+      "target": "pagare la differenza",
+      "pt": "to pay the difference",
+      "example": "Può pagare la differenza alla cassa.",
+      "examplePt": "You can pay the difference at the checkout."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Chiara",
+          "target": "Buongiorno, come posso aiutarla?",
+          "pt": "Good morning, how can I help you?"
+        },
+        {
+          "speaker": "Davide",
+          "target": "Ho comprato questa macchina del caffè dieci giorni fa ed è difettosa. Smette di funzionare dopo cinque minuti.",
+          "pt": "I bought this coffee maker ten days ago and it is faulty. It stops working after five minutes."
+        },
+        {
+          "speaker": "Chiara",
+          "target": "Mi dispiace. Ha lo scontrino?",
+          "pt": "I'm sorry. Do you have the receipt?"
+        },
+        {
+          "speaker": "Davide",
+          "target": "Sì, eccolo. Posso cambiarla con un altro modello?",
+          "pt": "Yes, here it is. Can I exchange it for another model?"
+        },
+        {
+          "speaker": "Chiara",
+          "target": "Sì. La nostra politica di reso è di trenta giorni, quindi può cambiarla. L'altro modello costa dieci euro in più.",
+          "pt": "Yes. Our return policy is thirty days, so you can exchange it. The other model costs ten euros more."
+        },
+        {
+          "speaker": "Davide",
+          "target": "Quindi c'è una differenza di prezzo di dieci euro? Va bene, pago la differenza.",
+          "pt": "So there is a price difference of ten euros? That's fine, I'll pay the difference."
+        },
+        {
+          "speaker": "Chiara",
+          "target": "Perfetto. Ecco la sua nuova macchina del caffè.",
+          "pt": "Perfect. Here is your new coffee maker."
+        },
+        {
+          "speaker": "Davide",
+          "target": "Grazie mille!",
+          "pt": "Thank you very much!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Salve, sono Davide. Ho comprato una macchina del caffè dieci giorni fa ed è difettosa. Ho lo scontrino e vorrei cambiarla con un modello nuovo. C'è una differenza di prezzo di dieci euro e posso pagare la differenza oggi.",
+      "prompt": "What does Davide want and what is the amount of the difference?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Exchange the coffee maker for a new model and pay 10 euros difference."
+        },
+        {
+          "id": "b",
+          "text": "Return the coffee maker and get 10 euros in cash."
+        },
+        {
+          "id": "c",
+          "text": "Exchange the coffee maker for store credit and pay 50 euros difference."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen for the reason, the request and the amount in euros.",
+      "explain": "“Cambiarla con un modello nuovo” is the request; “differenza di prezzo di dieci euro” is the amount he will pay. He does not ask for a refund or store credit."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Complete the rule for getting a cash refund: “Può restituire l'articolo ___ trenta giorni con lo scontrino.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "dopo"
+        },
+        {
+          "id": "b",
+          "text": "durante"
+        },
+        {
+          "id": "c",
+          "text": "entro"
+        }
+      ],
+      "answerId": "c",
+      "hint": "The sentence talks about the 30-day deadline.",
+      "explain": "“Entro trenta giorni” means within thirty days. “Dopo trenta giorni” indicates after the deadline, and “durante trenta giorni” is not used for this limit."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "The new model costs 10 euros more. What does the customer need to do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ask for store credit and pay nothing."
+        },
+        {
+          "id": "b",
+          "text": "Pay the price difference."
+        },
+        {
+          "id": "c",
+          "text": "Return the product without a receipt."
+        }
+      ],
+      "answerId": "b",
+      "hint": "If the new model costs more, what still needs to be settled?",
+      "explain": "“Pagare la differenza” means paying the difference between the prices. It is not store credit, and the scontrino is required for the exchange."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "I would like to exchange this item for a new one.",
+      "tokens": [
+        "nuovo",
+        "vorrei",
+        "articolo",
+        "con",
+        "questo",
+        "cambiare",
+        "uno"
+      ],
+      "answers": [
+        [
+          "vorrei",
+          "cambiare",
+          "questo",
+          "articolo",
+          "con",
+          "uno",
+          "nuovo"
+        ]
+      ],
+      "hint": "Start with the polite request and say which item you want to exchange it for.",
+      "explain": "The order is “Vorrei cambiare questo articolo con uno nuovo”. The verb “cambiare” comes before the old item, and “con uno nuovo” indicates the new one."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "The return policy is 30 days.",
+      "tokens": [
+        "giorni",
+        "politica",
+        "è",
+        "trenta",
+        "di",
+        "reso",
+        "la",
+        "di"
+      ],
+      "answers": [
+        [
+          "la",
+          "politica",
+          "di",
+          "reso",
+          "è",
+          "di",
+          "trenta",
+          "giorni"
+        ]
+      ],
+      "hint": "Start with the subject of the sentence and end with the number of days.",
+      "explain": "The order is “La politica di reso è di trenta giorni”. The deadline comes after “è di”."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "The product is faulty, so I want to exchange it.",
+      "accepted": [
+        "L'articolo è difettoso, quindi voglio cambiarlo.",
+        "L'articolo è difettoso, quindi vorrei cambiarlo.",
+        "L'articolo è difettoso, perciò voglio cambiarlo.",
+        "L'articolo è difettoso, perciò vorrei cambiarlo.",
+        "L'articolo è difettoso, e voglio cambiarlo.",
+        "L'articolo è difettoso, e vorrei cambiarlo.",
+        "L'articolo è difettoso, quindi lo voglio cambiare.",
+        "L'articolo è difettoso, quindi lo vorrei cambiare.",
+        "Il prodotto è difettoso, quindi voglio cambiarlo.",
+        "Il prodotto è difettoso, quindi vorrei cambiarlo.",
+        "Il prodotto è difettoso, perciò voglio cambiarlo.",
+        "Il prodotto è difettoso, perciò vorrei cambiarlo.",
+        "Il prodotto è difettoso, e voglio cambiarlo.",
+        "Il prodotto è difettoso, e vorrei cambiarlo.",
+        "Voglio cambiarlo perché è difettoso.",
+        "Vorrei cambiarlo perché è difettoso.",
+        "L'articolo è difettoso, quindi voglio sostituirlo.",
+        "L'articolo è difettoso, quindi vorrei sostituirlo.",
+        "Il prodotto è difettoso, quindi voglio sostituirlo.",
+        "Il prodotto è difettoso, quindi vorrei sostituirlo."
+      ],
+      "hint": "Say what the fault is and what the request for an exchange is.",
+      "explain": "“Difettoso” means faulty; “quindi” or “perciò” link the reason to the request. “Cambiarlo” means to exchange it."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "Do you have proof of purchase?",
+      "accepted": [
+        "Ha la prova d'acquisto?",
+        "Ha una prova d'acquisto?",
+        "Ha lo scontrino?",
+        "Ha uno scontrino?",
+        "Ha lo scontrino come prova d'acquisto?",
+        "Hai la prova d'acquisto?",
+        "Hai una prova d'acquisto?",
+        "Hai lo scontrino?",
+        "Hai uno scontrino?",
+        "Hai lo scontrino come prova d'acquisto?",
+        "Scusi, ha la prova d'acquisto?",
+        "Scusi, ha una prova d'acquisto?",
+        "Scusi, ha lo scontrino?",
+        "Scusi, ha uno scontrino?",
+        "Scusi, ha lo scontrino come prova d'acquisto?",
+        "Mi scusi, ha la prova d'acquisto?",
+        "Mi scusi, ha lo scontrino?",
+        "Mi scusi, ha lo scontrino come prova d'acquisto?"
+      ],
+      "hint": "Ask whether the person has the document showing they bought the product.",
+      "explain": "“Prova d'acquisto” is proof of purchase; “scontrino” is the fiscal receipt. “Ha…” is the polite form, with you."
+    },
+    {
+      "id": "s09",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "difettoso",
+          "pt": "faulty"
+        },
+        {
+          "target": "cerniera",
+          "pt": "zipper"
+        },
+        {
+          "target": "politica di reso",
+          "pt": "return policy"
+        },
+        {
+          "target": "buono acquisto",
+          "pt": "store credit"
+        },
+        {
+          "target": "differenza di prezzo",
+          "pt": "price difference"
+        }
+      ],
+      "hint": "Match each term to its role in an exchange.",
+      "explain": "These terms appear when explaining the fault, checking the policy and arranging the exchange."
+    },
+    {
+      "id": "s10",
+      "type": "speak",
+      "target": "Ho comprato questa macchina del caffè dieci giorni fa ed è difettosa. Posso cambiarla con una nuova? Pago la differenza di prezzo.",
+      "pt": "I bought this coffee maker ten days ago and it is faulty. Can I exchange it for a new one? I'll pay the price difference.",
+      "hint": "Say when you bought it, the fault, ask for the exchange and mention the difference.",
+      "explain": "You present the problem, ask for the exchange and confirm that you will pay the difference."
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "A complete exchange request",
+      "body": "To exchange a product: state the fault (“è difettoso/a”), show “lo scontrino” and ask “Posso cambiarlo con uno nuovo?”. If the store asks, use “entro trenta giorni” and “nella confezione originale”. If the new one costs more, offer “pago la differenza”."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Sounds of the exchange",
+      "body": "In “taglia”, “gli” sounds like the “lli” in “million”: TA-lya; the “gn” in “bagno” and “gnocchi” sounds like the “ny” in “canyon”: BA-nyo, NYOK-kee. Double consonants are held: bot-TÓ-ne, dif-fet-TÓ-so, KAS-sa. In “cerniera”, “ce” sounds like the “che” in “chess”: cher-NIÈ-ra."
+    }
+  ]
+}

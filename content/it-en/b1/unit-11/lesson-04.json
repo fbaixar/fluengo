@@ -1,0 +1,359 @@
+{
+  "id": "it-en-b1-u11-l04",
+  "unitId": "it-en-b1-u11",
+  "order": 4,
+  "title": "Review: the park cleanup",
+  "goal": "Review proposals, actions and effects in a park cleanup mission.",
+  "minutes": 8,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "it-en-b1-u11-l04-rifiuti-per-terra",
+      "target": "rifiuti per terra",
+      "pt": "litter on the ground",
+      "example": "Ci sono troppi rifiuti per terra vicino alla fermata dell'autobus.",
+      "examplePt": "There's too much litter on the ground near the bus stop."
+    },
+    {
+      "id": "it-en-b1-u11-l04-andare-insieme-in-macchina",
+      "target": "andare insieme in macchina",
+      "pt": "to carpool, to drive together",
+      "example": "Se andiamo insieme in macchina al lavoro, risparmiamo benzina.",
+      "examplePt": "If we carpool to work, we save gas."
+    },
+    {
+      "id": "it-en-b1-u11-l04-volontario",
+      "target": "volontario",
+      "pt": "volunteer",
+      "example": "Voglio fare il volontario all'evento del quartiere.",
+      "examplePt": "I want to volunteer at the neighborhood event."
+    },
+    {
+      "id": "it-en-b1-u11-l04-diminuire",
+      "target": "diminuire",
+      "pt": "to decrease, to reduce",
+      "example": "Se riutilizziamo i sacchetti, diminuiremo i rifiuti.",
+      "examplePt": "If we reuse the bags, we'll reduce trash."
+    },
+    {
+      "id": "it-en-b1-u11-l04-sensibilizzare",
+      "target": "sensibilizzare",
+      "pt": "to raise awareness",
+      "example": "La campagna vuole sensibilizzare i vicini sulla raccolta differenziata.",
+      "examplePt": "The campaign wants to raise awareness among neighbors about recycling."
+    },
+    {
+      "id": "it-en-b1-u11-l04-farsi-coinvolgere",
+      "target": "farsi coinvolgere",
+      "pt": "to get involved",
+      "example": "Sempre più famiglie vogliono farsi coinvolgere nel progetto.",
+      "examplePt": "More and more families want to get involved in the project."
+    },
+    {
+      "id": "it-en-b1-u11-l04-giornata-di-pulizia",
+      "target": "giornata di pulizia",
+      "pt": "community cleanup day",
+      "example": "La giornata di pulizia comincia alle nove di sabato.",
+      "examplePt": "The cleanup day starts at nine on Saturday."
+    },
+    {
+      "id": "it-en-b1-u11-l04-isola-ecologica",
+      "target": "isola ecologica",
+      "pt": "recycling drop-off point",
+      "example": "L'isola ecologica per la raccolta differenziata è accanto al supermercato.",
+      "examplePt": "The recycling drop-off point is next to the supermarket."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Léo",
+          "target": "Signora Carvalho, è pronta per la giornata di pulizia di sabato?",
+          "pt": "Ms. Carvalho, are you ready for the cleanup day on Saturday?"
+        },
+        {
+          "speaker": "Ms. Carvalho",
+          "target": "Sì. Chiederò ai miei vicini di fare i volontari con me.",
+          "pt": "Yes. I'll ask my neighbors to volunteer with me."
+        },
+        {
+          "speaker": "Léo",
+          "target": "Bene. Se avremo trenta volontari, puliremo il parco in due ore.",
+          "pt": "Good. If we have thirty volunteers, we'll clean the park in two hours."
+        },
+        {
+          "speaker": "Ms. Carvalho",
+          "target": "E cosa succederà ai rifiuti per terra nel parco?",
+          "pt": "And what will happen to the litter on the ground in the park?"
+        },
+        {
+          "speaker": "Léo",
+          "target": "Porteremo i sacchi all'isola ecologica accanto al supermercato.",
+          "pt": "We'll take the bags to the drop-off point next to the supermarket."
+        },
+        {
+          "speaker": "Ms. Carvalho",
+          "target": "Bene. Vogliamo anche sensibilizzare i vicini sulla raccolta differenziata.",
+          "pt": "Good. We also want to raise awareness among neighbors about recycling."
+        },
+        {
+          "speaker": "Léo",
+          "target": "Sì. Se condividiamo un volantino a scuola, più famiglie si faranno coinvolgere.",
+          "pt": "Yes. If we share a flyer at school, more families will get involved."
+        },
+        {
+          "speaker": "Ms. Carvalho",
+          "target": "Chiederò anche alle persone di andare insieme in macchina al parco.",
+          "pt": "I'll also ask people to carpool to the park."
+        },
+        {
+          "speaker": "Léo",
+          "target": "Perfetto. Se tutti aiutano, il parco sarà pulito prima di pranzo.",
+          "pt": "Perfect. If everyone helps, the park will be clean before lunch."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Sabato la giornata di pulizia comincerà alle nove al parco. Se avremo trenta volontari, puliremo il parco in due ore. I sacchi andranno all'isola ecologica accanto al supermercato e il parco sarà pulito prima di pranzo.",
+      "prompt": "What will happen if there are thirty volunteers?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The park will be clean in two hours."
+        },
+        {
+          "id": "b",
+          "text": "The cleanup starts at noon."
+        },
+        {
+          "id": "c",
+          "text": "The bags stay at the school."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen for the sentence that starts with “Se avremo trenta volontari”.",
+      "explain": "“Se avremo trenta volontari, puliremo il parco in due ore” gives the result."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Complete: “Se sensibilizziamo i vicini a scuola, più famiglie ___ farsi coinvolgere.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "si farà"
+        },
+        {
+          "id": "b",
+          "text": "si facevano"
+        },
+        {
+          "id": "c",
+          "text": "si faranno"
+        }
+      ],
+      "answerId": "c",
+      "hint": "The subject “più famiglie” is plural and the sentence is about the future.",
+      "explain": "“Si faranno” is the future of “farsi” in the third person plural; “si farà” is singular and “si facevano” is past."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Which action helps bring fewer cars to the park?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sensibilizzare i vicini a scuola."
+        },
+        {
+          "id": "b",
+          "text": "Andare insieme in macchina al parco."
+        },
+        {
+          "id": "c",
+          "text": "Portare i sacchi all'isola ecologica."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Think about how to share the ride with other people.",
+      "explain": "“Andare insieme in macchina al parco” means to carpool, which reduces the number of cars; the other actions don't talk about transportation."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "We'll take the bags to the drop-off point.",
+      "tokens": [
+        "ecologica",
+        "i",
+        "porteremo",
+        "all'isola",
+        "sacchi"
+      ],
+      "answers": [
+        [
+          "porteremo",
+          "i",
+          "sacchi",
+          "all'isola",
+          "ecologica"
+        ]
+      ],
+      "hint": "Use the future of “portare” and put the place after the verb.",
+      "explain": "The order is “Porteremo i sacchi all'isola ecologica”."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "If thirty volunteers get involved, we'll clean the park in two hours.",
+      "tokens": [
+        "coinvolgere",
+        "il",
+        "se",
+        "due",
+        "puliremo",
+        "volontari",
+        "fanno",
+        "parco",
+        "trenta",
+        "in",
+        "si",
+        "ore"
+      ],
+      "answers": [
+        [
+          "se",
+          "trenta",
+          "volontari",
+          "si",
+          "fanno",
+          "coinvolgere",
+          "puliremo",
+          "il",
+          "parco",
+          "in",
+          "due",
+          "ore"
+        ],
+        [
+          "puliremo",
+          "il",
+          "parco",
+          "in",
+          "due",
+          "ore",
+          "se",
+          "trenta",
+          "volontari",
+          "si",
+          "fanno",
+          "coinvolgere"
+        ]
+      ],
+      "hint": "Use “se” + present for the condition and the future for the result.",
+      "explain": "The order is “Se trenta volontari si fanno coinvolgere, puliremo il parco in due ore”, or with the condition at the end."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Say that if we raise awareness among people, more people will get involved. Use “se”, “sensibilizzare” and the future.",
+      "accepted": [
+        "Se sensibilizziamo le persone, più gente si farà coinvolgere.",
+        "Se sensibilizziamo le persone, più persone si faranno coinvolgere.",
+        "Se sensibilizziamo i vicini, più gente si farà coinvolgere.",
+        "Se sensibilizziamo i vicini, più persone si faranno coinvolgere.",
+        "Se sensibilizziamo la gente, più gente si farà coinvolgere.",
+        "Se sensibilizziamo la gente, più persone si faranno coinvolgere.",
+        "Più gente si farà coinvolgere se sensibilizziamo le persone.",
+        "Più persone si faranno coinvolgere se sensibilizziamo le persone.",
+        "Più gente si farà coinvolgere se sensibilizziamo i vicini.",
+        "Più persone si faranno coinvolgere se sensibilizziamo i vicini.",
+        "Più gente si farà coinvolgere se sensibilizziamo la gente.",
+        "Più persone si faranno coinvolgere se sensibilizziamo la gente.",
+        "Se sensibilizziamo le persone, più gente parteciperà.",
+        "Se sensibilizziamo le persone, più persone parteciperanno.",
+        "Più gente parteciperà se sensibilizziamo le persone.",
+        "Più persone parteciperanno se sensibilizziamo le persone.",
+        "Se sensibilizzeremo le persone, più gente si farà coinvolgere.",
+        "Se sensibilizzeremo le persone, più persone si faranno coinvolgere.",
+        "Più gente si farà coinvolgere se sensibilizzeremo le persone.",
+        "Più persone si faranno coinvolgere se sensibilizzeremo le persone.",
+        "Se sensibilizziamo le persone, sempre più gente si farà coinvolgere.",
+        "Se sensibilizziamo le persone, sempre più persone si faranno coinvolgere."
+      ],
+      "hint": "Use “se” + present for the condition and the future for the result.",
+      "explain": "“Se sensibilizziamo le persone, più gente si farà coinvolgere” uses the real condition and the future of “farsi coinvolgere”."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "Say that the volunteers will take the bags to the drop-off point.",
+      "accepted": [
+        "I volontari porteranno i sacchi all'isola ecologica.",
+        "I volontari porteranno i sacchi all'isola ecologica per la raccolta differenziata.",
+        "I volontari porteranno i sacchi all'isola ecologica del quartiere.",
+        "I volontari porteranno i sacchi al centro di raccolta.",
+        "I volontari porteranno i sacchi al centro di raccolta differenziata.",
+        "I volontari consegneranno i sacchi all'isola ecologica.",
+        "I volontari consegneranno i sacchi al centro di raccolta.",
+        "I volontari consegneranno i sacchi al centro di raccolta differenziata."
+      ],
+      "hint": "Use the future of “portare” and mention the bags and the place.",
+      "explain": "“I volontari porteranno i sacchi all'isola ecologica” says what the volunteers will do."
+    },
+    {
+      "id": "s09",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "rifiuti per terra",
+          "pt": "litter on the ground"
+        },
+        {
+          "target": "volontario",
+          "pt": "volunteer"
+        },
+        {
+          "target": "diminuire",
+          "pt": "to decrease, to reduce"
+        },
+        {
+          "target": "sensibilizzare",
+          "pt": "to raise awareness"
+        },
+        {
+          "target": "giornata di pulizia",
+          "pt": "community cleanup day"
+        }
+      ],
+      "hint": "Match each neighborhood and environment term to its meaning.",
+      "explain": "These terms appear when proposing actions and predicting effects in the neighborhood."
+    },
+    {
+      "id": "s10",
+      "type": "speak",
+      "target": "Se sensibilizziamo i vicini a scuola, più famiglie si faranno coinvolgere nella giornata di pulizia. Potremmo anche chiedere alle persone di andare insieme in macchina al parco.",
+      "pt": "If we raise awareness among neighbors at school, more families will get involved in the cleanup day. We could also ask people to carpool to the park.",
+      "hint": "Explain how to bring in more people and propose another action for the park.",
+      "explain": "You reuse “sensibilizzare”, “farsi coinvolgere”, “giornata di pulizia” and “andare insieme in macchina” and use “potremmo” for a possibility."
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Review: proposing and predicting",
+      "body": "For a real condition, use “se” + present and, in the result, the future (“puliremo”, “si faranno coinvolgere”) or “potrebbe/potremmo” + infinitive for possibility (“potrebbe piovere”). Key terms: “giornata di pulizia”, “isola ecologica”, “sensibilizzare”, “farsi coinvolgere”."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Cleanup sounds",
+      "body": "In “raccolta” and “sacchi” the double consonant is held: rac-COL-ta, SAC-chi. In “volontario” the stress falls on “TA”: vo-lon-TA-rio. In “ecologica”, “gi” sounds like the “j” in “jam”: e-co-LÒ-gi-ca. And “gli” in “sugli alberi” sounds like the “lli” in “million”."
+    }
+  ]
+}

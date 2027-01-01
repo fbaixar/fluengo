@@ -95,8 +95,11 @@ suspend fun Api.ranking(language: String, week: String) = read(
 fun communityLanguage(course: String?): String = when (course) {
     "es-CO", "es-en" -> "es"
     "pt-BR", "pt-en" -> "pt"
+    "it", "it-es", "it-en" -> "it"
     else -> "en"
 }
+
+fun isItalianCourse(course: String?): Boolean = course == "it" || course == "it-es" || course == "it-en"
 
 /** Bandeira em emoji a partir de duas letras maiúsculas (ISO 3166-1). */
 fun flag(country: String?): String {

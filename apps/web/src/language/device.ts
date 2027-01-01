@@ -5,10 +5,20 @@ export const languageStorageKey = 'fluengo.language';
 
 /** Guardado no aparelho só enquanto o servidor disser que o inglês está ligado. */
 export const englishStorageKey = 'fluengo.english';
+/** Guardado no aparelho só enquanto o servidor disser que o italiano está ligado. */
+export const italianStorageKey = 'fluengo.italian';
 
 export function englishEnabled(): boolean {
   try {
     return deviceStorage()?.getItem(englishStorageKey) === '1';
+  } catch {
+    return false;
+  }
+}
+
+export function italianEnabled(): boolean {
+  try {
+    return deviceStorage()?.getItem(italianStorageKey) === '1';
   } catch {
     return false;
   }
@@ -20,6 +30,15 @@ function writeEnglish(on: boolean): void {
     else deviceStorage()?.removeItem(englishStorageKey);
   } catch {
     // Sem armazenamento, o inglês fica escondido.
+  }
+}
+
+function writeItalian(on: boolean): void {
+  try {
+    if (on) deviceStorage()?.setItem(italianStorageKey, '1');
+    else deviceStorage()?.removeItem(italianStorageKey);
+  } catch {
+    // Sem armazenamento, o italiano fica escondido.
   }
 }
 
@@ -63,8 +82,13 @@ export function writeStoredLanguage(locale: LearnerLocale): void {
 export async function detectLanguage(): Promise<LearnerLocale | null> {
   try {
     const response = await fetch('/api/locale');
-    const body = (await response.json()) as { locale?: unknown; englishEnabled?: unknown };
+    const body = (await response.json()) as {
+      locale?: unknown;
+      englishEnabled?: unknown;
+      italianEnabled?: unknown;
+    };
     writeEnglish(body.englishEnabled === true);
+    writeItalian(body.italianEnabled === true);
     return isLearnerLocale(body.locale) ? body.locale : null;
   } catch {
     return null;

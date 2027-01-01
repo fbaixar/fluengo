@@ -121,6 +121,7 @@ private fun badgeTitle(kind: String) = when (kind) {
 private fun languageLabel(code: String): String = when (code) {
     "es" -> stringResource(R.string.community_language_es)
     "pt" -> stringResource(R.string.community_language_pt)
+    "it" -> stringResource(R.string.community_language_it)
     else -> stringResource(R.string.community_language_en)
 }
 
@@ -438,15 +439,17 @@ fun RankingScreen(
     notice: String?,
     error: String?,
     actions: RankingActions,
+    italianEnabled: Boolean = false,
 ) {
     val scheme = MaterialTheme.colorScheme
     val locale = LocalConfiguration.current.locales[0]
     val languageText = languageLabel(ranking.language)
-    val languages = listOf(
-        "en" to R.string.community_language_en,
-        "es" to R.string.community_language_es,
-        "pt" to R.string.community_language_pt,
-    )
+    val languages = buildList {
+        add("en" to R.string.community_language_en)
+        add("es" to R.string.community_language_es)
+        add("pt" to R.string.community_language_pt)
+        if (italianEnabled) add("it" to R.string.community_language_it)
+    }
     Page {
         LinkButton(stringResource(R.string.back), actions.back)
         Title(stringResource(R.string.community_ranking_title))
@@ -564,7 +567,11 @@ private fun RankingRoute(screens: Screens) {
         AccountGate(text, stringResource(R.string.community_gate_button), { screens.open("account") }, screens.back)
         return
     }
-    var language by rememberSaveable { mutableStateOf(communityLanguage(app.courseId)) }
+    var language by rememberSaveable {
+        mutableStateOf(
+            communityLanguage(app.courseId).let { if (it == "it" && !app.italianEnabled) "en" else it },
+        )
+    }
     var last by rememberSaveable { mutableStateOf(false) }
     var busy by remember { mutableStateOf(false) }
     var notice by remember { mutableStateOf<String?>(null) }
@@ -610,6 +617,7 @@ private fun RankingRoute(screens: Screens) {
                 join = { join() },
                 home = screens.home,
             ),
+            italianEnabled = app.italianEnabled,
         )
     }
 }

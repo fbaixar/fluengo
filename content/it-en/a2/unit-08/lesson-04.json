@@ -1,0 +1,355 @@
+{
+  "id": "it-en-a2-u08-l04",
+  "unitId": "it-en-a2-u08",
+  "order": 4,
+  "title": "Review: the notice changed",
+  "goal": "Understand a notice with a new deadline, ask for clarification, and confirm submission, reviewing changes of plans and comparisons.",
+  "minutes": 7,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "it-en-a2-u08-l04-avviso",
+      "target": "avviso",
+      "pt": "notice, announcement",
+      "example": "C'è un avviso sulla porta dell'aula.",
+      "examplePt": "There's a notice on the classroom door."
+    },
+    {
+      "id": "it-en-a2-u08-l04-scadenza",
+      "target": "scadenza",
+      "pt": "deadline",
+      "example": "La scadenza è venerdì a mezzogiorno.",
+      "examplePt": "The deadline is Friday at noon."
+    },
+    {
+      "id": "it-en-a2-u08-l04-elaborato",
+      "target": "elaborato",
+      "pt": "paper, assignment (for a course)",
+      "example": "L'elaborato è di dieci pagine.",
+      "examplePt": "The paper is ten pages long."
+    },
+    {
+      "id": "it-en-a2-u08-l04-consegnare",
+      "target": "consegnare",
+      "pt": "to hand in, to submit (work)",
+      "example": "Devi consegnare l'elaborato entro lunedì.",
+      "examplePt": "You have to hand in the paper by Monday."
+    },
+    {
+      "id": "it-en-a2-u08-l04-proroga",
+      "target": "proroga",
+      "pt": "extension (of a deadline)",
+      "example": "Puoi chiedere una proroga prima della scadenza.",
+      "examplePt": "You can ask for an extension before the deadline."
+    },
+    {
+      "id": "it-en-a2-u08-l04-iscriversi",
+      "target": "iscriversi",
+      "pt": "to enroll, to sign up",
+      "example": "Devi iscriverti al corso entro lunedì.",
+      "examplePt": "You need to sign up for the course by Monday."
+    },
+    {
+      "id": "it-en-a2-u08-l04-istruzioni",
+      "target": "istruzioni",
+      "pt": "instructions",
+      "example": "Le istruzioni sono sul sito del corso.",
+      "examplePt": "The instructions are on the course website."
+    },
+    {
+      "id": "it-en-a2-u08-l04-chiarire",
+      "target": "chiarire",
+      "pt": "to clarify, to explain more clearly",
+      "example": "Potrebbe chiarire la scadenza?",
+      "examplePt": "Could you clarify the deadline?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Lara",
+          "target": "Professoressa Conti, ho letto l'avviso sul cambio di programma.",
+          "pt": "Professor Conti, I read the notice about the change of plans."
+        },
+        {
+          "speaker": "Professoressa Conti",
+          "target": "Bene. La verifica è stata spostata a lunedì alle dieci.",
+          "pt": "Good. The test has been moved to Monday at ten."
+        },
+        {
+          "speaker": "Lara",
+          "target": "Ho una lezione lunedì mattina. C'è un altro orario?",
+          "pt": "I have a class on Monday morning. Is there another time?"
+        },
+        {
+          "speaker": "Professoressa Conti",
+          "target": "Può fare la verifica martedì alle due. Le va bene?",
+          "pt": "You can take the test on Tuesday at two. Does that work for you?"
+        },
+        {
+          "speaker": "Lara",
+          "target": "Sì, martedì va bene. Cosa devo fare in anticipo?",
+          "pt": "Yes, Tuesday works for me. What do I need to do in advance?"
+        },
+        {
+          "speaker": "Professoressa Conti",
+          "target": "Legga le istruzioni sul sito e si iscriva entro venerdì.",
+          "pt": "Read the instructions on the website and sign up by Friday."
+        },
+        {
+          "speaker": "Lara",
+          "target": "Va bene. E quando va consegnato l'elaborato?",
+          "pt": "All right. And when does the paper have to be handed in?"
+        },
+        {
+          "speaker": "Professoressa Conti",
+          "target": "L'elaborato va consegnato mercoledì a mezzogiorno. Può consegnarlo online.",
+          "pt": "The paper has to be handed in on Wednesday at noon. You can submit it online."
+        },
+        {
+          "speaker": "Lara",
+          "target": "Perfetto. Grazie!",
+          "pt": "Perfect. Thank you!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Attenzione, studenti. C'è un cambio di programma. La verifica è stata spostata a lunedì alle dieci. Se non potete venire, mandate un messaggio entro venerdì e iscrivetevi alla verifica di martedì alle due. L'elaborato va consegnato mercoledì a mezzogiorno.",
+      "prompt": "What changed in the notice?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The test was moved to Monday at ten; anyone who can't make it should let her know by Friday and sign up for Tuesday at two; the paper is still due Wednesday at noon."
+        },
+        {
+          "id": "b",
+          "text": "The test was moved to Tuesday at two; anyone who can't make it should let her know by Friday; the paper was moved to Monday at noon."
+        },
+        {
+          "id": "c",
+          "text": "The test was moved to Monday at ten; anyone who can't make it should let her know by Wednesday; the paper is still due Tuesday at noon."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen for the new test time and the paper deadline.",
+      "explain": "“Spostata a lunedì alle dieci”, “mandate un messaggio entro venerdì” and “consegnato mercoledì a mezzogiorno”: moved to Monday at ten, send a message by Friday, and handed in Wednesday at noon."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "There are two courses: the morning one is cheaper; the evening one is closer to your job. You prefer the evening one. Which sentence justifies the choice?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Preferisco il corso del mattino perché è più economico."
+        },
+        {
+          "id": "b",
+          "text": "Il corso della sera è più economico del corso del mattino."
+        },
+        {
+          "id": "c",
+          "text": "Preferisco il corso della sera perché è più vicino al mio lavoro."
+        }
+      ],
+      "answerId": "c",
+      "hint": "The choice is the evening course and the reason is how close it is to work.",
+      "explain": "“Preferisco il corso della sera perché è più vicino al mio lavoro” justifies the choice with the comparative “più vicino”."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Which sentence is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La verifica è a lunedì alle dieci."
+        },
+        {
+          "id": "b",
+          "text": "La verifica è lunedì alle dieci."
+        },
+        {
+          "id": "c",
+          "text": "La verifica è in lunedì a dieci."
+        }
+      ],
+      "answerId": "b",
+      "hint": "In Italian, the day of the week comes with no preposition; the time uses “alle”.",
+      "explain": "“La verifica è lunedì alle dieci”: the day has no preposition and the time takes “alle”."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "The test was moved to Monday at ten.",
+      "tokens": [
+        "alle",
+        "spostata",
+        "verifica",
+        "a",
+        "stata",
+        "lunedì",
+        "è",
+        "la",
+        "dieci"
+      ],
+      "answers": [
+        [
+          "la",
+          "verifica",
+          "è",
+          "stata",
+          "spostata",
+          "a",
+          "lunedì",
+          "alle",
+          "dieci"
+        ]
+      ],
+      "hint": "Use “è stata spostata a” + day + “alle” + time.",
+      "explain": "The order is “La verifica è stata spostata a lunedì alle dieci”."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "Please send your questions in advance.",
+      "tokens": [
+        "le",
+        "domande",
+        "manda",
+        "in",
+        "anticipo",
+        "per",
+        "favore"
+      ],
+      "answers": [
+        [
+          "manda",
+          "le",
+          "domande",
+          "in",
+          "anticipo",
+          "per",
+          "favore"
+        ],
+        [
+          "per",
+          "favore",
+          "manda",
+          "le",
+          "domande",
+          "in",
+          "anticipo"
+        ],
+        [
+          "manda",
+          "per",
+          "favore",
+          "le",
+          "domande",
+          "in",
+          "anticipo"
+        ]
+      ],
+      "hint": "Use “in anticipo” at the end of the sentence.",
+      "explain": "The order is “Manda le domande in anticipo, per favore”; “per favore” can also come first."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "The paper has to be handed in on Wednesday at noon.",
+      "accepted": [
+        "L'elaborato va consegnato mercoledì a mezzogiorno.",
+        "L'elaborato va consegnato entro mercoledì a mezzogiorno.",
+        "L'elaborato va consegnato mercoledì entro mezzogiorno.",
+        "L'elaborato va consegnato per mercoledì a mezzogiorno.",
+        "L'elaborato deve essere consegnato mercoledì a mezzogiorno.",
+        "L'elaborato deve essere consegnato entro mercoledì a mezzogiorno.",
+        "L'elaborato deve essere consegnato mercoledì entro mezzogiorno.",
+        "L'elaborato deve essere consegnato per mercoledì a mezzogiorno.",
+        "Bisogna consegnare l'elaborato mercoledì a mezzogiorno.",
+        "Devi consegnare l'elaborato mercoledì a mezzogiorno.",
+        "Si deve consegnare l'elaborato mercoledì a mezzogiorno."
+      ],
+      "hint": "Use “va consegnato” and the full date with day and time.",
+      "explain": "“L'elaborato va consegnato mercoledì a mezzogiorno” gives the submission date."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "You need to sign up by Friday.",
+      "accepted": [
+        "Devi iscriverti entro venerdì.",
+        "Ti devi iscrivere entro venerdì.",
+        "Devi iscriverti per venerdì.",
+        "Ti devi iscrivere per venerdì.",
+        "Bisogna iscriversi entro venerdì.",
+        "Bisogna iscriversi per venerdì.",
+        "Si deve iscrivere entro venerdì.",
+        "Si deve iscrivere per venerdì.",
+        "Devi iscriverti al corso entro venerdì.",
+        "Ti devi iscrivere al corso entro venerdì.",
+        "Devi iscriverti al corso per venerdì.",
+        "Ti devi iscrivere al corso per venerdì.",
+        "Bisogna iscriversi al corso per venerdì."
+      ],
+      "hint": "Use the verb for signing up and “entro” with the day.",
+      "explain": "“Devi iscriverti entro venerdì” uses “entro” for the deadline."
+    },
+    {
+      "id": "s09",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "avviso",
+          "pt": "notice"
+        },
+        {
+          "target": "scadenza",
+          "pt": "deadline"
+        },
+        {
+          "target": "consegnare",
+          "pt": "hand in"
+        },
+        {
+          "target": "iscriversi",
+          "pt": "sign up"
+        },
+        {
+          "target": "chiarire",
+          "pt": "clarify"
+        }
+      ],
+      "hint": "Match each word to its meaning in the notice.",
+      "explain": "These words come up when you understand a notice and ask for clarification."
+    },
+    {
+      "id": "s10",
+      "type": "speak",
+      "target": "C'è un cambio di programma. La verifica è stata spostata a lunedì alle dieci. Potrebbe chiarire la data di consegna dell'elaborato?",
+      "pt": "There's a change of plans. The test has been moved to Monday at ten. Could you clarify the due date for the paper?",
+      "hint": "State the change and make the request for clarification politely.",
+      "explain": "You announce the change and ask for clarification about the deadline."
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Understanding the notice and asking questions",
+      "body": "Look in the notice for the deadline (“La scadenza è venerdì”), what to hand in (“L'elaborato va consegnato”), and what to do beforehand (“Iscriviti entro lunedì”). If something isn't clear, ask: “Potrebbe chiarire la data di consegna?” or “Vuol dire che la verifica è lunedì?”."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Grades and make-up exams in Italy",
+      "body": "In Italian high schools, grades go from 0 to 10, and 6 is the passing grade; below that, a student can take a “recupero”. At university, exams go from 0 to 30, and the professor meets students during “ricevimento studenti”."
+    }
+  ]
+}

@@ -1,0 +1,340 @@
+{
+  "id": "it-es-a2-u09-l04",
+  "unitId": "it-es-a2-u09",
+  "order": 4,
+  "title": "Repaso: el plan del sábado",
+  "goal": "Comparar planes de ocio y rechazar una invitación con amabilidad, repasando cambios de planes y comparación.",
+  "minutes": 7,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "it-es-a2-u09-l01-programmi",
+      "target": "programmi",
+      "pt": "planes, programas (agenda)",
+      "example": "Avete programmi per sabato?",
+      "examplePt": "¿Tienen planes para el sábado?"
+    },
+    {
+      "id": "it-es-a2-u09-l01-fare-un-giro",
+      "target": "fare un giro",
+      "pt": "dar una vuelta, salir",
+      "example": "Ti va di fare un giro al parco?",
+      "examplePt": "¿Quieres dar una vuelta por el parque?"
+    },
+    {
+      "id": "it-es-a2-u09-l01-concerto",
+      "target": "concerto",
+      "pt": "concierto, show",
+      "example": "C'è un concerto al parco sabato alle sei.",
+      "examplePt": "Hay un concierto en el parque el sábado a las seis."
+    },
+    {
+      "id": "it-es-a2-u09-l01-affollato",
+      "target": "affollato",
+      "pt": "lleno, abarrotado",
+      "example": "Il centro è affollato il sabato pomeriggio.",
+      "examplePt": "El centro se llena el sábado en la tarde."
+    },
+    {
+      "id": "it-es-a2-u09-l02-tutto-esaurito",
+      "target": "tutto esaurito",
+      "pt": "agotado (sin entradas)",
+      "example": "Il concerto è tutto esaurito.",
+      "examplePt": "El concierto está agotado."
+    },
+    {
+      "id": "it-es-a2-u09-l02-prenotare-un-tavolo",
+      "target": "prenotare un tavolo",
+      "pt": "reservar una mesa",
+      "example": "Dobbiamo prenotare un tavolo per cena.",
+      "examplePt": "Tenemos que reservar una mesa para la cena."
+    },
+    {
+      "id": "it-es-a2-u09-l03-restare-a-casa",
+      "target": "restare a casa",
+      "pt": "quedarse en casa",
+      "example": "Venerdì preferisco restare a casa.",
+      "examplePt": "El viernes prefiero quedarme en casa."
+    },
+    {
+      "id": "it-es-a2-u09-l03-mi-piacerebbe-ma",
+      "target": "mi piacerebbe, ma...",
+      "pt": "me encantaría, pero...",
+      "example": "Mi piacerebbe, ma sono occupato sabato.",
+      "examplePt": "Me encantaría, pero estoy ocupado el sábado."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Marta",
+          "target": "Enrico, c'è un cambio di programma per sabato.",
+          "pt": "Enrico, hay un cambio de planes para el sábado."
+        },
+        {
+          "speaker": "Enrico",
+          "target": "Cos'è successo?",
+          "pt": "¿Qué pasó?"
+        },
+        {
+          "speaker": "Marta",
+          "target": "Il concerto al parco è spostato a domenica alle cinque.",
+          "pt": "El concierto en el parque se pasó al domingo a las cinco."
+        },
+        {
+          "speaker": "Enrico",
+          "target": "Va bene. E cosa possiamo fare sabato?",
+          "pt": "Está bien. ¿Y qué podemos hacer el sábado?"
+        },
+        {
+          "speaker": "Marta",
+          "target": "C'è un evento gratuito al museo alle sei, ma è più affollato del concerto.",
+          "pt": "Hay un evento gratis en el museo a las seis, pero está más lleno que el concierto."
+        },
+        {
+          "speaker": "Enrico",
+          "target": "Preferisco il concerto perché è all'aperto e rilassante. Sabato facciamo una passeggiata al parco e restiamo a casa la sera.",
+          "pt": "Prefiero el concierto porque es al aire libre y relajante. El sábado damos un paseo por el parque y nos quedamos en casa en la noche."
+        },
+        {
+          "speaker": "Marta",
+          "target": "Buona idea. Il parco è tranquillo sabato mattina.",
+          "pt": "Buena idea. El parque está tranquilo el sábado en la mañana."
+        },
+        {
+          "speaker": "Enrico",
+          "target": "Perfetto. Ci incontriamo alle dieci all'ingresso del parco.",
+          "pt": "Perfecto. Nos encontramos a las diez en la entrada del parque."
+        },
+        {
+          "speaker": "Marta",
+          "target": "A sabato!",
+          "pt": "¡Hasta el sábado!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Ciao, Enrico, sono Marta. C'è un cambio di programma. Il concerto al parco è spostato a domenica alle cinque. Sabato c'è un evento gratuito al museo alle sei, ma è più affollato del parco. Preferisco fare una passeggiata al parco alle dieci e restare a casa la sera. Fammi sapere entro venerdì.",
+      "prompt": "¿Qué cambió y cuál es el plan para el sábado?",
+      "options": [
+        {
+          "id": "a",
+          "text": "El concierto se pasó al sábado a las cinco; el sábado van al museo a las diez y se quedan en casa en la noche."
+        },
+        {
+          "id": "b",
+          "text": "El concierto se pasó al domingo a las cinco; el sábado van a dar un paseo por el parque a las diez y se quedan en casa en la noche."
+        },
+        {
+          "id": "c",
+          "text": "El concierto se pasó al domingo a las diez; el sábado van a dar un paseo por el parque a las cinco y se quedan en casa."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Escucha el nuevo día y la hora del concierto, luego el plan del sábado.",
+      "explain": "«Spostato a domenica alle cinque», «fare una passeggiata al parco alle dieci» y «restare a casa la sera»."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Tienes dos opciones para el sábado: el concierto es más caro; el museo es más barato, pero se llena más. Prefieres el concierto. ¿Qué frase justifica la elección?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Preferisco il concerto perché il museo è più affollato."
+        },
+        {
+          "id": "b",
+          "text": "Preferisco il museo perché è più economico."
+        },
+        {
+          "id": "c",
+          "text": "Il concerto è più economico del museo."
+        }
+      ],
+      "answerId": "a",
+      "hint": "La elección es el concierto y el motivo es que el museo se llena más.",
+      "explain": "«Preferisco il concerto perché il museo è più affollato» elige el concierto y lo justifica con el comparativo."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Completa el aviso: «Il concerto è spostato ___ domenica ___ cinque.»",
+      "options": [
+        {
+          "id": "a",
+          "text": "in / a"
+        },
+        {
+          "id": "b",
+          "text": "di / alle"
+        },
+        {
+          "id": "c",
+          "text": "a / alle"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Usa «a» para el nuevo día y «alle» para la hora.",
+      "explain": "«Spostato a domenica alle cinque»: «a» indica el día y «alle cinque» es a las cinco."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "El concierto en el parque se pasó al domingo a las cinco.",
+      "tokens": [
+        "cinque",
+        "spostato",
+        "parco",
+        "il",
+        "a",
+        "domenica",
+        "è",
+        "concerto",
+        "al",
+        "alle"
+      ],
+      "answers": [
+        [
+          "il",
+          "concerto",
+          "al",
+          "parco",
+          "è",
+          "spostato",
+          "a",
+          "domenica",
+          "alle",
+          "cinque"
+        ]
+      ],
+      "hint": "Usa «è spostato a» + día + «alle» + hora.",
+      "explain": "El orden es «Il concerto al parco è spostato a domenica alle cinque»."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "Me encantaría, pero no me gustan los lugares llenos.",
+      "tokens": [
+        "il",
+        "affollati",
+        "ma",
+        "genere",
+        "mi",
+        "non",
+        "posti",
+        "piacerebbe",
+        "sono",
+        "mio",
+        "i"
+      ],
+      "answers": [
+        [
+          "mi",
+          "piacerebbe",
+          "ma",
+          "i",
+          "posti",
+          "affollati",
+          "non",
+          "sono",
+          "il",
+          "mio",
+          "genere"
+        ]
+      ],
+      "hint": "Empieza con «mi piacerebbe, ma» y usa «non sono il mio genere».",
+      "explain": "El orden es «Mi piacerebbe, ma i posti affollati non sono il mio genere»."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Prefiero quedarme en casa el sábado en la noche.",
+      "accepted": [
+        "Preferisco restare a casa sabato sera.",
+        "Preferisco restare a casa il sabato sera.",
+        "Preferisco restare a casa sabato notte.",
+        "Preferisco stare a casa sabato sera.",
+        "Preferisco stare a casa il sabato sera.",
+        "Preferisco stare a casa sabato notte.",
+        "Preferisco rimanere a casa sabato sera.",
+        "Preferisco rimanere a casa il sabato sera.",
+        "Preferisco rimanere a casa sabato notte.",
+        "Sabato sera preferisco restare a casa.",
+        "Sabato sera preferisco stare a casa.",
+        "Sabato sera preferisco rimanere a casa."
+      ],
+      "hint": "Usa «preferisco» + «restare a casa» con el día y el momento.",
+      "explain": "«Preferisco restare a casa sabato sera» dice que prefieres quedarte en casa."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "El concierto está agotado.",
+      "accepted": [
+        "Il concerto è tutto esaurito.",
+        "Il concerto è esaurito.",
+        "Il concerto ha fatto il tutto esaurito.",
+        "Lo spettacolo è tutto esaurito.",
+        "Lo spettacolo ha fatto il tutto esaurito."
+      ],
+      "hint": "Usa la palabra para concierto y la expresión «tutto esaurito».",
+      "explain": "«Il concerto è tutto esaurito» dice que ya no hay entradas."
+    },
+    {
+      "id": "s09",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "fare un giro",
+          "pt": "dar una vuelta, salir"
+        },
+        {
+          "target": "tutto esaurito",
+          "pt": "agotado (sin entradas)"
+        },
+        {
+          "target": "vedersi",
+          "pt": "verse, encontrarse"
+        },
+        {
+          "target": "restare a casa",
+          "pt": "quedarse en casa"
+        },
+        {
+          "target": "mi piacerebbe, ma...",
+          "pt": "me encantaría, pero..."
+        }
+      ],
+      "hint": "Une cada expresión con su sentido en la invitación.",
+      "explain": "Estas expresiones aparecen al comparar planes y rechazar con amabilidad."
+    },
+    {
+      "id": "s10",
+      "type": "speak",
+      "target": "Il concerto è spostato a domenica alle cinque. Mi piacerebbe andare, ma i posti affollati non sono il mio genere.",
+      "pt": "El concierto se pasó al domingo a las cinco. Me encantaría ir, pero los lugares llenos no son mi estilo.",
+      "hint": "Di el cambio de fecha y rechaza con amabilidad.",
+      "explain": "Informas el nuevo horario y rechazas la invitación con amabilidad."
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Comparar planes y rechazar",
+      "body": "Para comparar planes, usa «più affollato di», «più economico» y «preferisco… perché…». Para rechazar con amabilidad, di «Mi piacerebbe, ma…», da un motivo corto y propón otra fecha: «Magari la settimana prossima?». Para aceptar, «Conta su di me!»."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Museos, paseo y aperitivo",
+      "body": "En Italia, muchos museos estatales son gratis el primer domingo del mes. En el tiempo libre, a los italianos les gusta la «passeggiata» al caer la tarde, el «aperitivo» antes de la cena y quedar para un café en la plaza. Rechazar con «magari la settimana prossima» es amable."
+    }
+  ]
+}

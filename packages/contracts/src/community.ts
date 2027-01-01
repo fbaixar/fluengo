@@ -10,7 +10,7 @@ const noNul = (value: string) => !value.includes('\0');
 const storedId = text.max(80).refine(noNul);
 
 /** Idioma que se aprende: junta os cursos de públicos diferentes (`en` e `en-es` são inglês). */
-export const communityLanguageSchema = z.enum(['en', 'es', 'pt']);
+export const communityLanguageSchema = z.enum(['en', 'es', 'pt', 'it']);
 
 /** `FL-` e seis caracteres sem 0/O nem 1/I/L. Aleatório, único e para sempre da conta. */
 export const publicIdSchema = z.string().regex(/^FL-[2-9A-HJKMNP-Z]{6}$/);

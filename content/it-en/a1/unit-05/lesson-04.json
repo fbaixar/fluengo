@@ -1,0 +1,235 @@
+{
+  "id": "it-en-a1-u05-l04",
+  "unitId": "it-en-a1-u05",
+  "order": 4,
+  "title": "Review: plans for two",
+  "goal": "Make plans together for the weekend.",
+  "minutes": 5,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "it-en-a1-u05-l01-so",
+      "target": "so",
+      "pt": "I know how to; I can",
+      "example": "So cucinare.",
+      "examplePt": "I know how to cook."
+    },
+    {
+      "id": "it-en-a1-u05-l01-molto-bene",
+      "target": "molto bene",
+      "pt": "very well",
+      "example": "Mio fratello cucina molto bene.",
+      "examplePt": "My brother cooks very well."
+    },
+    {
+      "id": "it-en-a1-u05-l02-in-questo-momento",
+      "target": "in questo momento",
+      "pt": "right now, at the moment",
+      "example": "Sono al supermercato in questo momento.",
+      "examplePt": "I'm at the supermarket right now."
+    },
+    {
+      "id": "it-en-a1-u05-l02-cosa-stai-facendo",
+      "target": "cosa stai facendo?",
+      "pt": "what are you doing?",
+      "example": "Ciao, Leo! Cosa stai facendo?",
+      "examplePt": "Hi, Leo! What are you doing?"
+    },
+    {
+      "id": "it-en-a1-u05-l03-andiamo-al-cinema",
+      "target": "andiamo al cinema",
+      "pt": "let's go to the movies",
+      "example": "Andiamo al cinema sabato!",
+      "examplePt": "Let's go to the movies on Saturday!"
+    },
+    {
+      "id": "it-en-a1-u05-l03-ti-va-di",
+      "target": "ti va di…?",
+      "pt": "do you feel like…? (invitation to do something)",
+      "example": "Ti va di andare al cinema?",
+      "examplePt": "Do you feel like going to the movies?"
+    },
+    {
+      "id": "it-en-a1-u05-l03-va-bene",
+      "target": "va bene",
+      "pt": "sounds good, okay",
+      "example": "Alle sette? Va bene!",
+      "examplePt": "At seven? Sounds good!"
+    },
+    {
+      "id": "it-en-a1-u05-l03-sono-occupato",
+      "target": "sono occupato",
+      "pt": "I'm busy (masculine); occupata (feminine)",
+      "example": "Sono occupato sabato.",
+      "examplePt": "I'm busy on Saturday."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Elena",
+          "target": "Ciao, Paolo! Cosa stai facendo?",
+          "pt": "Hi, Paolo! What are you doing?"
+        },
+        {
+          "speaker": "Paolo",
+          "target": "Sto leggendo. E tu?",
+          "pt": "I'm reading. And you?"
+        },
+        {
+          "speaker": "Elena",
+          "target": "Sto guardando la TV. Ti va di andare al cinema sabato?",
+          "pt": "I'm watching TV. Do you feel like going to the movies on Saturday?"
+        },
+        {
+          "speaker": "Paolo",
+          "target": "Mi dispiace, non posso. Lavoro sabato. Andiamo a pranzo domenica! So cucinare.",
+          "pt": "I'm sorry, I can't. I work on Saturday. Let's have lunch on Sunday! I know how to cook."
+        },
+        {
+          "speaker": "Elena",
+          "target": "Va bene! A che ora?",
+          "pt": "Sounds good! What time?"
+        },
+        {
+          "speaker": "Paolo",
+          "target": "All'una.",
+          "pt": "At one."
+        },
+        {
+          "speaker": "Elena",
+          "target": "Perfetto! Ci vediamo domenica.",
+          "pt": "Great! See you on Sunday."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Mia sorella sa cucinare molto bene.",
+      "prompt": "What did you hear?",
+      "options": [
+        { "id": "a", "text": "My sister is cooking right now." },
+        { "id": "b", "text": "My sister can drive very well." },
+        { "id": "c", "text": "My sister knows how to cook very well." }
+      ],
+      "answerId": "c",
+      "hint": "Listen to the action and to the end of the sentence.",
+      "explain": "“Sa cucinare” means knows how to cook, and “molto bene” means very well."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Complete: “Mio marito lavora ogni giorno. In questo momento ___ la TV a casa.”",
+      "options": [
+        { "id": "a", "text": "sta guardando" },
+        { "id": "b", "text": "guarda" },
+        { "id": "c", "text": "guardando" }
+      ],
+      "answerId": "a",
+      "hint": "Compare the two moments: one is routine, and the other is not.",
+      "explain": "“In questo momento” calls for stare + the gerund: “sta guardando”."
+    },
+    {
+      "id": "s04",
+      "type": "order",
+      "pt": "Do you feel like swimming on Sunday?",
+      "tokens": ["domenica", "nuotare", "di", "ti", "va"],
+      "answers": [
+        ["ti", "va", "di", "nuotare", "domenica"],
+        ["domenica", "ti", "va", "di", "nuotare"]
+      ],
+      "hint": "It's an invitation to do something. Think about what comes before the verb.",
+      "explain": "“Ti va di” invites someone, and “domenica” takes no preposition."
+    },
+    {
+      "id": "s05",
+      "type": "choose",
+      "prompt": "A friend writes “Andiamo a pranzo domenica!” You are free and love the invitation. What do you answer?",
+      "options": [
+        { "id": "a", "text": "Mi dispiace, sono occupato." },
+        { "id": "b", "text": "Va bene!" },
+        { "id": "c", "text": "No, grazie." }
+      ],
+      "answerId": "b",
+      "hint": "You want to say yes to the invitation.",
+      "explain": "“Va bene!” accepts the invitation. The other two turn it down."
+    },
+    {
+      "id": "s06",
+      "type": "type",
+      "pt": "What are you doing? I'm cooking.",
+      "accepted": [
+        "Cosa stai facendo? Sto cucinando.",
+        "Che cosa stai facendo? Sto cucinando.",
+        "Che stai facendo? Sto cucinando.",
+        "Cosa stai facendo? Io sto cucinando.",
+        "Che cosa stai facendo? Io sto cucinando.",
+        "Che stai facendo? Io sto cucinando."
+      ],
+      "hint": "The question and the answer are about right now. Both use stare + the gerund.",
+      "explain": "“Stai facendo” becomes “sto cucinando” in the answer."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Routine or right now?",
+      "body": "“Cucino ogni giorno” talks about routine. “Sto cucinando in questo momento” talks about what is happening right now. Words like “ogni giorno” and “in questo momento” help you choose between the simple present and stare + the gerund."
+    },
+    {
+      "id": "s08",
+      "type": "match",
+      "pairs": [
+        { "target": "cucino ogni giorno", "pt": "I cook every day" },
+        { "target": "sto cucinando", "pt": "I'm cooking" },
+        { "target": "so cucinare", "pt": "I know how to cook" },
+        { "target": "non so cucinare", "pt": "I don't know how to cook" },
+        { "target": "andiamo a cucinare", "pt": "let's go cook" }
+      ],
+      "hint": "The verb is always the same. Look at what comes before or after it.",
+      "explain": "The words around “cucinare” show whether it is a routine, an action happening now, a skill, or an invitation."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Mi dispiace, sono occupata domenica.",
+      "prompt": "What did the person say?",
+      "options": [
+        { "id": "a", "text": "I'm sorry, I'm busy on Saturday." },
+        { "id": "b", "text": "I'm sorry, I'm busy on Sunday." },
+        { "id": "c", "text": "I'm sorry, I work on Sunday." }
+      ],
+      "answerId": "b",
+      "hint": "Listen to the reason and then to the day.",
+      "explain": "“Sono occupata” means I'm busy (woman speaking), and “domenica” means on Sunday."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "My husband doesn't know how to play the guitar.",
+      "tokens": ["chitarra", "sa", "marito", "non", "la", "mio", "suonare"],
+      "answers": [["mio", "marito", "non", "sa", "suonare", "la", "chitarra"]],
+      "hint": "Say who the person is before saying what they don't know how to do.",
+      "explain": "“Non” comes before “sa”, and “suonare la chitarra” means to play the guitar."
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "The Italian aperitivo",
+      "body": "In Italy, the aperitivo is a late-afternoon get-together before dinner: a drink and small snacks at a bar, usually with friends. “Ti va un aperitivo?” is a common invitation, and dinner comes later, later in the evening."
+    },
+    {
+      "id": "s12",
+      "type": "speak",
+      "target": "Non posso sabato. Andiamo domenica!",
+      "pt": "I can't on Saturday. Let's go on Sunday!",
+      "hint": "Say “sabato” and “domenica” with no preposition before them, and pause between the sentences.",
+      "explain": "You turn down one day and suggest another right away."
+    }
+  ]
+}

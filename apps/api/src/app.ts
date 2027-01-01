@@ -195,7 +195,11 @@ export function buildApp(options: AppOptions) {
   app.get(apiRoutes.health.path, async () => ({ status: 'ok' }));
   app.get('/locale', async (request, reply) => {
     reply.header('cache-control', 'private, no-store');
-    return { locale: localeForIp(request.ip), englishEnabled: process.env.FLUENGO_ENGLISH === '1' };
+    return {
+      locale: localeForIp(request.ip),
+      englishEnabled: process.env.FLUENGO_ENGLISH === '1',
+      italianEnabled: process.env.FLUENGO_ITALIAN === '1',
+    };
   });
   app.get('/ready', async (request, reply) => {
     try {

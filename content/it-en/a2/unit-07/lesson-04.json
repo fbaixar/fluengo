@@ -1,0 +1,338 @@
+{
+  "id": "it-en-a2-u07-l04",
+  "unitId": "it-en-a2-u07",
+  "order": 4,
+  "title": "Review: the week's schedule",
+  "goal": "Negotiate a shift and confirm tasks in a mission, reviewing changes of plans and comparison.",
+  "minutes": 7,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "it-en-a2-u07-l04-turno",
+      "target": "turno",
+      "pt": "shift (at work)",
+      "example": "Faccio il turno di mattina in un negozio.",
+      "examplePt": "I work the morning shift at a store."
+    },
+    {
+      "id": "it-en-a2-u07-l04-orario-di-lavoro",
+      "target": "orario di lavoro",
+      "pt": "work schedule, working hours",
+      "example": "Il mio orario di lavoro cambia ogni settimana.",
+      "examplePt": "My schedule changes every week."
+    },
+    {
+      "id": "it-en-a2-u07-l04-giorno-libero",
+      "target": "giorno libero",
+      "pt": "day off",
+      "example": "Lunedì ho un giorno libero.",
+      "examplePt": "On Monday I have a day off."
+    },
+    {
+      "id": "it-en-a2-u07-l04-coprire-il-turno",
+      "target": "coprire il turno",
+      "pt": "to cover the shift, to fill in",
+      "example": "Puoi coprire il mio turno venerdì?",
+      "examplePt": "Can you cover my shift on Friday?"
+    },
+    {
+      "id": "it-en-a2-u07-l04-straordinario",
+      "target": "straordinario",
+      "pt": "overtime",
+      "example": "Posso fare straordinario questa settimana.",
+      "examplePt": "I can work overtime this week."
+    },
+    {
+      "id": "it-en-a2-u07-l04-mansione",
+      "target": "mansione",
+      "pt": "task, duty (at work)",
+      "example": "La mia mansione principale è aprire il negozio.",
+      "examplePt": "My main task is opening the store."
+    },
+    {
+      "id": "it-en-a2-u07-l04-occuparsi-di",
+      "target": "occuparsi di",
+      "pt": "to take care of, to be in charge of",
+      "example": "Puoi occuparti delle consegne?",
+      "examplePt": "Can you take care of the deliveries?"
+    },
+    {
+      "id": "it-en-a2-u07-l04-turno-in-piu",
+      "target": "turno in più",
+      "pt": "extra shift",
+      "example": "Puoi fare un turno in più sabato mattina?",
+      "examplePt": "Can you work an extra shift on Saturday morning?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Davide",
+          "target": "Lia, c'è un cambio di programma per l'orario della settimana prossima.",
+          "pt": "Lia, there's a change of plans in next week's schedule."
+        },
+        {
+          "speaker": "Lia",
+          "target": "Cos'è successo?",
+          "pt": "What happened?"
+        },
+        {
+          "speaker": "Davide",
+          "target": "Luca è malato, quindi venerdì non può fare il turno di notte.",
+          "pt": "Luca is sick, so on Friday he can't work the night shift."
+        },
+        {
+          "speaker": "Lia",
+          "target": "Solitamente faccio il turno di mattina, ma venerdì sera sono libera.",
+          "pt": "Usually I work the morning shift, but Friday evening I'm free."
+        },
+        {
+          "speaker": "Davide",
+          "target": "Ottimo. Puoi coprire il turno di Luca? Giovedì hai un giorno libero.",
+          "pt": "Great. Can you cover Luca's shift? On Thursday you have a day off."
+        },
+        {
+          "speaker": "Lia",
+          "target": "Sì, posso. Venerdì posso fare il turno di notte e occuparmi delle consegne.",
+          "pt": "Yes, I can. On Friday I can work the night shift and handle the deliveries."
+        },
+        {
+          "speaker": "Davide",
+          "target": "La tua mansione principale venerdì è occuparti della cassa.",
+          "pt": "Your main task on Friday is to handle the register."
+        },
+        {
+          "speaker": "Lia",
+          "target": "Nessun problema. E sabato posso fare straordinario.",
+          "pt": "No problem. And on Saturday I can work overtime."
+        },
+        {
+          "speaker": "Davide",
+          "target": "Perfetto. Confermo il nuovo orario entro mercoledì. Grazie, Lia!",
+          "pt": "Perfect. I'll confirm the new schedule by Wednesday. Thanks, Lia!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Ciao, Lia. Sono Davide. C'è un cambio di programma. Luca è malato, quindi venerdì non può fare il turno di notte. Giovedì hai un giorno libero e venerdì ti occupi della cassa. Per favore, richiamami entro mercoledì.",
+      "prompt": "What changed in the schedule and what is Lia's task?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Luca is sick; Lia has Thursday off and is in charge of the register on Friday."
+        },
+        {
+          "id": "b",
+          "text": "Luca is on vacation; Lia has Friday off and is in charge of the deliveries on Thursday."
+        },
+        {
+          "id": "c",
+          "text": "Luca is sick; Lia works the morning shift on Thursday and has Friday off."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen for the change, the day off, and Lia's task on Friday.",
+      "explain": "Luca is sick; Lia has «giorno libero» on Thursday and «ti occupi della cassa» on Friday."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "There are two shift options: the morning one is calmer; the night one pays overtime. You prefer the night shift because of the overtime. Which sentence justifies the choice?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Preferisco il turno di notte per lo straordinario."
+        },
+        {
+          "id": "b",
+          "text": "Preferisco il turno di mattina per lo straordinario."
+        },
+        {
+          "id": "c",
+          "text": "Preferisco il turno di notte perché è più economico."
+        }
+      ],
+      "answerId": "a",
+      "hint": "The preference is for the night shift, and the reason is the overtime.",
+      "explain": "«Preferisco il turno di notte per lo straordinario» states the preference and the reason with «per» + noun. «Perché» would need a full clause."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Which sentence stresses that the action is happening right now?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Solitamente lavoro di mattina."
+        },
+        {
+          "id": "b",
+          "text": "Questa settimana lavoro di notte."
+        },
+        {
+          "id": "c",
+          "text": "In questo momento sto facendo il turno di notte."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Think about an action happening right now.",
+      "explain": "«Sto facendo» (stare + gerundio) with «in questo momento» stresses the action in progress."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Can you cover my shift on Friday?",
+      "tokens": [
+        "turno",
+        "venerdì",
+        "coprire",
+        "mio",
+        "puoi",
+        "il"
+      ],
+      "answers": [
+        [
+          "puoi",
+          "coprire",
+          "il",
+          "mio",
+          "turno",
+          "venerdì"
+        ],
+        [
+          "venerdì",
+          "puoi",
+          "coprire",
+          "il",
+          "mio",
+          "turno"
+        ]
+      ],
+      "hint": "Use «coprire il mio turno» and put the day at the end.",
+      "explain": "The order is «Puoi coprire il mio turno» + «venerdì?»."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "I'm handling the deliveries this week.",
+      "tokens": [
+        "consegne",
+        "questa",
+        "occupo",
+        "delle",
+        "mi",
+        "settimana"
+      ],
+      "answers": [
+        [
+          "mi",
+          "occupo",
+          "delle",
+          "consegne",
+          "questa",
+          "settimana"
+        ],
+        [
+          "questa",
+          "settimana",
+          "mi",
+          "occupo",
+          "delle",
+          "consegne"
+        ]
+      ],
+      "hint": "Use «occuparsi di» and the time period at the end.",
+      "explain": "The order is «Mi occupo delle consegne» + «questa settimana»."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "I can't work late on Friday.",
+      "accepted": [
+        "Venerdì non posso lavorare fino a tardi.",
+        "Non posso lavorare fino a tardi venerdì.",
+        "Venerdì non riesco a lavorare fino a tardi.",
+        "Non riesco a lavorare fino a tardi venerdì.",
+        "Venerdì non posso restare fino a tardi.",
+        "Non posso restare fino a tardi venerdì.",
+        "Venerdì non posso fare tardi.",
+        "Non posso fare tardi venerdì."
+      ],
+      "hint": "Use «lavorare fino a tardi» and the day of the week.",
+      "explain": "«Venerdì non posso lavorare fino a tardi» says you can't stay later."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "Can you work an extra shift on Saturday morning?",
+      "accepted": [
+        "Puoi fare un turno in più sabato mattina?",
+        "Potresti fare un turno in più sabato mattina?",
+        "Riesci a fare un turno in più sabato mattina?",
+        "Puoi fare un turno extra sabato mattina?",
+        "Potresti fare un turno extra sabato mattina?",
+        "Riesci a fare un turno extra sabato mattina?",
+        "Puoi prendere un turno in più sabato mattina?",
+        "Potresti prendere un turno in più sabato mattina?",
+        "Riesci a prendere un turno in più sabato mattina?"
+      ],
+      "hint": "Make a question with «turno in più» and the time of day.",
+      "explain": "«Puoi fare un turno in più sabato mattina?» asks whether the person can work that shift."
+    },
+    {
+      "id": "s09",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "turno",
+          "pt": "shift (at work)"
+        },
+        {
+          "target": "giorno libero",
+          "pt": "day off"
+        },
+        {
+          "target": "straordinario",
+          "pt": "overtime"
+        },
+        {
+          "target": "occuparsi di",
+          "pt": "to take care of, to be in charge of"
+        },
+        {
+          "target": "coprire il turno",
+          "pt": "to fill in, to cover the shift"
+        }
+      ],
+      "hint": "Match each word or expression to its meaning at work.",
+      "explain": "These expressions appear when negotiating a shift and confirming tasks."
+    },
+    {
+      "id": "s10",
+      "type": "speak",
+      "target": "Luca è malato, quindi venerdì posso coprire il suo turno. Faccio il turno di notte e mi occupo della cassa.",
+      "pt": "Luca is sick, so on Friday I can cover his shift. I work the night shift and handle the register.",
+      "hint": "Give the reason, the offer, and the two tasks.",
+      "explain": "You cover for your coworker, accept the shift, and confirm the task."
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Negotiating and confirming by message",
+      "body": "Start with the reason («Luca è malato»), offer help («posso coprire il suo turno»), and confirm the task («mi occupo della cassa»). To justify a choice, use «preferisco… per…» + noun. To set a deadline, «confermo l'orario entro mercoledì»."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Fare il ponte",
+      "body": "In Italy, «fare il ponte» means making a long weekend by bridging a public holiday with the weekend to travel. Around April 25 or May 1, offices often close on the Friday or Monday. If you ask for a giorno libero then, you may hear: «Facciamo il ponte?»."
+    }
+  ]
+}

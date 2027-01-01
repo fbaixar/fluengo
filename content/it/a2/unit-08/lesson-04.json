@@ -1,0 +1,355 @@
+{
+  "id": "it-a2-u08-l04",
+  "unitId": "it-a2-u08",
+  "order": 4,
+  "title": "Revisão: o aviso mudou",
+  "goal": "Entender um aviso com novo prazo, pedir esclarecimento e confirmar a entrega, revendo mudança de planos e comparação.",
+  "minutes": 7,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "it-a2-u08-l04-avviso",
+      "target": "avviso",
+      "pt": "aviso, comunicado",
+      "example": "C'è un avviso sulla porta dell'aula.",
+      "examplePt": "Tem um aviso na porta da sala de aula."
+    },
+    {
+      "id": "it-a2-u08-l04-scadenza",
+      "target": "scadenza",
+      "pt": "prazo (final)",
+      "example": "La scadenza è venerdì a mezzogiorno.",
+      "examplePt": "O prazo é sexta ao meio-dia."
+    },
+    {
+      "id": "it-a2-u08-l04-elaborato",
+      "target": "elaborato",
+      "pt": "trabalho, tarefa (de curso)",
+      "example": "L'elaborato è di dieci pagine.",
+      "examplePt": "O trabalho tem dez páginas."
+    },
+    {
+      "id": "it-a2-u08-l04-consegnare",
+      "target": "consegnare",
+      "pt": "entregar (trabalho)",
+      "example": "Devi consegnare l'elaborato entro lunedì.",
+      "examplePt": "Você deve entregar o trabalho até segunda."
+    },
+    {
+      "id": "it-a2-u08-l04-proroga",
+      "target": "proroga",
+      "pt": "prorrogação (de prazo)",
+      "example": "Puoi chiedere una proroga prima della scadenza.",
+      "examplePt": "Você pode pedir uma prorrogação antes do prazo."
+    },
+    {
+      "id": "it-a2-u08-l04-iscriversi",
+      "target": "iscriversi",
+      "pt": "inscrever-se, matricular-se",
+      "example": "Devi iscriverti al corso entro lunedì.",
+      "examplePt": "Você precisa se inscrever no curso até segunda."
+    },
+    {
+      "id": "it-a2-u08-l04-istruzioni",
+      "target": "istruzioni",
+      "pt": "instruções",
+      "example": "Le istruzioni sono sul sito del corso.",
+      "examplePt": "As instruções estão no site do curso."
+    },
+    {
+      "id": "it-a2-u08-l04-chiarire",
+      "target": "chiarire",
+      "pt": "esclarecer, explicar melhor",
+      "example": "Potrebbe chiarire la scadenza?",
+      "examplePt": "A senhora poderia esclarecer o prazo?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Lara",
+          "target": "Professoressa Conti, ho letto l'avviso sul cambio di programma.",
+          "pt": "Professora Conti, li o aviso sobre a mudança de planos."
+        },
+        {
+          "speaker": "Professoressa Conti",
+          "target": "Bene. La verifica è stata spostata a lunedì alle dieci.",
+          "pt": "Ótimo. A prova foi remarcada para segunda às dez."
+        },
+        {
+          "speaker": "Lara",
+          "target": "Ho una lezione lunedì mattina. C'è un altro orario?",
+          "pt": "Tenho aula na segunda de manhã. Tem outro horário?"
+        },
+        {
+          "speaker": "Professoressa Conti",
+          "target": "Può fare la verifica martedì alle due. Le va bene?",
+          "pt": "A senhora pode fazer a prova na terça às duas. Fica bem para a senhora?"
+        },
+        {
+          "speaker": "Lara",
+          "target": "Sì, martedì va bene. Cosa devo fare in anticipo?",
+          "pt": "Sim, terça fica bem. O que eu preciso fazer com antecedência?"
+        },
+        {
+          "speaker": "Professoressa Conti",
+          "target": "Legga le istruzioni sul sito e si iscriva entro venerdì.",
+          "pt": "Leia as instruções no site e se inscreva até sexta."
+        },
+        {
+          "speaker": "Lara",
+          "target": "Va bene. E quando va consegnato l'elaborato?",
+          "pt": "Tudo bem. E quando o trabalho deve ser entregue?"
+        },
+        {
+          "speaker": "Professoressa Conti",
+          "target": "L'elaborato va consegnato mercoledì a mezzogiorno. Può consegnarlo online.",
+          "pt": "O trabalho deve ser entregue na quarta ao meio-dia. A senhora pode entregá-lo on-line."
+        },
+        {
+          "speaker": "Lara",
+          "target": "Perfetto. Grazie!",
+          "pt": "Ótimo. Obrigada!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Attenzione, studenti. C'è un cambio di programma. La verifica è stata spostata a lunedì alle dieci. Se non potete venire, mandate un messaggio entro venerdì e iscrivetevi alla verifica di martedì alle due. L'elaborato va consegnato mercoledì a mezzogiorno.",
+      "prompt": "O que mudou no aviso?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A prova foi remarcada para segunda às dez; quem não puder deve avisar até sexta e se inscrever para terça às duas; o trabalho continua para quarta ao meio-dia."
+        },
+        {
+          "id": "b",
+          "text": "A prova foi remarcada para terça às duas; quem não puder deve avisar até sexta; o trabalho passou para segunda ao meio-dia."
+        },
+        {
+          "id": "c",
+          "text": "A prova foi remarcada para segunda às dez; quem não puder deve avisar até quarta; o trabalho continua para terça ao meio-dia."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ouça o novo horário da prova e o prazo do trabalho.",
+      "explain": "“Spostata a lunedì alle dieci”, “mandate un messaggio entro venerdì” e “consegnato mercoledì a mezzogiorno”."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Há dois cursos: o da manhã é mais barato; o da noite fica mais perto do seu trabalho. Você prefere o da noite. Qual frase justifica a escolha?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Preferisco il corso del mattino perché è più economico."
+        },
+        {
+          "id": "b",
+          "text": "Il corso della sera è più economico del corso del mattino."
+        },
+        {
+          "id": "c",
+          "text": "Preferisco il corso della sera perché è più vicino al mio lavoro."
+        }
+      ],
+      "answerId": "c",
+      "hint": "A escolha é o curso da noite e o motivo é a proximidade do trabalho.",
+      "explain": "“Preferisco il corso della sera perché è più vicino al mio lavoro” justifica com o comparativo “più vicino”."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Qual é a frase correta?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La verifica è a lunedì alle dieci."
+        },
+        {
+          "id": "b",
+          "text": "La verifica è lunedì alle dieci."
+        },
+        {
+          "id": "c",
+          "text": "La verifica è in lunedì a dieci."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Em italiano, o dia da semana vem sem preposição; a hora usa “alle”.",
+      "explain": "“La verifica è lunedì alle dieci”: o dia fica sem preposição e a hora leva “alle”."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "A prova foi remarcada para segunda às dez.",
+      "tokens": [
+        "alle",
+        "spostata",
+        "verifica",
+        "a",
+        "stata",
+        "lunedì",
+        "è",
+        "la",
+        "dieci"
+      ],
+      "answers": [
+        [
+          "la",
+          "verifica",
+          "è",
+          "stata",
+          "spostata",
+          "a",
+          "lunedì",
+          "alle",
+          "dieci"
+        ]
+      ],
+      "hint": "Use “è stata spostata a” + dia + “alle” + hora.",
+      "explain": "A ordem é “La verifica è stata spostata a lunedì alle dieci”."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "Por favor, envie suas perguntas com antecedência.",
+      "tokens": [
+        "le",
+        "domande",
+        "manda",
+        "in",
+        "anticipo",
+        "per",
+        "favore"
+      ],
+      "answers": [
+        [
+          "manda",
+          "le",
+          "domande",
+          "in",
+          "anticipo",
+          "per",
+          "favore"
+        ],
+        [
+          "per",
+          "favore",
+          "manda",
+          "le",
+          "domande",
+          "in",
+          "anticipo"
+        ],
+        [
+          "manda",
+          "per",
+          "favore",
+          "le",
+          "domande",
+          "in",
+          "anticipo"
+        ]
+      ],
+      "hint": "Use “in anticipo” no fim da frase.",
+      "explain": "A ordem é “Manda le domande in anticipo, per favore”; “per favore” também pode vir no começo."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "O trabalho deve ser entregue na quarta-feira ao meio-dia.",
+      "accepted": [
+        "L'elaborato va consegnato mercoledì a mezzogiorno.",
+        "L'elaborato va consegnato entro mercoledì a mezzogiorno.",
+        "L'elaborato va consegnato mercoledì entro mezzogiorno.",
+        "L'elaborato va consegnato per mercoledì a mezzogiorno.",
+        "L'elaborato deve essere consegnato mercoledì a mezzogiorno.",
+        "L'elaborato deve essere consegnato entro mercoledì a mezzogiorno.",
+        "L'elaborato deve essere consegnato mercoledì entro mezzogiorno.",
+        "L'elaborato deve essere consegnato per mercoledì a mezzogiorno.",
+        "Bisogna consegnare l'elaborato mercoledì a mezzogiorno.",
+        "Devi consegnare l'elaborato mercoledì a mezzogiorno.",
+        "Si deve consegnare l'elaborato mercoledì a mezzogiorno."
+      ],
+      "hint": "Use “va consegnato” e a data completa com dia e hora.",
+      "explain": "“L'elaborato va consegnato mercoledì a mezzogiorno” diz a data de entrega."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "Você precisa se inscrever até sexta.",
+      "accepted": [
+        "Devi iscriverti entro venerdì.",
+        "Ti devi iscrivere entro venerdì.",
+        "Devi iscriverti per venerdì.",
+        "Ti devi iscrivere per venerdì.",
+        "Bisogna iscriversi entro venerdì.",
+        "Bisogna iscriversi per venerdì.",
+        "Si deve iscrivere entro venerdì.",
+        "Si deve iscrivere per venerdì.",
+        "Devi iscriverti al corso entro venerdì.",
+        "Ti devi iscrivere al corso entro venerdì.",
+        "Devi iscriverti al corso per venerdì.",
+        "Ti devi iscrivere al corso per venerdì.",
+        "Bisogna iscriversi al corso per venerdì."
+      ],
+      "hint": "Use o verbo de inscrição e “entro” com o dia.",
+      "explain": "“Devi iscriverti entro venerdì” usa “entro” para o prazo."
+    },
+    {
+      "id": "s09",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "avviso",
+          "pt": "aviso"
+        },
+        {
+          "target": "scadenza",
+          "pt": "prazo"
+        },
+        {
+          "target": "consegnare",
+          "pt": "entregar"
+        },
+        {
+          "target": "iscriversi",
+          "pt": "inscrever-se"
+        },
+        {
+          "target": "chiarire",
+          "pt": "esclarecer"
+        }
+      ],
+      "hint": "Ligue cada palavra ao sentido no aviso.",
+      "explain": "Essas palavras aparecem ao entender um aviso e pedir esclarecimento."
+    },
+    {
+      "id": "s10",
+      "type": "speak",
+      "target": "C'è un cambio di programma. La verifica è stata spostata a lunedì alle dieci. Potrebbe chiarire la data di consegna dell'elaborato?",
+      "pt": "Há uma mudança de planos. A prova foi remarcada para segunda às dez. A senhora poderia esclarecer a data de entrega do trabalho?",
+      "hint": "Diga a mudança e faça o pedido de esclarecimento com educação.",
+      "explain": "Você anuncia a mudança e pede esclarecimento sobre o prazo."
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Entender o aviso e perguntar",
+      "body": "Procure no aviso o prazo (“La scadenza è venerdì”), o que entregar (“L'elaborato va consegnato”) e o que fazer antes (“Iscriviti entro lunedì”). Se algo não ficar claro, pergunte: “Potrebbe chiarire la data di consegna?” ou “Vuol dire che la verifica è lunedì?”."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Notas e recuperação na Itália",
+      "body": "No ensino médio italiano, as notas vão de 0 a 10 e 6 é a média para passar; abaixo disso, o aluno pode fazer um “recupero”. Na universidade, os exames vão de 0 a 30 e o professor atende no “ricevimento studenti”."
+    }
+  ]
+}
