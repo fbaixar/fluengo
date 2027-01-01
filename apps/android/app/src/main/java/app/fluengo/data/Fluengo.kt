@@ -55,6 +55,13 @@ class Fluengo(
             store.put("english", if (value) "1" else null)
             english = value
         }
+    private var italian by mutableStateOf(store.get("italian") == "1")
+    var italianEnabled: Boolean
+        get() = italian
+        set(value) {
+            store.put("italian", if (value) "1" else null)
+            italian = value
+        }
     var localeChecked = false
     val device = DeviceCredentials(vault)
     private val sending = Mutex()

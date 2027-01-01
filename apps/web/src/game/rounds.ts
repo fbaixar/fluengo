@@ -109,9 +109,9 @@ function acceptedTranslations(words: readonly GameWord[]): Map<string, Set<strin
   return acceptedByTarget;
 }
 
-const targetLanguageKey = (course: CourseLike): 'en' | 'es' | 'pt' => {
+const targetLanguageKey = (course: CourseLike): 'en' | 'es' | 'pt' | 'it' => {
   const locale = courseTargetLocale(course);
-  return locale === 'en-US' ? 'en' : locale === 'es-CO' ? 'es' : 'pt';
+  return locale === 'en-US' ? 'en' : locale === 'es-CO' ? 'es' : locale === 'it-IT' ? 'it' : 'pt';
 };
 
 /** Para cada palavra-alvo, os sinônimos dela na língua estudada pelo curso. */

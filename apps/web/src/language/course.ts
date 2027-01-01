@@ -13,6 +13,9 @@ const fallback: Record<CourseId, CourseLanguageData> = {
   'pt-BR': { from: 'es-CO', locale: 'pt-BR' },
   'es-en': { from: 'en-US', locale: 'es-CO' },
   'pt-en': { from: 'en-US', locale: 'pt-BR' },
+  it: { from: 'pt-BR', locale: 'it-IT' },
+  'it-es': { from: 'es-CO', locale: 'it-IT' },
+  'it-en': { from: 'en-US', locale: 'it-IT' },
 };
 
 export function courseMeta(course: CourseLike): CourseLanguageData {
@@ -33,6 +36,7 @@ const targetHtmlLangs: Record<Course['locale'], string> = {
   'en-US': 'en',
   'es-CO': 'es-CO',
   'pt-BR': 'pt-BR',
+  'it-IT': 'it-IT',
 };
 
 /** Tag de lang para os textos no idioma-alvo. */
@@ -54,6 +58,9 @@ const targetNames: Record<Course['locale'], string> = {
   },
   get 'pt-BR'() {
     return copy().portugues;
+  },
+  get 'it-IT'() {
+    return copy().italiano;
   },
 };
 

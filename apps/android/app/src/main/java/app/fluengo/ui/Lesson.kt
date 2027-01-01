@@ -154,6 +154,7 @@ private fun targetName(course: Course) = stringResource(
     when (course.locale) {
         "en-US" -> R.string.language_en
         "es-CO" -> R.string.language_es_name
+        "it-IT" -> R.string.language_it
         else -> R.string.language_pt_name
     },
 )

@@ -57,6 +57,7 @@ import app.fluengo.data.LessonRun
 import app.fluengo.data.LessonState
 import app.fluengo.data.MARKETING_TEXT_VERSION
 import app.fluengo.data.MarketingRequest
+import app.fluengo.data.isItalianCourse
 import app.fluengo.device.HearingFailure
 import app.fluengo.device.Recognizer
 import app.fluengo.device.Voice
@@ -240,6 +241,7 @@ private fun LessonRoute(
         when (course.locale) {
             "en-US" -> R.string.language_en
             "es-CO" -> R.string.language_es_name
+            "it-IT" -> R.string.language_it
             else -> R.string.language_pt_name
         },
     )
@@ -471,6 +473,8 @@ fun FluengoRoot(app: Fluengo, accountExtra: @Composable () -> Unit = {}) {
         }
         app.localeChecked = true
         app.englishEnabled = result.englishEnabled
+        app.italianEnabled = result.italianEnabled
+        if (!result.italianEnabled && isItalianCourse(app.courseId)) app.courseId = null
         val preferences = activity.getSharedPreferences("fluengo", android.content.Context.MODE_PRIVATE)
         val wasAllowed = preferences.getString(ENGLISH_SCREENS, null) == "1"
         preferences.edit().putString(ENGLISH_SCREENS, if (result.englishEnabled) "1" else null).apply()

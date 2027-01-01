@@ -245,11 +245,13 @@ private val synonymGroups: Map<String, List<List<String>>> = mapOf(
         listOf("Hola", "¿Qué más?"),
     ),
     "pt" to emptyList(),
+    "it" to emptyList(),
 )
 
 private fun targetLanguageKey(locale: String): String = when (locale) {
     "en-US" -> "en"
     "es-CO" -> "es"
+    "it-IT" -> "it"
     else -> "pt"
 }
 

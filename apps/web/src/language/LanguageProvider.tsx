@@ -25,6 +25,7 @@ import {
   detectLanguage,
   englishEnabled,
   isLearnerLocale,
+  italianEnabled,
   languageChangeEvent,
   languageStorageKey,
   readStoredLanguage,
@@ -230,18 +231,26 @@ export function LanguageProvider({
     setState((current) => ({ ...current, stored: locale }));
   }, []);
 
-  // O servidor diz se o inglês está ligado; na primeira visita, o país também escolhe o idioma.
+  // O servidor diz o que está ligado; na primeira visita, o país também escolhe o idioma.
   const [english, setEnglish] = useState(englishEnabled);
+  const [italian, setItalian] = useState(italianEnabled);
   useEffect(() => {
     let live = true;
     void detectLanguage().then((found) => {
       if (!live) return;
       setEnglish(englishEnabled());
+      setItalian(italianEnabled());
       // Inglês desligado de novo: quem tinha escolhido volta à escolha de idioma.
       if (!englishEnabled())
         setState((current) =>
           current.stored === 'en-US' ? { ...current, stored: null } : current,
         );
+      // Italiano desligado de novo: o curso italiano salvo deixa de existir.
+      const course = guestStore.course();
+      if (!italianEnabled() && course?.startsWith('it')) {
+        guestStore.clearCourse();
+        setCourseRevision((n) => n + 1);
+      }
       if (state.stored === null && found && readStoredLanguage() === null) apply(found);
     });
     return () => {
@@ -257,13 +266,13 @@ export function LanguageProvider({
       choose: apply,
       setLocale: apply,
     }),
-    [locale, state.stored, state.suggested, apply, courseRevision, english],
+    [locale, state.stored, state.suggested, apply, courseRevision, english, italian],
   );
   // Nova identidade só para os elementos imediatos: a tela é redesenhada no idioma novo,
   // mas continua montada e guarda o estado do fluxo em andamento.
   const content = useMemo(
     () => Children.map(children, (child) => (isValidElement(child) ? cloneElement(child) : child)),
-    [children, locale, english],
+    [children, locale, english, italian],
   );
 
   return <Context.Provider value={value}>{content}</Context.Provider>;

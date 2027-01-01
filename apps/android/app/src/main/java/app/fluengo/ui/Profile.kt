@@ -90,6 +90,7 @@ private fun courseLabel(course: String): String = when (course) {
     "en-es" -> stringResource(R.string.profile_course_en_es)
     "es-CO", "es-en" -> stringResource(R.string.profile_course_es_co)
     "pt-BR", "pt-en" -> stringResource(R.string.profile_course_pt_br)
+    "it", "it-es", "it-en" -> stringResource(R.string.profile_course_it)
     else -> course
 }
 

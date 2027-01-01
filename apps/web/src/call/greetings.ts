@@ -27,6 +27,13 @@ const texts: Record<
       (help) => `Pode ser uma palavra só. Ou toque em ${help}.`,
     ],
   },
+  'it-IT': {
+    hello: 'Ciao! Sono Flui. Di cosa vuoi parlare oggi?',
+    nudges: [
+      () => 'Con calma. Ti ascolto.',
+      (help) => `Va bene anche una parola sola. Oppure tocca ${help}.`,
+    ],
+  },
 };
 
 const sides = (course: CourseLike) =>

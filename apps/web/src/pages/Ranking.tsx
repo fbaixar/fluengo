@@ -14,25 +14,29 @@ import { PersonBadge } from '../community/Person.tsx';
 import { useSession } from '../data/session.tsx';
 import { keys } from '../keyboard.ts';
 import { uiLocale } from '../language/locale.ts';
+import { italianEnabled } from '../language/device.ts';
 import { copy } from '../language/messages/community.ts';
 import { guestStore } from '../storage/guest.ts';
 import { Page } from '../ui/Page.tsx';
 import { Title } from '../ui/Title.tsx';
 import '../community/community.css';
 
-const languages: CommunityLanguage[] = ['en', 'es', 'pt'];
+const languagesFor = (italian: boolean): CommunityLanguage[] =>
+  italian ? ['en', 'es', 'pt', 'it'] : ['en', 'es', 'pt'];
 
 /** O curso de cada idioma para quem usa o site em português ou em espanhol. */
 const courseFor: Record<LearnerLocale, Partial<Record<CommunityLanguage, CourseId>>> = {
-  'pt-BR': { en: 'en', es: 'es-CO' },
-  'es-CO': { en: 'en-es', pt: 'pt-BR' },
-  'en-US': { es: 'es-en', pt: 'pt-en' },
+  'pt-BR': { en: 'en', es: 'es-CO', it: 'it' },
+  'es-CO': { en: 'en-es', pt: 'pt-BR', it: 'it-es' },
+  'en-US': { es: 'es-en', pt: 'pt-en', it: 'it-en' },
 };
 
 function LanguageTabs({
+  languages,
   value,
   onChange,
 }: {
+  languages: readonly CommunityLanguage[];
   value: CommunityLanguage;
   onChange: (language: CommunityLanguage) => void;
 }) {
@@ -103,7 +107,11 @@ export function RankingScreen({
   now,
 }: RankingScreenProps) {
   const c = copy();
-  const [language, setLanguage] = useState<CommunityLanguage>(initialLanguage);
+  const italian = italianEnabled();
+  const languages = languagesFor(italian);
+  const [language, setLanguage] = useState<CommunityLanguage>(
+    initialLanguage === 'it' && !italian ? 'en' : initialLanguage,
+  );
   const [week, setWeek] = useState<'current' | 'last'>('current');
   const [joining, setJoining] = useState(false);
   const [joinError, setJoinError] = useState<'error' | 'session' | null>(null);
@@ -152,6 +160,7 @@ export function RankingScreen({
   return (
     <section className="ranking">
       <LanguageTabs
+        languages={languages}
         value={language}
         onChange={(next) => {
           setJoinError(null);
@@ -290,11 +299,15 @@ export function RankingPage() {
   const { source } = useSession();
   const course = guestStore.course();
   const initialLanguage: CommunityLanguage = course ? languageOf(course) : 'en';
+  const enabled = italianEnabled();
   return (
     <Page>
       <Title>{c.ranking}</Title>
       {source.signedIn ? (
-        <RankingScreen owner={source.owner} initialLanguage={initialLanguage} />
+        <RankingScreen
+          owner={source.owner}
+          initialLanguage={initialLanguage === 'it' && !enabled ? 'en' : initialLanguage}
+        />
       ) : (
         <section
           className="flu-account community-card ranking-guest"
