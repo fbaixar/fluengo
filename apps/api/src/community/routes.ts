@@ -20,6 +20,7 @@ export function communityRoutes(
 
   app.get(apiRoutes.profile.path, async (request, reply) => {
     const { user } = await authenticate(request, config, store);
+    checkExpectedUser(request, user.id);
     return profiles.of(user.id, responseLocale(reply));
   });
 
@@ -32,6 +33,7 @@ export function communityRoutes(
 
   app.get(apiRoutes.ranking.path, async (request, reply) => {
     const { user } = await authenticate(request, config, store);
+    checkExpectedUser(request, user.id);
     const query = parseBody(apiRoutes.ranking.request, request.query);
     return ranking.week(user.id, query, responseLocale(reply));
   });

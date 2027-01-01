@@ -211,9 +211,15 @@ class Fluengo(
                 // A fila fica: o mesmo eventId vai de novo, e o servidor não conta duas vezes.
                 return@withLock false
             }
-            if (results.isEmpty()) return@withLock false
-            // Na ordem do pedido; aplicado, repetido ou recusado, a resposta é definitiva.
-            store.commit(batch.zip(results).associate { (item, _) -> item.first to null })
+            // Só apaga o que o servidor respondeu, exatamente na ordem enviada. Aplicado, repetido
+            // ou recusado é definitivo; resposta estranha ou curta não perde a fila local.
+            val confirmed = results.size == batch.size && results.indices.all { index ->
+                val result = results[index]
+                result.eventId == batch[index].second.event.eventId &&
+                    (result.status == "applied" || result.status == "duplicate" || result.status == "rejected")
+            }
+            if (!confirmed) return@withLock false
+            store.commit(batch.associate { (key, _) -> key to null })
         }
         @Suppress("UNREACHABLE_CODE") false
     }
@@ -261,6 +267,7 @@ class Fluengo(
         }
         // Alguém entrou, saiu ou excluiu a conta no meio: esta resposta não vale mais.
         if (turn != asked) return@withLock false
+        if (!safeHeader(answer.token)) return@withLock false
         device.registrationToken = answer.token
         registered = asked to locale
         true
@@ -335,10 +342,20 @@ class Fluengo(
         turn++
     }
 
+    private fun safeAccountId(value: String) = value != GUEST && value.matches(Regex("^[A-Za-z0-9_-]{1,128}$"))
+
+    // Token opaco do servidor: base64url/UUID, nunca espaço, quebra de linha ou separador de caminho.
+    private fun safeHeader(value: String) = value.length <= 4096 && value.matches(Regex("^[A-Za-z0-9_-]+$"))
+
     /** O que foi feito sem conta passa a ser desta, uma vez só e numa gravação só. */
     private fun adopt(response: SessionResponse) {
         val id = response.user.id
-        val fresh = response.token ?: throw ApiException(ApiException.Kind.INVALID)
+        val fresh = response.token
+        val known = response.deviceToken
+        // Confere tudo antes de mexer em conta, fila ou credenciais.
+        if (!safeAccountId(id) || fresh == null || !safeHeader(fresh) || (known != null && !safeHeader(known))) {
+            throw ApiException(ApiException.Kind.INVALID)
+        }
         val changes = mutableMapOf<String, String?>("account.id" to id, "account.email" to response.user.email)
         if (userId == null) {
             // Respostas e conclusões sobem todas, cada uma com o seu eventId.

@@ -56,9 +56,13 @@ export function installationToken(request: FastifyRequest, config: Config): stri
   ].find(isInstallation);
 }
 
-/** O token vem do cabeçalho Bearer (Android) ou do cookie (web). */
+/**
+ * O token vem do cabeçalho Bearer (Android) ou do cookie (web). Um Bearer de aparelho
+ * (`dev_…`) nunca cai para o cookie de sessão: o pedido disse que não usa cookie.
+ */
 export function sessionToken(request: FastifyRequest, config: Config): string | undefined {
-  return bearerToken(request) ?? request.cookies[cookieName(config)];
+  if (/^Bearer /i.test(request.headers.authorization ?? '')) return bearerToken(request);
+  return request.cookies[cookieName(config)];
 }
 
 /**
@@ -217,12 +221,15 @@ export function accountRoutes(
 
   app.delete(apiRoutes.logoutAll.path, async (request, reply) => {
     const { user } = await authenticated(request);
+    checkExpectedUser(request, user.id);
     await store.logoutAll(user.id);
     return signedOut(reply, { forgetDevice: true });
   });
 
   app.put(apiRoutes.changePassword.path, async (request, reply) => {
     const { user, token } = await authenticated(request);
+    // Outra aba pode ter trocado de conta: a senha é da conta que a tela mostrava.
+    checkExpectedUser(request, user.id);
     const body = parseBody(apiRoutes.changePassword.request, request.body);
     await store.limit('password', { ip: request.ip }, user.email);
     await store.changePassword(user, token, body.currentPassword, body.newPassword);
@@ -231,6 +238,7 @@ export function accountRoutes(
 
   app.get(apiRoutes.exportAccount.path, async (request) => {
     const { user } = await authenticated(request);
+    checkExpectedUser(request, user.id);
     const { events, ...study } = await progress.export(user.id);
     const acceptance = await store.acceptance(user.id);
     const linked = await Promise.all((await devices.listFor(user.id)).map(devices.dataOf));

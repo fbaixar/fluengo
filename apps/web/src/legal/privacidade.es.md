@@ -157,7 +157,7 @@ Podemos entregar datos por orden judicial u obligación legal, o para defender d
 - **Contadores contra abusos:** hasta 24 horas.
 - **Avisos de error:** hasta que se resuelvan o cumplan 180 días.
 - **Registros técnicos:** se reemplazan según el volumen. Cuando la ley nos obligue a guardar registros de acceso, quedarán 6 meses, bajo reserva.
-- **Copias de seguridad:** la referencia es 14 días. La limpieza ocurre cuando termina una nueva copia, así que puede pasar un poco de ese plazo. Las copias extra, hechas antes de una restauración, no entran en la limpieza automática: quedan con acceso restringido para confirmar que todo volvió bien y deben eliminarse manualmente cuando dejen de ser necesarias.
+- **Copias de seguridad:** la referencia es 14 días. La limpieza ocurre cuando termina una nueva copia, así que puede pasar un poco de ese plazo. Las copias extra, hechas antes de una restauración, siguen el mismo plazo y se eliminan en la misma limpieza automática.
 
 Lo que vence se borra en la limpieza siguiente, que se hace cada cierto tiempo.
 

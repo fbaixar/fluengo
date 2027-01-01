@@ -2,8 +2,10 @@
 // dele; a lista de aparelhos exige a sessão da conta.
 import { apiRoutes } from '@fluengo/contracts';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
+import { z } from 'zod';
 import {
   authenticate,
+  checkExpectedUser,
   installationCookieName,
   installationToken,
   parseBody,
@@ -18,6 +20,12 @@ import { consentOf, publicDevice, type Devices } from './store.ts';
 
 /** O máximo que os navegadores aceitam. */
 const cookieSeconds = 400 * 24 * 60 * 60;
+
+function deviceIdParam(value: unknown) {
+  const parsed = z.uuid().safeParse(value);
+  if (!parsed.success) throw new HttpError('NOT_FOUND');
+  return parsed.data.toLowerCase();
+}
 
 export function deviceRoutes(
   app: FastifyInstance,
@@ -103,6 +111,7 @@ export function deviceRoutes(
 
   app.get(apiRoutes.accountDevices.path, async (request) => {
     const { user } = await authenticate(request, config, store);
+    checkExpectedUser(request, user.id);
     const current = await devices.seen(installationToken(request, config));
     const list = await devices.listFor(user.id);
     return {
@@ -114,7 +123,8 @@ export function deviceRoutes(
     apiRoutes.disconnectDevice.path,
     async (request, reply) => {
       const { user } = await authenticate(request, config, store);
-      await devices.disconnect(user.id, request.params.deviceId);
+      checkExpectedUser(request, user.id);
+      await devices.disconnect(user.id, deviceIdParam(request.params.deviceId));
       return reply.code(204).send();
     },
   );

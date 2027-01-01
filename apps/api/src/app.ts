@@ -167,8 +167,11 @@ export function buildApp(options: AppOptions) {
     const usesCookie =
       request.cookies[cookieName(config)] !== undefined ||
       request.cookies[installationCookieName(config)] !== undefined;
-    // Quem manda Bearer (de conta ou de aparelho) não depende do cookie.
-    const bearer = /^Bearer [\w-]{1,128}$/i.test(request.headers.authorization ?? '');
+    // Quem manda Bearer de conta não depende do cookie. O Bearer de aparelho não é sessão:
+    // se houver cookie, o pedido continua sendo de navegador e precisa de Origin.
+    const authorization = request.headers.authorization ?? '';
+    const deviceBearer = /^Bearer dev_[\w-]{43}$/i.test(authorization);
+    const bearer = /^Bearer [\w-]{1,128}$/i.test(authorization) && !deviceBearer;
     if (wantsCookie || (usesCookie && !bearer)) {
       throw new HttpError('ORIGIN_NOT_ALLOWED');
     }

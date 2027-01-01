@@ -51,7 +51,14 @@ export function ipKey(ip: string): string {
   const zeros = Array<string>(8 - left.length - right.length).fill('0');
   const groups = [...left, ...zeros, ...right];
   const mapped = groups.slice(0, 6).join(':') === '0:0:0:0:0:ffff';
-  return (mapped ? groups.slice(6) : groups.slice(0, 4)).join(':');
+  if (!mapped) return groups.slice(0, 4).join(':');
+  return groups
+    .slice(6)
+    .flatMap((group) => {
+      const value = Number.parseInt(group, 16);
+      return [value >> 8, value & 255];
+    })
+    .join('.');
 }
 
 export const sha256 = (value: string) => createHash('sha256').update(value).digest('hex');

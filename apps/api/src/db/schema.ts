@@ -291,6 +291,12 @@ export const accountConsents = pgTable('account_consents', {
   marketingAt: timestamp('marketing_at', { withTimezone: true }),
 });
 
+/** Ids de contas já excluídas, para a restauração de backup não as trazer de volta. */
+export const deletedUsers = pgTable('deleted_users', {
+  userId: uuid('user_id').primaryKey(),
+  deletedAt: timestamp('deleted_at', { withTimezone: true }).notNull().defaultNow(),
+});
+
 /** O que os outros podem ver. Nasce no primeiro pedido da conta; visitante não tem. */
 export const profiles = pgTable('profiles', {
   userId: owner().primaryKey(),

@@ -47,7 +47,8 @@ export function reportRoutes(
   });
 
   app.get(apiRoutes.adminQueue.path, async (request) => {
-    await admin(request);
+    const user = await admin(request);
+    checkExpectedUser(request, user.id);
     return reports.queue();
   });
 

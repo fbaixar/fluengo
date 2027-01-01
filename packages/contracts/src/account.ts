@@ -1,6 +1,11 @@
 // Conta e sessão.
 import { z } from 'zod';
-import { countrySchema, badgeSchema, publicIdSchema } from './community.ts';
+import {
+  countrySchema,
+  badgeSchema,
+  postReportRequestSchema,
+  publicIdSchema,
+} from './community.ts';
 import { courseIdSchema, text } from './content.ts';
 import { deviceDataSchema } from './device.ts';
 
@@ -133,6 +138,14 @@ export const accountExportResponseSchema = z.strictObject({
           questionId: z.uuid().nullable(),
           lessonId: text,
           text: z.string(),
+          createdAt: isoDateTime,
+        }),
+      ),
+      /** Denúncias feitas pela própria pessoa, sem o texto nem o autor da publicação. */
+      reports: z.array(
+        z.strictObject({
+          postId: z.uuid(),
+          reason: postReportRequestSchema.shape.reason,
           createdAt: isoDateTime,
         }),
       ),
