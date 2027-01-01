@@ -20,6 +20,8 @@ const pt = {
   passosConcluidosDaLicao: 'Passos concluídos da lição',
   reforco: 'Reforço',
   ouvir: 'Ouvir',
+  verTranscricao: 'Ver transcrição',
+  ocultarTranscricao: 'Ocultar transcrição',
   velocidade: 'Velocidade',
   audioIndisponivel: (value: string) =>
     `Não foi possível iniciar o áudio. Confira o volume de mídia e se há uma voz em ${value} instalada. Frase:`,
@@ -47,6 +49,12 @@ const pt = {
   suaFrase: 'Sua frase',
   pecasDisponiveis: 'Peças disponíveis',
   toqueEmUmaPalavraParaColocar: 'Toque em uma palavra para colocar; toque de novo para tirar.',
+  fraseMontada: (valor: string) => `Sua frase: ${valor}`,
+  fraseVazia: 'Sua frase está vazia.',
+  parCertoFaltam: (faltam: number) =>
+    faltam === 1 ? 'Par certo. Falta 1 par.' : `Par certo. Faltam ${formatValue(faltam)} pares.`,
+  todosOsParesLigados: 'Par certo. Todos os pares ligados.',
+  parMarcado: 'correto',
   suaResposta: 'Sua resposta',
   escolhaUmaExpressaoEDepoisA: 'Escolha uma expressão e depois a tradução dela.',
   ouvirExemplo: 'Ouvir exemplo',
@@ -77,6 +85,8 @@ const es: typeof pt = {
   passosConcluidosDaLicao: 'Pasos completados de la lección',
   reforco: 'Refuerzo',
   ouvir: 'Escuchar',
+  verTranscricao: 'Ver transcripción',
+  ocultarTranscricao: 'Ocultar transcripción',
   velocidade: 'Velocidad',
   audioIndisponivel: (value: string) =>
     `No pudimos reproducir el audio. Revisa el volumen multimedia y verifica si tienes una voz en ${value} instalada. Frase:`,
@@ -104,6 +114,14 @@ const es: typeof pt = {
   suaFrase: 'Tu frase',
   pecasDisponiveis: 'Palabras disponibles',
   toqueEmUmaPalavraParaColocar: 'Toca una palabra para agregarla y vuelve a tocarla para quitarla.',
+  fraseMontada: (valor: string) => `Tu frase: ${valor}`,
+  fraseVazia: 'Tu frase está vacía.',
+  parCertoFaltam: (faltan: number) =>
+    faltan === 1
+      ? 'Pareja correcta. Falta 1 pareja.'
+      : `Pareja correcta. Faltan ${formatValue(faltan)} parejas.`,
+  todosOsParesLigados: 'Pareja correcta. Todas las parejas unidas.',
+  parMarcado: 'correcto',
   suaResposta: 'Tu respuesta',
   escolhaUmaExpressaoEDepoisA: 'Elige una expresión y luego su traducción.',
   ouvirExemplo: 'Escuchar el ejemplo',
@@ -134,6 +152,8 @@ export const en: typeof pt = {
   passosConcluidosDaLicao: 'Lesson steps completed',
   reforco: 'Reinforcement',
   ouvir: 'Listen',
+  verTranscricao: 'Show transcript',
+  ocultarTranscricao: 'Hide transcript',
   velocidade: 'Speed',
   audioIndisponivel: (value: string) =>
     `Couldn't play the audio. Check your media volume and whether a voice for ${value} is installed. Sentence:`,
@@ -161,6 +181,14 @@ export const en: typeof pt = {
   suaFrase: 'Your sentence',
   pecasDisponiveis: 'Available pieces',
   toqueEmUmaPalavraParaColocar: 'Tap a word to place it; tap it again to take it out.',
+  fraseMontada: (valor: string) => `Your sentence: ${valor}`,
+  fraseVazia: 'Your sentence is empty.',
+  parCertoFaltam: (faltam: number) =>
+    faltam === 1
+      ? 'Correct pair. 1 pair left.'
+      : `Correct pair. ${formatValue(faltam)} pairs left.`,
+  todosOsParesLigados: 'Correct pair. All pairs matched.',
+  parMarcado: 'correct',
   suaResposta: 'Your answer',
   escolhaUmaExpressaoEDepoisA: 'Choose an expression and then its translation.',
   ouvirExemplo: 'Listen to the example',

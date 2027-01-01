@@ -9,6 +9,7 @@ import {
   type SessionResponse,
 } from '@fluengo/contracts';
 import { useRef, useState } from 'react';
+import { Link } from 'react-router';
 import { ProfileFields } from '../community/ProfileFields.tsx';
 import {
   CodeFlow,
@@ -39,6 +40,8 @@ export interface RegisterProps {
   progressState?: VisitorProgressState;
   /** Salva país e participação logo depois de criar a conta; se falhar, a conta continua valendo. */
   onSaveProfile?: (request: ProfileRequest, owner: string) => Promise<unknown>;
+  /** Ação direta para voltar a estudar depois de criar a conta. */
+  onContinue?: { href: string; label: string } | undefined;
 }
 
 const progressMessages = (): Record<VisitorProgressState, string> => ({
@@ -89,6 +92,7 @@ export function Register({
   onRequestChange,
   progressState,
   onSaveProfile,
+  onContinue,
 }: RegisterProps) {
   const [country, setCountry] = useState<string | null>(null);
   const [community, setCommunity] = useState(false);
@@ -199,6 +203,11 @@ export function Register({
           <p className="flu-account-note" role="status">
             {progressState && progressMessages()[progressState]}
           </p>
+          {onContinue && (
+            <Link className="flu-account-button flu-account-button--primary" to={onContinue.href}>
+              {onContinue.label}
+            </Link>
+          )}
         </>
       }
     />

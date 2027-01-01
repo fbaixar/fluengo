@@ -1,5 +1,5 @@
 import { copy } from '../language/messages/lesson.ts';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { speak } from '../audio/voice.ts';
 import { targetHtmlLang, targetLanguageName, type CourseLike } from '../language/course.ts';
 import { Icon } from '../ui/Icon.tsx';
@@ -11,9 +11,11 @@ interface Props {
   speaker?: string;
 }
 
-/** Botão de áudio; se não der para falar, avisa e mostra o texto. */
+/** Botão de áudio; oferece a transcrição mesmo sem falha e avisa quando não dá para falar. */
 export function Listen({ text, course, label = copy().ouvir, speaker }: Props) {
   const [state, setState] = useState<'idle' | 'playing' | 'failed'>('idle');
+  const [showTranscript, setShowTranscript] = useState(false);
+  const transcriptId = useId();
   const cancel = useRef<() => void>(() => {});
   useEffect(() => () => cancel.current(), []);
   const play = () => {
@@ -36,6 +38,20 @@ export function Listen({ text, course, label = copy().ouvir, speaker }: Props) {
           </span>
         )}
       </button>
+      <button
+        type="button"
+        className="link"
+        aria-expanded={showTranscript}
+        aria-controls={transcriptId}
+        onClick={() => setShowTranscript((open) => !open)}
+      >
+        {showTranscript ? copy().ocultarTranscricao : copy().verTranscricao}
+      </button>
+      {showTranscript && (
+        <p id={transcriptId} className="voice-transcript" lang={targetHtmlLang(course)}>
+          {text}
+        </p>
+      )}
       {state === 'failed' && (
         <p className="voice-warning" role="alert">
           {copy().audioIndisponivel(targetLanguageName(course))}{' '}

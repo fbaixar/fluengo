@@ -9,6 +9,7 @@ import {
   type CourseDetail,
   type CourseId,
 } from '@fluengo/contracts';
+import { guestLessonIds } from '@fluengo/learning';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import { useResource } from '../api/useResource.ts';
@@ -55,6 +56,15 @@ function Trail({
     (lessonId: string) => void navigate(`/curso/${course}/licao/${lessonId}`),
     [course, navigate],
   );
+  const lockedLessonIds = useMemo(() => {
+    if (source.signedIn) return undefined;
+    const open = new Set(guestLessonIds(detail));
+    return new Set(
+      detail.units
+        .flatMap((unit) => unit.lessons.map((lesson) => lesson.id))
+        .filter((lessonId) => !open.has(lessonId)),
+    );
+  }, [detail, source.signedIn]);
   const stage = flui?.stage;
   const wearing = JSON.stringify(flui?.wearing ?? {});
   const companion = useMemo(
@@ -89,6 +99,7 @@ function Trail({
         currentLessonId={interrupted}
         onOpenLesson={open}
         companion={companion}
+        lockedLessonIds={lockedLessonIds}
       />
       <div className="after-forest">
         {doubtLesson && (

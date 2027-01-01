@@ -270,7 +270,9 @@ class Fluengo(
 
     suspend fun login(email: String, password: String) = adopt(api.login(email, password))
 
-    suspend fun requestCode(email: String) = api.requestCode(email).requestId
+    suspend fun requestCodeWithValidity(email: String): CodeRequested = api.requestCode(email)
+
+    suspend fun requestCode(email: String) = requestCodeWithValidity(email).requestId
 
     suspend fun requestPasswordReset(email: String) = api.requestPasswordReset(email, knownDevice).requestId
 

@@ -80,8 +80,10 @@ class LessonRun(
      */
     private fun waiting() = if (feedback == null && app.owner == owner) currentStep(lesson, session) else null
 
-    fun seen() {
+    fun seen(stepId: String? = null) {
         val step = waiting() ?: return
+        // O toque repetido na tela que está saindo ainda carrega o passo anterior: não vale.
+        if (stepId != null && step.id != stepId) return
         if (step.isExercise) return
         advance(step, Submission.SEEN, null)
     }

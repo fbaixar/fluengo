@@ -210,16 +210,34 @@
   box-shadow: var(--lift);
 }
 
+/* O hover geral do site pinta o texto com o azul de destaque; no botão azul o texto segue branco. */
+.flu-account-button--primary:hover:not(:disabled),
+.flu-account-button--primary:active:not(:disabled) {
+  color: #ffffff;
+}
+
 .flu-account-button--secondary {
   background: var(--paper);
   color: var(--ink);
   border-color: var(--edge);
 }
 
+.flu-account-button--attention {
+  border-color: var(--accent);
+  box-shadow:
+    0 0 0 2px var(--paper),
+    0 0 0 4px var(--accent);
+}
+
 .flu-account-button--danger {
   background: var(--flu-danger-solid);
   color: var(--flu-danger-ink);
   border-color: transparent;
+}
+
+.flu-account-button--danger:hover:not(:disabled),
+.flu-account-button--danger:active:not(:disabled) {
+  color: var(--flu-danger-ink);
 }
 
 .flu-account-actions {

@@ -45,6 +45,7 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -74,8 +75,10 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import app.fluengo.R
@@ -93,7 +96,7 @@ data class Outcome(val signedIn: Boolean, val sent: Boolean, val expired: Boolea
 
 class LessonActions(
     val exit: () -> Unit,
-    val seen: () -> Unit,
+    val seen: (String) -> Unit,
     val answer: (Answer) -> Unit,
     val proceed: () -> Unit,
     val speakNow: () -> Unit,
@@ -102,6 +105,7 @@ class LessonActions(
     /** Fala o texto no idioma-alvo e avisa se conseguiu. */
     val listen: (String, (Boolean) -> Unit) -> Unit,
     val account: () -> Unit,
+    val signUp: () -> Unit = account,
     val questions: () -> Unit = {},
     /** Leva o passo em que a pessoa está; `null` no fim da lição. */
     val report: (String?) -> Unit = {},
@@ -211,10 +215,20 @@ private fun Kicker(course: Course, lessonTitle: String) {
     )
 }
 
+private fun withLocale(style: TextStyle, tag: String): TextStyle =
+    style.copy(localeList = LocaleList(tag))
+
 @Composable
-private fun ListenButton(label: String, text: String, language: String, listen: (String, (Boolean) -> Unit) -> Unit) {
+private fun ListenButton(
+    label: String,
+    text: String,
+    language: String,
+    locale: String,
+    listen: (String, (Boolean) -> Unit) -> Unit,
+) {
     var failed by remember(text) { mutableStateOf(false) }
     var playing by remember(text) { mutableStateOf(false) }
+    var showTranscript by remember(text) { mutableStateOf(false) }
     // Tocar de novo encerra o anterior; só o aviso do último toque apaga o destaque.
     var turn by remember(text) { mutableIntStateOf(0) }
     val playingState = stringResource(R.string.audio_playing)
@@ -243,6 +257,12 @@ private fun ListenButton(label: String, text: String, language: String, listen: 
             Icon(Glyph.speaker, null)
             Text(label, Modifier.padding(start = 8.dp))
         }
+        TextButton(onClick = { showTranscript = !showTranscript }) {
+            Text(stringResource(if (showTranscript) R.string.transcript_hide else R.string.transcript_show))
+        }
+        if (showTranscript) {
+            Text(text, style = withLocale(LocalTextStyle.current, locale))
+        }
         if (failed) Status(stringResource(R.string.voice_failed, language, text))
     }
 }
@@ -263,9 +283,10 @@ private fun Pick(
     selected: Boolean,
     modifier: Modifier = Modifier,
     pairNumber: Int? = null,
+    enabled: Boolean = true,
+    style: TextStyle? = null,
     onClick: () -> Unit,
 ) {
-    val enabled = pairNumber == null
     val colors = MaterialTheme.colorScheme
     val still = LocalReducedMotion.current
     val pulse = remember { Animatable(0f) }
@@ -287,7 +308,13 @@ private fun Pick(
         Box(Modifier.heightIn(min = 56.dp).padding(12.dp), contentAlignment = Alignment.Center) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 if (pairNumber != null) PairMark(pairNumber)
-                Text(text, textAlign = TextAlign.Center)
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    if (selected) Icon(Glyph.check, null, Modifier.size(20.dp))
+                    Text(text, style = style ?: LocalTextStyle.current, textAlign = TextAlign.Center)
+                }
             }
         }
     }
@@ -353,7 +380,7 @@ private fun StepPage(
         footer = {
             when (step) {
                 is Step.Teach, is Step.Tip, is Step.Dialogue ->
-                    PrimaryButton(stringResource(R.string.continue_), actions.seen)
+                    PrimaryButton(stringResource(R.string.continue_), { actions.seen(step.id) })
                 is Step.Speak -> {
                     val busy = speech.listening || speech.checking
                     if (state.heard != null) {
@@ -385,10 +412,19 @@ private fun StepPage(
         when (step) {
             is Step.Teach -> {
                 Speech(R.drawable.flui_acenando) {
-                    Text(step.target, style = MaterialTheme.typography.titleLarge)
-                    Text(step.pt)
+                    Text(
+                        step.target,
+                        style = withLocale(MaterialTheme.typography.titleLarge, course.locale),
+                    )
+                    Text(step.pt, style = withLocale(LocalTextStyle.current, course.from))
                 }
-                ListenButton(stringResource(R.string.listen), step.target, language, actions.listen)
+                ListenButton(
+                    stringResource(R.string.listen),
+                    step.target,
+                    language,
+                    course.locale,
+                    actions.listen,
+                )
                 SpeedPicker()
                 step.note?.let { Text(it) }
             }
@@ -420,13 +456,18 @@ private fun StepPage(
                     ) {
                         Column(Modifier.fillMaxWidth().clickable { open = !open }.heightIn(min = 48.dp)) {
                             Text(line.speaker, style = MaterialTheme.typography.labelMedium)
-                            Text(line.target)
-                            if (open) Text(line.pt, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(line.target, style = withLocale(LocalTextStyle.current, course.locale))
+                            if (open) Text(
+                                line.pt,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                style = withLocale(LocalTextStyle.current, course.from),
+                            )
                         }
                         ListenButton(
                             stringResource(R.string.listen_speaker, line.speaker),
                             line.target,
                             language,
+                            course.locale,
                         ) { text, done -> actions.listenAs(text, line.speaker, done) }
                     }
                 }
@@ -434,16 +475,28 @@ private fun StepPage(
             is Step.Choose, is Step.Listen -> {
                 if (step is Step.Listen) {
                     Speech(R.drawable.flui_lendo) {
-                        ListenButton(stringResource(R.string.listen_phrase), step.target, language, actions.listen)
+                        ListenButton(
+                            stringResource(R.string.listen_phrase),
+                            step.target,
+                            language,
+                            course.locale,
+                            actions.listen,
+                        )
                     }
                     SpeedPicker()
                 } else {
                     Speech(R.drawable.flui_pensando) { Text(stringResource(R.string.choose_hint)) }
                 }
                 val options = if (step is Step.Choose) step.options else (step as Step.Listen).options
+                val optionsLocale = if (step is Step.Choose) course.locale else course.from
                 Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     options.forEach { item ->
-                        Pick(item.text, option == item.id, Modifier.fillMaxWidth()) {
+                        Pick(
+                            item.text,
+                            option == item.id,
+                            Modifier.fillMaxWidth(),
+                            style = withLocale(LocalTextStyle.current, optionsLocale),
+                        ) {
                             option = item.id
                             warning = null
                         }
@@ -552,6 +605,11 @@ private fun StepPage(
                                             if (!left) "pair-pt-$index" else if (done) "linked-$index" else "pair-$index",
                                         ).semantics { if (linked != null) stateDescription = linked },
                                         pairNumber = pairNumber,
+                                        enabled = !done,
+                                        style = withLocale(
+                                            LocalTextStyle.current,
+                                            if (left) course.locale else course.from,
+                                        ),
                                     ) {
                                         actions.say(if (left) pair.target else pair.pt, left)
                                         if (left) match(index, pickedPt) else match(pickedTarget, index)
@@ -564,10 +622,19 @@ private fun StepPage(
             }
             is Step.Speak -> {
                 Speech(R.drawable.flui_acenando) {
-                    Text(step.target, style = MaterialTheme.typography.titleLarge)
-                    Text(step.pt)
+                    Text(
+                        step.target,
+                        style = withLocale(MaterialTheme.typography.titleLarge, course.locale),
+                    )
+                    Text(step.pt, style = withLocale(LocalTextStyle.current, course.from))
                 }
-                ListenButton(stringResource(R.string.listen_example), step.target, language, actions.listen)
+                ListenButton(
+                    stringResource(R.string.listen_example),
+                    step.target,
+                    language,
+                    course.locale,
+                    actions.listen,
+                )
                 Text(stringResource(R.string.speak_notice), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 SpeedPicker()
                 if (speech.listening) Status(stringResource(R.string.listening))
@@ -744,7 +811,7 @@ private fun Done(goal: String, xp: Int?, outcome: Outcome, actions: LessonAction
             ),
         )
         PrimaryButton(stringResource(R.string.back_to_trail), actions.exit)
-        if (!outcome.signedIn) LinkButton(stringResource(R.string.sign_up), actions.account, Modifier.fillMaxWidth())
+        if (!outcome.signedIn) LinkButton(stringResource(R.string.sign_up), actions.signUp, Modifier.fillMaxWidth())
         if (outcome.expired) LinkButton(stringResource(R.string.sign_in), actions.account, Modifier.fillMaxWidth())
         if (playing) LinkButton(stringResource(R.string.skip_party), { skip = true }, Modifier.fillMaxWidth())
         LessonLinks(actions, null)

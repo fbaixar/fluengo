@@ -22,6 +22,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -32,12 +33,15 @@ import androidx.compose.ui.autofill.ContentType
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentType
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
@@ -46,6 +50,7 @@ import androidx.compose.ui.window.Dialog
 import app.fluengo.R
 import app.fluengo.data.countryName
 import app.fluengo.data.countryOptions
+import kotlinx.coroutines.delay
 
 data class AccountUi(
     val email: String? = null,
@@ -54,6 +59,8 @@ data class AccountUi(
     val error: String? = null,
     /** Pedido de cadastro à espera do código. */
     val requestId: String? = null,
+    /** Instante de vencimento do código, em milissegundos desde a época. */
+    val requestDeadline: Long? = null,
     /** A sessão venceu; `known` é o e-mail de quem estava. */
     val expired: Boolean = false,
     val known: String? = null,
@@ -225,8 +232,27 @@ internal fun CountryPicker(
 }
 
 @Composable
-fun AccountScreen(state: AccountUi, actions: AccountActions, extra: @Composable () -> Unit = {}) {
-    var creating by rememberSaveable { mutableStateOf(false) }
+private fun Requirement(text: String) {
+    Text(
+        text,
+        Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite },
+        color = MaterialTheme.colorScheme.error,
+    )
+}
+
+private fun formatRemaining(seconds: Long): String {
+    val safe = seconds.coerceAtLeast(0)
+    return "${safe / 60}:${(safe % 60).toString().padStart(2, '0')}"
+}
+
+@Composable
+fun AccountScreen(
+    state: AccountUi,
+    actions: AccountActions,
+    extra: @Composable () -> Unit = {},
+    startCreating: Boolean = false,
+) {
+    var creating by rememberSaveable { mutableStateOf(startCreating) }
     var recovering by rememberSaveable { mutableStateOf(false) }
     var email by rememberSaveable { mutableStateOf(state.known.orEmpty()) }
     // Senha, códigos e nova senha não vão para o estado salvo.
@@ -238,14 +264,17 @@ fun AccountScreen(state: AccountUi, actions: AccountActions, extra: @Composable 
     var participate by rememberSaveable { mutableStateOf(false) }
     var adult by rememberSaveable { mutableStateOf(false) }
     var marketing by rememberSaveable { mutableStateOf(false) }
+    var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
     val language = LocalConfiguration.current.locales[0].toLanguageTag()
     // Código novo invalida o anterior; a senha já digitada continua valendo.
     LaunchedEffect(state.resetId) {
         resetCode = ""
         if (state.resetId == null) newPassword = ""
     }
-    // As escolhas do cadastro são de um e-mail só: trocar o e-mail começa de novo.
+    // Trocar de e-mail, de pedido ou de modalidade começa o cadastro de novo: nada do anterior fica.
     LaunchedEffect(state.requestId) {
+        code = ""
+        password = ""
         if (state.requestId == null) {
             country = null
             participate = false
@@ -253,6 +282,18 @@ fun AccountScreen(state: AccountUi, actions: AccountActions, extra: @Composable 
             marketing = false
         }
     }
+    LaunchedEffect(state.requestDeadline) {
+        val deadline = state.requestDeadline ?: return@LaunchedEffect
+        now = System.currentTimeMillis()
+        while (now < deadline) {
+            delay(1000)
+            now = System.currentTimeMillis()
+        }
+    }
+    val remaining = state.requestDeadline?.let {
+        ((it - now + 999) / 1000).coerceAtLeast(0)
+    } ?: 0L
+    val codeExpired = state.requestDeadline != null && remaining <= 0
     SceneScreen(
         hero = { Flui(R.drawable.flui_acenando, 168.dp) },
         scene = sceneFor("en-pre-a1-u02"),
@@ -333,9 +374,29 @@ fun AccountScreen(state: AccountUi, actions: AccountActions, extra: @Composable 
         }
         Title(stringResource(if (creating) R.string.sign_up else R.string.sign_in), centered = true)
         val waiting = creating && state.requestId != null
+        val missingCode = waiting && code.length != 6
+        val missingPassword = creating && password.length < 8
+        val missingAdult = waiting && !adult
+        val missingText = if (waiting) {
+            listOfNotNull(
+                if (missingCode) stringResource(R.string.signup_need_code) else null,
+                if (missingPassword) stringResource(R.string.signup_need_password) else null,
+                if (missingAdult) stringResource(R.string.signup_need_adult) else null,
+            ).joinToString(" ")
+        } else {
+            ""
+        }
         if (waiting) {
-            Status(stringResource(R.string.code_sent))
+            Status(stringResource(R.string.code_sent_to, email))
+            when {
+                codeExpired -> Status(stringResource(R.string.code_expired))
+                state.requestDeadline != null -> Status(
+                    stringResource(R.string.code_valid_for, formatRemaining(remaining)),
+                )
+                else -> Status(stringResource(R.string.code_valid_for, formatRemaining(900)))
+            }
             Field(code, { code = it.filter(Char::isDigit).take(6) }, stringResource(R.string.code), KeyboardType.Number, ContentType.SmsOtpCode, "code", !state.busy)
+            if (missingCode) Requirement(stringResource(R.string.signup_need_code))
         } else {
             Field(email, { email = it.trim() }, stringResource(R.string.email), KeyboardType.Email, ContentType.EmailAddress, "email", !state.busy)
         }
@@ -349,6 +410,7 @@ fun AccountScreen(state: AccountUi, actions: AccountActions, extra: @Composable 
                 "password",
                 enabled = !state.busy,
             )
+            if (waiting && missingPassword) Requirement(stringResource(R.string.signup_need_password))
         }
         if (waiting) {
             CountryPicker(country, language, { country = it }, Modifier.fillMaxWidth(), enabled = !state.busy)
@@ -367,6 +429,7 @@ fun AccountScreen(state: AccountUi, actions: AccountActions, extra: @Composable 
                 Modifier.testTag("signup-adult"),
                 enabled = !state.busy,
             )
+            if (missingAdult) Requirement(stringResource(R.string.signup_need_adult))
             CheckRow(
                 marketing,
                 { marketing = it },
@@ -387,10 +450,22 @@ fun AccountScreen(state: AccountUi, actions: AccountActions, extra: @Composable 
                 PrimaryButton(
                     stringResource(R.string.confirm_code),
                     { actions.confirmWithProfile(email, code, password, country, participate, marketing) },
-                    modifier = Modifier.testTag("confirm-signup"),
-                    enabled = !state.busy && adult && code.length == 6 && password.length >= 8,
+                    modifier = Modifier
+                        .testTag("confirm-signup")
+                        .semantics { if (missingText.isNotEmpty()) stateDescription = missingText },
+                    enabled = !state.busy && adult && code.length == 6 && password.length >= 8 && !codeExpired,
                 )
-                LinkButton(stringResource(R.string.other_email), actions.restart, enabled = !state.busy)
+                LinkButton(
+                    stringResource(R.string.resend_code),
+                    { actions.requestCode(email) },
+                    modifier = Modifier.testTag("resend-code"),
+                    enabled = !state.busy,
+                )
+                LinkButton(stringResource(R.string.other_email), {
+                    code = ""
+                    password = ""
+                    actions.restart()
+                }, enabled = !state.busy)
             }
             else -> PrimaryButton(
                 stringResource(R.string.send_code),
@@ -408,6 +483,8 @@ fun AccountScreen(state: AccountUi, actions: AccountActions, extra: @Composable 
         }
         LinkButton(stringResource(if (creating) R.string.sign_in else R.string.sign_up), {
             creating = !creating
+            code = ""
+            password = ""
             actions.restart()
         }, enabled = !state.busy)
         if (state.expired) LinkButton(stringResource(R.string.sign_out), actions.logout, enabled = !state.busy)
