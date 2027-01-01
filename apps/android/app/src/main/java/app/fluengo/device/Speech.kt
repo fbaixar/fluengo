@@ -13,6 +13,7 @@ import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
+import app.fluengo.domain.Line
 import app.fluengo.domain.recordedName
 import java.io.IOException
 import java.util.Locale
@@ -40,6 +41,18 @@ private class Pending(val done: (Boolean) -> Unit, val run: () -> Unit)
 /** Um arquivo tocando. */
 private class Clip(val player: MediaPlayer, val done: (Boolean) -> Unit) {
     var watch: Runnable? = null
+    var tick: Runnable? = null
+}
+
+/** Diálogo tocando fala por fala. */
+private class DialogueRun(
+    val lines: List<Line>,
+    val target: String,
+    val onLine: (Int) -> Unit,
+    val onPosition: (Int, Double) -> Unit,
+    val onDone: () -> Unit,
+) {
+    var index = 0
 }
 
 /** Prazo sem avançar até desistir de um arquivo, igual ao do site. */
@@ -53,6 +66,7 @@ class Voice(context: Context, private val audioBase: String? = null) {
     private var ready: Boolean? = null
     private var waiting: Pending? = null
     private var current: Utterance? = null
+    private var dialogue: DialogueRun? = null
     private var count = 0
 
     private val engine: TextToSpeech = TextToSpeech(context.applicationContext) { status ->
@@ -112,19 +126,94 @@ class Voice(context: Context, private val audioBase: String? = null) {
         speaker: String = "",
         recorded: Boolean = true,
     ) {
+        stop()
         val base = audioBase
         if (!recorded || base == null) return speakDevice(text, target, done, rate, started)
-        stop()
         val url = "$base/audio/$target/${recordedName(text, speaker)}"
-        play(url, rate * readSpeed(app), done, started) { speakDevice(text, target, done, rate, started) }
+        play(
+            url,
+            rate * readSpeed(app),
+            done,
+            started,
+            missing = { speakDevice(text, target, done, rate, started) },
+        )
+    }
+
+    /**
+     * Toca todas as falas em ordem, na voz de cada personagem. `onLine` avisa a fala atual;
+     * `onPosition` traz a posição do arquivo em segundos; na voz do aparelho só `onLine` é chamado.
+     */
+    fun speakDialogue(
+        lines: List<Line>,
+        target: String,
+        onLine: (Int) -> Unit,
+        onPosition: (Int, Double) -> Unit,
+        onDone: () -> Unit,
+    ) {
+        stop()
+        if (lines.isEmpty()) return onDone()
+        val run = DialogueRun(lines, target, onLine, onPosition, onDone)
+        dialogue = run
+        playDialogueLine(run)
+    }
+
+    private fun playDialogueLine(run: DialogueRun) {
+        if (dialogue !== run) return
+        if (run.index >= run.lines.size) {
+            dialogue = null
+            run.onDone()
+            return
+        }
+        val index = run.index
+        val line = run.lines[index]
+        run.onLine(index)
+        if (dialogue !== run) return
+        val done: (Boolean) -> Unit = { ok ->
+            if (dialogue === run) {
+                if (ok) {
+                    run.index = index + 1
+                    playDialogueLine(run)
+                } else {
+                    dialogue = null
+                    run.onDone()
+                }
+            }
+        }
+        val base = audioBase
+        if (base == null) {
+            speakDevice(line.target, run.target, done, 1f, {})
+        } else {
+            val url = "$base/audio/${run.target}/${recordedName(line.target, line.speaker)}"
+            play(
+                url,
+                readSpeed(app),
+                done,
+                {},
+                missing = {
+                    if (dialogue === run) {
+                        run.onLine(index)
+                        if (dialogue === run) speakDevice(line.target, run.target, done, 1f, {})
+                    }
+                },
+                progress = { seconds -> if (dialogue === run) run.onPosition(index, seconds) },
+            )
+        }
     }
 
     private fun release(running: Clip) {
         running.watch?.let(main::removeCallbacks)
+        running.tick?.let(main::removeCallbacks)
         running.player.release()
     }
 
-    private fun play(url: String, rate: Float, done: (Boolean) -> Unit, started: () -> Unit, missing: () -> Unit) {
+    private fun play(
+        url: String,
+        rate: Float,
+        done: (Boolean) -> Unit,
+        started: () -> Unit,
+        missing: () -> Unit,
+        progress: (Double) -> Unit = {},
+    ) {
         val player = MediaPlayer()
         val running = Clip(player, done)
         clip = running
@@ -150,6 +239,17 @@ class Voice(context: Context, private val audioBase: String? = null) {
             }
         }
         running.watch = watch
+        val tick = object : Runnable {
+            override fun run() {
+                if (clip !== running) return
+                if (prepared) {
+                    val seconds = runCatching { player.currentPosition }.getOrDefault(0) / 1000.0
+                    progress(seconds)
+                }
+                main.postDelayed(this, 60L)
+            }
+        }
+        running.tick = tick
         player.setOnPreparedListener {
             if (clip === running) {
                 // Aparelho que recusa mudar a velocidade toca na normal.
@@ -157,6 +257,7 @@ class Voice(context: Context, private val audioBase: String? = null) {
                 player.start()
                 prepared = true
                 started()
+                main.postDelayed(tick, 60L)
             }
         }
         player.setOnCompletionListener { end { done(true) } }
@@ -180,12 +281,12 @@ class Voice(context: Context, private val audioBase: String? = null) {
     private fun speakDevice(text: String, target: String, done: (Boolean) -> Unit, rate: Float, started: () -> Unit) {
         when (ready) {
             null -> {
-                stop()
+                halt()
                 waiting = Pending(done) { speakDevice(text, target, done, rate, started) }
             }
             false -> done(false)
             true -> {
-                stop()
+                halt()
                 if (!select(target)) return done(false)
                 val id = "fluengo-${++count}"
                 current = Utterance(id, started, done)
@@ -196,7 +297,7 @@ class Voice(context: Context, private val audioBase: String? = null) {
         }
     }
 
-    fun stop() {
+    private fun halt() {
         val pending = waiting
         waiting = null
         val running = current
@@ -208,6 +309,13 @@ class Voice(context: Context, private val audioBase: String? = null) {
         running?.done?.invoke(true)
         playing?.done?.invoke(true)
         pending?.done?.invoke(true)
+    }
+
+    fun stop() {
+        val running = dialogue
+        dialogue = null
+        halt()
+        running?.onDone()
     }
 
     fun shutdown() {

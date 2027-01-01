@@ -99,6 +99,7 @@ function start(
     {
       started: () => options.onStart?.(),
       ended: () => done(true),
+      time: (seconds) => options.onTime?.(seconds),
       missing: () => {
         if (!cancelled) cancel = speakDevice(text, course, done, options);
       },
@@ -114,6 +115,8 @@ function start(
 export interface SpeakOptions {
   rate?: number;
   onStart?: () => void;
+  /** Posição do arquivo gravado, em segundos, para acompanhar as palavras. */
+  onTime?: (seconds: number) => void;
   /** Personagem que fala; cada um tem a própria voz gravada. */
   speaker?: string | undefined;
   /** `false` para texto que nunca foi gravado, como as respostas da ligação. */
