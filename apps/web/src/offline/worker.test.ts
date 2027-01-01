@@ -1,9 +1,11 @@
-﻿/// <reference types="node" />
+/// <reference types="node" />
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { it, expect, vi } from 'vitest';
 
-function loadWorker(overrides: { caches?: unknown; clients?: unknown; disabled?: boolean } = {}) {
+function loadWorker(
+  overrides: { caches?: unknown; clients?: unknown; disabled?: boolean; fetch?: unknown } = {},
+) {
   const events: Record<string, (e: unknown) => void> = {};
   const skipWaiting = vi.fn();
   const self = {
@@ -18,6 +20,7 @@ function loadWorker(overrides: { caches?: unknown; clients?: unknown; disabled?:
     URL,
     FILES: ['/index.html'],
     VERSION: 'test',
+    fetch: overrides.fetch,
     DISABLED: overrides.disabled ?? false,
     caches: overrides.caches ?? {
       keys: vi.fn(async () => []),
@@ -52,6 +55,16 @@ it('na troca de versão recarrega as abas, menos a que está numa lição', asyn
   expect(lesson).not.toHaveBeenCalled();
   // A casca antiga fica enquanto houver uma lição aberta.
   expect(caches.delete).not.toHaveBeenCalledWith('fluengo-shell-antigo');
+});
+
+it('as páginas em inglês vêm do servidor, não da casca do app', () => {
+  const fetch = vi.fn(() => Promise.resolve({}));
+  const { events, self } = loadWorker({ fetch });
+  for (const path of ['/en', '/en/faq', '/en/learn-spanish']) {
+    const request = { method: 'GET', url: self.location.origin + path, mode: 'navigate' };
+    events.fetch!({ request, respondWith: vi.fn() });
+    expect(fetch).toHaveBeenLastCalledWith(request);
+  }
 });
 
 it('deixa a API, HEAD do ScreenBoundary e POST fora do worker', () => {
