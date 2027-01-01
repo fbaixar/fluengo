@@ -601,7 +601,7 @@ describe('Register', () => {
     expect(adult.checked).toBe(false);
     fireEvent.click(screen.getByRole('button', { name: 'Criar conta' }));
     expect((await screen.findByRole('alert')).textContent).toContain('18 anos ou mais');
-    expect(document.activeElement).toBe(adult);
+    await waitFor(() => expect(document.activeElement).toBe(adult));
     expect(onConfirm).not.toHaveBeenCalled();
 
     fireEvent.click(adult);
