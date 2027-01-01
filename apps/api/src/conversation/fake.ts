@@ -1,39 +1,39 @@
-﻿// Provedor falso: testes e desenvolvimento sem chave.
+// Provedor falso: testes e desenvolvimento sem chave.
 import type { ConversationProvider } from './provider.ts';
 
 export const lines: Record<string, [string, string, string, string]> = {
   'en-US': [
     'Nice! What do you like to do?',
-    'Legal! O que vocÃª gosta de fazer?',
+    'Legal! O que você gosta de fazer?',
     'I like music.',
-    'Eu gosto de mÃºsica.',
+    'Eu gosto de música.',
   ],
   'es-CO': [
-    'Â¡QuÃ© chÃ©vere! Â¿QuÃ© te gusta hacer?',
-    'Que legal! O que vocÃª gosta de fazer?',
-    'Me gusta la mÃºsica.',
-    'Eu gosto de mÃºsica.',
+    '¡Qué chévere! ¿Qué te gusta hacer?',
+    'Que legal! O que você gosta de fazer?',
+    'Me gusta la música.',
+    'Eu gosto de música.',
   ],
   'pt-BR': [
-    'Que legal! O que vocÃª gosta de fazer?',
-    'Â¡QuÃ© chÃ©vere! Â¿QuÃ© te gusta hacer?',
-    'Eu gosto de mÃºsica.',
-    'Me gusta la mÃºsica.',
+    'Que legal! O que você gosta de fazer?',
+    '¡Qué chévere! ¿Qué te gusta hacer?',
+    'Eu gosto de música.',
+    'Me gusta la música.',
   ],
 };
 
-/** Mesmas falas com a traduÃ§Ã£o em inglÃªs, para quem fala inglÃªs. */
+/** Mesmas falas com a tradução em inglês, para quem fala inglês. */
 export const linesEn: Record<'es-CO' | 'pt-BR', [string, string, string, string]> = {
   'es-CO': [
-    'Â¡QuÃ© chÃ©vere! Â¿QuÃ© te gusta hacer?',
+    '¡Qué chévere! ¿Qué te gusta hacer?',
     'Nice! What do you like to do?',
-    'Me gusta la mÃºsica.',
+    'Me gusta la música.',
     'I like music.',
   ],
   'pt-BR': [
-    'Que legal! O que vocÃª gosta de fazer?',
+    'Que legal! O que você gosta de fazer?',
     'Nice! What do you like to do?',
-    'Eu gosto de mÃºsica.',
+    'Eu gosto de música.',
     'I like music.',
   ],
 };
@@ -64,7 +64,7 @@ export function fakeProvider(): ConversationProvider {
         summaryExamples[learner as keyof typeof summaryExamples] ?? summaryExamples['pt-BR'];
       return {
         corrections: [{ said, better: `${said}, please`, why: example.why }],
-        // Uma palavra da prÃ³pria conversa: o servidor descarta as outras.
+        // Uma palavra da própria conversa: o servidor descarta as outras.
         words: [{ word: said.split(' ').at(-1)!, translation: example.translation }],
       };
     },
