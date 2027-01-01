@@ -383,6 +383,10 @@ describe('Register', () => {
   });
 
   it('avisa mudanças do pedido sem código nem senha', async () => {
+    // O prazo em milissegundos pode conter os mesmos dígitos do código.
+    const deadline = 1_800_000_123_456;
+    const start = deadline - codeRequested.expiresInSeconds * 1000;
+    const now = vi.spyOn(Date, 'now').mockReturnValue(start);
     const onRequestChange = vi.fn();
     const onRequestCode = vi
       .fn()
@@ -391,30 +395,22 @@ describe('Register', () => {
     setup({ onRequestChange, onRequestCode });
 
     await goToCode();
-    expect(onRequestChange).toHaveBeenCalledTimes(1);
-    const first = onRequestChange.mock.calls[0]?.[0];
-    expect(first).toMatchObject({ requestId: codeRequested.requestId, email: 'ana@example.com' });
-    expect(typeof first.deadline).toBe('number');
-    expect(first.deadline).toBeGreaterThan(Date.now());
-    expect(Object.keys(first).sort()).toEqual(['deadline', 'email', 'requestId']);
-    expect(first).not.toHaveProperty('code');
-    expect(first).not.toHaveProperty('password');
+    const first = { requestId: codeRequested.requestId, email: 'ana@example.com', deadline };
+    expect(onRequestChange.mock.calls).toStrictEqual([[first]]);
 
     fillCode('123456', 'segredo123');
+    now.mockReturnValue(start + 60_000);
     fireEvent.click(screen.getByRole('button', { name: 'Pedir outro código' }));
     await screen.findByText('Enviamos outro e-mail com as instruções.');
-    const second = onRequestChange.mock.calls[1]?.[0];
-    expect(second).toMatchObject({
+    const second = {
       requestId: otherCodeRequested.requestId,
       email: 'ana@example.com',
-    });
-    expect(Object.keys(second).sort()).toEqual(['deadline', 'email', 'requestId']);
-    expect(JSON.stringify(onRequestChange.mock.calls)).not.toContain('123456');
-    expect(JSON.stringify(onRequestChange.mock.calls)).not.toContain('segredo123');
-    expect(JSON.stringify(onRequestChange.mock.calls)).not.toMatch(/"(code|password|senha)"/);
+      deadline: deadline + 60_000,
+    };
+    expect(onRequestChange.mock.calls).toStrictEqual([[first], [second]]);
 
     fireEvent.click(screen.getByRole('button', { name: 'Usar outro e-mail' }));
-    expect(onRequestChange).toHaveBeenLastCalledWith(null);
+    expect(onRequestChange.mock.calls).toStrictEqual([[first], [second], [null]]);
   });
 
   it('trata código inválido, foca o campo e permite tentar de novo com o mesmo pedido', async () => {
