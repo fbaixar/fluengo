@@ -335,6 +335,12 @@ describe('IPv6', () => {
     expect((await login('2001:db8:1:3::1', 'errada-errada')).status).toBe(401);
   });
 
+  it('mantém o mesmo contador para as duas representações de um IPv4', async () => {
+    const { ipKey } = await import('./security.ts');
+    expect(ipKey('::ffff:192.0.2.1')).toBe(ipKey('192.0.2.1'));
+    expect(ipKey('::ffff:c000:201')).toBe(ipKey('192.0.2.1'));
+  });
+
   it('não junta os IPv4 escritos como IPv6', async () => {
     await attempts(() => '::ffff:203.0.113.1');
     expect((await login('::ffff:203.0.113.2', 'errada-errada')).status).toBe(401);

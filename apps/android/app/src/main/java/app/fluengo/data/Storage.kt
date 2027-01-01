@@ -72,8 +72,8 @@ class KeystoreKeyValue(private val prefs: SharedPreferences, private val alias: 
             val bytes = Base64.decode(saved, Base64.NO_WRAP)
             val cipher = Cipher.getInstance("AES/GCM/NoPadding")
             cipher.init(Cipher.DECRYPT_MODE, key(), GCMParameterSpec(128, bytes, 0, 12))
-            cipher.updateAAD(key.toByteArray())
-            String(cipher.doFinal(bytes, 12, bytes.size - 12))
+            cipher.updateAAD(key.toByteArray(Charsets.UTF_8))
+            String(cipher.doFinal(bytes, 12, bytes.size - 12), Charsets.UTF_8)
         } catch (e: GeneralSecurityException) {
             // Chave trocada ou valor estragado: é como não ter entrado.
             null
@@ -89,8 +89,8 @@ class KeystoreKeyValue(private val prefs: SharedPreferences, private val alias: 
         }
         val cipher = Cipher.getInstance("AES/GCM/NoPadding")
         cipher.init(Cipher.ENCRYPT_MODE, key())
-        cipher.updateAAD(key.toByteArray())
-        val bytes = cipher.iv + cipher.doFinal(value.toByteArray())
+        cipher.updateAAD(key.toByteArray(Charsets.UTF_8))
+        val bytes = cipher.iv + cipher.doFinal(value.toByteArray(Charsets.UTF_8))
         prefs.edit().putString(key, Base64.encodeToString(bytes, Base64.NO_WRAP)).apply()
     }
 

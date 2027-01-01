@@ -336,9 +336,12 @@ sh infra/restore.sh infra/backups/NOME-DO-ARQUIVO.dump
   arquivo. `a API NÃO voltou`: o banco foi trocado, mas o site está sem a API; veja o item 10.
 
 O script confere o arquivo, para a API, guarda o estado atual em `antes-restauracao-...` e só então
-troca o banco. Se algo falhar ao carregar, o banco atual continua como estava. Se a conexão cair no
-meio, ele tenta religar a API e escreve em `infra/backups/restauracao.log`; entre de novo e confira
-com o item 3. Essas cópias de segurança não são apagadas sozinhas.
+troca o banco. Antes de religar a API, reaplica as exclusões de conta e as retiradas de
+consentimento feitas depois do backup. Se algo falhar ao carregar, o banco atual continua como
+estava. Se a conexão cair no meio, ele tenta religar a API e escreve em
+`infra/backups/restauracao.log`; entre de novo e confira com o item 3. As cópias
+`antes-restauracao-...` seguem o mesmo prazo de guarda dos backups e são apagadas na limpeza
+automática.
 
 **Só se o banco atual estiver estragado** e o script parar com
 `não foi possível copiar o banco atual`: existe a opção de restaurar sem a cópia. **Tudo o que está

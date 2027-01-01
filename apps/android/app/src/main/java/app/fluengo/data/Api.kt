@@ -22,9 +22,27 @@ data class HttpRequest(
     val url: String,
     val headers: Map<String, String>,
     val body: String? = null,
-)
+) {
+    /** Sem corpo, cabeçalhos nem caminho: token e dados pessoais não aparecem em registros. */
+    override fun toString(): String {
+        val origin = runCatching {
+            val uri = java.net.URI(url)
+            val host = uri.host
+            if (host == null) {
+                null
+            } else {
+                val port = if (uri.port >= 0) ":${uri.port}" else ""
+                "${uri.scheme}://$host$port"
+            }
+        }.getOrNull()
+        return if (origin == null) "HttpRequest(method=$method)" else "HttpRequest(method=$method, url=$origin)"
+    }
+}
 
-data class HttpResponse(val code: Int, val body: String)
+data class HttpResponse(val code: Int, val body: String) {
+    /** O corpo pode conter dados da conta; só o tamanho aparece. */
+    override fun toString(): String = "HttpResponse(code=$code, body=<${body.length} chars>)"
+}
 
 fun interface Transport {
     /** Lança [IOException] quando não há resposta. */

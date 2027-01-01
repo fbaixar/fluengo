@@ -159,7 +159,7 @@ We may disclose data under a court order or legal obligation, or to defend right
 - **Counters against abuse:** up to 24 hours.
 - **Error reports:** until they are resolved or reach 180 days.
 - **Technical logs:** replaced as volume requires. When the law requires us to keep access logs, they will be kept for 6 months, under confidentiality.
-- **Backups:** the reference is 14 days. Cleanup happens when a new backup is completed, so it may take a little longer than that. Extra backups made before a restore are not included in automatic cleanup: they remain with restricted access to confirm everything came back correctly and must be discarded manually when they are no longer needed.
+- **Backups:** the reference is 14 days. Cleanup happens when a new backup is completed, so it may take a little longer than that. Extra backups made before a restore follow the same deadline and are deleted in the same automatic cleanup.
 
 What expires is deleted on the next cleanup run, which happens from time to time.
 

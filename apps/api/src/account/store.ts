@@ -12,6 +12,7 @@ import type { Orm } from '../db/client.ts';
 import {
   accountConsents,
   claimedVisits,
+  deletedUsers,
   devices,
   errorReports,
   knownDevices,
@@ -132,12 +133,12 @@ export async function deleteDevices(tx: Orm, ids: string[]) {
     .where(inArray(devices.id, ids))
     .returning({ guestId: devices.guestId });
   if (gone.length === 0) return;
-  await tx.delete(users).where(
-    inArray(
-      users.id,
-      gone.map((row) => row.guestId),
-    ),
-  );
+  const guestIds = gone.map((row) => row.guestId);
+  await tx
+    .insert(deletedUsers)
+    .values(guestIds.map((userId) => ({ userId })))
+    .onConflictDoNothing();
+  await tx.delete(users).where(inArray(users.id, guestIds));
 }
 
 export function createStore(db: Orm, now: () => Date, adopt?: Adopt) {
@@ -439,7 +440,12 @@ export function createStore(db: Orm, now: () => Date, adopt?: Adopt) {
         .where(and(session, eq(devices.tokenHash, sha256(installation))));
       if (linked.length > 0) return;
       await db.transaction(async (tx) => {
-        await tx.select({ id: users.id }).from(users).where(eq(users.id, userId)).for('update');
+        const [user] = await tx
+          .select({ id: users.id })
+          .from(users)
+          .where(eq(users.id, userId))
+          .for('update');
+        if (!user) throw new HttpError('UNAUTHENTICATED');
         const deviceId = await claimDevice(tx, userId, installation);
         if (deviceId) await tx.update(sessions).set({ deviceId }).where(session);
       });
@@ -532,6 +538,7 @@ export function createStore(db: Orm, now: () => Date, adopt?: Adopt) {
           tx,
           linked.map((row) => row.id!),
         );
+        await tx.insert(deletedUsers).values({ userId: user.id }).onConflictDoNothing();
         await tx.delete(users).where(eq(users.id, user.id));
         await tx.delete(verificationCodes).where(eq(verificationCodes.emailHash, emailHash));
         await tx.delete(rateLimits).where(like(rateLimits.key, `%:account:${emailHash}%`));
