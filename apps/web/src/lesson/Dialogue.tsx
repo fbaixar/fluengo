@@ -25,6 +25,8 @@ export function Dialogue({ lines, course }: Props) {
   const audienceLang = audienceHtmlLang(course);
   const [timings, setTimings] = useState<WordTimings[]>();
   const [playing, setPlaying] = useState(false);
+  /** A conversa já tocou até o fim: o botão passa a oferecer repetir. */
+  const [heard, setHeard] = useState(false);
   const [active, setActive] = useState<{ line: number; word: number }>();
   const run = useRef(0);
   const cancel = useRef<() => void>(() => {});
@@ -41,6 +43,7 @@ export function Dialogue({ lines, course }: Props) {
   useEffect(() => halt, []);
 
   useEffect(() => {
+    setHeard(false);
     if (!lines.length) {
       setTimings(undefined);
       return;
@@ -112,6 +115,7 @@ export function Dialogue({ lines, course }: Props) {
           if (mine !== run.current) return;
           if (interrupted || !spoken) return finish();
           if (index + 1 < lines.length) return next(index + 1);
+          setHeard(true);
           finish();
         },
         {
@@ -138,7 +142,7 @@ export function Dialogue({ lines, course }: Props) {
       {timings && (
         <button type="button" className="btn chat-audio" onClick={play}>
           <Icon name={playing ? 'mudo' : 'voz'} />
-          {playing ? copy().parar : copy().ouvirConversa}
+          {playing ? copy().parar : heard ? copy().repetirConversa : copy().ouvirConversa}
         </button>
       )}
       <div className="chat">

@@ -214,8 +214,10 @@ describe('diálogo com tempos do áudio', () => {
       audio.current!.ontimeupdate!();
       audio.current!.onended!();
     });
-    expect(screen.getByRole('button', { name: 'Ouvir a conversa' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Repetir a conversa' })).toBeTruthy();
     expect(document.querySelectorAll('.line.current')).toHaveLength(0);
+    fireEvent.click(screen.getByRole('button', { name: 'Repetir a conversa' }));
+    expect(audio.sources[2]).toBe(audio.sources[0]);
   });
 
   it('para no botão Parar, ao usar outro botão de áudio e ao sair do passo', async () => {
