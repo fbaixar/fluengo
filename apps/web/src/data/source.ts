@@ -41,6 +41,7 @@ export interface Source {
   wear(category: ShopCategory, itemId: string | null): Promise<void>;
   rename(name: string): Promise<void>;
   completedLessonIds(course: CourseId): Promise<string[]>;
+  shareStreak(day: string): Promise<number>;
   summary(detail: CourseDetail): Promise<ProgressSummary>;
   saveWeeklyGoal(course: CourseId, days: number): Promise<void>;
   words(course: CourseId): Promise<GameWord[]>;
@@ -140,6 +141,7 @@ function remoteSource(
       await commands.once('name', { name, ...(await made()) }, api.fluiName);
     },
     completedLessonIds: async (course) => (await api.progress(course)).completedLessonIds,
+    shareStreak: async (day) => (await api.shareStreak(day, userId)).streak,
     summary: () => api.progressSummary(),
     async saveWeeklyGoal(course, days) {
       check();

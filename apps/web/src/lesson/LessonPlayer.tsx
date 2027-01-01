@@ -1,4 +1,4 @@
-import { courseTitle } from '../pages/levels.ts';
+import { courseTitle, levelName } from '../pages/levels.ts';
 import { GuestInvite } from '../account/Invite.tsx';
 import { copy } from '../language/messages/lesson.ts';
 // Uma lição do começo ao fim. As regras (pista, explicação, reforço, retomada) são de learning;
@@ -8,6 +8,7 @@ import { audienceHtmlLang } from '../language/course.ts';
 import {
   currentStep,
   gradeStep,
+  lessonResult,
   resumeSession,
   sessionProgress,
   submit,
@@ -85,6 +86,10 @@ export function LessonPlayer({ lesson, version, detail, store, record }: Props) 
     setScreen((n) => n + 1);
   };
 
+  const unit = detail.units.find((item) => item.id === lesson.unitId);
+  const courseLabel = [courseTitle(detail.course), unit && levelName[unit.level]]
+    .filter(Boolean)
+    .join(' - ');
   const courseHref = `/curso/${course}`;
   const lessons = detail.units.flatMap((unit) => unit.lessons);
   const following = lessons[lessons.findIndex((item) => item.id === lesson.id) + 1];
@@ -121,6 +126,8 @@ export function LessonPlayer({ lesson, version, detail, store, record }: Props) 
         )}
       {finished ? (
         <Completion
+          courseLabel={courseLabel}
+          result={lessonResult(lesson, session)}
           lesson={lesson}
           saved={saved && queued}
           xp={reward?.xp}

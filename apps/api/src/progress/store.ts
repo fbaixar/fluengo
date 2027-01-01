@@ -33,6 +33,7 @@ import {
   shopCatalog,
   shopCatalogFor,
   studyDays,
+  studyStreak,
   totals,
   wear,
   weekProgress,
@@ -729,6 +730,12 @@ export function createProgress(db: Orm, catalog: Catalog, now: () => Date) {
       const person = await load(db, userId);
       const goal = (await goalsOf(userId)).find((row) => row.course === course)?.days;
       return courseProgress(person, course, goal, locale);
+    },
+
+    async streak(userId: string, day: string, completed: boolean) {
+      const days = studyDays((await load(db, userId)).ledger);
+      if (completed) days.push(day);
+      return studyStreak(days, day);
     },
 
     async summary(userId: string, locale: LearnerLocale = 'pt-BR') {

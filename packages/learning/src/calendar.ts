@@ -23,3 +23,13 @@ export function addDays(day: string, days: number): string {
 export function weekStart(day: string): string {
   return addDays(day, -((new Date(`${day}T00:00:00Z`).getUTCDay() + 6) % 7));
 }
+
+export function studyStreak(days: readonly string[], day: string): number {
+  const studied = new Set(days);
+  let count = 0;
+  while (studied.has(day)) {
+    count++;
+    day = addDays(day, -1);
+  }
+  return count;
+}

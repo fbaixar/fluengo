@@ -10,7 +10,7 @@ import {
   syncResponseSchema,
   type Lesson,
 } from '@fluengo/contracts';
-import { learningConfig } from '@fluengo/learning';
+import { learningConfig, localDay, addDays } from '@fluengo/learning';
 import pg from 'pg';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { loadCatalog, type Catalog } from './catalog.ts';
@@ -703,4 +703,23 @@ describe('ninguém enche o banco nem ocupa a API sozinho', () => {
     expect(refused).toBeGreaterThan(0);
     expect((await get('/flui', b.cookie!)).status).toBe(200);
   });
+});
+
+it('GET /streak valida o dia e exige identidade', async () => {
+  expect((await get('/streak?day=2024-02-29')).body).toEqual({ streak: 0 });
+  expect((await get('/streak?day=2024-02-29&completed=1')).body).toEqual({ streak: 1 });
+  expect((await get('/streak?day=2023-02-29')).status).toBe(400);
+  expect((await get('/streak?day=2024-02-29', '')).status).toBe(401);
+});
+
+it('conta dias gravados e inclui hoje uma vez, sem alterar o hist?rico', async () => {
+  const instant = at(-DAY);
+  const day = localDay(instant, 'America/Sao_Paulo');
+  await complete(first, instant);
+  const route = '/streak?day=' + day;
+  expect((await get(route)).body).toEqual({ streak: 1 });
+  expect((await get(route + '&completed=1')).body).toEqual({ streak: 1 });
+  const next = '/streak?day=' + addDays(day, 1);
+  expect((await get(next + '&completed=1')).body).toEqual({ streak: 2 });
+  expect((await get(next)).body).toEqual({ streak: 0 });
 });

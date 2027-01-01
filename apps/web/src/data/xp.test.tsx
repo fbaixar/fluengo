@@ -6,7 +6,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createApi, type Visitor } from '../api/client.ts';
 import { Completion } from '../lesson/Completion.tsx';
 import { createSync } from '../sync/index.ts';
-import { version } from '../testing/lesson.ts';
+import { lessonResult, resumeSession } from '@fluengo/learning';
+import { lesson as sample, version } from '../testing/lesson.ts';
 import { accountSource, guestSource } from './source.ts';
 
 const visit = '11111111-1111-4111-8111-111111111111';
@@ -122,6 +123,8 @@ it('a tela de fim mostra o número do servidor, também para quem não tem conta
   render(
     <MemoryRouter>
       <Completion
+        courseLabel="Inglês - Pré-A1"
+        result={lessonResult(sample, resumeSession(sample, version, undefined))}
         lesson={{ goal: 'Cumprimentar' } as Parameters<typeof Completion>[0]['lesson']}
         saved
         xp={Promise.resolve(20)}

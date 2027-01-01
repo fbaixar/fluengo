@@ -20,7 +20,7 @@ import {
   type RegistrationConfirm,
   type ShopCategory,
 } from '@fluengo/contracts';
-import type { z } from 'zod';
+import { z } from 'zod';
 
 export type FailureKind = 'offline' | 'not-found' | 'server' | 'invalid';
 
@@ -195,6 +195,11 @@ export function createApi(
       call(r.deleteAccount, { body, owner }),
 
     progress: (course: CourseId) => call(r.progress, { query: { course }, progress: true }),
+    shareStreak: (day: string, owner: string) =>
+      call(
+        { method: 'GET', path: '/streak', response: z.object({ streak: z.int().positive() }) },
+        { query: { day, completed: '1' }, progress: true, owner },
+      ),
     progressSummary: () => call(r.progressSummary, { progress: true }),
     weeklyGoal: (body: { course: CourseId; days: number }, owner: string) =>
       call(r.weeklyGoal, { body, owner, progress: true }),
