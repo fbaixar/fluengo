@@ -12,6 +12,7 @@ import { Flui } from '../ui/Flui.tsx';
 import { speakPair } from '../audio/voice.ts';
 import { effectsOn, playEffect } from '../ui/preferences.ts';
 import { Title } from '../ui/Title.tsx';
+import { Dialogue } from './Dialogue.tsx';
 import { Footer } from './Footer.tsx';
 import { Listen } from './Listen.tsx';
 import { SpeedPicker } from '../audio/SpeedPicker.tsx';
@@ -175,35 +176,7 @@ export function StepScreen({ step, course, kicker, focus, guard, onDone, report 
           </>
         );
       case 'dialogue':
-        return (
-          <>
-            <p>{copy().toqueEmUmaFalaParaVer}</p>
-            <div className="chat">
-              {step.lines.map((line, index) => (
-                <div className="line" key={index}>
-                  <span className="initial" aria-hidden="true">
-                    {line.speaker[0]}
-                  </span>
-                  <div className="message">
-                    <strong>{line.speaker}</strong>
-                    <details>
-                      <summary>
-                        <span lang={targetLang}>{line.target}</span>
-                      </summary>
-                      <p lang={audienceLang}>{line.pt}</p>
-                    </details>
-                    <Listen
-                      text={line.target}
-                      speaker={line.speaker}
-                      course={course}
-                      label={copy().ouvirPessoa(line.speaker)}
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </>
-        );
+        return <Dialogue lines={step.lines} course={course} />;
       case 'choose':
       case 'listen':
         return (
