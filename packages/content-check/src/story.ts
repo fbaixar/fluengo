@@ -132,6 +132,7 @@ const articles: Record<CourseInfo['locale'], RegExp> = {
   'en-US': /^(a|an|the) /,
   'es-CO': /^(un|una|unos|unas|el|la|los|las) /,
   'pt-BR': /^(o|a|os|as|um|uma|uns|umas) /,
+  'it-IT': /^(il|lo|la|i|gli|le|un|uno|una) /,
 };
 
 function checkGlossary(
