@@ -37,6 +37,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
@@ -54,6 +56,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -75,7 +78,11 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.intl.LocaleList
@@ -86,8 +93,12 @@ import app.fluengo.data.Course
 import app.fluengo.data.LessonState
 import app.fluengo.domain.Answer
 import app.fluengo.domain.Feedback
+import app.fluengo.domain.Line
 import app.fluengo.domain.Pairing
 import app.fluengo.domain.Step
+import app.fluengo.domain.WordTiming
+import app.fluengo.domain.highlightedWords
+import app.fluengo.domain.wordRanges
 
 /** Situação da fala: conferindo, ouvindo ou um recado. */
 data class SpeechUi(val listening: Boolean = false, val checking: Boolean = false, val message: String? = null)
@@ -111,6 +122,13 @@ class LessonActions(
     val report: (String?) -> Unit = {},
     /** Como `listen`, dizendo qual personagem fala: cada um tem a própria voz gravada. */
     val listenAs: (String, String, (Boolean) -> Unit) -> Unit = { text, _, done -> listen(text, done) },
+    /** Baixa os tempos por palavra de todas as falas; `null` se faltar algum ou não conferir. */
+    val timings: suspend (List<Line>) -> List<List<WordTiming>>? = { null },
+    /** Toca todas as falas em ordem, avisando a fala atual e a posição no arquivo. */
+    val listenDialogue: (List<Line>, (Int) -> Unit, (Int, Double) -> Unit, (Boolean) -> Unit) -> Unit =
+        { _, _, _, done -> done(false) },
+    /** Interrompe qualquer áudio em curso. */
+    val stopAudio: () -> Unit = {},
     /** Carta de um par: `true` fala no idioma estudado, `false` no de quem usa. */
     val say: (String, Boolean) -> Unit = { _, _ -> },
 )
@@ -217,6 +235,23 @@ private fun Kicker(course: Course, lessonTitle: String) {
 
 private fun withLocale(style: TextStyle, tag: String): TextStyle =
     style.copy(localeList = LocaleList(tag))
+
+private fun highlightedLine(
+    text: String,
+    timings: List<WordTiming>?,
+    position: Double?,
+    style: SpanStyle,
+): AnnotatedString {
+    val ranges = wordRanges(text)
+    val count = if (timings != null && position != null) highlightedWords(timings, position) else 0
+    return buildAnnotatedString {
+        append(text)
+        for (index in 0 until minOf(count, ranges.size)) {
+            val range = ranges[index]
+            if (!range.isEmpty()) addStyle(style, range.first, range.last + 1)
+        }
+    }
+}
 
 @Composable
 private fun ListenButton(
@@ -443,23 +478,115 @@ private fun StepPage(
                 Text(step.body)
             }
             is Step.Dialogue -> {
+                var timings by remember(step.id) { mutableStateOf<List<List<WordTiming>>?>(null) }
+                var playing by remember(step.id) { mutableStateOf(false) }
+                // A conversa já tocou até o fim: o botão passa a oferecer repetir.
+                var heard by remember(step.id) { mutableStateOf(false) }
+                var activeLine by remember(step.id) { mutableStateOf<Int?>(null) }
+                var linePosition by remember(step.id) { mutableStateOf<Double?>(null) }
+                var turn by remember(step.id) { mutableIntStateOf(0) }
+                LaunchedEffect(step.id, step.lines) {
+                    timings = actions.timings(step.lines)
+                }
+                DisposableEffect(step.id) {
+                    onDispose { actions.stopAudio() }
+                }
                 Text(stringResource(R.string.dialogue_hint))
                 SpeedPicker()
-                step.lines.forEach { line ->
+                timings?.let {
+                    val palette = MaterialTheme.colorScheme
+                    val playingState = stringResource(R.string.audio_playing)
+                    TextButton(
+                        onClick = {
+                            if (playing) {
+                                turn++
+                                actions.stopAudio()
+                                playing = false
+                                activeLine = null
+                                linePosition = null
+                            } else {
+                                val mine = ++turn
+                                playing = true
+                                activeLine = null
+                                linePosition = null
+                                actions.listenDialogue(
+                                    step.lines,
+                                    { index ->
+                                        if (turn == mine) {
+                                            activeLine = index
+                                            linePosition = null
+                                        }
+                                    },
+                                    { index, seconds ->
+                                        if (turn == mine && activeLine == index) linePosition = seconds
+                                    },
+                                    { completed ->
+                                        if (turn == mine) {
+                                            if (completed) heard = true
+                                            playing = false
+                                            activeLine = null
+                                            linePosition = null
+                                        }
+                                    },
+                                )
+                            }
+                        },
+                        modifier = Modifier.semantics { if (playing) stateDescription = playingState },
+                        colors = if (playing) {
+                            ButtonDefaults.textButtonColors(
+                                containerColor = palette.primaryContainer,
+                                contentColor = palette.onPrimaryContainer,
+                            )
+                        } else {
+                            ButtonDefaults.textButtonColors()
+                        },
+                    ) {
+                        Icon(Glyph.speaker, null)
+                        Text(
+                            stringResource(
+                                when {
+                                    playing -> R.string.stop_audio
+                                    heard -> R.string.repeat_conversation
+                                    else -> R.string.listen_conversation
+                                },
+                            ),
+                            Modifier.padding(start = 8.dp),
+                        )
+                    }
+                }
+                val colors = MaterialTheme.colorScheme
+                val wordStyle = SpanStyle(
+                    background = colors.primary,
+                    color = colors.onPrimary,
+                    fontWeight = FontWeight.Bold,
+                )
+                step.lines.forEachIndexed { index, line ->
+                    val active = playing && activeLine == index
+                    val lineTimings = timings?.getOrNull(index)
+                    val position = if (active) linePosition else null
+                    val requester = remember(index) { BringIntoViewRequester() }
+                    LaunchedEffect(active) { if (active) requester.bringIntoView() }
                     var open by rememberSaveable(line.target) { mutableStateOf(false) }
                     Column(
                         Modifier
                             .fillMaxWidth()
-                            .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(16.dp))
+                            .bringIntoViewRequester(requester)
+                            .background(
+                                if (active) colors.primaryContainer else colors.surfaceVariant,
+                                RoundedCornerShape(16.dp),
+                            )
                             .then(if (LocalReducedMotion.current) Modifier else Modifier.animateContentSize())
                             .padding(12.dp),
                     ) {
                         Column(Modifier.fillMaxWidth().clickable { open = !open }.heightIn(min = 48.dp)) {
                             Text(line.speaker, style = MaterialTheme.typography.labelMedium)
-                            Text(line.target, style = withLocale(LocalTextStyle.current, course.locale))
+                            Text(
+                                highlightedLine(line.target, lineTimings, position, wordStyle),
+                                style = withLocale(LocalTextStyle.current, course.locale),
+                            )
                             if (open) Text(
                                 line.pt,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                color = colors.onSurfaceVariant,
                                 style = withLocale(LocalTextStyle.current, course.from),
                             )
                         }

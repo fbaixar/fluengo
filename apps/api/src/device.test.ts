@@ -361,6 +361,10 @@ it('lista os aparelhos da conta e desconecta um, sem alcançar os de outra', asy
 
   const foreign = await t.request('DELETE', `/account/devices/${one.id}`, { cookie: bia });
   expect(code(foreign)).toEqual([404, 'NOT_FOUND']);
+  expect(code(await t.request('DELETE', '/account/devices/nao-e-uuid', { cookie: ana }))).toEqual([
+    404,
+    'NOT_FOUND',
+  ]);
   const reply = await t.request('DELETE', `/account/devices/${two.id}`, { cookie: ana });
   expect(reply.status).toBe(204);
   expect((await list(first_)).map((d) => d.id)).toEqual([one.id]);

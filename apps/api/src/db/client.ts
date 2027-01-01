@@ -15,6 +15,7 @@ import {
   claimedVisits,
   closedWeeks,
   dailyLessons,
+  deletedUsers,
   deviceDays,
   devices,
   errorReports,
@@ -37,6 +38,7 @@ import {
 const migrationsFolder = join(import.meta.dirname, '../../drizzle');
 const tables = {
   users,
+  deleted_users: deletedUsers,
   sessions,
   verification_codes: verificationCodes,
   known_devices: knownDevices,
@@ -94,7 +96,7 @@ function wrap(
         sql`truncate users, sessions, verification_codes, known_devices, rate_limits, events,
           review_cards, study_profiles, weekly_goals, placement_attempts, devices, device_days,
           daily_lessons, claimed_visits, profiles, posts, help_marks, post_reports, error_reports, badges,
-          closed_weeks, account_consents`,
+          closed_weeks, account_consents, deleted_users`,
       );
     },
     async clearRateLimits() {

@@ -88,9 +88,10 @@ export function progressRoutes(
       request.log.warn({ name: (error as Error).name }, 'estatística não registrada');
     });
   const reader = async (request: FastifyRequest) => {
-    const { id } = await principal(request);
-    checkReads(id);
-    return id;
+    const who = await principal(request);
+    if (!who.guest) checkExpectedUser(request, who.id);
+    checkReads(who.id);
+    return who.id;
   };
   async function writer(request: FastifyRequest) {
     const who = await principal(request);

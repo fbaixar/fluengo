@@ -421,6 +421,27 @@ describe('dados da pessoa', () => {
     expectError(await t.request('GET', '/account/export'), 401, 'UNAUTHENTICATED');
   });
 
+  it('não troca senha, não exporta nem sai de todos se a conta esperada mudou', async () => {
+    const mine = await t.register(ana);
+    const other = await t.register(bia);
+    const stale = {
+      cookie: mine.cookie,
+      headers: { 'x-fluengo-expected-user': other.body.user.id as string },
+    };
+    expectError(
+      await t.request('PUT', '/account/password', {
+        ...stale,
+        body: { currentPassword: password, newPassword },
+      }),
+      409,
+      'ACCOUNT_CHANGED',
+    );
+    expectError(await t.request('GET', '/account/export', stale), 409, 'ACCOUNT_CHANGED');
+    expectError(await t.request('DELETE', '/sessions', stale), 409, 'ACCOUNT_CHANGED');
+    expect((await login(ana)).status).toBe(200);
+    expect((await session({ cookie: mine.cookie }))?.email).toBe(ana);
+  });
+
   it('não exclui se a sessão já é de outra conta, mesmo com a senha igual', async () => {
     const mine = await t.register(ana);
     const other = await t.register(bia);
@@ -457,6 +478,7 @@ describe('dados da pessoa', () => {
     expect(dump.verification_codes).toHaveLength(0);
     const ids = dump.known_devices!.map((device) => device.user_id);
     expect(ids).toEqual([dump.users![0]!.id]);
+    expect(dump.deleted_users).toMatchObject([{ user_id: mine.body.user.id }]);
   });
 
   it('o banco guarda só hashes', async () => {
@@ -522,6 +544,18 @@ describe('proteções', () => {
       headers: { authorization: 'Basic YW5hOnNlbmhh' },
     });
     expectError(reply, 403, 'ORIGIN_NOT_ALLOWED');
+    expect(await session({ cookie })).not.toBeNull();
+  });
+
+  it('um Bearer de aparelho não usa o cookie de sessão nem dispensa o Origin', async () => {
+    const { cookie } = await t.register(ana);
+    const installation = `dev_${'a'.repeat(43)}`;
+    const headers = { authorization: `Bearer ${installation}` };
+    const reply = await t.request('DELETE', '/session', { cookie, origin: null, headers });
+    expectError(reply, 403, 'ORIGIN_NOT_ALLOWED');
+    expect(await session({ cookie })).not.toBeNull();
+    const read = await t.request('GET', '/session', { cookie, headers });
+    expect(read.body).toEqual({ user: null });
     expect(await session({ cookie })).not.toBeNull();
   });
 

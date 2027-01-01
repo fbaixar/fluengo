@@ -42,9 +42,13 @@ days=$(setting BACKUP_RETENTION_DAYS 14)
 case $days in
   '' | *[!0-9]*) die "BACKUP_RETENTION_DAYS deve ser um número de dias, não \"$days\"" ;;
 esac
+[ "$days" -ge 1 ] || die 'BACKUP_RETENTION_DAYS deve ser pelo menos 1'
 
 make_dump fluengo || die 'o backup não foi feito'
 echo "Backup gravado em $dump_file"
 
-# Só depois de um backup bom. As cópias "antes-restauracao-*" não são apagadas.
-find "$backups" -maxdepth 1 -type f -name 'fluengo-*.dump' -mtime +"$days" -exec rm -f {} +
+# Só depois de um backup bom. As cópias "antes-restauracao-*" seguem o mesmo prazo.
+# `find -mtime +N` exige mais de N dias completos: com N = dias - 1, descarta ao completar o prazo.
+find "$backups" -maxdepth 1 -type f \
+  \( -name 'fluengo-*.dump' -o -name 'antes-restauracao-*.dump' \) \
+  -mtime +"$((days - 1))" -exec rm -f {} +

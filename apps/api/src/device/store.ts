@@ -234,16 +234,28 @@ export function createDevices(db: Orm, now: () => Date) {
 
     /** Encerra as sessões do aparelho e revoga o token dele. */
     async disconnect(userId: string, deviceId: string) {
-      const mine = await linkedTo(userId);
-      if (!mine.some(({ device }) => device.id === deviceId)) throw new HttpError('NOT_FOUND');
       await db.transaction(async (tx) => {
         await lockPosts(tx);
         // O aparelho antes das sessões, como na entrada: sem travar em cruz.
-        await tx
+        const [found] = await tx
           .select({ id: devices.id })
           .from(devices)
           .where(eq(devices.id, deviceId))
           .for('update');
+        if (!found) throw new HttpError('NOT_FOUND');
+        // Depois da trava: a conta pode ter trocado entre a leitura e o pedido.
+        const linked = await tx
+          .select({ tokenHash: sessions.tokenHash })
+          .from(sessions)
+          .where(
+            and(
+              eq(sessions.userId, userId),
+              eq(sessions.deviceId, deviceId),
+              gt(sessions.expiresAt, now()),
+            ),
+          )
+          .limit(1);
+        if (linked.length === 0) throw new HttpError('NOT_FOUND');
         await tx.delete(sessions).where(eq(sessions.deviceId, deviceId));
         await deleteDevices(tx, [deviceId]);
       });

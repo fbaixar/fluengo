@@ -63,8 +63,16 @@ import app.fluengo.device.Voice
 import app.fluengo.device.isOnline
 import app.fluengo.device.onlineFlow
 import app.fluengo.domain.Answer
+import app.fluengo.domain.Line
+import app.fluengo.domain.WordTiming
 import app.fluengo.domain.needsAccount
+import app.fluengo.domain.parseDialogueTimings
+import app.fluengo.domain.recordedTimingsName
+import java.net.HttpURLConnection
+import java.net.URL
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 internal sealed interface Load<out T> {
     data object Waiting : Load<Nothing>
@@ -161,6 +169,36 @@ class LessonModel(
             }
         }
     }
+}
+
+private suspend fun downloadTimings(url: String): String? = withContext(Dispatchers.IO) {
+    runCatching {
+        val connection = URL(url).openConnection() as HttpURLConnection
+        try {
+            connection.connectTimeout = 5_000
+            connection.readTimeout = 5_000
+            connection.instanceFollowRedirects = false
+            if (connection.responseCode != HttpURLConnection.HTTP_OK) {
+                null
+            } else {
+                connection.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
+            }
+        } finally {
+            connection.disconnect()
+        }
+    }.getOrNull()
+}
+
+/** Os tempos ficam ao lado dos áudios gravados; qualquer falta esconde o recurso. */
+private suspend fun loadDialogueTimings(
+    base: String,
+    locale: String,
+    lines: List<Line>,
+): List<List<WordTiming>>? {
+    val bodies = lines.map { line ->
+        downloadTimings("$base/audio/$locale/${recordedTimingsName(line.target, line.speaker)}")
+    }
+    return parseDialogueTimings(lines, bodies)
 }
 
 @Composable
@@ -269,6 +307,11 @@ private fun LessonRoute(
             },
             listen = { text, done -> voice.speak(text, course.locale, done) },
             listenAs = { text, speaker, done -> voice.speak(text, course.locale, done, speaker = speaker) },
+            timings = { lines -> loadDialogueTimings(app.api.base, course.locale, lines) },
+            listenDialogue = { lines, onLine, onPosition, onDone ->
+                voice.speakDialogue(lines, course.locale, onLine, onPosition, onDone)
+            },
+            stopAudio = { voice.stop() },
             say = { text, studied -> voice.speak(text, if (studied) course.locale else course.from, {}) },
             account = account,
             signUp = signUp,

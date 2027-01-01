@@ -9,7 +9,7 @@ import {
 } from '@fluengo/contracts';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import { z } from 'zod';
-import { authenticate, parseBody } from '../account/routes.ts';
+import { authenticate, checkExpectedUser, parseBody } from '../account/routes.ts';
 import type { Store } from '../account/store.ts';
 import type { Catalog } from '../catalog.ts';
 import type { Config } from '../config.ts';
@@ -116,6 +116,7 @@ export function conversationRoutes(
   ) {
     if (!provider) throw new HttpError('UNAVAILABLE');
     const { user } = await authenticate(request, config, store);
+    checkExpectedUser(request, user.id);
     const body: ConversationRequest = parseBody(schema, request.body);
     if (process.env.FLUENGO_ENGLISH !== '1' && (body.course === 'es-en' || body.course === 'pt-en'))
       throw new HttpError('NOT_FOUND');

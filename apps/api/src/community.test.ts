@@ -820,11 +820,25 @@ describe('dados da conta', () => {
       helpedAt: new Date('2026-12-29T12:00:00.000Z'),
     });
     const other = await addPerson();
-    await addPost({
+    const otherPostId = await addPost({
       userId: other.userId,
       body: 'Publicação de outra pessoa',
       createdAt: new Date('2026-12-29T13:00:00.000Z'),
     });
+    await t.db.orm.insert(postReports).values([
+      {
+        postId: otherPostId,
+        userId,
+        reason: 'spam',
+        createdAt: new Date('2026-12-29T14:00:00.000Z'),
+      },
+      {
+        postId: questionId,
+        userId: other.userId,
+        reason: 'offensive',
+        createdAt: new Date('2026-12-29T15:00:00.000Z'),
+      },
+    ]);
 
     const reply = await t.request('GET', '/account/export', { cookie });
     expect(reply.status).toBe(200);
@@ -865,7 +879,11 @@ describe('dados da conta', () => {
         createdAt: '2026-12-29T11:00:00.000Z',
       },
     ]);
+    expect(data.community!.reports).toEqual([
+      { postId: otherPostId, reason: 'spam', createdAt: '2026-12-29T14:00:00.000Z' },
+    ]);
     expect(reply.text).not.toContain('Publicação de outra pessoa');
+    expect(reply.text).not.toContain(other.email);
   });
 
   it('excluir a conta apaga perfil, selos, publicações e eventos da comunidade', async () => {

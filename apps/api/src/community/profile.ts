@@ -10,7 +10,7 @@ import type {
 import { fluiDisplayName, helpXp, weekNumber } from '@fluengo/learning';
 import { and, asc, eq, inArray, sql } from 'drizzle-orm';
 import type { Orm } from '../db/client.ts';
-import { badges, events, posts, profiles, users } from '../db/schema.ts';
+import { badges, events, postReports, posts, profiles, users } from '../db/schema.ts';
 import { HttpError } from '../errors.ts';
 
 const alphabet = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
@@ -221,6 +221,15 @@ export function createProfiles(db: Orm, now: () => Date) {
           .from(posts)
           .where(eq(posts.userId, userId))
           .orderBy(asc(posts.createdAt), asc(posts.id));
+        const reports = await tx
+          .select({
+            postId: postReports.postId,
+            reason: postReports.reason,
+            createdAt: postReports.createdAt,
+          })
+          .from(postReports)
+          .where(eq(postReports.userId, userId))
+          .orderBy(asc(postReports.createdAt), asc(postReports.postId));
         return {
           publicId: profile.publicId,
           country: profile.country,
@@ -231,6 +240,11 @@ export function createProfiles(db: Orm, now: () => Date) {
             questionId: row.questionId,
             lessonId: row.lessonId,
             text: row.body,
+            createdAt: row.createdAt.toISOString(),
+          })),
+          reports: reports.map((row) => ({
+            postId: row.postId,
+            reason: row.reason,
             createdAt: row.createdAt.toISOString(),
           })),
         };
