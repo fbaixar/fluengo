@@ -27,6 +27,10 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.foundation.background
+import androidx.compose.ui.graphics.Color
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -555,10 +559,12 @@ private fun StepPage(
                     }
                 }
                 val colors = MaterialTheme.colorScheme
-                val wordStyle = SpanStyle(
-                    background = colors.primary,
-                    color = colors.onPrimary,
-                    fontWeight = FontWeight.Bold,
+                // Mesmas cores do site: fala atual em amarelo com borda azul, palavras ditas em azul.
+                val wordStyle = SpanStyle(background = Brand.blue, color = Color.White)
+                val activeColors = colors.copy(
+                    primary = Brand.navy,
+                    onSurface = Brand.navy,
+                    onSurfaceVariant = Brand.navy,
                 )
                 step.lines.forEachIndexed { index, line ->
                     val active = playing && activeLine == index
@@ -567,35 +573,45 @@ private fun StepPage(
                     val requester = remember(index) { BringIntoViewRequester() }
                     LaunchedEffect(active) { if (active) requester.bringIntoView() }
                     var open by rememberSaveable(line.target) { mutableStateOf(false) }
-                    Column(
-                        Modifier
-                            .fillMaxWidth()
-                            .bringIntoViewRequester(requester)
-                            .background(
-                                if (active) colors.primaryContainer else colors.surfaceVariant,
-                                RoundedCornerShape(16.dp),
-                            )
-                            .then(if (LocalReducedMotion.current) Modifier else Modifier.animateContentSize())
-                            .padding(12.dp),
-                    ) {
-                        Column(Modifier.fillMaxWidth().clickable { open = !open }.heightIn(min = 48.dp)) {
-                            Text(line.speaker, style = MaterialTheme.typography.labelMedium)
-                            Text(
-                                highlightedLine(line.target, lineTimings, position, wordStyle),
-                                style = withLocale(LocalTextStyle.current, course.locale),
-                            )
-                            if (open) Text(
-                                line.pt,
-                                color = colors.onSurfaceVariant,
-                                style = withLocale(LocalTextStyle.current, course.from),
-                            )
+                    MaterialTheme(colorScheme = if (active) activeColors else colors) {
+                        CompositionLocalProvider(
+                            LocalContentColor provides if (active) Brand.navy else LocalContentColor.current,
+                        ) {
+                            Column(
+                                Modifier
+                                    .fillMaxWidth()
+                                    .bringIntoViewRequester(requester)
+                                    .background(
+                                        if (active) Brand.gold else colors.surfaceVariant,
+                                        RoundedCornerShape(16.dp),
+                                    )
+                                    .then(
+                                        if (active) Modifier.border(3.dp, Brand.blue, RoundedCornerShape(16.dp))
+                                        else Modifier,
+                                    )
+                                    .then(if (LocalReducedMotion.current) Modifier else Modifier.animateContentSize())
+                                    .padding(12.dp),
+                            ) {
+                                Column(Modifier.fillMaxWidth().clickable { open = !open }.heightIn(min = 48.dp)) {
+                                    Text(line.speaker, style = MaterialTheme.typography.labelMedium)
+                                    Text(
+                                        highlightedLine(line.target, lineTimings, position, wordStyle),
+                                        style = withLocale(LocalTextStyle.current, course.locale),
+                                    )
+                                    if (open) Text(
+                                        line.pt,
+                                        color = colors.onSurfaceVariant,
+                                        style = withLocale(LocalTextStyle.current, course.from),
+                                    )
+                                }
+                                ListenButton(
+                                    stringResource(R.string.listen_speaker, line.speaker),
+                                    line.target,
+                                    language,
+                                    course.locale,
+                                ) { text, done -> actions.listenAs(text, line.speaker, done) }
+                            }
                         }
-                        ListenButton(
-                            stringResource(R.string.listen_speaker, line.speaker),
-                            line.target,
-                            language,
-                            course.locale,
-                        ) { text, done -> actions.listenAs(text, line.speaker, done) }
                     }
                 }
             }
