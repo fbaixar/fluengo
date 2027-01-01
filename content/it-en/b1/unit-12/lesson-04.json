@@ -1,0 +1,335 @@
+{
+  "id": "it-en-b1-u12-l04",
+  "unitId": "it-en-b1-u12",
+  "order": 4,
+  "title": "Review: the mixed-up message",
+  "goal": "Review reports of conversations in a message-taking mission at a hotel front desk.",
+  "minutes": 8,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "it-en-b1-u12-l01-passare-il-messaggio",
+      "target": "passare il messaggio",
+      "pt": "to pass the message along",
+      "example": "Per favore, passa questo messaggio al supervisore.",
+      "examplePt": "Please pass this message along to the supervisor."
+    },
+    {
+      "id": "it-en-b1-u12-l01-prendere-un-messaggio",
+      "target": "prendere un messaggio",
+      "pt": "to take a message",
+      "example": "Posso prendere il messaggio se è occupata.",
+      "examplePt": "I can take the message if she's busy."
+    },
+    {
+      "id": "it-en-b1-u12-l01-menzionare",
+      "target": "menzionare",
+      "pt": "to mention, to bring up",
+      "example": "Ha menzionato il nuovo orario durante la riunione.",
+      "examplePt": "She mentioned the new time during the meeting."
+    },
+    {
+      "id": "it-en-b1-u12-l01-promettere",
+      "target": "promettere",
+      "pt": "to promise",
+      "example": "Ti prometto che ti chiamo stasera.",
+      "examplePt": "I promise I'll call you tonight."
+    },
+    {
+      "id": "it-en-b1-u12-l02-spiegare",
+      "target": "spiegare",
+      "pt": "to explain",
+      "example": "Ha spiegato il problema con chiarezza.",
+      "examplePt": "She explained the problem clearly."
+    },
+    {
+      "id": "it-en-b1-u12-l02-a-quanto-pare",
+      "target": "a quanto pare",
+      "pt": "apparently, it seems",
+      "example": "A quanto pare, la riunione è stata spostata a venerdì.",
+      "examplePt": "Apparently, the meeting was moved to Friday."
+    },
+    {
+      "id": "it-en-b1-u12-l03-ricordare-a-qualcuno",
+      "target": "ricordare a qualcuno",
+      "pt": "to remind someone",
+      "example": "Puoi ricordarmi di chiamare il cliente alle tre?",
+      "examplePt": "Can you remind me to call the client at three?"
+    },
+    {
+      "id": "it-en-b1-u12-l03-dare-seguito-a",
+      "target": "dare seguito a",
+      "pt": "to follow up on",
+      "example": "Domani darò seguito alla proposta.",
+      "examplePt": "Tomorrow I will follow up on the proposal."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Stefano",
+          "target": "Chiara, il signor Moretti ha chiamato la reception stamattina?",
+          "pt": "Chiara, did Mr. Moretti call the front desk this morning?"
+        },
+        {
+          "speaker": "Chiara",
+          "target": "Sì. Ha lasciato un messaggio per la signora Conti, ma lei era fuori. Prenderò il messaggio se richiama.",
+          "pt": "Yes. He left a message for Mrs. Conti, but she was out. I'll take the message if she calls back."
+        },
+        {
+          "speaker": "Stefano",
+          "target": "Cosa ha detto?",
+          "pt": "What did he say?"
+        },
+        {
+          "speaker": "Chiara",
+          "target": "Ha detto che la riunione con il direttore è stata spostata dalle dieci alle undici di sabato.",
+          "pt": "He said that the meeting with the director has been moved from ten to eleven on Saturday."
+        },
+        {
+          "speaker": "Stefano",
+          "target": "Ha menzionato dove sarebbe stata la riunione?",
+          "pt": "Did he mention where the meeting would be?"
+        },
+        {
+          "speaker": "Chiara",
+          "target": "Sì. Ha spiegato che la riunione sarebbe stata nella saletta accanto alla reception.",
+          "pt": "Yes. He explained that the meeting would be in the small room next to the front desk."
+        },
+        {
+          "speaker": "Stefano",
+          "target": "A quanto pare, la signora Conti voleva cambiare orario, vero?",
+          "pt": "Apparently, Mrs. Conti wanted to change the time, right?"
+        },
+        {
+          "speaker": "Chiara",
+          "target": "Sì. Ha promesso di richiamarla e ci ha chiesto di passare il messaggio.",
+          "pt": "Yes. He promised to call her back and asked us to pass the message along."
+        },
+        {
+          "speaker": "Stefano",
+          "target": "Bene. Le ricorderò di richiamarlo quando torna, e domani darò seguito alla richiesta.",
+          "pt": "Good. I'll remind her to call him back when she returns, and tomorrow I'll follow up on the request."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Il signor Moretti ha lasciato un messaggio per la signora Conti alla reception. Ha detto che la riunione con il direttore è stata spostata dalle dieci alle undici di sabato. Ha spiegato che la riunione sarebbe stata nella saletta accanto alla reception e ha promesso di richiamarla.",
+      "prompt": "What happened to the meeting?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It was moved from ten to eleven on Saturday."
+        },
+        {
+          "id": "b",
+          "text": "It was canceled on Friday afternoon."
+        },
+        {
+          "id": "c",
+          "text": "It will take place in the room next to the elevator."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen for the phrase with «spostata dalle dieci alle undici».",
+      "explain": "«la riunione con il direttore è stata spostata dalle dieci alle undici di sabato» gives the change."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Complete: «Ha promesso ___ richiamarla.»",
+      "options": [
+        {
+          "id": "a",
+          "text": "a"
+        },
+        {
+          "id": "b",
+          "text": "di"
+        },
+        {
+          "id": "c",
+          "text": "per"
+        }
+      ],
+      "answerId": "b",
+      "hint": "After «promettere», use a preposition + infinitive.",
+      "explain": "«Ha promesso di richiamarla» is the correct form: after «promettere», use «di» + infinitive; «a» and «per» are not used here."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Mrs. Conti wasn't there when Mr. Moretti called. What does Chiara say she can do if she calls back?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Posso menzionare un messaggio."
+        },
+        {
+          "id": "b",
+          "text": "Posso spiegare un messaggio."
+        },
+        {
+          "id": "c",
+          "text": "Posso prendere il messaggio."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Look for the expression that means taking a message.",
+      "explain": "«Prendere un messaggio» means to take a message; «menzionare» means to mention and «spiegare» means to explain."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "He explained that the meeting would be in the small room.",
+      "tokens": [
+        "sarebbe",
+        "nella",
+        "ha",
+        "riunione",
+        "spiegato",
+        "che",
+        "la",
+        "stata",
+        "saletta"
+      ],
+      "answers": [
+        [
+          "ha",
+          "spiegato",
+          "che",
+          "la",
+          "riunione",
+          "sarebbe",
+          "stata",
+          "nella",
+          "saletta"
+        ]
+      ],
+      "hint": "Use «che» after «ha spiegato» and «sarebbe stata» for the future in the past.",
+      "explain": "The order is «Ha spiegato che la riunione sarebbe stata nella saletta»."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "She reminded me to call the director back.",
+      "tokens": [
+        "direttore",
+        "ha",
+        "di",
+        "ricordato",
+        "mi",
+        "richiamare",
+        "il"
+      ],
+      "answers": [
+        [
+          "mi",
+          "ha",
+          "ricordato",
+          "di",
+          "richiamare",
+          "il",
+          "direttore"
+        ]
+      ],
+      "hint": "Start with the pronoun «mi» and use «di» before «richiamare».",
+      "explain": "The order is «Mi ha ricordato di richiamare il direttore»."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Say that he reminded me to call her back.",
+      "accepted": [
+        "Mi ha ricordato di richiamarla.",
+        "Mi ha ricordato di chiamarla.",
+        "Lui mi ha ricordato di richiamarla.",
+        "Lui mi ha ricordato di chiamarla.",
+        "Mi ha ricordato che dovevo richiamarla.",
+        "Mi ha ricordato che dovevo chiamarla.",
+        "Mi ha ricordato che avrei dovuto richiamarla.",
+        "Mi ha ricordato che avrei dovuto chiamarla.",
+        "Mi ha fatto ricordare di richiamarla.",
+        "Mi ha fatto ricordare di chiamarla."
+      ],
+      "hint": "Use «mi ha ricordato di» + infinitive to say what he reminded you of.",
+      "explain": "«Mi ha ricordato di richiamarla» reports the reminder with «ricordare a qualcuno di» + infinitive."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "Say that you will pass the message along and follow up on the request tomorrow. Use «dare seguito a».",
+      "accepted": [
+        "Passerò il messaggio e darò seguito alla richiesta domani.",
+        "Passo il messaggio e do seguito alla richiesta domani.",
+        "Passerò il messaggio e domani darò seguito alla richiesta.",
+        "Passo il messaggio e domani do seguito alla richiesta.",
+        "Domani passerò il messaggio e darò seguito alla richiesta.",
+        "Domani passo il messaggio e do seguito alla richiesta.",
+        "Darò seguito alla richiesta e passerò il messaggio domani.",
+        "Do seguito alla richiesta e passo il messaggio domani.",
+        "Darò seguito alla richiesta e domani passerò il messaggio.",
+        "Darò seguito alla richiesta domani e passerò il messaggio.",
+        "Domani darò seguito alla richiesta e passerò il messaggio.",
+        "Domani do seguito alla richiesta e passo il messaggio."
+      ],
+      "hint": "Use the simple future and the expressions «passare il messaggio» and «dare seguito a».",
+      "explain": "«Passerò il messaggio e darò seguito alla richiesta domani» says what you will do."
+    },
+    {
+      "id": "s09",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "passare il messaggio",
+          "pt": "to pass the message along"
+        },
+        {
+          "target": "prendere un messaggio",
+          "pt": "to take a message"
+        },
+        {
+          "target": "menzionare",
+          "pt": "to mention"
+        },
+        {
+          "target": "ricordare a qualcuno",
+          "pt": "to remind someone"
+        },
+        {
+          "target": "dare seguito a",
+          "pt": "to follow up on"
+        }
+      ],
+      "hint": "Match each message-related expression to its meaning.",
+      "explain": "These terms appear when passing along messages and reporting conversations."
+    },
+    {
+      "id": "s10",
+      "type": "speak",
+      "target": "Il signor Moretti ha detto che la riunione con il direttore è stata spostata alle undici di sabato. Ha promesso di richiamare la signora Conti, quindi passerò il messaggio e le ricorderò di chiamarlo quando torna.",
+      "pt": "Mr. Moretti said that the meeting with the director has been moved to eleven on Saturday. He promised to call Mrs. Conti back, so I'll pass the message along and remind her to call him when she returns.",
+      "hint": "Sum up the hotel message and say what you will do.",
+      "explain": "You report the message with «ha detto» and «ha promesso» and take up «passare il messaggio» and «ricordare»."
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Review: reporting and passing along",
+      "body": "In reported speech, the present becomes the imperfect («Ha detto che era occupata»), the future becomes the past conditional («Ha detto che sarebbe arrivata») and requests use «di» + infinitive («Mi ha chiesto di chiamarla»). Questions become «ha chiesto se/dove»."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "falso-cognato",
+      "title": "Watch out for false friends",
+      "body": "«Una voce» in Italian means a voice and also a rumor: «corre voce che...». «Secondo» means second and also «according to»: «secondo me». «Spiegare» means to explain; «esplicare» is almost never used. «Avvertire» looks like «advertise» but means to warn or notify."
+    }
+  ]
+}

@@ -1,0 +1,316 @@
+{
+  "id": "it-es-b1-u04-l04",
+  "unitId": "it-es-b1-u04",
+  "order": 4,
+  "title": "Revisión: el cobro del tiquete",
+  "goal": "Resolver un problema bancario de un viaje, repasando cuentas, cobros y preguntas indirectas.",
+  "minutes": 9,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "it-es-b1-u04-l04-conto-corrente",
+      "target": "il conto corrente",
+      "pt": "cuenta corriente",
+      "example": "Ho aperto un conto corrente il mese scorso.",
+      "examplePt": "Abrí una cuenta corriente el mes pasado."
+    },
+    {
+      "id": "it-es-b1-u04-l04-canone-mensile",
+      "target": "il canone mensile",
+      "pt": "cuota mensual",
+      "example": "Il canone mensile è di otto euro.",
+      "examplePt": "La cuota mensual es de ocho euros."
+    },
+    {
+      "id": "it-es-b1-u04-l04-carta-di-debito",
+      "target": "la carta di debito",
+      "pt": "tarjeta de débito",
+      "example": "La carta di debito resta attiva.",
+      "examplePt": "La tarjeta de débito sigue activa."
+    },
+    {
+      "id": "it-es-b1-u04-l04-estratto-conto",
+      "target": "l'estratto conto",
+      "pt": "extracto bancario",
+      "example": "Ho portato l'estratto conto come prova.",
+      "examplePt": "Traje el extracto bancario como prueba."
+    },
+    {
+      "id": "it-es-b1-u04-l04-addebito-non-autorizzato",
+      "target": "l'addebito non autorizzato",
+      "pt": "cobro no autorizado",
+      "example": "L'addebito non autorizzato può essere stornato oggi.",
+      "examplePt": "El cobro no autorizado puede revertirse hoy."
+    },
+    {
+      "id": "it-es-b1-u04-l04-contestare-un-addebito",
+      "target": "contestare un addebito",
+      "pt": "reclamar un cobro",
+      "example": "Possiamo contestare un addebito anche online.",
+      "examplePt": "Podemos reclamar un cobro también en línea."
+    },
+    {
+      "id": "it-es-b1-u04-l04-in-sospeso",
+      "target": "in sospeso",
+      "pt": "pendiente (cobro, operación)",
+      "example": "L'addebito è ancora in sospeso.",
+      "examplePt": "El cobro sigue pendiente."
+    },
+    {
+      "id": "it-es-b1-u04-l04-numero-di-pratica",
+      "target": "il numero di pratica",
+      "pt": "número de radicado",
+      "example": "Ecco il suo numero di pratica.",
+      "examplePt": "Aquí está su número de radicado."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Direttore",
+          "target": "Buongiorno, Carla. Come posso aiutarla oggi?",
+          "pt": "Buenos días, Carla. ¿Cómo puedo ayudarla hoy?"
+        },
+        {
+          "speaker": "Carla",
+          "target": "Buongiorno. Il mese scorso ho aperto un conto corrente qui, ma ho trovato un addebito non autorizzato di quarantacinque euro.",
+          "pt": "Buenos días. El mes pasado abrí una cuenta corriente aquí, pero encontré un cobro no autorizado de cuarenta y cinco euros."
+        },
+        {
+          "speaker": "Direttore",
+          "target": "Sa se l'addebito è ancora in sospeso?",
+          "pt": "¿Usted sabe si el cobro sigue pendiente?"
+        },
+        {
+          "speaker": "Carla",
+          "target": "Sì, lo è. Ho portato l'estratto conto e il biglietto del treno come prova, ma non riconosco l'addebito.",
+          "pt": "Sí, lo está. Traje el extracto bancario y el tiquete de tren como prueba, pero no reconozco el cobro."
+        },
+        {
+          "speaker": "Direttore",
+          "target": "Lo vedo qui. Sono quarantacinque euro e non c'è una commissione per lo scoperto sul suo conto.",
+          "pt": "Lo veo aquí. Son cuarenta y cinco euros, y no hay comisión por sobregiro en su cuenta."
+        },
+        {
+          "speaker": "Carla",
+          "target": "Mi può dire se anche il canone mensile è corretto? Pensavo che il conto corrente non avesse un canone.",
+          "pt": "¿Podría decirme si la cuota mensual también está correcta? Pensé que la cuenta corriente no tenía cuota."
+        },
+        {
+          "speaker": "Direttore",
+          "target": "Il canone mensile è di otto euro ed è corretto. Però posso stornare l'addebito non autorizzato e preparare il modulo di contestazione adesso.",
+          "pt": "La cuota mensual es de ocho euros y está correcta. Pero puedo revertir el cobro no autorizado y preparar el formulario de reclamación ahora."
+        },
+        {
+          "speaker": "Carla",
+          "target": "Grazie. Mi può dire come posso sollecitare la pratica?",
+          "pt": "Gracias. ¿Podría decirme cómo puedo hacer seguimiento al caso?"
+        },
+        {
+          "speaker": "Direttore",
+          "target": "Ecco il suo numero di pratica; visto che è venuta di persona, possiamo risolvere tutto oggi. La sua carta di debito resta attiva.",
+          "pt": "Aquí está su número de radicado; como vino en persona, podemos resolver todo hoy. Su tarjeta de débito sigue activa."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Carla ha trovato un addebito in sospeso di quarantacinque euro sulla carta di debito e non lo riconosce. Ha portato l'estratto conto e il biglietto del treno come prova. Il direttore ha controllato il conto: il canone mensile di otto euro è corretto, ma l'addebito non autorizzato può essere stornato oggi.",
+      "prompt": "¿Cuál es el problema de Carla?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ella no reconoce un cobro de cuarenta y cinco euros."
+        },
+        {
+          "id": "b",
+          "text": "Ella perdió la tarjeta de débito en la estación."
+        },
+        {
+          "id": "c",
+          "text": "La cuota mensual de ocho euros está equivocada."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escuche el comienzo del audio para identificar qué encontró Carla.",
+      "explain": "Carla encontró un addebito de cuarenta y cinco euro que no reconoce; el audio dice que el canone mensile de ocho euro está correcto."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Usted quiere preguntar al gerente si la cuota mensual está correcta. ¿Cuál pregunta es correcta?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mi può dire che il canone mensile è corretto?"
+        },
+        {
+          "id": "b",
+          "text": "Mi può dire se il canone mensile è corretto?"
+        },
+        {
+          "id": "c",
+          "text": "Mi può dire se il canone mensile è che corretto?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Para una pregunta de sí o no, use «se» después de «Mi può dire».",
+      "explain": "«Mi può dire se il canone mensile è corretto?» usa «se» para la pregunta de sí o no, sin «che»."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Complete: «Sa se l'addebito ___ ancora in sospeso?»",
+      "options": [
+        {
+          "id": "a",
+          "text": "sono"
+        },
+        {
+          "id": "b",
+          "text": "essere"
+        },
+        {
+          "id": "c",
+          "text": "è"
+        }
+      ],
+      "answerId": "c",
+      "hint": "El sujeto «l'addebito» está en singular; use el presente de essere.",
+      "explain": "«L'addebito è in sospeso» usa essere en la tercera persona del singular; «sono» es plural y «essere» es el infinitivo."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "¿Podría decirme cómo puedo hacer seguimiento a mi caso?",
+      "tokens": [
+        "dire",
+        "pratica",
+        "posso",
+        "mi",
+        "la",
+        "come",
+        "può",
+        "sollecitare"
+      ],
+      "answers": [
+        [
+          "mi",
+          "può",
+          "dire",
+          "come",
+          "posso",
+          "sollecitare",
+          "la",
+          "pratica"
+        ]
+      ],
+      "hint": "Empiece con «Mi può dire come» y mantenga el orden normal.",
+      "explain": "El orden es «Mi può dire come posso sollecitare la pratica?»."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "El cobro sigue pendiente, así que voy a esperar dos días.",
+      "tokens": [
+        "due",
+        "in",
+        "è",
+        "aspetto",
+        "l'addebito",
+        "giorni",
+        "quindi",
+        "ancora",
+        "sospeso"
+      ],
+      "answers": [
+        [
+          "l'addebito",
+          "è",
+          "ancora",
+          "in",
+          "sospeso",
+          "quindi",
+          "aspetto",
+          "due",
+          "giorni"
+        ]
+      ],
+      "hint": "Empiece con «L'addebito» y una las dos ideas con «quindi».",
+      "explain": "El orden es «L'addebito è ancora in sospeso, quindi aspetto due giorni»."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Quisiera reclamar este cobro no autorizado.",
+      "accepted": [
+        "Vorrei contestare questo addebito non autorizzato.",
+        "Voglio contestare questo addebito non autorizzato.",
+        "Desidero contestare questo addebito non autorizzato.",
+        "Mi piacerebbe contestare questo addebito non autorizzato.",
+        "Vorrei contestare l'addebito non autorizzato.",
+        "Voglio contestare l'addebito non autorizzato.",
+        "Desidero contestare l'addebito non autorizzato.",
+        "Mi piacerebbe contestare l'addebito non autorizzato.",
+        "Vorrei contestare questa spesa non autorizzata.",
+        "Voglio contestare questa spesa non autorizzata."
+      ],
+      "hint": "Diga qué quiere hacer con el cobro, usando el término para cobro no autorizado en singular.",
+      "explain": "«Vorrei contestare questo addebito non autorizzato» pide la reclamación; «addebito» es masculino, por eso «questo»."
+    },
+    {
+      "id": "s08",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "il conto corrente",
+          "pt": "cuenta corriente"
+        },
+        {
+          "target": "il canone mensile",
+          "pt": "cuota mensual"
+        },
+        {
+          "target": "l'estratto conto",
+          "pt": "extracto bancario"
+        },
+        {
+          "target": "in sospeso",
+          "pt": "pendiente"
+        },
+        {
+          "target": "il numero di pratica",
+          "pt": "número de radicado"
+        }
+      ],
+      "hint": "Una cada término bancario con su significado en español.",
+      "explain": "Estos términos aparecen en la apertura de la cuenta y en la reclamación."
+    },
+    {
+      "id": "s09",
+      "type": "speak",
+      "target": "Il mese scorso ho aperto un conto corrente, ma ho trovato un addebito non autorizzato di quarantacinque euro che è ancora in sospeso. Mi può dire se la banca può stornarlo oggi e come posso sollecitare la pratica?",
+      "pt": "Abrí una cuenta corriente el mes pasado, pero encontré un cobro no autorizado de cuarenta y cinco euros que sigue pendiente. ¿Podría decirme si el banco puede revertirlo hoy y cómo puedo hacer seguimiento al caso?",
+      "hint": "Cuente el problema y haga una pregunta indirecta sobre la reversión y el siguiente paso.",
+      "explain": "Usted explica el cobro pendiente y pide la reversión y el seguimiento de la pratica."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Preguntas indirectas en la práctica",
+      "body": "Para pedir información con cortesía, use «Mi può dire...?» o «Sa...?» con el orden normal: «Mi può dire come posso sollecitare la pratica?». Para sí o no, use «se»: «Sa se l'addebito è in sospeso?». No use «che» en lugar de «se» y no invierta sujeto y verbo."
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Mensile, sospeso y las dobles",
+      "body": "En «mensile», la fuerza cae en «SI»: men-SI-le. En «sospeso», la fuerza cae en «SPE»: so-SPE-so. En «addebito», las dos letras d se pronuncian con fuerza: ad-DE-bi-to. Y «gli», en «gli addebiti», suena como la «ll» de «calle» o como «li»."
+    }
+  ]
+}

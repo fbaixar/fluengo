@@ -1,0 +1,316 @@
+{
+  "id": "it-en-b1-u04-l04",
+  "unitId": "it-en-b1-u04",
+  "order": 4,
+  "title": "Review: the train ticket charge",
+  "goal": "Solve a banking problem from a trip while reviewing accounts, charges, and indirect questions.",
+  "minutes": 9,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "it-en-b1-u04-l04-conto-corrente",
+      "target": "il conto corrente",
+      "pt": "checking account",
+      "example": "Ho aperto un conto corrente il mese scorso.",
+      "examplePt": "I opened a checking account last month."
+    },
+    {
+      "id": "it-en-b1-u04-l04-canone-mensile",
+      "target": "il canone mensile",
+      "pt": "monthly fee",
+      "example": "Il canone mensile è di otto euro.",
+      "examplePt": "The monthly fee is eight euros."
+    },
+    {
+      "id": "it-en-b1-u04-l04-carta-di-debito",
+      "target": "la carta di debito",
+      "pt": "debit card",
+      "example": "La carta di debito resta attiva.",
+      "examplePt": "The debit card stays active."
+    },
+    {
+      "id": "it-en-b1-u04-l04-estratto-conto",
+      "target": "l'estratto conto",
+      "pt": "bank statement",
+      "example": "Ho portato l'estratto conto come prova.",
+      "examplePt": "I brought the bank statement as proof."
+    },
+    {
+      "id": "it-en-b1-u04-l04-addebito-non-autorizzato",
+      "target": "l'addebito non autorizzato",
+      "pt": "unauthorized charge",
+      "example": "L'addebito non autorizzato può essere stornato oggi.",
+      "examplePt": "The unauthorized charge can be reversed today."
+    },
+    {
+      "id": "it-en-b1-u04-l04-contestare-un-addebito",
+      "target": "contestare un addebito",
+      "pt": "to dispute a charge",
+      "example": "Possiamo contestare un addebito anche online.",
+      "examplePt": "We can dispute a charge online too."
+    },
+    {
+      "id": "it-en-b1-u04-l04-in-sospeso",
+      "target": "in sospeso",
+      "pt": "pending (charge, transaction)",
+      "example": "L'addebito è ancora in sospeso.",
+      "examplePt": "The charge is still pending."
+    },
+    {
+      "id": "it-en-b1-u04-l04-numero-di-pratica",
+      "target": "il numero di pratica",
+      "pt": "case number, reference number",
+      "example": "Ecco il suo numero di pratica.",
+      "examplePt": "Here is your case number."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Direttore",
+          "target": "Buongiorno, Carla. Come posso aiutarla oggi?",
+          "pt": "Good morning, Carla. How can I help you today?"
+        },
+        {
+          "speaker": "Carla",
+          "target": "Buongiorno. Il mese scorso ho aperto un conto corrente qui, ma ho trovato un addebito non autorizzato di quarantacinque euro.",
+          "pt": "Good morning. Last month I opened a checking account here, but I found an unauthorized charge of forty-five euros."
+        },
+        {
+          "speaker": "Direttore",
+          "target": "Sa se l'addebito è ancora in sospeso?",
+          "pt": "Do you know if the charge is still pending?"
+        },
+        {
+          "speaker": "Carla",
+          "target": "Sì, lo è. Ho portato l'estratto conto e il biglietto del treno come prova, ma non riconosco l'addebito.",
+          "pt": "Yes, it is. I brought the bank statement and the train ticket as proof, but I don't recognize the charge."
+        },
+        {
+          "speaker": "Direttore",
+          "target": "Lo vedo qui. Sono quarantacinque euro e non c'è una commissione per lo scoperto sul suo conto.",
+          "pt": "I can see it here. It's forty-five euros, and there's no overdraft fee on your account."
+        },
+        {
+          "speaker": "Carla",
+          "target": "Mi può dire se anche il canone mensile è corretto? Pensavo che il conto corrente non avesse un canone.",
+          "pt": "Could you tell me if the monthly fee is correct too? I thought the checking account had no fee."
+        },
+        {
+          "speaker": "Direttore",
+          "target": "Il canone mensile è di otto euro ed è corretto. Però posso stornare l'addebito non autorizzato e preparare il modulo di contestazione adesso.",
+          "pt": "The monthly fee is eight euros and it's correct. However, I can reverse the unauthorized charge and prepare the dispute form now."
+        },
+        {
+          "speaker": "Carla",
+          "target": "Grazie. Mi può dire come posso sollecitare la pratica?",
+          "pt": "Thank you. Could you tell me how I can follow up on the case?"
+        },
+        {
+          "speaker": "Direttore",
+          "target": "Ecco il suo numero di pratica; visto che è venuta di persona, possiamo risolvere tutto oggi. La sua carta di debito resta attiva.",
+          "pt": "Here is your case number; since you came in person, we can solve everything today. Your debit card stays active."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Carla ha trovato un addebito in sospeso di quarantacinque euro sulla carta di debito e non lo riconosce. Ha portato l'estratto conto e il biglietto del treno come prova. Il direttore ha controllato il conto: il canone mensile di otto euro è corretto, ma l'addebito non autorizzato può essere stornato oggi.",
+      "prompt": "What is Carla's problem?",
+      "options": [
+        {
+          "id": "a",
+          "text": "She doesn't recognize a charge of forty-five euros."
+        },
+        {
+          "id": "b",
+          "text": "She lost her debit card at the station."
+        },
+        {
+          "id": "c",
+          "text": "The eight-euro monthly fee is wrong."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen to the beginning of the audio to identify what Carla found.",
+      "explain": "Carla found an addebito of forty-five euro that she doesn't recognize; the audio says the canone mensile of eight euro is correct."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "You want to ask the manager if the monthly fee is correct. Which question is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mi può dire che il canone mensile è corretto?"
+        },
+        {
+          "id": "b",
+          "text": "Mi può dire se il canone mensile è corretto?"
+        },
+        {
+          "id": "c",
+          "text": "Mi può dire se il canone mensile è che corretto?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "For a yes-or-no question, use «se» after «Mi può dire».",
+      "explain": "«Mi può dire se il canone mensile è corretto?» uses «se» for the yes-or-no question, without «che»."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Complete: «Sa se l'addebito ___ ancora in sospeso?»",
+      "options": [
+        {
+          "id": "a",
+          "text": "sono"
+        },
+        {
+          "id": "b",
+          "text": "essere"
+        },
+        {
+          "id": "c",
+          "text": "è"
+        }
+      ],
+      "answerId": "c",
+      "hint": "The subject «l'addebito» is singular; use the present tense of essere.",
+      "explain": "«L'addebito è in sospeso» uses essere in the third-person singular; «sono» is plural and «essere» is the infinitive."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Could you tell me how I can follow up on my case?",
+      "tokens": [
+        "dire",
+        "pratica",
+        "posso",
+        "mi",
+        "la",
+        "come",
+        "può",
+        "sollecitare"
+      ],
+      "answers": [
+        [
+          "mi",
+          "può",
+          "dire",
+          "come",
+          "posso",
+          "sollecitare",
+          "la",
+          "pratica"
+        ]
+      ],
+      "hint": "Start with «Mi può dire come» and keep the normal word order.",
+      "explain": "The order is «Mi può dire come posso sollecitare la pratica?»."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "The charge is still pending, so I'll wait two days.",
+      "tokens": [
+        "due",
+        "in",
+        "è",
+        "aspetto",
+        "l'addebito",
+        "giorni",
+        "quindi",
+        "ancora",
+        "sospeso"
+      ],
+      "answers": [
+        [
+          "l'addebito",
+          "è",
+          "ancora",
+          "in",
+          "sospeso",
+          "quindi",
+          "aspetto",
+          "due",
+          "giorni"
+        ]
+      ],
+      "hint": "Start with «L'addebito» and connect the two ideas with «quindi».",
+      "explain": "The order is «L'addebito è ancora in sospeso, quindi aspetto due giorni»."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "I'd like to dispute this unauthorized charge.",
+      "accepted": [
+        "Vorrei contestare questo addebito non autorizzato.",
+        "Voglio contestare questo addebito non autorizzato.",
+        "Desidero contestare questo addebito non autorizzato.",
+        "Mi piacerebbe contestare questo addebito non autorizzato.",
+        "Vorrei contestare l'addebito non autorizzato.",
+        "Voglio contestare l'addebito non autorizzato.",
+        "Desidero contestare l'addebito non autorizzato.",
+        "Mi piacerebbe contestare l'addebito non autorizzato.",
+        "Vorrei contestare questa spesa non autorizzata.",
+        "Voglio contestare questa spesa non autorizzata."
+      ],
+      "hint": "Say what you want to do about the charge, using the term for an unauthorized charge in the singular.",
+      "explain": "«Vorrei contestare questo addebito non autorizzato» asks to dispute the charge; «addebito» is masculine, which is why it takes «questo»."
+    },
+    {
+      "id": "s08",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "il conto corrente",
+          "pt": "checking account"
+        },
+        {
+          "target": "il canone mensile",
+          "pt": "monthly fee"
+        },
+        {
+          "target": "l'estratto conto",
+          "pt": "bank statement"
+        },
+        {
+          "target": "in sospeso",
+          "pt": "pending"
+        },
+        {
+          "target": "il numero di pratica",
+          "pt": "case number"
+        }
+      ],
+      "hint": "Match each banking term with its meaning.",
+      "explain": "These terms appear when opening an account and filing a dispute."
+    },
+    {
+      "id": "s09",
+      "type": "speak",
+      "target": "Il mese scorso ho aperto un conto corrente, ma ho trovato un addebito non autorizzato di quarantacinque euro che è ancora in sospeso. Mi può dire se la banca può stornarlo oggi e come posso sollecitare la pratica?",
+      "pt": "Last month I opened a checking account, but I found an unauthorized charge of forty-five euros that is still pending. Could you tell me if the bank can reverse it today and how I can follow up on the case?",
+      "hint": "Tell the problem and ask an indirect question about the reversal and the next step.",
+      "explain": "You explain the pending charge and ask for the reversal and follow-up on the pratica."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Indirect questions in practice",
+      "body": "To ask politely, use «Mi può dire...?» or «Sa...?» with normal word order: «Mi può dire come posso sollecitare la pratica?». For yes-or-no questions, use «se»: «Sa se l'addebito è in sospeso?». Don't use «che» instead of «se» or invert the subject and verb."
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Mensile, sospeso and double consonants",
+      "body": "In «mensile», the stress falls on «SI»: men-SI-le. In «sospeso», the stress falls on «SPE»: so-SPE-so. In «addebito», the two d's are pronounced distinctly: ad-DE-bi-to. And «gli», in «gli addebiti», sounds like the ll in million."
+    }
+  ]
+}
