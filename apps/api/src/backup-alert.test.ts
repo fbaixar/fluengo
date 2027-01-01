@@ -29,7 +29,7 @@ it('desliga o aviso quando o destinatário está vazio', async () => {
 });
 
 it('envia pelo SMTP configurado, com o destinatário aparado', async () => {
-  const send = vi.fn(async (_mail: Mail) => {});
+  const send = vi.fn<(mail: Mail) => Promise<void>>(async () => {});
   let seen: SmtpConfig | undefined;
   const result = await sendBackupAlert(
     {
