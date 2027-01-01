@@ -5,6 +5,7 @@ import app.fluengo.domain.Answer
 import app.fluengo.domain.Feedback
 import app.fluengo.domain.Grade
 import app.fluengo.domain.Step
+import app.fluengo.domain.StepRecord
 import app.fluengo.domain.Submission
 import app.fluengo.domain.currentStep
 import app.fluengo.domain.gradeStep
@@ -25,7 +26,14 @@ data class LessonState(
     val heard: String?,
     /** Muda a cada tela, para o passo recomeçar. */
     val screen: Int,
+    val accuracy: Int? = null,
 )
+
+internal fun accuracyPercent(records: Collection<StepRecord>): Int? {
+    val answered = records.filterNot { it.skipped }
+    if (answered.isEmpty()) return null
+    return Math.round(100.0 * answered.count { it.solved && it.errors == 0 } / answered.size).toInt()
+}
 
 class LessonRun(
     private val app: Fluengo,
@@ -66,6 +74,7 @@ class LessonRun(
             xp = xp,
             heard = step?.takeIf { it is Step.Speak && feedback == null }?.let { app.heard(owner, lesson.id) },
             screen = screen,
+            accuracy = if (step == null) accuracyPercent(session.records.values) else null,
         )
     }
 

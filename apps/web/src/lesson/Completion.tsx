@@ -12,12 +12,17 @@ import { Growth } from '../ui/Growth.tsx';
 import { SyncNotice } from '../ui/SyncNotice.tsx';
 import { Title } from '../ui/Title.tsx';
 import { XpTag } from '../ui/XpTag.tsx';
+import { shareAchievement } from './share.ts';
+import { timeZone } from '../storage/guest.ts';
+import { localDay, type lessonResult } from '@fluengo/learning';
 import { Footer } from './Footer.tsx';
 
 export const unsavedWarning = () => copy().oProgressoAindaNaoFoiGuardado;
 
 interface Props {
   lesson: Lesson;
+  courseLabel: string;
+  result: ReturnType<typeof lessonResult>;
   saved: boolean;
   xp?: Promise<number | undefined> | undefined;
   courseHref: string;
@@ -27,7 +32,40 @@ interface Props {
   report?: ReactNode;
 }
 
-export function Completion({ lesson, saved, xp, courseHref, nextHref, guard, report }: Props) {
+export function Completion({
+  courseLabel,
+  result,
+  lesson,
+  saved,
+  xp,
+  courseHref,
+  nextHref,
+  guard,
+  report,
+}: Props) {
+  const [sharing, setSharing] = useState(false);
+  const [failed, setFailed] = useState(false);
+  async function share() {
+    setSharing(true);
+    setFailed(false);
+    try {
+      const accuracy =
+        result.firstTry + result.corrected + result.missed
+          ? Math.round(result.accuracy * 100)
+          : undefined;
+      await shareAchievement(
+        lesson.title,
+        courseLabel,
+        xp,
+        accuracy,
+        source.shareStreak(localDay(new Date().toISOString(), timeZone())).catch(() => undefined),
+      );
+    } catch {
+      setFailed(true);
+    } finally {
+      setSharing(false);
+    }
+  }
   const { source } = useSession();
   const [questionsOpen, setQuestionsOpen] = useState(false);
   return (
@@ -62,6 +100,10 @@ export function Completion({ lesson, saved, xp, courseHref, nextHref, guard, rep
             done={source.signedIn ? copy().licaoEnviadaParaASuaConta : copy().licaoGuardada}
           />
           {!saved && <p role="alert">{unsavedWarning()}</p>}
+          <button type="button" className="btn" disabled={sharing} onClick={() => void share()}>
+            {copy().shareCard}
+          </button>
+          {failed && <p role="alert">{copy().shareFailed}</p>}
           <button type="button" className="link" onClick={() => setQuestionsOpen(true)}>
             {questionsCopy().duvidasDaLicao}
           </button>

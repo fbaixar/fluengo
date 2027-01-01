@@ -210,6 +210,15 @@ export function progressRoutes(
     return reply.code(204).send();
   });
 
+  app.get('/streak', async (request) => {
+    const id = await reader(request);
+    const query = z
+      .object({ day: z.iso.date(), completed: z.literal('1').optional() })
+      .safeParse(request.query);
+    if (!query.success) throw new HttpError('VALIDATION_FAILED', { fields: ['day'] });
+    return { streak: await progress.streak(id, query.data.day, query.data.completed === '1') };
+  });
+
   app.get(apiRoutes.progress.path, async (request, reply) => {
     const userId = await reader(request);
     const { course } = parseBody(apiRoutes.progress.request, request.query);

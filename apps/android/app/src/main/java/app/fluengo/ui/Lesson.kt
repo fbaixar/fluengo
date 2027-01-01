@@ -120,6 +120,7 @@ class LessonActions(
     /** Fala o texto no idioma-alvo e avisa se conseguiu. */
     val listen: (String, (Boolean) -> Unit) -> Unit,
     val account: () -> Unit,
+    val shareStreak: suspend () -> Int? = { null },
     val signUp: () -> Unit = account,
     val questions: () -> Unit = {},
     /** Leva o passo em que a pessoa está; `null` no fim da lição. */
@@ -172,9 +173,13 @@ fun LessonScreen(
     speech: SpeechUi,
     outcome: Outcome,
     actions: LessonActions,
+    level: String? = null,
 ) {
     if (state.finished) {
-        Done(goal, state.xp, outcome, actions)
+        val label = if (level == null) course.title else course.title + " - " + levelLabel(level)
+        Done(goal, state.xp, outcome, actions) {
+            ShareCard(lessonTitle, label, state.xp, state.accuracy, actions.shareStreak)
+        }
         return
     }
     val step = state.step ?: return
@@ -893,7 +898,7 @@ private fun Confetti() {
 }
 
 @Composable
-private fun Done(goal: String, xp: Int?, outcome: Outcome, actions: LessonActions) {
+private fun Done(goal: String, xp: Int?, outcome: Outcome, actions: LessonActions, share: @Composable () -> Unit) {
     val view = LocalView.current
     val still = LocalReducedMotion.current
     var played by rememberSaveable { mutableStateOf(false) }
@@ -954,6 +959,7 @@ private fun Done(goal: String, xp: Int?, outcome: Outcome, actions: LessonAction
                 },
             ),
         )
+        share()
         PrimaryButton(stringResource(R.string.back_to_trail), actions.exit)
         if (!outcome.signedIn) LinkButton(stringResource(R.string.sign_up), actions.signUp, Modifier.fillMaxWidth())
         if (outcome.expired) LinkButton(stringResource(R.string.sign_in), actions.account, Modifier.fillMaxWidth())

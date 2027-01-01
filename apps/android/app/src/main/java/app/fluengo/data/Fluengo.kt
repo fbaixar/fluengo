@@ -239,6 +239,25 @@ class Fluengo(
         runCatching { wireJson.decodeFromString(historySerializer, it) }.getOrNull()
     }.orEmpty()
 
+    @kotlinx.serialization.Serializable
+    private data class Streak(val streak: Int)
+
+    suspend fun shareStreak(): Int {
+        val identity = owner
+        val today = clock().atZone(zone()).toLocalDate()
+        // As lições do visitante Android ficam no aparelho até a criação da conta.
+        val local = if (identity == GUEST) history().mapTo(mutableSetOf()) { it.day } else emptySet()
+        var start = today
+        while (start.minusDays(1).toString() in local) start = start.minusDays(1)
+        val body = api.call(
+            "GET", "/streak?day=$start&completed=1", signed = true,
+            headers = api.installed() + ("x-fluengo-expected-user" to identity),
+        )
+        val count = api.read(Streak.serializer(), body).streak
+        check(count > 0 && owner == identity)
+        return count + (today.toEpochDay() - start.toEpochDay()).toInt()
+    }
+
     suspend fun progress(courseId: String): CourseProgress {
         val account = userId
         if (expired) throw ApiException(ApiException.Kind.SERVER, "UNAUTHENTICATED")

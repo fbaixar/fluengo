@@ -204,6 +204,7 @@ private suspend fun loadDialogueTimings(
 
 @Composable
 private fun LessonRoute(
+    level: String?,
     app: Fluengo,
     voice: Voice,
     course: Course,
@@ -280,6 +281,7 @@ private fun LessonRoute(
         model.speech,
         Outcome(app.userId != null, model.sent, app.expired),
         LessonActions(
+            shareStreak = app::shareStreak,
             exit = exit,
             seen = { stepId ->
                 voice.stop()
@@ -323,6 +325,7 @@ private fun LessonRoute(
                 reporting = true
             },
         ),
+        level = level,
     )
     if (reporting) {
         ErrorReportDialog(
@@ -638,6 +641,7 @@ private fun FluengoContent(app: Fluengo, accountExtra: @Composable () -> Unit) {
                         InviteScreen(InviteTo.LESSON, { navigation.navigate("account-create") }, ::home)
                     } else {
                         LessonRoute(
+                            detail.units.find { it.id == content.lesson.unitId }?.level,
                             app,
                             voice,
                             detail.course,
