@@ -604,7 +604,7 @@ private fun FluengoContent(app: Fluengo, accountExtra: @Composable () -> Unit) {
                 }
             }
             features(screens)
-            composable("account") { AccountRoute(app, accountExtra) { navigation.popBackStack() } }
+            composable("account") { AccountRoute(app, accountExtra, { navigation.popBackStack() }) }
             composable("account-create") {
                 AccountRoute(app, accountExtra, { navigation.popBackStack() }, startCreating = true)
             }
