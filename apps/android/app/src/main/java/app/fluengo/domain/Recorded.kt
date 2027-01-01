@@ -26,3 +26,7 @@ fun recordedName(text: String, speaker: String = ""): String {
     val key = "${who(speaker)}\n$text"
     return "${hash(key, 0x811c9dc5)}${hash(key, 0x050c5d1f)}.mp3"
 }
+
+/** Nome do arquivo de tempos por palavra, ao lado do áudio gravado. */
+fun recordedTimingsName(text: String, speaker: String = ""): String =
+    recordedName(text, speaker).removeSuffix(".mp3") + ".json"
