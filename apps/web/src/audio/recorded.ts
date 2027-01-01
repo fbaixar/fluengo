@@ -24,6 +24,46 @@ export function recordedName(text: string, speaker = '') {
   return `${hash(key, 0x811c9dc5)}${hash(key, 0x050c5d1f)}.mp3`;
 }
 
+/** Tempos das palavras de uma fala, em segundos do áudio. */
+export type WordTimings = readonly (readonly [number, number])[];
+
+/** O JSON de tempos fica ao lado do mp3, com o mesmo nome. */
+export function timingsName(text: string, speaker = '') {
+  return recordedName(text, speaker).replace(/\.mp3$/, '.json');
+}
+
+const validTimings = (value: unknown, words: number): value is WordTimings =>
+  Array.isArray(value) &&
+  value.length === words &&
+  value.every(
+    (pair: unknown) =>
+      Array.isArray(pair) &&
+      pair.length === 2 &&
+      typeof pair[0] === 'number' &&
+      typeof pair[1] === 'number' &&
+      Number.isFinite(pair[0]) &&
+      Number.isFinite(pair[1]) &&
+      pair[0] >= 0 &&
+      pair[1] >= pair[0],
+  );
+
+/** Sem arquivo, erro ou formato diferente do texto, não há tempos para a fala. */
+export async function fetchTimings(
+  url: string,
+  words: number,
+  signal?: AbortSignal,
+): Promise<WordTimings | undefined> {
+  try {
+    if (typeof globalThis.fetch !== 'function') return undefined;
+    const response = await globalThis.fetch(url, signal ? { signal } : {});
+    if (response.ok === false) return undefined;
+    const data: unknown = await response.json();
+    return validTimings(data, words) ? data : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 /** Um só tocador: depois do primeiro toque, o navegador deixa as falas seguintes tocarem. */
 let player: HTMLAudioElement | undefined;
 
@@ -33,7 +73,12 @@ const STALL_LIMIT_MS = 6000;
 export function playRecorded(
   url: string,
   rate: number,
-  events: { started: () => void; ended: () => void; missing: () => void },
+  events: {
+    started: () => void;
+    ended: () => void;
+    missing: () => void;
+    time?: (seconds: number) => void;
+  },
 ) {
   player ??= new Audio();
   const audio = player;
@@ -66,9 +111,12 @@ export function playRecorded(
     heard = true;
     watch();
     events.started();
+    events.time?.(audio.currentTime);
   };
   audio.ontimeupdate = () => {
-    if (!over && heard) watch();
+    if (over) return;
+    if (heard) watch();
+    events.time?.(audio.currentTime);
   };
   audio.onended = () => finish(events.ended);
   // Quebrou no meio: quem já ouviu um pedaço não ouve a frase de novo.
