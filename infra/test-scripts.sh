@@ -16,6 +16,13 @@ if [ -n "${SIGNAL_AT:-}" ]; then
   case "$*" in *"$SIGNAL_AT"*) kill -"$SIGNAL_NAME" "$PPID" ;; esac
 fi
 case "$*" in
+  *'run '*' api node '*)
+    printf '%s\n' "${BACKUP_ALERT_TO:-}" >>"$STUB_ALERTS"
+    if [ -n "${FAIL_ALERT:-}" ]; then
+      echo 'detalhes privados do SMTP' >&2
+      exit 42
+    fi
+    ;;
   *'up -d'*' api') [ -z "${FAIL_API:-}" ] || exit 1 ;;
   *pg_dump*)
     printf 'PGDMP dados'
@@ -34,7 +41,7 @@ STUB
 # No MinGit não existe chmod, e lá o shebang já basta.
 ! command -v chmod >/dev/null || chmod +x "$work/bin/docker"
 PATH="$work/bin:$PATH"
-export PATH STUB_LOG="$work/log"
+export PATH STUB_LOG="$work/log" STUB_ALERTS="$work/alerts"
 
 failures=0
 check() {
@@ -51,8 +58,11 @@ reset() {
   rm -rf "$work/backups"
   mkdir "$work/backups"
   : >"$STUB_LOG"
+  : >"$STUB_ALERTS"
+  export BACKUP_ALERT_TO=alerta@example.invalid
   export BACKUP_DIR="$work/backups" BACKUP_RETENTION_DAYS=7
 }
+one_alert() { [ "$(cat "$STUB_ALERTS")" = 'alerta@example.invalid' ]; }
 count() { find "$work/backups" -type f -name "$1" | wc -l | tr -d ' '; }
 fails() { ! "$@" >/dev/null 2>&1; }
 logged() { grep -q -- "$1" "$STUB_LOG"; }
@@ -69,18 +79,23 @@ reset
 check 'backup termina com sucesso' backup
 check 'backup grava um arquivo com data' [ "$(count 'fluengo-????????-??????.dump')" = 1 ]
 check 'backup não deixa parcial' [ "$(count '.parcial*')" = 0 ]
+check 'backup bem-sucedido não envia alerta' [ ! -s "$STUB_ALERTS" ]
 
 reset
 export FAIL_DUMP=1
 check 'falha no pg_dump dá código de erro' fails backup
 unset FAIL_DUMP
 check 'falha no pg_dump não deixa arquivo' [ "$(count '*')" = 0 ]
+check 'falha no pg_dump avisa o dono uma vez' one_alert
+check 'alerta dispensa o banco e a API em execução' logged 'run --rm --no-deps -T -e BACKUP_ALERT_TO api node'
+check 'destinatário não aparece nos argumentos' not_logged 'alerta@example.invalid'
 
 reset
 export FAIL_CHECK=1
 check 'arquivo ilegível dá código de erro' fails backup
 unset FAIL_CHECK
 check 'arquivo ilegível não fica com nome válido' [ "$(count '*')" = 0 ]
+check 'falha na conferência envia alerta' one_alert
 
 reset
 touch -d '30 days ago' "$work/backups/fluengo-20000101-000000.dump"
@@ -94,6 +109,32 @@ check 'retenção não apaga cópia de segurança' [ -e "$work/backups/antes-res
 reset
 export BACKUP_RETENTION_DAYS=muitos
 check 'retenção inválida dá erro' fails backup
+check 'retenção inválida envia alerta' one_alert
+
+reset
+export BACKUP_DIR="$work/log"
+check 'destino que não é pasta dá erro' fails backup
+check 'falha ao preparar a pasta envia alerta' one_alert
+
+reset
+export FAIL_DUMP=1 FAIL_ALERT=1
+status=0
+output=$(backup 2>&1) || status=$?
+unset FAIL_DUMP FAIL_ALERT
+check 'falha no alerta preserva o erro do backup' [ "$status" = 1 ]
+check 'falha no alerta não repete o envio' one_alert
+check 'falha no alerta gera aviso local' grep -q 'não foi possível enviar o alerta' <<EOF
+$output
+EOF
+check 'erro do SMTP fica fora do log' fails grep -q 'detalhes privados' <<EOF
+$output
+EOF
+
+reset
+export BACKUP_ALERT_TO=' ' FAIL_DUMP=1
+check 'sem destinatário o backup continua falhando' fails backup
+unset FAIL_DUMP
+check 'destinatário em branco desliga o alerta' [ ! -s "$STUB_ALERTS" ]
 
 reset
 printf 'PGDMP dados' >"$work/good.dump"
@@ -162,6 +203,7 @@ for signal in HUP INT TERM; do
   export SIGNAL_AT=pg_dump
   check "$signal no backup dá código de erro" fails backup
   check "$signal no backup não deixa parcial" [ "$(count '.parcial*')" = 0 ]
+  check "$signal no backup envia um alerta" one_alert
   unset SIGNAL_NAME SIGNAL_AT
 done
 
@@ -169,6 +211,7 @@ reset
 export FAIL_DUMP=1
 check 'banco ilegível: o padrão é parar' fails restore RESTAURAR "$work/good.dump"
 check 'banco ilegível: o padrão não troca o banco' not_logged 'RENAME'
+check 'falha na restauração não dispara alerta diário' [ ! -s "$STUB_ALERTS" ]
 : >"$STUB_LOG"
 check '--sem-copia exige confirmação própria' fails restore RESTAURAR --sim --sem-copia "$work/good.dump"
 check 'sem a confirmação própria, a API não para' not_logged 'stop api'
