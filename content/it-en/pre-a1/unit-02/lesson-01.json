@@ -1,0 +1,213 @@
+{
+  "id": "it-en-pre-a1-u02-l01",
+  "unitId": "it-en-pre-a1-u02",
+  "order": 1,
+  "title": "Where are you from?",
+  "goal": "Say where you're from and where you live.",
+  "minutes": 5,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "it-en-pre-a1-u02-l01-di-dove-sei",
+      "target": "Di dove sei?",
+      "pt": "Where are you from?",
+      "example": "Ciao! Di dove sei?",
+      "examplePt": "Hi! Where are you from?"
+    },
+    {
+      "id": "it-en-pre-a1-u02-l01-sono-di",
+      "target": "Sono di",
+      "pt": "I'm from",
+      "example": "Sono di Recife.",
+      "examplePt": "I'm from Recife."
+    },
+    {
+      "id": "it-en-pre-a1-u02-l01-brasile",
+      "target": "Brasile",
+      "pt": "Brazil",
+      "example": "Sono del Brasile.",
+      "examplePt": "I'm from Brazil."
+    },
+    {
+      "id": "it-en-pre-a1-u02-l01-italia",
+      "target": "Italia",
+      "pt": "Italy",
+      "example": "Sono dell'Italia.",
+      "examplePt": "I'm from Italy."
+    },
+    {
+      "id": "it-en-pre-a1-u02-l01-francia",
+      "target": "Francia",
+      "pt": "France",
+      "example": "Sono della Francia.",
+      "examplePt": "I'm from France."
+    },
+    {
+      "id": "it-en-pre-a1-u02-l01-abito",
+      "target": "Abito",
+      "pt": "I live",
+      "example": "Abito a San Paolo.",
+      "examplePt": "I live in São Paulo."
+    },
+    {
+      "id": "it-en-pre-a1-u02-l01-qui",
+      "target": "qui",
+      "pt": "here",
+      "example": "Abito qui.",
+      "examplePt": "I live here."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Di dove sei?",
+      "pt": "Where are you from?",
+      "note": "“Di” shows origin and “dove” means where."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Sono di Recife.",
+      "pt": "I'm from Recife.",
+      "note": "For a city, use “sono di”."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "Sono del Brasile.",
+      "pt": "I'm from Brazil.",
+      "note": "“Di” + “il” becomes “del”: sono del Brasile."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "Sono dell'Italia.",
+      "pt": "I'm from Italy.",
+      "note": "“Di” + “l'Italia” becomes “dell'Italia”, with an apostrophe."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Abito a San Paolo.",
+      "pt": "I live in São Paulo.",
+      "note": "For a city, use “a”. “Vivo” also means to live."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Abito in Brasile.",
+      "pt": "I live in Brazil.",
+      "note": "For a country, use “in”, with no article: in Brasile, in Italia."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "Abito qui.",
+      "pt": "I live here."
+    },
+    {
+      "id": "s08",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Del, dell', and in",
+      "body": "Di + il becomes del: “Sono del Brasile”. Di + l'Italia becomes “dell'Italia”. Cities take a (“Abito a San Paolo”); countries take in, with no article (“Abito in Italia”). For France, di + la becomes “della”."
+    },
+    {
+      "id": "s09",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Luca",
+          "target": "Ciao! Di dove sei?",
+          "pt": "Hi! Where are you from?"
+        },
+        {
+          "speaker": "Marina",
+          "target": "Sono del Brasile. E tu?",
+          "pt": "I'm from Brazil. And you?"
+        },
+        {
+          "speaker": "Luca",
+          "target": "Sono dell'Italia. Abito qui.",
+          "pt": "I'm from Italy. I live here."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "type": "listen",
+      "target": "Sono dell'Italia.",
+      "prompt": "What did the person say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "I live in Italy."
+        },
+        {
+          "id": "b",
+          "text": "I'm from Italy."
+        },
+        {
+          "id": "c",
+          "text": "I'm from Brazil."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Listen closely to whether the sentence is about origin or where someone lives.",
+      "explain": "“Sono dell'Italia” gives origin. For where you live it would be “Abito in Italia”."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "You're from Brazil and now live in Italy. Which option says that?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sono dell'Italia. Abito in Brasile."
+        },
+        {
+          "id": "b",
+          "text": "Sono del Brasile. Abito in Brasile."
+        },
+        {
+          "id": "c",
+          "text": "Sono del Brasile. Abito in Italia."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Separate the two pieces of information: where you're from and where you live.",
+      "explain": "“Sono del Brasile” is origin and “abito in Italia” is where you live."
+    },
+    {
+      "id": "s12",
+      "type": "order",
+      "pt": "Where are you from?",
+      "tokens": ["dove", "sei", "Di"],
+      "answers": [["Di", "dove", "sei"]],
+      "hint": "The question starts with the preposition that shows origin.",
+      "explain": "In Italian, “Di dove” comes together at the start and the verb “sei” closes the question."
+    },
+    {
+      "id": "s13",
+      "type": "type",
+      "pt": "I live in Brazil.",
+      "accepted": [
+        "Abito in Brasile.",
+        "Io abito in Brasile.",
+        "Vivo in Brasile.",
+        "Io vivo in Brasile."
+      ],
+      "hint": "Use “abito” or “vivo” and don't put an article after “in”.",
+      "explain": "Countries take “in” with no article: “in Brasile”. “Abito in Brasile” and “Vivo in Brasile” are both correct."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Sono del Brasile e abito in Italia.",
+      "pt": "I'm from Brazil and I live in Italy.",
+      "hint": "Remember that “del” is di + il and that “in Italia” takes no article.",
+      "explain": "The sentence combines origin and where you live in one introduction."
+    }
+  ]
+}

@@ -1,0 +1,265 @@
+{
+  "id": "it-en-a1-u04-l04",
+  "unitId": "it-en-a1-u04",
+  "order": 4,
+  "title": "Review: a gift",
+  "goal": "Choose a gift by size, color, and price.",
+  "minutes": 5,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "it-en-a1-u04-l04-sto-cercando",
+      "target": "sto cercando",
+      "pt": "I'm looking for",
+      "example": "Sto cercando le scarpe nere.",
+      "examplePt": "I'm looking for the black shoes."
+    },
+    {
+      "id": "it-en-a1-u04-l04-giacca",
+      "target": "giacca",
+      "pt": "jacket",
+      "example": "La giacca è blu.",
+      "examplePt": "The jacket is blue."
+    },
+    {
+      "id": "it-en-a1-u04-l04-bianco",
+      "target": "bianco",
+      "pt": "white (masculine); bianca (feminine)",
+      "example": "La camicia è bianca.",
+      "examplePt": "The shirt is white."
+    },
+    {
+      "id": "it-en-a1-u04-l04-quanto-costa",
+      "target": "quanto costa?",
+      "pt": "how much does it cost?",
+      "example": "Quanto costa questa borsa?",
+      "examplePt": "How much does this bag cost?"
+    },
+    {
+      "id": "it-en-a1-u04-l04-cinquanta",
+      "target": "cinquanta",
+      "pt": "fifty",
+      "example": "La borsa costa cinquanta euro.",
+      "examplePt": "The bag costs fifty euros."
+    },
+    {
+      "id": "it-en-a1-u04-l04-caro",
+      "target": "caro",
+      "pt": "expensive (masculine); cara (feminine)",
+      "example": "Il telefono è caro.",
+      "examplePt": "The phone is expensive."
+    },
+    {
+      "id": "it-en-a1-u04-l04-troppo",
+      "target": "troppo",
+      "pt": "too (before an adjective)",
+      "example": "La giacca è troppo cara.",
+      "examplePt": "The jacket is too expensive."
+    },
+    {
+      "id": "it-en-a1-u04-l04-lo-prendo",
+      "target": "lo prendo",
+      "pt": "I'll take it",
+      "example": "Va bene, lo prendo.",
+      "examplePt": "All right, I'll take it."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Téo",
+          "target": "Sto cercando una giacca blu per mia figlia.",
+          "pt": "I'm looking for a blue jacket for my daughter."
+        },
+        {
+          "speaker": "Venditrice",
+          "target": "Certo! Che taglia porta?",
+          "pt": "Of course! What size does she wear?"
+        },
+        {
+          "speaker": "Téo",
+          "target": "Piccola. Quanto costa la giacca blu?",
+          "pt": "Small. How much does the blue jacket cost?"
+        },
+        {
+          "speaker": "Venditrice",
+          "target": "Costa cinquanta euro.",
+          "pt": "It costs fifty euros."
+        },
+        {
+          "speaker": "Téo",
+          "target": "È troppo cara. E la giacca bianca?",
+          "pt": "It's too expensive. And the white jacket?"
+        },
+        {
+          "speaker": "Venditrice",
+          "target": "Costa venti euro.",
+          "pt": "It costs twenty euros."
+        },
+        {
+          "speaker": "Téo",
+          "target": "Va bene, la prendo.",
+          "pt": "All right, I'll take it."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "La camicia bianca costa quaranta euro.",
+      "prompt": "What did you hear?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The white shirt costs 50 euros."
+        },
+        {
+          "id": "b",
+          "text": "The white shirt costs 40 euros."
+        },
+        {
+          "id": "c",
+          "text": "The black shirt costs 40 euros."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Listen for the color and then the number.",
+      "explain": "“Bianca” means white, and “quaranta” is 40."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "You have 40 euros, and the bag costs 50. What do you say about the price?",
+      "options": [
+        {
+          "id": "a",
+          "text": "È troppo economica."
+        },
+        {
+          "id": "b",
+          "text": "È troppo grande."
+        },
+        {
+          "id": "c",
+          "text": "È troppo cara."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Compare the price with the money you have.",
+      "explain": "“Troppo cara” means “too expensive”."
+    },
+    {
+      "id": "s04",
+      "type": "order",
+      "pt": "How much does the black jacket cost?",
+      "tokens": ["giacca", "costa", "la", "quanto", "nera"],
+      "answers": [["quanto", "costa", "la", "giacca", "nera"]],
+      "hint": "Start with the price question. Then think about where the color goes.",
+      "explain": "“Quanto costa” asks the price, and “nera” comes after “giacca”, in the feminine."
+    },
+    {
+      "id": "s05",
+      "type": "choose",
+      "prompt": "The gift is for your wife, who wears M. The salesperson asks “Che taglia porta?”. What do you answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Media."
+        },
+        {
+          "id": "b",
+          "text": "Grande."
+        },
+        {
+          "id": "c",
+          "text": "È blu."
+        }
+      ],
+      "answerId": "a",
+      "hint": "She wants to know her size. Remember the three size words.",
+      "explain": "“Media” is M. “Grande” would be L."
+    },
+    {
+      "id": "s06",
+      "type": "type",
+      "pt": "I'm looking for a blue shirt.",
+      "accepted": [
+        "Sto cercando una camicia blu.",
+        "Cerco una camicia blu.",
+        "Sto cercando una camicia di colore blu.",
+        "Cerco una camicia di colore blu."
+      ],
+      "hint": "Use the sentence people say when they walk into a store looking for a product. Watch the color, which doesn't change.",
+      "explain": "“Sto cercando” is “I'm looking for”, and “blu” stays the same in the feminine."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Sconti and saldi",
+      "body": "In Italy, “sconti” are discounts, and the big sales, “saldi”, take place in summer and winter, with dates set by region. Keep the “scontrino”, the receipt: it is required to exchange an item or claim the warranty."
+    },
+    {
+      "id": "s08",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "sto cercando",
+          "pt": "I'm looking for"
+        },
+        {
+          "target": "quanto costa?",
+          "pt": "how much does it cost?"
+        },
+        {
+          "target": "posso provarla?",
+          "pt": "can I try it on?"
+        },
+        {
+          "target": "è troppo grande",
+          "pt": "it's too big"
+        },
+        {
+          "target": "lo prendo",
+          "pt": "I'll take it"
+        }
+      ],
+      "hint": "Picture the purchase from start to finish.",
+      "explain": "These are the sentences of a purchase, from looking for an item to making the decision."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Le scarpe sono troppo piccole.",
+      "prompt": "What is the problem?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The shoes are too big."
+        },
+        {
+          "id": "b",
+          "text": "The pants are too small."
+        },
+        {
+          "id": "c",
+          "text": "The shoes are too small."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Listen for the item at the beginning and the adjective at the end.",
+      "explain": "“Scarpe” means shoes, and “troppo piccole” means too small."
+    },
+    {
+      "id": "s10",
+      "type": "speak",
+      "target": "Sto cercando la giacca blu. Quanto costa?",
+      "pt": "I'm looking for the blue jacket. How much does it cost?",
+      "hint": "Keep the color after the item and pause between the two sentences.",
+      "explain": "You say what you're looking for and then ask the price."
+    }
+  ]
+}

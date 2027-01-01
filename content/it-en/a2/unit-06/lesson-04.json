@@ -1,0 +1,319 @@
+{
+  "id": "it-en-a2-u06-l04",
+  "unitId": "it-en-a2-u06",
+  "order": 4,
+  "title": "Review: Thursday's appointment",
+  "goal": "Describe symptoms, book an appointment, and confirm instructions, reviewing health and scheduling.",
+  "minutes": 7,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "it-en-a2-u06-l01-febbre",
+      "target": "febbre",
+      "pt": "fever",
+      "example": "Ho la febbre.",
+      "examplePt": "I have a fever."
+    },
+    {
+      "id": "it-en-a2-u06-l01-mal-di-testa",
+      "target": "mal di testa",
+      "pt": "headache",
+      "example": "Ho mal di testa.",
+      "examplePt": "I have a headache."
+    },
+    {
+      "id": "it-en-a2-u06-l01-mal-di-gola",
+      "target": "mal di gola",
+      "pt": "sore throat",
+      "example": "Ho mal di gola.",
+      "examplePt": "I have a sore throat."
+    },
+    {
+      "id": "it-en-a2-u06-l01-tosse",
+      "target": "tosse",
+      "pt": "cough",
+      "example": "Ho la tosse.",
+      "examplePt": "I have a cough."
+    },
+    {
+      "id": "it-en-a2-u06-l02-prendere-un-appuntamento",
+      "target": "prendere un appuntamento",
+      "pt": "to book an appointment",
+      "example": "Vorrei prendere un appuntamento con il dottor Conti.",
+      "examplePt": "I'd like to book an appointment with Dr. Conti."
+    },
+    {
+      "id": "it-en-a2-u06-l02-disponibile",
+      "target": "disponibile",
+      "pt": "available, with an open slot",
+      "example": "Il dottor Conti è disponibile giovedì?",
+      "examplePt": "Is Dr. Conti available on Thursday?"
+    },
+    {
+      "id": "it-en-a2-u06-l03-medicina",
+      "target": "medicina",
+      "pt": "medicine, medication",
+      "example": "Prenda la medicina per tre giorni.",
+      "examplePt": "Take the medicine for three days."
+    },
+    {
+      "id": "it-en-a2-u06-l03-due-volte-al-giorno",
+      "target": "due volte al giorno",
+      "pt": "twice a day",
+      "example": "Prenda un antidolorifico due volte al giorno.",
+      "examplePt": "Take a painkiller twice a day."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Receptionist",
+          "target": "Buongiorno, ambulatorio del dottor Conti. Come posso aiutarla?",
+          "pt": "Good morning, Dr. Conti's office. How can I help you?"
+        },
+        {
+          "speaker": "Marina",
+          "target": "Buongiorno. Ho la febbre, mal di gola e la tosse. Vorrei prendere un appuntamento con il dottor Conti.",
+          "pt": "Good morning. I have a fever, a sore throat, and a cough. I'd like to book an appointment with Dr. Conti."
+        },
+        {
+          "speaker": "Receptionist",
+          "target": "Il dottor Conti oggi non è disponibile. Abbiamo un orario libero giovedì alle quattro e un quarto del pomeriggio.",
+          "pt": "Dr. Conti isn't available today. We have an open slot on Thursday at 4:15 p.m."
+        },
+        {
+          "speaker": "Marina",
+          "target": "Giovedì alle quattro e un quarto va bene. Accettate la mia assicurazione sanitaria?",
+          "pt": "Thursday at 4:15 p.m. works for me. Do you accept my health insurance?"
+        },
+        {
+          "speaker": "Receptionist",
+          "target": "Sì, accettiamo. Porti la tessera dell'assicurazione, per favore.",
+          "pt": "Yes, we do. Please bring your insurance card."
+        },
+        {
+          "speaker": "Marina",
+          "target": "Perfetto. Grazie!",
+          "pt": "Perfect. Thank you!"
+        },
+        {
+          "speaker": "Receptionist",
+          "target": "La aspettiamo giovedì alle quattro e un quarto.",
+          "pt": "We'll see you Thursday at 4:15 p.m."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Buongiorno, qui parla l'ambulatorio del dottor Conti per Marina. Il dottor Conti giovedì alle quattro e un quarto del pomeriggio non è disponibile. Abbiamo un nuovo appuntamento venerdì alle dieci di mattina. La preghiamo di richiamare per confermare.",
+      "prompt": "What changed about Marina's appointment?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The appointment was Friday at 10 a.m. and moved to Thursday at 4:15 p.m."
+        },
+        {
+          "id": "b",
+          "text": "The appointment was Thursday at 4:15 p.m. and moved to Friday at 10 a.m."
+        },
+        {
+          "id": "c",
+          "text": "Thursday's appointment was canceled and there is no new time."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Listen for the old day and time, then the new ones.",
+      "explain": "«Non è disponibile giovedì alle quattro e un quarto del pomeriggio» and «un nuovo appuntamento venerdì alle dieci di mattina» show the move from Thursday at 4:15 p.m. to Friday at 10 a.m. A new time was offered, so it was not canceled."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "You need to cancel Thursday's appointment. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Devo disdire l'appuntamento."
+        },
+        {
+          "id": "b",
+          "text": "Vorrei prendere un appuntamento."
+        },
+        {
+          "id": "c",
+          "text": "Accettate la mia assicurazione sanitaria?"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Say that you can't make it and cancel.",
+      "explain": "«Disdire l'appuntamento» is to cancel the appointment. «Prendere un appuntamento» is to book, and «assicurazione sanitaria» is insurance."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "The doctor says: «Prenda un antidolorifico due volte al giorno.» What does that mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Take two painkillers once a day."
+        },
+        {
+          "id": "b",
+          "text": "Take one painkiller three times a day."
+        },
+        {
+          "id": "c",
+          "text": "Take one painkiller twice a day."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Think about «due volte» and «un antidolorifico».",
+      "explain": "«Due volte al giorno» means twice a day, and «un antidolorifico» is one painkiller at a time. «Una volta» would be once; «tre volte» would be three times."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Can I book an appointment for Thursday?",
+      "tokens": [
+        "appuntamento",
+        "giovedì",
+        "posso",
+        "prendere",
+        "per",
+        "un"
+      ],
+      "answers": [
+        [
+          "posso",
+          "prendere",
+          "un",
+          "appuntamento",
+          "per",
+          "giovedì"
+        ]
+      ],
+      "hint": "Start with «posso» and put the day at the end.",
+      "explain": "The order is «Posso prendere un appuntamento per giovedì?». The day comes after «per»."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "Take the medicine twice a day.",
+      "tokens": [
+        "giorno",
+        "medicina",
+        "volte",
+        "la",
+        "prenda",
+        "due",
+        "al"
+      ],
+      "answers": [
+        [
+          "prenda",
+          "la",
+          "medicina",
+          "due",
+          "volte",
+          "al",
+          "giorno"
+        ]
+      ],
+      "hint": "Start with the polite verb and end with the frequency.",
+      "explain": "The order is «Prenda la medicina due volte al giorno». The frequency comes at the end: «due volte al giorno»."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "I have a fever, a sore throat, and a cough.",
+      "accepted": [
+        "Ho la febbre, mal di gola e la tosse.",
+        "Ho la febbre, mal di gola e tosse.",
+        "Ho la febbre, mal di gola e anche la tosse.",
+        "Ho febbre, mal di gola e tosse.",
+        "Ho la febbre, la tosse e mal di gola.",
+        "Ho la febbre, tosse e mal di gola.",
+        "Ho la tosse, la febbre e mal di gola.",
+        "Ho mal di gola, la febbre e la tosse.",
+        "Ho mal di gola, febbre e tosse.",
+        "Ho la febbre e mal di gola e la tosse.",
+        "Ho la febbre e mal di gola e tosse."
+      ],
+      "hint": "Say the three symptoms with «ho».",
+      "explain": "«Febbre» is fever, «mal di gola» is a sore throat, and «tosse» is a cough. «La» appears before «febbre» and «tosse»."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "Is the doctor available on Friday?",
+      "accepted": [
+        "Il medico è disponibile venerdì?",
+        "Il medico è disponibile di venerdì?",
+        "Il dottore è disponibile venerdì?",
+        "Il dottore è disponibile di venerdì?",
+        "Il dottor Conti è disponibile venerdì?",
+        "Il dottor Conti è disponibile di venerdì?",
+        "Il medico è libero venerdì?",
+        "Il dottore è libero venerdì?",
+        "Il dottor Conti è libero venerdì?",
+        "È disponibile il medico venerdì?",
+        "È disponibile il dottore venerdì?"
+      ],
+      "hint": "Ask whether the doctor has an open slot on Friday.",
+      "explain": "«Disponibile» means available, with an open slot; «venerdì» is Friday and takes no preposition: «venerdì», not «in venerdì»."
+    },
+    {
+      "id": "s09",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "febbre",
+          "pt": "fever"
+        },
+        {
+          "target": "mal di gola",
+          "pt": "sore throat"
+        },
+        {
+          "target": "prendere un appuntamento",
+          "pt": "to book an appointment"
+        },
+        {
+          "target": "disponibile",
+          "pt": "available"
+        },
+        {
+          "target": "medicina",
+          "pt": "medicine"
+        }
+      ],
+      "hint": "Match each word to its meaning at the doctor's office.",
+      "explain": "These terms appear when describing symptoms and following the doctor's instructions."
+    },
+    {
+      "id": "s10",
+      "type": "speak",
+      "target": "Ho la febbre e mal di gola. Posso prendere un appuntamento per giovedì? Il medico è disponibile nel pomeriggio?",
+      "pt": "I have a fever and a sore throat. Can I book an appointment for Thursday? Is the doctor available in the afternoon?",
+      "hint": "Say the symptoms, ask for the appointment, and ask about the time.",
+      "explain": "You describe the symptoms, ask for a Thursday appointment, and ask whether the doctor sees patients in the afternoon."
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Appointment summary",
+      "body": "For symptoms: «ho la febbre», «ho mal di testa», «ho mal di gola», «ho la tosse». To book: «vorrei prendere un appuntamento» and «c'è un orario libero?». To confirm: «il medico è disponibile venerdì?». At the prescription: «prenda la medicina due volte al giorno» and «riposi»."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "falso-cognato",
+      "title": "Ricetta, medicina, and ospedale",
+      "body": "«Ricetta» is a prescription, and also a recipe. «Medicina» is medicine, not medical science. «Influenza» means flu. «Male» is pain or ache: «mal di testa» is a headache. «Ospedale» is hospital. In Italy, a «clinica» is a private clinic; a doctor's office is an «ambulatorio»."
+    }
+  ]
+}

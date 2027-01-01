@@ -1,0 +1,266 @@
+{
+  "id": "it-pre-a1-u02-l04",
+  "unitId": "it-pre-a1-u02",
+  "order": 4,
+  "title": "Revisão: o colega novo",
+  "goal": "Contar quem você é a alguém que acabou de conhecer.",
+  "minutes": 5,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "it-pre-a1-u02-l01-di-dove-sei",
+      "target": "Di dove sei?",
+      "pt": "De onde você é?",
+      "example": "Ciao! Di dove sei?",
+      "examplePt": "Oi! De onde você é?"
+    },
+    {
+      "id": "it-pre-a1-u02-l01-abito",
+      "target": "Abito",
+      "pt": "eu moro",
+      "example": "Abito a San Paolo.",
+      "examplePt": "Eu moro em São Paulo."
+    },
+    {
+      "id": "it-pre-a1-u02-l02-che-lavoro-fai",
+      "target": "Che lavoro fai?",
+      "pt": "O que você faz? (profissão)",
+      "example": "E tu? Che lavoro fai?",
+      "examplePt": "E você? O que você faz?"
+    },
+    {
+      "id": "it-pre-a1-u02-l02-a-casa",
+      "target": "a casa",
+      "pt": "em casa",
+      "example": "Lavoro a casa.",
+      "examplePt": "Eu trabalho em casa."
+    },
+    {
+      "id": "it-pre-a1-u02-l02-ingegnere",
+      "target": "ingegnere",
+      "pt": "engenheiro, engenheira",
+      "example": "Sono ingegnere.",
+      "examplePt": "Sou engenheiro."
+    },
+    {
+      "id": "it-pre-a1-u02-l03-nuovo",
+      "target": "nuovo",
+      "pt": "novo, nova",
+      "example": "Sono nuovo qui.",
+      "examplePt": "Sou novo aqui."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Sofia",
+          "target": "Ciao! Sei nuovo qui?",
+          "pt": "Oi! Você é novo aqui?"
+        },
+        {
+          "speaker": "André",
+          "target": "Sì, sono. Sono André.",
+          "pt": "Sim, sou. Sou André."
+        },
+        {
+          "speaker": "Sofia",
+          "target": "Piacere! Di dove sei?",
+          "pt": "Prazer! De onde você é?"
+        },
+        {
+          "speaker": "André",
+          "target": "Sono del Brasile. Abito in Italia.",
+          "pt": "Sou do Brasil. Moro na Itália."
+        },
+        {
+          "speaker": "Sofia",
+          "target": "Che lavoro fai?",
+          "pt": "O que você faz?"
+        },
+        {
+          "speaker": "André",
+          "target": "Sono ingegnere. Lavoro a casa.",
+          "pt": "Sou engenheiro. Trabalho em casa."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "choose",
+      "prompt": "Você quer saber a profissão de alguém. O que pergunta?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Di dove sei?"
+        },
+        {
+          "id": "b",
+          "text": "Che lavoro fai?"
+        },
+        {
+          "id": "c",
+          "text": "Sei nuovo qui?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Pense na pergunta que você faria antes de ouvir “Sono ingegnere”.",
+      "explain": "“Che lavoro fai?” pergunta com o que a pessoa trabalha."
+    },
+    {
+      "id": "s03",
+      "type": "listen",
+      "target": "Abito in Italia.",
+      "prompt": "O que a pessoa disse?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Eu moro na Itália."
+        },
+        {
+          "id": "b",
+          "text": "Eu sou da Itália."
+        },
+        {
+          "id": "c",
+          "text": "Eu trabalho na Itália."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ouça o verbo no começo da frase.",
+      "explain": "“Abito” é eu moro e “in Italia” é na Itália."
+    },
+    {
+      "id": "s04",
+      "type": "order",
+      "pt": "Você é novo aqui?",
+      "tokens": ["nuovo", "Sei", "qui"],
+      "answers": [["Sei", "nuovo", "qui"]],
+      "hint": "A pergunta começa pelo verbo.",
+      "explain": "A ordem é “Sei”, depois “nuovo” e por último “qui”."
+    },
+    {
+      "id": "s05",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "infermiere",
+          "pt": "enfermeiro"
+        },
+        {
+          "target": "autista",
+          "pt": "motorista"
+        },
+        {
+          "target": "studente",
+          "pt": "estudante"
+        },
+        {
+          "target": "ingegnere",
+          "pt": "engenheiro"
+        },
+        {
+          "target": "insegnante",
+          "pt": "professor"
+        }
+      ],
+      "hint": "Comece pelas palavras que você aprendeu em “Che lavoro fai?”.",
+      "explain": "Todas são profissões; “insegnante” e “autista” não mudam no feminino."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Del ou in?",
+      "body": "Para origem, “Sono del Brasile” e “Sono di Recife”. Para moradia, cidade pede a (“Abito a San Paolo”) e país pede in, sem artigo (“Abito in Italia”)."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Eu sou do Brasil.",
+      "accepted": [
+        "Sono del Brasile.",
+        "Io sono del Brasile.",
+        "Vengo dal Brasile.",
+        "Io vengo dal Brasile.",
+        "Sono brasiliano.",
+        "Sono brasiliana."
+      ],
+      "hint": "A frase fala de origem, não de moradia.",
+      "explain": "“Sono del Brasile” é a forma da lição; “Vengo dal Brasile” também é natural."
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "Perguntam “Sei dell'Italia?” e você é do Brasil. O que responde?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No, non sono. Sono del Brasile."
+        },
+        {
+          "id": "b",
+          "text": "Sì, sono. Sono del Brasile."
+        },
+        {
+          "id": "c",
+          "text": "No, non sono. Sono dell'Italia."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Primeiro decida entre sim e não; depois confira o país.",
+      "explain": "Você não é da Itália, então nega e diz de onde é."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Sei ingegnere?",
+      "prompt": "O que perguntaram?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Você é estudante?"
+        },
+        {
+          "id": "b",
+          "text": "Você é engenheiro?"
+        },
+        {
+          "id": "c",
+          "text": "Você é professor?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Ouça a palavra que vem no fim da pergunta.",
+      "explain": "“Ingegnere” é engenheiro; “professore” seria professor."
+    },
+    {
+      "id": "s10",
+      "type": "type",
+      "pt": "Sou enfermeira.",
+      "accepted": [
+        "Sono infermiera.",
+        "Io sono infermiera."
+      ],
+      "hint": "A profissão vai sem artigo e no feminino.",
+      "explain": "Em italiano, profissão depois de “sono” vai sem artigo: “Sono infermiera”."
+    },
+    {
+      "id": "s11",
+      "type": "speak",
+      "target": "Sono del Brasile e abito in Italia.",
+      "pt": "Sou do Brasil e moro na Itália.",
+      "hint": "Una as duas ideias com “e”; “in Italia” sem artigo.",
+      "explain": "“E” junta origem e moradia numa frase só."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "O gn, o gli e as duplas",
+      "body": "O “gn” de “insegnante” e “ingegnere” soa como o nh de “manhã”. O “gli” soa como o lh de “filho”, como em “famiglia”. E consoante dupla dura mais: “caffè”, “pizza”, “dell'Italia”."
+    }
+  ]
+}

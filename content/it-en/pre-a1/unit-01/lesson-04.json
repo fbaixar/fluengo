@@ -1,0 +1,275 @@
+{
+  "id": "it-en-pre-a1-u01-l04",
+  "unitId": "it-en-pre-a1-u01",
+  "order": 4,
+  "title": "Review: meeting someone",
+  "goal": "Greet, introduce yourself, and say goodbye in a single conversation.",
+  "minutes": 5,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "it-en-pre-a1-u01-l04-buongiorno",
+      "target": "buongiorno",
+      "pt": "good morning; good afternoon (greeting)",
+      "example": "Buongiorno, Marta!",
+      "examplePt": "Good morning, Marta!"
+    },
+    {
+      "id": "it-en-pre-a1-u01-l04-ci-vediamo",
+      "target": "ci vediamo",
+      "pt": "see you later; see you around",
+      "example": "Ciao! Ci vediamo!",
+      "examplePt": "Bye! See you later!"
+    },
+    {
+      "id": "it-en-pre-a1-u01-l04-mi-chiamo",
+      "target": "mi chiamo",
+      "pt": "my name is; I'm called",
+      "example": "Ciao, mi chiamo Rita.",
+      "examplePt": "Hi, my name is Rita."
+    },
+    {
+      "id": "it-en-pre-a1-u01-l04-piacere",
+      "target": "piacere",
+      "pt": "nice to meet you (when introducing yourself)",
+      "example": "Piacere, Nina!",
+      "examplePt": "Nice to meet you, Nina!"
+    },
+    {
+      "id": "it-en-pre-a1-u01-l04-come-stai",
+      "target": "come stai?",
+      "pt": "how are you?",
+      "example": "Ciao, Bia! Come stai?",
+      "examplePt": "Hi, Bia! How are you?"
+    },
+    {
+      "id": "it-en-pre-a1-u01-l04-grazie",
+      "target": "grazie",
+      "pt": "thank you; thanks",
+      "example": "Grazie, Leo!",
+      "examplePt": "Thanks, Leo!"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Clara",
+          "target": "Buongiorno! Come stai?",
+          "pt": "Good morning! How are you?"
+        },
+        {
+          "speaker": "Davi",
+          "target": "Bene, grazie. Mi chiamo Davi. E tu?",
+          "pt": "Fine, thanks. My name is Davi. And you?"
+        },
+        {
+          "speaker": "Clara",
+          "target": "Mi chiamo Clara. Piacere!",
+          "pt": "My name is Clara. Nice to meet you!"
+        },
+        {
+          "speaker": "Davi",
+          "target": "Piacere, Clara. Ci vediamo!",
+          "pt": "Nice to meet you, Clara. See you later!"
+        },
+        {
+          "speaker": "Clara",
+          "target": "Ciao!",
+          "pt": "Bye!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "choose",
+      "prompt": "It's 9 in the morning at the front desk of a course. How do you start the conversation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Buongiorno!"
+        },
+        {
+          "id": "b",
+          "text": "Buonanotte!"
+        },
+        {
+          "id": "c",
+          "text": "Ci vediamo!"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Think of the greeting that fits the time of day.",
+      "explain": "In the morning, when you arrive, say “buongiorno”. The other two are farewells."
+    },
+    {
+      "id": "s03",
+      "type": "listen",
+      "target": "Come stai?",
+      "prompt": "What were you asked?",
+      "options": [
+        {
+          "id": "a",
+          "text": "What's your name?"
+        },
+        {
+          "id": "b",
+          "text": "And you?"
+        },
+        {
+          "id": "c",
+          "text": "How are you?"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Look at the first word.",
+      "explain": "“Come stai?” is the question “How are you?”."
+    },
+    {
+      "id": "s04",
+      "type": "order",
+      "pt": "What's your name?",
+      "tokens": [
+        "ti",
+        "chiami",
+        "come"
+      ],
+      "answers": [
+        [
+          "come",
+          "ti",
+          "chiami"
+        ]
+      ],
+      "hint": "Think about how questions begin in Italian.",
+      "explain": "The order is “come”, then “ti” and “chiami”."
+    },
+    {
+      "id": "s05",
+      "type": "choose",
+      "prompt": "Someone says “Mi chiamo Sara.” What do you reply?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Così così."
+        },
+        {
+          "id": "b",
+          "text": "Piacere, Sara."
+        },
+        {
+          "id": "c",
+          "text": "Buonanotte, Sara."
+        }
+      ],
+      "answerId": "b",
+      "hint": "The person has just introduced themselves.",
+      "explain": "After an introduction, “piacere” is the natural reply."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "“Come stai?” is a greeting",
+      "body": "In Italy, “come stai?” is often just a way of saying hi. A short answer is enough: “Bene, grazie. E tu?”. And “buongiorno” works until late afternoon, when “buonasera” takes over."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "falso-cognato",
+      "title": "Cognates that trick you",
+      "body": "Some Italian words look like English but mean something else: “camera” is a bedroom, not a camera; “burro” is butter, not a donkey; “guardare” means to look at, not to guard; and “fabbrica” is a factory, not fabric. English helps, but it can also trip you up."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "I'm tired. And you?",
+      "accepted": [
+        "Sono stanco. E tu?",
+        "Sono stanca. E tu?",
+        "Io sono stanco. E tu?",
+        "Io sono stanca. E tu?",
+        "Sono stanco. Tu?",
+        "Sono stanca. Tu?"
+      ],
+      "hint": "Remember that the adjective matches the speaker: stanco or stanca.",
+      "explain": "“Sono stanco” (man) or “sono stanca” (woman) says how you are, and “E tu?” returns the question."
+    },
+    {
+      "id": "s09",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Arrivederci!",
+          "pt": "Goodbye!"
+        },
+        {
+          "target": "Grazie mille!",
+          "pt": "Thanks a lot!"
+        },
+        {
+          "target": "Sto benissimo!",
+          "pt": "I'm very well!"
+        },
+        {
+          "target": "E tu?",
+          "pt": "And you?"
+        }
+      ],
+      "hint": "Look first for the farewell and the thank-you.",
+      "explain": "“Arrivederci” ends the conversation, “grazie mille” says thanks, and “E tu?” returns the question."
+    },
+    {
+      "id": "s10",
+      "type": "listen",
+      "target": "Ciao! Mi chiamo Tom.",
+      "prompt": "What did you hear?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hi! My name is Tom."
+        },
+        {
+          "id": "b",
+          "text": "Bye, Tom!"
+        },
+        {
+          "id": "c",
+          "text": "Nice to meet you, Tom."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen to the beginning and the end of the sentence.",
+      "explain": "“Ciao” is hi and “mi chiamo” means “my name is”."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "Bye! See you later!",
+      "accepted": [
+        "Ciao! Ci vediamo!",
+        "Ci vediamo! Ciao!",
+        "Ciao! A presto!",
+        "A presto! Ciao!",
+        "Ci vediamo! A presto!",
+        "A presto! Ci vediamo!",
+        "Ciao ciao! Ci vediamo!",
+        "Ci vediamo! Ciao ciao!",
+        "Ciao ciao! A presto!",
+        "A presto! Ciao ciao!"
+      ],
+      "hint": "It's two farewells, one after the other.",
+      "explain": "“Ciao” is bye, “ci vediamo” is see you later, and “a presto” is see you soon."
+    },
+    {
+      "id": "s12",
+      "type": "speak",
+      "target": "Buongiorno! Mi chiamo Clara. Piacere!",
+      "pt": "Good morning! My name is Clara. Nice to meet you!",
+      "hint": "Make the ch in “chiamo” sound like “k” and the gi in “buongiorno” like the “j” in “judge”.",
+      "explain": "With three sentences you already give a complete introduction."
+    }
+  ]
+}

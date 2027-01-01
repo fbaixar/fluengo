@@ -1,0 +1,338 @@
+{
+  "id": "it-a2-u07-l04",
+  "unitId": "it-a2-u07",
+  "order": 4,
+  "title": "Revisão: a escala da semana",
+  "goal": "Negociar um turno e confirmar tarefas em uma missão, revendo mudança de planos e comparação.",
+  "minutes": 7,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "it-a2-u07-l04-turno",
+      "target": "turno",
+      "pt": "turno (de trabalho)",
+      "example": "Faccio il turno di mattina in un negozio.",
+      "examplePt": "Eu trabalho no turno da manhã em uma loja."
+    },
+    {
+      "id": "it-a2-u07-l04-orario-di-lavoro",
+      "target": "orario di lavoro",
+      "pt": "escala, horário de trabalho",
+      "example": "Il mio orario di lavoro cambia ogni settimana.",
+      "examplePt": "Minha escala muda toda semana."
+    },
+    {
+      "id": "it-a2-u07-l04-giorno-libero",
+      "target": "giorno libero",
+      "pt": "folga, dia de folga",
+      "example": "Lunedì ho un giorno libero.",
+      "examplePt": "Na segunda estou de folga."
+    },
+    {
+      "id": "it-a2-u07-l04-coprire-il-turno",
+      "target": "coprire il turno",
+      "pt": "cobrir o turno, substituir",
+      "example": "Puoi coprire il mio turno venerdì?",
+      "examplePt": "Você pode cobrir o meu turno na sexta?"
+    },
+    {
+      "id": "it-a2-u07-l04-straordinario",
+      "target": "straordinario",
+      "pt": "hora extra",
+      "example": "Posso fare straordinario questa settimana.",
+      "examplePt": "Posso fazer hora extra esta semana."
+    },
+    {
+      "id": "it-a2-u07-l04-mansione",
+      "target": "mansione",
+      "pt": "tarefa, atribuição (no trabalho)",
+      "example": "La mia mansione principale è aprire il negozio.",
+      "examplePt": "Minha principal tarefa é abrir a loja."
+    },
+    {
+      "id": "it-a2-u07-l04-occuparsi-di",
+      "target": "occuparsi di",
+      "pt": "cuidar de, ficar responsável por",
+      "example": "Puoi occuparti delle consegne?",
+      "examplePt": "Você pode ficar responsável pelas entregas?"
+    },
+    {
+      "id": "it-a2-u07-l04-turno-in-piu",
+      "target": "turno in più",
+      "pt": "turno extra, turno a mais",
+      "example": "Puoi fare un turno in più sabato mattina?",
+      "examplePt": "Você pode fazer um turno extra no sábado de manhã?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Davide",
+          "target": "Lia, c'è un cambio di programma per l'orario della settimana prossima.",
+          "pt": "Lia, tem uma mudança de planos na escala da próxima semana."
+        },
+        {
+          "speaker": "Lia",
+          "target": "Cos'è successo?",
+          "pt": "O que aconteceu?"
+        },
+        {
+          "speaker": "Davide",
+          "target": "Luca è malato, quindi venerdì non può fare il turno di notte.",
+          "pt": "O Luca está doente, então na sexta não vai conseguir trabalhar no turno da noite."
+        },
+        {
+          "speaker": "Lia",
+          "target": "Solitamente faccio il turno di mattina, ma venerdì sera sono libera.",
+          "pt": "Normalmente eu trabalho no turno da manhã, mas na sexta à noite estou livre."
+        },
+        {
+          "speaker": "Davide",
+          "target": "Ottimo. Puoi coprire il turno di Luca? Giovedì hai un giorno libero.",
+          "pt": "Ótimo. Você pode cobrir o turno do Luca? Na quinta você tem uma folga."
+        },
+        {
+          "speaker": "Lia",
+          "target": "Sì, posso. Venerdì posso fare il turno di notte e occuparmi delle consegne.",
+          "pt": "Sim, posso. Na sexta posso trabalhar no turno da noite e cuidar das entregas."
+        },
+        {
+          "speaker": "Davide",
+          "target": "La tua mansione principale venerdì è occuparti della cassa.",
+          "pt": "Sua principal tarefa na sexta é ficar responsável pelo caixa."
+        },
+        {
+          "speaker": "Lia",
+          "target": "Nessun problema. E sabato posso fare straordinario.",
+          "pt": "Sem problema. E no sábado posso fazer hora extra."
+        },
+        {
+          "speaker": "Davide",
+          "target": "Perfetto. Confermo il nuovo orario entro mercoledì. Grazie, Lia!",
+          "pt": "Perfeito. Vou confirmar a nova escala até quarta. Obrigado, Lia!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Ciao, Lia. Sono Davide. C'è un cambio di programma. Luca è malato, quindi venerdì non può fare il turno di notte. Giovedì hai un giorno libero e venerdì ti occupi della cassa. Per favore, richiamami entro mercoledì.",
+      "prompt": "O que mudou na escala e qual é a tarefa de Lia?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Luca está doente; Lia folga na quinta e fica responsável pelo caixa na sexta."
+        },
+        {
+          "id": "b",
+          "text": "Luca está de férias; Lia folga na sexta e fica responsável pelas entregas na quinta."
+        },
+        {
+          "id": "c",
+          "text": "Luca está doente; Lia trabalha no turno da manhã na quinta e folga na sexta."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ouça a mudança, a folga e a tarefa de Lia na sexta.",
+      "explain": "Luca está doente; Lia tem «giorno libero» na quinta e «ti occupi della cassa» na sexta."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Há duas opções de turno: o da manhã é mais tranquilo; o da noite paga hora extra. Você prefere o da noite por causa da hora extra. Qual frase justifica a escolha?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Preferisco il turno di notte per lo straordinario."
+        },
+        {
+          "id": "b",
+          "text": "Preferisco il turno di mattina per lo straordinario."
+        },
+        {
+          "id": "c",
+          "text": "Preferisco il turno di notte perché è più economico."
+        }
+      ],
+      "answerId": "a",
+      "hint": "A preferência é pelo turno da noite e o motivo é a hora extra.",
+      "explain": "«Preferisco il turno di notte per lo straordinario» diz preferência e motivo com «per» + substantivo. «Perché» pediria uma frase completa."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Qual frase destaca que a ação está acontecendo neste momento?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Solitamente lavoro di mattina."
+        },
+        {
+          "id": "b",
+          "text": "Questa settimana lavoro di notte."
+        },
+        {
+          "id": "c",
+          "text": "In questo momento sto facendo il turno di notte."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Procure a forma «stare + gerundio» com «in questo momento».",
+      "explain": "«Sto facendo» (stare + gerundio) com «in questo momento» destaca a ação em andamento."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Você pode cobrir o meu turno na sexta?",
+      "tokens": [
+        "turno",
+        "venerdì",
+        "coprire",
+        "mio",
+        "puoi",
+        "il"
+      ],
+      "answers": [
+        [
+          "puoi",
+          "coprire",
+          "il",
+          "mio",
+          "turno",
+          "venerdì"
+        ],
+        [
+          "venerdì",
+          "puoi",
+          "coprire",
+          "il",
+          "mio",
+          "turno"
+        ]
+      ],
+      "hint": "Use «coprire il mio turno» e coloque o dia no fim.",
+      "explain": "A ordem é «Puoi coprire il mio turno» + «venerdì?»."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "Eu fico responsável pelas entregas esta semana.",
+      "tokens": [
+        "consegne",
+        "questa",
+        "occupo",
+        "delle",
+        "mi",
+        "settimana"
+      ],
+      "answers": [
+        [
+          "mi",
+          "occupo",
+          "delle",
+          "consegne",
+          "questa",
+          "settimana"
+        ],
+        [
+          "questa",
+          "settimana",
+          "mi",
+          "occupo",
+          "delle",
+          "consegne"
+        ]
+      ],
+      "hint": "Use «occuparsi di» e o período no fim.",
+      "explain": "A ordem é «Mi occupo delle consegne» + «questa settimana»."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Não posso trabalhar até tarde na sexta.",
+      "accepted": [
+        "Venerdì non posso lavorare fino a tardi.",
+        "Non posso lavorare fino a tardi venerdì.",
+        "Venerdì non riesco a lavorare fino a tardi.",
+        "Non riesco a lavorare fino a tardi venerdì.",
+        "Venerdì non posso restare fino a tardi.",
+        "Non posso restare fino a tardi venerdì.",
+        "Venerdì non posso fare tardi.",
+        "Non posso fare tardi venerdì."
+      ],
+      "hint": "Use «lavorare fino a tardi» e o dia da semana.",
+      "explain": "«Venerdì non posso lavorare fino a tardi» diz que você não pode ficar até mais tarde."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "Você pode fazer um turno extra no sábado de manhã?",
+      "accepted": [
+        "Puoi fare un turno in più sabato mattina?",
+        "Potresti fare un turno in più sabato mattina?",
+        "Riesci a fare un turno in più sabato mattina?",
+        "Puoi fare un turno extra sabato mattina?",
+        "Potresti fare un turno extra sabato mattina?",
+        "Riesci a fare un turno extra sabato mattina?",
+        "Puoi prendere un turno in più sabato mattina?",
+        "Potresti prendere un turno in più sabato mattina?",
+        "Riesci a prendere un turno in più sabato mattina?"
+      ],
+      "hint": "Faça uma pergunta com «turno in più» e o período do dia.",
+      "explain": "«Puoi fare un turno in più sabato mattina?» pergunta se a pessoa pode trabalhar nesse turno."
+    },
+    {
+      "id": "s09",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "turno",
+          "pt": "turno (de trabalho)"
+        },
+        {
+          "target": "giorno libero",
+          "pt": "folga"
+        },
+        {
+          "target": "straordinario",
+          "pt": "hora extra"
+        },
+        {
+          "target": "occuparsi di",
+          "pt": "cuidar de, ficar responsável por"
+        },
+        {
+          "target": "coprire il turno",
+          "pt": "substituir, cobrir o turno"
+        }
+      ],
+      "hint": "Ligue cada palavra ou expressão ao sentido no trabalho.",
+      "explain": "Essas expressões aparecem ao negociar turno e confirmar tarefas."
+    },
+    {
+      "id": "s10",
+      "type": "speak",
+      "target": "Luca è malato, quindi venerdì posso coprire il suo turno. Faccio il turno di notte e mi occupo della cassa.",
+      "pt": "O Luca está doente, então na sexta posso cobrir o turno dele. Faço o turno da noite e fico responsável pelo caixa.",
+      "hint": "Diga o motivo, a oferta e as duas tarefas.",
+      "explain": "Você cobre o colega, aceita o turno e confirma a tarefa."
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Negociar e confirmar por mensagem",
+      "body": "Comece pelo motivo («Luca è malato»), ofereça ajuda («posso coprire il suo turno») e confirme a tarefa («mi occupo della cassa»). Para justificar uma escolha, use «preferisco… per…» + substantivo. Para fechar o prazo, «confermo l'orario entro mercoledì»."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Fare il ponte",
+      "body": "Na Itália se diz «fare il ponte» quando se emenda um feriado com o fim de semana para viajar. Perto do 25 de abril ou do 1º de maio, é comum que escritórios fechem na sexta ou na segunda. Se pedir um giorno libero nessa época, pode ouvir: «Facciamo il ponte?»."
+    }
+  ]
+}

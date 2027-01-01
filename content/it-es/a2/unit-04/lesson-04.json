@@ -1,0 +1,344 @@
+{
+  "id": "it-es-a2-u04-l04",
+  "unitId": "it-es-a2-u04",
+  "order": 4,
+  "title": "Repaso: el cambio de la cafetera",
+  "goal": "Resolver un cambio en la tienda, explicando el defecto, revisando la política y acordando el pago de la diferencia, repasando compras y plazos.",
+  "minutes": 7,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "it-es-a2-u04-l01-difettoso",
+      "target": "difettoso",
+      "pt": "defectuoso, con defecto",
+      "example": "Questo modello è difettoso.",
+      "examplePt": "Este modelo está defectuoso."
+    },
+    {
+      "id": "it-es-a2-u04-l01-cambiare",
+      "target": "cambiare",
+      "pt": "cambiar (un producto)",
+      "example": "Posso cambiarla con una nuova?",
+      "examplePt": "¿Puedo cambiarla por una nueva?"
+    },
+    {
+      "id": "it-es-a2-u04-l01-cerniera",
+      "target": "cerniera",
+      "pt": "cremallera",
+      "example": "La cerniera è rotta.",
+      "examplePt": "La cremallera está rota."
+    },
+    {
+      "id": "it-es-a2-u04-l02-politica-di-reso",
+      "target": "politica di reso",
+      "pt": "política de devolución",
+      "example": "La nostra politica di reso è di trenta giorni.",
+      "examplePt": "Nuestra política de devolución es de treinta días."
+    },
+    {
+      "id": "it-es-a2-u04-l02-entro-trenta-giorni",
+      "target": "entro trenta giorni",
+      "pt": "dentro de treinta días",
+      "example": "Può restituire l'articolo entro trenta giorni.",
+      "examplePt": "Puede devolver el artículo dentro de treinta días."
+    },
+    {
+      "id": "it-es-a2-u04-l02-buono-acquisto",
+      "target": "buono acquisto",
+      "pt": "crédito en la tienda (vale de compra)",
+      "example": "Dopo trenta giorni diamo solo un buono acquisto.",
+      "examplePt": "Después de treinta días, damos solo un crédito en la tienda."
+    },
+    {
+      "id": "it-es-a2-u04-l03-differenza-di-prezzo",
+      "target": "differenza di prezzo",
+      "pt": "diferencia de precio",
+      "example": "C'è una differenza di prezzo di dodici euro.",
+      "examplePt": "Hay una diferencia de precio de doce euros."
+    },
+    {
+      "id": "it-es-a2-u04-l03-pagare-la-differenza",
+      "target": "pagare la differenza",
+      "pt": "pagar la diferencia",
+      "example": "Può pagare la differenza alla cassa.",
+      "examplePt": "Puede pagar la diferencia en la caja."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Chiara",
+          "target": "Buongiorno, come posso aiutarla?",
+          "pt": "Buenos días, ¿en qué puedo ayudarle?"
+        },
+        {
+          "speaker": "Davide",
+          "target": "Ho comprato questa macchina del caffè dieci giorni fa ed è difettosa. Smette di funzionare dopo cinque minuti.",
+          "pt": "Compré esta cafetera hace diez días y está defectuosa. Deja de funcionar después de cinco minutos."
+        },
+        {
+          "speaker": "Chiara",
+          "target": "Mi dispiace. Ha lo scontrino?",
+          "pt": "Lo siento. ¿Tiene el recibo?"
+        },
+        {
+          "speaker": "Davide",
+          "target": "Sì, eccolo. Posso cambiarla con un altro modello?",
+          "pt": "Sí, aquí está. ¿Puedo cambiarla por otro modelo?"
+        },
+        {
+          "speaker": "Chiara",
+          "target": "Sì. La nostra politica di reso è di trenta giorni, quindi può cambiarla. L'altro modello costa dieci euro in più.",
+          "pt": "Sí. Nuestra política de devolución es de treinta días, así que puede cambiarla. El otro modelo cuesta diez euros más."
+        },
+        {
+          "speaker": "Davide",
+          "target": "Quindi c'è una differenza di prezzo di dieci euro? Va bene, pago la differenza.",
+          "pt": "¿Entonces hay una diferencia de precio de diez euros? Está bien, pago la diferencia."
+        },
+        {
+          "speaker": "Chiara",
+          "target": "Perfetto. Ecco la sua nuova macchina del caffè.",
+          "pt": "Perfecto. Aquí está su nueva cafetera."
+        },
+        {
+          "speaker": "Davide",
+          "target": "Grazie mille!",
+          "pt": "¡Muchas gracias!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Salve, sono Davide. Ho comprato una macchina del caffè dieci giorni fa ed è difettosa. Ho lo scontrino e vorrei cambiarla con un modello nuovo. C'è una differenza di prezzo di dieci euro e posso pagare la differenza oggi.",
+      "prompt": "¿Qué quiere Davide y cuál es el valor de la diferencia?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cambiar la cafetera por un modelo nuevo y pagar 10 euros de diferencia."
+        },
+        {
+          "id": "b",
+          "text": "Devolver la cafetera y recibir 10 euros en efectivo."
+        },
+        {
+          "id": "c",
+          "text": "Cambiar la cafetera por crédito en la tienda y pagar 50 euros de diferencia."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha el motivo, el pedido y el valor en euros.",
+      "explain": "«Cambiarla con un modello nuovo» es el pedido; «differenza di prezzo di dieci euro» es el valor que va a pagar. No pide rimborso ni buono acquisto."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Completa la regla para recibir un reembolso en efectivo: «Può restituire l'articolo ___ trenta giorni con lo scontrino.»",
+      "options": [
+        {
+          "id": "a",
+          "text": "dopo"
+        },
+        {
+          "id": "b",
+          "text": "durante"
+        },
+        {
+          "id": "c",
+          "text": "entro"
+        }
+      ],
+      "answerId": "c",
+      "hint": "La frase habla del plazo límite de 30 días.",
+      "explain": "«Entro trenta giorni» es dentro de treinta días. «Dopo trenta giorni» indica después del plazo, y «durante trenta giorni» no se usa para ese límite."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "El nuevo modelo cuesta 10 euros más. ¿Qué necesita hacer el cliente?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pedir crédito en la tienda y no pagar nada."
+        },
+        {
+          "id": "b",
+          "text": "Pagar la diferencia de precio."
+        },
+        {
+          "id": "c",
+          "text": "Devolver el producto sin recibo."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Si el modelo nuevo cuesta más, ¿qué falta cubrir?",
+      "explain": "«Pagare la differenza» es pagar la diferencia entre los precios. No es crédito en la tienda, y el scontrino es necesario para el cambio."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Quisiera cambiar este artículo por uno nuevo.",
+      "tokens": [
+        "nuovo",
+        "vorrei",
+        "articolo",
+        "con",
+        "questo",
+        "cambiare",
+        "uno"
+      ],
+      "answers": [
+        [
+          "vorrei",
+          "cambiare",
+          "questo",
+          "articolo",
+          "con",
+          "uno",
+          "nuovo"
+        ]
+      ],
+      "hint": "Empieza por el pedido cortés y di por cuál artículo quieres cambiar.",
+      "explain": "El orden es «Vorrei cambiare questo articolo con uno nuovo». El verbo «cambiare» va antes del artículo viejo, y «con uno nuovo» indica el nuevo."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "La política de devolución es de 30 días.",
+      "tokens": [
+        "giorni",
+        "politica",
+        "è",
+        "trenta",
+        "di",
+        "reso",
+        "la",
+        "di"
+      ],
+      "answers": [
+        [
+          "la",
+          "politica",
+          "di",
+          "reso",
+          "è",
+          "di",
+          "trenta",
+          "giorni"
+        ]
+      ],
+      "hint": "Empieza por el sujeto de la frase y termina con el número de días.",
+      "explain": "El orden es «La politica di reso è di trenta giorni». El plazo va después de «è di»."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "El producto está defectuoso, así que quiero cambiarlo.",
+      "accepted": [
+        "L'articolo è difettoso, quindi voglio cambiarlo.",
+        "L'articolo è difettoso, quindi vorrei cambiarlo.",
+        "L'articolo è difettoso, perciò voglio cambiarlo.",
+        "L'articolo è difettoso, perciò vorrei cambiarlo.",
+        "L'articolo è difettoso, e voglio cambiarlo.",
+        "L'articolo è difettoso, e vorrei cambiarlo.",
+        "L'articolo è difettoso, quindi lo voglio cambiare.",
+        "L'articolo è difettoso, quindi lo vorrei cambiare.",
+        "Il prodotto è difettoso, quindi voglio cambiarlo.",
+        "Il prodotto è difettoso, quindi vorrei cambiarlo.",
+        "Il prodotto è difettoso, perciò voglio cambiarlo.",
+        "Il prodotto è difettoso, perciò vorrei cambiarlo.",
+        "Il prodotto è difettoso, e voglio cambiarlo.",
+        "Il prodotto è difettoso, e vorrei cambiarlo.",
+        "Voglio cambiarlo perché è difettoso.",
+        "Vorrei cambiarlo perché è difettoso.",
+        "L'articolo è difettoso, quindi voglio sostituirlo.",
+        "L'articolo è difettoso, quindi vorrei sostituirlo.",
+        "Il prodotto è difettoso, quindi voglio sostituirlo.",
+        "Il prodotto è difettoso, quindi vorrei sostituirlo."
+      ],
+      "hint": "Di cuál es el defecto y cuál es el pedido de cambio.",
+      "explain": "«Difettoso» es con defecto; «quindi» o «perciò» unen el motivo con el pedido. «Cambiarlo» es cambiarlo."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "¿Tiene el comprobante de compra?",
+      "accepted": [
+        "Ha la prova d'acquisto?",
+        "Ha una prova d'acquisto?",
+        "Ha lo scontrino?",
+        "Ha uno scontrino?",
+        "Ha lo scontrino come prova d'acquisto?",
+        "Hai la prova d'acquisto?",
+        "Hai una prova d'acquisto?",
+        "Hai lo scontrino?",
+        "Hai uno scontrino?",
+        "Hai lo scontrino come prova d'acquisto?",
+        "Scusi, ha la prova d'acquisto?",
+        "Scusi, ha una prova d'acquisto?",
+        "Scusi, ha lo scontrino?",
+        "Scusi, ha uno scontrino?",
+        "Scusi, ha lo scontrino come prova d'acquisto?",
+        "Mi scusi, ha la prova d'acquisto?",
+        "Mi scusi, ha lo scontrino?",
+        "Mi scusi, ha lo scontrino come prova d'acquisto?"
+      ],
+      "hint": "Pregunta si la persona tiene el documento que muestra que compró el producto.",
+      "explain": "«Prova d'acquisto» es el comprobante de compra; «scontrino» es el recibo fiscal. «Ha…» es la forma de cortesía, con usted."
+    },
+    {
+      "id": "s09",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "difettoso",
+          "pt": "con defecto"
+        },
+        {
+          "target": "cerniera",
+          "pt": "cremallera"
+        },
+        {
+          "target": "politica di reso",
+          "pt": "política de devolución"
+        },
+        {
+          "target": "buono acquisto",
+          "pt": "crédito en la tienda"
+        },
+        {
+          "target": "differenza di prezzo",
+          "pt": "diferencia de precio"
+        }
+      ],
+      "hint": "Une cada término con su función en el cambio.",
+      "explain": "Estos términos aparecen al explicar el defecto, revisar la política y acordar el cambio."
+    },
+    {
+      "id": "s10",
+      "type": "speak",
+      "target": "Ho comprato questa macchina del caffè dieci giorni fa ed è difettosa. Posso cambiarla con una nuova? Pago la differenza di prezzo.",
+      "pt": "Compré esta cafetera hace diez días y está defectuosa. ¿Puedo cambiarla por una nueva? Pago la diferencia de precio.",
+      "hint": "Cuenta cuándo la compraste, el defecto, pide el cambio y habla de la diferencia.",
+      "explain": "Presentas el problema, pides el cambio y confirmas que pagas la diferencia."
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Un pedido de cambio completo",
+      "body": "Para cambiar un producto: di el defecto («è difettoso/a»), muestra «lo scontrino» y pide «Posso cambiarlo con uno nuovo?». Si la tienda lo pide, usa «entro trenta giorni» y «nella confezione originale». Si el nuevo cuesta más, ofrece «pago la differenza»."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Sonidos del cambio",
+      "body": "En «taglia», el grupo «gli» suena como la «ll» de «calle» (o como «li» en «italiano»): TA-lia. El «gn» de «bagno» y «gnocchi» suena como la «ñ» de «caña»: BA-ño, ÑO-ki. Las consonantes dobles se alargan: bot-TÓ-ne, KAS-sa. En «cerniera», la «ce» suena como «che»: cher-NIÉ-ra."
+    }
+  ]
+}

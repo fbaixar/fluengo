@@ -1,0 +1,244 @@
+{
+  "id": "it-a1-u02-l01",
+  "unitId": "it-a1-u02",
+  "order": 1,
+  "title": "Minha casa",
+  "goal": "Descrever os cômodos de uma casa.",
+  "minutes": 5,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "it-a1-u02-l01-cucina",
+      "target": "cucina",
+      "pt": "cozinha",
+      "example": "C'è una cucina piccola.",
+      "examplePt": "Tem uma cozinha pequena."
+    },
+    {
+      "id": "it-a1-u02-l01-camera",
+      "target": "camera",
+      "pt": "quarto",
+      "example": "La camera è grande.",
+      "examplePt": "O quarto é grande."
+    },
+    {
+      "id": "it-a1-u02-l01-bagno",
+      "target": "bagno",
+      "pt": "banheiro",
+      "example": "Dov'è il bagno?",
+      "examplePt": "Onde fica o banheiro?"
+    },
+    {
+      "id": "it-a1-u02-l01-soggiorno",
+      "target": "soggiorno",
+      "pt": "sala de estar",
+      "example": "Il soggiorno è grande.",
+      "examplePt": "A sala de estar é grande."
+    },
+    {
+      "id": "it-a1-u02-l01-ce",
+      "target": "c'è",
+      "pt": "há, tem (um, uma)",
+      "example": "C'è una cucina.",
+      "examplePt": "Tem uma cozinha."
+    },
+    {
+      "id": "it-a1-u02-l01-ci-sono",
+      "target": "ci sono",
+      "pt": "há, tem (mais de um)",
+      "example": "Ci sono due camere.",
+      "examplePt": "Tem dois quartos."
+    },
+    {
+      "id": "it-a1-u02-l01-grande",
+      "target": "grande",
+      "pt": "grande",
+      "example": "Il soggiorno è grande.",
+      "examplePt": "A sala de estar é grande."
+    },
+    {
+      "id": "it-a1-u02-l01-piccolo",
+      "target": "piccolo",
+      "pt": "pequeno, pequena",
+      "example": "Il bagno è piccolo.",
+      "examplePt": "O banheiro é pequeno."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "C'è una cucina.",
+      "pt": "Tem uma cozinha.",
+      "note": "“C'è” diz que algo existe, no singular: vem de “ci è”. Em “cucina”, o “ci” soa como “tchi”."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Ci sono due camere.",
+      "pt": "Tem dois quartos.",
+      "note": "No plural, use “ci sono”: “ci sono due camere”. Em “soggiorno” e “piccolo”, as consoantes duplas são seguradas."
+    },
+    {
+      "id": "s03",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "“Tem” é “c'è”",
+      "body": "Para dizer que algo existe num lugar, use “c'è” para um e “ci sono” para mais de um: “C'è un bagno”, “Ci sono due camere”. Não diga “ha un bagno” nesse sentido."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "Il bagno è piccolo.",
+      "pt": "O banheiro é pequeno.",
+      "note": "Em “bagno”, o “gn” soa como o “nh” de “banho”. “Piccolo” tem “cc” e “ll” duplos: PIC-co-lo."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "C'è un soggiorno grande.",
+      "pt": "Tem uma sala de estar grande.",
+      "note": "O adjetivo de tamanho costuma vir depois do nome: “un soggiorno grande”. Também se diz “un grande soggiorno”."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "falso-cognato",
+      "title": "“Camera” é quarto",
+      "body": "Em italiano, “camera” é o quarto onde se dorme, também chamado “camera da letto”. Câmera fotográfica é “macchina fotografica” ou “fotocamera”. E “bagno” é banheiro, não banho: “fare il bagno” é tomar banho."
+    },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Giulia",
+          "target": "Ciao, Luca! Questo è il soggiorno.",
+          "pt": "Oi, Luca! Esta é a sala de estar."
+        },
+        {
+          "speaker": "Luca",
+          "target": "È grande! E c'è una cucina?",
+          "pt": "É grande! E tem uma cozinha?"
+        },
+        {
+          "speaker": "Giulia",
+          "target": "Sì. La cucina è piccola.",
+          "pt": "Sim. A cozinha é pequena."
+        },
+        {
+          "speaker": "Luca",
+          "target": "Dov'è il bagno, per favore?",
+          "pt": "Onde fica o banheiro, por favor?"
+        },
+        {
+          "speaker": "Giulia",
+          "target": "È qui.",
+          "pt": "É aqui."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "Ci sono due camere.",
+      "prompt": "O que você ouviu?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tem um banheiro."
+        },
+        {
+          "id": "b",
+          "text": "Tem dois quartos."
+        },
+        {
+          "id": "c",
+          "text": "Tem duas cozinhas."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Preste atenção na quantidade e no cômodo.",
+      "explain": "“Due camere” são dois quartos."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "Complete: “___ due camere in questa casa.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ci sono"
+        },
+        {
+          "id": "b",
+          "text": "C'è"
+        },
+        {
+          "id": "c",
+          "text": "È"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Conte quantos quartos a frase menciona.",
+      "explain": "Com mais de um, use “ci sono”."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "A cozinha é pequena.",
+      "tokens": ["piccola", "la", "cucina", "è"],
+      "answers": [["la", "cucina", "è", "piccola"]],
+      "hint": "Comece pelo cômodo, com o artigo.",
+      "explain": "A ordem é “la cucina”, “è” e o adjetivo."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "Tem um quarto grande.",
+      "accepted": [
+        "C'è una camera grande.",
+        "C'è una grande camera.",
+        "C'è una camera ampia."
+      ],
+      "hint": "Comece dizendo que existe. O tamanho vem depois do cômodo.",
+      "explain": "“C'è” é usado para um só, e “camera” é quarto."
+    },
+    {
+      "id": "s12",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "cucina",
+          "pt": "cozinha"
+        },
+        {
+          "target": "camera",
+          "pt": "quarto"
+        },
+        {
+          "target": "bagno",
+          "pt": "banheiro"
+        },
+        {
+          "target": "soggiorno",
+          "pt": "sala de estar"
+        },
+        {
+          "target": "piccolo",
+          "pt": "pequeno"
+        }
+      ],
+      "hint": "Comece pelos nomes dos cômodos.",
+      "explain": "“Camera” é quarto e “bagno” é banheiro; “piccolo” é pequeno."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "C'è una cucina piccola e ci sono due camere.",
+      "pt": "Tem uma cozinha pequena e dois quartos.",
+      "hint": "Dobre o “cc” de “piccola”.",
+      "explain": "Com “e”, você lista dois cômodos numa frase só."
+    }
+  ]
+}

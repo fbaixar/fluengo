@@ -1,0 +1,203 @@
+{
+  "id": "it-es-a1-u01-l04",
+  "unitId": "it-es-a1-u01",
+  "order": 4,
+  "title": "Repaso: dos días de trabajo",
+  "goal": "Comparar tu día de trabajo con el de otra persona.",
+  "minutes": 5,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "it-es-a1-u01-l04-mi-sveglio",
+      "target": "mi sveglio",
+      "pt": "me despierto",
+      "example": "Mi sveglio e mi alzo.",
+      "examplePt": "Me despierto y me levanto."
+    },
+    {
+      "id": "it-es-a1-u01-l04-vado-al-lavoro",
+      "target": "vado al lavoro",
+      "pt": "voy al trabajo",
+      "example": "Faccio colazione e vado al lavoro.",
+      "examplePt": "Desayuno y voy al trabajo."
+    },
+    {
+      "id": "it-es-a1-u01-l04-che-ore-sono",
+      "target": "che ore sono?",
+      "pt": "¿qué hora es?",
+      "example": "Che ore sono? — Sono le sette.",
+      "examplePt": "¿Qué hora es? — Son las siete."
+    },
+    {
+      "id": "it-es-a1-u01-l04-si-sveglia",
+      "target": "si sveglia",
+      "pt": "él/ella se despierta",
+      "example": "Si sveglia alle sette.",
+      "examplePt": "Ella se despierta a las siete."
+    },
+    {
+      "id": "it-es-a1-u01-l04-comincia",
+      "target": "comincia",
+      "pt": "empieza",
+      "example": "Comincia a lavorare alle nove.",
+      "examplePt": "Ella empieza a trabajar a las nueve."
+    },
+    {
+      "id": "it-es-a1-u01-l04-pranza",
+      "target": "pranza",
+      "pt": "almuerza",
+      "example": "Pranza a mezzogiorno.",
+      "examplePt": "Ella almuerza al mediodía."
+    },
+    {
+      "id": "it-es-a1-u01-l04-mai",
+      "target": "mai",
+      "pt": "nunca",
+      "example": "Non pranza mai a casa.",
+      "examplePt": "Ella nunca almuerza en casa."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Davide",
+          "target": "Ti svegli alle sette, Paola?",
+          "pt": "¿Te despiertas a las siete, Paola?"
+        },
+        {
+          "speaker": "Paola",
+          "target": "No. Sono autista. Mi sveglio alle cinque e comincio alle sei.",
+          "pt": "No. Soy conductora. Me despierto a las cinco y empiezo a las seis."
+        },
+        {
+          "speaker": "Davide",
+          "target": "Io mi alzo alle sette. Mia moglie si alza alle sei.",
+          "pt": "Yo me levanto a las siete. Mi esposa se levanta a las seis."
+        },
+        {
+          "speaker": "Paola",
+          "target": "Pranzi a casa?",
+          "pt": "¿Almuerzas en casa?"
+        },
+        {
+          "speaker": "Davide",
+          "target": "Sì, sempre. Mia moglie non pranza mai a casa.",
+          "pt": "Sí, siempre. Mi esposa nunca almuerza en casa."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Mio fratello comincia alle nove.",
+      "prompt": "¿Qué escuchaste?",
+      "options": [
+        { "id": "a", "text": "Mi hermano termina a las nueve." },
+        { "id": "b", "text": "Mi hermano empieza a las nueve." },
+        { "id": "c", "text": "Mi padre empieza a las nueve." }
+      ],
+      "answerId": "b",
+      "hint": "Escucha quién es la persona y el verbo.",
+      "explain": "“Fratello” es hermano y “comincia” es empieza."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Completa: “Mia sorella ___ alle sei ogni giorno.”",
+      "options": [
+        { "id": "a", "text": "mi sveglio" },
+        { "id": "b", "text": "si sveglia" },
+        { "id": "c", "text": "ti svegli" }
+      ],
+      "answerId": "b",
+      "hint": "Piensa en quién hace la acción: tu hermana es ella.",
+      "explain": "Para ella, el reflexivo es si: “si sveglia”."
+    },
+    {
+      "id": "s04",
+      "type": "order",
+      "pt": "Ella empieza a las ocho y termina a las cinco.",
+      "tokens": ["finisce", "alle", "otto", "e", "comincia", "cinque", "alle"],
+      "answers": [
+        ["comincia", "alle", "otto", "e", "finisce", "alle", "cinque"],
+        ["finisce", "alle", "cinque", "e", "comincia", "alle", "otto"],
+        ["alle", "otto", "comincia", "e", "finisce", "alle", "cinque"],
+        ["alle", "cinque", "finisce", "e", "comincia", "alle", "otto"]
+      ],
+      "hint": "Cada verbo va junto con su propia hora.",
+      "explain": "Cada verbo lleva su hora con “alle”, y “e” une las dos partes."
+    },
+    {
+      "id": "s05",
+      "type": "choose",
+      "prompt": "Quieres saber si un colega almuerza al mediodía. ¿Qué preguntas?",
+      "options": [
+        { "id": "a", "text": "Pranzi a mezzogiorno?" },
+        { "id": "b", "text": "Pranza a mezzogiorno?" },
+        { "id": "c", "text": "Pranzare a mezzogiorno?" }
+      ],
+      "answerId": "a",
+      "hint": "Habla con el colega usando “tú”: el verbo termina en -i.",
+      "explain": "Con tú, “pranzare” se vuelve “pranzi”: “Pranzi a mezzogiorno?”"
+    },
+    {
+      "id": "s06",
+      "type": "type",
+      "pt": "Yo nunca desayuno en casa.",
+      "accepted": [
+        "Non faccio mai colazione a casa.",
+        "Io non faccio mai colazione a casa.",
+        "A casa non faccio mai colazione.",
+        "Io a casa non faccio mai colazione.",
+        "A casa, non faccio mai colazione."
+      ],
+      "hint": "Piensa dónde va “nunca” y si la frase necesita otra negación.",
+      "explain": "En italiano, “mai” no niega solo: la frase queda “non faccio mai colazione”."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "¿Yo o ella?",
+      "body": "Al comparar rutinas, cambia el verbo junto con la persona: io mi sveglio, mi alzo, comincio; ella o él si sveglia, si alza, comincia. El pronombre reflexivo también cambia: mi para yo, ti para tú, si para él y ella."
+    },
+    {
+      "id": "s08",
+      "type": "match",
+      "pairs": [
+        { "target": "comincia", "pt": "empieza" },
+        { "target": "finisce", "pt": "termina" },
+        { "target": "pranza", "pt": "almuerza" },
+        { "target": "sempre", "pt": "siempre" },
+        { "target": "mai", "pt": "nunca" }
+      ],
+      "hint": "Separa lo que es acción de lo que dice la frecuencia.",
+      "explain": "Los verbos cuentan lo que hace la persona; “sempre” y “mai” son opuestos."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Ti alzi alle sei e mezza?",
+      "prompt": "¿Qué preguntaron?",
+      "options": [
+        { "id": "a", "text": "¿Te levantas a las 6:15?" },
+        { "id": "b", "text": "¿Empiezas a las 6:30?" },
+        { "id": "c", "text": "¿Te levantas a las 6:30?" }
+      ],
+      "answerId": "c",
+      "hint": "Escucha la acción y también los minutos.",
+      "explain": "“Ti alzi” es te levantas y “sei e mezza” es 6:30."
+    },
+    {
+      "id": "s10",
+      "type": "speak",
+      "target": "Mi alzo alle sette e mia moglie si alza alle sei.",
+      "pt": "Me levanto a las siete y mi esposa se levanta a las seis.",
+      "hint": "Compara: “mi alzo” para yo y “si alza” para ella.",
+      "explain": "“Io mi alzo”, pero “mia moglie si alza”."
+    }
+  ]
+}

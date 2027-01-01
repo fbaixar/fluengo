@@ -1,0 +1,428 @@
+{
+  "id": "it-en-a2-u15-l04",
+  "unitId": "it-en-a2-u15",
+  "order": 4,
+  "title": "Final mission: the rescheduled trip",
+  "goal": "Rearrange the trip with a changed budget and schedule, reply by message, and confirm by phone.",
+  "minutes": 8,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "it-en-a2-u15-l01-preventivo",
+      "target": "preventivo",
+      "pt": "quote, estimate",
+      "example": "L'agenzia ci ha mandato un preventivo per la nuova data.",
+      "examplePt": "The agency sent us a quote for the new date."
+    },
+    {
+      "id": "it-en-a2-u15-l01-andata-e-ritorno",
+      "target": "andata e ritorno",
+      "pt": "round trip",
+      "example": "Un biglietto andata e ritorno costa 230 €.",
+      "examplePt": "A round-trip ticket costs 230 euros."
+    },
+    {
+      "id": "it-en-a2-u15-l01-spese-di-modifica",
+      "target": "spese di modifica",
+      "pt": "change fee",
+      "example": "Le spese di modifica sono 50 € a persona.",
+      "examplePt": "The change fee is 50 euros per person."
+    },
+    {
+      "id": "it-en-a2-u15-l01-costo-totale",
+      "target": "costo totale",
+      "pt": "total cost",
+      "example": "Il costo totale è di 820 €.",
+      "examplePt": "The total cost is 820 euros."
+    },
+    {
+      "id": "it-en-a2-u15-l01-permettersi",
+      "target": "permettersi",
+      "pt": "to afford",
+      "example": "Con un budget di 750 € non possiamo permettercelo.",
+      "examplePt": "With a budget of 750 euros, we can't afford it."
+    },
+    {
+      "id": "it-en-a2-u15-l02-di-prima-mattina",
+      "target": "di prima mattina",
+      "pt": "early in the morning",
+      "example": "Il volo di prima mattina parte alle 6:40.",
+      "examplePt": "The early-morning flight leaves at 6:40 a.m."
+    },
+    {
+      "id": "it-en-a2-u15-l03-spostare-la-prenotazione",
+      "target": "spostare la prenotazione",
+      "pt": "to change the booking",
+      "example": "Possiamo spostare la prenotazione a sabato?",
+      "examplePt": "Can we change the booking to Saturday?"
+    },
+    {
+      "id": "it-en-a2-u15-l03-email-di-conferma",
+      "target": "e-mail di conferma",
+      "pt": "confirmation email",
+      "example": "Per favore, mandateci l'e-mail di conferma oggi.",
+      "examplePt": "Please send us the confirmation email today."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Giulia",
+          "target": "Buone notizie! L'agenzia ha mandato un nuovo messaggio. Il volo di prima mattina sabato ora parte alle 7:10 e il ritorno è domenica alle 22:00.",
+          "pt": "Good news! The agency sent a new message. The early-morning flight on Saturday now leaves at 7:10 a.m., and the return is on Sunday at 10 p.m."
+        },
+        {
+          "speaker": "Marco",
+          "target": "E il costo totale?",
+          "pt": "And the total cost?"
+        },
+        {
+          "speaker": "Giulia",
+          "target": "L'Opzione B resta a 690 €, con una notte in albergo e le spese di modifica incluse. L'Opzione A è di 820 €.",
+          "pt": "Option B stays at 690 euros, including one night at the hotel and the change fee. Option A is 820 euros."
+        },
+        {
+          "speaker": "Marco",
+          "target": "Ma il nostro nuovo budget è di 700 €, vero?",
+          "pt": "But our new budget is 700 euros, right?"
+        },
+        {
+          "speaker": "Giulia",
+          "target": "Sì. L'Opzione A supera il budget di 120 €. Non possiamo permettercela.",
+          "pt": "Yes. Option A goes 120 euros over budget. We can't afford it."
+        },
+        {
+          "speaker": "Marco",
+          "target": "Allora spostiamo la prenotazione sull'Opzione B. Riusciamo ancora a prendere il volo di prima mattina?",
+          "pt": "Then let's change the booking to Option B. Can we still catch the early-morning flight?"
+        },
+        {
+          "speaker": "Giulia",
+          "target": "Sì. Rispondo subito al messaggio dell'agenzia e chiedo l'e-mail di conferma entro giovedì, al più tardi.",
+          "pt": "Yes. I'll reply to the agency's message right away and ask for the confirmation email by Thursday at the latest."
+        },
+        {
+          "speaker": "Marco",
+          "target": "Bene. E io li chiamo per confermare al telefono.",
+          "pt": "Good. And I'll call them to confirm by phone."
+        },
+        {
+          "speaker": "Giulia",
+          "target": "Perfetto. Se tutto va come previsto, arriveremo in tempo per il matrimonio.",
+          "pt": "Perfect. If everything goes as planned, we'll arrive in time for the wedding."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Buongiorno, è l'agenzia viaggi con un nuovo messaggio per il vostro viaggio. Il volo di prima mattina sabato ora parte alle 7:10 e il ritorno è domenica alle 22:00. L'Opzione B costa 690 € in totale, con una notte in albergo e le spese di modifica incluse. L'Opzione A costa 820 €. Per favore, rispondete al nostro messaggio entro giovedì, al più tardi.",
+      "prompt": "Which option fits the new 700 € budget, and what are the new times?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Option A, 820 €, departure at 7:10 a.m. and return at 10 p.m."
+        },
+        {
+          "id": "b",
+          "text": "Option B, 690 €, departure at 7:10 a.m. and return on Sunday at 10 p.m."
+        },
+        {
+          "id": "c",
+          "text": "Option B, 690 €, departure at 10 p.m. and return on Sunday at 7:10 a.m."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Compare the two totals with 700 € and listen for both times.",
+      "explain": "Option B costs 690 €, under 700 €, with departure at 7:10 a.m. and return on Sunday at 10 p.m."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "The new budget is 700 € and Option A costs 820 €. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "L'Opzione A supera il budget di 120 €, quindi non possiamo permettercela."
+        },
+        {
+          "id": "b",
+          "text": "L'Opzione A è sotto il budget di 120 €, quindi possiamo permettercela."
+        },
+        {
+          "id": "c",
+          "text": "L'Opzione A rientra nel budget, quindi risparmiamo 120 €."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Work out the difference and see if it goes over the limit.",
+      "explain": "Since 820 € is more than 700 €, Option A goes 120 € over budget and you can't afford it."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "You want to ask for the confirmation by email by Thursday. Which sentence says that?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Per favore, mandateci il preventivo entro giovedì, al più tardi."
+        },
+        {
+          "id": "b",
+          "text": "Per favore, mandateci l'e-mail di conferma entro giovedì, al più tardi."
+        },
+        {
+          "id": "c",
+          "text": "Per favore, restate in attesa dell'e-mail di conferma giovedì."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Ask for the right email, with the deadline at the end.",
+      "explain": "“Mandateci l'e-mail di conferma entro giovedì, al più tardi” asks for the confirmation email by Thursday."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Please send us the confirmation email by Thursday at the latest.",
+      "tokens": [
+        "di",
+        "al",
+        "per",
+        "l'e-mail",
+        "giovedì",
+        "conferma",
+        "favore",
+        "entro",
+        "mandateci",
+        "più",
+        "tardi"
+      ],
+      "answers": [
+        [
+          "per",
+          "favore",
+          "mandateci",
+          "l'e-mail",
+          "di",
+          "conferma",
+          "entro",
+          "giovedì",
+          "al",
+          "più",
+          "tardi"
+        ],
+        [
+          "mandateci",
+          "l'e-mail",
+          "di",
+          "conferma",
+          "entro",
+          "giovedì",
+          "al",
+          "più",
+          "tardi",
+          "per",
+          "favore"
+        ],
+        [
+          "entro",
+          "giovedì",
+          "al",
+          "più",
+          "tardi",
+          "mandateci",
+          "l'e-mail",
+          "di",
+          "conferma",
+          "per",
+          "favore"
+        ],
+        [
+          "entro",
+          "giovedì",
+          "al",
+          "più",
+          "tardi",
+          "per",
+          "favore",
+          "mandateci",
+          "l'e-mail",
+          "di",
+          "conferma"
+        ]
+      ],
+      "hint": "Use “per favore” in the request and “entro giovedì al più tardi” to give the deadline.",
+      "explain": "“Per favore, mandateci l'e-mail di conferma entro giovedì, al più tardi” is the most common order; the deadline can also open the sentence."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "If everything goes as planned, we'll change the booking to the early-morning flight.",
+      "tokens": [
+        "va",
+        "prenotazione",
+        "se",
+        "di",
+        "volo",
+        "come",
+        "sul",
+        "tutto",
+        "spostiamo",
+        "la",
+        "prima",
+        "previsto",
+        "mattina"
+      ],
+      "answers": [
+        [
+          "se",
+          "tutto",
+          "va",
+          "come",
+          "previsto",
+          "spostiamo",
+          "la",
+          "prenotazione",
+          "sul",
+          "volo",
+          "di",
+          "prima",
+          "mattina"
+        ],
+        [
+          "spostiamo",
+          "la",
+          "prenotazione",
+          "sul",
+          "volo",
+          "di",
+          "prima",
+          "mattina",
+          "se",
+          "tutto",
+          "va",
+          "come",
+          "previsto"
+        ]
+      ],
+      "hint": "Start with the condition using “se” and leave the decision for the second part.",
+      "explain": "The order is “Se tutto va come previsto, spostiamo la prenotazione sul volo di prima mattina.”"
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Option B costs 690 euros, including one night in a hotel.",
+      "accepted": [
+        "L'Opzione B costa 690 €, con una notte in albergo inclusa.",
+        "L'Opzione B costa 690 €, con una notte in albergo inclusa",
+        "L'Opzione B costa 690 €, inclusa una notte in albergo.",
+        "L'Opzione B costa 690 €, con una notte in albergo compresa.",
+        "L'Opzione B costa 690 €, compresa una notte in albergo.",
+        "L'Opzione B costa 690 euro, con una notte in albergo inclusa.",
+        "L'Opzione B costa 690 euro, con una notte in albergo compresa.",
+        "L'Opzione B costa 690 euro, inclusa una notte in albergo.",
+        "L'Opzione B costa 690 euro, compresa una notte in albergo.",
+        "L'Opzione B costa 690 €, una notte in albergo inclusa.",
+        "L'Opzione B costa 690 euro, una notte in albergo inclusa.",
+        "L'Opzione B prevede una notte in albergo e costa 690 €.",
+        "L'Opzione B prevede una notte in albergo e costa 690 euro."
+      ],
+      "hint": "State the price of the option and what's included.",
+      "explain": "“L'Opzione B costa 690 €, con una notte in albergo inclusa” gives the total and what it includes."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "We can't afford Option A, so we'll change the booking to Option B.",
+      "accepted": [
+        "Non possiamo permetterci l'Opzione A, quindi spostiamo la prenotazione sull'Opzione B.",
+        "Non possiamo permetterci l'Opzione A, quindi spostiamo la prenotazione sull'Opzione B",
+        "Non possiamo permetterci l'Opzione A, quindi spostiamo la prenotazione all'Opzione B.",
+        "Non possiamo permetterci l'Opzione A, quindi passiamo all'Opzione B.",
+        "Non possiamo permetterci l'Opzione A, quindi scegliamo l'Opzione B.",
+        "Non possiamo permetterci l'Opzione A, quindi andiamo sull'Opzione B.",
+        "Non possiamo permetterci l'Opzione A, perciò spostiamo la prenotazione sull'Opzione B.",
+        "Non ci possiamo permettere l'Opzione A, quindi spostiamo la prenotazione sull'Opzione B.",
+        "Non ci possiamo permettere l'Opzione A, quindi passiamo all'Opzione B.",
+        "Non ci possiamo permettere l'Opzione A, perciò spostiamo la prenotazione sull'Opzione B."
+      ],
+      "hint": "Say what's out of reach and the decision you make.",
+      "explain": "“Non possiamo permetterci” shows the budget limit; “quindi” links it to the decision to change the booking."
+    },
+    {
+      "id": "s09",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "preventivo",
+          "pt": "quote"
+        },
+        {
+          "target": "spese di modifica",
+          "pt": "change fee"
+        },
+        {
+          "target": "andata e ritorno",
+          "pt": "round trip"
+        },
+        {
+          "target": "permettersi",
+          "pt": "to afford"
+        },
+        {
+          "target": "e-mail di conferma",
+          "pt": "confirmation email"
+        }
+      ],
+      "hint": "Match each travel term to its meaning.",
+      "explain": "These terms come up when rearranging the trip with the new budget."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Which message confirms the new trip completely?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Buongiorno, non possiamo permetterci l'Opzione A. Per favore, spostateci sull'Opzione B, il volo di prima mattina alle 7:10. Mandateci l'e-mail di conferma entro giovedì, al più tardi."
+        },
+        {
+          "id": "b",
+          "text": "Buongiorno, possiamo permetterci l'Opzione A. Per favore, spostateci sul preventivo da 820 € e annullate il volo di prima mattina."
+        },
+        {
+          "id": "c",
+          "text": "Buongiorno, l'e-mail di conferma costa 690 €, quindi mandate il volo di prima mattina entro giovedì."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Look for the message that picks the option within budget and asks for the email.",
+      "explain": "The message picks Option B, with the new time, and asks for confirmation by email by Thursday."
+    },
+    {
+      "id": "s11",
+      "type": "speak",
+      "target": "Buongiorno, sono Giulia. Non possiamo permetterci l'Opzione A perché supera di 120 € il nostro budget di 700 €. Per favore, spostateci sull'Opzione B, il volo di prima mattina sabato alle 7:10, con il ritorno domenica alle 22:00. Mandateci l'e-mail di conferma entro giovedì, al più tardi. Resto in attesa della vostra risposta.",
+      "pt": "Hello, this is Giulia. We can't afford Option A because it goes 120 euros over our 700-euro budget. Please change our booking to Option B, the early-morning flight on Saturday at 7:10 a.m., with the return on Sunday at 10 p.m. Please send us the confirmation email by Thursday at the latest. I look forward to your reply.",
+      "hint": "Confirm the chosen option, the times, the deadline, and close politely.",
+      "explain": "You rearrange the trip, reply to the message, and confirm the details by phone."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Final mission: rearrange and confirm",
+      "body": "Put together the reason (“l'Opzione A supera il budget di 120 €”), the choice (“spostiamo la prenotazione sull'Opzione B”), the times (“parte alle 7:10, ritorno domenica alle 22:00”), and the request (“mandateci l'e-mail di conferma entro giovedì, al più tardi”)."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Trip sounds",
+      "body": "Repeat “preventivo,” “permettercela,” “spostare,” and “e-mail di conferma.” In “preventivo,” the stress is on “TI”: pre-ven-TI-vo. In “permettercela,” the “tt” is doubled: per-met-TER-ce-la. In “spostare,” the stress is on “TA”: spo-STA-re. And “e-mail” sounds like “EE-mayl.”"
+    }
+  ]
+}

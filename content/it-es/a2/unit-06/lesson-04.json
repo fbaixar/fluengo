@@ -1,0 +1,319 @@
+{
+  "id": "it-es-a2-u06-l04",
+  "unitId": "it-es-a2-u06",
+  "order": 4,
+  "title": "Repaso: la cita del jueves",
+  "goal": "Narrar síntomas, pedir una cita y confirmar indicaciones, repasando salud y horarios.",
+  "minutes": 7,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "it-es-a2-u06-l01-febbre",
+      "target": "febbre",
+      "pt": "fiebre",
+      "example": "Ho la febbre.",
+      "examplePt": "Tengo fiebre."
+    },
+    {
+      "id": "it-es-a2-u06-l01-mal-di-testa",
+      "target": "mal di testa",
+      "pt": "dolor de cabeza",
+      "example": "Ho mal di testa.",
+      "examplePt": "Tengo dolor de cabeza."
+    },
+    {
+      "id": "it-es-a2-u06-l01-mal-di-gola",
+      "target": "mal di gola",
+      "pt": "dolor de garganta",
+      "example": "Ho mal di gola.",
+      "examplePt": "Tengo dolor de garganta."
+    },
+    {
+      "id": "it-es-a2-u06-l01-tosse",
+      "target": "tosse",
+      "pt": "tos",
+      "example": "Ho la tosse.",
+      "examplePt": "Tengo tos."
+    },
+    {
+      "id": "it-es-a2-u06-l02-prendere-un-appuntamento",
+      "target": "prendere un appuntamento",
+      "pt": "pedir una cita, agendar una cita",
+      "example": "Vorrei prendere un appuntamento con il dottor Conti.",
+      "examplePt": "Quisiera pedir una cita con el doctor Conti."
+    },
+    {
+      "id": "it-es-a2-u06-l02-disponibile",
+      "target": "disponibile",
+      "pt": "disponible, con horario libre",
+      "example": "Il dottor Conti è disponibile giovedì?",
+      "examplePt": "¿El doctor Conti está disponible el jueves?"
+    },
+    {
+      "id": "it-es-a2-u06-l03-medicina",
+      "target": "medicina",
+      "pt": "medicamento, medicina",
+      "example": "Prenda la medicina per tre giorni.",
+      "examplePt": "Tome el medicamento por tres días."
+    },
+    {
+      "id": "it-es-a2-u06-l03-due-volte-al-giorno",
+      "target": "due volte al giorno",
+      "pt": "dos veces al día",
+      "example": "Prenda un antidolorifico due volte al giorno.",
+      "examplePt": "Tome un analgésico dos veces al día."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Atendente",
+          "target": "Buongiorno, ambulatorio del dottor Conti. Come posso aiutarla?",
+          "pt": "Buenos días, consultorio del doctor Conti. ¿En qué puedo ayudarle?"
+        },
+        {
+          "speaker": "Marina",
+          "target": "Buongiorno. Ho la febbre, mal di gola e la tosse. Vorrei prendere un appuntamento con il dottor Conti.",
+          "pt": "Buenos días. Tengo fiebre, dolor de garganta y tos. Quisiera pedir una cita con el doctor Conti."
+        },
+        {
+          "speaker": "Atendente",
+          "target": "Il dottor Conti oggi non è disponibile. Abbiamo un orario libero giovedì alle quattro e un quarto del pomeriggio.",
+          "pt": "El doctor Conti hoy no está disponible. Tenemos un horario libre el jueves a las cuatro y cuarto de la tarde."
+        },
+        {
+          "speaker": "Marina",
+          "target": "Giovedì alle quattro e un quarto va bene. Accettate la mia assicurazione sanitaria?",
+          "pt": "El jueves a las cuatro y cuarto me queda bien. ¿Aceptan mi seguro médico?"
+        },
+        {
+          "speaker": "Atendente",
+          "target": "Sì, accettiamo. Porti la tessera dell'assicurazione, per favore.",
+          "pt": "Sí, aceptamos. Traiga la tarjeta del seguro, por favor."
+        },
+        {
+          "speaker": "Marina",
+          "target": "Perfetto. Grazie!",
+          "pt": "Perfecto. ¡Gracias!"
+        },
+        {
+          "speaker": "Atendente",
+          "target": "La aspettiamo giovedì alle quattro e un quarto.",
+          "pt": "La esperamos el jueves a las cuatro y cuarto."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Buongiorno, qui parla l'ambulatorio del dottor Conti per Marina. Il dottor Conti giovedì alle quattro e un quarto del pomeriggio non è disponibile. Abbiamo un nuovo appuntamento venerdì alle dieci di mattina. La preghiamo di richiamare per confermare.",
+      "prompt": "¿Qué cambió en la cita de Marina?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La cita era el viernes a las 10 y pasó al jueves a las 16:15."
+        },
+        {
+          "id": "b",
+          "text": "La cita era el jueves a las 16:15 y pasó al viernes a las 10."
+        },
+        {
+          "id": "c",
+          "text": "La cita del jueves se canceló y no hay nuevo horario."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Escucha el día y la hora anteriores y luego los nuevos.",
+      "explain": "«Non è disponibile giovedì alle quattro e un quarto del pomeriggio» y «un nuovo appuntamento venerdì alle dieci di mattina» muestran el cambio del jueves a las 16:15 al viernes a las 10. Se ofreció un nuevo horario, así que no se canceló."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Necesitas cancelar la cita del jueves. ¿Qué dices?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Devo disdire l'appuntamento."
+        },
+        {
+          "id": "b",
+          "text": "Vorrei prendere un appuntamento."
+        },
+        {
+          "id": "c",
+          "text": "Accettate la mia assicurazione sanitaria?"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Avisa que no vas a poder ir y cancela.",
+      "explain": "«Disdire l'appuntamento» es cancelar la cita. «Prendere un appuntamento» es pedir cita, y «assicurazione sanitaria» es el seguro médico."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "El médico dice: «Prenda un antidolorifico due volte al giorno.» ¿Qué significa?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tomar dos analgésicos una vez al día."
+        },
+        {
+          "id": "b",
+          "text": "Tomar un analgésico tres veces al día."
+        },
+        {
+          "id": "c",
+          "text": "Tomar un analgésico dos veces al día."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Piensa en «due volte» y en «un antidolorifico».",
+      "explain": "«Due volte al giorno» significa dos veces al día, y «un antidolorifico» es un analgésico cada vez. «Una volta» sería una vez; «tre volte» sería tres veces."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "¿Puedo pedir una cita para el jueves?",
+      "tokens": [
+        "appuntamento",
+        "giovedì",
+        "posso",
+        "prendere",
+        "per",
+        "un"
+      ],
+      "answers": [
+        [
+          "posso",
+          "prendere",
+          "un",
+          "appuntamento",
+          "per",
+          "giovedì"
+        ]
+      ],
+      "hint": "Empieza con «posso» y di el día al final.",
+      "explain": "El orden es «Posso prendere un appuntamento per giovedì?». El día va después de «per»."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "Tome el medicamento dos veces al día.",
+      "tokens": [
+        "giorno",
+        "medicina",
+        "volte",
+        "la",
+        "prenda",
+        "due",
+        "al"
+      ],
+      "answers": [
+        [
+          "prenda",
+          "la",
+          "medicina",
+          "due",
+          "volte",
+          "al",
+          "giorno"
+        ]
+      ],
+      "hint": "Empieza por el verbo de cortesía y termina con la frecuencia.",
+      "explain": "El orden es «Prenda la medicina due volte al giorno». La frecuencia va al final: «due volte al giorno»."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Tengo fiebre, dolor de garganta y tos.",
+      "accepted": [
+        "Ho la febbre, mal di gola e la tosse.",
+        "Ho la febbre, mal di gola e tosse.",
+        "Ho la febbre, mal di gola e anche la tosse.",
+        "Ho febbre, mal di gola e tosse.",
+        "Ho la febbre, la tosse e mal di gola.",
+        "Ho la febbre, tosse e mal di gola.",
+        "Ho la tosse, la febbre e mal di gola.",
+        "Ho mal di gola, la febbre e la tosse.",
+        "Ho mal di gola, febbre e tosse.",
+        "Ho la febbre e mal di gola e la tosse.",
+        "Ho la febbre e mal di gola e tosse."
+      ],
+      "hint": "Di los tres síntomas con «ho».",
+      "explain": "«Febbre» es fiebre, «mal di gola» es dolor de garganta y «tosse» es tos. «La» aparece antes de «febbre» y «tosse»."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "¿El médico está disponible el viernes?",
+      "accepted": [
+        "Il medico è disponibile venerdì?",
+        "Il medico è disponibile di venerdì?",
+        "Il dottore è disponibile venerdì?",
+        "Il dottore è disponibile di venerdì?",
+        "Il dottor Conti è disponibile venerdì?",
+        "Il dottor Conti è disponibile di venerdì?",
+        "Il medico è libero venerdì?",
+        "Il dottore è libero venerdì?",
+        "Il dottor Conti è libero venerdì?",
+        "È disponibile il medico venerdì?",
+        "È disponibile il dottore venerdì?"
+      ],
+      "hint": "Pregunta si el médico tiene horario libre el viernes.",
+      "explain": "«Disponibile» es disponible, con horario libre; «venerdì» es viernes y va sin preposición: «venerdì», no «in venerdì»."
+    },
+    {
+      "id": "s09",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "febbre",
+          "pt": "fiebre"
+        },
+        {
+          "target": "mal di gola",
+          "pt": "dolor de garganta"
+        },
+        {
+          "target": "prendere un appuntamento",
+          "pt": "pedir una cita"
+        },
+        {
+          "target": "disponibile",
+          "pt": "disponible"
+        },
+        {
+          "target": "medicina",
+          "pt": "medicamento"
+        }
+      ],
+      "hint": "Une cada palabra con su significado en la cita.",
+      "explain": "Estos términos aparecen al narrar síntomas y al seguir la indicación médica."
+    },
+    {
+      "id": "s10",
+      "type": "speak",
+      "target": "Ho la febbre e mal di gola. Posso prendere un appuntamento per giovedì? Il medico è disponibile nel pomeriggio?",
+      "pt": "Tengo fiebre y dolor de garganta. ¿Puedo pedir una cita para el jueves? ¿El médico está disponible en la tarde?",
+      "hint": "Di los síntomas, pide la cita y pregunta por el horario.",
+      "explain": "Narras los síntomas, pides una cita para el jueves y preguntas si el médico atiende en la tarde."
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Resumen de la cita",
+      "body": "Para síntomas: «ho la febbre», «ho mal di testa», «ho mal di gola», «ho la tosse». Para pedir cita: «vorrei prendere un appuntamento» y «c'è un orario libero?». Confirma: «il medico è disponibile venerdì?». En la receta: «prenda la medicina due volte al giorno» y «riposi»."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "falso-cognato",
+      "title": "Ricetta, medicina y ospedale",
+      "body": "«Ricetta» es receta médica y de cocina. «Medicina» es medicamento: suena a la ciencia, pero en italiano es lo que se toma. «Influenza» es gripe. «Male» es dolor: «mal di testa» es dolor de cabeza. «Ospedale» es hospital. «Clinica» es privada; el consultorio es «ambulatorio»."
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "id": "it-pre-a1-u02-l03",
+  "unitId": "it-pre-a1-u02",
+  "order": 3,
+  "title": "Sim ou não",
+  "goal": "Fazer e responder perguntas sobre você.",
+  "minutes": 5,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "it-pre-a1-u02-l03-si",
+      "target": "Sì",
+      "pt": "sim",
+      "example": "Sì, sono.",
+      "examplePt": "Sim, sou."
+    },
+    {
+      "id": "it-pre-a1-u02-l03-no",
+      "target": "No",
+      "pt": "não (como resposta)",
+      "example": "No, non sono.",
+      "examplePt": "Não, não sou."
+    },
+    {
+      "id": "it-pre-a1-u02-l03-sei",
+      "target": "Sei…?",
+      "pt": "você é…? você está…?",
+      "example": "Sei studente?",
+      "examplePt": "Você é estudante?"
+    },
+    {
+      "id": "it-pre-a1-u02-l03-non-sono",
+      "target": "Non sono",
+      "pt": "eu não sou, eu não estou",
+      "example": "Non sono autista.",
+      "examplePt": "Não sou motorista."
+    },
+    {
+      "id": "it-pre-a1-u02-l03-sposato",
+      "target": "sposato",
+      "pt": "casado, casada",
+      "example": "Sono sposato.",
+      "examplePt": "Sou casado."
+    },
+    {
+      "id": "it-pre-a1-u02-l03-single",
+      "target": "single",
+      "pt": "solteiro, solteira",
+      "example": "Sono single.",
+      "examplePt": "Sou solteira."
+    },
+    {
+      "id": "it-pre-a1-u02-l03-nuovo",
+      "target": "nuovo",
+      "pt": "novo, nova",
+      "example": "Sono nuovo qui.",
+      "examplePt": "Sou novo aqui."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Sei studente?",
+      "pt": "Você é estudante?",
+      "note": "O verbo vem primeiro e a profissão não leva artigo: “Sei studente?”, não “sei uno studente”."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Sì, sono.",
+      "pt": "Sim, sou.",
+      "note": "O acento em “sì” é obrigatório: sem acento, “si” tem outro sentido."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "No, non sono.",
+      "pt": "Não, não sou."
+    },
+    {
+      "id": "s04",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Resposta curta",
+      "body": "Responda só com o verbo: “Sei sposato?” — “Sì, sono.” / “No, non sono.” O “non” vem sempre antes do verbo: “Non sono insegnante.”"
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Sono sposato.",
+      "pt": "Sou casado. / Sou casada.",
+      "note": "No feminino: “sposata”."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Sono single.",
+      "pt": "Sou solteiro. / Sou solteira.",
+      "note": "“Single” é invariável e muito comum na conversa. “Celibe” e “nubile” são mais formais."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "Sono nuovo qui.",
+      "pt": "Sou novo aqui. / Sou nova aqui.",
+      "note": "No feminino: “nuova”."
+    },
+    {
+      "id": "s08",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Perguntas pessoais",
+      "body": "Na Itália, perguntar se a pessoa é casada é comum entre conhecidos. Com quem você ainda não conhece, use a forma formal: “Di dov'è?” e “È sposato?” (ou “È sposata?”). Com colegas e amigos, fique no “tu”."
+    },
+    {
+      "id": "s09",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Vera",
+          "target": "Ciao! Sei nuovo qui?",
+          "pt": "Oi! Você é novo aqui?"
+        },
+        {
+          "speaker": "Hugo",
+          "target": "Sì, sono. Sono ingegnere.",
+          "pt": "Sim, sou. Sou engenheiro."
+        },
+        {
+          "speaker": "Vera",
+          "target": "Sei sposato?",
+          "pt": "Você é casado?"
+        },
+        {
+          "speaker": "Hugo",
+          "target": "No, non sono. Sono single.",
+          "pt": "Não, não sou. Sou solteiro."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "type": "listen",
+      "target": "Sei sposato?",
+      "prompt": "O que perguntaram?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Você é solteiro?"
+        },
+        {
+          "id": "b",
+          "text": "Você é casado?"
+        },
+        {
+          "id": "c",
+          "text": "Você é novo aqui?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "A palavra que importa é a última.",
+      "explain": "“Sposato” é casado; “sposata” é casada."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "Perguntam “Sei studente?” e você estuda. Qual resposta curta está certa?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No, non sono."
+        },
+        {
+          "id": "b",
+          "text": "Sì, non sono."
+        },
+        {
+          "id": "c",
+          "text": "Sì, sono."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Confira as duas partes: o sim ou não e a forma do verbo.",
+      "explain": "A resposta positiva curta é “Sì, sono”, sem repetir a profissão."
+    },
+    {
+      "id": "s12",
+      "type": "order",
+      "pt": "Eu não sou professor.",
+      "tokens": ["insegnante", "sono", "Non"],
+      "answers": [["Non", "sono", "insegnante"]],
+      "hint": "Comece pela palavra que nega.",
+      "explain": "“Non” abre a frase, antes de “sono”; a profissão fica sem artigo."
+    },
+    {
+      "id": "s13",
+      "type": "type",
+      "pt": "Você é solteiro?",
+      "accepted": [
+        "Sei single?",
+        "Sei celibe?",
+        "Sei scapolo?",
+        "Sei nubile?"
+      ],
+      "hint": "Use a palavra invariável que a lição ensina para “solteiro”.",
+      "explain": "“Single” serve para os dois gêneros; “celibe” e “nubile” são mais formais."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "No, non sono sposato.",
+      "pt": "Não, não sou casado.",
+      "hint": "Diga “no” e depois “non”: os dois sons são diferentes.",
+      "explain": "“No” responde à pergunta e “non sono sposato” nega."
+    }
+  ]
+}

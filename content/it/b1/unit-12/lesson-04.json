@@ -1,0 +1,335 @@
+{
+  "id": "it-b1-u12-l04",
+  "unitId": "it-b1-u12",
+  "order": 4,
+  "title": "Revisão: o recado trocado",
+  "goal": "Revisar relatos de conversas numa missão de recados na recepção de um hotel.",
+  "minutes": 8,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "it-b1-u12-l01-passare-il-messaggio",
+      "target": "passare il messaggio",
+      "pt": "repassar o recado",
+      "example": "Per favore, passa questo messaggio al supervisore.",
+      "examplePt": "Por favor, repasse este recado ao supervisor."
+    },
+    {
+      "id": "it-b1-u12-l01-prendere-un-messaggio",
+      "target": "prendere un messaggio",
+      "pt": "anotar um recado",
+      "example": "Posso prendere il messaggio se è occupata.",
+      "examplePt": "Posso anotar o recado se ela estiver ocupada."
+    },
+    {
+      "id": "it-b1-u12-l01-menzionare",
+      "target": "menzionare",
+      "pt": "mencionar, comentar",
+      "example": "Ha menzionato il nuovo orario durante la riunione.",
+      "examplePt": "Ela mencionou o novo horário na reunião."
+    },
+    {
+      "id": "it-b1-u12-l01-promettere",
+      "target": "promettere",
+      "pt": "prometer",
+      "example": "Ti prometto che ti chiamo stasera.",
+      "examplePt": "Prometo que te ligo esta noite."
+    },
+    {
+      "id": "it-b1-u12-l02-spiegare",
+      "target": "spiegare",
+      "pt": "explicar",
+      "example": "Ha spiegato il problema con chiarezza.",
+      "examplePt": "Ela explicou o problema com clareza."
+    },
+    {
+      "id": "it-b1-u12-l02-a-quanto-pare",
+      "target": "a quanto pare",
+      "pt": "aparentemente, pelo visto",
+      "example": "A quanto pare, la riunione è stata spostata a venerdì.",
+      "examplePt": "Pelo visto, a reunião foi remarcada para sexta-feira."
+    },
+    {
+      "id": "it-b1-u12-l03-ricordare-a-qualcuno",
+      "target": "ricordare a qualcuno",
+      "pt": "lembrar alguém, avisar",
+      "example": "Puoi ricordarmi di chiamare il cliente alle tre?",
+      "examplePt": "Você pode me lembrar de ligar para o cliente às três?"
+    },
+    {
+      "id": "it-b1-u12-l03-dare-seguito-a",
+      "target": "dare seguito a",
+      "pt": "dar seguimento a, acompanhar",
+      "example": "Domani darò seguito alla proposta.",
+      "examplePt": "Amanhã vou dar seguimento à proposta."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Stefano",
+          "target": "Chiara, il signor Moretti ha chiamato la reception stamattina?",
+          "pt": "Chiara, o senhor Moretti ligou para a recepção hoje de manhã?"
+        },
+        {
+          "speaker": "Chiara",
+          "target": "Sì. Ha lasciato un messaggio per la signora Conti, ma lei era fuori. Prenderò il messaggio se richiama.",
+          "pt": "Sim. Ele deixou um recado para a senhora Conti, mas ela estava fora. Vou anotar o recado se ela ligar de volta."
+        },
+        {
+          "speaker": "Stefano",
+          "target": "Cosa ha detto?",
+          "pt": "O que ele disse?"
+        },
+        {
+          "speaker": "Chiara",
+          "target": "Ha detto che la riunione con il direttore è stata spostata dalle dieci alle undici di sabato.",
+          "pt": "Ele disse que a reunião com o diretor foi remarcada das dez para as onze de sábado."
+        },
+        {
+          "speaker": "Stefano",
+          "target": "Ha menzionato dove sarebbe stata la riunione?",
+          "pt": "Ele mencionou onde seria a reunião?"
+        },
+        {
+          "speaker": "Chiara",
+          "target": "Sì. Ha spiegato che la riunione sarebbe stata nella saletta accanto alla reception.",
+          "pt": "Sim. Ele explicou que a reunião seria na saleta ao lado da recepção."
+        },
+        {
+          "speaker": "Stefano",
+          "target": "A quanto pare, la signora Conti voleva cambiare orario, vero?",
+          "pt": "Pelo visto, a senhora Conti queria mudar o horário, certo?"
+        },
+        {
+          "speaker": "Chiara",
+          "target": "Sì. Ha promesso di richiamarla e ci ha chiesto di passare il messaggio.",
+          "pt": "Sim. Ele prometeu ligar de volta para ela e pediu que repassássemos o recado."
+        },
+        {
+          "speaker": "Stefano",
+          "target": "Bene. Le ricorderò di richiamarlo quando torna, e domani darò seguito alla richiesta.",
+          "pt": "Bom. Vou lembrá-la de ligar de volta para ele quando ela voltar, e amanhã vou dar seguimento ao pedido."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Il signor Moretti ha lasciato un messaggio per la signora Conti alla reception. Ha detto che la riunione con il direttore è stata spostata dalle dieci alle undici di sabato. Ha spiegato che la riunione sarebbe stata nella saletta accanto alla reception e ha promesso di richiamarla.",
+      "prompt": "O que aconteceu com a reunião?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Foi remarcada das dez para as onze de sábado."
+        },
+        {
+          "id": "b",
+          "text": "Foi cancelada na sexta-feira à tarde."
+        },
+        {
+          "id": "c",
+          "text": "Acontecerá na sala ao lado do elevador."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ouça a frase com «spostata dalle dieci alle undici».",
+      "explain": "«la riunione con il direttore è stata spostata dalle dieci alle undici di sabato» traz a mudança."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Complete: «Ha promesso ___ richiamarla.»",
+      "options": [
+        {
+          "id": "a",
+          "text": "a"
+        },
+        {
+          "id": "b",
+          "text": "di"
+        },
+        {
+          "id": "c",
+          "text": "per"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Depois de «promettere», use uma preposição + infinito.",
+      "explain": "«Ha promesso di richiamarla» é a forma correta: depois de «promettere», use «di» + infinito; «a» e «per» não são usadas aqui."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "A senhora Conti não estava lá quando o senhor Moretti ligou. O que Chiara diz que pode fazer se ela ligar de volta?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Posso menzionare un messaggio."
+        },
+        {
+          "id": "b",
+          "text": "Posso spiegare un messaggio."
+        },
+        {
+          "id": "c",
+          "text": "Posso prendere il messaggio."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Procure a expressão que significa anotar um recado.",
+      "explain": "«Prendere un messaggio» é anotar um recado; «menzionare» é mencionar e «spiegare» é explicar."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Ele explicou que a reunião seria na saleta.",
+      "tokens": [
+        "sarebbe",
+        "nella",
+        "ha",
+        "riunione",
+        "spiegato",
+        "che",
+        "la",
+        "stata",
+        "saletta"
+      ],
+      "answers": [
+        [
+          "ha",
+          "spiegato",
+          "che",
+          "la",
+          "riunione",
+          "sarebbe",
+          "stata",
+          "nella",
+          "saletta"
+        ]
+      ],
+      "hint": "Use «che» depois de «ha spiegato» e «sarebbe stata» para o futuro do passado.",
+      "explain": "A ordem é «Ha spiegato che la riunione sarebbe stata nella saletta»."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "Ela me lembrou de ligar de volta para o diretor.",
+      "tokens": [
+        "direttore",
+        "ha",
+        "di",
+        "ricordato",
+        "mi",
+        "richiamare",
+        "il"
+      ],
+      "answers": [
+        [
+          "mi",
+          "ha",
+          "ricordato",
+          "di",
+          "richiamare",
+          "il",
+          "direttore"
+        ]
+      ],
+      "hint": "Comece pelo pronome «mi» e use «di» antes de «richiamare».",
+      "explain": "A ordem é «Mi ha ricordato di richiamare il direttore»."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Diga que ele me lembrou de ligar de volta para ela.",
+      "accepted": [
+        "Mi ha ricordato di richiamarla.",
+        "Mi ha ricordato di chiamarla.",
+        "Lui mi ha ricordato di richiamarla.",
+        "Lui mi ha ricordato di chiamarla.",
+        "Mi ha ricordato che dovevo richiamarla.",
+        "Mi ha ricordato che dovevo chiamarla.",
+        "Mi ha ricordato che avrei dovuto richiamarla.",
+        "Mi ha ricordato che avrei dovuto chiamarla.",
+        "Mi ha fatto ricordare di richiamarla.",
+        "Mi ha fatto ricordare di chiamarla."
+      ],
+      "hint": "Use «mi ha ricordato di» + infinitivo para dizer o que ele lembrou.",
+      "explain": "«Mi ha ricordato di richiamarla» relata a lembrança com «ricordare a qualcuno di» + infinito."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "Diga que você vai repassar o recado e dar seguimento ao pedido amanhã. Use «dare seguito a».",
+      "accepted": [
+        "Passerò il messaggio e darò seguito alla richiesta domani.",
+        "Passo il messaggio e do seguito alla richiesta domani.",
+        "Passerò il messaggio e domani darò seguito alla richiesta.",
+        "Passo il messaggio e domani do seguito alla richiesta.",
+        "Domani passerò il messaggio e darò seguito alla richiesta.",
+        "Domani passo il messaggio e do seguito alla richiesta.",
+        "Darò seguito alla richiesta e passerò il messaggio domani.",
+        "Do seguito alla richiesta e passo il messaggio domani.",
+        "Darò seguito alla richiesta e domani passerò il messaggio.",
+        "Darò seguito alla richiesta domani e passerò il messaggio.",
+        "Domani darò seguito alla richiesta e passerò il messaggio.",
+        "Domani do seguito alla richiesta e passo il messaggio."
+      ],
+      "hint": "Use o futuro simples e as expressões «passare il messaggio» e «dare seguito a».",
+      "explain": "«Passerò il messaggio e darò seguito alla richiesta domani» diz o que você vai fazer."
+    },
+    {
+      "id": "s09",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "passare il messaggio",
+          "pt": "repassar um recado"
+        },
+        {
+          "target": "prendere un messaggio",
+          "pt": "anotar um recado"
+        },
+        {
+          "target": "menzionare",
+          "pt": "mencionar"
+        },
+        {
+          "target": "ricordare a qualcuno",
+          "pt": "lembrar alguém"
+        },
+        {
+          "target": "dare seguito a",
+          "pt": "dar seguimento a"
+        }
+      ],
+      "hint": "Ligue cada expressão de recado ao sentido.",
+      "explain": "Esses termos aparecem ao repassar mensagens e relatar conversas."
+    },
+    {
+      "id": "s10",
+      "type": "speak",
+      "target": "Il signor Moretti ha detto che la riunione con il direttore è stata spostata alle undici di sabato. Ha promesso di richiamare la signora Conti, quindi passerò il messaggio e le ricorderò di chiamarlo quando torna.",
+      "pt": "O senhor Moretti disse que a reunião com o diretor foi remarcada para as onze de sábado. Ele prometeu ligar de volta para a senhora Conti, então vou repassar o recado e lembrá-la de ligar para ele quando ela voltar.",
+      "hint": "Resuma o recado do hotel e diga o que você vai fazer.",
+      "explain": "Você relata o recado com «ha detto» e «ha promesso» e retoma «passare il messaggio» e «ricordare»."
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Revisão: relatar e repassar",
+      "body": "No discurso indireto, o presente vira imperfetto («Ha detto che era occupata»), o futuro vira condizionale passato («Ha detto che sarebbe arrivata») e pedidos usam «di» + infinito («Mi ha chiesto di chiamarla»). Perguntas viram «ha chiesto se/dove»."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "falso-cognato",
+      "title": "Cuidado com os falsos cognatos",
+      "body": "«Una voce» em italiano é a voz e também um boato: «corre voce che...». «Secondo» é segundo e também «de acordo com»: «secondo me». «Spiegare» é explicar; «esplicare» quase não se usa. «Avvertire» é avisar, alertar."
+    }
+  ]
+}

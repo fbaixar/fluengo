@@ -1,0 +1,380 @@
+{
+  "id": "it-en-a2-u10-l04",
+  "unitId": "it-en-a2-u10",
+  "order": 4,
+  "title": "Review: the rescheduled reservation",
+  "goal": "Resolve a reservation mismatch after a delayed flight, reviewing travel and changes of plans.",
+  "minutes": 7,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "it-en-a2-u10-l01-prenotazione",
+      "target": "prenotazione",
+      "pt": "booking, reservation (hotel, restaurant, trip)",
+      "example": "Ho una prenotazione per tre notti.",
+      "examplePt": "I have a reservation for three nights."
+    },
+    {
+      "id": "it-en-a2-u10-l01-a-notte",
+      "target": "a notte",
+      "pt": "per night",
+      "example": "Quanto costa una camera doppia a notte?",
+      "examplePt": "How much is a double room per night?"
+    },
+    {
+      "id": "it-en-a2-u10-l01-camera-doppia",
+      "target": "camera doppia",
+      "pt": "double room",
+      "example": "Ho prenotato una camera doppia per tre notti.",
+      "examplePt": "I booked a double room for three nights."
+    },
+    {
+      "id": "it-en-a2-u10-l01-tutto-esaurito",
+      "target": "tutto esaurito",
+      "pt": "full, fully booked, no rooms left",
+      "example": "Stasera l'hotel è tutto esaurito.",
+      "examplePt": "Tonight the hotel is fully booked."
+    },
+    {
+      "id": "it-en-a2-u10-l02-colazione-inclusa",
+      "target": "colazione inclusa",
+      "pt": "breakfast included",
+      "example": "La prenotazione è con colazione inclusa.",
+      "examplePt": "The reservation comes with breakfast included."
+    },
+    {
+      "id": "it-en-a2-u10-l02-supplemento",
+      "target": "supplemento",
+      "pt": "extra charge, surcharge",
+      "example": "C'è un supplemento per il letto aggiuntivo?",
+      "examplePt": "Is there an extra charge for the extra bed?"
+    },
+    {
+      "id": "it-en-a2-u10-l03-sconto",
+      "target": "sconto",
+      "pt": "discount",
+      "example": "Ci può fare uno sconto?",
+      "examplePt": "Can you give us a discount?"
+    },
+    {
+      "id": "it-en-a2-u10-l03-tessera-magnetica",
+      "target": "tessera magnetica",
+      "pt": "key card, magnetic card",
+      "example": "Ecco la sua nuova tessera magnetica.",
+      "examplePt": "Here is your new key card."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Rafael",
+          "target": "Buongiorno. Ho una prenotazione per venerdì e sabato. Ecco il mio numero di conferma.",
+          "pt": "Good morning. I have a reservation for Friday and Saturday. Here is my confirmation number."
+        },
+        {
+          "speaker": "Impiegata",
+          "target": "Vediamo... Mi dispiace, ma la sua prenotazione iniziava venerdì. L'abbiamo segnata come mancata presentazione perché non ha fatto il check-in.",
+          "pt": "Let's see... I'm sorry, but your reservation started on Friday. We marked it as a no-show because you didn't check in."
+        },
+        {
+          "speaker": "Rafael",
+          "target": "Il mio volo è partito in ritardo e ho perso la coincidenza a Miami. Mi dispiace, ho avuto un cambio di programma.",
+          "pt": "My flight left late and I missed my connection in Miami. I'm sorry, I had a change of plans."
+        },
+        {
+          "speaker": "Impiegata",
+          "target": "Capisco. Venerdì l'hotel era tutto esaurito, ma stasera abbiamo una camera doppia disponibile.",
+          "pt": "I understand. On Friday the hotel was fully booked, but tonight we have a double room available."
+        },
+        {
+          "speaker": "Rafael",
+          "target": "C'è un supplemento? E posso fare il check-in adesso?",
+          "pt": "Is there an extra charge? And can I check in now?"
+        },
+        {
+          "speaker": "Impiegata",
+          "target": "Nessun supplemento. Può fare il check-in adesso e la colazione è inclusa.",
+          "pt": "No extra charge. You can check in now and breakfast is included."
+        },
+        {
+          "speaker": "Rafael",
+          "target": "Grazie. Può confermare la modifica per e-mail?",
+          "pt": "Thank you. Can you confirm the change by e-mail?"
+        },
+        {
+          "speaker": "Impiegata",
+          "target": "Certo. Ecco la sua tessera magnetica.",
+          "pt": "Sure. Here is your key card."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Salve, sono Rafael. Mi dispiace, ma il mio volo è partito in ritardo e ho perso la coincidenza a Miami. La mia prenotazione era per venerdì e sabato, quindi ho un cambio di programma. Venerdì l'hotel era tutto esaurito e il soggiorno è stato spostato a sabato e domenica. Il nuovo orario del check-in è l'una e non c'è nessun supplemento.",
+      "prompt": "What was agreed with Rafael?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The reservation was moved to Saturday and Sunday, with check-in at one and no extra charge."
+        },
+        {
+          "id": "b",
+          "text": "The reservation was moved to Friday and Saturday, with an extra charge."
+        },
+        {
+          "id": "c",
+          "text": "The reservation was canceled because the hotel is fully booked on Saturday."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen for the reason, the new days, and the check-in time.",
+      "explain": "“Spostato a sabato e domenica”, “nuovo orario del check-in è l'una” and “nessun supplemento” show the new arrangement."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Complete: “Mi scuso ___ l'errore con la sua prenotazione.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "a"
+        },
+        {
+          "id": "b",
+          "text": "per"
+        },
+        {
+          "id": "c",
+          "text": "con"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Which preposition goes with the verb scusarsi in Italian?",
+      "explain": "“Mi scuso per l'errore” means I apologize for the mistake; “scusarsi per” indicates the cause, and “mi scuso con” indicates the person."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Your flight was delayed and you missed your connection. How do you explain this at the front desk?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Il mio volo è partito in ritardo, così ho perso la coincidenza."
+        },
+        {
+          "id": "b",
+          "text": "Il mio volo ha perso, così la coincidenza è partita in ritardo."
+        },
+        {
+          "id": "c",
+          "text": "La mia coincidenza è in ritardo, così il volo ha perso."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Say first what happened to the flight and then to the connection.",
+      "explain": "“È partito in ritardo” describes the flight; “ho perso la coincidenza” is the action of missing the connection. Perdere uses avere in the passato prossimo."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "My reservation is for three nights, with breakfast included.",
+      "tokens": [
+        "colazione",
+        "per",
+        "mia",
+        "inclusa",
+        "tre",
+        "è",
+        "la",
+        "notti",
+        "prenotazione",
+        "con"
+      ],
+      "answers": [
+        [
+          "la",
+          "mia",
+          "prenotazione",
+          "è",
+          "per",
+          "tre",
+          "notti",
+          "con",
+          "colazione",
+          "inclusa"
+        ],
+        [
+          "la",
+          "mia",
+          "prenotazione",
+          "è",
+          "con",
+          "colazione",
+          "inclusa",
+          "per",
+          "tre",
+          "notti"
+        ]
+      ],
+      "hint": "Start with the subject and link breakfast with “con”.",
+      "explain": "The order is “La mia prenotazione è per tre notti con colazione inclusa”; the phrase with “con” can also come before “per tre notti”."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "How much does a double room cost per night?",
+      "tokens": [
+        "notte",
+        "quanto",
+        "camera",
+        "a",
+        "costa",
+        "doppia",
+        "una"
+      ],
+      "answers": [
+        [
+          "quanto",
+          "costa",
+          "una",
+          "camera",
+          "doppia",
+          "a",
+          "notte"
+        ]
+      ],
+      "hint": "Start with “quanto costa” and end with “a notte”.",
+      "explain": "The order is “Quanto costa una camera doppia a notte?”. “A notte” means per night."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Please let me know if the hotel is fully booked.",
+      "accepted": [
+        "Per favore, mi avvisi se l'hotel è tutto esaurito.",
+        "Per favore, mi faccia sapere se l'hotel è tutto esaurito.",
+        "Per piacere, mi avvisi se l'hotel è tutto esaurito.",
+        "Per piacere, mi faccia sapere se l'hotel è tutto esaurito.",
+        "Mi avvisi, per favore, se l'hotel è tutto esaurito.",
+        "Mi faccia sapere, per favore, se l'hotel è tutto esaurito.",
+        "Mi avvisi se l'hotel è tutto esaurito, per favore.",
+        "Mi faccia sapere se l'hotel è tutto esaurito, per favore.",
+        "La prego, mi avvisi se l'hotel è tutto esaurito.",
+        "La prego, mi faccia sapere se l'hotel è tutto esaurito.",
+        "Per favore, mi avvisi se l'albergo è tutto esaurito.",
+        "Per favore, mi faccia sapere se l'albergo è tutto esaurito.",
+        "Mi avvisi se l'albergo è tutto esaurito, per favore.",
+        "Mi faccia sapere se l'albergo è tutto esaurito, per favore.",
+        "Per favore, mi avvisi se l'hotel è al completo.",
+        "Per favore, mi faccia sapere se l'hotel è al completo.",
+        "Mi avvisi se l'hotel è al completo, per favore.",
+        "Mi faccia sapere se l'hotel è al completo, per favore."
+      ],
+      "hint": "Ask to be notified and describe the hotel's situation.",
+      "explain": "“Per favore, mi avvisi se l'hotel è tutto esaurito” asks to be notified; “tutto esaurito” means fully booked. “Mi faccia sapere” is another natural way to ask to be told."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "Can you confirm the change by e-mail?",
+      "accepted": [
+        "Può confermare la modifica per e-mail?",
+        "Potrebbe confermare la modifica per e-mail?",
+        "Può confermare il cambio per e-mail?",
+        "Potrebbe confermare il cambio per e-mail?",
+        "Può confermare la modifica via e-mail?",
+        "Potrebbe confermare la modifica via e-mail?",
+        "Può confermare il cambio via e-mail?",
+        "Potrebbe confermare il cambio via e-mail?",
+        "Può confermare la modifica per mail?",
+        "Potrebbe confermare la modifica per mail?",
+        "Può confermarmi la modifica per e-mail?",
+        "Potrebbe confermarmi la modifica per e-mail?",
+        "Mi può confermare la modifica per e-mail?",
+        "Mi potrebbe confermare la modifica per e-mail?",
+        "Me lo può confermare per e-mail?",
+        "Me lo potrebbe confermare per e-mail?",
+        "Può confermare la modifica tramite e-mail?",
+        "Potrebbe confermare la modifica tramite e-mail?"
+      ],
+      "hint": "Make a polite request about the change.",
+      "explain": "“Può confermare la modifica per e-mail?” asks for written confirmation; “potrebbe” makes the request more formal."
+    },
+    {
+      "id": "s09",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "prenotazione",
+          "pt": "reservation"
+        },
+        {
+          "target": "fare il check-in",
+          "pt": "to check in"
+        },
+        {
+          "target": "camera doppia",
+          "pt": "double room"
+        },
+        {
+          "target": "tutto esaurito",
+          "pt": "fully booked, no rooms left"
+        },
+        {
+          "target": "spostato",
+          "pt": "rescheduled, moved"
+        }
+      ],
+      "hint": "Match each hotel term to its meaning in English.",
+      "explain": "These terms come up when sorting out a reservation mismatch."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "The hotel has no room on Friday, but it has a room on Saturday. What do you say to ask for your reservation to be moved to Saturday?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Può fare il check-in della mia prenotazione per venerdì?"
+        },
+        {
+          "id": "b",
+          "text": "Può spostare la mia prenotazione a sabato?"
+        },
+        {
+          "id": "c",
+          "text": "Può cancellare il mio volo a sabato?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Ask to move the reservation to another day.",
+      "explain": "“Spostare la mia prenotazione a sabato” means to move the reservation to Saturday; “cancellare” means to cancel and “fare il check-in” means to check in."
+    },
+    {
+      "id": "s11",
+      "type": "speak",
+      "target": "Il mio volo è partito in ritardo e ho perso la coincidenza a Miami, quindi mi dispiace di non aver fatto il check-in venerdì. Può spostare la mia prenotazione a sabato? Può confermare la modifica per e-mail?",
+      "pt": "My flight left late and I missed my connection in Miami, so I'm sorry I didn't check in on Friday. Can you move my reservation to Saturday? Can you confirm the change by e-mail?",
+      "hint": "Tell what happened, ask for the new date and the confirmation.",
+      "explain": "You explain the delay, ask for the reservation to be moved, and ask for confirmation by e-mail."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Telling what happened and asking for a solution",
+      "body": "To tell what happened, use the passato prossimo: “Il mio volo è partito in ritardo e ho perso la coincidenza”. To ask for a solution, use “Può spostare la mia prenotazione a sabato?”. Confirm the details with “C'è un supplemento?” and “Può confermare la modifica per e-mail?”."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Sounds of the reservation",
+      "body": "Say “prenotazione”, “camera doppia”, “tutto esaurito” and “check-in”. In “prenotazione” the stress falls on “ZIO”; in “camera” on “CA”. “Sconto” sounds like “SKON-to” and “tessera” has a long double s. Remember “gli” (like “lli” in million) and “gn” (like “ny” in canyon)."
+    }
+  ]
+}

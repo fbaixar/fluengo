@@ -1,0 +1,343 @@
+{
+  "id": "it-en-a2-u03-l04",
+  "unitId": "it-en-a2-u03",
+  "order": 4,
+  "title": "Review: fixing a missed connection",
+  "goal": "Ask for an alternative after missing a connection, reviewing transport, comparisons, and times.",
+  "minutes": 7,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "it-en-a2-u03-l01-ho-perso",
+      "target": "ho perso",
+      "pt": "missed (past tense of perdere)",
+      "example": "Ho perso la coincidenza a Roma.",
+      "examplePt": "I missed my connection in Rome."
+    },
+    {
+      "id": "it-en-a2-u03-l01-coincidenza",
+      "target": "coincidenza",
+      "pt": "connection (flight or train); also coincidence",
+      "example": "Ho perso la coincidenza per Milano.",
+      "examplePt": "I missed the connection to Milan."
+    },
+    {
+      "id": "it-en-a2-u03-l02-potrebbe",
+      "target": "potrebbe",
+      "pt": "could you (formal, to a woman or a man)",
+      "example": "Potrebbe aiutarmi?",
+      "examplePt": "Could you help me?"
+    },
+    {
+      "id": "it-en-a2-u03-l02-lista-attesa",
+      "target": "lista d'attesa",
+      "pt": "waiting list",
+      "example": "Può mettermi in lista d'attesa?",
+      "examplePt": "Can you put me on the waiting list?"
+    },
+    {
+      "id": "it-en-a2-u03-l03-riprenotare",
+      "target": "riprenotare",
+      "pt": "to rebook (a ticket)",
+      "example": "Può riprenotarmi sul volo delle otto?",
+      "examplePt": "Can you rebook me on the eight o'clock flight?"
+    },
+    {
+      "id": "it-en-a2-u03-l03-volo-in-coincidenza",
+      "target": "volo in coincidenza",
+      "pt": "connecting flight",
+      "example": "Il mio volo in coincidenza parte alle sei.",
+      "examplePt": "My connecting flight leaves at six."
+    },
+    {
+      "id": "it-en-a2-u03-l03-scalo",
+      "target": "scalo",
+      "pt": "layover (stop between flights)",
+      "example": "Ho uno scalo a Roma.",
+      "examplePt": "I have a layover in Rome."
+    },
+    {
+      "id": "it-en-a2-u03-l02-treno",
+      "target": "treno",
+      "pt": "train",
+      "example": "C'è un treno alle cinque?",
+      "examplePt": "Is there a train at five?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Rafael",
+          "target": "Buongiorno, ho perso la coincidenza perché il primo volo è partito in ritardo.",
+          "pt": "Good morning, I missed my connection because the first flight left late."
+        },
+        {
+          "speaker": "Impiegata",
+          "target": "Mi dispiace. Il volo successivo parte alle sei ed è pieno. Posso metterla in lista d'attesa.",
+          "pt": "I'm sorry. The next flight leaves at six and is full. I can put you on the waiting list."
+        },
+        {
+          "speaker": "Rafael",
+          "target": "Ci sarebbe un'alternativa?",
+          "pt": "Would there be an alternative?"
+        },
+        {
+          "speaker": "Impiegata",
+          "target": "C'è un treno alle cinque e posso riprenotarla sul volo delle otto.",
+          "pt": "There's a train at five and I can rebook you on the eight o'clock flight."
+        },
+        {
+          "speaker": "Rafael",
+          "target": "Potrebbe riprenotarmi sul volo delle otto? Preferisco un posto corridoio.",
+          "pt": "Could you rebook me on the eight o'clock flight? I prefer an aisle seat."
+        },
+        {
+          "speaker": "Impiegata",
+          "target": "Certo. Ecco la sua nuova carta d'imbarco. Ha bagagli?",
+          "pt": "Sure. Here is your new boarding pass. Do you have any luggage?"
+        },
+        {
+          "speaker": "Rafael",
+          "target": "Ho un bagaglio a mano.",
+          "pt": "I have a carry-on bag."
+        },
+        {
+          "speaker": "Impiegata",
+          "target": "Perfetto. Il suo volo in coincidenza parte alle otto dal gate dodici.",
+          "pt": "Perfect. Your connecting flight leaves at eight from gate twelve."
+        },
+        {
+          "speaker": "Rafael",
+          "target": "Grazie mille!",
+          "pt": "Thank you very much!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Mi dispiace, ma il volo successivo è pieno. Posso metterla in lista d'attesa per il volo delle sei o riprenotarla sul volo delle otto.",
+      "prompt": "What alternatives does the agent offer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Waiting list for the eight o'clock flight or rebooking on the six o'clock flight."
+        },
+        {
+          "id": "b",
+          "text": "Waiting list for the six o'clock flight or rebooking on the eight o'clock flight."
+        },
+        {
+          "id": "c",
+          "text": "Rebooking on the five o'clock flight or taking a bus at eight."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Listen for which flight has a waiting list and which one has room.",
+      "explain": "“Lista d'attesa per il volo delle sei” and “riprenotarla sul volo delle otto” are the alternatives."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "You want to ask the agent politely to put you on the waiting list. Which sentence is correct and polite?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Potrebbe mettermi in lista d'attesa?"
+        },
+        {
+          "id": "b",
+          "text": "Potrebbe mi mettere in lista d'attesa?"
+        },
+        {
+          "id": "c",
+          "text": "Mettermi in lista d'attesa?"
+        }
+      ],
+      "answerId": "a",
+      "hint": "The pronoun mi attaches to the infinitive, and the request uses potrebbe.",
+      "explain": "“Potrebbe mettermi in lista d'attesa?” uses the polite conditional and the pronoun mi attached to the infinitive mettere: mettermi."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "The train is cheaper, but the flight is faster. You choose the flight. Which sentence justifies it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Preferisco l'opzione più economica perché è più veloce."
+        },
+        {
+          "id": "b",
+          "text": "Il treno è più caro del volo."
+        },
+        {
+          "id": "c",
+          "text": "Preferisco il volo successivo perché è più veloce del treno."
+        }
+      ],
+      "answerId": "c",
+      "hint": "The choice is about speed, and the flight is compared to the train.",
+      "explain": "The sentence chooses the flight and justifies it with “è più veloce del treno” (it is faster than the train). “Del” is di + il."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "I missed my connection because the first flight left late.",
+      "tokens": [
+        "volo",
+        "coincidenza",
+        "la",
+        "perché",
+        "perso",
+        "il",
+        "ho",
+        "primo",
+        "è",
+        "partito",
+        "in",
+        "ritardo"
+      ],
+      "answers": [
+        [
+          "ho",
+          "perso",
+          "la",
+          "coincidenza",
+          "perché",
+          "il",
+          "primo",
+          "volo",
+          "è",
+          "partito",
+          "in",
+          "ritardo"
+        ],
+        [
+          "perché",
+          "il",
+          "primo",
+          "volo",
+          "è",
+          "partito",
+          "in",
+          "ritardo",
+          "ho",
+          "perso",
+          "la",
+          "coincidenza"
+        ]
+      ],
+      "hint": "Use “perché” to link the problem to the reason.",
+      "explain": "The order is “Ho perso la coincidenza perché il primo volo è partito in ritardo”; the perché clause can also come first."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "Could you rebook me on the eight o'clock flight?",
+      "tokens": [
+        "otto",
+        "riprenotarmi",
+        "delle",
+        "potrebbe",
+        "volo",
+        "sul"
+      ],
+      "answers": [
+        [
+          "potrebbe",
+          "riprenotarmi",
+          "sul",
+          "volo",
+          "delle",
+          "otto"
+        ]
+      ],
+      "hint": "Use “potrebbe riprenotarmi” and “delle otto”.",
+      "explain": "The order is “Potrebbe riprenotarmi sul volo delle otto?”. For a flight at a given hour, use delle: il volo delle otto."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Is there a way to catch the train?",
+      "accepted": [
+        "C'è un modo per prendere il treno?",
+        "C'è un modo di prendere il treno?",
+        "C'è qualche modo per prendere il treno?",
+        "C'è qualche modo di prendere il treno?",
+        "Esiste un modo per prendere il treno?",
+        "Esiste un modo di prendere il treno?",
+        "C'è un modo per riuscire a prendere il treno?",
+        "C'è un modo di riuscire a prendere il treno?"
+      ],
+      "hint": "Use “c'è un modo per” + infinitive.",
+      "explain": "“C'è un modo per prendere il treno?” asks whether there is an alternative."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "I have a layover in Rome.",
+      "accepted": [
+        "Ho uno scalo a Roma.",
+        "Faccio scalo a Roma.",
+        "Ho una sosta a Roma.",
+        "Faccio una sosta a Roma."
+      ],
+      "hint": "Use “scalo” and the preposition for a city.",
+      "explain": "“Ho uno scalo a Roma” says the layover is in Rome; with a city, use a."
+    },
+    {
+      "id": "s09",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "ho perso la coincidenza",
+          "pt": "I missed my connection"
+        },
+        {
+          "target": "lista d'attesa",
+          "pt": "waiting list"
+        },
+        {
+          "target": "riprenotare",
+          "pt": "rebook"
+        },
+        {
+          "target": "scalo",
+          "pt": "layover"
+        },
+        {
+          "target": "posto corridoio",
+          "pt": "aisle seat"
+        }
+      ],
+      "hint": "Match each expression to its meaning for the trip.",
+      "explain": "These expressions come up when fixing a missed connection."
+    },
+    {
+      "id": "s10",
+      "type": "speak",
+      "target": "Buongiorno, ho perso la coincidenza. Potrebbe mettermi in lista d'attesa o riprenotarmi sul volo successivo?",
+      "pt": "Good morning, I missed my connection. Could you put me on the waiting list or rebook me on the next flight?",
+      "hint": "State the problem and offer both options with “potrebbe”.",
+      "explain": "You explain the problem and ask for an alternative politely."
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Fixing a missed connection",
+      "body": "State the problem (“Ho perso la coincidenza”), explain the reason (“perché il primo volo è partito in ritardo”), and ask for an alternative (“Ci sarebbe un'alternativa?”). Then choose: “Potrebbe riprenotarmi sul volo delle otto?” or “Può mettermi in lista d'attesa?”."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Sounds of a connection",
+      "body": "Repeat “ho perso la coincidenza”, “posto corridoio”, and “bagaglio a mano”. In “coincidenza” the stress is on “DEN”; in “bagaglio” “gli” sounds like the “lli” in “million”; in “corridoio” the stress falls on “DO” and the two r's are long."
+    }
+  ]
+}

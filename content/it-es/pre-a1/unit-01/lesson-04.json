@@ -1,0 +1,275 @@
+{
+  "id": "it-es-pre-a1-u01-l04",
+  "unitId": "it-es-pre-a1-u01",
+  "order": 4,
+  "title": "Repaso: conociendo a alguien",
+  "goal": "Saludar, presentarte y despedirte en una sola conversación.",
+  "minutes": 5,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "it-es-pre-a1-u01-l04-buongiorno",
+      "target": "buongiorno",
+      "pt": "buenos días; buenas tardes (saludo)",
+      "example": "Buongiorno, Marta!",
+      "examplePt": "¡Buenos días, Marta!"
+    },
+    {
+      "id": "it-es-pre-a1-u01-l04-ci-vediamo",
+      "target": "ci vediamo",
+      "pt": "hasta luego; nos vemos",
+      "example": "Ciao! Ci vediamo!",
+      "examplePt": "¡Chao! ¡Hasta luego!"
+    },
+    {
+      "id": "it-es-pre-a1-u01-l04-mi-chiamo",
+      "target": "mi chiamo",
+      "pt": "me llamo; mi nombre es",
+      "example": "Ciao, mi chiamo Rita.",
+      "examplePt": "Hola, me llamo Rita."
+    },
+    {
+      "id": "it-es-pre-a1-u01-l04-piacere",
+      "target": "piacere",
+      "pt": "mucho gusto (al presentarse)",
+      "example": "Piacere, Nina!",
+      "examplePt": "¡Mucho gusto, Nina!"
+    },
+    {
+      "id": "it-es-pre-a1-u01-l04-come-stai",
+      "target": "come stai?",
+      "pt": "¿cómo estás?",
+      "example": "Ciao, Bia! Come stai?",
+      "examplePt": "¡Hola, Bia! ¿Cómo estás?"
+    },
+    {
+      "id": "it-es-pre-a1-u01-l04-grazie",
+      "target": "grazie",
+      "pt": "gracias",
+      "example": "Grazie, Leo!",
+      "examplePt": "¡Gracias, Leo!"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Clara",
+          "target": "Buongiorno! Come stai?",
+          "pt": "¡Buenos días! ¿Cómo estás?"
+        },
+        {
+          "speaker": "Davi",
+          "target": "Bene, grazie. Mi chiamo Davi. E tu?",
+          "pt": "Bien, gracias. Me llamo Davi. ¿Y tú?"
+        },
+        {
+          "speaker": "Clara",
+          "target": "Mi chiamo Clara. Piacere!",
+          "pt": "Me llamo Clara. ¡Mucho gusto!"
+        },
+        {
+          "speaker": "Davi",
+          "target": "Piacere, Clara. Ci vediamo!",
+          "pt": "Mucho gusto, Clara. ¡Hasta luego!"
+        },
+        {
+          "speaker": "Clara",
+          "target": "Ciao!",
+          "pt": "¡Chao!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "choose",
+      "prompt": "Son las 9 de la mañana en la recepción de un curso. ¿Cómo empiezas la conversación?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Buongiorno!"
+        },
+        {
+          "id": "b",
+          "text": "Buonanotte!"
+        },
+        {
+          "id": "c",
+          "text": "Ci vediamo!"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Piensa en el saludo que va con la hora.",
+      "explain": "Por la mañana, al llegar, di “buongiorno”. Las otras dos son despedidas."
+    },
+    {
+      "id": "s03",
+      "type": "listen",
+      "target": "Come stai?",
+      "prompt": "¿Qué te preguntaron?",
+      "options": [
+        {
+          "id": "a",
+          "text": "¿Cómo te llamas?"
+        },
+        {
+          "id": "b",
+          "text": "¿Y tú?"
+        },
+        {
+          "id": "c",
+          "text": "¿Cómo estás?"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Fíjate en la primera palabra.",
+      "explain": "“Come stai?” es la pregunta de “¿Qué tal?”."
+    },
+    {
+      "id": "s04",
+      "type": "order",
+      "pt": "¿Cómo te llamas?",
+      "tokens": [
+        "ti",
+        "chiami",
+        "come"
+      ],
+      "answers": [
+        [
+          "come",
+          "ti",
+          "chiami"
+        ]
+      ],
+      "hint": "Piensa en cómo empiezan las preguntas en italiano.",
+      "explain": "El orden es “come”, después “ti” y “chiami”."
+    },
+    {
+      "id": "s05",
+      "type": "choose",
+      "prompt": "Alguien dice “Mi chiamo Sara.” ¿Qué respondes?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Così così."
+        },
+        {
+          "id": "b",
+          "text": "Piacere, Sara."
+        },
+        {
+          "id": "c",
+          "text": "Buonanotte, Sara."
+        }
+      ],
+      "answerId": "b",
+      "hint": "La persona acaba de presentarse.",
+      "explain": "Después de una presentación, “piacere” es la respuesta natural."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "“Come stai?” es un saludo",
+      "body": "En Italia, muchas veces “come stai?” es solo una forma de decir hola. Basta una respuesta corta: “Bene, grazie. E tu?”. Y “buongiorno” vale hasta el final de la tarde, cuando da paso a “buonasera”."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "falso-cognato",
+      "title": "Cognados que engañan",
+      "body": "Algunas palabras italianas se parecen al español, pero no son iguales: “camera” es habitación, “burro” es mantequilla, “guardare” es mirar y “salire” es subir. Y “subire” es sufrir o soportar. El español ayuda, pero también juega malas pasadas."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "Estoy cansado. ¿Y tú?",
+      "accepted": [
+        "Sono stanco. E tu?",
+        "Sono stanca. E tu?",
+        "Io sono stanco. E tu?",
+        "Io sono stanca. E tu?",
+        "Sono stanco. Tu?",
+        "Sono stanca. Tu?"
+      ],
+      "hint": "Recuerda que el adjetivo acompaña a quien habla: stanco o stanca.",
+      "explain": "“Sono stanco” (hombre) o “sono stanca” (mujer) dice cómo estás, y “E tu?” devuelve la pregunta."
+    },
+    {
+      "id": "s09",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Arrivederci!",
+          "pt": "¡Hasta luego!"
+        },
+        {
+          "target": "Grazie mille!",
+          "pt": "¡Muchas gracias!"
+        },
+        {
+          "target": "Sto benissimo!",
+          "pt": "¡Estoy muy bien!"
+        },
+        {
+          "target": "E tu?",
+          "pt": "¿Y tú?"
+        }
+      ],
+      "hint": "Busca primero la despedida y el agradecimiento.",
+      "explain": "“Arrivederci” cierra la conversación, “grazie mille” agradece y “E tu?” devuelve la pregunta."
+    },
+    {
+      "id": "s10",
+      "type": "listen",
+      "target": "Ciao! Mi chiamo Tom.",
+      "prompt": "¿Qué escuchaste?",
+      "options": [
+        {
+          "id": "a",
+          "text": "¡Hola! Me llamo Tom."
+        },
+        {
+          "id": "b",
+          "text": "¡Chao, Tom!"
+        },
+        {
+          "id": "c",
+          "text": "Mucho gusto en conocerte, Tom."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Escucha el principio y el final de la frase.",
+      "explain": "“Ciao” es hola y “mi chiamo” es “me llamo”."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "¡Chao! ¡Hasta luego!",
+      "accepted": [
+        "Ciao! Ci vediamo!",
+        "Ci vediamo! Ciao!",
+        "Ciao! A presto!",
+        "A presto! Ciao!",
+        "Ci vediamo! A presto!",
+        "A presto! Ci vediamo!",
+        "Ciao ciao! Ci vediamo!",
+        "Ci vediamo! Ciao ciao!",
+        "Ciao ciao! A presto!",
+        "A presto! Ciao ciao!"
+      ],
+      "hint": "Son dos despedidas, una después de la otra.",
+      "explain": "“Ciao” es chao, “ci vediamo” es hasta luego y “a presto” es hasta pronto."
+    },
+    {
+      "id": "s12",
+      "type": "speak",
+      "target": "Buongiorno! Mi chiamo Clara. Piacere!",
+      "pt": "¡Buenos días! Me llamo Clara. ¡Mucho gusto!",
+      "hint": "Haz que el ch de “chiamo” suene como “qu” y el gi de “buongiorno” como un “dy” suave.",
+      "explain": "Con tres frases ya haces una presentación completa."
+    }
+  ]
+}

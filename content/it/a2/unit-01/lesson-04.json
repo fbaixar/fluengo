@@ -1,0 +1,333 @@
+{
+  "id": "it-a2-u01-l04",
+  "unitId": "it-a2-u01",
+  "order": 4,
+  "title": "Revisão: o recado de domingo",
+  "goal": "Extrair data, motivo e novo horário de um recado e combinar a mudança, revendo encontro e reagendamento.",
+  "minutes": 7,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "it-a2-u01-l01-messaggio-vocale",
+      "target": "messaggio vocale",
+      "pt": "mensagem de voz, recado na secretária eletrônica",
+      "example": "Ho un messaggio vocale di mia sorella.",
+      "examplePt": "Tenho uma mensagem de voz da minha irmã."
+    },
+    {
+      "id": "it-a2-u01-l01-cambio-di-programma",
+      "target": "cambio di programma",
+      "pt": "mudança de planos",
+      "example": "C'è un cambio di programma per sabato.",
+      "examplePt": "Tem uma mudança de planos para sábado."
+    },
+    {
+      "id": "it-a2-u01-l01-non-posso-venire",
+      "target": "non posso venire",
+      "pt": "não vou conseguir ir, não posso ir",
+      "example": "Mi dispiace, ma non posso venire a cena.",
+      "examplePt": "Desculpe, mas não vou conseguir ir ao jantar."
+    },
+    {
+      "id": "it-a2-u01-l01-nuovo-orario",
+      "target": "nuovo orario",
+      "pt": "novo horário",
+      "example": "Qual è il nuovo orario? È sette e mezza.",
+      "examplePt": "Qual é o novo horário? É sete e meia."
+    },
+    {
+      "id": "it-a2-u01-l01-malato",
+      "target": "malato",
+      "pt": "doente",
+      "example": "Mio figlio è malato, quindi non posso venire.",
+      "examplePt": "Meu filho está doente, então não posso ir."
+    },
+    {
+      "id": "it-a2-u01-l02-perche",
+      "target": "perché",
+      "pt": "porque, por quê",
+      "example": "Non vengo perché devo lavorare.",
+      "examplePt": "Não vou porque tenho que trabalhar."
+    },
+    {
+      "id": "it-a2-u01-l02-fammi-sapere",
+      "target": "fammi sapere",
+      "pt": "me avise",
+      "example": "Per favore, fammi sapere entro venerdì.",
+      "examplePt": "Por favor, me avise até sexta."
+    },
+    {
+      "id": "it-a2-u01-l03-ti-va-bene",
+      "target": "ti va bene?",
+      "pt": "fica bom para você?",
+      "example": "Domenica alle sette. Ti va bene?",
+      "examplePt": "Domingo às sete. Fica bom para você?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Marta",
+          "target": "Hai ascoltato il messaggio vocale di Paolo?",
+          "pt": "Você ouviu a mensagem de voz do Paulo?"
+        },
+        {
+          "speaker": "Ivo",
+          "target": "Sì. C'è un cambio di programma. Sabato non può venire perché sua figlia è malata.",
+          "pt": "Sim. Tem uma mudança de planos. Ele não vai conseguir ir no sábado porque a filha dele está doente."
+        },
+        {
+          "speaker": "Marta",
+          "target": "Quindi la cena è spostata a domenica?",
+          "pt": "Então o jantar foi remarcado para domingo?"
+        },
+        {
+          "speaker": "Ivo",
+          "target": "Sì. Il nuovo orario è sette e mezza, al bar.",
+          "pt": "Sim. O novo horário é sete e meia, no bar."
+        },
+        {
+          "speaker": "Marta",
+          "target": "Ti va bene?",
+          "pt": "Isso fica bom para você?"
+        },
+        {
+          "speaker": "Ivo",
+          "target": "Sì, domenica per me va bene. Scrivo a Paolo per confermare.",
+          "pt": "Sim, domingo fica bom para mim. Vou escrever para o Paulo para confirmar."
+        },
+        {
+          "speaker": "Marta",
+          "target": "Perfetto. Anch'io rispondo entro venerdì.",
+          "pt": "Ótimo. Eu também respondo até sexta."
+        },
+        {
+          "speaker": "Ivo",
+          "target": "Va bene. A domenica!",
+          "pt": "Tudo bem. Até domingo!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Ciao, sono Paolo. Mi dispiace, ma sabato non posso venire perché mia figlia è malata. La cena è spostata a domenica alle sette e mezza. Fammi sapere entro venerdì.",
+      "prompt": "Por que e para quando o jantar foi remarcado?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Porque ele tem que trabalhar; para domingo às oito e meia."
+        },
+        {
+          "id": "b",
+          "text": "Porque a filha dele está doente; para domingo às sete e meia."
+        },
+        {
+          "id": "c",
+          "text": "Porque a filha dele está doente; para sábado às sete e meia."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Ouça o motivo com «malata» e o dia com a hora no fim.",
+      "explain": "«Mia figlia è malata» é o motivo; «domenica alle sette e mezza» é o novo horário."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Você recebeu um recado: «È saltato fuori un imprevisto. Possiamo spostare la cena a lunedì?» O que a pessoa quer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Remarcar o jantar para segunda."
+        },
+        {
+          "id": "b",
+          "text": "Cancelar o jantar."
+        },
+        {
+          "id": "c",
+          "text": "Pedir um jantar diferente."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Lembre «spostare a» e o dia.",
+      "explain": "«Spostare la cena a lunedì» é mudar o jantar para segunda."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Complete o recado: «Sabato non posso venire ___ mio figlio è malato.»",
+      "options": [
+        {
+          "id": "a",
+          "text": "quindi"
+        },
+        {
+          "id": "b",
+          "text": "ma"
+        },
+        {
+          "id": "c",
+          "text": "perché"
+        }
+      ],
+      "answerId": "c",
+      "hint": "A segunda parte explica o motivo.",
+      "explain": "«Perché» introduz o motivo."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "O jantar foi remarcado para domingo às sete e meia.",
+      "tokens": [
+        "spostata",
+        "cena",
+        "sette",
+        "domenica",
+        "la",
+        "a",
+        "e",
+        "alle",
+        "è",
+        "mezza"
+      ],
+      "answers": [
+        [
+          "la",
+          "cena",
+          "è",
+          "spostata",
+          "a",
+          "domenica",
+          "alle",
+          "sette",
+          "e",
+          "mezza"
+        ]
+      ],
+      "hint": "Use «è spostata a» + dia + «alle» + hora.",
+      "explain": "A ordem é «La cena è spostata a domenica» + «alle sette e mezza»."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "Por favor, me avise até sexta.",
+      "tokens": [
+        "sapere",
+        "venerdì",
+        "fammi",
+        "entro",
+        "per",
+        "favore"
+      ],
+      "answers": [
+        [
+          "per",
+          "favore",
+          "fammi",
+          "sapere",
+          "entro",
+          "venerdì"
+        ],
+        [
+          "fammi",
+          "sapere",
+          "entro",
+          "venerdì",
+          "per",
+          "favore"
+        ]
+      ],
+      "hint": "Comece com «per favore» ou deixe para o fim.",
+      "explain": "A ordem é «Per favore, fammi sapere entro venerdì»."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Sinto muito, mas não vou conseguir ir.",
+      "accepted": [
+        "Mi dispiace, ma non posso venire.",
+        "Mi dispiace, ma non posso andare.",
+        "Scusa, ma non posso venire.",
+        "Scusa, ma non posso andare.",
+        "Mi dispiace, ma non riesco a venire.",
+        "Mi dispiace, ma non riesco ad andare.",
+        "Scusa, ma non riesco a venire.",
+        "Scusa, ma non riesco ad andare.",
+        "Mi dispiace, ma non potrò venire.",
+        "Mi dispiace, ma non potrò andare.",
+        "Scusa, ma non potrò venire.",
+        "Scusa, ma non potrò andare.",
+        "Mi dispiace, ma non ce la faccio a venire.",
+        "Mi dispiace, ma non ce la faccio ad andare.",
+        "Purtroppo non posso venire.",
+        "Purtroppo non posso andare."
+      ],
+      "hint": "Use «mi dispiace, ma» e «non posso venire».",
+      "explain": "«Mi dispiace, ma non posso venire» avisa a mudança com gentileza."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "Qual é o novo horário?",
+      "accepted": [
+        "Qual è il nuovo orario?"
+      ],
+      "hint": "Pergunte com «qual è il nuovo orario».",
+      "explain": "«Qual è il nuovo orario?» pergunta o horário novo. «Qual è» não tem apóstrofo."
+    },
+    {
+      "id": "s09",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "messaggio vocale",
+          "pt": "mensagem de voz"
+        },
+        {
+          "target": "cambio di programma",
+          "pt": "mudança de planos"
+        },
+        {
+          "target": "malato",
+          "pt": "doente"
+        },
+        {
+          "target": "spostata",
+          "pt": "remarcada"
+        },
+        {
+          "target": "fammi sapere",
+          "pt": "me avise"
+        }
+      ],
+      "hint": "Ligue cada expressão ao sentido no recado.",
+      "explain": "Essas expressões aparecem ao avisar uma mudança de planos."
+    },
+    {
+      "id": "s10",
+      "type": "speak",
+      "target": "Mi dispiace, ma non posso venire perché mio figlio è malato. Il nuovo orario è domenica alle sette e mezza.",
+      "pt": "Desculpe, mas não vou conseguir ir porque meu filho está doente. O novo horário é domingo às sete e meia.",
+      "hint": "Ligue motivo e consequência com calma e dê força aos horários.",
+      "explain": "Você explica o motivo e confirma o novo horário."
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Um recado completo",
+      "body": "Um recado de mudança tem quatro partes: o motivo («Mio figlio è malato»), o aviso («Non posso venire»), o novo horário («La cena è spostata a domenica alle sette e mezza») e o pedido («Fammi sapere entro venerdì»)."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "O bar italiano",
+      "body": "Na Itália, o «bar» é a cafeteria do dia a dia: café da manhã em pé no balcão, um cornetto e conversa rápida. Para encontros à noite também se diz «ci vediamo al bar». O jantar é mais tarde que no Brasil, muitas vezes depois das oito."
+    }
+  ]
+}

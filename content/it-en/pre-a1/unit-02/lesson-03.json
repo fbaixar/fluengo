@@ -1,0 +1,218 @@
+{
+  "id": "it-en-pre-a1-u02-l03",
+  "unitId": "it-en-pre-a1-u02",
+  "order": 3,
+  "title": "Yes or no",
+  "goal": "Ask and answer questions about yourself.",
+  "minutes": 5,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "it-en-pre-a1-u02-l03-si",
+      "target": "Sì",
+      "pt": "yes",
+      "example": "Sì, sono.",
+      "examplePt": "Yes, I am."
+    },
+    {
+      "id": "it-en-pre-a1-u02-l03-no",
+      "target": "No",
+      "pt": "no (as an answer)",
+      "example": "No, non sono.",
+      "examplePt": "No, I'm not."
+    },
+    {
+      "id": "it-en-pre-a1-u02-l03-sei",
+      "target": "Sei…?",
+      "pt": "are you…?",
+      "example": "Sei studente?",
+      "examplePt": "Are you a student?"
+    },
+    {
+      "id": "it-en-pre-a1-u02-l03-non-sono",
+      "target": "Non sono",
+      "pt": "I'm not",
+      "example": "Non sono autista.",
+      "examplePt": "I'm not a driver."
+    },
+    {
+      "id": "it-en-pre-a1-u02-l03-sposato",
+      "target": "sposato",
+      "pt": "married",
+      "example": "Sono sposato.",
+      "examplePt": "I'm married."
+    },
+    {
+      "id": "it-en-pre-a1-u02-l03-single",
+      "target": "single",
+      "pt": "single",
+      "example": "Sono single.",
+      "examplePt": "I'm single."
+    },
+    {
+      "id": "it-en-pre-a1-u02-l03-nuovo",
+      "target": "nuovo",
+      "pt": "new",
+      "example": "Sono nuovo qui.",
+      "examplePt": "I'm new here."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Sei studente?",
+      "pt": "Are you a student?",
+      "note": "The verb comes first and the profession takes no article: “Sei studente?”, not “sei uno studente”."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Sì, sono.",
+      "pt": "Yes, I am.",
+      "note": "The accent on “sì” is required: without it, “si” has another meaning."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "No, non sono.",
+      "pt": "No, I'm not."
+    },
+    {
+      "id": "s04",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Short answer",
+      "body": "Answer with just the verb: “Sei sposato?” — “Sì, sono.” / “No, non sono.” The “non” always comes before the verb: “Non sono insegnante.”"
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Sono sposato.",
+      "pt": "I'm married.",
+      "note": "Feminine: “sposata”."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Sono single.",
+      "pt": "I'm single.",
+      "note": "“Single” doesn't change for gender and is very common in conversation. “Celibe” and “nubile” are more formal."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "Sono nuovo qui.",
+      "pt": "I'm new here.",
+      "note": "Feminine: “nuova”."
+    },
+    {
+      "id": "s08",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Personal questions",
+      "body": "In Italy, asking whether someone is married is common among acquaintances. With people you don't know yet, use the formal form: “Di dov'è?” and “È sposato?” (or “È sposata?”). With colleagues and friends, use “tu”."
+    },
+    {
+      "id": "s09",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Vera",
+          "target": "Ciao! Sei nuovo qui?",
+          "pt": "Hi! Are you new here?"
+        },
+        {
+          "speaker": "Hugo",
+          "target": "Sì, sono. Sono ingegnere.",
+          "pt": "Yes, I am. I'm an engineer."
+        },
+        {
+          "speaker": "Vera",
+          "target": "Sei sposato?",
+          "pt": "Are you married?"
+        },
+        {
+          "speaker": "Hugo",
+          "target": "No, non sono. Sono single.",
+          "pt": "No, I'm not. I'm single."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "type": "listen",
+      "target": "Sei sposato?",
+      "prompt": "What did they ask?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Are you single?"
+        },
+        {
+          "id": "b",
+          "text": "Are you married?"
+        },
+        {
+          "id": "c",
+          "text": "Are you new here?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "The word that matters is the last one.",
+      "explain": "“Sposato” means married (male); “sposata” means married (female)."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "Someone asks “Sei studente?” and you are a student. Which short answer is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No, non sono."
+        },
+        {
+          "id": "b",
+          "text": "Sì, non sono."
+        },
+        {
+          "id": "c",
+          "text": "Sì, sono."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Check both parts: yes or no, and the verb form.",
+      "explain": "The positive short answer is “Sì, sono”, without repeating the profession."
+    },
+    {
+      "id": "s12",
+      "type": "order",
+      "pt": "I'm not a teacher.",
+      "tokens": ["insegnante", "sono", "Non"],
+      "answers": [["Non", "sono", "insegnante"]],
+      "hint": "Start with the word that makes it negative.",
+      "explain": "“Non” opens the sentence, before “sono”; the profession takes no article."
+    },
+    {
+      "id": "s13",
+      "type": "type",
+      "pt": "Are you single?",
+      "accepted": [
+        "Sei single?",
+        "Sei celibe?",
+        "Sei scapolo?",
+        "Sei nubile?"
+      ],
+      "hint": "Use the invariant word the lesson teaches for “single”.",
+      "explain": "“Single” works for both genders; “celibe” and “nubile” are more formal."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "No, non sono sposato.",
+      "pt": "No, I'm not married.",
+      "hint": "Say “no” and then “non”: the two sounds are different.",
+      "explain": "“No” answers the question and “non sono sposato” negates it."
+    }
+  ]
+}

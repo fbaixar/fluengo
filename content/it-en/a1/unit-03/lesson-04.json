@@ -1,0 +1,357 @@
+{
+  "id": "it-en-a1-u03-l04",
+  "unitId": "it-en-a1-u03",
+  "order": 4,
+  "title": "Review: lunch with a colleague",
+  "goal": "Talk about what you like, order, and pay for lunch.",
+  "minutes": 5,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "it-en-a1-u03-l01-posso-avere",
+      "target": "posso avere…?",
+      "pt": "can I have…?",
+      "example": "Posso avere un'acqua, per favore?",
+      "examplePt": "Can I have a water, please?"
+    },
+    {
+      "id": "it-en-a1-u03-l01-acqua",
+      "target": "acqua",
+      "pt": "water",
+      "example": "Posso avere un'acqua?",
+      "examplePt": "Can I have a water?"
+    },
+    {
+      "id": "it-en-a1-u03-l02-pollo",
+      "target": "pollo",
+      "pt": "chicken",
+      "example": "Mi piace il pollo.",
+      "examplePt": "I like chicken."
+    },
+    {
+      "id": "it-en-a1-u03-l02-non-mi-piace",
+      "target": "non mi piace",
+      "pt": "I don't like",
+      "example": "Non mi piace il pesce.",
+      "examplePt": "I don't like fish."
+    },
+    {
+      "id": "it-en-a1-u03-l01-vorrei",
+      "target": "vorrei",
+      "pt": "I'd like (polite request)",
+      "example": "Vorrei un cappuccino.",
+      "examplePt": "I'd like a cappuccino."
+    },
+    {
+      "id": "it-en-a1-u03-l02-mi-piace",
+      "target": "mi piace",
+      "pt": "I like",
+      "example": "Mi piace l'insalata.",
+      "examplePt": "I like salad."
+    },
+    {
+      "id": "it-en-a1-u03-l03-il-conto",
+      "target": "il conto",
+      "pt": "the check (at a restaurant)",
+      "example": "Il conto, per favore.",
+      "examplePt": "The check, please."
+    },
+    {
+      "id": "it-en-a1-u03-l03-con-la-carta",
+      "target": "con la carta",
+      "pt": "by card",
+      "example": "Con la carta, grazie.",
+      "examplePt": "By card, thanks."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Rui",
+          "target": "Ti piace il pesce, Kate?",
+          "pt": "Do you like fish, Kate?"
+        },
+        {
+          "speaker": "Kate",
+          "target": "No, non mi piace. Mi piace il pollo.",
+          "pt": "No, I don't. I like chicken."
+        },
+        {
+          "speaker": "Waiter",
+          "target": "Buongiorno! Desiderate il menù?",
+          "pt": "Good morning! Would you like the menu?"
+        },
+        {
+          "speaker": "Rui",
+          "target": "No, grazie. Vorrei il pesce e un'acqua, per favore.",
+          "pt": "No, thanks. I'd like the fish and a water, please."
+        },
+        {
+          "speaker": "Kate",
+          "target": "Posso avere il pollo e un succo, per favore?",
+          "pt": "Can I have the chicken and a juice, please?"
+        },
+        {
+          "speaker": "Waiter",
+          "target": "Certo!",
+          "pt": "Of course!"
+        },
+        {
+          "speaker": "Rui",
+          "target": "Il conto, per favore.",
+          "pt": "The check, please."
+        },
+        {
+          "speaker": "Waiter",
+          "target": "In contanti o con la carta?",
+          "pt": "In cash or by card?"
+        },
+        {
+          "speaker": "Kate",
+          "target": "Con la carta, grazie.",
+          "pt": "By card, thanks."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Vorrei il pesce e un'acqua, per favore.",
+      "prompt": "What did Rui order?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The fish and a water."
+        },
+        {
+          "id": "b",
+          "text": "The chicken and a juice."
+        },
+        {
+          "id": "c",
+          "text": "The fish and a juice."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen for the two things after “vorrei”, joined by “e”.",
+      "explain": "“Pesce” is fish and “acqua” is water; chicken is “pollo” and juice is “succo”."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "The waiter asks “Desidera un caffè?”, and you want one. What do you answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No, grazie."
+        },
+        {
+          "id": "b",
+          "text": "Non mi piace."
+        },
+        {
+          "id": "c",
+          "text": "Sì, grazie."
+        }
+      ],
+      "answerId": "c",
+      "hint": "It's an offer, and you're going to accept it.",
+      "explain": "“Sì, grazie” accepts the offer politely. “No, grazie” declines, and “non mi piace” talks about what you like."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Your colleague wants to know what you like. You're not ordering anything, just talking about it. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Prendo il riso e i fagioli."
+        },
+        {
+          "id": "b",
+          "text": "Mi piace il riso e mi piacciono i fagioli."
+        },
+        {
+          "id": "c",
+          "text": "Qualcos'altro?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "One sentence orders, one talks about what you like, and one asks whether anything else is needed.",
+      "explain": "“Mi piace” and “mi piacciono” talk about what you like in general."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "I'd like the chicken and the salad, please.",
+      "tokens": [
+        "l'insalata",
+        "il",
+        "vorrei",
+        "per",
+        "pollo",
+        "favore",
+        "e"
+      ],
+      "answers": [
+        [
+          "vorrei",
+          "il",
+          "pollo",
+          "e",
+          "l'insalata",
+          "per",
+          "favore"
+        ],
+        [
+          "vorrei",
+          "l'insalata",
+          "e",
+          "il",
+          "pollo",
+          "per",
+          "favore"
+        ],
+        [
+          "per",
+          "favore",
+          "vorrei",
+          "il",
+          "pollo",
+          "e",
+          "l'insalata"
+        ],
+        [
+          "per",
+          "favore",
+          "vorrei",
+          "l'insalata",
+          "e",
+          "il",
+          "pollo"
+        ]
+      ],
+      "hint": "Start with “vorrei” and pair each food with its article.",
+      "explain": "“Il pollo” is masculine and “l'insalata” is feminine; the article comes right with the food in the order."
+    },
+    {
+      "id": "s06",
+      "type": "type",
+      "pt": "Can I have the check, please?",
+      "accepted": [
+        "Posso avere il conto, per favore?",
+        "Per favore, posso avere il conto?",
+        "Mi porta il conto, per favore?",
+        "Per favore, mi porta il conto?",
+        "Mi può portare il conto, per favore?",
+        "Per favore, mi può portare il conto?",
+        "Il conto, per favore.",
+        "Per favore, il conto.",
+        "Vorrei il conto, per favore.",
+        "Per favore, vorrei il conto.",
+        "Mi dà il conto, per favore?",
+        "Per favore, mi dà il conto?"
+      ],
+      "hint": "Remember the masculine article of “conto” and use a polite request.",
+      "explain": "“Il conto” is the check. With “posso avere” and “per favore”, the request is polite."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Liking or ordering?",
+      "body": "“Mi piace il pesce” says that you like fish. “Vorrei il pesce” or “prendo il pesce” orders the fish right now. When in doubt, “vorrei” is always polite."
+    },
+    {
+      "id": "s08",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Sounds to review",
+      "body": "Review the trickiest sounds: “cappuccino” has double p and c; “gnocchi” has “gn” as in “canyon” and “cchi” like “key”; “fagioli” has a “j” sound, as in “jam”; “gli” sounds like the “lli” in “million”."
+    },
+    {
+      "id": "s09",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "mi piace",
+          "pt": "I like"
+        },
+        {
+          "target": "non mi piace",
+          "pt": "I don't like"
+        },
+        {
+          "target": "vorrei",
+          "pt": "I'd like"
+        },
+        {
+          "target": "prendo",
+          "pt": "I'll have"
+        },
+        {
+          "target": "il conto",
+          "pt": "the check"
+        }
+      ],
+      "hint": "Separate the tastes from the orders first.",
+      "explain": "“Mi piace” talks about what you like; “vorrei” and “prendo” place the order."
+    },
+    {
+      "id": "s10",
+      "type": "listen",
+      "target": "Il conto, per favore.",
+      "prompt": "What did the person ask for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The menu."
+        },
+        {
+          "id": "b",
+          "text": "The check."
+        },
+        {
+          "id": "c",
+          "text": "A coffee."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Listen for the word that comes after “il”.",
+      "explain": "“Conto” is the check; “menù” is the menu."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "The waiter asks “In contanti o con la carta?”. You only have a card. What do you answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Con la carta, grazie."
+        },
+        {
+          "id": "b",
+          "text": "In contanti, grazie."
+        },
+        {
+          "id": "c",
+          "text": "No, grazie."
+        }
+      ],
+      "answerId": "a",
+      "hint": "They want to know how you'll pay.",
+      "explain": "“Con la carta” is by card; “in contanti” is in cash."
+    },
+    {
+      "id": "s12",
+      "type": "speak",
+      "target": "Vorrei il pesce e l'insalata, per favore.",
+      "pt": "I'd like the fish and the salad, please.",
+      "hint": "Make the “sc” in “pesce” sound like the “sh” in “she”.",
+      "explain": "It's a complete, polite order: “vorrei”, the dish, and “per favore”."
+    }
+  ]
+}

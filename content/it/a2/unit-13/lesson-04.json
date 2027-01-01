@@ -1,0 +1,354 @@
+{
+  "id": "it-a2-u13-l04",
+  "unitId": "it-a2-u13",
+  "order": 4,
+  "title": "Revisão: a reclamação pelo aplicativo",
+  "goal": "Comunicar problemas do bairro e sugerir melhorias, revendo serviços digitais e sequência.",
+  "minutes": 7,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "it-a2-u13-l01-lampione",
+      "target": "lampione",
+      "pt": "poste de luz",
+      "example": "Il lampione all'angolo è rotto.",
+      "examplePt": "O poste de luz da esquina está quebrado."
+    },
+    {
+      "id": "it-a2-u13-l01-attraversamento-pedonale",
+      "target": "attraversamento pedonale",
+      "pt": "faixa de pedestres",
+      "example": "Non c'è un attraversamento pedonale vicino alla scuola.",
+      "examplePt": "Não tem faixa de pedestres perto da escola."
+    },
+    {
+      "id": "it-a2-u13-l01-spazzatura",
+      "target": "spazzatura",
+      "pt": "lixo",
+      "example": "C'è spazzatura sul marciapiede.",
+      "examplePt": "Tem lixo na calçada."
+    },
+    {
+      "id": "it-a2-u13-l01-marciapiede",
+      "target": "marciapiede",
+      "pt": "calçada",
+      "example": "Il marciapiede è accanto alla scuola.",
+      "examplePt": "A calçada fica ao lado da escola."
+    },
+    {
+      "id": "it-a2-u13-l01-reclamo",
+      "target": "reclamo",
+      "pt": "reclamação",
+      "example": "Voglio fare un reclamo per il lampione.",
+      "examplePt": "Quero fazer uma reclamação sobre o poste de luz."
+    },
+    {
+      "id": "it-a2-u13-l02-buca",
+      "target": "buca",
+      "pt": "buraco na rua",
+      "example": "C'è una buca grande davanti al nostro palazzo.",
+      "examplePt": "Tem um buraco grande na frente do nosso prédio."
+    },
+    {
+      "id": "it-a2-u13-l02-bidone",
+      "target": "bidone",
+      "pt": "lixeira (latão de lixo)",
+      "example": "Il bidone all'angolo è sempre pieno.",
+      "examplePt": "A lixeira da esquina está sempre cheia."
+    },
+    {
+      "id": "it-a2-u13-l03-risposta",
+      "target": "risposta",
+      "pt": "resposta",
+      "example": "Ci serve una risposta dal Comune entro venerdì.",
+      "examplePt": "Precisamos de uma resposta da prefeitura até sexta-feira."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Assistenza",
+          "target": "Buongiorno, assistenza dell'app del Comune.",
+          "pt": "Bom dia, suporte do aplicativo da prefeitura."
+        },
+        {
+          "speaker": "Ernesto",
+          "target": "Buongiorno. Voglio fare un reclamo per la mia via, ma l'app mostra un messaggio di errore quando provo a inviarlo.",
+          "pt": "Bom dia. Quero fazer uma reclamação sobre a minha rua, mas o aplicativo mostra uma mensagem de erro quando tento enviá-la."
+        },
+        {
+          "speaker": "Assistenza",
+          "target": "Mi dispiace. Prima tocca «Impostazioni» e aggiorna l'app. Poi accedi di nuovo.",
+          "pt": "Sinto muito. Primeiro toque em «Configurações» e atualize o aplicativo. Depois, entre de novo."
+        },
+        {
+          "speaker": "Ernesto",
+          "target": "Va bene. Ora l'app funziona. Voglio segnalare un lampione rotto e una buca in Via Garibaldi 45.",
+          "pt": "Tudo bem. Agora o aplicativo funciona. Quero relatar um poste de luz quebrado e um buraco na Rua Garibaldi, 45."
+        },
+        {
+          "speaker": "Assistenza",
+          "target": "Ottimo. Puoi anche caricare una foto della buca.",
+          "pt": "Ótimo. Você também pode enviar uma foto do buraco."
+        },
+        {
+          "speaker": "Ernesto",
+          "target": "Fatto. E voglio proporre un bidone all'angolo. C'è molta spazzatura sul marciapiede.",
+          "pt": "Feito. E quero propor uma lixeira na esquina. Tem muito lixo na calçada."
+        },
+        {
+          "speaker": "Assistenza",
+          "target": "Buona idea. Il numero della tua segnalazione è 3078. Il Comune invierà una risposta entro venerdì.",
+          "pt": "Boa ideia. O número da sua reclamação é 3078. A prefeitura vai enviar uma resposta até sexta-feira."
+        },
+        {
+          "speaker": "Ernesto",
+          "target": "Grazie. Lo dico anche alla mia vicina Marta.",
+          "pt": "Obrigado. Vou contar para a minha vizinha Marta também."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Prima tocca «Impostazioni» sullo schermo e aggiorna l'app. Poi accedi di nuovo e invia il tuo reclamo. Se compare un messaggio di errore, contatta l'assistenza. Il Comune invierà una risposta entro venerdì.",
+      "prompt": "Qual é a ordem correta para enviar a reclamação?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Falar com o suporte, atualizar o aplicativo, entrar de novo e enviar a reclamação."
+        },
+        {
+          "id": "b",
+          "text": "Atualizar o aplicativo, entrar de novo, enviar a reclamação e, se houver erro, falar com o suporte."
+        },
+        {
+          "id": "c",
+          "text": "Enviar a reclamação, atualizar o aplicativo e esperar até sexta."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Atenção aos conectores de ordem e à condição com «se».",
+      "explain": "A sequência é «prima» atualizar, «poi» entrar e enviar, e «se» houver erro, falar com o suporte."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Complete: «Il lampione è ___, e c'è spazzatura sul marciapiede.»",
+      "options": [
+        {
+          "id": "a",
+          "text": "rotto"
+        },
+        {
+          "id": "b",
+          "text": "trafficato"
+        },
+        {
+          "id": "c",
+          "text": "programmato"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Qual palavra descreve algo que não funciona?",
+      "explain": "«Rotto» é quebrado; «trafficato» é movimentado e «programmato» é agendado."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Qual é a forma mais educada de sugerir uma melhoria à prefeitura?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Devi aggiungere un bidone adesso."
+        },
+        {
+          "id": "b",
+          "text": "Proponiamo un semaforo vicino alla scuola."
+        },
+        {
+          "id": "c",
+          "text": "Il marciapiede è un bidone."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Procure a frase que propõe uma melhoria sem ordem.",
+      "explain": "«Proponiamo...» propõe uma melhoria com gentileza; «devi» é uma ordem."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Tem lixo na calçada e o poste de luz está quebrado.",
+      "tokens": [
+        "è",
+        "marciapiede",
+        "rotto",
+        "c'è",
+        "il",
+        "spazzatura",
+        "e",
+        "lampione",
+        "sul"
+      ],
+      "answers": [
+        [
+          "c'è",
+          "spazzatura",
+          "sul",
+          "marciapiede",
+          "e",
+          "il",
+          "lampione",
+          "è",
+          "rotto"
+        ],
+        [
+          "il",
+          "lampione",
+          "è",
+          "rotto",
+          "e",
+          "c'è",
+          "spazzatura",
+          "sul",
+          "marciapiede"
+        ]
+      ],
+      "hint": "Comece com «c'è» para o lixo e depois fale do poste.",
+      "explain": "A ordem é «C'è spazzatura sul marciapiede e il lampione è rotto»."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "Quero fazer uma reclamação sobre o barulho.",
+      "tokens": [
+        "reclamo",
+        "il",
+        "voglio",
+        "rumore",
+        "fare",
+        "per",
+        "un"
+      ],
+      "answers": [
+        [
+          "voglio",
+          "fare",
+          "un",
+          "reclamo",
+          "per",
+          "il",
+          "rumore"
+        ]
+      ],
+      "hint": "Use «voglio fare un reclamo per» e complete com o barulho.",
+      "explain": "A ordem é «Voglio fare un reclamo per il rumore»."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "O aplicativo mostra uma mensagem de erro quando eu tento enviá-la.",
+      "accepted": [
+        "L'app mostra un messaggio di errore quando provo a inviarlo.",
+        "Quando provo a inviarlo, l'app mostra un messaggio di errore.",
+        "L'app mostra un messaggio di errore quando cerco di inviarlo.",
+        "Quando cerco di inviarlo, l'app mostra un messaggio di errore.",
+        "L'app mostra un messaggio di errore quando provo a mandarlo.",
+        "Quando provo a mandarlo, l'app mostra un messaggio di errore."
+      ],
+      "hint": "Diga o que aparece na tela e o momento com «quando»; não deixe «inviare» sem objeto.",
+      "explain": "«Un messaggio di errore» é o que aparece; «quando provo a inviarlo» diz quando, com «lo» retomando a reclamação."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "Eu proponho uma lixeira nova na esquina.",
+      "accepted": [
+        "Propongo un bidone nuovo all'angolo.",
+        "Propongo un nuovo bidone all'angolo.",
+        "Io propongo un bidone nuovo all'angolo.",
+        "Propongo di mettere un bidone nuovo all'angolo.",
+        "Propongo di mettere un nuovo bidone all'angolo.",
+        "Propongo un cestino nuovo all'angolo.",
+        "Propongo di mettere un cestino nuovo all'angolo."
+      ],
+      "hint": "Apresente sua ideia para a esquina.",
+      "explain": "«Propongo un bidone nuovo all'angolo» apresenta a sugestão."
+    },
+    {
+      "id": "s09",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "lampione",
+          "pt": "poste de luz"
+        },
+        {
+          "target": "attraversamento pedonale",
+          "pt": "faixa de pedestres"
+        },
+        {
+          "target": "marciapiede",
+          "pt": "calçada"
+        },
+        {
+          "target": "reclamo",
+          "pt": "reclamação"
+        },
+        {
+          "target": "buca",
+          "pt": "buraco na rua"
+        }
+      ],
+      "hint": "Ligue cada palavra do bairro ao sentido.",
+      "explain": "Essas palavras aparecem ao relatar problemas do bairro pelo aplicativo."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "O aplicativo não funciona e você não consegue enviar a reclamação. O que diz ao suporte?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Il reclamo mostra un messaggio di errore quando provo ad app."
+        },
+        {
+          "id": "b",
+          "text": "Propongo un messaggio di errore sul marciapiede."
+        },
+        {
+          "id": "c",
+          "text": "L'app mostra un messaggio di errore quando provo a inviare il reclamo."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Descreva quando a mensagem de erro aparece.",
+      "explain": "A frase liga a mensagem de erro ao momento de enviar a reclamação."
+    },
+    {
+      "id": "s11",
+      "type": "speak",
+      "target": "Buongiorno, voglio fare un reclamo per la mia via. C'è spazzatura sul marciapiede e il lampione è rotto. L'app mostra un messaggio di errore, quindi non riesco a inviare il reclamo. Propongo un bidone nuovo all'angolo.",
+      "pt": "Olá, quero fazer uma reclamação sobre a minha rua. Tem lixo na calçada, e o poste de luz está quebrado. O aplicativo mostra uma mensagem de erro, então não consigo enviar a reclamação. Eu proponho uma lixeira nova na esquina.",
+      "hint": "Relate os problemas, conte a falha no aplicativo e faça sua sugestão.",
+      "explain": "Você reúne o relato do bairro, a falha digital e a sugestão."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Relatar e sugerir",
+      "body": "Para relatar, use «c'è spazzatura sul marciapiede» e «il lampione è rotto». Para a falha, use «l'app mostra un messaggio di errore quando provo a inviarlo» («inviarlo» retoma o reclamo). Para sugerir, prefira «propongo...», «proponiamo...» ou «il Comune dovrebbe...»."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Sons do bairro",
+      "body": "Repita «lampione», «marciapiede», «proponiamo» e «reclamo». Em «lampione», a força cai em «PIO»: lam-PIÒ-ne. Em «marciapiede», em «PIE»: mar-cia-PIÈ-de. Em «reclamo», em «CLA»: re-CLÀ-mo. Em «proponiamo», o «pp» é duplo: prop-po-NIA-mo."
+    }
+  ]
+}

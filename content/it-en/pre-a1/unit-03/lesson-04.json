@@ -1,0 +1,301 @@
+{
+  "id": "it-en-pre-a1-u03-l04",
+  "unitId": "it-en-pre-a1-u03",
+  "order": 4,
+  "title": "Review: the sign-up form",
+  "goal": "Fill out a form by speaking.",
+  "minutes": 5,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "it-en-pre-a1-u03-l02-numero-di-telefono",
+      "target": "numero di telefono",
+      "pt": "phone number",
+      "example": "Il mio numero di telefono è cinque, sei, otto.",
+      "examplePt": "My phone number is five, six, eight."
+    },
+    {
+      "id": "it-en-pre-a1-u03-l02-qual-e-il-tuo-numero",
+      "target": "qual è il tuo numero di telefono?",
+      "pt": "what's your phone number?",
+      "example": "Qual è il tuo numero di telefono?",
+      "examplePt": "What's your phone number?"
+    },
+    {
+      "id": "it-en-pre-a1-u03-l03-quanti-anni-hai",
+      "target": "quanti anni hai?",
+      "pt": "how old are you?",
+      "example": "Ciao! Quanti anni hai?",
+      "examplePt": "Hi! How old are you?"
+    },
+    {
+      "id": "it-en-pre-a1-u03-l03-come-si-scrive",
+      "target": "come si scrive?",
+      "pt": "how do you spell it?",
+      "example": "— Mi chiamo Iara. — Come si scrive?",
+      "examplePt": "— My name is Iara. — How do you spell it?"
+    },
+    {
+      "id": "it-en-pre-a1-u03-l03-di-nuovo",
+      "target": "di nuovo",
+      "pt": "again",
+      "example": "Di nuovo, per favore.",
+      "examplePt": "Again, please."
+    },
+    {
+      "id": "it-en-pre-a1-u03-l03-per-favore",
+      "target": "per favore",
+      "pt": "please",
+      "example": "Il tuo numero di telefono, per favore.",
+      "examplePt": "Your phone number, please."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Clerk",
+          "target": "Buongiorno! Qual è il tuo nome, per favore?",
+          "pt": "Good morning! What's your name, please?"
+        },
+        {
+          "speaker": "Iris",
+          "target": "Il mio nome è Iris.",
+          "pt": "My name is Iris."
+        },
+        {
+          "speaker": "Clerk",
+          "target": "Come si scrive?",
+          "pt": "How do you spell it?"
+        },
+        {
+          "speaker": "Iris",
+          "target": "I, R, I, S.",
+          "pt": "I, R, I, S."
+        },
+        {
+          "speaker": "Clerk",
+          "target": "Quanti anni hai?",
+          "pt": "How old are you?"
+        },
+        {
+          "speaker": "Iris",
+          "target": "Ho vent'anni.",
+          "pt": "I'm twenty years old."
+        },
+        {
+          "speaker": "Clerk",
+          "target": "Qual è il tuo numero di telefono?",
+          "pt": "What's your phone number?"
+        },
+        {
+          "speaker": "Iris",
+          "target": "Il mio numero di telefono è quattro, due, otto, zero, uno, tre.",
+          "pt": "My phone number is four, two, eight, zero, one, three."
+        },
+        {
+          "speaker": "Clerk",
+          "target": "Grazie, Iris. Arrivederci!",
+          "pt": "Thank you, Iris. Goodbye!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Sette, dieci, dodici.",
+      "prompt": "Which numbers did you hear?",
+      "options": [
+        {
+          "id": "a",
+          "text": "7, 10, 20"
+        },
+        {
+          "id": "b",
+          "text": "7, 10, 12"
+        },
+        {
+          "id": "c",
+          "text": "6, 10, 12"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Listen to all three, one by one.",
+      "explain": "The sequence is “sette” (7), “dieci” (10), and “dodici” (12)."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "At the counter, the clerk needs to know your age. What does she ask?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Come stai?"
+        },
+        {
+          "id": "b",
+          "text": "Qual è il tuo numero di telefono?"
+        },
+        {
+          "id": "c",
+          "text": "Quanti anni hai?"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Think about the answer each question would get.",
+      "explain": "“Quanti anni hai?” asks for age."
+    },
+    {
+      "id": "s04",
+      "type": "order",
+      "pt": "How do you spell it?",
+      "tokens": [
+        "si",
+        "scrive",
+        "come"
+      ],
+      "answers": [
+        [
+          "come",
+          "si",
+          "scrive"
+        ]
+      ],
+      "hint": "Start with the word for “how”.",
+      "explain": "The question is “come si scrive?”, with “si” in the middle."
+    },
+    {
+      "id": "s05",
+      "type": "choose",
+      "prompt": "Someone asks “Qual è il tuo numero di telefono?”. Which answer gives the information requested?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Il mio numero di telefono è due, sei, cinque, nove."
+        },
+        {
+          "id": "b",
+          "text": "Ho vent'anni."
+        },
+        {
+          "id": "c",
+          "text": "Il mio nome è Vitor."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Look at what the question wants to know.",
+      "explain": "The question asks for the phone number. The other answers give the age and the name."
+    },
+    {
+      "id": "s06",
+      "type": "type",
+      "pt": "Again, please. What's your name?",
+      "accepted": [
+        "Di nuovo, per favore. Qual è il tuo nome?",
+        "Di nuovo, per favore. Come ti chiami?",
+        "Scusa, qual è il tuo nome di nuovo?",
+        "Scusa, come ti chiami di nuovo?",
+        "Per favore, di nuovo. Qual è il tuo nome?",
+        "Per favore, di nuovo. Come ti chiami?",
+        "Puoi ripetere, per favore? Qual è il tuo nome?",
+        "Puoi ripetere, per favore? Come ti chiami?"
+      ],
+      "hint": "You've already heard the name and want the person to repeat it.",
+      "explain": "“Di nuovo” means again and “per favore” makes the request more polite. You can include both in the question."
+    },
+    {
+      "id": "s07",
+      "type": "listen",
+      "target": "Ho undici anni.",
+      "prompt": "What age did the person say they are?",
+      "options": [
+        {
+          "id": "a",
+          "text": "I'm twelve years old."
+        },
+        {
+          "id": "b",
+          "text": "I'm twenty years old."
+        },
+        {
+          "id": "c",
+          "text": "I'm eleven years old."
+        }
+      ],
+      "answerId": "c",
+      "hint": "The word that matters is the number.",
+      "explain": "“Undici” is eleven."
+    },
+    {
+      "id": "s08",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "zero",
+          "pt": "zero"
+        },
+        {
+          "target": "tre",
+          "pt": "three"
+        },
+        {
+          "target": "otto",
+          "pt": "eight"
+        },
+        {
+          "target": "undici",
+          "pt": "eleven"
+        },
+        {
+          "target": "venti",
+          "pt": "twenty"
+        }
+      ],
+      "hint": "Start with the numbers you know by heart.",
+      "explain": "They are 0, 3, 8, 11, and 20."
+    },
+    {
+      "id": "s09",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Spelling at the counter",
+      "body": "When giving a name in Italy, it's common to be asked “Come si scrive?”. Say the letters slowly, using the Italian names: C is “chee”, G is “jee”, H is “AHK-kah”. If they don't understand, write it on paper."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "The sounds of “gli” and “gn”",
+      "body": "When “gli” appears, it sounds like the “lli” in “million”: “biglietto” (ticket). “Gn” sounds like the “ny” in “canyon”: “bagno” (bathroom). These are sounds you already have in English."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "I'm twenty years old.",
+      "tokens": [
+        "anni",
+        "ho",
+        "venti"
+      ],
+      "answers": [
+        [
+          "ho",
+          "venti",
+          "anni"
+        ]
+      ],
+      "hint": "Start with the verb “ho” and put the number before “anni”.",
+      "explain": "The order is “ho”, the number, and “anni”."
+    },
+    {
+      "id": "s12",
+      "type": "speak",
+      "target": "Il mio numero di telefono è nove, tre, cinque.",
+      "pt": "My phone number is nine, three, five.",
+      "hint": "Say the numbers one by one and be careful with “è”, with a grave accent.",
+      "explain": "Say the numbers one by one, calmly."
+    }
+  ]
+}

@@ -1,0 +1,329 @@
+{
+  "id": "it-en-a1-u08-l04",
+  "unitId": "it-en-a1-u08",
+  "order": 4,
+  "title": "Review: the wrong order",
+  "goal": "Place, check, and correct an order, reviewing food and prices.",
+  "minutes": 6,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "it-en-a1-u08-l04-da-portare-via",
+      "target": "da portare via",
+      "pt": "to go",
+      "example": "Un caffè da portare via, per favore.",
+      "examplePt": "A coffee to go, please."
+    },
+    {
+      "id": "it-en-a1-u08-l04-in-piu",
+      "target": "in più",
+      "pt": "extra, one more",
+      "example": "Un'acqua in più, per favore.",
+      "examplePt": "An extra water, please."
+    },
+    {
+      "id": "it-en-a1-u08-l04-qualcosa-da-bere",
+      "target": "qualcosa da bere?",
+      "pt": "anything to drink?",
+      "example": "Qualcosa da bere?",
+      "examplePt": "Anything to drink?"
+    },
+    {
+      "id": "it-en-a1-u08-l04-in-tutto",
+      "target": "in tutto",
+      "pt": "in total, all together",
+      "example": "Sono dodici euro in tutto.",
+      "examplePt": "It's twelve euros in total."
+    },
+    {
+      "id": "it-en-a1-u08-l04-lo-scontrino",
+      "target": "lo scontrino",
+      "pt": "the receipt",
+      "example": "Posso avere lo scontrino, per favore?",
+      "examplePt": "Can I have the receipt, please?"
+    },
+    {
+      "id": "it-en-a1-u08-l04-invece-di",
+      "target": "invece di",
+      "pt": "instead of",
+      "example": "Posso avere un tè invece del caffè?",
+      "examplePt": "Can I have a tea instead of the coffee?"
+    },
+    {
+      "id": "it-en-a1-u08-l04-subito",
+      "target": "subito",
+      "pt": "right away, right now",
+      "example": "Lo porto subito.",
+      "examplePt": "I'll bring it right away."
+    },
+    {
+      "id": "it-en-a1-u08-l04-posso-cambiare-lordine",
+      "target": "posso cambiare l'ordine?",
+      "pt": "can I change the order?",
+      "example": "Scusi, posso cambiare l'ordine?",
+      "examplePt": "Excuse me, can I change the order?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Barista",
+          "target": "Buongiorno! Cosa prende?",
+          "pt": "Good morning! What can I get you?"
+        },
+        {
+          "speaker": "Bia",
+          "target": "Buongiorno! Vorrei ordinare un panino da portare via.",
+          "pt": "Good morning! I'd like to order a sandwich to go."
+        },
+        {
+          "speaker": "Barista",
+          "target": "Qualcosa da bere?",
+          "pt": "Anything to drink?"
+        },
+        {
+          "speaker": "Bia",
+          "target": "Sì, un caffè senza zucchero, per favore. E un'acqua in più.",
+          "pt": "Yes, a coffee without sugar, please. And an extra water."
+        },
+        {
+          "speaker": "Barista",
+          "target": "Va bene. Sono dodici euro in tutto.",
+          "pt": "All right. It's twelve euros in total."
+        },
+        {
+          "speaker": "Bia",
+          "target": "Ecco venti euro. Posso avere lo scontrino?",
+          "pt": "Here's twenty euros. Can I have the receipt?"
+        },
+        {
+          "speaker": "Barista",
+          "target": "Certo. Ecco lo scontrino e il resto.",
+          "pt": "Of course. Here's the receipt and the change."
+        },
+        {
+          "speaker": "Bia",
+          "target": "Scusi, c'è un errore. Questo caffè ha lo zucchero. Ho ordinato un caffè senza zucchero.",
+          "pt": "Excuse me, there's a mistake. This coffee has sugar. I ordered a coffee without sugar."
+        },
+        {
+          "speaker": "Barista",
+          "target": "Oh, scusi! Lo porto subito.",
+          "pt": "Oh, sorry! I'll bring it right away."
+        },
+        {
+          "speaker": "Bia",
+          "target": "Grazie!",
+          "pt": "Thanks!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Ho ordinato un'insalata invece del panino.",
+      "prompt": "What does the customer want?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A sandwich instead of a salad."
+        },
+        {
+          "id": "b",
+          "text": "A salad instead of the sandwich."
+        },
+        {
+          "id": "c",
+          "text": "She doesn't want to eat anything."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Listen for which item comes after “invece del”.",
+      "explain": "“Invece del panino” says the sandwich is the item she doesn't want."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "You want a coffee to go without sugar. Which order is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Un caffè da portare via, senza zucchero, per favore."
+        },
+        {
+          "id": "b",
+          "text": "Un caffè da portare via, con lo zucchero, per favore."
+        },
+        {
+          "id": "c",
+          "text": "Un'acqua in più da portare via, per favore."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Check that it's to go and has no sugar.",
+      "explain": "“Da portare via” means to go, and “senza zucchero” means without sugar."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "The bill came to twenty euros, but the whole order cost twelve. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nessun problema. Ecco il resto."
+        },
+        {
+          "id": "b",
+          "text": "Venti euro? È economico!"
+        },
+        {
+          "id": "c",
+          "text": "Costa troppo. Secondo me c'è un errore."
+        }
+      ],
+      "answerId": "c",
+      "hint": "The amount is higher than it should be.",
+      "explain": "“Costa troppo” questions the amount, and “secondo me c'è un errore” points out the mistake."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "I'd like to order a sandwich to go.",
+      "tokens": [
+        "da",
+        "panino",
+        "vorrei",
+        "un",
+        "portare",
+        "ordinare",
+        "via"
+      ],
+      "answers": [
+        [
+          "vorrei",
+          "ordinare",
+          "un",
+          "panino",
+          "da",
+          "portare",
+          "via"
+        ]
+      ],
+      "hint": "Start with “vorrei ordinare” and say how you'll take it.",
+      "explain": "“Vorrei ordinare” opens the order, and “da portare via” says it's to go."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "What's the total?",
+      "tokens": [
+        "tutto",
+        "quanto",
+        "fa",
+        "in"
+      ],
+      "answers": [
+        [
+          "quanto",
+          "fa",
+          "in",
+          "tutto"
+        ]
+      ],
+      "hint": "Use the question with “quanto fa” and “in tutto”.",
+      "explain": "The question is “Quanto fa in tutto?”."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Can I have the receipt, please?",
+      "accepted": [
+        "Posso avere lo scontrino, per favore?",
+        "Posso avere lo scontrino?",
+        "Per favore, posso avere lo scontrino?",
+        "Potrei avere lo scontrino, per favore?",
+        "Potrei avere lo scontrino?",
+        "Mi può dare lo scontrino, per favore?",
+        "Può darmi lo scontrino, per favore?",
+        "Può farmi lo scontrino, per favore?",
+        "Mi può fare lo scontrino, per favore?",
+        "Mi dà lo scontrino, per favore?",
+        "Vorrei lo scontrino, per favore?",
+        "Vorrei lo scontrino.",
+        "Posso avere la ricevuta, per favore?",
+        "Posso avere la ricevuta?",
+        "Posso avere uno scontrino, per favore?"
+      ],
+      "hint": "Use “posso avere” and remember that “scontrino” takes the article “lo”.",
+      "explain": "“Posso avere lo scontrino?” is a polite request; “lo” appears before s + consonant."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "I ordered a tea, not a coffee.",
+      "accepted": [
+        "Ho ordinato un tè, non un caffè.",
+        "Ho ordinato del tè, non del caffè.",
+        "Ho ordinato un tè invece del caffè.",
+        "Ho ordinato un tè anziché un caffè.",
+        "Ho preso un tè, non un caffè.",
+        "Ho chiesto un tè, non un caffè."
+      ],
+      "hint": "Use the past “ho ordinato” and contrast the two items.",
+      "explain": "“Ho ordinato” means I ordered; “non un caffè” highlights what you didn't order."
+    },
+    {
+      "id": "s09",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "da portare via",
+          "pt": "to go"
+        },
+        {
+          "target": "lo scontrino",
+          "pt": "the receipt"
+        },
+        {
+          "target": "il resto",
+          "pt": "the change"
+        },
+        {
+          "target": "invece di",
+          "pt": "instead of"
+        },
+        {
+          "target": "subito",
+          "pt": "right away"
+        }
+      ],
+      "hint": "Match each word to its role in the order.",
+      "explain": "These words show up when you order, pay, and fix an order."
+    },
+    {
+      "id": "s10",
+      "type": "speak",
+      "target": "Scusi, non ho ordinato questo. Posso avere un'insalata invece del panino?",
+      "pt": "Excuse me, I didn't order this. Can I have a salad instead of the sandwich?",
+      "hint": "Pause before asking for the change and stress “invece del”.",
+      "explain": "You correct the order and ask for a change politely."
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Check before you pay",
+      "body": "Ask “Quanto fa in tutto?”, check the total, and ask “Posso avere lo scontrino?”. If something came out different, say “Scusi, c'è un errore” and ask for a change with “Posso cambiare l'ordine?”."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Sounds of the order",
+      "body": "Practice “scontrino”, “sbagliato”, and “zucchero”. In “scontrino”, “sc” sounds like “sk”; in “sbagliato”, “gli” sounds like the “lli” in “million”; and “zucchero” sounds like “DZOO-keh-roh”. A double consonant, like the “ss” in “nessun”, is held longer."
+    }
+  ]
+}

@@ -1,0 +1,352 @@
+{
+  "id": "it-a1-u09-l04",
+  "unitId": "it-a1-u09",
+  "order": 4,
+  "title": "Revisão: indo à prefeitura",
+  "goal": "Localizar um serviço e seguir instruções curtas, revendo o bairro e o atendimento.",
+  "minutes": 6,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "it-a1-u09-l01-ufficio-postale",
+      "target": "ufficio postale",
+      "pt": "agência dos correios, correios",
+      "example": "Scusi, dov'è l'ufficio postale?",
+      "examplePt": "Com licença, onde fica a agência dos correios?"
+    },
+    {
+      "id": "it-a1-u09-l01-municipio",
+      "target": "municipio",
+      "pt": "prefeitura",
+      "example": "Il municipio è accanto alla stazione.",
+      "examplePt": "A prefeitura fica ao lado da estação."
+    },
+    {
+      "id": "it-a1-u09-l01-dallaltra-parte-della-strada",
+      "target": "dall'altra parte della strada",
+      "pt": "do outro lado da rua",
+      "example": "La stazione è dall'altra parte della strada.",
+      "examplePt": "A estação fica do outro lado da rua."
+    },
+    {
+      "id": "it-a1-u09-l02-prendere-lascensore",
+      "target": "prendere l'ascensore",
+      "pt": "pegar o elevador",
+      "example": "Prenda l'ascensore fino al primo piano.",
+      "examplePt": "Pegue o elevador até o primeiro andar."
+    },
+    {
+      "id": "it-a1-u09-l02-primo-piano",
+      "target": "primo piano",
+      "pt": "primeiro andar (logo acima do térreo)",
+      "example": "L'ufficio è al primo piano.",
+      "examplePt": "O escritório fica no primeiro andar."
+    },
+    {
+      "id": "it-a1-u09-l03-compilare",
+      "target": "compilare",
+      "pt": "preencher (formulário)",
+      "example": "Compili questo modulo, per favore.",
+      "examplePt": "Preencha este formulário, por favor."
+    },
+    {
+      "id": "it-a1-u09-l03-prossimo-sportello",
+      "target": "prossimo sportello",
+      "pt": "próximo guichê",
+      "example": "Vada al prossimo sportello.",
+      "examplePt": "Vá ao próximo guichê."
+    },
+    {
+      "id": "it-a1-u09-l03-puo-ripetere",
+      "target": "può ripetere?",
+      "pt": "você pode repetir?",
+      "example": "Scusi, può ripetere?",
+      "examplePt": "Desculpe, você pode repetir?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Rita",
+          "target": "Scusi, il municipio è qui vicino?",
+          "pt": "Com licença, a prefeitura fica perto daqui?"
+        },
+        {
+          "speaker": "Caio",
+          "target": "Sì, è dall'altra parte della strada, accanto all'ufficio postale.",
+          "pt": "Sim, fica do outro lado da rua, ao lado dos correios."
+        },
+        {
+          "speaker": "Rita",
+          "target": "Grazie. L'ufficio è al piano terra?",
+          "pt": "Obrigada. O escritório fica no térreo?"
+        },
+        {
+          "speaker": "Caio",
+          "target": "No, è al primo piano. Prenda l'ascensore e salga.",
+          "pt": "Não, fica no primeiro andar. Pegue o elevador e suba."
+        },
+        {
+          "speaker": "Rita",
+          "target": "E il bagno?",
+          "pt": "E o banheiro?"
+        },
+        {
+          "speaker": "Caio",
+          "target": "È al primo piano, in fondo al corridoio, a destra.",
+          "pt": "Fica no primeiro andar, no fim do corredor, à direita."
+        },
+        {
+          "speaker": "Rita",
+          "target": "Perfetto. E il modulo?",
+          "pt": "Ótimo. E o formulário?"
+        },
+        {
+          "speaker": "Caio",
+          "target": "È lì. Compili il modulo e vada al prossimo sportello.",
+          "pt": "Está ali. Preencha o formulário e vá ao próximo guichê."
+        },
+        {
+          "speaker": "Rita",
+          "target": "Scusi, non capisco. Può ripetere?",
+          "pt": "Desculpe, eu não entendo. Você pode repetir?"
+        },
+        {
+          "speaker": "Caio",
+          "target": "Certo. Compili il modulo e vada al prossimo sportello.",
+          "pt": "Claro. Preencha o formulário e vá ao próximo guichê."
+        },
+        {
+          "speaker": "Rita",
+          "target": "Grazie mille!",
+          "pt": "Muito obrigada!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Prenda l'ascensore e salga al primo piano.",
+      "prompt": "Qual instrução você ouviu?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Desça e procure o banheiro."
+        },
+        {
+          "id": "b",
+          "text": "Pegue o elevador e suba ao primeiro andar."
+        },
+        {
+          "id": "c",
+          "text": "Pegue o elevador e suba ao terceiro andar."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Ouça o andar e a direção.",
+      "explain": "“Prenda l'ascensore” é pegue o elevador; “salga al primo piano” é suba ao primeiro andar, o andar logo acima do térreo."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Complete com o sentido de “do outro lado da rua”: “Il municipio è ___ strada.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "dall'altra parte della"
+        },
+        {
+          "id": "b",
+          "text": "accanto alla"
+        },
+        {
+          "id": "c",
+          "text": "in fondo alla"
+        }
+      ],
+      "answerId": "a",
+      "hint": "A expressão fala do outro lado da rua.",
+      "explain": "“Dall'altra parte della strada” é do outro lado da rua."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "O atendente diz “Compili il modulo e vada al prossimo sportello.” O que você deve fazer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pagar o formulário e voltar para casa."
+        },
+        {
+          "id": "b",
+          "text": "Esperar na entrada sem preencher nada."
+        },
+        {
+          "id": "c",
+          "text": "Preencher o formulário e ir ao próximo guichê."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Entenda “compili il modulo” e “prossimo sportello”.",
+      "explain": "“Compili il modulo” é preencha o formulário; “prossimo sportello” é o próximo guichê."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "O banheiro fica no primeiro andar.",
+      "tokens": [
+        "primo",
+        "bagno",
+        "al",
+        "il",
+        "è",
+        "piano"
+      ],
+      "answers": [
+        [
+          "il",
+          "bagno",
+          "è",
+          "al",
+          "primo",
+          "piano"
+        ],
+        [
+          "al",
+          "primo",
+          "piano",
+          "è",
+          "il",
+          "bagno"
+        ]
+      ],
+      "hint": "Use “al primo piano”.",
+      "explain": "As duas ordens são possíveis: “Il bagno è al primo piano” e “Al primo piano è il bagno”."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "Preencha o formulário.",
+      "tokens": [
+        "modulo",
+        "compili",
+        "il"
+      ],
+      "answers": [
+        [
+          "compili",
+          "il",
+          "modulo"
+        ]
+      ],
+      "hint": "Comece pelo verbo, na forma de cortesia.",
+      "explain": "“Compili” é o imperativo de cortesia de “compilare”; “il modulo” é o formulário."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Onde fica a prefeitura?",
+      "accepted": [
+        "Dov'è il municipio?",
+        "Dove si trova il municipio?",
+        "Dove è il municipio?",
+        "Dov'è il comune?",
+        "Dove si trova il comune?",
+        "Scusi, dov'è il municipio?",
+        "Scusi, dove si trova il municipio?",
+        "Mi scusi, dov'è il municipio?",
+        "Scusi, dov'è il comune?",
+        "Scusi, dove si trova il comune?"
+      ],
+      "hint": "Use “dov'è” ou “dove si trova”.",
+      "explain": "“Municipio” é prefeitura; em italiano também se diz “comune”."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "Você pode repetir?",
+      "accepted": [
+        "Può ripetere?",
+        "Puoi ripetere?",
+        "Può ripetere, per favore?",
+        "Puoi ripetere, per favore?",
+        "Scusi, può ripetere?",
+        "Scusi, puoi ripetere?",
+        "Scusi, può ripetere, per favore?",
+        "Scusi, puoi ripetere, per favore?",
+        "Mi può ripetere?",
+        "Mi può ripetere, per favore?",
+        "Può ripetere quello?",
+        "Può ripetere questo?",
+        "Può ripetere quello, per favore?",
+        "Può ripetere questo, per favore?",
+        "Puoi ripetere quello?",
+        "Puoi ripetere questo?",
+        "Puoi ripetere quello, per favore?",
+        "Puoi ripetere questo, per favore?",
+        "Mi puoi ripetere?",
+        "Mi puoi ripetere, per favore?",
+        "Scusi, mi può ripetere?",
+        "Scusi, mi può ripetere, per favore?",
+        "Me lo può ripetere?",
+        "Me lo può ripetere, per favore?",
+        "Scusi, me lo può ripetere?"
+      ],
+      "hint": "Peça a repetição com cortesia.",
+      "explain": "“Può ripetere?” é o pedido educado de repetição."
+    },
+    {
+      "id": "s09",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "ufficio postale",
+          "pt": "agência dos correios"
+        },
+        {
+          "target": "primo piano",
+          "pt": "primeiro andar"
+        },
+        {
+          "target": "prossimo sportello",
+          "pt": "próximo guichê"
+        },
+        {
+          "target": "compilare",
+          "pt": "preencher"
+        },
+        {
+          "target": "dall'altra parte della strada",
+          "pt": "do outro lado da rua"
+        }
+      ],
+      "hint": "Ligue cada lugar ou instrução ao sentido.",
+      "explain": "Essas expressões aparecem ao localizar um serviço e seguir instruções."
+    },
+    {
+      "id": "s10",
+      "type": "speak",
+      "target": "Scusi, dov'è il bagno? È al primo piano?",
+      "pt": "Com licença, onde fica o banheiro? Fica no primeiro andar?",
+      "hint": "Pergunte onde fica e confirme o andar.",
+      "explain": "Você pergunta pelo banheiro e confirma se fica no primeiro andar."
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Do endereço ao guichê",
+      "body": "Para achar um serviço, pergunte “Scusi, dov'è l'ufficio postale?” ou “C'è un'edicola qui vicino?”. Depois siga a instrução: “Prenda l'ascensore fino al primo piano”, “Compili il modulo”, “Vada al prossimo sportello”."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Sons do atendimento",
+      "body": "Treine “ufficio”, “ascensore”, “modulo” e “sportello”. Em “ufficio”, dobre o “ff” e faça o “ci” soar como “tch”: uf-FIT-cho. Em “ascensore”, o “sc” soa como “ch”; em “sportello”, os dois “l” são segurados. Em “modulo”, a força fica na primeira sílaba: MÓ-du-lo."
+    }
+  ]
+}

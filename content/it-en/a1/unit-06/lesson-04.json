@@ -1,0 +1,323 @@
+{
+  "id": "it-en-a1-u06-l04",
+  "unitId": "it-en-a1-u06",
+  "order": 4,
+  "title": "Review: the new colleague",
+  "goal": "Talk about the weekend, arrange lunch, and talk about plans.",
+  "minutes": 6,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "it-en-a1-u06-l04-com-e-andato",
+      "target": "com'è andato…?",
+      "pt": "how did… go?",
+      "example": "Com'è andato il fine settimana?",
+      "examplePt": "How did your weekend go?"
+    },
+    {
+      "id": "it-en-a1-u06-l04-fine-settimana",
+      "target": "il fine settimana",
+      "pt": "the weekend",
+      "example": "Il fine settimana era noioso.",
+      "examplePt": "The weekend was boring."
+    },
+    {
+      "id": "it-en-a1-u06-l04-sono-andato",
+      "target": "sono andato",
+      "pt": "I went (to a place)",
+      "example": "Sono andato al cinema.",
+      "examplePt": "I went to the movies."
+    },
+    {
+      "id": "it-en-a1-u06-l04-non-ho-lavorato",
+      "target": "non ho lavorato",
+      "pt": "I didn't work",
+      "example": "Ieri non ho lavorato.",
+      "examplePt": "Yesterday I didn't work."
+    },
+    {
+      "id": "it-en-a1-u06-l04-domani",
+      "target": "domani",
+      "pt": "tomorrow",
+      "example": "Ci vediamo domani.",
+      "examplePt": "See you tomorrow."
+    },
+    {
+      "id": "it-en-a1-u06-l04-andro",
+      "target": "andrò",
+      "pt": "I will go, I'm going (plan)",
+      "example": "Andrò al cinema domenica.",
+      "examplePt": "I'm going to the movies on Sunday."
+    },
+    {
+      "id": "it-en-a1-u06-l04-settimana-prossima",
+      "target": "la settimana prossima",
+      "pt": "next week",
+      "example": "La settimana prossima viaggerò.",
+      "examplePt": "Next week I'm traveling."
+    },
+    {
+      "id": "it-en-a1-u06-l04-vorrei",
+      "target": "vorrei",
+      "pt": "I'd like (polite request)",
+      "example": "Vorrei un caffè, per favore.",
+      "examplePt": "I'd like a coffee, please."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Anna",
+          "target": "Buongiorno, Renato! Com'è andato il fine settimana?",
+          "pt": "Good morning, Renato! How did your weekend go?"
+        },
+        {
+          "speaker": "Renato",
+          "target": "È andato bene! Sono andato al cinema. E tu?",
+          "pt": "It went well! I went to the movies. And you?"
+        },
+        {
+          "speaker": "Anna",
+          "target": "Sono nuova qui. Ero a casa e il fine settimana era noioso.",
+          "pt": "I'm new here. I was at home and the weekend was boring."
+        },
+        {
+          "speaker": "Renato",
+          "target": "Domani andrò a pranzo qui vicino. Ti va di venire?",
+          "pt": "Tomorrow I'm having lunch nearby. Would you like to come?"
+        },
+        {
+          "speaker": "Anna",
+          "target": "Va bene! A che ora?",
+          "pt": "Sounds good! What time?"
+        },
+        {
+          "speaker": "Renato",
+          "target": "Alle dodici e mezza, al bar di fronte alla banca.",
+          "pt": "At 12:30, at the bar across from the bank."
+        },
+        {
+          "speaker": "Anna",
+          "target": "Perfetto! Ci vediamo domani.",
+          "pt": "Perfect! See you tomorrow."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Sono andato al cinema e il film era divertente.",
+      "prompt": "What did Renato say?",
+      "options": [
+        { "id": "a", "text": "He went to the movies and the movie was boring." },
+        { "id": "b", "text": "He went to the movies and the movie was fun." },
+        { "id": "c", "text": "Tomorrow he is going to the movies." }
+      ],
+      "answerId": "b",
+      "hint": "Listen for the place and then for how the movie was.",
+      "explain": "«Sono andato» is I went, and «divertente» means fun."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Anna asks: «Hai lavorato ieri?». Yesterday was your day off and you stayed home. What do you answer?",
+      "options": [
+        { "id": "a", "text": "No, non sono a casa." },
+        { "id": "b", "text": "Sì, ho lavorato a casa." },
+        { "id": "c", "text": "No, non ho lavorato. Ero a casa." }
+      ],
+      "answerId": "c",
+      "hint": "The question uses avere, and you need to deny that you worked and say where you were.",
+      "explain": "«Non ho lavorato» denies yesterday's work, and «ero a casa» says where you were."
+    },
+    {
+      "id": "s04",
+      "type": "order",
+      "pt": "Go straight and turn right at the corner.",
+      "tokens": ["sempre", "e", "giri", "vada", "dritto", "a", "destra", "all'angolo"],
+      "answers": [
+        ["vada", "sempre", "dritto", "e", "giri", "a", "destra", "all'angolo"],
+        ["vada", "sempre", "dritto", "e", "all'angolo", "giri", "a", "destra"]
+      ],
+      "hint": "Start with the instruction from the person giving directions; use the formal imperative.",
+      "explain": "«Vada sempre dritto» is go straight, and «giri a destra all'angolo» is turn right at the corner."
+    },
+    {
+      "id": "s05",
+      "type": "type",
+      "pt": "I'd like the fish and a water, please.",
+      "accepted": [
+        "Vorrei il pesce e un'acqua, per favore.",
+        "Vorrei il pesce e dell'acqua, per favore.",
+        "Vorrei il pesce e l'acqua, per favore.",
+        "Vorrei il pesce e un bicchiere d'acqua, per favore.",
+        "Vorrei il pesce e una bottiglia d'acqua, per favore.",
+        "Vorrei il pesce e acqua, per favore.",
+        "Vorrei un'acqua e il pesce, per favore.",
+        "Vorrei dell'acqua e il pesce, per favore.",
+        "Vorrei l'acqua e il pesce, per favore.",
+        "Vorrei un bicchiere d'acqua e il pesce, per favore.",
+        "Vorrei una bottiglia d'acqua e il pesce, per favore.",
+        "Vorrei acqua e il pesce, per favore.",
+        "Per favore, vorrei il pesce e un'acqua.",
+        "Per favore, vorrei il pesce e dell'acqua.",
+        "Per favore, vorrei il pesce e l'acqua.",
+        "Per favore, vorrei il pesce e un bicchiere d'acqua.",
+        "Per favore, vorrei il pesce e una bottiglia d'acqua.",
+        "Per favore, vorrei il pesce e acqua.",
+        "Per favore, vorrei un'acqua e il pesce.",
+        "Per favore, vorrei dell'acqua e il pesce.",
+        "Per favore, vorrei l'acqua e il pesce.",
+        "Per favore, vorrei un bicchiere d'acqua e il pesce.",
+        "Per favore, vorrei una bottiglia d'acqua e il pesce.",
+        "Per favore, vorrei acqua e il pesce.",
+        "Io vorrei il pesce e un'acqua, per favore.",
+        "Io vorrei il pesce e dell'acqua, per favore.",
+        "Io vorrei il pesce e l'acqua, per favore.",
+        "Io vorrei il pesce e un bicchiere d'acqua, per favore.",
+        "Io vorrei il pesce e una bottiglia d'acqua, per favore.",
+        "Io vorrei il pesce e acqua, per favore.",
+        "Io vorrei un'acqua e il pesce, per favore.",
+        "Io vorrei dell'acqua e il pesce, per favore.",
+        "Io vorrei l'acqua e il pesce, per favore.",
+        "Io vorrei un bicchiere d'acqua e il pesce, per favore.",
+        "Io vorrei una bottiglia d'acqua e il pesce, per favore.",
+        "Io vorrei acqua e il pesce, per favore.",
+        "Prendo il pesce e un'acqua, per favore.",
+        "Prendo il pesce e dell'acqua, per favore.",
+        "Prendo il pesce e l'acqua, per favore.",
+        "Prendo il pesce e un bicchiere d'acqua, per favore.",
+        "Prendo il pesce e una bottiglia d'acqua, per favore.",
+        "Prendo il pesce e acqua, per favore.",
+        "Prendo un'acqua e il pesce, per favore.",
+        "Prendo dell'acqua e il pesce, per favore.",
+        "Prendo l'acqua e il pesce, per favore.",
+        "Prendo un bicchiere d'acqua e il pesce, per favore.",
+        "Prendo una bottiglia d'acqua e il pesce, per favore.",
+        "Prendo acqua e il pesce, per favore.",
+        "Per favore, prendo il pesce e un'acqua.",
+        "Per favore, prendo il pesce e dell'acqua.",
+        "Per favore, prendo il pesce e l'acqua.",
+        "Per favore, prendo il pesce e un bicchiere d'acqua.",
+        "Per favore, prendo il pesce e una bottiglia d'acqua.",
+        "Per favore, prendo il pesce e acqua.",
+        "Per favore, prendo un'acqua e il pesce.",
+        "Per favore, prendo dell'acqua e il pesce.",
+        "Per favore, prendo l'acqua e il pesce.",
+        "Per favore, prendo un bicchiere d'acqua e il pesce.",
+        "Per favore, prendo una bottiglia d'acqua e il pesce.",
+        "Per favore, prendo acqua e il pesce."
+      ],
+      "hint": "The waiter is taking your order. Make a polite request with both items.",
+      "explain": "«Vorrei» is a polite way to order, and «e» joins the dish and the drink."
+    },
+    {
+      "id": "s06",
+      "type": "choose",
+      "prompt": "After lunch, you try on a jacket at a store. It's way too big on you. What do you say to the clerk?",
+      "options": [
+        { "id": "a", "text": "È troppo grande." },
+        { "id": "b", "text": "È troppo piccola." },
+        { "id": "c", "text": "La prendo." }
+      ],
+      "answerId": "a",
+      "hint": "Think about the size of the item.",
+      "explain": "«Troppo grande» is too big. «La prendo» would be the decision to buy it."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Four moments",
+      "body": "The same verb moves through time: «ogni giorno vado al lavoro» (routine), «in questo momento sto guardando la TV» (right now), «ieri sono andato al cinema» (past), and «domani andrò al cinema» (plan)."
+    },
+    {
+      "id": "s08",
+      "type": "match",
+      "pairs": [
+        { "target": "ieri sera", "pt": "last night" },
+        { "target": "domani", "pt": "tomorrow" },
+        { "target": "la settimana prossima", "pt": "next week" },
+        { "target": "sono andato", "pt": "I went" },
+        { "target": "non ho lavorato", "pt": "I didn't work" }
+      ],
+      "hint": "Separate what has already happened from what is still to come, and the affirmative from the negative forms.",
+      "explain": "These words show whether the sentence is about the past or about a plan."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "C'è una farmacia accanto al supermercato.",
+      "prompt": "What did Anna learn about the neighborhood?",
+      "options": [
+        { "id": "a", "text": "There is a pharmacy across from the supermarket." },
+        { "id": "b", "text": "There is a pharmacy next to the supermarket." },
+        { "id": "c", "text": "There is a bank next to the supermarket." }
+      ],
+      "answerId": "b",
+      "hint": "Listen for the first place and the expression right after it.",
+      "explain": "«Farmacia» is pharmacy, and «accanto a» means next to; with «il», it becomes «accanto al»."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Complete: «Io ___ mia sorella domani.»",
+      "options": [
+        { "id": "a", "text": "Visiterò" },
+        { "id": "b", "text": "Visiterai" },
+        { "id": "c", "text": "Ho visitato" }
+      ],
+      "answerId": "a",
+      "hint": "Look at who the subject is and when the action happens.",
+      "explain": "The subject is io, so the future is «visiterò»; «domani» calls for the future."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "What will you do tomorrow?",
+      "accepted": [
+        "Cosa farai domani?",
+        "Che cosa farai domani?",
+        "Che farai domani?",
+        "Domani cosa farai?",
+        "Domani, che cosa farai?",
+        "Domani che farai?",
+        "Cosa fai domani?",
+        "Che cosa fai domani?",
+        "Che fai domani?",
+        "Domani cosa fai?",
+        "Domani che cosa fai?",
+        "Domani che fai?",
+        "Tu cosa farai domani?",
+        "Tu che cosa farai domani?",
+        "Tu cosa fai domani?",
+        "Tu che cosa fai domani?",
+        "Tu domani cosa farai?",
+        "Tu domani cosa fai?",
+        "Cosa hai intenzione di fare domani?",
+        "Che cosa hai intenzione di fare domani?",
+        "Che hai intenzione di fare domani?"
+      ],
+      "hint": "Ask about someone's plan. Remember the future form of fare for tu.",
+      "explain": "«Cosa farai» asks about the plan, and «domani» says when. «Cosa fai domani?» is also natural in Italian."
+    },
+    {
+      "id": "s12",
+      "type": "speak",
+      "target": "Il fine settimana è andato bene. La settimana prossima andrò al cinema.",
+      "pt": "The weekend went well. Next week I'm going to the movies.",
+      "hint": "Pause between what has already happened and the plan.",
+      "explain": "With two sentences, you say how it went and what comes next."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "At the Italian bar",
+      "body": "At an Italian bar, you often pay at the register first and then show your receipt at the counter. Drinking your coffee standing up usually costs less than sitting at a table, and it's a common habit among Italians."
+    }
+  ]
+}

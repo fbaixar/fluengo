@@ -1,0 +1,364 @@
+{
+  "id": "it-a2-u12-l04",
+  "unitId": "it-a2-u12",
+  "order": 4,
+  "title": "Revisão: um erro no aplicativo",
+  "goal": "Resolver uma falha no aplicativo e uma cobrança errada, revendo pagamento e reembolso.",
+  "minutes": 7,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "it-a2-u12-l04-app",
+      "target": "l'app",
+      "pt": "o aplicativo",
+      "example": "L'app non si apre sul mio telefono.",
+      "examplePt": "O aplicativo não abre no meu celular."
+    },
+    {
+      "id": "it-a2-u12-l04-password",
+      "target": "la password",
+      "pt": "a senha",
+      "example": "Ho dimenticato la password.",
+      "examplePt": "Esqueci a minha senha."
+    },
+    {
+      "id": "it-a2-u12-l04-messaggio-di-errore",
+      "target": "il messaggio di errore",
+      "pt": "a mensagem de erro",
+      "example": "Compare un messaggio di errore quando provo ad accedere.",
+      "examplePt": "Uma mensagem de erro aparece quando tento entrar."
+    },
+    {
+      "id": "it-a2-u12-l04-schermo",
+      "target": "lo schermo",
+      "pt": "a tela",
+      "example": "Tocca «Password dimenticata» sullo schermo.",
+      "examplePt": "Toque em «Esqueci a senha» na tela."
+    },
+    {
+      "id": "it-a2-u12-l04-reimpostare",
+      "target": "reimpostare",
+      "pt": "redefinir",
+      "example": "Devo reimpostare la password.",
+      "examplePt": "Preciso redefinir a senha."
+    },
+    {
+      "id": "it-a2-u12-l04-rimborso",
+      "target": "rimborso",
+      "pt": "reembolso",
+      "example": "Posso avere un rimborso sulla carta?",
+      "examplePt": "Posso receber um reembolso no cartão?"
+    },
+    {
+      "id": "it-a2-u12-l04-scontrino",
+      "target": "lo scontrino",
+      "pt": "recibo, comprovante",
+      "example": "C'è un errore nello scontrino.",
+      "examplePt": "Tem um erro no recibo."
+    },
+    {
+      "id": "it-a2-u12-l04-ce-un-errore",
+      "target": "c'è un errore",
+      "pt": "há um erro, tem um erro",
+      "example": "C'è un errore nello scontrino: il totale è sbagliato.",
+      "examplePt": "Tem um erro no recibo: o total está errado."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Assistenza",
+          "target": "Buongiorno, come posso aiutarti?",
+          "pt": "Bom dia, como posso ajudar?"
+        },
+        {
+          "speaker": "Giovanna",
+          "target": "Ciao. L'app mostra un totale strano. Ho pagato un panino, ma c'è un errore nello scontrino: dice venti euro.",
+          "pt": "Oi. Meu aplicativo mostra um total estranho. Paguei por um sanduíche, mas tem um erro no recibo: está escrito vinte euros."
+        },
+        {
+          "speaker": "Assistenza",
+          "target": "Mi dispiace. Puoi inviare una foto dello scontrino?",
+          "pt": "Sinto muito. Você pode enviar uma foto do recibo?"
+        },
+        {
+          "speaker": "Giovanna",
+          "target": "Sì. Inoltre, l'app mi ha fatto uscire dall'account e non riesco ad accedere di nuovo. Compare un messaggio di errore sullo schermo.",
+          "pt": "Sim. Além disso, o aplicativo me desconectou e não consigo entrar de novo. Uma mensagem de erro aparece na tela."
+        },
+        {
+          "speaker": "Assistenza",
+          "target": "Risolviamo le due cose. Prima tocca «Password dimenticata» e reimposta la password. Poi apri lo scontrino sullo schermo.",
+          "pt": "Vamos resolver as duas coisas. Primeiro, toque em «Esqueci a senha» e redefina a sua senha. Depois, abra o recibo na tela."
+        },
+        {
+          "speaker": "Giovanna",
+          "target": "Va bene. Sono dentro. Ora vedo lo scontrino. Posso avere un rimborso sulla carta?",
+          "pt": "Tudo bem. Entrei. Agora vejo o recibo. Posso receber um reembolso no meu cartão?"
+        },
+        {
+          "speaker": "Assistenza",
+          "target": "Sì, il rimborso torna subito sulla tua carta. Ora l'app funziona, vero?",
+          "pt": "Sim, o reembolso vai para o seu cartão agora mesmo. O aplicativo funciona agora, certo?"
+        },
+        {
+          "speaker": "Giovanna",
+          "target": "Sì, funziona! Grazie.",
+          "pt": "Sim, funciona! Obrigada."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Mi dispiace per l'errore con il totale. Prima reimposta la password e accedi di nuovo all'app. Poi apri lo scontrino sullo schermo. I soldi in più tornano subito sulla tua carta.",
+      "prompt": "Qual é a solução para o problema de Giovanna?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Redefinir a senha, entrar de novo, abrir o recibo e receber o dinheiro de volta no cartão."
+        },
+        {
+          "id": "b",
+          "text": "Instalar outro aplicativo e pagar de novo o sanduíche."
+        },
+        {
+          "id": "c",
+          "text": "Falar com o suporte só na semana que vem e cancelar o cartão."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ouça os passos com «prima» e «poi» e o que acontece com o dinheiro.",
+      "explain": "«Reimposta la password», «apri lo scontrino» e «tornano subito sulla tua carta» resumem a solução."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "O aplicativo cobrou duas vezes. Complete: «___ nello scontrino: il totale è sbagliato.»",
+      "options": [
+        {
+          "id": "a",
+          "text": "C'è un rimborso"
+        },
+        {
+          "id": "b",
+          "text": "C'è un errore"
+        },
+        {
+          "id": "c",
+          "text": "C'è un codice"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Algo está errado no recibo.",
+      "explain": "«C'è un errore nello scontrino» diz que há um erro no recibo; «rimborso» é reembolso e «codice» é código."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Você esqueceu a senha e quer entrar de novo. Qual é o primeiro passo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Inserisci il codice di verifica e apri un nuovo account."
+        },
+        {
+          "id": "b",
+          "text": "Scarica di nuovo lo scontrino."
+        },
+        {
+          "id": "c",
+          "text": "Tocca «Password dimenticata» e segui i passaggi."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Procure a opção que resolve o acesso à conta antes do recibo.",
+      "explain": "«Tocca Password dimenticata» inicia a redefinição; o código e o recibo vêm depois."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Uma mensagem de erro aparece quando eu tento entrar.",
+      "tokens": [
+        "errore",
+        "compare",
+        "quando",
+        "messaggio",
+        "provo",
+        "un",
+        "di",
+        "ad",
+        "accedere"
+      ],
+      "answers": [
+        [
+          "compare",
+          "un",
+          "messaggio",
+          "di",
+          "errore",
+          "quando",
+          "provo",
+          "ad",
+          "accedere"
+        ],
+        [
+          "quando",
+          "provo",
+          "ad",
+          "accedere",
+          "compare",
+          "un",
+          "messaggio",
+          "di",
+          "errore"
+        ]
+      ],
+      "hint": "Use «quando» para o momento; a mensagem de erro pode vir antes ou depois da oração.",
+      "explain": "A ordem é «Compare un messaggio di errore quando provo ad accedere»."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "O aplicativo trava quando eu abro o recibo.",
+      "tokens": [
+        "scontrino",
+        "l'app",
+        "blocca",
+        "apro",
+        "quando",
+        "si",
+        "lo"
+      ],
+      "answers": [
+        [
+          "l'app",
+          "si",
+          "blocca",
+          "quando",
+          "apro",
+          "lo",
+          "scontrino"
+        ],
+        [
+          "quando",
+          "apro",
+          "lo",
+          "scontrino",
+          "l'app",
+          "si",
+          "blocca"
+        ]
+      ],
+      "hint": "Ligue a falha ao momento com «quando».",
+      "explain": "A ordem é «L'app si blocca quando apro lo scontrino»."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Digite o código de verificação na tela.",
+      "accepted": [
+        "Inserisci il codice di verifica sullo schermo.",
+        "Digita il codice di verifica sullo schermo.",
+        "Scrivi il codice di verifica sullo schermo."
+      ],
+      "hint": "Dê uma instrução para digitar o código de verificação.",
+      "explain": "«Inserisci il codice di verifica sullo schermo» é a instrução completa."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "Por favor, fale com o suporte se o aplicativo não funcionar.",
+      "accepted": [
+        "Per favore, contatta l'assistenza se l'app non funziona.",
+        "Contatta l'assistenza se l'app non funziona, per favore.",
+        "Contatta l'assistenza se l'app non funziona.",
+        "Se l'app non funziona, per favore, contatta l'assistenza.",
+        "Se l'app non funziona, contatta l'assistenza.",
+        "Se l'app non funziona, contatta l'assistenza, per favore.",
+        "Per favore, contatta il supporto se l'app non funziona.",
+        "Contatta il supporto se l'app non funziona.",
+        "Se l'app non funziona, contatta il supporto.",
+        "Per favore, chiama l'assistenza se l'app non funziona.",
+        "Chiama l'assistenza se l'app non funziona."
+      ],
+      "hint": "Peça para procurar o atendimento caso o aplicativo falhe.",
+      "explain": "«Contatta l'assistenza se l'app non funziona» combina o pedido com a condição."
+    },
+    {
+      "id": "s09",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "l'app",
+          "pt": "aplicativo"
+        },
+        {
+          "target": "la password",
+          "pt": "senha"
+        },
+        {
+          "target": "il messaggio di errore",
+          "pt": "mensagem de erro"
+        },
+        {
+          "target": "lo scontrino",
+          "pt": "recibo"
+        },
+        {
+          "target": "rimborso",
+          "pt": "reembolso"
+        }
+      ],
+      "hint": "Ligue cada termo digital ou de pagamento ao sentido.",
+      "explain": "Esses termos aparecem ao resolver uma cobrança errada no aplicativo."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "O aplicativo cobrou a mais e você quer o dinheiro de volta. O que pergunta?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Posso avere un rimborso, per favore?"
+        },
+        {
+          "id": "b",
+          "text": "Posso reimpostare lo scontrino?"
+        },
+        {
+          "id": "c",
+          "text": "Posso accedere al totale?"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Pergunte pelo dinheiro que deve voltar para você.",
+      "explain": "«Avere un rimborso» é receber um reembolso; «reimpostare» é redefinir e «accedere» é entrar."
+    },
+    {
+      "id": "s11",
+      "type": "speak",
+      "target": "Buongiorno, c'è un errore nello scontrino. Il totale è di venti euro, ma ho pagato un panino. Posso avere un rimborso? Inoltre non riesco ad accedere, quindi devo reimpostare la password.",
+      "pt": "Olá, tem um erro no meu recibo. O total é vinte euros, mas paguei por um sanduíche. Posso receber um reembolso? Também não consigo entrar, então preciso redefinir a minha senha.",
+      "hint": "Explique o erro no recibo, peça o reembolso e diga a falha no acesso.",
+      "explain": "Você descreve os dois problemas e pede a solução."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Dois problemas numa mensagem",
+      "body": "Para descrever falhas, use o presente: «C'è un errore nello scontrino», «L'app non si apre», «Non riesco ad accedere». Para contar o que aconteceu, use o passado: «Ho pagato un panino». Para pedir a solução: «Posso avere un rimborso?»."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "falso-cognato",
+      "title": "Cancellare não é cancelar",
+      "body": "«Cancellare» em italiano é apagar: «cancella il messaggio». Para cancelar um serviço ou pedido, use «annullare» ou «disdire». «Salvare» é guardar um arquivo, não salvar alguém. E «camera» é quarto, não máquina fotográfica."
+    }
+  ]
+}

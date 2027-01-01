@@ -1,0 +1,355 @@
+{
+  "id": "it-en-a1-u10-l04",
+  "unitId": "it-en-a1-u10",
+  "order": 4,
+  "title": "Review: dinner rescheduled",
+  "goal": "Arrange a get-together, reply to an invitation, and reschedule, bringing A1 together.",
+  "minutes": 6,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "it-en-a1-u10-l04-ti-mando-un-messaggio",
+      "target": "ti mando un messaggio",
+      "pt": "I'll send you a message",
+      "example": "Ti mando un messaggio su WhatsApp.",
+      "examplePt": "I'll send you a message on WhatsApp."
+    },
+    {
+      "id": "it-en-a1-u10-l04-invito",
+      "target": "invito",
+      "pt": "invitation",
+      "example": "Grazie per l'invito!",
+      "examplePt": "Thank you for the invitation!"
+    },
+    {
+      "id": "it-en-a1-u10-l04-rispondere",
+      "target": "rispondere",
+      "pt": "to answer, to reply",
+      "example": "Rispondi entro venerdì, per favore.",
+      "examplePt": "Reply by Friday, please."
+    },
+    {
+      "id": "it-en-a1-u10-l04-cena",
+      "target": "cena",
+      "pt": "dinner (evening meal)",
+      "example": "Sabato sera venite a cena da noi?",
+      "examplePt": "Are you coming to dinner at our place on Saturday night?"
+    },
+    {
+      "id": "it-en-a1-u10-l04-mi-piacerebbe",
+      "target": "mi piacerebbe",
+      "pt": "I'd love to, I'd like to",
+      "example": "Mi piacerebbe venire!",
+      "examplePt": "I'd love to come!"
+    },
+    {
+      "id": "it-en-a1-u10-l04-purtroppo",
+      "target": "purtroppo",
+      "pt": "unfortunately",
+      "example": "Purtroppo sabato non posso.",
+      "examplePt": "Unfortunately I can't on Saturday."
+    },
+    {
+      "id": "it-en-a1-u10-l04-spostare",
+      "target": "spostare",
+      "pt": "to move, to reschedule",
+      "example": "Possiamo spostare la cena a domenica?",
+      "examplePt": "Can we move dinner to Sunday?"
+    },
+    {
+      "id": "it-en-a1-u10-l04-ho-avuto-un-imprevisto",
+      "target": "ho avuto un imprevisto",
+      "pt": "something came up, I had an unexpected event",
+      "example": "Scusa, ho avuto un imprevisto.",
+      "examplePt": "Sorry, something came up."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Bianca",
+          "target": "Ciao, Tommaso! Venerdì sera venite a cena da noi?",
+          "pt": "Hi, Tommaso! Are you coming to dinner at our place on Friday night?"
+        },
+        {
+          "speaker": "Tommaso",
+          "target": "Grazie per l'invito! Mi piacerebbe venire. Cosa devo portare?",
+          "pt": "Thank you for the invitation! I'd love to come. What should I bring?"
+        },
+        {
+          "speaker": "Bianca",
+          "target": "Porta solo un succo. E fammi sapere entro giovedì.",
+          "pt": "Just bring a juice. And let me know by Thursday."
+        },
+        {
+          "speaker": "Tommaso",
+          "target": "Va bene! A che ora ci vediamo?",
+          "pt": "Okay! What time shall we meet?"
+        },
+        {
+          "speaker": "Bianca",
+          "target": "Alle otto.",
+          "pt": "At eight."
+        },
+        {
+          "speaker": "Tommaso",
+          "target": "Perfetto. Ci vediamo venerdì!",
+          "pt": "Perfect. See you Friday!"
+        },
+        {
+          "speaker": "Bianca",
+          "target": "Tommaso, scusa, ho avuto un imprevisto. Venerdì devo lavorare.",
+          "pt": "Tommaso, sorry, something came up. On Friday I have to work."
+        },
+        {
+          "speaker": "Tommaso",
+          "target": "Oh, no! Possiamo spostare la cena a domenica?",
+          "pt": "Oh, no! Can we move dinner to Sunday?"
+        },
+        {
+          "speaker": "Bianca",
+          "target": "Per me va bene. Ti va bene domenica sera, alle otto?",
+          "pt": "That works for me. Does Sunday night at eight work for you?"
+        },
+        {
+          "speaker": "Tommaso",
+          "target": "Sì, domenica va bene. Ci vediamo domenica!",
+          "pt": "Yes, Sunday is fine. See you Sunday!"
+        },
+        {
+          "speaker": "Bianca",
+          "target": "Grazie, Tommaso!",
+          "pt": "Thank you, Tommaso!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Scusa, ho avuto un imprevisto. Venerdì devo lavorare.",
+      "prompt": "Why can't Bianca come to dinner on Friday?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Something came up and she has to work."
+        },
+        {
+          "id": "b",
+          "text": "Something came up and she's going on a trip."
+        },
+        {
+          "id": "c",
+          "text": "She's having dinner with someone else."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen for what she has to do.",
+      "explain": "“Devo lavorare” means she has to work."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Bianca sends a message: “Scusa, ho avuto un imprevisto. Possiamo spostare la cena?” What does she want?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To ask for a different dish."
+        },
+        {
+          "id": "b",
+          "text": "To cancel dinner for good."
+        },
+        {
+          "id": "c",
+          "text": "To change the day of dinner."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Remember what “spostare” means.",
+      "explain": "“Spostare” means to change the day or time; it does not mean to cancel."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "You got the invitation and want to confirm you're coming while asking what to bring. Which reply fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Purtroppo non posso venire."
+        },
+        {
+          "id": "b",
+          "text": "Mi piacerebbe venire! Cosa devo portare?"
+        },
+        {
+          "id": "c",
+          "text": "Magari un'altra volta!"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Accept and ask a question about dinner.",
+      "explain": "“Mi piacerebbe venire” accepts, and “Cosa devo portare?” asks what to bring."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Are you coming to dinner at our place?",
+      "tokens": [
+        "a",
+        "noi",
+        "vieni",
+        "cena",
+        "da"
+      ],
+      "answers": [
+        [
+          "vieni",
+          "a",
+          "cena",
+          "da",
+          "noi"
+        ]
+      ],
+      "hint": "Use “vieni a cena” and “da noi”.",
+      "explain": "“Vieni a cena da noi?” invites one person to dinner at your place."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "I have to work on Friday.",
+      "tokens": [
+        "devo",
+        "venerdì",
+        "lavorare"
+      ],
+      "answers": [
+        [
+          "venerdì",
+          "devo",
+          "lavorare"
+        ],
+        [
+          "devo",
+          "lavorare",
+          "venerdì"
+        ]
+      ],
+      "hint": "Use “devo” before the infinitive; the day can go at the beginning or the end.",
+      "explain": "Both orders are natural: “Venerdì devo lavorare” and “Devo lavorare venerdì”."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Sorry, something came up. Can we reschedule?",
+      "accepted": [
+        "Scusa, ho avuto un imprevisto. Possiamo spostare la cena?",
+        "Scusa, ho avuto un imprevisto. Possiamo rimandare la cena?",
+        "Scusa, ho avuto un imprevisto. Possiamo spostarla?",
+        "Scusa, ho avuto un imprevisto. Possiamo rimandarla?",
+        "Scusa, ho avuto un imprevisto. Possiamo spostare?",
+        "Scusa, ho avuto un imprevisto. Possiamo rimandare?",
+        "Scusa, ho avuto un imprevisto. Possiamo spostare la cena a un altro giorno?",
+        "Scusa, ho avuto un imprevisto. Possiamo rimandare la cena a un altro giorno?",
+        "Scusa, ho avuto un imprevisto. Possiamo fissare un'altra data?",
+        "Mi dispiace, ho avuto un imprevisto. Possiamo spostare la cena?",
+        "Mi dispiace, ho avuto un imprevisto. Possiamo rimandare la cena?",
+        "Mi dispiace, ho avuto un imprevisto. Possiamo spostarla?",
+        "Mi dispiace, ho avuto un imprevisto. Possiamo rimandarla?",
+        "Mi dispiace, ho avuto un imprevisto. Possiamo rimandare?",
+        "Scusami, ho avuto un imprevisto. Possiamo spostare la cena?",
+        "Scusami, ho avuto un imprevisto. Possiamo rimandare la cena?",
+        "Scusami, ho avuto un imprevisto. Possiamo spostarla?",
+        "Scusami, ho avuto un imprevisto. Possiamo rimandarla?",
+        "Scusami, ho avuto un imprevisto. Possiamo rimandare?",
+        "Purtroppo ho avuto un imprevisto. Possiamo spostare la cena?",
+        "Purtroppo ho avuto un imprevisto. Possiamo rimandare la cena?",
+        "Purtroppo ho avuto un imprevisto. Possiamo spostarla?",
+        "Purtroppo ho avuto un imprevisto. Possiamo rimandarla?",
+        "Purtroppo ho avuto un imprevisto. Possiamo rimandare?"
+      ],
+      "hint": "Decline with “ho avuto un imprevisto” and ask to change the dinner.",
+      "explain": "“Possiamo spostare la cena?” or “possiamo rimandare?” asks for another day without canceling."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "What should I bring for dinner?",
+      "accepted": [
+        "Cosa devo portare per la cena?",
+        "Cosa devo portare per cena?",
+        "Cosa devo portare?",
+        "Che cosa devo portare per la cena?",
+        "Che cosa devo portare per cena?",
+        "Che cosa devo portare?",
+        "Che devo portare?",
+        "Cosa posso portare per la cena?",
+        "Cosa posso portare?",
+        "Che cosa posso portare per la cena?",
+        "Che cosa posso portare?",
+        "Che posso portare?",
+        "Cosa dovrei portare per la cena?",
+        "Cosa dovrei portare?",
+        "Che cosa dovrei portare per la cena?",
+        "Che cosa dovrei portare?",
+        "Che dovrei portare?",
+        "Cosa porto per la cena?",
+        "Cosa porto?"
+      ],
+      "hint": "Ask with “cosa” and “devo portare”.",
+      "explain": "“Cosa devo portare per la cena?” asks what to bring for dinner."
+    },
+    {
+      "id": "s09",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "invito",
+          "pt": "invitation"
+        },
+        {
+          "target": "cena",
+          "pt": "dinner"
+        },
+        {
+          "target": "rispondere",
+          "pt": "to reply"
+        },
+        {
+          "target": "spostare",
+          "pt": "to reschedule"
+        },
+        {
+          "target": "un'altra volta",
+          "pt": "another time"
+        }
+      ],
+      "hint": "Match each word to its meaning in an invitation.",
+      "explain": "These words show up when inviting, replying, and rescheduling."
+    },
+    {
+      "id": "s10",
+      "type": "speak",
+      "target": "Mi piacerebbe venire! A che ora ci vediamo?",
+      "pt": "I'd love to come! What time shall we meet?",
+      "hint": "Accept the invitation and ask the time.",
+      "explain": "You accept with “mi piacerebbe venire” and agree on the time with “a che ora ci vediamo?”."
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "From invitation to new plan",
+      "body": "To invite: “Sabato sera venite a cena da noi?”. To reply: “Ci sto!” or “Mi piacerebbe venire!”; to decline: “Purtroppo non posso venire. Magari un'altra volta!”. To reschedule: “Scusa, ho avuto un imprevisto. Possiamo spostare la cena a lunedì?”."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "The rhythm of messages",
+      "body": "Read aloud: “mi piacerebbe venire”, “purtroppo non posso”, “possiamo spostare”. Hold the double consonants in “piacerebbe” and “purtroppo”; in “spostare”, say the initial s cleanly, then the p. In “un'altra volta”, the apostrophe joins “una” and “altra”."
+    }
+  ]
+}
