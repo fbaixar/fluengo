@@ -1,0 +1,304 @@
+{
+  "id": "es-en-a2-u04-l03",
+  "unitId": "es-en-a2-u04",
+  "order": 3,
+  "title": "The blender that stopped working",
+  "goal": "Describe a malfunction and arrange a repair or replacement.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-en-v313",
+      "target": "la licuadora",
+      "pt": "the blender",
+      "example": "La licuadora se dañó ayer.",
+      "examplePt": "The blender broke yesterday."
+    },
+    {
+      "id": "es-en-v314",
+      "target": "la garantía",
+      "pt": "the warranty",
+      "example": "La licuadora todavía está en garantía.",
+      "examplePt": "The blender is still under warranty."
+    },
+    {
+      "id": "es-en-v315",
+      "target": "la falla",
+      "pt": "the malfunction",
+      "example": "La falla empezó anoche.",
+      "examplePt": "The malfunction started last night."
+    },
+    {
+      "id": "es-en-v316",
+      "target": "se dañó",
+      "pt": "broke, stopped working",
+      "example": "El motor se dañó después de una semana.",
+      "examplePt": "The motor stopped working after a week."
+    },
+    {
+      "id": "es-en-v317",
+      "target": "el arreglo",
+      "pt": "the repair",
+      "example": "El arreglo tarda quince días.",
+      "examplePt": "The repair takes fifteen days."
+    },
+    {
+      "id": "es-en-v318",
+      "target": "la devolución",
+      "pt": "the refund",
+      "example": "Si prefiere, puede pedir la devolución.",
+      "examplePt": "If you prefer, you can ask for a refund."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Marta",
+          "target": "Buenos días. Hace ocho días compré esta licuadora y anoche dejó de funcionar.",
+          "pt": "Good morning. I bought this blender eight days ago, and it stopped working last night."
+        },
+        {
+          "speaker": "Julián",
+          "target": "¿Qué le pasó exactamente?",
+          "pt": "What exactly happened?"
+        },
+        {
+          "speaker": "Marta",
+          "target": "La prendí y el motor no giró. Solo hizo un ruido y se apagó.",
+          "pt": "I turned it on, but the motor didn't spin. It just made a noise and shut off."
+        },
+        {
+          "speaker": "Julián",
+          "target": "¿Tiene la factura?",
+          "pt": "Do you have the receipt?"
+        },
+        {
+          "speaker": "Marta",
+          "target": "Sí, aquí está. La licuadora todavía está en garantía.",
+          "pt": "Yes, here it is. The blender is still under warranty."
+        },
+        {
+          "speaker": "Julián",
+          "target": "Claro, tiene un año de garantía. ¿Quiere que la enviemos al taller o prefiere el cambio?",
+          "pt": "Of course, it has a one-year warranty. Would you like us to send it to the repair shop, or would you prefer an exchange?"
+        },
+        {
+          "speaker": "Marta",
+          "target": "¿Cuánto tarda el arreglo?",
+          "pt": "How long does the repair take?"
+        },
+        {
+          "speaker": "Julián",
+          "target": "El arreglo tarda quince días hábiles.",
+          "pt": "The repair takes fifteen business days."
+        },
+        {
+          "speaker": "Marta",
+          "target": "Uso la licuadora todos los días. Prefiero hacer el cambio por una nueva.",
+          "pt": "I use the blender every day. I'd rather exchange it for a new one."
+        },
+        {
+          "speaker": "Julián",
+          "target": "Está bien. Tengo el mismo modelo en bodega. Se la cambio hoy mismo.",
+          "pt": "All right. I have the same model in stock. I can exchange it for you today."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "la licuadora",
+      "pt": "the blender",
+      "note": "La licuadora se dañó ayer. — The blender broke yesterday."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "la garantía",
+      "pt": "the warranty",
+      "note": "La licuadora todavía está en garantía. — The blender is still under warranty."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "la falla",
+      "pt": "the malfunction",
+      "note": "La falla empezó anoche. — The defect started last night."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "se dañó",
+      "pt": "broke, stopped working",
+      "note": "El motor se dañó después de una semana. — The motor started having problems after a week."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "el arreglo",
+      "pt": "the repair",
+      "note": "El arreglo tarda quince días. — The repair takes fifteen days."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "la devolución",
+      "pt": "the refund",
+      "note": "Si prefiere, puede pedir la devolución. — If you prefer, you can request a refund."
+    },
+    {
+      "id": "s08",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Describe the problem and ask for a solution",
+      "body": "To describe an appliance problem, use se dañó, dejó de funcionar, and tiene una falla: La licuadora se dañó ayer. To ask for a solution, say prefiero hacer el cambio or ¿me la puede cambiar por una nueva?"
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Compré esta licuadora hace ocho días y anoche dejó de funcionar. Todavía está en garantía. Si prefiere, puede hacer el cambio hoy mismo o esperar quince días hábiles por el arreglo.",
+      "prompt": "What is the problem, and what are the two options?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The blender never worked; the store only offers a repair in fifteen days"
+        },
+        {
+          "id": "b",
+          "text": "The blender was bought eight days ago and stopped working last night. The store offers an exchange today or a repair in fifteen business days."
+        },
+        {
+          "id": "c",
+          "text": "The blender broke after the warranty expired; the store only offers an exchange"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Listen for how long ago it was bought, what happened anoche, and the two time frames.",
+      "explain": "Hace ocho días and dejó de funcionar anoche describe the problem; todavía está en garantía allows an exchange today or a repair in fifteen business days. Option A is wrong because it says the blender never worked; C gets the warranty status and options wrong."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "You want to solve the problem with your blender today without waiting for a repair. Which sentence says that naturally?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Prefiero enviarla al taller y esperar quince días."
+        },
+        {
+          "id": "b",
+          "text": "Quiero el arreglo, por favor; puedo esperar los quince días."
+        },
+        {
+          "id": "c",
+          "text": "Prefiero hacer el cambio hoy mismo; uso la licuadora todos los días."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Compare the repair time with Marta's urgency.",
+      "explain": "Prefiero hacer el cambio hoy mismo... solves the problem today, since she uses the blender every day. Options A and B choose to wait fifteen days for the repair, which is the opposite of what she wants."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "The blender is still under warranty, so I can exchange it.",
+      "tokens": [
+        "garantía",
+        "hacer",
+        "está",
+        "puedo",
+        "licuadora",
+        "el",
+        "todavía",
+        "cambio",
+        "en",
+        "la",
+        "así",
+        "que"
+      ],
+      "answers": [
+        [
+          "la",
+          "licuadora",
+          "todavía",
+          "está",
+          "en",
+          "garantía",
+          "así",
+          "que",
+          "puedo",
+          "hacer",
+          "el",
+          "cambio"
+        ],
+        [
+          "la",
+          "licuadora",
+          "está",
+          "todavía",
+          "en",
+          "garantía",
+          "así",
+          "que",
+          "puedo",
+          "hacer",
+          "el",
+          "cambio"
+        ]
+      ],
+      "hint": "Use todavía está en garantía and connect the condition to the result with así que.",
+      "explain": "La licuadora todavía está en garantía states the condition; así que puedo hacer el cambio gives the result. It is also natural to put todavía after está."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "The blender stopped working last night, and the repair takes fifteen days.",
+      "accepted": [
+        "La licuadora se dañó anoche y el arreglo tarda quince días.",
+        "La licuadora se dañó anoche, y el arreglo tarda quince días.",
+        "La licuadora se dañó anoche y el arreglo demora quince días.",
+        "La licuadora se dañó anoche; el arreglo tarda quince días.",
+        "La licuadora dejó de funcionar anoche y el arreglo tarda quince días.",
+        "La licuadora dejó de funcionar anoche y el arreglo demora quince días.",
+        "La licuadora dejó de funcionar anoche; el arreglo tarda quince días.",
+        "Anoche la licuadora se dañó y el arreglo tarda quince días.",
+        "Anoche la licuadora se dañó y el arreglo demora quince días.",
+        "Anoche la licuadora se dañó; el arreglo tarda quince días.",
+        "Anoche la licuadora dejó de funcionar y el arreglo tarda quince días.",
+        "Anoche la licuadora dejó de funcionar y el arreglo demora quince días.",
+        "Anoche la licuadora dejó de funcionar; el arreglo tarda quince días.",
+        "Anoche se dañó la licuadora y el arreglo tarda quince días.",
+        "Anoche se dañó la licuadora y el arreglo demora quince días.",
+        "Anoche se dañó la licuadora; el arreglo tarda quince días.",
+        "Anoche dejó de funcionar la licuadora y el arreglo tarda quince días.",
+        "Anoche dejó de funcionar la licuadora y el arreglo demora quince días.",
+        "Anoche dejó de funcionar la licuadora; el arreglo tarda quince días.",
+        "La licuadora se dañó anoche y la reparación tarda quince días.",
+        "La licuadora se dañó anoche y la reparación demora quince días.",
+        "La licuadora dejó de funcionar anoche y la reparación tarda quince días.",
+        "La licuadora dejó de funcionar anoche y la reparación demora quince días.",
+        "Anoche la licuadora se dañó y la reparación tarda quince días.",
+        "Anoche la licuadora se dañó y la reparación demora quince días.",
+        "Anoche la licuadora dejó de funcionar y la reparación tarda quince días.",
+        "Anoche la licuadora dejó de funcionar y la reparación demora quince días.",
+        "Anoche se dañó la licuadora y la reparación tarda quince días.",
+        "Anoche se dañó la licuadora y la reparación demora quince días.",
+        "Anoche dejó de funcionar la licuadora y la reparación tarda quince días.",
+        "Anoche dejó de funcionar la licuadora y la reparación demora quince días."
+      ],
+      "hint": "Use se dañó for the malfunction and el arreglo tarda for the repair time.",
+      "explain": "Se dañó anoche says when the problem started; el arreglo tarda quince días says how long the repair takes. Tardar and demorar are both natural in Colombia."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Buenas tardes. Compré esta licuadora hace ocho días y se dañó anoche. Todavía está en garantía. Quisiera hacer el cambio por una nueva.",
+      "pt": "Good afternoon. I bought this blender eight days ago, and it stopped working last night. It's still under warranty. I'd like to exchange it for a new one.",
+      "hint": "Explain when you bought it, what happened, and ask for an exchange under the warranty.",
+      "explain": "Hace ocho días, se dañó anoche, and todavía está en garantía explain the situation; quisiera hacer el cambio por una nueva politely asks for an exchange."
+    }
+  ]
+}

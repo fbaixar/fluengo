@@ -166,9 +166,10 @@ suspend fun Api.setWeeklyGoal(owner: String, course: String, days: Int) {
 /** Data e hora locais para a lista de aparelhos e o fim da semana. */
 fun formatDateTime(iso: String, zone: ZoneId, locale: Locale): String = try {
     val local = OffsetDateTime.parse(iso).atZoneSameInstant(zone)
-    DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm", locale).format(local)
+    DateTimeFormatter.ofPattern(if (locale.language == "en") "MM/dd/yyyy HH:mm" else "dd/MM/yyyy HH:mm", locale).format(local)
 } catch (e: DateTimeException) {
     iso
 }
 
-fun exportFileName(date: LocalDate): String = "fluengo-dados-$date.json"
+fun exportFileName(date: LocalDate, locale: Locale = Locale.forLanguageTag("pt-BR")): String =
+    "fluengo-${if (locale.language == "en") "data" else "dados"}-$date.json"

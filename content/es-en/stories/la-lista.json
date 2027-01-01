@@ -1,0 +1,194 @@
+{
+  "id": "es-en-story-la-lista",
+  "course": "es-en",
+  "level": "a1",
+  "fromUnitId": "es-en-a1-u04",
+  "title": {
+    "target": "La lista",
+    "pt": "The list"
+  },
+  "summary": "At the market in Cali, Mar tries to decipher the list her father wrote in a hurry.",
+  "minutes": 2,
+  "review": "ai-reviewed",
+  "characters": [
+    {
+      "id": "mar",
+      "name": "Mar",
+      "role": "27-year-old illustrator from Cali"
+    },
+    {
+      "id": "joel",
+      "name": "Joel",
+      "role": "Market vendor from Palmira"
+    },
+    {
+      "id": "papa",
+      "name": "Papá",
+      "role": "Mar’s father, from Popayán"
+    }
+  ],
+  "glossary": [
+    {
+      "target": "lista",
+      "pt": "list"
+    },
+    {
+      "target": "mercado",
+      "pt": "market"
+    },
+    {
+      "target": "habla",
+      "pt": "says"
+    },
+    {
+      "target": "lee",
+      "pt": "reads"
+    },
+    {
+      "target": "al final",
+      "pt": "at the end"
+    },
+    {
+      "target": "por teléfono",
+      "pt": "over the phone"
+    },
+    {
+      "target": "firma",
+      "pt": "signature"
+    },
+    {
+      "target": "tilde",
+      "pt": "written accent mark"
+    },
+    {
+      "target": "dibujo",
+      "pt": "drawing"
+    },
+    {
+      "target": "corazón",
+      "pt": "heart"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "c01",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "En el mercado de Cali, Mar lee la lista de su papá.",
+          "pt": "At the market in Cali, Mar reads her father’s list."
+        },
+        {
+          "speaker": "mar",
+          "target": "Buenos días. Necesito una libra de papa y un aguacate.",
+          "pt": "Good morning. I need half a kilo of potatoes and an avocado."
+        },
+        {
+          "speaker": "joel",
+          "target": "¿El aguacate es para hoy?",
+          "pt": "Is the avocado for today?"
+        },
+        {
+          "speaker": "mar",
+          "target": "Sí, maduro, por favor.",
+          "pt": "Yes, a ripe one, please."
+        },
+        {
+          "speaker": "joel",
+          "target": "¿Qué más?",
+          "pt": "Anything else?"
+        },
+        {
+          "speaker": "mar",
+          "target": "Al final, «papa». ¿Otra libra?",
+          "pt": "At the end it says “papa,” potato. Another half kilo?"
+        }
+      ],
+      "question": {
+        "id": "s01",
+        "type": "choose",
+        "prompt": "What does Mar still need to confirm?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The amount of potatoes"
+          },
+          {
+            "id": "b",
+            "text": "How ripe the avocado should be"
+          },
+          {
+            "id": "c",
+            "text": "The price per kilo"
+          }
+        ],
+        "answerId": "a",
+        "hint": "Notice what’s already been decided and where she hesitates.",
+        "explain": "Mar has already chosen the avocado. The last word on the list makes the amount of potatoes uncertain."
+      }
+    },
+    {
+      "id": "c02",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "Mar habla con su papá por teléfono.",
+          "pt": "Mar calls her father."
+        },
+        {
+          "speaker": "mar",
+          "target": "Papá, ¿una libra de papa o dos?",
+          "pt": "Dad, is it half a kilo of potatoes or one kilo?"
+        },
+        {
+          "speaker": "papa",
+          "target": "Una libra de papa. Y un aguacate.",
+          "pt": "Half a kilo of potatoes. And one avocado."
+        },
+        {
+          "speaker": "mar",
+          "target": "¿Y la papa al final?",
+          "pt": "And the potato at the end of the list?"
+        },
+        {
+          "speaker": "papa",
+          "target": "¡Es mi firma! Falta la tilde.",
+          "pt": "That’s my signature! I left out the accent mark in “papá,” Dad."
+        },
+        {
+          "speaker": "mar",
+          "target": "Papá, mejor un dibujo. Un corazón.",
+          "pt": "Dad, you’d better draw a picture. A heart."
+        },
+        {
+          "speaker": "papa",
+          "target": "¿Y después? ¿Medio kilo de corazón?",
+          "pt": "So? Half a kilo of heart?"
+        }
+      ],
+      "question": {
+        "id": "s02",
+        "type": "listen",
+        "target": "Una libra de papa. Y un aguacate.",
+        "prompt": "Which purchase matches what her father confirms?",
+        "options": [
+          {
+            "id": "a",
+            "text": "One kilo of potatoes and one avocado"
+          },
+          {
+            "id": "b",
+            "text": "Half a kilo of potatoes and one avocado"
+          },
+          {
+            "id": "c",
+            "text": "Half a kilo of potatoes and two avocados"
+          }
+        ],
+        "answerId": "b",
+        "hint": "Listen to the quantities and remember how much a libra weighs at a Colombian market.",
+        "explain": "A libra is half a kilo. The last word was the signature."
+      }
+    }
+  ]
+}

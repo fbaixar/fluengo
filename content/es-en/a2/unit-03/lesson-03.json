@@ -1,0 +1,272 @@
+{
+  "id": "es-en-a2-u03-l03",
+  "unitId": "es-en-a2-u03",
+  "order": 3,
+  "title": "Ask for an alternative",
+  "goal": "Ask for another option or a refund after missing your connection.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-en-v289",
+      "target": "la alternativa",
+      "pt": "the alternative",
+      "example": "¿Cuál es la alternativa si perdí la conexión?",
+      "examplePt": "What’s the alternative if I missed my connection?"
+    },
+    {
+      "id": "es-en-v290",
+      "target": "¿me puede conseguir…?",
+      "pt": "can you get me …?",
+      "example": "¿Me puede conseguir un lugar en el próximo bus?",
+      "examplePt": "Can you get me a seat on the next bus?"
+    },
+    {
+      "id": "es-en-v291",
+      "target": "sin costo",
+      "pt": "free of charge",
+      "example": "El cambio es sin costo.",
+      "examplePt": "The exchange is free."
+    },
+    {
+      "id": "es-en-v292",
+      "target": "¿qué hago?",
+      "pt": "what should I do?",
+      "example": "¿Qué hago si no hay más buses hoy?",
+      "examplePt": "What should I do if there are no more buses today?"
+    },
+    {
+      "id": "es-en-v293",
+      "target": "la empresa",
+      "pt": "the company",
+      "example": "La empresa tiene otra opción.",
+      "examplePt": "The company has another option."
+    },
+    {
+      "id": "es-en-v294",
+      "target": "el reembolso",
+      "pt": "the refund",
+      "example": "Quiero pedir el reembolso del pasaje.",
+      "examplePt": "I want to request a refund for the ticket."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Cliente",
+          "target": "Disculpe, perdí la conexión. ¿Qué hago? No hay otro bus hoy.",
+          "pt": "Excuse me, I missed my connection. What should I do? There isn’t another bus today."
+        },
+        {
+          "speaker": "Empleada",
+          "target": "No se preocupe. La empresa tiene una alternativa: un bus a las seis de la tarde.",
+          "pt": "Don’t worry. The company has an alternative: a bus at six in the evening."
+        },
+        {
+          "speaker": "Cliente",
+          "target": "¿Me puede conseguir un lugar en ese bus? Tengo una cita en Medellín.",
+          "pt": "Can you get me a seat on that bus? I have an appointment in Medellín."
+        },
+        {
+          "speaker": "Empleada",
+          "target": "Sí, el cambio es sin costo. ¿Me da su pasaje?",
+          "pt": "Yes, the exchange is free. Can I have your ticket?"
+        },
+        {
+          "speaker": "Cliente",
+          "target": "Claro. ¿Y si no quiero esperar? ¿Puedo pedir el reembolso?",
+          "pt": "Of course. And what if I don’t want to wait? Can I request a refund?"
+        },
+        {
+          "speaker": "Empleada",
+          "target": "Sí, también puede pedir el reembolso, pero tiene que esperar cinco días.",
+          "pt": "Yes, you can also request a refund, but you’ll have to wait five days."
+        },
+        {
+          "speaker": "Cliente",
+          "target": "Prefiero el bus de las seis. ¿Me puede conseguir el lugar?",
+          "pt": "I’d rather take the six o’clock bus. Can you get me a seat?"
+        },
+        {
+          "speaker": "Empleada",
+          "target": "Claro. Pase a la ventanilla tres.",
+          "pt": "Of course. Go to ticket window three."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "la alternativa",
+      "pt": "the alternative",
+      "note": "¿Cuál es la alternativa si perdí la conexión? — What’s the alternative if I missed my connection?"
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "¿me puede conseguir…?",
+      "pt": "can you get me …?",
+      "note": "¿Me puede conseguir un lugar en el próximo bus? — Can you get me a seat on the next bus?"
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "sin costo",
+      "pt": "free of charge",
+      "note": "El cambio es sin costo. — The exchange is free."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "¿qué hago?",
+      "pt": "what should I do?",
+      "note": "¿Qué hago si no hay más buses hoy? — What do I do if there are no more buses today?"
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "la empresa",
+      "pt": "the company",
+      "note": "La empresa tiene otra opción. — The company has another option."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "el reembolso",
+      "pt": "the refund",
+      "note": "Quiero pedir el reembolso del pasaje. — I want to request a refund for the ticket."
+    },
+    {
+      "id": "s08",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Ask for a solution",
+      "body": "To ask for a solution, use ¿Qué hago? and ¿Me puede conseguir...?: ¿Me puede conseguir un lugar en el próximo bus? State whether there’s a cost: El cambio es sin costo. If you want to cancel your trip, ask about a refund."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Perdió la conexión, pero la empresa tiene una alternativa. Hay otro bus hoy a las seis. El cambio es sin costo.",
+      "prompt": "What alternative is offered?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Another bus at six, with a free exchange"
+        },
+        {
+          "id": "b",
+          "text": "An immediate refund"
+        },
+        {
+          "id": "c",
+          "text": "Another bus tomorrow morning"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen for the other bus’s departure time and the information about the exchange cost.",
+      "explain": "Hay otro bus hoy a las seis gives the time, and el cambio es sin costo says the exchange is free."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "You missed your connection and want to ask the attendant what to do. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "¿Me da su pasaje?"
+        },
+        {
+          "id": "b",
+          "text": "¿Qué hago si no hay otro bus hoy?"
+        },
+        {
+          "id": "c",
+          "text": "¿Ya salió el bus anterior?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Ask for guidance about what to do next.",
+      "explain": "¿Qué hago si no hay otro bus hoy? asks what to do about the problem. The other choices ask for the ticket or ask about a bus that has already left."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "Can you get me a seat on the next bus?",
+      "tokens": [
+        "bus",
+        "lugar",
+        "conseguir",
+        "próximo",
+        "me",
+        "un",
+        "en",
+        "puede",
+        "el"
+      ],
+      "answers": [
+        [
+          "me",
+          "puede",
+          "conseguir",
+          "un",
+          "lugar",
+          "en",
+          "el",
+          "próximo",
+          "bus"
+        ],
+        [
+          "en",
+          "el",
+          "próximo",
+          "bus",
+          "me",
+          "puede",
+          "conseguir",
+          "un",
+          "lugar"
+        ]
+      ],
+      "hint": "Me comes before puede; en el próximo bus can go after lugar or at the beginning of the question.",
+      "explain": "¿Me puede conseguir un lugar en el próximo bus? politely asks for a seat on the next bus. It’s also natural to start with en el próximo bus."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "The exchange is free.",
+      "accepted": [
+        "El cambio es sin costo.",
+        "El cambio no tiene costo.",
+        "El cambio no tiene ningún costo.",
+        "El cambio es gratis.",
+        "El cambio es gratuito.",
+        "El cambio no cuesta nada.",
+        "Cambiar el pasaje es sin costo.",
+        "Cambiar el pasaje no tiene costo.",
+        "Cambiar el pasaje no tiene ningún costo.",
+        "Cambiar el pasaje es gratis.",
+        "Cambiar el pasaje es gratuito.",
+        "Cambiar el pasaje no cuesta nada.",
+        "El cambio de pasaje es sin costo.",
+        "El cambio de pasaje no tiene costo.",
+        "El cambio de pasaje no tiene ningún costo.",
+        "El cambio de pasaje es gratis.",
+        "El cambio de pasaje es gratuito.",
+        "El cambio de pasaje no cuesta nada."
+      ],
+      "hint": "Use sin costo or no tiene costo.",
+      "explain": "El cambio es sin costo says the exchange is free. No tiene costo (or ningún costo), es gratis, es gratuito, and cambiar el pasaje es sin costo are also natural."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "¿Qué hago si no hay otro bus hoy? ¿Me puede conseguir un lugar en el próximo bus? ¿El cambio es sin costo?",
+      "pt": "What should I do if there isn’t another bus today? Can you get me a seat on the next bus? Is the exchange free?",
+      "hint": "Ask all three questions with clear intonation and short pauses.",
+      "explain": "¿Qué hago? asks for guidance, ¿Me puede conseguir...? asks for a seat, and ¿El cambio es sin costo? confirms the cost."
+    }
+  ]
+}

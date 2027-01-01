@@ -1,0 +1,516 @@
+{
+  "id": "es-en-a2-u15-l04",
+  "unitId": "es-en-a2-u15",
+  "order": 4,
+  "title": "Final mission · The trip that changed twice",
+  "goal": "Rework the trip after the budget and schedule change, reply by message, and confirm the details aloud.",
+  "minutes": 8,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-en-v571",
+      "target": "el vuelo",
+      "pt": "the flight",
+      "example": "El vuelo sale a las ocho de la mañana.",
+      "examplePt": "The flight leaves at eight in the morning."
+    },
+    {
+      "id": "es-en-v574",
+      "target": "cancelaron el vuelo",
+      "pt": "they canceled the flight",
+      "example": "Cancelaron el vuelo y tengo que cambiar la fecha.",
+      "examplePt": "They canceled the flight, and I have to change the date."
+    },
+    {
+      "id": "es-en-v576",
+      "target": "el pasaje de bus",
+      "pt": "the bus ticket",
+      "example": "El pasaje de bus es más económico.",
+      "examplePt": "The bus ticket is more affordable."
+    },
+    {
+      "id": "es-en-v582",
+      "target": "el total",
+      "pt": "the total",
+      "example": "El total del viaje es de setecientos mil pesos.",
+      "examplePt": "The total cost of the trip is seven hundred thousand pesos."
+    },
+    {
+      "id": "es-en-v584",
+      "target": "el costo",
+      "pt": "the cost",
+      "example": "El costo del pasaje de bus es de doscientos mil pesos.",
+      "examplePt": "The bus ticket costs two hundred thousand pesos."
+    },
+    {
+      "id": "es-en-v590",
+      "target": "quedo atento",
+      "pt": "I look forward to hearing from you; I’m available if you need anything",
+      "example": "Quedo atento a su respuesta.",
+      "examplePt": "I look forward to hearing from you."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Diego",
+          "target": "Buenos días, Laura. Le llamo por el vuelo a Cartagena del viernes. Cancelaron el vuelo.",
+          "pt": "Good morning, Laura. I’m calling about Friday’s flight to Cartagena. The flight was canceled."
+        },
+        {
+          "speaker": "Laura",
+          "target": "¿Otra vez? Hay un imprevisto: ahora me toca trabajar el lunes, así que tengo que volver el domingo.",
+          "pt": "Again? Something came up: now I have to work on Monday, so I need to come back on Sunday."
+        },
+        {
+          "speaker": "Diego",
+          "target": "Entiendo. ¿Y su presupuesto cambió?",
+          "pt": "I understand. Has your budget changed too?"
+        },
+        {
+          "speaker": "Laura",
+          "target": "Sí. El presupuesto total del viaje es de novecientos mil pesos. El hotel cuesta doscientos mil pesos por noche e incluye el desayuno.",
+          "pt": "Yes. The total trip budget is 900,000 pesos. The hotel costs 200,000 pesos per night and includes breakfast."
+        },
+        {
+          "speaker": "Diego",
+          "target": "Muy bien. Le paso las opciones: el cambio de vuelo de ida para el viernes a las once de la mañana cuesta cuatrocientos veinte mil pesos. El bus sale hoy a las nueve de la noche y llega el viernes a las siete de la mañana. El viaje dura diez horas y el pasaje cuesta doscientos cincuenta mil pesos.",
+          "pt": "All right. Here are the options: changing the outbound flight to Friday at eleven in the morning costs 420,000 pesos. The bus leaves tonight at nine and arrives Friday at seven in the morning. The trip takes ten hours, and the ticket costs 250,000 pesos."
+        },
+        {
+          "speaker": "Laura",
+          "target": "¿Y el regreso?",
+          "pt": "And the return trip?"
+        },
+        {
+          "speaker": "Diego",
+          "target": "Para el domingo, el vuelo sale a las cuatro de la tarde y cuesta trescientos veinte mil pesos. El bus sale a las diez de la mañana, cuesta ciento ochenta mil pesos y llega a las ocho de la noche.",
+          "pt": "For Sunday, the flight leaves at four in the afternoon and costs 320,000 pesos. The bus leaves at ten in the morning, costs 180,000 pesos, and arrives at eight in the evening."
+        },
+        {
+          "speaker": "Laura",
+          "target": "¿La reserva del hotel se puede cambiar del lunes al domingo?",
+          "pt": "Can the hotel reservation be changed from Monday to Sunday?"
+        },
+        {
+          "speaker": "Diego",
+          "target": "Sí, la tarifa no cambia: dos noches, del viernes al domingo, en habitación doble. El total del hotel son cuatrocientos mil pesos.",
+          "pt": "Yes, the rate stays the same: two nights, Friday to Sunday, in a double room. The hotel total is 400,000 pesos."
+        },
+        {
+          "speaker": "Laura",
+          "target": "Perfecto. Voy a revisar los números y le respondo por mensaje.",
+          "pt": "Perfect. I’ll review the numbers and reply by message."
+        },
+        {
+          "speaker": "Diego",
+          "target": "Claro. Cualquier cambio, me avisa.",
+          "pt": "Of course. Let me know about any changes."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "el vuelo",
+          "pt": "the flight"
+        },
+        {
+          "target": "el pasaje de bus",
+          "pt": "the bus ticket"
+        },
+        {
+          "target": "la reserva",
+          "pt": "the reservation"
+        },
+        {
+          "target": "el presupuesto",
+          "pt": "the budget"
+        },
+        {
+          "target": "el reembolso",
+          "pt": "the refund"
+        }
+      ],
+      "hint": "Think about the types of transportation, the hotel reservation, and the trip costs.",
+      "explain": "El vuelo means “the flight”; el pasaje de bus means “the bus ticket”; la reserva means “the hotel reservation”; el presupuesto means “the budget”; el reembolso means “the refund.”"
+    },
+    {
+      "id": "s03",
+      "type": "listen",
+      "target": "Laura tiene un presupuesto de novecientos mil pesos. El hotel cuesta cuatrocientos mil pesos por dos noches, del viernes al domingo, con desayuno incluido. El pasaje de bus de ida cuesta doscientos cincuenta mil pesos y el bus llega el viernes a las siete de la mañana. El bus de vuelta sale el domingo a las diez de la mañana, el viaje dura diez horas y el pasaje cuesta ciento ochenta mil pesos. El cambio de vuelo de ida cuesta cuatrocientos veinte mil y el de vuelta, trescientos veinte mil.",
+      "prompt": "What are the hotel cost, the outbound bus fare, and the return bus fare, and what is the total budget?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hotel 400,000; outbound bus 250,000; return bus 180,000; total budget 900,000"
+        },
+        {
+          "id": "b",
+          "text": "Hotel 600,000; outbound bus 250,000; return bus 180,000; total budget 1,150,000"
+        },
+        {
+          "id": "c",
+          "text": "Hotel 400,000; outbound bus 420,000; return bus 320,000; total budget 900,000"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen for the hotel cost, the outbound and return bus fares, and the 900,000 budget.",
+      "explain": "Hotel: 400,000 for two nights; outbound bus: 250,000; return bus: 180,000; total budget: 900,000. Option B changes the hotel cost and budget; option C uses the flight change prices instead of the bus fares."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Which combination fits within the total budget of 900,000 pesos and allows for a Sunday return?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Vuelo de ida y vuelo de vuelta: 420 mil + 320 mil + hotel 400 mil = 1.140 mil."
+        },
+        {
+          "id": "b",
+          "text": "Bus de ida y bus de vuelta: 250 mil + 180 mil + hotel 400 mil = 830 mil."
+        },
+        {
+          "id": "c",
+          "text": "Bus de ida y vuelo de vuelta: 250 mil + 320 mil + hotel 400 mil = 970 mil."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Add transportation and hotel costs and compare the total with 900,000; then check that the return bus leaves on Sunday.",
+      "explain": "Outbound bus (250) + return bus (180) + hotel (400) = 830,000 pesos, within the 900,000 budget; the return bus leaves Sunday at ten in the morning. The other combinations exceed the budget."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "The plan is to take the bus both ways, and the hotel stay is Friday through Sunday.",
+      "tokens": [
+        "domingo",
+        "y",
+        "hotel",
+        "plan",
+        "de",
+        "viernes",
+        "bus",
+        "el",
+        "queda",
+        "ida",
+        "al",
+        "y",
+        "vuelta",
+        "es",
+        "del",
+        "el"
+      ],
+      "answers": [
+        [
+          "el",
+          "plan",
+          "es",
+          "bus",
+          "de",
+          "ida",
+          "y",
+          "vuelta",
+          "y",
+          "el",
+          "hotel",
+          "queda",
+          "del",
+          "viernes",
+          "al",
+          "domingo"
+        ],
+        [
+          "el",
+          "hotel",
+          "queda",
+          "del",
+          "viernes",
+          "al",
+          "domingo",
+          "y",
+          "el",
+          "plan",
+          "es",
+          "bus",
+          "de",
+          "ida",
+          "y",
+          "vuelta"
+        ]
+      ],
+      "hint": "Start with el plan es bus de ida y vuelta and then say what the hotel arrangement is.",
+      "explain": "El plan es bus de ida y vuelta chooses the bus for both trips; el hotel queda del viernes al domingo confirms the two nights at the hotel."
+    },
+    {
+      "id": "s06",
+      "type": "type",
+      "pt": "Hello, Diego. I choose the bus both ways. Please send me the confirmation in writing.",
+      "accepted": [
+        "Hola, Diego. Elijo bus de ida y vuelta. Por favor, mándeme la confirmación por escrito.",
+        "Hola, Diego. Elijo el bus de ida y vuelta. Por favor, mándeme la confirmación por escrito.",
+        "Hola, Diego. Elijo bus de ida y vuelta. Mándeme la confirmación por escrito, por favor.",
+        "Hola, Diego. Elijo el bus de ida y vuelta. Mándeme la confirmación por escrito, por favor.",
+        "Hola, Diego. Elijo bus de ida y vuelta. ¿Me manda la confirmación por escrito?",
+        "Hola, Diego. Elijo el bus de ida y vuelta. ¿Me manda la confirmación por escrito?",
+        "Hola, Diego. Elijo bus de ida y vuelta. ¿Me puede mandar la confirmación por escrito?",
+        "Hola, Diego. Elijo el bus de ida y vuelta. ¿Me puede mandar la confirmación por escrito?",
+        "Hola, Diego. Elijo bus de ida y vuelta. Por favor, envíeme la confirmación por escrito.",
+        "Hola, Diego. Elijo el bus de ida y vuelta. Por favor, envíeme la confirmación por escrito.",
+        "Hola, Diego. Elijo bus de ida y vuelta. ¿Me manda la confirmación por escrito, por favor?",
+        "Hola, Diego. Elijo el bus de ida y vuelta. ¿Me manda la confirmación por escrito, por favor?",
+        "Hola, Diego. Elijo bus de ida y vuelta. ¿Me puede mandar la confirmación por escrito, por favor?",
+        "Hola, Diego. Elijo el bus de ida y vuelta. ¿Me puede mandar la confirmación por escrito, por favor?",
+        "Hola, Diego. Elijo bus de ida y vuelta. Mándeme, por favor, la confirmación por escrito.",
+        "Hola, Diego. Elijo bus de ida y vuelta. Envíeme la confirmación por escrito, por favor.",
+        "Hola, Diego. Elijo bus de ida y vuelta. Envíeme, por favor, la confirmación por escrito.",
+        "Hola, Diego. Elijo bus de ida y vuelta. Por favor, me manda la confirmación por escrito.",
+        "Hola, Diego. Elijo bus de ida y vuelta. ¿Me envía la confirmación por escrito?",
+        "Hola, Diego. Elijo bus de ida y vuelta. ¿Me envía la confirmación por escrito, por favor?",
+        "Hola, Diego. Elijo bus de ida y vuelta. ¿Me puede enviar la confirmación por escrito?",
+        "Hola, Diego. Elijo bus de ida y vuelta. ¿Me puede enviar la confirmación por escrito, por favor?",
+        "Hola, Diego. Elijo bus de ida y vuelta. Por favor, me envía la confirmación por escrito.",
+        "Hola, Diego. Elijo bus de ida y vuelta. ¿Me podría mandar la confirmación por escrito?",
+        "Hola, Diego. Elijo bus de ida y vuelta. ¿Me podría mandar la confirmación por escrito, por favor?",
+        "Hola, Diego. Elijo bus de ida y vuelta. ¿Me podría enviar la confirmación por escrito?",
+        "Hola, Diego. Elijo bus de ida y vuelta. ¿Me podría enviar la confirmación por escrito, por favor?",
+        "Hola, Diego. Elijo el bus de ida y vuelta. Mándeme, por favor, la confirmación por escrito.",
+        "Hola, Diego. Elijo el bus de ida y vuelta. Envíeme la confirmación por escrito, por favor.",
+        "Hola, Diego. Elijo el bus de ida y vuelta. Envíeme, por favor, la confirmación por escrito.",
+        "Hola, Diego. Elijo el bus de ida y vuelta. Por favor, me manda la confirmación por escrito.",
+        "Hola, Diego. Elijo el bus de ida y vuelta. ¿Me envía la confirmación por escrito?",
+        "Hola, Diego. Elijo el bus de ida y vuelta. ¿Me envía la confirmación por escrito, por favor?",
+        "Hola, Diego. Elijo el bus de ida y vuelta. ¿Me puede enviar la confirmación por escrito?",
+        "Hola, Diego. Elijo el bus de ida y vuelta. ¿Me puede enviar la confirmación por escrito, por favor?",
+        "Hola, Diego. Elijo el bus de ida y vuelta. Por favor, me envía la confirmación por escrito.",
+        "Hola, Diego. Elijo el bus de ida y vuelta. ¿Me podría mandar la confirmación por escrito?",
+        "Hola, Diego. Elijo el bus de ida y vuelta. ¿Me podría mandar la confirmación por escrito, por favor?",
+        "Hola, Diego. Elijo el bus de ida y vuelta. ¿Me podría enviar la confirmación por escrito?",
+        "Hola, Diego. Elijo el bus de ida y vuelta. ¿Me podría enviar la confirmación por escrito, por favor?"
+      ],
+      "hint": "Say that you choose the bus both ways and ask for written confirmation.",
+      "explain": "Elijo bus de ida y vuelta chooses the bus; mándeme la confirmación por escrito or ¿Me manda la confirmación por escrito? asks for written confirmation."
+    },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Diego",
+          "target": "Hola, Laura. Recibí su mensaje. Le confirmo: bus de ida y vuelta y reserva del hotel del viernes al domingo, en habitación doble.",
+          "pt": "Hello, Laura. I got your message. To confirm: bus both ways and a hotel reservation from Friday to Sunday, in a double room."
+        },
+        {
+          "speaker": "Laura",
+          "target": "Perfecto. ¿El desayuno y la maleta están incluidos?",
+          "pt": "Perfect. Are breakfast and luggage included?"
+        },
+        {
+          "speaker": "Diego",
+          "target": "Sí, el desayuno está incluido y la maleta va incluida. El total es de ochocientos treinta mil pesos y todavía le quedan setenta mil pesos del presupuesto.",
+          "pt": "Yes, breakfast is included and the suitcase is included. The total is 830,000 pesos, so 70,000 pesos of the budget remain."
+        },
+        {
+          "speaker": "Laura",
+          "target": "¿Me manda la confirmación por escrito?",
+          "pt": "Could you send me the confirmation in writing?"
+        },
+        {
+          "speaker": "Diego",
+          "target": "Claro. Ya se la mando por mensaje. Cualquier cambio, le aviso. Antes de salir, revise el horario.",
+          "pt": "Of course. I’ll send it by message now. I’ll let you know about any changes. Before leaving, check the schedule."
+        },
+        {
+          "speaker": "Laura",
+          "target": "Muchas gracias, Diego. Quedo atenta.",
+          "pt": "Thank you very much, Diego. I’ll keep an eye out."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "Le confirmo: bus de ida el jueves a las nueve de la noche, llega el viernes a las siete de la mañana. Bus de vuelta el domingo a las diez de la mañana, llega a las ocho de la noche. Reserva del hotel del viernes al domingo, con desayuno incluido. Total: ochocientos treinta mil pesos.",
+      "prompt": "What are the confirmed departure and return bus times, and what is the total?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Outbound: Friday at seven in the morning, arrives Thursday at nine at night; return: Sunday at eight in the evening, arrives at ten in the morning; total 900,000"
+        },
+        {
+          "id": "b",
+          "text": "Outbound: Thursday at nine in the morning, arrives Friday at seven in the evening; return: Saturday at ten in the morning; total 830,000"
+        },
+        {
+          "id": "c",
+          "text": "Outbound: Thursday at nine at night, arrives Friday at seven in the morning; return: Sunday at ten in the morning, arrives at eight in the evening; total 830,000"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Listen for the details after bus de ida, bus de vuelta, and Total.",
+      "explain": "The outbound bus leaves Thursday at nine at night and arrives Friday at seven in the morning; the return bus leaves Sunday at ten in the morning and arrives at eight in the evening; the total is 830,000 pesos."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "Laura wants to confirm aloud that she understood the reservation and the total. What does she say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Perfecto. Entonces el bus sale el domingo y el hotel es del viernes al lunes por 900 mil pesos."
+        },
+        {
+          "id": "b",
+          "text": "Perfecto. Entonces el bus de ida sale el jueves y la reserva del hotel es del viernes al domingo, en habitación doble. El total es 830 mil pesos."
+        },
+        {
+          "id": "c",
+          "text": "Perfecto. Entonces tomo el vuelo de ida y el bus de vuelta, y el hotel es solo de una noche."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Check the bus departure day, the hotel nights, and the total.",
+      "explain": "El bus de ida sale el jueves a las nueve de la noche; la reserva del hotel es del viernes al domingo, en habitación doble; el total es de ochocientos treinta mil pesos. The others contradict the reservation or choose an option that exceeds the budget."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Reorganizing a trip step by step",
+      "body": "Add transport and hotel costs: El total queda en ochocientos treinta mil pesos, dentro del presupuesto. Use bus de ida y vuelta and del viernes al domingo. Write Elijo..., cambie la reserva... and mándeme la confirmación por escrito. Say Le confirmo..."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "The hotel reservation is Friday through Sunday and includes breakfast.",
+      "tokens": [
+        "desayuno",
+        "queda",
+        "domingo",
+        "la",
+        "viernes",
+        "del",
+        "incluye",
+        "al",
+        "reserva",
+        "e",
+        "hotel",
+        "el",
+        "del"
+      ],
+      "answers": [
+        [
+          "la",
+          "reserva",
+          "del",
+          "hotel",
+          "queda",
+          "del",
+          "viernes",
+          "al",
+          "domingo",
+          "e",
+          "incluye",
+          "el",
+          "desayuno"
+        ]
+      ],
+      "hint": "Start with la reserva del hotel queda del viernes al domingo and include that breakfast is included.",
+      "explain": "La reserva del hotel queda del viernes al domingo sets the two-night stay; e incluye el desayuno confirms the benefit."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Bus travel in Colombia",
+      "body": "In Colombia, intercity buses are a common way to travel between cities: buy your ticket in advance, check the trip duration, and confirm whether luggage is included. During holidays, the bus terminal gets crowded, so arrive early and keep the written confirmation."
+    },
+    {
+      "id": "s13",
+      "type": "type",
+      "pt": "The response arrived in writing. The total is 830,000 pesos, and the hotel reservation is Friday through Sunday.",
+      "accepted": [
+        "La respuesta llegó por escrito. El total es de ochocientos treinta mil pesos y la reserva del hotel es del viernes al domingo.",
+        "La respuesta llegó por escrito. El total es de ochocientos treinta mil pesos y la reserva del hotel es de viernes a domingo.",
+        "Ya llegó la respuesta por escrito. El total es de ochocientos treinta mil pesos y la reserva del hotel es del viernes al domingo.",
+        "Ya llegó la respuesta por escrito. El total es de ochocientos treinta mil pesos y la reserva del hotel es de viernes a domingo.",
+        "La respuesta llegó por escrito. El total es de 830 mil pesos y la reserva del hotel es del viernes al domingo.",
+        "La respuesta llegó por escrito. El total es de 830 mil pesos y la reserva del hotel es de viernes a domingo.",
+        "Ya llegó la respuesta por escrito. El total es de 830 mil pesos y la reserva del hotel es del viernes al domingo.",
+        "Ya llegó la respuesta por escrito. El total es de 830 mil pesos y la reserva del hotel es de viernes a domingo.",
+        "La respuesta llegó por escrito. El total es de 830000 pesos y la reserva del hotel es del viernes al domingo.",
+        "La respuesta llegó por escrito. El total es de 830000 pesos y la reserva del hotel es de viernes a domingo.",
+        "Ya llegó la respuesta por escrito. El total es de 830000 pesos y la reserva del hotel es del viernes al domingo.",
+        "Ya llegó la respuesta por escrito. El total es de 830000 pesos y la reserva del hotel es de viernes a domingo.",
+        "La respuesta llegó por escrito. El total es ochocientos treinta mil pesos y la reserva del hotel es del viernes al domingo.",
+        "La respuesta llegó por escrito. El total es ochocientos treinta mil pesos y la reserva del hotel es de viernes a domingo.",
+        "Ya llegó la respuesta por escrito. El total es ochocientos treinta mil pesos y la reserva del hotel es del viernes al domingo.",
+        "Ya llegó la respuesta por escrito. El total es ochocientos treinta mil pesos y la reserva del hotel es de viernes a domingo.",
+        "La respuesta llegó por escrito. El total es 830 mil pesos y la reserva del hotel es del viernes al domingo.",
+        "La respuesta llegó por escrito. El total es 830 mil pesos y la reserva del hotel es de viernes a domingo.",
+        "Ya llegó la respuesta por escrito. El total es 830 mil pesos y la reserva del hotel es del viernes al domingo.",
+        "Ya llegó la respuesta por escrito. El total es 830 mil pesos y la reserva del hotel es de viernes a domingo.",
+        "La respuesta llegó por escrito. El total es 830000 pesos y la reserva del hotel es del viernes al domingo.",
+        "La respuesta llegó por escrito. El total es 830000 pesos y la reserva del hotel es de viernes a domingo.",
+        "Ya llegó la respuesta por escrito. El total es 830000 pesos y la reserva del hotel es del viernes al domingo.",
+        "Ya llegó la respuesta por escrito. El total es 830000 pesos y la reserva del hotel es de viernes a domingo.",
+        "La respuesta llegó por escrito. El total es de 830 000 pesos y la reserva del hotel es del viernes al domingo.",
+        "La respuesta llegó por escrito. El total es de 830 000 pesos y la reserva del hotel es de viernes a domingo.",
+        "La respuesta llegó por escrito. El total es 830 000 pesos y la reserva del hotel es del viernes al domingo.",
+        "La respuesta llegó por escrito. El total es 830 000 pesos y la reserva del hotel es de viernes a domingo.",
+        "Ya llegó la respuesta por escrito. El total es de 830 000 pesos y la reserva del hotel es del viernes al domingo.",
+        "Ya llegó la respuesta por escrito. El total es de 830 000 pesos y la reserva del hotel es de viernes a domingo.",
+        "Ya llegó la respuesta por escrito. El total es 830 000 pesos y la reserva del hotel es del viernes al domingo.",
+        "Ya llegó la respuesta por escrito. El total es 830 000 pesos y la reserva del hotel es de viernes a domingo.",
+        "Llegó la respuesta por escrito. El total es de ochocientos treinta mil pesos y la reserva del hotel es del viernes al domingo.",
+        "Llegó la respuesta por escrito. El total es de ochocientos treinta mil pesos y la reserva del hotel es de viernes a domingo.",
+        "Llegó la respuesta por escrito. El total es de 830 mil pesos y la reserva del hotel es del viernes al domingo.",
+        "Llegó la respuesta por escrito. El total es de 830 mil pesos y la reserva del hotel es de viernes a domingo.",
+        "Llegó la respuesta por escrito. El total es de 830000 pesos y la reserva del hotel es del viernes al domingo.",
+        "Llegó la respuesta por escrito. El total es de 830000 pesos y la reserva del hotel es de viernes a domingo.",
+        "Llegó la respuesta por escrito. El total es de 830 000 pesos y la reserva del hotel es del viernes al domingo.",
+        "Llegó la respuesta por escrito. El total es de 830 000 pesos y la reserva del hotel es de viernes a domingo.",
+        "Llegó la respuesta por escrito. El total es ochocientos treinta mil pesos y la reserva del hotel es del viernes al domingo.",
+        "Llegó la respuesta por escrito. El total es ochocientos treinta mil pesos y la reserva del hotel es de viernes a domingo.",
+        "Llegó la respuesta por escrito. El total es 830 mil pesos y la reserva del hotel es del viernes al domingo.",
+        "Llegó la respuesta por escrito. El total es 830 mil pesos y la reserva del hotel es de viernes a domingo.",
+        "Llegó la respuesta por escrito. El total es 830000 pesos y la reserva del hotel es del viernes al domingo.",
+        "Llegó la respuesta por escrito. El total es 830000 pesos y la reserva del hotel es de viernes a domingo.",
+        "Llegó la respuesta por escrito. El total es 830 000 pesos y la reserva del hotel es del viernes al domingo.",
+        "Llegó la respuesta por escrito. El total es 830 000 pesos y la reserva del hotel es de viernes a domingo.",
+        "La respuesta ya llegó por escrito. El total es de ochocientos treinta mil pesos y la reserva del hotel es del viernes al domingo.",
+        "La respuesta ya llegó por escrito. El total es de ochocientos treinta mil pesos y la reserva del hotel es de viernes a domingo.",
+        "La respuesta ya llegó por escrito. El total es de 830 mil pesos y la reserva del hotel es del viernes al domingo.",
+        "La respuesta ya llegó por escrito. El total es de 830 mil pesos y la reserva del hotel es de viernes a domingo.",
+        "La respuesta ya llegó por escrito. El total es de 830000 pesos y la reserva del hotel es del viernes al domingo.",
+        "La respuesta ya llegó por escrito. El total es de 830000 pesos y la reserva del hotel es de viernes a domingo.",
+        "La respuesta ya llegó por escrito. El total es de 830 000 pesos y la reserva del hotel es del viernes al domingo.",
+        "La respuesta ya llegó por escrito. El total es de 830 000 pesos y la reserva del hotel es de viernes a domingo.",
+        "La respuesta ya llegó por escrito. El total es ochocientos treinta mil pesos y la reserva del hotel es del viernes al domingo.",
+        "La respuesta ya llegó por escrito. El total es ochocientos treinta mil pesos y la reserva del hotel es de viernes a domingo.",
+        "La respuesta ya llegó por escrito. El total es 830 mil pesos y la reserva del hotel es del viernes al domingo.",
+        "La respuesta ya llegó por escrito. El total es 830 mil pesos y la reserva del hotel es de viernes a domingo.",
+        "La respuesta ya llegó por escrito. El total es 830000 pesos y la reserva del hotel es del viernes al domingo.",
+        "La respuesta ya llegó por escrito. El total es 830000 pesos y la reserva del hotel es de viernes a domingo.",
+        "La respuesta ya llegó por escrito. El total es 830 000 pesos y la reserva del hotel es del viernes al domingo.",
+        "La respuesta ya llegó por escrito. El total es 830 000 pesos y la reserva del hotel es de viernes a domingo."
+      ],
+      "hint": "Use la respuesta llegó por escrito, el total es de ochocientos treinta mil pesos, and la reserva del hotel es del viernes al domingo.",
+      "explain": "La respuesta llegó por escrito confirms the requested message; el total es de ochocientos treinta mil pesos and la reserva... del viernes al domingo sum up the final details."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Hola, Diego. Gracias por la confirmación. Le confirmo que recibí todo: bus de ida el jueves a las nueve de la noche, bus de vuelta el domingo a las diez de la mañana, reserva del hotel del viernes al domingo con desayuno incluido y total de ochocientos treinta mil pesos, dentro de mi presupuesto. Quedo atenta a cualquier cambio.",
+      "pt": "Hello, Diego. Thank you for the confirmation. I confirm that I received everything: outbound bus Thursday at nine at night, return bus Sunday at ten in the morning, hotel reservation Friday through Sunday with breakfast included, and a total of 830,000 pesos, within my budget. I’ll look out for any changes.",
+      "hint": "Confirm all the final details aloud: outbound and return buses with their times, the hotel, the total, and the budget; say thank you and that you’ll look out for changes.",
+      "explain": "Le confirmo que recibí todo restates the agreement; the times, the hotel del viernes al domingo, the total of ochocientos treinta mil pesos, and dentro de mi presupuesto wrap up the trip; quedo atenta a cualquier cambio closes by saying you’ll keep an eye out for changes."
+    }
+  ]
+}

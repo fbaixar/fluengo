@@ -1,0 +1,257 @@
+{
+  "id": "pt-en-a1-u05-l02",
+  "unitId": "pt-en-a1-u05",
+  "order": 2,
+  "title": "Ask for a medical appointment",
+  "goal": "Ask for a medical appointment and understand the receptionist's instructions.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v076",
+      "target": "A consulta",
+      "pt": "The medical appointment",
+      "example": "A consulta é na quarta-feira.",
+      "examplePt": "The medical appointment is on Wednesday."
+    },
+    {
+      "id": "pt-en-v187",
+      "target": "Marcar consulta",
+      "pt": "Ask for a medical appointment",
+      "example": "Preciso marcar consulta pelo convênio.",
+      "examplePt": "I need to make an appointment through my health insurance."
+    },
+    {
+      "id": "pt-en-v188",
+      "target": "A médica",
+      "pt": "The female doctor",
+      "example": "A médica está na recepção.",
+      "examplePt": "The female doctor is at the front desk."
+    },
+    {
+      "id": "pt-en-v189",
+      "target": "O convênio",
+      "pt": "Health insurance",
+      "example": "A consulta é pelo convênio.",
+      "examplePt": "The appointment is through health insurance."
+    },
+    {
+      "id": "pt-en-v190",
+      "target": "O exame",
+      "pt": "The test",
+      "example": "O exame é na quinta-feira.",
+      "examplePt": "The test is on Thursday."
+    },
+    {
+      "id": "pt-en-v191",
+      "target": "O jejum",
+      "pt": "Fasting",
+      "example": "O jejum é para o exame.",
+      "examplePt": "Fasting is for the test."
+    },
+    {
+      "id": "pt-en-v192",
+      "target": "A recepção",
+      "pt": "The front desk",
+      "example": "A recepção fica perto da farmácia.",
+      "examplePt": "The front desk is near the pharmacy."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Marcar consulta",
+      "pt": "Ask for a medical appointment"
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "A médica",
+      "pt": "The female doctor"
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "O convênio",
+      "pt": "Health insurance"
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "You want to ask whether the appointment is through health insurance. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A consulta é pelo convênio?"
+        },
+        {
+          "id": "b",
+          "text": "A consulta é em jejum?"
+        },
+        {
+          "id": "c",
+          "text": "A consulta é na recepção?"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Look for the expression that mentions health insurance.",
+      "explain": "«A consulta é pelo convênio?» asks whether the appointment is through health insurance."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "O exame",
+      "pt": "The test"
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "O jejum",
+      "pt": "Fasting"
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "«Pelo convênio», «em jejum» y «marcar consulta»",
+      "body": "«Marcar consulta» means to make a medical appointment. «Pelo convênio» means through health insurance; «pelo» = por + o. «Em jejum» means fasting: o exame é em jejum. «A médica» is the female doctor; «a recepção» is the front desk."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "A recepção",
+      "pt": "The front desk"
+    },
+    {
+      "id": "s09",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "The «j» in «jejum» and the «x» in «exame»",
+      "body": "In «jejum», the j sounds like the s in «measure» and the last syllable is nasal. In «exame», the x sounds like the z in «zoo», as in «prazer». The vowel in «convênio» is nasal."
+    },
+    {
+      "id": "s10",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Mateo",
+          "target": "Bom dia! Preciso marcar consulta.",
+          "pt": "Good morning! I need to make a medical appointment."
+        },
+        {
+          "speaker": "Bia",
+          "target": "Bom dia! É pelo convênio?",
+          "pt": "Good morning! Is it through health insurance?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "É. A consulta é com a médica?",
+          "pt": "Yes. Is the appointment with the female doctor?"
+        },
+        {
+          "speaker": "Bia",
+          "target": "É. A consulta é na quinta-feira e o exame é em jejum.",
+          "pt": "Yes. The appointment is Thursday, and you need to fast for the test."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Em jejum? Tudo bem. Obrigado!",
+          "pt": "Fasting? Okay. Thanks!"
+        },
+        {
+          "speaker": "Bia",
+          "target": "De nada!",
+          "pt": "You're welcome!"
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "type": "listen",
+      "target": "O exame é em jejum.",
+      "prompt": "What does the receptionist say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The appointment is Thursday"
+        },
+        {
+          "id": "b",
+          "text": "You need to fast for the test"
+        },
+        {
+          "id": "c",
+          "text": "The test is through health insurance"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Listen to the words that follow «é».",
+      "explain": "«Em jejum» means fasting."
+    },
+    {
+      "id": "s12",
+      "type": "order",
+      "pt": "The appointment is through health insurance.",
+      "tokens": [
+        "pelo",
+        "consulta",
+        "A",
+        "convênio",
+        "é"
+      ],
+      "answers": [
+        [
+          "A",
+          "consulta",
+          "é",
+          "pelo",
+          "convênio"
+        ]
+      ],
+      "hint": "Start with the appointment and end with health insurance.",
+      "explain": "«Pelo convênio» means through health insurance; «pelo» = por + o."
+    },
+    {
+      "id": "s13",
+      "type": "type",
+      "pt": "Write in Portuguese: «I need to make an appointment».",
+      "accepted": [
+        "Preciso marcar consulta.",
+        "Eu preciso marcar consulta.",
+        "Preciso marcar uma consulta.",
+        "Eu preciso marcar uma consulta.",
+        "Preciso agendar consulta.",
+        "Eu preciso agendar consulta.",
+        "Preciso agendar uma consulta.",
+        "Eu preciso agendar uma consulta.",
+        "Preciso pedir consulta.",
+        "Eu preciso pedir consulta.",
+        "Preciso pedir uma consulta.",
+        "Eu preciso pedir uma consulta.",
+        "Preciso marcar consulta médica.",
+        "Eu preciso marcar consulta médica.",
+        "Preciso marcar uma consulta médica.",
+        "Eu preciso marcar uma consulta médica.",
+        "Preciso agendar consulta médica.",
+        "Eu preciso agendar consulta médica.",
+        "Preciso agendar uma consulta médica.",
+        "Eu preciso agendar uma consulta médica.",
+        "Preciso pedir consulta médica.",
+        "Eu preciso pedir consulta médica.",
+        "Preciso pedir uma consulta médica.",
+        "Eu preciso pedir uma consulta médica."
+      ],
+      "hint": "Need verb + infinitive.",
+      "explain": "«Preciso marcar consulta» means I need to make a medical appointment."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "A consulta é pelo convênio. O exame é em jejum.",
+      "pt": "The appointment is through health insurance. You need to fast for the test.",
+      "hint": "Make the j in «jejum» sound like the s in «measure» and the x in «exame» sound like the z in «zoo».",
+      "explain": "«Jejum» has a j like the s in «measure» and a nasal ending; in «exame», the x sounds like the z in «zoo»."
+    }
+  ]
+}

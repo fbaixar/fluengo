@@ -177,7 +177,8 @@ private val pause = Regex("[.,;:!?]")
 // ir" vale por "Quiero ir". Só no começo da oração: "Eu pode ir", "No yo puedo" e "Ana y vamos"
 // são erros.
 private fun dropFirstPerson(value: String, course: String): String {
-    val rule = firstPerson[course] ?: return normalize(value)
+    val target = when (course) { "es-en" -> "es-CO"; "pt-en" -> "pt-BR"; else -> course }
+    val rule = firstPerson[target] ?: return normalize(value)
     val text = Normalizer.normalize(value, Normalizer.Form.NFC).lowercase().replace(apostrophes, "")
     val found = anyWord.findAll(text).toList()
     val words = found.map { it.value }

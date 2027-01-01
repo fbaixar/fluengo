@@ -47,6 +47,15 @@ class Fluengo(
     private val newId: () -> String = { java.util.UUID.randomUUID().toString() },
     private val version: String = "0",
 ) {
+    /** Última resposta do servidor, guardada: sem internet, o idioma escolhido não se perde. */
+    private var english by mutableStateOf(store.get("english") == "1")
+    var englishEnabled: Boolean
+        get() = english
+        set(value) {
+            store.put("english", if (value) "1" else null)
+            english = value
+        }
+    var localeChecked = false
     val device = DeviceCredentials(vault)
     private val sending = Mutex()
     private val registering = Mutex()

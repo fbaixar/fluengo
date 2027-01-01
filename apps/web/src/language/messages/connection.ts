@@ -46,5 +46,27 @@ const es: typeof pt = {
   retrying: 'Intentando de nuevo…',
   home: 'Volver al inicio',
 };
-export type ConnectionText = typeof pt | typeof es;
-export const copy = () => (uiLocale() === 'es-CO' ? es : pt);
+export const en: typeof pt = {
+  connecting: 'Connecting…',
+  offlineTitle: 'No internet',
+  offlineBody: 'Fluengo needs a connection to work. Check your internet and try again.',
+  offlineAuto: 'When the internet comes back, the site will open on its own.',
+  pauseTitle: 'No internet',
+  pauseBody:
+    'The connection dropped. Your activity is paused and will pick up where you left off when the internet comes back.',
+  pauseSaved: "What you've already answered is saved to send later.",
+  serverTitle: 'Server unavailable',
+  serverBody: "Fluengo's server isn't responding right now. Try again in a moment.",
+  serverAuto: 'As soon as the server responds, the site will come back on its own.',
+  serverPauseTitle: 'Server unavailable',
+  serverPauseBody:
+    "Fluengo's server isn't responding. Your activity is paused and will pick up where it left off when it's back.",
+  serverRequiredBody: "Fluengo's server isn't responding right now. Try again in a moment.",
+  requiredTitle: 'No internet',
+  requiredBody: 'To start a new activity, connect to the internet.',
+  retry: 'Try again',
+  retrying: 'Trying again…',
+  home: 'Back to home',
+};
+export type ConnectionText = typeof pt | typeof es | typeof en;
+export const copy = () => (uiLocale() === 'en-US' ? en : uiLocale() === 'es-CO' ? es : pt);

@@ -1,0 +1,358 @@
+{
+  "id": "pt-en-a2-u06-l02",
+  "unitId": "pt-en-a2-u06",
+  "order": 2,
+  "title": "Booking the appointment",
+  "goal": "Read a clinic notice, understand day and time options over the phone, and confirm an appointment in advance.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v725",
+      "target": "Tem horário?",
+      "pt": "Do you have availability?",
+      "example": "Boa tarde! Tem horário para sexta-feira?",
+      "examplePt": "Good afternoon! Do you have availability for Friday?"
+    },
+    {
+      "id": "pt-en-v726",
+      "target": "Pode ser na quinta?",
+      "pt": "Could it be Thursday?",
+      "example": "Pode ser na quinta às dez?",
+      "examplePt": "Could it be Thursday at ten?"
+    },
+    {
+      "id": "pt-en-v727",
+      "target": "Particular",
+      "pt": "Self-pay (no health insurance)",
+      "example": "A consulta particular custa 180 reais.",
+      "examplePt": "A self-pay appointment costs 180 reais."
+    },
+    {
+      "id": "pt-en-v728",
+      "target": "Quanto tempo dura a consulta?",
+      "pt": "How long is the appointment?",
+      "example": "Quanto tempo dura a consulta? Uns vinte minutos.",
+      "examplePt": "How long is the appointment? About twenty minutes."
+    },
+    {
+      "id": "pt-en-v729",
+      "target": "Com 15 minutos de antecedência",
+      "pt": "15 minutes early",
+      "example": "Por favor, chegue com 15 minutos de antecedência.",
+      "examplePt": "Please arrive 15 minutes early."
+    },
+    {
+      "id": "pt-en-v730",
+      "target": "Marcar por telefone",
+      "pt": "Booking by phone",
+      "example": "Você pode marcar a consulta por telefone.",
+      "examplePt": "You can book the appointment by phone."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Tem horário?",
+      "pt": "Do you have availability?",
+      "note": "«Tem horário?» asks whether there's an open slot: «tem horário para sexta?». In English, “Do you have availability?” or “Do you have any openings?” is natural."
+    },
+    {
+      "id": "s02",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Marta",
+          "target": "Clínica Vida Plena, bom dia! Marta falando.",
+          "pt": "Vida Plena Clinic, good morning! This is Marta speaking."
+        },
+        {
+          "speaker": "Rafael",
+          "target": "Bom dia! Eu queria marcar uma consulta. Estou com febre e dor de garganta desde terça-feira.",
+          "pt": "Good morning! I'd like to book an appointment. I've had a fever and a sore throat since Tuesday."
+        },
+        {
+          "speaker": "Marta",
+          "target": "Claro. Você quer consulta pelo convênio ou particular?",
+          "pt": "Sure. Do you want the appointment with your health insurance or self-pay?"
+        },
+        {
+          "speaker": "Rafael",
+          "target": "Pelo convênio, por favor.",
+          "pt": "With health insurance, please."
+        },
+        {
+          "speaker": "Marta",
+          "target": "A doutora Beatriz tem horário na quinta-feira às dez ou na sexta-feira às duas. Qual fica melhor?",
+          "pt": "Dr. Beatriz has availability Thursday at ten or Friday at two. Which works better for you?"
+        },
+        {
+          "speaker": "Rafael",
+          "target": "Na quinta às dez eu tenho uma reunião. Pode ser na sexta às duas?",
+          "pt": "I have a meeting Thursday at ten. Could it be Friday at two?"
+        },
+        {
+          "speaker": "Marta",
+          "target": "Pode, sim. A consulta dura uns vinte minutos. Pelo convênio, fica 40 reais.",
+          "pt": "Yes, that works. The appointment lasts about twenty minutes. With health insurance, it costs 40 reais."
+        },
+        {
+          "speaker": "Rafael",
+          "target": "Perfeito. E preciso chegar antes?",
+          "pt": "Perfect. Do I need to arrive early?"
+        },
+        {
+          "speaker": "Marta",
+          "target": "Sim, chegue com 15 minutos de antecedência, às 13h45. A consulta é na sala 3.",
+          "pt": "Yes, arrive 15 minutes early, at 1:45. The appointment is in Room 3."
+        },
+        {
+          "speaker": "Rafael",
+          "target": "Entendido. Obrigado, Marta!",
+          "pt": "Got it. Thanks, Marta!"
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Rafael reads the clinic notice: «Consulta com convênio: R$ 40. Consulta particular: R$ 180. Duração: 20 minutos. Chegue com 15 minutos de antecedência.» Rafael has insurance, and his appointment is at 2:00 PM. How much does he pay, and what time should he arrive?",
+      "options": [
+        {
+          "id": "a",
+          "text": "R$ 180, and he should arrive at 1:45 PM."
+        },
+        {
+          "id": "b",
+          "text": "R$ 40, and he should arrive at 1:45 PM."
+        },
+        {
+          "id": "c",
+          "text": "R$ 40, and he should arrive at 2:15 PM."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Look at the price that applies to insurance, and subtract 15 minutes from the appointment time.",
+      "explain": "With insurance, he pays R$ 40 and should arrive 15 minutes before 2:00 PM, that is, at 1:45 PM. Typical mistake: mixing up the self-pay price (R$ 180) with the insurance price, or adding the 15 minutes instead of subtracting them."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "Particular",
+      "pt": "Self-pay (no health insurance)",
+      "note": "«Particular» is an appointment paid without insurance; in English we'd say “self-pay” or “out of pocket.” «Convênio» is health insurance."
+    },
+    {
+      "id": "s05",
+      "type": "listen",
+      "target": "A doutora Beatriz tem horário na quinta-feira às dez ou na sexta-feira às duas. Pelo convênio, a consulta fica 40 reais.",
+      "prompt": "What options does Marta offer for Rafael's appointment?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Thursday at 2:00 PM or Friday at 10:00 AM."
+        },
+        {
+          "id": "b",
+          "text": "Friday at 2:00 PM only."
+        },
+        {
+          "id": "c",
+          "text": "Thursday at 10:00 AM or Friday at 2:00 PM."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Listen for the two days and the times that come after «tem horário».",
+      "explain": "Marta offers «quinta-feira às dez» (Thursday at 10:00 AM) or «sexta-feira às duas» (Friday at 2:00 PM). Typical mistake: mixing up the days or the times; «quinta» is Thursday and «sexta» is Friday."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Pode ser na quinta?",
+      "pt": "Could it be Thursday?",
+      "note": "«Pode ser na quinta?» suggests a day; «na» is used with days of the week: «na quinta», «na sexta»."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "Quanto tempo dura a consulta?",
+      "pt": "How long is the appointment?",
+      "note": "«Dura» comes from «durar»: «quanto tempo dura…?». «Uns vinte minutos» means about twenty minutes."
+    },
+    {
+      "id": "s08",
+      "type": "order",
+      "pt": "Could it be Friday at two?",
+      "tokens": [
+        "duas",
+        "Pode",
+        "sexta",
+        "ser",
+        "na",
+        "às",
+        "sexta-feira"
+      ],
+      "answers": [
+        [
+          "Pode",
+          "ser",
+          "na",
+          "sexta",
+          "às",
+          "duas"
+        ],
+        [
+          "Pode",
+          "ser",
+          "sexta",
+          "às",
+          "duas"
+        ],
+        [
+          "Pode",
+          "ser",
+          "na",
+          "sexta-feira",
+          "às",
+          "duas"
+        ],
+        [
+          "Pode",
+          "ser",
+          "sexta-feira",
+          "às",
+          "duas"
+        ]
+      ],
+      "hint": "Start with «pode ser» and end with «duas»; you can say «na sexta» or just «sexta».",
+      "explain": "«Pode ser na sexta às duas?» is the most complete form; «pode ser sexta às duas?» is also natural in Brazil. Typical mistake: saying «pode ser na sexta em duas»; the time takes «às»: «às duas»."
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "Com 15 minutos de antecedência",
+      "pt": "15 minutes early",
+      "note": "«Antecedência» means advance time; «chegar com 15 minutos de antecedência» means to arrive 15 minutes early."
+    },
+    {
+      "id": "s10",
+      "type": "teach",
+      "target": "Marcar por telefone",
+      "pt": "Booking by phone",
+      "note": "Here «marcar» means to book, and «por telefone» means by phone. «Você pode marcar a consulta por telefone» means you can book the appointment by phone."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "Write in Portuguese: “How long is the appointment? I have to arrive 15 minutes early.”",
+      "accepted": [
+        "Quanto tempo dura a consulta? Tenho que chegar com 15 minutos de antecedência.",
+        "Quanto tempo dura a consulta? Preciso chegar com 15 minutos de antecedência.",
+        "Quanto tempo dura a consulta? Tenho de chegar com 15 minutos de antecedência.",
+        "Quanto dura a consulta? Tenho que chegar com 15 minutos de antecedência.",
+        "Quanto dura a consulta? Preciso chegar com 15 minutos de antecedência.",
+        "Quanto dura a consulta? Tenho de chegar com 15 minutos de antecedência.",
+        "Quanto tempo dura a consulta? Tenho que chegar 15 minutos antes.",
+        "Quanto tempo dura a consulta? Preciso chegar 15 minutos antes.",
+        "Quanto tempo dura a consulta? Tenho de chegar 15 minutos antes.",
+        "Quanto dura a consulta? Tenho que chegar 15 minutos antes.",
+        "Quanto dura a consulta? Preciso chegar 15 minutos antes.",
+        "Quanto dura a consulta? Tenho de chegar 15 minutos antes.",
+        "Quanto tempo dura a consulta? Tenho que chegar com quinze minutos de antecedência.",
+        "Quanto tempo dura a consulta? Preciso chegar com quinze minutos de antecedência.",
+        "Quanto tempo dura a consulta? Tenho de chegar com quinze minutos de antecedência.",
+        "Quanto dura a consulta? Tenho que chegar com quinze minutos de antecedência.",
+        "Quanto dura a consulta? Preciso chegar com quinze minutos de antecedência.",
+        "Quanto dura a consulta? Tenho de chegar com quinze minutos de antecedência.",
+        "Quanto tempo dura a consulta? Tenho que chegar quinze minutos antes.",
+        "Quanto tempo dura a consulta? Preciso chegar quinze minutos antes.",
+        "Quanto tempo dura a consulta? Tenho de chegar quinze minutos antes.",
+        "Quanto dura a consulta? Tenho que chegar quinze minutos antes.",
+        "Quanto dura a consulta? Preciso chegar quinze minutos antes.",
+        "Quanto dura a consulta? Tenho de chegar quinze minutos antes.",
+        "Quanto tempo dura a consulta? Eu tenho que chegar com 15 minutos de antecedência.",
+        "Quanto tempo dura a consulta? Eu preciso chegar com 15 minutos de antecedência.",
+        "Quanto dura a consulta? Eu tenho que chegar com 15 minutos de antecedência.",
+        "Quanto dura a consulta? Eu preciso chegar com 15 minutos de antecedência.",
+        "Quanto tempo dura a consulta? Eu tenho que chegar 15 minutos antes.",
+        "Quanto tempo dura a consulta? Eu preciso chegar 15 minutos antes.",
+        "Quanto dura a consulta? Eu tenho que chegar 15 minutos antes.",
+        "Quanto dura a consulta? Eu preciso chegar 15 minutos antes.",
+        "Quanto tempo dura a consulta? Eu tenho que chegar com quinze minutos de antecedência.",
+        "Quanto tempo dura a consulta? Eu preciso chegar com quinze minutos de antecedência.",
+        "Quanto dura a consulta? Eu tenho que chegar com quinze minutos de antecedência.",
+        "Quanto dura a consulta? Eu preciso chegar com quinze minutos de antecedência.",
+        "Quanto tempo dura a consulta? Eu tenho que chegar quinze minutos antes.",
+        "Quanto tempo dura a consulta? Eu preciso chegar quinze minutos antes.",
+        "Quanto dura a consulta? Eu tenho que chegar quinze minutos antes.",
+        "Quanto dura a consulta? Eu preciso chegar quinze minutos antes.",
+        "Quanto tempo a consulta dura? Tenho que chegar com 15 minutos de antecedência.",
+        "Quanto tempo a consulta dura? Preciso chegar com 15 minutos de antecedência.",
+        "Quanto tempo a consulta dura? Tenho de chegar com 15 minutos de antecedência.",
+        "Quanto tempo a consulta dura? Tenho que chegar 15 minutos antes.",
+        "Quanto tempo a consulta dura? Preciso chegar 15 minutos antes.",
+        "Quanto tempo a consulta dura? Tenho de chegar 15 minutos antes.",
+        "Quanto tempo a consulta dura? Tenho que chegar com quinze minutos de antecedência.",
+        "Quanto tempo a consulta dura? Preciso chegar com quinze minutos de antecedência.",
+        "Quanto tempo a consulta dura? Tenho de chegar com quinze minutos de antecedência.",
+        "Quanto tempo a consulta dura? Tenho que chegar quinze minutos antes.",
+        "Quanto tempo a consulta dura? Preciso chegar quinze minutos antes.",
+        "Quanto tempo a consulta dura? Tenho de chegar quinze minutos antes.",
+        "Quanto tempo a consulta dura? Eu tenho que chegar com 15 minutos de antecedência.",
+        "Quanto tempo a consulta dura? Eu preciso chegar com 15 minutos de antecedência.",
+        "Quanto tempo a consulta dura? Eu tenho que chegar 15 minutos antes.",
+        "Quanto tempo a consulta dura? Eu preciso chegar 15 minutos antes.",
+        "Quanto tempo a consulta dura? Eu tenho que chegar com quinze minutos de antecedência.",
+        "Quanto tempo a consulta dura? Eu preciso chegar com quinze minutos de antecedência.",
+        "Quanto tempo a consulta dura? Eu tenho que chegar quinze minutos antes.",
+        "Quanto tempo a consulta dura? Eu preciso chegar quinze minutos antes."
+      ],
+      "hint": "Ask about the duration with «quanto tempo dura…» or «quanto tempo a consulta dura?», and express the need to arrive early with «tenho que», «tenho de» or «preciso».",
+      "explain": "«Quanto tempo dura a consulta? Tenho que chegar com 15 minutos de antecedência» is the natural form; «quanto tempo a consulta dura», «quanto dura», «tenho de chegar» and «preciso chegar» are also used. Typical mistake: saying «15 minutos antes de antecedência»; «de antecedência» already means “in advance.”"
+    },
+    {
+      "id": "s12",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Tem horário?",
+          "pt": "Do you have availability?"
+        },
+        {
+          "target": "Pode ser na quinta?",
+          "pt": "Could it be Thursday?"
+        },
+        {
+          "target": "Particular",
+          "pt": "Self-pay (no health insurance)"
+        },
+        {
+          "target": "Quanto tempo dura a consulta?",
+          "pt": "How long is the appointment?"
+        },
+        {
+          "target": "Marcar por telefone",
+          "pt": "Booking by phone"
+        }
+      ],
+      "hint": "Match each expression with its English meaning.",
+      "explain": "«Tem horário?» asks about availability; «particular» means without insurance, and «marcar por telefone» means to book by phone."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Boa tarde! Queria marcar uma consulta pelo convênio. Tem horário na sexta às duas? Quanto tempo dura a consulta?",
+      "pt": "Good afternoon! I'd like to book an appointment with my health insurance. Do you have availability Friday at two? How long is the appointment?",
+      "hint": "The «qu» in «queria» sounds like k, without the u; the r in «queria» is a soft tap, like the tt in “butter.”",
+      "explain": "In «queria», the «qu» sounds like k and the u is silent; the r is soft, like the tt in “butter.”"
+    },
+    {
+      "id": "s14",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Booking an appointment by phone",
+      "body": "To book an appointment: «tem horário?», «pode ser na quinta?», «pelo convênio» or «particular». Ask about the length with «quanto tempo dura a consulta?». Confirm arrival with «com 15 minutos de antecedência». «Marcar por telefone» means to book by phone."
+    }
+  ]
+}

@@ -15,18 +15,24 @@ export function makeDetail(course: CourseId = 'en'): CourseDetail {
     'es-CO': 'Espanhol colombiano',
     'en-es': 'Inglês para quem fala espanhol',
     'pt-BR': 'Português para quem fala espanhol',
+    'es-en': 'Spanish',
+    'pt-en': 'Portuguese',
   };
-  const from: Record<CourseId, 'pt-BR' | 'es-CO'> = {
+  const from: Record<CourseId, 'pt-BR' | 'es-CO' | 'en-US'> = {
     en: 'pt-BR',
     'es-CO': 'pt-BR',
     'en-es': 'es-CO',
     'pt-BR': 'es-CO',
+    'es-en': 'en-US',
+    'pt-en': 'en-US',
   };
   const locale: Record<CourseId, 'en-US' | 'es-CO' | 'pt-BR'> = {
     en: 'en-US',
     'es-CO': 'es-CO',
     'en-es': 'en-US',
     'pt-BR': 'pt-BR',
+    'es-en': 'es-CO',
+    'pt-en': 'pt-BR',
   };
   const seeds: LessonSeed[] = [
     { level: 'pre-a1', unit: 1, count: 2 },

@@ -1,4 +1,4 @@
-// 100 dias simulados. `SIMULACAO=1 npx vitest run simulation` imprime a tabela para o dono.
+﻿// 100 dias simulados. `SIMULACAO=1 npx vitest run simulation` imprime a tabela para o dono.
 import {
   fluiStageSchema,
   type CourseId,
@@ -44,6 +44,8 @@ const slug: Record<CourseId, string> = {
   'es-CO': 'es-co',
   'en-es': 'en-es',
   'pt-BR': 'pt-br',
+  'es-en': 'es-en',
+  'pt-en': 'pt-en',
 };
 const planned = (course: CourseId) =>
   ['pre-a1-u01', 'pre-a1-u02', 'pre-a1-u03', 'pre-a1-u04']

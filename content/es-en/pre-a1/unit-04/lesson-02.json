@@ -1,0 +1,261 @@
+{
+  "id": "es-en-pre-a1-u04-l02",
+  "unitId": "es-en-pre-a1-u04",
+  "order": 2,
+  "title": "Making an appointment",
+  "goal": "Choose a day.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-en-v057",
+      "target": "hoy",
+      "pt": "today",
+      "example": "La cita es hoy.",
+      "examplePt": "The appointment is today."
+    },
+    {
+      "id": "es-en-v058",
+      "target": "mañana",
+      "pt": "tomorrow",
+      "example": "La cita es mañana.",
+      "examplePt": "The appointment is tomorrow."
+    },
+    {
+      "id": "es-en-v059",
+      "target": "el lunes",
+      "pt": "on Monday",
+      "example": "La cita es el lunes.",
+      "examplePt": "The appointment is on Monday."
+    },
+    {
+      "id": "es-en-v060",
+      "target": "el viernes",
+      "pt": "on Friday",
+      "example": "El viernes, por favor.",
+      "examplePt": "Friday, please."
+    },
+    {
+      "id": "es-en-v061",
+      "target": "por la tarde",
+      "pt": "in the afternoon",
+      "example": "Mañana por la tarde.",
+      "examplePt": "Tomorrow afternoon."
+    },
+    {
+      "id": "es-en-v062",
+      "target": "cita",
+      "pt": "appointment, scheduled time",
+      "example": "¿Me da una cita, por favor?",
+      "examplePt": "Could I make an appointment, please?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "cita",
+      "pt": "appointment, scheduled time",
+      "note": "It can also mean a romantic date; context makes the meaning clear."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "hoy",
+      "pt": "today"
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "mañana",
+      "pt": "tomorrow",
+      "note": "By itself, it means tomorrow. In por la mañana, mañana means morning."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "el lunes",
+      "pt": "on Monday"
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "el viernes",
+      "pt": "on Friday"
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "por la tarde",
+      "pt": "in the afternoon",
+      "note": "In Colombia, you’ll also hear en la tarde."
+    },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Sofía",
+          "target": "Buenos días. ¿En qué le puedo ayudar?",
+          "pt": "Good morning. How can I help?"
+        },
+        {
+          "speaker": "Diego",
+          "target": "¿Me da una cita, por favor?",
+          "pt": "Could I make an appointment, please?"
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Claro. ¿Mañana o el lunes?",
+          "pt": "Of course. Tomorrow or Monday?"
+        },
+        {
+          "speaker": "Diego",
+          "target": "El lunes por la tarde.",
+          "pt": "Monday afternoon."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Listo. A las dos y media.",
+          "pt": "All set. At two thirty."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Days take an article",
+      "body": "To say on Monday, use el lunes, without en: La cita es el lunes. The same goes for el viernes."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "La cita es el viernes.",
+      "prompt": "When is the appointment?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Today"
+        },
+        {
+          "id": "b",
+          "text": "On Monday"
+        },
+        {
+          "id": "c",
+          "text": "On Friday"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Listen for the word at the end.",
+      "explain": "El viernes means on Friday."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "The appointment is on Monday. Which sentence is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La cita es en lunes."
+        },
+        {
+          "id": "b",
+          "text": "La cita es el lunes."
+        },
+        {
+          "id": "c",
+          "text": "La cita es en el lunes."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Think about which small word goes with the day of the week in Spanish.",
+      "explain": "Use only the article before a day of the week: el lunes."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "The appointment is this afternoon.",
+      "tokens": [
+        "por",
+        "cita",
+        "hoy",
+        "la",
+        "tarde",
+        "es",
+        "la"
+      ],
+      "answers": [
+        [
+          "la",
+          "cita",
+          "es",
+          "hoy",
+          "por",
+          "la",
+          "tarde"
+        ],
+        [
+          "hoy",
+          "por",
+          "la",
+          "tarde",
+          "es",
+          "la",
+          "cita"
+        ],
+        [
+          "hoy",
+          "la",
+          "cita",
+          "es",
+          "por",
+          "la",
+          "tarde"
+        ],
+        [
+          "la",
+          "cita",
+          "es",
+          "por",
+          "la",
+          "tarde",
+          "hoy"
+        ]
+      ],
+      "hint": "Put together the words for the time of day.",
+      "explain": "Por la tarde is one phrase. Hoy can go before or after it."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Tomorrow afternoon, please.",
+      "accepted": [
+        "Mañana por la tarde, por favor.",
+        "Por favor, mañana por la tarde.",
+        "Mañana en la tarde, por favor.",
+        "Por favor, mañana en la tarde.",
+        "Mañana, por favor, por la tarde.",
+        "Mañana, por favor, en la tarde."
+      ],
+      "hint": "Start with the day, then say the time of day.",
+      "explain": "Mañana means tomorrow, and por la tarde means in the afternoon."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "The ñ in mañana",
+      "body": "The ñ sounds like the ny in “canyon.” The spelling is different, but you already know the sound."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "¿Me da una cita para mañana?",
+      "pt": "Could I make an appointment for tomorrow?",
+      "hint": "Make the ñ sound like the ny in “canyon.”",
+      "explain": "The appointment hasn’t been set yet, so you ask for una cita, with the indefinite article."
+    }
+  ]
+}

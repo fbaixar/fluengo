@@ -172,6 +172,12 @@ function indexCatalog(catalog: Catalog) {
   return { lessons, vocabulary, units, levels, open };
 }
 
+/** Os cursos para quem fala inglês só existem com o inglês ligado. */
+function assertEnglish(catalog: Catalog, course: CourseId) {
+  if ((course === 'es-en' || course === 'pt-en') && !catalog.course(course))
+    throw new HttpError('NOT_FOUND');
+}
+
 export function createProgress(db: Orm, catalog: Catalog, now: () => Date) {
   const published = indexCatalog(catalog);
 
@@ -704,6 +710,7 @@ export function createProgress(db: Orm, catalog: Catalog, now: () => Date) {
       locked(userId, visit, (tx) => setTimeZone(tx, userId, timeZone)),
 
     setWeeklyGoal(userId: string, visit: Visit, course: CourseId, days: number) {
+      assertEnglish(catalog, course);
       return locked(userId, visit, async (tx) => {
         await tx
           .insert(weeklyGoals)
@@ -713,6 +720,7 @@ export function createProgress(db: Orm, catalog: Catalog, now: () => Date) {
     },
 
     async course(userId: string, course: CourseId, locale: LearnerLocale = 'pt-BR') {
+      assertEnglish(catalog, course);
       const person = await load(db, userId);
       const goal = (await goalsOf(userId)).find((row) => row.course === course)?.days;
       return courseProgress(person, course, goal, locale);
@@ -736,6 +744,7 @@ export function createProgress(db: Orm, catalog: Catalog, now: () => Date) {
     },
 
     async reviewQueue(userId: string, course: CourseId) {
+      assertEnglish(catalog, course);
       const person = await load(db, userId);
       const day = today(person);
       const rows = await db

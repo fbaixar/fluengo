@@ -1,0 +1,277 @@
+{
+  "id": "pt-en-a2-u11-l03",
+  "unitId": "pt-en-a2-u11",
+  "order": 3,
+  "title": "The sequence of a story",
+  "goal": "Tell a family birthday story in the past, put the events in order, and react to an emotion.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v567",
+      "target": "Ontem à noite",
+      "pt": "Last night",
+      "example": "Ontem à noite, a gente jantou fora.",
+      "examplePt": "Last night we had dinner out."
+    },
+    {
+      "id": "pt-en-v568",
+      "target": "Logo depois",
+      "pt": "Shortly after",
+      "example": "Logo depois do jantar, a gente foi caminhar.",
+      "examplePt": "Shortly after dinner, we went for a walk."
+    },
+    {
+      "id": "pt-en-v569",
+      "target": "No final",
+      "pt": "In the end",
+      "example": "No final, todo mundo estava cansado e feliz.",
+      "examplePt": "In the end, everyone was tired and happy."
+    },
+    {
+      "id": "pt-en-v570",
+      "target": "Fazer aniversário",
+      "pt": "Have a birthday",
+      "example": "Meu avô faz aniversário em outubro.",
+      "examplePt": "My grandfather has his birthday in October."
+    },
+    {
+      "id": "pt-en-v571",
+      "target": "Ganhar um presente",
+      "pt": "Receive a gift",
+      "example": "Ela ganhou um álbum de fotos de presente.",
+      "examplePt": "She received a photo album as a gift."
+    },
+    {
+      "id": "pt-en-v572",
+      "target": "Chorar de emoção",
+      "pt": "Cry with emotion",
+      "example": "Minha avó chorou de emoção quando viu o álbum.",
+      "examplePt": "My grandmother cried with emotion when she saw the album."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Ontem à noite",
+      "pt": "Last night",
+      "note": "«Ontem à noite» means «last night»; «yesterday evening» works too."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Logo depois",
+      "pt": "Shortly after",
+      "note": "«Logo depois» means «shortly after»; it marks the next step in the story."
+    },
+    {
+      "id": "s03",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Lívia",
+          "target": "Camila, como foi o aniversário do seu avô ontem?",
+          "pt": "Camila, how was your grandfather's birthday yesterday?"
+        },
+        {
+          "speaker": "Camila",
+          "target": "Foi incrível! Ontem à noite, a gente jantou num restaurante. Ele faz setenta anos hoje, mas comemoramos ontem à noite.",
+          "pt": "It was amazing! Last night we had dinner at a restaurant. He turns seventy today, but we celebrated last night."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "E ele sabia da festa?",
+          "pt": "And did he know about the party?"
+        },
+        {
+          "speaker": "Camila",
+          "target": "Não! Ele achou que era só um jantar. Logo depois da sobremesa, meu tio chegou com o bolo.",
+          "pt": "No! He thought it was just dinner. Shortly after dessert, my uncle arrived with the cake."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Que surpresa boa!",
+          "pt": "What a wonderful surprise!"
+        },
+        {
+          "speaker": "Camila",
+          "target": "Meu avô ganhou um álbum de fotos antigas dos filhos. Ele chorou de emoção!",
+          "pt": "My grandfather received a photo album of his children's old pictures. He cried with emotion!"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Que lindo! E no final?",
+          "pt": "How sweet! And in the end?"
+        },
+        {
+          "speaker": "Camila",
+          "target": "No final, todo mundo estava cansado, mas feliz.",
+          "pt": "In the end, everyone was tired, but happy."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "type": "listen",
+      "target": "Ontem à noite, a gente jantou num restaurante. Logo depois da sobremesa, meu tio chegou com o bolo.",
+      "prompt": "What happened first, and what happened shortly after dessert?",
+      "options": [
+        {
+          "id": "a",
+          "text": "First the uncle arrived with the cake, and then they had dinner at the restaurant."
+        },
+        {
+          "id": "b",
+          "text": "First they had dinner at the restaurant, and shortly after dessert the uncle arrived with the cake."
+        },
+        {
+          "id": "c",
+          "text": "First they sang happy birthday, and then they went to the restaurant."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Listen for the time expressions «ontem à noite» and «logo depois».",
+      "explain": "«Ontem à noite, a gente jantou» is the first event, and «logo depois da sobremesa» marks the next one: the uncle arrived with the cake. Common mistake: confusing «logo depois» with «antes» (before)."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "No final",
+      "pt": "In the end",
+      "note": "«No final» means «in the end»; it closes the story."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Fazer aniversário",
+      "pt": "Have a birthday",
+      "note": "«Fazer aniversário» means «to have a birthday»; «meu avô faz setenta anos» means «my grandfather turns seventy»."
+    },
+    {
+      "id": "s07",
+      "type": "choose",
+      "prompt": "You want to say your grandfather's birthday is in October. Which sentence sounds natural?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Meu avô ganha aniversário em outubro."
+        },
+        {
+          "id": "b",
+          "text": "Meu avô faz aniversário em outubro."
+        },
+        {
+          "id": "c",
+          "text": "Meu avô chora de emoção em outubro."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Choose the verb we use with age and birth dates.",
+      "explain": "«Fazer aniversário» means «to have a birthday»: «meu avô faz aniversário em outubro». «Ganhar» means «to receive» and «chorar» means «to cry». Common mistake: translating «to turn» as «cumprir», which isn't used with birthdays."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "Ganhar um presente",
+      "pt": "Receive a gift",
+      "note": "«Ganhar um presente» means «to receive a gift»; «ganhar» means «to receive» or «to win»."
+    },
+    {
+      "id": "s09",
+      "type": "order",
+      "pt": "She received a nice gift.",
+      "tokens": [
+        "presente",
+        "Ela",
+        "bonito",
+        "ganhou",
+        "um"
+      ],
+      "answers": [
+        [
+          "Ela",
+          "ganhou",
+          "um",
+          "presente",
+          "bonito"
+        ],
+        [
+          "Ela",
+          "ganhou",
+          "um",
+          "bonito",
+          "presente"
+        ]
+      ],
+      "hint": "Start with «Ela ganhou» and describe the gift with «bonito».",
+      "explain": "«Ela ganhou um presente bonito» means «she received a nice gift»; «ganhou» is the past tense of «ganhar»."
+    },
+    {
+      "id": "s10",
+      "type": "teach",
+      "target": "Chorar de emoção",
+      "pt": "Cry with emotion",
+      "note": "«Chorar de emoção» means «to cry with emotion»; «chorar» means «to cry»."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "You're saying that your grandmother was really moved by a gift. Which sentence sounds natural?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ela chorou de emoção quando viu o álbum."
+        },
+        {
+          "id": "b",
+          "text": "Ela chorou de fome quando viu o álbum."
+        },
+        {
+          "id": "c",
+          "text": "Ela chorou de raiva quando viu o álbum."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Choose the sentence that shows a positive emotion when receiving the gift.",
+      "explain": "«Chorou de emoção» means «cried with emotion»; «de fome» (from hunger) and «de raiva» (from anger) change the feeling."
+    },
+    {
+      "id": "s12",
+      "type": "choose",
+      "prompt": "Mentally put Camila's story in order: dinner, surprise cake, gift, and tears. Which connector best closes the whole story?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ontem à noite"
+        },
+        {
+          "id": "b",
+          "text": "Logo depois"
+        },
+        {
+          "id": "c",
+          "text": "No final"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Look for the connector that closes the story and sums up the final state.",
+      "explain": "«No final» closes the story; «ontem à noite» opens the time frame, and «logo depois» links an immediate next event. Common mistake: using «no final» for the first event."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Ontem à noite, a gente jantou num restaurante. Logo depois da sobremesa, meu avô ganhou um presente. Ele chorou de emoção!",
+      "pt": "Last night we had dinner at a restaurant. Shortly after dessert, my grandfather received a gift. He cried with emotion!",
+      "hint": "Pronounce the «ch» in «chorou» as «sh» and make the vowels of «ontem» nasal.",
+      "explain": "The «ch» in «chorou» sounds like «sh» in Brazil; «ontem» is pronounced with nasal vowels."
+    },
+    {
+      "id": "s14",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Telling a story in the past",
+      "body": "Open with «ontem à noite»; link with «primeiro», «depois do almoço», «logo depois»; close with «no final». For talking about the birthday, gifts, and emotions: «fazer aniversário», «ganhar um presente», «chorar de emoção». In the past: «jantou», «ganhou», «chorou»."
+    }
+  ]
+}

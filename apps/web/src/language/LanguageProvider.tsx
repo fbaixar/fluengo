@@ -23,6 +23,7 @@ import { courseMeta } from './course.ts';
 import {
   browserLanguages,
   detectLanguage,
+  englishEnabled,
   isLearnerLocale,
   languageChangeEvent,
   languageStorageKey,
@@ -229,12 +230,19 @@ export function LanguageProvider({
     setState((current) => ({ ...current, stored: locale }));
   }, []);
 
-  // Primeira visita: o país escolhe o idioma, se a pessoa ainda não escolheu.
+  // O servidor diz se o inglês está ligado; na primeira visita, o país também escolhe o idioma.
+  const [english, setEnglish] = useState(englishEnabled);
   useEffect(() => {
-    if (state.stored !== null) return;
     let live = true;
     void detectLanguage().then((found) => {
-      if (live && found && readStoredLanguage() === null) apply(found);
+      if (!live) return;
+      setEnglish(englishEnabled());
+      // Inglês desligado de novo: quem tinha escolhido volta à escolha de idioma.
+      if (!englishEnabled())
+        setState((current) =>
+          current.stored === 'en-US' ? { ...current, stored: null } : current,
+        );
+      if (state.stored === null && found && readStoredLanguage() === null) apply(found);
     });
     return () => {
       live = false;
@@ -249,13 +257,13 @@ export function LanguageProvider({
       choose: apply,
       setLocale: apply,
     }),
-    [locale, state.stored, state.suggested, apply, courseRevision],
+    [locale, state.stored, state.suggested, apply, courseRevision, english],
   );
   // Nova identidade só para os elementos imediatos: a tela é redesenhada no idioma novo,
   // mas continua montada e guarda o estado do fluxo em andamento.
   const content = useMemo(
     () => Children.map(children, (child) => (isValidElement(child) ? cloneElement(child) : child)),
-    [children, locale],
+    [children, locale, english],
   );
 
   return <Context.Provider value={value}>{content}</Context.Provider>;
@@ -264,9 +272,10 @@ export function LanguageProvider({
 /** Antes da apresentação, pergunta o idioma e guarda a única escolha da pessoa. */
 export function LanguageGate({ children }: { children: ReactNode }) {
   const { locale, suggested, choose } = useLanguage();
+  const english = englishEnabled();
   const content = useMemo(
     () => Children.map(children, (child) => (isValidElement(child) ? cloneElement(child) : child)),
-    [children, locale],
+    [children, locale, english],
   );
   if (!locale) {
     return (

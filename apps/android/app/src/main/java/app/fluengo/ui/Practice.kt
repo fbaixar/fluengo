@@ -186,7 +186,11 @@ private fun courseLanguage(course: Course): String = stringResource(
 
 @Composable
 private fun audienceLanguage(course: Course): String = stringResource(
-    if (course.from == "pt-BR") R.string.language_pt_name else R.string.language_es_name,
+    when (course.from) {
+        "pt-BR" -> R.string.language_pt_name
+        "en-US" -> R.string.language_en
+        else -> R.string.language_es_name
+    },
 )
 
 @Composable
@@ -628,6 +632,9 @@ private fun PracticeGameRoute(screens: Screens) {
                 suggestedLesson = next?.title,
                 onOpenLesson = openLesson,
                 back = screens.back,
+                say = { text, studied ->
+                    screens.voice.speak(text, if (studied) data.course.locale else data.course.from, {})
+                },
             )
         }
     }
@@ -674,6 +681,7 @@ fun PairGameScreen(
     onOpenLesson: (() -> Unit)?,
     back: () -> Unit,
     seed: Int? = null,
+    say: (String, Boolean) -> Unit = { _, _ -> },
 ) {
     // A partida continua na mesma rodada depois de girar o aparelho.
     val fallback = rememberSaveable(seed) { seed ?: randomSeed() }
@@ -791,7 +799,10 @@ fun PairGameScreen(
                         text = pair.target,
                         state = cardState(Side.TARGET, pair.id, matched, selection, wrong),
                         tag = "game-target-" + pair.id,
-                        onClick = { activate(Side.TARGET, pair.id) },
+                        onClick = {
+                            say(pair.target, true)
+                            activate(Side.TARGET, pair.id)
+                        },
                     )
                 }
             }
@@ -807,7 +818,10 @@ fun PairGameScreen(
                         text = pair.pt,
                         state = cardState(Side.TRANSLATION, pair.id, matched, selection, wrong),
                         tag = "game-translation-" + pair.id,
-                        onClick = { activate(Side.TRANSLATION, pair.id) },
+                        onClick = {
+                            say(pair.pt, false)
+                            activate(Side.TRANSLATION, pair.id)
+                        },
                     )
                 }
             }

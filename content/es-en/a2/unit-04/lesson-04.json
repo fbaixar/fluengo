@@ -1,0 +1,367 @@
+{
+  "id": "es-en-a2-u04-l04",
+  "unitId": "es-en-a2-u04",
+  "order": 4,
+  "title": "Review · Exchanging sneakers in Medellín",
+  "goal": "Arrange an exchange for a defective item, check prices, and reschedule a meetup.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-en-v301",
+      "target": "el defecto",
+      "pt": "the defect",
+      "example": "La camisa tiene un defecto en la costura.",
+      "examplePt": "The shirt has a seam defect."
+    },
+    {
+      "id": "es-en-v305",
+      "target": "la talla",
+      "pt": "the size (of clothing or shoes)",
+      "example": "Pedí la talla mediana.",
+      "examplePt": "I asked for a medium."
+    },
+    {
+      "id": "es-en-v307",
+      "target": "la política de cambios",
+      "pt": "the exchange policy",
+      "example": "La política de cambios está en la factura.",
+      "examplePt": "The exchange policy is on the receipt."
+    },
+    {
+      "id": "es-en-v309",
+      "target": "la marquilla",
+      "pt": "the clothing tag",
+      "example": "La marquilla todavía está puesta.",
+      "examplePt": "The tag is still attached."
+    },
+    {
+      "id": "es-en-v314",
+      "target": "la garantía",
+      "pt": "the warranty",
+      "example": "La licuadora todavía está en garantía.",
+      "examplePt": "The blender is still under warranty."
+    },
+    {
+      "id": "es-en-v317",
+      "target": "el arreglo",
+      "pt": "the repair",
+      "example": "El arreglo tarda quince días.",
+      "examplePt": "The repair takes fifteen days."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Sofía",
+          "target": "Buenas tardes. Hace diez días compré estos tenis y se descosió la costura del lado. Tengo la factura y la marquilla.",
+          "pt": "Good afternoon. I bought these sneakers ten days ago, and the side seam came undone. I have the receipt and the tag."
+        },
+        {
+          "speaker": "Marco",
+          "target": "Lo siento. Según la política de cambios, puede hacer el cambio dentro de los treinta días siguientes a la compra. ¿Quiere el mismo modelo?",
+          "pt": "I'm sorry. Under our exchange policy, you can exchange them within thirty days of purchase. Would you like the same style?"
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Sí, son talla treinta y ocho.",
+          "pt": "Yes, they're size 38."
+        },
+        {
+          "speaker": "Marco",
+          "target": "La treinta y ocho está agotada. Puedo enviarlos al taller para que los arreglen en cinco días o cambiarlos por otro modelo.",
+          "pt": "We’re out of size 38. I can send them to the repair shop to be fixed in five days, or exchange them for a different style."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "El viernes viajo y necesito unos tenis. ¿Qué otro modelo tienen en treinta y ocho?",
+          "pt": "I'm traveling on Friday and need sneakers. What other styles do you have in size 38?"
+        },
+        {
+          "speaker": "Marco",
+          "target": "Este gris cuesta ciento veinte mil pesos. Los suyos costaron cien mil.",
+          "pt": "This gray pair costs 120,000 pesos. Yours cost 100,000."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Entonces pago la diferencia de veinte mil pesos y me los llevo.",
+          "pt": "Then I'll pay the 20,000-peso difference and take them."
+        },
+        {
+          "speaker": "Marco",
+          "target": "Perfecto. ¿Me firma aquí, por favor?",
+          "pt": "Perfect. Could you sign here, please?"
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Claro. Gracias.",
+          "pt": "Of course. Thank you."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "el defecto",
+          "pt": "the defect"
+        },
+        {
+          "target": "la talla",
+          "pt": "the size"
+        },
+        {
+          "target": "la política de cambios",
+          "pt": "the exchange policy"
+        },
+        {
+          "target": "la marquilla",
+          "pt": "the clothing tag"
+        },
+        {
+          "target": "la garantía",
+          "pt": "the warranty"
+        }
+      ],
+      "hint": "Think about what Sofía shows at the store and the exchange rules.",
+      "explain": "El defecto, la talla, la política de cambios, and la marquilla are related to Sofía's exchange. La garantía is the product warranty."
+    },
+    {
+      "id": "s03",
+      "type": "listen",
+      "target": "La tienda permite el cambio dentro de los treinta días siguientes a la compra. Si el modelo nuevo cuesta veinte mil pesos más, la clienta paga la diferencia; si cuesta menos, la tienda le da un vale.",
+      "prompt": "What happens if the new style costs more or less?",
+      "options": [
+        {
+          "id": "a",
+          "text": "If it costs more: the store gives a store credit; if it costs less: the customer pays the difference"
+        },
+        {
+          "id": "b",
+          "text": "If it costs more: the customer pays the difference; if it costs less: the store gives a store credit"
+        },
+        {
+          "id": "c",
+          "text": "In both cases, the customer pays the difference"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Listen for what happens after cuesta más and cuesta menos.",
+      "explain": "Si cuesta más, la clienta paga la diferencia; si cuesta menos, la tienda le da un vale. Option A reverses the two situations, and C ignores the store credit when the style costs less."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "You want to explain that you bought the sneakers ten days ago, the seam came undone, and you'd like to exchange them. Which sentence is complete and natural?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hace diez días compré estos tenis y se descosió la costura. Quiero hacer el cambio."
+        },
+        {
+          "id": "b",
+          "text": "Dentro de diez días compré estos tenis y se descosió la costura. Quiero hacer el cambio."
+        },
+        {
+          "id": "c",
+          "text": "Hace diez días compré estos tenis y se descosió la costura. Quiero hacer la devolución."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Check the time phrase for the purchase and what she wants from the store.",
+      "explain": "Hace diez días indicates a purchase in the past, and quiero hacer el cambio asks for an exchange. Dentro de diez días would put the purchase in the future, and hacer la devolución means returning the product without explicitly asking for an exchange."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "The sneakers came apart at the seam, but they're still under warranty.",
+      "tokens": [
+        "descosieron",
+        "garantía",
+        "están",
+        "tenis",
+        "pero",
+        "en",
+        "los",
+        "todavía",
+        "se"
+      ],
+      "answers": [
+        [
+          "los",
+          "tenis",
+          "se",
+          "descosieron",
+          "pero",
+          "todavía",
+          "están",
+          "en",
+          "garantía"
+        ],
+        [
+          "los",
+          "tenis",
+          "se",
+          "descosieron",
+          "pero",
+          "están",
+          "todavía",
+          "en",
+          "garantía"
+        ],
+        [
+          "se",
+          "descosieron",
+          "los",
+          "tenis",
+          "pero",
+          "todavía",
+          "están",
+          "en",
+          "garantía"
+        ],
+        [
+          "se",
+          "descosieron",
+          "los",
+          "tenis",
+          "pero",
+          "están",
+          "todavía",
+          "en",
+          "garantía"
+        ]
+      ],
+      "hint": "Start with los tenis se descosieron or se descosieron los tenis and contrast with pero.",
+      "explain": "Los tenis se descosieron, pero todavía están en garantía connects the defect to the warranty that still covers the product. It is also natural to start with se descosieron los tenis; todavía can go before or after están."
+    },
+    {
+      "id": "s06",
+      "type": "type",
+      "pt": "Here are the receipt and the tag; I'd like to exchange them for a different style.",
+      "accepted": [
+        "Aquí están la factura y la marquilla; quiero el cambio por otro modelo.",
+        "Aquí están la factura y la marquilla; quiero hacer el cambio por otro modelo.",
+        "Aquí tengo la factura y la marquilla; quiero el cambio por otro modelo.",
+        "Aquí tengo la factura y la marquilla; quiero hacer el cambio por otro modelo.",
+        "Aquí están la factura y la marquilla; quiero cambiarlos por otro modelo.",
+        "Aquí tengo la factura y la marquilla; quiero cambiarlos por otro modelo.",
+        "Aquí están la factura y la etiqueta; quiero el cambio por otro modelo.",
+        "Aquí están la factura y la etiqueta; quiero hacer el cambio por otro modelo.",
+        "Aquí tengo la factura y la etiqueta; quiero el cambio por otro modelo.",
+        "Aquí tengo la factura y la etiqueta; quiero hacer el cambio por otro modelo.",
+        "Aquí están la factura y la etiqueta; quiero cambiarlos por otro modelo.",
+        "Aquí tengo la factura y la etiqueta; quiero cambiarlos por otro modelo."
+      ],
+      "hint": "Use aquí están la factura y la marquilla; quiero el cambio por...",
+      "explain": "Aquí están la factura y la marquilla names the documents; quiero hacer el cambio por otro modelo asks to exchange the item for a different style. You can also use «aquí tengo» instead of «aquí están» and «etiqueta» instead of «marquilla»."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Complete an exchange",
+      "body": "When you explain the defect, say when you bought the item and what happened: Hace diez días compré estos tenis y se descosió la costura. Then use la política de cambios, la talla, and la diferencia to arrange the exchange. To finish, sign the receipt."
+    },
+    {
+      "id": "s08",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Sofía",
+          "target": "Hola, Andrés. Se me complicó el viaje del viernes. ¿Lo pasamos para el domingo?",
+          "pt": "Hi, Andrés. Friday's trip got complicated for me. Can we move our plans to Sunday?"
+        },
+        {
+          "speaker": "Andrés",
+          "target": "Claro, no hay problema. ¿A qué hora?",
+          "pt": "Sure, no problem. What time?"
+        },
+        {
+          "speaker": "Sofía",
+          "target": "¿Te parece a las nueve y media? Nos vemos en la terminal.",
+          "pt": "How about 9:30? Let's meet at the bus station."
+        },
+        {
+          "speaker": "Andrés",
+          "target": "Me queda bien. El domingo a las nueve y media nos vemos allá.",
+          "pt": "That works for me. I'll see you there Sunday at 9:30."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Hola, Andrés. Se me complicó el viaje del viernes. ¿Lo pasamos para el domingo a las nueve y media? Nos vemos en la terminal.",
+      "prompt": "When is the new meetup at the bus station, and what time?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Friday at 9:30"
+        },
+        {
+          "id": "b",
+          "text": "Sunday at 9:00"
+        },
+        {
+          "id": "c",
+          "text": "Sunday at 9:30"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Listen for the day after para and the time after las nueve.",
+      "explain": "El domingo a las nueve y media is the new day and time; nos vemos en la terminal gives the location. Friday is the old day, and nine would be the hour without y media."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Andrés confirms the Sunday meetup at 9:30 at the bus station. Which response confirms without changing anything?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Perfecto. Nos vemos el domingo a las nueve y media en la terminal."
+        },
+        {
+          "id": "b",
+          "text": "Perfecto. Nos vemos el viernes a las nueve y media en la terminal."
+        },
+        {
+          "id": "c",
+          "text": "Perfecto. Nos vemos el domingo a las diez y media en la terminal."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Check the day and time Sofía suggested.",
+      "explain": "Sofía suggested el domingo a las nueve y media en la terminal. Option B keeps the old day, and C changes the time to 10:30."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "Sorry, Friday's trip got complicated. Can we move our plans to Sunday?",
+      "accepted": [
+        "Lo siento, se me complicó el viaje del viernes. ¿Lo pasamos para el domingo?",
+        "Lo siento, se me complicó el viaje del viernes. ¿Lo dejamos para el domingo?",
+        "Perdón, se me complicó el viaje del viernes. ¿Lo pasamos para el domingo?",
+        "Perdón, se me complicó el viaje del viernes. ¿Lo dejamos para el domingo?",
+        "Disculpa, se me complicó el viaje del viernes. ¿Lo pasamos para el domingo?",
+        "Disculpa, se me complicó el viaje del viernes. ¿Lo dejamos para el domingo?",
+        "Disculpe, se me complicó el viaje del viernes. ¿Lo pasamos para el domingo?",
+        "Disculpe, se me complicó el viaje del viernes. ¿Lo dejamos para el domingo?"
+      ],
+      "hint": "Use se me complicó el viaje del viernes and ¿lo pasamos para...?",
+      "explain": "Se me complicó el viaje del viernes explains the unexpected problem, and ¿Lo pasamos para el domingo? suggests the new day. Lo dejamos para... is also natural."
+    },
+    {
+      "id": "s12",
+      "type": "speak",
+      "target": "Hace diez días compré estos tenis y se descosió la costura. Tengo la factura y la marquilla. Prefiero cambiar por otro modelo en talla treinta y ocho; pago la diferencia de veinte mil pesos.",
+      "pt": "I bought these sneakers ten days ago, and the seam came undone. I have the receipt and the tag. I'd rather exchange them for a different style in size 38; I'll pay the 20,000-peso difference.",
+      "hint": "Arrange the exchange at the store: describe the defect, show that you have the documents, choose the style, and mention the difference.",
+      "explain": "Hace diez días... se descosió la costura explains the defect; la factura y la marquilla are the documents; pago la diferencia de veinte mil pesos completes the exchange for the new style."
+    }
+  ]
+}

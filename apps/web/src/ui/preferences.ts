@@ -75,6 +75,8 @@ export function useTheme() {
 
 let context: AudioContext | undefined;
 
+export const effectsOn = () => read('fluengo.effects') === 'on';
+
 /** Efeitos sonoros e vibração: desligados até a pessoa ligar. */
 export function playEffect(kind: 'win' | 'soft') {
   if (read('fluengo.effects') !== 'on' || document.hidden) return;

@@ -1,0 +1,257 @@
+{
+  "id": "es-en-pre-a1-u03-l01",
+  "unitId": "es-en-pre-a1-u03",
+  "order": 1,
+  "title": "An address in Bogotá",
+  "goal": "Ask for an address.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-en-v036",
+      "target": "calle",
+      "pt": "street",
+      "example": "Vivo en la calle diez.",
+      "examplePt": "I live on Tenth Street."
+    },
+    {
+      "id": "es-en-v037",
+      "target": "carrera",
+      "pt": "carrera, a road that crosses the calles",
+      "example": "Queda en la carrera quinta.",
+      "examplePt": "It’s on Fifth Carrera."
+    },
+    {
+      "id": "es-en-v038",
+      "target": "dirección",
+      "pt": "address",
+      "example": "¿Me da la dirección, por favor?",
+      "examplePt": "Could you give me the address, please?"
+    },
+    {
+      "id": "es-en-v039",
+      "target": "esquina",
+      "pt": "corner",
+      "example": "Queda en la esquina.",
+      "examplePt": "It’s on the corner."
+    },
+    {
+      "id": "es-en-v040",
+      "target": "¿dónde queda?",
+      "pt": "where is it?",
+      "example": "¿Dónde queda la calle diez?",
+      "examplePt": "Where is Tenth Street?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "calle",
+      "pt": "street",
+      "note": "Feminine word: la calle."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "carrera",
+      "pt": "carrera, a road that crosses the calles",
+      "note": "In Colombian addresses, it has nothing to do with a profession."
+    },
+    {
+      "id": "s03",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Numbered streets",
+      "body": "In Bogotá, many roads have numbers. In general, calles run east to west and carreras run north to south. In “Calle 10 # 5-20,” the place is on Calle 10, near Carrera 5."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "dirección",
+      "pt": "address",
+      "note": "Feminine word: la dirección."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "¿dónde queda?",
+      "pt": "where is it?",
+      "note": "To locate a place, use quedar: ¿Dónde queda? Queda en la esquina."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "esquina",
+      "pt": "corner"
+    },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Marta",
+          "target": "Buenos días. ¿Me da la dirección de la panadería?",
+          "pt": "Good morning. Could you give me the bakery’s address?"
+        },
+        {
+          "speaker": "Nico",
+          "target": "Claro. Calle diez con carrera quinta.",
+          "pt": "Of course. Tenth Street and Fifth Carrera."
+        },
+        {
+          "speaker": "Marta",
+          "target": "¿Queda en la esquina?",
+          "pt": "Is it on the corner?"
+        },
+        {
+          "speaker": "Nico",
+          "target": "Sí, en la esquina.",
+          "pt": "Yes, on the corner."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "¿Me da la dirección, por favor?",
+      "prompt": "What is the person asking for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A black coffee"
+        },
+        {
+          "id": "b",
+          "text": "The address"
+        },
+        {
+          "id": "c",
+          "text": "The price"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Listen for the word after ¿Me da…?",
+      "explain": "Dirección means address. With ¿Me da…?, the person is asking you to give them the information."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "You want to know where a place is. Which question works?",
+      "options": [
+        {
+          "id": "a",
+          "text": "¿Cuánto vale?"
+        },
+        {
+          "id": "b",
+          "text": "¿De dónde es?"
+        },
+        {
+          "id": "c",
+          "text": "¿Dónde queda?"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Think about what you want to find out about the place.",
+      "explain": "¿Dónde queda? asks where something is. ¿De dónde es? asks where a person is from."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "It’s on the corner.",
+      "tokens": [
+        "esquina",
+        "en",
+        "queda",
+        "la"
+      ],
+      "answers": [
+        [
+          "queda",
+          "en",
+          "la",
+          "esquina"
+        ],
+        [
+          "en",
+          "la",
+          "esquina",
+          "queda"
+        ]
+      ],
+      "hint": "The preposition comes before the article.",
+      "explain": "Queda en tells where something is. Esquina is feminine, so it takes la."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "Could you give me the address, please?",
+      "accepted": [
+        "¿Me da la dirección, por favor?",
+        "Por favor, ¿me da la dirección?",
+        "¿Me regala la dirección, por favor?",
+        "Por favor, ¿me regala la dirección?",
+        "¿Me puede dar la dirección, por favor?",
+        "Por favor, ¿me puede dar la dirección?",
+        "¿Puede darme la dirección, por favor?",
+        "Por favor, ¿puede darme la dirección?",
+        "¿Me puede regalar la dirección, por favor?",
+        "Por favor, ¿me puede regalar la dirección?",
+        "¿Puede regalarme la dirección, por favor?",
+        "Por favor, ¿puede regalarme la dirección?",
+        "¿Me da, por favor, la dirección?",
+        "¿Me regala, por favor, la dirección?",
+        "¿Me puede dar, por favor, la dirección?",
+        "¿Puede darme, por favor, la dirección?",
+        "¿Me puede regalar, por favor, la dirección?",
+        "¿Puede regalarme, por favor, la dirección?",
+        "¿Me puede, por favor, dar la dirección?",
+        "¿Puede, por favor, darme la dirección?",
+        "¿Me puede, por favor, regalar la dirección?",
+        "¿Puede, por favor, regalarme la dirección?"
+      ],
+      "hint": "Use the way you’ve already learned to ask at the bakery.",
+      "explain": "¿Me da…? is used to ask for information. It’s la dirección because it refers to a specific address. In Colombia, ¿me regala…? can also be a polite way to ask for information."
+    },
+    {
+      "id": "s12",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "calle",
+          "pt": "street"
+        },
+        {
+          "target": "carrera",
+          "pt": "a road that crosses the calles"
+        },
+        {
+          "target": "dirección",
+          "pt": "address"
+        },
+        {
+          "target": "¿dónde queda?",
+          "pt": "where is it?"
+        }
+      ],
+      "hint": "Start with the question, then the thing you write on a letter.",
+      "explain": "Calle and carrera are roads that cross each other. The dirección combines the two with numbers."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "The rr in carrera",
+      "body": "In carrera, the tip of your tongue vibrates several times for the rr. With a single tap, you say something else. Compare caro, with one tap, and carro, with a vibration."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "¿Dónde queda la carrera quinta?",
+      "pt": "Where is Fifth Carrera?",
+      "hint": "Vibrate your tongue for the rr and raise your pitch for the question.",
+      "explain": "Dónde queda starts the question about location, and carrera takes the strong rr."
+    }
+  ]
+}

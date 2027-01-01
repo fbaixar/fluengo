@@ -1,0 +1,357 @@
+{
+  "id": "pt-en-story-a-manchete-errada",
+  "course": "pt-en",
+  "level": "b2",
+  "fromUnitId": "pt-en-b2-u04",
+  "title": {
+    "target": "A manchete errada",
+    "pt": "The Misleading Headline"
+  },
+  "summary": "A researcher discovers that a newspaper turned her study’s findings into a promise and pressures the journalist to correct the headline before the deadline.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "characters": [
+    {
+      "id": "helena",
+      "name": "Helena",
+      "role": "Researcher and study author"
+    },
+    {
+      "id": "rafael",
+      "name": "Rafael",
+      "role": "Newspaper journalist"
+    }
+  ],
+  "glossary": [
+    {
+      "target": "mensagem",
+      "pt": "message"
+    },
+    {
+      "target": "redação",
+      "pt": "newsroom"
+    },
+    {
+      "target": "fechamento",
+      "pt": "publication deadline"
+    },
+    {
+      "target": "tabela",
+      "pt": "table"
+    },
+    {
+      "target": "leitor",
+      "pt": "reader"
+    },
+    {
+      "target": "destaque",
+      "pt": "prominent placement"
+    },
+    {
+      "target": "cura",
+      "pt": "cure"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "c01",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "Na redação do jornal, Helena entra com o celular na mão e mostra a primeira página a Rafael.",
+          "pt": "In the newspaper’s newsroom, Helena walks in holding her phone and shows Rafael the front page."
+        },
+        {
+          "speaker": "helena",
+          "target": "Rafael, você precisa corrigir essa manchete. Ela promete curar o cansaço e melhorar a memória.",
+          "pt": "Rafael, you have to correct that headline. It promises to cure fatigue and improve memory."
+        },
+        {
+          "speaker": "rafael",
+          "target": "Oi, Helena. Eu vi que você ligou. Mas esse título levou a matéria à primeira página.",
+          "pt": "Hi, Helena. I saw that you called. But that headline got the article on the front page."
+        },
+        {
+          "speaker": "helena",
+          "target": "Levou porque exagerou. A nossa pesquisa não provou cura nenhuma.",
+          "pt": "It got on the front page because it exaggerated the results. Our research didn’t prove there was any cure."
+        },
+        {
+          "speaker": "rafael",
+          "target": "A fonte é o estudo de vocês. E quem dormiu oito horas cometeu menos erros, não foi?",
+          "pt": "The source is your study. And the people who slept eight hours made fewer errors, right?"
+        },
+        {
+          "speaker": "helena",
+          "target": "Cometeu menos erros de atenção, numa amostra pequena. Isso não significa que dormir cure o cansaço.",
+          "pt": "They made fewer attention errors, in a small sample. That doesn’t mean sleep cures fatigue."
+        },
+        {
+          "speaker": "rafael",
+          "target": "Tá, mas o público lê rápido. Um título curto pega mais.",
+          "pt": "Yes, but people read quickly. A short headline gets more attention."
+        },
+        {
+          "speaker": "helena",
+          "target": "Pega mais e engana mais. Eu quero a correção ainda hoje.",
+          "pt": "It gets more attention and misleads more people. I want it corrected today."
+        }
+      ],
+      "question": {
+        "id": "s01",
+        "type": "choose",
+        "prompt": "Why does Helena demand a correction?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Because the headline promises a cure and improved memory that the study did not prove."
+          },
+          {
+            "id": "b",
+            "text": "Because she wants Rafael to write a longer article about sleep."
+          },
+          {
+            "id": "c",
+            "text": "Because the article’s source isn’t affiliated with her research center."
+          }
+        ],
+        "answerId": "a",
+        "hint": "Look at what Helena says about the headline and what the research proved.",
+        "explain": "Helena says «Levou porque exagerou. A nossa pesquisa não provou cura nenhuma»: the headline promises a cure the study didn’t prove."
+      }
+    },
+    {
+      "id": "c02",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "Falta pouco para o fechamento da edição, e Rafael abre o estudo no computador.",
+          "pt": "There’s not much time before the publication deadline, and Rafael opens the study on his computer."
+        },
+        {
+          "speaker": "helena",
+          "target": "Antes de fechar, procura aí o resultado sobre memória. A manchete promete isso.",
+          "pt": "Before the deadline, look up the result about memory in there. The headline promises that."
+        },
+        {
+          "speaker": "rafael",
+          "target": "Tá, estou olhando o método e a tabela.",
+          "pt": "Okay, I’m looking at the methods and the table."
+        },
+        {
+          "speaker": "helena",
+          "target": "E então? Cadê a parte da memória?",
+          "pt": "So? Where’s the part about memory?"
+        },
+        {
+          "speaker": "rafael",
+          "target": "Espera... aqui tem tempo de sono, número de participantes e taxa de erro.",
+          "pt": "Wait... here are sleep duration, the number of participants, and the error rate."
+        },
+        {
+          "speaker": "helena",
+          "target": "Taxa de erro de quê?",
+          "pt": "Error rate for what?"
+        },
+        {
+          "speaker": "rafael",
+          "target": "De atenção. O teste mediu só erros de atenção, não memória.",
+          "pt": "Attention. The test measured attention errors only, not memory."
+        },
+        {
+          "speaker": "helena",
+          "target": "Pois é. O resultado mostra uma relação entre o tempo de sono e os erros de atenção. Mais nada.",
+          "pt": "Right. The result shows a relationship between sleep duration and attention errors. Nothing more."
+        }
+      ],
+      "question": {
+        "id": "s02",
+        "type": "listen",
+        "target": "De atenção. O teste mediu só erros de atenção, não memória.",
+        "prompt": "What does Rafael discover when he reviews the table?",
+        "options": [
+          {
+            "id": "a",
+            "text": "That the test measured the participants’ memory."
+          },
+          {
+            "id": "b",
+            "text": "That the test measured attention errors only, not memory."
+          },
+          {
+            "id": "c",
+            "text": "That the participants made more errors over time."
+          }
+        ],
+        "answerId": "b",
+        "hint": "Listen to what Rafael says when Helena asks about the error rate.",
+        "explain": "Rafael says «De atenção. O teste mediu só erros de atenção, não memória»: the test measured attention errors only."
+      }
+    },
+    {
+      "id": "c03",
+      "lines": [
+        {
+          "speaker": "rafael",
+          "target": "Olha, eu corrijo o texto, mas deixo a manchete. Ela já circulou nas redes.",
+          "pt": "Look, I’ll correct the article, but I’ll leave the headline. It’s already been shared on social media."
+        },
+        {
+          "speaker": "helena",
+          "target": "Se você deixar a manchete, a correção não adianta nada.",
+          "pt": "If you leave the headline, the correction won’t do any good."
+        },
+        {
+          "speaker": "rafael",
+          "target": "Adianta, sim. Quem abrir a matéria vai ler o certo.",
+          "pt": "It will. Anyone who opens the article will read the correct information."
+        },
+        {
+          "speaker": "helena",
+          "target": "Quem abrir, Rafael. Olha essa mensagem que eu recebi.",
+          "pt": "Anyone who opens it, Rafael. Look at this message I got."
+        },
+        {
+          "speaker": "helena",
+          "target": "Um leitor escreveu: «Doutora, vi que você provou que dormir cura o cansaço». Só viu o título.",
+          "pt": "A reader wrote: «Doctor, I saw that you proved sleep cures fatigue.» They only saw the headline."
+        },
+        {
+          "speaker": "rafael",
+          "target": "Ai. Ele atribuiu a promessa a você.",
+          "pt": "Oh no. They attributed the promise to you."
+        },
+        {
+          "speaker": "helena",
+          "target": "Claro. E a minha conclusão não foi essa. O estudo aponta uma relação, não uma cura.",
+          "pt": "Exactly. And that wasn’t my conclusion. The study points to a relationship, not a cure."
+        },
+        {
+          "speaker": "rafael",
+          "target": "Tá bom, entendi. A manchete também tem que mudar.",
+          "pt": "All right, I get it. The headline has to change too."
+        }
+      ],
+      "question": {
+        "id": "s03",
+        "type": "choose",
+        "prompt": "Why does the reader’s message worry Helena?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Because the reader wants to take part in the center’s next study."
+          },
+          {
+            "id": "b",
+            "text": "Because the reader only saw the headline and attributed a promise to her that she never made."
+          },
+          {
+            "id": "c",
+            "text": "Because the reader found an error in the participant table."
+          }
+        ],
+        "answerId": "b",
+        "hint": "Look at what the reader saw and what they wrote to Helena.",
+        "explain": "Helena says «Um leitor escreveu: «Doutora, vi que você provou que dormir cura o cansaço». Só viu o título»: the reader saw only the headline and attributed that promise to her."
+      }
+    },
+    {
+      "id": "c04",
+      "lines": [
+        {
+          "speaker": "rafael",
+          "target": "Beleza. Mas precisa ser curta. Me dá uma opção.",
+          "pt": "All right. But it has to be short. Give me an option."
+        },
+        {
+          "speaker": "helena",
+          "target": "Identifica os participantes e o resultado observado. Sem prometer cura.",
+          "pt": "Identify the participants and the observed result. Don’t promise a cure."
+        },
+        {
+          "speaker": "rafael",
+          "target": "Em estudo com funcionários, quem dormiu oito horas cometeu menos erros de atenção?",
+          "pt": "In a study with employees, did those who slept eight hours make fewer attention errors?"
+        },
+        {
+          "speaker": "helena",
+          "target": "Melhor. Fala dos participantes, do tempo de sono e do que foi medido.",
+          "pt": "Better. It mentions the participants, sleep duration, and what was measured."
+        },
+        {
+          "speaker": "rafael",
+          "target": "E eu publico com o mesmo destaque da notícia original. Na primeira página do site.",
+          "pt": "And I’ll publish it with the same visibility as the original story. On the website’s front page."
+        },
+        {
+          "speaker": "helena",
+          "target": "Isso. A correção precisa aparecer tanto quanto o erro.",
+          "pt": "Exactly. The correction has to be just as visible as the error."
+        },
+        {
+          "speaker": "narration",
+          "target": "Rafael publica a correção com o mesmo destaque e manda o link para Helena.",
+          "pt": "Rafael publishes the correction with the same visibility and sends Helena the link."
+        }
+      ],
+      "question": {
+        "id": "s04",
+        "type": "listen",
+        "target": "Em estudo com funcionários, quem dormiu oito horas cometeu menos erros de atenção?",
+        "prompt": "What does Rafael’s proposed headline include?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It identifies the participants and the observed result without promising a cure."
+          },
+          {
+            "id": "b",
+            "text": "It promises that sleeping eight hours eliminates fatigue for everyone."
+          },
+          {
+            "id": "c",
+            "text": "It claims that memory improves for all the company’s employees."
+          }
+        ],
+        "answerId": "a",
+        "hint": "Listen for the elements Rafael mentions in his proposed headline.",
+        "explain": "Rafael proposes «Em estudo com funcionários, quem dormiu oito horas cometeu menos erros de atenção?»: the headline identifies the participants and the observed result without promising a cure."
+      }
+    },
+    {
+      "id": "c05",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "No dia seguinte, Rafael liga para Helena.",
+          "pt": "The next day, Rafael calls Helena."
+        },
+        {
+          "speaker": "rafael",
+          "target": "Helena, o editor adorou a correção. Quer uma entrevista amanhã, às sete?",
+          "pt": "Helena, the editor loved the correction. Would you like to do an interview tomorrow at seven?"
+        },
+        {
+          "speaker": "helena",
+          "target": "Às sete é cedo demais. Dá pra ser às nove?",
+          "pt": "Seven is very early. Can you move it to nine?"
+        },
+        {
+          "speaker": "rafael",
+          "target": "Pode. Deixa eu anotar aqui...",
+          "pt": "Sure. Let me write that down here..."
+        },
+        {
+          "speaker": "rafael",
+          "target": "«Pesquisadora recomenda dormir mais».",
+          "pt": "“Researcher recommends getting more sleep.”"
+        },
+        {
+          "speaker": "helena",
+          "target": "Rafael, eu só pedi outro horário.",
+          "pt": "Rafael, I only asked for a different time."
+        }
+      ]
+    }
+  ]
+}

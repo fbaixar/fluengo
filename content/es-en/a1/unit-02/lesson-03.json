@@ -1,0 +1,231 @@
+{
+  "id": "es-en-a1-u02-l03",
+  "unitId": "es-en-a1-u02",
+  "order": 3,
+  "title": "At the front desk in Bogotá",
+  "goal": "Report a problem.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-en-v094",
+      "target": "no funciona",
+      "pt": "doesn't work",
+      "example": "La ducha no funciona.",
+      "examplePt": "The shower doesn't work."
+    },
+    {
+      "id": "es-en-v095",
+      "target": "falta",
+      "pt": "is missing",
+      "example": "Falta una almohada.",
+      "examplePt": "A pillow is missing."
+    },
+    {
+      "id": "es-en-v096",
+      "target": "agua caliente",
+      "pt": "hot water",
+      "example": "No hay agua caliente.",
+      "examplePt": "There's no hot water."
+    },
+    {
+      "id": "es-en-v097",
+      "target": "luz",
+      "pt": "light",
+      "example": "La luz del baño no funciona.",
+      "examplePt": "The bathroom light doesn't work."
+    },
+    {
+      "id": "es-en-v098",
+      "target": "¿puede revisar?",
+      "pt": "can you check?",
+      "example": "¿Puede revisar la ducha?",
+      "examplePt": "Can you check the shower?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "no funciona",
+      "pt": "doesn't work",
+      "note": "La ducha no funciona. — The shower isn’t working."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "falta",
+      "pt": "is missing",
+      "note": "Falta una almohada. — A pillow is missing."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "agua caliente",
+      "pt": "hot water",
+      "note": "No hay agua caliente. — There’s no hot water."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "luz",
+      "pt": "light",
+      "note": "La luz del baño no funciona. — The bathroom light isn’t working."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "¿puede revisar?",
+      "pt": "can you check?",
+      "note": "¿Puede revisar la ducha? — Could you check the shower?"
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "When something goes wrong",
+      "body": "Put no before the verb in no funciona and no hay. If an object is missing, say falta una cobija. To ask someone you address as usted to check something, use ¿Puede revisar?"
+    },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Elena",
+          "target": "Buenas noches. No hay agua caliente en la ducha.",
+          "pt": "Good evening. There's no hot water in the shower."
+        },
+        {
+          "speaker": "Recepção",
+          "target": "¿Y la luz del baño funciona?",
+          "pt": "And does the bathroom light work?"
+        },
+        {
+          "speaker": "Elena",
+          "target": "Sí, la luz funciona. ¿Puede revisar la ducha?",
+          "pt": "Yes, the light works. Can you check the shower?"
+        },
+        {
+          "speaker": "Recepção",
+          "target": "Claro, ya voy.",
+          "pt": "Sure, I'm on my way."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "La luz funciona. Falta una cobija.",
+      "prompt": "What's missing?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A blanket"
+        },
+        {
+          "id": "b",
+          "text": "A key"
+        },
+        {
+          "id": "c",
+          "text": "A pillow"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen for the object mentioned in the second part.",
+      "explain": "Falta una cobija indicates that a blanket is missing."
+    },
+    {
+      "id": "s09",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "The g in agua",
+      "body": "The g in agua is pronounced between vowels with a softer sound than the g in \"go.\" We say el agua caliente because agua begins with a stressed a sound. The word is still feminine, as in el agua está fría (the water is cold)."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "The bathroom light won't turn on. How do you report that?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No hay agua caliente."
+        },
+        {
+          "id": "b",
+          "text": "La luz del baño no funciona."
+        },
+        {
+          "id": "c",
+          "text": "Falta una almohada."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Think about what happens when you flip the switch.",
+      "explain": "La luz del baño means the bathroom light. No funciona indicates the problem."
+    },
+    {
+      "id": "s11",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "no funciona",
+          "pt": "doesn't work"
+        },
+        {
+          "target": "falta",
+          "pt": "is missing"
+        },
+        {
+          "target": "agua caliente",
+          "pt": "hot water"
+        },
+        {
+          "target": "luz",
+          "pt": "light"
+        },
+        {
+          "target": "¿puede revisar?",
+          "pt": "can you check?"
+        }
+      ],
+      "hint": "Think about how to describe a problem and ask for help.",
+      "explain": "no funciona — doesn't work • falta — is missing • agua caliente — hot water • luz — light • ¿puede revisar? — can you check?"
+    },
+    {
+      "id": "s12",
+      "type": "order",
+      "pt": "There's no hot water.",
+      "tokens": [
+        "caliente",
+        "agua",
+        "hay",
+        "No"
+      ],
+      "answers": [
+        [
+          "No",
+          "hay",
+          "agua",
+          "caliente"
+        ],
+        [
+          "agua",
+          "caliente",
+          "No",
+          "hay"
+        ]
+      ],
+      "hint": "Think about how to say that something doesn't exist.",
+      "explain": "No comes before hay. Caliente describes the water. Agua caliente no hay is also possible and puts emphasis on the hot water."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "¿Puede revisar la ducha?",
+      "pt": "Can you check the shower?",
+      "hint": "Say the two verbs together, without a long pause.",
+      "explain": "Puede revisar is a request to check something, used with usted."
+    }
+  ]
+}

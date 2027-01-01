@@ -6,8 +6,8 @@ export const text = z.string().trim().min(1);
 export const typedText = z.string().max(500).regex(/\S/);
 const positiveInt = z.number().int().positive();
 
-export const courseIdSchema = z.enum(['en', 'es-CO', 'en-es', 'pt-BR']);
-export const learnerLocaleSchema = z.enum(['pt-BR', 'es-CO']);
+export const courseIdSchema = z.enum(['en', 'es-CO', 'en-es', 'pt-BR', 'es-en', 'pt-en']);
+export const learnerLocaleSchema = z.enum(['pt-BR', 'es-CO', 'en-US']);
 export const levelSchema = z.enum(['pre-a1', 'a1', 'a2', 'b1', 'b2', 'c1']);
 export const reviewStatusSchema = z.enum(['draft', 'ai-reviewed', 'native-reviewed']);
 
@@ -16,6 +16,8 @@ export const courseLocales = {
   'es-CO': { from: 'pt-BR', locale: 'es-CO' },
   'en-es': { from: 'es-CO', locale: 'en-US' },
   'pt-BR': { from: 'es-CO', locale: 'pt-BR' },
+  'es-en': { from: 'en-US', locale: 'es-CO' },
+  'pt-en': { from: 'en-US', locale: 'pt-BR' },
 } as const satisfies Record<
   z.infer<typeof courseIdSchema>,
   { from: z.infer<typeof learnerLocaleSchema>; locale: 'en-US' | 'es-CO' | 'pt-BR' }

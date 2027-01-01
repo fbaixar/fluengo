@@ -1,0 +1,264 @@
+{
+  "id": "es-en-a1-u04-l02",
+  "unitId": "es-en-a1-u04",
+  "order": 2,
+  "title": "Which avocado should I get?",
+  "goal": "Compare fruits.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-en-v121",
+      "target": "más caro",
+      "pt": "more expensive",
+      "example": "El aguacate es más caro.",
+      "examplePt": "The avocado is more expensive."
+    },
+    {
+      "id": "es-en-v122",
+      "target": "más barato",
+      "pt": "cheaper",
+      "example": "El jugo es más barato.",
+      "examplePt": "The juice is cheaper."
+    },
+    {
+      "id": "es-en-v123",
+      "target": "maduro",
+      "pt": "ripe",
+      "example": "El banano está maduro.",
+      "examplePt": "The banana is ripe."
+    },
+    {
+      "id": "es-en-v124",
+      "target": "verde",
+      "pt": "green",
+      "example": "Este banano está verde.",
+      "examplePt": "This banana is green."
+    },
+    {
+      "id": "es-en-v125",
+      "target": "mejor",
+      "pt": "better",
+      "example": "Este aguacate es mejor.",
+      "examplePt": "This avocado is better."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "más caro",
+      "pt": "more expensive",
+      "note": "El aguacate es más caro. — The avocado is more expensive."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "más barato",
+      "pt": "cheaper",
+      "note": "El jugo es más barato. — The juice is cheaper."
+    },
+    {
+      "id": "s03",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "To compare",
+      "body": "Use más before the quality and que before the other item: El aguacate es más caro que el banano. The quality agrees with the product: la papa es más barata. Mejor already means better, without más."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "maduro",
+      "pt": "ripe",
+      "note": "El banano está maduro. — The banana is ripe. Está shows the fruit’s current ripeness."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "verde",
+      "pt": "green",
+      "note": "Este banano está verde. — This banana is green."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "mejor",
+      "pt": "better",
+      "note": "Este aguacate es mejor. — This avocado is better."
+    },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Irene",
+          "target": "¿Cuánto vale este aguacate?",
+          "pt": "How much is this avocado?"
+        },
+        {
+          "speaker": "Fabio",
+          "target": "Dos mil pesos.",
+          "pt": "Two thousand pesos."
+        },
+        {
+          "speaker": "Irene",
+          "target": "Es barato, pero está verde.",
+          "pt": "It's cheap, but it's green."
+        },
+        {
+          "speaker": "Fabio",
+          "target": "Este está maduro, pero es más caro.",
+          "pt": "This one is ripe, but it's more expensive."
+        },
+        {
+          "speaker": "Irene",
+          "target": "Es para hoy. Entonces ese es mejor.",
+          "pt": "It's for today. So that one is better."
+        },
+        {
+          "speaker": "Fabio",
+          "target": "¡Listo!",
+          "pt": "Deal!"
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "El banano está maduro. El aguacate está verde.",
+      "prompt": "Which fruit is already ripe?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The avocado"
+        },
+        {
+          "id": "b",
+          "text": "The banana"
+        },
+        {
+          "id": "c",
+          "text": "Neither one"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Match each fruit with the word that describes how ripe it is.",
+      "explain": "El banano está maduro: the banana is already ripe. The avocado is still green."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "You want to spend less. What do you ask the vendor?",
+      "options": [
+        {
+          "id": "a",
+          "text": "El aguacate más barato, por favor."
+        },
+        {
+          "id": "b",
+          "text": "El aguacate más caro, por favor."
+        },
+        {
+          "id": "c",
+          "text": "El aguacate maduro, por favor."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Reread what matters to you in this purchase.",
+      "explain": "Más barato means cheaper. Maduro describes how ripe the fruit is, not the price."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "The avocado is more expensive than the banana.",
+      "tokens": [
+        "que",
+        "aguacate",
+        "el",
+        "más",
+        "banano",
+        "es",
+        "caro",
+        "el"
+      ],
+      "answers": [
+        [
+          "el",
+          "aguacate",
+          "es",
+          "más",
+          "caro",
+          "que",
+          "el",
+          "banano"
+        ],
+        [
+          "es",
+          "más",
+          "caro",
+          "el",
+          "aguacate",
+          "que",
+          "el",
+          "banano"
+        ]
+      ],
+      "hint": "Each fruit takes its own article. Decide which one costs more.",
+      "explain": "Más caro que compares prices. The other item in the comparison comes after que."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "This avocado is green.",
+      "accepted": [
+        "Este aguacate está verde.",
+        "Está verde este aguacate."
+      ],
+      "hint": "The verb is the same one used to say the fruit is ripe.",
+      "explain": "Está shows how ripe the fruit is right now. Este goes with aguacate, which is masculine."
+    },
+    {
+      "id": "s12",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "más caro",
+          "pt": "more expensive"
+        },
+        {
+          "target": "más barato",
+          "pt": "cheaper"
+        },
+        {
+          "target": "maduro",
+          "pt": "ripe"
+        },
+        {
+          "target": "verde",
+          "pt": "green"
+        },
+        {
+          "target": "mejor",
+          "pt": "better"
+        }
+      ],
+      "hint": "Separate price, ripeness, and preference.",
+      "explain": "Más caro and más barato talk about price. Maduro and verde talk about how ripe the fruit is."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Just one tap in caro",
+      "body": "In caro, barato, and maduro, your tongue makes one quick tap for the r, like the \"tt\" in American English \"butter.\" If it vibrates, caro turns into carro, which means car."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Este está maduro, pero es más caro.",
+      "pt": "This one is ripe, but it's more expensive.",
+      "hint": "Give just one tap to the r in maduro and caro.",
+      "explain": "Pero contrasts the two pieces of information: how ripe the fruit is and the price."
+    }
+  ]
+}

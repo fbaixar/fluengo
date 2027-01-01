@@ -1,0 +1,408 @@
+{
+  "id": "es-en-a1-u07-l04",
+  "unitId": "es-en-a1-u07",
+  "order": 4,
+  "title": "Review · Meetup in Cartagena",
+  "goal": "Arrange a meetup by message and confirm the details.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-en-v164",
+      "target": "nos vemos en",
+      "pt": "see you at",
+      "example": "Nos vemos en el café de la esquina.",
+      "examplePt": "See you at the café on the corner."
+    },
+    {
+      "id": "es-en-v165",
+      "target": "punto de encuentro",
+      "pt": "meeting point",
+      "example": "El punto de encuentro es la entrada principal.",
+      "examplePt": "The meeting point is the main entrance."
+    },
+    {
+      "id": "es-en-v172",
+      "target": "un cuarto para las ocho",
+      "pt": "quarter to eight",
+      "example": "Llego a un cuarto para las ocho.",
+      "examplePt": "I'll get there at quarter to eight."
+    },
+    {
+      "id": "es-en-v174",
+      "target": "¿sigue en pie?",
+      "pt": "still on?",
+      "example": "¿La cena del viernes sigue en pie?",
+      "examplePt": "Is Friday's dinner still on?"
+    },
+    {
+      "id": "es-en-v175",
+      "target": "te espero",
+      "pt": "I'll wait for you",
+      "example": "Te espero en la entrada del restaurante.",
+      "examplePt": "I'll wait for you at the restaurant entrance."
+    },
+    {
+      "id": "es-en-v180",
+      "target": "a tiempo",
+      "pt": "on time",
+      "example": "Voy a llegar a tiempo.",
+      "examplePt": "I'll arrive on time."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Andrés",
+          "target": "Daniela, ¿el concierto de hoy en la noche sigue en pie?",
+          "pt": "Daniela, is tonight's show still on?"
+        },
+        {
+          "speaker": "Daniela",
+          "target": "Sí, pero salgo tarde del trabajo. ¿Te parece si cambiamos la hora?",
+          "pt": "Yes, but I'm getting off work late. How about changing the time?"
+        },
+        {
+          "speaker": "Andrés",
+          "target": "Claro. ¿A qué hora te queda bien?",
+          "pt": "Sure. What time works for you?"
+        },
+        {
+          "speaker": "Daniela",
+          "target": "¿A un cuarto para las ocho? Llego a tiempo.",
+          "pt": "Quarter to eight? I'll get there on time."
+        },
+        {
+          "speaker": "Andrés",
+          "target": "Perfecto. ¿Nos vemos en el punto de encuentro de siempre?",
+          "pt": "Perfect. See you at the usual meeting point?"
+        },
+        {
+          "speaker": "Daniela",
+          "target": "Mejor en la entrada del teatro, frente al parque.",
+          "pt": "Better at the theater entrance, across from the park."
+        },
+        {
+          "speaker": "Andrés",
+          "target": "De acuerdo. Te espero allá y me confirmas cuando salgas.",
+          "pt": "Deal. I'll wait for you there, and you can confirm with me when you leave."
+        },
+        {
+          "speaker": "Daniela",
+          "target": "Listo. ¡Nos vemos!",
+          "pt": "Deal. See you!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "nos vemos en",
+          "pt": "see you at"
+        },
+        {
+          "target": "punto de encuentro",
+          "pt": "meeting point"
+        },
+        {
+          "target": "un cuarto para las ocho",
+          "pt": "quarter to eight"
+        },
+        {
+          "target": "sigue en pie",
+          "pt": "still on"
+        },
+        {
+          "target": "te espero",
+          "pt": "I'll wait for you"
+        }
+      ],
+      "hint": "Think about the place and time Daniela and Andrés agreed on.",
+      "explain": "Nos vemos en sets the place, un cuarto para las ocho means quarter to eight, and sigue en pie confirms if the plan is still on."
+    },
+    {
+      "id": "s03",
+      "type": "listen",
+      "target": "¿Me confirmas si llegas a las siete y cuarto? Nos vemos en la entrada del teatro.",
+      "prompt": "What is the person asking for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To confirm if you'll arrive at seven fifteen"
+        },
+        {
+          "id": "b",
+          "text": "To confirm if you'll arrive at quarter to eight"
+        },
+        {
+          "id": "c",
+          "text": "To wait at the café on the corner"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Siete y cuarto is seven fifteen: fifteen minutes after seven.",
+      "explain": "¿Me confirmas...? asks for a confirmation, and a las siete y cuarto is 7:15. The place is the theater entrance."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Andrés suggests eight, but you can only make it at eight thirty. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No me queda bien. ¿Te parece si nos vemos a las ocho y media?"
+        },
+        {
+          "id": "b",
+          "text": "De acuerdo. Te espero a las ocho."
+        },
+        {
+          "id": "c",
+          "text": "Avísame cuando salgas del trabajo."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Turn down the time and suggest another one.",
+      "explain": "No me queda bien turns down eight o'clock, and the following question suggests a las ocho y media."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Can you confirm with me when you leave work?",
+      "tokens": [
+        "trabajo",
+        "confirmas",
+        "del",
+        "me",
+        "cuando",
+        "salgas"
+      ],
+      "answers": [
+        [
+          "me",
+          "confirmas",
+          "cuando",
+          "salgas",
+          "del",
+          "trabajo"
+        ],
+        [
+          "cuando",
+          "salgas",
+          "del",
+          "trabajo",
+          "me",
+          "confirmas"
+        ]
+      ],
+      "hint": "The pronoun me comes before confirmas.",
+      "explain": "¿Me confirmas cuando salgas del trabajo? asks the person to confirm when they leave work."
+    },
+    {
+      "id": "s06",
+      "type": "type",
+      "pt": "See you at quarter to eight at the theater entrance.",
+      "accepted": [
+        "Nos vemos a un cuarto para las ocho en la entrada del teatro.",
+        "Nos vemos en la entrada del teatro a un cuarto para las ocho.",
+        "A un cuarto para las ocho nos vemos en la entrada del teatro.",
+        "En la entrada del teatro nos vemos a un cuarto para las ocho.",
+        "Quedamos en vernos a un cuarto para las ocho en la entrada del teatro.",
+        "Quedamos en vernos en la entrada del teatro a un cuarto para las ocho.",
+        "A un cuarto para las ocho quedamos en vernos en la entrada del teatro.",
+        "En la entrada del teatro quedamos en vernos a un cuarto para las ocho.",
+        "Nos vemos a las siete y cuarenta y cinco en la entrada del teatro.",
+        "Nos vemos en la entrada del teatro a las siete y cuarenta y cinco.",
+        "A las siete y cuarenta y cinco nos vemos en la entrada del teatro.",
+        "En la entrada del teatro nos vemos a las siete y cuarenta y cinco.",
+        "Quedamos en vernos a las siete y cuarenta y cinco en la entrada del teatro.",
+        "Quedamos en vernos en la entrada del teatro a las siete y cuarenta y cinco.",
+        "A las siete y cuarenta y cinco quedamos en vernos en la entrada del teatro.",
+        "En la entrada del teatro quedamos en vernos a las siete y cuarenta y cinco.",
+        "Nos vemos a las ocho menos cuarto en la entrada del teatro.",
+        "Nos vemos en la entrada del teatro a las ocho menos cuarto.",
+        "A las ocho menos cuarto nos vemos en la entrada del teatro.",
+        "En la entrada del teatro nos vemos a las ocho menos cuarto.",
+        "Quedamos en vernos a las ocho menos cuarto en la entrada del teatro.",
+        "Quedamos en vernos en la entrada del teatro a las ocho menos cuarto.",
+        "A las ocho menos cuarto quedamos en vernos en la entrada del teatro.",
+        "En la entrada del teatro quedamos en vernos a las ocho menos cuarto.",
+        "Nos vemos a quince para las ocho en la entrada del teatro.",
+        "Nos vemos en la entrada del teatro a quince para las ocho.",
+        "A quince para las ocho nos vemos en la entrada del teatro.",
+        "En la entrada del teatro nos vemos a quince para las ocho.",
+        "Quedamos en vernos a quince para las ocho en la entrada del teatro.",
+        "Quedamos en vernos en la entrada del teatro a quince para las ocho.",
+        "A quince para las ocho quedamos en vernos en la entrada del teatro.",
+        "En la entrada del teatro quedamos en vernos a quince para las ocho."
+      ],
+      "hint": "The place can come before or after the time.",
+      "explain": "Nos vemos a un cuarto para las ocho en la entrada del teatro puts the place and time together. Quedamos en vernos en... also works for making plans."
+    },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Daniela",
+          "target": "Andrés, perdón. Voy en el bus y llego tarde.",
+          "pt": "Andrés, sorry. I'm on the bus and I'm going to be late."
+        },
+        {
+          "speaker": "Andrés",
+          "target": "Tranquila. ¿A qué hora llegas?",
+          "pt": "No worries. What time will you get here?"
+        },
+        {
+          "speaker": "Daniela",
+          "target": "Voy a llegar a las ocho y cuarto.",
+          "pt": "I'll get there at eight fifteen."
+        },
+        {
+          "speaker": "Andrés",
+          "target": "Perfecto. Te espero en la entrada del teatro.",
+          "pt": "Perfect. I'll wait for you at the theater entrance."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "Voy en el bus y llego tarde. Voy a llegar a las ocho y cuarto. Nos vemos en la entrada del teatro.",
+      "prompt": "What's Daniela's situation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The restaurant is closed"
+        },
+        {
+          "id": "b",
+          "text": "She doesn't know what time the meetup is"
+        },
+        {
+          "id": "c",
+          "text": "She's on the bus and is going to be late"
+        }
+      ],
+      "answerId": "c",
+      "hint": "The first sentence tells you where Daniela is and whether she'll arrive on time.",
+      "explain": "Voy en el bus y llego tarde tells you that Daniela is on the bus and will be late. She says she'll arrive at eight fifteen."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "You want to confirm if the movie plan is still on. What do you ask?",
+      "options": [
+        {
+          "id": "a",
+          "text": "¿Te espero en la entrada?"
+        },
+        {
+          "id": "b",
+          "text": "¿Lo del cine sigue en pie?"
+        },
+        {
+          "id": "c",
+          "text": "¿Me confirmas la hora?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Look for the expression that confirms if the plan is still on.",
+      "explain": "¿Lo del cine sigue en pie? asks if the movie plan is still on. The other options arrange a place or ask to confirm the time."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "A complete plan",
+      "body": "A meetup message usually has three parts: the plan (¿Sigue en pie?), the time (a un cuarto para las ocho), and the place (en la entrada del teatro). To confirm, reply with de acuerdo or listo and repeat the key details."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "The meeting point is the movie theater entrance.",
+      "tokens": [
+        "cine",
+        "encuentro",
+        "la",
+        "es",
+        "punto",
+        "entrada",
+        "el",
+        "de",
+        "del"
+      ],
+      "answers": [
+        [
+          "el",
+          "punto",
+          "de",
+          "encuentro",
+          "es",
+          "la",
+          "entrada",
+          "del",
+          "cine"
+        ],
+        [
+          "la",
+          "entrada",
+          "del",
+          "cine",
+          "es",
+          "el",
+          "punto",
+          "de",
+          "encuentro"
+        ]
+      ],
+      "hint": "The subject starts with el punto, and the place can open the sentence.",
+      "explain": "El punto de encuentro es la entrada del cine is the most common order. It's also natural to start with the place: la entrada del cine es el punto de encuentro. Del combines de and el."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Let me know when you leave work.",
+      "accepted": [
+        "Avísame cuando salgas del trabajo.",
+        "Avísame cuando salgas de tu trabajo.",
+        "Avísame cuando salgas de la oficina.",
+        "Avísame cuando salgas de tu oficina.",
+        "Avíseme cuando salga del trabajo.",
+        "Avíseme cuando salga de su trabajo.",
+        "Avíseme cuando salga de la oficina.",
+        "Avíseme cuando salga de su oficina.",
+        "Me avisas cuando salgas del trabajo.",
+        "Me avisas cuando salgas de tu trabajo.",
+        "Me avisas cuando salgas de la oficina.",
+        "Me avisas cuando salgas de tu oficina.",
+        "Me avisa cuando salga del trabajo.",
+        "Me avisa cuando salga de su trabajo.",
+        "Me avisa cuando salga de la oficina.",
+        "Me avisa cuando salga de su oficina."
+      ],
+      "hint": "Use avísame and salgas with tú, or avíseme and salga with usted.",
+      "explain": "Avísame has me attached to the imperative. Cuando salgas del trabajo shows when to send the message."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Confirming without sounding cold",
+      "body": "In Colombia, it's common to soften a request or apology with perdón, por favor, or a greeting with the person's name: Andrés, perdón. And replying with listo or de acuerdo sounds natural even in a short message."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Hola, Andrés. ¿Sigue en pie? Te espero a un cuarto para las ocho en la entrada del teatro.",
+      "pt": "Hi, Andrés. Is it still on? I'll wait for you at quarter to eight at the theater entrance.",
+      "hint": "Start with a greeting and ask the question casually.",
+      "explain": "¿Sigue en pie? confirms the plan; te espero a un cuarto para las ocho gives the time, and en la entrada del teatro gives the place."
+    }
+  ]
+}

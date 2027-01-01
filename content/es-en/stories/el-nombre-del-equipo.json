@@ -1,0 +1,327 @@
+{
+  "id": "es-en-story-el-nombre-del-equipo",
+  "course": "es-en",
+  "level": "b1",
+  "fromUnitId": "es-en-b1-u14",
+  "title": {
+    "target": "El nombre del equipo",
+    "pt": "The team name"
+  },
+  "summary": "Four friends need to register their team before the tournament draw and try to decide on a name and jerseys.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "characters": [
+    {
+      "id": "lucas",
+      "name": "Lucas",
+      "role": "Amateur team captain from Bogotá"
+    },
+    {
+      "id": "natalia",
+      "name": "Natalia",
+      "role": "Team player from Medellín"
+    },
+    {
+      "id": "sebastian",
+      "name": "Sebastián",
+      "role": "Team player from Cali"
+    },
+    {
+      "id": "daniela",
+      "name": "Daniela",
+      "role": "Team player from Pereira"
+    },
+    {
+      "id": "organizador",
+      "name": "Organizador",
+      "role": "Neighborhood tournament organizer"
+    }
+  ],
+  "glossary": [
+    {
+      "target": "el reflector",
+      "pt": "floodlight"
+    },
+    {
+      "target": "la cancha",
+      "pt": "court, field"
+    },
+    {
+      "target": "herramientas",
+      "pt": "tools"
+    },
+    {
+      "target": "la tribuna",
+      "pt": "bleachers"
+    },
+    {
+      "target": "los electricistas",
+      "pt": "electricians"
+    },
+    {
+      "target": "las luces",
+      "pt": "lights"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "c01",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "Lucas reúne al equipo en una cafetería. Faltan veinte minutos para cerrar la inscripción del torneo.",
+          "pt": "Lucas meets the team at a café. They have twenty minutes before tournament registration closes."
+        },
+        {
+          "speaker": "lucas",
+          "target": "Necesitamos un nombre ya, o nos quedamos por fuera del sorteo.",
+          "pt": "We need a name now, or we’ll miss the draw."
+        },
+        {
+          "speaker": "natalia",
+          "target": "Quiero algo que asuste. Cuando los otros lo lean, que duden.",
+          "pt": "I want something intimidating. When the others read it, they should have doubts."
+        },
+        {
+          "speaker": "sebastian",
+          "target": "Mi empresa tiene camisetas con un rayo enorme. Si nos llamamos «Los Rayos», las usamos y ya.",
+          "pt": "My company has jerseys with a huge lightning bolt. If we call ourselves «Los Rayos», we can use those and be done."
+        },
+        {
+          "speaker": "natalia",
+          "target": "¿Rayo? Suena fuerte. Me gusta.",
+          "pt": "Lightning bolt? Sounds strong. I like it."
+        },
+        {
+          "speaker": "daniela",
+          "target": "A mí también. Mi perro se llama Rayo.",
+          "pt": "I like it too. My dog’s name is Rayo."
+        },
+        {
+          "speaker": "lucas",
+          "target": "Listo, ¿entonces nos quedamos con «Los Rayos»?",
+          "pt": "Great, so we’re going with «Los Rayos»?"
+        }
+      ],
+      "question": {
+        "id": "s01",
+        "type": "choose",
+        "prompt": "Why does Natalia support the name «Los Rayos»?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Because she thinks the name sounds strong and could scare the other teams."
+          },
+          {
+            "id": "b",
+            "text": "Because she wants to wear Sebastián’s company’s yellow jerseys."
+          },
+          {
+            "id": "c",
+            "text": "Because her dog is named Rayo and she loves that name."
+          }
+        ],
+        "answerId": "a",
+        "hint": "Review what Natalia says right after asking for a team name.",
+        "explain": "Natalia wants a name that scares people and says «Cuando los otros lo lean, que duden»."
+      }
+    },
+    {
+      "id": "c02",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "Sebastián saca las camisetas de una bolsa.",
+          "pt": "Sebastián pulls the jerseys out of a bag."
+        },
+        {
+          "speaker": "natalia",
+          "target": "¿En serio son amarillas? Ese rayo parece señal de peligro.",
+          "pt": "Seriously, they’re yellow? That lightning bolt looks like a warning sign."
+        },
+        {
+          "speaker": "sebastian",
+          "target": "Son las de la empresa. Las otras salen caras y no tenemos esa plata.",
+          "pt": "They’re from the company. The others are expensive, and we don’t have that kind of money."
+        },
+        {
+          "speaker": "daniela",
+          "target": "A mí el color me da igual. Yo quiero jugar, no discutir camisetas.",
+          "pt": "I don’t care about the color. I want to play, not argue about jerseys."
+        },
+        {
+          "speaker": "natalia",
+          "target": "Está bien, me aguanto el amarillo. Pero no me pidas que sonría en la foto.",
+          "pt": "All right, I can live with yellow. But don’t ask me to smile in the photo."
+        },
+        {
+          "speaker": "lucas",
+          "target": "Perfecto. Voy a escribir el nombre en el formulario.",
+          "pt": "Perfect. I’ll write the name on the form."
+        }
+      ],
+      "question": {
+        "id": "s02",
+        "type": "listen",
+        "target": "A mí el color me da igual. Yo quiero jugar, no discutir camisetas.",
+        "prompt": "What does Daniela think about the jersey color?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The color bothers her so much that she asks to buy different jerseys."
+          },
+          {
+            "id": "b",
+            "text": "The color doesn’t matter to her; she just wants to play."
+          },
+          {
+            "id": "c",
+            "text": "She really likes the color because it matches the team name."
+          }
+        ],
+        "answerId": "b",
+        "hint": "Pay attention to Daniela’s first sentence and what she says next.",
+        "explain": "Daniela says «A mí el color me da igual» and says she wants to play, not argue about jerseys."
+      }
+    },
+    {
+      "id": "c03",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "El sábado llegan al torneo con las camisetas amarillas.",
+          "pt": "On Saturday, they arrive at the tournament wearing the yellow jerseys."
+        },
+        {
+          "speaker": "organizador",
+          "target": "¡Qué bueno que llegaron! El reflector de la cancha no prende. ¿Trajeron herramientas?",
+          "pt": "Glad you made it! The court floodlight won’t turn on. Did you bring tools?"
+        },
+        {
+          "speaker": "lucas",
+          "target": "¿Herramientas? Vinimos a jugar fútbol.",
+          "pt": "Tools? We came to play soccer."
+        },
+        {
+          "speaker": "organizador",
+          "target": "Ah... con esas camisetas pensé que eran los electricistas.",
+          "pt": "Oh... with those jerseys, I thought you were the electricians."
+        },
+        {
+          "speaker": "daniela",
+          "target": "No, somos Los Rayos.",
+          "pt": "No, we’re «Los Rayos»."
+        },
+        {
+          "speaker": "sebastian",
+          "target": "El rayo es por la camiseta, señor. Nada más.",
+          "pt": "The lightning bolt is just because of the jersey, sir. That’s all."
+        }
+      ],
+      "question": {
+        "id": "s03",
+        "type": "choose",
+        "prompt": "Why does the organizer ask the team for tools?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Because Lucas said the team would fix the floodlight before the game."
+          },
+          {
+            "id": "b",
+            "text": "Because Sebastián offered to help with the court lighting."
+          },
+          {
+            "id": "c",
+            "text": "Because he saw the yellow jerseys with a lightning bolt and thought they were electricians."
+          }
+        ],
+        "answerId": "c",
+        "hint": "Review what the organizer says after seeing the jerseys.",
+        "explain": "The organizer says «con esas camisetas pensé que eran los electricistas»."
+      }
+    },
+    {
+      "id": "c04",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "Desde la tribuna llega un grito: «¡Electricistas, electricistas!»",
+          "pt": "A shout comes from the bleachers: “Electricians, electricians!”"
+        },
+        {
+          "speaker": "lucas",
+          "target": "¡No somos electricistas, somos Los Rayos!",
+          "pt": "We’re not electricians, we’re «Los Rayos»!"
+        },
+        {
+          "speaker": "natalia",
+          "target": "Ya nadie te oye, Lucas. La mayoría está gritando lo mismo.",
+          "pt": "No one can hear you now, Lucas. Most people are chanting the same thing."
+        },
+        {
+          "speaker": "daniela",
+          "target": "A mí me da risa, la verdad.",
+          "pt": "I think it’s funny, honestly."
+        },
+        {
+          "speaker": "natalia",
+          "target": "Pues a mí no. Si sigue esto, cambio el nombre ya mismo.",
+          "pt": "Well, I don’t. If this keeps up, I’m changing the name right now."
+        },
+        {
+          "speaker": "sebastian",
+          "target": "¿Y quién paga otras camisetas?",
+          "pt": "And who’s paying for new jerseys?"
+        }
+      ],
+      "question": {
+        "id": "s04",
+        "type": "choose",
+        "prompt": "Why does Natalia threaten to change the team name?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Because she didn’t like Daniela’s name suggestion."
+          },
+          {
+            "id": "b",
+            "text": "Because the crowd started calling the team electricians."
+          },
+          {
+            "id": "c",
+            "text": "Because she wants to drop out of the tournament before the first game."
+          }
+        ],
+        "answerId": "b",
+        "hint": "Review what Natalia says after complaining about the crowd’s reaction.",
+        "explain": "Natalia complains that most people are chanting something else and warns «Si sigue esto, cambio el nombre ya mismo»."
+      }
+    },
+    {
+      "id": "c05",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "En el segundo tiempo, las luces de la cancha se apagan de golpe. Los otros tres miran a Sebastián.",
+          "pt": "In the second half, the court lights suddenly go out. The other three look at Sebastián."
+        },
+        {
+          "speaker": "daniela",
+          "target": "Uy, ahora sí falta un electricista de verdad.",
+          "pt": "Well, now we really do need an electrician."
+        },
+        {
+          "speaker": "natalia",
+          "target": "Bueno, Sebastián, te toca.",
+          "pt": "All right, Sebastián, you’re up."
+        },
+        {
+          "speaker": "sebastian",
+          "target": "¿A mí? Mi empresa hace programas de computador. Si el reflector tuviera una aplicación, con gusto.",
+          "pt": "Me? My company makes computer software. If the floodlight had an app, I’d be happy to help."
+        }
+      ]
+    }
+  ]
+}

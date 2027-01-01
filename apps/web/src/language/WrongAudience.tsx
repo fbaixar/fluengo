@@ -26,6 +26,11 @@ const text = {
       body: 'Você abriu um curso de outro público. O progresso de cada curso continua guardado.',
       switch: 'Trocar para espanhol',
     },
+    whenEnglish: {
+      title: 'Este curso é para quem fala inglês',
+      body: 'Você abriu um curso de outro público. O progresso de cada curso continua guardado.',
+      switch: 'Trocar para inglês',
+    },
     seeMine: 'Ver os meus cursos',
   },
   'es-CO': {
@@ -39,7 +44,30 @@ const text = {
       body: 'Abriste un curso de otro público. El progreso de cada curso sigue guardado.',
       switch: 'Cambiar a español',
     },
+    whenEnglish: {
+      title: 'Este curso es para quienes hablan inglés',
+      body: 'Abriste un curso de otro público. El progreso de cada curso sigue guardado.',
+      switch: 'Cambiar a inglés',
+    },
     seeMine: 'Ver mis cursos',
+  },
+  'en-US': {
+    whenPortuguese: {
+      title: 'This course is for Portuguese speakers',
+      body: 'You opened a course made for another audience. Your progress in each course is saved.',
+      switch: 'Switch to Portuguese',
+    },
+    whenSpanish: {
+      title: 'This course is for Spanish speakers',
+      body: 'You opened a course made for another audience. Your progress in each course is saved.',
+      switch: 'Switch to Spanish',
+    },
+    whenEnglish: {
+      title: 'This course is for English speakers',
+      body: 'You opened a course made for another audience. Your progress in each course is saved.',
+      switch: 'Switch to English',
+    },
+    seeMine: 'See my courses',
   },
 } as const;
 
@@ -52,7 +80,12 @@ export function WrongAudience({
   const titleId = useId();
   if (current === courseFrom) return null;
   const t = text[current];
-  const copy = courseFrom === 'pt-BR' ? t.whenPortuguese : t.whenSpanish;
+  const copy =
+    courseFrom === 'pt-BR'
+      ? t.whenPortuguese
+      : courseFrom === 'es-CO'
+        ? t.whenSpanish
+        : t.whenEnglish;
   return (
     <section className="lang-wrong" lang={current} aria-labelledby={titleId}>
       <img className="lang-wrong__art" src={flui} alt="" />

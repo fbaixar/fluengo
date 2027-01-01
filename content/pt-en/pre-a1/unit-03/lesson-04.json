@@ -1,0 +1,301 @@
+{
+  "id": "pt-en-pre-a1-u03-l04",
+  "unitId": "pt-en-pre-a1-u03",
+  "order": 4,
+  "title": "Review · A trip downtown",
+  "goal": "Find a place, follow directions, and take the right bus.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v045",
+      "target": "Com licença",
+      "pt": "Excuse me",
+      "example": "Com licença, onde fica a farmácia?",
+      "examplePt": "Excuse me, where is the pharmacy?"
+    },
+    {
+      "id": "pt-en-v046",
+      "target": "Onde fica?",
+      "pt": "Where is it?",
+      "example": "Onde fica a padaria?",
+      "examplePt": "Where is the bakery?"
+    },
+    {
+      "id": "pt-en-v052",
+      "target": "Fica longe",
+      "pt": "It's far away",
+      "example": "A farmácia fica longe.",
+      "examplePt": "The pharmacy is far away."
+    },
+    {
+      "id": "pt-en-v054",
+      "target": "Vire à direita",
+      "pt": "Turn right",
+      "example": "Vire à direita na esquina.",
+      "examplePt": "Turn right at the corner."
+    },
+    {
+      "id": "pt-en-v057",
+      "target": "O semáforo",
+      "pt": "The traffic light",
+      "example": "Vire à esquerda no semáforo.",
+      "examplePt": "Turn left at the traffic light."
+    },
+    {
+      "id": "pt-en-v061",
+      "target": "O ponto",
+      "pt": "The bus stop",
+      "example": "O ponto fica perto da padaria.",
+      "examplePt": "The bus stop is near the bakery."
+    },
+    {
+      "id": "pt-en-v062",
+      "target": "Que linha é?",
+      "pt": "Which line is it?",
+      "example": "Que linha é?",
+      "examplePt": "Which line is it?"
+    },
+    {
+      "id": "pt-en-v066",
+      "target": "Três",
+      "pt": "Three",
+      "example": "É a linha três.",
+      "examplePt": "It's line three."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Mateo",
+          "target": "Com licença, onde fica a farmácia?",
+          "pt": "Excuse me, where is the pharmacy?"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Siga reto e vire à esquerda no semáforo.",
+          "pt": "Go straight and turn left at the traffic light."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Fica longe?",
+          "pt": "Is it far away?"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Não, fica perto. O ponto de ônibus fica em frente.",
+          "pt": "No, it's nearby. The bus stop is across the street."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Que linha é para a farmácia?",
+          "pt": "Which line goes to the pharmacy?"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "É a linha três.",
+          "pt": "It's line three."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Obrigado!",
+          "pt": "Thank you!"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "De nada!",
+          "pt": "You're welcome!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Vire à esquerda no semáforo.",
+      "prompt": "What should you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn right at the traffic light"
+        },
+        {
+          "id": "b",
+          "text": "Go straight to the bakery"
+        },
+        {
+          "id": "c",
+          "text": "Turn left at the traffic light"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Listen for the word after «vire».",
+      "explain": "«Esquerda» means left."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "A man tells you: «Siga reto e vire à direita na esquina.» What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "I go straight and turn right at the corner"
+        },
+        {
+          "id": "b",
+          "text": "I turn left at the traffic light"
+        },
+        {
+          "id": "c",
+          "text": "I go straight and cross the street"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Tell «direita» and «esquerda» apart.",
+      "explain": "«Siga reto» means “go straight”; «vire à direita» means “turn right.”"
+    },
+    {
+      "id": "s04",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Com licença",
+          "pt": "Excuse me"
+        },
+        {
+          "target": "Onde fica?",
+          "pt": "Where is it?"
+        },
+        {
+          "target": "Vire à direita",
+          "pt": "Turn right"
+        },
+        {
+          "target": "O semáforo",
+          "pt": "The traffic light"
+        },
+        {
+          "target": "O ponto",
+          "pt": "The bus stop"
+        }
+      ],
+      "hint": "Match each expression with its meaning.",
+      "explain": "«Vire à direita» means “turn right,” and «o ponto» means the bus stop."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Onde fica?",
+      "pt": "Where is it?",
+      "note": "Remember: the place goes with its article: onde fica a padaria? onde fica a farmácia?"
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "Is the bus stop nearby?",
+      "tokens": [
+        "perto",
+        "ponto",
+        "O",
+        "fica"
+      ],
+      "answers": [
+        [
+          "O",
+          "ponto",
+          "fica",
+          "perto"
+        ]
+      ],
+      "hint": "Start with the article and the word for “bus stop.”",
+      "explain": "«Fica perto» means the place is nearby."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Write this in Portuguese: “Which line is it?”",
+      "accepted": [
+        "Que linha é?",
+        "Que linha é",
+        "Qual é a linha?",
+        "Qual é a linha",
+        "Qual linha é?",
+        "Qual linha é",
+        "Que linha é essa?",
+        "Que linha é essa",
+        "Que linha é esta?",
+        "Que linha é esta",
+        "Qual é essa linha?",
+        "Qual é essa linha",
+        "Qual é a linha desse ônibus?",
+        "Qual é a linha desse ônibus",
+        "Qual linha é essa?",
+        "Qual linha é essa"
+      ],
+      "hint": "Remember the question you learned to ask which bus line it is.",
+      "explain": "«Que linha é?» asks which bus line it is."
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "A bus arrives, and you want to know which line it is. What do you ask?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Onde fica a farmácia?"
+        },
+        {
+          "id": "b",
+          "text": "Que linha é?"
+        },
+        {
+          "id": "c",
+          "text": "Fica longe?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Think of the bus number.",
+      "explain": "«Que linha é?» asks which line it is."
+    },
+    {
+      "id": "s09",
+      "type": "speak",
+      "target": "Com licença, onde fica o ponto?",
+      "pt": "Excuse me, where is the bus stop?",
+      "hint": "Start with «Com licença» and keep the tone of a question; questions with «onde» don't need a rising intonation at the end.",
+      "explain": "«Onde fica o ponto?» asks where the bus stop is."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Unit sound review",
+      "body": "The initial r in «rua» and «reto» is strong. The nh in «linha» sounds like the ny in “canyon.” In «avisar», the s between vowels is voiced, like a buzzing bee (zzz). The final o in «ponto» sounds like oo."
+    },
+    {
+      "id": "s11",
+      "type": "listen",
+      "target": "É a linha três. O ponto fica em frente.",
+      "prompt": "What information does the person give?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The line is two, and the bus stop is far away"
+        },
+        {
+          "id": "b",
+          "text": "The bus stop is at the corner"
+        },
+        {
+          "id": "c",
+          "text": "The line is three, and the bus stop is across the street"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Listen for the number and place mentioned.",
+      "explain": "«É a linha três» gives the line, and «fica em frente» gives the location."
+    }
+  ]
+}

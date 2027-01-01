@@ -17,7 +17,7 @@ const complete: LegalIdentity = {
   encarregado: 'Pessoa de Exemplo',
   vigencia: '2027-01-15',
   provedor_email: 'Correio de Exemplo',
-  transferencia_email: { pt: 'regra em português', es: 'regla en español' },
+  transferencia_email: { pt: 'regra em português', es: 'regla en español', en: 'Text' },
 };
 const documents: LegalDocument[] = ['privacidade', 'termos'];
 const fields = (text: string) => [...new Set(text.match(/\{\{\w+\}\}/g))].sort();
@@ -66,7 +66,10 @@ describe('textos legais', () => {
     for (const vigencia of ['2027-02-30', '2027-13-01', '15/01/2027'])
       expect(legalReady({ ...complete, vigencia }), vigencia).toBe(false);
     localStorage.setItem('fluengo-locale', 'pt-BR');
-    show('termos', { ...complete, transferencia_email: { pt: 'só um idioma', es: '' } });
+    show('termos', {
+      ...complete,
+      transferencia_email: { pt: 'só um idioma', es: '', en: 'Text' },
+    });
     expect(screen.getByText(/em preparação|en preparación/)).toBeTruthy();
     cleanup();
     render(<LegalAcceptance ready={false} />);

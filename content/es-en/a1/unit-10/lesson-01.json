@@ -1,0 +1,273 @@
+{
+  "id": "es-en-a1-u10-l01",
+  "unitId": "es-en-a1-u10",
+  "order": 1,
+  "title": "The invitation by text",
+  "goal": "Invite someone, ask if they’re coming, and send the address.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-en-v222",
+      "target": "te invito",
+      "pt": "I invite you",
+      "example": "Te invito a la cena en mi casa.",
+      "examplePt": "I’m inviting you to dinner at my place."
+    },
+    {
+      "id": "es-en-v223",
+      "target": "la invitación",
+      "pt": "the invitation",
+      "example": "Gracias por la invitación.",
+      "examplePt": "Thank you for the invitation."
+    },
+    {
+      "id": "es-en-v224",
+      "target": "¿vienes?",
+      "pt": "are you coming?",
+      "example": "¿Vienes a la cena del sábado?",
+      "examplePt": "Are you coming to Saturday’s dinner?"
+    },
+    {
+      "id": "es-en-v225",
+      "target": "en mi casa",
+      "pt": "at my place",
+      "example": "La cena es en mi casa.",
+      "examplePt": "Dinner is at my place."
+    },
+    {
+      "id": "es-en-v226",
+      "target": "¿llevo algo?",
+      "pt": "should I bring anything?",
+      "example": "¿Llevo algo para la cena?",
+      "examplePt": "Should I bring anything to dinner?"
+    },
+    {
+      "id": "es-en-v227",
+      "target": "te mando",
+      "pt": "I’ll send you",
+      "example": "Te mando la dirección por mensaje.",
+      "examplePt": "I’ll send you the address by text."
+    },
+    {
+      "id": "es-en-v228",
+      "target": "el mensaje",
+      "pt": "the message",
+      "example": "Te mando un mensaje con la dirección.",
+      "examplePt": "I’ll send you a text with the address."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Paula",
+          "target": "Hola, Nico. ¿Estás libre el sábado?",
+          "pt": "Hi, Nico. Are you free on Saturday?"
+        },
+        {
+          "speaker": "Nico",
+          "target": "Hola, Paula. Sí, estoy libre.",
+          "pt": "Hi, Paula. Yes, I’m free."
+        },
+        {
+          "speaker": "Paula",
+          "target": "Te invito a la cena en mi casa el sábado.",
+          "pt": "I’m inviting you to dinner at my place on Saturday."
+        },
+        {
+          "speaker": "Nico",
+          "target": "¡Gracias por la invitación! ¿A qué hora?",
+          "pt": "Thanks for the invitation! What time?"
+        },
+        {
+          "speaker": "Paula",
+          "target": "A las siete y media. ¿Vienes?",
+          "pt": "At seven thirty. Are you coming?"
+        },
+        {
+          "speaker": "Nico",
+          "target": "Sí, claro. ¿Llevo algo?",
+          "pt": "Yes, of course. Should I bring anything?"
+        },
+        {
+          "speaker": "Paula",
+          "target": "No, gracias. Te mando la dirección por mensaje.",
+          "pt": "No, thank you. I’ll send you the address by text."
+        },
+        {
+          "speaker": "Nico",
+          "target": "Listo. ¡Nos vemos el sábado!",
+          "pt": "Okay. See you Saturday!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "te invito",
+      "pt": "I invite you",
+      "note": "Te invito a la cena en mi casa. — I'm inviting you to dinner at my place."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "la invitación",
+      "pt": "the invitation",
+      "note": "Gracias por la invitación. — Thank you for the invitation."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "¿vienes?",
+      "pt": "are you coming?",
+      "note": "¿Vienes a la cena del sábado? — Are you coming to dinner on Saturday? With usted, use ¿viene?."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "en mi casa",
+      "pt": "at my place",
+      "note": "La cena es en mi casa. — Dinner is at my place."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "¿llevo algo?",
+      "pt": "should I bring anything?",
+      "note": "¿Llevo algo para la cena? — Should I bring anything to dinner?"
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "te mando",
+      "pt": "I’ll send you",
+      "note": "Te mando la dirección por mensaje. — I'll send you the address by text."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "el mensaje",
+      "pt": "the message",
+      "note": "Te mando un mensaje con la dirección. — I'll text you the address."
+    },
+    {
+      "id": "s09",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Te invito a + event",
+      "body": "Invite someone with te invito a + event or place: Te invito a la cena, Te invito a mi casa, or Te invito a cenar. Ask ¿Vienes?; formally, ¿Viene?"
+    },
+    {
+      "id": "s10",
+      "type": "listen",
+      "target": "Hola, te invito a la cena del sábado en mi casa. ¿Vienes? Te mando la dirección por mensaje.",
+      "prompt": "What is the person inviting someone to do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Have dinner at their place on Saturday"
+        },
+        {
+          "id": "b",
+          "text": "Have dinner at a restaurant on Saturday"
+        },
+        {
+          "id": "c",
+          "text": "Have lunch at their place on Saturday"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen for the place after en and the day after cena.",
+      "explain": "Cena en mi casa means dinner at their place, and del sábado confirms it’s Saturday. It’s not a restaurant or lunch."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "You want to ask if the person is coming to dinner (tú). What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "¿Llevo algo a la cena?"
+        },
+        {
+          "id": "b",
+          "text": "¿Vienes a la cena?"
+        },
+        {
+          "id": "c",
+          "text": "¿Te mando a la cena?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "The verb venir is used to ask if someone is coming.",
+      "explain": "¿Vienes a la cena? asks if someone is coming to dinner. ¿Llevo algo? asks if you should bring anything, and ¿Te mando a la cena? asks if you should send someone to dinner."
+    },
+    {
+      "id": "s12",
+      "type": "order",
+      "pt": "I’ll send you the address by text.",
+      "tokens": [
+        "dirección",
+        "mensaje",
+        "te",
+        "la",
+        "por",
+        "mando"
+      ],
+      "answers": [
+        [
+          "te",
+          "mando",
+          "la",
+          "dirección",
+          "por",
+          "mensaje"
+        ],
+        [
+          "te",
+          "mando",
+          "por",
+          "mensaje",
+          "la",
+          "dirección"
+        ],
+        [
+          "por",
+          "mensaje",
+          "te",
+          "mando",
+          "la",
+          "dirección"
+        ]
+      ],
+      "hint": "Por mensaje can go at the beginning, between te mando and la dirección, or at the end.",
+      "explain": "Te mando la dirección por mensaje is the most common word order. Te mando por mensaje la dirección is also natural."
+    },
+    {
+      "id": "s13",
+      "type": "type",
+      "pt": "Thanks for the invitation! Should I bring anything?",
+      "accepted": [
+        "¡Gracias por la invitación! ¿Llevo algo?",
+        "Gracias por la invitación. ¿Llevo algo?",
+        "Gracias por la invitación, ¿llevo algo?",
+        "¡Gracias por la invitación! ¿Llevo algo para la cena?",
+        "¡Gracias por invitarme! ¿Llevo algo?",
+        "¡Gracias por invitarme! ¿Llevo algo para la cena?"
+      ],
+      "hint": "Start by thanking them with gracias por... and ask with llevo.",
+      "explain": "Gracias por la invitación, or gracias por invitarme, thanks them for the invitation, and ¿Llevo algo? asks if you should bring anything."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Te invito a la cena en mi casa. ¿Vienes? Te mando la dirección por mensaje.",
+      "pt": "I’m inviting you to dinner at my place. Are you coming? I’ll send you the address by text.",
+      "hint": "Make the invitation sound enthusiastic and ask with an inquisitive tone.",
+      "explain": "Te invito a... makes the invitation, ¿Vienes? asks if the person is coming, and te mando... explains how you’ll send the address."
+    }
+  ]
+}

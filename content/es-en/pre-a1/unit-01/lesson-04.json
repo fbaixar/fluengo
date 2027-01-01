@@ -1,0 +1,217 @@
+{
+  "id": "es-en-pre-a1-u01-l04",
+  "unitId": "es-en-pre-a1-u01",
+  "order": 4,
+  "title": "Review · Coffee with classmates",
+  "goal": "Introduce yourself and find out where a classmate lives.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-en-v001",
+      "target": "Buenos días",
+      "pt": "Good morning",
+      "example": "Buenos días, Luz.",
+      "examplePt": "Good morning, Luz."
+    },
+    {
+      "id": "es-en-v003",
+      "target": "¿Cómo está usted?",
+      "pt": "How are you? (formal)",
+      "example": "Ana, ¿cómo está usted?",
+      "examplePt": "Ana, how are you? (formal)"
+    },
+    {
+      "id": "es-en-v007",
+      "target": "Me llamo",
+      "pt": "My name is",
+      "example": "Me llamo Julia.",
+      "examplePt": "My name is Julia."
+    },
+    {
+      "id": "es-en-v010",
+      "target": "Mucho gusto",
+      "pt": "Nice to meet you",
+      "example": "Mucho gusto, Julia.",
+      "examplePt": "Nice to meet you, Julia."
+    },
+    {
+      "id": "es-en-v014",
+      "target": "Soy de",
+      "pt": "I’m from",
+      "example": "Soy de Brasil.",
+      "examplePt": "I’m from Brazil."
+    },
+    {
+      "id": "es-en-v015",
+      "target": "Vivo en",
+      "pt": "I live in",
+      "example": "Vivo en Cali.",
+      "examplePt": "I live in Cali."
+    },
+    {
+      "id": "es-en-v017",
+      "target": "Hasta luego",
+      "pt": "See you later",
+      "example": "Hasta luego, Ana.",
+      "examplePt": "See you later, Ana."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Julia",
+          "target": "Buenos días. Me llamo Julia.",
+          "pt": "Good morning. My name is Julia."
+        },
+        {
+          "speaker": "Luis",
+          "target": "Mucho gusto. ¿De dónde es usted?",
+          "pt": "Nice to meet you. Where are you from? (formal)"
+        },
+        {
+          "speaker": "Julia",
+          "target": "Soy de Cali. Vivo en Bogotá.",
+          "pt": "I’m from Cali. I live in Bogotá."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "choose",
+      "prompt": "Where does Julia live?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bogotá"
+        },
+        {
+          "id": "b",
+          "text": "Cali"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Separate where she’s from from where she lives.",
+      "explain": "Vivo en indicates where she lives. Soy de tells where she’s from."
+    },
+    {
+      "id": "s03",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Buenos días",
+          "pt": "Good morning"
+        },
+        {
+          "target": "Me llamo",
+          "pt": "My name is"
+        },
+        {
+          "target": "Mucho gusto",
+          "pt": "Nice to meet you"
+        },
+        {
+          "target": "Hasta luego",
+          "pt": "See you later"
+        }
+      ],
+      "hint": "Think about the order of a conversation, from greeting to goodbye.",
+      "explain": "Me llamo introduces the name, and mucho gusto responds to the introduction."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "¿Cómo está usted?",
+      "pt": "How are you? (formal)"
+    },
+    {
+      "id": "s05",
+      "type": "listen",
+      "target": "¿Cómo está usted?",
+      "prompt": "In the recording, what does the person want to know?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The name"
+        },
+        {
+          "id": "b",
+          "text": "Where the person is from"
+        },
+        {
+          "id": "c",
+          "text": "How the person is"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Listen for the verb before the form of address.",
+      "explain": "Está asks how the person is."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "I live in Bogotá.",
+      "tokens": [
+        "en",
+        "Bogotá",
+        "Vivo"
+      ],
+      "answers": [
+        [
+          "Vivo",
+          "en",
+          "Bogotá"
+        ]
+      ],
+      "hint": "Put the preposition together with the city.",
+      "explain": "Vivo uses en to indicate a place."
+    },
+    {
+      "id": "s07",
+      "type": "speak",
+      "target": "Me llamo Julia.",
+      "pt": "My name is Julia.",
+      "hint": "Make one sound for ll.",
+      "explain": "In llamo, ll makes one sound at the start of the first syllable."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "Vivo en",
+      "pt": "I live in"
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "You want to ask a classmate’s name using tú.",
+      "options": [
+        {
+          "id": "a",
+          "text": "¿Cómo te llamas?"
+        },
+        {
+          "id": "b",
+          "text": "¿Cómo se llama?"
+        },
+        {
+          "id": "c",
+          "text": "¿Cómo estás?"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Identify the question about someone’s name and check the form of address.",
+      "explain": "Te llamas is the form that goes with tú."
+    },
+    {
+      "id": "s10",
+      "type": "speak",
+      "target": "Hasta luego.",
+      "pt": "See you later.",
+      "hint": "Start with the vowel.",
+      "explain": "The h has no sound."
+    }
+  ]
+}

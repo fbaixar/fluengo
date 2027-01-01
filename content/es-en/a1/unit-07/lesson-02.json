@@ -1,0 +1,306 @@
+{
+  "id": "es-en-a1-u07-l02",
+  "unitId": "es-en-a1-u07",
+  "order": 2,
+  "title": "Right on Time in Bogotá",
+  "goal": "Confirm the time and place and ask if the plan is still on.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-en-v170",
+      "target": "¿a qué hora?",
+      "pt": "what time?",
+      "example": "¿A qué hora es la cena?",
+      "examplePt": "What time is dinner?"
+    },
+    {
+      "id": "es-en-v171",
+      "target": "y cuarto",
+      "pt": "quarter past",
+      "example": "La reunión es a las siete y cuarto.",
+      "examplePt": "The meeting is at quarter past seven."
+    },
+    {
+      "id": "es-en-v172",
+      "target": "un cuarto para las ocho",
+      "pt": "quarter to eight",
+      "example": "Llego a un cuarto para las ocho.",
+      "examplePt": "I'll get there at quarter to eight."
+    },
+    {
+      "id": "es-en-v173",
+      "target": "en la noche",
+      "pt": "at night",
+      "example": "La cena es en la noche.",
+      "examplePt": "Dinner is at night."
+    },
+    {
+      "id": "es-en-v174",
+      "target": "¿sigue en pie?",
+      "pt": "still on?",
+      "example": "¿La cena del viernes sigue en pie?",
+      "examplePt": "Is Friday's dinner still on?"
+    },
+    {
+      "id": "es-en-v175",
+      "target": "te espero",
+      "pt": "I'll wait for you",
+      "example": "Te espero en la entrada del restaurante.",
+      "examplePt": "I'll wait for you at the restaurant entrance."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Valentina",
+          "target": "Hola, Julián. ¿La cena del viernes sigue en pie?",
+          "pt": "Hi, Julián. Is Friday's dinner still on?"
+        },
+        {
+          "speaker": "Julián",
+          "target": "¡Claro! ¿A qué hora te parece?",
+          "pt": "Sure! What time works for you?"
+        },
+        {
+          "speaker": "Valentina",
+          "target": "¿A las siete y cuarto? Salgo del trabajo a las seis.",
+          "pt": "At seven fifteen? I get off work at six."
+        },
+        {
+          "speaker": "Julián",
+          "target": "Mejor a un cuarto para las ocho. Así no corremos.",
+          "pt": "Better quarter to eight. That way we don't have to rush."
+        },
+        {
+          "speaker": "Valentina",
+          "target": "Listo. ¿Dónde nos vemos?",
+          "pt": "Sounds good. Where should we meet?"
+        },
+        {
+          "speaker": "Julián",
+          "target": "En la entrada del restaurante, frente al parque. Te espero allí.",
+          "pt": "At the restaurant entrance, across from the park. I'll wait for you there."
+        },
+        {
+          "speaker": "Valentina",
+          "target": "Perfecto. En la noche te confirmo si salgo a tiempo.",
+          "pt": "Perfect. Tonight I'll confirm if I can leave on time."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "¿a qué hora?",
+      "pt": "what time?",
+      "note": "¿A qué hora es la cena? — What time is dinner? The preposition a comes before qué."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "y cuarto",
+      "pt": "quarter past",
+      "note": "La reunión es a las siete y cuarto. — The meeting is at seven fifteen."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "un cuarto para las ocho",
+      "pt": "quarter to eight",
+      "note": "Llego a un cuarto para las ocho. — I'll arrive at a quarter to eight."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "en la noche",
+      "pt": "at night",
+      "note": "La cena es en la noche. — Dinner is in the evening."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "¿sigue en pie?",
+      "pt": "still on?",
+      "note": "¿La cena del viernes sigue en pie? — Is Friday dinner still on? Use this to confirm whether a plan is still happening."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "te espero",
+      "pt": "I'll wait for you",
+      "note": "Te espero en la entrada del restaurante. — I'll wait for you at the restaurant entrance."
+    },
+    {
+      "id": "s08",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Y cuarto and un cuarto para",
+      "body": "Use y cuarto for fifteen minutes after the hour. For fifteen minutes before, use un cuarto para + the hour: a un cuarto para las ocho (7:45). You can also say faltan quince para las ocho or siete y cuarenta y cinco. With la una: a la una y cuarto, a un cuarto para la una."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "La cena sigue en pie. Nos vemos a un cuarto para las ocho en la entrada del restaurante.",
+      "prompt": "What time and where are the people meeting?",
+      "options": [
+        {
+          "id": "a",
+          "text": "At seven fifteen, at the restaurant entrance"
+        },
+        {
+          "id": "b",
+          "text": "At quarter to eight, at the restaurant entrance"
+        },
+        {
+          "id": "c",
+          "text": "At seven forty-five, inside the restaurant"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Un cuarto para las ocho is fifteen minutes before eight.",
+      "explain": "A un cuarto para las ocho is 7:45, or quarter to eight. En la entrada del restaurante means the meeting is at the entrance, not inside."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "You want to suggest 7:45 for the meet-up. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A un cuarto para las ocho."
+        },
+        {
+          "id": "b",
+          "text": "A las ocho y cuarto."
+        },
+        {
+          "id": "c",
+          "text": "A un cuarto para las siete."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Quarter to eight is before eight.",
+      "explain": "A un cuarto para las ocho is 7:45. A las ocho y cuarto is 8:15, and a un cuarto para las siete is 6:45."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "I'll wait for you at quarter to eight at the entrance.",
+      "tokens": [
+        "ocho",
+        "espero",
+        "entrada",
+        "te",
+        "cuarto",
+        "en",
+        "un",
+        "las",
+        "para",
+        "a",
+        "la"
+      ],
+      "answers": [
+        [
+          "te",
+          "espero",
+          "a",
+          "un",
+          "cuarto",
+          "para",
+          "las",
+          "ocho",
+          "en",
+          "la",
+          "entrada"
+        ],
+        [
+          "a",
+          "un",
+          "cuarto",
+          "para",
+          "las",
+          "ocho",
+          "te",
+          "espero",
+          "en",
+          "la",
+          "entrada"
+        ],
+        [
+          "en",
+          "la",
+          "entrada",
+          "te",
+          "espero",
+          "a",
+          "un",
+          "cuarto",
+          "para",
+          "las",
+          "ocho"
+        ],
+        [
+          "te",
+          "espero",
+          "en",
+          "la",
+          "entrada",
+          "a",
+          "un",
+          "cuarto",
+          "para",
+          "las",
+          "ocho"
+        ]
+      ],
+      "hint": "Te espero can start the sentence, and the place can go at the end.",
+      "explain": "A un cuarto para las ocho means 7:45. Te espero en la entrada tells where you'll be waiting."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "What time works for you?",
+      "accepted": [
+        "¿A qué hora te parece?",
+        "¿A qué hora te parece bien?",
+        "¿A qué hora te queda bien?",
+        "¿A qué hora le parece?",
+        "¿A qué hora le parece bien?",
+        "¿A qué hora le queda bien?",
+        "¿Qué hora te queda bien?",
+        "¿Qué hora le queda bien?",
+        "¿Qué horario te queda bien?",
+        "¿Qué horario le queda bien?",
+        "¿A qué hora te viene bien?",
+        "¿A qué hora le viene bien?",
+        "¿A qué hora te sirve?",
+        "¿A qué hora le sirve?",
+        "¿Qué hora te viene bien?",
+        "¿Qué hora le viene bien?",
+        "¿Qué hora te sirve?",
+        "¿Qué hora le sirve?"
+      ],
+      "hint": "Use a qué hora or qué hora with te queda bien, te viene bien, te sirve, or te parece.",
+      "explain": "¿A qué hora? asks for the time, and te queda bien, te viene bien, te sirve, te parece, or le parece asks if it works for the person."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Sigue en pie",
+      "body": "Seguir en pie literally means \"to keep standing.\" In conversation, it's a great way to confirm a plan: ¿La cena sigue en pie? A natural answer is Sí, sigue en pie or ¡Claro!"
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "¿La cena sigue en pie? Te espero a un cuarto para las ocho en la entrada.",
+      "pt": "Is dinner still on? I'll wait for you at quarter to eight at the entrance.",
+      "hint": "Ask the question with a confirming tone.",
+      "explain": "¿Sigue en pie? confirms the plan; te espero a un cuarto para las ocho gives the time, and en la entrada gives the place."
+    }
+  ]
+}

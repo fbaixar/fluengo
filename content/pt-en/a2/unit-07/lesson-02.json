@@ -1,0 +1,293 @@
+{
+  "id": "pt-en-a2-u07-l02",
+  "unitId": "pt-en-a2-u07",
+  "order": 2,
+  "title": "The week's schedule",
+  "goal": "Read a shift schedule, understand the assigned tasks, and confirm who is responsible for each one.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v743",
+      "target": "A escala de trabalho",
+      "pt": "The shift schedule",
+      "example": "A escala de trabalho da semana que vem já saiu.",
+      "examplePt": "The shift schedule for next week is already out."
+    },
+    {
+      "id": "pt-en-v744",
+      "target": "Fico responsável por",
+      "pt": "I'm in charge of",
+      "example": "Na sexta, eu fico responsável por abrir a loja.",
+      "examplePt": "On Friday I'm in charge of opening the store."
+    },
+    {
+      "id": "pt-en-v745",
+      "target": "Abrir a loja",
+      "pt": "Open the store",
+      "example": "Amanhã eu abro a loja às oito.",
+      "examplePt": "Tomorrow I open the store at eight."
+    },
+    {
+      "id": "pt-en-v746",
+      "target": "Repor os produtos",
+      "pt": "Restock the products",
+      "example": "Você pode repor os produtos antes das dez?",
+      "examplePt": "Can you restock the products before ten?"
+    },
+    {
+      "id": "pt-en-v747",
+      "target": "Fechar o caixa",
+      "pt": "Close the register",
+      "example": "Quem vai fechar o caixa hoje?",
+      "examplePt": "Who is going to close the register today?"
+    },
+    {
+      "id": "pt-en-v748",
+      "target": "Dar uma olhada em",
+      "pt": "Check / look over",
+      "example": "Você pode dar uma olhada no relatório antes de enviar?",
+      "examplePt": "Can you check the report before sending it?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "A escala de trabalho",
+      "pt": "The shift schedule",
+      "note": "«A escala de trabalho» is the work schedule or the week's timetable; it's feminine: a escala, minha escala. «A escala de trabalho da semana que vem já saiu» means next week's work schedule is already out."
+    },
+    {
+      "id": "s02",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Sandra",
+          "target": "Oi, Larissa! A escala de sexta já saiu. Você começa às oito e fica responsável por abrir a loja e repor os produtos.",
+          "pt": "Hi, Larissa! Friday's schedule is out. You start at eight, and you're in charge of opening the store and restocking the products."
+        },
+        {
+          "speaker": "Larissa",
+          "target": "Vi sim. E o relatório de vendas? Fica comigo também?",
+          "pt": "Yes, I saw it. And the sales report? Is that mine too?"
+        },
+        {
+          "speaker": "Sandra",
+          "target": "Sim. Antes das cinco, você pode dar uma olhada no relatório e me avisar se estiver tudo certo?",
+          "pt": "Yes. Before five, can you check the report and let me know if everything looks good?"
+        },
+        {
+          "speaker": "Larissa",
+          "target": "Pode deixar. E quem fecha o caixa na sexta?",
+          "pt": "Of course. And who closes the register on Friday?"
+        },
+        {
+          "speaker": "Sandra",
+          "target": "O Paulo, que entra às dez e sai às sete da noite.",
+          "pt": "Paulo, who comes in at ten and leaves at seven in the evening."
+        },
+        {
+          "speaker": "Larissa",
+          "target": "Entendi. Então eu abro a loja às oito, reponho os produtos e dou uma olhada no relatório antes das cinco.",
+          "pt": "Got it. So I open the store at eight, restock the products, and check the report before five."
+        },
+        {
+          "speaker": "Sandra",
+          "target": "Isso mesmo. Obrigada, Larissa!",
+          "pt": "Exactly. Thanks, Larissa!"
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Larissa reads the schedule taped up in the locker room: «Escala de sexta-feira — Larissa: 8h às 17h. Tarefas: abrir a loja, repor os produtos e dar uma olhada no relatório de vendas. Paulo: 10h às 19h. Tarefa: fechar o caixa.» According to the schedule, what does Paulo do on Friday?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Opens the store at 8 and restocks the products."
+        },
+        {
+          "id": "b",
+          "text": "Closes the register."
+        },
+        {
+          "id": "c",
+          "text": "Checks the sales report before 5."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Look for Paulo's name on the schedule and read the task next to it.",
+      "explain": "The schedule assigns Paulo «fechar o caixa», from 10 a.m. to 7 p.m. Opening the store, restocking products, and checking the report are Larissa's tasks. Common mistake: mixing up the tasks of the two people on the schedule."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "Fico responsável por",
+      "pt": "I'm in charge of",
+      "note": "«Fico responsável por» + infinitive verb: «fico responsável por abrir a loja». With a noun: «fico responsável pelo caixa» (por + o = «pelo»). You don't say «responsável de»."
+    },
+    {
+      "id": "s05",
+      "type": "listen",
+      "target": "Você trabalha das oito às cinco e fica responsável por abrir a loja e repor os produtos. Antes de ir embora, pode dar uma olhada no relatório de vendas.",
+      "prompt": "What is Larissa's shift, and what are her tasks?",
+      "options": [
+        {
+          "id": "a",
+          "text": "From 8 a.m. to 5 p.m.: open the store, restock products, and check the report."
+        },
+        {
+          "id": "b",
+          "text": "From 10 a.m. to 7 p.m.: close the register."
+        },
+        {
+          "id": "c",
+          "text": "From 8 a.m. to 5 p.m.: only close the register."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen for the start time and the tasks that come after «responsável por».",
+      "explain": "Larissa starts at eight and ends at five (17h). She's in charge of opening the store, restocking the products, and checking the report before five. Common mistake: assigning Larissa Paulo's task, closing the register."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Abrir a loja",
+      "pt": "Open the store",
+      "note": "«Abrir a loja» is to open the store; «fechar a loja» is to close the store. «Loja» is feminine: «a loja aberta»."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "Repor os produtos",
+      "pt": "Restock the products",
+      "note": "«Repor» means to restock or refill; «os produtos» means the products. In the present: «eu reponho», «você repõe»."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "Fechar o caixa",
+      "pt": "Close the register",
+      "note": "«O caixa» is the cash register; «fechar o caixa» is to close the register at the end of the shift. «Abrir o caixa» is to open it."
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "Dar uma olhada em",
+      "pt": "Check / look over",
+      "note": "«Dar uma olhada em» means to take a look at or check something: «dar uma olhada no relatório» (em + o = «no»). You can also say «dar uma olhada na escala»."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "Can you check the report before five?",
+      "tokens": [
+        "relatório",
+        "Pode",
+        "pode",
+        "uma",
+        "Você",
+        "antes",
+        "dar",
+        "das",
+        "olhada",
+        "cinco",
+        "no"
+      ],
+      "answers": [
+        [
+          "Você",
+          "pode",
+          "dar",
+          "uma",
+          "olhada",
+          "no",
+          "relatório",
+          "antes",
+          "das",
+          "cinco"
+        ],
+        [
+          "Pode",
+          "dar",
+          "uma",
+          "olhada",
+          "no",
+          "relatório",
+          "antes",
+          "das",
+          "cinco"
+        ]
+      ],
+      "hint": "Start with «você pode» or «pode» and use «dar uma olhada no relatório».",
+      "explain": "«Você pode dar uma olhada no relatório antes das cinco?» is the full form; you can also drop «você». Common mistake: saying «dar uma olhada o relatório»; the structure is «dar uma olhada em», which contracts to «no relatório»."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "Write in Portuguese: «Who is responsible for closing the register today?»",
+      "accepted": [
+        "Quem é responsável por fechar o caixa hoje?",
+        "Quem fica responsável por fechar o caixa hoje?",
+        "Quem é o responsável por fechar o caixa hoje?",
+        "Quem é a responsável por fechar o caixa hoje?",
+        "Quem é que é responsável por fechar o caixa hoje?",
+        "Quem vai fechar o caixa hoje?",
+        "Quem vai ficar responsável por fechar o caixa hoje?",
+        "Quem é que vai fechar o caixa hoje?",
+        "Hoje, quem é responsável por fechar o caixa?",
+        "Hoje, quem é o responsável por fechar o caixa?",
+        "Quem vai ser responsável por fechar o caixa hoje?",
+        "Quem vai ser o responsável por fechar o caixa hoje?",
+        "Quem é que fica responsável por fechar o caixa hoje?"
+      ],
+      "hint": "Start with «quem» and use «responsável por» + infinitive.",
+      "explain": "«Quem é responsável por fechar o caixa hoje?» uses «responsável por» + infinitive verb; «fica responsável por» is also natural. Common mistake: saying «responsável de fechar»; the preposition is «por», not «de»."
+    },
+    {
+      "id": "s12",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "A escala de trabalho",
+          "pt": "The shift schedule"
+        },
+        {
+          "target": "Fico responsável por",
+          "pt": "I'm in charge of"
+        },
+        {
+          "target": "Repor os produtos",
+          "pt": "Restock the products"
+        },
+        {
+          "target": "Fechar o caixa",
+          "pt": "Close the register"
+        },
+        {
+          "target": "Dar uma olhada em",
+          "pt": "Check / look over"
+        }
+      ],
+      "hint": "Match each expression with its meaning in English.",
+      "explain": "«A escala de trabalho» is the shift schedule; «fico responsável por» means I'm in charge of, and «dar uma olhada em» means check or look over."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Sexta eu fico responsável por abrir a loja e repor os produtos. Você pode dar uma olhada no relatório?",
+      "pt": "On Friday I'm in charge of opening the store and restocking the products. Can you check the report?",
+      "hint": "The «lh» in «olhada» sounds approximately like the «lli» in English «million», and «relatório» stresses «tó».",
+      "explain": "In «olhada», the «lh» sounds approximately like the «lli» in English «million»; «relatório» stresses the syllable «tó»."
+    },
+    {
+      "id": "s14",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Responsible for a task",
+      "body": "«Fico responsável por» + infinitive: «fico responsável por abrir a loja». With a noun: «fico responsável pelo caixa» (por + o = «pelo»), «pela loja» (por + a = «pela»). «Dar uma olhada em» + noun: «dar uma olhada no relatório». Common mistake: «responsável de abrir»."
+    }
+  ]
+}

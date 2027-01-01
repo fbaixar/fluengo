@@ -1,0 +1,230 @@
+{
+  "id": "es-en-a1-u02-l01",
+  "unitId": "es-en-a1-u02",
+  "order": 1,
+  "title": "A Night in Salento",
+  "goal": "Ask if a room is available.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-en-v083",
+      "target": "habitación",
+      "pt": "room",
+      "example": "La habitación es para dos.",
+      "examplePt": "The room is for two people."
+    },
+    {
+      "id": "es-en-v084",
+      "target": "hay",
+      "pt": "there is / there are",
+      "example": "Hay una habitación.",
+      "examplePt": "There is a room."
+    },
+    {
+      "id": "es-en-v085",
+      "target": "libre",
+      "pt": "available",
+      "example": "La habitación está libre.",
+      "examplePt": "The room is available."
+    },
+    {
+      "id": "es-en-v086",
+      "target": "una noche",
+      "pt": "one night",
+      "example": "Es para una noche.",
+      "examplePt": "It's for one night."
+    },
+    {
+      "id": "es-en-v087",
+      "target": "reserva",
+      "pt": "reservation",
+      "example": "Tengo una reserva.",
+      "examplePt": "I have a reservation."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "habitación",
+      "pt": "room",
+      "note": "La habitación es para dos. — The room is for two people."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "hay",
+      "pt": "there is / there are",
+      "note": "Hay una habitación. — There’s a room."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "libre",
+      "pt": "available",
+      "note": "La habitación está libre. — The room is available."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "una noche",
+      "pt": "one night",
+      "note": "Es para una noche. — It’s for one night."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "reserva",
+      "pt": "reservation",
+      "note": "Tengo una reserva. — I have a reservation."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Is there a room?",
+      "body": "To ask if there is a vacancy, use hay. The form stays the same in ¿Hay una habitación libre? and ¿Hay dos habitaciones libres? You may also hear ¿Tiene una habitación disponible? To say you have a reservation in your name, say tengo una reserva."
+    },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Luisa",
+          "target": "Buenos días. ¿Hay una habitación libre para hoy?",
+          "pt": "Good morning. Do you have a room available for today?"
+        },
+        {
+          "speaker": "Recepção",
+          "target": "¿Tiene reserva?",
+          "pt": "Do you have a reservation?"
+        },
+        {
+          "speaker": "Luisa",
+          "target": "No. Es para una noche.",
+          "pt": "No. It's for one night."
+        },
+        {
+          "speaker": "Recepção",
+          "target": "Sí, hay una habitación libre.",
+          "pt": "Yes, there is a room available."
+        },
+        {
+          "speaker": "Luisa",
+          "target": "Listo, gracias.",
+          "pt": "Great, thank you."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "La reserva es para el viernes por la tarde.",
+      "prompt": "When is the reservation for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Monday afternoon"
+        },
+        {
+          "id": "b",
+          "text": "Friday morning"
+        },
+        {
+          "id": "c",
+          "text": "Friday afternoon"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Listen for the date after the reservation is mentioned.",
+      "explain": "El viernes means Friday, and por la tarde means the afternoon."
+    },
+    {
+      "id": "s09",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "The h is silent",
+      "body": "The h is silent in habitación and in hay. Start habitación with the a sound and stress the final ción. Hay sounds like \"eye.\""
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "You arrived without a reservation and want to know if there's a room available. Which question do you ask?",
+      "options": [
+        {
+          "id": "a",
+          "text": "¿Hay una habitación libre?"
+        },
+        {
+          "id": "b",
+          "text": "¿Cuánto vale la noche?"
+        },
+        {
+          "id": "c",
+          "text": "¿Tiene reserva?"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Think about what you need to know as soon as you arrive at the front desk.",
+      "explain": "Hay asks whether a room exists, and libre means it's available."
+    },
+    {
+      "id": "s11",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "habitación",
+          "pt": "room"
+        },
+        {
+          "target": "hay",
+          "pt": "there is / there are"
+        },
+        {
+          "target": "libre",
+          "pt": "available"
+        },
+        {
+          "target": "una noche",
+          "pt": "one night"
+        },
+        {
+          "target": "reserva",
+          "pt": "reservation"
+        }
+      ],
+      "hint": "Review what you ask before spending the night at a guesthouse.",
+      "explain": "habitación — room • hay — there is / there are • libre — available • una noche — one night • reserva — reservation"
+    },
+    {
+      "id": "s12",
+      "type": "order",
+      "pt": "Is there a room available?",
+      "tokens": [
+        "libre",
+        "habitación",
+        "una",
+        "Hay"
+      ],
+      "answers": [
+        [
+          "Hay",
+          "una",
+          "habitación",
+          "libre"
+        ]
+      ],
+      "hint": "Think about how to ask about availability.",
+      "explain": "Hay asks if there is a room. Libre comes after habitación and shows that it's available."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Es para una noche.",
+      "pt": "It's for one night.",
+      "hint": "Say the length of the stay right away.",
+      "explain": "Para introduces the length of the stay in the request."
+    }
+  ]
+}

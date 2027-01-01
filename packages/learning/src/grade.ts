@@ -1,5 +1,5 @@
 // Correção pura: ignora maiúsculas, pontuação e espaços; acento diferente gera aviso.
-import type { Answer, CourseId, Step } from '@fluengo/contracts';
+import { courseLocales, type Answer, type CourseId, type Step } from '@fluengo/contracts';
 import { sameSpeech } from './speech.ts';
 import { normalize, stripAccents } from './text.ts';
 
@@ -150,7 +150,7 @@ const clauseStart = words(
 // ir" vale por "Quiero ir". Só no começo da oração: "Eu pode ir", "No yo puedo" e "Ana y vamos"
 // são erros.
 function dropFirstPerson(value: string, course?: CourseId): string {
-  const rule = firstPerson.get(course ?? '');
+  const rule = firstPerson.get(course ? courseLocales[course].locale : '');
   if (!rule) return normalize(value);
   const { pronoun, ending, verbs, others } = rule;
   const text = value
@@ -183,7 +183,7 @@ export function gradeText(
   if (given !== '') {
     const exact = accepted.find((item) => normalize(item) === given);
     if (exact !== undefined) return { result: 'correct', matched: exact };
-    if (course === 'en' || course === 'en-es') {
+    if (course && courseLocales[course].locale === 'en-US') {
       const expanded = [expandEnglish(answer).join(' '), expandEnglish(answer, true).join(' ')];
       const matched = accepted.find((item) => expanded.includes(expandEnglish(item).join(' ')));
       if (matched !== undefined) return { result: 'correct', matched };

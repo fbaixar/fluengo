@@ -1,0 +1,261 @@
+{
+  "id": "es-en-a1-u05-l01",
+  "unitId": "es-en-a1-u05",
+  "order": 1,
+  "title": "A doctor's visit in Neiva",
+  "goal": "Explain where it hurts.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-en-v131",
+      "target": "me duele",
+      "pt": "it hurts",
+      "example": "Me duele aquí.",
+      "examplePt": "It hurts here."
+    },
+    {
+      "id": "es-en-v132",
+      "target": "me duelen",
+      "pt": "they hurt",
+      "example": "Me duelen los pies.",
+      "examplePt": "My feet hurt."
+    },
+    {
+      "id": "es-en-v133",
+      "target": "cabeza",
+      "pt": "head",
+      "example": "Me duele la cabeza.",
+      "examplePt": "I have a headache."
+    },
+    {
+      "id": "es-en-v134",
+      "target": "espalda",
+      "pt": "back",
+      "example": "Me duele la espalda.",
+      "examplePt": "My back hurts."
+    },
+    {
+      "id": "es-en-v135",
+      "target": "pies",
+      "pt": "feet",
+      "example": "A veces me duelen los pies.",
+      "examplePt": "Sometimes my feet hurt."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Doctora",
+          "target": "Buenos días. ¿Qué le duele?",
+          "pt": "Good morning. What hurts?"
+        },
+        {
+          "speaker": "Ramiro",
+          "target": "Me duele la espalda, doctora.",
+          "pt": "My back hurts, doctor."
+        },
+        {
+          "speaker": "Doctora",
+          "target": "¿Siempre o a veces?",
+          "pt": "All the time or sometimes?"
+        },
+        {
+          "speaker": "Ramiro",
+          "target": "Siempre por la tarde, después del trabajo.",
+          "pt": "Every afternoon, after work."
+        },
+        {
+          "speaker": "Doctora",
+          "target": "¿Le duele aquí?",
+          "pt": "Does it hurt here?"
+        },
+        {
+          "speaker": "Ramiro",
+          "target": "Sí, mucho. Y también me duelen los pies.",
+          "pt": "Yes, a lot. And my feet hurt too."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "me duele",
+      "pt": "it hurts",
+      "note": "Me duele aquí. — It hurts here."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "cabeza",
+      "pt": "head",
+      "note": "Me duele la cabeza. — I have a headache."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "espalda",
+      "pt": "back",
+      "note": "Me duele la espalda. — I have back pain. In Spanish, la espalda is singular."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "me duelen",
+      "pt": "they hurt",
+      "note": "Me duelen los pies. — My feet hurt."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "pies",
+      "pt": "feet",
+      "note": "A veces me duelen los pies. — Sometimes my feet hurt. The singular is el pie."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "The body part is in charge",
+      "body": "The verb agrees with what hurts: me duele la cabeza, me duelen los pies. It's like me falta and me faltan. Before a body part, use the article: la cabeza. To ask someone you address as usted, say ¿Le duele?"
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "Por la tarde me duele la cabeza. Por la noche me duelen los pies.",
+      "prompt": "What hurts at night?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The back"
+        },
+        {
+          "id": "b",
+          "text": "The feet"
+        },
+        {
+          "id": "c",
+          "text": "The head"
+        }
+      ],
+      "answerId": "b",
+      "hint": "The line mentions two times of day, each with a different pain.",
+      "explain": "Por la noche me duelen los pies: at night, it's the feet that hurt. The headache comes in the afternoon."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "You've been carrying boxes all day, and now your back hurts. What do you tell the doctor?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Me duele la espalda."
+        },
+        {
+          "id": "b",
+          "text": "Me duele la cabeza."
+        },
+        {
+          "id": "c",
+          "text": "Me duelen los pies."
+        }
+      ],
+      "answerId": "a",
+      "hint": "All three sentences talk about pain. Compare the body part.",
+      "explain": "La espalda is the back. The verb stays singular: me duele."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "My feet hurt.",
+      "tokens": [
+        "pies",
+        "me",
+        "los",
+        "duelen"
+      ],
+      "answers": [
+        [
+          "me",
+          "duelen",
+          "los",
+          "pies"
+        ],
+        [
+          "los",
+          "pies",
+          "me",
+          "duelen"
+        ]
+      ],
+      "hint": "The verb and the article are plural, just like the body part that hurts.",
+      "explain": "Duelen agrees with los pies. The most common order is me duelen los pies. Starting with los pies puts the emphasis on them."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "I have a headache.",
+      "accepted": [
+        "Me duele la cabeza.",
+        "A mí me duele la cabeza.",
+        "Tengo dolor de cabeza.",
+        "Yo tengo dolor de cabeza.",
+        "Estoy con dolor de cabeza.",
+        "Yo estoy con dolor de cabeza.",
+        "Me está doliendo la cabeza.",
+        "La cabeza me duele.",
+        "La cabeza me está doliendo.",
+        "Tengo un dolor de cabeza.",
+        "Yo tengo un dolor de cabeza."
+      ],
+      "hint": "Think about what you would say to a doctor about this body part.",
+      "explain": "Me duele stays singular with la cabeza. You can also say tengo dolor de cabeza."
+    },
+    {
+      "id": "s12",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "me duele",
+          "pt": "it hurts"
+        },
+        {
+          "target": "me duelen",
+          "pt": "they hurt"
+        },
+        {
+          "target": "cabeza",
+          "pt": "head"
+        },
+        {
+          "target": "espalda",
+          "pt": "back"
+        },
+        {
+          "target": "pies",
+          "pt": "feet"
+        }
+      ],
+      "hint": "Separate the body parts from the verbs.",
+      "explain": "Me duele goes with one body part, like la cabeza or la espalda. Me duelen goes with more than one, like los pies."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Duele in two syllables",
+      "body": "Say due-le, with ue as one syllable, like in the Spanish word \"duelo.\" In Colombia, the z in cabeza sounds like an s."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Me duele mucho la espalda.",
+      "pt": "My back hurts a lot.",
+      "hint": "Blend the u and the e in duele into the same syllable.",
+      "explain": "Mucho comes after the verb and shows that the pain is strong."
+    }
+  ]
+}

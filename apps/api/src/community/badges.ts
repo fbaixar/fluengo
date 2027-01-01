@@ -78,6 +78,7 @@ async function award(tx: Orm, week: string) {
     when 'en' then 'en'
     when 'en-es' then 'en'
     when 'es-CO' then 'es'
+    when 'es-en' then 'es'
     else 'pt'
   end`;
   const teacher = rowsOf<TallyRow>(

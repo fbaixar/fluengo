@@ -1,0 +1,383 @@
+{
+  "id": "es-en-a2-u06-l04",
+  "unitId": "es-en-a2-u06",
+  "order": 4,
+  "title": "Review · Doctor’s appointment in Cartagena",
+  "goal": "Make an appointment, understand the reminder, explain your symptoms, and reschedule.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-en-v337",
+      "target": "agendar una cita",
+      "pt": "to make an appointment",
+      "example": "Necesito agendar una cita con el médico.",
+      "examplePt": "I need to make an appointment with the doctor."
+    },
+    {
+      "id": "es-en-v338",
+      "target": "la garganta",
+      "pt": "the throat",
+      "example": "Me duele la garganta.",
+      "examplePt": "My throat hurts."
+    },
+    {
+      "id": "es-en-v341",
+      "target": "desde hace…",
+      "pt": "for… / since…",
+      "example": "Me duele la garganta desde hace dos días.",
+      "examplePt": "I’ve had a sore throat for two days."
+    },
+    {
+      "id": "es-en-v343",
+      "target": "en ayunas",
+      "pt": "fasting",
+      "example": "Para el examen de sangre debe venir en ayunas.",
+      "examplePt": "For the blood test, you need to come fasting."
+    },
+    {
+      "id": "es-en-v344",
+      "target": "la orden médica",
+      "pt": "the lab order",
+      "example": "Traiga la orden médica del laboratorio.",
+      "examplePt": "Bring the lab order."
+    },
+    {
+      "id": "es-en-v352",
+      "target": "la receta",
+      "pt": "prescription",
+      "example": "El médico me dio la receta.",
+      "examplePt": "The doctor gave me the prescription."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Recepcionista",
+          "target": "Clínica del Caribe, buenas tardes.",
+          "pt": "Clínica del Caribe, good afternoon."
+        },
+        {
+          "speaker": "Manuel",
+          "target": "Buenas tardes. Necesito agendar una cita con el médico general. Me duele la garganta desde hace tres días y tengo fiebre.",
+          "pt": "Good afternoon. I need to make an appointment with a primary care doctor. My throat has hurt for three days, and I have a fever."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "¿Puede venir el jueves a las ocho y cuarto de la mañana?",
+          "pt": "Can you come Thursday at 8:15 a.m.?"
+        },
+        {
+          "speaker": "Manuel",
+          "target": "El jueves tengo una reunión a esa hora. ¿Hay cita más temprano o más tarde?",
+          "pt": "I have a meeting at that time on Thursday. Is there an appointment earlier or later?"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Hay a las diez y media, pero el doctor solo atiende hasta las once.",
+          "pt": "There’s one at 10:30, but the doctor only sees patients until 11:00."
+        },
+        {
+          "speaker": "Manuel",
+          "target": "Mejor a las diez y media.",
+          "pt": "10:30 works better."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Listo. También necesita un examen de sangre en ayunas; el laboratorio abre a las seis y media.",
+          "pt": "Okay. You also need to have a fasting blood test; the lab opens at 6:30."
+        },
+        {
+          "speaker": "Manuel",
+          "target": "Entonces vengo al laboratorio a las seis y media y después tengo la consulta a las diez y media.",
+          "pt": "Then I’ll come to the lab at 6:30 and have my appointment at 10:30."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Perfecto. Traiga la cédula y la orden médica.",
+          "pt": "Perfect. Bring your ID and the doctor’s order."
+        },
+        {
+          "speaker": "Manuel",
+          "target": "Gracias.",
+          "pt": "Thank you."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "agendar una cita",
+          "pt": "make an appointment"
+        },
+        {
+          "target": "la garganta",
+          "pt": "throat"
+        },
+        {
+          "target": "desde hace…",
+          "pt": "for…"
+        },
+        {
+          "target": "en ayunas",
+          "pt": "fasting"
+        },
+        {
+          "target": "la orden médica",
+          "pt": "doctor’s order"
+        }
+      ],
+      "hint": "Think about the symptoms, how to prepare for the test, and the documents for the appointment.",
+      "explain": "Agendar una cita, la garganta, desde hace, en ayunas and la orden médica come up when scheduling and getting instructions from the clinic."
+    },
+    {
+      "id": "s03",
+      "type": "listen",
+      "target": "Me duele la garganta desde hace tres días y tengo fiebre. La cita es el jueves a las diez y media. El examen de sangre es en ayunas a las seis y media; traiga la orden médica.",
+      "prompt": "What does the patient need to do on Thursday?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Have a fasting blood test at 6:30 and an appointment at 10:30, and bring the doctor’s order"
+        },
+        {
+          "id": "b",
+          "text": "Have a fasting blood test at 10:30 and an appointment at 6:30, and bring the doctor’s order"
+        },
+        {
+          "id": "c",
+          "text": "Only the 10:30 appointment; no test or doctor’s order is needed"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen for the time of each appointment and the document after traiga.",
+      "explain": "El examen de sangre es en ayunas a las seis y media y la cita es a las diez y media; traiga la orden médica completes what to bring. Option B switches the times, and C ignores the test and document."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "You want to move your Thursday appointment to Friday at 10:30, keeping the same time. Which sentence says that?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Se me complicó la reunión del viernes. ¿La pasamos para el jueves a las diez y media?"
+        },
+        {
+          "id": "b",
+          "text": "Se me complicó la reunión del jueves. ¿La pasamos para el viernes a las ocho y cuarto?"
+        },
+        {
+          "id": "c",
+          "text": "Se me complicó la reunión del jueves y no voy a poder asistir a la consulta. ¿La pasamos para el viernes a las diez y media?"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Check which day you’re moving the appointment from, and the new day and time.",
+      "explain": "The Thursday meeting means you can’t make the appointment. La refers back to la consulta in the suggestion to move it to Friday at 10:30. Option A switches the days, and B changes the time."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "The appointment is Thursday at 10:30, and the blood test is done fasting.",
+      "tokens": [
+        "examen",
+        "jueves",
+        "diez",
+        "es",
+        "sangre",
+        "la",
+        "cita",
+        "en",
+        "y",
+        "las",
+        "media",
+        "ayunas",
+        "el",
+        "a",
+        "de",
+        "se",
+        "hace",
+        "y",
+        "el"
+      ],
+      "answers": [
+        [
+          "la",
+          "cita",
+          "es",
+          "el",
+          "jueves",
+          "a",
+          "las",
+          "diez",
+          "y",
+          "media",
+          "y",
+          "el",
+          "examen",
+          "de",
+          "sangre",
+          "se",
+          "hace",
+          "en",
+          "ayunas"
+        ],
+        [
+          "el",
+          "examen",
+          "de",
+          "sangre",
+          "se",
+          "hace",
+          "en",
+          "ayunas",
+          "y",
+          "la",
+          "cita",
+          "es",
+          "el",
+          "jueves",
+          "a",
+          "las",
+          "diez",
+          "y",
+          "media"
+        ]
+      ],
+      "hint": "Start with la cita es... and connect the test information with y.",
+      "explain": "La cita es el jueves a las diez y media gives the day and time of the appointment; se hace en ayunas says how the blood test should be done."
+    },
+    {
+      "id": "s06",
+      "type": "type",
+      "pt": "I came to the appointment fasting and brought the doctor’s order.",
+      "accepted": [
+        "Vine a la consulta en ayunas y traje la orden médica.",
+        "Vine a la consulta en ayunas y traje la orden del médico.",
+        "Vine a la cita en ayunas y traje la orden médica.",
+        "Vine a la cita en ayunas y traje la orden del médico.",
+        "Vine en ayunas a la consulta y traje la orden médica.",
+        "Vine en ayunas a la consulta y traje la orden del médico.",
+        "Vine en ayunas a la cita y traje la orden médica.",
+        "Vine en ayunas a la cita y traje la orden del médico.",
+        "Vine para la consulta en ayunas y traje la orden médica.",
+        "Vine para la consulta en ayunas y traje la orden del médico.",
+        "Vine en ayunas para la consulta y traje la orden médica.",
+        "Vine en ayunas para la consulta y traje la orden del médico.",
+        "Vine para la cita en ayunas y traje la orden médica.",
+        "Vine para la cita en ayunas y traje la orden del médico.",
+        "Vine en ayunas para la cita y traje la orden médica.",
+        "Vine en ayunas para la cita y traje la orden del médico.",
+        "Vengo a la consulta en ayunas y traje la orden médica.",
+        "Vengo a la consulta en ayunas y traje la orden del médico.",
+        "Vengo a la cita en ayunas y traje la orden médica.",
+        "Vengo a la cita en ayunas y traje la orden del médico.",
+        "Vengo en ayunas a la consulta y traje la orden médica.",
+        "Vengo en ayunas a la consulta y traje la orden del médico.",
+        "Vengo en ayunas a la cita y traje la orden médica.",
+        "Vengo en ayunas a la cita y traje la orden del médico.",
+        "Vengo para la consulta en ayunas y traje la orden médica.",
+        "Vengo para la consulta en ayunas y traje la orden del médico.",
+        "Vengo en ayunas para la consulta y traje la orden médica.",
+        "Vengo en ayunas para la consulta y traje la orden del médico.",
+        "Vengo para la cita en ayunas y traje la orden médica.",
+        "Vengo para la cita en ayunas y traje la orden del médico.",
+        "Vengo en ayunas para la cita y traje la orden médica.",
+        "Vengo en ayunas para la cita y traje la orden del médico."
+      ],
+      "hint": "Use vine a la consulta en ayunas and traje la orden médica.",
+      "explain": "Vine a la consulta en ayunas says you came fasting; traje la orden médica names the document you brought. You can also say vine a la cita, vengo a la consulta, or vine para la consulta."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Rescheduling and confirming the appointment",
+      "body": "To reschedule, explain the reason and suggest a new day: Se me complicó la reunión del jueves y no voy a poder asistir a la consulta. ¿La pasamos para el viernes a las diez y media? To confirm, say the day and time: El viernes a las diez y media lo esperamos."
+    },
+    {
+      "id": "s08",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Manuel",
+          "target": "Hola, buenas tardes. Se me complicó la reunión del jueves y no voy a poder asistir a la consulta. ¿La pasamos para el viernes a las diez y media?",
+          "pt": "Hi, good afternoon. My Thursday meeting has become difficult, and I won’t be able to make the appointment. Can we move it to Friday at 10:30?"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Claro. El viernes a las diez y media lo esperamos. Mantenemos el examen de sangre en ayunas a las seis y media.",
+          "pt": "Of course. We’ll see you Friday at 10:30. We’ll keep the fasting blood test at 6:30."
+        },
+        {
+          "speaker": "Manuel",
+          "target": "Perfecto. Gracias por el cambio.",
+          "pt": "Perfect. Thanks for rescheduling."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Con gusto.",
+          "pt": "You’re welcome."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Hola, buenas tardes. Se me complicó la reunión del jueves y no voy a poder asistir a la consulta ese día. Ya me confirmaron el cambio para el viernes a las diez y media. Mantengo el examen de sangre en ayunas a las seis y media.",
+      "prompt": "What changed, and what stayed the same?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The appointment moved from Thursday to Friday at 10:30; the fasting blood test is still at 6:30"
+        },
+        {
+          "id": "b",
+          "text": "The appointment moved from Friday to Thursday at 10:30; the fasting blood test is still at 6:30"
+        },
+        {
+          "id": "c",
+          "text": "The appointment moved from Thursday to Friday at 6:30; the blood test is now in the afternoon"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen for the original day, the new day, and the time that stays the same.",
+      "explain": "The patient can’t make the Thursday appointment because of a meeting. The appointment moved to Friday at 10:30, and the fasting blood test is still at 6:30. Option B switches the days, and C changes the times."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "The receptionist confirms the change while keeping the appointment time and fasting test. Which response is complete?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Claro. El jueves a las diez y media lo esperamos. Mantenemos el examen de sangre en ayunas a las seis y media."
+        },
+        {
+          "id": "b",
+          "text": "Claro. El viernes a las diez y media lo esperamos. Mantenemos el examen de sangre en ayunas a las seis y media."
+        },
+        {
+          "id": "c",
+          "text": "Claro. El viernes a las seis y media lo esperamos. Mantenemos la consulta en ayunas a las diez y media."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Check the newly suggested day and which test is done fasting.",
+      "explain": "El viernes a las diez y media lo esperamos confirms the new appointment day; mantenemos el examen de sangre en ayunas a las seis y media keeps the test as scheduled. Option A keeps Thursday, and C changes the times and says the appointment is fasting."
+    },
+    {
+      "id": "s11",
+      "type": "speak",
+      "target": "Buenos días. Me duele la garganta desde hace tres días y tengo fiebre. Vengo para el examen de sangre en ayunas y traigo la orden médica.",
+      "pt": "Good morning. My throat has hurt for three days, and I have a fever. I’m coming for the fasting blood test and bringing the doctor’s order.",
+      "hint": "Describe the symptoms with desde hace, say you’re coming for the test fasting, and say you’re bringing the doctor’s order.",
+      "explain": "Me duele la garganta desde hace tres días y tengo fiebre describes the symptoms; vengo para el examen de sangre en ayunas gives the test and preparation; traigo la orden médica says which document you’re bringing."
+    }
+  ]
+}

@@ -117,6 +117,8 @@ export function conversationRoutes(
     if (!provider) throw new HttpError('UNAVAILABLE');
     const { user } = await authenticate(request, config, store);
     const body: ConversationRequest = parseBody(schema, request.body);
+    if (process.env.FLUENGO_ENGLISH !== '1' && (body.course === 'es-en' || body.course === 'pt-en'))
+      throw new HttpError('NOT_FOUND');
     const { from, locale } = courseLocales[body.course];
     const input: ConversationInput = {
       target: locale,

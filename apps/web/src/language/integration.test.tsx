@@ -308,7 +308,8 @@ describe('WrongAudience em link direto', () => {
     vi.stubGlobal('fetch', apiMock({ onCall: (url) => calls.push(url) }));
     open(path);
     expect(await notice()).toBeTruthy();
-    expect(calls.filter((url) => !url.endsWith('/api/courses/en-es'))).toEqual([]);
+    // /api/locale só pergunta se o inglês está ligado.
+    expect(calls.filter((url) => !/\/api\/(courses\/en-es|locale)$/.test(url))).toEqual([]);
   });
 
   it('trocar para o idioma do curso libera o conteúdo; ver os meus cursos vai para a lista', async () => {

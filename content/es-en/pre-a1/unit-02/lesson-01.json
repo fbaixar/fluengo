@@ -1,0 +1,204 @@
+{
+  "id": "es-en-pre-a1-u02-l01",
+  "unitId": "es-en-pre-a1-u02",
+  "order": 1,
+  "title": "Breakfast",
+  "goal": "Order a coffee without sugar and an arepa.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-en-v018",
+      "target": "un tinto",
+      "pt": "a black coffee",
+      "example": "Un tinto, por favor.",
+      "examplePt": "A black coffee, please."
+    },
+    {
+      "id": "es-en-v019",
+      "target": "una arepa",
+      "pt": "an arepa",
+      "example": "Una arepa, por favor.",
+      "examplePt": "An arepa, please."
+    },
+    {
+      "id": "es-en-v020",
+      "target": "¿Me da…?",
+      "pt": "Can I have…?",
+      "example": "¿Me da una arepa?",
+      "examplePt": "Can I have an arepa?"
+    },
+    {
+      "id": "es-en-v021",
+      "target": "por favor",
+      "pt": "please",
+      "example": "Un tinto, por favor.",
+      "examplePt": "A black coffee, please."
+    },
+    {
+      "id": "es-en-v022",
+      "target": "con gusto",
+      "pt": "you’re welcome",
+      "example": "Con gusto, Ana.",
+      "examplePt": "You’re welcome, Ana."
+    },
+    {
+      "id": "es-en-v023",
+      "target": "sin azúcar",
+      "pt": "without sugar",
+      "example": "Un tinto sin azúcar.",
+      "examplePt": "A black coffee without sugar."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "un tinto",
+      "pt": "a black coffee"
+    },
+    {
+      "id": "s02",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "At the counter",
+      "body": "In Colombia, ordering un tinto at a bakery means ordering black coffee. Con gusto is a common, polite response to thanks when being served."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "una arepa",
+      "pt": "an arepa"
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "¿Me da…?",
+      "pt": "Can I have…?"
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "por favor",
+      "pt": "please"
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "sin azúcar",
+      "pt": "without sugar"
+    },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Luz",
+          "target": "¿Me da un tinto sin azúcar, por favor?",
+          "pt": "Can I have a black coffee without sugar, please?"
+        },
+        {
+          "speaker": "Leo",
+          "target": "Un tinto sin azúcar.",
+          "pt": "A black coffee without sugar."
+        },
+        {
+          "speaker": "Luz",
+          "target": "Gracias.",
+          "pt": "Thank you."
+        },
+        {
+          "speaker": "Leo",
+          "target": "Con gusto.",
+          "pt": "You’re welcome."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "Un tinto sin azúcar, por favor.",
+      "prompt": "What did you hear someone order just now?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An arepa"
+        },
+        {
+          "id": "b",
+          "text": "A black coffee without sugar"
+        },
+        {
+          "id": "c",
+          "text": "A coffee and an arepa"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Pay attention to the details of the order.",
+      "explain": "Tinto means black coffee at this counter. Sin azúcar means the coffee comes without sugar."
+    },
+    {
+      "id": "s09",
+      "type": "order",
+      "pt": "An arepa, please.",
+      "tokens": [
+        "favor",
+        "Una",
+        "por",
+        "arepa"
+      ],
+      "answers": [
+        [
+          "Una",
+          "arepa",
+          "por",
+          "favor"
+        ],
+        [
+          "por",
+          "favor",
+          "Una",
+          "arepa"
+        ]
+      ],
+      "hint": "Keep the article with the food item.",
+      "explain": "Arepa is feminine. Por favor can come before or after the order."
+    },
+    {
+      "id": "s10",
+      "type": "teach",
+      "target": "con gusto",
+      "pt": "you’re welcome"
+    },
+    {
+      "id": "s11",
+      "type": "speak",
+      "target": "Un tinto sin azúcar.",
+      "pt": "A black coffee without sugar.",
+      "hint": "Make the z sound like the s in “see.”",
+      "explain": "In Colombia, the z in azúcar sounds like s."
+    },
+    {
+      "id": "s12",
+      "type": "choose",
+      "prompt": "After hearing gracias, how can you respond politely?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Con gusto."
+        },
+        {
+          "id": "b",
+          "text": "Mucho gusto."
+        },
+        {
+          "id": "c",
+          "text": "Hasta mañana."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Tell apart an introduction, a goodbye, and a response to thanks.",
+      "explain": "Con gusto means “you’re welcome” here."
+    }
+  ]
+}

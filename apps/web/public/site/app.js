@@ -1,5 +1,8 @@
 // Páginas de apresentação (fora do app): entrada de quem já usa, idioma e miniaula.
 const spanish = document.documentElement.lang === 'es-CO';
+// As páginas em inglês só são servidas com o inglês ligado.
+const english = document.documentElement.lang.startsWith('en');
+const pageLocale = english ? 'en-US' : spanish ? 'es-CO' : 'pt-BR';
 const languageKey = 'fluengo.language';
 const portuguese = [
   '/',
@@ -8,7 +11,7 @@ const portuguese = [
   '/como-funciona',
   '/perguntas-frequentes',
 ];
-const home = location.pathname === '/' || /^\/es\/?$/.test(location.pathname);
+const home = location.pathname === '/' || /^\/(es|en)\/?$/.test(location.pathname);
 
 function stored(key) {
   try {
@@ -26,6 +29,15 @@ function choose(locale) {
   }
 }
 
+function chooseEnglish() {
+  try {
+    localStorage.setItem('fluengo.english', '1');
+  } catch {
+    // Sem armazenamento, o app pergunta o idioma.
+  }
+  choose('en-US');
+}
+
 async function enter() {
   if (!home) return;
   const installed = matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches;
@@ -34,15 +46,18 @@ async function enter() {
   // Quem veio de outra página do site já escolheu onde quer estar, mesmo sem armazenamento.
   if (document.referrer.startsWith(`${location.origin}/`)) return;
   let language = stored(languageKey);
-  if (!language) {
+  if (!language || language === 'en-US') {
     try {
-      language = (await (await fetch('/api/locale')).json()).locale;
+      const answer = await (await fetch('/api/locale')).json();
+      // Escolha antiga em inglês só vale enquanto o inglês estiver ligado.
+      if (!language) language = answer.locale;
+      else if (!answer.englishEnabled) return;
     } catch {
       return;
     }
   }
-  const wanted = language === 'es-CO' ? '/es' : language === 'pt-BR' ? '/' : null;
-  if (wanted && spanish !== (language === 'es-CO')) location.replace(wanted);
+  const wanted = { 'pt-BR': '/', 'es-CO': '/es', 'en-US': '/en' }[language];
+  if (wanted && language !== pageLocale) location.replace(wanted);
 }
 void enter();
 
@@ -52,9 +67,13 @@ document.addEventListener('click', (event) => {
   const href = link.getAttribute('href');
   // O link de idioma é uma escolha; criar conta e começar levam o idioma da página.
   if (href === '/es' || href.startsWith('/es/')) choose('es-CO');
-  // Qualquer link de uma página em espanhol para uma em português também é escolha.
-  else if (spanish && portuguese.includes(href)) choose('pt-BR');
-  else if (href === '/criar-conta' || href === '/idiomas') choose(spanish ? 'es-CO' : 'pt-BR');
+  else if (href === '/en' || href.startsWith('/en/')) chooseEnglish();
+  // Qualquer link de uma página em outro idioma para uma em português também é escolha.
+  else if ((spanish || english) && portuguese.includes(href)) choose('pt-BR');
+  else if (href === '/criar-conta' || href === '/idiomas') {
+    if (english) chooseEnglish();
+    else choose(pageLocale);
+  }
 });
 
 const quiz = document.querySelector('.quiz');

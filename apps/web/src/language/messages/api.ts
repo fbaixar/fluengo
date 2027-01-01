@@ -3,4 +3,7 @@ const pt = { falhaNaAPI: (v0: string | number) => `Falha na API: ${formatValue(v
 const es: typeof pt = {
   falhaNaAPI: (v0: string | number) => `Error de la API: ${formatValue(v0)}`,
 };
-export const copy = () => (uiLocale() === 'es-CO' ? es : pt);
+export const en: typeof pt = {
+  falhaNaAPI: (v0: string | number) => `API error: ${formatValue(v0)}`,
+};
+export const copy = () => (uiLocale() === 'en-US' ? en : uiLocale() === 'es-CO' ? es : pt);

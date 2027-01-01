@@ -1,0 +1,255 @@
+{
+  "id": "pt-en-a2-u08-l01",
+  "unitId": "pt-en-a2-u08",
+  "order": 1,
+  "title": "The course notice",
+  "goal": "Understand a course notice, identify the deadline, and ask for clarification on what an expression means.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v501",
+      "target": "O aviso",
+      "pt": "The notice",
+      "example": "Saiu um aviso novo no grupo do curso.",
+      "examplePt": "A new notice was posted in the course group chat."
+    },
+    {
+      "id": "pt-en-v502",
+      "target": "Prorrogaram o prazo",
+      "pt": "The deadline was extended",
+      "example": "Prorrogaram o prazo do trabalho em grupo para sexta.",
+      "examplePt": "The deadline for the group project was extended to Friday."
+    },
+    {
+      "id": "pt-en-v503",
+      "target": "Entregar até sexta",
+      "pt": "Submit by Friday at the latest",
+      "example": "Temos que entregar até sexta, às cinco da tarde.",
+      "examplePt": "We have to submit by Friday at the latest, at five in the afternoon."
+    },
+    {
+      "id": "pt-en-v504",
+      "target": "Ficou marcada para",
+      "pt": "Scheduled for",
+      "example": "A entrega ficou marcada para quarta-feira.",
+      "examplePt": "The submission is scheduled for Wednesday."
+    },
+    {
+      "id": "pt-en-v505",
+      "target": "Não ficou claro",
+      "pt": "It wasn't clear",
+      "example": "Não ficou claro o que a professora pediu.",
+      "examplePt": "It wasn't clear what the professor asked for."
+    },
+    {
+      "id": "pt-en-v506",
+      "target": "Pode explicar melhor?",
+      "pt": "Can you explain better?",
+      "example": "Pode explicar melhor essa parte do aviso?",
+      "examplePt": "Can you explain this part of the notice better?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "O aviso",
+      "pt": "The notice",
+      "note": "«Aviso» means notice or announcement. In Brazil it's common to say «tem um aviso» or «saiu um aviso» when there's news from the course."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Prorrogaram o prazo",
+      "pt": "The deadline was extended",
+      "note": "«Prorrogar» means to extend or postpone; «prorrogaram o prazo» means they extended the deadline. «Prazo» means deadline."
+    },
+    {
+      "id": "s03",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Camila",
+          "target": "Professor Renato, boa tarde. Vi o aviso do trabalho em grupo, mas não ficou claro o prazo. Achei que era quarta-feira.",
+          "pt": "Professor Renato, good afternoon. I saw the notice about the group project, but the deadline wasn't clear. I thought it was Wednesday."
+        },
+        {
+          "speaker": "Renato",
+          "target": "Oi, Camila! Prorrogaram o prazo para sexta-feira, 15 de maio. Agora a entrega é até as cinco da tarde.",
+          "pt": "Hi, Camila! The deadline was extended to Friday, May 15. Now the submission is due by five in the afternoon at the latest."
+        },
+        {
+          "speaker": "Camila",
+          "target": "Entendi. E o trabalho continua em grupo, certo?",
+          "pt": "Got it. And the project is still a group project, right?"
+        },
+        {
+          "speaker": "Renato",
+          "target": "Isso mesmo. É em grupo, de três pessoas. A entrega final ficou marcada para sexta-feira.",
+          "pt": "That's right. It's a group project, three people. The final submission is scheduled for Friday."
+        },
+        {
+          "speaker": "Camila",
+          "target": "Ótimo! Obrigada, professor.",
+          "pt": "Great! Thanks, professor."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "type": "listen",
+      "target": "Prorrogaram o prazo do trabalho em grupo: agora a entrega é até sexta, às cinco da tarde.",
+      "prompt": "What changed according to the audio?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The history test."
+        },
+        {
+          "id": "b",
+          "text": "The deadline for the group project."
+        },
+        {
+          "id": "c",
+          "text": "The class schedule."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Listen for the word right after «prorrogaram».",
+      "explain": "«Prorrogaram o prazo» means they extended the deadline for the group project; it's not about the test or the class schedule. Common mistake: confusing «prazo» (deadline) with «prova» (exam)."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Entregar até sexta",
+      "pt": "Submit by Friday at the latest",
+      "note": "«Entregar até sexta» means submit by Friday at the latest. In English you can also say «you have until Friday to submit». With an ongoing activity, «trabalhar até as seis» means work until six."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Ficou marcada para",
+      "pt": "Scheduled for",
+      "note": "«Ficar marcado» is used for fixed dates and times: «a entrega ficou marcada para sexta» means the submission is scheduled for Friday."
+    },
+    {
+      "id": "s07",
+      "type": "choose",
+      "prompt": "Camila has a question about whether the project is individual or group. Which message asks for clarification naturally and respectfully?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Professor, você não explicou direito. O trabalho é individual?"
+        },
+        {
+          "id": "b",
+          "text": "Professor, não entendi nada. Manda de novo."
+        },
+        {
+          "id": "c",
+          "text": "Professor, boa tarde. Não ficou claro se o trabalho é individual ou em grupo. Pode explicar melhor?"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Find a message that greets, says which part wasn't clear, and asks for an explanation politely.",
+      "explain": "Option c greets, says what wasn't clear, and asks for a better explanation; the other two sound rude or accuse the professor. Common mistake: writing «não entendi nada», which sounds aggressive in a message to a professor."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "Não ficou claro",
+      "pt": "It wasn't clear",
+      "note": "«Não ficou claro» means it wasn't clear; it's used to say part of the message wasn't understood."
+    },
+    {
+      "id": "s09",
+      "type": "order",
+      "pt": "It wasn't clear what the professor asked for.",
+      "tokens": [
+        "pediu",
+        "claro",
+        "professora",
+        "Não",
+        "o",
+        "a",
+        "ficou",
+        "que"
+      ],
+      "answers": [
+        [
+          "Não",
+          "ficou",
+          "claro",
+          "o",
+          "que",
+          "a",
+          "professora",
+          "pediu"
+        ],
+        [
+          "Não",
+          "ficou",
+          "claro",
+          "o",
+          "que",
+          "pediu",
+          "a",
+          "professora"
+        ]
+      ],
+      "hint": "Start with «Não ficou claro» and use «o que» to introduce what the professor asked for.",
+      "explain": "«Não ficou claro o que a professora pediu» means it wasn't clear what the professor asked for; «o que» works like «what» in indirect questions. Common mistake: writing «que» without «o» in front."
+    },
+    {
+      "id": "s10",
+      "type": "teach",
+      "target": "Pode explicar melhor?",
+      "pt": "Can you explain better?",
+      "note": "«Pode explicar melhor?» means can you explain better?; «melhor» means better."
+    },
+    {
+      "id": "s11",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "O aviso",
+          "pt": "The notice"
+        },
+        {
+          "target": "Prorrogaram o prazo",
+          "pt": "The deadline was extended"
+        },
+        {
+          "target": "Entregar até sexta",
+          "pt": "Submit by Friday at the latest"
+        },
+        {
+          "target": "Ficou marcada para",
+          "pt": "Scheduled for"
+        },
+        {
+          "target": "Não ficou claro",
+          "pt": "It wasn't clear"
+        }
+      ],
+      "hint": "Match each expression with its meaning in English.",
+      "explain": "«O aviso» means the notice and «prorrogaram o prazo» means they extended the deadline; «não ficou claro» and «pode explicar melhor?» are used to ask for clarification."
+    },
+    {
+      "id": "s12",
+      "type": "speak",
+      "target": "Professor, não ficou claro o prazo do trabalho. Pode explicar melhor?",
+      "pt": "Professor, the deadline for the project wasn't clear. Can you explain better?",
+      "hint": "Nasalize the syllable «não» and pronounce the z in «prazo» as a soft voiced s, like the z in English «zoo».",
+      "explain": "The z in «prazo» sounds like the z in English «zoo»; «não» is pronounced with nasal air."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Setting a deadline: «até sexta»",
+      "body": "«Entregar até sexta» and «até as cinco da tarde» mark the limit. «Prorrogaram o prazo» means they extended the deadline. If something wasn't understood: «não ficou claro» and «pode explicar melhor?» ask for clarification without sounding abrupt."
+    }
+  ]
+}

@@ -1,0 +1,378 @@
+{
+  "id": "es-en-story-tres-testimonios-una-cronica",
+  "course": "es-en",
+  "level": "c1",
+  "fromUnitId": "es-en-c1-u14",
+  "title": {
+    "target": "Tres testimonios, una crónica",
+    "pt": "Three Witnesses, One Chronicle"
+  },
+  "summary": "Three witnesses give different accounts of a night of flooding, and the journalist is trying to finish the front page before midnight.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "characters": [
+    {
+      "id": "catalina",
+      "name": "Catalina",
+      "role": "Newspaper journalist, 42"
+    },
+    {
+      "id": "elvia",
+      "name": "Doña Elvia",
+      "role": "Resident of the La Playa neighborhood, 67"
+    },
+    {
+      "id": "hector",
+      "name": "Héctor",
+      "role": "River fisherman, 51"
+    },
+    {
+      "id": "maribel",
+      "name": "Maribel",
+      "role": "Civil Defense volunteer, 29"
+    }
+  ],
+  "glossary": [
+    {
+      "target": "libreta",
+      "pt": "notebook"
+    },
+    {
+      "target": "orilla",
+      "pt": "riverbank"
+    },
+    {
+      "target": "puente",
+      "pt": "bridge"
+    },
+    {
+      "target": "sirena",
+      "pt": "siren"
+    },
+    {
+      "target": "gorra",
+      "pt": "cap"
+    },
+    {
+      "target": "camioneta",
+      "pt": "pickup truck"
+    },
+    {
+      "target": "desaparecido",
+      "pt": "missing"
+    },
+    {
+      "target": "inundado",
+      "pt": "flooded"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "c01",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "Faltan pocos minutos para la medianoche y Catalina todavía no cierra la primera página.",
+          "pt": "It’s just a few minutes to midnight, and Catalina still hasn’t finished the front page."
+        },
+        {
+          "speaker": "catalina",
+          "target": "Doña Elvia, necesito ubicarla bien. ¿A qué hora pidió ayuda?",
+          "pt": "Doña Elvia, I need to establish the timeline precisely. What time did you ask for help?"
+        },
+        {
+          "speaker": "elvia",
+          "target": "A las nueve en punto. El agua ya me estaba entrando a la casa.",
+          "pt": "At exactly nine. The water was already coming into my house."
+        },
+        {
+          "speaker": "maribel",
+          "target": "En contraste con eso, el registro de la Defensa Civil marca la primera llamada a las diez.",
+          "pt": "By contrast, the Civil Defense record shows the first call at ten."
+        },
+        {
+          "speaker": "catalina",
+          "target": "Entonces hay una discrepancia de una hora entre su relato y este registro.",
+          "pt": "So there’s a one-hour discrepancy between your account and this record."
+        },
+        {
+          "speaker": "elvia",
+          "target": "Mi reloj de pared no falla. Yo marqué a las nueve.",
+          "pt": "My wall clock never fails. I called at nine."
+        },
+        {
+          "speaker": "maribel",
+          "target": "Y este número quedó en la libreta oficial. No me lo inventé.",
+          "pt": "And this number is in the official notebook. I didn’t make it up."
+        }
+      ],
+      "question": {
+        "id": "s01",
+        "type": "choose",
+        "prompt": "What does the Civil Defense record indicate in this scene?",
+        "options": [
+          {
+            "id": "a",
+            "text": "That the first call was recorded at ten"
+          },
+          {
+            "id": "b",
+            "text": "That the first call was recorded at nine"
+          },
+          {
+            "id": "c",
+            "text": "That no call was recorded that night"
+          }
+        ],
+        "answerId": "a",
+        "hint": "Read again the line where Maribel presents the record.",
+        "explain": "Maribel says, “En contraste con eso, el registro de la Defensa Civil marca la primera llamada a las diez.” “Marca” means “records” and indicates that the first call is listed in the record at ten."
+      }
+    },
+    {
+      "id": "c02",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "Catalina se vuelve hacia Héctor, que no ha soltado la gorra mojada.",
+          "pt": "Catalina turns to Héctor, who hasn’t let go of his wet cap."
+        },
+        {
+          "speaker": "catalina",
+          "target": "Héctor, usted dijo que sacó a dos niños del agua antes de oír la sirena.",
+          "pt": "Héctor, you said you pulled two children out of the water before you heard the siren."
+        },
+        {
+          "speaker": "hector",
+          "target": "Sí. Los levanté cerca del puente viejo, en la orilla, y los dejé en una camioneta.",
+          "pt": "Yes. I picked them up near the old bridge, by the riverbank, and put them in a pickup."
+        },
+        {
+          "speaker": "catalina",
+          "target": "¿Qué evidencia tenemos para ubicar ese rescate en la noche?",
+          "pt": "What evidence do we have to place that rescue on that night?"
+        },
+        {
+          "speaker": "hector",
+          "target": "Déjeme pensar... yo tenía el celular en el bolsillo.",
+          "pt": "Let me think… I had my phone in my pocket."
+        },
+        {
+          "speaker": "elvia",
+          "target": "Ay, Héctor, con el agua al cuello nadie mira el reloj.",
+          "pt": "Oh, Héctor, when the water’s up to your neck, no one’s checking the time."
+        },
+        {
+          "speaker": "hector",
+          "target": "Espere. Aquí hay un mensaje de voz que mandé esa noche.",
+          "pt": "Wait. I have a voice message I sent that night."
+        }
+      ],
+      "question": {
+        "id": "s02",
+        "type": "choose",
+        "prompt": "What does Catalina ask Héctor for to confirm his account of the rescue?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Evidence that helps place the rescue that night"
+          },
+          {
+            "id": "b",
+            "text": "The full names of the two children who were rescued"
+          },
+          {
+            "id": "c",
+            "text": "An opinion about why the river rose so quickly"
+          }
+        ],
+        "answerId": "a",
+        "hint": "Read again the question Catalina asks right after hearing Héctor.",
+        "explain": "Catalina asks, “¿Qué evidencia tenemos para ubicar ese rescate en la noche?” “Evidencia” means evidence; “ubicar” shows that she wants to place the rescue in time."
+      }
+    },
+    {
+      "id": "c03",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "Héctor sube el volumen del celular sobre la mesa.",
+          "pt": "Héctor turns up the volume on his phone on the table."
+        },
+        {
+          "speaker": "hector",
+          "target": "Lo envié a las 21:17. Escuchen.",
+          "pt": "I sent it at 9:17 p.m. Listen."
+        },
+        {
+          "speaker": "narration",
+          "target": "En la grabación se oye la lluvia y, al fondo, la voz de doña Elvia repitiendo una dirección por teléfono.",
+          "pt": "You can hear the rain in the recording and, in the background, doña Elvia’s voice repeating an address on the phone."
+        },
+        {
+          "speaker": "maribel",
+          "target": "Párela ahí. Quiero oír la grabación completa.",
+          "pt": "Stop there. I want to hear the whole recording."
+        },
+        {
+          "speaker": "catalina",
+          "target": "De una, póngala desde el principio.",
+          "pt": "Sure, start it from the beginning."
+        },
+        {
+          "speaker": "hector",
+          "target": "Son cuarenta segundos, pero ahí está todo.",
+          "pt": "It’s forty seconds long, but it’s all there."
+        }
+      ],
+      "question": {
+        "id": "s03",
+        "type": "listen",
+        "target": "Párela ahí. Quiero oír la grabación completa.",
+        "prompt": "What does Maribel ask Héctor to do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "To delete the recording before anyone hears it"
+          },
+          {
+            "id": "b",
+            "text": "To stop it and let them hear the whole recording"
+          },
+          {
+            "id": "c",
+            "text": "To send the recording to another dispatch center"
+          }
+        ],
+        "answerId": "b",
+        "hint": "Pay attention to what Maribel wants to do with the recording.",
+        "explain": "Maribel says, “Párela ahí. Quiero oír la grabación completa.” “Párela” asks him to stop it; “completa” shows she wants to hear all of it."
+      }
+    },
+    {
+      "id": "c04",
+      "lines": [
+        {
+          "speaker": "maribel",
+          "target": "Esa dirección no la atendimos nosotros. Esa noche también recibió llamadas la central de San Roque.",
+          "pt": "That’s not a call we handled. The San Roque dispatch center also received calls that night."
+        },
+        {
+          "speaker": "catalina",
+          "target": "¿San Roque? Déjeme revisar el registro.",
+          "pt": "San Roque? Let me check the record."
+        },
+        {
+          "speaker": "narration",
+          "target": "Catalina contrasta las dos libretas sobre la mesa.",
+          "pt": "Catalina compares the two notebooks on the table."
+        },
+        {
+          "speaker": "catalina",
+          "target": "Aquí está. La primera llamada quedó registrada en San Roque y la remitieron casi una hora después.",
+          "pt": "Here it is. The first call was recorded in San Roque and forwarded almost an hour later."
+        },
+        {
+          "speaker": "maribel",
+          "target": "Por eso en nuestra libreta aparece a las diez. A diferencia de San Roque, nosotros recibimos el caso ya tarde.",
+          "pt": "That’s why it appears at ten in our notebook. Unlike San Roque, we received the case later."
+        },
+        {
+          "speaker": "elvia",
+          "target": "Entonces no estaba loca.",
+          "pt": "So I wasn’t imagining things."
+        },
+        {
+          "speaker": "catalina",
+          "target": "Nadie dijo eso, doña Elvia. Y la búsqueda del vecino desaparecido sigue.",
+          "pt": "No one said that, doña Elvia. And the search for the missing neighbor is still going on."
+        }
+      ],
+      "question": {
+        "id": "s04",
+        "type": "choose",
+        "prompt": "What explains the difference between doña Elvia’s time and the Civil Defense record?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Elvia called the same dispatch center twice that night"
+          },
+          {
+            "id": "b",
+            "text": "The first call was recorded in San Roque and forwarded almost an hour later"
+          },
+          {
+            "id": "c",
+            "text": "Civil Defense wrote down the wrong time in the official notebook"
+          }
+        ],
+        "answerId": "b",
+        "hint": "Read again what Catalina discovers when she compares the records.",
+        "explain": "Catalina confirms, “La primera llamada quedó registrada en San Roque y la remitieron casi una hora después.” “Remitieron” means “forwarded,” and “casi una hora después” explains the time difference."
+      }
+    },
+    {
+      "id": "c05",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "Catalina abre el borrador y lee en voz alta las primeras líneas.",
+          "pt": "Catalina opens the draft and reads the first lines aloud."
+        },
+        {
+          "speaker": "catalina",
+          "target": "«La noche en que creció el río dejó un barrio inundado y un vecino desaparecido». Doña Elvia, ¿puedo citar esta grabación en la crónica?",
+          "pt": "“The night the river rose left a neighborhood flooded and a neighbor missing.” Doña Elvia, may I quote this recording in the article?"
+        },
+        {
+          "speaker": "elvia",
+          "target": "Sí, pero ahí dice carrera 7, número 14-20. Mi casa es la 14-02.",
+          "pt": "Yes, but it says carrera 7, number 14-20. My house is 14-02."
+        },
+        {
+          "speaker": "catalina",
+          "target": "La corrijo ahora mismo.",
+          "pt": "I’ll correct it right now."
+        },
+        {
+          "speaker": "elvia",
+          "target": "Es la tercera vez esta noche que me toca dar la dirección.",
+          "pt": "This is the third time tonight I’ve had to give the address."
+        },
+        {
+          "speaker": "hector",
+          "target": "Y con esta lluvia, ojalá sea la última.",
+          "pt": "And with this rain, let’s hope it’s the last."
+        },
+        {
+          "speaker": "catalina",
+          "target": "Queda corregida. Gracias por aguantar hasta esta hora, doña Elvia.",
+          "pt": "It’s corrected. Thank you for hanging in there this late, doña Elvia."
+        }
+      ],
+      "question": {
+        "id": "s05",
+        "type": "listen",
+        "target": "Es la tercera vez esta noche que me toca dar la dirección.",
+        "prompt": "What does Elvia comment when the address is corrected?",
+        "options": [
+          {
+            "id": "a",
+            "text": "That she’d rather not give the address in the article"
+          },
+          {
+            "id": "b",
+            "text": "That she has already had to give the address other times that night"
+          },
+          {
+            "id": "c",
+            "text": "That she doesn’t remember her own house number"
+          }
+        ],
+        "answerId": "b",
+        "hint": "Listen to how Elvia sums up what just happened again.",
+        "explain": "Elvia says, “Es la tercera vez esta noche que me toca dar la dirección.” “Tercera vez” shows she has already had to repeat the address earlier that night."
+      }
+    }
+  ]
+}

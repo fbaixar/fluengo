@@ -1,0 +1,189 @@
+{
+  "id": "es-en-story-el-archivo",
+  "course": "es-en",
+  "level": "a1",
+  "fromUnitId": "es-en-a1-u03",
+  "title": {
+    "target": "El archivo",
+    "pt": "The File"
+  },
+  "summary": "In Bucaramanga, Nidia and Omar are getting ready for a meeting. A surprise arrives ahead of schedule.",
+  "minutes": 2,
+  "review": "ai-reviewed",
+  "characters": [
+    {
+      "id": "nidia",
+      "name": "Nidia",
+      "role": "Co-owner of a workshop in Bucaramanga, age 46"
+    },
+    {
+      "id": "omar",
+      "name": "Omar",
+      "role": "Nidia’s business partner, from San Gil"
+    }
+  ],
+  "glossary": [
+    {
+      "target": "presupuesto",
+      "pt": "estimate"
+    },
+    {
+      "target": "abrir",
+      "pt": "to open"
+    },
+    {
+      "target": "dice",
+      "pt": "says"
+    },
+    {
+      "target": "cumpleaños",
+      "pt": "birthday"
+    },
+    {
+      "target": "sorpresa",
+      "pt": "surprise"
+    },
+    {
+      "target": "el otro",
+      "pt": "the other one"
+    },
+    {
+      "target": "torta",
+      "pt": "cake"
+    },
+    {
+      "target": "no diga nada",
+      "pt": "don’t tell anyone"
+    },
+    {
+      "target": "ensayo",
+      "pt": "rehearsal"
+    },
+    {
+      "target": "cara de sorpresa",
+      "pt": "surprised expression"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "c01",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "Son las siete. Nidia trabaja desde casa en Bucaramanga.",
+          "pt": "It’s seven in the morning. Nidia is working from home in Bucaramanga."
+        },
+        {
+          "speaker": "nidia",
+          "target": "Omar, ¿ya está en el taller?",
+          "pt": "Omar, are you at the workshop already?"
+        },
+        {
+          "speaker": "omar",
+          "target": "Sí. La reunión es a las siete y media.",
+          "pt": "Yes. The meeting is at seven thirty."
+        },
+        {
+          "speaker": "nidia",
+          "target": "Envío el presupuesto. ¿Puede abrir el archivo?",
+          "pt": "I’ll send you the estimate. Can you open the file?"
+        },
+        {
+          "speaker": "omar",
+          "target": "Sí, pero aquí dice «Cumpleaños sorpresa de Omar».",
+          "pt": "I can, but it says “Omar’s surprise birthday.”"
+        }
+      ],
+      "question": {
+        "id": "s01",
+        "type": "choose",
+        "prompt": "What did Nidia want to show Omar, and what did he open?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The party plan, but he opened the estimate"
+          },
+          {
+            "id": "b",
+            "text": "The estimate, but he opened the party plan"
+          },
+          {
+            "id": "c",
+            "text": "The estimate, but he opened the meeting agenda"
+          }
+        ],
+        "answerId": "b",
+        "hint": "Compare what Nidia says she’s sending with the title Omar reads.",
+        "explain": "Nidia says she’s sending the estimate. Omar reads about his own surprise party."
+      }
+    },
+    {
+      "id": "c02",
+      "lines": [
+        {
+          "speaker": "nidia",
+          "target": "¡Ay, no! El otro archivo es el presupuesto.",
+          "pt": "Oh no! The estimate is the other file."
+        },
+        {
+          "speaker": "omar",
+          "target": "¿Y la torta?",
+          "pt": "And the cake?"
+        },
+        {
+          "speaker": "nidia",
+          "target": "La torta llega a las dos.",
+          "pt": "The cake arrives at two."
+        },
+        {
+          "speaker": "nidia",
+          "target": "Por favor, no diga nada.",
+          "pt": "Please don’t tell anyone."
+        },
+        {
+          "speaker": "omar",
+          "target": "Claro. A las siete y media, reunión.",
+          "pt": "Sure. Meeting at seven thirty."
+        },
+        {
+          "speaker": "omar",
+          "target": "Y a la una y media, ensayo.",
+          "pt": "And rehearsal at one thirty."
+        },
+        {
+          "speaker": "nidia",
+          "target": "¿Ensayo?",
+          "pt": "Rehearsal?"
+        },
+        {
+          "speaker": "omar",
+          "target": "Sí, de mi cara de sorpresa.",
+          "pt": "Yes, for my surprised expression."
+        }
+      ],
+      "question": {
+        "id": "s02",
+        "type": "listen",
+        "target": "La torta llega a las dos.",
+        "prompt": "How much time will Omar have to rehearse before the delivery?",
+        "options": [
+          {
+            "id": "a",
+            "text": "One hour"
+          },
+          {
+            "id": "b",
+            "text": "Ten minutes"
+          },
+          {
+            "id": "c",
+            "text": "Half an hour"
+          }
+        ],
+        "answerId": "c",
+        "hint": "Compare the time you heard with the rehearsal time.",
+        "explain": "The rehearsal is at one thirty, and the cake arrives at two."
+      }
+    }
+  ]
+}

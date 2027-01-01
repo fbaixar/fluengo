@@ -1,0 +1,218 @@
+{
+  "id": "pt-en-story-a-consulta-e-amanha",
+  "course": "pt-en",
+  "level": "pre-a1",
+  "fromUnitId": "pt-en-pre-a1-u04",
+  "title": {
+    "target": "A consulta é amanhã",
+    "pt": "The Appointment Is Tomorrow"
+  },
+  "summary": "Carla arrives at the clinic, but her appointment is the next day; she apologizes and has to come back.",
+  "minutes": 3,
+  "review": "ai-reviewed",
+  "characters": [
+    {
+      "id": "carla",
+      "name": "Carla",
+      "role": "Clinic patient"
+    },
+    {
+      "id": "bia",
+      "name": "Bia",
+      "role": "Clinic receptionist"
+    }
+  ],
+  "glossary": [
+    {
+      "target": "chega",
+      "pt": "arrives"
+    },
+    {
+      "target": "hoje",
+      "pt": "today"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "c01",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "Carla chega à clínica.",
+          "pt": "Carla arrives at the clinic."
+        },
+        {
+          "speaker": "carla",
+          "target": "Bom dia! A consulta é hoje?",
+          "pt": "Good morning! Is the appointment today?"
+        },
+        {
+          "speaker": "bia",
+          "target": "Bom dia! A consulta é às três?",
+          "pt": "Good morning! Is the appointment at three?"
+        },
+        {
+          "speaker": "carla",
+          "target": "Não, é às quatro e meia.",
+          "pt": "No, it’s at four thirty."
+        },
+        {
+          "speaker": "bia",
+          "target": "A consulta é na quarta-feira?",
+          "pt": "Is the appointment on Wednesday?"
+        },
+        {
+          "speaker": "carla",
+          "target": "É na quinta-feira, às quatro e meia.",
+          "pt": "It’s on Thursday at four thirty."
+        },
+        {
+          "speaker": "bia",
+          "target": "Hoje é quarta-feira!",
+          "pt": "Today is Wednesday!"
+        },
+        {
+          "speaker": "carla",
+          "target": "Hoje é quarta-feira? Não!",
+          "pt": "Is today Wednesday? No!"
+        }
+      ],
+      "question": {
+        "id": "s01",
+        "type": "choose",
+        "prompt": "When is Carla’s appointment?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Thursday at four thirty."
+          },
+          {
+            "id": "b",
+            "text": "Wednesday at four thirty."
+          },
+          {
+            "id": "c",
+            "text": "Thursday at three."
+          }
+        ],
+        "answerId": "a",
+        "hint": "Listen for the day and time Carla says.",
+        "explain": "Carla says «É na quinta-feira, às quatro e meia»: the appointment is Thursday at four thirty."
+      }
+    },
+    {
+      "id": "c02",
+      "lines": [
+        {
+          "speaker": "bia",
+          "target": "A consulta é amanhã, na quinta-feira, às quatro e meia.",
+          "pt": "The appointment is tomorrow, Thursday, at four thirty."
+        },
+        {
+          "speaker": "carla",
+          "target": "Amanhã? Desculpa! Até amanhã!",
+          "pt": "Tomorrow? Sorry! See you tomorrow!"
+        },
+        {
+          "speaker": "bia",
+          "target": "Tudo bem. Até amanhã!",
+          "pt": "That’s okay. See you tomorrow!"
+        },
+        {
+          "speaker": "carla",
+          "target": "Tchau!",
+          "pt": "Bye!"
+        }
+      ],
+      "question": {
+        "id": "s02",
+        "type": "choose",
+        "prompt": "What does Carla do when she understands the mix-up?",
+        "options": [
+          {
+            "id": "a",
+            "text": "She stays at the clinic."
+          },
+          {
+            "id": "b",
+            "text": "She apologizes and says goodbye."
+          },
+          {
+            "id": "c",
+            "text": "She reschedules the appointment for Wednesday."
+          }
+        ],
+        "answerId": "b",
+        "hint": "Pay attention to what Carla says after «Desculpa».",
+        "explain": "Carla says «Desculpa! Até amanhã!»: she apologizes and says goodbye; the appointment is the next day."
+      }
+    },
+    {
+      "id": "c03",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "Na quinta-feira, Carla chega à clínica.",
+          "pt": "On Thursday, Carla arrives at the clinic."
+        },
+        {
+          "speaker": "carla",
+          "target": "Bom dia! Desculpa, estou atrasada.",
+          "pt": "Good morning! Sorry, I’m late."
+        },
+        {
+          "speaker": "bia",
+          "target": "Bom dia! Que horas são?",
+          "pt": "Good morning! What time is it?"
+        },
+        {
+          "speaker": "carla",
+          "target": "São quatro e meia.",
+          "pt": "It’s four thirty."
+        },
+        {
+          "speaker": "bia",
+          "target": "A consulta é às quatro e meia em ponto.",
+          "pt": "The appointment is exactly at four thirty."
+        },
+        {
+          "speaker": "bia",
+          "target": "Você não está atrasada!",
+          "pt": "You’re not late!"
+        },
+        {
+          "speaker": "carla",
+          "target": "Não estou atrasada? Obrigada!",
+          "pt": "I’m not late? Thank you!"
+        },
+        {
+          "speaker": "bia",
+          "target": "De nada!",
+          "pt": "You’re welcome!"
+        }
+      ],
+      "question": {
+        "id": "s03",
+        "type": "choose",
+        "prompt": "Why isn’t Carla late after all?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Because the appointment was at five."
+          },
+          {
+            "id": "b",
+            "text": "Because the appointment is on Wednesday."
+          },
+          {
+            "id": "c",
+            "text": "Because she arrives exactly at four thirty."
+          }
+        ],
+        "answerId": "c",
+        "hint": "Pay attention to the time Carla says.",
+        "explain": "Carla says «São quatro e meia» and Bia replies that the appointment is «às quatro e meia em ponto»."
+      }
+    }
+  ]
+}

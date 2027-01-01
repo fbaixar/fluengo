@@ -1,0 +1,261 @@
+{
+  "id": "pt-en-a1-u10-l03",
+  "unitId": "pt-en-a1-u10",
+  "order": 3,
+  "title": "Reply to an invitation",
+  "goal": "Reply to an invitation, accept or apologize, and confirm the details.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v292",
+      "target": "Adoraria",
+      "pt": "I'd love to",
+      "example": "Adoraria ir ao cinema com você.",
+      "examplePt": "I'd love to go to the movies with you."
+    },
+    {
+      "id": "pt-en-v293",
+      "target": "Mas não vou poder",
+      "pt": "But I won't be able to",
+      "example": "Adoraria ir, mas não vou poder.",
+      "examplePt": "I'd love to go, but I won't be able to."
+    },
+    {
+      "id": "pt-en-v294",
+      "target": "Posso levar alguém?",
+      "pt": "Can I bring someone?",
+      "example": "Posso levar alguém ao parque?",
+      "examplePt": "Can I bring someone to the park?"
+    },
+    {
+      "id": "pt-en-v295",
+      "target": "Fico feliz",
+      "pt": "I'm glad",
+      "example": "Fico feliz que você vá!",
+      "examplePt": "I'm glad you're coming!"
+    },
+    {
+      "id": "pt-en-v296",
+      "target": "Conta comigo",
+      "pt": "Count on me",
+      "example": "Pode contar comigo!",
+      "examplePt": "You can count on me!"
+    },
+    {
+      "id": "pt-en-v297",
+      "target": "Vou confirmar até quinta",
+      "pt": "I'll confirm by Thursday at the latest",
+      "example": "Vou confirmar até quinta, pode ser?",
+      "examplePt": "I'll confirm by Thursday at the latest, is that okay?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Adoraria",
+      "pt": "I'd love to",
+      "note": "«Adoraria» means \"I'd love to\"; it softens the response, whether you're accepting or giving bad news."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Mas não vou poder",
+      "pt": "But I won't be able to",
+      "note": "«Mas» means \"but\"; «mas não vou poder» announces that you won't be able to come."
+    },
+    {
+      "id": "s03",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Lívia",
+          "target": "Oi, Mateo! Você recebeu o meu convite?",
+          "pt": "Hi, Mateo! Did you get my invitation?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Recebi, sim! Adoraria ir. Conta comigo!",
+          "pt": "Yes, I got it! I'd love to go. Count on me!"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Que bom! Fico feliz. Você pode trazer alguém?",
+          "pt": "That's great! I'm glad. Can you bring someone?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Posso levar minha irmã? Ela adora parques.",
+          "pt": "Can I bring my sister? She loves parks."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Claro! Me confirma até quinta, pode ser?",
+          "pt": "Of course! Confirm by Thursday at the latest, is that okay?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Pode ser. Vou confirmar até quinta. Até lá!",
+          "pt": "Sounds good. I'll confirm by Thursday at the latest. Talk to you then!"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "type": "listen",
+      "target": "Adoraria ir ao seu aniversário, mas não vou poder. Sinto muito.",
+      "prompt": "What kind of reply is it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Accepts enthusiastically."
+        },
+        {
+          "id": "b",
+          "text": "Declines politely."
+        },
+        {
+          "id": "c",
+          "text": "Asks to change the time."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Listen for the phrase that comes after «mas».",
+      "explain": "«Mas não vou poder» shows that you won't be able to come; «adoraria» softens the refusal, and «sinto muito» makes it polite."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Posso levar alguém?",
+      "pt": "Can I bring someone?",
+      "note": "«Levar» means \"to bring\"; «alguém» means \"someone\"."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Fico feliz",
+      "pt": "I'm glad",
+      "note": "«Fico feliz» means \"I'm glad\"; it's used when you hear good news."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "Conta comigo",
+      "pt": "Count on me",
+      "note": "«Conta comigo» means \"count on me\"; it confirms that the other person can count on you."
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "You got an invitation, and you want to accept and confirm you'll be there. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mas não vou poder. Sinto muito."
+        },
+        {
+          "id": "b",
+          "text": "Fica para a próxima."
+        },
+        {
+          "id": "c",
+          "text": "Adoraria ir! Conta comigo!"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Accepts enthusiastically and confirms you can come.",
+      "explain": "«Adoraria ir! Conta comigo!» accepts and confirms you'll be there; the other options decline or postpone the plans."
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "Vou confirmar até quinta",
+      "pt": "I'll confirm by Thursday at the latest",
+      "note": "«Até quinta», as a deadline, means \"by Thursday at the latest\"; it's used to set a deadline for confirming."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "I'd love to go. Can I bring someone?",
+      "tokens": [
+        "alguém",
+        "Adoraria",
+        "levar",
+        "ir",
+        "Posso"
+      ],
+      "answers": [
+        [
+          "Adoraria",
+          "ir",
+          "Posso",
+          "levar",
+          "alguém"
+        ]
+      ],
+      "hint": "Start with «Adoraria ir» and end by asking whether you can bring someone.",
+      "explain": "«Adoraria ir. Posso levar alguém?» means \"I'd love to go. Can I bring someone?\"; «adoraria» softens the reply."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "Write in Portuguese: «I'd love to go, but I won't be able to».",
+      "accepted": [
+        "Adoraria ir, mas não vou poder.",
+        "Eu adoraria ir, mas não vou poder.",
+        "Adoraria ir, mas não vou poder ir.",
+        "Eu adoraria ir, mas não vou poder ir.",
+        "Adoraria ir, mas não poderei.",
+        "Eu adoraria ir, mas não poderei.",
+        "Adoraria ir, mas não poderei ir.",
+        "Eu adoraria ir, mas não poderei ir."
+      ],
+      "hint": "Use «adoraria ir» + «mas não vou poder».",
+      "explain": "«Adoraria ir, mas não vou poder» means \"I'd love to go, but I won't be able to\"; «mas» means \"but\"."
+    },
+    {
+      "id": "s12",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Adoraria",
+          "pt": "I'd love to"
+        },
+        {
+          "target": "Mas não vou poder",
+          "pt": "But I won't be able to"
+        },
+        {
+          "target": "Posso levar alguém?",
+          "pt": "Can I bring someone?"
+        },
+        {
+          "target": "Fico feliz",
+          "pt": "I'm glad"
+        },
+        {
+          "target": "Conta comigo",
+          "pt": "Count on me"
+        }
+      ],
+      "hint": "Match each expression with its meaning.",
+      "explain": "«Adoraria» means \"I'd love to\" and «conta comigo» means \"count on me\"; use them to accept or soften a reply."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Inviting and replying by message in Brazil",
+      "body": "In messages, it's common to reply «adoraria ir!», «conta comigo!» or «mas não vou poder, sinto muito». «Me avisa» asks to be kept informed, and «me confirma até quinta» asks for confirmation; «até quinta», as a deadline, means \"by Thursday at the latest\"."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Adoraria ir ao seu aniversário. Posso levar alguém? Conta comigo!",
+      "pt": "I'd love to go to your birthday party. Can I bring someone? Count on me!",
+      "hint": "Make the final a's in «adoraria» and «conta» short and relaxed; the nasal sound in «alguém» comes at the end.",
+      "explain": "The final a's in «adoraria» and «conta» are short and relaxed; in «alguém», the nasal vowel is the final diphthong «ém», pronounced with a nasal sound."
+    }
+  ]
+}

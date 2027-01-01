@@ -1,0 +1,326 @@
+{
+  "id": "pt-en-story-o-encontro-que-nao-terminou",
+  "course": "pt-en",
+  "level": "a2",
+  "fromUnitId": "pt-en-a2-u01",
+  "title": {
+    "target": "O encontro que não terminou",
+    "pt": "The Meeting That Wouldn't End"
+  },
+  "summary": "Iara needs to return a book to Tadeu before traveling, but their schedules don't line up.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "characters": [
+    {
+      "id": "tadeu",
+      "name": "Tadeu",
+      "role": "Iara's friend"
+    },
+    {
+      "id": "iara",
+      "name": "Iara",
+      "role": "Tadeu's friend"
+    },
+    {
+      "id": "cecilia",
+      "name": "Cecília",
+      "role": "Clinic receptionist"
+    }
+  ],
+  "glossary": [
+    {
+      "target": "devolver",
+      "pt": "to return"
+    },
+    {
+      "target": "mochila",
+      "pt": "the backpack"
+    },
+    {
+      "target": "atrasou",
+      "pt": "was delayed"
+    },
+    {
+      "target": "correndo",
+      "pt": "running"
+    },
+    {
+      "target": "desliga",
+      "pt": "hangs up"
+    },
+    {
+      "target": "sala de espera",
+      "pt": "the waiting room"
+    },
+    {
+      "target": "voo",
+      "pt": "the flight"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "c01",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "Iara liga para Tadeu com um livro na mochila.",
+          "pt": "Iara calls Tadeu with a book in her backpack."
+        },
+        {
+          "speaker": "iara",
+          "target": "Tadeu, vou viajar amanhã. Posso te devolver esse livro hoje?",
+          "pt": "Tadeu, I'm traveling tomorrow. Can I return that book to you today?"
+        },
+        {
+          "speaker": "tadeu",
+          "target": "Boa! Pode ser na porta da biblioteca?",
+          "pt": "Great! Should we meet at the library entrance?"
+        },
+        {
+          "speaker": "iara",
+          "target": "Pode. Às cinco? Antes das cinco eu não consigo.",
+          "pt": "Sure. At five? I can't make it before five."
+        },
+        {
+          "speaker": "tadeu",
+          "target": "Às cinco dá. Só que às seis eu tenho consulta na clínica.",
+          "pt": "Five works for me. I just have an appointment at the clinic at six."
+        },
+        {
+          "speaker": "iara",
+          "target": "Então é rapidinho. Me avisa até as quatro se você pode ir.",
+          "pt": "Then it'll be quick. Let me know before four if you can make it."
+        },
+        {
+          "speaker": "tadeu",
+          "target": "Pode deixar, eu vou.",
+          "pt": "Sure, I'll be there."
+        }
+      ],
+      "question": {
+        "id": "s01",
+        "type": "choose",
+        "prompt": "Why does Iara want to meet Tadeu today?",
+        "options": [
+          {
+            "id": "a",
+            "text": "To return a book before traveling."
+          },
+          {
+            "id": "b",
+            "text": "To ask him for help with a meeting."
+          },
+          {
+            "id": "c",
+            "text": "To change the time of an appointment."
+          }
+        ],
+        "answerId": "a",
+        "hint": "Look at the reason Iara gives at the start of the call.",
+        "explain": "Iara says «Tadeu, vou viajar amanhã. Posso te devolver esse livro hoje?»: she wants to return the book before traveling."
+      }
+    },
+    {
+      "id": "c02",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "Mais tarde, Tadeu já está saindo quando o celular vibra.",
+          "pt": "Later, Tadeu is already heading out when his phone buzzes."
+        },
+        {
+          "speaker": "iara",
+          "target": "Tadeu, minha reunião atrasou. Posso te encontrar só às cinco e meia?",
+          "pt": "Tadeu, my meeting ran late. Can we meet at five thirty? I can't make it any earlier."
+        },
+        {
+          "speaker": "tadeu",
+          "target": "Cinco e meia... e minha consulta é às seis. Não dá para correr até a clínica.",
+          "pt": "Five thirty... and my appointment is at six. I won't have time to run to the clinic."
+        },
+        {
+          "speaker": "iara",
+          "target": "Desculpa, foi de última hora.",
+          "pt": "Sorry, it came up at the last minute."
+        },
+        {
+          "speaker": "tadeu",
+          "target": "Sem problema. Vou remarcar a consulta e te encontro na biblioteca.",
+          "pt": "No problem. I'll reschedule the appointment and meet you at the library."
+        },
+        {
+          "speaker": "iara",
+          "target": "Sério? Obrigada!",
+          "pt": "Really? Thanks!"
+        }
+      ],
+      "question": {
+        "id": "s02",
+        "type": "choose",
+        "prompt": "Why does Tadeu decide to reschedule the appointment?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Because the library closes very early today."
+          },
+          {
+            "id": "b",
+            "text": "Because he won't have time to get to the clinic."
+          },
+          {
+            "id": "c",
+            "text": "Because he doesn't want to go to that clinic anymore."
+          }
+        ],
+        "answerId": "b",
+        "hint": "Look at what Tadeu works out after hearing Iara's new time.",
+        "explain": "Tadeu says «Cinco e meia... e minha consulta é às seis. Não dá para correr até a clínica.»: he won't have time to get to the clinic, so he decides to reschedule the appointment."
+      }
+    },
+    {
+      "id": "c03",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "Tadeu liga para a clínica.",
+          "pt": "Tadeu calls the clinic."
+        },
+        {
+          "speaker": "tadeu",
+          "target": "Oi, Cecília! Surgiu um imprevisto. Posso remarcar minha consulta de hoje?",
+          "pt": "Hi, Cecília! Something came up. Can I reschedule my appointment for today?"
+        },
+        {
+          "speaker": "cecilia",
+          "target": "Pode, sim. Só consigo amanhã às dez.",
+          "pt": "Of course. I only have tomorrow at ten available."
+        },
+        {
+          "speaker": "tadeu",
+          "target": "Amanhã às dez está ótimo. Pode marcar.",
+          "pt": "Tomorrow at ten works perfectly for me. Book it."
+        },
+        {
+          "speaker": "cecilia",
+          "target": "Fechado. Até amanhã, Tadeu.",
+          "pt": "All set. See you tomorrow, Tadeu."
+        },
+        {
+          "speaker": "narration",
+          "target": "Tadeu desliga e sai correndo para a biblioteca.",
+          "pt": "Tadeu hangs up and runs to the library."
+        }
+      ],
+      "question": {
+        "id": "s03",
+        "type": "listen",
+        "target": "Pode, sim. Só consigo amanhã às dez.",
+        "prompt": "What time does Cecília offer Tadeu?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Tomorrow at ten."
+          },
+          {
+            "id": "b",
+            "text": "Today at six."
+          },
+          {
+            "id": "c",
+            "text": "Tomorrow at five."
+          }
+        ],
+        "answerId": "a",
+        "hint": "Listen for the only time Cecília offers.",
+        "explain": "Cecília says «Pode, sim. Só consigo amanhã às dez.»: she can only schedule the appointment for tomorrow at ten."
+      }
+    },
+    {
+      "id": "c04",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "Na porta da biblioteca, o celular de Tadeu vibra.",
+          "pt": "At the library entrance, Tadeu's phone buzzes."
+        },
+        {
+          "speaker": "iara",
+          "target": "Tadeu, desculpa! A reunião não acabou. Só consigo te entregar o livro amanhã às dez.",
+          "pt": "Tadeu, I'm sorry! The meeting isn't over yet. I can only give you the book tomorrow at ten."
+        },
+        {
+          "speaker": "tadeu",
+          "target": "Amanhã às dez não dá. Eu acabei de remarcar a consulta para esse horário.",
+          "pt": "Tomorrow at ten doesn't work for me. I just rescheduled my appointment for that time."
+        },
+        {
+          "speaker": "iara",
+          "target": "E se você remarcar de novo?",
+          "pt": "What if you reschedule it again?"
+        },
+        {
+          "speaker": "tadeu",
+          "target": "De novo, não. Te mando o endereço da clínica e você me entrega o livro lá.",
+          "pt": "Not again. I'll send you the clinic's address, and you can give me the book there."
+        },
+        {
+          "speaker": "iara",
+          "target": "Na clínica? Tá bom... me manda.",
+          "pt": "At the clinic? Okay... send it to me."
+        }
+      ],
+      "question": {
+        "id": "s04",
+        "type": "choose",
+        "prompt": "Why doesn't Tadeu accept the new time?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Because Iara's meeting still isn't over."
+          },
+          {
+            "id": "b",
+            "text": "Because he already has an appointment at that same time."
+          },
+          {
+            "id": "c",
+            "text": "Because the library has already closed for the night."
+          }
+        ],
+        "answerId": "b",
+        "hint": "Look at the problem Tadeu has with tomorrow's time.",
+        "explain": "Tadeu says «Amanhã às dez não dá. Eu acabei de remarcar a consulta para esse horário.»: the problem is that his appointment conflicts with the time, not that Iara's meeting is still going on."
+      }
+    },
+    {
+      "id": "c05",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "No dia seguinte, Iara chega à sala de espera da clínica com o livro na mão.",
+          "pt": "The next day, Iara arrives in the clinic waiting room with the book in her hand."
+        },
+        {
+          "speaker": "iara",
+          "target": "Tadeu! Consegui. Toma o livro antes que eu perca o voo.",
+          "pt": "Tadeu! I made it. Here's the book before I miss my flight."
+        },
+        {
+          "speaker": "tadeu",
+          "target": "Valeu! Chegou bem na hora.",
+          "pt": "Thanks! You made it just in time."
+        },
+        {
+          "speaker": "narration",
+          "target": "Cecília aparece na porta.",
+          "pt": "Cecília appears in the doorway."
+        },
+        {
+          "speaker": "cecilia",
+          "target": "Tadeu? A médica pediu para remarcar.",
+          "pt": "Tadeu? The doctor asked to reschedule your appointment."
+        }
+      ]
+    }
+  ]
+}

@@ -11,6 +11,8 @@ const fallback: Record<CourseId, CourseLanguageData> = {
   'es-CO': { from: 'pt-BR', locale: 'es-CO' },
   'en-es': { from: 'es-CO', locale: 'en-US' },
   'pt-BR': { from: 'es-CO', locale: 'pt-BR' },
+  'es-en': { from: 'en-US', locale: 'es-CO' },
+  'pt-en': { from: 'en-US', locale: 'pt-BR' },
 };
 
 export function courseMeta(course: CourseLike): CourseLanguageData {
@@ -60,7 +62,9 @@ export function targetLanguageName(course: CourseLike): string {
 }
 
 export function audienceLanguageName(course: CourseLike): string {
-  return courseAudience(course) === 'pt-BR' ? copy().portugues : copy().espanholIdioma;
+  const audience = courseAudience(course);
+  if (audience === 'en-US') return copy().ingles;
+  return audience === 'pt-BR' ? copy().portugues : copy().espanholIdioma;
 }
 
 /** Ordem de vozes do aparelho para o idioma-alvo do curso. */

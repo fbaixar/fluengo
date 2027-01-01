@@ -1,0 +1,262 @@
+{
+  "id": "pt-en-a2-u04-l01",
+  "unitId": "pt-en-a2-u04",
+  "order": 1,
+  "title": "The shirt arrived with a defect",
+  "goal": "Explain a product's defect, understand which documents the store asks for, and request an exchange.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v361",
+      "target": "Defeito",
+      "pt": "Defect",
+      "example": "A camisa veio com um defeito na manga.",
+      "examplePt": "The shirt came with a defect on the sleeve."
+    },
+    {
+      "id": "pt-en-v362",
+      "target": "A troca",
+      "pt": "Exchange (of a product)",
+      "example": "Quero pedir a troca da camisa.",
+      "examplePt": "I want to request an exchange for the shirt."
+    },
+    {
+      "id": "pt-en-v363",
+      "target": "O comprovante",
+      "pt": "Proof of purchase",
+      "example": "O comprovante está no meu e-mail.",
+      "examplePt": "The proof of purchase is in my email."
+    },
+    {
+      "id": "pt-en-v364",
+      "target": "A nota fiscal",
+      "pt": "Invoice",
+      "example": "Preciso da nota fiscal para fazer a troca.",
+      "examplePt": "I need the invoice to make the exchange."
+    },
+    {
+      "id": "pt-en-v365",
+      "target": "A manga está rasgada",
+      "pt": "The sleeve is torn",
+      "example": "A manga da camisa está rasgada.",
+      "examplePt": "The sleeve of the shirt is torn."
+    },
+    {
+      "id": "pt-en-v366",
+      "target": "Veio errado",
+      "pt": "The wrong item arrived",
+      "example": "O tamanho veio errado.",
+      "examplePt": "The wrong size arrived."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Defeito",
+      "pt": "Defect",
+      "note": "«Defeito» means defect; «com defeito» means with a defect. «Defeituoso» means defective."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "A manga está rasgada",
+      "pt": "The sleeve is torn",
+      "note": "«Manga» means sleeve (of a garment); «rasgada» means torn and agrees with «manga»: «a manga está rasgada»."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "Veio errado",
+      "pt": "The wrong item arrived",
+      "note": "«Veio» is the past tense of «vir» (to come); it's often used with «errado» for something that arrived incorrect: «o tamanho veio errado», «a camisa veio errada»."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "A troca",
+      "pt": "Exchange (of a product)",
+      "note": "«Troca» means exchange or swap of a product; «trocar por» means to exchange for. «Pedir a troca» means to request the exchange."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "O comprovante",
+      "pt": "Proof of purchase",
+      "note": "«Comprovante» means proof of purchase or receipt; it's used to prove a purchase or payment."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "A nota fiscal",
+      "pt": "Invoice",
+      "note": "In Brazil, «nota fiscal» is the official invoice. For online purchases, it usually arrives by email as a «nota fiscal eletrônica»."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Returning or exchanging in Brazil",
+      "body": "When a product arrives defective, keep the «nota fiscal» and the «comprovante». The store usually asks for a photo of the «defeito» and may offer a «troca» for another product or a «devolução» (refund)."
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "A camisa chegou com um defeito: a manga está rasgada. Você pode me mandar uma foto e o comprovante?",
+      "prompt": "What problem does the shirt have?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The wrong size arrived."
+        },
+        {
+          "id": "b",
+          "text": "She doesn't like the color."
+        },
+        {
+          "id": "c",
+          "text": "The sleeve is torn."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Listen to what is said after the word «defeito».",
+      "explain": "«A manga está rasgada» describes the defect: the sleeve is torn. The size and the color are not mentioned in this message."
+    },
+    {
+      "id": "s09",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Bruno",
+          "target": "Loja Vestir Bem, bom dia! Aqui é o Bruno.",
+          "pt": "Loja Vestir Bem, good morning! This is Bruno."
+        },
+        {
+          "speaker": "Cláudia",
+          "target": "Bom dia! Comprei uma camisa azul no site de vocês e ela chegou com um defeito: a manga está rasgada.",
+          "pt": "Good morning! I bought a blue shirt on your website, and it arrived with a defect: the sleeve is torn."
+        },
+        {
+          "speaker": "Bruno",
+          "target": "Poxa, que chato! Você tem o número do pedido e o comprovante?",
+          "pt": "Oh no, that's too bad! Do you have the order number and the proof of purchase?"
+        },
+        {
+          "speaker": "Cláudia",
+          "target": "Tenho o comprovante no e-mail. A nota fiscal também veio junto?",
+          "pt": "I have the proof of purchase in my email. Did the invoice come with it too?"
+        },
+        {
+          "speaker": "Bruno",
+          "target": "Se você comprou no site, a nota fiscal eletrônica está no seu e-mail. Pode me mandar uma foto da manga?",
+          "pt": "If you bought it on the website, the electronic invoice is in your email. Can you send me a photo of the sleeve?"
+        },
+        {
+          "speaker": "Cláudia",
+          "target": "Claro, já envio. E como funciona a troca?",
+          "pt": "Sure, I'll send it right away. And how does the exchange work?"
+        },
+        {
+          "speaker": "Bruno",
+          "target": "Você pode escolher: trocar por outra camisa azul ou receber o dinheiro de volta. A troca é gratuita e a gente busca o produto na sua casa.",
+          "pt": "You can choose: exchange it for another blue shirt or get your money back. The exchange is free, and we pick up the product from your home."
+        },
+        {
+          "speaker": "Cláudia",
+          "target": "Prefiro trocar pela mesma camisa, tamanho M. Pode ser?",
+          "pt": "I'd prefer to exchange it for the same shirt, size M. Is that possible?"
+        },
+        {
+          "speaker": "Bruno",
+          "target": "Pode, sim. Vou abrir o pedido de troca. Você recebe um código por e-mail e o motoboy busca a camisa em até três dias úteis.",
+          "pt": "Yes, that's possible. I'll open the exchange request. You'll receive a code by email, and the courier will pick up the shirt within a maximum of three business days."
+        },
+        {
+          "speaker": "Cláudia",
+          "target": "Ótimo! Obrigada, Bruno.",
+          "pt": "Great! Thanks, Bruno."
+        },
+        {
+          "speaker": "Bruno",
+          "target": "De nada! Qualquer coisa, é só responder o e-mail.",
+          "pt": "You're welcome! If you need anything, just reply to the email."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "What documents does Bruno ask for to open the exchange?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only the photo of the sleeve."
+        },
+        {
+          "id": "b",
+          "text": "The photo of the sleeve, the order number, and the proof of purchase."
+        },
+        {
+          "id": "c",
+          "text": "Only the order number."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Go back over everything Bruno asks for during the call.",
+      "explain": "Bruno asks for the order number and the proof of purchase at the start, and a photo of the sleeve afterward; the electronic invoice is already in Cláudia's email."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "The shirt arrived with a defect on the sleeve.",
+      "tokens": [
+        "um",
+        "A",
+        "na",
+        "chegou",
+        "defeito",
+        "camisa",
+        "com",
+        "manga"
+      ],
+      "answers": [
+        [
+          "A",
+          "camisa",
+          "chegou",
+          "com",
+          "um",
+          "defeito",
+          "na",
+          "manga"
+        ]
+      ],
+      "hint": "Start with the subject and use the preposition that means «with» to describe the problem.",
+      "explain": "«Chegou com um defeito na manga» means arrived with a defect on the sleeve; in Portuguese, «na» combines «em + a» before «manga»."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Write in Portuguese: «I want to request an exchange for the shirt».",
+      "accepted": [
+        "Quero pedir a troca da camisa.",
+        "Eu quero pedir a troca da camisa.",
+        "Quero trocar a camisa.",
+        "Eu quero trocar a camisa.",
+        "Quero solicitar a troca da camisa.",
+        "Eu quero solicitar a troca da camisa."
+      ],
+      "hint": "Use «quero» with this lesson's verb to request the exchange.",
+      "explain": "«Quero pedir a troca da camisa» is the most literal form; «quero trocar a camisa» is more direct and also natural. «Solicitar a troca» is another natural form."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Oi! Comprei uma camisa no site e ela chegou com um defeito. A manga está rasgada. O comprovante está no e-mail.",
+      "pt": "Hi! I bought a shirt on the website, and it arrived with a defect. The sleeve is torn. The proof of purchase is in my email.",
+      "hint": "Speak calmly and pronounce the word «rasgada» clearly; pause briefly before saying where the proof of purchase is.",
+      "explain": "The sentence explains the product, the defect, and where the proof of purchase is: the information the store asks for to start the exchange."
+    }
+  ]
+}

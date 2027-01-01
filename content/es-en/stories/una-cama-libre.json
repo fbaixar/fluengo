@@ -1,0 +1,189 @@
+{
+  "id": "es-en-story-una-cama-libre",
+  "course": "es-en",
+  "level": "a1",
+  "fromUnitId": "es-en-a1-u02",
+  "title": {
+    "target": "Una cama libre",
+    "pt": "A Free Bed"
+  },
+  "summary": "After arriving at a hostel in Salento, Tomás just wants to sleep. Ten minutes later, he asks Eva for help.",
+  "minutes": 2,
+  "review": "ai-reviewed",
+  "characters": [
+    {
+      "id": "tomas",
+      "name": "Tomás",
+      "role": "58-year-old traveler from Neiva"
+    },
+    {
+      "id": "eva",
+      "name": "Eva",
+      "role": "Front desk clerk in Salento"
+    }
+  ],
+  "glossary": [
+    {
+      "target": "posada",
+      "pt": "hostel"
+    },
+    {
+      "target": "quiere dormir",
+      "pt": "wants to sleep"
+    },
+    {
+      "target": "ocupada",
+      "pt": "busy"
+    },
+    {
+      "target": "don",
+      "pt": "your (respectful form of address)"
+    },
+    {
+      "target": "duerme",
+      "pt": "sleeps"
+    },
+    {
+      "target": "un gato",
+      "pt": "a cat"
+    },
+    {
+      "target": "dueño",
+      "pt": "owner"
+    },
+    {
+      "target": "me deja",
+      "pt": "leave it to me"
+    },
+    {
+      "target": "un poquito",
+      "pt": "a little bit"
+    },
+    {
+      "target": "de espacio",
+      "pt": "of space"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "c01",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "En una posada de Salento, Tomás quiere dormir.",
+          "pt": "At a hostel in Salento, Tomás wants to sleep."
+        },
+        {
+          "speaker": "tomas",
+          "target": "Buenas noches. Tengo una reserva para una noche.",
+          "pt": "Good evening. I have a reservation for one night."
+        },
+        {
+          "speaker": "eva",
+          "target": "Buenas noches, don Tomás. Aquí está la llave.",
+          "pt": "Good evening, don Tomás. Here’s your key."
+        },
+        {
+          "speaker": "narration",
+          "target": "Diez minutos después…",
+          "pt": "Ten minutes later…"
+        },
+        {
+          "speaker": "tomas",
+          "target": "Perdón, la cama está ocupada.",
+          "pt": "Excuse me, the bed is occupied."
+        },
+        {
+          "speaker": "eva",
+          "target": "¿La llave de la habitación funciona?",
+          "pt": "Does the room key work?"
+        },
+        {
+          "speaker": "tomas",
+          "target": "Sí. ¿Puede revisar la habitación?",
+          "pt": "Yes. Could you take a look at the room?"
+        }
+      ],
+      "question": {
+        "id": "s01",
+        "type": "listen",
+        "target": "Perdón, la cama está ocupada.",
+        "prompt": "Why does Tomás call Eva?",
+        "options": [
+          {
+            "id": "a",
+            "text": "There’s already someone in the bed."
+          },
+          {
+            "id": "b",
+            "text": "The bed doesn’t have a blanket."
+          },
+          {
+            "id": "c",
+            "text": "The bed is out of place."
+          }
+        ],
+        "answerId": "a",
+        "hint": "Listen to how he describes the bed.",
+        "explain": "Ocupada means someone is already using the bed."
+      }
+    },
+    {
+      "id": "c02",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "En la almohada duerme un gato.",
+          "pt": "A cat is sleeping on the pillow."
+        },
+        {
+          "speaker": "eva",
+          "target": "¡Ay, don Tomás!",
+          "pt": "Oh, don Tomás!"
+        },
+        {
+          "speaker": "tomas",
+          "target": "¿Yo?",
+          "pt": "Me?"
+        },
+        {
+          "speaker": "eva",
+          "target": "No, el gato. Se llama Tomás.",
+          "pt": "No, the cat. His name is Tomás."
+        },
+        {
+          "speaker": "tomas",
+          "target": "Ah, ¿él es el dueño?",
+          "pt": "Oh, is he the owner?"
+        },
+        {
+          "speaker": "tomas",
+          "target": "Don Tomás, ¿me deja un poquito de espacio?",
+          "pt": "Don Tomás, would you leave a little space for me?"
+        }
+      ],
+      "question": {
+        "id": "s02",
+        "type": "choose",
+        "prompt": "Why does the guest think Eva is talking to him?",
+        "options": [
+          {
+            "id": "a",
+            "text": "She asks about the reservation."
+          },
+          {
+            "id": "b",
+            "text": "She uses a name that applies to both of them."
+          },
+          {
+            "id": "c",
+            "text": "She asks him to get out of bed."
+          }
+        ],
+        "answerId": "b",
+        "hint": "Compare getting the key with the discovery in the room.",
+        "explain": "Eva calls both the cat and the guest don Tomás."
+      }
+    }
+  ]
+}

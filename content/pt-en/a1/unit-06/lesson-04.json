@@ -1,0 +1,300 @@
+{
+  "id": "pt-en-a1-u06-l04",
+  "unitId": "pt-en-a1-u06",
+  "order": 4,
+  "title": "Review · Weekend messages",
+  "goal": "Finish the weekend plan.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v202",
+      "target": "Tempo livre",
+      "pt": "Free time",
+      "example": "No tempo livre, gosto de ouvir música.",
+      "examplePt": "In my free time, I like to listen to music."
+    },
+    {
+      "id": "pt-en-v203",
+      "target": "Ouvir música",
+      "pt": "Listening to music",
+      "example": "Gosto de ouvir música em casa.",
+      "examplePt": "I like to listen to music at home."
+    },
+    {
+      "id": "pt-en-v210",
+      "target": "Vamos ao cinema?",
+      "pt": "Shall we go to the movies?",
+      "example": "Vamos ao cinema no sábado?",
+      "examplePt": "Shall we go to the movies on Saturday?"
+    },
+    {
+      "id": "pt-en-v211",
+      "target": "A gente vai junto",
+      "pt": "Let's go together (informal)",
+      "example": "Vamos! A gente vai junto.",
+      "examplePt": "Let's go! Let's go together."
+    },
+    {
+      "id": "pt-en-v212",
+      "target": "Topa?",
+      "pt": "Are you in?",
+      "example": "Topa um filme no sábado?",
+      "examplePt": "Are you in for a movie on Saturday?"
+    },
+    {
+      "id": "pt-en-v216",
+      "target": "Na porta do cinema",
+      "pt": "At the movie theater entrance",
+      "example": "Te espero na porta do cinema.",
+      "examplePt": "I'll wait for you at the movie theater entrance."
+    },
+    {
+      "id": "pt-en-v217",
+      "target": "No fim de semana",
+      "pt": "The weekend",
+      "example": "No fim de semana, vou viajar para a praia.",
+      "examplePt": "On the weekend I'm going to travel to the beach."
+    },
+    {
+      "id": "pt-en-v223",
+      "target": "Levo um casaco",
+      "pt": "I'm bringing a jacket",
+      "example": "Está frio. Levo um casaco.",
+      "examplePt": "It's cold. I'm bringing a jacket."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Lívia",
+          "target": "Oi, Mateo! Vamos ao cinema no fim de semana?",
+          "pt": "Hi, Mateo! Shall we go to the movies this weekend?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Vamos! A gente vai junto?",
+          "pt": "Let's go! Shall we go together?"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Vamos! Te espero às sete na porta do cinema.",
+          "pt": "Let's go! I'll wait for you at seven at the movie theater entrance."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Pode ser. Está frio. Levo um casaco?",
+          "pt": "That works. It's cold. Should I bring a jacket?"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Está frio. Levo um casaco também.",
+          "pt": "It's cold. I'll bring a jacket too."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Combinado!",
+          "pt": "Deal!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "No fim de semana vou viajar para a praia.",
+      "prompt": "What plan does the person have?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Going to the movies on Saturday"
+        },
+        {
+          "id": "b",
+          "text": "Staying home"
+        },
+        {
+          "id": "c",
+          "text": "Traveling to the beach on the weekend"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Listen to the plan that follows «vou».",
+      "explain": "«Vou viajar para a praia» means “I'm going to travel to the beach.”"
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "A friend invites you: «Vamos ao cinema?». What do you ask to find out whether you're going together?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A gente vai junto?"
+        },
+        {
+          "id": "b",
+          "text": "Vamos ao cinema?"
+        },
+        {
+          "id": "c",
+          "text": "Te espero às sete?"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Think about how to ask whether you're going together.",
+      "explain": "«A gente vai junto?» asks whether you're going together."
+    },
+    {
+      "id": "s04",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Vamos ao cinema?",
+          "pt": "Shall we go to the movies?"
+        },
+        {
+          "target": "A gente vai junto",
+          "pt": "Let's go together"
+        },
+        {
+          "target": "Topa?",
+          "pt": "Are you in?"
+        },
+        {
+          "target": "Combinar",
+          "pt": "To coordinate"
+        },
+        {
+          "target": "Na porta do cinema",
+          "pt": "At the movie theater entrance"
+        }
+      ],
+      "hint": "Match each expression with its meaning.",
+      "explain": "«Topa?» means “Are you in?” and «combinar» means “to coordinate.”"
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Topa?",
+      "pt": "Are you in?",
+      "note": "«Topa?» is informal; to accept you can say «Pode ser!» or «Vamos!»."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "Shall we go to the movies this weekend?",
+      "tokens": [
+        "ao",
+        "Vamos",
+        "fim",
+        "cinema",
+        "no",
+        "de",
+        "semana",
+        "No",
+        "vamos"
+      ],
+      "answers": [
+        [
+          "Vamos",
+          "ao",
+          "cinema",
+          "no",
+          "fim",
+          "de",
+          "semana"
+        ],
+        [
+          "No",
+          "fim",
+          "de",
+          "semana",
+          "vamos",
+          "ao",
+          "cinema"
+        ]
+      ],
+      "hint": "You can start with the invitation or with the weekend.",
+      "explain": "«Vamos ao cinema no fim de semana?» means “Shall we go to the movies this weekend?”; «ao» = a + o."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Write in Portuguese: “I'm going to travel this weekend.”",
+      "accepted": [
+        "Vou viajar no fim de semana.",
+        "Eu vou viajar no fim de semana.",
+        "Vou viajar no final de semana.",
+        "Eu vou viajar no final de semana.",
+        "No fim de semana vou viajar.",
+        "No fim de semana eu vou viajar.",
+        "No final de semana vou viajar.",
+        "No final de semana eu vou viajar."
+      ],
+      "hint": "Use ir + infinitive.",
+      "explain": "«Vou viajar no fim de semana» means “I'm going to travel this weekend.”"
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "It's cold and you're going to the beach. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Está calor. Levo um casaco."
+        },
+        {
+          "id": "b",
+          "text": "Está frio. Levo um casaco."
+        },
+        {
+          "id": "c",
+          "text": "Está calor. Não levo casaco."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Pay attention to the weather and the clothing.",
+      "explain": "«Está frio» means “it's cold” and «levo um casaco» means “I'll bring a jacket.”"
+    },
+    {
+      "id": "s09",
+      "type": "speak",
+      "target": "No fim de semana, vou viajar para a praia. Levo um casaco.",
+      "pt": "I'm going to the beach this weekend. I'll bring a jacket.",
+      "hint": "Make the vowel in «fim» nasal and pronounce the final o in «casaco» like u.",
+      "explain": "«Fim» is nasal; the final o in «casaco» sounds like u."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "falso-cognato",
+      "title": "Review of free time and plans",
+      "body": "«Gostar de» + infinitive: gosto de ouvir música. «Vamos ao cinema?» invites; «topa?» means “are you in?”; «a gente vai junto» means “we're going together.” «Vai chover» means it’s going to rain; «está calor/frio» means it’s hot/cold. «No fim de semana» means on the weekend."
+    },
+    {
+      "id": "s11",
+      "type": "listen",
+      "target": "Vai chover no fim de semana?",
+      "prompt": "What is the person asking?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Is it cold on the weekend?"
+        },
+        {
+          "id": "b",
+          "text": "Are we going to the beach on the weekend?"
+        },
+        {
+          "id": "c",
+          "text": "Is it going to rain on the weekend?"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Listen to the verb that follows «vai».",
+      "explain": "«Vai chover» means “it's going to rain.”"
+    }
+  ]
+}

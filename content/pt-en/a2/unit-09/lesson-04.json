@@ -1,0 +1,318 @@
+{
+  "id": "pt-en-a2-u09-l04",
+  "unitId": "pt-en-a2-u09",
+  "order": 4,
+  "title": "Mission · Camila's Saturday",
+  "goal": "Compare two plans for the same time slot, choose one, and politely turn down the other.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v519",
+      "target": "Tem show no sábado",
+      "pt": "There's a concert Saturday",
+      "example": "Tem show no sábado à noite, na praça.",
+      "examplePt": "There's a concert Saturday night in the square."
+    },
+    {
+      "id": "pt-en-v522",
+      "target": "É mais barato que",
+      "pt": "It's cheaper than",
+      "example": "O cinema é mais barato que o show.",
+      "examplePt": "The movies are cheaper than the concert."
+    },
+    {
+      "id": "pt-en-v525",
+      "target": "Mais caro do que",
+      "pt": "More expensive than",
+      "example": "O show é mais caro do que o cinema.",
+      "examplePt": "The concert is more expensive than the movies."
+    },
+    {
+      "id": "pt-en-v531",
+      "target": "Que pena",
+      "pt": "What a shame",
+      "example": "Que pena, não vou poder ir.",
+      "examplePt": "What a shame, I won't be able to go."
+    },
+    {
+      "id": "pt-en-v533",
+      "target": "Obrigado pelo convite",
+      "pt": "Thanks for the invitation",
+      "example": "Obrigado pelo convite! Mas já tenho outro compromisso.",
+      "examplePt": "Thanks for the invitation! But I already have plans."
+    },
+    {
+      "id": "pt-en-v535",
+      "target": "Se mudar de ideia, me avisa",
+      "pt": "If you change your mind, let me know",
+      "example": "Se mudar de ideia, me avisa!",
+      "examplePt": "If you change your mind, let me know!"
+    },
+    {
+      "id": "pt-en-v515",
+      "target": "Só para confirmar",
+      "pt": "Just to confirm",
+      "example": "Só para confirmar: o prazo é sexta, certo?",
+      "examplePt": "Just to confirm: the deadline is Friday, right?"
+    },
+    {
+      "id": "pt-en-v280",
+      "target": "Te convido",
+      "pt": "You're invited",
+      "example": "Te convido para o meu aniversário!",
+      "examplePt": "You're invited to my birthday party!"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Lívia",
+          "target": "Camila, te convido para o show de sábado, às nove da noite, na Praça da Estação. Com meia-entrada, fica vinte reais.",
+          "pt": "Camila, I'm inviting you to Saturday's concert, at nine at night, in Station Square. With a half-price ticket, it comes to twenty reais."
+        },
+        {
+          "speaker": "Camila",
+          "target": "Obrigada pelo convite, Lívia! Só para confirmar: o show começa às nove?",
+          "pt": "Thanks for the invitation, Lívia! Just to confirm: does the concert start at nine?"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Isso mesmo. E aí, você vai?",
+          "pt": "That's right. So, are you coming?"
+        },
+        {
+          "speaker": "Camila",
+          "target": "Que pena, mas já tenho outro compromisso no sábado à noite: combinei de ir ao cinema com o Mateo às nove e meia. O cinema é mais barato, mas o show parece tão bom quanto o cinema!",
+          "pt": "What a shame, but I already have another commitment Saturday night: I agreed to go to the movies with Mateo at nine thirty. The movies are cheaper, but the concert seems just as good as the movies."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Tudo bem! Se mudar de ideia, me avisa.",
+          "pt": "Okay! If you change your mind, let me know."
+        },
+        {
+          "speaker": "Camila",
+          "target": "Da próxima vez eu vou, com certeza! A gente se vê na próxima.",
+          "pt": "Next time I'll definitely come, no question! See you next time."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Combinado! Bom filme!",
+          "pt": "Sounds good! Enjoy the movie!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Só para confirmar",
+      "pt": "Just to confirm",
+      "note": "Review: it's used to verify a detail before answering: «só para confirmar: o show começa às nove?»."
+    },
+    {
+      "id": "s03",
+      "type": "listen",
+      "target": "O show começa às nove da noite e a meia-entrada custa vinte reais.",
+      "prompt": "What concert details does the audio confirm?",
+      "options": [
+        {
+          "id": "a",
+          "text": "That it starts at nine and the discounted ticket costs twenty reais."
+        },
+        {
+          "id": "b",
+          "text": "That it starts at ten and the full-price ticket costs forty reais."
+        },
+        {
+          "id": "c",
+          "text": "That it starts at nine thirty and costs fifteen reais."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen for the time after «começa» and the price after «meia-entrada».",
+      "explain": "The audio says «às nove da noite» and «meia-entrada custa vinte reais»; the other options change the time or mix up the full-price ticket with the half-price one. Common mistake: confusing the full-price ticket with the «meia-entrada»."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "Tão bom quanto",
+      "pt": "Just as good as",
+      "note": "Review: «tão bom quanto» means just as good as; it compares two things as equal."
+    },
+    {
+      "id": "s05",
+      "type": "choose",
+      "prompt": "Camila compares the concert and the movies. Which sentence correctly says she thinks they're equally good?",
+      "options": [
+        {
+          "id": "a",
+          "text": "O show é mais barato do que o cinema."
+        },
+        {
+          "id": "b",
+          "text": "O show é tão bom quanto o cinema."
+        },
+        {
+          "id": "c",
+          "text": "O show é menos lotado do que o cinema."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Find the sentence that uses «tão … quanto».",
+      "explain": "«O show é tão bom quanto o cinema» says the two are equally good; the other sentences compare price or crowd size, not quality. Common mistake: using «tão bom que» instead of «tão bom quanto»."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Obrigado pelo convite",
+      "pt": "Thanks for the invitation",
+      "note": "Review: «obrigado pelo convite» means thanks for the invitation; if you're a woman, you say «obrigada»."
+    },
+    {
+      "id": "s07",
+      "type": "order",
+      "pt": "Next time I'll definitely come, no question.",
+      "tokens": [
+        "vou",
+        "Da",
+        "vez",
+        "eu",
+        "próxima",
+        "certeza",
+        "com"
+      ],
+      "answers": [
+        [
+          "Da",
+          "próxima",
+          "vez",
+          "eu",
+          "vou",
+          "com",
+          "certeza"
+        ],
+        [
+          "Da",
+          "próxima",
+          "vez",
+          "eu",
+          "com",
+          "certeza",
+          "vou"
+        ],
+        [
+          "Da",
+          "próxima",
+          "vez",
+          "com",
+          "certeza",
+          "eu",
+          "vou"
+        ]
+      ],
+      "hint": "Start with «Da próxima vez»; «com certeza» can go at the end or before the verb.",
+      "explain": "«Da próxima vez eu vou, com certeza» means next time I will go; «com certeza» reinforces the commitment."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "Se mudar de ideia, me avisa",
+      "pt": "If you change your mind, let me know",
+      "note": "Review: «se mudar de ideia, me avisa» leaves the door open to changing the plan."
+    },
+    {
+      "id": "s09",
+      "type": "type",
+      "pt": "Write in Portuguese: «Thanks for the invitation, but I already have another commitment».",
+      "accepted": [
+        "Obrigado pelo convite, mas já tenho outro compromisso.",
+        "Obrigada pelo convite, mas já tenho outro compromisso.",
+        "Obrigado pelo convite, mas eu já tenho outro compromisso.",
+        "Obrigada pelo convite, mas eu já tenho outro compromisso.",
+        "Obrigado pelo convite, mas já tenho um outro compromisso.",
+        "Obrigada pelo convite, mas já tenho um outro compromisso.",
+        "Obrigado pelo convite, mas eu já tenho um outro compromisso.",
+        "Obrigada pelo convite, mas eu já tenho um outro compromisso.",
+        "Agradeço o convite, mas já tenho outro compromisso.",
+        "Agradeço pelo convite, mas já tenho outro compromisso.",
+        "Agradeço o convite, mas eu já tenho outro compromisso.",
+        "Agradeço pelo convite, mas eu já tenho outro compromisso.",
+        "Agradeço o convite, mas já tenho um outro compromisso.",
+        "Agradeço pelo convite, mas já tenho um outro compromisso.",
+        "Agradeço o convite, mas eu já tenho um outro compromisso.",
+        "Agradeço pelo convite, mas eu já tenho um outro compromisso."
+      ],
+      "hint": "Start by thanking with «obrigado» or «obrigada» and connect the ideas with «mas».",
+      "explain": "«Obrigado(a) pelo convite, mas já tenho outro compromisso» thanks the person and gives the reason; if you're a woman, use «obrigada»."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Lívia gets Camila's reply. Which response keeps the friendship intact?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Então tá. Você sempre tem outro compromisso."
+        },
+        {
+          "id": "b",
+          "text": "Tudo bem! Se mudar de ideia, me avisa. A gente se vê na próxima."
+        },
+        {
+          "id": "c",
+          "text": "Poxa, logo no dia do meu show?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Choose the reply that accepts Camila not being able to come without making her feel bad.",
+      "explain": "Option b calmly accepts that Camila can't come and leaves the door open. The other two express a complaint or make Camila feel guilty."
+    },
+    {
+      "id": "s11",
+      "type": "speak",
+      "target": "Obrigada pelo convite! Que pena, mas já tenho outro compromisso no sábado. Da próxima vez eu vou!",
+      "pt": "Thanks for the invitation! What a shame, but I already have another commitment on Saturday. Next time I'll definitely come!",
+      "hint": "Stress the «vi» syllable in «convite» and the «mis» syllable in «compromisso».",
+      "explain": "«Convite» is stressed on «vi» and «compromisso» on «mis»; the final vowel of «convite» sounds like a soft «i»."
+    },
+    {
+      "id": "s12",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Tem show no sábado",
+          "pt": "There's a concert on Saturday"
+        },
+        {
+          "target": "É mais barato que",
+          "pt": "It's cheaper than"
+        },
+        {
+          "target": "Que pena",
+          "pt": "What a shame"
+        },
+        {
+          "target": "Obrigado pelo convite",
+          "pt": "Thanks for the invitation"
+        },
+        {
+          "target": "Se mudar de ideia, me avisa",
+          "pt": "If you change your mind, let me know"
+        }
+      ],
+      "hint": "Match each expression with its meaning in English.",
+      "explain": "«É mais barato que» means it's cheaper than, and «que pena» means what a shame; «se mudar de ideia, me avisa» means if you change your mind, let me know."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Review: comparing and politely declining",
+      "body": "Compare with «mais barato que», «mais caro do que», «tão bom quanto». Decline with «que pena», «obrigado pelo convite», and «já tenho outro compromisso». Soften with «da próxima vez eu vou». The inviter says «se mudar de ideia, me avisa». «Só para confirmar» checks details."
+    }
+  ]
+}

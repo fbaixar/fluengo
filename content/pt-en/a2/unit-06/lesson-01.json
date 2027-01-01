@@ -1,0 +1,362 @@
+{
+  "id": "pt-en-a2-u06-l01",
+  "unitId": "pt-en-a2-u06",
+  "order": 1,
+  "title": "Describing how you feel",
+  "goal": "Describe symptoms, how long you've had them, and when they get worse during a doctor's visit.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v719",
+      "target": "Há três dias",
+      "pt": "For three days",
+      "example": "Estou com tosse seca há três dias.",
+      "examplePt": "I've had a dry cough for three days."
+    },
+    {
+      "id": "pt-en-v720",
+      "target": "Tosse seca",
+      "pt": "Dry cough",
+      "example": "Comecei com tosse seca na segunda-feira.",
+      "examplePt": "I started with a dry cough on Monday."
+    },
+    {
+      "id": "pt-en-v721",
+      "target": "Dor de garganta",
+      "pt": "Sore throat",
+      "example": "Estou com dor de garganta e um pouco de febre.",
+      "examplePt": "I have a sore throat and a slight fever."
+    },
+    {
+      "id": "pt-en-v722",
+      "target": "Falta de ar",
+      "pt": "Shortness of breath",
+      "example": "Quando subo a escada, sinto falta de ar.",
+      "examplePt": "When I climb the stairs, I feel short of breath."
+    },
+    {
+      "id": "pt-en-v723",
+      "target": "Estou com náusea",
+      "pt": "I feel nauseous",
+      "example": "Estou com náusea desde ontem.",
+      "examplePt": "I've felt nauseous since yesterday."
+    },
+    {
+      "id": "pt-en-v724",
+      "target": "Piora à noite",
+      "pt": "Gets worse at night",
+      "example": "A tosse piora à noite.",
+      "examplePt": "The cough gets worse at night."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Há três dias",
+      "pt": "For three days",
+      "note": "«Há três dias» indicates how long you've had something: «estou com tosse há três dias». It's used with the present tense: «há três dias» means for three days."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Tosse seca",
+      "pt": "Dry cough",
+      "note": "«Tosse» means cough, and «seca» means dry. «Tosse com catarro» means a cough with phlegm."
+    },
+    {
+      "id": "s03",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "André",
+          "target": "Bom dia! Qual é o seu nome e o que você está sentindo?",
+          "pt": "Good morning! What's your name, and what are you feeling?"
+        },
+        {
+          "speaker": "Luísa",
+          "target": "Bom dia! Sou Luísa. Estou com tosse seca e dor de garganta há três dias.",
+          "pt": "Good morning! I'm Luísa. I've had a dry cough and a sore throat for three days."
+        },
+        {
+          "speaker": "André",
+          "target": "E febre? Já mediu a temperatura?",
+          "pt": "And a fever? Have you taken your temperature yet?"
+        },
+        {
+          "speaker": "Luísa",
+          "target": "Ontem à tarde estava 37,8. E a tosse piora à noite.",
+          "pt": "Yesterday afternoon it was 37.8 degrees Celsius. And the cough gets worse at night."
+        },
+        {
+          "speaker": "André",
+          "target": "Você está com falta de ar ou náusea?",
+          "pt": "Do you have shortness of breath or nausea?"
+        },
+        {
+          "speaker": "Luísa",
+          "target": "Falta de ar não. Só um pouco de náusea de manhã.",
+          "pt": "No shortness of breath. Just a little nausea in the morning."
+        },
+        {
+          "speaker": "André",
+          "target": "Entendi. A doutora Beatriz pode te atender às dez horas. Enquanto isso, sente aqui, por favor.",
+          "pt": "Got it. Dr. Beatriz can see you at ten. In the meantime, please have a seat here."
+        },
+        {
+          "speaker": "Luísa",
+          "target": "Obrigada!",
+          "pt": "Thank you!"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "type": "listen",
+      "target": "Estou com tosse seca e dor de garganta há três dias. A tosse piora à noite.",
+      "prompt": "What symptoms does Luísa have, and since when?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A cough with phlegm and fever since yesterday."
+        },
+        {
+          "id": "b",
+          "text": "A dry cough and a sore throat for three days."
+        },
+        {
+          "id": "c",
+          "text": "A headache and shortness of breath for a week."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Listen for the type of cough and the phrase that comes after «há».",
+      "explain": "«Tosse seca e dor de garganta há três dias» means a dry cough and sore throat for three days. Luísa also mentions a temperature of 37.8 degrees Celsius, but says she has no shortness of breath. Typical mistake: confusing «tosse seca» with a cough with phlegm."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Dor de garganta",
+      "pt": "Sore throat",
+      "note": "«Dor» means pain; «de garganta» means of the throat. «Estou com dor de garganta» means I have a sore throat."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Piora à noite",
+      "pt": "Gets worse at night",
+      "note": "«Piorar» means to get worse; «à noite» means at night. In English we say “at night,” just like «à noite» in Portuguese."
+    },
+    {
+      "id": "s07",
+      "type": "choose",
+      "prompt": "The nurse asks: «Quando os sintomas pioram?». If your cough gets worse at night, what do you answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Piora à tarde."
+        },
+        {
+          "id": "b",
+          "text": "Piora de manhã."
+        },
+        {
+          "id": "c",
+          "text": "Piora à noite."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Think about the part of the day that comes after «à».",
+      "explain": "«Piora à noite» means gets worse at night; «à tarde» means in the afternoon, and «de manhã» means in the morning. Typical mistake: confusing «manhã» (morning) with «amanhã» (tomorrow)."
+    },
+    {
+      "id": "s08",
+      "type": "order",
+      "pt": "I've had a dry cough and a sore throat for three days.",
+      "tokens": [
+        "garganta",
+        "Estou",
+        "estou",
+        "Há",
+        "dias",
+        "seca",
+        "com",
+        "dor",
+        "há",
+        "tosse",
+        "três",
+        "de",
+        "e"
+      ],
+      "answers": [
+        [
+          "Estou",
+          "com",
+          "tosse",
+          "seca",
+          "e",
+          "dor",
+          "de",
+          "garganta",
+          "há",
+          "três",
+          "dias"
+        ],
+        [
+          "Estou",
+          "há",
+          "três",
+          "dias",
+          "com",
+          "tosse",
+          "seca",
+          "e",
+          "dor",
+          "de",
+          "garganta"
+        ],
+        [
+          "Estou",
+          "com",
+          "dor",
+          "de",
+          "garganta",
+          "e",
+          "tosse",
+          "seca",
+          "há",
+          "três",
+          "dias"
+        ],
+        [
+          "Estou",
+          "há",
+          "três",
+          "dias",
+          "com",
+          "dor",
+          "de",
+          "garganta",
+          "e",
+          "tosse",
+          "seca"
+        ],
+        [
+          "Há",
+          "três",
+          "dias",
+          "estou",
+          "com",
+          "tosse",
+          "seca",
+          "e",
+          "dor",
+          "de",
+          "garganta"
+        ],
+        [
+          "Há",
+          "três",
+          "dias",
+          "estou",
+          "com",
+          "dor",
+          "de",
+          "garganta",
+          "e",
+          "tosse",
+          "seca"
+        ]
+      ],
+      "hint": "You can start with «estou» or «há três dias»; put the duration at the beginning, at the end, or after «estou».",
+      "explain": "«Estou com tosse seca e dor de garganta há três dias» is the most common form; «estou há três dias com…» and «há três dias estou com…» are also natural. Typical mistake: saying «estou com tosse desde três dias»; the natural form is «há três dias» (or «desde ontem»)."
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "Falta de ar",
+      "pt": "Shortness of breath",
+      "note": "«Falta de ar» means shortness of breath or trouble breathing; «sinto falta de ar» means I feel short of breath."
+    },
+    {
+      "id": "s10",
+      "type": "teach",
+      "target": "Estou com náusea",
+      "pt": "I feel nauseous",
+      "note": "In English, we say “I feel nauseous” or “I have nausea”; in Portuguese, the usual forms are «estou com náusea» or «estou com náuseas»."
+    },
+    {
+      "id": "s11",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Há três dias",
+          "pt": "For three days"
+        },
+        {
+          "target": "Tosse seca",
+          "pt": "Dry cough"
+        },
+        {
+          "target": "Dor de garganta",
+          "pt": "Sore throat"
+        },
+        {
+          "target": "Falta de ar",
+          "pt": "Shortness of breath"
+        },
+        {
+          "target": "Piora à noite",
+          "pt": "Gets worse at night"
+        }
+      ],
+      "hint": "Match each expression with its English meaning.",
+      "explain": "«Há três dias» marks the duration; «falta de ar» means shortness of breath, and «piora à noite» means gets worse at night."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Write in Portuguese: “I've felt nauseous and short of breath since yesterday.”",
+      "accepted": [
+        "Estou com náusea e falta de ar desde ontem.",
+        "Estou com náuseas e falta de ar desde ontem.",
+        "Tenho náusea e falta de ar desde ontem.",
+        "Tenho náuseas e falta de ar desde ontem.",
+        "Sinto náusea e falta de ar desde ontem.",
+        "Sinto náuseas e falta de ar desde ontem.",
+        "Eu estou com náusea e falta de ar desde ontem.",
+        "Eu estou com náuseas e falta de ar desde ontem.",
+        "Eu tenho náusea e falta de ar desde ontem.",
+        "Eu tenho náuseas e falta de ar desde ontem.",
+        "Eu sinto náusea e falta de ar desde ontem.",
+        "Eu sinto náuseas e falta de ar desde ontem.",
+        "Desde ontem estou com náusea e falta de ar.",
+        "Desde ontem estou com náuseas e falta de ar.",
+        "Desde ontem tenho náusea e falta de ar.",
+        "Desde ontem tenho náuseas e falta de ar.",
+        "Desde ontem sinto náusea e falta de ar.",
+        "Desde ontem sinto náuseas e falta de ar.",
+        "Desde ontem eu sinto náusea e falta de ar.",
+        "Desde ontem eu sinto náuseas e falta de ar."
+      ],
+      "hint": "Use «estou com», «tenho» or «sinto» for the symptoms, and «desde ontem» for the start.",
+      "explain": "«Estou com náusea e falta de ar desde ontem» is the most natural form; «tenho náuseas» and «sinto náusea» are also natural. Typical mistake: saying «estou com náusea faz ontem»; for a starting point in the past, use «desde ontem»."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Boa tarde! Estou com tosse seca e dor de garganta há três dias. A tosse piora à noite.",
+      "pt": "Good afternoon! I've had a dry cough and a sore throat for three days. The cough gets worse at night.",
+      "hint": "Nasalize the vowel in «com», and pronounce the final «e» of «tosse» like a short “i”; the «g» in «garganta» sounds like the g in “go.”",
+      "explain": "The vowel in «com» is nasal; the final «e» in «tosse» sounds like a short “i,” and the «g» in «garganta» sounds like the g in “go.”"
+    },
+    {
+      "id": "s14",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Describing symptoms and how long they've lasted",
+      "body": "For duration: «estou com tosse há três dias»; «desde ontem» marks the start. «Tosse seca», «dor de garganta», «falta de ar» and «náusea» name the symptoms. «Piora à noite» says when they get worse. Typical mistake: saying «desde três dias»; the natural form is «há três dias»."
+    }
+  ]
+}

@@ -1,0 +1,472 @@
+{
+  "id": "pt-en-a2-u05-l04",
+  "unitId": "pt-en-a2-u05",
+  "order": 4,
+  "title": "Mission · The Team Lunch",
+  "goal": "Place a phone order for several people: clarify ingredients because of an allergy, suggest a vegetarian option, and confirm the price and delivery time.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v701",
+      "target": "O que leva?",
+      "pt": "What's in it?",
+      "example": "O que leva a feijoada?",
+      "examplePt": "What's in the feijoada?"
+    },
+    {
+      "id": "pt-en-v703",
+      "target": "Frutos do mar",
+      "pt": "Seafood",
+      "example": "Não como frutos do mar.",
+      "examplePt": "I don't eat seafood."
+    },
+    {
+      "id": "pt-en-v704",
+      "target": "Sou alérgico a",
+      "pt": "I'm allergic to",
+      "example": "Sou alérgico a frutos do mar.",
+      "examplePt": "I'm allergic to seafood."
+    },
+    {
+      "id": "pt-en-v707",
+      "target": "O acompanhamento",
+      "pt": "The side dish",
+      "example": "O acompanhamento do prato do dia é arroz e salada.",
+      "examplePt": "The side dish with the dish of the day is rice and salad."
+    },
+    {
+      "id": "pt-en-v708",
+      "target": "Em vez de",
+      "pt": "Instead of",
+      "example": "Em vez de batata frita, queria salada.",
+      "examplePt": "Instead of french fries, I'd like salad."
+    },
+    {
+      "id": "pt-en-v713",
+      "target": "Tem opção sem carne?",
+      "pt": "Is there a meat-free option?",
+      "example": "Boa tarde! Tem opção sem carne?",
+      "examplePt": "Good afternoon! Is there a meat-free option?"
+    },
+    {
+      "id": "pt-en-v717",
+      "target": "Molho à parte",
+      "pt": "Sauce on the side",
+      "example": "Pode mandar o molho à parte, por favor?",
+      "examplePt": "Can you send the sauce on the side, please?"
+    },
+    {
+      "id": "pt-en-v718",
+      "target": "Sugiro",
+      "pt": "I suggest",
+      "example": "Sugiro trocar o frango por berinjela grelhada.",
+      "examplePt": "I suggest swapping the chicken for grilled eggplant."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Camila",
+          "target": "Cantina da Praça, bom dia! Camila falando.",
+          "pt": "Cantina da Praça, good morning! This is Camila speaking."
+        },
+        {
+          "speaker": "Lucas",
+          "target": "Bom dia, Camila! Queria fazer um pedido para entrega no escritório, para cinco pessoas. O prato do dia é a moqueca de camarão?",
+          "pt": "Good morning, Camila! I'd like to place a delivery order for the office, for five people. Is the dish of the day the shrimp moqueca?"
+        },
+        {
+          "speaker": "Camila",
+          "target": "Isso mesmo. A moqueca leva camarão e peixe, e custa 42 reais. Hoje também temos nhoque ao sugo por 32, risoto de cogumelos por 36 e frango grelhado com legumes por 34.",
+          "pt": "That's right. The moqueca has shrimp and fish, and costs 42 reais. Today we also have gnocchi with tomato sauce for 32, mushroom risotto for 36, and grilled chicken with vegetables for 34."
+        },
+        {
+          "speaker": "Lucas",
+          "target": "Uma colega é alérgica a frutos do mar, então nada de moqueca para ela. Ela queria o frango grelhado. E um colega é vegetariano: tem opção sem carne?",
+          "pt": "One coworker is allergic to seafood, so no moqueca for her. She wanted the grilled chicken. And one coworker is vegetarian: is there a meat-free option?"
+        },
+        {
+          "speaker": "Camila",
+          "target": "Tem sim. O nhoque ao sugo e o risoto de cogumelos são pratos vegetarianos.",
+          "pt": "Yes, there is. The gnocchi with tomato sauce and the mushroom risotto are vegetarian dishes."
+        },
+        {
+          "speaker": "Lucas",
+          "target": "Ótimo. Então fica um frango grelhado, um risoto de cogumelos e três moquecas de camarão. Pode mandar o molho do frango à parte?",
+          "pt": "Great. So that's one grilled chicken, one mushroom risotto, and three shrimp moquecas. Can you send the chicken's sauce on the side?"
+        },
+        {
+          "speaker": "Camila",
+          "target": "Pode, sim. Dá 196 reais no total, com a entrega. A comida chega até 12h30.",
+          "pt": "Yes, we can. It's 196 reais total, including delivery. The food will arrive by 12:30 at the latest."
+        },
+        {
+          "speaker": "Lucas",
+          "target": "Perfeito! Fica para 12h30, então.",
+          "pt": "Perfect! So it's set for 12:30, then."
+        },
+        {
+          "speaker": "Camila",
+          "target": "Fica combinado. Até logo!",
+          "pt": "It's settled. See you later!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Uma colega é alérgica a frutos do mar, então nada de moqueca para ela. E um colega é vegetariano: tem opção sem carne?",
+      "prompt": "What two precautions does the order need?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A gluten allergy and a vegetarian coworker."
+        },
+        {
+          "id": "b",
+          "text": "A seafood allergy and a vegetarian coworker."
+        },
+        {
+          "id": "c",
+          "text": "Only a seafood allergy."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Listen for the word «alérgica» and what's said about the vegetarian coworker.",
+      "explain": "The coworker is allergic to seafood («frutos do mar») and one coworker is vegetarian, so Lucas asks about a meat-free option. Typical mistake: confusing «alérgica a frutos do mar» with a gluten allergy."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "O que leva?",
+      "pt": "What's in it?",
+      "note": "Review: «o que leva?» asks what ingredients a dish has. «O que leva a moqueca?» means “What's in the moqueca?”"
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Lucas wants to confirm the chicken has no seafood for his allergic coworker. What question does he ask?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Esse frango grelhado leva frutos do mar?"
+        },
+        {
+          "id": "b",
+          "text": "Você gosta de frutos do mar?"
+        },
+        {
+          "id": "c",
+          "text": "Esse frango grelhado leva carne de porco?"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Look for the question that mentions the coworker's dish and the ingredient that's harmful to her.",
+      "explain": "Asking «esse frango grelhado leva frutos do mar?» confirms the ingredients of the coworker's dish; «você gosta» checks nothing, and «carne de porco» is a different ingredient. Typical mistake: assuming the chicken has no seafood without asking about the sauce."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Can you send the sauce on the side? I prefer a vegetarian dish.",
+      "tokens": [
+        "Prefiro",
+        "prefiro",
+        "parte",
+        "Pode",
+        "pode",
+        "vegetariano",
+        "mandar",
+        "um",
+        "à",
+        "molho",
+        "o",
+        "prato",
+        "Você",
+        "Eu"
+      ],
+      "answers": [
+        [
+          "Pode",
+          "mandar",
+          "o",
+          "molho",
+          "à",
+          "parte",
+          "Prefiro",
+          "um",
+          "prato",
+          "vegetariano"
+        ],
+        [
+          "Você",
+          "pode",
+          "mandar",
+          "o",
+          "molho",
+          "à",
+          "parte",
+          "Prefiro",
+          "um",
+          "prato",
+          "vegetariano"
+        ],
+        [
+          "Pode",
+          "mandar",
+          "o",
+          "molho",
+          "à",
+          "parte",
+          "Eu",
+          "prefiro",
+          "um",
+          "prato",
+          "vegetariano"
+        ],
+        [
+          "Você",
+          "pode",
+          "mandar",
+          "o",
+          "molho",
+          "à",
+          "parte",
+          "Eu",
+          "prefiro",
+          "um",
+          "prato",
+          "vegetariano"
+        ],
+        [
+          "Prefiro",
+          "um",
+          "prato",
+          "vegetariano",
+          "Pode",
+          "mandar",
+          "o",
+          "molho",
+          "à",
+          "parte"
+        ],
+        [
+          "Prefiro",
+          "um",
+          "prato",
+          "vegetariano",
+          "Você",
+          "pode",
+          "mandar",
+          "o",
+          "molho",
+          "à",
+          "parte"
+        ],
+        [
+          "Eu",
+          "prefiro",
+          "um",
+          "prato",
+          "vegetariano",
+          "Pode",
+          "mandar",
+          "o",
+          "molho",
+          "à",
+          "parte"
+        ],
+        [
+          "Eu",
+          "prefiro",
+          "um",
+          "prato",
+          "vegetariano",
+          "Você",
+          "pode",
+          "mandar",
+          "o",
+          "molho",
+          "à",
+          "parte"
+        ]
+      ],
+      "hint": "Start with «pode mandar» or «prefiro», depending on the order you choose.",
+      "explain": "«Pode mandar o molho à parte? Prefiro um prato vegetariano» asks for the sauce on the side and expresses a preference; «você» and «eu» are optional. Typical mistake: saying «prefiro de um prato»; «prefiro» goes directly with the noun."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Em vez de",
+      "pt": "Instead of",
+      "note": "Review: «em vez de» introduces the alternative: «em vez de batata, salada». «No lugar de» means the same thing."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Write in Portuguese: “What's in the dish of the day? Can you swap the french fries for cooked vegetables?”",
+      "accepted": [
+        "O que leva o prato do dia? Pode trocar a batata frita por legumes cozidos?",
+        "O que leva o prato do dia? Você pode trocar a batata frita por legumes cozidos?",
+        "O que leva o prato do dia? Pode trocar a batata frita pelos legumes cozidos?",
+        "O que leva o prato do dia? Você pode trocar a batata frita pelos legumes cozidos?",
+        "O que leva o prato do dia? Pode trocar as batatas fritas por legumes cozidos?",
+        "O que leva o prato do dia? Você pode trocar as batatas fritas por legumes cozidos?",
+        "O que leva o prato do dia? Pode trocar as batatas fritas pelos legumes cozidos?",
+        "O que leva o prato do dia? Você pode trocar as batatas fritas pelos legumes cozidos?",
+        "O que leva o prato do dia? Dá para trocar a batata frita por legumes cozidos?",
+        "O que leva o prato do dia? Dá para trocar a batata frita pelos legumes cozidos?",
+        "O que leva o prato do dia? Dá para trocar as batatas fritas por legumes cozidos?",
+        "O que leva o prato do dia? Dá para trocar as batatas fritas pelos legumes cozidos?",
+        "O que tem o prato do dia? Pode trocar a batata frita por legumes cozidos?",
+        "O que tem o prato do dia? Você pode trocar a batata frita por legumes cozidos?",
+        "O que tem o prato do dia? Pode trocar a batata frita pelos legumes cozidos?",
+        "O que tem o prato do dia? Você pode trocar a batata frita pelos legumes cozidos?",
+        "O que tem o prato do dia? Pode trocar as batatas fritas por legumes cozidos?",
+        "O que tem o prato do dia? Você pode trocar as batatas fritas por legumes cozidos?",
+        "O que tem o prato do dia? Pode trocar as batatas fritas pelos legumes cozidos?",
+        "O que tem o prato do dia? Você pode trocar as batatas fritas pelos legumes cozidos?",
+        "O que tem o prato do dia? Dá para trocar a batata frita por legumes cozidos?",
+        "O que tem o prato do dia? Dá para trocar a batata frita pelos legumes cozidos?",
+        "O que tem o prato do dia? Dá para trocar as batatas fritas por legumes cozidos?",
+        "O que tem o prato do dia? Dá para trocar as batatas fritas pelos legumes cozidos?",
+        "O que o prato do dia leva? Pode trocar a batata frita por legumes cozidos?",
+        "O que o prato do dia leva? Você pode trocar a batata frita por legumes cozidos?",
+        "O que o prato do dia leva? Pode trocar a batata frita pelos legumes cozidos?",
+        "O que o prato do dia leva? Você pode trocar a batata frita pelos legumes cozidos?",
+        "O que o prato do dia leva? Pode trocar as batatas fritas por legumes cozidos?",
+        "O que o prato do dia leva? Você pode trocar as batatas fritas por legumes cozidos?",
+        "O que o prato do dia leva? Pode trocar as batatas fritas pelos legumes cozidos?",
+        "O que o prato do dia leva? Você pode trocar as batatas fritas pelos legumes cozidos?",
+        "O que o prato do dia leva? Dá para trocar a batata frita por legumes cozidos?",
+        "O que o prato do dia leva? Dá para trocar a batata frita pelos legumes cozidos?",
+        "O que o prato do dia leva? Dá para trocar as batatas fritas por legumes cozidos?",
+        "O que o prato do dia leva? Dá para trocar as batatas fritas pelos legumes cozidos?",
+        "O que tem no prato do dia? Pode trocar a batata frita por legumes cozidos?",
+        "O que tem no prato do dia? Você pode trocar a batata frita por legumes cozidos?",
+        "O que tem no prato do dia? Pode trocar a batata frita pelos legumes cozidos?",
+        "O que tem no prato do dia? Você pode trocar a batata frita pelos legumes cozidos?",
+        "O que tem no prato do dia? Pode trocar as batatas fritas por legumes cozidos?",
+        "O que tem no prato do dia? Você pode trocar as batatas fritas por legumes cozidos?",
+        "O que tem no prato do dia? Pode trocar as batatas fritas pelos legumes cozidos?",
+        "O que tem no prato do dia? Você pode trocar as batatas fritas pelos legumes cozidos?",
+        "O que tem no prato do dia? Dá para trocar a batata frita por legumes cozidos?",
+        "O que tem no prato do dia? Dá para trocar a batata frita pelos legumes cozidos?",
+        "O que tem no prato do dia? Dá para trocar as batatas fritas por legumes cozidos?",
+        "O que tem no prato do dia? Dá para trocar as batatas fritas pelos legumes cozidos?",
+        "O que vem no prato do dia? Pode trocar a batata frita por legumes cozidos?",
+        "O que vem no prato do dia? Você pode trocar a batata frita por legumes cozidos?",
+        "O que vem no prato do dia? Pode trocar a batata frita pelos legumes cozidos?",
+        "O que vem no prato do dia? Você pode trocar a batata frita pelos legumes cozidos?",
+        "O que vem no prato do dia? Pode trocar as batatas fritas por legumes cozidos?",
+        "O que vem no prato do dia? Você pode trocar as batatas fritas por legumes cozidos?",
+        "O que vem no prato do dia? Pode trocar as batatas fritas pelos legumes cozidos?",
+        "O que vem no prato do dia? Você pode trocar as batatas fritas pelos legumes cozidos?",
+        "O que vem no prato do dia? Dá para trocar a batata frita por legumes cozidos?",
+        "O que vem no prato do dia? Dá para trocar a batata frita pelos legumes cozidos?",
+        "O que vem no prato do dia? Dá para trocar as batatas fritas por legumes cozidos?",
+        "O que vem no prato do dia? Dá para trocar as batatas fritas pelos legumes cozidos?"
+      ],
+      "hint": "Start by asking what's in the dish of the day, then request the swap with «trocar… por…».",
+      "explain": "«O que leva o prato do dia?» asks about the ingredients; «pode trocar a batata frita por legumes cozidos?» requests the swap. Typical mistake: saying «o que leva no prato do dia»; the correct form is «o que leva o prato do dia»."
+    },
+    {
+      "id": "s08",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "O que leva?",
+          "pt": "What's in it?"
+        },
+        {
+          "target": "O acompanhamento",
+          "pt": "The side dish"
+        },
+        {
+          "target": "Prato vegetariano",
+          "pt": "Vegetarian dish"
+        },
+        {
+          "target": "Tem opção sem carne?",
+          "pt": "Is there a meat-free option?"
+        },
+        {
+          "target": "Molho à parte",
+          "pt": "Sauce on the side"
+        }
+      ],
+      "hint": "Match each expression with its meaning in English.",
+      "explain": "«O acompanhamento» means the side dish; «prato vegetariano» means meat-free dish; and «molho à parte» means sauce on the side."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Dá 196 reais no total, com a entrega. A comida chega até 12h30.",
+      "prompt": "What's the total, and by what time does the food arrive?",
+      "options": [
+        {
+          "id": "a",
+          "text": "196 reais; it arrives at 1:00 PM."
+        },
+        {
+          "id": "b",
+          "text": "206 reais; it arrives at 12:30."
+        },
+        {
+          "id": "c",
+          "text": "196 reais. The food arrives by 12:30 at the latest."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Listen for the number after «dá» and the time that follows «chega até».",
+      "explain": "The total is 196 reais including delivery, and the food arrives by 12:30 at the latest. Typical mistake: adding up the dishes incorrectly or confusing «12h30» with 1:00."
+    },
+    {
+      "id": "s10",
+      "type": "teach",
+      "target": "Sugiro",
+      "pt": "I suggest",
+      "note": "Review: «sugiro trocar… por…» proposes a swap; «sugiro pedir…» proposes ordering something."
+    },
+    {
+      "id": "s11",
+      "type": "speak",
+      "target": "Alô, queria confirmar o pedido: um frango grelhado, um risoto de cogumelos e três moquecas de camarão. Fica para 12h30, certo?",
+      "pt": "Hi, I wanted to confirm the order: one grilled chicken, one mushroom risotto, and three shrimp moquecas. It's set for 12:30, right?",
+      "hint": "The «qu» in «moquecas» sounds like k, without the u; the initial r in «risoto» sounds like an aspirated h, similar to the h in English “hat.”",
+      "explain": "In «moquecas», the «qu» sounds like k and the u is silent; the initial r in «risoto» sounds like an aspirated h, similar to the h in English “hat.”"
+    },
+    {
+      "id": "s12",
+      "type": "choose",
+      "prompt": "When confirming, Lucas wants to avoid asking for the swap backwards. Which sentence correctly asks to swap the french fries for salad?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pode trocar a salada com a batata frita?"
+        },
+        {
+          "id": "b",
+          "text": "Pode trocar a batata frita por salada?"
+        },
+        {
+          "id": "c",
+          "text": "Pode trocar a batata frita de salada?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Pay attention to the order: first what you want to remove, then what you put in its place.",
+      "explain": "«Trocar a batata frita por salada» takes out the french fries and puts in salad; «com» and «de» don't work in that structure. Typical mistake: saying «trocar a batata frita com salada»."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Review: ordering for a group",
+      "body": "To order for several people: ask «o que leva?», say «sou alérgico a frutos do mar», and ask «tem opção sem carne?». Suggest changes with «sugiro trocar X por Y» or «em vez de»; request sauces with «molho à parte». Confirm the total and the time."
+    }
+  ]
+}

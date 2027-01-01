@@ -1,0 +1,520 @@
+{
+  "id": "es-en-a2-u14-l04",
+  "unitId": "es-en-a2-u14",
+  "order": 4,
+  "title": "Review · The neighborhood green space project",
+  "goal": "Present a neighborhood project with a deadline and condition, solve a submission problem, and confirm delivery.",
+  "minutes": 7,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-en-v547",
+      "target": "el proyecto",
+      "pt": "the project",
+      "example": "El proyecto del taller empieza el lunes.",
+      "examplePt": "The workshop project starts Monday."
+    },
+    {
+      "id": "es-en-v549",
+      "target": "el plazo",
+      "pt": "the deadline",
+      "example": "¿Cuál es el plazo para el proyecto?",
+      "examplePt": "What’s the deadline for the project?"
+    },
+    {
+      "id": "es-en-v553",
+      "target": "depende de",
+      "pt": "it depends on",
+      "example": "El plazo depende de la empresa.",
+      "examplePt": "The deadline depends on the company."
+    },
+    {
+      "id": "es-en-v560",
+      "target": "el objetivo",
+      "pt": "the objective",
+      "example": "El objetivo es mejorar la oficina.",
+      "examplePt": "The goal is to improve the office."
+    },
+    {
+      "id": "es-en-v562",
+      "target": "el presupuesto",
+      "pt": "the budget",
+      "example": "El presupuesto del proyecto está listo.",
+      "examplePt": "The project budget is ready."
+    },
+    {
+      "id": "es-en-v565",
+      "target": "a más tardar",
+      "pt": "by, at the latest",
+      "example": "Tenemos que enviar el archivo a más tardar el jueves.",
+      "examplePt": "We have to send the file by Thursday at the latest."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Lucía",
+          "target": "Hola, Andrés. ¿Cómo va la propuesta del barrio para la alcaldía?",
+          "pt": "Hi, Andrés. How’s the neighborhood proposal for the city government coming along?"
+        },
+        {
+          "speaker": "Andrés",
+          "target": "Primero que todo, gracias por el enlace. El avance es bueno: la idea es terminar a más tardar el jueves.",
+          "pt": "First of all, thanks for the link. Progress is good: the idea is to finish by Thursday at the latest."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "¿Y la condición del presupuesto?",
+          "pt": "And what’s the condition for the budget?"
+        },
+        {
+          "speaker": "Andrés",
+          "target": "Solo si recibimos las fotos de los vecinos antes del miércoles, el presupuesto no cambia. Si todo sale bien, estamos a tiempo.",
+          "pt": "The budget won’t change only if we receive the neighbors’ photos before Wednesday. If everything goes well, we’re on schedule."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "¿Ya pudieron subir la propuesta?",
+          "pt": "Have you managed to submit the proposal yet?"
+        },
+        {
+          "speaker": "Andrés",
+          "target": "Todavía no. Hice clic en el enlace, pero la página se queda cargando y no me llega el código.",
+          "pt": "Not yet. I clicked the link, but the page keeps loading and the code isn’t coming through."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "¿Revisó su correo electrónico?",
+          "pt": "Did you check your email?"
+        },
+        {
+          "speaker": "Andrés",
+          "target": "Sí, el correo electrónico está bien. ¿Me puede ayudar? El plazo es hasta el jueves.",
+          "pt": "Yes, the email address is correct. Can you help me? The deadline is Thursday."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "Claro. Primero descargue el archivo otra vez. Después haga clic en el enlace nuevo que le voy a mandar. Escriba el código y siga los pasos.",
+          "pt": "Of course. First download the file again. Then click the new link I’ll send. Enter the code and follow the steps."
+        },
+        {
+          "speaker": "Andrés",
+          "target": "Listo. Ya descargué el archivo y me llegó el código. Ya envié la propuesta. ¿Me confirma que llegó?",
+          "pt": "Done. I downloaded the file, and the code came through. I’ve submitted the proposal. Can you confirm you received it?"
+        },
+        {
+          "speaker": "Lucía",
+          "target": "Sí, ya llegó. La propuesta está en el sistema y el presupuesto no cambia.",
+          "pt": "Yes, it came through. The proposal is in the system, and the budget won’t change."
+        },
+        {
+          "speaker": "Andrés",
+          "target": "Perfecto. Muchas gracias.",
+          "pt": "Perfect. Thanks so much."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "el enlace",
+          "pt": "the link"
+        },
+        {
+          "target": "el código",
+          "pt": "the code"
+        },
+        {
+          "target": "la propuesta",
+          "pt": "the proposal"
+        },
+        {
+          "target": "el presupuesto",
+          "pt": "the budget"
+        },
+        {
+          "target": "el plazo",
+          "pt": "the deadline"
+        }
+      ],
+      "hint": "Think about the submission steps, the neighborhood proposal, and the project’s money and deadline.",
+      "explain": "El enlace and el código are part of the submission steps; la propuesta is the document submitted; el presupuesto is the budget; el plazo is the deadline for the project."
+    },
+    {
+      "id": "s03",
+      "type": "listen",
+      "target": "Hola, Lucía. El avance del proyecto es bueno. La idea es enviar la propuesta de la zona verde a más tardar el jueves. Solo si los vecinos mandan las fotos antes del miércoles, el presupuesto no cambia. Hice clic en el enlace, pero la página se queda cargando. ¿Me puede mandar otro enlace y el código por correo electrónico?",
+      "prompt": "What’s the deadline, the condition, and the problem Andrés encountered?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Submit the proposal by Thursday; the budget stays the same only if the neighbors send the photos before Wednesday; the page keeps loading"
+        },
+        {
+          "id": "b",
+          "text": "Submit the proposal by Wednesday; the budget changes if the neighbors send photos on Thursday; the code doesn’t arrive by phone"
+        },
+        {
+          "id": "c",
+          "text": "Send the photos by Thursday; the budget won’t change; the link opens normally and the file has already been submitted"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen for the day after a más tardar, the condition after solo si, and the problem after pero.",
+      "explain": "The idea is to submit the proposal by Thursday at the latest; the budget won’t change only if the neighbors send the photos before Wednesday; the page keeps loading."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Which message should Andrés send to report the problem, ask for a new link, and mention the deadline?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hola, Lucía. Ya envié la propuesta y no necesito el código. El plazo es el viernes."
+        },
+        {
+          "id": "b",
+          "text": "Hola, Lucía. Hice clic en el enlace, pero la página se queda cargando y no me llega el código. ¿Me manda otro enlace? La idea es enviar la propuesta a más tardar el jueves."
+        },
+        {
+          "id": "c",
+          "text": "Hola, Lucía. La página funciona y ya recibí el código. No tengo prisa."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Describe the technical problem, ask for another link, and mention Thursday’s deadline.",
+      "explain": "The message describes the page that keeps loading, asks for another link, and reminds her that the idea is to submit the proposal a más tardar el jueves. The other choices contradict the problem or the deadline."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "The budget won’t change only if the neighbors send the photos before Wednesday.",
+      "tokens": [
+        "cambia",
+        "vecinos",
+        "el",
+        "si",
+        "fotos",
+        "presupuesto",
+        "mandan",
+        "solo",
+        "del",
+        "antes",
+        "las",
+        "no",
+        "miércoles",
+        "los"
+      ],
+      "answers": [
+        [
+          "solo",
+          "si",
+          "los",
+          "vecinos",
+          "mandan",
+          "las",
+          "fotos",
+          "antes",
+          "del",
+          "miércoles",
+          "el",
+          "presupuesto",
+          "no",
+          "cambia"
+        ],
+        [
+          "el",
+          "presupuesto",
+          "no",
+          "cambia",
+          "solo",
+          "si",
+          "los",
+          "vecinos",
+          "mandan",
+          "las",
+          "fotos",
+          "antes",
+          "del",
+          "miércoles"
+        ],
+        [
+          "solo",
+          "si",
+          "los",
+          "vecinos",
+          "mandan",
+          "las",
+          "fotos",
+          "antes",
+          "del",
+          "miércoles",
+          "no",
+          "cambia",
+          "el",
+          "presupuesto"
+        ],
+        [
+          "no",
+          "cambia",
+          "el",
+          "presupuesto",
+          "solo",
+          "si",
+          "los",
+          "vecinos",
+          "mandan",
+          "las",
+          "fotos",
+          "antes",
+          "del",
+          "miércoles"
+        ]
+      ],
+      "hint": "Use solo si to state the condition and el presupuesto no cambia for the result.",
+      "explain": "Solo si... states the condition; el presupuesto no cambia gives the result that depends on the photos arriving before Wednesday."
+    },
+    {
+      "id": "s06",
+      "type": "type",
+      "pt": "First of all, thanks for the link. I’ve downloaded the file and I’m following the steps. The idea is to finish by Thursday.",
+      "accepted": [
+        "Primero que todo, gracias por el enlace. Ya descargué el archivo y sigo los pasos. La idea es terminar a más tardar el jueves.",
+        "Primero que todo, gracias por el enlace. Ya descargué el archivo y sigo los pasos. La idea es terminar el jueves a más tardar.",
+        "Primero que todo, gracias por el enlace; ya descargué el archivo y sigo los pasos. La idea es terminar a más tardar el jueves.",
+        "Primero que todo, gracias por el enlace. Ya descargué el archivo, sigo los pasos y la idea es terminar a más tardar el jueves.",
+        "Antes que nada, gracias por el enlace. Ya descargué el archivo y sigo los pasos. La idea es terminar a más tardar el jueves.",
+        "Antes que nada, gracias por el enlace. Ya descargué el archivo y sigo los pasos. La idea es terminar el jueves a más tardar.",
+        "Antes que nada, gracias por el enlace. Ya descargué el archivo, sigo los pasos y la idea es terminar a más tardar el jueves.",
+        "Primero que todo, gracias por el enlace. Ya descargué el archivo, sigo los pasos y la idea es terminar el jueves a más tardar.",
+        "Antes que nada, gracias por el enlace. Ya descargué el archivo, sigo los pasos y la idea es terminar el jueves a más tardar.",
+        "Primero que todo, gracias por el enlace. Ya descargué el archivo y sigo los pasos. La idea es terminar para el jueves.",
+        "Primero que todo, gracias por el enlace. Ya descargué el archivo, sigo los pasos y la idea es terminar para el jueves.",
+        "Antes que nada, gracias por el enlace. Ya descargué el archivo y sigo los pasos. La idea es terminar para el jueves.",
+        "Antes que nada, gracias por el enlace. Ya descargué el archivo, sigo los pasos y la idea es terminar para el jueves.",
+        "Primero que todo, gracias por el enlace. Ya bajé el archivo y sigo los pasos. La idea es terminar a más tardar el jueves.",
+        "Primero que todo, gracias por el enlace. Ya bajé el archivo y sigo los pasos. La idea es terminar el jueves a más tardar.",
+        "Primero que todo, gracias por el enlace. Ya bajé el archivo, sigo los pasos y la idea es terminar a más tardar el jueves.",
+        "Primero que todo, gracias por el enlace. Ya bajé el archivo, sigo los pasos y la idea es terminar el jueves a más tardar.",
+        "Antes que nada, gracias por el enlace. Ya bajé el archivo y sigo los pasos. La idea es terminar a más tardar el jueves.",
+        "Antes que nada, gracias por el enlace. Ya bajé el archivo y sigo los pasos. La idea es terminar el jueves a más tardar.",
+        "Antes que nada, gracias por el enlace. Ya bajé el archivo, sigo los pasos y la idea es terminar a más tardar el jueves.",
+        "Antes que nada, gracias por el enlace. Ya bajé el archivo, sigo los pasos y la idea es terminar el jueves a más tardar."
+      ],
+      "hint": "Use primero que todo, gracias por el enlace, ya descargué el archivo y sigo los pasos y la idea es terminar a más tardar el jueves.",
+      "explain": "Primero que todo, gracias por el enlace thanks them for the help; ya descargué el archivo y sigo los pasos says what’s already been done; la idea es terminar a más tardar el jueves reminds them of the deadline."
+    },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Lucía",
+          "target": "Andrés, su propuesta ya está en el sistema. El presupuesto no cambia.",
+          "pt": "Andrés, your proposal is already in the system. The budget won’t change."
+        },
+        {
+          "speaker": "Andrés",
+          "target": "¡Perfecto! ¿Me manda la confirmación por mensaje?",
+          "pt": "Perfect! Can you send me confirmation by message?"
+        },
+        {
+          "speaker": "Lucía",
+          "target": "Sí, se la mando ahora. Y si todo sale bien, empezamos el lunes.",
+          "pt": "Yes, I’ll send it now. And if everything goes well, we’ll start Monday."
+        },
+        {
+          "speaker": "Andrés",
+          "target": "Gracias. Aviso a los vecinos.",
+          "pt": "Thanks. I’ll let the neighbors know."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "Andrés, su propuesta ya está en el sistema. El presupuesto no cambia. La confirmación se la mando ahora por mensaje. Si todo sale bien, empezamos el lunes.",
+      "prompt": "What does Lucía confirm about the proposal, and what happens if everything goes well?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The proposal didn’t reach the system and the budget will change; they’ll start Wednesday"
+        },
+        {
+          "id": "b",
+          "text": "The proposal is already in the system, but the budget is changing; confirmation will come by phone"
+        },
+        {
+          "id": "c",
+          "text": "The proposal is already in the system and the budget won’t change; confirmation will come by message, and if everything goes well, they’ll start Monday"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Listen for what’s in the system, what happens to the budget, and the day after empezamos.",
+      "explain": "The proposal is already in the system, the budget won’t change, confirmation will come by message, and if everything goes well, they’ll start Monday."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "Which sentence sums up the project’s final agreement, including the deadline and condition?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La idea es empezar el jueves, solo si el presupuesto cambia antes del miércoles."
+        },
+        {
+          "id": "b",
+          "text": "La propuesta está en el sistema, pero el presupuesto cambia y no hay plazo."
+        },
+        {
+          "id": "c",
+          "text": "La idea es terminar a más tardar el jueves. El presupuesto se mantiene solo si los vecinos mandan las fotos antes del miércoles."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Identify the completion deadline and the condition for keeping the budget unchanged.",
+      "explain": "The sentence brings together the deadline (a más tardar el jueves), the condition (solo si los vecinos mandan las fotos antes del miércoles), and the result (el presupuesto se mantiene). The other choices mix up the facts."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Explaining a project: goal, deadline, and condition",
+      "body": "State the goal with la idea es + infinitive: La idea es terminar a más tardar el jueves. Use solo si + present tense for the condition: Solo si recibimos las fotos antes del miércoles, el presupuesto no cambia. And state the risk: El riesgo es esperar hasta el viernes."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "The idea is to submit the proposal by Thursday, and the risk is waiting until Friday.",
+      "tokens": [
+        "jueves",
+        "riesgo",
+        "es",
+        "tardar",
+        "propuesta",
+        "hasta",
+        "la",
+        "más",
+        "enviar",
+        "el",
+        "viernes",
+        "y",
+        "idea",
+        "el",
+        "esperar",
+        "es",
+        "a",
+        "la",
+        "el"
+      ],
+      "answers": [
+        [
+          "la",
+          "idea",
+          "es",
+          "enviar",
+          "la",
+          "propuesta",
+          "a",
+          "más",
+          "tardar",
+          "el",
+          "jueves",
+          "y",
+          "el",
+          "riesgo",
+          "es",
+          "esperar",
+          "hasta",
+          "el",
+          "viernes"
+        ],
+        [
+          "el",
+          "riesgo",
+          "es",
+          "esperar",
+          "hasta",
+          "el",
+          "viernes",
+          "y",
+          "la",
+          "idea",
+          "es",
+          "enviar",
+          "la",
+          "propuesta",
+          "a",
+          "más",
+          "tardar",
+          "el",
+          "jueves"
+        ],
+        [
+          "la",
+          "idea",
+          "es",
+          "enviar",
+          "la",
+          "propuesta",
+          "el",
+          "jueves",
+          "a",
+          "más",
+          "tardar",
+          "y",
+          "el",
+          "riesgo",
+          "es",
+          "esperar",
+          "hasta",
+          "el",
+          "viernes"
+        ],
+        [
+          "el",
+          "riesgo",
+          "es",
+          "esperar",
+          "hasta",
+          "el",
+          "viernes",
+          "y",
+          "la",
+          "idea",
+          "es",
+          "enviar",
+          "la",
+          "propuesta",
+          "el",
+          "jueves",
+          "a",
+          "más",
+          "tardar"
+        ]
+      ],
+      "hint": "Start with la idea es enviar la propuesta... and connect the risk with y.",
+      "explain": "La idea es enviar la propuesta a más tardar el jueves states the goal and deadline; el riesgo es esperar hasta el viernes points out the risk."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Budgets and deadlines in local projects",
+      "body": "For neighborhood projects in Colombia, it’s common for the city government to ask for a written proposal and photos from neighbors. Keep proof of submission and confirm by message: ¿Me confirma que llegó? That way, you have proof of the deadline and the agreed budget."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Primero que todo, gracias por el enlace. La idea es enviar la propuesta de la zona verde a más tardar el jueves. Solo si los vecinos mandan las fotos antes del miércoles, el presupuesto no cambia. Ya descargué el archivo y sigo los pasos. ¿Me confirma que llegó?",
+      "pt": "First of all, thanks for the link. The idea is to submit the green space proposal by Thursday at the latest. The budget won’t change only if the neighbors send the photos before Wednesday. I’ve downloaded the file and I’m following the steps. Can you confirm you received it?",
+      "hint": "Thank them, state the goal and deadline, give the budget condition, and confirm the submission.",
+      "explain": "La idea es enviar... a más tardar el jueves gives the goal and deadline; solo si... el presupuesto no cambia gives the condition; ya descargué el archivo y sigo los pasos shows progress; ¿Me confirma que llegó? asks for confirmation."
+    }
+  ]
+}

@@ -1,0 +1,352 @@
+{
+  "id": "es-en-a2-u12-l04",
+  "unitId": "es-en-a2-u12",
+  "order": 4,
+  "title": "Review · The reservation charged twice",
+  "goal": "Describe a duplicate charge, follow the steps, and confirm the refund.",
+  "minutes": 7,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-en-v499",
+      "target": "la aplicación",
+      "pt": "the app",
+      "example": "La aplicación del banco no abre en mi celular.",
+      "examplePt": "The bank's app won't open on my phone."
+    },
+    {
+      "id": "es-en-v504",
+      "target": "el celular",
+      "pt": "the cell phone",
+      "example": "La aplicación no carga en mi celular.",
+      "examplePt": "The app won't load on my phone."
+    },
+    {
+      "id": "es-en-v509",
+      "target": "el enlace",
+      "pt": "the link",
+      "example": "Abra el enlace del mensaje.",
+      "examplePt": "Open the link in the message."
+    },
+    {
+      "id": "es-en-v514",
+      "target": "el código",
+      "pt": "the code",
+      "example": "Le mandamos un código por mensaje.",
+      "examplePt": "We sent you a code by text message."
+    },
+    {
+      "id": "es-en-v516",
+      "target": "se cierra",
+      "pt": "closes by itself",
+      "example": "La aplicación se cierra y no puedo entrar.",
+      "examplePt": "The app closes by itself, and I can't log in."
+    },
+    {
+      "id": "es-en-v517",
+      "target": "se queda cargando",
+      "pt": "keeps loading",
+      "example": "La página se queda cargando.",
+      "examplePt": "The page keeps loading."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Sofía",
+          "target": "Buenos días. ¿En qué le puedo ayudar?",
+          "pt": "Good morning. How can I help?"
+        },
+        {
+          "speaker": "Daniela",
+          "target": "Buenos días. Pagué la reserva de un hotel en la aplicación, pero la aplicación se cerró y no sé si el pago entró.",
+          "pt": "Good morning. I paid for a hotel reservation in the app, but the app closed by itself, and I don't know if the payment went through."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Un momento... Veo su reserva. La aplicación muestra dos cargos de trescientos mil pesos.",
+          "pt": "One moment... I see your reservation. The app shows two charges of 300,000 pesos."
+        },
+        {
+          "speaker": "Daniela",
+          "target": "¿Dos cargos? Solo tengo un comprobante de reserva por trescientos mil pesos.",
+          "pt": "Two charges? I only have one reservation confirmation for 300,000 pesos."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Sí. Hubo un error y le cobraron dos veces.",
+          "pt": "Yes. There was an error, and you were charged twice."
+        },
+        {
+          "speaker": "Daniela",
+          "target": "¿Y qué hago? Necesito la habitación para el viernes.",
+          "pt": "What should I do? I need the room for Friday."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "No se preocupe. Primero, le voy a mandar un código por mensaje. Escriba el código para confirmar su cuenta.",
+          "pt": "Don't worry. First, I'll send a code by text. Enter the code to confirm your account."
+        },
+        {
+          "speaker": "Daniela",
+          "target": "Listo, ya escribí el código.",
+          "pt": "Done, I entered the code."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Perfecto. Ahora haga clic en el enlace que le llegó al correo electrónico y siga los pasos para pedir el reembolso del segundo cargo. Es sin costo.",
+          "pt": "Perfect. Now click the link that arrived in your email and follow the steps to request a refund for the second charge. There's no fee."
+        },
+        {
+          "speaker": "Daniela",
+          "target": "¿El reembolso es sin costo?",
+          "pt": "There's no fee for the refund?"
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Sí, sin costo. La reserva del viernes sigue en pie y el segundo cargo se devuelve.",
+          "pt": "That's right, no fee. Your Friday reservation is still valid, and the second charge will be refunded."
+        },
+        {
+          "speaker": "Daniela",
+          "target": "Ya hice clic en el enlace y sigo los pasos. ¿Me manda la confirmación por mensaje?",
+          "pt": "I clicked the link and am following the steps. Can you send me the confirmation by text?"
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Claro, se la mando ahora.",
+          "pt": "Of course, I'll send it now."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "la aplicación",
+          "pt": "the app"
+        },
+        {
+          "target": "el enlace",
+          "pt": "the link"
+        },
+        {
+          "target": "el reembolso",
+          "pt": "the refund"
+        },
+        {
+          "target": "el comprobante de reserva",
+          "pt": "the reservation confirmation"
+        },
+        {
+          "target": "sin costo",
+          "pt": "free of charge"
+        }
+      ],
+      "hint": "Think of the words for the problem, the link, and getting the money back.",
+      "explain": "La aplicación means the app; el enlace means the link; el reembolso means getting the money back; el comprobante de reserva means the reservation confirmation; sin costo means no fee."
+    },
+    {
+      "id": "s03",
+      "type": "listen",
+      "target": "Pagué la reserva del hotel en la aplicación, pero la aplicación se cerró y me cobraron dos veces. Tengo un solo comprobante de reserva. Llamé al banco y me mandaron un código y un enlace para pedir el reembolso sin costo.",
+      "prompt": "What was the problem, and what's the solution?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The app closed by itself and charged twice; the bank sends a code and link to request a refund with no fee"
+        },
+        {
+          "id": "b",
+          "text": "The app closed by itself and didn't charge anything; the bank sends a new confirmation at no cost"
+        },
+        {
+          "id": "c",
+          "text": "The app charged once; the bank doesn't send a refund"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen for the problem after se cerró and what the bank sends after me mandaron.",
+      "explain": "The app closed by itself and charged twice; the bank sent a code and a link to request a refund with no fee."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Daniela has already entered the code. What message should she send customer service to request a refund for the duplicate charge?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hola. Ya escribí el código. La reserva es para el viernes y quiero cambiar la fecha para el sábado."
+        },
+        {
+          "id": "b",
+          "text": "Hola. Ya escribí el código. Tengo dos cargos por la misma reserva y solo un comprobante. ¿Me ayuda con el reembolso del segundo cargo?"
+        },
+        {
+          "id": "c",
+          "text": "Hola. Ya escribí el código. No tengo comprobante y quiero cancelar la reserva completa."
+        }
+      ],
+      "answerId": "b",
+      "hint": "She has two charges for the same reservation and one confirmation; ask for a refund of the second charge.",
+      "explain": "The message confirms that she entered the code, explains the two charges with only one confirmation, and requests a refund for the second charge. The others change the subject or contradict the confirmation."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "The app closed by itself and charged twice.",
+      "tokens": [
+        "cobró",
+        "se",
+        "dos",
+        "aplicación",
+        "me",
+        "cerró",
+        "y",
+        "la",
+        "veces"
+      ],
+      "answers": [
+        [
+          "la",
+          "aplicación",
+          "se",
+          "cerró",
+          "y",
+          "me",
+          "cobró",
+          "dos",
+          "veces"
+        ]
+      ],
+      "hint": "Start with la aplicación se cerró and connect it to the charge with y.",
+      "explain": "La aplicación se cerró describes the problem; me cobró dos veces shows the duplicate charge."
+    },
+    {
+      "id": "s06",
+      "type": "type",
+      "pt": "I already entered the code and clicked the link. The refund has no fee, and the reservation is still valid.",
+      "accepted": [
+        "Ya escribí el código e hice clic en el enlace. El reembolso es sin costo y la reserva sigue en pie.",
+        "Ya escribí el código e hice clic en el enlace; el reembolso es sin costo y la reserva sigue en pie.",
+        "Ya escribí el código e hice clic en el enlace. El reembolso es sin costo y la reserva sigue.",
+        "Ya escribí el código e hice clic en el enlace; el reembolso es sin costo y la reserva sigue.",
+        "Ya escribí el código e hice clic en el enlace. El reembolso es sin costo y la reserva sigue vigente.",
+        "Ya escribí el código e hice clic en el enlace. El reembolso es sin costo y la reserva continúa.",
+        "Ya escribí el código e hice clic en el enlace. El reembolso es sin costo y la reserva se mantiene.",
+        "Ya escribí el código e hice clic en el enlace. El reembolso no tiene costo y la reserva sigue en pie.",
+        "Ya escribí el código e hice clic en el enlace. El reembolso no tiene costo y la reserva sigue.",
+        "Ya escribí el código e hice clic en el enlace. El reembolso no tiene costo y la reserva sigue vigente.",
+        "Ya escribí el código e hice clic en el enlace. El reembolso no tiene costo y la reserva continúa.",
+        "Ya escribí el código e hice clic en el enlace. El reembolso no tiene costo y la reserva se mantiene.",
+        "Ya escribí el código e hice clic en el enlace; el reembolso es sin costo y la reserva sigue vigente.",
+        "Ya escribí el código e hice clic en el enlace; el reembolso es sin costo y la reserva continúa.",
+        "Ya escribí el código e hice clic en el enlace; el reembolso es sin costo y la reserva se mantiene.",
+        "Ya escribí el código e hice clic en el enlace; el reembolso no tiene costo y la reserva sigue en pie.",
+        "Ya escribí el código e hice clic en el enlace; el reembolso no tiene costo y la reserva sigue.",
+        "Ya escribí el código e hice clic en el enlace; el reembolso no tiene costo y la reserva sigue vigente.",
+        "Ya escribí el código e hice clic en el enlace; el reembolso no tiene costo y la reserva continúa.",
+        "Ya escribí el código e hice clic en el enlace; el reembolso no tiene costo y la reserva se mantiene."
+      ],
+      "hint": "Use ya escribí el código e hice clic en el enlace, el reembolso es sin costo, and la reserva sigue en pie.",
+      "explain": "Ya escribí el código and hice clic en el enlace sum up the steps taken; el reembolso es sin costo confirms the terms; la reserva sigue en pie reassures her that the room is still reserved. No tiene costo means the same as es sin costo; sigue vigente and se mantiene mean the reservation is still valid."
+    },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Sofía",
+          "target": "Daniela, ya está: el segundo cargo fue eliminado y la reserva del viernes sigue en pie.",
+          "pt": "Daniela, all set: the second charge has been removed, and your Friday reservation is still valid."
+        },
+        {
+          "speaker": "Daniela",
+          "target": "¡Perfecto! ¿Me manda la confirmación y el comprobante nuevo?",
+          "pt": "Perfect! Can you send me the confirmation and the new reservation receipt?"
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Claro. Le llegan por correo electrónico y por mensaje.",
+          "pt": "Of course. They'll arrive by email and text."
+        },
+        {
+          "speaker": "Daniela",
+          "target": "Gracias. Ya me llegaron. Muy amable.",
+          "pt": "Thank you. They just arrived. That's very kind of you."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "Daniela, ya está: el segundo cargo fue eliminado y la reserva del viernes sigue en pie. La confirmación y el comprobante nuevo le llegan por correo electrónico y por mensaje.",
+      "prompt": "What was resolved, and how does Daniela receive the documents?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The first charge was charged again, and the Friday reservation was canceled; she receives everything only by phone"
+        },
+        {
+          "id": "b",
+          "text": "The reservation changed to Saturday, and the second charge remains; she only receives the code"
+        },
+        {
+          "id": "c",
+          "text": "The second charge was removed, and the Friday reservation remains; she receives the confirmation and reservation receipt by email and text"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Listen for what happens to the second charge and the reservation, and the channels after Le llegan.",
+      "explain": "The second charge was removed, and the Friday reservation is still valid; the confirmation and new reservation receipt arrive by email and text."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "Which sentence from Daniela confirms that she followed the steps and understood the solution?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Seguí los pasos, pero no me llegó el enlace y todavía tengo dos cargos."
+        },
+        {
+          "id": "b",
+          "text": "Seguí los pasos del mensaje, no me queda ningún cargo extra y la reserva sigue en pie. ¡Gracias!"
+        },
+        {
+          "id": "c",
+          "text": "No seguí los pasos porque el reembolso costaba dinero."
+        }
+      ],
+      "answerId": "b",
+      "hint": "She followed the steps and ended up with no extra charge, while keeping the reservation.",
+      "explain": "Seguí los pasos del mensaje confirms she received help; no me queda ningún cargo extra y la reserva sigue en pie shows the problem was resolved. The other options contradict the solution."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Asking for help and following the steps",
+      "body": "When describing a problem, say what happens: La aplicación se cierra, el enlace no me carga. To guide someone through the steps, use the formal command: Escriba el código, haga clic en el enlace, siga los pasos. Then confirm: Ya escribí el código y el reembolso es sin costo."
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Customer service chat in Colombia",
+      "body": "In customer service chats or calls in Colombia, it's common to address customers as usted and ask for their ID number to confirm the account. Keep the receipt and ask for written confirmation: ¿Me manda la confirmación por mensaje? That way, you have proof of the refund request."
+    },
+    {
+      "id": "s12",
+      "type": "speak",
+      "target": "La aplicación se cerró y me cobró dos veces por la misma reserva. Ya escribí el código e hice clic en el enlace para pedir el reembolso sin costo. La reserva del viernes sigue en pie.",
+      "pt": "The app closed by itself and charged me twice for the same reservation. I already entered the code and clicked the link to request a refund with no fee. The Friday reservation is still valid.",
+      "hint": "Describe the problem, the steps you've already taken, and what should stay the same.",
+      "explain": "La aplicación se cerró y me cobró dos veces describes the problem; ya escribí el código and hice clic en el enlace show the steps completed; el reembolso sin costo and la reserva sigue en pie confirm the outcome."
+    }
+  ]
+}

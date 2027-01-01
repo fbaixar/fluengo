@@ -192,7 +192,7 @@ export function buildApp(options: AppOptions) {
   app.get(apiRoutes.health.path, async () => ({ status: 'ok' }));
   app.get('/locale', async (request, reply) => {
     reply.header('cache-control', 'private, no-store');
-    return { locale: localeForIp(request.ip) };
+    return { locale: localeForIp(request.ip), englishEnabled: process.env.FLUENGO_ENGLISH === '1' };
   });
   app.get('/ready', async (request, reply) => {
     try {
@@ -262,6 +262,8 @@ export function buildApp(options: AppOptions) {
   }
   app.get(apiRoutes.courses.path, async (request, reply) => {
     const { from } = parseBody(apiRoutes.courses.request, request.query);
+    if (from === 'en-US' && process.env.FLUENGO_ENGLISH !== '1')
+      throw new HttpError('VALIDATION_FAILED', { fields: ['from'] });
     return cached(request, reply, catalog.courses(from));
   });
   app.get<{ Params: { courseId: string } }>(apiRoutes.course.path, async (request, reply) =>

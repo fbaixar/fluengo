@@ -82,9 +82,12 @@ export function checkPlacement(bank: PlacementBank, course: CourseInfo, fail: Fa
       }
       if (
         question.options.some((o) =>
-          (course.from === 'pt-BR' ? ['não sei', 'nao sei'] : ['no sé', 'no se']).includes(
-            plain(o.text),
-          ),
+          (course.from === 'pt-BR'
+            ? ['não sei', 'nao sei']
+            : course.from === 'es-CO'
+              ? ['no sé', 'no se']
+              : ['i don t know', 'i dont know', 'i do not know']
+          ).includes(plain(o.text)),
         )
       ) {
         at('options: tire o "não sei", a tela já mostra essa escolha separada');

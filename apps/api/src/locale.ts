@@ -6,14 +6,20 @@ export function requestLocale(request: FastifyRequest): LearnerLocale {
   let locale: LearnerLocale = 'pt-BR';
   for (const range of request.headers['accept-language']?.split(',') ?? []) {
     const match =
-      /^(es|pt)(?:-[a-z0-9]{1,8})*(?:\s*;\s*q=(0(?:\.\d{0,3})?|1(?:\.0{0,3})?))?$/i.exec(
+      /^(es|pt|en)(?:-[a-z0-9]{1,8})*(?:\s*;\s*q=(0(?:\.\d{0,3})?|1(?:\.0{0,3})?))?$/i.exec(
         range.trim(),
       );
-    if (!match) continue;
+    if (!match || (match[1]?.toLowerCase() === 'en' && process.env.FLUENGO_ENGLISH !== '1'))
+      continue;
     const weight = Number(match[2] ?? 1);
     if (weight > best) {
       best = weight;
-      locale = match[1]?.toLowerCase() === 'es' ? 'es-CO' : 'pt-BR';
+      locale =
+        match[1]?.toLowerCase() === 'es'
+          ? 'es-CO'
+          : match[1]?.toLowerCase() === 'en'
+            ? 'en-US'
+            : 'pt-BR';
     }
   }
   return locale;

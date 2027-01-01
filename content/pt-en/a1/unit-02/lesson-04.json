@@ -1,0 +1,336 @@
+{
+  "id": "pt-en-a1-u02-l04",
+  "unitId": "pt-en-a1-u02",
+  "order": 4,
+  "title": "Review · Lunch and the check",
+  "goal": "Have lunch at a restaurant and pay the check.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v114",
+      "target": "O cardápio",
+      "pt": "The menu",
+      "example": "O cardápio está na mesa.",
+      "examplePt": "The menu is on the table."
+    },
+    {
+      "id": "pt-en-v117",
+      "target": "Peixe grelhado",
+      "pt": "Grilled fish",
+      "example": "O prato do dia é peixe grelhado.",
+      "examplePt": "The dish of the day is grilled fish."
+    },
+    {
+      "id": "pt-en-v118",
+      "target": "Polvo",
+      "pt": "Octopus",
+      "example": "Polvo grelhado, por favor.",
+      "examplePt": "Grilled octopus, please."
+    },
+    {
+      "id": "pt-en-v119",
+      "target": "Para beber",
+      "pt": "To drink",
+      "example": "Para beber, um suco de laranja.",
+      "examplePt": "To drink, an orange juice."
+    },
+    {
+      "id": "pt-en-v121",
+      "target": "A conta",
+      "pt": "The check",
+      "example": "A conta, por favor.",
+      "examplePt": "The check, please."
+    },
+    {
+      "id": "pt-en-v130",
+      "target": "O cartão",
+      "pt": "The card",
+      "example": "O cartão, por favor.",
+      "examplePt": "The card, please."
+    },
+    {
+      "id": "pt-en-v131",
+      "target": "O troco",
+      "pt": "The change",
+      "example": "O troco está certo?",
+      "examplePt": "Is the change right?"
+    },
+    {
+      "id": "pt-en-v134",
+      "target": "Em duas vezes",
+      "pt": "In two installments",
+      "example": "Em duas vezes, por favor.",
+      "examplePt": "In two installments, please."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Rui",
+          "target": "Bom dia! O prato do dia é peixe grelhado.",
+          "pt": "Good morning! The dish of the day is grilled fish."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Tem polvo?",
+          "pt": "Is there any octopus?"
+        },
+        {
+          "speaker": "Rui",
+          "target": "Tem polvo também. Para beber?",
+          "pt": "There's octopus too. To drink?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Polvo, por favor. Para beber, um suco de laranja sem gelo.",
+          "pt": "Octopus, please. To drink, an orange juice with no ice."
+        },
+        {
+          "speaker": "Rui",
+          "target": "Já trago.",
+          "pt": "I'll bring it right away."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Obrigado! A conta, por favor.",
+          "pt": "Thanks! The check, please."
+        },
+        {
+          "speaker": "Rui",
+          "target": "Em dinheiro ou no cartão?",
+          "pt": "Cash or card?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "No cartão, por favor.",
+          "pt": "Card, please."
+        },
+        {
+          "speaker": "Rui",
+          "target": "Tudo bem.",
+          "pt": "It's correct."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Obrigado! Até logo!",
+          "pt": "Thanks! See you later!"
+        },
+        {
+          "speaker": "Rui",
+          "target": "De nada! Até logo!",
+          "pt": "You're welcome! See you later!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Tem polvo também. Para beber?",
+      "prompt": "What is the server offering?",
+      "options": [
+        {
+          "id": "a",
+          "text": "There's only grilled fish"
+        },
+        {
+          "id": "b",
+          "text": "There's octopus too, and the server asks what you'd like to drink"
+        },
+        {
+          "id": "c",
+          "text": "There isn't any octopus"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Listen for «tem polvo» and «para beber».",
+      "explain": "«Tem polvo também» means «there's octopus too»; «para beber?» asks what you'd like to drink."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "At the restaurant, you ask whether there's any octopus. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tem peixe?"
+        },
+        {
+          "id": "b",
+          "text": "Falta polvo?"
+        },
+        {
+          "id": "c",
+          "text": "Tem polvo?"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Use the form for asking whether something exists.",
+      "explain": "«Tem polvo?» asks whether there's any octopus."
+    },
+    {
+      "id": "s04",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "O cardápio",
+          "pt": "The menu"
+        },
+        {
+          "target": "Peixe grelhado",
+          "pt": "Grilled fish"
+        },
+        {
+          "target": "Polvo",
+          "pt": "Octopus"
+        },
+        {
+          "target": "A conta",
+          "pt": "The check"
+        },
+        {
+          "target": "O troco",
+          "pt": "The change"
+        }
+      ],
+      "hint": "Match each word with its meaning.",
+      "explain": "«Polvo» means octopus, and «o troco» means the change."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Polvo",
+      "pt": "Octopus",
+      "note": "Remember: «polvo» means octopus in Portuguese, not dust. Dust is «pó»."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "The check, please.",
+      "tokens": [
+        "conta",
+        "A",
+        "favor",
+        "por"
+      ],
+      "answers": [
+        [
+          "A",
+          "conta",
+          "por",
+          "favor"
+        ],
+        [
+          "por",
+          "favor",
+          "A",
+          "conta"
+        ]
+      ],
+      "hint": "You can put «por favor» at the beginning or the end.",
+      "explain": "«A conta, por favor» asks for the check."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Write in Portuguese: «There's plenty of milk».",
+      "accepted": [
+        "Tem bastante leite.",
+        "Tem muito leite.",
+        "Há bastante leite.",
+        "Há bastante leite",
+        "Há muito leite.",
+        "Há muito leite",
+        "Tem leite suficiente.",
+        "Há leite suficiente."
+      ],
+      "hint": "Use «tem» for «there is»; you can say «bastante» or «muito».",
+      "explain": "«Tem bastante leite» and «Tem muito leite» mean «there's plenty of milk»."
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "You're paying the check with a card in two installments. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Em duas vezes no cartão, por favor."
+        },
+        {
+          "id": "b",
+          "text": "Em dinheiro, por favor."
+        },
+        {
+          "id": "c",
+          "text": "Faltaram dois reais."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Think about the payment method: card and installments.",
+      "explain": "«Em duas vezes no cartão» means in two installments on the card; there's no change."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "You're paying in cash, and the change is short. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Em duas vezes, por favor."
+        },
+        {
+          "id": "b",
+          "text": "Faltou dinheiro no troco."
+        },
+        {
+          "id": "c",
+          "text": "O cartão, por favor."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Think about the situation: you paid in cash.",
+      "explain": "When paying in cash, if money is missing from the change, you say «Faltou dinheiro no troco» or «Faltaram dois reais»."
+    },
+    {
+      "id": "s10",
+      "type": "speak",
+      "target": "A conta, por favor. No crédito, em duas vezes.",
+      "pt": "The check, please. Credit, in two installments.",
+      "hint": "Make the z in «vezes» voiced like the z in English «zoo», and say the final o of «crédito» like u.",
+      "explain": "The z in «vezes» is voiced, like the z in «zoo» (zzz); the final o of «crédito» sounds like u."
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "falso-cognato",
+      "title": "Review: polvo, cartão, caixa and troco",
+      "body": "«Polvo» means octopus; «cartão» means card, not cardboard; «caixa» means box or register, and its x sounds like the «sh» in English «shoe»: «caisha». «Troco» means change, and it only comes up when paying in cash."
+    },
+    {
+      "id": "s12",
+      "type": "listen",
+      "target": "O troco está certo?",
+      "prompt": "What is the person asking?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Was no change given?"
+        },
+        {
+          "id": "b",
+          "text": "Is there plenty of bread?"
+        },
+        {
+          "id": "c",
+          "text": "Is the change right?"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Listen for «está certo».",
+      "explain": "«O troco está certo?» asks whether the change is right."
+    }
+  ]
+}

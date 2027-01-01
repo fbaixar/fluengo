@@ -1,0 +1,323 @@
+{
+  "id": "es-en-a1-u08-l03",
+  "unitId": "es-en-a1-u08",
+  "order": 3,
+  "title": "Fix the order",
+  "goal": "Correct a wrong order and ask for a swap.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-en-v196",
+      "target": "disculpe",
+      "pt": "excuse me, sorry",
+      "example": "Disculpe, ¿me lo cambia, por favor?",
+      "examplePt": "Sorry, could you swap this for me, please?"
+    },
+    {
+      "id": "es-en-v197",
+      "target": "el pedido",
+      "pt": "the order",
+      "example": "¿Puedo cambiar el pedido?",
+      "examplePt": "Can I change the order?"
+    },
+    {
+      "id": "es-en-v198",
+      "target": "en vez de",
+      "pt": "instead of",
+      "example": "Quiero jugo en vez de tinto.",
+      "examplePt": "I want juice instead of coffee."
+    },
+    {
+      "id": "es-en-v199",
+      "target": "sin hielo",
+      "pt": "without ice",
+      "example": "Un jugo sin hielo, por favor.",
+      "examplePt": "A juice without ice, please."
+    },
+    {
+      "id": "es-en-v200",
+      "target": "¿me lo cambia?",
+      "pt": "could you swap this for me?",
+      "example": "¿Me lo cambia, por favor?",
+      "examplePt": "Could you swap this for me, please?"
+    },
+    {
+      "id": "es-en-v201",
+      "target": "equivocado",
+      "pt": "wrong, mixed up",
+      "example": "El pedido está equivocado.",
+      "examplePt": "The order is wrong."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Cajera",
+          "target": "Buenas tardes. ¿Qué le doy?",
+          "pt": "Good afternoon. What would you like?"
+        },
+        {
+          "speaker": "Tomás",
+          "target": "Hola. Un tinto y una arepa, por favor.",
+          "pt": "Hi. A coffee and an arepa, please."
+        },
+        {
+          "speaker": "Cajera",
+          "target": "¿El tinto con azúcar?",
+          "pt": "The coffee with sugar?"
+        },
+        {
+          "speaker": "Tomás",
+          "target": "No, sin azúcar. Y la arepa sin queso.",
+          "pt": "No, without sugar. And the arepa without cheese."
+        },
+        {
+          "speaker": "Cajera",
+          "target": "Listo. Son cinco mil pesos.",
+          "pt": "Sure. That's five thousand pesos."
+        },
+        {
+          "speaker": "Tomás",
+          "target": "Disculpe, ¿puedo cambiar el pedido? En vez de la arepa, quiero un jugo sin hielo.",
+          "pt": "Sorry, can I change the order? Instead of the arepa, I want a juice without ice."
+        },
+        {
+          "speaker": "Cajera",
+          "target": "Claro. Un tinto sin azúcar y un jugo sin hielo.",
+          "pt": "Of course. A coffee without sugar and a juice without ice."
+        },
+        {
+          "speaker": "Tomás",
+          "target": "Gracias.",
+          "pt": "Thank you."
+        },
+        {
+          "speaker": "Cajera",
+          "target": "Aquí está su pedido.",
+          "pt": "Here's your order."
+        },
+        {
+          "speaker": "Tomás",
+          "target": "Disculpe, el jugo tiene hielo. ¿Me lo cambia, por favor?",
+          "pt": "Sorry, the juice has ice in it. Could you swap it for me, please?"
+        },
+        {
+          "speaker": "Cajera",
+          "target": "Ay, perdón. El pedido está equivocado. Ya se lo cambio.",
+          "pt": "Oh, sorry. The order is wrong. I'll change it right away."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "disculpe",
+      "pt": "excuse me, sorry",
+      "note": "Disculpe, ¿me lo cambia, por favor? — Excuse me, could you exchange this for me, please? It's used to politely get someone's attention."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "el pedido",
+      "pt": "the order",
+      "note": "¿Puedo cambiar el pedido? — Can I change the order?"
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "en vez de",
+      "pt": "instead of",
+      "note": "Quiero jugo en vez de tinto. — I want juice instead of coffee."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "sin hielo",
+      "pt": "without ice",
+      "note": "Un jugo sin hielo, por favor. — A juice without ice, please."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "¿me lo cambia?",
+      "pt": "could you swap this for me?",
+      "note": "¿Me lo cambia, por favor? — Could you exchange this for me, please? Lo replaces the item: el jugo, el cuaderno."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "equivocado",
+      "pt": "wrong, mixed up",
+      "note": "El pedido está equivocado. — The order is wrong. For the feminine form, use equivocada: La dirección está equivocada."
+    },
+    {
+      "id": "s08",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Fix it politely",
+      "body": "Get attention with disculpe and explain the change: Disculpe, ¿puedo cambiar el pedido? En vez de la arepa, quiero un jugo sin hielo. To ask them to swap something, use ¿Me lo cambia?"
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Disculpe, el pedido está equivocado. En vez de la arepa, quiero un jugo sin hielo.",
+      "prompt": "What does the customer want to change?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Swap the arepa for a juice without ice"
+        },
+        {
+          "id": "b",
+          "text": "Swap the juice for an arepa with cheese"
+        },
+        {
+          "id": "c",
+          "text": "Swap the arepa for a juice with ice"
+        }
+      ],
+      "answerId": "a",
+      "hint": "En vez de introduces what you're taking off the order. Then comes what you want instead.",
+      "explain": "En vez de la arepa, quiero un jugo sin hielo swaps the arepa for a juice without ice."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "The server brings the wrong order. How do you correct it politely?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Disculpe, el pedido está bien. ¿Me lo cambia?"
+        },
+        {
+          "id": "b",
+          "text": "Disculpe, el pedido está equivocado. ¿Me lo cambia, por favor?"
+        },
+        {
+          "id": "c",
+          "text": "Disculpe, el pedido está equivocado. No me lo cambia."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Say there's a mistake and ask for the swap with por favor.",
+      "explain": "El pedido está equivocado points out the mistake, and ¿Me lo cambia, por favor? asks for the swap. Está bien contradicts the problem. No me lo cambia, as a statement, says the person won't change it."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "Instead of the arepa, I want a juice without ice.",
+      "tokens": [
+        "arepa",
+        "quiero",
+        "hielo",
+        "vez",
+        "un",
+        "la",
+        "de",
+        "sin",
+        "jugo",
+        "en"
+      ],
+      "answers": [
+        [
+          "en",
+          "vez",
+          "de",
+          "la",
+          "arepa",
+          "quiero",
+          "un",
+          "jugo",
+          "sin",
+          "hielo"
+        ],
+        [
+          "quiero",
+          "un",
+          "jugo",
+          "sin",
+          "hielo",
+          "en",
+          "vez",
+          "de",
+          "la",
+          "arepa"
+        ],
+        [
+          "quiero",
+          "en",
+          "vez",
+          "de",
+          "la",
+          "arepa",
+          "un",
+          "jugo",
+          "sin",
+          "hielo"
+        ]
+      ],
+      "hint": "En vez de la arepa can start the sentence or come after quiero.",
+      "explain": "En vez de la arepa, quiero un jugo sin hielo is the most natural order. You can also say quiero un jugo sin hielo en vez de la arepa."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Sorry, the order is wrong. Could you swap this for me?",
+      "accepted": [
+        "Disculpe, el pedido está equivocado. ¿Me lo cambia?",
+        "Disculpe, el pedido está equivocado. ¿Me lo cambia, por favor?",
+        "Disculpe, el pedido está mal. ¿Me lo cambia?",
+        "Disculpe, el pedido está mal. ¿Me lo cambia, por favor?",
+        "Disculpe, el pedido está equivocado. ¿Me lo puede cambiar?",
+        "Disculpe, el pedido está equivocado. ¿Me lo puede cambiar, por favor?",
+        "Disculpe, el pedido está mal. ¿Me lo puede cambiar?",
+        "Disculpe, el pedido está mal. ¿Me lo puede cambiar, por favor?",
+        "Perdón, el pedido está equivocado. ¿Me lo cambia?",
+        "Perdón, el pedido está equivocado. ¿Me lo cambia, por favor?",
+        "Perdón, el pedido está mal. ¿Me lo cambia?",
+        "Perdón, el pedido está mal. ¿Me lo cambia, por favor?",
+        "Perdón, el pedido está equivocado. ¿Me lo cambias?",
+        "Perdón, el pedido está equivocado. ¿Me lo cambias, por favor?",
+        "Perdón, el pedido está mal. ¿Me lo cambias?",
+        "Perdón, el pedido está mal. ¿Me lo cambias, por favor?",
+        "Perdón, el pedido está equivocado. ¿Me lo puede cambiar?",
+        "Perdón, el pedido está equivocado. ¿Me lo puede cambiar, por favor?",
+        "Perdón, el pedido está mal. ¿Me lo puede cambiar?",
+        "Perdón, el pedido está mal. ¿Me lo puede cambiar, por favor?",
+        "Perdón, el pedido está equivocado. ¿Me lo puedes cambiar?",
+        "Perdón, el pedido está equivocado. ¿Me lo puedes cambiar, por favor?",
+        "Perdón, el pedido está mal. ¿Me lo puedes cambiar?",
+        "Perdón, el pedido está mal. ¿Me lo puedes cambiar, por favor?",
+        "Disculpa, el pedido está equivocado. ¿Me lo cambias?",
+        "Disculpa, el pedido está equivocado. ¿Me lo cambias, por favor?",
+        "Disculpa, el pedido está mal. ¿Me lo cambias?",
+        "Disculpa, el pedido está mal. ¿Me lo cambias, por favor?",
+        "Disculpa, el pedido está equivocado. ¿Me lo puedes cambiar?",
+        "Disculpa, el pedido está equivocado. ¿Me lo puedes cambiar, por favor?",
+        "Disculpa, el pedido está mal. ¿Me lo puedes cambiar?",
+        "Disculpa, el pedido está mal. ¿Me lo puedes cambiar, por favor?"
+      ],
+      "hint": "Use disculpe with ¿me lo cambia? or disculpa with ¿me lo cambias?",
+      "explain": "Disculpe gets attention; el pedido está equivocado or está mal points out the mistake; ¿Me lo cambia? asks for the swap."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Disculpe and equivocado",
+      "body": "In disculpe, the stress is on cul: dis-CUL-pe. In equivocado, the stress is on ca: e-qui-vo-CA-do. The qu sounds like k, and the c before a also sounds like k."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Disculpe, ¿puedo cambiar el pedido? En vez de la arepa, quiero un jugo sin hielo.",
+      "pt": "Sorry, can I change the order? Instead of the arepa, I want a juice without ice.",
+      "hint": "Speak calmly, clearly stressing en vez de la arepa.",
+      "explain": "¿Puedo cambiar el pedido? asks to change the order, and en vez de la arepa shows which item is being replaced."
+    }
+  ]
+}

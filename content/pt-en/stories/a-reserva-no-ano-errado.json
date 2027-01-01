@@ -1,0 +1,303 @@
+{
+  "id": "pt-en-story-a-reserva-no-ano-errado",
+  "course": "pt-en",
+  "level": "a2",
+  "fromUnitId": "pt-en-a2-u10",
+  "title": {
+    "target": "A reserva para sexta-feira",
+    "pt": "The Friday Reservation"
+  },
+  "summary": "Fernanda calls the inn to confirm a two-night reservation before traveling with her sister.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "characters": [
+    {
+      "id": "fernanda",
+      "name": "Fernanda",
+      "role": "Inn guest"
+    },
+    {
+      "id": "cesar",
+      "name": "César",
+      "role": "Inn employee"
+    },
+    {
+      "id": "lucia",
+      "name": "Lúcia",
+      "role": "Inn receptionist"
+    }
+  ],
+  "glossary": [
+    {
+      "target": "ano",
+      "pt": "year"
+    },
+    {
+      "target": "a caminho",
+      "pt": "on the way"
+    },
+    {
+      "target": "irmã",
+      "pt": "sister"
+    },
+    {
+      "target": "cancelamento",
+      "pt": "cancellation"
+    },
+    {
+      "target": "desligar",
+      "pt": "hang up"
+    },
+    {
+      "target": "sorte",
+      "pt": "luck"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "c01",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "Fernanda liga para a Pousada Mar Azul para confirmar uma reserva.",
+          "pt": "Fernanda calls the Mar Azul Inn to confirm a reservation."
+        },
+        {
+          "speaker": "cesar",
+          "target": "Pousada Mar Azul, boa tarde! Em que posso ajudar?",
+          "pt": "Mar Azul Inn, good afternoon! How can I help you?"
+        },
+        {
+          "speaker": "fernanda",
+          "target": "Boa tarde! Queria confirmar a minha reserva: duas noites, quarto para duas pessoas, check-in na sexta-feira.",
+          "pt": "Good afternoon! I'd like to confirm my reservation: two nights, a room for two people, checking in Friday."
+        },
+        {
+          "speaker": "cesar",
+          "target": "Um momento. Qual é o nome da reserva?",
+          "pt": "One moment. What name is the reservation under?"
+        },
+        {
+          "speaker": "fernanda",
+          "target": "Fernanda Lopes.",
+          "pt": "Fernanda Lopes."
+        },
+        {
+          "speaker": "cesar",
+          "target": "Achei. Duas noites, duas camas de solteiro. A diária sai por duzentos e cinquenta reais, com café da manhã incluso.",
+          "pt": "I found it. Two nights, two twin beds. The rate is 250 reais per night, breakfast included."
+        },
+        {
+          "speaker": "fernanda",
+          "target": "Ótimo, está tudo certo. É para esta sexta, né?",
+          "pt": "Great, everything looks right. It's for this Friday, right?"
+        },
+        {
+          "speaker": "cesar",
+          "target": "Deixa eu ver... Não. A reserva está para a sexta do ano que vem.",
+          "pt": "Let me check... No. The reservation is for Friday next year."
+        }
+      ],
+      "question": {
+        "id": "s01",
+        "type": "choose",
+        "prompt": "What's the problem with Fernanda's reservation?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The reservation is under someone else's name."
+          },
+          {
+            "id": "b",
+            "text": "The reservation is for Friday next year."
+          },
+          {
+            "id": "c",
+            "text": "The reservation is for just one night."
+          }
+        ],
+        "answerId": "b",
+        "hint": "Notice what César says after checking the date.",
+        "explain": "César says, «A reserva está para a sexta do ano que vem»: the reservation is for Friday next year, not this Friday."
+      }
+    },
+    {
+      "id": "c02",
+      "lines": [
+        {
+          "speaker": "fernanda",
+          "target": "Do ano que vem? Mas eu já estou a caminho!",
+          "pt": "Next year? But I'm already on my way!"
+        },
+        {
+          "speaker": "cesar",
+          "target": "Calma, vou verificar se tem quarto para hoje à noite.",
+          "pt": "Don't worry, I'll check if there's a room for tonight."
+        },
+        {
+          "speaker": "fernanda",
+          "target": "Por favor. Eu viajo com a minha irmã, a gente precisa de duas camas.",
+          "pt": "Please. I'm traveling with my sister; we need two beds."
+        },
+        {
+          "speaker": "cesar",
+          "target": "Só tenho um quarto de casal disponível para hoje.",
+          "pt": "I only have one room with a double bed available for tonight."
+        },
+        {
+          "speaker": "fernanda",
+          "target": "Quarto de casal não dá. Tem mais nada?",
+          "pt": "A room with a double bed won't work for us. Is there nothing else?"
+        }
+      ],
+      "question": {
+        "id": "s02",
+        "type": "listen",
+        "target": "Só tenho um quarto de casal disponível para hoje.",
+        "prompt": "What room does César find for that night?",
+        "options": [
+          {
+            "id": "a",
+            "text": "He finds a room with two twin beds."
+          },
+          {
+            "id": "b",
+            "text": "He can't find any available rooms."
+          },
+          {
+            "id": "c",
+            "text": "He finds only a room with a double bed."
+          }
+        ],
+        "answerId": "c",
+        "hint": "Listen for the type of room César mentions after «só tenho».",
+        "explain": "César says, «Só tenho um quarto de casal disponível para hoje»: there's only one room with a double bed available for that night."
+      }
+    },
+    {
+      "id": "c03",
+      "lines": [
+        {
+          "speaker": "cesar",
+          "target": "Espera um pouco... Teve um cancelamento agora. Consegui um quarto com duas camas de solteiro.",
+          "pt": "Wait a moment... There was just a cancellation. I got a room with two twin beds."
+        },
+        {
+          "speaker": "fernanda",
+          "target": "Que sorte! Pode trocar a reserva para hoje, então?",
+          "pt": "What luck! Can you change the reservation to tonight, then?"
+        },
+        {
+          "speaker": "cesar",
+          "target": "Posso, sim. Vou corrigir a reserva e já te mando o comprovante.",
+          "pt": "Yes, I can. I'll update the reservation and send you the confirmation right away."
+        },
+        {
+          "speaker": "fernanda",
+          "target": "Antes de desligar, me manda o comprovante? Da última vez houve um erro.",
+          "pt": "Before you hang up, can you send me the confirmation? There was a mistake last time."
+        }
+      ],
+      "question": {
+        "id": "s03",
+        "type": "choose",
+        "prompt": "Why does Fernanda ask for the confirmation before hanging up?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Because she wants to make sure the reservation is correct."
+          },
+          {
+            "id": "b",
+            "text": "Because she needs to pay for the reservation over the phone."
+          },
+          {
+            "id": "c",
+            "text": "Because she wants to change the check-in time."
+          }
+        ],
+        "answerId": "a",
+        "hint": "Notice the reason Fernanda gives in her last sentence.",
+        "explain": "Fernanda asks for the confirmation and recalls, «Da última vez houve um erro»: she wants to make sure the reservation is correct this time."
+      }
+    },
+    {
+      "id": "c04",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "Mais tarde, Fernanda chega à Pousada Mar Azul com a irmã.",
+          "pt": "Later, Fernanda arrives at the Mar Azul Inn with her sister."
+        },
+        {
+          "speaker": "lucia",
+          "target": "Boa noite! A reserva está no nome de quem?",
+          "pt": "Good evening! What name is the reservation under?"
+        },
+        {
+          "speaker": "fernanda",
+          "target": "Fernanda Lopes. Duas camas de solteiro, para hoje.",
+          "pt": "Fernanda Lopes. Two twin beds, for tonight."
+        },
+        {
+          "speaker": "lucia",
+          "target": "Um momento... Não acho nenhuma reserva no nome de Fernanda Lopes.",
+          "pt": "One moment... I can't find a reservation under Fernanda Lopes."
+        },
+        {
+          "speaker": "fernanda",
+          "target": "Como não? Eu tenho o comprovante novo aqui, olha.",
+          "pt": "What do you mean? I have the new confirmation right here. Look."
+        }
+      ]
+    },
+    {
+      "id": "c05",
+      "lines": [
+        {
+          "speaker": "lucia",
+          "target": "Ah, achei. Mas no comprovante aparece Lopes Fernanda, não Fernanda Lopes.",
+          "pt": "Oh, I found it. But the confirmation says Lopes Fernanda, not Fernanda Lopes."
+        },
+        {
+          "speaker": "fernanda",
+          "target": "Sério? O nome também saiu errado?",
+          "pt": "Really? Did they get the name wrong too?"
+        },
+        {
+          "speaker": "lucia",
+          "target": "Está aqui a chave. Qual de vocês é a senhora Lopes Fernanda?",
+          "pt": "Here's your key. Which of you is Ms. Lopes Fernanda?"
+        },
+        {
+          "speaker": "fernanda",
+          "target": "Hoje pode ser qualquer uma das duas.",
+          "pt": "Today, either of us could be."
+        }
+      ],
+      "question": {
+        "id": "s04",
+        "type": "listen",
+        "target": "Ah, achei. Mas no comprovante aparece Lopes Fernanda, não Fernanda Lopes.",
+        "prompt": "What's wrong with the new confirmation?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The name is in reverse order."
+          },
+          {
+            "id": "b",
+            "text": "The reservation is for next year."
+          },
+          {
+            "id": "c",
+            "text": "The confirmation shows a double bed."
+          }
+        ],
+        "answerId": "a",
+        "hint": "Listen to the two names Lúcia compares after «aparece».",
+        "explain": "Lúcia says, «no comprovante aparece Lopes Fernanda, não Fernanda Lopes»: the name is in reverse order on the new confirmation."
+      }
+    }
+  ]
+}

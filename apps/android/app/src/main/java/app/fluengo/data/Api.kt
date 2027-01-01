@@ -7,6 +7,7 @@ import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.serialization.KSerializer
+import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import okhttp3.Call
 import okhttp3.Callback
@@ -73,6 +74,9 @@ val wireJson = Json {
     explicitNulls = false
 }
 
+@Serializable
+data class LocaleResponse(val locale: String? = null, val englishEnabled: Boolean = false)
+
 class Api(
     /** Endereço do site; os áudios gravados ficam nele, fora de `/api`. */
     val base: String,
@@ -131,6 +135,9 @@ class Api(
     private fun known() = device()?.let { mapOf("x-fluengo-device" to it) }.orEmpty()
 
     internal fun installed() = installationHeaders(installation())
+
+    suspend fun locale(deviceLanguage: String): LocaleResponse =
+        read(LocaleResponse.serializer(), call("GET", "/locale", headers = mapOf("Accept-Language" to deviceLanguage)))
 
     suspend fun courses(from: String) =
         read(CoursesResponse.serializer(), call("GET", "/courses?from=${segment(from)}")).courses

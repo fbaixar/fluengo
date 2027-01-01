@@ -1,0 +1,239 @@
+{
+  "id": "es-en-a1-u03-l02",
+  "unitId": "es-en-a1-u03",
+  "order": 2,
+  "title": "The team in Bogotá",
+  "goal": "Coordinate tasks.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-en-v104",
+      "target": "trabajo",
+      "pt": "work",
+      "example": "Trabajo en Bogotá.",
+      "examplePt": "I work in Bogotá."
+    },
+    {
+      "id": "es-en-v105",
+      "target": "oficina",
+      "pt": "office",
+      "example": "La oficina queda en la carrera quinta.",
+      "examplePt": "The office is on carrera quinta."
+    },
+    {
+      "id": "es-en-v106",
+      "target": "taller",
+      "pt": "repair shop",
+      "example": "El bus está en el taller.",
+      "examplePt": "The bus is at the repair shop."
+    },
+    {
+      "id": "es-en-v107",
+      "target": "envío",
+      "pt": "I send",
+      "example": "Envío la dirección hoy.",
+      "examplePt": "I'll send the address today."
+    },
+    {
+      "id": "es-en-v108",
+      "target": "archivo",
+      "pt": "file",
+      "example": "Aquí está el archivo.",
+      "examplePt": "Here is the file."
+    },
+    {
+      "id": "es-en-v109",
+      "target": "reunión",
+      "pt": "meeting",
+      "example": "La reunión es el lunes.",
+      "examplePt": "The meeting is on Monday."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "trabajo",
+      "pt": "work",
+      "note": "Trabajo en Bogotá. — I work in Bogotá. Trabajo is also a noun: el trabajo."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "oficina",
+      "pt": "office",
+      "note": "La oficina queda en la carrera quinta. — The office is on Carrera Quinta."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "taller",
+      "pt": "repair shop",
+      "note": "El bus está en el taller. — The bus is at the repair shop."
+    },
+    {
+      "id": "s04",
+      "type": "tip",
+      "kind": "falso-cognato",
+      "title": "Oficina means office",
+      "body": "La oficina is the office. The place where a car gets fixed is el taller. If someone says trabajo en una oficina, they work in an office."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "archivo",
+      "pt": "file",
+      "note": "Aquí está el archivo. — Here’s the file."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "envío",
+      "pt": "I send",
+      "note": "Envío la dirección hoy. — I’m sending the address today. With usted, say envía."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "reunión",
+      "pt": "meeting",
+      "note": "La reunión es el lunes. — The meeting is on Monday."
+    },
+    {
+      "id": "s08",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Marcela",
+          "target": "Óscar, la reunión es a las dos. ¿Quién envía el archivo?",
+          "pt": "Óscar, the meeting is at two. Who's sending the file?"
+        },
+        {
+          "speaker": "Óscar",
+          "target": "Yo lo envío. ¿Estás en la oficina?",
+          "pt": "I'll send it. Are you at the office?"
+        },
+        {
+          "speaker": "Marcela",
+          "target": "No, estoy en el taller, con el carro.",
+          "pt": "No, I'm at the repair shop, with the car."
+        },
+        {
+          "speaker": "Óscar",
+          "target": "Listo. Envío el archivo antes de la reunión.",
+          "pt": "Sounds good. I'll send the file before the meeting."
+        },
+        {
+          "speaker": "Marcela",
+          "target": "¡Gracias!",
+          "pt": "Thanks!"
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Trabajo en el taller. La oficina queda en la esquina.",
+      "prompt": "What's on the corner?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The repair shop"
+        },
+        {
+          "id": "b",
+          "text": "The office"
+        },
+        {
+          "id": "c",
+          "text": "The bus stop"
+        }
+      ],
+      "answerId": "b",
+      "hint": "There are two places. Pay attention to what comes before queda.",
+      "explain": "La oficina is the office. El taller is where the person works."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "You're letting the team know the time of a work meeting. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La reunión es a las dos."
+        },
+        {
+          "id": "b",
+          "text": "Envío el archivo a las dos."
+        },
+        {
+          "id": "c",
+          "text": "Salgo de la oficina a las dos."
+        }
+      ],
+      "answerId": "a",
+      "hint": "All three sentences have the same time. Compare what's happening in each one.",
+      "explain": "La reunión is the meeting, and es a las dos tells you when it happens."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "I'll send the file today.",
+      "tokens": [
+        "archivo",
+        "hoy",
+        "el",
+        "envío"
+      ],
+      "answers": [
+        [
+          "envío",
+          "el",
+          "archivo",
+          "hoy"
+        ],
+        [
+          "hoy",
+          "envío",
+          "el",
+          "archivo"
+        ],
+        [
+          "envío",
+          "hoy",
+          "el",
+          "archivo"
+        ]
+      ],
+      "hint": "Keep the article next to the noun.",
+      "explain": "Envío already shows who's speaking. Hoy can move to a different spot in this sentence."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "I work in an office.",
+      "accepted": [
+        "Trabajo en una oficina.",
+        "Yo trabajo en una oficina."
+      ],
+      "hint": "Think of the place where you work with computers and meetings.",
+      "explain": "Office is oficina, a feminine word: una oficina."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "The j in trabajo",
+      "body": "The j in trabajo sounds like a strong English 'h': a breath of air, different from the 'j' in 'job'. In archivo, the ch sounds like the 'ch' in 'chat'."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Envío el archivo antes de la reunión.",
+      "pt": "I'll send the file before the meeting.",
+      "hint": "Stress the ví in envío.",
+      "explain": "The accent on envío marks the stressed syllable. Antes de la reunión tells you when."
+    }
+  ]
+}

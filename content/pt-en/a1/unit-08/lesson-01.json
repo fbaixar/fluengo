@@ -1,0 +1,259 @@
+{
+  "id": "pt-en-a1-u08-l01",
+  "unitId": "pt-en-a1-u08",
+  "order": 1,
+  "title": "Place an order",
+  "goal": "Order a portion of fries and beers, and say whether it's to go.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v243",
+      "target": "Fazer um pedido",
+      "pt": "Place an order",
+      "example": "Vamos fazer um pedido no balcão?",
+      "examplePt": "Shall we place an order at the counter?"
+    },
+    {
+      "id": "pt-en-v244",
+      "target": "Eu queria",
+      "pt": "I'd like",
+      "example": "Eu queria uma porção de batata, por favor.",
+      "examplePt": "I'd like a portion of fries, please."
+    },
+    {
+      "id": "pt-en-v245",
+      "target": "Uma porção de batata",
+      "pt": "A portion of fries",
+      "example": "Uma porção de batata para dividir, por favor.",
+      "examplePt": "A portion of fries to share, please."
+    },
+    {
+      "id": "pt-en-v246",
+      "target": "Duas cervejas",
+      "pt": "Two beers",
+      "example": "Duas cervejas, por favor.",
+      "examplePt": "Two beers, please."
+    },
+    {
+      "id": "pt-en-v247",
+      "target": "Sem cebola",
+      "pt": "No onion",
+      "example": "Eu queria uma porção de batata sem cebola.",
+      "examplePt": "I'd like a portion of fries with no onion."
+    },
+    {
+      "id": "pt-en-v248",
+      "target": "Para viagem",
+      "pt": "To go",
+      "example": "É para viagem ou para comer aqui?",
+      "examplePt": "Is it to go or to eat here?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Fazer um pedido",
+      "pt": "Place an order",
+      "note": "«Fazer um pedido» means to place an order; «pedido» is masculine: o pedido."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Eu queria",
+      "pt": "I'd like",
+      "note": "«Eu queria» is a polite way to order at a restaurant or shop."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "Uma porção de batata",
+      "pt": "A portion of fries",
+      "note": "«Porção» means portion, and «batata» means potato; «porção de batata» is an order of fries. «Uma porção de…» is used to order something to share."
+    },
+    {
+      "id": "s04",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Garçom",
+          "target": "Boa noite! Já fizeram o pedido?",
+          "pt": "Good evening! Have you placed your order yet?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Ainda não. Eu queria uma porção de batata e duas cervejas.",
+          "pt": "Not yet. I'd like a portion of fries and two beers."
+        },
+        {
+          "speaker": "Garçom",
+          "target": "As cervejas são grandes ou pequenas?",
+          "pt": "Are the beers large or small?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Pequenas, por favor. E a batata sem cebola.",
+          "pt": "Small, please. And the fries with no onion."
+        },
+        {
+          "speaker": "Garçom",
+          "target": "Certo. Para viagem?",
+          "pt": "Okay. To go?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Não, para comer aqui.",
+          "pt": "No, to eat here."
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "type": "listen",
+      "target": "Eu queria uma porção de batata sem cebola.",
+      "prompt": "What did the person order?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A portion of fries with no onion."
+        },
+        {
+          "id": "b",
+          "text": "A portion of fries with onion."
+        },
+        {
+          "id": "c",
+          "text": "Two portions of fries with no onion."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen after «porção de batata»: which ingredient don't they want?",
+      "explain": "«Sem cebola» means without onion; «uma porção» means one portion. The person ordered one portion without onion."
+    },
+    {
+      "id": "s06",
+      "type": "choose",
+      "prompt": "You want to order a portion of fries and two beers. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Eu queria uma porção de batata e duas cervejas."
+        },
+        {
+          "id": "b",
+          "text": "Eu queria duas porções de batata e uma cerveja."
+        },
+        {
+          "id": "c",
+          "text": "Eu queria uma cerveja e uma batata."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Pay attention to the quantity: one portion of fries and two beers.",
+      "explain": "«Eu queria uma porção de batata e duas cervejas» means I'd like a portion of fries and two beers; the other options change the quantities."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "Duas cervejas",
+      "pt": "Two beers",
+      "note": "«Cerveja» is feminine: uma cerveja, duas cervejas."
+    },
+    {
+      "id": "s08",
+      "type": "order",
+      "pt": "I'd like a portion of fries with no onion.",
+      "tokens": [
+        "porção",
+        "sem",
+        "queria",
+        "batata",
+        "Eu",
+        "cebola",
+        "uma",
+        "de"
+      ],
+      "answers": [
+        [
+          "Eu",
+          "queria",
+          "uma",
+          "porção",
+          "de",
+          "batata",
+          "sem",
+          "cebola"
+        ],
+        [
+          "queria",
+          "uma",
+          "porção",
+          "de",
+          "batata",
+          "sem",
+          "cebola"
+        ]
+      ],
+      "hint": "Start with «Eu queria» or «queria», and end with «sem cebola».",
+      "explain": "«Eu queria uma porção de batata sem cebola» means I'd like a portion of fries with no onion; «sem» means without."
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "Sem cebola",
+      "pt": "With no onion",
+      "note": "«Sem» means without; «cebola» means onion."
+    },
+    {
+      "id": "s10",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Fazer um pedido",
+          "pt": "Place an order"
+        },
+        {
+          "target": "Eu queria",
+          "pt": "I'd like"
+        },
+        {
+          "target": "Uma porção de batata",
+          "pt": "A portion of fries"
+        },
+        {
+          "target": "Sem cebola",
+          "pt": "No onion"
+        },
+        {
+          "target": "Para viagem",
+          "pt": "To go"
+        }
+      ],
+      "hint": "Match each expression with its meaning.",
+      "explain": "«Eu queria» means I'd like, a polite way to order; «para viagem» means to go."
+    },
+    {
+      "id": "s11",
+      "type": "teach",
+      "target": "Para viagem",
+      "pt": "To go",
+      "note": "«Para viagem» is used when the food won't be eaten on the premises."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "«Eu queria» to order politely",
+      "body": "«Eu queria» is a polite way to order: eu queria uma porção de batata. «Eu quero» is also used, but it sounds more direct. «Para viagem» means to go, and «sem cebola» means without onion."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Boa noite! Eu queria uma porção de batata sem cebola, por favor.",
+      "pt": "Good evening! I'd like a portion of fries with no onion, please.",
+      "hint": "Pronounce the ç in «porção» as a clear s, and make the final a of «queria» short and relaxed.",
+      "explain": "The ç in «porção» sounds like a clear s; the final a of «queria» is short and relaxed, and «porção» ends in the nasal diphthong «ão»."
+    }
+  ]
+}

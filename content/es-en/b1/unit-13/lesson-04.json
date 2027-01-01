@@ -1,0 +1,376 @@
+{
+  "id": "es-en-b1-u13-l04",
+  "unitId": "es-en-b1-u13",
+  "order": 4,
+  "title": "Review · The Neighborhood Center Program",
+  "goal": "Choose a program for the neighborhood center, report opinions, and propose a schedule with a condition.",
+  "minutes": 8,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "es-en-v1402",
+      "target": "el pregrado",
+      "pt": "the undergraduate program",
+      "example": "Quiero estudiar un pregrado en gestión ambiental.",
+      "examplePt": "I want to study environmental management as an undergraduate."
+    },
+    {
+      "id": "es-en-v1405",
+      "target": "la beca",
+      "pt": "the scholarship",
+      "example": "El programa ofrece una beca para el primer semestre.",
+      "examplePt": "The program offers a scholarship for the first semester."
+    },
+    {
+      "id": "es-en-v1408",
+      "target": "la especialización",
+      "pt": "the specialization program",
+      "example": "Quiero hacer una especialización en gestión de proyectos.",
+      "examplePt": "I want to do a specialization in project management."
+    },
+    {
+      "id": "es-en-v1413",
+      "target": "optar por",
+      "pt": "to opt for",
+      "example": "Mi jefa prefiere que opte por el posgrado.",
+      "examplePt": "My boss prefers that I choose the graduate program."
+    },
+    {
+      "id": "es-en-v1416",
+      "target": "tomar una decisión",
+      "pt": "to make a decision",
+      "example": "Necesito tomar una decisión antes del viernes.",
+      "examplePt": "I need to make a decision before Friday."
+    },
+    {
+      "id": "es-en-v1418",
+      "target": "el campo laboral",
+      "pt": "the job market",
+      "example": "El campo laboral de la gestión ambiental es amplio.",
+      "examplePt": "The job market for environmental management is broad."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Nora",
+          "target": "Tomás, ya llegaron las respuestas de los vecinos sobre los cursos del centro del barrio.",
+          "pt": "Tomás, the neighbors’ responses about the programs at the neighborhood center have come in."
+        },
+        {
+          "speaker": "Tomás",
+          "target": "¿Qué dijeron?",
+          "pt": "What did they say?"
+        },
+        {
+          "speaker": "Nora",
+          "target": "Muchos dijeron que prefieren un curso de gestión ambiental, porque el campo laboral es más amplio.",
+          "pt": "Many said they prefer an environmental management program because the job market is broader."
+        },
+        {
+          "speaker": "Tomás",
+          "target": "La coordinadora dijo que había una beca para una especialización. ¿Prefieres que optemos por ese curso?",
+          "pt": "The coordinator said there was a scholarship for a specialization program. Would you prefer that we choose that program?"
+        },
+        {
+          "speaker": "Nora",
+          "target": "Sí, pero algunos vecinos preguntaron si el curso podía ser los sábados.",
+          "pt": "Yes, but some neighbors asked if the program could be on Saturdays."
+        },
+        {
+          "speaker": "Tomás",
+          "target": "Si lo abrimos los sábados, más personas podrán asistir. Además, es más económico que un curso entre semana.",
+          "pt": "If we open on Saturdays, more people will be able to attend. Also, it’s more affordable than a weekday program."
+        },
+        {
+          "speaker": "Nora",
+          "target": "Entonces vamos a proponer la especialización en gestión ambiental para los sábados.",
+          "pt": "Then let’s propose the environmental management specialization program for Saturdays."
+        },
+        {
+          "speaker": "Tomás",
+          "target": "Prefiero que primero confirmemos cuántas personas quieren ir y que no tomemos una decisión sin datos.",
+          "pt": "I’d prefer that we first confirm how many people want to attend and that we don’t make a decision without data."
+        },
+        {
+          "speaker": "Nora",
+          "target": "De acuerdo. Mañana avisamos a los vecinos y pedimos que confirmen antes del viernes.",
+          "pt": "Sounds good. Tomorrow we’ll let the neighbors know and ask them to confirm by Friday."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "el pregrado",
+          "pt": "the undergraduate program"
+        },
+        {
+          "target": "la beca",
+          "pt": "the scholarship"
+        },
+        {
+          "target": "la especialización",
+          "pt": "the specialization program"
+        },
+        {
+          "target": "el campo laboral",
+          "pt": "the job market"
+        },
+        {
+          "target": "tomar una decisión",
+          "pt": "to make a decision"
+        }
+      ],
+      "hint": "Think about education, the scholarship, the job market, and the final choice.",
+      "explain": "“El pregrado” means an undergraduate program; “la beca” means a scholarship; “la especialización” means a specialization program; “el campo laboral” means the job market; “tomar una decisión” means to make a decision."
+    },
+    {
+      "id": "s03",
+      "type": "listen",
+      "target": "Los vecinos dijeron que prefieren la especialización en gestión ambiental porque el campo laboral es más amplio. La coordinadora dijo que hay una beca para esa especialización. Si abrimos el curso los sábados, más personas podrán asistir. Prefiero que confirmemos cuántos vecinos quieren ir antes de tomar una decisión.",
+      "prompt": "What did the neighbors say, what did the coordinator report, and what will happen if the program is held on Saturdays?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The neighbors prefer business administration because of the schedule; the coordinator mentioned an internship; no one will be able to attend the program on Saturdays."
+        },
+        {
+          "id": "b",
+          "text": "The neighbors prefer environmental management because of the job market. The coordinator mentioned a scholarship for the specialization program. More people will be able to attend if the program is held on Saturdays."
+        },
+        {
+          "id": "c",
+          "text": "The neighbors want two different programs; the coordinator said there’s no scholarship; the program will be on a weekday, and no one confirmed."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Listen for the neighbors’ preference after “dijeron que,” the coordinator’s information, and the condition for more people to attend.",
+      "explain": "The neighbors prefer the environmental management specialization program because of the job market; the coordinator said there’s a scholarship for that specialization; if the program is held on Saturdays, more people will be able to attend."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Which sentence says that if the program is held on Saturdays, more people will be able to attend?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Si abrimos el curso los sábados, más personas podrán asistir."
+        },
+        {
+          "id": "b",
+          "text": "Si abriéramos el curso los sábados, más personas podrán asistir."
+        },
+        {
+          "id": "c",
+          "text": "Si abriremos el curso los sábados, más personas podrán asistir."
+        }
+      ],
+      "answerId": "a",
+      "hint": "For a real condition about the future, use “si” + present indicative; the result goes in the future tense.",
+      "explain": "“Si abrimos el curso los sábados, más personas podrán asistir.” pairs the present and future for a real condition. “Abriéramos” and “abriremos” don’t fit with “podrán” in this condition."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Many said they prefer environmental management because there are more internships.",
+      "tokens": [
+        "dijeron",
+        "gestión",
+        "porque",
+        "muchos",
+        "prefieren",
+        "hay",
+        "que",
+        "más",
+        "ambiental",
+        "pasantías"
+      ],
+      "answers": [
+        [
+          "muchos",
+          "dijeron",
+          "que",
+          "prefieren",
+          "gestión",
+          "ambiental",
+          "porque",
+          "hay",
+          "más",
+          "pasantías"
+        ],
+        [
+          "porque",
+          "hay",
+          "más",
+          "pasantías",
+          "muchos",
+          "dijeron",
+          "que",
+          "prefieren",
+          "gestión",
+          "ambiental"
+        ],
+        [
+          "muchos",
+          "dijeron",
+          "que",
+          "porque",
+          "hay",
+          "más",
+          "pasantías",
+          "prefieren",
+          "gestión",
+          "ambiental"
+        ]
+      ],
+      "hint": "Say that many people shared what they prefer and connect the reason with “porque”.",
+      "explain": "“Muchos dijeron que prefieren gestión ambiental” reports the opinion; “porque hay más pasantías” gives the reason."
+    },
+    {
+      "id": "s06",
+      "type": "type",
+      "pt": "Let’s propose that the program be on Saturdays, and we’d prefer that the neighbors confirm by Friday.",
+      "accepted": [
+        "Vamos a proponer que el curso sea los sábados y preferimos que los vecinos confirmen antes del viernes.",
+        "Proponemos que el curso sea los sábados y preferimos que los vecinos confirmen antes del viernes.",
+        "Propondremos que el curso sea los sábados y preferimos que los vecinos confirmen antes del viernes.",
+        "Vamos a proponer que el curso se haga los sábados y preferimos que los vecinos confirmen antes del viernes.",
+        "Vamos a proponer que el curso se dé los sábados y preferimos que los vecinos confirmen antes del viernes.",
+        "Vamos a proponer que el curso se realice los sábados y preferimos que los vecinos confirmen antes del viernes.",
+        "Vamos a proponer que el curso tenga lugar los sábados y preferimos que los vecinos confirmen antes del viernes.",
+        "Propondremos que el curso se haga los sábados y preferimos que los vecinos confirmen antes del viernes.",
+        "Propondremos que el curso se dé los sábados y preferimos que los vecinos confirmen antes del viernes.",
+        "Propondremos que el curso se realice los sábados y preferimos que los vecinos confirmen antes del viernes.",
+        "Propondremos que el curso tenga lugar los sábados y preferimos que los vecinos confirmen antes del viernes.",
+        "Preferimos que los vecinos confirmen antes del viernes y vamos a proponer que el curso sea los sábados.",
+        "Preferimos que los vecinos confirmen antes del viernes y proponemos que el curso sea los sábados.",
+        "Preferimos que los vecinos confirmen antes del viernes y propondremos que el curso sea los sábados.",
+        "Preferimos que los vecinos confirmen antes del viernes y vamos a proponer que el curso se haga los sábados.",
+        "Preferimos que los vecinos confirmen antes del viernes y vamos a proponer que el curso se dé los sábados.",
+        "Preferimos que los vecinos confirmen antes del viernes y vamos a proponer que el curso se realice los sábados.",
+        "Preferimos que los vecinos confirmen antes del viernes y vamos a proponer que el curso tenga lugar los sábados."
+      ],
+      "hint": "State the proposal for the Saturday program and the preference about the neighbors’ confirmation deadline, in either order.",
+      "explain": "“Proponer que” and “preferir que” call for the subjunctive: “sea”, “se haga”, “se dé”, “se realice”, “tenga lugar”, and “confirmen”. “Antes del viernes” gives the deadline."
+    },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Nora",
+          "target": "Tomás, los vecinos ya confirmaron. Dieciocho personas quieren el curso de gestión ambiental.",
+          "pt": "Tomás, the neighbors have confirmed. Eighteen people want the environmental management program."
+        },
+        {
+          "speaker": "Tomás",
+          "target": "¡Qué bueno! ¿Y la beca para la especialización?",
+          "pt": "That’s great! And what about the scholarship for the specialization program?"
+        },
+        {
+          "speaker": "Nora",
+          "target": "La coordinadora dijo que la beca cubre el primer semestre.",
+          "pt": "The coordinator said the scholarship covers the first semester."
+        },
+        {
+          "speaker": "Tomás",
+          "target": "Entonces el curso empieza el sábado a las nueve. ¿Avisamos a todos?",
+          "pt": "So the program starts Saturday at nine. Should we let everyone know?"
+        },
+        {
+          "speaker": "Nora",
+          "target": "Sí. Voy a mandar un mensaje al grupo y a pedir que traigan la cédula.",
+          "pt": "Yes. I’ll send a message to the group and ask them to bring their ID."
+        },
+        {
+          "speaker": "Tomás",
+          "target": "¿Y si alguien no puede asistir el sábado?",
+          "pt": "What if someone can’t come on Saturday?"
+        },
+        {
+          "speaker": "Nora",
+          "target": "Si alguien no puede, puede ir a la reunión del lunes. Prefiero que nadie se quede sin la información.",
+          "pt": "If someone can’t, they can go to the Monday meeting. I’d prefer that no one miss out on the information."
+        },
+        {
+          "speaker": "Tomás",
+          "target": "Perfecto. Así tomamos una decisión con calma y empezamos bien.",
+          "pt": "Perfect. That way we can make a careful decision and get off to a good start."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "Dieciocho vecinos confirmaron que quieren el curso de gestión ambiental los sábados. La coordinadora dijo que la beca cubre el primer semestre. Nora va a mandar un mensaje al grupo y pedirá que traigan la cédula. Si alguien no puede asistir el sábado, va a la reunión del lunes.",
+      "prompt": "How many people confirmed, what does the scholarship cover, and what happens to anyone who can’t come on Saturday?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Eighteen people confirmed; the scholarship covers two semesters; anyone who can’t make it will go to the Wednesday meeting."
+        },
+        {
+          "id": "b",
+          "text": "Twelve people confirmed; the scholarship covers the first semester; anyone who can’t make it will go to the Tuesday meeting."
+        },
+        {
+          "id": "c",
+          "text": "Eighteen people confirmed; the scholarship covers the first semester; anyone who can’t make it will go to the Monday meeting."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Listen for the number of people who confirmed, what the scholarship covers, and the day of the meeting for anyone who can’t attend.",
+      "explain": "Eighteen people confirmed; the scholarship covers the first semester; anyone who can’t come on Saturday will go to the Monday meeting, or “el lunes”."
+    },
+    {
+      "id": "s09",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Reporting Group Decisions",
+      "body": "To report what someone said, use “dijeron que” or “dijo que” + the idea. If the information is still true, the present tense sounds natural: “Dijeron que prefieren el curso”. For questions, use “preguntaron si”: “Preguntaron si el curso podía ser los sábados”."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "Nora said she prefers that we choose the specialization program.",
+      "tokens": [
+        "especialización",
+        "que",
+        "nora",
+        "elijamos",
+        "prefiere",
+        "dijo",
+        "la",
+        "que"
+      ],
+      "answers": [
+        [
+          "nora",
+          "dijo",
+          "que",
+          "prefiere",
+          "que",
+          "elijamos",
+          "la",
+          "especialización"
+        ]
+      ],
+      "hint": "Start with who spoke and the verb decir; then give her preference using the subjunctive.",
+      "explain": "“Nora dijo que prefiere que elijamos...” reports her preference; “elijamos” is the present subjunctive of “elegir”."
+    },
+    {
+      "id": "s11",
+      "type": "speak",
+      "target": "Los vecinos dijeron que prefieren la especialización en gestión ambiental porque el campo laboral es más amplio. Prefiero que confirmemos cuántas personas quieren ir antes de tomar una decisión, y si abrimos el curso los sábados, más personas podrán participar.",
+      "pt": "The neighbors said they prefer the environmental management specialization program because the job market is broader. I’d prefer that we confirm how many people want to attend before making a decision, and if we open the program on Saturdays, more people will be able to participate.",
+      "hint": "Report what the neighbors prefer, say what you’d prefer before deciding, and propose the Saturday program with a condition.",
+      "explain": "“Dijeron que prefieren...” reports the opinion; “prefiero que confirmemos” expresses your preference with the subjunctive; “si abrimos... podrán participar” gives the condition and future result."
+    }
+  ]
+}

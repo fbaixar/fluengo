@@ -1,0 +1,239 @@
+{
+  "id": "pt-en-a1-u02-l03",
+  "unitId": "pt-en-a1-u02",
+  "order": 3,
+  "title": "Pay the check",
+  "goal": "Pay the check and confirm your change.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v129",
+      "target": "O caixa",
+      "pt": "The register",
+      "example": "No caixa, por favor.",
+      "examplePt": "At the register, please."
+    },
+    {
+      "id": "pt-en-v130",
+      "target": "O cartão",
+      "pt": "The card",
+      "example": "O cartão, por favor.",
+      "examplePt": "The card, please."
+    },
+    {
+      "id": "pt-en-v131",
+      "target": "O troco",
+      "pt": "The change",
+      "example": "O troco está certo?",
+      "examplePt": "Is the change right?"
+    },
+    {
+      "id": "pt-en-v132",
+      "target": "No débito",
+      "pt": "Debit",
+      "example": "No débito, por favor.",
+      "examplePt": "Debit, please."
+    },
+    {
+      "id": "pt-en-v133",
+      "target": "No crédito",
+      "pt": "Credit",
+      "example": "No crédito, por favor.",
+      "examplePt": "Credit, please."
+    },
+    {
+      "id": "pt-en-v134",
+      "target": "Em duas vezes",
+      "pt": "In two installments",
+      "example": "Em duas vezes, por favor.",
+      "examplePt": "In two installments, please."
+    },
+    {
+      "id": "pt-en-v135",
+      "target": "Está certo",
+      "pt": "It's correct",
+      "example": "Está certo. Obrigado!",
+      "examplePt": "It's correct. Thanks!"
+    },
+    {
+      "id": "pt-en-v136",
+      "target": "Faltou",
+      "pt": "Short",
+      "example": "Faltou dinheiro no troco.",
+      "examplePt": "Some money is missing from the change."
+    },
+    {
+      "id": "pt-en-v035",
+      "target": "Em dinheiro",
+      "pt": "In cash",
+      "example": "Em dinheiro, por favor.",
+      "examplePt": "In cash, please."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "O caixa",
+      "pt": "The register",
+      "note": "«O caixa» is the register where you pay; «a caixa» is a box or package. «Aqui está» means «here it is»."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "O cartão",
+      "pt": "The card"
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "No débito",
+      "pt": "Debit"
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "No crédito",
+      "pt": "Credit"
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Credit, please.",
+      "tokens": [
+        "crédito",
+        "No",
+        "por",
+        "favor"
+      ],
+      "answers": [
+        [
+          "No",
+          "crédito",
+          "por",
+          "favor"
+        ],
+        [
+          "por",
+          "favor",
+          "No",
+          "crédito"
+        ]
+      ],
+      "hint": "You can put «por favor» at the beginning or the end.",
+      "explain": "«No crédito, por favor» asks to pay with a credit card."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Em duas vezes",
+      "pt": "In two installments"
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "O troco",
+      "pt": "The change"
+    },
+    {
+      "id": "s08",
+      "type": "tip",
+      "kind": "falso-cognato",
+      "title": "Cartão, caixa, troco and «vezes»",
+      "body": "«Cartão» means bank card, not cardboard. «Caixa» means box or cash register; x sounds like English «sh» in «shoe»: «caisha». «Troco» is change. In «vezes», z is voiced like a buzzing bee (zzz), similar to English «zoo»."
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "Em dinheiro",
+      "pt": "In cash",
+      "note": "Change only comes up when you pay in cash; with a card, there's no change."
+    },
+    {
+      "id": "s10",
+      "type": "teach",
+      "target": "Está certo",
+      "pt": "It's correct"
+    },
+    {
+      "id": "s11",
+      "type": "teach",
+      "target": "Faltou",
+      "pt": "Short",
+      "note": "For incomplete change: «faltou dinheiro no troco» or «faltaram dois reais». «Faltou o troco» means they gave back nothing."
+    },
+    {
+      "id": "s12",
+      "type": "listen",
+      "target": "Em dinheiro, por favor.",
+      "prompt": "How is the customer going to pay?",
+      "options": [
+        {
+          "id": "a",
+          "text": "In cash"
+        },
+        {
+          "id": "b",
+          "text": "In two installments"
+        },
+        {
+          "id": "c",
+          "text": "With a card"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen for the payment method that comes after «em».",
+      "explain": "«Em dinheiro» means «in cash»; the customer is going to pay in cash."
+    },
+    {
+      "id": "s13",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Rita",
+          "target": "Bom dia! Em dinheiro ou no cartão?",
+          "pt": "Good morning! Cash or card?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Em dinheiro, por favor.",
+          "pt": "Cash, please."
+        },
+        {
+          "speaker": "Rita",
+          "target": "O troco está certo?",
+          "pt": "Is the change right?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Não. Faltaram dois reais.",
+          "pt": "No. Two reais are missing."
+        },
+        {
+          "speaker": "Rita",
+          "target": "Desculpa! Aqui está.",
+          "pt": "Sorry! Here you go."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Está certo. Obrigado!",
+          "pt": "It's correct. Thanks!"
+        },
+        {
+          "speaker": "Rita",
+          "target": "De nada!",
+          "pt": "You're welcome!"
+        }
+      ]
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Em dinheiro, por favor.",
+      "pt": "Cash, please.",
+      "hint": "Make the nh in «dinheiro» sound like the «ny» in English «canyon», and say the final o in «dinheiro» like u.",
+      "explain": "In «dinheiro», the nh sounds like the «ny» in «canyon»; the final o of «dinheiro» sounds like u; «em dinheiro» means «in cash»."
+    }
+  ]
+}

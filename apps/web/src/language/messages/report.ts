@@ -46,4 +46,27 @@ const es: typeof pt = {
     `Demasiados intentos. Vuelve a intentarlo en ${formatValue(value)} s.`,
 };
 
-export const copy = () => (uiLocale() === 'es-CO' ? es : pt);
+export const en: typeof pt = {
+  avisarErro: 'Report a mistake',
+  titulo: 'Report a mistake in this lesson',
+  instrucao: 'Tell us what happened. You can report without an account.',
+  tipo: 'Type of mistake',
+  tipoResposta: 'Correct answer not accepted',
+  tipoTraducao: 'Translation',
+  tipoAudio: 'Audio',
+  tipoTexto: 'Text',
+  tipoOutro: 'Other',
+  observacao: 'Note (optional)',
+  enviar: 'Send report',
+  enviando: 'Sending…',
+  tentarDeNovo: 'Try again',
+  obrigado: 'Thank you! We got your report.',
+  fechar: 'Close',
+  naoDeuParaEnviar: "Couldn't send the report right now. Try again.",
+  semConexao: "You're offline. Check your internet connection and try again.",
+  muitasTentativas: 'Too many attempts. Wait a bit and try again.',
+  muitasTentativasEm: (value: string | number) =>
+    `Too many attempts. Try again in ${formatValue(value)} s.`,
+};
+
+export const copy = () => (uiLocale() === 'en-US' ? en : uiLocale() === 'es-CO' ? es : pt);

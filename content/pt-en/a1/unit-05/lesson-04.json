@@ -1,0 +1,300 @@
+{
+  "id": "pt-en-a1-u05-l04",
+  "unitId": "pt-en-a1-u05",
+  "order": 4,
+  "title": "Review · Back at the doctor's office",
+  "goal": "Arrive at the appointment and explain how you feel.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v180",
+      "target": "Não estou me sentindo bem",
+      "pt": "I don't feel well",
+      "example": "Bom dia, doutora. Não estou me sentindo bem.",
+      "examplePt": "Good morning, doctor. I don't feel well."
+    },
+    {
+      "id": "pt-en-v181",
+      "target": "Estou com dor de cabeça",
+      "pt": "I have a headache",
+      "example": "Estou com dor de cabeça e febre.",
+      "examplePt": "I have a headache and a fever."
+    },
+    {
+      "id": "pt-en-v184",
+      "target": "Estou gripada",
+      "pt": "I have the flu (said by a woman)",
+      "example": "Estou gripada desde ontem.",
+      "examplePt": "I've had the flu since yesterday."
+    },
+    {
+      "id": "pt-en-v185",
+      "target": "Desde ontem",
+      "pt": "Since yesterday",
+      "example": "Estou com febre desde ontem.",
+      "examplePt": "I've had a fever since yesterday."
+    },
+    {
+      "id": "pt-en-v187",
+      "target": "Marcar consulta",
+      "pt": "Ask for a medical appointment",
+      "example": "Preciso marcar consulta pelo convênio.",
+      "examplePt": "I need to make an appointment through my health insurance."
+    },
+    {
+      "id": "pt-en-v190",
+      "target": "O exame",
+      "pt": "The test",
+      "example": "O exame é na quinta-feira.",
+      "examplePt": "The test is on Thursday."
+    },
+    {
+      "id": "pt-en-v194",
+      "target": "Estou grávida",
+      "pt": "I'm pregnant",
+      "example": "Estou grávida e preciso de um exame.",
+      "examplePt": "I'm pregnant and need a test."
+    },
+    {
+      "id": "pt-en-v198",
+      "target": "Fico com vergonha",
+      "pt": "I'm embarrassed",
+      "example": "Fico com vergonha na recepção.",
+      "examplePt": "I'm embarrassed at the front desk."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Bia",
+          "target": "Bom dia, Lívia! Tudo bem?",
+          "pt": "Good morning, Lívia! Everything okay?"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Bom dia! Não estou me sentindo bem. Estou gripada e com dor de cabeça desde ontem.",
+          "pt": "Good morning! I don't feel well. I've had the flu and a headache since yesterday."
+        },
+        {
+          "speaker": "Bia",
+          "target": "A consulta é hoje?",
+          "pt": "Is the appointment today?"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "É. Estou grávida e esqueci o exame.",
+          "pt": "Yes. I'm pregnant and I forgot the test."
+        },
+        {
+          "speaker": "Bia",
+          "target": "Não faz mal. Pode ficar tranquila.",
+          "pt": "It's okay. You can relax."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Estou com vergonha.",
+          "pt": "I'm embarrassed."
+        },
+        {
+          "speaker": "Bia",
+          "target": "A médica já está aqui.",
+          "pt": "The doctor is already here."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Obrigada!",
+          "pt": "Thanks!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Não estou me sentindo bem. Estou gripada desde ontem.",
+      "prompt": "What does the person say in this audio?",
+      "options": [
+        {
+          "id": "a",
+          "text": "She's had the flu since yesterday"
+        },
+        {
+          "id": "b",
+          "text": "She's pregnant"
+        },
+        {
+          "id": "c",
+          "text": "Her headache started today"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen to how she feels and since when.",
+      "explain": "«Estou gripada» means I have the flu; «desde ontem» means since yesterday."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "The receptionist asks whether you're pregnant. What do you answer if you're a woman and you're pregnant?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Estou com vergonha."
+        },
+        {
+          "id": "b",
+          "text": "Estou grávida."
+        },
+        {
+          "id": "c",
+          "text": "Estou gripada."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Choose the word that means «pregnant».",
+      "explain": "«Estou grávida» means I'm pregnant; «estou com vergonha» means I'm embarrassed."
+    },
+    {
+      "id": "s04",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Marcar consulta",
+          "pt": "Ask for a medical appointment"
+        },
+        {
+          "target": "O exame",
+          "pt": "The test"
+        },
+        {
+          "target": "Estou grávida",
+          "pt": "I'm pregnant"
+        },
+        {
+          "target": "Fico com vergonha",
+          "pt": "I'm embarrassed"
+        },
+        {
+          "target": "Estou gripada",
+          "pt": "I have the flu"
+        }
+      ],
+      "hint": "Match each expression with its meaning.",
+      "explain": "«Estou grávida» means I'm pregnant; «fico com vergonha» means I'm embarrassed."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Estou grávida",
+      "pt": "I'm pregnant",
+      "note": "Careful: «embaraçada» means embarrassed, not pregnant. «Grávida» means pregnant."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "I've had the flu since yesterday.",
+      "tokens": [
+        "gripada",
+        "desde",
+        "Estou",
+        "ontem",
+        "Desde",
+        "estou"
+      ],
+      "answers": [
+        [
+          "Estou",
+          "gripada",
+          "desde",
+          "ontem"
+        ],
+        [
+          "Desde",
+          "ontem",
+          "estou",
+          "gripada"
+        ]
+      ],
+      "hint": "You can start with how you feel or with the timing.",
+      "explain": "«Estou gripada desde ontem» means I've had the flu since yesterday."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Write in Portuguese: «I have a headache».",
+      "accepted": [
+        "Estou com dor de cabeça.",
+        "Eu estou com dor de cabeça.",
+        "Tenho dor de cabeça.",
+        "Eu tenho dor de cabeça.",
+        "Estou com uma dor de cabeça.",
+        "Tenho uma dor de cabeça.",
+        "Eu tenho uma dor de cabeça."
+      ],
+      "hint": "The symptom goes with «estar com» in the first person.",
+      "explain": "«Estou com dor de cabeça» and «tenho dor de cabeça» both mean I have a headache."
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "The doctor asks how you are. You say you don't feel well. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Estou me sentindo bem."
+        },
+        {
+          "id": "b",
+          "text": "Não faz mal."
+        },
+        {
+          "id": "c",
+          "text": "Não estou me sentindo bem."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Look for the word that indicates discomfort.",
+      "explain": "«Não estou me sentindo bem» means I don't feel well."
+    },
+    {
+      "id": "s09",
+      "type": "speak",
+      "target": "Não estou me sentindo bem. Estou com dor de cabeça desde ontem.",
+      "pt": "I don't feel well. I've had a headache since yesterday.",
+      "hint": "Make the vowels in «bem» and «ontem» nasal.",
+      "explain": "«Bem» and «ontem» sound nasal."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "falso-cognato",
+      "title": "Health review",
+      "body": "«Estou com» + symptom: estou com febre. «Gripado» is masculine, «gripada» feminine; both mean I have the flu. «Grávida» means pregnant; «embaraçada» means embarrassed. Say «que vergonha!» or «fico com vergonha». «Desde ontem» means since yesterday."
+    },
+    {
+      "id": "s11",
+      "type": "listen",
+      "target": "Preciso marcar consulta.",
+      "prompt": "What does the person want?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Make an appointment"
+        },
+        {
+          "id": "b",
+          "text": "Take some medicine"
+        },
+        {
+          "id": "c",
+          "text": "Cancel the appointment"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen for the word that follows «marcar».",
+      "explain": "«Marcar consulta» means to make a medical appointment."
+    }
+  ]
+}

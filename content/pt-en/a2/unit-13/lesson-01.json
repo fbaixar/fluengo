@@ -1,0 +1,268 @@
+{
+  "id": "pt-en-a2-u13-l01",
+  "unitId": "pt-en-a2-u13",
+  "order": 1,
+  "title": "Problems on the street",
+  "goal": "Name neighborhood problems and understand a conversation about what's happening on your street.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v801",
+      "target": "O lixo não foi recolhido",
+      "pt": "The trash wasn't picked up",
+      "example": "Faz três dias que o lixo não é recolhido.",
+      "examplePt": "The trash hasn't been picked up for three days."
+    },
+    {
+      "id": "pt-en-v802",
+      "target": "A calçada está quebrada",
+      "pt": "The sidewalk is damaged",
+      "example": "Cuidado: a calçada está quebrada na frente do prédio.",
+      "examplePt": "Careful: the sidewalk is damaged in front of the building."
+    },
+    {
+      "id": "pt-en-v803",
+      "target": "Tem um buraco na rua",
+      "pt": "There's a pothole in the street",
+      "example": "Tem um buraco na rua desde a semana passada.",
+      "examplePt": "There's been a pothole in the street since last week."
+    },
+    {
+      "id": "pt-en-v804",
+      "target": "O poste está apagado",
+      "pt": "The lamppost is off",
+      "example": "À noite fica escuro porque o poste está apagado.",
+      "examplePt": "At night it stays dark because the lamppost is off."
+    },
+    {
+      "id": "pt-en-v805",
+      "target": "A iluminação pública",
+      "pt": "Public street lighting",
+      "example": "A iluminação pública da nossa rua é fraca.",
+      "examplePt": "The public street lighting on our street is poor."
+    },
+    {
+      "id": "pt-en-v806",
+      "target": "O barulho não para",
+      "pt": "The noise doesn't stop",
+      "example": "O barulho do bar da esquina não para até meia-noite.",
+      "examplePt": "The noise from the bar on the corner doesn't stop until midnight."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "O lixo não foi recolhido",
+      "pt": "The trash wasn't picked up",
+      "note": "«Recolher o lixo» means to pick up the trash; «não foi recolhido» means it wasn't picked up. With «faz três dias que» or «há três dias» you say how long it has been this way, and you use the present tense: «o lixo não é recolhido»."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "A calçada está quebrada",
+      "pt": "The sidewalk is damaged",
+      "note": "«Calçada» is the sidewalk and «quebrada» means damaged or broken. «Na frente do prédio» means in front of the building."
+    },
+    {
+      "id": "s03",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Renata",
+          "target": "Bruno, faz três dias que o lixo não é recolhido. Você viu?",
+          "pt": "Bruno, the trash hasn't been picked up for three days. Did you see it?"
+        },
+        {
+          "speaker": "Bruno",
+          "target": "Vi sim. E a calçada está quebrada ali na frente. Alguém já caiu?",
+          "pt": "Yes, I saw it. And the sidewalk is damaged right across from it. Has anyone already fallen?"
+        },
+        {
+          "speaker": "Renata",
+          "target": "Uma senhora tropeçou ontem. Também tem um buraco na rua, perto do poste.",
+          "pt": "A woman tripped yesterday. There's also a pothole in the street, near the lamppost."
+        },
+        {
+          "speaker": "Bruno",
+          "target": "E o poste está apagado. À noite fica tudo escuro.",
+          "pt": "And the lamppost is out. At night everything is dark."
+        },
+        {
+          "speaker": "Renata",
+          "target": "A iluminação pública está péssima. Vamos fazer uma reclamação na prefeitura?",
+          "pt": "The public lighting is terrible. Should we file a complaint with city hall?"
+        },
+        {
+          "speaker": "Bruno",
+          "target": "Vamos. Eu tiro fotos e você escreve a mensagem.",
+          "pt": "Let's do it. I'll take photos and you write the message."
+        },
+        {
+          "speaker": "Renata",
+          "target": "Combinado. Hoje mesmo eu envio.",
+          "pt": "Agreed. I'll send it today."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "type": "listen",
+      "target": "Faz três dias que o lixo não é recolhido e a calçada está quebrada.",
+      "prompt": "What problems does the person describe?",
+      "options": [
+        {
+          "id": "a",
+          "text": "That the trash isn't being picked up and that the sidewalk is damaged."
+        },
+        {
+          "id": "b",
+          "text": "That the lamppost is off and that the trash isn't being picked up."
+        },
+        {
+          "id": "c",
+          "text": "That there's a pothole in the street and that the sidewalk is damaged."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen to what's happening with the trash and the condition of the «calçada».",
+      "explain": "«O lixo não é recolhido» means the trash isn't picked up and «a calçada está quebrada» means the sidewalk is damaged; the audio doesn't mention the lamppost or the pothole."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Tem um buraco na rua",
+      "pt": "There's a pothole in the street",
+      "note": "«Buraco» means hole; «na rua» means in the street. «Desde a semana passada» means since last week."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "O poste está apagado",
+      "pt": "The lamppost is out",
+      "note": "«Poste» means pole and «apagado» means off. For a light that's out, you can also say «a luz está apagada»."
+    },
+    {
+      "id": "s07",
+      "type": "choose",
+      "prompt": "You're on the corner and the trash hasn't been picked up for three days. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "O poste está apagado há três dias."
+        },
+        {
+          "id": "b",
+          "text": "O lixo não é recolhido há três dias."
+        },
+        {
+          "id": "c",
+          "text": "Tem um buraco na rua há três dias."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Look at what hasn't been picked up for three days; the correct sentence isn't about light or a pothole.",
+      "explain": "«O lixo não é recolhido há três dias» is about the trash; «o poste está apagado» and «tem um buraco na rua» describe other neighborhood problems. «Há três dias» and «faz três dias» mean the same thing."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "A iluminação pública",
+      "pt": "Public street lighting",
+      "note": "«Iluminação» means lighting and «pública» means public, so the whole phrase means public street lighting."
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "O barulho não para",
+      "pt": "The noise doesn't stop",
+      "note": "«Barulho» means noise; «não para» means doesn't stop. «Até meia-noite» means until midnight."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "The sidewalk is damaged and the lamppost is off.",
+      "tokens": [
+        "está",
+        "A",
+        "e",
+        "apagado",
+        "quebrada",
+        "calçada",
+        "o",
+        "poste",
+        "está"
+      ],
+      "answers": [
+        [
+          "A",
+          "calçada",
+          "está",
+          "quebrada",
+          "e",
+          "o",
+          "poste",
+          "está",
+          "apagado"
+        ],
+        [
+          "o",
+          "poste",
+          "está",
+          "apagado",
+          "e",
+          "A",
+          "calçada",
+          "está",
+          "quebrada"
+        ]
+      ],
+      "hint": "Start with one of the two problems and join them with «e»; you can start with the sidewalk or the lamppost.",
+      "explain": "«A calçada está quebrada e o poste está apagado» joins the two problems with «e»; the two parts can be switched without changing the meaning."
+    },
+    {
+      "id": "s11",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "O lixo não foi recolhido",
+          "pt": "The trash wasn't picked up"
+        },
+        {
+          "target": "A calçada está quebrada",
+          "pt": "The sidewalk is damaged"
+        },
+        {
+          "target": "Tem um buraco na rua",
+          "pt": "There's a pothole in the street"
+        },
+        {
+          "target": "O poste está apagado",
+          "pt": "The lamppost is off"
+        },
+        {
+          "target": "A iluminação pública",
+          "pt": "Public street lighting"
+        }
+      ],
+      "hint": "Match each problem with its meaning in English.",
+      "explain": "«A calçada está quebrada» means the sidewalk is damaged and «o poste está apagado» means the lamppost is off; «o lixo não foi recolhido» is about the trash."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Complaining in the neighborhood",
+      "body": "For an ongoing problem, use «faz três dias que...» or «há três dias que...» with present tense: «o lixo não é recolhido». «Recolher o lixo» means pick up trash; «calçada» means sidewalk. Start a city hall message with «Bom dia» and explain calmly."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Bom dia! Faz três dias que o lixo não é recolhido e a calçada está quebrada perto do poste.",
+      "pt": "Good morning! The trash hasn't been picked up for three days, and the sidewalk is damaged near the lamppost.",
+      "hint": "The final «o» of «lixo» sounds like u and the «ç» of «calçada» sounds like s. In «três dias», the final s of «três» is voiced because it comes before the d.",
+      "explain": "The final «o» of «lixo» sounds like u and the «ç» of «calçada» sounds like s. In «três dias», the final s of «três» is voiced because it comes before the d."
+    }
+  ]
+}

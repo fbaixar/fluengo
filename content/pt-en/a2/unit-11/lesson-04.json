@@ -1,0 +1,294 @@
+{
+  "id": "pt-en-a2-u11-l04",
+  "unitId": "pt-en-a2-u11",
+  "order": 4,
+  "title": "Mission · Grandpa's Birthday",
+  "goal": "Narrate a family birthday in order, include the restaurant reservation, and describe grandpa's reaction.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v555",
+      "target": "No domingo passado",
+      "pt": "Last Sunday",
+      "example": "No domingo passado, minha família almoçou junta.",
+      "examplePt": "Last Sunday, my family had lunch together."
+    },
+    {
+      "id": "pt-en-v558",
+      "target": "De repente",
+      "pt": "Suddenly",
+      "example": "De repente, meu tio chegou com um bolo.",
+      "examplePt": "Suddenly, my uncle showed up with a cake."
+    },
+    {
+      "id": "pt-en-v562",
+      "target": "Almoçamos juntos",
+      "pt": "We had lunch together",
+      "example": "Ontem almoçamos juntos na casa da minha mãe.",
+      "examplePt": "Yesterday we had lunch together at my mom's house."
+    },
+    {
+      "id": "pt-en-v564",
+      "target": "Nós conversamos bastante",
+      "pt": "We talked a lot",
+      "example": "Depois do almoço, nós conversamos bastante.",
+      "examplePt": "After lunch, we talked a lot."
+    },
+    {
+      "id": "pt-en-v572",
+      "target": "Chorar de emoção",
+      "pt": "Cry with emotion",
+      "example": "Minha avó chorou de emoção quando viu o álbum.",
+      "examplePt": "My grandmother cried with emotion when she saw the album."
+    },
+    {
+      "id": "pt-en-v537",
+      "target": "A reserva",
+      "pt": "The reservation",
+      "example": "Fiz uma reserva para três noites na pousada.",
+      "examplePt": "I made a reservation for three nights at the inn."
+    },
+    {
+      "id": "pt-en-v092",
+      "target": "Minha mãe",
+      "pt": "My mom",
+      "example": "Minha mãe põe a mesa.",
+      "examplePt": "My mom sets the table."
+    },
+    {
+      "id": "pt-en-v114",
+      "target": "O cardápio",
+      "pt": "The menu",
+      "example": "O cardápio está na mesa.",
+      "examplePt": "The menu is on the table."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Mateo",
+          "target": "Lívia, como foi o aniversário do seu avô?",
+          "pt": "Lívia, how was your grandfather's birthday?"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Foi no domingo passado. Minha mãe fez uma reserva no restaurante para doze pessoas, às doze e meia.",
+          "pt": "It was last Sunday. My mom made a reservation at the restaurant for twelve people, at twelve thirty."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "E deu tudo certo?",
+          "pt": "And did everything go well?"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Quase! Quando chegamos, apareceu uma reserva para dez pessoas. Houve um erro, mas o restaurante colocou mais uma mesa.",
+          "pt": "Almost! When we arrived, a reservation for ten people showed up. There was a mistake, but the restaurant set up another table."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Que susto! E o almoço?",
+          "pt": "What a scare! And the lunch?"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Almoçamos juntos; o cardápio tinha peixe grelhado e estava tudo muito gostoso. Depois do almoço, todo mundo conversou bastante.",
+          "pt": "We had lunch together; the menu had grilled fish and everything was very tasty. After lunch, everyone talked a lot."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "E o presente?",
+          "pt": "And the gift?"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "De repente, meu pai chegou com um álbum de fotos. Meu avô ganhou o presente e chorou de emoção! No fim da tarde, todo mundo foi embora feliz.",
+          "pt": "Suddenly, my dad arrived with a photo album. My grandpa received the gift and cried with emotion! At the end of the afternoon, everyone left happy."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "No domingo passado",
+      "pt": "Last Sunday",
+      "note": "Review: «no domingo passado» means last Sunday."
+    },
+    {
+      "id": "s03",
+      "type": "listen",
+      "target": "Minha mãe fez uma reserva no restaurante para doze pessoas, às doze e meia.",
+      "prompt": "For how many people and at what time did Lívia's mom make the reservation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "For ten people, at twelve thirty."
+        },
+        {
+          "id": "b",
+          "text": "For twelve people, at twelve thirty."
+        },
+        {
+          "id": "c",
+          "text": "For twelve people, at one o'clock."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Listen for the number that follows «para» and the time that follows «às».",
+      "explain": "«Para doze pessoas, às doze e meia» means for twelve people, at twelve thirty; the other options change the number or the time. Common mistake: confusing «doze» (twelve) with «dez» (ten)."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "A reserva",
+      "pt": "The reservation",
+      "note": "Review: «a reserva» means the reservation; «fiz uma reserva» means I made a reservation."
+    },
+    {
+      "id": "s05",
+      "type": "choose",
+      "prompt": "They arrive at the restaurant and the reservation shows ten people, but there were twelve. Which sentence solves the problem politely?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Houve um erro na reserva: somos doze pessoas. Pode verificar, por favor?"
+        },
+        {
+          "id": "b",
+          "text": "Vocês erraram. Não vamos ficar."
+        },
+        {
+          "id": "c",
+          "text": "A reserva é para dez, então não tem problema."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Explain how many people there are and politely ask for verification.",
+      "explain": "Option a explains there were twelve and asks to verify; b is rude and c ignores that chairs are missing. Common mistake: just saying «está errado» without giving the correct number of people."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "De repente",
+      "pt": "Suddenly",
+      "note": "Review: «de repente» means suddenly; it introduces something unexpected."
+    },
+    {
+      "id": "s07",
+      "type": "order",
+      "pt": "We talked a lot.",
+      "tokens": [
+        "bastante",
+        "Nós",
+        "conversamos"
+      ],
+      "answers": [
+        [
+          "Nós",
+          "conversamos",
+          "bastante"
+        ]
+      ],
+      "hint": "Start with «Nós» and end with «bastante».",
+      "explain": "«Nós conversamos bastante» means we talked a lot; «bastante» means a lot or quite a bit."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "Chorar de emoção",
+      "pt": "Cry with emotion",
+      "note": "Review: «chorar de emoção» means cry with emotion."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "Which sentence best describes the moment grandpa received the photo album?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Meu avô ganhou o álbum e chorou de emoção."
+        },
+        {
+          "id": "b",
+          "text": "Meu avô ganhou o álbum e chorou de raiva."
+        },
+        {
+          "id": "c",
+          "text": "Meu avô perdeu o álbum e chorou de fome."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Choose the sentence with a positive emotion and the correct verb for receiving a gift.",
+      "explain": "«Ganhou o álbum e chorou de emoção» means received the album and cried with emotion; the other options change the verb or the emotion. Common mistake: thinking «ganhou» only means won a prize; with gifts it means received."
+    },
+    {
+      "id": "s10",
+      "type": "type",
+      "pt": "Write in Portuguese: «Last Sunday, we had lunch together».",
+      "accepted": [
+        "No domingo passado, almoçamos juntos.",
+        "No domingo passado, a gente almoçou junto.",
+        "No domingo passado, nós almoçamos juntos.",
+        "No domingo passado nós almoçamos juntos.",
+        "Domingo passado, almoçamos juntos.",
+        "Almoçamos juntos no domingo passado.",
+        "Almoçamos juntos domingo passado.",
+        "Domingo passado, a gente almoçou junto.",
+        "A gente almoçou junto no domingo passado.",
+        "A gente almoçou junto domingo passado.",
+        "Domingo passado, nós almoçamos juntos.",
+        "Nós almoçamos juntos no domingo passado.",
+        "Nós almoçamos juntos domingo passado."
+      ],
+      "hint": "Start with «No domingo passado» and use the past tense of almoçar (to have lunch).",
+      "explain": "«No domingo passado, almoçamos juntos» means last Sunday we had lunch together; «juntos» agrees with «nós». Common mistake: writing «nós almoçamos junto» without the plural s."
+    },
+    {
+      "id": "s11",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "No domingo passado",
+          "pt": "Last Sunday"
+        },
+        {
+          "target": "Almoçamos juntos",
+          "pt": "We had lunch together"
+        },
+        {
+          "target": "Nós conversamos bastante",
+          "pt": "We talked a lot"
+        },
+        {
+          "target": "Chorar de emoção",
+          "pt": "Cry with emotion"
+        },
+        {
+          "target": "A reserva",
+          "pt": "The reservation"
+        }
+      ],
+      "hint": "Match each expression with its meaning in English.",
+      "explain": "«Almoçamos juntos» means we had lunch together and «nós conversamos bastante» means we talked a lot; «chorar de emoção» means cry with emotion."
+    },
+    {
+      "id": "s12",
+      "type": "speak",
+      "target": "No domingo passado, minha mãe fez uma reserva para doze pessoas. Almoçamos juntos e, no fim da tarde, meu avô chorou de emoção.",
+      "pt": "Last Sunday, my mom made a reservation for twelve people. We had lunch together and, at the end of the afternoon, my grandpa cried with emotion.",
+      "hint": "Nasalize the syllable «mãe» and pronounce the «ch» in «chorou» like «sh».",
+      "explain": "«Mãe» has a nasal diphthong; the «ch» in «chorou» sounds like «sh» in Brazil."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Review: narrating in the past",
+      "body": "To narrate: «no domingo passado», «primeiro», «depois do almoço», «de repente», «no fim da tarde». Past-tense verbs: «almoçamos», «conversamos», «chegou», «ganhou», «chorou de emoção». «Minha mãe», «meu pai» and «meu avô» introduce the family."
+    }
+  ]
+}

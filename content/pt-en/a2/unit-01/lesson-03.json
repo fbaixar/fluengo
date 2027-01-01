@@ -1,0 +1,285 @@
+{
+  "id": "pt-en-a2-u01-l03",
+  "unitId": "pt-en-a2-u01",
+  "order": 3,
+  "title": "Confirm the change by phone",
+  "goal": "Ask for and confirm a change of plans by phone or message, with the reason and the new time.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v314",
+      "target": "Posso remarcar?",
+      "pt": "Can I reschedule?",
+      "example": "Posso remarcar o encontro para amanhã?",
+      "examplePt": "Can I reschedule the meetup for tomorrow?"
+    },
+    {
+      "id": "pt-en-v315",
+      "target": "Sem problema",
+      "pt": "No problem",
+      "example": "Sem problema, pode remarcar.",
+      "examplePt": "No problem, you can reschedule."
+    },
+    {
+      "id": "pt-en-v316",
+      "target": "Só consigo",
+      "pt": "I can only",
+      "example": "Amanhã só consigo depois das dezoito.",
+      "examplePt": "Tomorrow I can only make it after 6 p.m."
+    },
+    {
+      "id": "pt-en-v317",
+      "target": "Mais cedo",
+      "pt": "Earlier",
+      "example": "Você pode chegar mais cedo?",
+      "examplePt": "Can you get there earlier?"
+    },
+    {
+      "id": "pt-en-v318",
+      "target": "Mais tarde",
+      "pt": "Later",
+      "example": "Prefiro mais tarde, às dezessete.",
+      "examplePt": "I prefer later, at 5 p.m."
+    },
+    {
+      "id": "pt-en-v319",
+      "target": "Fica para",
+      "pt": "It's set for",
+      "example": "Então fica para quinta, às dezessete.",
+      "examplePt": "So it's set for Thursday at 5 p.m."
+    },
+    {
+      "id": "pt-en-v320",
+      "target": "Fechado",
+      "pt": "Deal (done)",
+      "example": "Fechado, fica para sexta às dezenove.",
+      "examplePt": "Deal, it's set for Friday at 7 p.m."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Mateo",
+          "target": "Oi, Camila! Preciso remarcar o nosso encontro de hoje. Surgiu um imprevisto no trabalho.",
+          "pt": "Hi, Camila! I need to reschedule our meetup today. Something came up at work."
+        },
+        {
+          "speaker": "Camila",
+          "target": "Sem problema. Pode ser amanhã, às quinze?",
+          "pt": "No problem. Could it be tomorrow at 3 p.m.?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Amanhã só consigo depois das dezoito. Dá para ser mais tarde?",
+          "pt": "Tomorrow I can only make it after 6 p.m. Could we do it later?"
+        },
+        {
+          "speaker": "Camila",
+          "target": "Pode ser às dezenove, na porta da biblioteca?",
+          "pt": "Could it be at 7 p.m., at the library entrance?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Fechado! Então fica para amanhã, às dezenove, na porta da biblioteca.",
+          "pt": "Done! So it's set for tomorrow at 7 p.m., at the library entrance."
+        },
+        {
+          "speaker": "Camila",
+          "target": "Combinado. Me avisa se mudar alguma coisa.",
+          "pt": "Deal. Let me know if anything changes."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Posso remarcar?",
+      "pt": "Can I reschedule?",
+      "note": "«Remarcar» means to reschedule a date or meetup; «posso...?» asks for permission politely."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "Sem problema",
+      "pt": "No problem",
+      "note": "«Sem problema» means 'no problem'; it's used to accept something without raising obstacles."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "Só consigo",
+      "pt": "I can only",
+      "note": "«Só» means 'only' or 'just'; «só consigo» means 'I can only,' to express a limit on time or capacity."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Mais cedo",
+      "pt": "Earlier",
+      "note": "«Cedo» means 'early'; «mais cedo» means 'earlier' and is the opposite of «mais tarde»."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Mais tarde",
+      "pt": "Later",
+      "note": "«Tarde» means 'late'; «mais tarde» means 'later.' Note that «tarde» can also be a noun: «à tarde» means 'in the afternoon.'"
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Asking and proposing politely",
+      "body": "«Posso remarcar?», «Dá para ser mais tarde?» and «Pode ser às dezenove?» are polite ways to ask or propose. To state a limitation, use «só consigo...»; to close the deal, use «fechado» or «combinado»."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "Fica para",
+      "pt": "It's set for",
+      "note": "«Fica para» is used to set the new day or time: «fica para quinta, às dezessete». It's like the English 'it's set for.'"
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "Fechado",
+      "pt": "Deal (done)",
+      "note": "«Fechado» is a very common way to confirm an agreement in Brazil, like 'deal' or 'it's settled.'"
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Mateo needs to change the time of the meetup. Which phrase asks for the change politely?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Remarque agora mesmo."
+        },
+        {
+          "id": "b",
+          "text": "Posso remarcar o encontro para amanhã?"
+        },
+        {
+          "id": "c",
+          "text": "Não vou mais ao encontro."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Look for a question that asks to change the date without imposing anything.",
+      "explain": "«Posso remarcar...?» asks for the change politely; «remarque agora mesmo» sounds like an order, and «não vou mais» cancels without proposing an alternative."
+    },
+    {
+      "id": "s11",
+      "type": "listen",
+      "target": "Amanhã só consigo depois das dezoito. Pode ser mais tarde, às dezenove?",
+      "prompt": "What does Mateo propose?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Changing the meetup place."
+        },
+        {
+          "id": "b",
+          "text": "Canceling tomorrow's meetup."
+        },
+        {
+          "id": "c",
+          "text": "Moving the meetup to later."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Listen to the comparison with the time, and to which day is mentioned first.",
+      "explain": "«Só consigo depois das dezoito» and «mais tarde, às dezenove» propose moving the meetup to later; the audio doesn't mention a place change or a cancellation."
+    },
+    {
+      "id": "s12",
+      "type": "order",
+      "pt": "Tomorrow I can only make it after 6 p.m.",
+      "tokens": [
+        "depois",
+        "Amanhã",
+        "das",
+        "consigo",
+        "só",
+        "dezoito"
+      ],
+      "answers": [
+        [
+          "Amanhã",
+          "só",
+          "consigo",
+          "depois",
+          "das",
+          "dezoito"
+        ],
+        [
+          "Amanhã",
+          "consigo",
+          "só",
+          "depois",
+          "das",
+          "dezoito"
+        ]
+      ],
+      "hint": "Start with the time adverb and place the limitation before the time expression.",
+      "explain": "«Amanhã» means 'tomorrow'; «só consigo depois das dezoito» means 'I can only make it after 6 p.m.'"
+    },
+    {
+      "id": "s13",
+      "type": "type",
+      "pt": "Write in Portuguese: «Can I reschedule for Thursday?»",
+      "accepted": [
+        "Posso remarcar para quinta?",
+        "Posso remarcar para quinta-feira?",
+        "Posso remarcar o encontro para quinta?",
+        "Posso remarcar o encontro para quinta-feira?",
+        "Posso remarcar a reunião para quinta?",
+        "Posso remarcar a reunião para quinta-feira?",
+        "Posso remarcar pra quinta?",
+        "Eu posso remarcar para quinta?",
+        "Eu posso remarcar pra quinta?",
+        "Posso remarcar pra quinta-feira?",
+        "Eu posso remarcar para quinta-feira?",
+        "Eu posso remarcar pra quinta-feira?",
+        "Posso remarcar o encontro pra quinta?",
+        "Eu posso remarcar o encontro para quinta?",
+        "Eu posso remarcar o encontro pra quinta?",
+        "Posso remarcar o encontro pra quinta-feira?",
+        "Eu posso remarcar o encontro para quinta-feira?",
+        "Eu posso remarcar o encontro pra quinta-feira?",
+        "Posso remarcar a reunião pra quinta?",
+        "Eu posso remarcar a reunião para quinta?",
+        "Eu posso remarcar a reunião pra quinta?",
+        "Posso remarcar a reunião pra quinta-feira?",
+        "Eu posso remarcar a reunião para quinta-feira?",
+        "Eu posso remarcar a reunião pra quinta-feira?",
+        "Posso reagendar para quinta?",
+        "Posso reagendar para quinta-feira?",
+        "Posso reagendar pra quinta?",
+        "Posso reagendar pra quinta-feira?",
+        "Posso reagendar o encontro para quinta?",
+        "Posso reagendar o encontro para quinta-feira?",
+        "Posso reagendar o encontro pra quinta?",
+        "Posso reagendar o encontro pra quinta-feira?",
+        "Posso reagendar a reunião para quinta?",
+        "Posso reagendar a reunião para quinta-feira?",
+        "Posso reagendar a reunião pra quinta?",
+        "Posso reagendar a reunião pra quinta-feira?"
+      ],
+      "hint": "Use the verb from the lesson to ask for permission, and the day of the week as it's commonly written in Brazil.",
+      "explain": "«Posso remarcar para quinta?» is the most direct form; «quinta-feira» is the full form of Thursday, and «encontro» or «reunião» specify what is being rescheduled."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Oi! Posso remarcar o encontro para amanhã? Só consigo depois das dezoito. Pode ser mais tarde?",
+      "pt": "Hi! Can I reschedule the meetup for tomorrow? I can only make it after 6 p.m. Could it be later?",
+      "hint": "Use question intonation in the first and last sentences; say «mais tarde» and «depois» calmly.",
+      "explain": "The sentence asks for the change, explains the restriction with «só consigo», and proposes an alternative with «pode ser mais tarde?»."
+    }
+  ]
+}

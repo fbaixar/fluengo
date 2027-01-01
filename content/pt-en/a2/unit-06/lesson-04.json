@@ -1,0 +1,398 @@
+{
+  "id": "pt-en-a2-u06-l04",
+  "unitId": "pt-en-a2-u06",
+  "order": 4,
+  "title": "Mission · Lúcia's Appointment",
+  "goal": "Call the clinic to book an appointment for someone else: describe their symptoms, mention an allergy, and confirm the day, time, and how early to arrive.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v719",
+      "target": "Há três dias",
+      "pt": "For three days",
+      "example": "Estou com tosse seca há três dias.",
+      "examplePt": "I've had a dry cough for three days."
+    },
+    {
+      "id": "pt-en-v720",
+      "target": "Tosse seca",
+      "pt": "Dry cough",
+      "example": "Comecei com tosse seca na segunda-feira.",
+      "examplePt": "I started with a dry cough on Monday."
+    },
+    {
+      "id": "pt-en-v724",
+      "target": "Piora à noite",
+      "pt": "Gets worse at night",
+      "example": "A tosse piora à noite.",
+      "examplePt": "The cough gets worse at night."
+    },
+    {
+      "id": "pt-en-v725",
+      "target": "Tem horário?",
+      "pt": "Do you have availability?",
+      "example": "Boa tarde! Tem horário para sexta-feira?",
+      "examplePt": "Good afternoon! Do you have availability for Friday?"
+    },
+    {
+      "id": "pt-en-v726",
+      "target": "Pode ser na quinta?",
+      "pt": "Could it be Thursday?",
+      "example": "Pode ser na quinta às dez?",
+      "examplePt": "Could it be Thursday at ten?"
+    },
+    {
+      "id": "pt-en-v728",
+      "target": "Quanto tempo dura a consulta?",
+      "pt": "How long is the appointment?",
+      "example": "Quanto tempo dura a consulta? Uns vinte minutos.",
+      "examplePt": "How long is the appointment? About twenty minutes."
+    },
+    {
+      "id": "pt-en-v729",
+      "target": "Com 15 minutos de antecedência",
+      "pt": "15 minutes early",
+      "example": "Por favor, chegue com 15 minutos de antecedência.",
+      "examplePt": "Please arrive 15 minutes early."
+    },
+    {
+      "id": "pt-en-v730",
+      "target": "Marcar por telefone",
+      "pt": "Booking by phone",
+      "example": "Você pode marcar a consulta por telefone.",
+      "examplePt": "You can book the appointment by phone."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Paulo",
+          "target": "Clínica Vida Plena, bom dia! Paulo falando.",
+          "pt": "Vida Plena Clinic, good morning! This is Paulo speaking."
+        },
+        {
+          "speaker": "Camila",
+          "target": "Bom dia! Eu queria marcar uma consulta para a minha mãe. Ela está com tosse seca e dor de garganta há três dias, e a tosse piora à noite.",
+          "pt": "Good morning! I'd like to schedule an appointment for my mom. She has had a dry cough and a sore throat for three days, and the cough gets worse at night."
+        },
+        {
+          "speaker": "Paulo",
+          "target": "Entendi. A doutora Beatriz tem horário na quinta-feira às três da tarde ou na sexta-feira às nove da manhã. Qual fica melhor?",
+          "pt": "Got it. Dr. Beatriz has openings on Thursday at three in the afternoon or on Friday at nine in the morning. Which one works better for you?"
+        },
+        {
+          "speaker": "Camila",
+          "target": "Na quinta às três eu trabalho. Pode ser na sexta às nove?",
+          "pt": "I'm working on Thursday at three. Could it be Friday at nine?"
+        },
+        {
+          "speaker": "Paulo",
+          "target": "Pode, sim. Pelo convênio, a consulta fica 40 reais. E qual é o nome completo da sua mãe?",
+          "pt": "Yes, that works. With health insurance, the appointment costs 40 reais. And what is your mom's full name?"
+        },
+        {
+          "speaker": "Camila",
+          "target": "Lúcia Ferreira. Só uma coisa importante: ela tem alergia a dipirona.",
+          "pt": "Lúcia Ferreira. Just one important thing: she's allergic to dipyrone."
+        },
+        {
+          "speaker": "Paulo",
+          "target": "Vou anotar aqui: alergia a medicamento, dipirona. A consulta dura uns vinte minutos e ela precisa chegar com 15 minutos de antecedência, às 8h45.",
+          "pt": "I'll note that here: medication allergy, dipyrone. The appointment lasts about twenty minutes, and she needs to arrive 15 minutes early, at 8:45."
+        },
+        {
+          "speaker": "Camila",
+          "target": "Perfeito. Então fica sexta-feira às nove, com chegada às 8h45, pelo convênio, certo?",
+          "pt": "Perfect. So it's Friday at nine, arriving at 8:45, with health insurance, right?"
+        },
+        {
+          "speaker": "Paulo",
+          "target": "Isso mesmo. Fica confirmado. Até sexta!",
+          "pt": "That's right. It's confirmed. See you Friday!"
+        },
+        {
+          "speaker": "Camila",
+          "target": "Obrigada, Paulo!",
+          "pt": "Thank you, Paulo!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Ela está com tosse seca e dor de garganta há três dias, e a tosse piora à noite.",
+      "prompt": "What symptoms does Camila's mother have?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A dry cough and sore throat for three days; it gets worse at night."
+        },
+        {
+          "id": "b",
+          "text": "Fever and shortness of breath since yesterday."
+        },
+        {
+          "id": "c",
+          "text": "Headache for a week."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen for the symptoms and the time that comes after «há».",
+      "explain": "Camila says «tosse seca e dor de garganta há três dias» and «piora à noite»; she doesn't mention fever or shortness of breath. Common mistake: confusing «dor de garganta» (sore throat) with «dor de cabeça» (headache)."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "Há três dias",
+      "pt": "For three days",
+      "note": "Review: «há três dias» indicates duration; «desde terça-feira» indicates the starting point (since Tuesday)."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Lúcia is allergic to dipyrone. Which sentence tells the receptionist this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ela não gosta de dipirona."
+        },
+        {
+          "id": "b",
+          "text": "Ela tem alergia a dipirona."
+        },
+        {
+          "id": "c",
+          "text": "Ela toma dipirona todo dia."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Look for the sentence saying that dipyrone is harmful to Lúcia.",
+      "explain": "«Ela tem alergia a dipirona» states a real allergy; «não gosta» only expresses a preference, and «toma todo dia» would be dangerous and warns no one of anything. Common mistake: using «ela não gosta» when there is a medication allergy."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Could it be Friday at nine in the morning? I need to arrive 15 minutes early.",
+      "tokens": [
+        "antecedência",
+        "Pode",
+        "nove",
+        "ser",
+        "Tenho",
+        "manhã",
+        "na",
+        "às",
+        "com",
+        "chegar",
+        "sexta",
+        "da",
+        "que",
+        "15",
+        "minutos",
+        "de"
+      ],
+      "answers": [
+        [
+          "Pode",
+          "ser",
+          "na",
+          "sexta",
+          "às",
+          "nove",
+          "da",
+          "manhã",
+          "Tenho",
+          "que",
+          "chegar",
+          "com",
+          "15",
+          "minutos",
+          "de",
+          "antecedência"
+        ],
+        [
+          "Pode",
+          "ser",
+          "sexta",
+          "às",
+          "nove",
+          "da",
+          "manhã",
+          "Tenho",
+          "que",
+          "chegar",
+          "com",
+          "15",
+          "minutos",
+          "de",
+          "antecedência"
+        ]
+      ],
+      "hint": "Start with «pode ser» and end with «antecedência».",
+      "explain": "«Pode ser na sexta às nove da manhã? Tenho que chegar com 15 minutos de antecedência» is the natural form; «pode ser sexta» is also heard. Common mistake: saying «pode ser na sexta em nove»; the time takes «às»."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Com 15 minutos de antecedência",
+      "pt": "15 minutes early",
+      "note": "Review: «com 15 minutos de antecedência» means 15 minutes early, arriving before the scheduled time."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Write in Portuguese: «How long does the appointment last? I prefer to schedule by phone.»",
+      "accepted": [
+        "Quanto tempo dura a consulta? Prefiro marcar por telefone.",
+        "Quanto tempo dura a consulta? Prefiro agendar por telefone.",
+        "Quanto tempo dura a consulta? Prefiro marcar pelo telefone.",
+        "Quanto tempo dura a consulta? Prefiro agendar pelo telefone.",
+        "Quanto tempo dura a consulta? Prefiro marcar a consulta por telefone.",
+        "Quanto tempo dura a consulta? Prefiro agendar a consulta por telefone.",
+        "Quanto tempo dura a consulta? Prefiro marcar a consulta pelo telefone.",
+        "Quanto tempo dura a consulta? Prefiro agendar a consulta pelo telefone.",
+        "Quanto tempo dura a consulta? Eu prefiro marcar por telefone.",
+        "Quanto tempo dura a consulta? Eu prefiro agendar por telefone.",
+        "Quanto tempo dura a consulta? Eu prefiro marcar pelo telefone.",
+        "Quanto tempo dura a consulta? Eu prefiro agendar pelo telefone.",
+        "Quanto tempo dura a consulta? Eu prefiro marcar a consulta por telefone.",
+        "Quanto tempo dura a consulta? Eu prefiro agendar a consulta por telefone.",
+        "Quanto tempo dura a consulta? Eu prefiro marcar a consulta pelo telefone.",
+        "Quanto tempo dura a consulta? Eu prefiro agendar a consulta pelo telefone.",
+        "Quanto dura a consulta? Prefiro marcar por telefone.",
+        "Quanto dura a consulta? Prefiro agendar por telefone.",
+        "Quanto dura a consulta? Prefiro marcar pelo telefone.",
+        "Quanto dura a consulta? Prefiro agendar pelo telefone.",
+        "Quanto dura a consulta? Prefiro marcar a consulta por telefone.",
+        "Quanto dura a consulta? Prefiro agendar a consulta por telefone.",
+        "Quanto dura a consulta? Prefiro marcar a consulta pelo telefone.",
+        "Quanto dura a consulta? Prefiro agendar a consulta pelo telefone.",
+        "Quanto dura a consulta? Eu prefiro marcar por telefone.",
+        "Quanto dura a consulta? Eu prefiro agendar por telefone.",
+        "Quanto dura a consulta? Eu prefiro marcar pelo telefone.",
+        "Quanto dura a consulta? Eu prefiro agendar pelo telefone.",
+        "Quanto dura a consulta? Eu prefiro marcar a consulta por telefone.",
+        "Quanto dura a consulta? Eu prefiro agendar a consulta por telefone.",
+        "Quanto dura a consulta? Eu prefiro marcar a consulta pelo telefone.",
+        "Quanto dura a consulta? Eu prefiro agendar a consulta pelo telefone.",
+        "Quanto tempo a consulta dura? Prefiro marcar por telefone.",
+        "Quanto tempo a consulta dura? Prefiro agendar por telefone.",
+        "Quanto tempo a consulta dura? Eu prefiro marcar por telefone.",
+        "Quanto tempo a consulta dura? Eu prefiro agendar por telefone.",
+        "Quanto tempo a consulta dura? Prefiro marcar pelo telefone.",
+        "Quanto tempo a consulta dura? Prefiro agendar pelo telefone.",
+        "Quanto tempo a consulta dura? Prefiro marcar a consulta por telefone.",
+        "Quanto tempo a consulta dura? Prefiro agendar a consulta por telefone.",
+        "Quanto tempo a consulta dura? Prefiro marcar a consulta pelo telefone.",
+        "Quanto tempo a consulta dura? Prefiro agendar a consulta pelo telefone.",
+        "Quanto tempo a consulta dura? Eu prefiro marcar pelo telefone.",
+        "Quanto tempo a consulta dura? Eu prefiro agendar pelo telefone.",
+        "Quanto tempo a consulta dura? Eu prefiro marcar a consulta por telefone.",
+        "Quanto tempo a consulta dura? Eu prefiro agendar a consulta por telefone.",
+        "Quanto tempo a consulta dura? Eu prefiro marcar a consulta pelo telefone.",
+        "Quanto tempo a consulta dura? Eu prefiro agendar a consulta pelo telefone."
+      ],
+      "hint": "Ask how long the appointment lasts, then say you prefer to schedule by phone; you can use «prefiro» + infinitive.",
+      "explain": "«Quanto tempo dura a consulta? Prefiro marcar por telefone» is the most natural; «agendar por telefone» is also correct in Brazil. Common mistake: saying «prefiro de marcar»; «prefiro» goes directly with the infinitive."
+    },
+    {
+      "id": "s08",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Tosse seca",
+          "pt": "Dry cough"
+        },
+        {
+          "target": "Piora à noite",
+          "pt": "It gets worse at night"
+        },
+        {
+          "target": "Tem horário?",
+          "pt": "Do you have openings?"
+        },
+        {
+          "target": "Quanto tempo dura a consulta?",
+          "pt": "How long does the appointment last?"
+        },
+        {
+          "target": "Se piorar, volte",
+          "pt": "If it gets worse, come back"
+        }
+      ],
+      "hint": "Match each expression with its meaning in English.",
+      "explain": "«Tosse seca» means dry cough; «tem horário?» asks about availability, and «se piorar, volte» means if it gets worse, come back."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "A consulta dura uns vinte minutos e ela precisa chegar com 15 minutos de antecedência, às 8h45. Pelo convênio, fica 40 reais.",
+      "prompt": "How long does it last, when should she arrive, and how much does the appointment cost?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It lasts 20 minutes, she must arrive at 9:00, and it costs R$ 40."
+        },
+        {
+          "id": "b",
+          "text": "It lasts 15 minutes, she must arrive at 8:45, and it costs R$ 180."
+        },
+        {
+          "id": "c",
+          "text": "It lasts 20 minutes, she must arrive at 8:45, and it costs R$ 40."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Listen for the duration in minutes, the arrival time, and the price that comes after «pelo convênio».",
+      "explain": "The appointment lasts about twenty minutes, arrival is at 8:45 (15 minutes early), and it costs R$ 40 with insurance. Common mistake: confusing the duration (20 minutes) with the early arrival (15 minutes)."
+    },
+    {
+      "id": "s10",
+      "type": "teach",
+      "target": "Particular",
+      "pt": "Self-pay (no health insurance)",
+      "note": "Review: «particular» means without insurance; with insurance, the appointment costs less."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "At the end of the call, Camila repeats the details to confirm. Which sentence correctly confirms everything?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Então fica na sexta às nove da manhã, pelo convênio. Ela chega às 8h45, certo?"
+        },
+        {
+          "id": "b",
+          "text": "Então fica na quinta às três da tarde, pelo convênio. Ela chega às 14h45, certo?"
+        },
+        {
+          "id": "c",
+          "text": "Então fica na sexta às nove da manhã, particular, e custa 180 reais, certo?"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Check the day, time, type of appointment, and arrival time before choosing.",
+      "explain": "The appointment is Friday at 9:00, with insurance, and the mother arrives at 8:45. Option b changes the day (Thursday at 3), and option c confuses insurance with self-pay and changes the price. Common mistake: confirming from memory without checking the day, time, insurance, and price."
+    },
+    {
+      "id": "s12",
+      "type": "speak",
+      "target": "Boa tarde! Queria marcar uma consulta para a minha mãe. Ela está com tosse seca e dor de garganta há três dias. Pode ser na sexta às nove?",
+      "pt": "Good afternoon! I wanted to schedule an appointment for my mom. She has had a dry cough and a sore throat for three days. Could it be Friday at nine?",
+      "hint": "Make the «r» in «queria» soft, like the tt in 'butter'; pronounce the «x» in «sexta» like an s, and nasalize the final diphthong in «mãe».",
+      "explain": "The «r» in «queria» is soft, like the tt in 'butter'; the «x» in «sexta» sounds like s, and «mãe» ends in a nasal diphthong."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Review: symptoms and appointment",
+      "body": "To describe symptoms: «estou com tosse seca há três dias», «dói quando engulo», «piora à noite». To schedule: «tem horário?», «pode ser na quinta?», «quanto tempo dura a consulta?». «Pelo convênio» means with insurance; «com 15 minutos de antecedência» means arriving early."
+    }
+  ]
+}

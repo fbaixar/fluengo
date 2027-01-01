@@ -1,0 +1,351 @@
+{
+  "id": "pt-en-b1-u10-l04",
+  "unitId": "pt-en-b1-u10",
+  "order": 4,
+  "title": "Mission · A menu for the neighborhood party",
+  "goal": "Teach a dish for a cultural festival, adapt the recipe when something unexpected happens, and recommend alternatives; review the imperative and measurements.",
+  "minutes": 6,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "pt-en-v1303",
+      "target": "uma colher de sopa",
+      "pt": "a tablespoon",
+      "example": "Acrescente uma colher de sopa de azeite.",
+      "examplePt": "Add a tablespoon of olive oil."
+    },
+    {
+      "id": "pt-en-v1305",
+      "target": "mexer até engrossar",
+      "pt": "stir until thick",
+      "example": "Mexa bem até engrossar.",
+      "examplePt": "Stir well until it thickens."
+    },
+    {
+      "id": "pt-en-v1306",
+      "target": "fora do fogo",
+      "pt": "off the heat",
+      "example": "Junte o creme de leite fora do fogo.",
+      "examplePt": "Add the cream off the heat."
+    },
+    {
+      "id": "pt-en-v1309",
+      "target": "substituir por",
+      "pt": "substitute with",
+      "example": "Dá para substituir a farinha branca por aveia.",
+      "examplePt": "You can substitute white flour with oats."
+    },
+    {
+      "id": "pt-en-v1315",
+      "target": "untar a forma",
+      "pt": "grease the pan",
+      "example": "Unte a forma com óleo e farinha.",
+      "examplePt": "Grease the pan with oil and flour."
+    },
+    {
+      "id": "pt-en-v1319",
+      "target": "acrescentar aos poucos",
+      "pt": "add gradually",
+      "example": "Acrescente o leite aos poucos, sem parar de mexer.",
+      "examplePt": "Add the milk gradually, stirring constantly."
+    },
+    {
+      "id": "pt-en-v1323",
+      "target": "render mais",
+      "pt": "yield more",
+      "example": "O feijão rende mais quando fica de molho.",
+      "examplePt": "Beans yield more when they're soaked."
+    },
+    {
+      "id": "pt-en-v1324",
+      "target": "em fogo baixo",
+      "pt": "over low heat",
+      "example": "Deixe cozinhar em fogo baixo por vinte minutos.",
+      "examplePt": "Let it cook over low heat for twenty minutes."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Marina",
+          "target": "Rafael, o fornecedor não entregou os cogumelos e o festival começa em duas horas.",
+          "pt": "Rafael, the supplier didn't deliver the mushrooms, and the festival starts in two hours."
+        },
+        {
+          "speaker": "Rafael",
+          "target": "Calma. Quantas porções essa torta costuma render?",
+          "pt": "Take it easy. How many servings does this cake usually yield?"
+        },
+        {
+          "speaker": "Marina",
+          "target": "Seis porções. Sem os cogumelos, não sei como seguir a receita.",
+          "pt": "Six servings. Without the mushrooms, I don't know how to follow the recipe."
+        },
+        {
+          "speaker": "Rafael",
+          "target": "Dá para substituir os cogumelos por berinjela e fazer uma versão que rende mais.",
+          "pt": "We can substitute eggplant for the mushrooms and make a version that yields more."
+        },
+        {
+          "speaker": "Marina",
+          "target": "Gostei. E o recheio?",
+          "pt": "I like it. What about the filling?"
+        },
+        {
+          "speaker": "Rafael",
+          "target": "Refogue a cebola com uma colher de sopa de azeite. Acrescente a berinjela aos poucos, cozinhe em fogo baixo e mexa até engrossar.",
+          "pt": "Sauté the onion with a tablespoon of olive oil. Add the eggplant gradually, cook over low heat, and stir until thickened."
+        },
+        {
+          "speaker": "Marina",
+          "target": "E depois de engrossar?",
+          "pt": "And after it thickens?"
+        },
+        {
+          "speaker": "Rafael",
+          "target": "Junte o creme de leite fora do fogo. Unte a forma, coloque a massa e o recheio e leve ao forno por trinta minutos.",
+          "pt": "Fold in the cream off the heat. Grease the pan, add the batter and the filling, and bake for thirty minutes."
+        },
+        {
+          "speaker": "Marina",
+          "target": "Ótimo. Vou avisar a equipe e separar os pratos.",
+          "pt": "Excellent. I'll let the team know and set aside the dishes."
+        },
+        {
+          "speaker": "Rafael",
+          "target": "Eu ainda preparo um molho de ervas para acompanhar.",
+          "pt": "I'm also going to prepare an herb sauce to go with it."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Rafael, o fornecedor não entregou os cogumelos. Vamos substituir os cogumelos por berinjela e a torta vai render mais. Refogue a cebola, cozinhe o recheio em fogo baixo e mexa até engrossar. Depois, unte a forma e leve ao forno.",
+      "prompt": "Which ingredient didn't arrive, and which one will replace it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The mushrooms didn't arrive; they'll be replaced with eggplant."
+        },
+        {
+          "id": "b",
+          "text": "The eggplant didn't arrive; it will be replaced with mushrooms."
+        },
+        {
+          "id": "c",
+          "text": "The onion didn't arrive; it will be replaced with eggplant."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen to the first sentence and what is said after «substituir».",
+      "explain": "The audio says the supplier didn't deliver the mushrooms and that they will be replaced with eggplant. The other options change the missing ingredient or the replacement."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Which sentence best summarizes the cake adaptation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Add the mushrooms gradually so the cake doesn't cool down."
+        },
+        {
+          "id": "b",
+          "text": "Substitute eggplant for the mushrooms so the cake yields more."
+        },
+        {
+          "id": "c",
+          "text": "Remove the eggplant from the filling so the cake thickens quickly."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Pay attention to the decision they make at the beginning of the dialogue.",
+      "explain": "Rafael proposes substituting eggplant for the mushrooms and making a version that yields more; he doesn't mention cooling or removing the eggplant."
+    },
+    {
+      "id": "s04",
+      "type": "order",
+      "pt": "Grease the pan and put it in the oven for thirty minutes.",
+      "tokens": [
+        "forma",
+        "leve",
+        "Unte",
+        "por",
+        "a",
+        "forno",
+        "e",
+        "trinta",
+        "ao",
+        "minutos"
+      ],
+      "answers": [
+        [
+          "Unte",
+          "a",
+          "forma",
+          "e",
+          "leve",
+          "ao",
+          "forno",
+          "por",
+          "trinta",
+          "minutos"
+        ]
+      ],
+      "hint": "Start with «Unte» and continue with the second instruction.",
+      "explain": "«Unte a forma e leve ao forno por trinta minutos» gives two instructions in sequence using «você»; «trinta minutos» is the time in the oven."
+    },
+    {
+      "id": "s05",
+      "type": "type",
+      "pt": "Write in Portuguese: «Add the eggplant gradually and stir until thickened». Use the imperative with «você».",
+      "accepted": [
+        "Acrescente a berinjela aos poucos e mexa até engrossar.",
+        "Junte a berinjela aos poucos e mexa até engrossar.",
+        "Adicione a berinjela aos poucos e mexa até engrossar.",
+        "Coloque a berinjela aos poucos e mexa até engrossar.",
+        "Acrescente a berinjela pouco a pouco e mexa até engrossar.",
+        "Junte a berinjela pouco a pouco e mexa até engrossar.",
+        "Adicione a berinjela pouco a pouco e mexa até engrossar.",
+        "Coloque a berinjela pouco a pouco e mexa até engrossar.",
+        "Acrescente aos poucos a berinjela e mexa até engrossar.",
+        "Junte aos poucos a berinjela e mexa até engrossar.",
+        "Adicione aos poucos a berinjela e mexa até engrossar.",
+        "Coloque aos poucos a berinjela e mexa até engrossar.",
+        "Acrescente a berinjela aos poucos e mexa até que engrosse.",
+        "Junte a berinjela aos poucos e mexa até que engrosse.",
+        "Adicione a berinjela aos poucos e mexa até que engrosse.",
+        "Coloque a berinjela aos poucos e mexa até que engrosse.",
+        "Acrescente aos poucos a berinjela e mexa até que engrosse.",
+        "Junte aos poucos a berinjela e mexa até que engrosse.",
+        "Adicione aos poucos a berinjela e mexa até que engrosse.",
+        "Coloque aos poucos a berinjela e mexa até que engrosse.",
+        "Acrescente a berinjela pouco a pouco e mexa até que engrosse.",
+        "Junte a berinjela pouco a pouco e mexa até que engrosse.",
+        "Adicione a berinjela pouco a pouco e mexa até que engrosse.",
+        "Coloque a berinjela pouco a pouco e mexa até que engrosse."
+      ],
+      "hint": "Start with a command verb meaning to add, and think of the lesson expression that describes how the mixture changes as it cooks.",
+      "explain": "«Acrescente a berinjela aos poucos e mexa até engrossar» uses two imperatives with «você». «Aos poucos» means gradually and «mexer até engrossar» means stir until thickened; «até que engrosse» is another way to say it."
+    },
+    {
+      "id": "s06",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "uma colher de sopa",
+          "pt": "a tablespoon"
+        },
+        {
+          "target": "substituir por",
+          "pt": "substitute with"
+        },
+        {
+          "target": "untar a forma",
+          "pt": "grease the pan"
+        },
+        {
+          "target": "acrescentar aos poucos",
+          "pt": "add gradually"
+        },
+        {
+          "target": "em fogo baixo",
+          "pt": "over low heat"
+        }
+      ],
+      "hint": "Match each expression with its meaning in English.",
+      "explain": "«Uma colher de sopa» means a tablespoon and «untar a forma» means to grease the pan; «em fogo baixo» means over low heat and «acrescentar aos poucos» means to add gradually."
+    },
+    {
+      "id": "s07",
+      "type": "choose",
+      "prompt": "You need to give a command to one person using «você». Which option is in the imperative?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Misturamos o recheio fora do fogo."
+        },
+        {
+          "id": "b",
+          "text": "Misturam o recheio fora do fogo."
+        },
+        {
+          "id": "c",
+          "text": "Misture o recheio fora do fogo."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Look for the form used to give a command to «você».",
+      "explain": "«Misture» is the imperative with «você»; «misturamos» is the present indicative with «nós» and «misturam» is the present indicative with «eles» or «vocês»."
+    },
+    {
+      "id": "s08",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Review: imperative and measurements",
+      "body": "To give instructions, use the imperative with «você»: «bata», «acrescente», «mexa», «unte», «leve»; in the negative, «não coloque». Measurements use «uma xícara de», «meia xícara de», «uma colher de sopa» and «uma pitada de». To adapt, use «substituir... por...» or «no lugar de»."
+    },
+    {
+      "id": "s09",
+      "type": "type",
+      "pt": "Write in Portuguese: «The supplier didn't deliver the mushrooms, but the cake is going to yield more».",
+      "accepted": [
+        "O fornecedor não entregou os cogumelos, mas a torta vai render mais.",
+        "O fornecedor não entregou os cogumelos, porém a torta vai render mais.",
+        "O fornecedor não entregou os cogumelos, só que a torta vai render mais.",
+        "A torta vai render mais, mas o fornecedor não entregou os cogumelos.",
+        "A torta vai render mais, porém o fornecedor não entregou os cogumelos.",
+        "A torta vai render mais, só que o fornecedor não entregou os cogumelos.",
+        "O fornecedor não entregou os cogumelos, no entanto a torta vai render mais.",
+        "A torta vai render mais, no entanto o fornecedor não entregou os cogumelos."
+      ],
+      "hint": "Use a contrast connector to join the two ideas; you can start with the supplier or with the cake.",
+      "explain": "«O fornecedor não entregou os cogumelos, mas a torta vai render mais» joins the two ideas with «mas»; you can also use «porém», «só que» or «no entanto», or change the order of the clauses."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "Cook the filling over low heat and stir until thickened.",
+      "tokens": [
+        "recheio",
+        "Cozinhe",
+        "fogo",
+        "mexa",
+        "o",
+        "em",
+        "até",
+        "baixo",
+        "engrossar",
+        "e"
+      ],
+      "answers": [
+        [
+          "Cozinhe",
+          "o",
+          "recheio",
+          "em",
+          "fogo",
+          "baixo",
+          "e",
+          "mexa",
+          "até",
+          "engrossar"
+        ]
+      ],
+      "hint": "Start with «Cozinhe» and link the second command with «e».",
+      "explain": "«Cozinhe o recheio em fogo baixo e mexa até engrossar» uses two imperatives with «você»; «em fogo baixo» means over low heat and «até engrossar» means until thickened."
+    },
+    {
+      "id": "s11",
+      "type": "speak",
+      "target": "O fornecedor não entregou os cogumelos, mas podemos substituir por berinjela e a torta vai render mais. Refogue a cebola em fogo baixo, acrescente a berinjela aos poucos e mexa até engrossar.",
+      "pt": "The supplier didn't deliver the mushrooms, but we can substitute eggplant for them and the cake will yield more. Sauté the onion over low heat, add the eggplant gradually, and stir until thickened.",
+      "hint": "The «j» in «berinjela» sounds like the «s» in English «measure»; the «g» in «refogue» is a hard «g», like the «g» in English «go».",
+      "explain": "The «j» in «berinjela» sounds like the «s» in English «measure»; the «g» in «refogue» is a hard «g», like the «g» in English «go». Speak slowly and clearly mark the pauses between the instructions."
+    }
+  ]
+}

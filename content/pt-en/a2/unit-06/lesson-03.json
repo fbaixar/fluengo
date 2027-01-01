@@ -1,0 +1,328 @@
+{
+  "id": "pt-en-a2-u06-l03",
+  "unitId": "pt-en-a2-u06",
+  "order": 3,
+  "title": "At the appointment",
+  "goal": "During the appointment, explain when it hurts, understand the doctor's instructions, and confirm how to take the medication.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v731",
+      "target": "Dói quando engulo",
+      "pt": "It hurts when I swallow",
+      "example": "A garganta dói quando engulo.",
+      "examplePt": "My throat hurts when I swallow."
+    },
+    {
+      "id": "pt-en-v732",
+      "target": "De oito em oito horas",
+      "pt": "Every eight hours",
+      "example": "Tome o antibiótico de oito em oito horas.",
+      "examplePt": "Take the antibiotic every eight hours."
+    },
+    {
+      "id": "pt-en-v733",
+      "target": "Ficar de repouso",
+      "pt": "Rest up",
+      "example": "Preciso ficar de repouso até segunda-feira.",
+      "examplePt": "I need to rest until Monday."
+    },
+    {
+      "id": "pt-en-v734",
+      "target": "Beba bastante líquido",
+      "pt": "Drink plenty of fluids",
+      "example": "Beba bastante líquido ao longo do dia.",
+      "examplePt": "Drink plenty of fluids throughout the day."
+    },
+    {
+      "id": "pt-en-v735",
+      "target": "Se piorar, volte",
+      "pt": "If it gets worse, come back",
+      "example": "Se a febre piorar, volte à clínica.",
+      "examplePt": "If the fever gets worse, come back to the clinic."
+    },
+    {
+      "id": "pt-en-v736",
+      "target": "Alergia a medicamento",
+      "pt": "Medication allergy",
+      "example": "Você tem alergia a algum medicamento?",
+      "examplePt": "Do you have an allergy to any medication?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Dói quando engulo",
+      "pt": "It hurts when I swallow",
+      "note": "«Dói» means hurts; «quando engulo» means when I swallow. «Dói quando engulo» describes a sore throat when swallowing food."
+    },
+    {
+      "id": "s02",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Beatriz",
+          "target": "Boa tarde, Rafael! Sente-se, por favor. Como você está se sentindo?",
+          "pt": "Good afternoon, Rafael! Please have a seat. How are you feeling?"
+        },
+        {
+          "speaker": "Rafael",
+          "target": "Boa tarde, doutora. Estou com dor de garganta há três dias. Dói quando engulo, e à noite a tosse piora.",
+          "pt": "Good afternoon, Doctor. I've had a sore throat for three days. It hurts when I swallow, and my cough gets worse at night."
+        },
+        {
+          "speaker": "Beatriz",
+          "target": "Você tem tido febre?",
+          "pt": "Have you had a fever?"
+        },
+        {
+          "speaker": "Rafael",
+          "target": "Ontem à noite estava 38,2. Hoje de manhã medi de novo e estava 37,9.",
+          "pt": "Last night it was 38.2. This morning I took it again, and it was 37.9."
+        },
+        {
+          "speaker": "Beatriz",
+          "target": "Você tem alergia a algum medicamento?",
+          "pt": "Do you have an allergy to any medication?"
+        },
+        {
+          "speaker": "Rafael",
+          "target": "Não, não tenho.",
+          "pt": "No, none."
+        },
+        {
+          "speaker": "Beatriz",
+          "target": "Vou passar um antibiótico de oito em oito horas, por sete dias. Também é importante ficar de repouso e beber bastante líquido. Se a febre piorar ou se faltar ar, volte à clínica.",
+          "pt": "I'm going to prescribe an antibiotic every eight hours, for seven days. It's also important to rest and drink plenty of fluids. If the fever gets worse or you feel short of breath, come back to the clinic."
+        },
+        {
+          "speaker": "Rafael",
+          "target": "Entendi, doutora. Vou seguir tudo direitinho. Obrigado!",
+          "pt": "Understood, Doctor. I'll follow everything to the letter. Thank you!"
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "type": "listen",
+      "target": "Vou passar um antibiótico de oito em oito horas, por sete dias. Fique de repouso e beba bastante líquido.",
+      "prompt": "What instructions did the doctor give?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Antibiotic every 12 hours for 7 days, and rest."
+        },
+        {
+          "id": "b",
+          "text": "Antibiotic every 8 hours for 7 days, rest, and drink plenty of fluids."
+        },
+        {
+          "id": "c",
+          "text": "Only a painkiller and rest."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Listen for how often the antibiotic is taken and how many days the doctor specified.",
+      "explain": "«De oito em oito horas, por sete dias» means every eight hours for seven days; it also says «fique de repouso» and «beba bastante líquido». Typical mistake: confusing «de oito em oito horas» with “eight hours a day.”"
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "De oito em oito horas",
+      "pt": "Every eight hours",
+      "note": "For frequency: «de oito em oito horas», «de doze em doze horas». In writing, «de 8 em 8 horas» is also used."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Ficar de repouso",
+      "pt": "Rest up",
+      "note": "«Ficar de repouso» means to rest or stay in bed to recover; «preciso ficar de repouso» means I need to rest."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Beba bastante líquido",
+      "pt": "Drink plenty of fluids",
+      "note": "«Beba» is the command form for «você» (drink). «Bastante líquido» means plenty of fluids: water, juice, broth."
+    },
+    {
+      "id": "s07",
+      "type": "choose",
+      "prompt": "The doctor says: «Se a febre piorar, volte à clínica». What does it mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "If the fever gets worse, come back to the clinic."
+        },
+        {
+          "id": "b",
+          "text": "If the fever goes down, come back tomorrow."
+        },
+        {
+          "id": "c",
+          "text": "If the fever gets worse, call an ambulance."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Pay attention to «piorar» and «volte».",
+      "explain": "«Se a febre piorar, volte» means if the fever gets worse, come back; «piorar» means to get worse, not to go down. Typical mistake: confusing «piorar» (to get worse) with «melhorar» (to get better)."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "Se piorar, volte",
+      "pt": "If it gets worse, come back",
+      "note": "«Volte» is the command form of «voltar» for «você»; «à clínica» means to the clinic. It's used to tell someone to return if a warning sign appears."
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "Alergia a medicamento",
+      "pt": "Medication allergy",
+      "note": "«Alergia a medicamento» means medication allergy; the usual question is «você tem alergia a algum medicamento?»."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "I have to take the antibiotic every eight hours and rest.",
+      "tokens": [
+        "repouso",
+        "Tenho",
+        "oito",
+        "ficar",
+        "que",
+        "de",
+        "tomar",
+        "em",
+        "antibiótico",
+        "o",
+        "de",
+        "horas",
+        "oito",
+        "e"
+      ],
+      "answers": [
+        [
+          "Tenho",
+          "que",
+          "tomar",
+          "o",
+          "antibiótico",
+          "de",
+          "oito",
+          "em",
+          "oito",
+          "horas",
+          "e",
+          "ficar",
+          "de",
+          "repouso"
+        ],
+        [
+          "Tenho",
+          "que",
+          "ficar",
+          "de",
+          "repouso",
+          "e",
+          "tomar",
+          "o",
+          "antibiótico",
+          "de",
+          "oito",
+          "em",
+          "oito",
+          "horas"
+        ]
+      ],
+      "hint": "Start with «tenho que» and use «de oito em oito horas» for how often.",
+      "explain": "«Tenho que tomar o antibiótico de oito em oito horas e ficar de repouso» is the natural form; you can also swap the two instructions. Typical mistake: saying «de oito a oito horas»; the correct form is «de oito em oito horas»."
+    },
+    {
+      "id": "s11",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Dói quando engulo",
+          "pt": "It hurts when I swallow"
+        },
+        {
+          "target": "De oito em oito horas",
+          "pt": "Every eight hours"
+        },
+        {
+          "target": "Ficar de repouso",
+          "pt": "Rest up"
+        },
+        {
+          "target": "Beba bastante líquido",
+          "pt": "Drink plenty of fluids"
+        },
+        {
+          "target": "Se piorar, volte",
+          "pt": "If it gets worse, come back"
+        }
+      ],
+      "hint": "Match each expression with its English meaning.",
+      "explain": "«Dói quando engulo» means it hurts when I swallow; «de oito em oito horas» means every eight hours, and «se piorar, volte» means if it gets worse, come back."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Write in Portuguese: “It hurts when I swallow, and I have to rest.”",
+      "accepted": [
+        "Dói quando engulo e tenho que ficar de repouso.",
+        "Dói quando engulo e tenho de ficar de repouso.",
+        "Dói ao engolir e tenho que ficar de repouso.",
+        "Dói ao engolir e tenho de ficar de repouso.",
+        "Dói quando engulo e preciso ficar de repouso.",
+        "Dói ao engolir e preciso ficar de repouso.",
+        "Dói quando engulo e tenho que ficar em repouso.",
+        "Dói quando engulo e tenho de ficar em repouso.",
+        "Dói ao engolir e tenho que ficar em repouso.",
+        "Dói ao engolir e tenho de ficar em repouso.",
+        "Dói quando engulo e preciso ficar em repouso.",
+        "Dói ao engolir e preciso ficar em repouso.",
+        "Dói quando engulo e tenho que guardar repouso.",
+        "Dói quando engulo e tenho de guardar repouso.",
+        "Dói ao engolir e tenho que guardar repouso.",
+        "Dói ao engolir e tenho de guardar repouso.",
+        "Dói quando engulo e preciso guardar repouso.",
+        "Dói ao engolir e preciso guardar repouso.",
+        "Dói quando eu engulo e tenho que ficar de repouso.",
+        "Dói quando eu engulo e tenho de ficar de repouso.",
+        "Dói quando eu engulo e preciso ficar de repouso.",
+        "Dói quando eu engulo e tenho que ficar em repouso.",
+        "Dói quando eu engulo e tenho de ficar em repouso.",
+        "Dói quando eu engulo e preciso ficar em repouso.",
+        "Dói quando eu engulo e tenho que guardar repouso.",
+        "Dói quando eu engulo e tenho de guardar repouso.",
+        "Dói quando eu engulo e preciso guardar repouso.",
+        "Dói quando engulo e tenho que fazer repouso.",
+        "Dói quando engulo e preciso fazer repouso.",
+        "Dói ao engolir e tenho que fazer repouso.",
+        "Dói ao engolir e preciso fazer repouso."
+      ],
+      "hint": "Start by describing when it hurts, then say what you have to do using «tenho que».",
+      "explain": "«Dói quando engulo e tenho que ficar de repouso» means it hurts when I swallow and I have to rest; «dói ao engolir» is also natural. Typical mistake: saying «dói de engolir»; the natural forms are «dói quando engulo» or «dói ao engolir»."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Entendi, doutora. Vou tomar o antibiótico de oito em oito horas e ficar de repouso. Se piorar, eu volto.",
+      "pt": "Understood, Doctor. I'll take the antibiotic every eight hours and rest. If it gets worse, I'll come back.",
+      "hint": "Stress the «ó» syllable in «antibiótico», and pronounce the «v» in «vou» and «volto» with your upper teeth on your lower lip, like the v in English “very.”",
+      "explain": "«Antibiótico» is stressed on the «ó» syllable; the «v» in «vou» and «volto» is pronounced with your upper teeth on your lower lip, like the v in English “very,” not like a b."
+    },
+    {
+      "id": "s14",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Following medical instructions",
+      "body": "To give instructions: «tome de oito em oito horas», «fique de repouso», «beba bastante líquido». To warn: «se piorar, volte». To ask about allergies: «você tem alergia a medicamento?». Typical mistake: «de 8 a 8 horas»; the correct form is «de 8 em 8 horas»."
+    }
+  ]
+}

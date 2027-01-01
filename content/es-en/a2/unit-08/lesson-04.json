@@ -1,0 +1,393 @@
+{
+  "id": "es-en-a2-u08-l04",
+  "unitId": "es-en-a2-u08",
+  "order": 4,
+  "title": "Review · Registration in Manizales",
+  "goal": "Understand the notice, ask about the deadline, and confirm the registration and meeting.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-en-v376",
+      "target": "el aula",
+      "pt": "the classroom",
+      "example": "Las clases son en el aula doscientos cuatro.",
+      "examplePt": "Classes are in room two hundred four."
+    },
+    {
+      "id": "es-en-v379",
+      "target": "la fecha límite",
+      "pt": "the deadline",
+      "example": "La fecha límite es el viernes a las cinco.",
+      "examplePt": "The deadline is Friday at five."
+    },
+    {
+      "id": "es-en-v382",
+      "target": "la inscripción",
+      "pt": "registration",
+      "example": "La inscripción se hace en línea.",
+      "examplePt": "Registration is completed online."
+    },
+    {
+      "id": "es-en-v384",
+      "target": "adjuntar",
+      "pt": "to attach",
+      "example": "Tiene que adjuntar el comprobante.",
+      "examplePt": "You have to attach the receipt."
+    },
+    {
+      "id": "es-en-v389",
+      "target": "la prórroga",
+      "pt": "the extension",
+      "example": "¿Puedo pedir una prórroga?",
+      "examplePt": "Can I request an extension?"
+    },
+    {
+      "id": "es-en-v390",
+      "target": "la constancia",
+      "pt": "the statement, the proof",
+      "example": "Necesito la constancia de estudios.",
+      "examplePt": "I need the proof of enrollment."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Paula",
+          "target": "Buenos días. Quiero inscribirme en el taller de fotografía. Tengo una duda sobre la fecha límite.",
+          "pt": "Good morning. I want to register for the photography workshop. I have a question about the deadline."
+        },
+        {
+          "speaker": "Jorge",
+          "target": "La fecha límite es el viernes a las cinco. La inscripción se hace en línea y tiene que adjuntar el comprobante.",
+          "pt": "The deadline is Friday at five. Registration is online, and you have to attach the proof."
+        },
+        {
+          "speaker": "Paula",
+          "target": "¿Podría explicarme cómo hago la inscripción? No encontré el enlace.",
+          "pt": "Could you explain to me how to register? I couldn’t find the link."
+        },
+        {
+          "speaker": "Jorge",
+          "target": "Claro. Llene este formulario, firme al final y adjunte el comprobante. Después le enviamos la constancia por correo.",
+          "pt": "Of course. Fill out this form, sign at the end, and attach the proof. Then we’ll email you the statement."
+        },
+        {
+          "speaker": "Paula",
+          "target": "¿Y si no alcanzo a enviarlo antes del viernes? Salgo de viaje el jueves y vuelvo el domingo.",
+          "pt": "What if I can’t send it before Friday? I’m traveling Thursday and won’t be back until Sunday."
+        },
+        {
+          "speaker": "Jorge",
+          "target": "Puede pedir una prórroga. La fecha límite para pedirla es el lunes. Escriba el motivo en el correo.",
+          "pt": "You can request an extension. The deadline to request one is Monday. Explain why in the email."
+        },
+        {
+          "speaker": "Paula",
+          "target": "Perfecto. ¿Hay algo más?",
+          "pt": "Perfect. Is there anything else?"
+        },
+        {
+          "speaker": "Jorge",
+          "target": "Ah, y una cosa más: la reunión de bienvenida del jueves se pasó al viernes a las seis de la tarde.",
+          "pt": "Oh, one more thing: Thursday’s welcome meeting has been moved to Friday at six in the evening."
+        },
+        {
+          "speaker": "Paula",
+          "target": "¿En el mismo lugar?",
+          "pt": "At the same place?"
+        },
+        {
+          "speaker": "Jorge",
+          "target": "Sí, en el aula doscientos uno. Si se le complica, puede verla en línea.",
+          "pt": "Yes, in classroom two hundred one. If that’s difficult for you, you can attend online."
+        },
+        {
+          "speaker": "Paula",
+          "target": "¿Me lo confirma por escrito?",
+          "pt": "Can you confirm that in writing?"
+        },
+        {
+          "speaker": "Jorge",
+          "target": "Claro, se lo mando por correo junto con el enlace.",
+          "pt": "Of course, I’ll email it to you along with the link."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "la fecha límite",
+          "pt": "the deadline"
+        },
+        {
+          "target": "la inscripción",
+          "pt": "the registration"
+        },
+        {
+          "target": "adjuntar",
+          "pt": "to attach"
+        },
+        {
+          "target": "la prórroga",
+          "pt": "the extension"
+        },
+        {
+          "target": "la constancia",
+          "pt": "the statement, the proof"
+        }
+      ],
+      "hint": "Think about the registration notice, the documents, and the request for extra time.",
+      "explain": "La fecha límite, la inscripción, adjuntar, la prórroga and la constancia appear in the instructions and the request for extra time."
+    },
+    {
+      "id": "s03",
+      "type": "listen",
+      "target": "La fecha límite de la inscripción es el viernes a las cinco. La inscripción se hace en línea con el enlace del correo y hay que adjuntar el comprobante. Si no alcanza, puede pedir una prórroga a más tardar el lunes.",
+      "prompt": "What is the regular deadline, what needs to be attached, and by when can someone request an extension?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Friday at five; proof; extension by Monday"
+        },
+        {
+          "id": "b",
+          "text": "Monday at five; proof; extension by Friday"
+        },
+        {
+          "id": "c",
+          "text": "Friday at five; a paper form with a signature; no extension"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen for both deadlines and what needs to be attached.",
+      "explain": "La fecha límite es el viernes a las cinco, hay que adjuntar el comprobante y la prórroga se pide a más tardar el lunes. Option B reverses the deadlines, and C ignores online submission and the extension."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "You won’t be able to send the form by the deadline and want to ask for more time. Which sentence makes that request?",
+      "options": [
+        {
+          "id": "a",
+          "text": "¿Podría explicarme si ya terminó la inscripción?"
+        },
+        {
+          "id": "b",
+          "text": "¿Me puede aclarar cómo llenar el formulario?"
+        },
+        {
+          "id": "c",
+          "text": "Tengo una duda: no voy a alcanzar y quisiera pedir una prórroga. ¿Podría explicarme cómo hacerlo?"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Look for the option that says you won’t make it in time and asks for more time.",
+      "explain": "No voy a alcanzar y quisiera pedir una prórroga expresses the problem and the request for extra time; ¿Podría explicarme cómo hacerlo? asks for guidance. Options A and B only ask about the status or the form."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Registration is online, and you have to attach the proof.",
+      "tokens": [
+        "comprobante",
+        "hace",
+        "tiene",
+        "la",
+        "adjuntar",
+        "se",
+        "y",
+        "inscripción",
+        "que",
+        "en",
+        "el",
+        "línea"
+      ],
+      "answers": [
+        [
+          "la",
+          "inscripción",
+          "se",
+          "hace",
+          "en",
+          "línea",
+          "y",
+          "tiene",
+          "que",
+          "adjuntar",
+          "el",
+          "comprobante"
+        ],
+        [
+          "tiene",
+          "que",
+          "adjuntar",
+          "el",
+          "comprobante",
+          "y",
+          "la",
+          "inscripción",
+          "se",
+          "hace",
+          "en",
+          "línea"
+        ]
+      ],
+      "hint": "Use la inscripción se hace en línea y tiene que adjuntar el comprobante.",
+      "explain": "La inscripción se hace en línea says how to register; tiene que adjuntar el comprobante points out the required document. The two parts can switch order."
+    },
+    {
+      "id": "s06",
+      "type": "type",
+      "pt": "Fill out this form, sign it, and attach the proof.",
+      "accepted": [
+        "Llene este formulario, firme y adjunte el comprobante.",
+        "Llene este formulario, firme y adjunte el comprobante de pago.",
+        "Llene este formulario, firme al final y adjunte el comprobante.",
+        "Llene este formulario, firme al final y adjunte el comprobante de pago.",
+        "Llene este formulario, fírmelo y adjunte el comprobante.",
+        "Llene este formulario, fírmelo y adjunte el comprobante de pago.",
+        "Llene este formulario, fírmelo al final y adjunte el comprobante.",
+        "Llene este formulario, fírmelo al final y adjunte el comprobante de pago.",
+        "Complete este formulario, firme y adjunte el comprobante.",
+        "Complete este formulario, firme y adjunte el comprobante de pago.",
+        "Complete este formulario, firme al final y adjunte el comprobante.",
+        "Complete este formulario, firme al final y adjunte el comprobante de pago.",
+        "Complete este formulario, fírmelo y adjunte el comprobante.",
+        "Complete este formulario, fírmelo y adjunte el comprobante de pago.",
+        "Complete este formulario, fírmelo al final y adjunte el comprobante.",
+        "Complete este formulario, fírmelo al final y adjunte el comprobante de pago.",
+        "Diligencie este formulario, firme y adjunte el comprobante.",
+        "Diligencie este formulario, firme y adjunte el comprobante de pago.",
+        "Diligencie este formulario, firme al final y adjunte el comprobante.",
+        "Diligencie este formulario, firme al final y adjunte el comprobante de pago.",
+        "Diligencie este formulario, fírmelo y adjunte el comprobante.",
+        "Diligencie este formulario, fírmelo y adjunte el comprobante de pago.",
+        "Diligencie este formulario, fírmelo al final y adjunte el comprobante.",
+        "Diligencie este formulario, fírmelo al final y adjunte el comprobante de pago.",
+        "Llena este formulario, firma y adjunta el comprobante.",
+        "Llena este formulario, firma y adjunta el comprobante de pago.",
+        "Llena este formulario, firma al final y adjunta el comprobante.",
+        "Llena este formulario, firma al final y adjunta el comprobante de pago.",
+        "Llena este formulario, fírmalo y adjunta el comprobante.",
+        "Llena este formulario, fírmalo y adjunta el comprobante de pago.",
+        "Llena este formulario, fírmalo al final y adjunta el comprobante.",
+        "Llena este formulario, fírmalo al final y adjunta el comprobante de pago.",
+        "Completa este formulario, firma y adjunta el comprobante.",
+        "Completa este formulario, firma y adjunta el comprobante de pago.",
+        "Completa este formulario, firma al final y adjunta el comprobante.",
+        "Completa este formulario, firma al final y adjunta el comprobante de pago.",
+        "Completa este formulario, fírmalo y adjunta el comprobante.",
+        "Completa este formulario, fírmalo y adjunta el comprobante de pago.",
+        "Completa este formulario, fírmalo al final y adjunta el comprobante.",
+        "Completa este formulario, fírmalo al final y adjunta el comprobante de pago.",
+        "Diligencia este formulario, firma y adjunta el comprobante.",
+        "Diligencia este formulario, firma y adjunta el comprobante de pago.",
+        "Diligencia este formulario, firma al final y adjunta el comprobante.",
+        "Diligencia este formulario, firma al final y adjunta el comprobante de pago.",
+        "Diligencia este formulario, fírmalo y adjunta el comprobante.",
+        "Diligencia este formulario, fírmalo y adjunta el comprobante de pago.",
+        "Diligencia este formulario, fírmalo al final y adjunta el comprobante.",
+        "Diligencia este formulario, fírmalo al final y adjunta el comprobante de pago."
+      ],
+      "hint": "Use llene este formulario, firme y adjunte el comprobante.",
+      "explain": "Llene, firme, and adjunte are formal instructions using usted: fill out, sign, and attach the proof. The options with al final or de pago also sound natural."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Deadlines and Extensions for Registration",
+      "body": "Use la fecha límite and el plazo for the final deadline: La fecha límite es el viernes a las cinco. Antes de indicates what comes first; a más tardar marks the latest time. To ask for more time, request an extension: ¿Podría explicarme cómo pedir una prórroga?"
+    },
+    {
+      "id": "s08",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Paula",
+          "target": "Jorge, ¿la reunión de bienvenida es el jueves a las seis?",
+          "pt": "Jorge, is the welcome meeting Thursday at six?"
+        },
+        {
+          "speaker": "Jorge",
+          "target": "Se pasó al viernes a las seis de la tarde. Es en el aula doscientos uno.",
+          "pt": "It’s been moved to Friday at six in the evening. It’s in classroom two hundred one."
+        },
+        {
+          "speaker": "Paula",
+          "target": "¿Y si se me complica el viernes?",
+          "pt": "What if Friday doesn’t work for me?"
+        },
+        {
+          "speaker": "Jorge",
+          "target": "Puede verla en línea. Le mando el enlace y la confirmación por correo.",
+          "pt": "You can attend online. I’ll email you the link and confirmation."
+        },
+        {
+          "speaker": "Paula",
+          "target": "Perfecto. Gracias.",
+          "pt": "Perfect. Thank you."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "La reunión de bienvenida del jueves se pasó al viernes a las seis de la tarde, en el aula doscientos uno. Si se le complica, puede verla en línea. Se lo confirmo por correo junto con el enlace.",
+      "prompt": "What changed about the welcome meeting, and how can the student participate if they can’t go?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It moved from Thursday to Friday at six in the evening, in room 201; if they can’t go, they can attend online"
+        },
+        {
+          "id": "b",
+          "text": "It moved from Friday to Thursday at six in the evening, in room 210; if they can’t go, they can attend online"
+        },
+        {
+          "id": "c",
+          "text": "It moved from Thursday to Friday at eight in the evening, in room 201; there’s no online option"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen for which day the meeting moved from and to, the time, the room, and the alternative offered after si se le complica.",
+      "explain": "La reunión del jueves se pasó al viernes a las seis de la tarde, en el aula doscientos uno. Si se le complica, puede verla en línea. Option B reverses the days and changes the room, and C changes the time and rules out the online option."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "You want to confirm the meeting change and new time in writing. Which sentence is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La reunión del viernes se pasó al jueves a las seis; ¿me lo confirma por escrito?"
+        },
+        {
+          "id": "b",
+          "text": "La reunión del jueves se pasó al viernes a las seis; ¿me lo confirma por escrito?"
+        },
+        {
+          "id": "c",
+          "text": "La reunión del jueves se pasó al viernes a las ocho; ¿me lo confirma por escrito?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Check the original day, the new day, and the meeting time.",
+      "explain": "La reunión del jueves se pasó al viernes a las seis keeps the original day, new day, and correct time; ¿Me lo confirma por escrito? asks for confirmation. Option A reverses the days, and C changes the time."
+    },
+    {
+      "id": "s11",
+      "type": "speak",
+      "target": "Hola. Tengo una duda sobre la fecha límite de la inscripción. ¿Podría explicarme cómo pedir una prórroga? No voy a alcanzar a enviar el formulario antes del viernes y necesito saber qué constancia presentar.",
+      "pt": "Hi. I have a question about the registration deadline. Could you explain to me how to request an extension? I won’t be able to send the form before Friday, and I need to know what proof to submit.",
+      "hint": "Ask about the deadline, request an explanation about the extension, and ask what proof is needed.",
+      "explain": "Tengo una duda sobre la fecha límite introduces the topic; ¿Podría explicarme cómo pedir una prórroga? asks for guidance on how to request an extension; no voy a alcanzar... antes del viernes and qué constancia presentar explain the problem and the document."
+    }
+  ]
+}

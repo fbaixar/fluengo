@@ -15,6 +15,7 @@ import {
   targetLanguageName,
   type CourseLike,
 } from '../language/course.ts';
+import { speakPair } from '../audio/voice.ts';
 import { buildRounds, randomSeed, ROUND_SIZE, type GamePair, type GameWord } from './rounds.ts';
 import './game.css';
 
@@ -161,6 +162,8 @@ export function PairGame({
 
   const activate = (side: Side, pairId: string) => {
     if (!round || matched.includes(pairId)) return;
+    const card = round.pairs.find((candidate) => candidate.id === pairId);
+    if (card) speakPair(course, side, side === 'target' ? card.target : card.pt);
     const key = cardKey(side, pairId);
     if (!selection) {
       setWrong([]);

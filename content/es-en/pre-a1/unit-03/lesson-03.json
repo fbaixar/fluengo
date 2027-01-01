@@ -1,0 +1,304 @@
+{
+  "id": "es-en-pre-a1-u03-l03",
+  "unitId": "es-en-pre-a1-u03",
+  "order": 3,
+  "title": "On the bus in Pasto",
+  "goal": "Confirm where to get off.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-en-v046",
+      "target": "bus",
+      "pt": "bus",
+      "example": "El bus para en la esquina.",
+      "examplePt": "The bus stops at the corner."
+    },
+    {
+      "id": "es-en-v047",
+      "target": "paradero",
+      "pt": "bus stop",
+      "example": "El paradero queda en la esquina.",
+      "examplePt": "The bus stop is at the corner."
+    },
+    {
+      "id": "es-en-v048",
+      "target": "me bajo",
+      "pt": "I get off",
+      "example": "Me bajo en la esquina.",
+      "examplePt": "I get off at the corner."
+    },
+    {
+      "id": "es-en-v049",
+      "target": "aquí",
+      "pt": "here",
+      "example": "Me bajo aquí.",
+      "examplePt": "I get off here."
+    },
+    {
+      "id": "es-en-v050",
+      "target": "allá",
+      "pt": "there",
+      "example": "El paradero queda allá.",
+      "examplePt": "The bus stop is there."
+    },
+    {
+      "id": "es-en-v051",
+      "target": "¿me avisa?",
+      "pt": "could you let me know?",
+      "example": "¿Me avisa en el paradero, por favor?",
+      "examplePt": "Could you let me know when we get to the stop, please?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "bus",
+      "pt": "bus"
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "paradero",
+      "pt": "bus stop",
+      "note": "You can also hear la parada for bus stop."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "aquí",
+      "pt": "here",
+      "note": "Close to the person speaking."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "allá",
+      "pt": "there",
+      "note": "Far from the person speaking."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "¿me avisa?",
+      "pt": "could you let me know?",
+      "note": "A short request using usted."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "me bajo",
+      "pt": "I get off"
+    },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Camila",
+          "target": "Buenos días. ¿Este bus pasa por el centro?",
+          "pt": "Good morning. Does this bus go through downtown?"
+        },
+        {
+          "speaker": "Don Julio",
+          "target": "Sí, señora.",
+          "pt": "Yes, ma'am."
+        },
+        {
+          "speaker": "Camila",
+          "target": "¿Me avisa en el paradero de la plaza, por favor?",
+          "pt": "Could you let me know when we get to the stop by the plaza, please?"
+        },
+        {
+          "speaker": "Don Julio",
+          "target": "Claro que sí. Señora, es aquí.",
+          "pt": "Of course. Ma'am, this is your stop."
+        },
+        {
+          "speaker": "Camila",
+          "target": "Gracias. Me bajo aquí.",
+          "pt": "Thank you. I get off here."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Me bajo",
+      "body": "To get off the bus, use bajarse. When you say me bajo, you’re talking about yourself. To say that the person you address as usted is getting off, use usted se baja."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "¿Me avisa en el paradero?",
+      "prompt": "What is the person asking for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "For the bus to wait for them"
+        },
+        {
+          "id": "b",
+          "text": "To be told when they get to the stop"
+        },
+        {
+          "id": "c",
+          "text": "To be told the fare"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Listen for the verb and the place mentioned at the end.",
+      "explain": "¿Me avisa? asks someone to let you know, and paradero means bus stop."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "The bus has reached the place where you want to get off. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Me bajo aquí."
+        },
+        {
+          "id": "b",
+          "text": "¿Dónde queda el paradero?"
+        },
+        {
+          "id": "c",
+          "text": "Siga derecho."
+        }
+      ],
+      "answerId": "a",
+      "hint": "You’re at the right place and want to get off the bus.",
+      "explain": "Me bajo aquí tells someone you’re getting off at this stop."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "I get off at the corner.",
+      "tokens": [
+        "esquina",
+        "bajo",
+        "en",
+        "me",
+        "la"
+      ],
+      "answers": [
+        [
+          "me",
+          "bajo",
+          "en",
+          "la",
+          "esquina"
+        ],
+        [
+          "en",
+          "la",
+          "esquina",
+          "me",
+          "bajo"
+        ]
+      ],
+      "hint": "The pronoun me goes before the verb.",
+      "explain": "Me bajo forms one unit, and en la esquina says where."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "The bus stop is over there, on the right.",
+      "accepted": [
+        "El paradero queda allá, a la derecha.",
+        "El paradero queda allí, a la derecha.",
+        "El paradero queda ahí, a la derecha.",
+        "El paradero está allá, a la derecha.",
+        "El paradero queda a la derecha, allá.",
+        "El paradero queda allá a mano derecha.",
+        "Allá a la derecha queda el paradero.",
+        "La parada queda allá, a la derecha.",
+        "El paradero queda a mano derecha, allá.",
+        "Allá, a mano derecha, queda el paradero.",
+        "El paradero queda a la derecha, allí.",
+        "Allí, a la derecha, queda el paradero.",
+        "El paradero queda allí, a mano derecha.",
+        "El paradero queda a mano derecha, allí.",
+        "Allí, a mano derecha, queda el paradero.",
+        "El paradero queda a la derecha, ahí.",
+        "Ahí, a la derecha, queda el paradero.",
+        "El paradero queda ahí, a mano derecha.",
+        "El paradero queda a mano derecha, ahí.",
+        "Ahí, a mano derecha, queda el paradero.",
+        "El paradero está a la derecha, allá.",
+        "Allá, a la derecha, está el paradero.",
+        "El paradero está allá, a mano derecha.",
+        "El paradero está a mano derecha, allá.",
+        "Allá, a mano derecha, está el paradero.",
+        "El paradero está allí, a la derecha.",
+        "El paradero está a la derecha, allí.",
+        "Allí, a la derecha, está el paradero.",
+        "El paradero está allí, a mano derecha.",
+        "El paradero está a mano derecha, allí.",
+        "Allí, a mano derecha, está el paradero.",
+        "El paradero está ahí, a la derecha.",
+        "El paradero está a la derecha, ahí.",
+        "Ahí, a la derecha, está el paradero.",
+        "El paradero está ahí, a mano derecha.",
+        "El paradero está a mano derecha, ahí.",
+        "Ahí, a mano derecha, está el paradero.",
+        "La parada queda a la derecha, allá.",
+        "Allá, a la derecha, queda la parada.",
+        "La parada queda allá, a mano derecha.",
+        "La parada queda a mano derecha, allá.",
+        "Allá, a mano derecha, queda la parada.",
+        "La parada queda allí, a la derecha.",
+        "La parada queda a la derecha, allí.",
+        "Allí, a la derecha, queda la parada.",
+        "La parada queda allí, a mano derecha.",
+        "La parada queda a mano derecha, allí.",
+        "Allí, a mano derecha, queda la parada.",
+        "La parada queda ahí, a la derecha.",
+        "La parada queda a la derecha, ahí.",
+        "Ahí, a la derecha, queda la parada.",
+        "La parada queda ahí, a mano derecha.",
+        "La parada queda a mano derecha, ahí.",
+        "Ahí, a mano derecha, queda la parada.",
+        "La parada está allá, a la derecha.",
+        "La parada está a la derecha, allá.",
+        "Allá, a la derecha, está la parada.",
+        "La parada está allá, a mano derecha.",
+        "La parada está a mano derecha, allá.",
+        "Allá, a mano derecha, está la parada.",
+        "La parada está allí, a la derecha.",
+        "La parada está a la derecha, allí.",
+        "Allí, a la derecha, está la parada.",
+        "La parada está allí, a mano derecha.",
+        "La parada está a mano derecha, allí.",
+        "Allí, a mano derecha, está la parada.",
+        "La parada está ahí, a la derecha.",
+        "La parada está a la derecha, ahí.",
+        "Ahí, a la derecha, está la parada.",
+        "La parada está ahí, a mano derecha.",
+        "La parada está a mano derecha, ahí.",
+        "Ahí, a mano derecha, está la parada."
+      ],
+      "hint": "Start with the article and the place where the bus stops.",
+      "explain": "Paradero is masculine: el paradero. Allá points to a place farther away."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Allá, stress at the end",
+      "body": "In allá, the last syllable is stressed. The ll often sounds like the y in “yes.” Compare it with aquí, which is also stressed on the last syllable."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "¿Me avisa en el paradero, por favor?",
+      "pt": "Could you let me know when we get to the stop, please?",
+      "hint": "Break the request into two parts and end with por favor.",
+      "explain": "¿Me avisa? is a polite request to someone you address as usted."
+    }
+  ]
+}

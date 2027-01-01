@@ -1,0 +1,305 @@
+{
+  "id": "es-en-a1-u07-l01",
+  "unitId": "es-en-a1-u07",
+  "order": 1,
+  "title": "Confirming by message",
+  "goal": "Set a meeting point and confirm the plan.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-en-v164",
+      "target": "nos vemos en",
+      "pt": "see you at",
+      "example": "Nos vemos en el café de la esquina.",
+      "examplePt": "See you at the café on the corner."
+    },
+    {
+      "id": "es-en-v165",
+      "target": "punto de encuentro",
+      "pt": "meeting point",
+      "example": "El punto de encuentro es la entrada principal.",
+      "examplePt": "The meeting point is the main entrance."
+    },
+    {
+      "id": "es-en-v166",
+      "target": "¿me confirmas?",
+      "pt": "can you confirm for me?",
+      "example": "¿Me confirmas hoy en la noche?",
+      "examplePt": "Can you confirm for me tonight?"
+    },
+    {
+      "id": "es-en-v167",
+      "target": "te confirmo",
+      "pt": "I'll confirm with you",
+      "example": "Te confirmo después del trabajo.",
+      "examplePt": "I'll confirm with you after work."
+    },
+    {
+      "id": "es-en-v168",
+      "target": "avísame",
+      "pt": "let me know",
+      "example": "Avísame cuando salgas de casa.",
+      "examplePt": "Let me know when you leave home."
+    },
+    {
+      "id": "es-en-v169",
+      "target": "a la salida",
+      "pt": "at the exit",
+      "example": "Te espero a la salida del centro comercial.",
+      "examplePt": "I'll wait for you at the mall exit."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Camilo",
+          "target": "Ana, ¿ya sabes si puedes ir al cine mañana?",
+          "pt": "Ana, do you know yet if you can go to the movies tomorrow?"
+        },
+        {
+          "speaker": "Ana",
+          "target": "Sí, claro. ¿Nos vemos en la entrada del centro comercial?",
+          "pt": "Yes, of course. Should we meet at the mall entrance?"
+        },
+        {
+          "speaker": "Camilo",
+          "target": "Mejor en el café de la esquina. Es el punto de encuentro de siempre.",
+          "pt": "Better at the café on the corner. It's our usual meeting point."
+        },
+        {
+          "speaker": "Ana",
+          "target": "Listo. ¿A las siete y media?",
+          "pt": "Sounds good. At seven thirty?"
+        },
+        {
+          "speaker": "Camilo",
+          "target": "Sí. Avísame cuando salgas de la oficina.",
+          "pt": "Yes. Let me know when you leave the office."
+        },
+        {
+          "speaker": "Ana",
+          "target": "Te confirmo a las seis. ¡Nos vemos!",
+          "pt": "I'll confirm at six. See you!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "nos vemos en",
+      "pt": "see you at",
+      "note": "Nos vemos en el café de la esquina. — See you at the café on the corner."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "punto de encuentro",
+      "pt": "meeting point",
+      "note": "El punto de encuentro es la entrada principal. — The meeting place is the main entrance."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "¿me confirmas?",
+      "pt": "can you confirm for me?",
+      "note": "¿Me confirmas hoy en la noche? — Can you confirm with me tonight?"
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "te confirmo",
+      "pt": "I'll confirm with you",
+      "note": "Te confirmo después del trabajo. — I'll confirm with you after work."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "avísame",
+      "pt": "let me know",
+      "note": "Avísame cuando salgas de casa. — Let me know when you leave home. In the affirmative command, the pronoun me is attached to the verb."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "a la salida",
+      "pt": "at the exit",
+      "note": "Te espero a la salida del centro comercial. — I'll wait for you at the mall exit."
+    },
+    {
+      "id": "s08",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Nos vemos en + lugar",
+      "body": "To arrange a place, use nos vemos en: Nos vemos en la entrada, Nos vemos en el café. You can also say quedamos en vernos en el café. The verb is in the plural (nos vemos) because the plan involves two or more people. For the time, use a la una or a las with all other hours."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Nos vemos a las siete y media en el café de la esquina. Avísame cuando salgas.",
+      "prompt": "Where and at what time is the meetup?",
+      "options": [
+        {
+          "id": "a",
+          "text": "At the café on the corner, at seven thirty"
+        },
+        {
+          "id": "b",
+          "text": "At the mall entrance, at seven thirty"
+        },
+        {
+          "id": "c",
+          "text": "At the café on the corner, at eight thirty"
+        }
+      ],
+      "answerId": "a",
+      "hint": "The place comes after en, and the time comes after a las.",
+      "explain": "En el café de la esquina is the place, and a las siete y media is the time. The other options change one detail."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "A friend asks where you're going to meet. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Te confirmo la entrada del centro comercial."
+        },
+        {
+          "id": "b",
+          "text": "Nos vemos en la entrada del centro comercial."
+        },
+        {
+          "id": "c",
+          "text": "Avísame la entrada del centro comercial."
+        }
+      ],
+      "answerId": "b",
+      "hint": "The verb for setting a meeting place goes with en.",
+      "explain": "Nos vemos en la entrada del centro comercial sets the meeting point. Te confirmo and avísame ask for different information."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "See you at the café on the corner at seven thirty.",
+      "tokens": [
+        "esquina",
+        "vemos",
+        "siete",
+        "café",
+        "en",
+        "el",
+        "nos",
+        "a",
+        "las",
+        "y",
+        "media",
+        "de",
+        "la"
+      ],
+      "answers": [
+        [
+          "nos",
+          "vemos",
+          "en",
+          "el",
+          "café",
+          "de",
+          "la",
+          "esquina",
+          "a",
+          "las",
+          "siete",
+          "y",
+          "media"
+        ],
+        [
+          "nos",
+          "vemos",
+          "a",
+          "las",
+          "siete",
+          "y",
+          "media",
+          "en",
+          "el",
+          "café",
+          "de",
+          "la",
+          "esquina"
+        ],
+        [
+          "en",
+          "el",
+          "café",
+          "de",
+          "la",
+          "esquina",
+          "nos",
+          "vemos",
+          "a",
+          "las",
+          "siete",
+          "y",
+          "media"
+        ],
+        [
+          "a",
+          "las",
+          "siete",
+          "y",
+          "media",
+          "nos",
+          "vemos",
+          "en",
+          "el",
+          "café",
+          "de",
+          "la",
+          "esquina"
+        ]
+      ],
+      "hint": "Separate the place (en el café de la esquina) from the time (a las siete y media).",
+      "explain": "Nos vemos en el café de la esquina a las siete y media is the most common order. The place and the time can also come at the beginning of the sentence."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Let me know when you leave home.",
+      "accepted": [
+        "Avísame cuando salgas de casa.",
+        "Avísame cuando salgas de tu casa.",
+        "Avísame cuando salgas de la casa.",
+        "Avíseme cuando salga de casa.",
+        "Avíseme cuando salga de su casa.",
+        "Avíseme cuando salga de la casa.",
+        "Me avisas cuando salgas de casa.",
+        "Me avisas cuando salgas de tu casa.",
+        "Me avisas cuando salgas de la casa.",
+        "Me avisa cuando salga de casa.",
+        "Me avisa cuando salga de su casa.",
+        "Me avisa cuando salga de la casa."
+      ],
+      "hint": "Pair avísame with salgas or avíseme with salga.",
+      "explain": "The pronoun me attaches to the imperative. After cuando, use salgas with tú and salga with usted to talk about the future."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "The stress in avísame",
+      "body": "In avísame, the stressed syllable is ví: a-VÍ-sa-me. The s between vowels sounds like an s in Colombia, not like a z. Say the whole word, keeping the me light at the end."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Nos vemos en el café de la esquina y te confirmo a las seis.",
+      "pt": "See you at the café on the corner and I'll confirm at six.",
+      "hint": "Make a short pause after esquina.",
+      "explain": "Nos vemos en sets the place, and te confirmo a las seis says when you'll send the confirmation."
+    }
+  ]
+}

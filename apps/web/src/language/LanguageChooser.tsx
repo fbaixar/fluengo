@@ -4,6 +4,7 @@ import flui from '../assets/flui-acenando.webp';
 import logoDark from '../assets/logo-escuro.svg';
 import logo from '../assets/logo.svg';
 import { reducedMotion } from '../ui/motion.ts';
+import { englishEnabled } from './device.ts';
 import './language.css';
 
 export interface LanguageChooserProps {
@@ -19,6 +20,7 @@ export interface LanguageChooserProps {
 const options = [
   { locale: 'pt-BR', label: 'Falo português', bubble: 'Oi!', hint: 'Sugerido para você' },
   { locale: 'es-CO', label: 'Hablo español', bubble: '¡Hola!', hint: 'Sugerido para ti' },
+  { locale: 'en-US', label: 'I speak English', bubble: 'Hello!', hint: 'Suggested for you' },
 ] as const satisfies readonly {
   locale: LearnerLocale;
   label: string;
@@ -29,11 +31,13 @@ const options = [
 const greetings: Record<LearnerLocale, string> = {
   'pt-BR': 'Oi!',
   'es-CO': '¡Hola!',
+  'en-US': 'Hello!',
 };
 
 const goCalls: Record<LearnerLocale, string> = {
   'pt-BR': 'Vamos!',
   'es-CO': '¡Vamos!',
+  'en-US': 'Let’s go!',
 };
 
 const pauseLabel = 'Pausar animações / Pausar animaciones';
@@ -291,52 +295,56 @@ export function LanguageChooser({
         <h1 id={headingId} className="lang-question">
           <span lang="pt-BR">Qual idioma você fala?</span>
           <span lang="es-CO">¿Qué idioma hablas?</span>
+          {englishEnabled() && <span lang="en-US">Which language do you speak?</span>}
         </h1>
 
         <div className="lang-options" role="group" aria-labelledby={headingId}>
-          {options.map((option) => {
-            const isChosen = chosen === option.locale;
-            return (
-              <button
-                key={option.locale}
-                type="button"
-                lang={option.locale}
-                className="lang-option"
-                data-suggested={suggested === option.locale ? 'true' : undefined}
-                data-chosen={isChosen ? 'true' : undefined}
-                onFocus={() => greet(option.locale)}
-                onPointerEnter={() => greet(option.locale)}
-                onPointerDown={() => greet(option.locale)}
-                onTouchStart={() => greet(option.locale)}
-                onClick={() => choose(option.locale)}
-              >
-                <span className="lang-option__art" aria-hidden="true">
-                  <span className="lang-bubble" lang={option.locale}>
-                    {option.bubble}
+          {options
+            .filter((option) => option.locale !== 'en-US' || englishEnabled())
+            .map((option) => {
+              const isChosen = chosen === option.locale;
+              return (
+                <button
+                  key={option.locale}
+                  type="button"
+                  lang={option.locale}
+                  className="lang-option"
+                  data-suggested={suggested === option.locale ? 'true' : undefined}
+                  data-chosen={isChosen ? 'true' : undefined}
+                  onFocus={() => greet(option.locale)}
+                  onPointerEnter={() => greet(option.locale)}
+                  onPointerDown={() => greet(option.locale)}
+                  onTouchStart={() => greet(option.locale)}
+                  onClick={() => choose(option.locale)}
+                >
+                  <span className="lang-option__art" aria-hidden="true">
+                    <span className="lang-bubble" lang={option.locale}>
+                      {option.bubble}
+                    </span>
+                    <span className="lang-art-mark" />
                   </span>
-                  <span className="lang-art-mark" />
-                </span>
-                <span className="lang-option__copy">
-                  <span className="lang-option__label">{option.label}</span>
-                  {suggested === option.locale && (
-                    <span className="lang-option__hint" lang={option.locale}>
-                      {option.hint}
+                  <span className="lang-option__copy">
+                    <span className="lang-option__label">{option.label}</span>
+                    {suggested === option.locale && (
+                      <span className="lang-option__hint" lang={option.locale}>
+                        {option.hint}
+                      </span>
+                    )}
+                  </span>
+                  {isChosen && (
+                    <span className="lang-option__check" aria-hidden="true">
+                      ✓
                     </span>
                   )}
-                </span>
-                {isChosen && (
-                  <span className="lang-option__check" aria-hidden="true">
-                    ✓
-                  </span>
-                )}
-              </button>
-            );
-          })}
+                </button>
+              );
+            })}
         </div>
 
         <p className="lang-note">
           <span lang="pt-BR">Você pode trocar depois no seu perfil.</span>
           <span lang="es-CO">Puedes cambiarlo después en tu perfil.</span>
+          {englishEnabled() && <span lang="en-US">You can change it later in your profile.</span>}
         </p>
       </div>
     </section>

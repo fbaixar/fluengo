@@ -1,0 +1,389 @@
+{
+  "id": "es-en-a1-u10-l04",
+  "unitId": "es-en-a1-u10",
+  "order": 4,
+  "title": "Final review · An invitation in Santa Marta",
+  "goal": "Invite someone, reschedule, and confirm the details by message.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-en-v222",
+      "target": "te invito",
+      "pt": "I invite you",
+      "example": "Te invito a la cena en mi casa.",
+      "examplePt": "I’m inviting you to dinner at my place."
+    },
+    {
+      "id": "es-en-v223",
+      "target": "la invitación",
+      "pt": "the invitation",
+      "example": "Gracias por la invitación.",
+      "examplePt": "Thank you for the invitation."
+    },
+    {
+      "id": "es-en-v224",
+      "target": "¿vienes?",
+      "pt": "are you coming?",
+      "example": "¿Vienes a la cena del sábado?",
+      "examplePt": "Are you coming to Saturday’s dinner?"
+    },
+    {
+      "id": "es-en-v229",
+      "target": "el domingo",
+      "pt": "Sunday",
+      "example": "El domingo no trabajo.",
+      "examplePt": "I don’t work on Sundays."
+    },
+    {
+      "id": "es-en-v230",
+      "target": "se me complicó",
+      "pt": "it got complicated for me",
+      "example": "Se me complicó el sábado.",
+      "examplePt": "Saturday got complicated for me."
+    },
+    {
+      "id": "es-en-v233",
+      "target": "te aviso",
+      "pt": "I’ll let you know",
+      "example": "Te aviso mañana.",
+      "examplePt": "I’ll let you know tomorrow."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Valentina",
+          "target": "Hola, Camila. Te invito a la cena en mi casa el sábado.",
+          "pt": "Hi, Camila. I'm inviting you to dinner at my place on Saturday."
+        },
+        {
+          "speaker": "Camila",
+          "target": "¡Gracias por la invitación! ¿A qué hora?",
+          "pt": "Thanks for the invitation! What time?"
+        },
+        {
+          "speaker": "Valentina",
+          "target": "A las siete. ¿Vienes?",
+          "pt": "At seven. Are you coming?"
+        },
+        {
+          "speaker": "Camila",
+          "target": "Sí, claro. ¿Llevo algo?",
+          "pt": "Yes, of course. Should I bring anything?"
+        },
+        {
+          "speaker": "Valentina",
+          "target": "No, gracias. Te mando la dirección por mensaje.",
+          "pt": "No, thanks. I'll text you the address."
+        },
+        {
+          "speaker": "Camila",
+          "target": "Valentina, lo siento. Se me complicó el sábado. Me salió un turno en el taller.",
+          "pt": "Valentina, I’m sorry. Saturday got complicated for me. A shift came up at the workshop."
+        },
+        {
+          "speaker": "Valentina",
+          "target": "No te preocupes. ¿Te queda bien el domingo?",
+          "pt": "Don't worry. Does Sunday work for you?"
+        },
+        {
+          "speaker": "Camila",
+          "target": "El domingo sí. ¿Lo dejamos para el domingo a las siete?",
+          "pt": "Sunday works. Shall we move it to Sunday at seven?"
+        },
+        {
+          "speaker": "Valentina",
+          "target": "Perfecto. Te aviso si algo cambia.",
+          "pt": "Perfect. I’ll let you know if anything changes."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "te invito",
+          "pt": "I invite you"
+        },
+        {
+          "target": "la invitación",
+          "pt": "the invitation"
+        },
+        {
+          "target": "se me complicó",
+          "pt": "it got complicated for me"
+        },
+        {
+          "target": "el domingo",
+          "pt": "Sunday"
+        },
+        {
+          "target": "te aviso",
+          "pt": "I’ll let you know"
+        }
+      ],
+      "hint": "Think about Valentina’s invitation and Camila’s response.",
+      "explain": "Te invito and la invitación are about inviting; se me complicó explains the unexpected problem; el domingo is the new day; te aviso promises to follow up."
+    },
+    {
+      "id": "s03",
+      "type": "listen",
+      "target": "Te invito a la cena del sábado en mi casa. ¿Vienes? Te mando la dirección por mensaje.",
+      "prompt": "What does the person ask after the invitation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Whether the other person is coming"
+        },
+        {
+          "id": "b",
+          "text": "Whether the other person is bringing something"
+        },
+        {
+          "id": "c",
+          "text": "What time dinner is"
+        }
+      ],
+      "answerId": "a",
+      "hint": "The question after the invitation has just one word.",
+      "explain": "¿Vienes? asks if the person is coming to dinner. The time isn’t asked in that line."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "You need to decline Saturday because something came up and suggest Sunday. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Gracias por la invitación. ¿Llevo algo?"
+        },
+        {
+          "id": "b",
+          "text": "Te invito a la cena en mi casa."
+        },
+        {
+          "id": "c",
+          "text": "Lo siento, se me complicó el sábado. ¿Lo dejamos para el domingo?"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Apologize, explain why Saturday became difficult, and suggest Sunday.",
+      "explain": "Lo siento, se me complicó el sábado. ¿Lo dejamos para el domingo? declines politely and reschedules."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "I'll text you the address.",
+      "tokens": [
+        "dirección",
+        "mensaje",
+        "te",
+        "la",
+        "por",
+        "mando"
+      ],
+      "answers": [
+        [
+          "te",
+          "mando",
+          "la",
+          "dirección",
+          "por",
+          "mensaje"
+        ],
+        [
+          "te",
+          "mando",
+          "por",
+          "mensaje",
+          "la",
+          "dirección"
+        ],
+        [
+          "por",
+          "mensaje",
+          "te",
+          "mando",
+          "la",
+          "dirección"
+        ]
+      ],
+      "hint": "Por mensaje can go at the beginning, between te mando and la dirección, or at the end.",
+      "explain": "Te mando la dirección por mensaje is the most common word order. Te mando por mensaje la dirección is also natural."
+    },
+    {
+      "id": "s06",
+      "type": "type",
+      "pt": "I’m sorry, Saturday got complicated. I’ll let you know.",
+      "accepted": [
+        "Lo siento, se me complicó el sábado. Te aviso.",
+        "Lo siento, se me complicó el sábado. Yo te aviso.",
+        "Lo siento, se me complicó el sábado. Te aviso después.",
+        "Lo siento, se me complicó el sábado. Te aviso luego.",
+        "Lo siento, se me complicó el sábado. Yo te aviso después.",
+        "Lo siento, se me complicó el sábado. Yo te aviso luego.",
+        "Lo siento, el sábado se me complicó. Te aviso.",
+        "Lo siento, el sábado se me complicó. Yo te aviso.",
+        "Lo siento, el sábado se me complicó. Te aviso después.",
+        "Lo siento, el sábado se me complicó. Te aviso luego.",
+        "Lo siento, el sábado se me complicó. Yo te aviso después.",
+        "Lo siento, el sábado se me complicó. Yo te aviso luego."
+      ],
+      "hint": "Use lo siento, se me complicó, and te aviso.",
+      "explain": "Lo siento softens the decline, se me complicó el sábado explains the unexpected problem, and te aviso promises to follow up."
+    },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Camila",
+          "target": "Hola, Valentina. Estoy frente a la droguería. ¿Tu casa es la azul?",
+          "pt": "Hi, Valentina. I’m across from the pharmacy. Is your house the blue one?"
+        },
+        {
+          "speaker": "Valentina",
+          "target": "Sí, esa es. La entrada está al lado del parque, a la izquierda.",
+          "pt": "Yes, that’s it. The entrance is next to the park, on the left."
+        },
+        {
+          "speaker": "Camila",
+          "target": "Perfecto. Ya voy. Llevo un jugo de mora.",
+          "pt": "Perfect. I’ll be right there. I’m bringing some blackberry juice."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "Hola. Mi casa queda frente a la droguería, al lado del parque. La entrada está a la izquierda.",
+      "prompt": "How can you identify Valentina’s house?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It’s the house across from the pharmacy, next to the park, with the entrance on the left"
+        },
+        {
+          "id": "b",
+          "text": "It’s the house across from the park, next to the pharmacy, with the entrance on the right"
+        },
+        {
+          "id": "c",
+          "text": "It’s the house behind the pharmacy, next to the park, with the entrance on the left"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Check the three clues: pharmacy, park, and left.",
+      "explain": "Frente a la droguería, al lado del parque, and a la izquierda describe the house’s location. The other options change one of the clues."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "You want to ask whether you should bring something to dinner. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "¿Te mando algo?"
+        },
+        {
+          "id": "b",
+          "text": "¿Llevo algo?"
+        },
+        {
+          "id": "c",
+          "text": "¿Vienes algo?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "The verb for “to bring” is llevar.",
+      "explain": "¿Llevo algo? asks if you should bring something. Te mando refers to sending, and vienes algo doesn’t make sense."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Inviting and rescheduling",
+      "body": "A short invitation can include an opening, the invitation, and a question: Te invito a la cena. ¿Vienes? If something comes up, apologize, explain, and suggest another day: Lo siento, se me complicó el sábado. ¿Lo dejamos para el domingo? Confirm with ¿Quedamos así?"
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "Are you coming to dinner on Saturday? I'll send you the address.",
+      "tokens": [
+        "dirección",
+        "cena",
+        "la",
+        "vienes",
+        "sábado",
+        "te",
+        "del",
+        "a",
+        "mando",
+        "la"
+      ],
+      "answers": [
+        [
+          "vienes",
+          "a",
+          "la",
+          "cena",
+          "del",
+          "sábado",
+          "te",
+          "mando",
+          "la",
+          "dirección"
+        ],
+        [
+          "te",
+          "mando",
+          "la",
+          "dirección",
+          "vienes",
+          "a",
+          "la",
+          "cena",
+          "del",
+          "sábado"
+        ]
+      ],
+      "hint": "There are two ideas: the question and sending the address. Both use la.",
+      "explain": "¿Vienes a la cena del sábado? Te mando la dirección is the most common word order. It’s also natural to send the address first."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Is that settled? I’ll let you know if anything changes.",
+      "accepted": [
+        "¿Quedamos así? Te aviso si algo cambia.",
+        "Quedamos así. Te aviso si algo cambia.",
+        "¿Quedamos así? Yo te aviso si algo cambia.",
+        "Quedamos así. Yo te aviso si algo cambia.",
+        "¿Quedamos así? Si algo cambia, te aviso.",
+        "¿Quedamos así? Si algo cambia, yo te aviso."
+      ],
+      "hint": "Ask the question that confirms the plan, then follow up with te aviso si algo cambia.",
+      "explain": "¿Quedamos así? confirms the plan, and te aviso si algo cambia lets the person know you’ll follow up if anything changes."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Inviting someone over in Colombia",
+      "body": "In Colombia, inviting someone over is usually informal, and it’s common to ask ¿Llevo algo? An honest answer could be No, gracias, or you can suggest something simple, like un jugo. When you’re on your way, confirm the address and let them know when you’re nearby."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Te invito a la cena del domingo en mi casa. ¿Vienes? Te mando la dirección por mensaje.",
+      "pt": "I'm inviting you to dinner at my place on Sunday. Are you coming? I'll text you the address.",
+      "hint": "Say the invitation calmly, ask the question, and offer to send the address.",
+      "explain": "Te invito a... makes the invitation, ¿Vienes? asks if the person is coming, and te mando... says how the address will be sent."
+    }
+  ]
+}

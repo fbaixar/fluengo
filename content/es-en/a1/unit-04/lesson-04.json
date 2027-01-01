@@ -1,0 +1,283 @@
+{
+  "id": "es-en-a1-u04-l04",
+  "unitId": "es-en-a1-u04",
+  "order": 4,
+  "title": "Review · Back to the stall",
+  "goal": "Fix the purchase.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-en-v118",
+      "target": "libra",
+      "pt": "pound (500 grams)",
+      "example": "Una libra de papa, por favor.",
+      "examplePt": "A pound of potatoes, please."
+    },
+    {
+      "id": "es-en-v115",
+      "target": "papa",
+      "pt": "potato",
+      "example": "La papa vale dos mil pesos.",
+      "examplePt": "The potato costs two thousand pesos."
+    },
+    {
+      "id": "es-en-v123",
+      "target": "maduro",
+      "pt": "ripe",
+      "example": "El banano está maduro.",
+      "examplePt": "The banana is ripe."
+    },
+    {
+      "id": "es-en-v129",
+      "target": "recibo",
+      "pt": "receipt",
+      "example": "¿Me da el recibo, por favor?",
+      "examplePt": "Can you give me the receipt, please?"
+    },
+    {
+      "id": "es-en-v128",
+      "target": "vueltas",
+      "pt": "change",
+      "example": "Las vueltas son mil pesos.",
+      "examplePt": "The change is a thousand pesos."
+    },
+    {
+      "id": "es-en-v130",
+      "target": "me falta",
+      "pt": "I'm missing",
+      "example": "Me falta una moneda de mil.",
+      "examplePt": "I'm missing a thousand-peso coin."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Amparo",
+          "target": "Perdón, señor, me falta una libra de papa.",
+          "pt": "Excuse me, sir, one pound of potatoes is missing."
+        },
+        {
+          "speaker": "Don Efraín",
+          "target": "¿Tiene el recibo?",
+          "pt": "Do you have the receipt, ma'am?"
+        },
+        {
+          "speaker": "Amparo",
+          "target": "Sí, aquí está: dos libras de papa y un aguacate maduro.",
+          "pt": "Yes, here it is: two pounds of potatoes and one ripe avocado."
+        },
+        {
+          "speaker": "Don Efraín",
+          "target": "Claro, aquí está la otra libra.",
+          "pt": "Of course, here is the other pound."
+        },
+        {
+          "speaker": "Amparo",
+          "target": "Gracias. ¿Y las vueltas?",
+          "pt": "Thank you. And the change?"
+        },
+        {
+          "speaker": "Don Efraín",
+          "target": "Son dos mil pesos. Aquí están.",
+          "pt": "It's two thousand pesos. Here you go."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "choose",
+      "prompt": "Which item was missing from Amparo's purchase?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An avocado"
+        },
+        {
+          "id": "b",
+          "text": "One pound of potatoes"
+        },
+        {
+          "id": "c",
+          "text": "One pound of bananas"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Go back to her first line.",
+      "explain": "Me falta una libra de papa means that one pound of potatoes is missing."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "me falta",
+      "pt": "I'm missing",
+      "note": "Me falta una moneda de mil. — I'm short one thousand-peso coin."
+    },
+    {
+      "id": "s04",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "libra",
+          "pt": "libra (500 grams)"
+        },
+        {
+          "target": "papa",
+          "pt": "potato"
+        },
+        {
+          "target": "maduro",
+          "pt": "ripe"
+        },
+        {
+          "target": "recibo",
+          "pt": "receipt"
+        },
+        {
+          "target": "vueltas",
+          "pt": "change"
+        }
+      ],
+      "hint": "Remember what Amparo showed and what she received.",
+      "explain": "Libra is the measurement, and papa is the product. Vueltas is the change, and recibo proves the purchase."
+    },
+    {
+      "id": "s05",
+      "type": "listen",
+      "target": "Tengo el recibo, pero me faltan las vueltas.",
+      "prompt": "What hasn't the person received yet?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The change"
+        },
+        {
+          "id": "b",
+          "text": "The receipt"
+        },
+        {
+          "id": "c",
+          "text": "The potato"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Separate what she already has from what she is asking for.",
+      "explain": "Me faltan las vueltas means the change is missing. She already has the receipt."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Quantity and agreement",
+      "body": "After the quantity comes de: una libra de papa. The verb agrees with what is missing: me falta una libra, me faltan dos libras."
+    },
+    {
+      "id": "s07",
+      "type": "order",
+      "pt": "I'm missing two pounds of potatoes.",
+      "tokens": [
+        "papa",
+        "dos",
+        "me",
+        "de",
+        "faltan",
+        "libras"
+      ],
+      "answers": [
+        [
+          "me",
+          "faltan",
+          "dos",
+          "libras",
+          "de",
+          "papa"
+        ],
+        [
+          "dos",
+          "libras",
+          "de",
+          "papa",
+          "me",
+          "faltan"
+        ]
+      ],
+      "hint": "Build the quantity with the product first.",
+      "explain": "Faltan is plural because dos libras is plural."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "Is the avocado ripe?",
+      "accepted": [
+        "¿El aguacate está maduro?",
+        "¿Está maduro el aguacate?",
+        "¿Está el aguacate maduro?"
+      ],
+      "hint": "You want to know how ripe the fruit is right now.",
+      "explain": "Está is used to talk about the fruit's ripeness. In a question, the fruit can come before or after the verb."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "El aguacate verde es más barato que el maduro.",
+      "prompt": "Which avocado costs less?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The ripe one"
+        },
+        {
+          "id": "b",
+          "text": "They both cost the same"
+        },
+        {
+          "id": "c",
+          "text": "The green one"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Notice which one comes before the comparison.",
+      "explain": "Más barato refers to the green avocado. The ripe one costs more."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Papa, papá, and billete",
+      "body": "Papa (potato) is stressed at the beginning. Papá (dad) is stressed at the end. In many Colombian varieties, the ll in billete sounds like the \"y\" in \"yes.\""
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "You paid with a bill larger than the price and didn't get your change. What do you ask?",
+      "options": [
+        {
+          "id": "a",
+          "text": "¿Y el recibo?"
+        },
+        {
+          "id": "b",
+          "text": "¿Y las vueltas?"
+        },
+        {
+          "id": "c",
+          "text": "¿Cuánto vale?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Think about what the seller still needs to give you.",
+      "explain": "Las vueltas is the change. El recibo is the proof of purchase."
+    },
+    {
+      "id": "s12",
+      "type": "speak",
+      "target": "Me falta una libra de papa.",
+      "pt": "I'm missing one pound of potatoes.",
+      "hint": "In papa, stress the first syllable.",
+      "explain": "Falta stays singular with una libra."
+    }
+  ]
+}

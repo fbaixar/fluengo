@@ -1,0 +1,288 @@
+{
+  "id": "es-en-pre-a1-u03-l04",
+  "unitId": "es-en-pre-a1-u03",
+  "order": 4,
+  "title": "Review · The right stop",
+  "goal": "Find the stop with help.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-en-v036",
+      "target": "calle",
+      "pt": "street",
+      "example": "Vivo en la calle diez.",
+      "examplePt": "I live on Tenth Street."
+    },
+    {
+      "id": "es-en-v037",
+      "target": "carrera",
+      "pt": "carrera, a road that crosses the calles",
+      "example": "Queda en la carrera quinta.",
+      "examplePt": "It’s on Fifth Carrera."
+    },
+    {
+      "id": "es-en-v042",
+      "target": "a la derecha",
+      "pt": "to the right",
+      "example": "La esquina queda a la derecha.",
+      "examplePt": "The corner is on the right."
+    },
+    {
+      "id": "es-en-v044",
+      "target": "cuadra",
+      "pt": "block",
+      "example": "Queda a una cuadra.",
+      "examplePt": "It’s one block away."
+    },
+    {
+      "id": "es-en-v047",
+      "target": "paradero",
+      "pt": "bus stop",
+      "example": "El paradero queda en la esquina.",
+      "examplePt": "The bus stop is at the corner."
+    },
+    {
+      "id": "es-en-v051",
+      "target": "¿me avisa?",
+      "pt": "could you let me know?",
+      "example": "¿Me avisa en el paradero, por favor?",
+      "examplePt": "Could you let me know when we get to the stop, please?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Tomás",
+          "target": "Señora, ¿dónde queda el paradero?",
+          "pt": "Ma'am, where is the bus stop?"
+        },
+        {
+          "speaker": "Elena",
+          "target": "A una cuadra, a la derecha.",
+          "pt": "One block away, on the right."
+        },
+        {
+          "speaker": "Tomás",
+          "target": "Gracias. ¿Me avisa en la carrera quince, por favor?",
+          "pt": "Thank you. Could you let me know when we get to Carrera 15, please?"
+        },
+        {
+          "speaker": "Don Raúl",
+          "target": "Claro que sí.",
+          "pt": "Of course."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "choose",
+      "prompt": "Where is the bus stop Tomás is looking for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "One block away, on the right"
+        },
+        {
+          "id": "b",
+          "text": "Two blocks away, on the right"
+        },
+        {
+          "id": "c",
+          "text": "One block away, on the left"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Go back to Elena’s answer.",
+      "explain": "Una cuadra means one block, and a la derecha means on the right."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "¿me avisa?",
+      "pt": "could you let me know?"
+    },
+    {
+      "id": "s04",
+      "type": "listen",
+      "target": "¿Me avisa en la carrera quince, por favor?",
+      "prompt": "Where does Tomás want to be notified?",
+      "options": [
+        {
+          "id": "a",
+          "text": "At a corner"
+        },
+        {
+          "id": "b",
+          "text": "On a calle"
+        },
+        {
+          "id": "c",
+          "text": "On a carrera"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Pay attention to the words between me avisa and por favor.",
+      "explain": "Carrera is the road mentioned in the request."
+    },
+    {
+      "id": "s05",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "calle",
+          "pt": "street"
+        },
+        {
+          "target": "carrera",
+          "pt": "road that crosses calles"
+        },
+        {
+          "target": "cuadra",
+          "pt": "block"
+        },
+        {
+          "target": "paradero",
+          "pt": "bus stop"
+        }
+      ],
+      "hint": "Two words are roads, one is a distance, and one is where you wait.",
+      "explain": "Cuadra measures the distance between corners, and paradero is where the bus stops."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "rr and ch on the way",
+      "body": "Carrera uses a trilled rr. Derecha uses ch, like the ch in “cheese.”"
+    },
+    {
+      "id": "s07",
+      "type": "order",
+      "pt": "The bus stop is one block away.",
+      "tokens": [
+        "cuadra",
+        "el",
+        "queda",
+        "una",
+        "paradero",
+        "a"
+      ],
+      "answers": [
+        [
+          "el",
+          "paradero",
+          "queda",
+          "a",
+          "una",
+          "cuadra"
+        ],
+        [
+          "a",
+          "una",
+          "cuadra",
+          "queda",
+          "el",
+          "paradero"
+        ],
+        [
+          "queda",
+          "a",
+          "una",
+          "cuadra",
+          "el",
+          "paradero"
+        ]
+      ],
+      "hint": "Start with the place you want to find.",
+      "explain": "Queda a una cuadra gives the distance."
+    },
+    {
+      "id": "s08",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Questions with usted",
+      "body": "In these requests, compare ¿Me avisa? and ¿Me da? with usted, and ¿Me avisas? and ¿Me das? with tú."
+    },
+    {
+      "id": "s09",
+      "type": "type",
+      "pt": "Could you let me know when we get to the bus stop, please? (using usted)",
+      "accepted": [
+        "¿Me avisa en el paradero, por favor?",
+        "Por favor, ¿me avisa en el paradero?",
+        "¿Me avisa en la parada, por favor?",
+        "¿Me puede avisar en el paradero, por favor?",
+        "¿Usted me avisa en el paradero, por favor?",
+        "Por favor, ¿me puede avisar en el paradero?",
+        "¿Puede avisarme en el paradero, por favor?",
+        "Por favor, ¿puede avisarme en el paradero?",
+        "Por favor, ¿usted me avisa en el paradero?",
+        "Por favor, ¿me avisa en la parada?",
+        "¿Me puede avisar en la parada, por favor?",
+        "Por favor, ¿me puede avisar en la parada?",
+        "¿Puede avisarme en la parada, por favor?",
+        "Por favor, ¿puede avisarme en la parada?",
+        "¿Usted me avisa en la parada, por favor?",
+        "Por favor, ¿usted me avisa en la parada?",
+        "¿Me avisa, por favor, en el paradero?",
+        "¿Me puede avisar, por favor, en el paradero?",
+        "¿Puede avisarme, por favor, en el paradero?",
+        "¿Usted me avisa, por favor, en el paradero?",
+        "¿Me puede, por favor, avisar en el paradero?",
+        "¿Puede, por favor, avisarme en el paradero?",
+        "¿Usted, por favor, me avisa en el paradero?",
+        "¿Me avisa, por favor, en la parada?",
+        "¿Me puede avisar, por favor, en la parada?",
+        "¿Puede avisarme, por favor, en la parada?",
+        "¿Usted me avisa, por favor, en la parada?",
+        "¿Me puede, por favor, avisar en la parada?",
+        "¿Puede, por favor, avisarme en la parada?",
+        "¿Usted, por favor, me avisa en la parada?"
+      ],
+      "hint": "Use the request for usted and say the location with en.",
+      "explain": "¿Me avisa? asks usted to let you know, and en el paradero tells where."
+    },
+    {
+      "id": "s10",
+      "type": "speak",
+      "target": "¿Dónde queda el paradero?",
+      "pt": "Where is the bus stop?",
+      "hint": "Raise your voice at the end of the question.",
+      "explain": "¿Dónde queda…? asks for a location."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "You address the driver as usted and want to be told. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "¿Me avisas?"
+        },
+        {
+          "id": "b",
+          "text": "¿Me avisa?"
+        },
+        {
+          "id": "c",
+          "text": "Me bajo aquí."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Think about how you address the driver.",
+      "explain": "Avisa goes with usted. Avisas goes with tú."
+    },
+    {
+      "id": "s12",
+      "type": "speak",
+      "target": "A la derecha, en la carrera quinta.",
+      "pt": "On the right, on Carrera Quinta.",
+      "hint": "Say ch like the ch in “cheese,” and trill the rr.",
+      "explain": "Derecha and carrera have both sounds from this lesson."
+    }
+  ]
+}

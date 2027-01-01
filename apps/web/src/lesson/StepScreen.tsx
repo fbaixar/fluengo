@@ -9,7 +9,8 @@ import {
   type CourseLike,
 } from '../language/course.ts';
 import { Flui } from '../ui/Flui.tsx';
-import { playEffect } from '../ui/preferences.ts';
+import { speakPair } from '../audio/voice.ts';
+import { effectsOn, playEffect } from '../ui/preferences.ts';
 import { Title } from '../ui/Title.tsx';
 import { Footer } from './Footer.tsx';
 import { Listen } from './Listen.tsx';
@@ -99,6 +100,12 @@ export function StepScreen({ step, course, kicker, focus, guard, onDone, report 
 
   function pick(side: 'target' | 'pt', index: number) {
     if (step.type !== 'match') return;
+    const say = () =>
+      speakPair(course, side === 'target' ? 'target' : 'translation', step.pairs[index]![side]);
+    // No par certo com efeitos ligados, a voz espera o sinal de acerto terminar.
+    if (picked && picked.side !== side && picked.index === index && effectsOn())
+      setTimeout(say, 180);
+    else say();
     if (!picked || picked.side === side) return setPicked({ side, index });
     setPicked(undefined);
     if (picked.index === index) {

@@ -21,6 +21,9 @@ import java.util.Locale
 
 private const val PREFS = "fluengo"
 
+/** Cópia para `attachBaseContext`, que roda antes de existir o resto do aplicativo. */
+const val ENGLISH_SCREENS = "english.screens"
+
 /** Onde está a API e onde se guarda o que é dela. */
 data class Connection(val base: String, val store: KeyValue, val vault: KeyValue)
 
@@ -36,6 +39,7 @@ class FluengoApp : Application() {
     /** Depois de trocar o servidor. */
     fun rebuild() {
         built = null
+        store.put(ENGLISH_SCREENS, null)
     }
 
     private fun build(): Fluengo {
@@ -45,7 +49,7 @@ class FluengoApp : Application() {
         val api = Api(
             connection.base,
             OkHttpTransport(),
-            { app.language ?: "pt-BR" },
+            { app.language?.takeUnless { it == "en-US" && !app.englishEnabled } ?: "pt-BR" },
             { app.token },
             { app.knownDevice },
             { app.device.registrationToken },
@@ -58,10 +62,13 @@ class FluengoApp : Application() {
 class MainActivity : ComponentActivity() {
     /** As telas seguem o idioma escolhido no Fluengo; antes da escolha, o do aparelho. */
     override fun attachBaseContext(base: Context) {
-        val language = base.getSharedPreferences(PREFS, MODE_PRIVATE).getString("language", null)
-        if (language == null) return super.attachBaseContext(base)
+        val preferences = base.getSharedPreferences(PREFS, MODE_PRIVATE)
+        val language = preferences.getString("language", null)
+        val englishAllowed = preferences.getString(ENGLISH_SCREENS, null) == "1"
+        val selected = language ?: base.resources.configuration.locales[0].toLanguageTag()
+        val safe = if (selected.startsWith("en", ignoreCase = true) && !englishAllowed) "pt-BR" else selected
         val config = Configuration(base.resources.configuration)
-        config.setLocale(Locale.forLanguageTag(language))
+        config.setLocale(Locale.forLanguageTag(safe))
         super.attachBaseContext(base.createConfigurationContext(config))
     }
 

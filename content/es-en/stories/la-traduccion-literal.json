@@ -1,0 +1,380 @@
+{
+  "id": "es-en-story-la-traduccion-literal",
+  "course": "es-en",
+  "level": "b2",
+  "fromUnitId": "es-en-b2-u14",
+  "title": {
+    "target": "La interpretación literal",
+    "pt": "Taking It Literally"
+  },
+  "summary": "During a negotiation in Bogotá, Beatriz interprets every word literally, and an idiom causes a misunderstanding in the accounts.",
+  "minutes": 8,
+  "review": "ai-reviewed",
+  "characters": [
+    {
+      "id": "beatriz",
+      "name": "Beatriz",
+      "role": "Interpreter"
+    },
+    {
+      "id": "ramirez",
+      "name": "Ramírez",
+      "role": "Colombian businessman"
+    },
+    {
+      "id": "parker",
+      "name": "Parker",
+      "role": "American investor"
+    }
+  ],
+  "glossary": [
+    {
+      "target": "intérprete",
+      "pt": "interpreter"
+    },
+    {
+      "target": "socios",
+      "pt": "partners"
+    },
+    {
+      "target": "finca",
+      "pt": "farm"
+    },
+    {
+      "target": "aporte",
+      "pt": "contribution"
+    },
+    {
+      "target": "pérdidas",
+      "pt": "losses"
+    },
+    {
+      "target": "acta",
+      "pt": "minutes"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "c01",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "En una sala de juntas en Bogotá, Beatriz interpreta la negociación entre Ramírez, que habla español, y Parker, un inversionista que habla inglés.",
+          "pt": "In a meeting room in Bogotá, Beatriz interprets a negotiation between Ramírez, who speaks Spanish, and Parker, an investor who speaks English."
+        },
+        {
+          "speaker": "ramirez",
+          "target": "Señor Parker, bienvenido. Ella es Beatriz, la intérprete.",
+          "pt": "Mr. Parker, welcome. This is Beatriz, the interpreter."
+        },
+        {
+          "speaker": "beatriz",
+          "target": "Mucho gusto, señor Parker. Voy a interpretar todo lo que ustedes digan.",
+          "pt": "It’s a pleasure, Mr. Parker. I’ll interpret everything you say."
+        },
+        {
+          "speaker": "parker",
+          "target": "Gracias. Quiero cerrar este acuerdo hoy.",
+          "pt": "Thank you. I want to close this deal today."
+        },
+        {
+          "speaker": "ramirez",
+          "target": "Beatriz, necesito que interprete cada palabra tal cual.",
+          "pt": "Beatriz, I need you to interpret every word exactly as it was said."
+        },
+        {
+          "speaker": "beatriz",
+          "target": "¿Cada palabra, señor Ramírez?",
+          "pt": "Every word, Mr. Ramírez?"
+        },
+        {
+          "speaker": "ramirez",
+          "target": "Sí. Una interpretación anterior me causó pérdidas y no quiero sorpresas.",
+          "pt": "Yes. A previous interpretation cost me money, and I don’t want any surprises."
+        },
+        {
+          "speaker": "beatriz",
+          "target": "Entendido. Voy a interpretar cada palabra al pie de la letra.",
+          "pt": "Understood. I’ll interpret every word literally."
+        }
+      ],
+      "question": {
+        "id": "s01",
+        "type": "choose",
+        "prompt": "Why does Ramírez ask Beatriz to interpret every word exactly as it was said?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Because a previous interpretation caused him losses"
+          },
+          {
+            "id": "b",
+            "text": "Because Parker asked for a copy of the contract in English"
+          },
+          {
+            "id": "c",
+            "text": "Because Beatriz just started working with him"
+          }
+        ],
+        "answerId": "a",
+        "hint": "Reread the reason Ramírez gives right after making the request.",
+        "explain": "Ramírez says, «Una interpretación anterior me causó pérdidas y no quiero sorpresas»."
+      }
+    },
+    {
+      "id": "c02",
+      "lines": [
+        {
+          "speaker": "ramirez",
+          "target": "Bien. Para cubrir los gastos iniciales, los socios hicieron una vaca.",
+          "pt": "Good. To cover the initial expenses, the partners chipped in."
+        },
+        {
+          "speaker": "beatriz",
+          "target": "Señor Parker, los socios hicieron una vaca: un animal de la finca.",
+          "pt": "Mr. Parker, the partners made a cow: a farm animal."
+        },
+        {
+          "speaker": "parker",
+          "target": "Un momento. ¿Por qué hay un animal en las cuentas?",
+          "pt": "One moment. Why is there an animal in the accounts?"
+        },
+        {
+          "speaker": "ramirez",
+          "target": "¿Un animal? Beatriz, ¿qué le dijo usted?",
+          "pt": "An animal? Beatriz, what did you tell him?"
+        },
+        {
+          "speaker": "beatriz",
+          "target": "Usted me pidió interpretar cada palabra tal cual. Eso hice.",
+          "pt": "You asked me to interpret every word exactly as it was said. That’s what I did."
+        },
+        {
+          "speaker": "parker",
+          "target": "Necesito una explicación clara antes de seguir.",
+          "pt": "I need a clear explanation before we continue."
+        },
+        {
+          "speaker": "ramirez",
+          "target": "Beatriz, por favor, interprétele el sentido, no las palabras sueltas.",
+          "pt": "Beatriz, please interpret the meaning for him, not the individual words."
+        }
+      ],
+      "question": {
+        "id": "s02",
+        "type": "listen",
+        "target": "Un momento. ¿Por qué hay un animal en las cuentas?",
+        "prompt": "What did Parker understand from Beatriz’s literal interpretation?",
+        "options": [
+          {
+            "id": "a",
+            "text": "That the partners sold an animal to pay taxes"
+          },
+          {
+            "id": "b",
+            "text": "That an animal was involved in the accounts"
+          },
+          {
+            "id": "c",
+            "text": "That the partners’ farm was near the office"
+          }
+        ],
+        "answerId": "b",
+        "hint": "Listen to the question Parker asks right after the literal interpretation.",
+        "explain": "Parker asks, «¿Por qué hay un animal en las cuentas?», showing that he understood «vaca» in its literal sense."
+      }
+    },
+    {
+      "id": "c03",
+      "lines": [
+        {
+          "speaker": "beatriz",
+          "target": "Señor Parker, quise decir que reunieron plata entre todos.",
+          "pt": "Mr. Parker, I meant that everyone pooled their money."
+        },
+        {
+          "speaker": "parker",
+          "target": "Ah, una colecta. Eso sí tiene sentido.",
+          "pt": "Oh, a collection. That makes sense."
+        },
+        {
+          "speaker": "beatriz",
+          "target": "Señor Ramírez, al revisar el contrato veo algo raro.",
+          "pt": "Mr. Ramírez, I see something odd as I review the contract."
+        },
+        {
+          "speaker": "ramirez",
+          "target": "¿Raro? ¿Qué ve?",
+          "pt": "Odd? What do you see?"
+        },
+        {
+          "speaker": "beatriz",
+          "target": "Esa contribución de los socios está registrada como un préstamo.",
+          "pt": "This contribution from the partners is listed as a loan."
+        },
+        {
+          "speaker": "ramirez",
+          "target": "¿Como un préstamo? Yo pedí que quedara como aporte.",
+          "pt": "As a loan? I asked for it to be listed as a contribution."
+        },
+        {
+          "speaker": "beatriz",
+          "target": "Pues en esta cláusula dice otra cosa.",
+          "pt": "But this clause says something else."
+        }
+      ],
+      "question": {
+        "id": "s03",
+        "type": "choose",
+        "prompt": "What does Beatriz discover when she explains the partners’ contribution?",
+        "options": [
+          {
+            "id": "a",
+            "text": "That the contribution is listed in the contract as a loan"
+          },
+          {
+            "id": "b",
+            "text": "That the partners haven’t collected the agreed-upon money yet"
+          },
+          {
+            "id": "c",
+            "text": "That the contribution amount was left out of the contract"
+          }
+        ],
+        "answerId": "a",
+        "hint": "Look at what Beatriz says about how the contribution appears in the clause.",
+        "explain": "Beatriz says, «Esa contribución de los socios está registrada como un préstamo»."
+      }
+    },
+    {
+      "id": "c04",
+      "lines": [
+        {
+          "speaker": "beatriz",
+          "target": "Señor Parker, la contribución aparece como un préstamo en el contrato.",
+          "pt": "Mr. Parker, the contribution is listed as a loan in the contract."
+        },
+        {
+          "speaker": "parker",
+          "target": "¿Un préstamo? Entonces, ¿ese dinero se tiene que devolver?",
+          "pt": "A loan? So that money has to be paid back?"
+        },
+        {
+          "speaker": "ramirez",
+          "target": "No, no. Esa no era mi intención.",
+          "pt": "No, no. That wasn’t what I intended."
+        },
+        {
+          "speaker": "parker",
+          "target": "Voy a suspender la firma hasta que usted aclare este punto.",
+          "pt": "I’m going to put the signing on hold until you clarify this point."
+        },
+        {
+          "speaker": "ramirez",
+          "target": "Tiene razón. Corrijamos la cláusula ahora mismo.",
+          "pt": "You’re right. Let’s fix the clause right now."
+        },
+        {
+          "speaker": "beatriz",
+          "target": "Puedo leer el cambio en voz alta para que los dos queden tranquilos.",
+          "pt": "I can read the change out loud so you’re both comfortable with it."
+        },
+        {
+          "speaker": "ramirez",
+          "target": "Sí, por favor. Que quede claro que es un aporte, no una deuda.",
+          "pt": "Yes, please. Let’s make it clear that it’s a contribution, not a debt."
+        },
+        {
+          "speaker": "parker",
+          "target": "Con ese cambio, podemos seguir.",
+          "pt": "With that change, we can continue."
+        }
+      ],
+      "question": {
+        "id": "s04",
+        "type": "choose",
+        "prompt": "What makes Parker agree to continue the negotiation?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ramírez offers to return the partners’ money that same day"
+          },
+          {
+            "id": "b",
+            "text": "Beatriz promises not to use any more idioms during the meeting"
+          },
+          {
+            "id": "c",
+            "text": "They correct the clause to make it clear that it’s a contribution"
+          }
+        ],
+        "answerId": "c",
+        "hint": "Reread what Ramírez asks to be made clear and Parker’s final response.",
+        "explain": "Ramírez asks, «Que quede claro que es un aporte, no una deuda»; after the change, Parker says, «Con ese cambio, podemos seguir»."
+      }
+    },
+    {
+      "id": "c05",
+      "lines": [
+        {
+          "speaker": "parker",
+          "target": "Beatriz, por favor, registre en el acta quién va a responder por la deuda si aparece otra.",
+          "pt": "Beatriz, please record in the minutes who will be responsible for the debt if another one comes up."
+        },
+        {
+          "speaker": "ramirez",
+          "target": "Yo. La responsabilidad es mía.",
+          "pt": "I will. I’m responsible."
+        },
+        {
+          "speaker": "beatriz",
+          "target": "Listo, lo dejo en el acta.",
+          "pt": "All right, I’ll record that in the minutes."
+        },
+        {
+          "speaker": "ramirez",
+          "target": "Y, la verdad, yo metí la pata con esa cláusula.",
+          "pt": "And to be honest, I dropped the ball on that clause."
+        },
+        {
+          "speaker": "beatriz",
+          "target": "¿Interpreto eso al pie de la letra, señor Ramírez?",
+          "pt": "Should I interpret that literally, Mr. Ramírez?"
+        },
+        {
+          "speaker": "ramirez",
+          "target": "No, por favor. Ahí sí puede elegir las palabras.",
+          "pt": "No, please. That’s when you can choose your words."
+        },
+        {
+          "speaker": "parker",
+          "target": "Sí, mejor elija las palabras. Ya tuvimos suficiente con la vaca.",
+          "pt": "Yes, better choose your words. We’ve had enough of the cow already."
+        }
+      ],
+      "question": {
+        "id": "s05",
+        "type": "listen",
+        "target": "Y, la verdad, yo metí la pata con esa cláusula.",
+        "prompt": "What does Ramírez admit in this statement?",
+        "options": [
+          {
+            "id": "a",
+            "text": "That he made a mistake with that clause"
+          },
+          {
+            "id": "b",
+            "text": "That he wants to switch interpreters at the next meeting"
+          },
+          {
+            "id": "c",
+            "text": "That the partners hid an accounting error"
+          }
+        ],
+        "answerId": "a",
+        "hint": "Think about the meaning of the expression Ramírez uses and the problem they just corrected.",
+        "explain": "By saying, «yo metí la pata con esa cláusula», Ramírez admits he made a mistake with the clause."
+      }
+    }
+  ]
+}

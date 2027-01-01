@@ -1,0 +1,316 @@
+{
+  "id": "pt-en-a2-u13-l04",
+  "unitId": "pt-en-a2-u13",
+  "order": 4,
+  "title": "Mission · Improvements for the neighborhood",
+  "goal": "Identify problems in the neighborhood, write a message with proposals, and confirm an action plan with your neighbor.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v801",
+      "target": "O lixo não foi recolhido",
+      "pt": "The trash wasn't picked up",
+      "example": "Faz três dias que o lixo não é recolhido.",
+      "examplePt": "The trash hasn't been picked up for three days."
+    },
+    {
+      "id": "pt-en-v802",
+      "target": "A calçada está quebrada",
+      "pt": "The sidewalk is damaged",
+      "example": "Cuidado: a calçada está quebrada na frente do prédio.",
+      "examplePt": "Careful: the sidewalk is damaged in front of the building."
+    },
+    {
+      "id": "pt-en-v804",
+      "target": "O poste está apagado",
+      "pt": "The lamppost is off",
+      "example": "À noite fica escuro porque o poste está apagado.",
+      "examplePt": "At night it stays dark because the lamppost is off."
+    },
+    {
+      "id": "pt-en-v807",
+      "target": "Por que você não fala com o síndico?",
+      "pt": "Why don't you talk to the building manager?",
+      "example": "Por que você não fala com o síndico sobre o barulho?",
+      "examplePt": "Why don't you talk to the building manager about the noise?"
+    },
+    {
+      "id": "pt-en-v808",
+      "target": "Que tal pedir mais lixeiras?",
+      "pt": "How about asking for more trash cans?",
+      "example": "Que tal pedir mais lixeiras para a praça?",
+      "examplePt": "How about asking for more trash cans for the plaza?"
+    },
+    {
+      "id": "pt-en-v809",
+      "target": "Dá para consertar a calçada?",
+      "pt": "Can the sidewalk be fixed?",
+      "example": "Dá para consertar a calçada este mês?",
+      "examplePt": "Can the sidewalk be fixed this month?"
+    },
+    {
+      "id": "pt-en-v810",
+      "target": "Seria bom melhorar a iluminação.",
+      "pt": "It would be good to improve the lighting.",
+      "example": "Seria bom melhorar a iluminação da rua.",
+      "examplePt": "It would be good to improve the street lighting."
+    },
+    {
+      "id": "pt-en-v816",
+      "target": "Sugiro que coloquem mais lixeiras.",
+      "pt": "I suggest you put out more trash cans.",
+      "example": "Sugiro que coloquem mais lixeiras na esquina.",
+      "examplePt": "I suggest you put out more trash cans on the corner."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Helena",
+          "target": "Paulo, boa noite! O lixo não é recolhido desde segunda-feira.",
+          "pt": "Paulo, good evening! They haven't picked up the trash since Monday."
+        },
+        {
+          "speaker": "Paulo",
+          "target": "Boa noite, Helena! Vi que a calçada também está quebrada. E o poste da esquina está apagado.",
+          "pt": "Good evening, Helena! I saw that the sidewalk is damaged too. And the streetlight on the corner is out."
+        },
+        {
+          "speaker": "Helena",
+          "target": "Pois é. O barulho do bar também não para. Você pode falar com a prefeitura?",
+          "pt": "That's right. The bar's noise doesn't stop either. Can you talk to city hall?"
+        },
+        {
+          "speaker": "Paulo",
+          "target": "Posso. Mas acho melhor nós escrevermos juntos. Por que você não escreve a mensagem e eu envio?",
+          "pt": "I can. But I think it's better if we write it together. Why don't you write the message and I'll send it?"
+        },
+        {
+          "speaker": "Helena",
+          "target": "Combinado. Eu sugiro que coloquem mais lixeiras e que consertem a calçada.",
+          "pt": "Agreed. I suggest they put in more trash cans and fix the sidewalk."
+        },
+        {
+          "speaker": "Paulo",
+          "target": "Ótimo. Seria bom melhorar a iluminação também. Eu envio hoje.",
+          "pt": "Excellent. It would be good to improve the lighting too. I'll send it today."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "O lixo não é recolhido desde segunda-feira e o poste da esquina está apagado.",
+      "prompt": "Which two problems are mentioned in the sentence?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The trash and the streetlight."
+        },
+        {
+          "id": "b",
+          "text": "The sidewalk and the noise."
+        },
+        {
+          "id": "c",
+          "text": "The pothole and the lighting."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen for what happened with the trash and what is out on the corner.",
+      "explain": "«O lixo não é recolhido» means they don't pick up the trash, and «o poste da esquina está apagado» means the streetlight on the corner is out. The sentence doesn't mention the sidewalk or the noise."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "In the building group chat, you want to politely suggest more trash cans on the corner. Which message is better?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mais lixeiras na esquina. Já!"
+        },
+        {
+          "id": "b",
+          "text": "Sugiro que coloquem mais lixeiras na esquina."
+        },
+        {
+          "id": "c",
+          "text": "O lixo não foi recolhido, então resolvam."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Look for a polite suggestion with the verb in the subjunctive.",
+      "explain": "«Sugiro que coloquem...» is a polite suggestion. The first is a blunt order, and the third doesn't propose an improvement."
+    },
+    {
+      "id": "s04",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "O lixo não foi recolhido",
+          "pt": "They didn't pick up the trash"
+        },
+        {
+          "target": "A calçada está quebrada",
+          "pt": "The sidewalk is damaged"
+        },
+        {
+          "target": "O poste está apagado",
+          "pt": "The streetlight is out"
+        },
+        {
+          "target": "Que tal pedir mais lixeiras?",
+          "pt": "How about asking for more trash cans?"
+        },
+        {
+          "target": "Dá para consertar a calçada?",
+          "pt": "Can the sidewalk be fixed?"
+        }
+      ],
+      "hint": "Match each problem or proposal with its meaning in English.",
+      "explain": "«O lixo não foi recolhido» means they didn't pick up the trash, and «dá para consertar a calçada?» means can the sidewalk be fixed? The other sentences talk about the streetlight or propose more trash cans."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "It would be good to improve the lighting and ask for more trash cans.",
+      "tokens": [
+        "melhorar",
+        "mais",
+        "Seria",
+        "a",
+        "e",
+        "bom",
+        "pedir",
+        "iluminação",
+        "lixeiras"
+      ],
+      "answers": [
+        [
+          "Seria",
+          "bom",
+          "melhorar",
+          "a",
+          "iluminação",
+          "e",
+          "pedir",
+          "mais",
+          "lixeiras"
+        ],
+        [
+          "Seria",
+          "bom",
+          "pedir",
+          "mais",
+          "lixeiras",
+          "e",
+          "melhorar",
+          "a",
+          "iluminação"
+        ]
+      ],
+      "hint": "Start with «Seria bom» and join the two improvements with «e».",
+      "explain": "«Seria bom melhorar a iluminação e pedir mais lixeiras» joins two improvements. The reverse order is also accepted: «Seria bom pedir mais lixeiras e melhorar a iluminação»."
+    },
+    {
+      "id": "s06",
+      "type": "type",
+      "pt": "Write in Portuguese: “Why don't you talk to the building manager?”",
+      "accepted": [
+        "Por que você não fala com o síndico?",
+        "Por que você não fala com o síndico do prédio?",
+        "Por que você não conversa com o síndico?",
+        "Por que não fala com o síndico?",
+        "Por que não fala com o síndico do prédio?",
+        "Por que não conversa com o síndico?",
+        "Por que você não conversa com o síndico do prédio?",
+        "Por que você não fala com o administrador do prédio?",
+        "Por que você não conversa com o administrador do prédio?",
+        "Por que não conversa com o síndico do prédio?",
+        "Por que não fala com o administrador do prédio?",
+        "Por que não conversa com o administrador do prédio?",
+        "Por que você não fala com o administrador do edifício?",
+        "Por que não fala com o administrador do edifício?",
+        "Por que você não conversa com o administrador do edifício?",
+        "Por que não conversa com o administrador do edifício?",
+        "Por que você não fala com o síndico do edifício?",
+        "Por que não fala com o síndico do edifício?",
+        "Por que você não conversa com o síndico do edifício?",
+        "Por que não conversa com o síndico do edifício?"
+      ],
+      "hint": "Use the structure «Por que você não» + verb in the present tense.",
+      "explain": "«Por que você não fala com o síndico?» is the natural way to make the suggestion. «Conversa com o síndico» is also natural."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "Dá para consertar a calçada?",
+      "pt": "Can the sidewalk be fixed?",
+      "note": "Review: «dá para + infinitivo» asks whether something is possible. «Consertar» means to fix, and «calçada» means sidewalk."
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "You want to ask them to fix the sidewalk and improve the lighting. Which sentence sums up your proposal with correct grammar?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sugiro que consertem a calçada e seria bom melhorar a iluminação."
+        },
+        {
+          "id": "b",
+          "text": "Sugiro que consertar a calçada e melhorar a iluminação."
+        },
+        {
+          "id": "c",
+          "text": "Sugiro que consertem a calçada e melhorar a iluminação."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Pay attention to the verb form after «sugiro que» and the structure of «seria bom».",
+      "explain": "After «sugiro que» we use the subjunctive: «consertem». With «seria bom» + verb, we use the infinitive: «melhorar». Only the first option combines both structures correctly."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Por que você não fala com o síndico? Ele pode enviar a reclamação hoje.",
+      "prompt": "What is the speaker suggesting to the other person?",
+      "options": [
+        {
+          "id": "a",
+          "text": "That they call city hall."
+        },
+        {
+          "id": "b",
+          "text": "That they talk to the building manager."
+        },
+        {
+          "id": "c",
+          "text": "That they write an email to the bar."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Listen to the person mentioned after «fala com».",
+      "explain": "«Fala com o síndico» means talk to the building manager. The «ele» in the next sentence is the manager, who can send the complaint today."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Review: complaining, suggesting, and asking",
+      "body": "To present a problem: «faz três dias que o lixo não é recolhido». To suggest: «que tal pedir...», «sugiro que coloquem...», «seria bom melhorar...». To ask politely: «vocês poderiam resolver isso?». «Síndico» means building manager."
+    },
+    {
+      "id": "s11",
+      "type": "speak",
+      "target": "Boa noite! O lixo não é recolhido desde segunda-feira e o poste está apagado. Sugiro que coloquem mais lixeiras e seria bom melhorar a iluminação.",
+      "pt": "Good evening! They haven't picked up the trash since Monday, and the streetlight is out. I suggest they put in more trash cans, and it would be good to improve the lighting.",
+      "hint": "Make the final “o” in «lixo» and «apagado» sound like “oo.” The x in «lixo» sounds like English “sh” in “sheep.”",
+      "explain": "The final “o” in «lixo» and «apagado» sounds like “oo.” In «lixo», the x sounds like English “sh” in “sheep»."
+    }
+  ]
+}

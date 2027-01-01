@@ -1,0 +1,182 @@
+{
+  "id": "es-en-pre-a1-u01-l01",
+  "unitId": "es-en-pre-a1-u01",
+  "order": 1,
+  "title": "In the elevator",
+  "goal": "Greet a neighbor and ask how she is.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-en-v001",
+      "target": "Buenos días",
+      "pt": "Good morning",
+      "example": "Buenos días, Luz.",
+      "examplePt": "Good morning, Luz."
+    },
+    {
+      "id": "es-en-v002",
+      "target": "Hola",
+      "pt": "Hi",
+      "example": "¡Hola, Juan!",
+      "examplePt": "Hi, Juan!"
+    },
+    {
+      "id": "es-en-v003",
+      "target": "¿Cómo está usted?",
+      "pt": "How are you? (formal)",
+      "example": "Ana, ¿cómo está usted?",
+      "examplePt": "Ana, how are you? (formal)"
+    },
+    {
+      "id": "es-en-v004",
+      "target": "¿Cómo estás?",
+      "pt": "How are you?",
+      "example": "¿Y cómo estás tú?",
+      "examplePt": "And you, how are you?"
+    },
+    {
+      "id": "es-en-v005",
+      "target": "Muy bien",
+      "pt": "Very well",
+      "example": "Muy bien, gracias.",
+      "examplePt": "Very well, thank you."
+    },
+    {
+      "id": "es-en-v006",
+      "target": "Gracias",
+      "pt": "Thank you",
+      "example": "Gracias, Luis.",
+      "examplePt": "Thank you, Luis."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Buenos días",
+      "pt": "Good morning"
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Hola",
+      "pt": "Hi"
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "¿Cómo está usted?",
+      "pt": "How are you? (formal)"
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "¿Cómo estás?",
+      "pt": "How are you?"
+    },
+    {
+      "id": "s05",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Two ways to say “you”",
+      "body": "In Colombia, the choice depends on the region and your relationship. Usted can show respect or closeness. With tú, listen for the s in estás. With usted, say está."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Muy bien",
+      "pt": "Very well"
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "Gracias",
+      "pt": "Thank you"
+    },
+    {
+      "id": "s08",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Luz",
+          "target": "Buenos días. ¿Cómo está usted?",
+          "pt": "Good morning. How are you? (formal)"
+        },
+        {
+          "speaker": "Luis",
+          "target": "Muy bien, gracias. ¿Y usted?",
+          "pt": "Very well, thank you. And you? (formal)"
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "¿Cómo está usted?",
+      "prompt": "Which form of address did you hear?",
+      "options": [
+        {
+          "id": "a",
+          "text": "tú"
+        },
+        {
+          "id": "b",
+          "text": "usted"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Notice the verb. Does it end in s?",
+      "explain": "Está goes with usted."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "Good morning",
+      "tokens": [
+        "días",
+        "Buenos"
+      ],
+      "answers": [
+        [
+          "Buenos",
+          "días"
+        ]
+      ],
+      "hint": "This is the greeting used in the morning.",
+      "explain": "In Spanish, both words are plural."
+    },
+    {
+      "id": "s11",
+      "type": "speak",
+      "target": "Hola, ¿cómo estás?",
+      "pt": "Hi, how are you?",
+      "hint": "Make the s at the end of estás clear.",
+      "explain": "The form estás already indicates tú. In a greeting, it’s common to leave out the pronoun."
+    },
+    {
+      "id": "s12",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Buenos días",
+          "pt": "Good morning"
+        },
+        {
+          "target": "Hola",
+          "pt": "Hi"
+        },
+        {
+          "target": "Muy bien",
+          "pt": "Very well"
+        },
+        {
+          "target": "Gracias",
+          "pt": "Thank you"
+        }
+      ],
+      "hint": "Separate the greetings from the reply and the thank-you.",
+      "explain": "Buenos días refers to the morning. Hola works at any time."
+    }
+  ]
+}

@@ -1,0 +1,520 @@
+{
+  "id": "pt-en-a2-u07-l03",
+  "unitId": "pt-en-a2-u07",
+  "order": 3,
+  "title": "Negotiating with a coworker",
+  "goal": "Ask to leave earlier, propose a shift swap with a coworker, and confirm the deadline for letting them know.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v749",
+      "target": "Sair mais cedo",
+      "pt": "Leave earlier",
+      "example": "Preciso sair mais cedo hoje, às quatro.",
+      "examplePt": "I need to leave earlier today, at four."
+    },
+    {
+      "id": "pt-en-v750",
+      "target": "Trocar o turno comigo",
+      "pt": "Swap shifts with me",
+      "example": "Você pode trocar o turno comigo na quinta?",
+      "examplePt": "Can you swap shifts with me on Thursday?"
+    },
+    {
+      "id": "pt-en-v751",
+      "target": "Fico no seu lugar",
+      "pt": "I'll cover for you, I'll take your place",
+      "example": "Se você precisar, eu fico no seu lugar na sexta.",
+      "examplePt": "If you need it, I'll cover for you on Friday."
+    },
+    {
+      "id": "pt-en-v752",
+      "target": "Me avisa até quarta",
+      "pt": "Let me know by Wednesday at the latest",
+      "example": "Me avisa até quarta se você puder me cobrir.",
+      "examplePt": "Let me know by Wednesday at the latest if you can cover for me."
+    },
+    {
+      "id": "pt-en-v753",
+      "target": "A troca de turno",
+      "pt": "The shift swap",
+      "example": "A troca de turno precisa ser aprovada pelo gerente.",
+      "examplePt": "The shift swap needs to be approved by the manager."
+    },
+    {
+      "id": "pt-en-v754",
+      "target": "O intervalo",
+      "pt": "The break",
+      "example": "Meu intervalo é de uma hora.",
+      "examplePt": "My break is one hour."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Sair mais cedo",
+      "pt": "Leave earlier",
+      "note": "«Sair mais cedo» means to leave earlier; the opposite is «sair mais tarde». «Mais cedo» means earlier."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Trocar o turno comigo",
+      "pt": "Swap shifts with me",
+      "note": "«Trocar o turno comigo» means to swap shifts with me, between coworkers: «você troca o turno comigo». To substitute one food for another, use «trocar X por Y»."
+    },
+    {
+      "id": "s03",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Diego",
+          "target": "Bianca, você pode me fazer um favor? Na quinta-feira eu preciso sair mais cedo, às quatro, para uma consulta.",
+          "pt": "Bianca, can you do me a favor? On Thursday I need to leave earlier, at four, for a medical appointment."
+        },
+        {
+          "speaker": "Bianca",
+          "target": "Quinta eu trabalho das dez às seis. Como você sai às quatro, eu fico no seu lugar até as seis?",
+          "pt": "On Thursday I work from ten to six. Since you leave at four, should I cover for you until six?"
+        },
+        {
+          "speaker": "Diego",
+          "target": "Isso! E na sexta eu fico no seu lugar até mais tarde, para você sair mais cedo. Ou seja, a gente troca o turno.",
+          "pt": "Right! And on Friday I'll cover for you until later, so you can leave earlier. In other words, we're swapping shifts."
+        },
+        {
+          "speaker": "Bianca",
+          "target": "Então você troca o turno comigo na sexta? Pode ser! Mas a troca de turno precisa ser aprovada pelo Sérgio. Você já falou com ele?",
+          "pt": "So you swap shifts with me on Friday? It could work! But the shift swap needs to be approved by Sérgio. Have you already talked to him?"
+        },
+        {
+          "speaker": "Diego",
+          "target": "Ainda não. Vou falar com ele hoje à tarde.",
+          "pt": "Not yet. I'm going to talk to him this afternoon."
+        },
+        {
+          "speaker": "Bianca",
+          "target": "Então me avisa até quarta, por favor. E lembra que o intervalo é só depois das três.",
+          "pt": "Then please let me know by Wednesday at the latest. And remember that the break is only after three."
+        },
+        {
+          "speaker": "Diego",
+          "target": "Pode deixar. Obrigado!",
+          "pt": "Of course! Thanks!"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "type": "listen",
+      "target": "Quinta eu trabalho das dez às seis. Como você sai às quatro, eu fico no seu lugar até as seis. Mas me avisa até quarta.",
+      "prompt": "What does Bianca propose to Diego?",
+      "options": [
+        {
+          "id": "a",
+          "text": "That he leave at four and she cover for him until six, but that he let her know by Wednesday at the latest."
+        },
+        {
+          "id": "b",
+          "text": "That he work until six and she leave at four."
+        },
+        {
+          "id": "c",
+          "text": "That they change the appointment location on Wednesday."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen for the time Diego leaves and how long Bianca covers for him.",
+      "explain": "Bianca covers for Diego from four to six and asks him to let her know by Wednesday at the latest. Common mistake: confusing «quarta» (Wednesday) with «quinta» (Thursday)."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Fico no seu lugar",
+      "pt": "I'll cover for you, I'll take your place",
+      "note": "«Fico no seu lugar» means I'll cover for you or I'll take your place; «no seu lugar» means in your place. You can also say «fico no lugar dela»."
+    },
+    {
+      "id": "s06",
+      "type": "choose",
+      "prompt": "Your coworker needs to leave earlier on Thursday. Which sentence naturally offers to cover for her?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Na quinta eu saio mais cedo também."
+        },
+        {
+          "id": "b",
+          "text": "Me avisa até quarta."
+        },
+        {
+          "id": "c",
+          "text": "Na quinta eu fico no seu lugar até o fim do seu turno."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Look for the offer to cover for the other person.",
+      "explain": "Option a says you also leave early. Option b asks them to let you know. «Eu fico no seu lugar» is also valid if the day and time are already clear."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "Me avisa até quarta",
+      "pt": "Let me know by Wednesday at the latest",
+      "note": "«Me avisa» is an informal way to ask someone to let you know. «Me avisa até quarta» means let me know by Wednesday at the latest. In English you can also say \"you have until Wednesday to let me know.\" «Quarta» is Wednesday and «quinta» is Thursday."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "A troca de turno",
+      "pt": "The shift swap",
+      "note": "«A troca de turno» is the shift swap; it's feminine: «a troca». «Trocar» means to change or exchange."
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "O intervalo",
+      "pt": "The break",
+      "note": "«O intervalo» is the break or pause during the shift; at a job, it's usually the meal break."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "Can you swap shifts with me on Thursday? I need to leave earlier.",
+      "tokens": [
+        "quinta-feira",
+        "Preciso",
+        "pode",
+        "Pode",
+        "o",
+        "mais",
+        "comigo",
+        "sair",
+        "trocar",
+        "Você",
+        "quinta",
+        "turno",
+        "na",
+        "cedo"
+      ],
+      "answers": [
+        [
+          "Você",
+          "pode",
+          "trocar",
+          "o",
+          "turno",
+          "comigo",
+          "na",
+          "quinta",
+          "Preciso",
+          "sair",
+          "mais",
+          "cedo"
+        ],
+        [
+          "Pode",
+          "trocar",
+          "o",
+          "turno",
+          "comigo",
+          "na",
+          "quinta",
+          "Preciso",
+          "sair",
+          "mais",
+          "cedo"
+        ],
+        [
+          "Você",
+          "pode",
+          "trocar",
+          "o",
+          "turno",
+          "comigo",
+          "na",
+          "quinta-feira",
+          "Preciso",
+          "sair",
+          "mais",
+          "cedo"
+        ],
+        [
+          "Pode",
+          "trocar",
+          "o",
+          "turno",
+          "comigo",
+          "na",
+          "quinta-feira",
+          "Preciso",
+          "sair",
+          "mais",
+          "cedo"
+        ],
+        [
+          "Você",
+          "pode",
+          "trocar",
+          "turno",
+          "comigo",
+          "na",
+          "quinta",
+          "Preciso",
+          "sair",
+          "mais",
+          "cedo"
+        ],
+        [
+          "Você",
+          "pode",
+          "trocar",
+          "turno",
+          "comigo",
+          "na",
+          "quinta-feira",
+          "Preciso",
+          "sair",
+          "mais",
+          "cedo"
+        ],
+        [
+          "Pode",
+          "trocar",
+          "turno",
+          "comigo",
+          "na",
+          "quinta",
+          "Preciso",
+          "sair",
+          "mais",
+          "cedo"
+        ],
+        [
+          "Pode",
+          "trocar",
+          "turno",
+          "comigo",
+          "na",
+          "quinta-feira",
+          "Preciso",
+          "sair",
+          "mais",
+          "cedo"
+        ],
+        [
+          "Você",
+          "pode",
+          "trocar",
+          "o",
+          "turno",
+          "comigo",
+          "quinta",
+          "Preciso",
+          "sair",
+          "mais",
+          "cedo"
+        ],
+        [
+          "Você",
+          "pode",
+          "trocar",
+          "o",
+          "turno",
+          "comigo",
+          "quinta-feira",
+          "Preciso",
+          "sair",
+          "mais",
+          "cedo"
+        ],
+        [
+          "Pode",
+          "trocar",
+          "o",
+          "turno",
+          "comigo",
+          "quinta",
+          "Preciso",
+          "sair",
+          "mais",
+          "cedo"
+        ],
+        [
+          "Pode",
+          "trocar",
+          "o",
+          "turno",
+          "comigo",
+          "quinta-feira",
+          "Preciso",
+          "sair",
+          "mais",
+          "cedo"
+        ],
+        [
+          "Você",
+          "pode",
+          "trocar",
+          "turno",
+          "comigo",
+          "quinta",
+          "Preciso",
+          "sair",
+          "mais",
+          "cedo"
+        ],
+        [
+          "Você",
+          "pode",
+          "trocar",
+          "turno",
+          "comigo",
+          "quinta-feira",
+          "Preciso",
+          "sair",
+          "mais",
+          "cedo"
+        ],
+        [
+          "Pode",
+          "trocar",
+          "turno",
+          "comigo",
+          "quinta",
+          "Preciso",
+          "sair",
+          "mais",
+          "cedo"
+        ],
+        [
+          "Pode",
+          "trocar",
+          "turno",
+          "comigo",
+          "quinta-feira",
+          "Preciso",
+          "sair",
+          "mais",
+          "cedo"
+        ]
+      ],
+      "hint": "Start with «você pode» or «pode» and use «trocar o turno comigo».",
+      "explain": "«Você pode trocar o turno comigo na quinta? Preciso sair mais cedo» is the natural form; «pode» and «quinta-feira» are also natural. Common mistake: saying «trocar o turno para mim»; the correct form is «comigo»."
+    },
+    {
+      "id": "s11",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Sair mais cedo",
+          "pt": "Leave earlier"
+        },
+        {
+          "target": "Trocar o turno comigo",
+          "pt": "Swap shifts with me"
+        },
+        {
+          "target": "Fico no seu lugar",
+          "pt": "I'll cover for you, I'll take your place"
+        },
+        {
+          "target": "Me avisa até quarta",
+          "pt": "Let me know by Wednesday at the latest"
+        },
+        {
+          "target": "A troca de turno",
+          "pt": "The shift swap"
+        }
+      ],
+      "hint": "Match each expression with its meaning in English.",
+      "explain": "«Sair mais cedo» means to leave earlier; «fico no seu lugar» means I'll cover for you or I'll take your place; and «a troca de turno» is the shift swap."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Write in Portuguese: «I'll cover for you on Thursday, but let me know by Wednesday at the latest.»",
+      "accepted": [
+        "Fico no seu lugar na quinta, mas me avisa até quarta.",
+        "Fico no seu lugar na quinta, mas me avisa até quarta-feira.",
+        "Fico no seu lugar na quinta, mas você me avisa até quarta.",
+        "Fico no seu lugar na quinta, mas você me avisa até quarta-feira.",
+        "Fico no seu lugar na quinta-feira, mas me avisa até quarta.",
+        "Fico no seu lugar na quinta-feira, mas me avisa até quarta-feira.",
+        "Fico no seu lugar na quinta-feira, mas você me avisa até quarta.",
+        "Fico no seu lugar na quinta-feira, mas você me avisa até quarta-feira.",
+        "Eu fico no seu lugar na quinta, mas me avisa até quarta.",
+        "Eu fico no seu lugar na quinta, mas me avisa até quarta-feira.",
+        "Eu fico no seu lugar na quinta, mas você me avisa até quarta.",
+        "Eu fico no seu lugar na quinta, mas você me avisa até quarta-feira.",
+        "Eu fico no seu lugar na quinta-feira, mas me avisa até quarta.",
+        "Eu fico no seu lugar na quinta-feira, mas me avisa até quarta-feira.",
+        "Eu fico no seu lugar na quinta-feira, mas você me avisa até quarta.",
+        "Eu fico no seu lugar na quinta-feira, mas você me avisa até quarta-feira.",
+        "Te cubro na quinta, mas me avisa até quarta.",
+        "Te cubro na quinta, mas me avisa até quarta-feira.",
+        "Te cubro na quinta, mas você me avisa até quarta.",
+        "Te cubro na quinta, mas você me avisa até quarta-feira.",
+        "Te cubro na quinta-feira, mas me avisa até quarta.",
+        "Te cubro na quinta-feira, mas me avisa até quarta-feira.",
+        "Te cubro na quinta-feira, mas você me avisa até quarta.",
+        "Te cubro na quinta-feira, mas você me avisa até quarta-feira.",
+        "Eu te cubro na quinta, mas me avisa até quarta.",
+        "Eu te cubro na quinta, mas me avisa até quarta-feira.",
+        "Eu te cubro na quinta, mas você me avisa até quarta.",
+        "Eu te cubro na quinta, mas você me avisa até quarta-feira.",
+        "Eu te cubro na quinta-feira, mas me avisa até quarta.",
+        "Eu te cubro na quinta-feira, mas me avisa até quarta-feira.",
+        "Eu te cubro na quinta-feira, mas você me avisa até quarta.",
+        "Eu te cubro na quinta-feira, mas você me avisa até quarta-feira.",
+        "Fico no seu lugar na quinta, mas me avise até quarta.",
+        "Fico no seu lugar na quinta, mas me avise até quarta-feira.",
+        "Fico no seu lugar na quinta-feira, mas me avise até quarta.",
+        "Fico no seu lugar na quinta-feira, mas me avise até quarta-feira.",
+        "Eu fico no seu lugar na quinta, mas me avise até quarta.",
+        "Eu fico no seu lugar na quinta, mas me avise até quarta-feira.",
+        "Eu fico no seu lugar na quinta-feira, mas me avise até quarta.",
+        "Eu fico no seu lugar na quinta-feira, mas me avise até quarta-feira.",
+        "Te cubro na quinta, mas me avise até quarta.",
+        "Te cubro na quinta, mas me avise até quarta-feira.",
+        "Te cubro na quinta-feira, mas me avise até quarta.",
+        "Te cubro na quinta-feira, mas me avise até quarta-feira.",
+        "Eu te cubro na quinta, mas me avise até quarta.",
+        "Eu te cubro na quinta, mas me avise até quarta-feira.",
+        "Eu te cubro na quinta-feira, mas me avise até quarta.",
+        "Eu te cubro na quinta-feira, mas me avise até quarta-feira.",
+        "Na quinta eu te cubro, mas me avisa até quarta.",
+        "Na quinta eu te cubro, mas me avisa até quarta-feira.",
+        "Na quinta eu fico no seu lugar, mas me avisa até quarta.",
+        "Na quinta eu fico no seu lugar, mas me avisa até quarta-feira.",
+        "Na quinta-feira eu te cubro, mas me avisa até quarta.",
+        "Na quinta-feira eu te cubro, mas me avisa até quarta-feira.",
+        "Na quinta-feira eu fico no seu lugar, mas me avisa até quarta.",
+        "Na quinta-feira eu fico no seu lugar, mas me avisa até quarta-feira.",
+        "Na quinta te cubro, mas me avisa até quarta.",
+        "Na quinta te cubro, mas me avisa até quarta-feira.",
+        "Na quinta fico no seu lugar, mas me avisa até quarta.",
+        "Na quinta fico no seu lugar, mas me avisa até quarta-feira."
+      ],
+      "hint": "Say you'll cover for your coworker and ask them to let you know using «até» + day.",
+      "explain": "«Fico no seu lugar na quinta, mas me avisa até quarta» is the natural form; «te cubro» is also very natural in Brazil. Remember that the deadline in Portuguese uses «até»: «até quarta» means by Wednesday at the latest."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Bianca, você pode trocar o turno comigo na quinta? Preciso sair mais cedo, às quatro, e fico no seu lugar na sexta.",
+      "pt": "Bianca, can you swap shifts with me on Thursday? I need to leave earlier, at four, and I'll cover for you on Friday.",
+      "hint": "In «quinta», the u is silent. In «quatro», it is pronounced like the w in «water».",
+      "explain": "In «quinta», the u is silent. In «quatro», it is pronounced like the w in «water»."
+    },
+    {
+      "id": "s14",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Asking for a shift swap",
+      "body": "To ask: «você pode trocar o turno comigo?», «preciso sair mais cedo». To offer: «fico no seu lugar». To close: «me avisa até quarta». «A troca de turno» needs to be approved; «o intervalo» is the break. Note: «quarta» is Wednesday and «quinta» is Thursday."
+    }
+  ]
+}

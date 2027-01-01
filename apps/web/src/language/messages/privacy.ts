@@ -91,4 +91,51 @@ const es: typeof pt = {
   desconectando: 'Desconectando…',
   naoDeuParaDesconectar: 'No se pudo desconectar ahora.',
 };
-export const copy = () => (uiLocale() === 'es-CO' ? es : pt);
+export const en: typeof pt = {
+  privacidade: 'Privacy',
+  privacidadeResumo: 'What is stored and what you agree to',
+  oQueFicaGuardado: 'What is stored',
+  guardadoAparelho:
+    "A random code identifies this browser. We don't use device fingerprinting or advertising IDs.",
+  guardadoProgresso:
+    'Lessons, answers, reviews, stories, goals, and your Flui are stored on the server so you can pick up where you left off.',
+  guardadoSemConta:
+    'Without an account, progress is linked only to this browser and is deleted after 180 days of no use. With an account, we also store your email.',
+  comunidade: 'Community',
+  comunidadeMostra:
+    "If you agree to appear on the leaderboard and in questions, others see your Flui's name, public ID FL-XXXXXX, the country you choose, and your badges. Your email, real name, and internal ID never appear.",
+  comunidadeGuarda:
+    'The community stores the questions and answers you post with your account. When you turn off participation, you leave the leaderboard right away and what you already posted appears without an author. You can turn it on or off anytime in Profile.',
+  suasEscolhas: 'Your choices',
+  voceDecide: 'You decide',
+  tudoFunciona:
+    'Everything keeps working without agreeing to anything. You can change this later in Profile.',
+  estatistica: 'Usage analytics',
+  estatisticaTexto:
+    'Counts days of use, courses, and lessons completed on this browser to improve Fluengo.',
+  publicidade: 'Personalized advertising',
+  publicidadeTexto:
+    'There are no ads today. If there are someday, they may use data from this browser to choose what to show.',
+  salvarEscolhas: 'Save choices',
+  continuarSemAceitar: 'Continue without agreeing',
+  salvando: 'Saving…',
+  escolhasSalvas: 'Choices saved.',
+  naoDeuParaSalvar: "Couldn't save right now.",
+  naoDeuParaCarregar: "Couldn't load.",
+  tentarDeNovo: 'Try again',
+  carregando: 'Loading…',
+  aparelhos: 'Devices',
+  aparelhosResumo: 'Where your account is signed in',
+  navegador: 'Browser',
+  celularAndroid: 'Android phone',
+  esteAparelho: 'This device',
+  vistoEm: (date: string) => `Last used on ${date}`,
+  desconectar: 'Sign out',
+  confirmar: 'Confirm',
+  cancelar: 'Cancel',
+  desconectarOutro: 'The account will be signed out on that device.',
+  desconectarEste: "You'll be signed out of your account in this browser.",
+  desconectando: 'Signing out…',
+  naoDeuParaDesconectar: "Couldn't sign out right now.",
+};
+export const copy = () => (uiLocale() === 'en-US' ? en : uiLocale() === 'es-CO' ? es : pt);

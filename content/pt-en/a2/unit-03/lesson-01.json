@@ -1,0 +1,247 @@
+{
+  "id": "pt-en-a2-u03-l01",
+  "unitId": "pt-en-a2-u03",
+  "order": 1,
+  "title": "I Missed My Connection",
+  "goal": "Understand an airport announcement, identify the next flight, and understand the alternative you're offered.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v341",
+      "target": "Perdi a conexão",
+      "pt": "I missed my connection",
+      "example": "Perdi a conexão porque o primeiro voo atrasou.",
+      "examplePt": "I missed my connection because the first flight was delayed."
+    },
+    {
+      "id": "pt-en-v342",
+      "target": "Pegar a conexão",
+      "pt": "Catch the connection",
+      "example": "Preciso pegar a conexão para Recife.",
+      "examplePt": "I need to catch the connection to Recife."
+    },
+    {
+      "id": "pt-en-v343",
+      "target": "O próximo voo",
+      "pt": "The next flight",
+      "example": "Qual é o próximo voo para Recife?",
+      "examplePt": "What is the next flight to Recife?"
+    },
+    {
+      "id": "pt-en-v344",
+      "target": "Daqui a duas horas",
+      "pt": "In two hours",
+      "example": "O próximo voo sai daqui a duas horas.",
+      "examplePt": "The next flight leaves in two hours."
+    },
+    {
+      "id": "pt-en-v345",
+      "target": "A escala",
+      "pt": "The stopover",
+      "example": "A escala é em Brasília.",
+      "examplePt": "The stopover is in Brasília."
+    },
+    {
+      "id": "pt-en-v346",
+      "target": "O portão de embarque",
+      "pt": "The boarding gate",
+      "example": "A conexão sai do portão de embarque 24.",
+      "examplePt": "The connecting flight leaves from boarding gate 24."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Perdi a conexão",
+      "pt": "I missed the connection",
+      "note": "«Perder a conexão» means to miss the connecting flight. «Conexão» means connection and ends in the nasal diphthong «ão»."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Pegar a conexão",
+      "pt": "Catch the connection",
+      "note": "«Pegar» here means to take the connecting flight: «pegar a conexão em Brasília». It's also used for transportation: «pegar o ônibus», «pegar um táxi»."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "O próximo voo",
+      "pt": "The next flight",
+      "note": "«Próximo» means next; «o próximo voo» means the next flight. It's used for the next flight or the next available departure."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "Daqui a duas horas",
+      "pt": "In two hours",
+      "note": "«Daqui a» indicates the time remaining from now: «daqui a duas horas» means in two hours. For longer periods it works the same way: «daqui a dois dias»."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "A escala",
+      "pt": "The stopover",
+      "note": "«Escala» is an intermediate stop on a flight where you don't have to change planes: «fazer escala em Brasília». Don't confuse it with «conexão», which is the connecting flight you take."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "O portão de embarque",
+      "pt": "The boarding gate",
+      "note": "«Portão de embarque» is the boarding gate; «embarque» means boarding. At the airport you'll see «portão» on signs and screens."
+    },
+    {
+      "id": "s07",
+      "type": "listen",
+      "target": "O próximo voo para Recife sai daqui a duas horas, às dezesseis e trinta, com uma escala em Brasília.",
+      "prompt": "What information does the agent give about the next flight?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It leaves in two hours, at 4:30, with a stopover in Brasília."
+        },
+        {
+          "id": "b",
+          "text": "It leaves in two hours, at 6:30, with a stopover in Recife."
+        },
+        {
+          "id": "c",
+          "text": "It leaves in ten and a half hours, nonstop to Brasília."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen for the time that follows «às» and the city that comes after «escala em».",
+      "explain": "«Daqui a duas horas» means in two hours, and «às dezesseis e trinta» means 4:30 in the afternoon. The stopover is in Brasília, not Recife."
+    },
+    {
+      "id": "s08",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Mateo",
+          "target": "Boa tarde! Perdi a conexão para Recife porque o voo de Bogotá atrasou. O que eu faço?",
+          "pt": "Good afternoon! I missed my connection to Recife because the flight from Bogotá was delayed. What do I do?"
+        },
+        {
+          "speaker": "Bianca",
+          "target": "Calma! Qual era o seu voo?",
+          "pt": "Don't worry! What was your flight?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Era o voo das quatorze e dez para Recife.",
+          "pt": "It was the 2:10 flight to Recife."
+        },
+        {
+          "speaker": "Bianca",
+          "target": "Já consegui ver aqui. O próximo voo para Recife sai daqui a duas horas, às dezesseis e trinta, com uma escala em Brasília. Ou tem outro às dezenove, direto.",
+          "pt": "I've checked. The next flight to Recife leaves in two hours, at 4:30, with a stopover in Brasília. Or there's another at 7 p.m., nonstop."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "O direto chega mais cedo ou mais tarde?",
+          "pt": "Does the nonstop arrive earlier or later?"
+        },
+        {
+          "speaker": "Bianca",
+          "target": "O com escala chega às dezenove e cinquenta em Recife. O direto chega às vinte e três e dez.",
+          "pt": "The one with the stopover arrives in Recife at 7:50 p.m. The nonstop arrives at 11:10 p.m."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Então prefiro o com escala, se chega mais cedo. Pode remarcar para as dezesseis e trinta?",
+          "pt": "Then I prefer the one with the stopover, if it arrives earlier. Can you reschedule me for 4:30?"
+        },
+        {
+          "speaker": "Bianca",
+          "target": "Pode ser. Vou remarcar o voo. O portão de embarque é o 24 e a escala é em Brasília, com uma hora de espera.",
+          "pt": "Sure. I'll reschedule the flight. The boarding gate is 24, and the stopover is in Brasília, with a one-hour wait."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Perfeito, obrigado!",
+          "pt": "Perfect, thanks!"
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "Mateo prefers the flight with the stopover. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Because it's cheaper."
+        },
+        {
+          "id": "b",
+          "text": "Because it arrives in Recife earlier than the nonstop flight."
+        },
+        {
+          "id": "c",
+          "text": "Because it leaves Brasília earlier."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Compare the arrival times Bianca gives for the two flights.",
+      "explain": "The flight with the stopover arrives at 7:50 p.m., earlier than the nonstop, which arrives at 11:10 p.m. That's why Mateo prefers it."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "I missed my connection because the first flight was delayed.",
+      "tokens": [
+        "a",
+        "Perdi",
+        "primeiro",
+        "porque",
+        "conexão",
+        "atrasou",
+        "voo",
+        "o"
+      ],
+      "answers": [
+        [
+          "Perdi",
+          "a",
+          "conexão",
+          "porque",
+          "o",
+          "primeiro",
+          "voo",
+          "atrasou"
+        ]
+      ],
+      "hint": "Start with the event that happened and use the cause connector.",
+      "explain": "«Perdi a conexão» means I missed the connection, and «o primeiro voo atrasou» means the first flight was delayed. In Portuguese, «atrasar» doesn't need a pronoun."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "Write in Portuguese: «What is the next flight to Recife?»",
+      "accepted": [
+        "Qual é o próximo voo para Recife?",
+        "Qual é o próximo voo pra Recife?",
+        "Qual o próximo voo para Recife?",
+        "Qual o próximo voo pra Recife?",
+        "Qual é o próximo voo para o Recife?",
+        "Qual é o próximo voo pro Recife?",
+        "Qual o próximo voo para o Recife?",
+        "Qual o próximo voo pro Recife?"
+      ],
+      "hint": "Use the question word «qual» with the verb «ser» and the expression from the lesson for the next flight.",
+      "explain": "In Brazil people say «qual é o próximo voo...?» or, more colloquially, «qual o próximo voo...?». «pra» is the spoken form of «para», and «pro» is «para o». Before «Recife», the article is also used."
+    },
+    {
+      "id": "s12",
+      "type": "speak",
+      "target": "Perdi a conexão para Recife. Qual é o próximo voo? Pode remarcar para as dezesseis e trinta?",
+      "pt": "I missed the connection to Recife. What's the next flight? Can you reschedule me for 4:30?",
+      "hint": "Mark the nasal sound in «conexão» and «trinta», and pause briefly between the three sentences.",
+      "explain": "«Perdi a conexão» explains the problem, «qual é o próximo voo?» asks for an alternative, and «pode remarcar» requests the change."
+    }
+  ]
+}

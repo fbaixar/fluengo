@@ -1,0 +1,236 @@
+{
+  "id": "pt-en-a1-u01-l03",
+  "unitId": "pt-en-a1-u01",
+  "order": 3,
+  "title": "Where is the key?",
+  "goal": "Show your home and the objects in each space.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v107",
+      "target": "A sala",
+      "pt": "The living room",
+      "example": "A sala fica perto da cozinha.",
+      "examplePt": "The living room is near the kitchen."
+    },
+    {
+      "id": "pt-en-v108",
+      "target": "A cozinha",
+      "pt": "The kitchen",
+      "example": "A cozinha fica perto da sala.",
+      "examplePt": "The kitchen is near the living room."
+    },
+    {
+      "id": "pt-en-v109",
+      "target": "O quarto",
+      "pt": "The bedroom",
+      "example": "O quarto fica perto do banheiro.",
+      "examplePt": "The bedroom is near the bathroom."
+    },
+    {
+      "id": "pt-en-v110",
+      "target": "O banheiro",
+      "pt": "The bathroom",
+      "example": "O banheiro fica perto do quarto.",
+      "examplePt": "The bathroom is near the bedroom."
+    },
+    {
+      "id": "pt-en-v111",
+      "target": "O copo",
+      "pt": "The glass",
+      "example": "O copo está na mesa.",
+      "examplePt": "The glass is on the table."
+    },
+    {
+      "id": "pt-en-v112",
+      "target": "O vaso de flores",
+      "pt": "The vase",
+      "example": "O vaso de flores está na sala.",
+      "examplePt": "The vase is in the living room."
+    },
+    {
+      "id": "pt-en-v113",
+      "target": "A chave",
+      "pt": "The key",
+      "example": "A chave está na mesa.",
+      "examplePt": "The key is on the table."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "A sala",
+      "pt": "The living room"
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "A cozinha",
+      "pt": "The kitchen"
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "O quarto",
+      "pt": "The bedroom"
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "What is the correct article for «sala»?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a"
+        },
+        {
+          "id": "b",
+          "text": "o"
+        },
+        {
+          "id": "c",
+          "text": "as"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Pay attention to the gender and number of the word.",
+      "explain": "«Sala» is feminine singular: a sala."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "O banheiro",
+      "pt": "The bathroom"
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "O copo",
+      "pt": "The glass"
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "falso-cognato",
+      "title": "Copo, vaso, banheiro and chave",
+      "body": "«Copo» is the drinking glass; «vaso» is the vase. «Banheiro» is the bathroom. «Chave» is the key. «Sala» is the living room."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "O vaso de flores",
+      "pt": "The vase",
+      "note": "To say where something is right now, like the vase or the key, we use «está»: o vaso de flores está na sala."
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "A chave",
+      "pt": "The key"
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "The «ch» of «chave» and the «s» of «vaso»",
+      "body": "In «chave», the ch sounds like the 'sh' in English 'shoe', not like the Spanish 'ch'. In «vaso», the s between vowels is voiced, like the z in 'zoo' (buzzing like a bee: zzz)."
+    },
+    {
+      "id": "s11",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Lúcia",
+          "target": "Mateo, a chave não está na mesa.",
+          "pt": "Mateo, the key is not on the table."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "A chave está na sala?",
+          "pt": "Is the key in the living room?"
+        },
+        {
+          "speaker": "Lúcia",
+          "target": "Não. A chave não está na sala. O copo está na sala.",
+          "pt": "No. The key is not in the living room. The glass is in the living room."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "E no quarto?",
+          "pt": "And in the bedroom?"
+        },
+        {
+          "speaker": "Lúcia",
+          "target": "O quarto fica perto do banheiro. A chave está no banheiro!",
+          "pt": "The bedroom is near the bathroom. The key is in the bathroom!"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Aqui está! Obrigado, Lúcia!",
+          "pt": "Here it is! Thanks, Lúcia!"
+        },
+        {
+          "speaker": "Lúcia",
+          "target": "De nada!",
+          "pt": "You're welcome!"
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "type": "listen",
+      "target": "O vaso de flores está na sala.",
+      "prompt": "Where is the vase?",
+      "options": [
+        {
+          "id": "a",
+          "text": "In the kitchen"
+        },
+        {
+          "id": "b",
+          "text": "In the living room"
+        },
+        {
+          "id": "c",
+          "text": "In the bathroom"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Listen for the place that comes after «na».",
+      "explain": "«Na sala» means 'in the living room'; «vaso de flores» means 'vase'."
+    },
+    {
+      "id": "s13",
+      "type": "order",
+      "pt": "The glass is on the table.",
+      "tokens": [
+        "mesa",
+        "está",
+        "O",
+        "na",
+        "copo"
+      ],
+      "answers": [
+        [
+          "O",
+          "copo",
+          "está",
+          "na",
+          "mesa"
+        ]
+      ],
+      "hint": "Start with the object and end with the place.",
+      "explain": "«Na» = em + a: na mesa."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "O vaso de flores está na sala.",
+      "pt": "The vase is in the living room.",
+      "hint": "Make the s in «vaso» voiced and say the final o of «vaso» like 'oo'.",
+      "explain": "In «vaso», the s between vowels is voiced (zzz); the final o of «vaso» sounds like 'oo' in 'food'."
+    }
+  ]
+}

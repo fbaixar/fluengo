@@ -1,0 +1,247 @@
+{
+  "id": "pt-en-a1-u10-l01",
+  "unitId": "pt-en-a1-u10",
+  "order": 1,
+  "title": "Send an invitation",
+  "goal": "Send a simple invitation by message and understand short replies.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v280",
+      "target": "Te convido",
+      "pt": "You're invited",
+      "example": "Te convido para o meu aniversário!",
+      "examplePt": "You're invited to my birthday party!"
+    },
+    {
+      "id": "pt-en-v281",
+      "target": "Vamos comemorar",
+      "pt": "Let's celebrate",
+      "example": "Vamos comemorar no sábado!",
+      "examplePt": "Let's celebrate on Saturday!"
+    },
+    {
+      "id": "pt-en-v282",
+      "target": "O meu aniversário",
+      "pt": "My birthday",
+      "example": "No sábado é o meu aniversário.",
+      "examplePt": "Saturday is my birthday."
+    },
+    {
+      "id": "pt-en-v283",
+      "target": "No sábado à tarde",
+      "pt": "Saturday afternoon",
+      "example": "No sábado à tarde vou ao parque.",
+      "examplePt": "On Saturday afternoon I'm going to the park."
+    },
+    {
+      "id": "pt-en-v284",
+      "target": "Você pode ir?",
+      "pt": "You're invited! Can you come?",
+      "example": "Te convido! Você pode ir?",
+      "examplePt": "I'm inviting you! Can you come?"
+    },
+    {
+      "id": "pt-en-v285",
+      "target": "Me avisa",
+      "pt": "Let me know",
+      "example": "Me avisa se você vai.",
+      "examplePt": "Let me know if you're coming."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Te convido",
+      "pt": "You're invited",
+      "note": "«Te convido» means \"you're invited\"; it's used to invite a person."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Vamos comemorar",
+      "pt": "Let's celebrate",
+      "note": "«Comemorar» means \"to celebrate\"; «vamos comemorar» means \"let's celebrate\"."
+    },
+    {
+      "id": "s03",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Lívia",
+          "target": "Oi, Mateo! No sábado à tarde vou comemorar o meu aniversário no parque. Te convido!",
+          "pt": "Hi, Mateo! On Saturday afternoon I'm going to celebrate my birthday in the park. You're invited!"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Que legal! Que horas?",
+          "pt": "That's awesome! What time?"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Às três da tarde. Você pode ir?",
+          "pt": "At three in the afternoon. Can you come?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Posso, sim! Me avisa se mudar o lugar.",
+          "pt": "Yes, I can! Let me know if the place changes."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Combinado! Até sábado!",
+          "pt": "Deal! See you Saturday!"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "type": "listen",
+      "target": "No sábado à tarde vou comemorar o meu aniversário no parque.",
+      "prompt": "What event is happening Saturday afternoon?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A birthday party in the park."
+        },
+        {
+          "id": "b",
+          "text": "A dinner at the café in the square."
+        },
+        {
+          "id": "c",
+          "text": "A birthday party at the shopping mall."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen for the place that follows «no» and the event that comes after «comemorar».",
+      "explain": "«Comemorar o meu aniversário» means \"to celebrate my birthday\" and «no parque» means \"in the park\"; the other options change the place or the event."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "O meu aniversário",
+      "pt": "My birthday",
+      "note": "«Aniversário» means \"birthday\"; «o meu aniversário» means \"my birthday\"."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "No sábado à tarde",
+      "pt": "Saturday afternoon",
+      "note": "With days of the week we use «no» or «na»: no sábado, na sexta. «À tarde» means \"in the afternoon\": no sábado à tarde."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "Você pode ir?",
+      "pt": "Can you come?",
+      "note": "«Poder» means \"to be able to\"; «você pode ir?» means \"can you come?\""
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "You want to invite a friend to your birthday party on Saturday afternoon. Which message sounds natural?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Te convido para o meu aniversário, mas não vou poder ir."
+        },
+        {
+          "id": "b",
+          "text": "Fica para a próxima, pode ser?"
+        },
+        {
+          "id": "c",
+          "text": "Te convido para o meu aniversário no sábado à tarde. Você pode ir?"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Look for the message that invites, says when, and asks whether they can come.",
+      "explain": "«Te convido para o meu aniversário no sábado à tarde. Você pode ir?» invites, gives the day, and asks a question. The first option contradicts itself, and the second doesn't invite; it postpones the plans to another time."
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "Me avisa",
+      "pt": "Let me know",
+      "note": "«Me avisa» means \"let me know\"; it's used to ask the other person to tell you about any change."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "I'm inviting you to celebrate my birthday on Saturday.",
+      "tokens": [
+        "meu",
+        "comemorar",
+        "Te",
+        "o",
+        "sábado",
+        "convido",
+        "aniversário",
+        "no",
+        "para"
+      ],
+      "answers": [
+        [
+          "Te",
+          "convido",
+          "para",
+          "comemorar",
+          "o",
+          "meu",
+          "aniversário",
+          "no",
+          "sábado"
+        ]
+      ],
+      "hint": "Start with «Te convido» and end with the day.",
+      "explain": "«Te convido para comemorar o meu aniversário no sábado» means \"I'm inviting you to celebrate my birthday on Saturday\"; «para comemorar» means \"to celebrate\"."
+    },
+    {
+      "id": "s11",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Te convido",
+          "pt": "You're invited"
+        },
+        {
+          "target": "Vamos comemorar",
+          "pt": "Let's celebrate"
+        },
+        {
+          "target": "O meu aniversário",
+          "pt": "My birthday"
+        },
+        {
+          "target": "Você pode ir?",
+          "pt": "Can you come?"
+        },
+        {
+          "target": "Me avisa",
+          "pt": "Let me know"
+        }
+      ],
+      "hint": "Match each expression with its meaning.",
+      "explain": "«Te convido» means \"you're invited\" and «me avisa» means \"let me know\"; «vamos comemorar» means \"let's celebrate\"."
+    },
+    {
+      "id": "s12",
+      "type": "speak",
+      "target": "Oi! Te convido para o meu aniversário no sábado à tarde. Você pode ir?",
+      "pt": "Hi! You're invited to my birthday party on Saturday afternoon. Can you come?",
+      "hint": "Make the s in «sábado» sound like the s in \"sun,\" and make the final o in «sábado» sound like a «u».",
+      "explain": "The s in «sábado» sounds like the s in \"sun,\" not like \"sh\"; the final o in «sábado» sounds like a «u»."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "«Te convido», «você pode» and «me avisa»",
+      "body": "«Te convido» means \"you're invited\"; «você pode ir?» means \"can you come?\"; «me avisa» means \"let me know\". With «você», the verb is in the third person: você pode, você vai, você quer. «No sábado à tarde» means \"on Saturday afternoon\"."
+    }
+  ]
+}

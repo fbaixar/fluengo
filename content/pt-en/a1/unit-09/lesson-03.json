@@ -1,0 +1,275 @@
+{
+  "id": "pt-en-a1-u09-l03",
+  "unitId": "pt-en-a1-u09",
+  "order": 3,
+  "title": "Asking someone to repeat",
+  "goal": "Asks for help finding a service, repeats the instruction, and confirms.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v274",
+      "target": "Pode repetir?",
+      "pt": "Could you repeat that?",
+      "example": "Pode repetir? Não entendi.",
+      "examplePt": "Could you repeat that? I didn't understand."
+    },
+    {
+      "id": "pt-en-v275",
+      "target": "Mais devagar, por favor",
+      "pt": "Slower, please",
+      "example": "Fale mais devagar, por favor.",
+      "examplePt": "Please speak more slowly."
+    },
+    {
+      "id": "pt-en-v276",
+      "target": "Não entendi",
+      "pt": "I didn't understand",
+      "example": "Desculpa, não entendi.",
+      "examplePt": "Sorry, I didn't understand."
+    },
+    {
+      "id": "pt-en-v277",
+      "target": "É aqui mesmo?",
+      "pt": "Is it right here?",
+      "example": "O correio é aqui mesmo?",
+      "examplePt": "Is the post office right here?"
+    },
+    {
+      "id": "pt-en-v278",
+      "target": "Fica a duas quadras",
+      "pt": "It's two blocks away",
+      "example": "A biblioteca fica a duas quadras.",
+      "examplePt": "The library is two blocks away."
+    },
+    {
+      "id": "pt-en-v279",
+      "target": "Do outro lado da rua",
+      "pt": "Across the street",
+      "example": "O correio fica do outro lado da rua.",
+      "examplePt": "The post office is across the street."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Pode repetir?",
+      "pt": "Could you repeat that?",
+      "note": "It's a short, polite way to ask someone to repeat an instruction."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Mais devagar, por favor",
+      "pt": "Slower, please",
+      "note": "«Devagar» means slowly; «mais devagar» means more slowly."
+    },
+    {
+      "id": "s03",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Mateo",
+          "target": "Com licença, não entendi. O correio fica aqui mesmo?",
+          "pt": "Excuse me, I didn't understand. Is the post office right here?"
+        },
+        {
+          "speaker": "Atendente",
+          "target": "Não, fica a duas quadras. Siga reto e dobre à esquerda.",
+          "pt": "No, it's two blocks away. Go straight and turn left."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Pode repetir? Mais devagar, por favor.",
+          "pt": "Could you repeat that? Slower, please."
+        },
+        {
+          "speaker": "Atendente",
+          "target": "Claro. Siga reto, dobre à esquerda. O correio fica do outro lado da rua, em frente à praça.",
+          "pt": "Sure. Go straight, turn left. The post office is across the street, in front of the square."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Ah, entendi! Do outro lado da rua. Obrigado!",
+          "pt": "Oh, I get it! Across the street. Thanks!"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "type": "listen",
+      "target": "Não entendi. Pode repetir mais devagar, por favor?",
+      "prompt": "What is the person asking for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To repeat more slowly."
+        },
+        {
+          "id": "b",
+          "text": "To say the price."
+        },
+        {
+          "id": "c",
+          "text": "To wait five minutes."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen for the verb after «pode» and the adverb after «mais».",
+      "explain": "«Pode repetir mais devagar» means \"Could you repeat more slowly?\" It doesn't ask for a price or a waiting time."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Não entendi",
+      "pt": "I didn't understand",
+      "note": "«Entendi» means \"I understood\"; «não entendi» means \"I didn't understand.\""
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "É aqui mesmo?",
+      "pt": "Is it right here?",
+      "note": "«Mesmo» emphasizes the question: is it really here?"
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "Fica a duas quadras",
+      "pt": "It's two blocks away",
+      "note": "«Quadra» means block; «a duas quadras» means two blocks away."
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "The clerk is speaking fast and you didn't understand. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fica a duas quadras."
+        },
+        {
+          "id": "b",
+          "text": "Pode repetir mais devagar, por favor?"
+        },
+        {
+          "id": "c",
+          "text": "É aqui mesmo?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Asks someone to repeat, speaking more slowly.",
+      "explain": "«Pode repetir mais devagar, por favor?» asks for repetition and a slower pace; the other sentences state a distance or ask whether it's there."
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "Do outro lado da rua",
+      "pt": "Across the street",
+      "note": "«Do outro lado» means \"on the other side of\"; «da rua» means \"of the street.\""
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "It's across the street, near the square.",
+      "tokens": [
+        "lado",
+        "da",
+        "Fica",
+        "rua",
+        "outro",
+        "do",
+        "perto",
+        "praça",
+        "da"
+      ],
+      "answers": [
+        [
+          "Fica",
+          "do",
+          "outro",
+          "lado",
+          "da",
+          "rua",
+          "perto",
+          "da",
+          "praça"
+        ],
+        [
+          "Fica",
+          "perto",
+          "da",
+          "praça",
+          "do",
+          "outro",
+          "lado",
+          "da",
+          "rua"
+        ]
+      ],
+      "hint": "Start with «Fica» and end with the place.",
+      "explain": "«Fica do outro lado da rua, perto da praça» means it's across the street, near the square; «do» is \"de\" + \"o\" and «da» is \"de\" + \"a\"."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "Write in Portuguese: «Could you repeat more slowly, please?».",
+      "accepted": [
+        "Pode repetir mais devagar, por favor?",
+        "Pode repetir mais devagar por favor?",
+        "Você pode repetir mais devagar, por favor?",
+        "Você pode repetir mais devagar por favor?",
+        "Por favor, pode repetir mais devagar?",
+        "Por favor, você pode repetir mais devagar?",
+        "Pode, por favor, repetir mais devagar?",
+        "Você pode, por favor, repetir mais devagar?"
+      ],
+      "hint": "Use «pode repetir» + «mais devagar, por favor».",
+      "explain": "«Pode repetir mais devagar, por favor?» means \"Could you repeat more slowly, please?\" «mais» means \"more\"."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "«Do» and «da»: de + o, de + a",
+      "body": "In Portuguese, «de» combines with the article: de + o = do, de + a = da. That's why we say «do outro lado da rua» (across the street) and «da praça» (of the square). Also «no» = em + o and «na» = em + a."
+    },
+    {
+      "id": "s13",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Pode repetir?",
+          "pt": "Could you repeat that?"
+        },
+        {
+          "target": "Mais devagar",
+          "pt": "Slower"
+        },
+        {
+          "target": "Não entendi",
+          "pt": "I didn't understand"
+        },
+        {
+          "target": "É aqui mesmo?",
+          "pt": "Is it right here?"
+        },
+        {
+          "target": "Fica a duas quadras",
+          "pt": "It's two blocks away"
+        }
+      ],
+      "hint": "Match each expression with its meaning.",
+      "explain": "«Não entendi» means \"I didn't understand\" and «fica a duas quadras» means \"it's two blocks away\"; «mesmo» emphasizes the question."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Com licença, não entendi. O correio é aqui mesmo? Pode repetir mais devagar, por favor?",
+      "pt": "Excuse me, I didn't understand. Is the post office right here? Could you repeat that more slowly, please?",
+      "hint": "Make the final i in «entendi» sound clear, and pronounce the nasal sounds in «com» and «não».",
+      "explain": "The final i in «entendi» is clear and non-nasal; «com» and «não» have nasal vowels."
+    }
+  ]
+}

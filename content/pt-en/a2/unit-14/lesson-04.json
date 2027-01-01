@@ -1,0 +1,340 @@
+{
+  "id": "pt-en-a2-u14-l04",
+  "unitId": "pt-en-a2-u14",
+  "order": 4,
+  "title": "Mission · Project with deadline and condition",
+  "goal": "Present a new project, clarify its deadline and its condition, and answer your partner's questions.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v819",
+      "target": "Pretendo abrir uma cafeteria.",
+      "pt": "I plan to open a café.",
+      "example": "Pretendo abrir uma cafeteria perto da praça.",
+      "examplePt": "I plan to open a café near the plaza."
+    },
+    {
+      "id": "pt-en-v820",
+      "target": "A ideia é começar pequeno.",
+      "pt": "The idea is to start small.",
+      "example": "A ideia é começar pequeno e crescer depois.",
+      "examplePt": "The idea is to start small and grow later."
+    },
+    {
+      "id": "pt-en-v822",
+      "target": "Se tudo der certo...",
+      "pt": "If everything goes well...",
+      "example": "Se tudo der certo, abrimos em março.",
+      "examplePt": "If everything goes well, we'll open in March."
+    },
+    {
+      "id": "pt-en-v825",
+      "target": "Cumprir o prazo",
+      "pt": "Meeting the deadline",
+      "example": "Precisamos cumprir o prazo da obra.",
+      "examplePt": "We need to meet the construction deadline."
+    },
+    {
+      "id": "pt-en-v826",
+      "target": "A não ser que atrase a obra.",
+      "pt": "Unless the construction is delayed.",
+      "example": "Vamos abrir em março, a não ser que atrase a obra.",
+      "examplePt": "We're going to open in March, unless the construction is delayed."
+    },
+    {
+      "id": "pt-en-v828",
+      "target": "Depende do banco aprovar o empréstimo.",
+      "pt": "It depends on the bank approving the loan.",
+      "example": "Tudo depende do banco aprovar o empréstimo.",
+      "examplePt": "Everything depends on the bank approving the loan."
+    },
+    {
+      "id": "pt-en-v831",
+      "target": "Qual é o prazo?",
+      "pt": "What's the deadline?",
+      "example": "Qual é o prazo para entregar a proposta?",
+      "examplePt": "What's the deadline for submitting the proposal?"
+    },
+    {
+      "id": "pt-en-v835",
+      "target": "Só se o aluguel couber no orçamento.",
+      "pt": "Only if the rent fits the budget.",
+      "example": "Assinamos o contrato só se o aluguel couber no orçamento.",
+      "examplePt": "We'll sign the contract only if the rent fits the budget."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Otávio",
+          "target": "Marina, como está o projeto da padaria?",
+          "pt": "Marina, how's the bakery project going?"
+        },
+        {
+          "speaker": "Marina",
+          "target": "Pretendo abrir uma padaria no centro. A ideia é começar pequeno, com poucas mesas.",
+          "pt": "I plan to open a bakery downtown. The idea is to start small, with a few tables."
+        },
+        {
+          "speaker": "Otávio",
+          "target": "Qual é o prazo?",
+          "pt": "What's the deadline?"
+        },
+        {
+          "speaker": "Marina",
+          "target": "Tenho até outubro. Se tudo der certo, abrimos no começo de setembro.",
+          "pt": "I have to open by October at the latest. If everything goes well, we open in early September."
+        },
+        {
+          "speaker": "Otávio",
+          "target": "E o dinheiro? Vai depender do banco?",
+          "pt": "And the money? Is it going to depend on the bank?"
+        },
+        {
+          "speaker": "Marina",
+          "target": "Vai depender do banco aprovar o empréstimo, sim. E preciso cumprir o prazo da reforma.",
+          "pt": "It's going to depend on the bank approving the loan, yes. And I need to meet the renovation deadline."
+        },
+        {
+          "speaker": "Otávio",
+          "target": "Tem uma condição importante: o banco só aprova se o aluguel couber no orçamento.",
+          "pt": "There's one important condition: the bank only approves if the rent fits the budget."
+        },
+        {
+          "speaker": "Marina",
+          "target": "Eu sei. Vou negociar o aluguel amanhã. A não ser que atrase a obra, abrimos em setembro.",
+          "pt": "I know. I'm going to negotiate the rent tomorrow. Unless the construction is delayed, we open in September."
+        },
+        {
+          "speaker": "Otávio",
+          "target": "Perfeito. Me manda a proposta e eu reviso hoje.",
+          "pt": "Perfect. Send me the proposal and I'll review it today."
+        },
+        {
+          "speaker": "Marina",
+          "target": "Combinado. Obrigada!",
+          "pt": "Agreed. Thanks!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Tenho até outubro. Se tudo der certo, abrimos no começo de setembro.",
+      "prompt": "What is Marina's maximum deadline?",
+      "options": [
+        {
+          "id": "a",
+          "text": "September."
+        },
+        {
+          "id": "b",
+          "text": "October."
+        },
+        {
+          "id": "c",
+          "text": "November."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Listen to the month that comes after «tenho até».",
+      "explain": "«Tenho até outubro» marks the maximum deadline: October. September is when she hopes to open if everything goes well, not the maximum deadline."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "You want to explain that your project only goes ahead if the bank approves the loan. Which sentence expresses the condition correctly?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Vai depender do banco aprovar o empréstimo."
+        },
+        {
+          "id": "b",
+          "text": "Vai depender de o banco aprova o empréstimo."
+        },
+        {
+          "id": "c",
+          "text": "Vai depender que o banco aprove o empréstimo."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Pay attention to the preposition and the verb form after «depender».",
+      "explain": "In Portuguese, you use «depender de + infinitivo» («vai depender do banco aprovar») or «depender de que + subjuntivo» («vai depender de que o banco aprove»). Option b uses «aprova» instead of the infinitive «aprovar»; option c omits «de»."
+    },
+    {
+      "id": "s04",
+      "type": "order",
+      "pt": "If everything goes well, we open in September.",
+      "tokens": [
+        "setembro",
+        "tudo",
+        "em",
+        "abrimos",
+        "Se",
+        "certo",
+        "der"
+      ],
+      "answers": [
+        [
+          "Se",
+          "tudo",
+          "der",
+          "certo",
+          "abrimos",
+          "em",
+          "setembro"
+        ],
+        [
+          "abrimos",
+          "em",
+          "setembro",
+          "Se",
+          "tudo",
+          "der",
+          "certo"
+        ],
+        [
+          "em",
+          "setembro",
+          "abrimos",
+          "Se",
+          "tudo",
+          "der",
+          "certo"
+        ],
+        [
+          "Se",
+          "tudo",
+          "der",
+          "certo",
+          "em",
+          "setembro",
+          "abrimos"
+        ]
+      ],
+      "hint": "Start with «Se tudo der certo», «Abrimos em setembro», or «Em setembro»; the month and the condition can go at the beginning or the end.",
+      "explain": "«Se tudo der certo, abrimos em setembro» means “If everything goes well, we open in September”; «Abrimos em setembro se tudo der certo» and «Em setembro abrimos se tudo der certo» are also natural."
+    },
+    {
+      "id": "s05",
+      "type": "type",
+      "pt": "Write in Portuguese: “What's the deadline for submitting the proposal?”",
+      "accepted": [
+        "Qual é o prazo para entregar a proposta?",
+        "Qual o prazo para entregar a proposta?",
+        "Qual é o prazo pra entregar a proposta?",
+        "Qual o prazo pra entregar a proposta?",
+        "Qual é o prazo para a entrega da proposta?",
+        "Qual o prazo para a entrega da proposta?",
+        "Qual é o prazo de entrega da proposta?",
+        "Qual o prazo de entrega da proposta?",
+        "Qual é o prazo para entrega da proposta?",
+        "Qual o prazo para entrega da proposta?",
+        "Qual é o prazo pra entrega da proposta?",
+        "Qual o prazo pra entrega da proposta?"
+      ],
+      "hint": "Start with «Qual é o prazo» and use «para entregar».",
+      "explain": "«Qual é o prazo para entregar a proposta?» asks about the deadline; in Portuguese you can also say «qual o prazo» without «é»."
+    },
+    {
+      "id": "s06",
+      "type": "listen",
+      "target": "A não ser que atrase a obra, abrimos em setembro.",
+      "prompt": "What could change the opening date?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The rent goes down."
+        },
+        {
+          "id": "b",
+          "text": "The bank approves the loan."
+        },
+        {
+          "id": "c",
+          "text": "The construction falls behind schedule."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Listen to what comes in the sentence that starts with «A não ser que».",
+      "explain": "«A não ser que atrase a obra» means “unless the construction is delayed”: only a construction delay would change the date; the rent and the loan don't appear in that sentence."
+    },
+    {
+      "id": "s07",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Pretendo abrir uma cafeteria.",
+          "pt": "I plan to open a coffee shop."
+        },
+        {
+          "target": "Se tudo der certo...",
+          "pt": "If everything goes well..."
+        },
+        {
+          "target": "Cumprir o prazo",
+          "pt": "Meet the deadline"
+        },
+        {
+          "target": "A não ser que atrase a obra.",
+          "pt": "Unless the construction is delayed."
+        },
+        {
+          "target": "Só se o aluguel couber no orçamento.",
+          "pt": "Only if the rent fits the budget."
+        }
+      ],
+      "hint": "Match each expression with its meaning in English.",
+      "explain": "«Cumprir o prazo» means “meet the deadline” and «a não ser que atrase a obra» means “unless the construction is delayed”; «só se» marks a necessary condition."
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "The bank asks you to summarize the project in one sentence with intention, deadline, and condition. Which sentence does this best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pretendo abrir uma padaria em setembro e a ideia é começar pequeno."
+        },
+        {
+          "id": "b",
+          "text": "Pretendo abrir uma padaria até outubro, mas isso depende de o banco aprovar o empréstimo."
+        },
+        {
+          "id": "c",
+          "text": "Pretendo abrir uma padaria e a ideia é começar pequeno."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Find the sentence that includes the intention, the deadline, and the bank's condition.",
+      "explain": "The second includes the intention («pretendo abrir»), the maximum deadline («até outubro»), and the condition («depende de o banco aprovar»). September is the planned month if everything goes well, not the deadline."
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "Só se o aluguel couber no orçamento.",
+      "pt": "Only if the rent fits the budget.",
+      "note": "Review: «só se» marks a necessary condition; «couber» is the future subjunctive of «caber»."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Review: intention, deadline, and condition",
+      "body": "Intention: «pretendo...», «a ideia é...», «a nossa meta é...». Deadline: «tenho até...», «qual é o prazo?». Condition: «se...», «só se...», «desde que...», «a não ser que...», «vai depender de...» (de + infinitivo / de que + subjuntivo)."
+    },
+    {
+      "id": "s11",
+      "type": "speak",
+      "target": "Pretendo abrir uma padaria no centro. Tenho até outubro. Vai depender do banco aprovar o empréstimo.",
+      "pt": "I plan to open a bakery downtown. I have to open by October at the latest. It's going to depend on the bank approving the loan.",
+      "hint": "Make the final o of «pretendo» and «outubro» sound like u; the nasal sound in «empréstimo» comes out through your nose.",
+      "explain": "The final o of «pretendo» and «outubro» sounds like u; in «empréstimo», the first syllable «em» is nasal and the air comes out through your nose."
+    }
+  ]
+}

@@ -1,0 +1,235 @@
+{
+  "id": "pt-en-a1-u10-l02",
+  "unitId": "pt-en-a1-u10",
+  "order": 2,
+  "title": "Reschedule",
+  "goal": "Read an invitation, understand an apology, and suggest another date.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v286",
+      "target": "Não vou poder ir",
+      "pt": "I won't be able to come",
+      "example": "Desculpa, não vou poder ir.",
+      "examplePt": "Sorry, I won't be able to come."
+    },
+    {
+      "id": "pt-en-v287",
+      "target": "Sinto muito",
+      "pt": "I'm really sorry",
+      "example": "Sinto muito, tive um imprevisto.",
+      "examplePt": "I'm really sorry, something came up."
+    },
+    {
+      "id": "pt-en-v288",
+      "target": "Tive um imprevisto",
+      "pt": "Something came up",
+      "example": "Não vou poder ir: tive um imprevisto.",
+      "examplePt": "I won't be able to come: something came up."
+    },
+    {
+      "id": "pt-en-v289",
+      "target": "A gente remarca?",
+      "pt": "Should we reschedule?",
+      "example": "A gente remarca para domingo?",
+      "examplePt": "Should we reschedule for Sunday?"
+    },
+    {
+      "id": "pt-en-v290",
+      "target": "Pode ser no domingo?",
+      "pt": "Could it be Sunday?",
+      "example": "Pode ser no domingo à tarde?",
+      "examplePt": "Could it be Sunday afternoon?"
+    },
+    {
+      "id": "pt-en-v291",
+      "target": "Fica para a próxima",
+      "pt": "Let's do it next time",
+      "example": "Hoje não dá. Fica para a próxima.",
+      "examplePt": "Not today. Let's do it next time."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Não vou poder ir",
+      "pt": "I won't be able to come",
+      "note": "«Vou poder» means \"I'll be able to\"; «não vou poder ir» means \"I won't be able to come\"."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Sinto muito",
+      "pt": "I'm really sorry",
+      "note": "«Sinto muito» means \"I'm really sorry\"; it's used to apologize."
+    },
+    {
+      "id": "s03",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Mateo",
+          "target": "Lívia, desculpa. Não vou poder ir no sábado. Tive um imprevisto.",
+          "pt": "Lívia, sorry. I won't be able to come Saturday. Something came up."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Tudo bem, Mateo.",
+          "pt": "That's okay, Mateo."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Sinto muito. A gente remarca? Pode ser no domingo à tarde?",
+          "pt": "I'm really sorry. Should we reschedule? Could it be Sunday afternoon?"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Pode ser! No domingo eu estou livre. Fica para o domingo, então?",
+          "pt": "Sure, that works! I'm free on Sunday. So it's Sunday, then?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Fica! Muito obrigado.",
+          "pt": "It's a plan! Thanks a lot."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "De nada. Até domingo!",
+          "pt": "You're welcome. See you Sunday!"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "type": "listen",
+      "target": "Não vou poder ir no sábado. Tive um imprevisto.",
+      "prompt": "Why can't the person come?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Because something came up."
+        },
+        {
+          "id": "b",
+          "text": "Because it's going to rain on Saturday."
+        },
+        {
+          "id": "c",
+          "text": "Because they moved to a new house."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen for the phrase that comes after «tive».",
+      "explain": "«Tive um imprevisto» means \"something came up\"; it doesn't mention rain or moving."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Tive um imprevisto",
+      "pt": "Something came up",
+      "note": "«Tive» means \"I had\"; «imprevisto» means \"unexpected event\"."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "A gente remarca?",
+      "pt": "Should we reschedule?",
+      "note": "In Brazil, «a gente remarca?» is an informal way to suggest changing the date."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "«Não vou poder» and «a gente remarca?»",
+      "body": "To say you won't be able to come: «não vou poder ir». «A gente remarca?» means \"Should we reschedule?\" (informal); with «nós» it would be «nós remarcamos?». «Pode ser no domingo?» suggests another day; «fica para a próxima» means \"let's do it next time\"."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "Pode ser no domingo?",
+      "pt": "Could it be Sunday?",
+      "note": "Suggests Sunday as the new date."
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "Fica para a próxima",
+      "pt": "Let's do it next time",
+      "note": "It's used when a plan can't happen and gets postponed to another time."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "You won't be able to go to the birthday party. Which message apologizes and explains the reason?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fica para a próxima. Pode ser?"
+        },
+        {
+          "id": "b",
+          "text": "Desculpa, não vou poder ir. Tive um imprevisto. Sinto muito."
+        },
+        {
+          "id": "c",
+          "text": "Tudo bem, eu vou!"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Look for the message that apologizes and explains why you can't come.",
+      "explain": "«Desculpa, não vou poder ir. Tive um imprevisto. Sinto muito» apologizes, gives the reason, and expresses regret; «fica para a próxima» postpones the plans to another time, and «tudo bem, eu vou!» says you will go."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "I'm sorry, I won't be able to come. Should we reschedule?",
+      "tokens": [
+        "vou",
+        "A",
+        "Sinto",
+        "ir",
+        "poder",
+        "gente",
+        "muito",
+        "não",
+        "remarca"
+      ],
+      "answers": [
+        [
+          "Sinto",
+          "muito",
+          "não",
+          "vou",
+          "poder",
+          "ir",
+          "A",
+          "gente",
+          "remarca"
+        ]
+      ],
+      "hint": "Start with the apology and end with the suggestion to change the date.",
+      "explain": "«Sinto muito, não vou poder ir. A gente remarca?» means \"I'm sorry, I won't be able to come. Should we reschedule?\""
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Write in Portuguese: «Could it be Sunday?».",
+      "accepted": [
+        "Pode ser no domingo?",
+        "Pode ser domingo?"
+      ],
+      "hint": "Use «pode ser» + «no domingo».",
+      "explain": "You can say «pode ser no domingo?» or «pode ser domingo?». Both forms are correct here."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Desculpa, não vou poder ir no sábado. Tive um imprevisto. A gente remarca?",
+      "pt": "Sorry, I won't be able to come Saturday. Something came up. Should we reschedule?",
+      "hint": "Make the final o in «imprevisto» sound like a «u», and pronounce «imprevisto» with the stress on «vis».",
+      "explain": "«Imprevisto» is stressed on «vis»: im-pre-VIS-to; the final o in «imprevisto» sounds like a «u»."
+    }
+  ]
+}

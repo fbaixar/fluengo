@@ -1,0 +1,444 @@
+{
+  "id": "es-en-a2-u06-l01",
+  "unitId": "es-en-a2-u06",
+  "order": 1,
+  "title": "Calling the Clinic",
+  "goal": "Describe your symptoms and make an appointment by phone.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-en-v337",
+      "target": "agendar una cita",
+      "pt": "to make an appointment",
+      "example": "Necesito agendar una cita con el médico.",
+      "examplePt": "I need to make an appointment with the doctor."
+    },
+    {
+      "id": "es-en-v338",
+      "target": "la garganta",
+      "pt": "the throat",
+      "example": "Me duele la garganta.",
+      "examplePt": "My throat hurts."
+    },
+    {
+      "id": "es-en-v339",
+      "target": "el estómago",
+      "pt": "the stomach",
+      "example": "Me duele el estómago.",
+      "examplePt": "My stomach hurts."
+    },
+    {
+      "id": "es-en-v340",
+      "target": "el pecho",
+      "pt": "the chest",
+      "example": "Siento dolor en el pecho cuando toso.",
+      "examplePt": "My chest hurts when I cough."
+    },
+    {
+      "id": "es-en-v341",
+      "target": "desde hace…",
+      "pt": "for… / since…",
+      "example": "Me duele la garganta desde hace dos días.",
+      "examplePt": "I’ve had a sore throat for two days."
+    },
+    {
+      "id": "es-en-v342",
+      "target": "empeoró",
+      "pt": "got worse",
+      "example": "La tos empeoró anoche.",
+      "examplePt": "My cough got worse last night."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Mónica",
+          "target": "Clínica del Norte, buenos días.",
+          "pt": "Clínica del Norte, good morning."
+        },
+        {
+          "speaker": "Carolina",
+          "target": "Buenos días. Necesito agendar una cita con el médico general.",
+          "pt": "Good morning. I need to make an appointment with a primary care doctor."
+        },
+        {
+          "speaker": "Mónica",
+          "target": "¿Qué síntomas tiene?",
+          "pt": "What symptoms are you having?"
+        },
+        {
+          "speaker": "Carolina",
+          "target": "Me duele la garganta y tengo tos desde hace dos días. También siento dolor en el pecho cuando toso.",
+          "pt": "My throat hurts, and I’ve had a cough for two days. My chest also hurts when I cough."
+        },
+        {
+          "speaker": "Mónica",
+          "target": "¿Ha tenido fiebre?",
+          "pt": "Have you had a fever?"
+        },
+        {
+          "speaker": "Carolina",
+          "target": "Anoche la tos empeoró y tuve fiebre, pero ahora no tengo.",
+          "pt": "My cough got worse last night, and I had a fever, but I don’t have one now."
+        },
+        {
+          "speaker": "Mónica",
+          "target": "¿Puede venir hoy a las cuatro de la tarde?",
+          "pt": "Can you come in today at four in the afternoon?"
+        },
+        {
+          "speaker": "Carolina",
+          "target": "Hoy trabajo hasta las cinco. ¿Hay cita mañana en la mañana?",
+          "pt": "I work until five today. Do you have an appointment tomorrow morning?"
+        },
+        {
+          "speaker": "Mónica",
+          "target": "Sí, mañana a las ocho y media, con la doctora Ríos.",
+          "pt": "Yes, tomorrow at eight thirty, with Dr. Ríos."
+        },
+        {
+          "speaker": "Carolina",
+          "target": "Perfecto. ¿Necesito llevar algo?",
+          "pt": "Perfect. Do I need to bring anything?"
+        },
+        {
+          "speaker": "Mónica",
+          "target": "Solo su cédula. La esperamos mañana.",
+          "pt": "Just your ID. We’ll see you tomorrow."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "agendar una cita",
+      "pt": "to make an appointment",
+      "note": "Necesito agendar una cita con el médico. — I need to schedule a doctor’s appointment."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "la garganta",
+      "pt": "the throat",
+      "note": "Me duele la garganta. — My throat hurts."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "el estómago",
+      "pt": "the stomach",
+      "note": "Me duele el estómago. — My stomach hurts."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "el pecho",
+      "pt": "the chest",
+      "note": "Siento dolor en el pecho cuando toso. — I have chest pain when I cough."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "desde hace…",
+      "pt": "for… / since…",
+      "note": "Me duele la garganta desde hace dos días. — I’ve had a sore throat for two days. The symptom started two days ago and is still ongoing."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "empeoró",
+      "pt": "got worse",
+      "note": "La tos empeoró anoche. — The cough got worse last night."
+    },
+    {
+      "id": "s08",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Desde hace and empeoró",
+      "body": "To indicate duration, say Me duele la garganta desde hace dos días or Hace dos días que tengo tos. To talk about something getting worse, say La tos empeoró anoche. Hace dos días can also place an event in the past, as in La tos empezó hace dos días."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Me duele la garganta y tengo tos desde hace dos días. También siento dolor en el pecho cuando toso. Anoche la tos empeoró y tuve fiebre.",
+      "prompt": "What symptoms does the patient have, and for how long?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sore throat and cough for two days, chest pain when coughing, worsening cough, and fever last night"
+        },
+        {
+          "id": "b",
+          "text": "Sore throat, cough, and fever for two days; chest pain only in the morning"
+        },
+        {
+          "id": "c",
+          "text": "Only chest pain and fever since last night"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen for the duration after desde hace, what hurts when the patient coughs, and what changed anoche, including the fever.",
+      "explain": "Me duele la garganta y tengo tos desde hace dos días are the symptoms; también siento dolor en el pecho cuando toso adds the chest pain; anoche la tos empeoró y tuve fiebre indicate the worsening and fever. The other options change the duration or leave out symptoms."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "You need to make an appointment because of a sore throat that started two days ago. Which sentence says that naturally?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Necesito cancelar una cita; me duele la garganta desde hace dos días."
+        },
+        {
+          "id": "b",
+          "text": "Necesito agendar una cita; me duele la garganta desde hace dos días."
+        },
+        {
+          "id": "c",
+          "text": "Necesito agendar una cita; me dolió la garganta dentro de dos días."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Use agendar una cita and desde hace for a symptom that’s still going on.",
+      "explain": "Agendar una cita means to make an appointment; desde hace dos días indicates that the sore throat started two days ago and is still going on. Cancelar means to cancel, and dentro de dos días puts the symptom in the future."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "My throat has hurt for two days, and my cough got worse yesterday.",
+      "tokens": [
+        "garganta",
+        "empeoró",
+        "duele",
+        "dos",
+        "la",
+        "ayer",
+        "desde",
+        "tos",
+        "hace",
+        "me",
+        "la",
+        "y",
+        "días"
+      ],
+      "answers": [
+        [
+          "me",
+          "duele",
+          "la",
+          "garganta",
+          "desde",
+          "hace",
+          "dos",
+          "días",
+          "y",
+          "la",
+          "tos",
+          "empeoró",
+          "ayer"
+        ],
+        [
+          "la",
+          "tos",
+          "empeoró",
+          "ayer",
+          "y",
+          "me",
+          "duele",
+          "la",
+          "garganta",
+          "desde",
+          "hace",
+          "dos",
+          "días"
+        ],
+        [
+          "desde",
+          "hace",
+          "dos",
+          "días",
+          "me",
+          "duele",
+          "la",
+          "garganta",
+          "y",
+          "la",
+          "tos",
+          "empeoró",
+          "ayer"
+        ],
+        [
+          "me",
+          "duele",
+          "la",
+          "garganta",
+          "desde",
+          "hace",
+          "dos",
+          "días",
+          "y",
+          "ayer",
+          "la",
+          "tos",
+          "empeoró"
+        ],
+        [
+          "me",
+          "duele",
+          "la",
+          "garganta",
+          "desde",
+          "hace",
+          "dos",
+          "días",
+          "y",
+          "ayer",
+          "empeoró",
+          "la",
+          "tos"
+        ],
+        [
+          "ayer",
+          "la",
+          "tos",
+          "empeoró",
+          "y",
+          "me",
+          "duele",
+          "la",
+          "garganta",
+          "desde",
+          "hace",
+          "dos",
+          "días"
+        ],
+        [
+          "ayer",
+          "empeoró",
+          "la",
+          "tos",
+          "y",
+          "me",
+          "duele",
+          "la",
+          "garganta",
+          "desde",
+          "hace",
+          "dos",
+          "días"
+        ],
+        [
+          "desde",
+          "hace",
+          "dos",
+          "días",
+          "me",
+          "duele",
+          "la",
+          "garganta",
+          "y",
+          "ayer",
+          "la",
+          "tos",
+          "empeoró"
+        ],
+        [
+          "desde",
+          "hace",
+          "dos",
+          "días",
+          "me",
+          "duele",
+          "la",
+          "garganta",
+          "y",
+          "ayer",
+          "empeoró",
+          "la",
+          "tos"
+        ],
+        [
+          "la",
+          "tos",
+          "empeoró",
+          "ayer",
+          "y",
+          "desde",
+          "hace",
+          "dos",
+          "días",
+          "me",
+          "duele",
+          "la",
+          "garganta"
+        ],
+        [
+          "ayer",
+          "la",
+          "tos",
+          "empeoró",
+          "y",
+          "desde",
+          "hace",
+          "dos",
+          "días",
+          "me",
+          "duele",
+          "la",
+          "garganta"
+        ],
+        [
+          "ayer",
+          "empeoró",
+          "la",
+          "tos",
+          "y",
+          "desde",
+          "hace",
+          "dos",
+          "días",
+          "me",
+          "duele",
+          "la",
+          "garganta"
+        ]
+      ],
+      "hint": "Connect the two symptoms with y and use desde hace dos días.",
+      "explain": "Me duele la garganta desde hace dos días y la tos empeoró ayer are the two symptoms, connected by y. It’s also natural to start with the cough."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "My cough got worse last night, and I’ve had a fever since yesterday.",
+      "accepted": [
+        "La tos empeoró anoche y tengo fiebre desde ayer.",
+        "La tos empeoró ayer en la noche y tengo fiebre desde ayer.",
+        "La tos empeoró anoche, y tengo fiebre desde ayer.",
+        "Anoche la tos empeoró y tengo fiebre desde ayer.",
+        "La tos anoche empeoró y tengo fiebre desde ayer.",
+        "Anoche empeoró la tos y tengo fiebre desde ayer.",
+        "La tos ayer en la noche empeoró y tengo fiebre desde ayer.",
+        "Ayer en la noche empeoró la tos y tengo fiebre desde ayer.",
+        "Ayer en la noche la tos empeoró y tengo fiebre desde ayer.",
+        "La tos empeoró ayer por la noche y tengo fiebre desde ayer.",
+        "Ayer por la noche la tos empeoró y tengo fiebre desde ayer.",
+        "Ayer por la noche empeoró la tos y tengo fiebre desde ayer.",
+        "La tos ayer por la noche empeoró y tengo fiebre desde ayer."
+      ],
+      "hint": "Use empeoró anoche y tengo fiebre desde ayer.",
+      "explain": "Empeoró anoche (or ayer en la noche, ayer por la noche) tells when it got worse; tengo fiebre desde ayer indicates that the fever started yesterday and is still going on."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Buenos días. Necesito agendar una cita. Me duele la garganta y tengo tos desde hace dos días. Anoche la tos empeoró.",
+      "pt": "Good morning. I need to make an appointment. My throat hurts, and I’ve had a cough for two days. My cough got worse last night.",
+      "hint": "Say hello, say you’d like to make an appointment, and describe the symptoms and how long you’ve had them.",
+      "explain": "Necesito agendar una cita states the goal; me duele la garganta y tengo tos desde hace dos días gives the symptoms and duration; anoche la tos empeoró points to the worsening."
+    }
+  ]
+}

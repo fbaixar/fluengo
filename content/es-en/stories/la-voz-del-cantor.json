@@ -1,0 +1,400 @@
+{
+  "id": "es-en-story-la-voz-del-cantor",
+  "course": "es-en",
+  "level": "c1",
+  "fromUnitId": "es-en-c1-u08",
+  "title": {
+    "target": "La voz del cantor",
+    "pt": "The Singer’s Voice"
+  },
+  "summary": "A museum director wants to open an exhibit featuring an AI recreation of a late singer’s voice, and his daughter asks to hear the proposal before deciding.",
+  "minutes": 8,
+  "review": "ai-reviewed",
+  "characters": [
+    {
+      "id": "lucia",
+      "name": "Lucía",
+      "role": "The singer’s daughter and heir to his rights"
+    },
+    {
+      "id": "mendoza",
+      "name": "Directora Mendoza",
+      "role": "Museum director"
+    },
+    {
+      "id": "salas",
+      "name": "Ingeniero Salas",
+      "role": "Museum AI consultant"
+    }
+  ],
+  "glossary": [
+    {
+      "target": "cintas",
+      "pt": "tapes"
+    },
+    {
+      "target": "inédito",
+      "pt": "unpublished"
+    },
+    {
+      "target": "tropiezos",
+      "pt": "stumbles"
+    },
+    {
+      "target": "platea",
+      "pt": "audience"
+    },
+    {
+      "target": "toma",
+      "pt": "recording take"
+    },
+    {
+      "target": "arrancar",
+      "pt": "to start / to launch"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "c01",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "En una sala del museo, la directora Mendoza recibe a Lucía con una carpeta sobre la mesa.",
+          "pt": "In a museum room, Director Mendoza welcomes Lucía. There’s a folder on the table."
+        },
+        {
+          "speaker": "mendoza",
+          "target": "Lucía, gracias por venir. Quiero inaugurar la exposición con un saludo inédito en la voz de su padre.",
+          "pt": "Lucía, thank you for coming. I’d like to open the exhibit with an unreleased greeting in your father’s voice."
+        },
+        {
+          "speaker": "lucia",
+          "target": "¿Inédito? Mi papá dejó cajas enteras de cintas.",
+          "pt": "Unreleased? My father left whole boxes of tapes."
+        },
+        {
+          "speaker": "salas",
+          "target": "No sería una grabación encontrada. La generaríamos con inteligencia artificial a partir de sus archivos.",
+          "pt": "It wouldn’t be a recording we found. We’d generate it with artificial intelligence from his archives."
+        },
+        {
+          "speaker": "lucia",
+          "target": "O sea, una máquina hablando con la voz de él.",
+          "pt": "In other words, a machine speaking in his voice."
+        },
+        {
+          "speaker": "mendoza",
+          "target": "Por eso queríamos hablarlo con usted primero. Sin su consentimiento, no hacemos nada.",
+          "pt": "That’s why we wanted to talk it over with you first. We won’t do anything without your consent."
+        },
+        {
+          "speaker": "lucia",
+          "target": "No voy a decir que sí a ciegas. Si me la ponen en privado, la escucho y después decido.",
+          "pt": "I won’t say yes blindly. If you play it for me in private, I’ll listen and then decide."
+        },
+        {
+          "speaker": "mendoza",
+          "target": "Perfecto. La escuchamos aquí, solo nosotros, antes de que nadie arme un discurso.",
+          "pt": "Perfect. We’ll listen here, just us, before anyone puts together a speech."
+        }
+      ],
+      "question": {
+        "id": "s01",
+        "type": "choose",
+        "prompt": "Why does Lucía agree to hear the demo?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Because she wants to hear it privately before deciding whether to authorize it"
+          },
+          {
+            "id": "b",
+            "text": "Because she has already decided to authorize using the voice in the exhibit"
+          },
+          {
+            "id": "c",
+            "text": "Because she’d rather the audience hear the recording first"
+          }
+        ],
+        "answerId": "a",
+        "hint": "Look at the condition Lucía sets before agreeing to listen.",
+        "explain": "Lucía agrees on one condition: «Si me la ponen en privado, la escucho y después decido»."
+      }
+    },
+    {
+      "id": "c02",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "Salas conecta el computador al parlante y mira a Lucía antes de dar clic.",
+          "pt": "Salas connects the computer to the speaker and looks at Lucía before clicking."
+        },
+        {
+          "speaker": "narration",
+          "target": "Del parlante sale la voz de Orozco: «Buenas noches, mis admiradores. Qué alegría estar con ustedes esta noche».",
+          "pt": "Orozco’s voice comes from the speaker: «Good evening, my fans. What a joy to be with you tonight»."
+        },
+        {
+          "speaker": "lucia",
+          "target": "Pare. Pare ahí mismo.",
+          "pt": "Stop. Stop right there."
+        },
+        {
+          "speaker": "mendoza",
+          "target": "¿Pasó algo?",
+          "pt": "Did something happen?"
+        },
+        {
+          "speaker": "lucia",
+          "target": "La voz sí es la de mi papá. Eso me desarmó un segundo.",
+          "pt": "It really is my father’s voice. It threw me off for a second."
+        },
+        {
+          "speaker": "lucia",
+          "target": "Pero él nunca llamaba «mis admiradores» a nadie. Le daba alergia esa palabra.",
+          "pt": "But he never called anyone «my fans». He couldn’t stand that word."
+        },
+        {
+          "speaker": "salas",
+          "target": "El modelo la sacó de una entrevista de radio.",
+          "pt": "The model got that from a radio interview."
+        },
+        {
+          "speaker": "mendoza",
+          "target": "Podemos corregir esa frase.",
+          "pt": "We can fix that line."
+        }
+      ],
+      "question": {
+        "id": "s02",
+        "type": "listen",
+        "target": "La voz sí es la de mi papá. Eso me desarmó un segundo.",
+        "prompt": "What does Lucía admit after hearing the recording?",
+        "options": [
+          {
+            "id": "a",
+            "text": "That the line in the audio suited her father well"
+          },
+          {
+            "id": "b",
+            "text": "That she recognized her father’s voice and was shaken for a moment"
+          },
+          {
+            "id": "c",
+            "text": "That the original recording was better than the museum’s version"
+          }
+        ],
+        "answerId": "b",
+        "hint": "Listen to how Lucía feels right after recognizing the voice.",
+        "explain": "«La voz sí es la de mi papá. Eso me desarmó un segundo» shows that Lucía recognizes the voice and admits it shook her for a moment."
+      }
+    },
+    {
+      "id": "c03",
+      "lines": [
+        {
+          "speaker": "mendoza",
+          "target": "Si quiere, revisamos cada frase antes de usarla. Nada queda fijo.",
+          "pt": "If you’d like, we can review every line before using it. Nothing is final."
+        },
+        {
+          "speaker": "lucia",
+          "target": "No es solo la frase, Mendoza. Ponga la grabación original, la que usaron de referencia.",
+          "pt": "It’s not just the line, Mendoza. Play the original recording, the one you used as a reference."
+        },
+        {
+          "speaker": "salas",
+          "target": "¿La entrevista completa?",
+          "pt": "The full interview?"
+        },
+        {
+          "speaker": "lucia",
+          "target": "Esa misma.",
+          "pt": "That’s the one."
+        },
+        {
+          "speaker": "narration",
+          "target": "Salas busca el archivo y lo reproduce.",
+          "pt": "Salas finds the file and plays it."
+        },
+        {
+          "speaker": "lucia",
+          "target": "Oiga. Ahí se ríe, se traba, vuelve a empezar. En la de ustedes suena limpio, como si nunca dudara.",
+          "pt": "Listen. There, he laughs, stumbles, starts over. In yours, it sounds clean, as if he never hesitated."
+        },
+        {
+          "speaker": "salas",
+          "target": "El sistema limpió las pausas y las risas para que sonara fluido.",
+          "pt": "The system cleaned up the pauses and laughter so it would sound smooth."
+        },
+        {
+          "speaker": "lucia",
+          "target": "Pues le quitó lo más suyo.",
+          "pt": "Well, you took away what made him most himself."
+        }
+      ],
+      "question": {
+        "id": "s03",
+        "type": "choose",
+        "prompt": "What does Lucía discover when she compares the two recordings?",
+        "options": [
+          {
+            "id": "a",
+            "text": "That the original interview was recorded at the museum with no background noise"
+          },
+          {
+            "id": "b",
+            "text": "That the model copied her father’s laughter very accurately"
+          },
+          {
+            "id": "c",
+            "text": "That the generated version removed her father’s pauses and laughter"
+          }
+        ],
+        "answerId": "c",
+        "hint": "Compare what Lucía notices in the original recording with what Salas explains.",
+        "explain": "Lucía notices that in the original, her father «se ríe, se traba, vuelve a empezar», and Salas confirms that the system «limpió las pausas y las risas»."
+      }
+    },
+    {
+      "id": "c04",
+      "lines": [
+        {
+          "speaker": "lucia",
+          "target": "Le voy a ser clara. Puedo autorizar una instalación pequeña, pero con límites.",
+          "pt": "I’ll be clear with you. I can authorize a small installation, but with limits."
+        },
+        {
+          "speaker": "mendoza",
+          "target": "La escucho.",
+          "pt": "I’m listening."
+        },
+        {
+          "speaker": "lucia",
+          "target": "Cada pieza recreada lleva un aviso visible. Y ningún texto sale al público sin que yo lo apruebe antes.",
+          "pt": "Every recreated piece must have a visible notice. And I have to approve every text before it’s shown to the public."
+        },
+        {
+          "speaker": "salas",
+          "target": "Ese flujo de aprobación lo dejamos por escrito.",
+          "pt": "We’ll put that approval process in writing."
+        },
+        {
+          "speaker": "lucia",
+          "target": "Si mañana me arrepiento, retiro la autorización. Sin vueltas.",
+          "pt": "If I change my mind tomorrow, I’ll withdraw my authorization. No beating around the bush."
+        },
+        {
+          "speaker": "mendoza",
+          "target": "Si usted la retirara, pararíamos todo al día siguiente. Queda en la cláusula.",
+          "pt": "If you withdrew it, we’d stop everything the next day. We’ll put that in the clause."
+        },
+        {
+          "speaker": "lucia",
+          "target": "Y la licencia del museo vale solo mientras yo la mantenga.",
+          "pt": "And the museum’s license is valid only as long as I keep it in place."
+        },
+        {
+          "speaker": "mendoza",
+          "target": "De acuerdo. ¿Algo más?",
+          "pt": "Agreed. Anything else?"
+        },
+        {
+          "speaker": "lucia",
+          "target": "Para la inauguración no quiero ninguna voz inventada. Ponga una grabación auténtica de mi papá, con sus tropiezos y todo.",
+          "pt": "For the opening, I don’t want any invented voice. Play an authentic recording of my father, stumbles and all."
+        }
+      ],
+      "question": {
+        "id": "s04",
+        "type": "choose",
+        "prompt": "What does Lucía require for opening night?",
+        "options": [
+          {
+            "id": "a",
+            "text": "That the opening use an unreleased greeting reviewed by the team beforehand"
+          },
+          {
+            "id": "b",
+            "text": "That the opening use an authentic recording of her father, stumbles and all"
+          },
+          {
+            "id": "c",
+            "text": "That the opening feature a private demo for invited guests only"
+          }
+        ],
+        "answerId": "b",
+        "hint": "Look at what Lucía specifically asks for the opening.",
+        "explain": "For the opening, Lucía asks: «Ponga una grabación auténtica de mi papá, con sus tropiezos y todo»."
+      }
+    },
+    {
+      "id": "c05",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "La noche de la inauguración, el museo está lleno y la sala queda en silencio.",
+          "pt": "On opening night, the museum is packed, and the room falls silent."
+        },
+        {
+          "speaker": "narration",
+          "target": "De los parlantes sale la voz de Orozco: «Buenas noches... no, espere, así no era. Déjenme arrancar otra vez».",
+          "pt": "Orozco’s voice comes from the speakers: «Good evening... no, wait, that wasn’t right. Let me start again»."
+        },
+        {
+          "speaker": "narration",
+          "target": "Se le escapa una risa. La platea ríe con él.",
+          "pt": "He lets out a laugh. The audience laughs along with him."
+        },
+        {
+          "speaker": "salas",
+          "target": "Directora, tengo la toma siguiente, la limpia.",
+          "pt": "Director, I have the next take, the clean one."
+        },
+        {
+          "speaker": "mendoza",
+          "target": "Lucía, ¿qué hacemos?",
+          "pt": "Lucía, what should we do?"
+        },
+        {
+          "speaker": "lucia",
+          "target": "Deje esa. La primera.",
+          "pt": "Leave that one. The first one."
+        },
+        {
+          "speaker": "mendoza",
+          "target": "¿Con el error y todo?",
+          "pt": "With the mistake and everything?"
+        },
+        {
+          "speaker": "lucia",
+          "target": "Con todo. Ahí sí está él.",
+          "pt": "Everything. That’s really him."
+        }
+      ],
+      "question": {
+        "id": "s05",
+        "type": "listen",
+        "target": "Con todo. Ahí sí está él.",
+        "prompt": "What does Lucía decide when Mendoza asks about the mistake in the recording?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ask them to keep the first take, with the mistake and the laugh"
+          },
+          {
+            "id": "b",
+            "text": "Ask them to switch to the next take, which is cleaner and has no mistakes"
+          },
+          {
+            "id": "c",
+            "text": "Ask them to turn off the speakers before the recording ends"
+          }
+        ],
+        "answerId": "a",
+        "hint": "Listen to Lucía’s answer after Mendoza asks about the mistake.",
+        "explain": "Lucía answers, «Con todo. Ahí sí está él», and asks them to keep the first take, mistake and all."
+      }
+    }
+  ]
+}

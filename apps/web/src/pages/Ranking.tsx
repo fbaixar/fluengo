@@ -26,6 +26,7 @@ const languages: CommunityLanguage[] = ['en', 'es', 'pt'];
 const courseFor: Record<LearnerLocale, Partial<Record<CommunityLanguage, CourseId>>> = {
   'pt-BR': { en: 'en', es: 'es-CO' },
   'es-CO': { en: 'en-es', pt: 'pt-BR' },
+  'en-US': { es: 'es-en', pt: 'pt-en' },
 };
 
 function LanguageTabs({

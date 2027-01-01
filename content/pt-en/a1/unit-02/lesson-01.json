@@ -1,0 +1,232 @@
+{
+  "id": "pt-en-a1-u02-l01",
+  "unitId": "pt-en-a1-u02",
+  "order": 1,
+  "title": "At the restaurant",
+  "goal": "Order a dish and a drink at the restaurant.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v114",
+      "target": "O cardápio",
+      "pt": "The menu",
+      "example": "O cardápio está na mesa.",
+      "examplePt": "The menu is on the table."
+    },
+    {
+      "id": "pt-en-v115",
+      "target": "O prato do dia",
+      "pt": "The dish of the day",
+      "example": "Qual é o prato do dia?",
+      "examplePt": "What is the dish of the day?"
+    },
+    {
+      "id": "pt-en-v116",
+      "target": "Arroz com feijão",
+      "pt": "Rice with beans",
+      "example": "O prato do dia é arroz com feijão.",
+      "examplePt": "The dish of the day is rice with beans."
+    },
+    {
+      "id": "pt-en-v117",
+      "target": "Peixe grelhado",
+      "pt": "Grilled fish",
+      "example": "O prato do dia é peixe grelhado.",
+      "examplePt": "The dish of the day is grilled fish."
+    },
+    {
+      "id": "pt-en-v118",
+      "target": "Polvo",
+      "pt": "Octopus",
+      "example": "Polvo grelhado, por favor.",
+      "examplePt": "Grilled octopus, please."
+    },
+    {
+      "id": "pt-en-v119",
+      "target": "Para beber",
+      "pt": "To drink",
+      "example": "Para beber, um suco de laranja.",
+      "examplePt": "To drink, an orange juice."
+    },
+    {
+      "id": "pt-en-v120",
+      "target": "Sem gelo",
+      "pt": "No ice",
+      "example": "Um suco de laranja sem gelo, por favor.",
+      "examplePt": "An orange juice with no ice, please."
+    },
+    {
+      "id": "pt-en-v121",
+      "target": "A conta",
+      "pt": "The check",
+      "example": "A conta, por favor.",
+      "examplePt": "The check, please."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "O cardápio",
+      "pt": "The menu",
+      "note": "«Aqui está o cardápio» means 'here is the menu'."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "O prato do dia",
+      "pt": "The dish of the day"
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "Arroz com feijão",
+      "pt": "Rice with beans"
+    },
+    {
+      "id": "s04",
+      "type": "listen",
+      "target": "O prato do dia é arroz com feijão.",
+      "prompt": "What comes with the dish of the day?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Rice with beans"
+        },
+        {
+          "id": "b",
+          "text": "Grilled fish"
+        },
+        {
+          "id": "c",
+          "text": "Octopus"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen for what follows «é».",
+      "explain": "«Arroz com feijão» means rice with beans."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Peixe grelhado",
+      "pt": "Grilled fish"
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Polvo",
+      "pt": "Octopus"
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "falso-cognato",
+      "title": "«Polvo» means octopus",
+      "body": "In Portuguese, «polvo» means octopus. English 'dust' is «pó» or «poeira». «Peixe» means fish, and «grelhado» means grilled."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "Para beber",
+      "pt": "To drink",
+      "note": "«Já trago» means 'I'll bring it right away.' «É pra já!» means 'Right away!'"
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "Sem gelo",
+      "pt": "No ice"
+    },
+    {
+      "id": "s10",
+      "type": "teach",
+      "target": "A conta",
+      "pt": "The check"
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "The «lh» of «grelhado» and the «v» of «polvo»",
+      "body": "In «grelhado», the lh is made with the broad tongue pressed against the roof of the mouth, like a quick 'lli' sound blended into one syllable. The v in «polvo» is pronounced like English v: the upper teeth touch the lower lip. It does not sound like a b."
+    },
+    {
+      "id": "s12",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Rui",
+          "target": "Bom dia! Aqui está o cardápio.",
+          "pt": "Good morning! Here is the menu."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Obrigado. Qual é o prato do dia?",
+          "pt": "Thanks. What is the dish of the day?"
+        },
+        {
+          "speaker": "Rui",
+          "target": "Arroz com feijão e peixe grelhado.",
+          "pt": "Rice with beans and grilled fish."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "E polvo?",
+          "pt": "And octopus?"
+        },
+        {
+          "speaker": "Rui",
+          "target": "Polvo também. Para beber?",
+          "pt": "Octopus too. To drink?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Um suco de laranja sem gelo, por favor.",
+          "pt": "An orange juice with no ice, please."
+        },
+        {
+          "speaker": "Rui",
+          "target": "Já trago. É pra já!",
+          "pt": "I'll bring it right away. Right away!"
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "type": "order",
+      "pt": "The check, please.",
+      "tokens": [
+        "conta",
+        "A",
+        "favor",
+        "por"
+      ],
+      "answers": [
+        [
+          "A",
+          "conta",
+          "por",
+          "favor"
+        ],
+        [
+          "por",
+          "favor",
+          "A",
+          "conta"
+        ]
+      ],
+      "hint": "You can put «por favor» at the beginning or the end.",
+      "explain": "«A conta, por favor» asks for the check."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "O prato do dia é peixe grelhado.",
+      "pt": "The dish of the day is grilled fish.",
+      "hint": "Mark the lh of «grelhado» with the broad tongue pressed against the roof of the mouth.",
+      "explain": "The lh of «grelhado» is made with the tongue against the palate, like a quick 'lli' sound."
+    }
+  ]
+}

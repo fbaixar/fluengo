@@ -72,6 +72,24 @@
 		file_server
 	}
 
+	# Páginas em inglês: escondidas até FLUENGO_ENGLISH=1. Desligado, caem no app como antes.
+	@en_desligado {
+		expression `"{$FLUENGO_ENGLISH:0}" != "1"`
+		path /site/en /site/en/*
+	}
+	rewrite @en_desligado /index.html
+	@en {
+		expression `"{$FLUENGO_ENGLISH:0}" == "1"`
+		path /en /en/learn-spanish /en/learn-portuguese /en/how-it-works /en/faq
+	}
+	handle @en {
+		root * /srv
+		header Cache-Control "no-cache"
+		rewrite /en /site/en/inicio.html
+		try_files /site{path}.html {path}
+		file_server
+	}
+
 	# Com barra no fim, um endereço só: o sem barra.
 	@barra path_regexp barra ^(/(?:aprender-ingles|aprender-espanhol-colombiano|como-funciona|perguntas-frequentes|es(?:/[a-z-]+)?))/$
 	redir @barra {re.barra.1} permanent

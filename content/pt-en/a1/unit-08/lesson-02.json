@@ -1,0 +1,237 @@
+{
+  "id": "pt-en-a1-u08-l02",
+  "unitId": "pt-en-a1-u08",
+  "order": 2,
+  "title": "Confirm the price",
+  "goal": "Confirm the price, understand «custa» and «sai por», and ask how much it was.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v249",
+      "target": "Quanto deu?",
+      "pt": "How much was it?",
+      "example": "Garçom, quanto deu?",
+      "examplePt": "Waiter, how much was it?"
+    },
+    {
+      "id": "pt-en-v250",
+      "target": "Custa",
+      "pt": "Costs",
+      "example": "A porção de batata custa trinta reais.",
+      "examplePt": "The portion of fries costs thirty reais."
+    },
+    {
+      "id": "pt-en-v251",
+      "target": "Sai por",
+      "pt": "Comes to",
+      "example": "As duas cervejas saem por vinte reais.",
+      "examplePt": "The two beers come to twenty reais."
+    },
+    {
+      "id": "pt-en-v252",
+      "target": "O total",
+      "pt": "The total",
+      "example": "O total é cinquenta reais.",
+      "examplePt": "The total is fifty reais."
+    },
+    {
+      "id": "pt-en-v253",
+      "target": "A taxa de serviço",
+      "pt": "The service charge",
+      "example": "A taxa de serviço é dez por cento.",
+      "examplePt": "The service charge is ten percent."
+    },
+    {
+      "id": "pt-en-v254",
+      "target": "Está incluída?",
+      "pt": "Is it included?",
+      "example": "A taxa de serviço está incluída?",
+      "examplePt": "Is the service charge included?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Quanto deu?",
+      "pt": "How much was it?",
+      "note": "«Quanto deu?» is used to ask for the total of the bill."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Custa",
+      "pt": "Costs",
+      "note": "«Custar» means 'to cost': a porção custa trinta reais."
+    },
+    {
+      "id": "s03",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Mateo",
+          "target": "Garçom, por favor. Quanto deu?",
+          "pt": "Waiter, please. How much was it?"
+        },
+        {
+          "speaker": "Garçom",
+          "target": "A porção de batata custa trinta reais e as duas cervejas saem por vinte.",
+          "pt": "The portion of fries costs thirty reais, and the two beers come to twenty."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "E a taxa de serviço está incluída?",
+          "pt": "And is the service charge included?"
+        },
+        {
+          "speaker": "Garçom",
+          "target": "Sim, está incluída. O total é cinquenta reais.",
+          "pt": "Yes, it's included. The total is fifty reais."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Perfeito. Pode ser no débito.",
+          "pt": "Perfect. Debit is fine."
+        },
+        {
+          "speaker": "Garçom",
+          "target": "Claro!",
+          "pt": "Sure!"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "type": "listen",
+      "target": "A porção de batata custa trinta reais e o total é cinquenta.",
+      "prompt": "How much does the portion of fries cost?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Thirty reais."
+        },
+        {
+          "id": "b",
+          "text": "Fifty reais."
+        },
+        {
+          "id": "c",
+          "text": "Twenty reais."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Listen to the number after «custa», not the one after «total».",
+      "explain": "«Custa trinta reais» says the portion costs thirty reais; «cinquenta» is the total, not the price of the portion."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Sai por",
+      "pt": "Comes to",
+      "note": "«Sair por» is used for the price, in singular or plural: a cerveja sai por dez reais; as cervejas saem por vinte."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "«Custa» and «sai por»",
+      "body": "To talk about price, use «custar» and «sair por» (singular or plural): a porção custa trinta reais; a cerveja sai por dez e as cervejas saem por vinte. «Quanto deu?» means 'how much was it?' and «o total» means 'the total'. «Está incluída?» agrees with «a taxa de serviço»."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "O total",
+      "pt": "The total",
+      "note": "«O total» is the total of the bill."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "A taxa de serviço",
+      "pt": "The service charge",
+      "note": "«A taxa» is feminine: a taxa de serviço."
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "Está incluída?",
+      "pt": "Is it included?",
+      "note": "Agrees with «a taxa»: a taxa está incluída."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "You want to confirm whether the service is already included in the price. What do you ask?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Quanto custa a cerveja?"
+        },
+        {
+          "id": "b",
+          "text": "A taxa de serviço está incluída?"
+        },
+        {
+          "id": "c",
+          "text": "Para viagem?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Look at the service charge, not the price of the beer.",
+      "explain": "«A taxa de serviço está incluída?» asks whether the service charge is already included; the other options ask about the price of the beer or whether it's to go."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "The two beers come to twenty reais.",
+      "tokens": [
+        "vinte",
+        "cervejas",
+        "As",
+        "por",
+        "saem",
+        "duas",
+        "reais"
+      ],
+      "answers": [
+        [
+          "As",
+          "duas",
+          "cervejas",
+          "saem",
+          "por",
+          "vinte",
+          "reais"
+        ]
+      ],
+      "hint": "Start with «As duas cervejas» and use «saem por» for the price.",
+      "explain": "«As duas cervejas saem por vinte reais» uses «sair por»: the two beers come to twenty reais."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Write in Portuguese: «The service charge is included».",
+      "accepted": [
+        "A taxa de serviço está incluída.",
+        "Está incluída a taxa de serviço.",
+        "A taxa de serviço está inclusa.",
+        "Está inclusa a taxa de serviço.",
+        "A taxa de serviço tá incluída.",
+        "A taxa de serviço tá inclusa.",
+        "Tá incluída a taxa de serviço.",
+        "Tá inclusa a taxa de serviço."
+      ],
+      "hint": "Use «a taxa de serviço» + «está incluída».",
+      "explain": "«A taxa de serviço está incluída» means the service charge is included; «incluída» agrees with the feminine noun «taxa»."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Quanto deu no total? A taxa de serviço está incluída?",
+      "pt": "How much was the total? Is the service charge included?",
+      "hint": "Make the final l of «total» sound like u, pronounce the ç in «serviço» clearly, and stress the i in «incluída».",
+      "explain": "In «total», the final l sounds like u («to-TAU»); «serviço» has a ç that sounds like a clear s; «incluída» has its stress on the i."
+    }
+  ]
+}

@@ -1,0 +1,258 @@
+{
+  "id": "es-en-a1-u03-l01",
+  "unitId": "es-en-a1-u03",
+  "order": 1,
+  "title": "A morning in Bucaramanga",
+  "goal": "Talk about how your day starts.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-en-v099",
+      "target": "me levanto",
+      "pt": "I get up",
+      "example": "Me levanto temprano.",
+      "examplePt": "I get up early."
+    },
+    {
+      "id": "es-en-v100",
+      "target": "desayuno",
+      "pt": "I have breakfast",
+      "example": "Desayuno en casa.",
+      "examplePt": "I have breakfast at home."
+    },
+    {
+      "id": "es-en-v101",
+      "target": "salgo",
+      "pt": "I leave",
+      "example": "Salgo a las siete y media.",
+      "examplePt": "I leave at seven thirty."
+    },
+    {
+      "id": "es-en-v102",
+      "target": "temprano",
+      "pt": "early",
+      "example": "Hoy salgo temprano.",
+      "examplePt": "Today I leave early."
+    },
+    {
+      "id": "es-en-v103",
+      "target": "a las siete",
+      "pt": "at seven",
+      "example": "La cita es a las siete.",
+      "examplePt": "The appointment is at seven."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "a las siete",
+      "pt": "at seven",
+      "note": "La cita es a las siete. — The appointment is at seven."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "me levanto",
+      "pt": "I get up",
+      "note": "Me levanto temprano. — I get up early."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "temprano",
+      "pt": "early",
+      "note": "Hoy salgo temprano. — I’m leaving early today."
+    },
+    {
+      "id": "s04",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "The pronoun matches the person",
+      "body": "In me levanto, me shows that you're talking about yourself, just like in me llamo and me bajo. With tú, say te levantas. With usted, se levanta. In these forms, the pronoun comes before the verb."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "desayuno",
+      "pt": "I have breakfast",
+      "note": "Desayuno en casa. — I have breakfast at home. El desayuno is also the name of the meal."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "salgo",
+      "pt": "I leave",
+      "note": "Salgo a las siete y media. — I leave at seven thirty."
+    },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Nora",
+          "target": "Iván, ¿a qué hora se levanta mañana?",
+          "pt": "Iván, what time do you get up tomorrow?"
+        },
+        {
+          "speaker": "Iván",
+          "target": "A las siete. ¿Y usted?",
+          "pt": "At seven. And you?"
+        },
+        {
+          "speaker": "Nora",
+          "target": "Yo me levanto temprano, porque salgo a las siete.",
+          "pt": "I get up early, because I leave at seven."
+        },
+        {
+          "speaker": "Iván",
+          "target": "Entonces usted se ducha primero.",
+          "pt": "Then you shower first."
+        },
+        {
+          "speaker": "Nora",
+          "target": "Listo. ¿Desayuna en casa?",
+          "pt": "Sounds good. Do you have breakfast at home?"
+        },
+        {
+          "speaker": "Iván",
+          "target": "Sí, desayuno aquí.",
+          "pt": "Yes, I have breakfast here."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "Me levanto a las siete. Salgo a las siete y media.",
+      "prompt": "What does the person do at seven thirty?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Leaves home"
+        },
+        {
+          "id": "b",
+          "text": "Gets up"
+        },
+        {
+          "id": "c",
+          "text": "Has breakfast"
+        }
+      ],
+      "answerId": "a",
+      "hint": "The conversation includes two times. Match each one to an action.",
+      "explain": "Salgo a las siete y media indicates the time of leaving. At seven, the person gets up."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "A coworker asks what time you leave home. What do you answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Me levanto a las siete."
+        },
+        {
+          "id": "b",
+          "text": "Desayuno a las siete."
+        },
+        {
+          "id": "c",
+          "text": "Salgo a las siete."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Imagine the moment you close the door.",
+      "explain": "Salgo is the form of salir for talking about yourself, and it means \"I leave.\""
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "I have breakfast at seven.",
+      "tokens": [
+        "siete",
+        "desayuno",
+        "las",
+        "a"
+      ],
+      "answers": [
+        [
+          "desayuno",
+          "a",
+          "las",
+          "siete"
+        ],
+        [
+          "a",
+          "las",
+          "siete",
+          "desayuno"
+        ]
+      ],
+      "hint": "First put together the words that make up the time.",
+      "explain": "Desayuno already includes the idea of having breakfast. The time can come before or after."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "I get up at seven.",
+      "accepted": [
+        "Me levanto a las siete.",
+        "Yo me levanto a las siete.",
+        "A las siete me levanto.",
+        "A las siete yo me levanto.",
+        "Me levanto a las 7.",
+        "Yo me levanto a las 7.",
+        "A las 7 me levanto.",
+        "A las 7 yo me levanto."
+      ],
+      "hint": "Remember where the pronoun goes in me llamo.",
+      "explain": "Me comes before levanto. Yo is optional, because the verb already shows who is speaking."
+    },
+    {
+      "id": "s12",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "me levanto",
+          "pt": "I get up"
+        },
+        {
+          "target": "desayuno",
+          "pt": "I have breakfast"
+        },
+        {
+          "target": "salgo",
+          "pt": "I leave"
+        },
+        {
+          "target": "temprano",
+          "pt": "early"
+        },
+        {
+          "target": "a las siete",
+          "pt": "at seven"
+        }
+      ],
+      "hint": "Picture the sequence of your morning.",
+      "explain": "Me levanto, desayuno, and salgo are actions. Temprano and a las siete tell you when."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "The y in desayuno",
+      "body": "In many Colombian voices, the y in desayuno sounds like the ll in llamo and is similar to the \"y\" in \"yes.\" The stressed syllable is yu."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Me levanto temprano y desayuno en casa.",
+      "pt": "I get up early and have breakfast at home.",
+      "hint": "Make a short pause before y desayuno.",
+      "explain": "The word y links the two morning actions."
+    }
+  ]
+}

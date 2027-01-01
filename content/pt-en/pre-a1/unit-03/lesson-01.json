@@ -1,0 +1,250 @@
+{
+  "id": "pt-en-pre-a1-u03-l01",
+  "unitId": "pt-en-pre-a1-u03",
+  "order": 1,
+  "title": "Where is it?",
+  "goal": "Ask for information on the street and ask where a place is.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-en-v045",
+      "target": "Com licença",
+      "pt": "Excuse me",
+      "example": "Com licença, onde fica a farmácia?",
+      "examplePt": "Excuse me, where is the pharmacy?"
+    },
+    {
+      "id": "pt-en-v046",
+      "target": "Onde fica?",
+      "pt": "Where is it?",
+      "example": "Onde fica a padaria?",
+      "examplePt": "Where is the bakery?"
+    },
+    {
+      "id": "pt-en-v047",
+      "target": "A farmácia",
+      "pt": "The pharmacy",
+      "example": "A farmácia fica perto.",
+      "examplePt": "The pharmacy is nearby."
+    },
+    {
+      "id": "pt-en-v048",
+      "target": "A padaria",
+      "pt": "The bakery",
+      "example": "A padaria fica perto.",
+      "examplePt": "The bakery is nearby."
+    },
+    {
+      "id": "pt-en-v050",
+      "target": "A rua",
+      "pt": "The street",
+      "example": "A farmácia fica na rua da padaria.",
+      "examplePt": "The pharmacy is on the bakery's street."
+    },
+    {
+      "id": "pt-en-v051",
+      "target": "Fica perto",
+      "pt": "It's nearby",
+      "example": "A farmácia fica perto.",
+      "examplePt": "The pharmacy is nearby."
+    },
+    {
+      "id": "pt-en-v052",
+      "target": "Fica longe",
+      "pt": "It's far away",
+      "example": "A farmácia fica longe.",
+      "examplePt": "The pharmacy is far away."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Com licença",
+      "pt": "Excuse me",
+      "note": "It's used to politely get someone's attention and also to pass by, like “excuse me.” In English, you can say “excuse me.”"
+    },
+    {
+      "id": "s02",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Onde fica? and the article",
+      "body": "To ask about a place, use «onde fica?» and the place with its article: onde fica a farmácia? onde fica a padaria? A farmácia, a padaria, and a rua are feminine and take «a»."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "Onde fica?",
+      "pt": "Where is it?",
+      "note": "«Fica» means “is located” and is used for a fixed place."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "A farmácia",
+      "pt": "The pharmacy"
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "A padaria",
+      "pt": "The bakery"
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "A rua",
+      "pt": "The street"
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "Fica perto",
+      "pt": "It's nearby"
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "Fica longe",
+      "pt": "It's far away"
+    },
+    {
+      "id": "s09",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "The initial «r» in «rua»",
+      "body": "The r at the beginning of a word, as in «rua», is strong: it isn't the soft r sound in «caro». In many regions of Brazil, it sounds like a breath from the throat."
+    },
+    {
+      "id": "s10",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Mateo",
+          "target": "Com licença, onde fica a farmácia?",
+          "pt": "Excuse me, where is the pharmacy?"
+        },
+        {
+          "speaker": "Ana",
+          "target": "A farmácia fica perto da padaria.",
+          "pt": "The pharmacy is near the bakery."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "A padaria fica longe?",
+          "pt": "Is the bakery far away?"
+        },
+        {
+          "speaker": "Ana",
+          "target": "Não, fica perto.",
+          "pt": "No, it's nearby."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Obrigado!",
+          "pt": "Thank you!"
+        },
+        {
+          "speaker": "Ana",
+          "target": "De nada!",
+          "pt": "You're welcome!"
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "type": "listen",
+      "target": "Onde fica a padaria?",
+      "prompt": "What is the person asking?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Where is the bakery?"
+        },
+        {
+          "id": "b",
+          "text": "Where is the pharmacy?"
+        },
+        {
+          "id": "c",
+          "text": "Is the bakery far away?"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Pay attention to the place mentioned after «a».",
+      "explain": "«Onde fica a padaria?» asks where the bakery is."
+    },
+    {
+      "id": "s12",
+      "type": "choose",
+      "prompt": "You want to know where the bakery is. What do you ask?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A padaria fica longe?"
+        },
+        {
+          "id": "b",
+          "text": "Onde fica a padaria?"
+        },
+        {
+          "id": "c",
+          "text": "Com licença, a padaria fica perto?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Look for the word that asks about a place.",
+      "explain": "«Onde fica a padaria?» asks where the bakery is."
+    },
+    {
+      "id": "s13",
+      "type": "order",
+      "pt": "Where is the pharmacy?",
+      "tokens": [
+        "fica",
+        "farmácia",
+        "Onde",
+        "a",
+        "A",
+        "onde"
+      ],
+      "answers": [
+        [
+          "Onde",
+          "fica",
+          "a",
+          "farmácia"
+        ],
+        [
+          "Onde",
+          "a",
+          "farmácia",
+          "fica"
+        ],
+        [
+          "A",
+          "farmácia",
+          "fica",
+          "onde"
+        ],
+        [
+          "A",
+          "farmácia",
+          "onde",
+          "fica"
+        ]
+      ],
+      "hint": "Start with the word that asks about a place.",
+      "explain": "«Onde fica?» is used with the place and its article: a farmácia."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Com licença, onde fica a farmácia?",
+      "pt": "Excuse me, where is the pharmacy?",
+      "hint": "Start with «Com licença» and keep the tone of a question; questions with «onde» don't need a rising intonation at the end.",
+      "explain": "«Onde fica?» asks where a place is; «com licença» opens the question politely."
+    }
+  ]
+}
