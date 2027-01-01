@@ -22,6 +22,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -389,6 +390,8 @@ fun FluengoRoot(app: Fluengo, accountExtra: @Composable () -> Unit = {}) {
     val deviceEnglish = deviceLanguage.startsWith("en", true)
     // Só espera o servidor quem tem o aparelho em inglês e ainda não tem resposta guardada.
     var ready by remember(app) { mutableStateOf(app.localeChecked || app.englishEnabled || !deviceEnglish) }
+    // Muda só quando a resposta do servidor troca o idioma: a navegação recomeça na tela certa.
+    var shown by rememberSaveable { mutableStateOf(app.language.orEmpty()) }
     LaunchedEffect(app) {
         if (app.localeChecked) return@LaunchedEffect
         launch {
@@ -412,13 +415,15 @@ fun FluengoRoot(app: Fluengo, accountExtra: @Composable () -> Unit = {}) {
         val wasAllowed = preferences.getString(ENGLISH_SCREENS, null) == "1"
         preferences.edit().putString(ENGLISH_SCREENS, if (result.englishEnabled) "1" else null).apply()
         // Lido antes de apagar a escolha: a tela que está em inglês precisa ser recriada.
-        val wasEnglish = app.language == "en-US"
+        val before = app.language
+        val wasEnglish = before == "en-US"
         if (!result.englishEnabled && wasEnglish) {
             app.language = null
             app.courseId = null
         } else if (result.englishEnabled && app.language == null && deviceEnglish && result.locale == "en-US") {
             app.language = "en-US"
         }
+        if (app.language != before) shown = app.language.orEmpty()
         if (wasAllowed != result.englishEnabled && (wasEnglish || app.language == "en-US" || deviceEnglish)) {
             activity.recreate()
         } else {
@@ -426,7 +431,7 @@ fun FluengoRoot(app: Fluengo, accountExtra: @Composable () -> Unit = {}) {
         }
     }
     if (!ready) return
-    FluengoContent(app, accountExtra)
+    key(shown) { FluengoContent(app, accountExtra) }
 }
 
 @Composable
