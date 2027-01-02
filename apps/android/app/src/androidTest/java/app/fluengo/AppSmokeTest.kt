@@ -27,8 +27,8 @@ class AppSmokeTest {
     fun abreEscolheIdiomaCursoELicao() {
         assumeTrue(InstrumentationRegistry.getArguments().getString("fluengoSmoke") == "true")
         ActivityScenario.launch(MainActivity::class.java).use {
-            waitForText("Falo português")
-            compose.onNodeWithText("Falo português").performClick()
+            waitForText("Falo português 🇧🇷")
+            compose.onNodeWithText("Falo português 🇧🇷").performClick()
             waitForText("Inglês")
             compose.onNodeWithText("Inglês").performClick()
             waitForTag("lesson-1")
