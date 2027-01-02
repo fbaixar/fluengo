@@ -579,7 +579,7 @@ internal fun ReviewRunScreen(
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(if (good) Glyph.check else Glyph.close, null, tint = ink)
+                    AnswerMark(good, ink)
                     Text(title, Modifier.padding(start = 8.dp), style = MaterialTheme.typography.titleMedium, color = ink)
                 }
                 Text(explanation, color = ink)
@@ -897,7 +897,7 @@ private fun GameCard(
             verticalArrangement = Arrangement.Center,
         ) {
             if (matched && pairNumber != null) PairMark(pairNumber)
-            if (wrong) Icon(Glyph.close, null, Modifier.size(18.dp))
+            if (wrong) AnswerMark(false, foreground, 18.dp)
             Text(text, textAlign = TextAlign.Center)
         }
     }
