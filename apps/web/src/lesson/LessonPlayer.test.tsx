@@ -164,6 +164,7 @@ describe('exercícios', () => {
     press(/tchau/);
     press('Conferir');
     expect(heading()).toBe('Acertou!');
+    expect(document.querySelector('.right svg[aria-hidden=true]')).toBeTruthy();
   });
 
   it('ordenar: monta, devolve e envia as peças', () => {

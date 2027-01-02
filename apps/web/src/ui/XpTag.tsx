@@ -13,7 +13,8 @@ function useCount(total: number) {
     let start: number | undefined;
     const tick = (now: number) => {
       start ??= now;
-      const next = document.hidden ? total : Math.min(total, ((now - start) / 720) * total);
+      const t = document.hidden || reducedMotion() ? 1 : Math.min(1, (now - start) / 720);
+      const next = total * (1 - (1 - t) ** 2);
       setValue(Math.floor(next));
       if (next < total) frame = requestAnimationFrame(tick);
     };

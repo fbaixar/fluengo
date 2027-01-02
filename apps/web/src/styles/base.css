@@ -967,3 +967,62 @@ main:has(.chat) .speech {
     min-width: 45%;
   }
 }
+
+.answer-mark {
+  vertical-align: middle;
+  margin-inline-end: 0.45em;
+}
+.finish-stars {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  font-size: 26px;
+  color: #eba500;
+}
+.finish-stars b {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--mint);
+  color: var(--navy);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .answer-mark path {
+    stroke-dasharray: 1;
+    animation: answer-trace 0.46s ease-out both;
+  }
+  @keyframes answer-trace {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  .finish-stars b {
+    animation: finish-hop 0.65s ease-out;
+  }
+  .finish-stars span {
+    animation: finish-shine 0.55s 0.16s both;
+  }
+  @keyframes finish-hop {
+    0% {
+      transform: scale(0.55);
+    }
+    45% {
+      transform: translateY(-7px) scale(1.06);
+    }
+  }
+  @keyframes finish-shine {
+    from {
+      opacity: 0;
+      transform: translateY(8px) rotate(-40deg) scale(0.2);
+    }
+    70% {
+      transform: scale(1.15);
+    }
+  }
+}
