@@ -29,7 +29,7 @@ private fun MacrobenchmarkScope.openTrail() {
     val end = SystemClock.uptimeMillis() + TIMEOUT * 3
     while (SystemClock.uptimeMillis() < end) {
         if (device.wait(Until.hasObject(By.text("Trilha")), 1_000)) return
-        for (choice in listOf("Falo português", "Inglês")) {
+        for (choice in listOf("Falo português 🇧🇷", "Inglês")) {
             try {
                 device.findObject(By.text(choice))?.click()
             } catch (e: StaleObjectException) {
