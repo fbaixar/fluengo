@@ -94,18 +94,27 @@ if (quiz && flui && greeting) {
     );
     greeting.textContent = ok ? answers[greeting.lang] : original;
     quiz.querySelector('[role=status]').textContent = ok
-      ? spanish
-        ? '¡Muy bien! Ya sabes cómo saludar.'
-        : 'Acertou! Já sabe como cumprimentar.'
-      : spanish
-        ? 'Esa es una despedida. Inténtalo de nuevo.'
-        : 'Essa é uma despedida. Tente de novo.';
+      ? english
+        ? 'Correct! Now you know how to say hello.'
+        : spanish
+          ? '¡Muy bien! Ya sabes cómo saludar.'
+          : 'Acertou! Já sabe como cumprimentar.'
+      : english
+        ? "That's a farewell. Try again."
+        : spanish
+          ? 'Esa es una despedida. Inténtalo de nuevo.'
+          : 'Essa é uma despedida. Tente de novo.';
   });
 }
 
-// A vitrine em português compartilha este arquivo com as outras páginas.
+// Animações das páginas iniciais.
 const pause = document.querySelector('.showcase .motion');
 if (pause) {
+  const jumpLabel = english
+    ? 'Make Flui jump'
+    : spanish
+      ? 'Haz que Flui salte'
+      : 'Fazer o Flui pular';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const touch = matchMedia('(pointer: coarse)');
   const visible = new Set();
@@ -145,7 +154,7 @@ if (pause) {
   document.querySelectorAll('.art img, .panel img').forEach((img) => {
     const button = document.createElement('button');
     button.className = 'mascot';
-    button.setAttribute('aria-label', 'Fazer o Flui pular');
+    button.setAttribute('aria-label', jumpLabel);
     img.before(button);
     button.append(img);
     button.onclick = () =>
@@ -159,7 +168,7 @@ if (pause) {
 
   document.querySelectorAll('.panel button.row').forEach((button) => {
     button.onclick = () => {
-      if (button.lang === 'en') {
+      if (button.hasAttribute('aria-pressed')) {
         button.setAttribute('aria-pressed', 'true');
         play(button.firstElementChild, { transform: ['scale(0)', 'scale(1.6)', 'scale(1)'] });
       } else if (button.closest('.nest')) {
