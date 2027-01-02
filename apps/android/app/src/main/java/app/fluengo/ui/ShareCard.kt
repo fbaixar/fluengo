@@ -1,5 +1,6 @@
 package app.fluengo.ui
 
+import android.content.ClipData
 import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
@@ -49,6 +50,8 @@ internal fun ShareCard(title: String, course: String, xp: Int?, accuracy: Int?, 
                 val send = Intent(Intent.ACTION_SEND).apply {
                     type = "image/png"
                     putExtra(Intent.EXTRA_STREAM, uri)
+                    // Sem o ClipData, a tela de compartilhar nao recebe permissao para ler a imagem.
+                    clipData = ClipData.newRawUri(null, uri)
                     putExtra(Intent.EXTRA_TEXT, message)
                     addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                 }
