@@ -165,7 +165,11 @@ fun TrailScreen(
             items(rows, key = { it.key }, contentType = { it.javaClass }) { row ->
                 when (row) {
                     TrailRow.Sky -> SkyRow(first, sharp, with(LocalDensity.current) { barHeight.toDp() }, list, time)
-                    is TrailRow.Head -> UnitHead(row)
+                    is TrailRow.Head -> UnitHead(
+                        row,
+                        completed = row.unit.lessons.isNotEmpty() && row.unit.lessons.all { it.id in progress.completed },
+                        current = row.unit.lessons.any { it.id == current },
+                    )
                     is TrailRow.Stone ->
                         StoneRow(
                             row,
@@ -345,7 +349,7 @@ private fun DrawScope.meadow(p: Palette, scene: Scene) {
 }
 
 @Composable
-private fun UnitHead(row: TrailRow.Head) {
+private fun UnitHead(row: TrailRow.Head, completed: Boolean, current: Boolean) {
     val unit = row.unit
     val p = palette()
     val scene = sceneFor(unit.id)
@@ -390,9 +394,12 @@ private fun UnitHead(row: TrailRow.Head) {
                     Text(unit.title, style = MaterialTheme.typography.titleLarge)
                     Text(unit.goal, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
-                Layer(Modifier.padding(end = 8.dp).size(76.dp, 88.dp), p, scene) {
-                    drawCircle(p.skyLow, size.width * 0.5f, Offset(size.width / 2, size.height / 2))
-                    landmark(p, scene.landmark, size.width / 2, size.height * 0.82f, size.width * 0.82f)
+                Column(Modifier.padding(end = 8.dp, bottom = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                    Layer(Modifier.size(76.dp, 88.dp), p, scene) {
+                        drawCircle(p.skyLow, size.width * 0.5f, Offset(size.width / 2, size.height / 2))
+                        landmark(p, scene.landmark, size.width / 2, size.height * 0.82f, size.width * 0.82f)
+                    }
+                    UnitMarker(completed, current)
                 }
             }
         }

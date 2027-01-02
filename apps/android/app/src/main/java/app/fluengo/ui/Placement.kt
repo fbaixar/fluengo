@@ -297,6 +297,7 @@ private fun PlacementQuestionPage(
     ) {
         LinkButton(stringResource(R.string.placement_skip), actions.skip)
         Title(stringResource(R.string.placement_question_of, view.number, PLACEMENT_MAX_QUESTIONS))
+        PlacementMeter(view.number, PLACEMENT_MAX_QUESTIONS)
         Text(
             view.question.prompt,
             Modifier.fillMaxWidth(),

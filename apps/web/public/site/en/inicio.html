@@ -109,7 +109,7 @@
     </script>
     <script defer src="/site/app.js"></script>
   </head>
-  <body>
+  <body class="showcase">
     <a href="#main" class="skip">Skip to content</a>
     <header>
       <nav class="wrap">
@@ -152,6 +152,7 @@
               >The app is not on the Play Store: your phone will ask for permission to install
               it.</small
             >
+            <button class="motion" aria-pressed="false" hidden>Pause animations</button>
           </div>
           <div class="stage">
             <div class="art">
@@ -209,7 +210,9 @@
                   lang="es-CO"
                   >¿Quieres un café?</b
                 >
-                <div class="row" lang="es-CO">¡Sí, gracias!<span>✓</span></div>
+                <button class="row" lang="es-CO" aria-pressed="false">
+                  ¡Sí, gracias!<span>✓</span>
+                </button>
               </div>
             </article>
             <article class="card">
@@ -234,9 +237,9 @@
               <div class="panel">
                 <span class="tag">This week</span
                 ><img src="/site/assets/flui-comemorando.webp" width="600" height="600" alt="" />
-                <div class="row hot">1 · You <span>★ ★ ★</span></div>
-                <div class="row">2 · Ana <span>★ ★</span></div>
-                <div class="row">3 · Leo <span>★</span></div>
+                <button class="row hot">1 · You <span>★ ★ ★</span></button>
+                <button class="row">2 · Ana <span>★ ★</span></button>
+                <button class="row">3 · Leo <span>★</span></button>
               </div>
             </article>
             <article class="card">
@@ -248,7 +251,9 @@
               <div class="panel nest">
                 <strong>My nest</strong
                 ><img src="/site/assets/flui-pensando.webp" width="600" height="600" alt="" />
-                <div class="row">Flui's shop<span>🪙 30</span></div>
+                <button class="row">
+                  Flui's shop<span><span class="coin">🪙</span> 30</span>
+                </button>
               </div>
             </article>
           </div>

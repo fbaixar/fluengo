@@ -102,7 +102,7 @@
     </script>
     <script defer src="/site/app.js"></script>
   </head>
-  <body>
+  <body class="showcase">
     <a href="#main" class="skip">Ir al contenido</a>
     <header>
       <nav class="wrap">
@@ -144,6 +144,7 @@
             ><small class="hint"
               >La app no está en Play Store: el celular te pedirá permiso para instalarla.</small
             >
+            <button class="motion" aria-pressed="false" hidden>Pausar animaciones</button>
           </div>
           <div class="stage">
             <div class="art">
@@ -202,7 +203,9 @@
                   lang="en"
                   >Would you like a coffee?</b
                 >
-                <div class="row" lang="en">Yes, please!<span>✓</span></div>
+                <button class="row" lang="en" aria-pressed="false">
+                  Yes, please!<span>✓</span>
+                </button>
               </div>
             </article>
             <article class="card">
@@ -227,9 +230,9 @@
               <div class="panel">
                 <span class="tag">Esta semana</span
                 ><img src="/site/assets/flui-comemorando.webp" width="600" height="600" alt="" />
-                <div class="row hot">1 · Tú <span>★ ★ ★</span></div>
-                <div class="row">2 · Ana <span>★ ★</span></div>
-                <div class="row">3 · Leo <span>★</span></div>
+                <button class="row hot">1 · Tú <span>★ ★ ★</span></button>
+                <button class="row">2 · Ana <span>★ ★</span></button>
+                <button class="row">3 · Leo <span>★</span></button>
               </div>
             </article>
             <article class="card">
@@ -241,7 +244,9 @@
               <div class="panel nest">
                 <strong>Mi nido</strong
                 ><img src="/site/assets/flui-pensando.webp" width="600" height="600" alt="" />
-                <div class="row">Tienda de Flui<span>🪙 30</span></div>
+                <button class="row">
+                  Tienda de Flui<span><span class="coin">🪙</span> 30</span>
+                </button>
               </div>
             </article>
           </div>

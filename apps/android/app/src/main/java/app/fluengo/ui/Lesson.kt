@@ -17,14 +17,12 @@ import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
-import androidx.compose.ui.draw.drawWithCache
-import androidx.compose.ui.text.drawText
 import androidx.compose.material3.Icon
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.foundation.background
 import androidx.compose.ui.graphics.Color
@@ -317,7 +315,7 @@ private fun ListenButton(
 internal fun PairMark(number: Int) {
     // A carta já anuncia o número na descrição do estado.
     Row(Modifier.clearAndSetSemantics {}, verticalAlignment = Alignment.CenterVertically) {
-        Icon(Glyph.check, null, Modifier.size(18.dp))
+        AnswerMark(true, LocalContentColor.current, 18.dp)
         Text(number.toString(), style = MaterialTheme.typography.titleSmall)
     }
 }
@@ -864,7 +862,7 @@ private fun FeedbackPage(
                 .padding(16.dp),
         ) {
             val ink = if (right) colors.onPrimaryContainer else colors.onErrorContainer
-            Icon(if (right) Glyph.check else Glyph.close, null, tint = ink)
+            AnswerMark(right, ink)
             Text(
                 stringResource(if (right) R.string.verdict_right else R.string.verdict_wrong),
                 style = MaterialTheme.typography.titleMedium,
@@ -878,12 +876,12 @@ private fun FeedbackPage(
 }
 
 @Composable
-private fun Confetti() {
+private fun BoxScope.Confetti() {
     if (LocalReducedMotion.current) return
     val fall = remember { Animatable(0f) }
     LaunchedEffect(Unit) { fall.animateTo(1f, tween(1800, easing = LinearEasing)) }
     val colors = listOf(Brand.gold, Brand.mint, Brand.blue)
-    Canvas(Modifier.fillMaxSize()) {
+    Canvas(Modifier.matchParentSize()) {
         val t = fall.value
         if (t >= 1f) return@Canvas
         for (i in 0 until 28) {
@@ -904,7 +902,7 @@ private fun Done(goal: String, xp: Int?, outcome: Outcome, actions: LessonAction
     var played by rememberSaveable { mutableStateOf(false) }
     var skip by remember { mutableStateOf(played) }
     val playing = !still && !skip
-    val progress = remember { Animatable(0f) }
+    val elapsedMs = remember { Animatable(0f) }
     LaunchedEffect(Unit) {
         if (!played) {
             played = true
@@ -913,39 +911,35 @@ private fun Done(goal: String, xp: Int?, outcome: Outcome, actions: LessonAction
     }
     LaunchedEffect(playing) {
         if (playing) {
-            progress.animateTo(1f, tween(2050, easing = LinearEasing))
+            elapsedMs.animateTo(2050f, tween(2050, easing = LinearEasing))
             skip = true
         }
     }
     SceneScreen(
         hero = {
-            Flui(R.drawable.flui_comemorando, 206.dp)
+            Box(contentAlignment = Alignment.Center) {
+                if (playing) Confetti()
+                Flui(R.drawable.flui_comemorando, 158.dp)
+            }
+            CompletionBadge(playing) { elapsedMs.value }
             if (xp != null) {
                 val total = stringResource(R.string.done_xp, xp)
-                val pattern = stringResource(R.string.xp_counter)
-                val frames = remember(xp, pattern) {
-                    Array(41) { pattern.format((xp * it / 40f).toInt()) }
+                val shown by remember(playing, xp) {
+                    androidx.compose.runtime.derivedStateOf {
+                        if (playing) countedXp(xp, elapsedMs.value / 1250) else xp
+                    }
                 }
-                val style = MaterialTheme.typography.titleLarge.copy(color = Brand.navy)
-                val measurer = androidx.compose.ui.text.rememberTextMeasurer()
                 Text(
-                    frames.last(),
+                    stringResource(R.string.xp_counter, shown),
                     Modifier.background(Brand.gold, CircleShape)
                         .padding(horizontal = 24.dp, vertical = 8.dp)
-                        .clearAndSetSemantics { contentDescription = total }
-                        .drawWithCache {
-                            val labels = frames.map { measurer.measure(it, style) }
-                            onDrawWithContent {
-                                val label = labels[if (playing) (progress.value * 80).toInt().coerceAtMost(40) else 40]
-                                drawText(label, topLeft = Offset((size.width - label.size.width) / 2, 0f))
-                            }
-                        },
-                    style = style,
+                        .clearAndSetSemantics { contentDescription = total },
+                    style = MaterialTheme.typography.titleLarge,
+                    color = Brand.navy,
                 )
             }
         },
         scene = sceneFor("es-co-a1-u05"),
-        overlay = { if (playing) Confetti() },
     ) {
         Title(stringResource(R.string.done_title), centered = true)
         Text(goal, Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
