@@ -672,3 +672,102 @@ footer {
     height: auto;
   }
 }
+
+.showcase main {
+  overflow-x: clip;
+}
+.showcase .motion,
+.showcase .mascot,
+.showcase .panel button {
+  box-shadow: none;
+  border: none;
+  font: inherit;
+  color: inherit;
+  width: 100%;
+}
+.showcase .motion,
+.showcase .mascot {
+  background: transparent;
+  padding: 0;
+}
+.showcase .motion {
+  width: auto;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: underline;
+}
+.motion[aria-pressed='true']::before {
+  content: '✓ ';
+}
+.showcase .mascot {
+  display: block;
+  width: fit-content;
+  margin: auto;
+}
+.showcase .art .mascot {
+  position: absolute;
+  width: 90%;
+  bottom: -3%;
+  left: 5%;
+}
+.showcase .art img {
+  position: static;
+  width: 100%;
+}
+.showcase .panel button.row {
+  font-weight: 850;
+}
+.showcase .coin {
+  display: inline-block;
+  transform: scale(1.25);
+}
+.showcase .panel [aria-pressed='false'] span {
+  opacity: 0;
+}
+.showcase button:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+.showcase.still *,
+.showcase.still button:hover {
+  animation: none;
+  transition: none;
+}
+.showcase.still :is(button, .btn, .courses a):hover {
+  transform: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .showcase:not(.still) :is(.stage, .card) {
+    position: relative;
+    overflow: visible;
+    transform-style: preserve-3d;
+    transform: perspective(1150px) var(--tilt, rotateX(0deg));
+    transition: transform 180ms ease-out;
+  }
+  .showcase:not(.still) :is(.panel, .art) {
+    transform-style: preserve-3d;
+    transform: translateZ(18px);
+  }
+  .showcase:not(.still) .mascot {
+    transform: translateZ(36px);
+  }
+  .showcase:not(.still) :is(.card, .stage).onscreen .mascot img {
+    animation: bob 3.6s ease-in-out infinite;
+  }
+  .showcase:not(.still) :is(.card, .stage)::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    background: radial-gradient(ellipse closest-side, #ffffff52, transparent);
+    opacity: 0;
+    transform: translate3d(var(--shine, 0%), -18%, 60px);
+    transition:
+      transform 200ms,
+      opacity 200ms;
+  }
+  .showcase:not(.still) .lit::after {
+    opacity: 1;
+  }
+}
