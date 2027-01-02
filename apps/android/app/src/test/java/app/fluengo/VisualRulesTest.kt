@@ -5,6 +5,7 @@ import app.fluengo.ui.animates
 import app.fluengo.ui.dropIndex
 import app.fluengo.ui.sceneFor
 import app.fluengo.ui.tiled
+import app.fluengo.ui.countedXp
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
@@ -13,6 +14,15 @@ import org.junit.Test
 
 /** As contas do desenho que não dependem do aparelho. */
 class VisualRulesTest {
+    @Test
+    fun xpDesaceleraSemAnteciparOuPerderOTotal() {
+        assertEquals(0, countedXp(120, 0f))
+        assertEquals(90, countedXp(120, 0.5f))
+        assertEquals(119, countedXp(120, 0.999f))
+        assertEquals(37, countedXp(37, 1f))
+        assertEquals(0, countedXp(0, 0.5f))
+    }
+
     @Test
     fun animacaoSoComTelaEmFocoSemRolagemESemReduzirMovimento() {
         assertTrue(animates(reduced = false, focused = true, scrolling = false))

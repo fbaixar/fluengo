@@ -717,7 +717,7 @@ private fun StorySceneView(
                     verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(if (ok) Glyph.check else Glyph.close, null, Modifier.size(20.dp), tint = ink)
+                        AnswerMark(ok, ink, 20.dp)
                         Text(
                             stringResource(
                                 if (ok) R.string.stories_verdict_right else R.string.stories_verdict_wrong,
