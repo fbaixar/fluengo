@@ -25,6 +25,7 @@ import {
   detectLanguage,
   englishEnabled,
   isLearnerLocale,
+  italianUiEnabled,
   italianEnabled,
   languageChangeEvent,
   languageStorageKey,
@@ -232,6 +233,7 @@ export function LanguageProvider({
   }, []);
 
   // O servidor diz o que está ligado; na primeira visita, o país também escolhe o idioma.
+  const [ui, setUi] = useState(italianUiEnabled);
   const [english, setEnglish] = useState(englishEnabled);
   const [italian, setItalian] = useState(italianEnabled);
   useEffect(() => {
@@ -239,6 +241,16 @@ export function LanguageProvider({
     void detectLanguage().then((found) => {
       if (!live) return;
       setEnglish(englishEnabled());
+      setUi(italianUiEnabled());
+      setState((current) => {
+        if (current.stored === 'it-IT' && !italianUiEnabled())
+          return { ...current, stored: null, suggested: null };
+        if (!current.stored) {
+          const decision = decideInitialLanguage({ saved: null, languages: browserLanguages() });
+          return { ...current, suggested: decision.source === 'browser' ? decision.locale : null };
+        }
+        return current;
+      });
       setItalian(italianEnabled());
       // Inglês desligado de novo: quem tinha escolhido volta à escolha de idioma.
       if (!englishEnabled())
@@ -247,7 +259,10 @@ export function LanguageProvider({
         );
       // Italiano desligado de novo: o curso italiano salvo deixa de existir.
       const course = guestStore.course();
-      if (!italianEnabled() && course?.startsWith('it')) {
+      if (
+        (!italianEnabled() && course?.startsWith('it')) ||
+        (!italianUiEnabled() && course?.endsWith('-it'))
+      ) {
         guestStore.clearCourse();
         setCourseRevision((n) => n + 1);
       }
@@ -266,13 +281,13 @@ export function LanguageProvider({
       choose: apply,
       setLocale: apply,
     }),
-    [locale, state.stored, state.suggested, apply, courseRevision, english, italian],
+    [locale, state.stored, state.suggested, apply, courseRevision, english, italian, ui],
   );
   // Nova identidade só para os elementos imediatos: a tela é redesenhada no idioma novo,
   // mas continua montada e guarda o estado do fluxo em andamento.
   const content = useMemo(
     () => Children.map(children, (child) => (isValidElement(child) ? cloneElement(child) : child)),
-    [children, locale, english, italian],
+    [children, locale, english, italian, ui],
   );
 
   return <Context.Provider value={value}>{content}</Context.Provider>;
@@ -282,9 +297,10 @@ export function LanguageProvider({
 export function LanguageGate({ children }: { children: ReactNode }) {
   const { locale, suggested, choose } = useLanguage();
   const english = englishEnabled();
+  const ui = italianUiEnabled();
   const content = useMemo(
     () => Children.map(children, (child) => (isValidElement(child) ? cloneElement(child) : child)),
-    [children, locale, english],
+    [children, locale, english, ui],
   );
   if (!locale) {
     return (

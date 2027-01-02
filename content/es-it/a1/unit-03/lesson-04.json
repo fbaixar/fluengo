@@ -1,0 +1,279 @@
+{
+  "id": "es-it-a1-u03-l04",
+  "unitId": "es-it-a1-u03",
+  "order": 4,
+  "title": "Ripasso · L'agenda di martedì",
+  "goal": "Organizza una mattina.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-it-v102",
+      "target": "temprano",
+      "pt": "presto",
+      "example": "Hoy salgo temprano.",
+      "examplePt": "Oggi esco presto."
+    },
+    {
+      "id": "es-it-v100",
+      "target": "desayuno",
+      "pt": "faccio colazione",
+      "example": "Desayuno en casa.",
+      "examplePt": "Faccio colazione a casa."
+    },
+    {
+      "id": "es-it-v109",
+      "target": "reunión",
+      "pt": "riunione",
+      "example": "La reunión es el lunes.",
+      "examplePt": "La riunione è lunedì."
+    },
+    {
+      "id": "es-it-v108",
+      "target": "archivo",
+      "pt": "file",
+      "example": "Aquí está el archivo.",
+      "examplePt": "Ecco il file."
+    },
+    {
+      "id": "es-it-v114",
+      "target": "los martes",
+      "pt": "il martedì",
+      "example": "Los martes hay reunión.",
+      "examplePt": "Il martedì c'è una riunione."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Sara",
+          "target": "Mauricio, mañana es martes.",
+          "pt": "Mauricio, domani è martedì."
+        },
+        {
+          "speaker": "Mauricio",
+          "target": "Sí, los martes hay reunión. ¿A qué hora es?",
+          "pt": "Sì, il martedì c'è riunione. A che ora è?"
+        },
+        {
+          "speaker": "Sara",
+          "target": "A las siete y media, en la oficina.",
+          "pt": "Alle sette e mezza, in ufficio."
+        },
+        {
+          "speaker": "Mauricio",
+          "target": "Es temprano. Entonces no desayuno en casa.",
+          "pt": "È presto. Allora non faccio colazione a casa."
+        },
+        {
+          "speaker": "Sara",
+          "target": "Hay desayuno en la reunión. ¿Quién envía el archivo?",
+          "pt": "C'è la colazione alla riunione. Chi invia il file?"
+        },
+        {
+          "speaker": "Mauricio",
+          "target": "Yo lo envío hoy.",
+          "pt": "Lo invio oggi."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "choose",
+      "prompt": "Dove può fare colazione Mauricio?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A casa"
+        },
+        {
+          "id": "b",
+          "text": "In panetteria"
+        },
+        {
+          "id": "c",
+          "text": "Alla riunione"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Rileggi quello che Sara dice dopo che lui cambia piano.",
+      "explain": "Hay desayuno en la reunión indica che la colazione sarà servita alla riunione."
+    },
+    {
+      "id": "s03",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "temprano",
+          "pt": "presto"
+        },
+        {
+          "target": "desayuno",
+          "pt": "faccio colazione"
+        },
+        {
+          "target": "reunión",
+          "pt": "riunione"
+        },
+        {
+          "target": "archivo",
+          "pt": "file"
+        },
+        {
+          "target": "los martes",
+          "pt": "il martedì"
+        }
+      ],
+      "hint": "Ricorda cosa hanno concordato Sara e Mauricio.",
+      "explain": "Archivo è ciò che si invia, e reunión è l'incontro della squadra. Los martes indica un'abitudine."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "los martes",
+      "pt": "il martedì",
+      "note": "Los martes hay reunión. — Il martedì c'è riunione."
+    },
+    {
+      "id": "s05",
+      "type": "listen",
+      "target": "Envío el archivo temprano. La reunión es por la tarde.",
+      "prompt": "Cosa succede nel pomeriggio?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La riunione"
+        },
+        {
+          "id": "b",
+          "text": "L'invio del file"
+        },
+        {
+          "id": "c",
+          "text": "La colazione"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ogni frase presenta un compito e un momento della giornata.",
+      "explain": "La reunión es por la tarde. Il file viene inviato presto."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Cosa si ripete",
+      "body": "Per raccontare la routine, usa il presente: me levanto, desayuno, salgo. Con los martes, l'azione si ripete ogni settimana. Con el martes, parli di un solo martedì."
+    },
+    {
+      "id": "s07",
+      "type": "order",
+      "pt": "Il martedì faccio colazione presto.",
+      "tokens": [
+        "temprano",
+        "los",
+        "desayuno",
+        "martes"
+      ],
+      "answers": [
+        [
+          "los",
+          "martes",
+          "desayuno",
+          "temprano"
+        ],
+        [
+          "desayuno",
+          "temprano",
+          "los",
+          "martes"
+        ],
+        [
+          "desayuno",
+          "los",
+          "martes",
+          "temprano"
+        ]
+      ],
+      "hint": "Il giorno che si ripete porta l'articolo al plurale.",
+      "explain": "Los martes mostra l'abitudine, e temprano accompagna l'azione."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "La riunione è alle sette.",
+      "accepted": [
+        "La reunión es a las siete.",
+        "A las siete es la reunión.",
+        "La reunión es a las 7.",
+        "A las 7 es la reunión.",
+        "Es a las siete la reunión.",
+        "Es a las 7 la reunión."
+      ],
+      "hint": "Hai già fissato un appuntamento con questa stessa struttura.",
+      "explain": "Es a las siete indica l'ora di un impegno. Per dire che ore sono adesso, sarebbe son las siete."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Siempre me levanto temprano, pero hoy no.",
+      "prompt": "Cosa è stato diverso oggi?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La persona non ha fatto colazione"
+        },
+        {
+          "id": "b",
+          "text": "La persona non si è alzata presto"
+        },
+        {
+          "id": "c",
+          "text": "La persona non è andata alla riunione"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Scopri quale abitudine è citata prima di pero, che significa ma.",
+      "explain": "Siempre me levanto temprano indica l'abitudine, e pero hoy no dice che oggi è stato diverso."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "La r di reunión",
+      "body": "All'inizio della parola, una sola r vibra già come la rr di carrera. Pronuncia reunión con la lingua che vibra all'inizio e la forza alla fine."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "Una collega vuole sapere come sono i tuoi martedì. Quale risposta va bene?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La reunión es el martes."
+        },
+        {
+          "id": "b",
+          "text": "Los martes trabajo desde casa."
+        },
+        {
+          "id": "c",
+          "text": "Mañana es martes."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Osserva se la frase parla di un martedì o di tutti.",
+      "explain": "Los martes parla di tutti i martedì. El martes indica uno solo."
+    },
+    {
+      "id": "s12",
+      "type": "speak",
+      "target": "Los martes la reunión es temprano.",
+      "pt": "Il martedì la riunione è presto.",
+      "hint": "Fai vibrare la r all'inizio di reunión.",
+      "explain": "Los martes apre la frase con l'abitudine, e es temprano dice che la riunione è presto."
+    }
+  ]
+}

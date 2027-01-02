@@ -1,0 +1,245 @@
+{
+  "id": "pt-it-a1-u05-l01",
+  "unitId": "pt-it-a1-u05",
+  "order": 1,
+  "title": "Nello studio medico",
+  "goal": "Spiega i sintomi nello studio medico.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-it-v180",
+      "target": "Não estou me sentindo bem",
+      "pt": "Non mi sento bene",
+      "example": "Bom dia, doutora. Não estou me sentindo bem.",
+      "examplePt": "Buongiorno, dottoressa. Non mi sento bene."
+    },
+    {
+      "id": "pt-it-v181",
+      "target": "Estou com dor de cabeça",
+      "pt": "Ho mal di testa",
+      "example": "Estou com dor de cabeça e febre.",
+      "examplePt": "Ho mal di testa e febbre."
+    },
+    {
+      "id": "pt-it-v182",
+      "target": "Estou com febre",
+      "pt": "Ho la febbre",
+      "example": "Estou com febre e dor de cabeça.",
+      "examplePt": "Ho la febbre e mal di testa."
+    },
+    {
+      "id": "pt-it-v183",
+      "target": "Estou gripado",
+      "pt": "Ho l'influenza (lo dice un uomo)",
+      "example": "Estou gripado desde ontem.",
+      "examplePt": "Ho l'influenza da ieri."
+    },
+    {
+      "id": "pt-it-v184",
+      "target": "Estou gripada",
+      "pt": "Ho l'influenza (lo dice una donna)",
+      "example": "Estou gripada desde ontem.",
+      "examplePt": "Ho l'influenza da ieri."
+    },
+    {
+      "id": "pt-it-v185",
+      "target": "Desde ontem",
+      "pt": "Da ieri",
+      "example": "Estou com febre desde ontem.",
+      "examplePt": "Ho la febbre da ieri."
+    },
+    {
+      "id": "pt-it-v186",
+      "target": "Preciso de um atestado?",
+      "pt": "Ho bisogno di un certificato di malattia?",
+      "example": "Doutora, preciso de um atestado?",
+      "examplePt": "Dottoressa, ho bisogno di un certificato di malattia?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Não estou me sentindo bem",
+      "pt": "Non mi sento bene"
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Estou com dor de cabeça",
+      "pt": "Ho mal di testa"
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "Estou com febre",
+      "pt": "Ho la febbre"
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Nello studio medico dici che hai la febbre. Cosa dici?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Estou com dor de cabeça."
+        },
+        {
+          "id": "b",
+          "text": "Estou com febre."
+        },
+        {
+          "id": "c",
+          "text": "Estou gripado."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Pensa al sintomo che corrisponde alla temperatura alta.",
+      "explain": "«Estou com febre» significa «ho la febbre»."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Estou gripado",
+      "pt": "Ho l'influenza (lo dice un uomo)",
+      "note": "Si dice anche «estou com gripe»."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Estou gripada",
+      "pt": "Ho l'influenza (lo dice una donna)"
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "«Estar com» e il genere",
+      "body": "Per i sintomi usiamo «estar com»: estou com febre, estou com dor de cabeça. «Estou gripado» lo dice un uomo e «estou gripada» una donna; in italiano si dice «ho l'influenza». «Desde ontem» indica da quando."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "Desde ontem",
+      "pt": "Da ieri"
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "Preciso de um atestado?",
+      "pt": "Ho bisogno di un certificato di malattia?"
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "La nasale di «bem» e «ontem»",
+      "body": "In «bem» e «ontem», la vocale è nasale: l'aria esce dal naso. La o finale di «gripado» suona come u."
+    },
+    {
+      "id": "s11",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Mateo",
+          "target": "Bom dia, doutora. Não estou me sentindo bem.",
+          "pt": "Buongiorno, dottoressa. Non mi sento bene."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Bom dia! Está com febre?",
+          "pt": "Buongiorno! Hai la febbre?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Estou com febre e dor de cabeça desde ontem.",
+          "pt": "Ho la febbre e mal di testa da ieri."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "E está gripado?",
+          "pt": "E hai l'influenza?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Estou gripado. Preciso de um atestado?",
+          "pt": "Ho l'influenza. Ho bisogno di un certificato di malattia?"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Precisa.",
+          "pt": "Sì, ti serve."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Obrigado!",
+          "pt": "Grazie!"
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "type": "listen",
+      "target": "Estou com febre e dor de cabeça desde ontem.",
+      "prompt": "Quali sintomi ha la persona?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mal di testa e febbre da oggi"
+        },
+        {
+          "id": "b",
+          "text": "Solo febbre"
+        },
+        {
+          "id": "c",
+          "text": "Febbre e mal di testa da ieri"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Ascolta i due sintomi e da quando.",
+      "explain": "«Febre e dor de cabeça» significa febbre e mal di testa; «desde ontem» significa da ieri."
+    },
+    {
+      "id": "s13",
+      "type": "order",
+      "pt": "Ho la febbre da ieri.",
+      "tokens": [
+        "desde",
+        "com",
+        "Estou",
+        "febre",
+        "ontem",
+        "Desde",
+        "estou"
+      ],
+      "answers": [
+        [
+          "Estou",
+          "com",
+          "febre",
+          "desde",
+          "ontem"
+        ],
+        [
+          "Desde",
+          "ontem",
+          "estou",
+          "com",
+          "febre"
+        ]
+      ],
+      "hint": "Puoi iniziare da come si sente la persona o dal tempo.",
+      "explain": "«Estou com febre desde ontem» significa ho la febbre da ieri."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Não estou me sentindo bem. Estou gripada.",
+      "pt": "Non mi sento bene. Ho l'influenza.",
+      "hint": "Rendi nasale la vocale di «bem» e pronuncia «gripada» con l'accento su «pa».",
+      "explain": "«Bem» suona nasale; «gripada» è la forma che usa una donna; in italiano si dice «ho l'influenza»."
+    }
+  ]
+}

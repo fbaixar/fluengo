@@ -1,0 +1,432 @@
+{
+  "id": "en-it-a2-u14-l04",
+  "unitId": "en-it-a2-u14",
+  "order": 4,
+  "title": "Ripasso: l'orto comunitario",
+  "goal": "Spiegare intenzione, scadenza e condizione di un progetto di orto comunitario, ripassando quartiere e suggerimenti.",
+  "minutes": 7,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-it-project",
+      "target": "project",
+      "pt": "progetto",
+      "example": "Our project is a small bakery near the park.",
+      "examplePt": "Il nostro progetto è una piccola panetteria vicino al parco."
+    },
+    {
+      "id": "en-it-plan-to",
+      "target": "plan to",
+      "pt": "pianificare (di fare qualcosa)",
+      "example": "We plan to open in May.",
+      "examplePt": "Pianifichiamo di aprire a maggio."
+    },
+    {
+      "id": "en-it-permit",
+      "target": "permit",
+      "pt": "permesso (per lavori, eventi)",
+      "example": "We need a permit to open the bakery.",
+      "examplePt": "Abbiamo bisogno di un permesso per aprire la panetteria."
+    },
+    {
+      "id": "en-it-on-budget",
+      "target": "on budget",
+      "pt": "entro il budget",
+      "example": "The project is on budget.",
+      "examplePt": "Il progetto rientra nel budget."
+    },
+    {
+      "id": "en-it-goal",
+      "target": "goal",
+      "pt": "obiettivo, scopo",
+      "example": "Our goal is to open on May 10.",
+      "examplePt": "Il nostro obiettivo è aprire il 10 maggio."
+    },
+    {
+      "id": "en-it-depend-on",
+      "target": "depend on",
+      "pt": "dipendere da",
+      "example": "It depends on the permits.",
+      "examplePt": "Questo dipende dai permessi."
+    },
+    {
+      "id": "en-it-petition",
+      "target": "petition",
+      "pt": "petizione",
+      "example": "We started a petition for two streetlights.",
+      "examplePt": "Abbiamo avviato una petizione per due lampioni."
+    },
+    {
+      "id": "en-it-client",
+      "target": "client",
+      "pt": "cliente",
+      "example": "If the client agrees, we will start on Monday.",
+      "examplePt": "Se il cliente è d'accordo, iniziamo lunedì."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Vereadora",
+          "target": "Good evening. What is the new project for the neighborhood?",
+          "pt": "Buonasera. Qual è il nuovo progetto per il quartiere?"
+        },
+        {
+          "speaker": "Marta",
+          "target": "We plan to make a community garden near the park. Our goal is to open it on June 5.",
+          "pt": "Pianifichiamo di realizzare un orto comunitario vicino al parco. Il nostro obiettivo è aprirlo il 5 giugno."
+        },
+        {
+          "speaker": "Vereadora",
+          "target": "Nice! What is the deadline for the petition?",
+          "pt": "Che bello! Qual è la scadenza della petizione?"
+        },
+        {
+          "speaker": "Marta",
+          "target": "The deadline is May 20. One hundred neighbors signed the petition already.",
+          "pt": "La scadenza è il 20 maggio. Cento vicini hanno già firmato la petizione."
+        },
+        {
+          "speaker": "Vereadora",
+          "target": "And the budget?",
+          "pt": "E il budget?"
+        },
+        {
+          "speaker": "Marta",
+          "target": "The project is on budget, but it depends on the city. If the city cleans up the corner this week, we will start in May.",
+          "pt": "Il progetto è nel budget, ma dipende dal Comune. Se il Comune pulisce l'angolo questa settimana, iniziamo a maggio."
+        },
+        {
+          "speaker": "Vereadora",
+          "target": "I suggest a meeting with the neighbors on Saturday to clean up the corner.",
+          "pt": "Suggerisco una riunione con i vicini sabato per pulire l'angolo."
+        },
+        {
+          "speaker": "Marta",
+          "target": "Good idea. If the neighbors help, the garden will be ready in time.",
+          "pt": "Buona idea. Se i vicini aiutano, l'orto sarà pronto in tempo."
+        },
+        {
+          "speaker": "Vereadora",
+          "target": "I agree. I'll send a response by email on Friday.",
+          "pt": "Sono d'accordo. Venerdì invierò una risposta via e-mail."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Our project is a community garden near the park. We plan to open on June 5 and the petition deadline is May 20. The project is on budget, but it depends on the city. If the city cleans up the corner this week, we will start in May.",
+      "prompt": "Qual è la condizione perché il progetto inizi a maggio?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Il Comune pulisce l'angolo questa settimana."
+        },
+        {
+          "id": "b",
+          "text": "I vicini firmano la petizione entro giugno."
+        },
+        {
+          "id": "c",
+          "text": "Il progetto spende più del budget."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ascolta la frase con “if” alla fine.",
+      "explain": "“If the city cleans up the corner this week, we will start in May” esprime la condizione."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Completa: “The project is on ___, so we can buy the plants.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "deadline"
+        },
+        {
+          "id": "b",
+          "text": "budget"
+        },
+        {
+          "id": "c",
+          "text": "goal"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Se possiamo comprare le piante, il denaro rientra nel previsto.",
+      "explain": "“On budget” significa nel budget; “deadline” è scadenza e “goal” è obiettivo."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Quale frase spiega una condizione del progetto?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It depends on the permits from the city."
+        },
+        {
+          "id": "b",
+          "text": "It deadline on the permits from the city."
+        },
+        {
+          "id": "c",
+          "text": "It suggests the permits from the city."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Cerca il verbo che significa dipendere.",
+      "explain": "“Depends on” significa dipendere da; le altre non hanno verbo e senso corretti."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Il nostro obiettivo è aprire l'orto comunitario il 5 giugno.",
+      "tokens": [
+        "is",
+        "june",
+        "community",
+        "open",
+        "goal",
+        "the",
+        "to",
+        "our",
+        "garden",
+        "on",
+        "5"
+      ],
+      "answers": [
+        [
+          "our",
+          "goal",
+          "is",
+          "to",
+          "open",
+          "the",
+          "community",
+          "garden",
+          "on",
+          "june",
+          "5"
+        ],
+        [
+          "our",
+          "goal",
+          "is",
+          "to",
+          "open",
+          "the",
+          "community",
+          "garden",
+          "on",
+          "5",
+          "june"
+        ]
+      ],
+      "hint": "Inizia con “our goal is to” e metti la data alla fine.",
+      "explain": "L'ordine è “Our goal is to open the community garden on June 5”."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "La scadenza della petizione è il 20 maggio.",
+      "tokens": [
+        "20",
+        "deadline",
+        "is",
+        "petition",
+        "may",
+        "the",
+        "for",
+        "the"
+      ],
+      "answers": [
+        [
+          "the",
+          "deadline",
+          "for",
+          "the",
+          "petition",
+          "is",
+          "may",
+          "20"
+        ],
+        [
+          "the",
+          "deadline",
+          "for",
+          "the",
+          "petition",
+          "is",
+          "20",
+          "may"
+        ]
+      ],
+      "hint": "Usa “the deadline for” e termina con la data.",
+      "explain": "L'ordine è “The deadline for the petition is May 20”."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Se il Comune pulisce l'angolo, iniziamo a maggio.",
+      "accepted": [
+        "If the city cleans up the corner, we will start in May.",
+        "If the city cleans up the corner, we'll start in May.",
+        "If the city cleans up the corner, we are going to start in May.",
+        "If the city cleans up the corner, we're going to start in May.",
+        "If the city cleans up the corner, we will begin in May.",
+        "If the city cleans up the corner, we'll begin in May.",
+        "If the city cleans up the corner, we are going to begin in May.",
+        "If the city cleans up the corner, we're going to begin in May.",
+        "We will start in May if the city cleans up the corner.",
+        "We'll start in May if the city cleans up the corner.",
+        "We are going to start in May if the city cleans up the corner.",
+        "We're going to start in May if the city cleans up the corner.",
+        "We will begin in May if the city cleans up the corner.",
+        "We'll begin in May if the city cleans up the corner.",
+        "We are going to begin in May if the city cleans up the corner.",
+        "We're going to begin in May if the city cleans up the corner.",
+        "If the city cleans the corner, we will start in May.",
+        "If the city cleans the corner, we'll start in May.",
+        "If the city cleans the corner, we are going to start in May.",
+        "If the city cleans the corner, we're going to start in May.",
+        "If the city cleans the corner, we will begin in May.",
+        "If the city cleans the corner, we'll begin in May.",
+        "If the city cleans the corner, we are going to begin in May.",
+        "If the city cleans the corner, we're going to begin in May.",
+        "We will start in May if the city cleans the corner.",
+        "We'll start in May if the city cleans the corner.",
+        "We are going to start in May if the city cleans the corner.",
+        "We're going to start in May if the city cleans the corner.",
+        "We will begin in May if the city cleans the corner.",
+        "We'll begin in May if the city cleans the corner.",
+        "We are going to begin in May if the city cleans the corner.",
+        "We're going to begin in May if the city cleans the corner.",
+        "If the city cleans the corner up, we will start in May.",
+        "If the city cleans the corner up, we'll start in May.",
+        "If the city cleans the corner up, we are going to start in May.",
+        "If the city cleans the corner up, we're going to start in May.",
+        "If the city cleans the corner up, we will begin in May.",
+        "If the city cleans the corner up, we'll begin in May.",
+        "If the city cleans the corner up, we are going to begin in May.",
+        "If the city cleans the corner up, we're going to begin in May.",
+        "We will start in May if the city cleans the corner up.",
+        "We'll start in May if the city cleans the corner up.",
+        "We are going to start in May if the city cleans the corner up.",
+        "We're going to start in May if the city cleans the corner up.",
+        "We will begin in May if the city cleans the corner up.",
+        "We'll begin in May if the city cleans the corner up.",
+        "We are going to begin in May if the city cleans the corner up.",
+        "We're going to begin in May if the city cleans the corner up."
+      ],
+      "hint": "Usa “if” nella condizione e il futuro nella conseguenza.",
+      "explain": "“If the city cleans up..., we will start...” segue la regola del presente dopo “if”."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "Suggerisco una riunione con i vicini sabato.",
+      "accepted": [
+        "I suggest a meeting with the neighbors on Saturday.",
+        "I suggest a meeting with our neighbors on Saturday.",
+        "I suggest meeting with our neighbors on Saturday.",
+        "I suggest meeting with the neighbors on Saturday.",
+        "I suggest having a meeting with our neighbors on Saturday.",
+        "I suggest having a meeting with the neighbors on Saturday.",
+        "I suggest a meeting with the neighbours on Saturday.",
+        "I suggest a meeting with our neighbours on Saturday.",
+        "I suggest meeting with our neighbours on Saturday.",
+        "I suggest meeting with the neighbours on Saturday.",
+        "I suggest having a meeting with our neighbours on Saturday.",
+        "I suggest having a meeting with the neighbours on Saturday.",
+        "I suggest that we have a meeting with the neighbors on Saturday.",
+        "I suggest we have a meeting with the neighbors on Saturday.",
+        "I suggest that we have a meeting with our neighbors on Saturday.",
+        "I suggest we have a meeting with our neighbors on Saturday.",
+        "I suggest that we have a meeting with the neighbours on Saturday.",
+        "I suggest we have a meeting with the neighbours on Saturday.",
+        "I suggest that we have a meeting with our neighbours on Saturday.",
+        "I suggest we have a meeting with our neighbours on Saturday."
+      ],
+      "hint": "Presenta il tuo suggerimento e indica con chi e quando.",
+      "explain": "“I suggest a meeting with the neighbors on Saturday” propone l'incontro."
+    },
+    {
+      "id": "s09",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "project",
+          "pt": "progetto"
+        },
+        {
+          "target": "permit",
+          "pt": "permesso"
+        },
+        {
+          "target": "on budget",
+          "pt": "nel budget"
+        },
+        {
+          "target": "depend on",
+          "pt": "dipendere da"
+        },
+        {
+          "target": "suggest",
+          "pt": "suggerire"
+        }
+      ],
+      "hint": "Collega ogni termine di progetto e quartiere al significato.",
+      "explain": "Questi termini compaiono quando si presenta un progetto per il quartiere."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Il progetto può subire ritardi se i permessi arrivano tardi. Come lo spieghi?",
+      "options": [
+        {
+          "id": "a",
+          "text": "If the permits arrives late, we may postpone the opening."
+        },
+        {
+          "id": "b",
+          "text": "If the permits will arrive late, we may postpone the opening."
+        },
+        {
+          "id": "c",
+          "text": "If the permits arrive late, we may postpone the opening."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Controlla la concordanza e non usare il futuro dopo la condizione.",
+      "explain": "“If the permits arrive late, we may postpone...” usa il presente plurale e “may” per la possibilità."
+    },
+    {
+      "id": "s11",
+      "type": "speak",
+      "target": "Our goal is to open a community garden on June 5. The project is on budget, but it depends on the city. If the city cleans up the corner this week, we will start in May. I suggest a meeting with the neighbors on Saturday.",
+      "pt": "Il nostro obiettivo è aprire un orto comunitario il 5 giugno. Il progetto è nel budget, ma dipende dal Comune. Se il Comune pulisce l'angolo questa settimana, iniziamo a maggio. Suggerisco una riunione con i vicini sabato.",
+      "hint": "Presenta l'obiettivo, la scadenza, la condizione e il tuo suggerimento.",
+      "explain": "Spieghi il progetto completo e proponi la riunione con i vicini."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Intenzione, scadenza e condizione",
+      "body": "Intenzione: “We plan to open...”, “Our goal is to...”. Scadenza: “The deadline is...”, “in two weeks”. Condizione: “It depends on...” e “If + presente, will/may + verbo”. Per suggerire: “I suggest a meeting...”."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Suoni del progetto",
+      "body": "Ripeti “project”, “deadline”, “budget” e “depend on”. In “project” (sostantivo), l'accento cade su “PRO”; in “deadline”, su “DED”; in “budget”, su “BUD”; unisci “depend on” in un'unica espressione: di-PEND-on."
+    }
+  ]
+}

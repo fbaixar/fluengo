@@ -1,0 +1,207 @@
+{
+  "id": "es-it-pre-a1-u02-l02",
+  "unitId": "es-it-pre-a1-u02",
+  "order": 2,
+  "title": "Al chiosco di succhi",
+  "goal": "Scegli un recipiente e di' dove berrai il succo.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-it-v024",
+      "target": "el jugo",
+      "pt": "il succo",
+      "example": "Un jugo de mora, por favor.",
+      "examplePt": "Un succo di mora, per favore."
+    },
+    {
+      "id": "es-it-v025",
+      "target": "la mora",
+      "pt": "la mora",
+      "example": "Un jugo de mora.",
+      "examplePt": "Un succo di mora."
+    },
+    {
+      "id": "es-it-v026",
+      "target": "la jarra",
+      "pt": "la brocca",
+      "example": "Una jarra de jugo.",
+      "examplePt": "Una brocca di succo."
+    },
+    {
+      "id": "es-it-v027",
+      "target": "el vaso",
+      "pt": "il bicchiere",
+      "example": "Un vaso de jugo.",
+      "examplePt": "Un bicchiere di succo."
+    },
+    {
+      "id": "es-it-v028",
+      "target": "para llevar",
+      "pt": "da asporto",
+      "example": "Un jugo para llevar.",
+      "examplePt": "Un succo da asporto."
+    },
+    {
+      "id": "es-it-v029",
+      "target": "para tomar aquí",
+      "pt": "da consumare qui",
+      "example": "Un tinto para tomar aquí.",
+      "examplePt": "Un caffè nero da consumare qui."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "el jugo",
+      "pt": "il succo"
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "la mora",
+      "pt": "la mora"
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "la jarra",
+      "pt": "la brocca"
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "el vaso",
+      "pt": "il bicchiere"
+    },
+    {
+      "id": "s05",
+      "type": "tip",
+      "kind": "falso-cognato",
+      "title": "Al tavolo",
+      "body": "El vaso è il bicchiere per bere. In italiano, “vaso” può essere il recipiente di una pianta. Per servire più persone, chiedi una brocca."
+    },
+    {
+      "id": "s06",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Leo",
+          "target": "¿En vaso o en jarra?",
+          "pt": "Nel bicchiere o nella brocca?"
+        },
+        {
+          "speaker": "Ana",
+          "target": "Un vaso de jugo de mora, por favor.",
+          "pt": "Un bicchiere di succo di mora, per favore."
+        },
+        {
+          "speaker": "Leo",
+          "target": "¿Para llevar?",
+          "pt": "Da asporto?"
+        },
+        {
+          "speaker": "Ana",
+          "target": "Para tomar aquí.",
+          "pt": "Da consumare qui."
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "para llevar",
+      "pt": "da asporto"
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "para tomar aquí",
+      "pt": "da consumare qui"
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Para tomar aquí.",
+      "prompt": "Dove Ana berrà il succo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fuori dal chiosco"
+        },
+        {
+          "id": "b",
+          "text": "Lei non ha specificato"
+        },
+        {
+          "id": "c",
+          "text": "Nello stesso chiosco"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Ascolta la parola che indica il luogo.",
+      "explain": "Aquí indica il luogo della conversazione."
+    },
+    {
+      "id": "s10",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "el jugo",
+          "pt": "il succo"
+        },
+        {
+          "target": "la mora",
+          "pt": "la mora"
+        },
+        {
+          "target": "la jarra",
+          "pt": "la brocca"
+        },
+        {
+          "target": "el vaso",
+          "pt": "il bicchiere"
+        }
+      ],
+      "hint": "Separa la frutta, la bevanda e i due recipienti.",
+      "explain": "Mora è il frutto e jugo è la bevanda. Vaso è individuale e jarra serve per condividere."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "Il succo di mora",
+      "tokens": [
+        "mora",
+        "El",
+        "de",
+        "jugo"
+      ],
+      "answers": [
+        [
+          "El",
+          "jugo",
+          "de",
+          "mora"
+        ]
+      ],
+      "hint": "Pensa alla relazione tra la bevanda e la frutta.",
+      "explain": "Collega jugo al nome del frutto."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Mora e jarra",
+      "body": "In mora, tocca rapidamente la punta della lingua dietro i denti superiori. In jarra, prova a farla vibrare più di una volta."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Una jarra, por favor.",
+      "pt": "Una brocca, per favore.",
+      "hint": "Rilascia l'aria nella j e fai vibrare la lingua nella rr.",
+      "explain": "Nella rr di jarra, la punta della lingua vibra più volte. Nella r semplice di mora, dà un solo tocco."
+    }
+  ]
+}

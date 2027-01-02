@@ -1,0 +1,381 @@
+{
+  "id": "en-it-a1-u03-l01",
+  "unitId": "en-it-a1-u03",
+  "order": 1,
+  "title": "Al bar",
+  "goal": "Ordinare una bevanda e uno spuntino.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-it-coffee",
+      "target": "coffee",
+      "pt": "caffè (bevanda)",
+      "example": "I have a coffee every day.",
+      "examplePt": "Prendo un caffè ogni giorno."
+    },
+    {
+      "id": "en-it-tea",
+      "target": "tea",
+      "pt": "tè",
+      "example": "Can I have a tea, please?",
+      "examplePt": "Mi può dare un tè, per favore?"
+    },
+    {
+      "id": "en-it-water",
+      "target": "water",
+      "pt": "acqua",
+      "example": "There is water in the kitchen.",
+      "examplePt": "C'è acqua in cucina."
+    },
+    {
+      "id": "en-it-juice",
+      "target": "juice",
+      "pt": "succo",
+      "example": "The juice is on the table.",
+      "examplePt": "Il succo è sul tavolo."
+    },
+    {
+      "id": "en-it-sandwich",
+      "target": "sandwich",
+      "pt": "panino",
+      "example": "It's a big sandwich.",
+      "examplePt": "È un panino grande."
+    },
+    {
+      "id": "en-it-can-i-have",
+      "target": "can I have…?",
+      "pt": "mi può dare…?",
+      "example": "Can I have a water, please?",
+      "examplePt": "Mi può dare un'acqua, per favore?"
+    },
+    {
+      "id": "en-it-sure",
+      "target": "sure",
+      "pt": "certo",
+      "example": "Sure! Turn left at the corner.",
+      "examplePt": "Certo! Giri a sinistra all'angolo."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "A coffee, please.",
+      "pt": "Un caffè, per favore.",
+      "note": "Al bancone, “a coffee” è una tazza o un bicchiere di caffè."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Can I have a tea, please?",
+      "pt": "Mi può dare un tè, per favore?",
+      "note": "“Can I have…?” è un modo educato e comune di chiedere. Imparalo come un blocco."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "Sure!",
+      "pt": "Certo!",
+      "note": "Risposta simpatica e informale a una richiesta."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "Can I have a water and a juice, please?",
+      "pt": "Mi può dare un'acqua e un succo, per favore?"
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Can I have a coffee and a sandwich, please?",
+      "pt": "Mi può dare un caffè e un panino, per favore?"
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "“I want” suona brusco",
+      "body": "“I want a coffee” (voglio un caffè) è una frase corretta, ma può suonare come un ordine per chi serve. Meglio “Can I have a coffee, please?”."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "La t di water",
+      "body": "Nell'accento americano, la t di “water” è molto rapida e suona come una d morbida. La fine della parola ha la r inglese, con la lingua curva."
+    },
+    {
+      "id": "s08",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Atendente",
+          "target": "Good morning!",
+          "pt": "Buongiorno!"
+        },
+        {
+          "speaker": "Lia",
+          "target": "Good morning. Can I have a coffee, please?",
+          "pt": "Buongiorno. Mi può dare un caffè, per favore?"
+        },
+        {
+          "speaker": "Atendente",
+          "target": "Sure! And a sandwich?",
+          "pt": "Certo! E un panino?"
+        },
+        {
+          "speaker": "Lia",
+          "target": "No, thank you. Can I have a water, please?",
+          "pt": "No, grazie. Mi può dare un'acqua, per favore?"
+        },
+        {
+          "speaker": "Atendente",
+          "target": "Sure! A coffee and a water.",
+          "pt": "Certo! Un caffè e un'acqua."
+        },
+        {
+          "speaker": "Lia",
+          "target": "Thanks!",
+          "pt": "Grazie!"
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Can I have a tea, please?",
+      "prompt": "Cosa ha ordinato la persona?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Un caffè."
+        },
+        {
+          "id": "b",
+          "text": "Un succo."
+        },
+        {
+          "id": "c",
+          "text": "Un tè."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Ascolta la parola che viene prima di “please”.",
+      "explain": "“Tea” è tè."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Lavori in un bar. Un cliente dice “Can I have a juice, please?”. Cosa rispondi?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes, I am."
+        },
+        {
+          "id": "b",
+          "text": "Sure!"
+        },
+        {
+          "id": "c",
+          "text": "Nice to meet you."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Il cliente ha fatto una richiesta e tu la soddisferai.",
+      "explain": "“Sure!” accetta la richiesta. “Yes, I am” risponde a una domanda con “Are you…?”."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "Mi può dare un'acqua e un succo, per favore?",
+      "tokens": [
+        "juice",
+        "a",
+        "have",
+        "can",
+        "please",
+        "and",
+        "water",
+        "I",
+        "a"
+      ],
+      "answers": [
+        [
+          "can",
+          "I",
+          "have",
+          "a",
+          "water",
+          "and",
+          "a",
+          "juice",
+          "please"
+        ],
+        [
+          "please",
+          "can",
+          "I",
+          "have",
+          "a",
+          "water",
+          "and",
+          "a",
+          "juice"
+        ],
+        [
+          "can",
+          "I",
+          "please",
+          "have",
+          "a",
+          "water",
+          "and",
+          "a",
+          "juice"
+        ],
+        [
+          "can",
+          "I",
+          "have",
+          "a",
+          "juice",
+          "and",
+          "a",
+          "water",
+          "please"
+        ],
+        [
+          "please",
+          "can",
+          "I",
+          "have",
+          "a",
+          "juice",
+          "and",
+          "a",
+          "water"
+        ],
+        [
+          "can",
+          "I",
+          "please",
+          "have",
+          "a",
+          "juice",
+          "and",
+          "a",
+          "water"
+        ]
+      ],
+      "hint": "In una domanda, “can” viene prima di “I”. Ogni bevanda ha il suo “a”.",
+      "explain": "“Can” viene prima di “I”, e “and” collega le due bevande. “Please” di solito va alla fine, ma può venire prima."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Mi può dare un panino, per favore?",
+      "accepted": [
+        "Can I have a sandwich, please?",
+        "Please, can I have a sandwich?",
+        "Can I please have a sandwich?",
+        "Can I have one sandwich, please?",
+        "Please, can I have one sandwich?",
+        "Can I please have one sandwich?",
+        "Can I get a sandwich, please?",
+        "Please, can I get a sandwich?",
+        "Can I please get a sandwich?",
+        "Can I get one sandwich, please?",
+        "Please, can I get one sandwich?",
+        "Can I please get one sandwich?",
+        "Could I have a sandwich, please?",
+        "Please, could I have a sandwich?",
+        "Could I please have a sandwich?",
+        "Could I have one sandwich, please?",
+        "Please, could I have one sandwich?",
+        "Could I please have one sandwich?",
+        "Could I get a sandwich, please?",
+        "Please, could I get a sandwich?",
+        "Could I please get a sandwich?",
+        "Could I get one sandwich, please?",
+        "Please, could I get one sandwich?",
+        "Could I please get one sandwich?",
+        "May I have a sandwich, please?",
+        "Please, may I have a sandwich?",
+        "May I please have a sandwich?",
+        "May I have one sandwich, please?",
+        "Please, may I have one sandwich?",
+        "May I please have one sandwich?",
+        "May I get a sandwich, please?",
+        "Please, may I get a sandwich?",
+        "May I please get a sandwich?",
+        "May I get one sandwich, please?",
+        "Please, may I get one sandwich?",
+        "May I please get one sandwich?",
+        "Can you give me a sandwich, please?",
+        "Please, can you give me a sandwich?",
+        "Can you please give me a sandwich?",
+        "Can you give me one sandwich, please?",
+        "Please, can you give me one sandwich?",
+        "Can you please give me one sandwich?",
+        "Could you give me a sandwich, please?",
+        "Please, could you give me a sandwich?",
+        "Could you please give me a sandwich?",
+        "Could you give me one sandwich, please?",
+        "Please, could you give me one sandwich?",
+        "Could you please give me one sandwich?",
+        "Can you get me a sandwich, please?",
+        "Please, can you get me a sandwich?",
+        "Can you please get me a sandwich?",
+        "Can you get me one sandwich, please?",
+        "Please, can you get me one sandwich?",
+        "Can you please get me one sandwich?",
+        "Could you get me a sandwich, please?",
+        "Please, could you get me a sandwich?",
+        "Could you please get me a sandwich?",
+        "Could you get me one sandwich, please?",
+        "Please, could you get me one sandwich?",
+        "Could you please get me one sandwich?"
+      ],
+      "hint": "Usa la domanda educata che serve per ordinare qualsiasi bevanda o spuntino.",
+      "explain": "“Can I have…?” chiede con educazione, e “please” completa la richiesta."
+    },
+    {
+      "id": "s13",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "coffee",
+          "pt": "caffè"
+        },
+        {
+          "target": "tea",
+          "pt": "tè"
+        },
+        {
+          "target": "water",
+          "pt": "acqua"
+        },
+        {
+          "target": "juice",
+          "pt": "succo"
+        },
+        {
+          "target": "sandwich",
+          "pt": "panino"
+        }
+      ],
+      "hint": "Inizia dalla parola che assomiglia all'italiano.",
+      "explain": "Sono quattro bevande e uno spuntino."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Can I have a water, please?",
+      "pt": "Mi può dare un'acqua, per favore?",
+      "hint": "Pronuncia la t di “water” molto rapidamente.",
+      "explain": "Con questa frase, puoi ordinare qualsiasi cosa al bancone: basta cambiare “a water”."
+    }
+  ]
+}

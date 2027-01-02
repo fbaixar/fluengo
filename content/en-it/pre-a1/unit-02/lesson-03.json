@@ -1,0 +1,223 @@
+{
+  "id": "en-it-pre-a1-u02-l03",
+  "unitId": "en-it-pre-a1-u02",
+  "order": 3,
+  "title": "Sì o no",
+  "goal": "Fare e rispondere a domande su di te.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-it-yes",
+      "target": "yes",
+      "pt": "sì",
+      "example": "Yes, I am.",
+      "examplePt": "Sì, lo sono."
+    },
+    {
+      "id": "en-it-no",
+      "target": "no",
+      "pt": "no (come risposta)",
+      "example": "No, I'm not.",
+      "examplePt": "No, non lo sono."
+    },
+    {
+      "id": "en-it-are-you",
+      "target": "are you…?",
+      "pt": "sei…? stai…?",
+      "example": "Are you a nurse?",
+      "examplePt": "Sei infermiera?"
+    },
+    {
+      "id": "en-it-i-am-not",
+      "target": "I'm not",
+      "pt": "io non sono, io non sto",
+      "example": "I'm not a driver.",
+      "examplePt": "Non sono autista."
+    },
+    {
+      "id": "en-it-married",
+      "target": "married",
+      "pt": "sposato, sposata",
+      "example": "I'm married.",
+      "examplePt": "Sono sposato."
+    },
+    {
+      "id": "en-it-single",
+      "target": "single",
+      "pt": "single (non sposato/a)",
+      "example": "I'm single.",
+      "examplePt": "Sono single."
+    },
+    {
+      "id": "en-it-new",
+      "target": "new",
+      "pt": "nuovo, nuova",
+      "example": "I'm new here.",
+      "examplePt": "Sono nuovo qui."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Are you a student?",
+      "pt": "Sei studente?",
+      "note": "Per fare la domanda, “are” viene prima di “you”."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Yes, I am.",
+      "pt": "Sì, lo sono."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "No, I'm not.",
+      "pt": "No, non lo sono."
+    },
+    {
+      "id": "s04",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Risposta breve",
+      "body": "Per il “sì”, non si usa la contrazione: dì “Yes, I am”, mai “Yes, I'm”. Per il “no”, si può: “No, I'm not”."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "I'm not a teacher.",
+      "pt": "Non sono insegnante.",
+      "note": "All'interno della frase, il “no” è “not”, dopo “I'm”."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "I'm married.",
+      "pt": "Sono sposato. / Sono sposata."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "I'm single.",
+      "pt": "Sono single. / Sono single."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "I'm new here.",
+      "pt": "Sono nuovo qui. / Sono nuova qui."
+    },
+    {
+      "id": "s09",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Vera",
+          "target": "Hi! Are you new here?",
+          "pt": "Ciao! Sei nuovo qui?"
+        },
+        {
+          "speaker": "Hugo",
+          "target": "Yes, I am. I'm an engineer.",
+          "pt": "Sì, lo sono. Sono ingegnere."
+        },
+        {
+          "speaker": "Vera",
+          "target": "Are you from Mexico?",
+          "pt": "Sei del Messico?"
+        },
+        {
+          "speaker": "Hugo",
+          "target": "No, I'm not. I'm from Brazil.",
+          "pt": "No, non lo sono. Sono del Brasile."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "type": "listen",
+      "target": "Are you married?",
+      "prompt": "Cosa hanno chiesto?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sei sposato?"
+        },
+        {
+          "id": "b",
+          "text": "Sei single?"
+        },
+        {
+          "id": "c",
+          "text": "Sei nuovo qui?"
+        }
+      ],
+      "answerId": "a",
+      "hint": "La parola che conta è l'ultima.",
+      "explain": "“Married” significa sposato o sposata."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "Ti chiedono “Are you a student?” e tu studi. Qual è la risposta breve corretta?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes, I'm."
+        },
+        {
+          "id": "b",
+          "text": "No, I'm not."
+        },
+        {
+          "id": "c",
+          "text": "Yes, I am."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Controlla le due parti: il sì o no e la forma del verbo.",
+      "explain": "La risposta positiva breve è “Yes, I am”, senza contrazione."
+    },
+    {
+      "id": "s12",
+      "type": "order",
+      "pt": "Io non sono insegnante.",
+      "tokens": [
+        "a",
+        "not",
+        "teacher",
+        "I'm"
+      ],
+      "answers": [
+        [
+          "I'm",
+          "not",
+          "a",
+          "teacher"
+        ]
+      ],
+      "hint": "In inglese, la negazione si trova in una posizione diversa rispetto all'italiano.",
+      "explain": "L'ordine è “I'm”, “not” e poi “a teacher”."
+    },
+    {
+      "id": "s13",
+      "type": "type",
+      "pt": "Sei single?",
+      "accepted": [
+        "Are you single?"
+      ],
+      "hint": "È una domanda: il verbo viene prima di “you”.",
+      "explain": "“Are you” apre la domanda e “single” significa single (non sposato/a)."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "No, I'm not married.",
+      "pt": "No, non sono sposato.",
+      "hint": "“No” termina con un leggero suono di “u”.",
+      "explain": "“No” risponde alla domanda. In “I'm not married”, “not” viene dopo il verbo e rende la frase negativa."
+    }
+  ]
+}

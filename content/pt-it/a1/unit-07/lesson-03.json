@@ -1,0 +1,289 @@
+{
+  "id": "pt-it-a1-u07-l03",
+  "unitId": "pt-it-a1-u07",
+  "order": 3,
+  "title": "Cambiare l'appuntamento",
+  "goal": "Proponi, conferma e cambia l'ora di un appuntamento.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-it-v237",
+      "target": "Remarcar",
+      "pt": "Riprogrammare",
+      "example": "Preciso remarcar o encontro de sexta.",
+      "examplePt": "Devo riprogrammare l'appuntamento di venerdì."
+    },
+    {
+      "id": "pt-it-v238",
+      "target": "Mudar o horário",
+      "pt": "Cambiare l'ora",
+      "example": "Você pode mudar o horário?",
+      "examplePt": "Puoi cambiare l'ora?"
+    },
+    {
+      "id": "pt-it-v239",
+      "target": "Tudo bem para você?",
+      "pt": "Ti va bene?",
+      "example": "Às oito e meia, tudo bem para você?",
+      "examplePt": "Alle otto e mezza, ti va bene?"
+    },
+    {
+      "id": "pt-it-v240",
+      "target": "Prefiro mais tarde",
+      "pt": "Preferisco più tardi",
+      "example": "Sete é muito cedo. Prefiro mais tarde.",
+      "examplePt": "Alle sette è troppo presto. Preferisco più tardi."
+    },
+    {
+      "id": "pt-it-v241",
+      "target": "Mais cedo",
+      "pt": "Più presto",
+      "example": "Pode ser mais cedo, às sete?",
+      "examplePt": "Può essere più presto, alle sette?"
+    },
+    {
+      "id": "pt-it-v242",
+      "target": "Só posso depois das seis",
+      "pt": "Posso soltanto dopo le sei",
+      "example": "Só posso depois das seis, desculpa.",
+      "examplePt": "Posso soltanto dopo le sei, scusa."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Remarcar",
+      "pt": "Riprogrammare",
+      "note": "«Remarcar» significa fissare di nuovo la data o l'ora di un appuntamento."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Mudar o horário",
+      "pt": "Cambiare l'ora",
+      "note": "«O horário» è l'ora o l'orario; «mudar» è cambiare."
+    },
+    {
+      "id": "s03",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Lívia",
+          "target": "Oi, Mateo! Preciso remarcar o encontro de sexta. Pode ser?",
+          "pt": "Ciao, Mateo! Devo riprogrammare l'appuntamento di venerdì. Si può?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Claro! Você quer mudar o horário?",
+          "pt": "Certo! Vuoi cambiare l'ora?"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Sim. Preciso mudar para mais tarde. Pode ser às oito?",
+          "pt": "Sì. Devo spostarla a più tardi. Si può alle otto?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Às oito ainda estou no trabalho. Só posso depois das oito e meia.",
+          "pt": "Alle otto sono ancora al lavoro. Posso soltanto dopo le otto e mezza."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Então às nove, tudo bem para você?",
+          "pt": "Allora alle nove, ti va bene?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Tudo bem! Fica combinado às nove.",
+          "pt": "Mi va bene! D'accordo alle nove."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "type": "listen",
+      "target": "Só posso depois das oito e meia.",
+      "prompt": "A partire da che ora può la persona?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dopo le otto e mezza."
+        },
+        {
+          "id": "b",
+          "text": "Dopo le nove e mezza."
+        },
+        {
+          "id": "c",
+          "text": "Prima delle otto."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Fai attenzione all'ora che segue «depois das» e a «e meia».",
+      "explain": "«Depois das oito e meia» significa dopo le otto e mezza; «e meia» aggiunge la mezz'ora."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Tudo bem para você?",
+      "pt": "Ti va bene?",
+      "note": "Serve a verificare se l'ora o il piano va bene all'altra persona."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Prefiro mais tarde",
+      "pt": "Preferisco più tardi",
+      "note": "«Prefiro» significa preferisco; «mais tarde» significa più tardi."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "Mais cedo",
+      "pt": "Più presto",
+      "note": "«Cedo» significa presto; «mais cedo» significa più presto."
+    },
+    {
+      "id": "s08",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "«Mais cedo» e «mais tarde»",
+      "body": "«Mais cedo»: più presto; «mais tarde»: più tardi; «Prefiro»: preferisco. «Só posso depois das oito»: solo dopo le otto. In «depois das oito», s di «depois» = z o j portoghese secondo regione; s di «das» = z."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "L'appuntamento era alle sette, ma puoi soltanto dopo le otto. Cosa dici?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Prefiro mais cedo, às seis."
+        },
+        {
+          "id": "b",
+          "text": "Só posso depois das oito. Tudo bem?"
+        },
+        {
+          "id": "c",
+          "text": "Fica combinado às sete."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Sei disponibile soltanto dopo le otto. Cerca l'opzione che lo spiega e chiedi se va bene.",
+      "explain": "«Só posso depois das oito. Tudo bem?» spiega il limite e chiede conferma; le altre opzioni propongono un'ora impossibile o confermano l'ora precedente."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "Preferisco più presto. Ti va bene alle sette?",
+      "tokens": [
+        "para",
+        "Prefiro",
+        "às",
+        "Tudo",
+        "cedo",
+        "bem",
+        "mais",
+        "sete",
+        "você"
+      ],
+      "answers": [
+        [
+          "Prefiro",
+          "mais",
+          "cedo",
+          "Tudo",
+          "bem",
+          "para",
+          "você",
+          "às",
+          "sete"
+        ],
+        [
+          "Prefiro",
+          "mais",
+          "cedo",
+          "Tudo",
+          "bem",
+          "às",
+          "sete",
+          "para",
+          "você"
+        ],
+        [
+          "Prefiro",
+          "mais",
+          "cedo",
+          "às",
+          "sete",
+          "Tudo",
+          "bem",
+          "para",
+          "você"
+        ]
+      ],
+      "hint": "Inizia con «Prefiro» e completa con «Tudo bem», l'ora e «para você».",
+      "explain": "«Prefiro mais cedo. Tudo bem para você às sete?» significa preferisco più presto, ti va bene alle sette?"
+    },
+    {
+      "id": "s11",
+      "type": "teach",
+      "target": "Só posso depois das seis",
+      "pt": "Posso soltanto dopo le sei",
+      "note": "«Só» significa soltanto; «depois das seis» significa dopo le sei."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Scrivi in portoghese: «Preferisco più tardi».",
+      "accepted": [
+        "Prefiro mais tarde.",
+        "Eu prefiro mais tarde.",
+        "Prefiro mais tarde, sim.",
+        "Sim, prefiro mais tarde.",
+        "Eu prefiro mais tarde, sim.",
+        "Sim, eu prefiro mais tarde."
+      ],
+      "hint": "Usa «prefiro» + «mais tarde».",
+      "explain": "«Prefiro mais tarde» significa preferisco più tardi; «mais» con la s significa più, non confonderlo con «mas» (ma)."
+    },
+    {
+      "id": "s13",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Remarcar",
+          "pt": "Riprogrammare"
+        },
+        {
+          "target": "Mudar o horário",
+          "pt": "Cambiare l'ora"
+        },
+        {
+          "target": "Tudo bem para você?",
+          "pt": "Ti va bene?"
+        },
+        {
+          "target": "Mais cedo",
+          "pt": "Più presto"
+        },
+        {
+          "target": "Só posso depois das seis",
+          "pt": "Posso soltanto dopo le sei"
+        }
+      ],
+      "hint": "Abbina ogni espressione al suo significato.",
+      "explain": "«Remarcar» significa riprogrammare e «mudar o horário» significa cambiare l'ora; «mais cedo» significa più presto."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Oi! Preciso remarcar o encontro. Só posso depois das oito. Tudo bem para você?",
+      "pt": "Ciao! Devo riprogrammare l'appuntamento. Posso soltanto dopo le otto. Ti va bene?",
+      "hint": "Apri bene la prima o di «posso» e collega «das oito».",
+      "explain": "Nel parlato continuo, la s di «das» davanti a «oito» normalmente suona come una z portoghese. In «posso», la prima o è aperta e la doppia s ha il suono di s."
+    }
+  ]
+}

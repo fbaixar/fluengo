@@ -238,6 +238,9 @@ private val scenes = mapOf(
 /** O curso en-es reaproveita as cenas de en; unidade nova usa o padrão até ganhar o seu. */
 fun sceneFor(unitId: String?): Scene {
     val id = when {
+        unitId?.startsWith("en-it-") == true -> "en-" + unitId.removePrefix("en-it-")
+        unitId?.startsWith("es-it-") == true -> "es-co-" + unitId.removePrefix("es-it-")
+        unitId?.startsWith("pt-it-") == true -> "pt-BR-" + unitId.removePrefix("pt-it-")
         unitId?.startsWith("en-es-") == true -> "en-" + unitId.removePrefix("en-es-")
         unitId?.startsWith("es-en-") == true -> "es-co-" + unitId.removePrefix("es-en-")
         unitId?.startsWith("pt-en-") == true -> "pt-BR-" + unitId.removePrefix("pt-en-")

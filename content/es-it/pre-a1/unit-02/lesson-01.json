@@ -1,0 +1,204 @@
+{
+  "id": "es-it-pre-a1-u02-l01",
+  "unitId": "es-it-pre-a1-u02",
+  "order": 1,
+  "title": "Colazione",
+  "goal": "Ordina un caffè senza zucchero e un'arepa.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-it-v018",
+      "target": "un tinto",
+      "pt": "un caffè nero",
+      "example": "Un tinto, por favor.",
+      "examplePt": "Un caffè nero, per favore."
+    },
+    {
+      "id": "es-it-v019",
+      "target": "una arepa",
+      "pt": "un'arepa",
+      "example": "Una arepa, por favor.",
+      "examplePt": "Un'arepa, per favore."
+    },
+    {
+      "id": "es-it-v020",
+      "target": "¿Me da…?",
+      "pt": "Mi può dare…?",
+      "example": "¿Me da una arepa?",
+      "examplePt": "Mi può dare un'arepa?"
+    },
+    {
+      "id": "es-it-v021",
+      "target": "por favor",
+      "pt": "por favor",
+      "example": "Un tinto, por favor.",
+      "examplePt": "Un caffè nero, per favore."
+    },
+    {
+      "id": "es-it-v022",
+      "target": "con gusto",
+      "pt": "por nada",
+      "example": "Con gusto, Ana.",
+      "examplePt": "Por nada, Ana."
+    },
+    {
+      "id": "es-it-v023",
+      "target": "sin azúcar",
+      "pt": "senza zucchero",
+      "example": "Un tinto sin azúcar.",
+      "examplePt": "Un caffè nero senza zucchero."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "un tinto",
+      "pt": "un caffè nero"
+    },
+    {
+      "id": "s02",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Al bancone",
+      "body": "In Colombia, chiedere un tinto in una panetteria equivale a chiedere un caffè nero. Con gusto è una risposta cordiale comune a un ringraziamento al banco."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "una arepa",
+      "pt": "un'arepa"
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "¿Me da…?",
+      "pt": "Mi può dare…?"
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "por favor",
+      "pt": "por favor"
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "sin azúcar",
+      "pt": "senza zucchero"
+    },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Luz",
+          "target": "¿Me da un tinto sin azúcar, por favor?",
+          "pt": "Mi può dare un caffè nero senza zucchero, per favore?"
+        },
+        {
+          "speaker": "Leo",
+          "target": "Un tinto sin azúcar.",
+          "pt": "Un caffè nero senza zucchero."
+        },
+        {
+          "speaker": "Luz",
+          "target": "Gracias.",
+          "pt": "Grazie."
+        },
+        {
+          "speaker": "Leo",
+          "target": "Con gusto.",
+          "pt": "Por nada."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "Un tinto sin azúcar, por favor.",
+      "prompt": "Quale ordine hai appena sentito?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Un'arepa"
+        },
+        {
+          "id": "b",
+          "text": "Un caffè nero senza zucchero"
+        },
+        {
+          "id": "c",
+          "text": "Un caffè e un'arepa"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Fai attenzione ai dettagli dell'ordine.",
+      "explain": "Tinto significa caffè nero a questo bancone. Sin azúcar indica che il caffè viene senza zucchero."
+    },
+    {
+      "id": "s09",
+      "type": "order",
+      "pt": "Un'arepa, per favore.",
+      "tokens": [
+        "favor",
+        "Una",
+        "por",
+        "arepa"
+      ],
+      "answers": [
+        [
+          "Una",
+          "arepa",
+          "por",
+          "favor"
+        ],
+        [
+          "por",
+          "favor",
+          "Una",
+          "arepa"
+        ]
+      ],
+      "hint": "Mantieni l'articolo insieme al cibo.",
+      "explain": "Arepa è femminile. Por favor può venire prima o dopo l'ordine."
+    },
+    {
+      "id": "s10",
+      "type": "teach",
+      "target": "con gusto",
+      "pt": "por nada"
+    },
+    {
+      "id": "s11",
+      "type": "speak",
+      "target": "Un tinto sin azúcar.",
+      "pt": "Un caffè nero senza zucchero.",
+      "hint": "Fai in modo che la z suoni come la s di sole.",
+      "explain": "In Colombia, la z di azúcar ha il suono della s."
+    },
+    {
+      "id": "s12",
+      "type": "choose",
+      "prompt": "Dopo aver sentito gracias, come si risponde con cortesia?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Con gusto."
+        },
+        {
+          "id": "b",
+          "text": "Mucho gusto."
+        },
+        {
+          "id": "c",
+          "text": "Hasta mañana."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Distingui una presentazione, un congedo e una risposta al ringraziamento.",
+      "explain": "Con gusto equivale qui a por nada."
+    }
+  ]
+}

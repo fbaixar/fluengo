@@ -17,4 +17,11 @@ export const en: typeof pt = {
   italiano: 'Italian',
   portugues: 'Portuguese',
 };
-export const copy = () => (uiLocale() === 'en-US' ? en : uiLocale() === 'es-CO' ? es : pt);
+export const it: typeof pt = {
+  espanholIdioma: 'spagnolo',
+  ingles: 'inglese',
+  italiano: 'italiano',
+  portugues: 'portoghese',
+};
+export const copy = () =>
+  uiLocale() === 'it-IT' ? it : uiLocale() === 'en-US' ? en : uiLocale() === 'es-CO' ? es : pt;

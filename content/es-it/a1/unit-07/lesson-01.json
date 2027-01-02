@@ -1,0 +1,305 @@
+{
+  "id": "es-it-a1-u07-l01",
+  "unitId": "es-it-a1-u07",
+  "order": 1,
+  "title": "Confermare via messaggio",
+  "goal": "Fissate un punto d'incontro e confermate il piano.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-it-v164",
+      "target": "nos vemos en",
+      "pt": "ci vediamo in",
+      "example": "Nos vemos en el café de la esquina.",
+      "examplePt": "Ci vediamo al bar d'angolo."
+    },
+    {
+      "id": "es-it-v165",
+      "target": "punto de encuentro",
+      "pt": "punto d'incontro",
+      "example": "El punto de encuentro es la entrada principal.",
+      "examplePt": "Il punto d'incontro è l'ingresso principale."
+    },
+    {
+      "id": "es-it-v166",
+      "target": "¿me confirmas?",
+      "pt": "mi confermi?",
+      "example": "¿Me confirmas hoy en la noche?",
+      "examplePt": "Mi confermi stasera?"
+    },
+    {
+      "id": "es-it-v167",
+      "target": "te confirmo",
+      "pt": "ti confermo",
+      "example": "Te confirmo después del trabajo.",
+      "examplePt": "Ti confermo dopo il lavoro."
+    },
+    {
+      "id": "es-it-v168",
+      "target": "avísame",
+      "pt": "avvisami",
+      "example": "Avísame cuando salgas de casa.",
+      "examplePt": "Avvisami quando esci di casa."
+    },
+    {
+      "id": "es-it-v169",
+      "target": "a la salida",
+      "pt": "all'uscita",
+      "example": "Te espero a la salida del centro comercial.",
+      "examplePt": "Ti aspetto all'uscita del centro commerciale."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Camilo",
+          "target": "Ana, ¿ya sabes si puedes ir al cine mañana?",
+          "pt": "Ana, sai già se puoi andare al cinema domani?"
+        },
+        {
+          "speaker": "Ana",
+          "target": "Sí, claro. ¿Nos vemos en la entrada del centro comercial?",
+          "pt": "Sì, certo. Ci vediamo all'ingresso del centro commerciale?"
+        },
+        {
+          "speaker": "Camilo",
+          "target": "Mejor en el café de la esquina. Es el punto de encuentro de siempre.",
+          "pt": "Meglio al bar d'angolo. È il punto d'incontro di sempre."
+        },
+        {
+          "speaker": "Ana",
+          "target": "Listo. ¿A las siete y media?",
+          "pt": "D'accordo. Alle sette e mezza?"
+        },
+        {
+          "speaker": "Camilo",
+          "target": "Sí. Avísame cuando salgas de la oficina.",
+          "pt": "Sì. Avvisami quando esci dall'ufficio."
+        },
+        {
+          "speaker": "Ana",
+          "target": "Te confirmo a las seis. ¡Nos vemos!",
+          "pt": "Ti confermo alle sei. Ci vediamo!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "nos vemos en",
+      "pt": "ci vediamo in",
+      "note": "Nos vemos en el café de la esquina. — Ci vediamo al bar d'angolo."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "punto de encuentro",
+      "pt": "punto d'incontro",
+      "note": "El punto de encuentro es la entrada principal. — Il punto d'incontro è l'ingresso principale."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "¿me confirmas?",
+      "pt": "mi confermi?",
+      "note": "¿Me confirmas hoy en la noche? — Mi confermi stasera?"
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "te confirmo",
+      "pt": "ti confermo",
+      "note": "Te confirmo después del trabajo. — Ti confermo dopo il lavoro."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "avísame",
+      "pt": "avvisami",
+      "note": "Avísame cuando salgas de casa. — Avvisami quando esci di casa. In spagnolo, nell'imperativo affermativo, il pronome me si attacca al verbo."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "a la salida",
+      "pt": "all'uscita",
+      "note": "Te espero a la salida del centro comercial. — Ti aspetto all'uscita del centro commerciale."
+    },
+    {
+      "id": "s08",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Nos vemos en + lugar",
+      "body": "Per fissare un luogo, usa nos vemos en: Nos vemos en la entrada, Nos vemos en el café. Si dice anche quedamos en vernos en el café. Il verbo è al plurale (nos vemos) perché il piano riguarda due o più persone. Per l'orario, usa a la una oppure a las con le altre ore."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Nos vemos a las siete y media en el café de la esquina. Avísame cuando salgas.",
+      "prompt": "Dove e a che ora è l'incontro?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Al bar d'angolo, alle sette e mezza"
+        },
+        {
+          "id": "b",
+          "text": "All'ingresso del centro commerciale, alle sette e mezza"
+        },
+        {
+          "id": "c",
+          "text": "Al bar d'angolo, alle otto e mezza"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Il luogo viene dopo en, e l'ora viene dopo a las.",
+      "explain": "En el café de la esquina è il luogo, e a las siete y media è l'orario. Le altre opzioni cambiano un dettaglio."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Un'amica chiede dove vi incontrerete. Cosa rispondi?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Te confirmo la entrada del centro comercial."
+        },
+        {
+          "id": "b",
+          "text": "Nos vemos en la entrada del centro comercial."
+        },
+        {
+          "id": "c",
+          "text": "Avísame la entrada del centro comercial."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Il verbo per fissare un luogo viene con en.",
+      "explain": "Nos vemos en la entrada del centro comercial indica il punto d'incontro. Te confirmo e avísame chiedono un'altra informazione."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "Ci vediamo al bar d'angolo alle sette e mezza.",
+      "tokens": [
+        "esquina",
+        "vemos",
+        "siete",
+        "café",
+        "en",
+        "el",
+        "nos",
+        "a",
+        "las",
+        "y",
+        "media",
+        "de",
+        "la"
+      ],
+      "answers": [
+        [
+          "nos",
+          "vemos",
+          "en",
+          "el",
+          "café",
+          "de",
+          "la",
+          "esquina",
+          "a",
+          "las",
+          "siete",
+          "y",
+          "media"
+        ],
+        [
+          "nos",
+          "vemos",
+          "a",
+          "las",
+          "siete",
+          "y",
+          "media",
+          "en",
+          "el",
+          "café",
+          "de",
+          "la",
+          "esquina"
+        ],
+        [
+          "en",
+          "el",
+          "café",
+          "de",
+          "la",
+          "esquina",
+          "nos",
+          "vemos",
+          "a",
+          "las",
+          "siete",
+          "y",
+          "media"
+        ],
+        [
+          "a",
+          "las",
+          "siete",
+          "y",
+          "media",
+          "nos",
+          "vemos",
+          "en",
+          "el",
+          "café",
+          "de",
+          "la",
+          "esquina"
+        ]
+      ],
+      "hint": "Separa il luogo (en el café de la esquina) dall'orario (a las siete y media).",
+      "explain": "Nos vemos en el café de la esquina a las siete y media è l'ordine più comune. Il luogo e l'orario possono anche aprire la frase."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Avvisami quando esci di casa.",
+      "accepted": [
+        "Avísame cuando salgas de casa.",
+        "Avísame cuando salgas de tu casa.",
+        "Avísame cuando salgas de la casa.",
+        "Avíseme cuando salga de casa.",
+        "Avíseme cuando salga de su casa.",
+        "Avíseme cuando salga de la casa.",
+        "Me avisas cuando salgas de casa.",
+        "Me avisas cuando salgas de tu casa.",
+        "Me avisas cuando salgas de la casa.",
+        "Me avisa cuando salga de casa.",
+        "Me avisa cuando salga de su casa.",
+        "Me avisa cuando salga de la casa."
+      ],
+      "hint": "Abbina avísame con salgas oppure avíseme con salga.",
+      "explain": "Il pronome me si unisce all'imperativo. Dopo cuando, usa salgas con tú e salga con usted per parlare del futuro."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "La sillaba tonica di avísame",
+      "body": "In avísame, la sillaba tonica è ví: a-VÍ-sa-me. La s tra vocali suona come s anche in Colombia, senza diventare z. Pronuncia la parola intera, con il me molto leggero alla fine."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Nos vemos en el café de la esquina y te confirmo a las seis.",
+      "pt": "Ci vediamo al bar d'angolo e ti confermo alle sei.",
+      "hint": "Fai una breve pausa dopo esquina.",
+      "explain": "Nos vemos en indica il luogo, e te confirmo a las seis dice quando invii la conferma."
+    }
+  ]
+}

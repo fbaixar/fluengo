@@ -1,0 +1,300 @@
+{
+  "id": "pt-it-a1-u05-l04",
+  "unitId": "pt-it-a1-u05",
+  "order": 4,
+  "title": "Ripasso · Ritorno all'ambulatorio",
+  "goal": "Arriva alla visita e spiega come ti senti.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-it-v180",
+      "target": "Não estou me sentindo bem",
+      "pt": "Non mi sento bene",
+      "example": "Bom dia, doutora. Não estou me sentindo bem.",
+      "examplePt": "Buongiorno, dottoressa. Non mi sento bene."
+    },
+    {
+      "id": "pt-it-v181",
+      "target": "Estou com dor de cabeça",
+      "pt": "Ho mal di testa",
+      "example": "Estou com dor de cabeça e febre.",
+      "examplePt": "Ho mal di testa e febbre."
+    },
+    {
+      "id": "pt-it-v184",
+      "target": "Estou gripada",
+      "pt": "Ho l'influenza (lo dice una donna)",
+      "example": "Estou gripada desde ontem.",
+      "examplePt": "Ho l'influenza da ieri."
+    },
+    {
+      "id": "pt-it-v185",
+      "target": "Desde ontem",
+      "pt": "Da ieri",
+      "example": "Estou com febre desde ontem.",
+      "examplePt": "Ho la febbre da ieri."
+    },
+    {
+      "id": "pt-it-v187",
+      "target": "Marcar consulta",
+      "pt": "Prenotare un appuntamento medico",
+      "example": "Preciso marcar consulta pelo convênio.",
+      "examplePt": "Ho bisogno di prenotare un appuntamento tramite l'assicurazione sanitaria."
+    },
+    {
+      "id": "pt-it-v190",
+      "target": "O exame",
+      "pt": "L'esame",
+      "example": "O exame é na quinta-feira.",
+      "examplePt": "L'esame è giovedì."
+    },
+    {
+      "id": "pt-it-v194",
+      "target": "Estou grávida",
+      "pt": "Sono incinta",
+      "example": "Estou grávida e preciso de um exame.",
+      "examplePt": "Sono incinta e ho bisogno di un esame."
+    },
+    {
+      "id": "pt-it-v198",
+      "target": "Fico com vergonha",
+      "pt": "Mi vergogno",
+      "example": "Fico com vergonha na recepção.",
+      "examplePt": "Mi vergogno alla reception."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Bia",
+          "target": "Bom dia, Lívia! Tudo bem?",
+          "pt": "Buongiorno, Lívia! Tutto bene?"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Bom dia! Não estou me sentindo bem. Estou gripada e com dor de cabeça desde ontem.",
+          "pt": "Buongiorno! Non mi sento bene. Ho l'influenza e mal di testa da ieri."
+        },
+        {
+          "speaker": "Bia",
+          "target": "A consulta é hoje?",
+          "pt": "La visita è oggi?"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "É. Estou grávida e esqueci o exame.",
+          "pt": "Sì. Sono incinta e ho dimenticato l'esame."
+        },
+        {
+          "speaker": "Bia",
+          "target": "Não faz mal. Pode ficar tranquila.",
+          "pt": "Non c'è problema. Puoi stare tranquilla."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Estou com vergonha.",
+          "pt": "Mi vergogno."
+        },
+        {
+          "speaker": "Bia",
+          "target": "A médica já está aqui.",
+          "pt": "La dottoressa è già qui."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Obrigada!",
+          "pt": "Grazie!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Não estou me sentindo bem. Estou gripada desde ontem.",
+      "prompt": "Che cosa dice la persona in questo audio?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ha l'influenza da ieri"
+        },
+        {
+          "id": "b",
+          "text": "È incinta"
+        },
+        {
+          "id": "c",
+          "text": "Ha mal di testa da oggi"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ascolta come si sente e da quando.",
+      "explain": "«Estou gripada» significa ho l'influenza; «desde ontem» significa da ieri."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "L'addetta alla reception ti chiede se sei incinta. Cosa rispondi se sei una donna e sei incinta?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Estou com vergonha."
+        },
+        {
+          "id": "b",
+          "text": "Estou grávida."
+        },
+        {
+          "id": "c",
+          "text": "Estou gripada."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Scegli la parola che significa «incinta».",
+      "explain": "«Estou grávida» significa sono incinta; «estou com vergonha» significa mi vergogno."
+    },
+    {
+      "id": "s04",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Marcar consulta",
+          "pt": "Prenotare una visita medica"
+        },
+        {
+          "target": "O exame",
+          "pt": "L'esame"
+        },
+        {
+          "target": "Estou grávida",
+          "pt": "Sono incinta"
+        },
+        {
+          "target": "Fico com vergonha",
+          "pt": "Mi vergogno"
+        },
+        {
+          "target": "Estou gripada",
+          "pt": "Ho l'influenza"
+        }
+      ],
+      "hint": "Abbina ogni espressione al suo significato.",
+      "explain": "«Estou grávida» significa sono incinta; «fico com vergonha» significa mi vergogno."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Estou grávida",
+      "pt": "Sono incinta",
+      "note": "Attenzione: «embaraçada» significa imbarazzata, non incinta. «Grávida» significa incinta."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "Ho l'influenza da ieri.",
+      "tokens": [
+        "gripada",
+        "desde",
+        "Estou",
+        "ontem",
+        "Desde",
+        "estou"
+      ],
+      "answers": [
+        [
+          "Estou",
+          "gripada",
+          "desde",
+          "ontem"
+        ],
+        [
+          "Desde",
+          "ontem",
+          "estou",
+          "gripada"
+        ]
+      ],
+      "hint": "Puoi iniziare da come si sente o da quanto tempo.",
+      "explain": "«Estou gripada desde ontem» significa ho l'influenza da ieri."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Scrivi in portoghese: «Ho mal di testa».",
+      "accepted": [
+        "Estou com dor de cabeça.",
+        "Eu estou com dor de cabeça.",
+        "Tenho dor de cabeça.",
+        "Eu tenho dor de cabeça.",
+        "Estou com uma dor de cabeça.",
+        "Tenho uma dor de cabeça.",
+        "Eu tenho uma dor de cabeça."
+      ],
+      "hint": "Il sintomo va con «estar com» alla prima persona.",
+      "explain": "«Estou com dor de cabeça» e «tenho dor de cabeça» significano ho mal di testa."
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "La dottoressa ti chiede come stai. Rispondi che non ti senti bene. Cosa dici?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Estou me sentindo bem."
+        },
+        {
+          "id": "b",
+          "text": "Não faz mal."
+        },
+        {
+          "id": "c",
+          "text": "Não estou me sentindo bem."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Fai attenzione alla parola che indica malessere.",
+      "explain": "«Não estou me sentindo bem» significa non mi sento bene."
+    },
+    {
+      "id": "s09",
+      "type": "speak",
+      "target": "Não estou me sentindo bem. Estou com dor de cabeça desde ontem.",
+      "pt": "Non mi sento bene. Ho mal di testa da ieri.",
+      "hint": "Rendi nasali le vocali di «bem» e «ontem».",
+      "explain": "«Bem» e «ontem» hanno un suono nasale."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "falso-cognato",
+      "title": "Ripasso sulla salute",
+      "body": "«Estou com» + sintomo: estou com febre. «Gripado» (uomo), «gripada» (donna) = «ho l'influenza». «Grávida» è incinta; «embaraçada» è imbarazzata, non incinta; «que vergonha!», «fico com vergonha». «Desde ontem» = da ieri."
+    },
+    {
+      "id": "s11",
+      "type": "listen",
+      "target": "Preciso marcar consulta.",
+      "prompt": "Cosa vuole la persona?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Prenotare una visita"
+        },
+        {
+          "id": "b",
+          "text": "Prendere un medicinale"
+        },
+        {
+          "id": "c",
+          "text": "Annullare la visita"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ascolta la parola che segue «marcar».",
+      "explain": "«Marcar consulta» significa prenotare una visita medica."
+    }
+  ]
+}

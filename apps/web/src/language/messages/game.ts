@@ -83,4 +83,33 @@ export const en: typeof pt = {
   jogarDeNovo: 'Play again',
   proximaRodada: 'Next round',
 };
-export const copy = () => (uiLocale() === 'en-US' ? en : uiLocale() === 'es-CO' ? es : pt);
+export const it: typeof pt = {
+  parCertoE: (v0: string | number, v1: string | number) =>
+    `Ottimo abbinamento! “${formatValue(v0)}” significa “${formatValue(v1)}”.`,
+  aindaNaoTenteDeNovo: 'Non ancora. Riprova.',
+  aindaFaltamPalavras: 'Mancano ancora delle parole',
+  rodadaMinima: (n: number) =>
+    `Per un turno di ${formatValue(n)} coppie servono ${formatValue(n)} parole con traduzioni diverse.`,
+  faltam: (have: number, need: number) =>
+    `Hai ${formatValue(have)} ${plural(have, 'traduzione diversa', 'traduzioni diverse')} e te ne servono ${formatValue(need)}.`,
+  facaUmaLicaoParaAprenderMais: 'Fai una lezione per imparare altre parole, poi torna a giocare.',
+  sugestaoDeLicao: 'Lezione consigliata:',
+  irParaALicao: 'Vai alla lezione',
+  ligueAsPalavras: 'Abbina le parole',
+  rodada: 'Turno',
+  de: 'di',
+  praticaLivre: 'Esercizio libero',
+  paresDaRodada: 'Coppie del turno',
+  par: (n: number) => `Coppia ${formatValue(n)}`,
+  toqueOuUseOTecladoEscolha:
+    'Tocca o usa la tastiera per scegliere una parola da ogni colonna e formare le coppie.',
+  em: 'In',
+  voceCompletouOJogo: 'Hai completato il gioco!',
+  rodadaCompleta: 'Turno completato!',
+  queTalJogarDeNovoPara: 'Vuoi giocare ancora per fissare le parole nella memoria?',
+  muitoBemVamosParaAProxima: 'Ottimo lavoro! Passiamo al turno successivo.',
+  jogarDeNovo: 'Gioca ancora',
+  proximaRodada: 'Turno successivo',
+};
+export const copy = () =>
+  uiLocale() === 'it-IT' ? it : uiLocale() === 'en-US' ? en : uiLocale() === 'es-CO' ? es : pt;

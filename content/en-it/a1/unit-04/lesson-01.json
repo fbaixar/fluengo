@@ -1,0 +1,315 @@
+{
+  "id": "en-it-a1-u04-l01",
+  "unitId": "en-it-a1-u04",
+  "order": 1,
+  "title": "Quanto costa?",
+  "goal": "Chiedere e capire i prezzi.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-it-how-much-is-it",
+      "target": "how much is it?",
+      "pt": "quanto costa?",
+      "example": "It's a great bag. How much is it?",
+      "examplePt": "È un'ottima borsa. Quanto costa?"
+    },
+    {
+      "id": "en-it-dollars",
+      "target": "dollars",
+      "pt": "dollari",
+      "example": "The book is ten dollars.",
+      "examplePt": "Il libro costa dieci dollari."
+    },
+    {
+      "id": "en-it-cents",
+      "target": "cents",
+      "pt": "centesimi",
+      "example": "It's fifty cents.",
+      "examplePt": "Costa cinquanta centesimi."
+    },
+    {
+      "id": "en-it-forty",
+      "target": "forty",
+      "pt": "quaranta",
+      "example": "My brother is forty years old.",
+      "examplePt": "Mio fratello ha quarant'anni."
+    },
+    {
+      "id": "en-it-fifty",
+      "target": "fifty",
+      "pt": "cinquanta",
+      "example": "My mother is fifty years old.",
+      "examplePt": "Mia madre ha cinquant'anni."
+    },
+    {
+      "id": "en-it-expensive",
+      "target": "expensive",
+      "pt": "caro, cara",
+      "example": "The phone is expensive.",
+      "examplePt": "Il telefono è caro."
+    },
+    {
+      "id": "en-it-cheap",
+      "target": "cheap",
+      "pt": "economico, economica",
+      "example": "The sandwich is cheap.",
+      "examplePt": "Il panino è economico."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "How much is it?",
+      "pt": "Quanto costa?",
+      "note": "Per dire il nome del prodotto, sostituisci “it”: “How much is the bag?”."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "It's ten dollars.",
+      "pt": "Costa dieci dollari.",
+      "note": "Per uno solo, è “one dollar”. Da due in poi, “dollars”."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "It's forty dollars and fifty cents.",
+      "pt": "Costa quaranta dollari e cinquanta centesimi.",
+      "note": "“Forty” è 40 e “fifty” è 50. Nel parlato veloce, si dice anche solo “forty fifty”."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "It's expensive.",
+      "pt": "È caro."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "It's cheap.",
+      "pt": "È economico."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Fifteen o fifty?",
+      "body": "In “fifteen” (15), l'accento di solito cade alla fine, con una n ben marcata: fif-TEEN. In “fifty” (50), cade all'inizio: FIF-ty. Se hai dubbi quando senti un prezzo, di' “Again, please.”"
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Cheap non è chip",
+      "body": "La “i” di “cheap” è lunga, con le labbra tese, come quella di “three”. Con la “i” corta di “six”, la parola diventa “chip”."
+    },
+    {
+      "id": "s08",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Gil",
+          "target": "Excuse me. How much is the bag?",
+          "pt": "Scusi. Quanto costa la borsa?"
+        },
+        {
+          "speaker": "Vendedora",
+          "target": "It's fifty dollars.",
+          "pt": "Costa cinquanta dollari."
+        },
+        {
+          "speaker": "Gil",
+          "target": "Fifteen?",
+          "pt": "Quindici?"
+        },
+        {
+          "speaker": "Vendedora",
+          "target": "No, fifty. Five, zero.",
+          "pt": "No, cinquanta. Cinque, zero."
+        },
+        {
+          "speaker": "Gil",
+          "target": "It's expensive. And how much is the book?",
+          "pt": "È cara. E quanto costa il libro?"
+        },
+        {
+          "speaker": "Vendedora",
+          "target": "It's eight dollars and forty cents.",
+          "pt": "Costa otto dollari e quaranta centesimi."
+        },
+        {
+          "speaker": "Gil",
+          "target": "Great! It's cheap.",
+          "pt": "Ottimo! È economico."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "It's fifteen dollars.",
+      "prompt": "Che prezzo hai sentito?",
+      "options": [
+        {
+          "id": "a",
+          "text": "50 dollari"
+        },
+        {
+          "id": "b",
+          "text": "15 dollari"
+        },
+        {
+          "id": "c",
+          "text": "40 dollari"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Nota in quale parte del numero cade l'accento.",
+      "explain": "L'accento alla fine e la n chiara indicano “fifteen”, 15. “Fifty”, 50, ha l'accento all'inizio."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Un panino semplice costa 50 dollari. Cosa commenti sul prezzo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It's cheap."
+        },
+        {
+          "id": "b",
+          "text": "It's small."
+        },
+        {
+          "id": "c",
+          "text": "It's expensive."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Confronta con quanto costa di solito un panino.",
+      "explain": "“Expensive” significa caro."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "Costa cinquanta dollari e venti centesimi.",
+      "tokens": [
+        "twenty",
+        "dollars",
+        "and",
+        "it's",
+        "cents",
+        "fifty"
+      ],
+      "answers": [
+        [
+          "it's",
+          "fifty",
+          "dollars",
+          "and",
+          "twenty",
+          "cents"
+        ]
+      ],
+      "hint": "Ogni numero va prima della sua valuta.",
+      "explain": "Il prezzo inizia con “it's”; poi vengono i dollari, “and” e i centesimi."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Quanto costa il telefono?",
+      "accepted": [
+        "How much is the phone?",
+        "How much is the phone, please?",
+        "Please, how much is the phone?",
+        "How much does the phone cost?",
+        "How much does the phone cost, please?",
+        "Please, how much does the phone cost?",
+        "How much for the phone?",
+        "What does the phone cost?",
+        "What is the price of the phone?",
+        "What's the price of the phone?",
+        "How much is the telephone?",
+        "How much is the telephone, please?",
+        "Please, how much is the telephone?",
+        "How much does the telephone cost?",
+        "How much does the telephone cost, please?",
+        "Please, how much does the telephone cost?",
+        "How much for the telephone?",
+        "What does the telephone cost?",
+        "What is the price of the telephone?",
+        "What's the price of the telephone?",
+        "How much is the cell phone?",
+        "How much is the cell phone, please?",
+        "Please, how much is the cell phone?",
+        "How much does the cell phone cost?",
+        "How much does the cell phone cost, please?",
+        "Please, how much does the cell phone cost?",
+        "How much for the cell phone?",
+        "What does the cell phone cost?",
+        "What is the price of the cell phone?",
+        "What's the price of the cell phone?",
+        "How much is the cellphone?",
+        "How much is the cellphone, please?",
+        "Please, how much is the cellphone?",
+        "How much does the cellphone cost?",
+        "How much does the cellphone cost, please?",
+        "Please, how much does the cellphone cost?",
+        "How much for the cellphone?",
+        "What does the cellphone cost?",
+        "What is the price of the cellphone?",
+        "What's the price of the cellphone?",
+        "How much is the mobile phone?",
+        "How much is the mobile phone, please?",
+        "Please, how much is the mobile phone?",
+        "How much does the mobile phone cost?",
+        "How much does the mobile phone cost, please?",
+        "Please, how much does the mobile phone cost?",
+        "How much for the mobile phone?",
+        "What does the mobile phone cost?",
+        "What is the price of the mobile phone?",
+        "What's the price of the mobile phone?"
+      ],
+      "hint": "Parti dalla domanda sul prezzo che hai imparato e di' il nome del prodotto.",
+      "explain": "“How much is” chiede il prezzo, e “the phone” occupa il posto di “it”."
+    },
+    {
+      "id": "s13",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "fifteen",
+          "pt": "15"
+        },
+        {
+          "target": "forty",
+          "pt": "40"
+        },
+        {
+          "target": "fifty",
+          "pt": "50"
+        },
+        {
+          "target": "expensive",
+          "pt": "caro"
+        },
+        {
+          "target": "cheap",
+          "pt": "economico"
+        }
+      ],
+      "hint": "Separa i numeri dalle parole che valutano il prezzo.",
+      "explain": "Sono tre numeri e due opposti: caro ed economico."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "How much is it? It's forty dollars.",
+      "pt": "Quanto costa? Costa quaranta dollari.",
+      "hint": "In “forty”, metti l'accento all'inizio.",
+      "explain": "Domanda e risposta insieme aiutano a fare pratica con un acquisto."
+    }
+  ]
+}

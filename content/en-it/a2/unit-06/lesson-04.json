@@ -1,0 +1,324 @@
+{
+  "id": "en-it-a2-u06-l04",
+  "unitId": "en-it-a2-u06",
+  "order": 4,
+  "title": "Ripasso: l'appuntamento di giovedì",
+  "goal": "Descrivere i sintomi, fissare un appuntamento e confermare le indicazioni, ripassando salute e orari.",
+  "minutes": 7,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-it-fever",
+      "target": "fever",
+      "pt": "febbre",
+      "example": "I have a fever.",
+      "examplePt": "Ho la febbre."
+    },
+    {
+      "id": "en-it-headache",
+      "target": "headache",
+      "pt": "mal di testa",
+      "example": "I have a headache.",
+      "examplePt": "Ho mal di testa."
+    },
+    {
+      "id": "en-it-sore-throat",
+      "target": "sore throat",
+      "pt": "mal di gola",
+      "example": "I have a sore throat.",
+      "examplePt": "Ho mal di gola."
+    },
+    {
+      "id": "en-it-cough",
+      "target": "cough",
+      "pt": "tosse",
+      "example": "I have a cough.",
+      "examplePt": "Ho la tosse."
+    },
+    {
+      "id": "en-it-appointment",
+      "target": "appointment",
+      "pt": "appuntamento, orario fissato",
+      "example": "I have an appointment on Thursday.",
+      "examplePt": "Ho un appuntamento giovedì."
+    },
+    {
+      "id": "en-it-available",
+      "target": "available",
+      "pt": "disponibile, con orario libero",
+      "example": "Is Dr. Miller available on Tuesday?",
+      "examplePt": "Il Dr. Miller è disponibile martedì?"
+    },
+    {
+      "id": "en-it-medicine",
+      "target": "medicine",
+      "pt": "farmaco",
+      "example": "Take your medicine for three days.",
+      "examplePt": "Prenda il suo farmaco per tre giorni."
+    },
+    {
+      "id": "en-it-twice-a-day",
+      "target": "twice a day",
+      "pt": "due volte al giorno",
+      "example": "Take it twice a day.",
+      "examplePt": "Prenda due volte al giorno."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Atendente",
+          "target": "Good morning, Green Street Clinic. How can I help?",
+          "pt": "Buongiorno, clinica Green Street. Come posso aiutarla?"
+        },
+        {
+          "speaker": "Marina",
+          "target": "Hi. I have a fever, a sore throat, and a cough. I'd like to make an appointment with Dr. Miller.",
+          "pt": "Salve. Ho la febbre, mal di gola e tosse. Vorrei fissare un appuntamento con il Dr. Miller."
+        },
+        {
+          "speaker": "Atendente",
+          "target": "Dr. Miller is not available today. We have an opening on Thursday at four fifteen in the afternoon.",
+          "pt": "Il Dr. Miller non è disponibile oggi. Abbiamo un orario giovedì alle 16:15."
+        },
+        {
+          "speaker": "Marina",
+          "target": "Thursday at four fifteen works for me. Do you take my insurance?",
+          "pt": "Giovedì alle 16:15 va bene per me. Accettate la mia assicurazione?"
+        },
+        {
+          "speaker": "Atendente",
+          "target": "Yes, we do. Please bring your insurance card.",
+          "pt": "Sì, accettiamo. Per favore, porti la sua tessera assicurativa."
+        },
+        {
+          "speaker": "Marina",
+          "target": "Great. Thank you!",
+          "pt": "Ottimo. Grazie!"
+        },
+        {
+          "speaker": "Atendente",
+          "target": "See you on Thursday at four fifteen.",
+          "pt": "A giovedì alle 16:15."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Hello, this is Green Street Clinic calling for Marina. Dr. Miller is not available on Thursday at four fifteen in the afternoon. We have a new appointment on Friday at ten in the morning. Please call us to confirm.",
+      "prompt": "Cosa è cambiato nell'appuntamento di Marina?",
+      "options": [
+        {
+          "id": "a",
+          "text": "L'appuntamento era venerdì alle 10:00 ed è stato spostato a giovedì alle 16:15."
+        },
+        {
+          "id": "b",
+          "text": "L'appuntamento era giovedì alle 16:15 ed è stato spostato a venerdì alle 10:00."
+        },
+        {
+          "id": "c",
+          "text": "L'appuntamento di giovedì è stato cancellato e non c'è un nuovo orario."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Ascolta prima il giorno e l'orario vecchi, poi i nuovi.",
+      "explain": "“Not available on Thursday at four fifteen” e “new appointment on Friday at ten in the morning” mostrano il passaggio da giovedì alle 16:15 a venerdì alle 10:00. È stato offerto un nuovo orario, quindi non è stato cancellato."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Devi disdire l'appuntamento di giovedì. Cosa dici?",
+      "options": [
+        {
+          "id": "a",
+          "text": "I need to cancel my appointment."
+        },
+        {
+          "id": "b",
+          "text": "I'd like to make an appointment."
+        },
+        {
+          "id": "c",
+          "text": "Do you take my insurance?"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Avvisa che non potrai andare e disdici.",
+      "explain": "“Cancel my appointment” significa disdire l'appuntamento. “Make an appointment” significa fissare un appuntamento, e “take my insurance” chiede dell'assicurazione."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Il medico dice: “Take one painkiller twice a day.” Cosa significa?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Prendere due antidolorifici una volta al giorno."
+        },
+        {
+          "id": "b",
+          "text": "Prendere un antidolorifico tre volte al giorno."
+        },
+        {
+          "id": "c",
+          "text": "Prendere un antidolorifico due volte al giorno."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Pensa alla parola “twice” e a “one painkiller”.",
+      "explain": "“Twice a day” significa due volte al giorno, e “one painkiller” significa un antidolorifico alla volta. “Once” sarebbe una volta; “three times” sarebbe tre volte."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Posso fissare un appuntamento per giovedì?",
+      "tokens": [
+        "appointment",
+        "thursday",
+        "i",
+        "make",
+        "for",
+        "an",
+        "can"
+      ],
+      "answers": [
+        [
+          "can",
+          "i",
+          "make",
+          "an",
+          "appointment",
+          "for",
+          "thursday"
+        ]
+      ],
+      "hint": "Inizia con “Can I” e dì il giorno alla fine.",
+      "explain": "L'ordine è “Can I make an appointment for Thursday?”. Il giorno viene dopo “for”."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "Prenda la medicina due volte al giorno.",
+      "tokens": [
+        "day",
+        "medicine",
+        "twice",
+        "the",
+        "take",
+        "a"
+      ],
+      "answers": [
+        [
+          "take",
+          "the",
+          "medicine",
+          "twice",
+          "a",
+          "day"
+        ]
+      ],
+      "hint": "Inizia con il verbo che significa prendere e termina con la frequenza.",
+      "explain": "L'ordine è “Take the medicine twice a day”. La frequenza viene alla fine: “twice a day”."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Ho la febbre, mal di gola e tosse.",
+      "accepted": [
+        "I have a fever, a sore throat, and a cough.",
+        "I have a fever, sore throat, and a cough.",
+        "I have a fever and a sore throat and a cough.",
+        "I have a fever, a sore throat and a cough.",
+        "I've got a fever, a sore throat, and a cough.",
+        "I've got a fever, sore throat, and a cough.",
+        "I've got a fever and a sore throat and a cough.",
+        "I have a fever, sore throat and cough.",
+        "I've got a fever, sore throat and cough.",
+        "I have a fever, a cough, and a sore throat.",
+        "I've got a fever, a cough, and a sore throat.",
+        "I have a sore throat, a fever, and a cough.",
+        "I've got a sore throat, a fever, and a cough.",
+        "I have a sore throat, a cough, and a fever.",
+        "I've got a sore throat, a cough, and a fever.",
+        "I have a cough, a fever, and a sore throat.",
+        "I've got a cough, a fever, and a sore throat.",
+        "I have a cough, a sore throat, and a fever.",
+        "I've got a cough, a sore throat, and a fever."
+      ],
+      "hint": "Dì i tre sintomi usando l'espressione di avere.",
+      "explain": "“Fever” è febbre, “sore throat” è mal di gola e “cough” è tosse. Ogni sintomo può avere “a”: “a fever, a sore throat, and a cough”."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "Il medico è disponibile venerdì?",
+      "accepted": [
+        "Is the doctor available on Friday?",
+        "Is the doctor available Friday?",
+        "Is Dr. Miller available on Friday?",
+        "Is Dr. Miller available Friday?",
+        "Is the doctor free on Friday?",
+        "Is the doctor free Friday?",
+        "Is Dr. Miller free on Friday?",
+        "Is Dr. Miller free Friday?"
+      ],
+      "hint": "Chiedi se il medico ha un orario libero venerdì.",
+      "explain": "“Available” significa disponibile, con orario libero; “on Friday” significa venerdì. “On” viene prima del giorno della settimana."
+    },
+    {
+      "id": "s09",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "fever",
+          "pt": "febbre"
+        },
+        {
+          "target": "headache",
+          "pt": "mal di testa"
+        },
+        {
+          "target": "sore throat",
+          "pt": "mal di gola"
+        },
+        {
+          "target": "appointment",
+          "pt": "appuntamento"
+        },
+        {
+          "target": "medicine",
+          "pt": "medicina"
+        }
+      ],
+      "hint": "Collega ogni parola al suo significato nella visita.",
+      "explain": "Questi termini compaiono quando si descrivono i sintomi e si seguono le indicazioni mediche."
+    },
+    {
+      "id": "s10",
+      "type": "speak",
+      "target": "I have a fever and a sore throat. Can I make an appointment for Thursday? Is the doctor available in the afternoon?",
+      "pt": "Ho la febbre e mal di gola. Posso fissare un appuntamento per giovedì? Il medico è disponibile nel pomeriggio?",
+      "hint": "Dì i sintomi, chiedi l'appuntamento e chiedi l'orario.",
+      "explain": "Descrivi i sintomi, chiedi un appuntamento per giovedì e chiedi se il medico riceve nel pomeriggio."
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Riepilogo della visita",
+      "body": "Per i sintomi: “I have a fever”, “a headache”, “a sore throat”, “a cough”. Per fissare un appuntamento: “I'd like to make an appointment” e “Are there any openings?”. Conferma: “Is the doctor available on Friday?”. Nelle indicazioni: “Take the medicine twice a day” e “Rest”."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Suoni della visita",
+      "body": "Ripeti “fever”, “headache”, “cough” e “appointment”. “Cough” si pronuncia “cof”. “Headache” ha l'accento su “he”: HÈD-eik. “Appointment” ha l'accento su “point”: a-PÒINT-ment. In “sore throat”, il “th” è aspirato."
+    }
+  ]
+}

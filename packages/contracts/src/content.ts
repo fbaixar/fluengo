@@ -16,8 +16,11 @@ export const courseIdSchema = z.enum([
   'it',
   'it-es',
   'it-en',
+  'en-it',
+  'es-it',
+  'pt-it',
 ]);
-export const learnerLocaleSchema = z.enum(['pt-BR', 'es-CO', 'en-US']);
+export const learnerLocaleSchema = z.enum(['pt-BR', 'es-CO', 'en-US', 'it-IT']);
 export const levelSchema = z.enum(['pre-a1', 'a1', 'a2', 'b1', 'b2', 'c1']);
 export const reviewStatusSchema = z.enum(['draft', 'ai-reviewed', 'native-reviewed']);
 
@@ -30,6 +33,9 @@ export const courseLocales = {
   'pt-en': { from: 'en-US', locale: 'pt-BR' },
   it: { from: 'pt-BR', locale: 'it-IT' },
   'it-es': { from: 'es-CO', locale: 'it-IT' },
+  'en-it': { from: 'it-IT', locale: 'en-US' },
+  'es-it': { from: 'it-IT', locale: 'es-CO' },
+  'pt-it': { from: 'it-IT', locale: 'pt-BR' },
   'it-en': { from: 'en-US', locale: 'it-IT' },
 } as const satisfies Record<
   z.infer<typeof courseIdSchema>,

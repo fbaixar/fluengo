@@ -1,0 +1,232 @@
+{
+  "id": "en-it-pre-a1-u01-l01",
+  "unitId": "en-it-pre-a1-u01",
+  "order": 1,
+  "title": "Ciao e arrivederci",
+  "goal": "Salutare e congedarsi.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-it-hello",
+      "target": "hello",
+      "pt": "salve",
+      "example": "Hello, Ana!",
+      "examplePt": "Salve, Ana!"
+    },
+    {
+      "id": "en-it-hi",
+      "target": "hi",
+      "pt": "ciao",
+      "example": "Hi, Pedro!",
+      "examplePt": "Ciao, Pedro!"
+    },
+    {
+      "id": "en-it-good-morning",
+      "target": "good morning",
+      "pt": "buongiorno",
+      "example": "Good morning, Marta!",
+      "examplePt": "Buongiorno, Marta!"
+    },
+    {
+      "id": "en-it-good-night",
+      "target": "good night",
+      "pt": "buonanotte (per congedarsi)",
+      "example": "Good night, Paulo!",
+      "examplePt": "Buonanotte, Paulo!"
+    },
+    {
+      "id": "en-it-bye",
+      "target": "bye",
+      "pt": "ciao",
+      "example": "Bye, Ana!",
+      "examplePt": "Ciao, Ana!"
+    },
+    {
+      "id": "en-it-goodbye",
+      "target": "goodbye",
+      "pt": "arrivederci, a presto",
+      "example": "Goodbye, Marta!",
+      "examplePt": "A presto, Marta!"
+    },
+    {
+      "id": "en-it-see-you",
+      "target": "see you",
+      "pt": "a presto",
+      "example": "Bye! See you!",
+      "examplePt": "Ciao! A presto!"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Hello!",
+      "pt": "Salve!",
+      "note": "Serve a qualsiasi ora e con chiunque."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Hi!",
+      "pt": "Ciao!",
+      "note": "Più informale di “hello”."
+    },
+    {
+      "id": "s03",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "La lettera h ha un suono",
+      "body": "In “hi” e “hello”, la h è un soffio leggero, come quello di chi appanna un vetro, solo che breve. Senza il soffio, la parola diventa difficile da capire."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "Good morning!",
+      "pt": "Buongiorno!"
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Good night!",
+      "pt": "Buonanotte!",
+      "note": "Si usa solo per congedarsi o prima di dormire. Non si usa quando si arriva."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Bye!",
+      "pt": "Ciao!"
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "Goodbye!",
+      "pt": "A presto! / Arrivederci!",
+      "note": "Un po’ più formale di “bye”."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "See you!",
+      "pt": "A presto!"
+    },
+    {
+      "id": "s09",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Marta",
+          "target": "Bye, Paulo! See you!",
+          "pt": "Ciao, Paulo! A presto!"
+        },
+        {
+          "speaker": "Paulo",
+          "target": "Good night, Marta!",
+          "pt": "Buonanotte, Marta!"
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Sono le 8 del mattino ed entri in panetteria. Cosa dici?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Good night!"
+        },
+        {
+          "id": "b",
+          "text": "Good morning!"
+        },
+        {
+          "id": "c",
+          "text": "Goodbye!"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Stai arrivando e la giornata sta iniziando.",
+      "explain": "“Good morning” è il saluto del mattino. “Good night” e “goodbye” sono saluti di commiato."
+    },
+    {
+      "id": "s11",
+      "type": "listen",
+      "target": "Good night!",
+      "prompt": "Cosa hai sentito?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Buongiorno!"
+        },
+        {
+          "id": "b",
+          "text": "A presto!"
+        },
+        {
+          "id": "c",
+          "text": "Buonanotte!"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Fai attenzione alla seconda parola.",
+      "explain": "“Night” significa notte. “Good night” è il saluto di commiato della notte."
+    },
+    {
+      "id": "s12",
+      "type": "order",
+      "pt": "Ciao, a presto!",
+      "tokens": [
+        "you",
+        "bye",
+        "see"
+      ],
+      "answers": [
+        [
+          "bye",
+          "see",
+          "you"
+        ],
+        [
+          "see",
+          "you",
+          "bye"
+        ]
+      ],
+      "hint": "Ricorda i due saluti di commiato che Marta ha usato nel dialogo.",
+      "explain": "“See you” va sempre in questo ordine. “Bye” può venire prima o dopo."
+    },
+    {
+      "id": "s13",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Hi!",
+          "pt": "Ciao!"
+        },
+        {
+          "target": "Good morning!",
+          "pt": "Buongiorno!"
+        },
+        {
+          "target": "Good night!",
+          "pt": "Buonanotte!"
+        },
+        {
+          "target": "See you!",
+          "pt": "A presto!"
+        }
+      ],
+      "hint": "Inizia dalle coppie che hanno a che fare con l’orario.",
+      "explain": "“Morning” è mattina e “night” è notte. “Hi” è il ciao informale e “see you” è a presto."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Hi! Good morning!",
+      "pt": "Ciao! Buongiorno!",
+      "hint": "Inizia con un soffio sulla h di “hi”.",
+      "explain": "Unire “hi” e “good morning” è un modo simpatico di salutare al mattino."
+    }
+  ]
+}

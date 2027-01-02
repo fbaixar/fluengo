@@ -1,0 +1,332 @@
+{
+  "id": "en-it-b1-u04-l04",
+  "unitId": "en-it-b1-u04",
+  "order": 4,
+  "title": "Ripasso: l'addebito del biglietto",
+  "goal": "Risolvere un problema bancario legato a un viaggio, ripassando conti, addebiti e domande indirette.",
+  "minutes": 9,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "en-it-b1u04-checking-account",
+      "target": "checking account",
+      "pt": "conto corrente",
+      "example": "I'd like to open a checking account, please.",
+      "examplePt": "Vorrei aprire un conto corrente, per favore."
+    },
+    {
+      "id": "en-it-b1u04-monthly-fee",
+      "target": "monthly fee",
+      "pt": "canone mensile",
+      "example": "Could you tell me how much the monthly fee is?",
+      "examplePt": "Potrebbe dirmi quanto è il canone mensile?"
+    },
+    {
+      "id": "en-it-b1u04-debit-card",
+      "target": "debit card",
+      "pt": "carta di debito",
+      "example": "Your debit card arrives by mail in five days.",
+      "examplePt": "La sua carta di debito arriva per posta in cinque giorni."
+    },
+    {
+      "id": "en-it-b1u04-bank-statement",
+      "target": "bank statement",
+      "pt": "estratto conto",
+      "example": "Can you send my bank statement by email?",
+      "examplePt": "Può inviarmi l'estratto conto via e-mail?"
+    },
+    {
+      "id": "en-it-b1u04-unauthorized-charge",
+      "target": "unauthorized charge",
+      "pt": "addebito non autorizzato",
+      "example": "I found an unauthorized charge on my debit card.",
+      "examplePt": "Ho trovato un addebito non autorizzato sulla mia carta di debito."
+    },
+    {
+      "id": "en-it-b1u04-dispute-a-charge",
+      "target": "dispute a charge",
+      "pt": "contestare un addebito",
+      "example": "You can dispute a charge by phone or in the app.",
+      "examplePt": "Puoi contestare un addebito per telefono o tramite l'app."
+    },
+    {
+      "id": "en-it-b1u04-pending",
+      "target": "pending",
+      "pt": "in sospeso",
+      "example": "The app shows a pending charge of forty dollars.",
+      "examplePt": "L'app mostra un addebito in sospeso di quaranta dollari."
+    },
+    {
+      "id": "en-it-b1u04-case-number",
+      "target": "case number",
+      "pt": "numero di protocollo",
+      "example": "Write down the case number before you call again.",
+      "examplePt": "Annoti il numero di protocollo prima di richiamare."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Gerente",
+          "target": "Good morning, Carla. How can I help you today?",
+          "pt": "Buongiorno, Carla. Come posso aiutarla oggi?"
+        },
+        {
+          "speaker": "Carla",
+          "target": "Good morning. I opened a checking account here last month, but I found an unauthorized charge of forty-five dollars.",
+          "pt": "Buongiorno. Ho aperto un conto corrente qui il mese scorso, ma ho trovato un addebito non autorizzato di quarantacinque dollari."
+        },
+        {
+          "speaker": "Gerente",
+          "target": "Do you know if the charge is still pending?",
+          "pt": "Sa se l'addebito è ancora in sospeso?"
+        },
+        {
+          "speaker": "Carla",
+          "target": "Yes, it is. I brought my bank statement and the train ticket as evidence, but I don't recognize the charge.",
+          "pt": "Sì, lo è. Ho portato l'estratto conto e il biglietto del treno come prova, ma non riconosco l'addebito."
+        },
+        {
+          "speaker": "Gerente",
+          "target": "I see it here. The amount is forty-five dollars, and there is no overdraft fee on your account.",
+          "pt": "Sto controllando qui. L'importo è di quarantacinque dollari e non ci sono commissioni per saldo negativo sul suo conto."
+        },
+        {
+          "speaker": "Carla",
+          "target": "Could you tell me if the monthly fee is also correct? I thought the checking account had no fee.",
+          "pt": "Potrebbe dirmi se anche il canone mensile è corretto? Pensavo che il conto corrente non avesse un canone."
+        },
+        {
+          "speaker": "Gerente",
+          "target": "The monthly fee is eight dollars, and it is correct. But I can reverse the unauthorized charge and open a dispute form now.",
+          "pt": "Il canone mensile è di otto dollari ed è corretto. Ma posso stornare l'addebito non autorizzato e aprire un modulo di contestazione adesso."
+        },
+        {
+          "speaker": "Carla",
+          "target": "Thank you. Could you tell me how I can follow up on my case?",
+          "pt": "Grazie. Potrebbe dirmi come posso dare seguito al mio caso?"
+        },
+        {
+          "speaker": "Gerente",
+          "target": "I will give you a case number; you came in person, so we can resolve it today. Your debit card will stay active.",
+          "pt": "Le darò il numero di pratica; è venuta di persona, quindi possiamo risolvere la questione oggi. La sua carta di debito resterà attiva."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Carla found a pending charge of forty-five dollars on her debit card, and she does not recognize it. She brought her bank statement and her train ticket as evidence. The manager checked the account: the eight-dollar monthly fee is correct, but the unauthorized charge can be reversed today.",
+      "prompt": "Qual è il problema di Carla?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Non riconosce un addebito di quarantacinque dollari."
+        },
+        {
+          "id": "b",
+          "text": "Ha perso la carta di debito alla stazione."
+        },
+        {
+          "id": "c",
+          "text": "Il canone mensile di otto dollari è sbagliato."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ascolta l'inizio dell'audio per identificare cosa ha trovato Carla.",
+      "explain": "Carla ha trovato un addebito di quarantacinque dollari che non riconosce; il canone di otto dollari è corretto."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Vuoi chiedere al direttore se il canone mensile è corretto. Quale domanda è corretta?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Could you tell me if is the monthly fee correct?"
+        },
+        {
+          "id": "b",
+          "text": "Could you tell me if the monthly fee is correct?"
+        },
+        {
+          "id": "c",
+          "text": "Could you tell me if does the monthly fee is correct?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Nella domanda indiretta con “if”, mantieni l'ordine affermativo.",
+      "explain": "“If the monthly fee is correct” segue l'ordine affermativo; non c'è inversione né “does”."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Completa: “Do you know if the charge ___ pending?”",
+      "options": [
+        {
+          "id": "a",
+          "text": "are"
+        },
+        {
+          "id": "b",
+          "text": "does"
+        },
+        {
+          "id": "c",
+          "text": "is"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Il soggetto “the charge” è al singolare; dopo “if”, usa l'ordine affermativo.",
+      "explain": "“The charge is pending” usa il presente singolare; nella domanda indiretta non usiamo l'ausiliare “does”."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Potrebbe dirmi come posso dare seguito al mio caso?",
+      "tokens": [
+        "my",
+        "follow",
+        "me",
+        "how",
+        "case",
+        "could",
+        "up",
+        "I",
+        "on",
+        "you",
+        "can",
+        "tell"
+      ],
+      "answers": [
+        [
+          "could",
+          "you",
+          "tell",
+          "me",
+          "how",
+          "I",
+          "can",
+          "follow",
+          "up",
+          "on",
+          "my",
+          "case"
+        ]
+      ],
+      "hint": "Inizia con “could you tell me how” e mantieni l'ordine affermativo.",
+      "explain": "L'ordine è “Could you tell me how I can follow up on my case?”."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "L'addebito è ancora in sospeso, quindi aspetterò due giorni.",
+      "tokens": [
+        "so",
+        "charge",
+        "going",
+        "still",
+        "is",
+        "wait",
+        "I'm",
+        "the",
+        "to",
+        "pending",
+        "two",
+        "days"
+      ],
+      "answers": [
+        [
+          "the",
+          "charge",
+          "is",
+          "still",
+          "pending",
+          "so",
+          "I'm",
+          "going",
+          "to",
+          "wait",
+          "two",
+          "days"
+        ]
+      ],
+      "hint": "Inizia con “the charge” e collega le due idee con “so”.",
+      "explain": "L'ordine è “The charge is still pending, so I'm going to wait two days”."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Vorrei contestare questo addebito non autorizzato.",
+      "accepted": [
+        "I'd like to dispute this unauthorized charge.",
+        "I would like to dispute this unauthorized charge.",
+        "I want to dispute this unauthorized charge.",
+        "I'd like to dispute the unauthorized charge.",
+        "I would like to dispute the unauthorized charge.",
+        "I want to dispute the unauthorized charge.",
+        "I'd like to contest this unauthorized charge.",
+        "I would like to contest this unauthorized charge.",
+        "I want to contest this unauthorized charge.",
+        "I'd like to contest the unauthorized charge.",
+        "I would like to contest the unauthorized charge.",
+        "I want to contest the unauthorized charge."
+      ],
+      "hint": "Di' cosa vuoi fare con l'addebito, usando il termine per addebito non autorizzato.",
+      "explain": "“I'd like to dispute this unauthorized charge” chiede la contestazione dell'addebito."
+    },
+    {
+      "id": "s08",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "checking account",
+          "pt": "conto corrente"
+        },
+        {
+          "target": "monthly fee",
+          "pt": "canone mensile"
+        },
+        {
+          "target": "bank statement",
+          "pt": "estratto conto"
+        },
+        {
+          "target": "pending",
+          "pt": "in sospeso"
+        },
+        {
+          "target": "case number",
+          "pt": "numero di pratica"
+        }
+      ],
+      "hint": "Collega ogni termine bancario al significato in italiano.",
+      "explain": "Questi termini compaiono all'apertura del conto e nella contestazione."
+    },
+    {
+      "id": "s09",
+      "type": "speak",
+      "target": "I opened a checking account last month, but I found an unauthorized charge of forty-five dollars that is still pending. Could you tell me if the bank can reverse it today and how I can follow up on my case?",
+      "pt": "Ho aperto un conto corrente il mese scorso, ma ho trovato un addebito non autorizzato di quarantacinque dollari che è ancora in sospeso. Potrebbe dirmi se la banca può stornarlo oggi e come posso dare seguito al mio caso?",
+      "hint": "Racconta il problema e fai una domanda indiretta sullo storno e sul passo successivo.",
+      "explain": "Spiega l'addebito in sospeso e chiedi lo storno e il seguito del caso."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Domande indirette in pratica",
+      "body": "Per cortesia usa “Could you tell me...?” con ordine affermativo: “Could you tell me how I can follow up on my case?”. Sì/no: “if” e “Do you know if the charge is pending?”. Soggetto prima del verbo, senza “do” o “does”."
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Monthly, pending e case",
+      "body": "In “monthly”, l'accento cade su “MONTH”: MONTH-ly. In “pending”, l'accento cade su “PEN”: PEN-ding. In “case”, la “a” è lunga, come in “day”."
+    }
+  ]
+}

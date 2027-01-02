@@ -68,5 +68,28 @@ export const en: typeof pt = {
   retrying: 'Trying again…',
   home: 'Back to home',
 };
-export type ConnectionText = typeof pt | typeof es | typeof en;
-export const copy = () => (uiLocale() === 'en-US' ? en : uiLocale() === 'es-CO' ? es : pt);
+export const it: typeof pt = {
+  connecting: 'Connessione…',
+  offlineTitle: 'Connessione assente',
+  offlineBody: 'Fluengo richiede una connessione. Controlla la rete e riprova.',
+  offlineAuto: 'Il sito si aprirà automaticamente quando tornerà la connessione.',
+  pauseTitle: 'Connessione assente',
+  pauseBody:
+    'La connessione si è interrotta. L’attività è in pausa e riprenderà da dove eri quando tornerà la rete.',
+  pauseSaved: 'Le risposte sono salvate e verranno inviate più tardi.',
+  serverTitle: 'Server non disponibile',
+  serverBody: 'Il server di Fluengo non risponde. Riprova tra poco.',
+  serverAuto: 'Il sito si riaprirà appena il server risponderà.',
+  serverPauseTitle: 'Server non disponibile',
+  serverPauseBody:
+    'Il server di Fluengo non risponde. L’attività è in pausa e riprenderà dallo stesso punto appena possibile.',
+  serverRequiredBody: 'Il server di Fluengo non risponde. Riprova tra poco.',
+  requiredTitle: 'Connessione assente',
+  requiredBody: 'Per iniziare una nuova attività, connettiti a Internet.',
+  retry: 'Riprova',
+  retrying: 'Nuovo tentativo…',
+  home: 'Torna alla pagina iniziale',
+};
+export type ConnectionText = typeof pt | typeof es | typeof en | typeof it;
+export const copy = () =>
+  uiLocale() === 'it-IT' ? it : uiLocale() === 'en-US' ? en : uiLocale() === 'es-CO' ? es : pt;

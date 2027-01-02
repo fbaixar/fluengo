@@ -1,0 +1,336 @@
+{
+  "id": "pt-it-a1-u02-l04",
+  "unitId": "pt-it-a1-u02",
+  "order": 4,
+  "title": "Ripasso · Pranzo e conto",
+  "goal": "Pranza in un ristorante e paga il conto.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-it-v114",
+      "target": "O cardápio",
+      "pt": "Il menù",
+      "example": "O cardápio está na mesa.",
+      "examplePt": "Il menù è sul tavolo."
+    },
+    {
+      "id": "pt-it-v117",
+      "target": "Peixe grelhado",
+      "pt": "Pesce alla piastra",
+      "example": "O prato do dia é peixe grelhado.",
+      "examplePt": "Il piatto del giorno è pesce alla piastra."
+    },
+    {
+      "id": "pt-it-v118",
+      "target": "Polvo",
+      "pt": "Polpo",
+      "example": "Polvo grelhado, por favor.",
+      "examplePt": "Polpo alla piastra, per favore."
+    },
+    {
+      "id": "pt-it-v119",
+      "target": "Para beber",
+      "pt": "Da bere",
+      "example": "Para beber, um suco de laranja.",
+      "examplePt": "Da bere, un succo d'arancia."
+    },
+    {
+      "id": "pt-it-v121",
+      "target": "A conta",
+      "pt": "Il conto",
+      "example": "A conta, por favor.",
+      "examplePt": "Il conto, per favore."
+    },
+    {
+      "id": "pt-it-v130",
+      "target": "O cartão",
+      "pt": "La carta",
+      "example": "O cartão, por favor.",
+      "examplePt": "La carta, per favore."
+    },
+    {
+      "id": "pt-it-v131",
+      "target": "O troco",
+      "pt": "Il resto",
+      "example": "O troco está certo?",
+      "examplePt": "Il resto è giusto?"
+    },
+    {
+      "id": "pt-it-v134",
+      "target": "Em duas vezes",
+      "pt": "In due rate",
+      "example": "Em duas vezes, por favor.",
+      "examplePt": "In due rate, per favore."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Rui",
+          "target": "Bom dia! O prato do dia é peixe grelhado.",
+          "pt": "Buongiorno! Il piatto del giorno è pesce alla griglia."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Tem polvo?",
+          "pt": "C'è del polpo?"
+        },
+        {
+          "speaker": "Rui",
+          "target": "Tem polvo também. Para beber?",
+          "pt": "C'è anche del polpo. Da bere?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Polvo, por favor. Para beber, um suco de laranja sem gelo.",
+          "pt": "Polpo, per favore. Da bere, un succo d'arancia senza ghiaccio."
+        },
+        {
+          "speaker": "Rui",
+          "target": "Já trago.",
+          "pt": "Lo porto subito."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Obrigado! A conta, por favor.",
+          "pt": "Grazie! Il conto, per favore."
+        },
+        {
+          "speaker": "Rui",
+          "target": "Em dinheiro ou no cartão?",
+          "pt": "In contanti o con la carta?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "No cartão, por favor.",
+          "pt": "Con la carta, per favore."
+        },
+        {
+          "speaker": "Rui",
+          "target": "Tudo bem.",
+          "pt": "Va bene."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Obrigado! Até logo!",
+          "pt": "Grazie! Arrivederci!"
+        },
+        {
+          "speaker": "Rui",
+          "target": "De nada! Até logo!",
+          "pt": "Prego! Arrivederci!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Tem polvo também. Para beber?",
+      "prompt": "Che cosa offre il cameriere?",
+      "options": [
+        {
+          "id": "a",
+          "text": "C'è solo pesce alla griglia"
+        },
+        {
+          "id": "b",
+          "text": "C'è anche del polpo e chiede cosa prendere"
+        },
+        {
+          "id": "c",
+          "text": "Non c'è polpo"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Ascolta «tem polvo» e «para beber».",
+      "explain": "«Tem polvo também» significa c'è anche del polpo; «para beber?» chiede che cosa vuoi bere."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Al ristorante chiedi se c'è del polpo. Che cosa dici?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tem peixe?"
+        },
+        {
+          "id": "b",
+          "text": "Falta polvo?"
+        },
+        {
+          "id": "c",
+          "text": "Tem polvo?"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Usa la forma per chiedere se qualcosa esiste.",
+      "explain": "«Tem polvo?» chiede se c'è del polpo."
+    },
+    {
+      "id": "s04",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "O cardápio",
+          "pt": "Il menù"
+        },
+        {
+          "target": "Peixe grelhado",
+          "pt": "Pesce alla griglia"
+        },
+        {
+          "target": "Polvo",
+          "pt": "Polpo"
+        },
+        {
+          "target": "A conta",
+          "pt": "Il conto"
+        },
+        {
+          "target": "O troco",
+          "pt": "Il resto"
+        }
+      ],
+      "hint": "Abbina ogni parola al suo significato.",
+      "explain": "«Polvo» è polpo e «o troco» è il resto."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Polvo",
+      "pt": "Polpo",
+      "note": "Ricorda: «polvo» in portoghese è polpo; la polvere in italiano corrisponde a «pó» in portoghese."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "Il conto, per favore.",
+      "tokens": [
+        "conta",
+        "A",
+        "favor",
+        "por"
+      ],
+      "answers": [
+        [
+          "A",
+          "conta",
+          "por",
+          "favor"
+        ],
+        [
+          "por",
+          "favor",
+          "A",
+          "conta"
+        ]
+      ],
+      "hint": "Puoi mettere «por favor» all'inizio o alla fine.",
+      "explain": "«A conta, por favor» chiede il conto."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Scrivi in portoghese: «C'è abbastanza latte».",
+      "accepted": [
+        "Tem bastante leite.",
+        "Tem muito leite.",
+        "Há bastante leite.",
+        "Há bastante leite",
+        "Há muito leite.",
+        "Há muito leite",
+        "Tem leite suficiente.",
+        "Há leite suficiente."
+      ],
+      "hint": "Usa «tem» per «c'è»; puoi dire «bastante» o «muito».",
+      "explain": "«Tem bastante leite» e «Tem muito leite» significano c'è abbastanza latte."
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "Paghi il conto con la carta in due rate. Che cosa dici?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Em duas vezes no cartão, por favor."
+        },
+        {
+          "id": "b",
+          "text": "Em dinheiro, por favor."
+        },
+        {
+          "id": "c",
+          "text": "Faltaram dois reais."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Pensa alla forma di pagamento con la carta e a rate.",
+      "explain": "«Em duas vezes no cartão» significa in due rate con la carta; non c'è resto."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "Paghi in contanti e il resto è incompleto. Che cosa dici?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Em duas vezes, por favor."
+        },
+        {
+          "id": "b",
+          "text": "Faltou dinheiro no troco."
+        },
+        {
+          "id": "c",
+          "text": "O cartão, por favor."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Pensa alla situazione: hai pagato in contanti.",
+      "explain": "Quando si paga in contanti, se manca del denaro nel resto si dice «Faltou dinheiro no troco» o «Faltaram dois reais»."
+    },
+    {
+      "id": "s10",
+      "type": "speak",
+      "target": "A conta, por favor. No crédito, em duas vezes.",
+      "pt": "Il conto, per favore. A credito, in due rate.",
+      "hint": "Fai in modo che la z di «vezes» si pronunci con la voce sonora e pronuncia la o finale di «crédito» come u.",
+      "explain": "La z di «vezes» si pronuncia come la s sonora italiana (zzz); la o finale di «crédito» suona come u."
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "falso-cognato",
+      "title": "Ripasso: polvo, cartão, caixa e troco",
+      "body": "«Polvo» è polpo; «cartão» è carta, non cartone; «caixa» è cassa e la sua x suona come la «sh» inglese di «shoe»: «caisha». «Troco» è il resto e esiste solo quando si paga in contanti."
+    },
+    {
+      "id": "s12",
+      "type": "listen",
+      "target": "O troco está certo?",
+      "prompt": "Che cosa chiede la persona?",
+      "options": [
+        {
+          "id": "a",
+          "text": "È mancato il resto?"
+        },
+        {
+          "id": "b",
+          "text": "C'è abbastanza pane?"
+        },
+        {
+          "id": "c",
+          "text": "Il resto è giusto?"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Ascolta «está certo».",
+      "explain": "«O troco está certo?» chiede se il resto è giusto."
+    }
+  ]
+}

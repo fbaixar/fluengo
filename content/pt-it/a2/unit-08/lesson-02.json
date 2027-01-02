@@ -1,0 +1,277 @@
+{
+  "id": "pt-it-a2-u08-l02",
+  "unitId": "pt-it-a2-u08",
+  "order": 2,
+  "title": "Scadenza e ora",
+  "goal": "Leggi un avviso accademico, distingui una scadenza da un'ora esatta e chiedi cosa significa una parola.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-it-v507",
+      "target": "Até as dez",
+      "pt": "Fino alle dieci",
+      "example": "A biblioteca fica aberta até as dez.",
+      "examplePt": "La biblioteca è aperta fino alle dieci."
+    },
+    {
+      "id": "pt-it-v508",
+      "target": "Às dez em ponto",
+      "pt": "Alle dieci in punto",
+      "example": "A aula começa às dez em ponto.",
+      "examplePt": "La lezione inizia alle dieci in punto."
+    },
+    {
+      "id": "pt-it-v509",
+      "target": "Antes do prazo",
+      "pt": "Prima della scadenza",
+      "example": "Enviei o trabalho antes do prazo.",
+      "examplePt": "Ho inviato il lavoro prima della scadenza."
+    },
+    {
+      "id": "pt-it-v510",
+      "target": "No dia anterior",
+      "pt": "Il giorno prima",
+      "example": "No dia anterior, a professora mandou um aviso.",
+      "examplePt": "Il giorno prima, la professoressa ha mandato un avviso."
+    },
+    {
+      "id": "pt-it-v511",
+      "target": "O que significa",
+      "pt": "Cosa significa?",
+      "example": "O que significa «monitoria»?",
+      "examplePt": "Cosa significa «tutoraggio»?"
+    },
+    {
+      "id": "pt-it-v512",
+      "target": "Enviar por e-mail",
+      "pt": "Inviare per e-mail",
+      "example": "Tem que enviar o formulário por e-mail.",
+      "examplePt": "Bisogna inviare il modulo per e-mail."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Até as dez",
+      "pt": "Fino alle dieci",
+      "note": "«Até as dez» significa fino alle dieci: indica la fine di un periodo di tempo."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Às dez em ponto",
+      "pt": "Alle dieci in punto",
+      "note": "«Às dez em ponto» significa alle dieci in punto; usiamo «às» per l'ora esatta."
+    },
+    {
+      "id": "s03",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Camila",
+          "target": "Bruno, você viu o aviso da monitoria? O que significa «monitoria»?",
+          "pt": "Bruno, hai visto l'avviso del tutoraggio? Cosa significa «tutoraggio»?"
+        },
+        {
+          "speaker": "Bruno",
+          "target": "Monitoria é uma atividade em que um estudante ajuda outros alunos em uma disciplina. As inscrições vão até quinta-feira, às seis da tarde.",
+          "pt": "Il tutoraggio è un'attività in cui uno studente aiuta altri studenti in una materia. Le iscrizioni sono aperte fino a giovedì alle sei di sera."
+        },
+        {
+          "speaker": "Camila",
+          "target": "Até quinta às seis? Então posso me inscrever na quinta de manhã?",
+          "pt": "Entro giovedì alle sei? Allora posso iscrivermi giovedì mattina?"
+        },
+        {
+          "speaker": "Bruno",
+          "target": "Pode, sim. Mas tem que enviar o formulário por e-mail antes do prazo. Quinta às seis em ponto o sistema fecha.",
+          "pt": "Sì, puoi. Ma devi inviare il modulo per e-mail prima della scadenza. Giovedì alle sei in punto il sistema si chiude."
+        },
+        {
+          "speaker": "Camila",
+          "target": "Ah, entendi! No dia anterior eu tenho prova, então vou enviar o formulário hoje à noite.",
+          "pt": "Ah, ho capito! Il giorno prima ho un esame, quindi invierò il modulo stasera."
+        },
+        {
+          "speaker": "Bruno",
+          "target": "Boa ideia! Assim você não fica em cima do prazo.",
+          "pt": "Buona idea! Così non ti ritrovi proprio al limite della scadenza."
+        },
+        {
+          "speaker": "Camila",
+          "target": "Obrigada, Bruno! Vou fazer isso agora.",
+          "pt": "Grazie, Bruno! Lo faccio subito."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "type": "listen",
+      "target": "As inscrições vão até quinta-feira, às seis da tarde.",
+      "prompt": "Qual è la scadenza per iscriverti al tutoraggio?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Entro giovedì alle sei di sera."
+        },
+        {
+          "id": "b",
+          "text": "Entro venerdì alle sei di sera."
+        },
+        {
+          "id": "c",
+          "text": "Entro giovedì alle dieci di mattina."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ascolta il giorno e l'ora che seguono «até».",
+      "explain": "«Até quinta-feira, às seis da tarde» indica che la scadenza è entro giovedì alle sei; le altre opzioni cambiano il giorno o l'ora. Errore tipico: confondere «sexta» (venerdì) con «seis» (sei)."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Antes do prazo",
+      "pt": "Prima della scadenza",
+      "note": "«Antes do prazo» significa prima che scada il termine. «Em cima do prazo» significa all'ultimo momento e «depois do prazo» significa dopo che è scaduto il termine."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "No dia anterior",
+      "pt": "Il giorno prima",
+      "note": "«No dia anterior» significa il giorno prima; «anterior» non cambia né al maschile né al femminile."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "«Até» e «às»: limite e momento",
+      "body": "«Até quinta» indica il termine massimo. «Às seis» significa alle sei, il momento esatto. «Até as seis» e «até às seis» sono forme corrette per dire fino alle sei. Usa «antes do prazo» per prima del limite e «no dia anterior» per il giorno prima."
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "Leggi sulla bacheca: «A biblioteca abre de segunda a sexta, das oito às dez da noite; aos sábados, até as duas da tarde». Cosa capisci del sabato?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Che apre dalle otto alle dieci di sera."
+        },
+        {
+          "id": "b",
+          "text": "Che chiude alle due del pomeriggio."
+        },
+        {
+          "id": "c",
+          "text": "Che non apre il sabato."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Distingui l'orario che segue «aos sábados» dall'orario dal lunedì al venerdì.",
+      "explain": "«Aos sábados, até as duas da tarde» significa che il sabato è aperto fino alle due del pomeriggio; «das oito às dez da noite» è l'orario dal lunedì al venerdì. Errore tipico: applicare al sabato l'orario feriale."
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "O que significa",
+      "pt": "Cosa significa?",
+      "note": "«O que significa…?» significa «cosa significa…?»; serve a chiedere il senso di una parola o espressione."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "Il giorno prima, la professoressa ha mandato un avviso.",
+      "tokens": [
+        "aviso",
+        "dia",
+        "mandou",
+        "No",
+        "professora",
+        "um",
+        "a",
+        "anterior"
+      ],
+      "answers": [
+        [
+          "No",
+          "dia",
+          "anterior",
+          "a",
+          "professora",
+          "mandou",
+          "um",
+          "aviso"
+        ]
+      ],
+      "hint": "Inizia con l'espressione di tempo e continua con chi ha mandato cosa.",
+      "explain": "Qui si usa «mandou» perché esprime un'azione passata. «No dia anterior» può riferirsi anche a una data futura."
+    },
+    {
+      "id": "s11",
+      "type": "teach",
+      "target": "Enviar por e-mail",
+      "pt": "Inviare per e-mail",
+      "note": "«Enviar por e-mail» significa inviare per e-mail; in Brasile «e-mail» si usa molto nella conversazione quotidiana."
+    },
+    {
+      "id": "s12",
+      "type": "choose",
+      "prompt": "La professoressa ha scritto: «No dia anterior ao exame, mandem as dúvidas por e-mail». Che giorno devi mandare i dubbi?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lo stesso giorno dell'esame."
+        },
+        {
+          "id": "b",
+          "text": "Una settimana prima dell'esame."
+        },
+        {
+          "id": "c",
+          "text": "Il giorno prima dell'esame."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Fai attenzione all'espressione di tempo che inizia con «no» e finisce con «anterior».",
+      "explain": "«No dia anterior ao exame» significa il giorno prima dell'esame; non è lo stesso giorno né una settimana prima. Errore tipico: tradurre «anterior» come se fosse lo stesso giorno."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "As inscrições vão até quinta-feira, às seis da tarde. Vou enviar o formulário antes do prazo.",
+      "pt": "Le iscrizioni sono aperte fino a giovedì alle sei di sera. Invierò il modulo prima che scada il termine.",
+      "hint": "Pronuncia con nasalità la desinenza «-ções» di «inscrições» e il dittongo di «vão».",
+      "explain": "In «inscrições», la desinenza «-ções» si pronuncia con nasalità; «vão» è un dittongo nasale che si pronuncia come «vau» con la bocca nasale."
+    },
+    {
+      "id": "s14",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Até as dez",
+          "pt": "Fino alle dieci"
+        },
+        {
+          "target": "Às dez em ponto",
+          "pt": "Alle dieci in punto"
+        },
+        {
+          "target": "Antes do prazo",
+          "pt": "Prima della scadenza"
+        },
+        {
+          "target": "No dia anterior",
+          "pt": "Il giorno prima"
+        },
+        {
+          "target": "O que significa",
+          "pt": "Cosa significa?"
+        }
+      ],
+      "hint": "Abbina ogni espressione al suo significato in italiano.",
+      "explain": "«Até as dez» significa fino alle dieci e «às dez em ponto» significa alle dieci in punto; «no dia anterior» significa il giorno prima e «o que significa» significa «cosa significa?»."
+    }
+  ]
+}

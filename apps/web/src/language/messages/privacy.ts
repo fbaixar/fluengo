@@ -138,4 +138,51 @@ export const en: typeof pt = {
   desconectando: 'Signing out…',
   naoDeuParaDesconectar: "Couldn't sign out right now.",
 };
-export const copy = () => (uiLocale() === 'en-US' ? en : uiLocale() === 'es-CO' ? es : pt);
+export const it: typeof pt = {
+  privacidade: 'Privacy',
+  privacidadeResumo: 'Dati salvati e consensi',
+  oQueFicaGuardado: 'Dati salvati',
+  guardadoAparelho:
+    'Un codice casuale identifica questo browser. Non usiamo il fingerprinting del dispositivo né identificatori pubblicitari.',
+  guardadoProgresso:
+    'Lezioni, risposte, ripassi, storie, obiettivi e il tuo Flui vengono salvati sul server per permetterti di riprendere da dove avevi lasciato.',
+  guardadoSemConta:
+    'Senza account, i progressi sono associati solo a questo browser e vengono eliminati dopo 180 giorni di inattività. Con un account salviamo anche la tua email.',
+  comunidade: 'Community',
+  comunidadeMostra:
+    'Se accetti di comparire in classifica e nelle domande, gli altri vedono il nome del tuo Flui, l’ID pubblico FL-XXXXXX, il Paese che scegli e i distintivi. Email, nome vero e ID interno restano privati.',
+  comunidadeGuarda:
+    'La community conserva le domande e le risposte pubblicate con il tuo account. Se disattivi la partecipazione, esci subito dalla classifica e i tuoi contributi appaiono senza autore. Puoi modificare questa scelta in qualsiasi momento dal profilo.',
+  suasEscolhas: 'Le tue scelte',
+  voceDecide: 'Decidi tu',
+  tudoFunciona: 'Tutto funziona anche senza dare il consenso. Puoi cambiare idea dal profilo.',
+  estatistica: 'Analisi dell’utilizzo',
+  estatisticaTexto:
+    'Conta i giorni di utilizzo, i corsi e le lezioni completate in questo browser per migliorare Fluengo.',
+  publicidade: 'Pubblicità personalizzata',
+  publicidadeTexto:
+    'Oggi non ci sono annunci. Se in futuro ce ne saranno, i dati di questo browser potranno essere usati per scegliere cosa mostrarti.',
+  salvarEscolhas: 'Salva preferenze',
+  continuarSemAceitar: 'Continua senza dare il consenso',
+  salvando: 'Salvataggio…',
+  escolhasSalvas: 'Preferenze salvate.',
+  naoDeuParaSalvar: 'Impossibile salvare al momento.',
+  naoDeuParaCarregar: 'Caricamento non riuscito.',
+  tentarDeNovo: 'Riprova',
+  carregando: 'Caricamento…',
+  aparelhos: 'Dispositivi',
+  aparelhosResumo: 'Dove hai effettuato l’accesso',
+  navegador: 'Browser',
+  celularAndroid: 'Telefono Android',
+  esteAparelho: 'Questo dispositivo',
+  vistoEm: (date: string) => `Ultimo utilizzo il ${date}`,
+  desconectar: 'Esci',
+  confirmar: 'Conferma',
+  cancelar: 'Annulla',
+  desconectarOutro: 'La sessione verrà chiusa su quel dispositivo.',
+  desconectarEste: 'Uscirai dal tuo account in questo browser.',
+  desconectando: 'Disconnessione…',
+  naoDeuParaDesconectar: 'Impossibile uscire al momento.',
+};
+export const copy = () =>
+  uiLocale() === 'it-IT' ? it : uiLocale() === 'en-US' ? en : uiLocale() === 'es-CO' ? es : pt;

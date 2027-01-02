@@ -255,7 +255,10 @@ const scenes = (text: ReturnType<typeof copy>) => {
   );
   // O curso en-es reaproveita as cenas do curso en na mesma posição, sem duplicar a lista acima.
   for (const [id, value] of [...map]) {
+    if (id.startsWith('pt-BR-')) map.set('pt-it-' + id.slice(6), value);
+    if (id.startsWith('es-co-')) map.set('es-it-' + id.slice(6), value);
     if (id.startsWith('en-') && !id.startsWith('en-es-')) {
+      map.set(`en-it-${id.slice(3)}`, value);
       map.set(`en-es-${id.slice('en-'.length)}`, value);
     }
   }

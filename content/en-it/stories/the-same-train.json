@@ -1,0 +1,365 @@
+{
+  "id": "en-it-story-the-same-train",
+  "course": "en-it",
+  "level": "a2",
+  "fromUnitId": "en-it-a2-u03",
+  "title": {
+    "target": "The same train",
+    "pt": "Lo stesso treno"
+  },
+  "summary": "Lena perde la coincidenza a Buffalo e condivide l'attesa con Marcus, che dice di aver perso lo stesso treno ieri.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "characters": [
+    {
+      "id": "lena",
+      "name": "Lena",
+      "role": "Passeggera, 30 anni, di Buffalo"
+    },
+    {
+      "id": "marcus",
+      "name": "Marcus",
+      "role": "Passeggero, 46 anni, di Rochester"
+    },
+    {
+      "id": "clerk",
+      "name": "Pat",
+      "role": "Addetto alla stazione"
+    }
+  ],
+  "glossary": [
+    {
+      "target": "platform",
+      "pt": "binario, banchina"
+    },
+    {
+      "target": "bench",
+      "pt": "panchina"
+    },
+    {
+      "target": "run",
+      "pt": "correre"
+    },
+    {
+      "target": "guaranteed",
+      "pt": "garantito"
+    },
+    {
+      "target": "worn out",
+      "pt": "esausto"
+    },
+    {
+      "target": "boat",
+      "pt": "barca; nella stessa situazione"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "c01",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "Lena is at the station in Buffalo. Her train to Chicago has already left.",
+          "pt": "Lena è alla stazione di Buffalo. Il suo treno per Chicago è già partito."
+        },
+        {
+          "speaker": "lena",
+          "target": "Excuse me, I missed my connection to Chicago.",
+          "pt": "Mi scusi, ho perso la mia coincidenza per Chicago."
+        },
+        {
+          "speaker": "clerk",
+          "target": "I'm sorry. The first train was delayed.",
+          "pt": "Mi dispiace. Il primo treno ha avuto un ritardo."
+        },
+        {
+          "speaker": "lena",
+          "target": "When is the next train?",
+          "pt": "Quando parte il prossimo treno?"
+        },
+        {
+          "speaker": "clerk",
+          "target": "There's one at eight, but it's full. I can put you on the waiting list.",
+          "pt": "Ce n'è uno alle otto, ma è pieno. Posso metterla in lista d'attesa."
+        },
+        {
+          "speaker": "clerk",
+          "target": "Or you can take the ten o'clock train. That seat is guaranteed.",
+          "pt": "Oppure può prendere il treno delle dieci. Quel posto è garantito."
+        },
+        {
+          "speaker": "lena",
+          "target": "I'll wait for the eight. Could you put me on the waiting list?",
+          "pt": "Aspetterò quello delle otto. Potrebbe mettermi in lista d'attesa?"
+        },
+        {
+          "speaker": "clerk",
+          "target": "Sure. Can I see your ticket?",
+          "pt": "Certo. Posso vedere il suo biglietto?"
+        },
+        {
+          "speaker": "lena",
+          "target": "Here it is.",
+          "pt": "Eccolo."
+        },
+        {
+          "speaker": "clerk",
+          "target": "Thanks, Lena. You're number three.",
+          "pt": "Grazie, Lena. Lei è la numero tre."
+        }
+      ],
+      "question": {
+        "id": "s01",
+        "type": "choose",
+        "prompt": "Cosa decide di fare Lena?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Prendere il posto garantito delle dieci"
+          },
+          {
+            "id": "b",
+            "text": "Entrare in lista d'attesa per le otto"
+          },
+          {
+            "id": "c",
+            "text": "Rinunciare al viaggio per Chicago"
+          }
+        ],
+        "answerId": "b",
+        "hint": "Vedi quale opzione sceglie Lena dopo aver ascoltato Pat.",
+        "explain": "Lena dice “I'll wait for the eight. Could you put me on the waiting list.”, cioè sceglie di aspettare un posto sul treno delle otto."
+      }
+    },
+    {
+      "id": "c02",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "Marcus sits down next to Lena on a bench. He looks worn out.",
+          "pt": "Marcus si siede accanto a Lena su una panchina. Sembra esausto."
+        },
+        {
+          "speaker": "marcus",
+          "target": "Rough morning? Did you miss a train too?",
+          "pt": "Mattinata difficile? Hai perso anche tu un treno?"
+        },
+        {
+          "speaker": "lena",
+          "target": "Yeah. My connection to Chicago.",
+          "pt": "Sì. La mia coincidenza per Chicago."
+        },
+        {
+          "speaker": "marcus",
+          "target": "Same here. I missed that train yesterday.",
+          "pt": "Anch'io. Ho perso quel treno ieri."
+        },
+        {
+          "speaker": "lena",
+          "target": "Yesterday? Have you been here since then?",
+          "pt": "Ieri? Sei qui da allora?"
+        },
+        {
+          "speaker": "marcus",
+          "target": "No, I came back this morning. I know this station like the back of my hand.",
+          "pt": "No, sono tornato stamattina. Conosco questa stazione come le mie tasche."
+        },
+        {
+          "speaker": "lena",
+          "target": "Well, we're in the same boat now. We're both waiting for a seat.",
+          "pt": "Beh, ora siamo nella stessa situazione. Stiamo aspettando tutti e due un posto."
+        }
+      ],
+      "question": {
+        "id": "s02",
+        "type": "listen",
+        "target": "Same here. I missed that train yesterday.",
+        "prompt": "Cosa racconta Marcus del treno?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ha perso quel treno stamattina"
+          },
+          {
+            "id": "b",
+            "text": "Ha perso un altro treno ieri sera"
+          },
+          {
+            "id": "c",
+            "text": "Ha perso quel treno ieri"
+          }
+        ],
+        "answerId": "c",
+        "hint": "Fai attenzione a quando è successo.",
+        "explain": "Marcus dice “Same here. I missed that train yesterday.”, cioè racconta di aver perso quel treno ieri."
+      }
+    },
+    {
+      "id": "c03",
+      "lines": [
+        {
+          "speaker": "clerk",
+          "target": "Lena? Marcus? Two seats just opened on the eight o'clock train.",
+          "pt": "Lena? Marcus? Si sono appena liberati due posti sul treno delle otto."
+        },
+        {
+          "speaker": "lena",
+          "target": "Really? A window seat, please.",
+          "pt": "Davvero? Un posto vicino al finestrino, per favore."
+        },
+        {
+          "speaker": "marcus",
+          "target": "Could you put me on that train too? I have a ticket.",
+          "pt": "Potrebbe farmi salire su quel treno anch'io? Ho il biglietto."
+        },
+        {
+          "speaker": "clerk",
+          "target": "Yes. Window for you, Lena, aisle for you, Marcus. Check your tickets for the platform.",
+          "pt": "Sì. Finestrino per lei, Lena, corridoio per lei, Marcus. Controllate il binario sui biglietti."
+        },
+        {
+          "speaker": "marcus",
+          "target": "Great. Come on, Lena. It's platform four. I waited there all morning yesterday. Follow me.",
+          "pt": "Ottimo. Andiamo, Lena. È il binario quattro. Ieri ho aspettato lì tutta la mattina. Seguimi."
+        }
+      ],
+      "question": {
+        "id": "s03",
+        "type": "choose",
+        "prompt": "Cosa annuncia ora Pat?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Due posti sul treno delle otto"
+          },
+          {
+            "id": "b",
+            "text": "Un posto garantito sul treno delle dieci"
+          },
+          {
+            "id": "c",
+            "text": "Due posti nella lista per le otto"
+          }
+        ],
+        "answerId": "a",
+        "hint": "Vedi cosa dice Pat che si è appena liberato.",
+        "explain": "Pat annuncia “Two seats just opened on the eight o'clock train.”, cioè due posti sul treno delle otto."
+      }
+    },
+    {
+      "id": "c04",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "On the platform, Lena checks her ticket.",
+          "pt": "Sul binario, Lena controlla il biglietto."
+        },
+        {
+          "speaker": "lena",
+          "target": "Marcus, wait. My ticket says platform seven.",
+          "pt": "Marcus, aspetta. Il mio biglietto dice binario sette."
+        },
+        {
+          "speaker": "marcus",
+          "target": "Seven? No. This is where I waited yesterday.",
+          "pt": "Sette? No. È qui che ho aspettato ieri."
+        },
+        {
+          "speaker": "lena",
+          "target": "And your train never came yesterday, right?",
+          "pt": "E il tuo treno non è arrivato ieri, vero?"
+        },
+        {
+          "speaker": "marcus",
+          "target": "Oh no. Run! It leaves in two minutes!",
+          "pt": "Ah, no. Corri! Parte tra due minuti!"
+        },
+        {
+          "speaker": "narration",
+          "target": "They run to platform seven and jump on just in time.",
+          "pt": "Corrono verso il binario sette e salgono a bordo per un soffio."
+        }
+      ],
+      "question": {
+        "id": "s04",
+        "type": "choose",
+        "prompt": "Perché corrono tutti e due?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Perché il treno delle otto ha avuto un ritardo"
+          },
+          {
+            "id": "b",
+            "text": "Perché sono sul binario sbagliato"
+          },
+          {
+            "id": "c",
+            "text": "Perché hanno dimenticato il biglietto sulla panchina"
+          }
+        ],
+        "answerId": "b",
+        "hint": "Rileggi cosa nota Lena quando controlla il biglietto.",
+        "explain": "Lena dice “Marcus, wait. My ticket says platform seven.”, cioè si accorge che sono sul binario sbagliato."
+      }
+    },
+    {
+      "id": "c05",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "On the train, Marcus drops into a seat and looks out the window.",
+          "pt": "Sul treno, Marcus si lascia cadere su un posto e guarda fuori dal finestrino."
+        },
+        {
+          "speaker": "marcus",
+          "target": "Lena, look. See that bench on platform four?",
+          "pt": "Lena, guarda. Vedi quella panchina sul binario quattro?"
+        },
+        {
+          "speaker": "lena",
+          "target": "The one by the door?",
+          "pt": "Quella vicino alla porta?"
+        },
+        {
+          "speaker": "marcus",
+          "target": "Yeah. I sat there all morning yesterday.",
+          "pt": "Sì. Ieri sono rimasto seduto lì tutta la mattina."
+        },
+        {
+          "speaker": "lena",
+          "target": "So the train was on platform seven the whole time?",
+          "pt": "Quindi il treno è stato sul binario sette per tutto il tempo?"
+        },
+        {
+          "speaker": "marcus",
+          "target": "It was. Now I get it. The train left from platform seven, not four.",
+          "pt": "Sì. Ora ho capito. Il treno è partito dal binario sette, non dal quattro."
+        }
+      ],
+      "question": {
+        "id": "s05",
+        "type": "listen",
+        "target": "It was. Now I get it. The train left from platform seven, not four.",
+        "prompt": "Cosa capisce finalmente Marcus?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Che il treno di ieri ha avuto molto ritardo"
+          },
+          {
+            "id": "b",
+            "text": "Che il treno di ieri è stato cancellato"
+          },
+          {
+            "id": "c",
+            "text": "Che il treno di ieri è partito dal binario sette"
+          }
+        ],
+        "answerId": "c",
+        "hint": "Ascolta cosa dice Marcus sul binario del treno di ieri.",
+        "explain": "Marcus dice “It was. Now I get it. The train left from platform seven, not four.”, cioè finalmente capisce che il treno è partito dal binario sette."
+      }
+    }
+  ]
+}

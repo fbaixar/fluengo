@@ -1,0 +1,367 @@
+{
+  "id": "en-it-b1-u10-l04",
+  "unitId": "en-it-b1-u10",
+  "order": 4,
+  "title": "Ripasso: la cena della domenica",
+  "goal": "Ripassare ricetta, quantità e istruzioni in una missione di cena per amici.",
+  "minutes": 8,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "en-it-b1u10-recipe",
+      "target": "recipe",
+      "pt": "ricetta (di cucina)",
+      "example": "This recipe is easy to follow.",
+      "examplePt": "Questa ricetta è facile da seguire."
+    },
+    {
+      "id": "en-it-b1u10-simmer",
+      "target": "simmer",
+      "pt": "cuocere a fuoco basso",
+      "example": "Let the sauce simmer for ten minutes.",
+      "examplePt": "Lascia cuocere la salsa a fuoco basso per dieci minuti."
+    },
+    {
+      "id": "en-it-b1u10-pinch",
+      "target": "pinch",
+      "pt": "pizzico",
+      "example": "Add a pinch of salt to the water.",
+      "examplePt": "Aggiungi un pizzico di sale all'acqua."
+    },
+    {
+      "id": "en-it-b1u10-a-little",
+      "target": "a little",
+      "pt": "un po' di (non numerabili)",
+      "example": "Add a little salt to the water.",
+      "examplePt": "Aggiungi un po' di sale all'acqua."
+    },
+    {
+      "id": "en-it-b1u10-cut-down-on",
+      "target": "cut down on",
+      "pt": "ridurre (il consumo di)",
+      "example": "I want to cut down on sugar in my coffee.",
+      "examplePt": "Voglio ridurre lo zucchero nel mio caffè."
+    },
+    {
+      "id": "en-it-b1u10-mild",
+      "target": "mild",
+      "pt": "delicato, poco piccante",
+      "example": "This sauce is mild, so it is not very spicy.",
+      "examplePt": "Questo sugo è delicato, quindi non è molto piccante."
+    },
+    {
+      "id": "en-it-b1u10-leftovers",
+      "target": "leftovers",
+      "pt": "avanzi di cibo",
+      "example": "We had leftovers for lunch today.",
+      "examplePt": "Oggi a pranzo mangiamo gli avanzi."
+    },
+    {
+      "id": "en-it-b1u10-side-dish",
+      "target": "side dish",
+      "pt": "contorno",
+      "example": "Rice is a good side dish for this chicken.",
+      "examplePt": "Il riso è un buon contorno per questo pollo."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Nádia",
+          "target": "Beto, are we ready for the dinner on Sunday?",
+          "pt": "Beto, siamo pronti per la cena della domenica?"
+        },
+        {
+          "speaker": "Beto",
+          "target": "Almost. I found a simple recipe for fish with vegetables, but I want to adapt it.",
+          "pt": "Quasi. Ho trovato una ricetta semplice di pesce con verdure, ma voglio adattarla."
+        },
+        {
+          "speaker": "Nádia",
+          "target": "Is it the recipe with a lot of oil?",
+          "pt": "È la ricetta con molto olio?"
+        },
+        {
+          "speaker": "Beto",
+          "target": "Yes. I want to cut down on oil, so I will use a little oil instead.",
+          "pt": "Sì. Voglio ridurre l'olio, quindi userò un po' di olio invece."
+        },
+        {
+          "speaker": "Nádia",
+          "target": "Good. We have a mild sauce, right? Our friend Luís cannot eat spicy food.",
+          "pt": "Bene. Abbiamo una salsa mite, vero? Il nostro amico Luís non può mangiare cibo piccante."
+        },
+        {
+          "speaker": "Beto",
+          "target": "Yes. I will taste it and add a pinch of salt if needed.",
+          "pt": "Sì. Lo assaggerò e aggiungerò un pizzico di sale, se necessario."
+        },
+        {
+          "speaker": "Nádia",
+          "target": "What about the rice?",
+          "pt": "E il riso?"
+        },
+        {
+          "speaker": "Beto",
+          "target": "Rice is a good side dish. Let's simmer the sauce on low heat for ten minutes.",
+          "pt": "Il riso è un buon contorno. Lasciamo cuocere la salsa a fuoco basso per dieci minuti."
+        },
+        {
+          "speaker": "Nádia",
+          "target": "Perfect. I will reheat the leftovers for lunch on Monday.",
+          "pt": "Perfetto. Riscalderò gli avanzi per il pranzo di lunedì."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "For the dinner on Sunday, Beto will cook fish with vegetables and rice as a side dish. He will use a little oil and a mild sauce because Luís cannot eat spicy food. The sauce will simmer on low heat for ten minutes.",
+      "prompt": "Perché useranno una salsa mite?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Perché Luís non può mangiare cibo piccante."
+        },
+        {
+          "id": "b",
+          "text": "Perché il riso è il piatto principale."
+        },
+        {
+          "id": "c",
+          "text": "Perché la ricetta non ha olio."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ascolta la frase con “because”.",
+      "explain": "“He will use a little oil and a mild sauce because Luís cannot eat spicy food” presenta il motivo."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Completa: “Add ___ salt and ___ tomatoes to the sauce.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "a few / a little"
+        },
+        {
+          "id": "b",
+          "text": "a little / a few"
+        },
+        {
+          "id": "c",
+          "text": "a lot / a few"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Il sale non si conta in unità; i pomodori sì.",
+      "explain": "“A little” accompagna il non numerabile “salt” e “a few” accompagna il plurale numerabile “tomatoes”."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Quale frase dice che ridurrai l'olio, e non lo eliminerai?",
+      "options": [
+        {
+          "id": "a",
+          "text": "I will cut down on oil."
+        },
+        {
+          "id": "b",
+          "text": "I will skip the oil."
+        },
+        {
+          "id": "c",
+          "text": "I will use a lot of oil."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ridurre non è lo stesso che eliminare.",
+      "explain": "“Cut down on oil” significa ridurre la quantità di olio. “Skip the oil” significa eliminare l'olio e “a lot of oil” significa molto olio."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Assaggia la salsa e aggiungi un pizzico di sale.",
+      "tokens": [
+        "salt",
+        "taste",
+        "a",
+        "and",
+        "the",
+        "add",
+        "sauce",
+        "pinch",
+        "of"
+      ],
+      "answers": [
+        [
+          "taste",
+          "the",
+          "sauce",
+          "and",
+          "add",
+          "a",
+          "pinch",
+          "of",
+          "salt"
+        ]
+      ],
+      "hint": "Inizia dal verbo all'imperativo e collega i due ordini con “and”.",
+      "explain": "L'ordine è “Taste the sauce and add a pinch of salt”."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "Il riso è un buon contorno.",
+      "tokens": [
+        "a",
+        "is",
+        "side",
+        "rice",
+        "good",
+        "dish"
+      ],
+      "answers": [
+        [
+          "rice",
+          "is",
+          "a",
+          "good",
+          "side",
+          "dish"
+        ],
+        [
+          "a",
+          "good",
+          "side",
+          "dish",
+          "is",
+          "rice"
+        ]
+      ],
+      "hint": "Inizia dal soggetto e usa “a good” prima dell'espressione di contorno.",
+      "explain": "L'ordine è “Rice is a good side dish” o “A good side dish is rice”."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Di' che questa ricetta usa molto olio, quindi vuoi ridurne la quantità. Usa “a lot of” e “cut down on”.",
+      "accepted": [
+        "This recipe uses a lot of oil, so I want to cut down on it.",
+        "This recipe uses a lot of oil, so I want to cut down on the oil.",
+        "This recipe uses a lot of oil, so I want to cut down on oil.",
+        "This recipe uses a lot of oil, so I'd like to cut down on it.",
+        "This recipe uses a lot of oil, so I'd like to cut down on the oil.",
+        "This recipe uses a lot of oil, so I'd like to cut down on oil.",
+        "This recipe uses a lot of oil, so I would like to cut down on it.",
+        "This recipe uses a lot of oil, so I would like to cut down on the oil.",
+        "This recipe uses a lot of oil, so I would like to cut down on oil.",
+        "This recipe has a lot of oil, so I want to cut down on it.",
+        "This recipe has a lot of oil, so I want to cut down on the oil.",
+        "This recipe has a lot of oil, so I want to cut down on oil.",
+        "This recipe has a lot of oil, so I'd like to cut down on it.",
+        "This recipe has a lot of oil, so I'd like to cut down on the oil.",
+        "This recipe has a lot of oil, so I'd like to cut down on oil.",
+        "This recipe has a lot of oil, so I would like to cut down on it.",
+        "This recipe has a lot of oil, so I would like to cut down on the oil.",
+        "This recipe has a lot of oil, so I would like to cut down on oil.",
+        "This recipe calls for a lot of oil, so I want to cut down on it.",
+        "This recipe calls for a lot of oil, so I want to cut down on oil.",
+        "This recipe calls for a lot of oil, so I want to cut down on the oil.",
+        "This recipe calls for a lot of oil, so I would like to cut down on it.",
+        "This recipe calls for a lot of oil, so I would like to cut down on oil.",
+        "This recipe calls for a lot of oil, so I would like to cut down on the oil."
+      ],
+      "hint": "Usa il verbo di intenzione e collega la causa alla conseguenza con “so”.",
+      "explain": "“This recipe uses a lot of oil, so I want to cut down on it” mostra la causa e l'intenzione di ridurre."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "Chiedi se puoi riscaldare gli avanzi per la cena. Usa “reheat”.",
+      "accepted": [
+        "Can I reheat the leftovers for dinner?",
+        "Could I reheat the leftovers for dinner?",
+        "May I reheat the leftovers for dinner?",
+        "Is it okay if I reheat the leftovers for dinner?",
+        "Is it OK if I reheat the leftovers for dinner?",
+        "Do you mind if I reheat the leftovers for dinner?",
+        "Would it be okay if I reheat the leftovers for dinner?",
+        "Would it be OK if I reheat the leftovers for dinner?",
+        "Can I reheat the leftovers for the dinner?",
+        "Could I reheat the leftovers for the dinner?",
+        "May I reheat the leftovers for the dinner?",
+        "Is it okay if I reheat the leftovers for the dinner?",
+        "Is it OK if I reheat the leftovers for the dinner?",
+        "Do you mind if I reheat the leftovers for the dinner?",
+        "Would it be okay if I reheat the leftovers for the dinner?",
+        "Would it be OK if I reheat the leftovers for the dinner?",
+        "Am I allowed to reheat the leftovers for dinner?",
+        "Am I allowed to reheat the leftovers for the dinner?",
+        "Is it all right if I reheat the leftovers for dinner?",
+        "Is it all right if I reheat the leftovers for the dinner?",
+        "Could I possibly reheat the leftovers for dinner?",
+        "Would it be okay if I reheated the leftovers for dinner?",
+        "Would it be OK if I reheated the leftovers for dinner?",
+        "Would you mind if I reheated the leftovers for dinner?"
+      ],
+      "hint": "Chiedi permesso in modo educato per riscaldare il cibo avanzato.",
+      "explain": "“Can I reheat the leftovers for dinner?” chiede permesso per riscaldare gli avanzi."
+    },
+    {
+      "id": "s09",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "recipe",
+          "pt": "ricetta"
+        },
+        {
+          "target": "simmer",
+          "pt": "cuocere a fuoco basso"
+        },
+        {
+          "target": "a little",
+          "pt": "un po' di"
+        },
+        {
+          "target": "mild",
+          "pt": "mite, poco piccante"
+        },
+        {
+          "target": "leftovers",
+          "pt": "avanzi di cibo"
+        }
+      ],
+      "hint": "Collega ogni termine della ricetta al significato.",
+      "explain": "Questi termini compaiono quando si insegna e si adatta una ricetta."
+    },
+    {
+      "id": "s10",
+      "type": "speak",
+      "target": "First, taste the sauce and add a pinch of salt if needed. Then serve the fish with rice, because rice is a good side dish.",
+      "pt": "Prima assaggia la salsa e aggiungi un pizzico di sale, se necessario. Poi servi il pesce con il riso, perché il riso è un buon contorno.",
+      "hint": "Di' i passi della cena in ordine e cita il contorno.",
+      "explain": "Usi “first” e “then” per organizzare la missione e riprendi i termini della ricetta."
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Ripasso: quantità e il verbo dopo “will”",
+      "body": "“A few” per i numerabili al plurale (“a few tomatoes”); “a little” per i non numerabili (“a little salt”); “a lot of” per entrambi. Per ridurre, usa “cut down on”; per omettere, “skip”. Dopo “will”, il verbo va nella forma base: “will use”, “will taste”."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Suoni della cena",
+      "body": "In “dinner”, l'accento cade sulla prima sillaba: DIN-ner. In “Sunday”, sulla prima: SUN-day. In “Monday”, sulla prima: MON-day."
+    }
+  ]
+}

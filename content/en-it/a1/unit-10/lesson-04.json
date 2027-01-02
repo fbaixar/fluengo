@@ -1,0 +1,330 @@
+{
+  "id": "en-it-a1-u10-l04",
+  "unitId": "en-it-a1-u10",
+  "order": 4,
+  "title": "Ripasso: la cena riprogrammata",
+  "goal": "Organizzare un incontro, rispondere a un invito e riprogrammare, integrando l'A1.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-it-send",
+      "target": "send",
+      "pt": "inviare, mandare",
+      "example": "I'll send you a message.",
+      "examplePt": "Ti manderò un messaggio."
+    },
+    {
+      "id": "en-it-invitation",
+      "target": "invitation",
+      "pt": "invito",
+      "example": "Thank you for the invitation!",
+      "examplePt": "Grazie per l'invito!"
+    },
+    {
+      "id": "en-it-reply",
+      "target": "reply",
+      "pt": "rispondere (a un messaggio)",
+      "example": "Please reply by Friday.",
+      "examplePt": "Per favore, rispondi entro venerdì."
+    },
+    {
+      "id": "en-it-join-us",
+      "target": "join us",
+      "pt": "unirsi a noi, venire con noi",
+      "example": "Can you join us for dinner?",
+      "examplePt": "Puoi cenare con noi?"
+    },
+    {
+      "id": "en-it-id-love-to",
+      "target": "I'd love to",
+      "pt": "mi piacerebbe molto, ci tengo molto",
+      "example": "I'd love to go!",
+      "examplePt": "Mi piacerebbe molto andare!"
+    },
+    {
+      "id": "en-it-cant-make-it",
+      "target": "I can't make it",
+      "pt": "non riuscirò ad andare",
+      "example": "Sorry, I can't make it on Saturday.",
+      "examplePt": "Mi dispiace, non riuscirò ad andare sabato."
+    },
+    {
+      "id": "en-it-reschedule",
+      "target": "reschedule",
+      "pt": "riprogrammare, spostare",
+      "example": "Can we reschedule dinner?",
+      "examplePt": "Possiamo riprogrammare la cena?"
+    },
+    {
+      "id": "en-it-something-came-up",
+      "target": "something came up",
+      "pt": "è successo un imprevisto",
+      "example": "Sorry, something came up.",
+      "examplePt": "Scusa, è successo un imprevisto."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Nara",
+          "target": "Hi, Igor! Let's have dinner on Friday. Can you join us?",
+          "pt": "Ciao, Igor! Ceniamo venerdì. Puoi venire con noi?"
+        },
+        {
+          "speaker": "Igor",
+          "target": "Thanks for the invitation! I'd love to go. What should I bring?",
+          "pt": "Grazie per l'invito! Mi piacerebbe molto andare. Cosa devo portare?"
+        },
+        {
+          "speaker": "Nara",
+          "target": "Just bring a friend. Text me on Friday.",
+          "pt": "Porta solo un amico. Mandami un messaggio venerdì."
+        },
+        {
+          "speaker": "Igor",
+          "target": "OK. See you then!",
+          "pt": "Va bene. A presto!"
+        },
+        {
+          "speaker": "Nara",
+          "target": "Igor, sorry, something came up. I have to work on Friday.",
+          "pt": "Igor, mi dispiace, è successo un imprevisto. Devo lavorare venerdì."
+        },
+        {
+          "speaker": "Igor",
+          "target": "Oh no! Can we move dinner to Sunday?",
+          "pt": "Ah, no! Possiamo spostare la cena a domenica?"
+        },
+        {
+          "speaker": "Nara",
+          "target": "Yes. Sunday works for me, at seven, at the coffee shop.",
+          "pt": "Sì. Domenica per me va bene, alle sette, alla caffetteria."
+        },
+        {
+          "speaker": "Igor",
+          "target": "Great. I'll text you on Sunday. See you then!",
+          "pt": "Ottimo. Ti mando un messaggio domenica. A presto!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Sorry, something came up. I have to work on Friday.",
+      "prompt": "Perché Nara non può cenare venerdì?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Perché è successo un imprevisto e lei andrà in viaggio."
+        },
+        {
+          "id": "b",
+          "text": "Perché è successo un imprevisto e lei deve lavorare."
+        },
+        {
+          "id": "c",
+          "text": "Perché lei cenerà con un'altra persona."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Ascolta cosa deve fare.",
+      "explain": "“I have to work” dice che lei deve lavorare."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Nara manda un messaggio: “Sorry, something came up. Can we reschedule?” Cosa vuole?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cambiare il giorno della cena."
+        },
+        {
+          "id": "b",
+          "text": "Annullare la cena per sempre."
+        },
+        {
+          "id": "c",
+          "text": "Chiedere un piatto diverso."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ricorda il significato di “reschedule”.",
+      "explain": "“Reschedule” significa riprogrammare o cambiare giorno."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Hai ricevuto l'invito e vuoi confermare la presenza chiedendo cosa portare. Quale risposta è adatta?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sorry, I can't make it."
+        },
+        {
+          "id": "b",
+          "text": "Maybe another time."
+        },
+        {
+          "id": "c",
+          "text": "I'd love to go! What should I bring?"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Accetta e fai una domanda sulla cena.",
+      "explain": "“I'd love to go” accetta, e “What should I bring?” chiede cosa portare."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Puoi venire con noi?",
+      "tokens": [
+        "join",
+        "you",
+        "us",
+        "can"
+      ],
+      "answers": [
+        [
+          "can",
+          "you",
+          "join",
+          "us"
+        ]
+      ],
+      "hint": "Usa “join us”.",
+      "explain": "La domanda è “Can you join us?”."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "Devo lavorare venerdì.",
+      "tokens": [
+        "work",
+        "have",
+        "friday",
+        "i",
+        "on",
+        "to"
+      ],
+      "answers": [
+        [
+          "i",
+          "have",
+          "to",
+          "work",
+          "on",
+          "friday"
+        ],
+        [
+          "on",
+          "friday",
+          "i",
+          "have",
+          "to",
+          "work"
+        ]
+      ],
+      "hint": "Usa “have to” prima del verbo e “on” prima del giorno.",
+      "explain": "Sono possibili entrambi gli ordini: “I have to work on Friday” e “On Friday I have to work”."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Mi dispiace, non riuscirò ad andare. Possiamo riprogrammare?",
+      "accepted": [
+        "Sorry, I can't make it. Can we reschedule?",
+        "Sorry, I can't make it. Could we reschedule?",
+        "Sorry, I cannot make it. Can we reschedule?",
+        "Sorry, I cannot make it. Could we reschedule?",
+        "Sorry, I can't go. Can we reschedule?",
+        "Sorry, I can't go. Could we reschedule?",
+        "Sorry, I cannot go. Can we reschedule?",
+        "Sorry, I cannot go. Could we reschedule?",
+        "I'm sorry, I can't make it. Can we reschedule?",
+        "I'm sorry, I can't make it. Could we reschedule?",
+        "I'm sorry, I cannot make it. Can we reschedule?",
+        "I'm sorry, I cannot make it. Could we reschedule?",
+        "I'm sorry, I can't go. Can we reschedule?",
+        "I'm sorry, I can't go. Could we reschedule?",
+        "I'm sorry, I cannot go. Can we reschedule?",
+        "I'm sorry, I cannot go. Could we reschedule?",
+        "I am sorry, I can't make it. Can we reschedule?",
+        "I am sorry, I can't make it. Could we reschedule?",
+        "I am sorry, I cannot make it. Can we reschedule?",
+        "I am sorry, I cannot make it. Could we reschedule?",
+        "I am sorry, I can't go. Can we reschedule?",
+        "I am sorry, I can't go. Could we reschedule?",
+        "I am sorry, I cannot go. Can we reschedule?",
+        "I am sorry, I cannot go. Could we reschedule?"
+      ],
+      "hint": "Rifiuta con “I can't make it” e chiedi di riprogrammare.",
+      "explain": "“I can't make it” rifiuta, e “Can we reschedule?” chiede un altro giorno."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "Cosa devo portare?",
+      "accepted": [
+        "What should I bring?",
+        "What should I take?"
+      ],
+      "hint": "Chiedi con “what should I”.",
+      "explain": "“What should I bring?” chiede cosa devi portare."
+    },
+    {
+      "id": "s09",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "invitation",
+          "pt": "invito"
+        },
+        {
+          "target": "reply",
+          "pt": "rispondere"
+        },
+        {
+          "target": "reschedule",
+          "pt": "riprogrammare"
+        },
+        {
+          "target": "something came up",
+          "pt": "è successo un imprevisto"
+        },
+        {
+          "target": "another time",
+          "pt": "un'altra volta"
+        }
+      ],
+      "hint": "Collega ogni parola al significato nell'invito.",
+      "explain": "Queste parole compaiono quando si invita, si risponde e si riprogramma."
+    },
+    {
+      "id": "s10",
+      "type": "speak",
+      "target": "I'd love to go. What time should we meet?",
+      "pt": "Mi piacerebbe molto andare. A che ora dobbiamo incontrarci?",
+      "hint": "Accetta l'invito e chiedi l'orario.",
+      "explain": "Accetti e concordi l'ora con “should we”."
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Dall'invito al nuovo piano",
+      "body": "Inizia con “Let's have dinner on Saturday. Can you join us?”, rispondi “I'd love to go” o “Sorry, I can't make it”, e riprogramma con “Can we move it to Sunday?”. Tutto in tre messaggi brevi."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Ritmo dei messaggi",
+      "body": "Leggi ad alta voce: “I'd love to go”, “I can't make it” e “Can we reschedule?”. In “I'd love to”, la “d” si lega alla “l”; in “can't make it”, la “t” quasi scompare prima della “m”."
+    }
+  ]
+}

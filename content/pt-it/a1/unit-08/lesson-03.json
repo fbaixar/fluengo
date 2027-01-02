@@ -1,0 +1,254 @@
+{
+  "id": "pt-it-a1-u08-l03",
+  "unitId": "pt-it-a1-u08",
+  "order": 3,
+  "title": "Correggere l'ordine",
+  "goal": "Correggi un ordine sbagliato, spiega il problema e chiedi il cambio.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-it-v255",
+      "target": "Trocar",
+      "pt": "Cambiare",
+      "example": "Pode trocar o meu pedido?",
+      "examplePt": "Può cambiare il mio ordine?"
+    },
+    {
+      "id": "pt-it-v256",
+      "target": "Pedi errado",
+      "pt": "Ho ordinato male",
+      "example": "Desculpa, pedi errado.",
+      "examplePt": "Scusa, ho ordinato male."
+    },
+    {
+      "id": "pt-it-v257",
+      "target": "Não pedi isso",
+      "pt": "Non ho ordinato quello",
+      "example": "Com licença, não pedi isso.",
+      "examplePt": "Mi scusi, non ho ordinato quello."
+    },
+    {
+      "id": "pt-it-v258",
+      "target": "Faltou uma cerveja",
+      "pt": "Mancava una birra",
+      "example": "Faltou uma cerveja no pedido.",
+      "examplePt": "Mancava una birra nell'ordine."
+    },
+    {
+      "id": "pt-it-v259",
+      "target": "Desculpa pelo erro",
+      "pt": "Scusa per l'errore",
+      "example": "Desculpa pelo erro, já vou corrigir.",
+      "examplePt": "Scusa per l'errore, lo correggo subito."
+    },
+    {
+      "id": "pt-it-v260",
+      "target": "Já vou trazer",
+      "pt": "Lo porto subito",
+      "example": "Já vou trazer a sua cerveja.",
+      "examplePt": "Le porto subito la sua birra."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Pedi errado",
+      "pt": "Ho ordinato male",
+      "note": "«Pedi errado» serve a riconoscere che l'ordine sbagliato è stato colpa tua."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Trocar",
+      "pt": "Cambiare",
+      "note": "«Trocar» significa cambiare una cosa con un'altra: pode trocar o pedido?"
+    },
+    {
+      "id": "s03",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Mateo",
+          "target": "Com licença, não pedi isso. Eu pedi uma porção de batata sem cebola.",
+          "pt": "Mi scusi, non ho ordinato quello. Ho ordinato una porzione di patate senza cipolla."
+        },
+        {
+          "speaker": "Garçom",
+          "target": "Desculpa pelo erro. Essa porção tem cebola?",
+          "pt": "Scusa per l'errore. Questa porzione ha la cipolla?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Tem, sim. E faltou uma cerveja.",
+          "pt": "Sì, ce l'ha. E mancava una birra."
+        },
+        {
+          "speaker": "Garçom",
+          "target": "Já vou trazer a batata sem cebola e a cerveja. Pode ser?",
+          "pt": "Le porto subito le patate senza cipolla e la birra. Va bene?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Pode ser. Obrigado!",
+          "pt": "Va bene. Grazie!"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "type": "listen",
+      "target": "Faltou uma cerveja e não pedi isso.",
+      "prompt": "Che cosa dice il cliente?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Che mancava una birra e che non ha ordinato quello."
+        },
+        {
+          "id": "b",
+          "text": "Che mancava una birra e che ha ordinato patate con la cipolla."
+        },
+        {
+          "id": "c",
+          "text": "Che mancava il conto e che non ha ordinato quello."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ascolta la parola che segue «faltou» e quello che dice dopo «não pedi».",
+      "explain": "«Faltou uma cerveja» significa mancava una birra e «não pedi isso» significa non ho ordinato quello: il cliente dice entrambe le cose."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Não pedi isso",
+      "pt": "Non ho ordinato quello",
+      "note": "Si usa con «com licença» per correggere l'ordine senza sembrare brusco."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Faltou uma cerveja",
+      "pt": "Mancava una birra",
+      "note": "«Faltou» significa mancava; si usa per dire che è arrivato qualcosa in meno di quanto ordinato."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "Desculpa pelo erro",
+      "pt": "Scusa per l'errore",
+      "note": "È la risposta di chi ha sbagliato: «desculpa pelo erro»."
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "Hai ricevuto patate con la cipolla, ma hai ordinato senza cipolla. Che cosa dici al cameriere?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Desculpa pelo erro. Faltou uma cerveja."
+        },
+        {
+          "id": "b",
+          "text": "Não pedi isso. Eu pedi sem cebola."
+        },
+        {
+          "id": "c",
+          "text": "Fica combinado. Pode ser às oito?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Spiega la differenza tra quello che è arrivato e quello che hai ordinato.",
+      "explain": "«Não pedi isso. Eu pedi sem cebola» corregge l'ordine con chiarezza; le altre frasi non descrivono il problema con la cipolla."
+    },
+    {
+      "id": "s09",
+      "type": "order",
+      "pt": "Scusa per l'errore, lo porto subito.",
+      "tokens": [
+        "erro",
+        "vou",
+        "Desculpa",
+        "trazer",
+        "pelo",
+        "já"
+      ],
+      "answers": [
+        [
+          "Desculpa",
+          "pelo",
+          "erro",
+          "já",
+          "vou",
+          "trazer"
+        ]
+      ],
+      "hint": "Inizia con la scusa e termina con «já vou trazer».",
+      "explain": "«Desculpa pelo erro, já vou trazer» significa scusa per l'errore, lo porto subito; «pelo» è la contrazione di «por» + «o» e significa «per il»."
+    },
+    {
+      "id": "s10",
+      "type": "teach",
+      "target": "Já vou trazer",
+      "pt": "Lo porto subito",
+      "note": "«Já» significa già; «vou trazer» significa vado a portare. È una risposta breve e rassicurante."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "Scrivi in portoghese: «Non ho ordinato quello. Mancava una birra».",
+      "accepted": [
+        "Não pedi isso. Faltou uma cerveja.",
+        "Eu não pedi isso. Faltou uma cerveja.",
+        "Faltou uma cerveja. Não pedi isso.",
+        "Faltou uma cerveja. Eu não pedi isso."
+      ],
+      "hint": "Usa «não pedi isso» + «faltou uma cerveja».",
+      "explain": "«Não pedi isso» significa non ho ordinato quello e «faltou uma cerveja» significa mancava una birra; entrambe le frasi sono del cliente che reclama l'ordine."
+    },
+    {
+      "id": "s12",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Trocar",
+          "pt": "Cambiare"
+        },
+        {
+          "target": "Não pedi isso",
+          "pt": "Non ho ordinato quello"
+        },
+        {
+          "target": "Faltou uma cerveja",
+          "pt": "Mancava una birra"
+        },
+        {
+          "target": "Desculpa pelo erro",
+          "pt": "Scusa per l'errore"
+        },
+        {
+          "target": "Já vou trazer",
+          "pt": "Lo porto subito"
+        }
+      ],
+      "hint": "Collega ogni espressione al suo significato.",
+      "explain": "«Trocar» significa cambiare e «faltou uma cerveja» significa mancava una birra; «já vou trazer» rassicura il cliente."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Correggere con cortesia",
+      "body": "Per correggere un ordine in Brasile si usano «com licença» e «desculpa»: «não pedi isso», «faltou uma cerveja», «pode trocar?». «Pode trocar?» significa può cambiarlo? e «já vou trazer» significa lo porto subito."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Com licença, não pedi isso. Pedi uma porção de batata sem cebola. Faltou uma cerveja.",
+      "pt": "Mi scusi, non ho ordinato quello. Ho ordinato una porzione di patate senza cipolla. Mancava una birra.",
+      "hint": "Fai in modo che la o finale di «isso» suoni come u e pronuncia chiaramente la ç di «porção».",
+      "explain": "La o finale di «isso» suona come u; «porção» ha la ç con suono di s chiara."
+    }
+  ]
+}

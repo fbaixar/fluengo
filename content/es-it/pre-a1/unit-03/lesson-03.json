@@ -1,0 +1,304 @@
+{
+  "id": "es-it-pre-a1-u03-l03",
+  "unitId": "es-it-pre-a1-u03",
+  "order": 3,
+  "title": "Sull'autobus a Pasto",
+  "goal": "Conferma dove scendere.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-it-v046",
+      "target": "bus",
+      "pt": "autobus",
+      "example": "El bus para en la esquina.",
+      "examplePt": "L'autobus si ferma all'angolo."
+    },
+    {
+      "id": "es-it-v047",
+      "target": "paradero",
+      "pt": "fermata dell'autobus",
+      "example": "El paradero queda en la esquina.",
+      "examplePt": "La fermata dell'autobus è all'angolo."
+    },
+    {
+      "id": "es-it-v048",
+      "target": "me bajo",
+      "pt": "io scendo",
+      "example": "Me bajo en la esquina.",
+      "examplePt": "Scendo all'angolo."
+    },
+    {
+      "id": "es-it-v049",
+      "target": "aquí",
+      "pt": "qui",
+      "example": "Me bajo aquí.",
+      "examplePt": "Scendo qui."
+    },
+    {
+      "id": "es-it-v050",
+      "target": "allá",
+      "pt": "lì",
+      "example": "El paradero queda allá.",
+      "examplePt": "La fermata dell'autobus è lì."
+    },
+    {
+      "id": "es-it-v051",
+      "target": "¿me avisa?",
+      "pt": "Lei mi avvisa?",
+      "example": "¿Me avisa en el paradero, por favor?",
+      "examplePt": "Mi avvisi alla fermata, per favore?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "bus",
+      "pt": "autobus"
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "paradero",
+      "pt": "fermata dell'autobus",
+      "note": "Puoi anche sentire la parada per dire fermata dell'autobus."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "aquí",
+      "pt": "qui",
+      "note": "Vicino a chi parla."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "allá",
+      "pt": "lì",
+      "note": "Lontano da chi parla."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "¿me avisa?",
+      "pt": "Lei mi avvisa?",
+      "note": "Richiesta breve per parlare con usted."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "me bajo",
+      "pt": "io scendo"
+    },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Camila",
+          "target": "Buenos días. ¿Este bus pasa por el centro?",
+          "pt": "Buongiorno. Questo autobus passa per il centro?"
+        },
+        {
+          "speaker": "Don Julio",
+          "target": "Sí, señora.",
+          "pt": "Sì, signora."
+        },
+        {
+          "speaker": "Camila",
+          "target": "¿Me avisa en el paradero de la plaza, por favor?",
+          "pt": "Mi avvisi alla fermata della piazza, per favore?"
+        },
+        {
+          "speaker": "Don Julio",
+          "target": "Claro que sí. Señora, es aquí.",
+          "pt": "Certo che sì. Signora, è qui."
+        },
+        {
+          "speaker": "Camila",
+          "target": "Gracias. Me bajo aquí.",
+          "pt": "Grazie. Scendo qui."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Me bajo",
+      "body": "Per scendere dall'autobus, usa bajarse. Chi dice me bajo parla di sé. Per dire che Lei scende, usa usted se baja."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "¿Me avisa en el paradero?",
+      "prompt": "Che cosa chiede la persona?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Che l'autobus la aspetti"
+        },
+        {
+          "id": "b",
+          "text": "Che avvisino quando arriva alla fermata"
+        },
+        {
+          "id": "c",
+          "text": "Che informino sul prezzo del biglietto"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Ascolta il verbo e il luogo citato alla fine.",
+      "explain": "¿Me avisa? chiede un avviso, e paradero è la fermata dell'autobus."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "L'autobus è arrivato al luogo dove vuoi fermarti. Che cosa dici?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Me bajo aquí."
+        },
+        {
+          "id": "b",
+          "text": "¿Dónde queda el paradero?"
+        },
+        {
+          "id": "c",
+          "text": "Siga derecho."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Sei nel posto giusto e vuoi scendere dall'autobus.",
+      "explain": "Me bajo aquí annuncia che scenderai a questa fermata."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "Scendo all'angolo.",
+      "tokens": [
+        "esquina",
+        "bajo",
+        "en",
+        "me",
+        "la"
+      ],
+      "answers": [
+        [
+          "me",
+          "bajo",
+          "en",
+          "la",
+          "esquina"
+        ],
+        [
+          "en",
+          "la",
+          "esquina",
+          "me",
+          "bajo"
+        ]
+      ],
+      "hint": "Il pronome me sta prima del verbo.",
+      "explain": "Me bajo forma un blocco, e en la esquina dice dove."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "La fermata dell'autobus è lì, a destra.",
+      "accepted": [
+        "El paradero queda allá, a la derecha.",
+        "El paradero queda allí, a la derecha.",
+        "El paradero queda ahí, a la derecha.",
+        "El paradero está allá, a la derecha.",
+        "El paradero queda a la derecha, allá.",
+        "El paradero queda allá a mano derecha.",
+        "Allá a la derecha queda el paradero.",
+        "La parada queda allá, a la derecha.",
+        "El paradero queda a mano derecha, allá.",
+        "Allá, a mano derecha, queda el paradero.",
+        "El paradero queda a la derecha, allí.",
+        "Allí, a la derecha, queda el paradero.",
+        "El paradero queda allí, a mano derecha.",
+        "El paradero queda a mano derecha, allí.",
+        "Allí, a mano derecha, queda el paradero.",
+        "El paradero queda a la derecha, ahí.",
+        "Ahí, a la derecha, queda el paradero.",
+        "El paradero queda ahí, a mano derecha.",
+        "El paradero queda a mano derecha, ahí.",
+        "Ahí, a mano derecha, queda el paradero.",
+        "El paradero está a la derecha, allá.",
+        "Allá, a la derecha, está el paradero.",
+        "El paradero está allá, a mano derecha.",
+        "El paradero está a mano derecha, allá.",
+        "Allá, a mano derecha, está el paradero.",
+        "El paradero está allí, a la derecha.",
+        "El paradero está a la derecha, allí.",
+        "Allí, a la derecha, está el paradero.",
+        "El paradero está allí, a mano derecha.",
+        "El paradero está a mano derecha, allí.",
+        "Allí, a mano derecha, está el paradero.",
+        "El paradero está ahí, a la derecha.",
+        "El paradero está a la derecha, ahí.",
+        "Ahí, a la derecha, está el paradero.",
+        "El paradero está ahí, a mano derecha.",
+        "El paradero está a mano derecha, ahí.",
+        "Ahí, a mano derecha, está el paradero.",
+        "La parada queda a la derecha, allá.",
+        "Allá, a la derecha, queda la parada.",
+        "La parada queda allá, a mano derecha.",
+        "La parada queda a mano derecha, allá.",
+        "Allá, a mano derecha, queda la parada.",
+        "La parada queda allí, a la derecha.",
+        "La parada queda a la derecha, allí.",
+        "Allí, a la derecha, queda la parada.",
+        "La parada queda allí, a mano derecha.",
+        "La parada queda a mano derecha, allí.",
+        "Allí, a mano derecha, queda la parada.",
+        "La parada queda ahí, a la derecha.",
+        "La parada queda a la derecha, ahí.",
+        "Ahí, a la derecha, queda la parada.",
+        "La parada queda ahí, a mano derecha.",
+        "La parada queda a mano derecha, ahí.",
+        "Ahí, a mano derecha, queda la parada.",
+        "La parada está allá, a la derecha.",
+        "La parada está a la derecha, allá.",
+        "Allá, a la derecha, está la parada.",
+        "La parada está allá, a mano derecha.",
+        "La parada está a mano derecha, allá.",
+        "Allá, a mano derecha, está la parada.",
+        "La parada está allí, a la derecha.",
+        "La parada está a la derecha, allí.",
+        "Allí, a la derecha, está la parada.",
+        "La parada está allí, a mano derecha.",
+        "La parada está a mano derecha, allí.",
+        "Allí, a mano derecha, está la parada.",
+        "La parada está ahí, a la derecha.",
+        "La parada está a la derecha, ahí.",
+        "Ahí, a la derecha, está la parada.",
+        "La parada está ahí, a mano derecha.",
+        "La parada está a mano derecha, ahí.",
+        "Ahí, a mano derecha, está la parada."
+      ],
+      "hint": "Inizia dall'articolo e dal luogo dove si ferma l'autobus.",
+      "explain": "Paradero è maschile: el paradero. Allá indica un luogo lontano."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Allá, con enfasi alla fine",
+      "body": "In allá, la sillaba accentata è l'ultima. La ll di solito ricorda la i di “iaiá”. Confronta con aquí, che termina anche con la sillaba accentata."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "¿Me avisa en el paradero, por favor?",
+      "pt": "Mi avvisi alla fermata, per favore?",
+      "hint": "Separa la richiesta in due parti e termina con per favore.",
+      "explain": "¿Me avisa? è una richiesta cortese a chi tratti con usted."
+    }
+  ]
+}

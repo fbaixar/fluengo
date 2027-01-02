@@ -14,7 +14,21 @@ export interface WrongAudienceProps {
   onSeeMyCourses: () => void;
 }
 
+function italianNotice(language: string) {
+  return {
+    title: `Questo corso è per chi parla ${language}`,
+    body: 'Hai aperto un corso in un’altra lingua. I progressi di ogni corso restano salvati.',
+    switch: `Passa a ${language}`,
+  };
+}
 const text = {
+  'it-IT': {
+    whenPortuguese: italianNotice('portoghese'),
+    whenSpanish: italianNotice('spagnolo'),
+    whenEnglish: italianNotice('inglese'),
+    whenItalian: italianNotice('italiano'),
+    seeMine: 'Vedi i miei corsi',
+  },
   'pt-BR': {
     whenPortuguese: {
       title: 'Este curso é para quem fala português',
@@ -30,6 +44,11 @@ const text = {
       title: 'Este curso é para quem fala inglês',
       body: 'Você abriu um curso de outro público. O progresso de cada curso continua guardado.',
       switch: 'Trocar para inglês',
+    },
+    whenItalian: {
+      title: 'Este curso é para quem fala italiano',
+      body: 'Você abriu um curso de outro público. O progresso de cada curso continua guardado.',
+      switch: 'Trocar para italiano',
     },
     seeMine: 'Ver os meus cursos',
   },
@@ -49,6 +68,11 @@ const text = {
       body: 'Abriste un curso de otro público. El progreso de cada curso sigue guardado.',
       switch: 'Cambiar a inglés',
     },
+    whenItalian: {
+      title: 'Este curso es para quienes hablan italiano',
+      body: 'Abriste un curso de otro público. El progreso de cada curso sigue guardado.',
+      switch: 'Cambiar a italiano',
+    },
     seeMine: 'Ver mis cursos',
   },
   'en-US': {
@@ -66,6 +90,11 @@ const text = {
       title: 'This course is for English speakers',
       body: 'You opened a course made for another audience. Your progress in each course is saved.',
       switch: 'Switch to English',
+    },
+    whenItalian: {
+      title: 'This course is for Italian speakers',
+      body: 'You opened a course made for another audience. Your progress in each course is saved.',
+      switch: 'Switch to Italian',
     },
     seeMine: 'See my courses',
   },
@@ -85,7 +114,9 @@ export function WrongAudience({
       ? t.whenPortuguese
       : courseFrom === 'es-CO'
         ? t.whenSpanish
-        : t.whenEnglish;
+        : courseFrom === 'it-IT'
+          ? t.whenItalian
+          : t.whenEnglish;
   return (
     <section className="lang-wrong" lang={current} aria-labelledby={titleId}>
       <img className="lang-wrong__art" src={flui} alt="" />

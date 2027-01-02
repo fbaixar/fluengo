@@ -1,0 +1,306 @@
+{
+  "id": "en-it-a1-u01-l04",
+  "unitId": "en-it-a1-u01",
+  "order": 4,
+  "title": "Ripasso: due giornate di lavoro",
+  "goal": "Confrontare la propria giornata di lavoro con quella di un'altra persona.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-it-wake-up",
+      "target": "wake up",
+      "pt": "svegliarsi",
+      "example": "I wake up and get up.",
+      "examplePt": "Io mi sveglio e mi alzo."
+    },
+    {
+      "id": "en-it-go-to-work",
+      "target": "go to work",
+      "pt": "andare al lavoro",
+      "example": "I have breakfast and go to work.",
+      "examplePt": "Io faccio colazione e vado al lavoro."
+    },
+    {
+      "id": "en-it-at-seven",
+      "target": "at seven",
+      "pt": "alle sette",
+      "example": "I wake up at seven.",
+      "examplePt": "Mi sveglio alle sette."
+    },
+    {
+      "id": "en-it-starts",
+      "target": "starts",
+      "pt": "inizia",
+      "example": "She starts work at nine.",
+      "examplePt": "Lei inizia a lavorare alle nove."
+    },
+    {
+      "id": "en-it-finishes",
+      "target": "finishes",
+      "pt": "finisce",
+      "example": "He finishes work at six.",
+      "examplePt": "Lui finisce il lavoro alle sei."
+    },
+    {
+      "id": "en-it-has-lunch",
+      "target": "has lunch",
+      "pt": "pranza",
+      "example": "My father has lunch at twelve.",
+      "examplePt": "Mio padre pranza a mezzogiorno."
+    },
+    {
+      "id": "en-it-never",
+      "target": "never",
+      "pt": "mai",
+      "example": "She never has lunch at home.",
+      "examplePt": "Lei non pranza mai a casa."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Teo",
+          "target": "Do you wake up at seven, Duda?",
+          "pt": "Ti svegli alle sette, Duda?"
+        },
+        {
+          "speaker": "Duda",
+          "target": "No, I don't. I'm a driver. I wake up at five and start at six.",
+          "pt": "No. Sono autista. Mi sveglio alle cinque e comincio alle sei."
+        },
+        {
+          "speaker": "Teo",
+          "target": "I get up at seven. My wife gets up at six. She's a nurse.",
+          "pt": "Mi alzo alle sette. Mia moglie si alza alle sei. Lei è infermiera."
+        },
+        {
+          "speaker": "Duda",
+          "target": "Do you have lunch at home?",
+          "pt": "Pranzi a casa?"
+        },
+        {
+          "speaker": "Teo",
+          "target": "Yes, always. My wife never has lunch at home.",
+          "pt": "Sì, sempre. Mia moglie non pranza mai a casa."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "My brother goes to work at nine.",
+      "prompt": "Che cosa hai sentito?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mio fratello va al lavoro alle nove."
+        },
+        {
+          "id": "b",
+          "text": "Mio fratello finisce di lavorare alle nove."
+        },
+        {
+          "id": "c",
+          "text": "Mio padre va al lavoro alle nove."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ascolta chi è la persona e che cosa fa.",
+      "explain": "“Brother” è fratello e “goes to work” è va al lavoro."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Completa: “I work at home. My husband ___ to work every day.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "go"
+        },
+        {
+          "id": "b",
+          "text": "goes"
+        },
+        {
+          "id": "c",
+          "text": "doesn't"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Pensa a chi compie l'azione nella seconda frase.",
+      "explain": "“My husband” equivale a “he”, quindi il verbo è “goes”."
+    },
+    {
+      "id": "s04",
+      "type": "order",
+      "pt": "Lei comincia alle otto e finisce alle cinque.",
+      "tokens": [
+        "finishes",
+        "eight",
+        "at",
+        "five",
+        "she",
+        "and",
+        "at",
+        "starts"
+      ],
+      "answers": [
+        [
+          "she",
+          "starts",
+          "at",
+          "eight",
+          "and",
+          "finishes",
+          "at",
+          "five"
+        ],
+        [
+          "she",
+          "finishes",
+          "at",
+          "five",
+          "and",
+          "starts",
+          "at",
+          "eight"
+        ],
+        [
+          "at",
+          "eight",
+          "she",
+          "starts",
+          "and",
+          "finishes",
+          "at",
+          "five"
+        ],
+        [
+          "at",
+          "five",
+          "she",
+          "finishes",
+          "and",
+          "starts",
+          "at",
+          "eight"
+        ]
+      ],
+      "hint": "Ogni verbo va di pari passo con il proprio orario.",
+      "explain": "Ogni verbo riceve il proprio orario con “at”, e “and” collega le due parti."
+    },
+    {
+      "id": "s05",
+      "type": "choose",
+      "prompt": "Vuoi sapere se un collega pranza a mezzogiorno. Che cosa chiedi?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Are you have lunch at twelve?"
+        },
+        {
+          "id": "b",
+          "text": "You has lunch at twelve?"
+        },
+        {
+          "id": "c",
+          "text": "Do you have lunch at twelve?"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Controlla la prima parola e la forma del verbo che va con “you”.",
+      "explain": "La domanda su un'abitudine usa “do you” e il verbo senza -s."
+    },
+    {
+      "id": "s06",
+      "type": "type",
+      "pt": "Non faccio mai colazione a casa.",
+      "accepted": [
+        "I never have breakfast at home.",
+        "I never eat breakfast at home.",
+        "I never have my breakfast at home.",
+        "I never eat my breakfast at home.",
+        "At home, I never have breakfast.",
+        "At home, I never eat breakfast.",
+        "At home, I never have my breakfast.",
+        "At home, I never eat my breakfast.",
+        "I don't ever have breakfast at home.",
+        "I don't ever eat breakfast at home.",
+        "At home, I don't ever have breakfast.",
+        "At home, I don't ever eat breakfast."
+      ],
+      "hint": "Pensa a dove va “mai” e se la frase ha bisogno di un'altra negazione.",
+      "explain": "“I never have breakfast” è già negativa, senza “don't”."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "I o she?",
+      "body": "Quando confronti le routine, cambia il verbo insieme alla persona: “I start, I finish, I have”. Per “she” e “he”: “starts, finishes, has”."
+    },
+    {
+      "id": "s08",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "starts",
+          "pt": "comincia"
+        },
+        {
+          "target": "finishes",
+          "pt": "finisce"
+        },
+        {
+          "target": "has lunch",
+          "pt": "pranza"
+        },
+        {
+          "target": "always",
+          "pt": "sempre"
+        },
+        {
+          "target": "never",
+          "pt": "mai"
+        }
+      ],
+      "hint": "Separa ciò che è azione da ciò che indica la frequenza.",
+      "explain": "“Always” e “never” sono opposti; gli altri indicano che cosa fa la persona."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Do you get up at six thirty?",
+      "prompt": "Che cosa hanno chiesto?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ti alzi alle 6:15?"
+        },
+        {
+          "id": "b",
+          "text": "Cominci alle 6:30?"
+        },
+        {
+          "id": "c",
+          "text": "Ti alzi alle 6:30?"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Ascolta l'azione e anche i minuti.",
+      "explain": "“Get up” è alzarsi e “six thirty” è 6:30."
+    },
+    {
+      "id": "s10",
+      "type": "speak",
+      "target": "I get up at seven and my wife gets up at six.",
+      "pt": "Mi alzo alle sette e mia moglie si alza alle sei.",
+      "hint": "Confronta: il secondo verbo ha una -s in più.",
+      "explain": "“I get up”, ma “my wife gets up”."
+    }
+  ]
+}

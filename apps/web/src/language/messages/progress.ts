@@ -190,4 +190,68 @@ export const en: typeof pt = {
   faltamSoConquistasParaCompletarAs: (v0: string | number) =>
     `You're just 2 achievements away from completing all ${formatValue(v0)}.`,
 };
-export const copy = () => (uiLocale() === 'en-US' ? en : uiLocale() === 'es-CO' ? es : pt);
+export const it: typeof pt = {
+  dia: 'giorno',
+  dias: 'giorni',
+  criarConta: 'Crea account',
+  preA: 'Pre-A1',
+  de: 'di',
+  conta: 'Account',
+  diaDeEstudo: 'giorno di studio',
+  diasDeEstudo: 'giorni di studio',
+  licao: 'lezione',
+  licoes: 'lezioni',
+  seuProgresso: 'I tuoi progressi',
+  aindaNaoHaProgressoNesteCurso: 'Non hai ancora fatto progressi in questo corso.',
+  metaDaSemanaConcluida: (v0: string | number, v1: string | number) =>
+    `Obiettivo settimanale raggiunto · ${formatValue(v0)} ${formatValue(v1)}`,
+  deNestaSemana: (v0: string | number, v1: string | number, v2: string | number) =>
+    `${formatValue(v0)} su ${formatValue(v1)} ${formatValue(v2)} questa settimana`,
+  voceEstaComoVisitanteSeQuiser:
+    'Stai navigando come ospite. Se vuoi, crea un account per portare con te i tuoi progressi.',
+  tituloDiasDeEstudo: 'Giorni di studio',
+  soAumentamCadaDiaContaUma: 'Aumentano soltanto. Ogni giorno conta una volta sola.',
+  diasDeEstudoSoAumentamCada: (v0: string | number) =>
+    `Giorni di studio: ${formatValue(v0)}. Aumentano soltanto. Ogni giorno conta una volta sola.`,
+  xpNesteCurso: 'XP in questo corso',
+  naoSeGasta: 'Non si consumano.',
+  xpNesteCursoNaoSeGasta: (v0: string | number) =>
+    `XP in questo corso: ${formatValue(v0)}. Non si consumano.`,
+  sementes: 'Semi',
+  cuidarDoFlui: 'Per prenderti cura di Flui.',
+  sementesParaCuidarDoFlui: (v0: string | number) =>
+    `Semi: ${formatValue(v0)}. Per prenderti cura di Flui.`,
+  progressoConquista: (title: string, current: number, target: number) =>
+    `${title}: ${formatValue(current)} su ${formatValue(target)}`,
+  metaSemanal: 'Obiettivo settimanale',
+  diasDeEstudoNestaSemana: 'Giorni di studio questa settimana',
+  escolhaDeADiasORitmo: 'Scegli da 1 a 7 giorni. Decidi tu il ritmo.',
+  diasDeEstudoPorSemana: 'Giorni di studio a settimana',
+  porSemana: (v0: string | number, v1: string | number) =>
+    `${formatValue(v0)} ${formatValue(v1)} a settimana`,
+  salvarMeta: 'Salva obiettivo',
+  salvandoMeta: 'Salvataggio dell’obiettivo…',
+  metaSalva: 'Obiettivo salvato.',
+  naoDeuParaSalvarAMeta: 'Impossibile salvare l’obiettivo. Riprova.',
+  niveis: 'Livelli',
+  voceConcluiuTodosOsNiveisDeste: 'Hai completato tutti i livelli di questo corso.',
+  semLicoes: 'Nessuna lezione',
+  concluido: '✓ Completato',
+  nivelAtual: 'Livello attuale',
+  emAndamento: 'In corso',
+  naoIniciado: 'Da iniziare',
+  deConcluidas: (
+    v0: string | number,
+    v1: string | number,
+    v2: string | number,
+    v3: string | number,
+  ) => `${formatValue(v0)}: ${formatValue(v1)} su ${formatValue(v2)} ${formatValue(v3)} completate`,
+  proximasConquistas: 'Prossimi traguardi',
+  todasConquistas: (n: number) => `Hai raggiunto tutti i ${formatValue(n)} traguardi disponibili.`,
+  faltaSoConquistaParaCompletarAs: (v0: string | number) =>
+    `Ti manca solo un traguardo per raggiungerli tutti e ${formatValue(v0)}.`,
+  faltamSoConquistasParaCompletarAs: (v0: string | number) =>
+    `Ti mancano solo due traguardi per raggiungerli tutti e ${formatValue(v0)}.`,
+};
+export const copy = () =>
+  uiLocale() === 'it-IT' ? it : uiLocale() === 'en-US' ? en : uiLocale() === 'es-CO' ? es : pt;

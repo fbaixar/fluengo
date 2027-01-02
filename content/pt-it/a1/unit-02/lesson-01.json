@@ -1,0 +1,232 @@
+{
+  "id": "pt-it-a1-u02-l01",
+  "unitId": "pt-it-a1-u02",
+  "order": 1,
+  "title": "Al ristorante",
+  "goal": "Ordina un piatto e una bevanda al ristorante.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-it-v114",
+      "target": "O cardápio",
+      "pt": "Il menù",
+      "example": "O cardápio está na mesa.",
+      "examplePt": "Il menù è sul tavolo."
+    },
+    {
+      "id": "pt-it-v115",
+      "target": "O prato do dia",
+      "pt": "Il piatto del giorno",
+      "example": "Qual é o prato do dia?",
+      "examplePt": "Qual è il piatto del giorno?"
+    },
+    {
+      "id": "pt-it-v116",
+      "target": "Arroz com feijão",
+      "pt": "Riso con fagioli",
+      "example": "O prato do dia é arroz com feijão.",
+      "examplePt": "Il piatto del giorno è riso con fagioli."
+    },
+    {
+      "id": "pt-it-v117",
+      "target": "Peixe grelhado",
+      "pt": "Pesce alla piastra",
+      "example": "O prato do dia é peixe grelhado.",
+      "examplePt": "Il piatto del giorno è pesce alla piastra."
+    },
+    {
+      "id": "pt-it-v118",
+      "target": "Polvo",
+      "pt": "Polpo",
+      "example": "Polvo grelhado, por favor.",
+      "examplePt": "Polpo alla piastra, per favore."
+    },
+    {
+      "id": "pt-it-v119",
+      "target": "Para beber",
+      "pt": "Da bere",
+      "example": "Para beber, um suco de laranja.",
+      "examplePt": "Da bere, un succo d'arancia."
+    },
+    {
+      "id": "pt-it-v120",
+      "target": "Sem gelo",
+      "pt": "Senza ghiaccio",
+      "example": "Um suco de laranja sem gelo, por favor.",
+      "examplePt": "Un succo d'arancia senza ghiaccio, per favore."
+    },
+    {
+      "id": "pt-it-v121",
+      "target": "A conta",
+      "pt": "Il conto",
+      "example": "A conta, por favor.",
+      "examplePt": "Il conto, per favore."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "O cardápio",
+      "pt": "Il menù",
+      "note": "«Aqui está o cardápio» significa qui c'è il menù."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "O prato do dia",
+      "pt": "Il piatto del giorno"
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "Arroz com feijão",
+      "pt": "Riso con fagioli"
+    },
+    {
+      "id": "s04",
+      "type": "listen",
+      "target": "O prato do dia é arroz com feijão.",
+      "prompt": "Cosa comprende il piatto del giorno?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Riso con fagioli"
+        },
+        {
+          "id": "b",
+          "text": "Pesce alla piastra"
+        },
+        {
+          "id": "c",
+          "text": "Polpo"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ascolta ciò che segue «é».",
+      "explain": "«Arroz com feijão» è riso con fagioli."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Peixe grelhado",
+      "pt": "Pesce alla piastra"
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Polvo",
+      "pt": "Polpo"
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "falso-cognato",
+      "title": "«Polvo» non significa polvere",
+      "body": "In portoghese, «polvo» è il polpo. La parola italiana «polvere» si dice «pó» o «poeira». «Peixe» è pesce, e «grelhado» è alla piastra."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "Para beber",
+      "pt": "Da bere",
+      "note": "«Já trago» significa «lo porto subito». «É pra já!» significa «subito!»."
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "Sem gelo",
+      "pt": "Senza ghiaccio"
+    },
+    {
+      "id": "s10",
+      "type": "teach",
+      "target": "A conta",
+      "pt": "Il conto"
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "La «lh» di «grelhado» e la «v» di «polvo»",
+      "body": "In «grelhado», la lh porta la lingua larga contro il palato, come un «li» rapido in una sola sillaba. La v di «polvo» è labiodentale: i denti superiori toccano il labbro inferiore; non suona come la b dell'italiano."
+    },
+    {
+      "id": "s12",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Rui",
+          "target": "Bom dia! Aqui está o cardápio.",
+          "pt": "Buongiorno! Ecco il menù."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Obrigado. Qual é o prato do dia?",
+          "pt": "Grazie. Qual è il piatto del giorno?"
+        },
+        {
+          "speaker": "Rui",
+          "target": "Arroz com feijão e peixe grelhado.",
+          "pt": "Riso con fagioli e pesce alla piastra."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "E polvo?",
+          "pt": "E polpo?"
+        },
+        {
+          "speaker": "Rui",
+          "target": "Polvo também. Para beber?",
+          "pt": "Anche polpo. Da bere?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Um suco de laranja sem gelo, por favor.",
+          "pt": "Un succo d'arancia senza ghiaccio, per favore."
+        },
+        {
+          "speaker": "Rui",
+          "target": "Já trago. É pra já!",
+          "pt": "Lo porto subito. Subito!"
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "type": "order",
+      "pt": "Il conto, per favore.",
+      "tokens": [
+        "conta",
+        "A",
+        "favor",
+        "por"
+      ],
+      "answers": [
+        [
+          "A",
+          "conta",
+          "por",
+          "favor"
+        ],
+        [
+          "por",
+          "favor",
+          "A",
+          "conta"
+        ]
+      ],
+      "hint": "Puoi mettere «por favor» all'inizio o alla fine.",
+      "explain": "«A conta, por favor» chiede il conto."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "O prato do dia é peixe grelhado.",
+      "pt": "Il piatto del giorno è pesce alla piastra.",
+      "hint": "Marca la lh di «grelhado» con la lingua larga sul palato.",
+      "explain": "La lh di «grelhado» si fa con la lingua sul palato, come un «li» rapido."
+    }
+  ]
+}

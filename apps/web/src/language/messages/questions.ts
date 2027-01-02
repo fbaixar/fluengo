@@ -183,4 +183,66 @@ export const en: typeof pt = {
   entrar: 'Log in',
 };
 
-export const copy = () => (uiLocale() === 'en-US' ? en : uiLocale() === 'es-CO' ? es : pt);
+export const it: typeof pt = {
+  duvidasDaLicao: 'Domande sulla lezione',
+  fechar: 'Chiudi',
+  carregando: 'Caricamento…',
+  naoDeuParaCarregar: 'Impossibile caricare le domande.',
+  tentarDeNovo: 'Riprova',
+  verMais: 'Mostra altro',
+  suaDuvida: 'La tua domanda',
+  perguntar: 'Chiedi',
+  enviando: 'Invio…',
+  responder: 'Rispondi',
+  suaResposta: 'La tua risposta',
+  enviarResposta: 'Invia risposta',
+  cancelar: 'Annulla',
+  apagar: 'Elimina',
+  confirmarApagarDuvida: 'Eliminare la domanda? L’operazione è irreversibile.',
+  confirmarApagarResposta: 'Eliminare la risposta? L’operazione è irreversibile.',
+  duvidaApagada: 'Domanda eliminata.',
+  respostaApagada: 'Risposta eliminata.',
+  denunciar: 'Segnala',
+  motivo: 'Motivo',
+  enviarDenuncia: 'Invia segnalazione',
+  denunciaEnviada: 'Segnalazione inviata. Grazie per averci avvisato.',
+  motivoOfensiva: 'Contenuto offensivo',
+  motivoDadosPessoais: 'Dati personali',
+  motivoSpam: 'Spam',
+  motivoErrada: 'Informazioni errate',
+  motivoOutro: 'Altro motivo',
+  meAjudou: 'Mi è stato utile',
+  ajudou: 'Utile',
+  quemAjudaGanhaXp: 'Chi risponde e aiuta può guadagnare XP.',
+  avisoTexto: 'Non inserire numeri di telefono, indirizzi email o link',
+  contador: (value: string | number) => `${formatValue(value)}/600`,
+  textoMuitoCurto: 'Scrivi almeno 3 caratteri.',
+  escolhaMotivo: 'Scegli un motivo.',
+  duvidaPublicada: 'Domanda pubblicata.',
+  respostaPublicada: 'Risposta pubblicata.',
+  ajudouRegistrado: 'Segnata come utile! Grazie.',
+  semDuvidas: 'Ancora nessuna domanda su questa lezione. Fai la prima!',
+  respostas: (value: string | number) =>
+    plural(Number(value), '1 risposta', `${formatValue(value)} risposte`),
+  nenhumaResposta: 'Ancora nessuna risposta.',
+  naoDeuParaEnviar: 'Invio non riuscito. Riprova.',
+  semConexao: 'Sei offline. Controlla la connessione e riprova.',
+  muitasTentativas: 'Troppi tentativi. Attendi un po’ e riprova.',
+  muitasTentativasEm: (value: string | number) =>
+    `Troppi tentativi. Riprova tra ${formatValue(value)} s.`,
+  comunidadeTitulo: 'Entra nella community',
+  comunidadeTexto:
+    'Per fare domande e rispondere, accetta di partecipare alla community. Saranno visibili il tuo ID pubblico, il nome del tuo Flui, il Paese e i distintivi.',
+  comunidadeAceitar: 'Accetta e partecipa',
+  comunidadeAgoraNao: 'Non ora',
+  comunidadeAtivada: 'Ora fai parte della community. Invia di nuovo.',
+  comunidadeErro: 'Impossibile attivare la partecipazione. Riprova.',
+  salvando: 'Salvataggio…',
+  semContaTitulo: 'Accedi per vedere le domande',
+  semContaTexto:
+    'Le domande sono riservate a chi ha un account Fluengo. Accedi o crea un account per leggere e fare domande.',
+  entrar: 'Accedi',
+};
+
+export const copy = () =>
+  uiLocale() === 'it-IT' ? it : uiLocale() === 'en-US' ? en : uiLocale() === 'es-CO' ? es : pt;

@@ -1,0 +1,376 @@
+{
+  "id": "en-it-b1-u11-l04",
+  "unitId": "en-it-b1-u11",
+  "order": 4,
+  "title": "Ripasso: la giornata di pulizia collettiva del parco",
+  "goal": "Rivedere proposte, azioni ed effetti in una missione di pulizia collettiva nel parco.",
+  "minutes": 8,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "en-it-b1u11-litter",
+      "target": "litter",
+      "pt": "rifiuti gettati per terra",
+      "example": "There is a lot of litter near the bus stop.",
+      "examplePt": "Ci sono molti rifiuti gettati per terra vicino alla fermata dell'autobus."
+    },
+    {
+      "id": "en-it-b1u11-carpool",
+      "target": "carpool",
+      "pt": "andare insieme in auto (car pooling)",
+      "example": "We can carpool to work on Mondays.",
+      "examplePt": "Possiamo andare insieme in auto al lavoro il lunedì."
+    },
+    {
+      "id": "en-it-b1u11-volunteer",
+      "target": "volunteer",
+      "pt": "volontario, volontaria; essere volontario",
+      "example": "I want to volunteer at the neighborhood event.",
+      "examplePt": "Voglio essere volontario all'evento del quartiere."
+    },
+    {
+      "id": "en-it-b1u11-reduce",
+      "target": "reduce",
+      "pt": "ridurre",
+      "example": "If we reuse bags, we will reduce trash.",
+      "examplePt": "Se riutilizziamo le buste, ridurremo i rifiuti."
+    },
+    {
+      "id": "en-it-b1u11-raise-awareness",
+      "target": "raise awareness",
+      "pt": "sensibilizzare",
+      "example": "The campaign will raise awareness about recycling.",
+      "examplePt": "La campagna sensibilizzerà le persone sul riciclaggio."
+    },
+    {
+      "id": "en-it-b1u11-get-involved",
+      "target": "get involved",
+      "pt": "impegnarsi, partecipare",
+      "example": "More neighbors want to get involved in the project.",
+      "examplePt": "Più vicini vogliono impegnarsi nel progetto."
+    },
+    {
+      "id": "en-it-b1u11-cleanup-day",
+      "target": "cleanup day",
+      "pt": "giornata di pulizia collettiva",
+      "example": "The cleanup day starts at nine on Saturday.",
+      "examplePt": "La giornata di pulizia collettiva inizia alle nove di sabato."
+    },
+    {
+      "id": "en-it-b1u11-drop-off-point",
+      "target": "drop-off point",
+      "pt": "punto di raccolta",
+      "example": "The drop-off point for recycling is next to the supermarket.",
+      "examplePt": "Il punto di raccolta per il riciclaggio si trova accanto al supermercato."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Léo",
+          "target": "Ms. Carvalho, are you ready for the cleanup day on Saturday?",
+          "pt": "Signora Carvalho, è pronta per la giornata di pulizia collettiva di sabato?"
+        },
+        {
+          "speaker": "Sra. Carvalho",
+          "target": "Yes. I will ask my neighbors to volunteer with me.",
+          "pt": "Sì. Chiederò ai miei vicini di fare volontariato con me."
+        },
+        {
+          "speaker": "Léo",
+          "target": "Great. If we have thirty volunteers, we will clean the park in two hours.",
+          "pt": "Ottimo. Se abbiamo trenta volontari, puliremo il parco in due ore."
+        },
+        {
+          "speaker": "Sra. Carvalho",
+          "target": "And what will happen to the litter in the park?",
+          "pt": "E cosa succederà ai rifiuti gettati nel parco?"
+        },
+        {
+          "speaker": "Léo",
+          "target": "We will take the bags to the drop-off point next to the supermarket.",
+          "pt": "Porteremo le buste al punto di raccolta accanto al supermercato."
+        },
+        {
+          "speaker": "Sra. Carvalho",
+          "target": "Good. We also want to raise awareness about recycling.",
+          "pt": "Bene. Vogliamo anche sensibilizzare le persone sul riciclaggio."
+        },
+        {
+          "speaker": "Léo",
+          "target": "Yes. If we share a flyer at the school, more families will get involved.",
+          "pt": "Sì. Se condividiamo un volantino a scuola, più famiglie si impegneranno."
+        },
+        {
+          "speaker": "Sra. Carvalho",
+          "target": "I will also ask people to carpool to the park.",
+          "pt": "Chiederò anche alle persone di andare insieme in macchina fino al parco."
+        },
+        {
+          "speaker": "Léo",
+          "target": "Perfect. If everyone helps, the park will be clean before lunch.",
+          "pt": "Perfetto. Se tutti aiutano, il parco sarà pulito prima di pranzo."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "On Saturday, the cleanup day will start at nine at the park. If thirty volunteers get involved, we will clean the park in two hours. The bags will go to the drop-off point next to the supermarket, and the park will be clean before lunch.",
+      "prompt": "Cosa succederà se trenta volontari si impegnano?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Il parco sarà pulito in due ore."
+        },
+        {
+          "id": "b",
+          "text": "La giornata di pulizia collettiva inizia a mezzogiorno."
+        },
+        {
+          "id": "c",
+          "text": "Le buste restano a scuola."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ascolta la frase che inizia con “If thirty volunteers”.",
+      "explain": "“If thirty volunteers get involved, we will clean the park in two hours” esprime il risultato."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Completa: “If we raise awareness at the school, more families ___ get involved.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "will to"
+        },
+        {
+          "id": "b",
+          "text": "is"
+        },
+        {
+          "id": "c",
+          "text": "will"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Dopo il soggetto e prima del verbo base, usa una parola che indica il futuro.",
+      "explain": "“Will get involved” è la forma corretta; “will to” e “is get” non sono forme verbali corrette qui."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Quale azione aiuta a portare meno auto al parco?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Raise awareness at the school."
+        },
+        {
+          "id": "b",
+          "text": "Carpool to the park."
+        },
+        {
+          "id": "c",
+          "text": "Take the bags to the drop-off point."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Pensa a come condividere il viaggio con altre persone.",
+      "explain": "“Carpool to the park” significa andare insieme in macchina, il che riduce il numero di auto; le altre azioni non riguardano il trasporto."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Portiamo le buste al punto di raccolta.",
+      "tokens": [
+        "point",
+        "the",
+        "bags",
+        "drop-off",
+        "take",
+        "to",
+        "we",
+        "the",
+        "will"
+      ],
+      "answers": [
+        [
+          "we",
+          "will",
+          "take",
+          "the",
+          "bags",
+          "to",
+          "the",
+          "drop-off",
+          "point"
+        ]
+      ],
+      "hint": "Usa “will” + verbo base e metti il luogo dopo “to”.",
+      "explain": "L'ordine è “We will take the bags to the drop-off point”."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "Se trenta volontari si impegnano, puliremo il parco in due ore.",
+      "tokens": [
+        "park",
+        "involved",
+        "hours",
+        "we",
+        "get",
+        "if",
+        "clean",
+        "will",
+        "thirty",
+        "the",
+        "volunteers",
+        "two",
+        "in"
+      ],
+      "answers": [
+        [
+          "if",
+          "thirty",
+          "volunteers",
+          "get",
+          "involved",
+          "we",
+          "will",
+          "clean",
+          "the",
+          "park",
+          "in",
+          "two",
+          "hours"
+        ],
+        [
+          "we",
+          "will",
+          "clean",
+          "the",
+          "park",
+          "in",
+          "two",
+          "hours",
+          "if",
+          "thirty",
+          "volunteers",
+          "get",
+          "involved"
+        ]
+      ],
+      "hint": "Usa “if” + presente per la condizione e “will” + verbo base per il risultato.",
+      "explain": "L'ordine è “If thirty volunteers get involved, we will clean the park in two hours”, oppure con la condizione alla fine."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Di' che, se sensibilizziamo le persone, più persone si impegneranno. Usa “if”, “raise awareness” e “will”.",
+      "accepted": [
+        "If we raise awareness, more people will get involved.",
+        "If we raise awareness, more people will become involved.",
+        "If we raise awareness, more people will participate.",
+        "If we raise people's awareness, more people will get involved.",
+        "If we raise people's awareness, more people will become involved.",
+        "If we raise people's awareness, more people will participate.",
+        "More people will get involved if we raise awareness.",
+        "More people will become involved if we raise awareness.",
+        "More people will participate if we raise awareness.",
+        "More people will get involved if we raise people's awareness.",
+        "More people will become involved if we raise people's awareness.",
+        "More people will participate if we raise people's awareness."
+      ],
+      "hint": "Usa “if” + presente per la condizione e “will” per il risultato.",
+      "explain": "“If we raise awareness, more people will get involved” usa la prima condizionale e il vocabolario della campagna."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "Di' che i volontari porteranno le buste al punto di raccolta.",
+      "accepted": [
+        "The volunteers will take the bags to the drop-off point.",
+        "The volunteers will take bags to the drop-off point.",
+        "The volunteers are going to take the bags to the drop-off point.",
+        "The volunteers are going to take bags to the drop-off point.",
+        "The volunteers will carry the bags to the drop-off point.",
+        "The volunteers are going to carry the bags to the drop-off point.",
+        "The volunteers will carry bags to the drop-off point.",
+        "The volunteers are going to carry bags to the drop-off point.",
+        "The volunteers will deliver the bags to the drop-off point.",
+        "The volunteers are going to deliver the bags to the drop-off point.",
+        "The volunteers will deliver bags to the drop-off point.",
+        "The volunteers are going to deliver bags to the drop-off point.",
+        "The volunteers will take the bags to the drop-off location.",
+        "The volunteers are going to take the bags to the drop-off location.",
+        "The volunteers will take bags to the drop-off location.",
+        "The volunteers are going to take bags to the drop-off location.",
+        "The volunteers will carry the bags to the drop-off location.",
+        "The volunteers are going to carry the bags to the drop-off location.",
+        "The volunteers will carry bags to the drop-off location.",
+        "The volunteers are going to carry bags to the drop-off location.",
+        "The volunteers will deliver the bags to the drop-off location.",
+        "The volunteers are going to deliver the bags to the drop-off location.",
+        "The volunteers will deliver bags to the drop-off location.",
+        "The volunteers are going to deliver bags to the drop-off location."
+      ],
+      "hint": "Usa il futuro e parla delle buste e del luogo.",
+      "explain": "“The volunteers will take the bags to the drop-off point” dice cosa faranno i volontari."
+    },
+    {
+      "id": "s09",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "litter",
+          "pt": "rifiuti gettati per terra"
+        },
+        {
+          "target": "volunteer",
+          "pt": "volontario, volontaria"
+        },
+        {
+          "target": "reduce",
+          "pt": "ridurre"
+        },
+        {
+          "target": "raise awareness",
+          "pt": "sensibilizzare"
+        },
+        {
+          "target": "cleanup day",
+          "pt": "giornata di pulizia collettiva"
+        }
+      ],
+      "hint": "Collega ogni termine del quartiere e dell'ambiente al significato.",
+      "explain": "Questi termini compaiono quando si propongono azioni e si prevedono effetti nel quartiere."
+    },
+    {
+      "id": "s10",
+      "type": "speak",
+      "target": "If we raise awareness at the school, more families will get involved in the cleanup day. We might also ask people to carpool to the park.",
+      "pt": "Se sensibilizziamo a scuola, più famiglie si impegneranno nella giornata di pulizia collettiva. Possiamo anche chiedere alle persone di andare insieme in macchina fino al parco.",
+      "hint": "Spiega come coinvolgere più persone e proponi un'altra azione per il parco.",
+      "explain": "Riprendi “raise awareness”, “get involved”, “cleanup day” e “carpool” e usi “might” per una possibilità."
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Ripasso: proporre e prevedere",
+      "body": "Nella prima condizionale, usa “if” + presente e, nella conseguenza, “will” o “might” + verbo base, senza “to”: “we will clean”, “might ask”. Per il quartiere, usa “cleanup day”, “drop-off point”, “raise awareness” e “get involved”."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Suoni della giornata di pulizia collettiva",
+      "body": "In “awareness”, l'accento cade sulla seconda sillaba: a-WARE-ness. In “Saturday”, sulla prima: SAT-ur-day. In “supermarket”, sulla prima: SU-per-mar-ket."
+    }
+  ]
+}

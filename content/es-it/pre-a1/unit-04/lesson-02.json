@@ -1,0 +1,261 @@
+{
+  "id": "es-it-pre-a1-u04-l02",
+  "unitId": "es-it-pre-a1-u04",
+  "order": 2,
+  "title": "Fissando l'appuntamento",
+  "goal": "Scegli un giorno.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-it-v057",
+      "target": "hoy",
+      "pt": "oggi",
+      "example": "La cita es hoy.",
+      "examplePt": "L'appuntamento è oggi."
+    },
+    {
+      "id": "es-it-v058",
+      "target": "mañana",
+      "pt": "domani",
+      "example": "La cita es mañana.",
+      "examplePt": "L'appuntamento è domani."
+    },
+    {
+      "id": "es-it-v059",
+      "target": "el lunes",
+      "pt": "lunedì",
+      "example": "La cita es el lunes.",
+      "examplePt": "L'appuntamento è lunedì."
+    },
+    {
+      "id": "es-it-v060",
+      "target": "el viernes",
+      "pt": "venerdì",
+      "example": "El viernes, por favor.",
+      "examplePt": "Venerdì, per favore."
+    },
+    {
+      "id": "es-it-v061",
+      "target": "por la tarde",
+      "pt": "nel pomeriggio",
+      "example": "Mañana por la tarde.",
+      "examplePt": "Domani pomeriggio."
+    },
+    {
+      "id": "es-it-v062",
+      "target": "cita",
+      "pt": "appuntamento, orario fissato",
+      "example": "¿Me da una cita, por favor?",
+      "examplePt": "Può fissarmi un appuntamento, per favore?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "cita",
+      "pt": "appuntamento, orario fissato",
+      "note": "Può anche essere un incontro romantico; il contesto decide."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "hoy",
+      "pt": "oggi"
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "mañana",
+      "pt": "domani",
+      "note": "Da sola, significa domani. In por la mañana, mañana vuol dire mattina."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "el lunes",
+      "pt": "lunedì"
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "el viernes",
+      "pt": "venerdì"
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "por la tarde",
+      "pt": "nel pomeriggio",
+      "note": "In Colombia si sente anche en la tarde."
+    },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Sofía",
+          "target": "Buenos días. ¿En qué le puedo ayudar?",
+          "pt": "Buongiorno. In cosa posso aiutarla?"
+        },
+        {
+          "speaker": "Diego",
+          "target": "¿Me da una cita, por favor?",
+          "pt": "Può fissarmi un appuntamento, per favore?"
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Claro. ¿Mañana o el lunes?",
+          "pt": "Certo. Domani o lunedì?"
+        },
+        {
+          "speaker": "Diego",
+          "target": "El lunes por la tarde.",
+          "pt": "Lunedì pomeriggio."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Listo. A las dos y media.",
+          "pt": "Fatto. Alle due e mezza."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Il giorno vuole l'articolo",
+      "body": "Per dire lunedì, usa el lunes, senza en: La cita es el lunes. Lo stesso vale per el viernes."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "La cita es el viernes.",
+      "prompt": "Quando è l'appuntamento?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Oggi"
+        },
+        {
+          "id": "b",
+          "text": "Lunedì"
+        },
+        {
+          "id": "c",
+          "text": "Venerdì"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Ascolta la parola che viene alla fine.",
+      "explain": "El viernes significa venerdì."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "L'appuntamento è lunedì. Quale frase è corretta?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La cita es en lunes."
+        },
+        {
+          "id": "b",
+          "text": "La cita es el lunes."
+        },
+        {
+          "id": "c",
+          "text": "La cita es en el lunes."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Pensa a quale parolina accompagna il giorno della settimana in spagnolo.",
+      "explain": "Prima del giorno della settimana si usa solo l'articolo: el lunes."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "L'appuntamento è oggi pomeriggio.",
+      "tokens": [
+        "por",
+        "cita",
+        "hoy",
+        "la",
+        "tarde",
+        "es",
+        "la"
+      ],
+      "answers": [
+        [
+          "la",
+          "cita",
+          "es",
+          "hoy",
+          "por",
+          "la",
+          "tarde"
+        ],
+        [
+          "hoy",
+          "por",
+          "la",
+          "tarde",
+          "es",
+          "la",
+          "cita"
+        ],
+        [
+          "hoy",
+          "la",
+          "cita",
+          "es",
+          "por",
+          "la",
+          "tarde"
+        ],
+        [
+          "la",
+          "cita",
+          "es",
+          "por",
+          "la",
+          "tarde",
+          "hoy"
+        ]
+      ],
+      "hint": "Unisci le parole che indicano la parte del giorno.",
+      "explain": "Por la tarde è un blocco. Hoy può venire prima o dopo."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Domani pomeriggio, per favore.",
+      "accepted": [
+        "Mañana por la tarde, por favor.",
+        "Por favor, mañana por la tarde.",
+        "Mañana en la tarde, por favor.",
+        "Por favor, mañana en la tarde.",
+        "Mañana, por favor, por la tarde.",
+        "Mañana, por favor, en la tarde."
+      ],
+      "hint": "Comincia dal giorno e poi di' la parte del giorno.",
+      "explain": "Mañana significa domani, e por la tarde indica il periodo."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "La ñ di mañana",
+      "body": "La ñ suona come il gn di gnocchi. La scrittura cambia, ma il suono lo conosci già."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "¿Me da una cita para mañana?",
+      "pt": "Può fissarmi un appuntamento domani?",
+      "hint": "Fai la ñ come il gn di gnocchi.",
+      "explain": "L'orario non esiste ancora, per questo si chiede una cita, con articolo indefinito."
+    }
+  ]
+}

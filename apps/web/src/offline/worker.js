@@ -27,7 +27,7 @@ self.addEventListener('message', (event) => {
 const idlePaths =
   /^\/(?:idiomas|curso\/[^/]+|praticar|historias|ninho|ranking|privacidade|termos)?\/?$/;
 const presentation =
-  /^\/(?:aprender-ingles|aprender-espanhol-colombiano|como-funciona|perguntas-frequentes|es(?:\/[a-z-]+)?|en(?:\/(?:learn-spanish|learn-portuguese|how-it-works|faq))?)?\/?$/;
+  /^\/(?:aprender-ingles|aprender-espanhol-colombiano|como-funciona|perguntas-frequentes|es(?:\/[a-z-]+)?|en(?:\/(?:learn-spanish|learn-portuguese|how-it-works|faq))?|it(?:\/(?:learn-spanish|learn-portuguese|how-it-works|faq))?)\/?$/;
 const busy = (tab) => !idlePaths.test(new URL(tab.url).pathname);
 async function activate() {
   const tabs = await self.clients.matchAll({ includeUncontrolled: true });

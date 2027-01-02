@@ -61,4 +61,26 @@ export const en: typeof pt = {
   lugaresRotulo: 'Places to practice',
   vencendo: (n: number) => `${formatValue(n)} ${plural(n, 'review due', 'reviews due')}`,
 };
-export const copy = () => (uiLocale() === 'en-US' ? en : uiLocale() === 'es-CO' ? es : pt);
+export const it: typeof pt = {
+  mensagemInicial: 'Ciao! Scegli un luogo nella foresta per esercitarti.',
+  revisaoTitulo: 'Ripasso di oggi',
+  revisaoTexto: 'Ripassa le parole al momento giusto.',
+  revisaoFoco: 'Ripassiamo quello che hai imparato?',
+  revisaoToque: 'Bene! Ripassare significa ricordare al momento giusto.',
+  paresTitulo: 'Forma le coppie',
+  paresTexto: 'Un gioco con quello che hai già studiato.',
+  paresFoco: 'Ti va di abbinare le parole che stanno bene insieme?',
+  paresToque: 'Giochiamo!',
+  nivelTitulo: 'Test di livello',
+  nivelTexto: 'Facoltativo, ti aiuta a scegliere da dove iniziare.',
+  nivelFoco: 'Vuoi scoprire da dove iniziare?',
+  nivelToque: 'Scopriamo il tuo livello?',
+  conversaFoco: 'Facciamo due chiacchiere?',
+  conversaToque: 'Parliamo!',
+  cenaRotulo: 'Radura degli esercizi nella foresta',
+  lugaresRotulo: 'Luoghi per esercitarsi',
+  vencendo: (n: number) =>
+    `${formatValue(n)} ${plural(n, 'ripasso in scadenza', 'ripassi in scadenza')}`,
+};
+export const copy = () =>
+  uiLocale() === 'it-IT' ? it : uiLocale() === 'en-US' ? en : uiLocale() === 'es-CO' ? es : pt;

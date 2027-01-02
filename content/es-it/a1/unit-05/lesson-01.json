@@ -1,0 +1,261 @@
+{
+  "id": "es-it-a1-u05-l01",
+  "unitId": "es-it-a1-u05",
+  "order": 1,
+  "title": "Una visita medica a Neiva",
+  "goal": "Spiega dove fa male.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-it-v131",
+      "target": "me duele",
+      "pt": "mi fa male",
+      "example": "Me duele aquí.",
+      "examplePt": "Fa male qui."
+    },
+    {
+      "id": "es-it-v132",
+      "target": "me duelen",
+      "pt": "mi fanno male",
+      "example": "Me duelen los pies.",
+      "examplePt": "Ho male ai piedi."
+    },
+    {
+      "id": "es-it-v133",
+      "target": "cabeza",
+      "pt": "testa",
+      "example": "Me duele la cabeza.",
+      "examplePt": "Ho mal di testa."
+    },
+    {
+      "id": "es-it-v134",
+      "target": "espalda",
+      "pt": "schiena",
+      "example": "Me duele la espalda.",
+      "examplePt": "Ho mal di schiena."
+    },
+    {
+      "id": "es-it-v135",
+      "target": "pies",
+      "pt": "piedi",
+      "example": "A veces me duelen los pies.",
+      "examplePt": "A volte mi fanno male i piedi."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Doctora",
+          "target": "Buenos días. ¿Qué le duele?",
+          "pt": "Buongiorno. Cosa le fa male?"
+        },
+        {
+          "speaker": "Ramiro",
+          "target": "Me duele la espalda, doctora.",
+          "pt": "Ho mal di schiena, dottoressa."
+        },
+        {
+          "speaker": "Doctora",
+          "target": "¿Siempre o a veces?",
+          "pt": "Sempre o a volte?"
+        },
+        {
+          "speaker": "Ramiro",
+          "target": "Siempre por la tarde, después del trabajo.",
+          "pt": "Sempre di pomeriggio, dopo il lavoro."
+        },
+        {
+          "speaker": "Doctora",
+          "target": "¿Le duele aquí?",
+          "pt": "Fa male qui?"
+        },
+        {
+          "speaker": "Ramiro",
+          "target": "Sí, mucho. Y también me duelen los pies.",
+          "pt": "Sì, molto. E anche i miei piedi fanno male."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "me duele",
+      "pt": "mi fa male",
+      "note": "Me duele aquí. — Fa male qui."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "cabeza",
+      "pt": "testa",
+      "note": "Me duele la cabeza. — Ho mal di testa."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "espalda",
+      "pt": "schiena",
+      "note": "Me duele la espalda. — Ho mal di schiena. In italiano la schiena è singolare, come qui: la espalda."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "me duelen",
+      "pt": "mi fanno male",
+      "note": "Me duelen los pies. — Ho male ai piedi."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "pies",
+      "pt": "piedi",
+      "note": "A veces me duelen los pies. — A volte mi fanno male i piedi. Al singolare, el pie."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "È la parte del corpo a comandare",
+      "body": "Il verbo concorda con ciò che fa male: me duele la cabeza, me duelen los pies. È come me falta e me faltan. Prima della parte del corpo, usa l'articolo: la cabeza. Per chiedere a chi tratti con usted, di' ¿Le duele?"
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "Por la tarde me duele la cabeza. Por la noche me duelen los pies.",
+      "prompt": "Cosa fa male di notte?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La schiena"
+        },
+        {
+          "id": "b",
+          "text": "I piedi"
+        },
+        {
+          "id": "c",
+          "text": "La testa"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Il brano presenta due momenti della giornata, ognuno con un dolore.",
+      "explain": "Por la noche me duelen los pies: di notte sono i piedi a fare male. Il mal di testa arriva nel pomeriggio."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "Hai portato scatole tutto il giorno e ora ti fa male la schiena. Cosa racconti alla dottoressa?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Me duele la espalda."
+        },
+        {
+          "id": "b",
+          "text": "Me duele la cabeza."
+        },
+        {
+          "id": "c",
+          "text": "Me duelen los pies."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Le tre frasi parlano di dolore. Confronta la parte del corpo.",
+      "explain": "La espalda è la schiena. Il verbo resta al singolare: me duele."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "Ho male ai piedi.",
+      "tokens": [
+        "pies",
+        "me",
+        "los",
+        "duelen"
+      ],
+      "answers": [
+        [
+          "me",
+          "duelen",
+          "los",
+          "pies"
+        ],
+        [
+          "los",
+          "pies",
+          "me",
+          "duelen"
+        ]
+      ],
+      "hint": "Il verbo e l'articolo sono al plurale, come la parte che fa male.",
+      "explain": "Duelen concorda con los pies. L'ordine più comune è me duelen los pies. Iniziare con los pies dà loro risalto."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "Ho mal di testa.",
+      "accepted": [
+        "Me duele la cabeza.",
+        "A mí me duele la cabeza.",
+        "Tengo dolor de cabeza.",
+        "Yo tengo dolor de cabeza.",
+        "Estoy con dolor de cabeza.",
+        "Yo estoy con dolor de cabeza.",
+        "Me está doliendo la cabeza.",
+        "La cabeza me duele.",
+        "La cabeza me está doliendo.",
+        "Tengo un dolor de cabeza.",
+        "Yo tengo un dolor de cabeza."
+      ],
+      "hint": "Pensa a cosa diresti a un medico di questa parte del corpo.",
+      "explain": "Me duele resta al singolare con la cabeza. Si dice anche tengo dolor de cabeza."
+    },
+    {
+      "id": "s12",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "me duele",
+          "pt": "mi fa male"
+        },
+        {
+          "target": "me duelen",
+          "pt": "mi fanno male"
+        },
+        {
+          "target": "cabeza",
+          "pt": "testa"
+        },
+        {
+          "target": "espalda",
+          "pt": "schiena"
+        },
+        {
+          "target": "pies",
+          "pt": "piedi"
+        }
+      ],
+      "hint": "Separa le parti del corpo dai verbi.",
+      "explain": "Me duele accompagna una parte, come la cabeza o la espalda. Me duelen accompagna più di una, come los pies."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Duele in due sillabe",
+      "body": "Di' due-le, con ue in una sola sillaba, come in “duelo” in spagnolo. In cabeza, la z ha suono di s in Colombia."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Me duele mucho la espalda.",
+      "pt": "Ho molto mal di schiena.",
+      "hint": "Unisci la u e la e di duele nella stessa sillaba.",
+      "explain": "Mucho viene dopo il verbo e indica che il dolore è forte."
+    }
+  ]
+}

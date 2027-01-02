@@ -1,0 +1,568 @@
+{
+  "id": "es-it-a2-u13-l04",
+  "unitId": "es-it-a2-u13",
+  "order": 4,
+  "title": "Ripasso · La riunione che ha cambiato giorno",
+  "goal": "Descrivi un problema del quartiere, proponi un miglioramento e conferma la riunione riprogrammata.",
+  "minutes": 7,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-it-v523",
+      "target": "el barrio",
+      "pt": "il quartiere",
+      "example": "Vivo en un barrio cerca de la oficina.",
+      "examplePt": "Abito in un quartiere vicino all'ufficio."
+    },
+    {
+      "id": "es-it-v530",
+      "target": "la queja",
+      "pt": "il reclamo",
+      "example": "Vamos a presentar una queja por el ruido.",
+      "examplePt": "Presenteremo un reclamo per il rumore."
+    },
+    {
+      "id": "es-it-v534",
+      "target": "la alcaldía",
+      "pt": "il comune",
+      "example": "Vamos a la alcaldía con la queja.",
+      "examplePt": "Andiamo al comune con la lamentela."
+    },
+    {
+      "id": "es-it-v537",
+      "target": "la mejora",
+      "pt": "il miglioramento",
+      "example": "La propuesta es una mejora para el barrio.",
+      "examplePt": "La proposta è un miglioramento per il quartiere."
+    },
+    {
+      "id": "es-it-v540",
+      "target": "arreglar",
+      "pt": "riparare",
+      "example": "La alcaldía debería arreglar el hueco.",
+      "examplePt": "Il Comune dovrebbe riparare la buca."
+    },
+    {
+      "id": "es-it-v546",
+      "target": "quejarse",
+      "pt": "lamentarsi",
+      "example": "Los vecinos quieren quejarse en la alcaldía.",
+      "examplePt": "I vicini vogliono lamentarsi con il Comune."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Rosa",
+          "target": "Óscar, ¿sigue en pie la reunión del barrio del sábado a las cuatro?",
+          "pt": "Óscar, la riunione del quartiere di sabato alle quattro è ancora confermata?"
+        },
+        {
+          "speaker": "Óscar",
+          "target": "No, lo siento. Se me dañó el carro y me toca trabajar el sábado. ¿La pasamos para el domingo a las diez de la mañana?",
+          "pt": "No, mi dispiace. La mia auto ha avuto un problema e devo lavorare sabato. La spostiamo a domenica alle dieci di mattina?"
+        },
+        {
+          "speaker": "Rosa",
+          "target": "Me viene bien. ¿Y qué propuesta llevamos a la alcaldía?",
+          "pt": "Per me va bene. E quale proposta portiamo al municipio?"
+        },
+        {
+          "speaker": "Óscar",
+          "target": "Hay dos opciones. Una: poner más lámparas en la calle. Otra: arreglar el andén y la zona verde.",
+          "pt": "Ci sono due opzioni. Una: mettere più lampioni in strada. L'altra: riparare il marciapiede e l'area verde."
+        },
+        {
+          "speaker": "Rosa",
+          "target": "¿Cuál nos conviene?",
+          "pt": "Quale ci conviene?"
+        },
+        {
+          "speaker": "Óscar",
+          "target": "Nos conviene arreglar el andén, porque hay un hueco y el problema es de seguridad. Lo bueno es que el arreglo es más económico; lo malo es que hay que esperar un poco.",
+          "pt": "Ci conviene riparare il marciapiede, perché c'è una buca e il problema è di sicurezza. Il bello è che la riparazione è più economica; il brutto è che bisogna aspettare un po'."
+        },
+        {
+          "speaker": "Rosa",
+          "target": "Entonces me conviene la propuesta del andén. Aunque también hace falta más luz.",
+          "pt": "Allora mi conviene la proposta del marciapiede. Anche se manca ancora più luce."
+        },
+        {
+          "speaker": "Óscar",
+          "target": "Sí, pero empezamos con el andén. La reunión queda para el domingo a las diez en la esquina.",
+          "pt": "Sì, ma cominciamo dal marciapiede. La riunione è fissata per domenica alle dieci all'angolo."
+        },
+        {
+          "speaker": "Rosa",
+          "target": "Perfecto. Aviso a los vecinos.",
+          "pt": "Perfetto. Avviso i vicini."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "un imprevisto",
+          "pt": "un imprevisto"
+        },
+        {
+          "target": "¿lo pasamos para…?",
+          "pt": "lo spostiamo a…?"
+        },
+        {
+          "target": "me conviene",
+          "pt": "mi conviene"
+        },
+        {
+          "target": "lo bueno es que…",
+          "pt": "il bello è che…"
+        },
+        {
+          "target": "la alcaldía",
+          "pt": "il municipio"
+        }
+      ],
+      "hint": "Pensa al motivo del cambio, alla proposta scelta e al municipio.",
+      "explain": "Un imprevisto spiega il cambio; ¿Lo pasamos para...? propone il nuovo giorno; me conviene mostra la preferenza; lo bueno es que evidenzia il vantaggio; la alcaldía riceve il reclamo e la proposta."
+    },
+    {
+      "id": "s03",
+      "type": "listen",
+      "target": "Hola, Rosa. Se me dañó el carro y me toca trabajar el sábado, así que la reunión del barrio no sigue en pie. ¿La pasamos para el domingo a las diez de la mañana? Llevamos la propuesta de arreglar el andén y la zona verde. Me conviene esa propuesta porque el arreglo es más económico. Aunque hace falta más luz, primero resolvemos el problema del andén.",
+      "prompt": "Perché la riunione è cambiata e quale proposta preferisce Óscar?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Perché la sua auto ha avuto un problema e lui deve lavorare sabato; preferisce riparare il marciapiede e l'area verde"
+        },
+        {
+          "id": "b",
+          "text": "Perché andrà in viaggio domenica; preferisce mettere più lampioni e non parla del marciapiede"
+        },
+        {
+          "id": "c",
+          "text": "Perché il municipio ha annullato il sabato; preferisce non portare nessuna proposta"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ascolta il motivo dopo Se me dañó e la proposta dopo Llevamos.",
+      "explain": "Se me dañó el carro y me toca trabajar el sábado spiegano il cambio; la proposta è arreglar el andén y la zona verde, perché es más económico."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Quale messaggio invia Rosa ai vicini confermando il nuovo giorno e la proposta?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hola, vecinos. La reunión del barrio se pasó al sábado a las cuatro. Llevamos la propuesta de poner más lámparas."
+        },
+        {
+          "id": "b",
+          "text": "Hola, vecinos. La reunión del barrio se canceló y no llevamos ninguna propuesta."
+        },
+        {
+          "id": "c",
+          "text": "Hola, vecinos. La reunión del barrio se pasó al domingo a las diez en la esquina. Llevamos la propuesta de arreglar el andén y la zona verde."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Il nuovo giorno è domenica alle dieci, e la proposta è riparare il marciapiede e l'area verde.",
+      "explain": "Il messaggio conferma domingo a las diez en la esquina e riprende la proposta scelta: arreglar el andén y la zona verde. Le altre mantengono il sabato, cambiano la proposta o annullano la riunione."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "L'auto ha avuto un problema e devo lavorare; spostiamo la riunione a domenica.",
+      "tokens": [
+        "reunión",
+        "me",
+        "trabajar",
+        "carro",
+        "pasamos",
+        "dañó",
+        "el",
+        "domingo",
+        "se",
+        "toca",
+        "y",
+        "para",
+        "la",
+        "me",
+        "el"
+      ],
+      "answers": [
+        [
+          "se",
+          "me",
+          "dañó",
+          "el",
+          "carro",
+          "y",
+          "me",
+          "toca",
+          "trabajar",
+          "pasamos",
+          "la",
+          "reunión",
+          "para",
+          "el",
+          "domingo"
+        ],
+        [
+          "el",
+          "carro",
+          "se",
+          "me",
+          "dañó",
+          "y",
+          "me",
+          "toca",
+          "trabajar",
+          "pasamos",
+          "la",
+          "reunión",
+          "para",
+          "el",
+          "domingo"
+        ],
+        [
+          "me",
+          "toca",
+          "trabajar",
+          "y",
+          "se",
+          "me",
+          "dañó",
+          "el",
+          "carro",
+          "pasamos",
+          "la",
+          "reunión",
+          "para",
+          "el",
+          "domingo"
+        ],
+        [
+          "me",
+          "toca",
+          "trabajar",
+          "y",
+          "el",
+          "carro",
+          "se",
+          "me",
+          "dañó",
+          "pasamos",
+          "la",
+          "reunión",
+          "para",
+          "el",
+          "domingo"
+        ]
+      ],
+      "hint": "Comincia dai due motivi (se me dañó... y me toca...) e poi di' che hanno spostato la riunione a domenica.",
+      "explain": "Se me dañó el carro y me toca trabajar danno i motivi; pasamos la reunión para el domingo presenta il cambio di data."
+    },
+    {
+      "id": "s06",
+      "type": "type",
+      "pt": "Sono d'accordo con la proposta del marciapiede, anche se manca ancora più luce.",
+      "accepted": [
+        "Estoy de acuerdo con la propuesta del andén, aunque todavía hace falta más luz.",
+        "Estoy de acuerdo con la propuesta del andén, aunque hace falta más luz.",
+        "Estoy de acuerdo con la propuesta del andén; aunque hace falta más luz.",
+        "Estoy de acuerdo con la propuesta del andén, aunque falta más luz.",
+        "Estoy de acuerdo con la propuesta del andén, aunque aún hace falta más luz.",
+        "Estoy de acuerdo con la propuesta del andén, aunque todavía falta más luz.",
+        "Estoy de acuerdo con la propuesta del andén, aunque todavía haga falta más luz.",
+        "Estoy de acuerdo con la propuesta del andén, aunque todavía falte más luz.",
+        "Estoy de acuerdo con la propuesta del andén, aunque aún falta más luz.",
+        "Estoy de acuerdo con la propuesta del andén, aunque aún haga falta más luz.",
+        "Estoy de acuerdo con la propuesta del andén, aunque aún falte más luz.",
+        "Aunque todavía hace falta más luz, estoy de acuerdo con la propuesta del andén.",
+        "Aunque todavía falta más luz, estoy de acuerdo con la propuesta del andén.",
+        "Aunque todavía haga falta más luz, estoy de acuerdo con la propuesta del andén.",
+        "Aunque todavía falte más luz, estoy de acuerdo con la propuesta del andén.",
+        "Aunque aún hace falta más luz, estoy de acuerdo con la propuesta del andén.",
+        "Aunque aún falta más luz, estoy de acuerdo con la propuesta del andén.",
+        "Aunque aún haga falta más luz, estoy de acuerdo con la propuesta del andén.",
+        "Aunque aún falte más luz, estoy de acuerdo con la propuesta del andén."
+      ],
+      "hint": "Usa estoy de acuerdo con la propuesta del andén, aunque... e hace falta más luz.",
+      "explain": "Estoy de acuerdo con la propuesta del andén mostra accordo; aunque hace falta más luz presenta il contrasto."
+    },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Rosa",
+          "target": "Buenos días, vecinos. Gracias por venir el domingo.",
+          "pt": "Buongiorno, vicini. Grazie per essere venuti domenica."
+        },
+        {
+          "speaker": "Óscar",
+          "target": "Hoy entregamos la queja y la propuesta a la alcaldía.",
+          "pt": "Oggi consegniamo il reclamo e la proposta al municipio."
+        },
+        {
+          "speaker": "Rosa",
+          "target": "¿Y quién habla primero?",
+          "pt": "E chi parla per primo?"
+        },
+        {
+          "speaker": "Óscar",
+          "target": "Usted, Rosa. Yo muestro las fotos del andén y de la zona verde.",
+          "pt": "Tu, Rosa. Io mostro le foto del marciapiede e dell'area verde."
+        },
+        {
+          "speaker": "Rosa",
+          "target": "Perfecto. Empezamos.",
+          "pt": "Perfetto. Cominciamo."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "Hoy entregamos la queja y la propuesta a la alcaldía. Rosa habla primero y Óscar muestra las fotos del andén y de la zona verde.",
+      "prompt": "Qual è l'ordine nella consegna del reclamo e della proposta?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Óscar parla per primo e Rosa mostra le foto"
+        },
+        {
+          "id": "b",
+          "text": "Rosa parla per prima e Óscar mostra le foto del marciapiede e dell'area verde"
+        },
+        {
+          "id": "c",
+          "text": "I vicini non consegneranno il reclamo e torneranno a casa"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Ascolta chi parla per primo e chi mostra le foto dopo Rosa habla primero.",
+      "explain": "Rosa habla primero y Óscar muestra las fotos del andén y de la zona verde: questo è l'ordine della presentazione."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "Quale frase di Rosa riassume l'accordo della riunione con cortesia?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lo bueno es que la propuesta del andén es más económica; lo malo es que todavía hace falta más luz. Aun así, nos conviene empezar por el andén."
+        },
+        {
+          "id": "b",
+          "text": "La propuesta del andén no me conviene y no queremos presentar una queja."
+        },
+        {
+          "id": "c",
+          "text": "La lámpara de la calle funciona y no hace falta ninguna mejora."
+        }
+      ],
+      "answerId": "a",
+      "hint": "La proposta del marciapiede è più economica, manca più luce e ci conviene cominciare dal marciapiede.",
+      "explain": "Lo bueno es que... lo malo es que... mostra i due aspetti; aun así segna il contrasto, e nos conviene empezar por el andén conferma la scelta."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Unire problema, proposta e accordo",
+      "body": "Problema: Hay un hueco en el andén; hace falta más luz. Proposta (deberíamos + infinitivo): Deberíamos arreglar el andén. Confronto: lo bueno es que..., lo malo es que..., me conviene. Data: ¿La pasamos para el domingo?"
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "C'è una buca nel marciapiede e manca più luce nel quartiere.",
+      "tokens": [
+        "luz",
+        "el",
+        "hace",
+        "andén",
+        "hay",
+        "más",
+        "falta",
+        "un",
+        "barrio",
+        "en",
+        "y",
+        "hueco",
+        "el",
+        "en"
+      ],
+      "answers": [
+        [
+          "hay",
+          "un",
+          "hueco",
+          "en",
+          "el",
+          "andén",
+          "y",
+          "hace",
+          "falta",
+          "más",
+          "luz",
+          "en",
+          "el",
+          "barrio"
+        ],
+        [
+          "en",
+          "el",
+          "barrio",
+          "hay",
+          "un",
+          "hueco",
+          "en",
+          "el",
+          "andén",
+          "y",
+          "hace",
+          "falta",
+          "más",
+          "luz"
+        ],
+        [
+          "hace",
+          "falta",
+          "más",
+          "luz",
+          "en",
+          "el",
+          "barrio",
+          "y",
+          "hay",
+          "un",
+          "hueco",
+          "en",
+          "el",
+          "andén"
+        ],
+        [
+          "en",
+          "el",
+          "andén",
+          "hay",
+          "un",
+          "hueco",
+          "y",
+          "hace",
+          "falta",
+          "más",
+          "luz",
+          "en",
+          "el",
+          "barrio"
+        ],
+        [
+          "en",
+          "el",
+          "andén",
+          "hay",
+          "un",
+          "hueco",
+          "y",
+          "en",
+          "el",
+          "barrio",
+          "hace",
+          "falta",
+          "más",
+          "luz"
+        ],
+        [
+          "en",
+          "el",
+          "barrio",
+          "hace",
+          "falta",
+          "más",
+          "luz",
+          "y",
+          "hay",
+          "un",
+          "hueco",
+          "en",
+          "el",
+          "andén"
+        ],
+        [
+          "en",
+          "el",
+          "barrio",
+          "hace",
+          "falta",
+          "más",
+          "luz",
+          "y",
+          "en",
+          "el",
+          "andén",
+          "hay",
+          "un",
+          "hueco"
+        ],
+        [
+          "hace",
+          "falta",
+          "más",
+          "luz",
+          "en",
+          "el",
+          "barrio",
+          "y",
+          "en",
+          "el",
+          "andén",
+          "hay",
+          "un",
+          "hueco"
+        ],
+        [
+          "hay",
+          "un",
+          "hueco",
+          "en",
+          "el",
+          "andén",
+          "y",
+          "en",
+          "el",
+          "barrio",
+          "hace",
+          "falta",
+          "más",
+          "luz"
+        ]
+      ],
+      "hint": "Comincia con hay un hueco en el andén e collega la seconda mancanza con y.",
+      "explain": "Hay un hueco en el andén presenta il problema; hace falta más luz en el barrio aggiunge la necessità."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Reclamo e proposta in Colombia",
+      "body": "In Colombia, reclamo dei vicini al municipio con foto e proposta concreta. Non lamentarti: di' problema e miglioramento: Hay un hueco en el andén; deberíamos arreglar el andén. Così avanza e i vicini si presentano uniti."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Hola, vecinos. La reunión del barrio es el domingo a las diez en la esquina. Se me dañó el carro, pero ya está: llevamos la queja y la propuesta de arreglar el andén y la zona verde. Me conviene esa propuesta porque es más económica. Aunque hace falta más luz, empezamos por el andén.",
+      "pt": "Ciao, vicini. La riunione del quartiere è domenica alle dieci all'angolo. La mia auto ha avuto un problema, ma va tutto bene: portiamo il reclamo e la proposta di riparare il marciapiede e l'area verde. Questa proposta mi conviene perché è più economica. Anche se manca più luce, cominciamo dal marciapiede.",
+      "hint": "Avvisa del nuovo giorno, racconta l'imprevisto, indica la proposta scelta e spiega perché conviene.",
+      "explain": "La reunión... es el domingo a las diez riprende il nuovo accordo; se me dañó el carro ricorda l'imprevisto; me conviene... porque es más económica giustifica la scelta; aunque hace falta más luz accetta il limite."
+    }
+  ]
+}

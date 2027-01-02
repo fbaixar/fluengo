@@ -93,8 +93,8 @@ suspend fun Api.ranking(language: String, week: String) = read(
 
 /** Idioma que se aprende no curso: `en` e `en-es` jogam juntos no ranking. */
 fun communityLanguage(course: String?): String = when (course) {
-    "es-CO", "es-en" -> "es"
-    "pt-BR", "pt-en" -> "pt"
+    "es-CO", "es-en", "es-it" -> "es"
+    "pt-BR", "pt-en", "pt-it" -> "pt"
     "it", "it-es", "it-en" -> "it"
     else -> "en"
 }

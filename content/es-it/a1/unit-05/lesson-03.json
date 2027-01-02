@@ -1,0 +1,292 @@
+{
+  "id": "es-it-a1-u05-l03",
+  "unitId": "es-it-a1-u05",
+  "order": 3,
+  "title": "Una farmacia a Cartagena",
+  "goal": "Chiedi indicazioni al banco.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-it-v141",
+      "target": "droguería",
+      "pt": "farmacia",
+      "example": "La droguería queda en la esquina.",
+      "examplePt": "La farmacia è all'angolo."
+    },
+    {
+      "id": "es-it-v142",
+      "target": "turno",
+      "pt": "numero, turno",
+      "example": "Tengo el turno diez.",
+      "examplePt": "Ho il numero dieci."
+    },
+    {
+      "id": "es-it-v143",
+      "target": "necesito ayuda",
+      "pt": "ho bisogno di aiuto",
+      "example": "Necesito ayuda, por favor.",
+      "examplePt": "Ho bisogno di aiuto, per favore."
+    },
+    {
+      "id": "es-it-v144",
+      "target": "¿a qué hora abren?",
+      "pt": "a che ora aprono?",
+      "example": "¿A qué hora abren hoy?",
+      "examplePt": "A che ora aprono oggi?"
+    },
+    {
+      "id": "es-it-v145",
+      "target": "cerrado",
+      "pt": "chiuso",
+      "example": "El taller está cerrado.",
+      "examplePt": "L'officina è chiusa."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "droguería",
+      "pt": "farmacia",
+      "note": "La droguería queda en la esquina. — La farmacia è all'angolo. Si sente anche farmacia."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "cerrado",
+      "pt": "chiuso",
+      "note": "El taller está cerrado. — L'officina è chiusa. Al femminile, cerrada: La droguería está cerrada."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "¿a qué hora abren?",
+      "pt": "a che ora aprono?",
+      "note": "¿A qué hora abren hoy? — A che ora aprono oggi?"
+    },
+    {
+      "id": "s04",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Abren, al plurale",
+      "body": "In ¿A qué hora abren?, nessuno dice chi apre, come in “a che ora aprono?”. Se si cita il luogo, usa il singolare: ¿A qué hora abre la droguería? Il contrario di cerrado è abierto."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "necesito ayuda",
+      "pt": "ho bisogno di aiuto",
+      "note": "Necesito ayuda, por favor. — Ho bisogno di aiuto, per favore. Come in necesito un aguacate, non ci vuole de."
+    },
+    {
+      "id": "s06",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Teresa",
+          "target": "Perdón, necesito ayuda. ¿La droguería está cerrada?",
+          "pt": "Mi scusi, ho bisogno di aiuto. La farmacia è chiusa?"
+        },
+        {
+          "speaker": "Wilmer",
+          "target": "Sí, señora. Los sábados está cerrada.",
+          "pt": "Sì, signora. Il sabato è chiusa."
+        },
+        {
+          "speaker": "Teresa",
+          "target": "¿Hay otra droguería?",
+          "pt": "C'è un'altra farmacia?"
+        },
+        {
+          "speaker": "Wilmer",
+          "target": "Sí, a dos cuadras.",
+          "pt": "Sì, a due isolati."
+        },
+        {
+          "speaker": "Teresa",
+          "target": "¿A qué hora abren?",
+          "pt": "A che ora aprono?"
+        },
+        {
+          "speaker": "Wilmer",
+          "target": "Ya está abierta, pero necesita un turno.",
+          "pt": "È già aperta, ma lei ha bisogno di un numero."
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "turno",
+      "pt": "numero, turno",
+      "note": "Tengo el turno diez. — Ho il numero dieci."
+    },
+    {
+      "id": "s08",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Aspetta il tuo turno",
+      "body": "In cliniche, banche e alcune farmacie, prendi un numero e aspetti. Questo numero è el turno, cioè il numero. È anche il tuo turno: ¿De quién es el turno? vuol dire “Di chi è il turno?”."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Hoy la droguería está cerrada. Mañana abren a las siete.",
+      "prompt": "Quando apre la farmacia?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Oggi, alle sette"
+        },
+        {
+          "id": "b",
+          "text": "Domani, alle due"
+        },
+        {
+          "id": "c",
+          "text": "Domani, alle sette"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Separa quello che succede oggi da quello che succede l'altro giorno.",
+      "explain": "Hoy está cerrada. Mañana abren a las siete: apre domani, alle sette."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Al banco chiedono chi ha il numero dieci. È il tuo. Cosa dici?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tengo el turno diez."
+        },
+        {
+          "id": "b",
+          "text": "Tengo una cita a las diez."
+        },
+        {
+          "id": "c",
+          "text": "Llego en diez minutos."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Le tre frasi usano lo stesso numero. Vedi cosa indica in ciascuna.",
+      "explain": "El turno diez è il numero dieci. A las diez è un orario, e en diez minutos è un intervallo di tempo."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "La farmacia è chiusa.",
+      "tokens": [
+        "cerrada",
+        "droguería",
+        "está",
+        "la"
+      ],
+      "answers": [
+        [
+          "la",
+          "droguería",
+          "está",
+          "cerrada"
+        ],
+        [
+          "está",
+          "cerrada",
+          "la",
+          "droguería"
+        ]
+      ],
+      "hint": "Trova l'articolo che si accorda con il luogo.",
+      "explain": "Droguería è femminile, per questo si dice cerrada. Il luogo può venire prima o dopo está cerrada."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "A che ora aprono domani?",
+      "accepted": [
+        "¿A qué hora abren mañana?",
+        "¿Mañana a qué hora abren?",
+        "Mañana, ¿a qué hora abren ustedes?",
+        "¿A qué hora abren ustedes mañana?",
+        "¿Ustedes a qué hora abren mañana?",
+        "¿Ustedes mañana a qué hora abren?",
+        "¿Mañana ustedes a qué hora abren?",
+        "¿A qué hora van a abrir mañana?",
+        "¿Mañana a qué hora van a abrir?",
+        "Mañana, ¿a qué hora van a abrir ustedes?",
+        "¿A qué hora van a abrir ustedes mañana?",
+        "¿Ustedes a qué hora van a abrir mañana?",
+        "¿Ustedes mañana a qué hora van a abrir?",
+        "¿Mañana ustedes a qué hora van a abrir?",
+        "¿A qué hora abrirán mañana?",
+        "¿Mañana a qué hora abrirán?",
+        "Mañana, ¿a qué hora abrirán ustedes?",
+        "¿A qué hora abrirán ustedes mañana?",
+        "¿Ustedes a qué hora abrirán mañana?",
+        "¿Ustedes mañana a qué hora abrirán?",
+        "¿Mañana ustedes a qué hora abrirán?",
+        "¿A qué horas abren mañana?",
+        "¿Mañana a qué horas abren?",
+        "Mañana, ¿a qué horas abren ustedes?",
+        "¿A qué horas abren ustedes mañana?",
+        "¿Ustedes a qué horas abren mañana?",
+        "¿Ustedes mañana a qué horas abren?",
+        "¿Mañana ustedes a qué horas abren?",
+        "¿A qué horas van a abrir mañana?",
+        "¿Mañana a qué horas van a abrir?",
+        "Mañana, ¿a qué horas van a abrir ustedes?",
+        "¿A qué horas van a abrir ustedes mañana?",
+        "¿Ustedes a qué horas van a abrir mañana?",
+        "¿Ustedes mañana a qué horas van a abrir?",
+        "¿Mañana ustedes a qué horas van a abrir?",
+        "¿A qué horas abrirán mañana?",
+        "¿Mañana a qué horas abrirán?",
+        "Mañana, ¿a qué horas abrirán ustedes?",
+        "¿A qué horas abrirán ustedes mañana?",
+        "¿Ustedes a qué horas abrirán mañana?",
+        "¿Ustedes mañana a qué horas abrirán?",
+        "¿Mañana ustedes a qué horas abrirán?"
+      ],
+      "hint": "La frase non cita il luogo. Il verbo va al plurale, come in italiano.",
+      "explain": "Abren è al plurale perché nessuno dice chi apre. Mañana può venire alla fine o all'inizio."
+    },
+    {
+      "id": "s13",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "droguería",
+          "pt": "farmacia"
+        },
+        {
+          "target": "turno",
+          "pt": "numero, turno"
+        },
+        {
+          "target": "necesito ayuda",
+          "pt": "ho bisogno di aiuto"
+        },
+        {
+          "target": "¿a qué hora abren?",
+          "pt": "a che ora aprono?"
+        },
+        {
+          "target": "cerrado",
+          "pt": "chiuso"
+        }
+      ],
+      "hint": "Comincia dalla domanda sull'orario.",
+      "explain": "Droguería è il luogo, e cerrado dice che non sta servendo. Turno è il tuo numero in fila."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Perdón, necesito ayuda.",
+      "pt": "Mi scusi, ho bisogno di aiuto.",
+      "hint": "Metti l'accento sulla fine di perdón e fai una pausa.",
+      "explain": "Perdón richiama l'attenzione con cortesia. Necesito viene direttamente prima di ayuda, senza de."
+    }
+  ]
+}

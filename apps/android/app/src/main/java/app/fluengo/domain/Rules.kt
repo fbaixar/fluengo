@@ -197,8 +197,8 @@ private val pause = Regex("[.,;:!?]")
 // são erros.
 private fun dropFirstPerson(value: String, course: String): String {
     val target = when (course) {
-        "es-en" -> "es-CO"
-        "pt-en" -> "pt-BR"
+        "es-en", "es-it" -> "es-CO"
+        "pt-en", "pt-it" -> "pt-BR"
         "it", "it-es", "it-en" -> "it-IT"
         else -> course
     }
@@ -223,7 +223,7 @@ private fun gradeText(answer: String, accepted: List<String>, course: String): G
     val given = normalize(answer)
     if (given.isEmpty()) return Grade.INCORRECT
     if (accepted.any { normalize(it) == given }) return Grade.CORRECT
-    if (course == "en" || course == "en-es") {
+    if (course == "en" || course == "en-es" || course == "en-it") {
         val expanded = listOf(expandEnglish(answer), expandEnglish(answer, nouns = true))
         if (accepted.any { expandEnglish(it) in expanded }) return Grade.CORRECT
     }

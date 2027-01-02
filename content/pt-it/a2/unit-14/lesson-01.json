@@ -1,0 +1,309 @@
+{
+  "id": "pt-it-a2-u14-l01",
+  "unitId": "pt-it-a2-u14",
+  "order": 1,
+  "title": "Cosa vuoi fare?",
+  "goal": "Spiega l'intenzione di un progetto e comprendi una conversazione su scadenze e condizioni.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-it-v819",
+      "target": "Pretendo abrir uma cafeteria.",
+      "pt": "Penso di aprire una caffetteria.",
+      "example": "Pretendo abrir uma cafeteria perto da praça.",
+      "examplePt": "Penso di aprire una caffetteria vicino alla piazza."
+    },
+    {
+      "id": "pt-it-v820",
+      "target": "A ideia é começar pequeno.",
+      "pt": "L'idea è iniziare in piccolo.",
+      "example": "A ideia é começar pequeno e crescer depois.",
+      "examplePt": "L'idea è iniziare in piccolo e crescere dopo."
+    },
+    {
+      "id": "pt-it-v821",
+      "target": "Tenho até dezembro",
+      "pt": "Ho tempo fino a dicembre",
+      "example": "Tenho até dezembro para abrir a cafeteria.",
+      "examplePt": "Devo aprire la caffetteria entro dicembre al più tardi."
+    },
+    {
+      "id": "pt-it-v822",
+      "target": "Se tudo der certo...",
+      "pt": "Se tutto va bene...",
+      "example": "Se tudo der certo, abrimos em março.",
+      "examplePt": "Se tutto va bene, apriamo a marzo."
+    },
+    {
+      "id": "pt-it-v823",
+      "target": "Desde que os juros sejam baixos.",
+      "pt": "Purché gli interessi siano bassi.",
+      "example": "Vou pedir o empréstimo, desde que os juros sejam baixos.",
+      "examplePt": "Chiederò il prestito, purché gli interessi siano bassi."
+    },
+    {
+      "id": "pt-it-v824",
+      "target": "O empréstimo",
+      "pt": "Il prestito",
+      "example": "O banco ainda não aprovou o empréstimo.",
+      "examplePt": "La banca non ha ancora approvato il prestito."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Pretendo abrir uma cafeteria.",
+      "pt": "Penso di aprire una caffetteria.",
+      "note": "In portoghese, «pretendo» equivale a «penso» o «ho l'intenzione di»; in italiano, «pretendere» suona più come esigere o aspettarsi."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "A ideia é começar pequeno.",
+      "pt": "L'idea è iniziare in piccolo.",
+      "note": "«A ideia é» significa «l'idea è»; «pequeno» significa «piccolo»."
+    },
+    {
+      "id": "s03",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Rodrigo",
+          "target": "Juliana, você ainda pensa em abrir a cafeteria?",
+          "pt": "Juliana, pensi ancora di aprire la caffetteria?"
+        },
+        {
+          "speaker": "Juliana",
+          "target": "Penso sim. Pretendo abrir uma cafeteria perto da praça. A ideia é começar pequeno.",
+          "pt": "Sì, ci penso. Penso di aprire una caffetteria vicino alla piazza. L'idea è iniziare in piccolo."
+        },
+        {
+          "speaker": "Rodrigo",
+          "target": "Gostei. E quando você quer abrir?",
+          "pt": "Mi piace. E quando vuoi aprire?"
+        },
+        {
+          "speaker": "Juliana",
+          "target": "Tenho até dezembro para abrir. Se tudo der certo, abrimos em novembro.",
+          "pt": "Ho tempo fino a dicembre per aprire. Se tutto va bene, apriamo a novembre."
+        },
+        {
+          "speaker": "Rodrigo",
+          "target": "E o dinheiro? Você já tem todo o valor?",
+          "pt": "E i soldi? Hai già tutta la somma?"
+        },
+        {
+          "speaker": "Juliana",
+          "target": "Ainda não. Vou pedir um empréstimo ao banco, desde que os juros sejam baixos.",
+          "pt": "Non ancora. Chiederò un prestito alla banca, purché gli interessi siano bassi."
+        },
+        {
+          "speaker": "Rodrigo",
+          "target": "Boa. E se o empréstimo sair, você já tem onde abrir?",
+          "pt": "Bene. E se il prestito va a buon fine, hai già un posto dove aprire?"
+        },
+        {
+          "speaker": "Juliana",
+          "target": "Tenho dois locais para visitar esta semana. Depois te conto.",
+          "pt": "Ho due locali da visitare questa settimana. Dopo ti racconto."
+        },
+        {
+          "speaker": "Rodrigo",
+          "target": "Combinado. Me avisa se precisar de ajuda com os números.",
+          "pt": "D'accordo. Fammi sapere se ti serve aiuto con i numeri."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "type": "listen",
+      "target": "Pretendo abrir uma cafeteria perto da praça. A ideia é começar pequeno.",
+      "prompt": "Cosa intende fare Juliana?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Aprire una caffetteria grande vicino alla piazza."
+        },
+        {
+          "id": "b",
+          "text": "Aprire una caffetteria piccola vicino alla piazza."
+        },
+        {
+          "id": "c",
+          "text": "Aprire una panetteria piccola in centro."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Ascolta la dimensione che compare dopo «começar» e il luogo che segue «perto da».",
+      "explain": "«Começar pequeno» significa iniziare in piccolo e «perto da praça» significa vicino alla piazza; le altre opzioni cambiano la dimensione, il tipo di attività o il luogo."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Tenho até dezembro",
+      "pt": "Ho tempo fino a dicembre",
+      "note": "«Até» indica la scadenza. «Tenho até dezembro» significa ho tempo fino a dicembre, e «tenho até dezembro para abrir» significa ho tempo fino a dicembre per aprire."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Se tudo der certo...",
+      "pt": "Se tutto va bene...",
+      "note": "«Dar certo» significa andare bene; «der» è il futuro del congiuntivo di «dar»."
+    },
+    {
+      "id": "s07",
+      "type": "choose",
+      "prompt": "Juliana dice che non ha ancora tutti i soldi. Quale frase spiega la sua condizione per chiedere il prestito?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Vou pedir o empréstimo, desde que os juros sejam baixos."
+        },
+        {
+          "id": "b",
+          "text": "Vou pedir o empréstimo, desde que os juros são baixos."
+        },
+        {
+          "id": "c",
+          "text": "Vou pedir o empréstimo, porque os juros sejam baixos."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Osserva il verbo che va dopo «desde que» in una condizione futura.",
+      "explain": "Con «desde que» per una condizione futura usiamo il congiuntivo: «sejam». «São» è presente indicativo e «porque» introduce una causa, non una condizione."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "Desde que os juros sejam baixos.",
+      "pt": "Purché gli interessi siano bassi.",
+      "note": "«Desde que» significa purché o a condizione che; «juros» sono gli interessi di un prestito, non i giuramenti. «Sejam» è congiuntivo."
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "O empréstimo",
+      "pt": "Il prestito",
+      "note": "«Empréstimo» significa prestito e «aprovar» significa approvare."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "Se tutto va bene, apriamo a novembre.",
+      "tokens": [
+        "tudo",
+        "abrimos",
+        "Se",
+        "novembro",
+        "der",
+        "em",
+        "certo"
+      ],
+      "answers": [
+        [
+          "Se",
+          "tudo",
+          "der",
+          "certo",
+          "abrimos",
+          "em",
+          "novembro"
+        ],
+        [
+          "abrimos",
+          "em",
+          "novembro",
+          "Se",
+          "tudo",
+          "der",
+          "certo"
+        ],
+        [
+          "em",
+          "novembro",
+          "abrimos",
+          "Se",
+          "tudo",
+          "der",
+          "certo"
+        ],
+        [
+          "Se",
+          "tudo",
+          "der",
+          "certo",
+          "em",
+          "novembro",
+          "abrimos"
+        ]
+      ],
+      "hint": "Inizia con «Se tudo der certo», «Abrimos em novembro» o «Em novembro»; il mese e la condizione possono andare all'inizio o alla fine.",
+      "explain": "«Se tudo der certo, abrimos em novembro» significa se tutto va bene, apriamo a novembre; sono naturali anche «Abrimos em novembro se tudo der certo» e «Em novembro abrimos se tudo der certo»."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "Scrivi in portoghese: «Non ho ancora il prestito».",
+      "accepted": [
+        "Ainda não tenho o empréstimo.",
+        "Eu ainda não tenho o empréstimo.",
+        "Não tenho o empréstimo ainda.",
+        "Eu não tenho o empréstimo ainda.",
+        "Não tenho ainda o empréstimo.",
+        "Eu não tenho ainda o empréstimo.",
+        "O empréstimo ainda não tenho.",
+        "O empréstimo eu ainda não tenho.",
+        "O empréstimo não tenho ainda.",
+        "O empréstimo eu não tenho ainda."
+      ],
+      "hint": "Usa «ainda não» + «tenho» e il sostantivo «empréstimo».",
+      "explain": "«Ainda não tenho o empréstimo» traduce «non ho ancora il prestito»; «empréstimo» significa prestito e «ainda» significa ancora."
+    },
+    {
+      "id": "s12",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Pretendo abrir uma cafeteria.",
+          "pt": "Penso di aprire una caffetteria."
+        },
+        {
+          "target": "A ideia é começar pequeno.",
+          "pt": "L'idea è iniziare in piccolo."
+        },
+        {
+          "target": "Tenho até dezembro",
+          "pt": "Ho tempo fino a dicembre"
+        },
+        {
+          "target": "Se tudo der certo...",
+          "pt": "Se tutto va bene..."
+        },
+        {
+          "target": "O empréstimo",
+          "pt": "Il prestito"
+        }
+      ],
+      "hint": "Collega ogni espressione al suo significato in italiano.",
+      "explain": "«Pretendo abrir» significa penso di aprire e «se tudo der certo» significa se tutto va bene; «empréstimo» significa prestito e «tenho até dezembro» indica la scadenza."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "falso-cognato",
+      "title": "«Pretendere», «juros» e «empréstimo»",
+      "body": "«Pretendo» significa «penso» o «ho l'intenzione di»: «pretendo abrir uma cafeteria». In italiano, «pretendere» suona più come esigere o aspettarsi. «Juros» sono gli interessi di un prestito, non i giuramenti; «empréstimo» è prestito. «Dar certo» significa andare bene."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Pretendo abrir uma cafeteria perto da praça. Tenho até dezembro para abrir. Se tudo der certo, abrimos em novembro.",
+      "pt": "Penso di aprire una caffetteria vicino alla piazza. Ho tempo fino a dicembre per aprire. Se tutto va bene, apriamo a novembre.",
+      "hint": "La o finale di «pretendo» e «novembro» suona come u. Dicendo «abrimos em novembro» senza pausa, la s finale di «abrimos» si pronuncia come una s sonora, come la z di «zero» in portoghese.",
+      "explain": "La o finale di «pretendo» e «novembro» suona come u. Dicendo «abrimos em novembro» senza pausa, la s finale di «abrimos» si pronuncia come una s sonora, come la z di «zero» in portoghese."
+    }
+  ]
+}

@@ -120,4 +120,45 @@ export const en: typeof pt = {
   muitasTentativas: 'Too many attempts. Wait a bit and try again.',
 };
 
-export const copy = () => (uiLocale() === 'en-US' ? en : uiLocale() === 'es-CO' ? es : pt);
+export const it: typeof pt = {
+  titulo: 'Pannello di controllo',
+  carregando: 'Caricamento…',
+  avisos: 'Segnalazioni di errori',
+  mensagens: 'Messaggi segnalati',
+  semAvisos: 'Nessuna segnalazione aperta.',
+  semMensagens: 'Nessun messaggio da verificare.',
+  abrirLicao: 'Apri la lezione',
+  fecharAviso: 'Chiudi segnalazione',
+  avisoFechado: 'Segnalazione chiusa.',
+  manter: 'Mantieni',
+  remover: 'Rimuovi',
+  cancelar: 'Annulla',
+  confirmarRemover: 'Vuoi rimuovere questo messaggio? Non sarà più visibile.',
+  mantida: 'Messaggio mantenuto.',
+  removida: 'Messaggio rimosso.',
+  desatualizada: 'La lezione è cambiata dopo la segnalazione.',
+  oculta: 'Nascosto fino alla verifica.',
+  denuncias: (value: string | number) =>
+    plural(Number(value), '1 segnalazione', `${formatValue(value)} segnalazioni`),
+  tipoResposta: 'Risposta corretta non accettata',
+  tipoTraducao: 'Traduzione',
+  tipoAudio: 'Audio',
+  tipoTexto: 'Testo',
+  tipoOutro: 'Altro',
+  motivoOfensiva: 'Contenuto offensivo',
+  motivoDadosPessoais: 'Dati personali',
+  motivoSpam: 'Spam',
+  motivoErrada: 'Informazioni errate',
+  motivoOutro: 'Altro motivo',
+  naoDeuParaCarregar: 'Impossibile caricare il pannello.',
+  naoDeuParaFechar: 'Impossibile chiudere la segnalazione.',
+  naoDeuParaAplicar: 'Operazione non riuscita.',
+  tentarDeNovo: 'Riprova',
+  sessaoVencida: 'Sessione scaduta. Accedi per continuare.',
+  entrarDeNovo: 'Accedi di nuovo',
+  semConexao: 'Sei offline. Controlla la connessione e riprova.',
+  muitasTentativas: 'Troppi tentativi. Attendi un po’ e riprova.',
+};
+
+export const copy = () =>
+  uiLocale() === 'it-IT' ? it : uiLocale() === 'en-US' ? en : uiLocale() === 'es-CO' ? es : pt;

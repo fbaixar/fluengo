@@ -97,6 +97,7 @@ data class LocaleResponse(
     val locale: String? = null,
     val englishEnabled: Boolean = false,
     val italianEnabled: Boolean = false,
+    val italianUiEnabled: Boolean = false,
 )
 
 class Api(

@@ -13,6 +13,7 @@ const spanish = [
 const localeOfCountry = new Map<string, LearnerLocale>([
   ...portuguese.map((code) => [code, 'pt-BR'] as const),
   ...spanish.map((code) => [code, 'es-CO'] as const),
+  ['IT', 'it-IT'] as const,
   ...['US', 'GB', 'CA', 'AU', 'NZ', 'IE'].map((code) => [code, 'en-US'] as const),
 ]);
 
@@ -45,8 +46,10 @@ export function localeInRanges(ranges: readonly Range[], ip: string): LearnerLoc
     const range = ranges[middle]!;
     if (value < range.start) high = middle - 1;
     else if (value > range.end) low = middle + 1;
-    else
+    else {
+      if (range.locale === 'it-IT' && process.env.FLUENGO_ITALIAN_UI !== '1') return null;
       return range.locale === 'en-US' && process.env.FLUENGO_ENGLISH !== '1' ? null : range.locale;
+    }
   }
   return null;
 }

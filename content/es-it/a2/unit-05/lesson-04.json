@@ -1,0 +1,406 @@
+{
+  "id": "es-it-a2-u05-l04",
+  "unitId": "es-it-a2-u05",
+  "order": 4,
+  "title": "Ripasso · Pranzo di squadra a Cali",
+  "goal": "Organizza un pranzo con restrizioni, proponi sostituzioni e riprogramma l'orario.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-it-v319",
+      "target": "los ingredientes",
+      "pt": "gli ingredienti",
+      "example": "¿Me dice los ingredientes de la sopa?",
+      "examplePt": "Mi dice gli ingredienti della zuppa?"
+    },
+    {
+      "id": "es-it-v322",
+      "target": "el maní",
+      "pt": "l'arachide",
+      "example": "La salsa tiene maní.",
+      "examplePt": "La salsa contiene arachidi."
+    },
+    {
+      "id": "es-it-v323",
+      "target": "la lactosa",
+      "pt": "il lattosio",
+      "example": "El queso tiene lactosa.",
+      "examplePt": "Il formaggio contiene lattosio."
+    },
+    {
+      "id": "es-it-v329",
+      "target": "por separado",
+      "pt": "a parte, separato",
+      "example": "¿Me trae la salsa por separado?",
+      "examplePt": "Mi porta la salsa a parte?"
+    },
+    {
+      "id": "es-it-v331",
+      "target": "el corrientazo",
+      "pt": "il pranzo esecutivo colombiano",
+      "example": "Pedí un corrientazo para el almuerzo.",
+      "examplePt": "Ho ordinato un corrientazo a pranzo."
+    },
+    {
+      "id": "es-it-v332",
+      "target": "la porción",
+      "pt": "la porzione",
+      "example": "La porción de arroz es pequeña.",
+      "examplePt": "La porzione di riso è piccola."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Natalia",
+          "target": "Buenas tardes. Quiero reservar un almuerzo para seis personas el viernes a la una.",
+          "pt": "Buon pomeriggio. Vorrei prenotare un pranzo per sei persone venerdì all'una."
+        },
+        {
+          "speaker": "Camilo",
+          "target": "Claro. ¿Alguna preferencia o restricción?",
+          "pt": "Certo. Qualche preferenza o restrizione?"
+        },
+        {
+          "speaker": "Natalia",
+          "target": "Una persona tiene alergia al maní y otra no tolera la lactosa. ¿Qué platos tienen?",
+          "pt": "Una persona è allergica alle arachidi e un'altra non tollera il lattosio. Che piatti avete?"
+        },
+        {
+          "speaker": "Camilo",
+          "target": "El corrientazo incluye sopa, arroz, pollo, ensalada y jugo. La sopa no lleva maní ni lactosa.",
+          "pt": "Il corrientazo include zuppa, riso, pollo, insalata e succo. La zuppa non contiene arachidi né lattosio."
+        },
+        {
+          "speaker": "Natalia",
+          "target": "¿Y el postre?",
+          "pt": "E il dessert?"
+        },
+        {
+          "speaker": "Camilo",
+          "target": "El postre lleva lactosa, pero se lo podemos cambiar por fruta.",
+          "pt": "Il dessert contiene lattosio, ma possiamo sostituirlo con frutta."
+        },
+        {
+          "speaker": "Natalia",
+          "target": "Perfecto. ¿El aderezo de la ensalada va por separado?",
+          "pt": "Perfetto. La salsa dell'insalata va a parte?"
+        },
+        {
+          "speaker": "Camilo",
+          "target": "Sí, lo entregamos por separado y sin maní.",
+          "pt": "Sì, la serviamo a parte e senza arachidi."
+        },
+        {
+          "speaker": "Natalia",
+          "target": "Muy bien. Entonces reservo para el viernes a la una.",
+          "pt": "Molto bene. Allora prenoto per venerdì all'una."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "los ingredientes",
+          "pt": "gli ingredienti"
+        },
+        {
+          "target": "el maní",
+          "pt": "le arachidi"
+        },
+        {
+          "target": "la lactosa",
+          "pt": "il lattosio"
+        },
+        {
+          "target": "por separado",
+          "pt": "a parte"
+        },
+        {
+          "target": "el corrientazo",
+          "pt": "il pranzo esecutivo"
+        }
+      ],
+      "hint": "Pensa alle restrizioni alimentari e ai piatti della conversazione.",
+      "explain": "Los ingredientes, el maní, la lactosa, por separado e el corrientazo compaiono nella prenotazione e nelle soluzioni per le restrizioni."
+    },
+    {
+      "id": "s03",
+      "type": "listen",
+      "target": "El corrientazo incluye sopa, arroz, pollo, ensalada y jugo. La sopa no lleva maní ni lactosa. El aderezo va por separado y el postre se puede cambiar por fruta.",
+      "prompt": "Quali sono le restrizioni e le soluzioni che il ristorante offre?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Senza arachidi e senza lattosio; zuppa senza entrambi, salsa a parte e frutta al posto del dessert"
+        },
+        {
+          "id": "b",
+          "text": "Senza arachidi e senza lattosio; zuppa con arachidi, salsa a parte e frutta al posto del dessert"
+        },
+        {
+          "id": "c",
+          "text": "Solo senza lattosio; zuppa senza lattosio, salsa insieme e dessert normale"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ascolta quali ingredienti vengono dopo no lleva, come viene servita la salsa e con cosa può essere sostituito il dessert.",
+      "explain": "La sopa no lleva maní ni lactosa soddisfa entrambe le restrizioni; el aderezo va por separado y el postre se puede cambiar por fruta completano le soluzioni. L'opzione B mantiene le arachidi, e la C ignora le arachidi e mantiene il dessert."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Vuoi confermare se, invece del dessert, puoi ricevere frutta. Quale domanda è naturale?",
+      "options": [
+        {
+          "id": "a",
+          "text": "¿Me puede dar postre en vez de la fruta?"
+        },
+        {
+          "id": "b",
+          "text": "¿Me da el postre por separado y sin fruta?"
+        },
+        {
+          "id": "c",
+          "text": "¿Me puede dar fruta en vez del postre?"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Pensa a cosa vuoi ricevere e a cosa vuoi lasciare da parte.",
+      "explain": "En vez del postre indica ciò che esce; frutta è ciò che entra al suo posto. L'opzione A inverte lo scambio, e la B chiede solo il dessert a parte, senza sostituire nulla."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "La zuppa non contiene arachidi né lattosio, e la salsa va a parte.",
+      "tokens": [
+        "lactosa",
+        "por",
+        "sopa",
+        "va",
+        "lleva",
+        "y",
+        "maní",
+        "separado",
+        "la",
+        "aderezo",
+        "no",
+        "ni",
+        "el"
+      ],
+      "answers": [
+        [
+          "la",
+          "sopa",
+          "no",
+          "lleva",
+          "maní",
+          "ni",
+          "lactosa",
+          "y",
+          "el",
+          "aderezo",
+          "va",
+          "por",
+          "separado"
+        ],
+        [
+          "el",
+          "aderezo",
+          "va",
+          "por",
+          "separado",
+          "y",
+          "la",
+          "sopa",
+          "no",
+          "lleva",
+          "maní",
+          "ni",
+          "lactosa"
+        ],
+        [
+          "la",
+          "sopa",
+          "no",
+          "lleva",
+          "lactosa",
+          "ni",
+          "maní",
+          "y",
+          "el",
+          "aderezo",
+          "va",
+          "por",
+          "separado"
+        ],
+        [
+          "el",
+          "aderezo",
+          "va",
+          "por",
+          "separado",
+          "y",
+          "la",
+          "sopa",
+          "no",
+          "lleva",
+          "lactosa",
+          "ni",
+          "maní"
+        ]
+      ],
+      "hint": "Usa no lleva maní ni lactosa e di' che el aderezo va por separado.",
+      "explain": "No lleva maní ni lactosa indica che nessuno dei due ingredienti è nella zuppa. Por separado indica che la salsa viene a parte."
+    },
+    {
+      "id": "s06",
+      "type": "type",
+      "pt": "Ho un'allergia alle arachidi. Il piatto può essere preparato senza di esse?",
+      "accepted": [
+        "Tengo alergia al maní. ¿El plato se puede preparar sin maní?",
+        "Tengo alergia al maní. ¿El plato puede prepararse sin maní?",
+        "Tengo alergia al maní. ¿Me lo puede preparar sin maní?",
+        "Tengo alergia al maní. ¿Se puede preparar el plato sin maní?",
+        "Tengo alergia al maní. ¿El plato se puede preparar sin él?",
+        "Tengo alergia al maní. ¿El plato puede prepararse sin él?",
+        "Tengo alergia al maní. ¿Me lo puede preparar sin él?",
+        "Tengo alergia al maní. ¿Se puede preparar el plato sin él?",
+        "Tengo alergia al maní. ¿Puede preparármelo sin maní?",
+        "Tengo alergia al maní. ¿Puede preparármelo sin él?",
+        "Tengo alergia al maní. ¿Me puede preparar el plato sin maní?",
+        "Tengo alergia al maní. ¿Me puede preparar el plato sin él?",
+        "Tengo alergia al maní. ¿Puede prepararme el plato sin maní?",
+        "Tengo alergia al maní. ¿Puede prepararme el plato sin él?",
+        "Tengo alergia al maní. ¿Puede prepararse el plato sin maní?",
+        "Tengo alergia al maní. ¿Puede prepararse el plato sin él?",
+        "Soy alérgico al maní. ¿El plato se puede preparar sin maní?",
+        "Soy alérgico al maní. ¿El plato puede prepararse sin maní?",
+        "Soy alérgico al maní. ¿Me lo puede preparar sin maní?",
+        "Soy alérgico al maní. ¿Se puede preparar el plato sin maní?",
+        "Soy alérgico al maní. ¿El plato se puede preparar sin él?",
+        "Soy alérgico al maní. ¿El plato puede prepararse sin él?",
+        "Soy alérgico al maní. ¿Me lo puede preparar sin él?",
+        "Soy alérgico al maní. ¿Se puede preparar el plato sin él?",
+        "Soy alérgico al maní. ¿Puede preparármelo sin maní?",
+        "Soy alérgico al maní. ¿Puede preparármelo sin él?",
+        "Soy alérgico al maní. ¿Me puede preparar el plato sin maní?",
+        "Soy alérgico al maní. ¿Me puede preparar el plato sin él?",
+        "Soy alérgico al maní. ¿Puede prepararme el plato sin maní?",
+        "Soy alérgico al maní. ¿Puede prepararme el plato sin él?",
+        "Soy alérgico al maní. ¿Puede prepararse el plato sin maní?",
+        "Soy alérgico al maní. ¿Puede prepararse el plato sin él?",
+        "Soy alérgica al maní. ¿El plato se puede preparar sin maní?",
+        "Soy alérgica al maní. ¿El plato puede prepararse sin maní?",
+        "Soy alérgica al maní. ¿Me lo puede preparar sin maní?",
+        "Soy alérgica al maní. ¿Se puede preparar el plato sin maní?",
+        "Soy alérgica al maní. ¿El plato se puede preparar sin él?",
+        "Soy alérgica al maní. ¿El plato puede prepararse sin él?",
+        "Soy alérgica al maní. ¿Me lo puede preparar sin él?",
+        "Soy alérgica al maní. ¿Se puede preparar el plato sin él?",
+        "Soy alérgica al maní. ¿Puede preparármelo sin maní?",
+        "Soy alérgica al maní. ¿Puede preparármelo sin él?",
+        "Soy alérgica al maní. ¿Me puede preparar el plato sin maní?",
+        "Soy alérgica al maní. ¿Me puede preparar el plato sin él?",
+        "Soy alérgica al maní. ¿Puede prepararme el plato sin maní?",
+        "Soy alérgica al maní. ¿Puede prepararme el plato sin él?",
+        "Soy alérgica al maní. ¿Puede prepararse el plato sin maní?",
+        "Soy alérgica al maní. ¿Puede prepararse el plato sin él?"
+      ],
+      "hint": "Di' tengo alergia al maní e fai la domanda con se puede preparar sin...?",
+      "explain": "Tengo alergia al maní segnala la restrizione; ¿El plato se puede preparar sin maní? chiede se è possibile adattare il piatto. Con i pronomi, ¿Me lo puede preparar sin maní? e ¿Puede preparármelo sin maní? sono anche naturali."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Chiedere senza ingredienti e sostituire",
+      "body": "Per escludere ingredienti, di' sin maní ni lactosa. Con il verbo negato, di' no lleva ni maní ni lactosa. Per proporre una sostituzione, usa cambiar... por... o en vez de: ¿Me lo puede cambiar por fruta? / ¿Me puede dar fruta en vez del postre?"
+    },
+    {
+      "id": "s08",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Natalia",
+          "target": "Hola, Camilo. Se me complicó la reunión del viernes. ¿Lo pasamos para el jueves a la una y media?",
+          "pt": "Ciao, Camilo. La riunione di venerdì è diventata complicata per me. La spostiamo a giovedì all'una e mezza?"
+        },
+        {
+          "speaker": "Camilo",
+          "target": "Claro, sin problema. El jueves a la una y media los esperamos.",
+          "pt": "Certo, nessun problema. Giovedì all'una e mezza vi aspettiamo."
+        },
+        {
+          "speaker": "Natalia",
+          "target": "Gracias. Somos seis personas y mantenemos las dos restricciones: sin maní y sin lactosa.",
+          "pt": "Grazie. Siamo sei persone e manteniamo le due restrizioni: senza arachidi e senza lattosio."
+        },
+        {
+          "speaker": "Camilo",
+          "target": "Perfecto. Anotado.",
+          "pt": "Perfetto. Annotato."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Hola, Camilo. Se me complicó la reunión del viernes. ¿Lo pasamos para el jueves a la una y media? Somos seis personas y mantenemos las dos restricciones: sin maní y sin lactosa.",
+      "prompt": "A quando Natalia propone di spostare il pranzo e quali restrizioni restano?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Venerdì all'una; senza arachidi e senza lattosio"
+        },
+        {
+          "id": "b",
+          "text": "Giovedì all'una e mezza; senza arachidi e senza lattosio"
+        },
+        {
+          "id": "c",
+          "text": "Giovedì all'una e mezza; solo senza arachidi"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Ascolta il giorno e l'ora dopo para e le due restrizioni dopo sin.",
+      "explain": "El jueves a la una y media è il giorno e l'orario proposti; sin maní y sin lactosa mantiene le due restrizioni. Venerdì è il giorno vecchio, e l'opzione C dimentica il lattosio."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Camilo conferma il nuovo orario e mantiene le restrizioni. Quale risposta è completa?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Claro. El jueves a la una y media los esperamos. Mantenemos la sopa sin maní ni lactosa."
+        },
+        {
+          "id": "b",
+          "text": "Claro. El viernes a la una y media los esperamos. Mantenemos la sopa sin maní ni lactosa."
+        },
+        {
+          "id": "c",
+          "text": "Claro. El jueves a la una los esperamos. Mantenemos la sopa sin maní ni lactosa."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Controlla il giorno e l'ora proposti da Natalia.",
+      "explain": "Natalia ha proposto el jueves a la una y media. L'opzione B mantiene venerdì, e la C cambia l'ora all'una in punto."
+    },
+    {
+      "id": "s11",
+      "type": "speak",
+      "target": "Hola, Camilo. Se me complicó la reunión del viernes. ¿Lo pasamos para el jueves a la una y media? Somos seis y mantenemos las dos restricciones: sin maní y sin lactosa.",
+      "pt": "Ciao, Camilo. La riunione di venerdì è diventata complicata per me. La spostiamo a giovedì all'una e mezza? Siamo sei e manteniamo le due restrizioni: senza arachidi e senza lattosio.",
+      "hint": "Comunica il cambiamento, proponi giovedì all'una e mezza e conferma le due restrizioni.",
+      "explain": "Se me complicó la reunión del viernes spiega il motivo; ¿Lo pasamos para el jueves a la una y media? propone il nuovo orario; sin maní y sin lactosa conferma le restrizioni."
+    }
+  ]
+}

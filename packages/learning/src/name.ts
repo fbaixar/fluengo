@@ -21,6 +21,12 @@ const spanish: Record<NameProblem, string> = {
   suffix: 'Escribe un nombre antes de "-Flui".',
 };
 
+const nameMessagesIt: Record<NameProblem, string> = {
+  length: 'Scegli un nome da 2 a 12 lettere.',
+  characters: 'Usa solo lettere, separate da uno spazio o da un trattino.',
+  offensive: 'Che ne dici di un altro nome per il tuo Flui?',
+  suffix: 'Scrivi un nome prima di “-Flui”.',
+};
 export const nameMessagesEn: Record<NameProblem, string> = {
   length: 'Choose a name with 2 to 12 letters.',
   characters: 'Use only letters, with a space or hyphen between them.',
@@ -32,7 +38,15 @@ export const nameMessagesEn: Record<NameProblem, string> = {
 export const fluiNameFallbackEn = 'My';
 
 export function nameMessage(reason: NameProblem, locale: LearnerLocale) {
-  return (locale === 'en-US' ? nameMessagesEn : locale === 'es-CO' ? spanish : messages)[reason];
+  return (
+    locale === 'en-US'
+      ? nameMessagesEn
+      : locale === 'it-IT'
+        ? nameMessagesIt
+        : locale === 'es-CO'
+          ? spanish
+          : messages
+  )[reason];
 }
 
 // Lista curta e local. Compara palavras inteiras, nunca trechos ("Cunha" e "Dickson" passam).
@@ -107,7 +121,7 @@ export function fluiDisplayName(
   name: string | null | undefined,
   locale: LearnerLocale = 'pt-BR',
 ): string {
-  return `${name ?? (locale === 'en-US' ? fluiNameFallbackEn : locale === 'es-CO' ? 'Mi' : learningConfig.name.fallback)}-Flui`;
+  return `${name ?? (locale === 'en-US' ? fluiNameFallbackEn : locale === 'it-IT' ? 'Mio' : locale === 'es-CO' ? 'Mi' : learningConfig.name.fallback)}-Flui`;
 }
 
 /** Sugestão a partir do nome da conta. A pessoa precisa confirmar: nada é preenchido sozinho. */

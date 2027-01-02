@@ -55,6 +55,13 @@ class Fluengo(
             store.put("english", if (value) "1" else null)
             english = value
         }
+    private var italianUi by mutableStateOf(store.get("italianUi") == "1")
+    var italianUiEnabled: Boolean
+        get() = italianUi
+        set(value) {
+            store.put("italianUi", if (value) "1" else null)
+            italianUi = value
+        }
     private var italian by mutableStateOf(store.get("italian") == "1")
     var italianEnabled: Boolean
         get() = italian

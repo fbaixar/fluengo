@@ -128,4 +128,48 @@ export const en: typeof pt = {
   conclusaoGuardada: 'Completion saved.',
   voltarAsHistorias: 'Back to stories',
 };
-export const copy = () => (uiLocale() === 'en-US' ? en : uiLocale() === 'es-CO' ? es : pt);
+export const it: typeof pt = {
+  continuar: 'Continua',
+  preA: 'Pre-A1',
+  de: 'di',
+  respostaCerta: '✓ Risposta corretta',
+  respostaIncorreta: '× Risposta errata',
+  ouvir: 'Ascolta',
+  audioIndisponivel: (language: string) =>
+    `Impossibile riprodurre l’audio. Controlla il volume multimediale e verifica che sia installata una voce per la lingua ${language}. Frase:`,
+  ouvindo: 'In ascolto…',
+  ouvirAFrase: 'Ascolta la frase',
+  conferir: 'Verifica',
+  enviarDeNovo: 'Invia di nuovo',
+  cena: 'Scena',
+  pararAudio: 'Ferma audio',
+  ouvirACena: 'Ascolta la scena',
+  narracao: 'Narrazione',
+  ocultarTraducao: 'Nascondi traduzione',
+  verTraducao: 'Mostra traduzione',
+  ouvirFala: (v0: string | number, v1: string | number) =>
+    `Ascolta la battuta ${formatValue(v0)}, ${formatValue(v1)}`,
+  glossario: 'Glossario',
+  escolhaUmaRespostaParaConferir: 'Scegli una risposta da verificare.',
+  quaseLaPista: 'Ci sei quasi! Suggerimento:',
+  aRespostaE: 'La risposta è:',
+  concluir: 'Termina',
+  historias: 'Storie',
+  aindaNaoHaHistoriasNesteCurso: 'Questo corso non ha ancora storie. Torna presto!',
+  estadoNova: 'Nuova',
+  estadoLendo: 'In corso',
+  estadoLida: 'Letta',
+  enviandoAConclusao: 'Invio del completamento',
+  historiaConcluida: 'Storia completata!',
+  conclusaoNaoGuardada: 'Completamento non salvato',
+  sairDaHistoria: 'Esci dalla storia',
+  cenasLidas: 'Scene lette',
+  toqueEmUmaFraseParaVer: 'Tocca una frase per vedere la traduzione.',
+  naoFoiPossivelGuardarAConclusao:
+    'Impossibile salvare il completamento. Controlla la connessione e invia di nuovo.',
+  guardandoAConclusao: 'Salvataggio del completamento…',
+  conclusaoGuardada: 'Completamento salvato.',
+  voltarAsHistorias: 'Torna alle storie',
+};
+export const copy = () =>
+  uiLocale() === 'it-IT' ? it : uiLocale() === 'en-US' ? en : uiLocale() === 'es-CO' ? es : pt;

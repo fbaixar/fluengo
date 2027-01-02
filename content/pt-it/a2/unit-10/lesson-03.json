@@ -1,0 +1,355 @@
+{
+  "id": "pt-it-a2-u10-l03",
+  "unitId": "pt-it-a2-u10",
+  "order": 3,
+  "title": "Risolvere la discrepanza",
+  "goal": "Chiama per contestare un addebito doppio, chiedi una verifica e conferma la soluzione al telefono.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-it-v549",
+      "target": "Gostaria de resolver",
+      "pt": "Vorrei risolvere",
+      "example": "Gostaria de resolver um problema com a minha reserva.",
+      "examplePt": "Vorrei risolvere un problema con la mia prenotazione."
+    },
+    {
+      "id": "pt-it-v550",
+      "target": "Pelo telefone",
+      "pt": "Al telefono",
+      "example": "Prefiro falar pelo telefone.",
+      "examplePt": "Preferisco parlare al telefono."
+    },
+    {
+      "id": "pt-it-v551",
+      "target": "Pode verificar?",
+      "pt": "Puoi verificare?",
+      "example": "Pode verificar a minha reserva, por favor?",
+      "examplePt": "Puoi verificare la mia prenotazione, per favore?"
+    },
+    {
+      "id": "pt-it-v552",
+      "target": "O código da reserva",
+      "pt": "Il codice della prenotazione",
+      "example": "Qual é o código da reserva?",
+      "examplePt": "Qual è il codice della prenotazione?"
+    },
+    {
+      "id": "pt-it-v553",
+      "target": "Cobraram duas vezes",
+      "pt": "Hanno addebitato due volte",
+      "example": "Cobraram duas vezes no cartão.",
+      "examplePt": "Hanno addebitato due volte sulla carta."
+    },
+    {
+      "id": "pt-it-v554",
+      "target": "O estorno",
+      "pt": "Il rimborso",
+      "example": "Quando vai sair o estorno?",
+      "examplePt": "Quando arriverà il rimborso?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Gostaria de resolver",
+      "pt": "Vorrei risolvere",
+      "note": "«Gostaria de resolver» significa vorrei risolvere; «gostaria» addolcisce la richiesta."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Pelo telefone",
+      "pt": "Al telefono",
+      "note": "«Pelo telefone» significa al telefono; «pelo» corrisponde a por + o."
+    },
+    {
+      "id": "s03",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Bruno",
+          "target": "Pousada Mar Azul, boa tarde!",
+          "pt": "Locanda Mar Azul, buon pomeriggio!"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Boa tarde. Gostaria de resolver um problema com a minha reserva. Vi na fatura do cartão que cobraram duas vezes.",
+          "pt": "Buon pomeriggio. Vorrei risolvere un problema con la mia prenotazione. Ho visto nell'estratto conto della carta che hanno addebitato due volte."
+        },
+        {
+          "speaker": "Bruno",
+          "target": "Pode me passar o código da reserva, por favor?",
+          "pt": "Puoi darmi il codice della prenotazione, per favore?"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Claro. O código é 4827.",
+          "pt": "Certo. Il codice è 4827."
+        },
+        {
+          "speaker": "Bruno",
+          "target": "Obrigado. Vou verificar... Aqui está: cobraram duas vezes, sim. Desculpa pelo erro!",
+          "pt": "Grazie. Verifico... Ecco: hanno addebitato due volte, sì. Mi scusi per l'errore!"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Tudo bem. E quando vai sair o estorno?",
+          "pt": "Va bene. E quando arriverà il rimborso?"
+        },
+        {
+          "speaker": "Bruno",
+          "target": "O estorno sai em no máximo cinco dias úteis. Vou mandar o comprovante atualizado por e-mail hoje.",
+          "pt": "Il rimborso arriverà entro un massimo di cinque giorni lavorativi. Oggi invierò la ricevuta aggiornata via e-mail."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Ótimo! Pode verificar se o quarto com duas camas de solteiro já aparece no comprovante?",
+          "pt": "Ottimo! Puoi verificare se la camera con due letti singoli compare già nella ricevuta?"
+        },
+        {
+          "speaker": "Bruno",
+          "target": "Pode deixar! Já está trocado. Prefere falar pelo telefone amanhã para confirmar?",
+          "pt": "Fatto! È già stato cambiato. Preferisci parlare al telefono domani per confermare?"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Pode ser! Prefiro resolver pelo telefone. Obrigada!",
+          "pt": "Va bene! Preferisco risolvere al telefono. Grazie!"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "type": "listen",
+      "target": "Cobraram duas vezes no cartão. O estorno sai em no máximo cinco dias úteis.",
+      "prompt": "Qual è il problema di Lívia e quando riceve il rimborso?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Le hanno addebitato due volte e il rimborso arriverà entro un massimo di cinque giorni lavorativi."
+        },
+        {
+          "id": "b",
+          "text": "Le hanno addebitato due volte e il rimborso arriva lo stesso giorno."
+        },
+        {
+          "id": "c",
+          "text": "Le hanno addebitato solo una volta e non ha bisogno di rimborso."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ascolta il numero di volte che compare prima di «no cartão» e il termine che segue «no máximo».",
+      "explain": "«Cobraram duas vezes» significa le hanno addebitato due volte e «em no máximo cinco dias úteis» significa entro un massimo di cinque giorni lavorativi; le altre opzioni cambiano la quantità o il termine. Errore tipico: confondere «dias úteis» (giorni lavorativi) con giorni di calendario."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Pode verificar?",
+      "pt": "Puoi verificare?",
+      "note": "«Pode verificar?» significa puoi verificare?; serve a chiedere che controllino un dato."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "O código da reserva",
+      "pt": "Il codice della prenotazione",
+      "note": "«Código da reserva» significa codice della prenotazione; è il numero che identifica la prenotazione."
+    },
+    {
+      "id": "s07",
+      "type": "choose",
+      "prompt": "Chiami la locanda perché ti hanno addebitato due volte. Quale richiesta è più chiara e cortese?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Vocês cobraram errado. Manda o dinheiro!"
+        },
+        {
+          "id": "b",
+          "text": "Gostaria de resolver um problema: cobraram duas vezes no cartão. Pode verificar?"
+        },
+        {
+          "id": "c",
+          "text": "Quero cancelar tudo. Não quero mais falar com vocês."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Cerca la frase che spiega il problema e chiede una verifica con gentilezza.",
+      "explain": "L'opzione b spiega il problema e chiede che verifichino; la a è aggressiva e la c reagisce senza dare l'opportunità di risolverlo. Errore tipico: usare l'imperativo «manda» in un reclamo, che suona aggressivo."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "Cobraram duas vezes",
+      "pt": "Hanno addebitato due volte",
+      "note": "«Cobraram duas vezes» significa hanno addebitato due volte; «cobraram» è il passato di cobrar."
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "O estorno",
+      "pt": "Il rimborso",
+      "note": "«Estorno» è il rimborso del denaro al mezzo di pagamento; «sair» si usa per la data in cui compare."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "Quando arriverà il rimborso?",
+      "tokens": [
+        "vai",
+        "Quando",
+        "sair",
+        "estorno",
+        "o"
+      ],
+      "answers": [
+        [
+          "Quando",
+          "vai",
+          "sair",
+          "o",
+          "estorno"
+        ],
+        [
+          "Quando",
+          "o",
+          "estorno",
+          "vai",
+          "sair"
+        ]
+      ],
+      "hint": "Inizia con «Quando» e usa «vai sair» per chiedere del rimborso.",
+      "explain": "«Quando vai sair o estorno?» significa quando arriverà il rimborso?; «vai sair» esprime futuro prossimo."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "Scrivi in portoghese: «Puoi verificare la mia prenotazione, per favore?».",
+      "accepted": [
+        "Pode verificar a minha reserva, por favor?",
+        "Você pode verificar a minha reserva, por favor?",
+        "Pode verificar minha reserva, por favor?",
+        "Você pode verificar minha reserva, por favor?",
+        "Pode conferir a minha reserva, por favor?",
+        "Você pode conferir a minha reserva, por favor?",
+        "Pode conferir minha reserva, por favor?",
+        "Você pode conferir minha reserva, por favor?",
+        "Por favor, pode verificar a minha reserva?",
+        "Por favor, você pode verificar a minha reserva?",
+        "Por favor, pode verificar minha reserva?",
+        "Por favor, você pode verificar minha reserva?",
+        "Por favor, pode conferir a minha reserva?",
+        "Por favor, você pode conferir a minha reserva?",
+        "Por favor, pode conferir minha reserva?",
+        "Por favor, você pode conferir minha reserva?",
+        "Você pode, por favor, verificar a minha reserva?",
+        "Pode, por favor, verificar a minha reserva?",
+        "Você pode, por favor, conferir a minha reserva?",
+        "Pode, por favor, conferir a minha reserva?",
+        "Você verifica a minha reserva, por favor?",
+        "Você confere a minha reserva, por favor?",
+        "Você pode, por favor, verificar minha reserva?",
+        "Pode, por favor, verificar minha reserva?",
+        "Você pode, por favor, conferir minha reserva?",
+        "Pode, por favor, conferir minha reserva?",
+        "Você verifica minha reserva, por favor?",
+        "Você confere minha reserva, por favor?",
+        "Poderia verificar a minha reserva, por favor?",
+        "Poderia verificar minha reserva, por favor?",
+        "Poderia verificar a minha reserva? Por favor.",
+        "Poderia verificar minha reserva? Por favor.",
+        "Você poderia verificar a minha reserva, por favor?",
+        "Você poderia verificar minha reserva, por favor?",
+        "Você poderia verificar a minha reserva? Por favor.",
+        "Você poderia verificar minha reserva? Por favor.",
+        "Por favor, poderia verificar a minha reserva?",
+        "Por favor, poderia verificar minha reserva?",
+        "Por favor, você poderia verificar a minha reserva?",
+        "Por favor, você poderia verificar minha reserva?",
+        "Poderia, por favor, verificar a minha reserva?",
+        "Poderia, por favor, verificar minha reserva?",
+        "Você poderia, por favor, verificar a minha reserva?",
+        "Você poderia, por favor, verificar minha reserva?",
+        "Poderia conferir a minha reserva, por favor?",
+        "Poderia conferir minha reserva, por favor?",
+        "Poderia conferir a minha reserva? Por favor.",
+        "Poderia conferir minha reserva? Por favor.",
+        "Você poderia conferir a minha reserva, por favor?",
+        "Você poderia conferir minha reserva, por favor?",
+        "Você poderia conferir a minha reserva? Por favor.",
+        "Você poderia conferir minha reserva? Por favor.",
+        "Por favor, poderia conferir a minha reserva?",
+        "Por favor, poderia conferir minha reserva?",
+        "Por favor, você poderia conferir a minha reserva?",
+        "Por favor, você poderia conferir minha reserva?",
+        "Poderia, por favor, conferir a minha reserva?",
+        "Poderia, por favor, conferir minha reserva?",
+        "Você poderia, por favor, conferir a minha reserva?",
+        "Você poderia, por favor, conferir minha reserva?"
+      ],
+      "hint": "Usa «pode verificar» con «minha reserva» e termina con cortesia.",
+      "explain": "«Pode verificar a minha reserva, por favor?» è una richiesta cortese. Puoi anche usare «conferir» o chiedere «Você verifica minha reserva, por favor?»."
+    },
+    {
+      "id": "s12",
+      "type": "choose",
+      "prompt": "L'impiegato chiede il numero della tua prenotazione. Cosa gli rispondi?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pode verificar o código da reserva?"
+        },
+        {
+          "id": "b",
+          "text": "O código da reserva é 4827."
+        },
+        {
+          "id": "c",
+          "text": "Prefiro falar pelo telefone."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Rispondi con il dato che ti hanno chiesto.",
+      "explain": "«O código da reserva é 4827» risponde con il numero richiesto. L'opzione a chiede che verifichino il codice e la c cambia argomento. Errore tipico: confondere «código» con «comprovante»."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Boa tarde! Gostaria de resolver um problema com a minha reserva. Cobraram duas vezes no cartão. Pode verificar?",
+      "pt": "Buon pomeriggio! Vorrei risolvere un problema con la mia prenotazione. Mi hanno addebitato due volte sulla carta. Puoi verificare?",
+      "hint": "Pronuncia nasale la finale di «cartão» e marca la sillaba tonica di «cobraram» su «bra».",
+      "explain": "«Cartão» termina nel dittongo nasale «ão»; «cobraram» ha l'accento su «bra» e la desinenza «-ram» suona nasale."
+    },
+    {
+      "id": "s14",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Gostaria de resolver",
+          "pt": "Vorrei risolvere"
+        },
+        {
+          "target": "Pode verificar?",
+          "pt": "Puoi verificare?"
+        },
+        {
+          "target": "O código da reserva",
+          "pt": "Il codice della prenotazione"
+        },
+        {
+          "target": "Cobraram duas vezes",
+          "pt": "Hanno addebitato due volte"
+        },
+        {
+          "target": "O estorno",
+          "pt": "Il rimborso"
+        }
+      ],
+      "hint": "Abbina ogni espressione al suo significato in italiano.",
+      "explain": "«Cobraram duas vezes» significa hanno addebitato due volte e «o estorno» è il rimborso; «gostaria de resolver» significa vorrei risolvere."
+    }
+  ]
+}

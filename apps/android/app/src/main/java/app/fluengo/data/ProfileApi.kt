@@ -172,4 +172,4 @@ fun formatDateTime(iso: String, zone: ZoneId, locale: Locale): String = try {
 }
 
 fun exportFileName(date: LocalDate, locale: Locale = Locale.forLanguageTag("pt-BR")): String =
-    "fluengo-${if (locale.language == "en") "data" else "dados"}-$date.json"
+    "fluengo-${if (locale.language == "it") "dati" else if (locale.language == "en") "data" else "dados"}-$date.json"

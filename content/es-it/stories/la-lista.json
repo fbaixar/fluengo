@@ -1,0 +1,194 @@
+{
+  "id": "es-it-story-la-lista",
+  "course": "es-it",
+  "level": "a1",
+  "fromUnitId": "es-it-a1-u04",
+  "title": {
+    "target": "La lista",
+    "pt": "La lista"
+  },
+  "summary": "Al mercato di Cali, Mar cerca di decifrare la lista che il padre ha scritto di fretta.",
+  "minutes": 2,
+  "review": "ai-reviewed",
+  "characters": [
+    {
+      "id": "mar",
+      "name": "Mar",
+      "role": "Illustratrice di 27 anni, di Cali"
+    },
+    {
+      "id": "joel",
+      "name": "Joel",
+      "role": "Venditore al mercato di Palmira"
+    },
+    {
+      "id": "papa",
+      "name": "Papá",
+      "role": "Padre di Mar, di Popayán"
+    }
+  ],
+  "glossary": [
+    {
+      "target": "lista",
+      "pt": "lista"
+    },
+    {
+      "target": "mercado",
+      "pt": "mercato"
+    },
+    {
+      "target": "habla",
+      "pt": "parla"
+    },
+    {
+      "target": "lee",
+      "pt": "legge"
+    },
+    {
+      "target": "al final",
+      "pt": "alla fine"
+    },
+    {
+      "target": "por teléfono",
+      "pt": "al telefono"
+    },
+    {
+      "target": "firma",
+      "pt": "firma"
+    },
+    {
+      "target": "tilde",
+      "pt": "accento grafico"
+    },
+    {
+      "target": "dibujo",
+      "pt": "disegno"
+    },
+    {
+      "target": "corazón",
+      "pt": "cuore"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "c01",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "En el mercado de Cali, Mar lee la lista de su papá.",
+          "pt": "Al mercato di Cali, Mar legge la lista del padre."
+        },
+        {
+          "speaker": "mar",
+          "target": "Buenos días. Necesito una libra de papa y un aguacate.",
+          "pt": "Buongiorno. Ho bisogno di mezzo chilo di patate e un avocado."
+        },
+        {
+          "speaker": "joel",
+          "target": "¿El aguacate es para hoy?",
+          "pt": "L'avocado è per oggi?"
+        },
+        {
+          "speaker": "mar",
+          "target": "Sí, maduro, por favor.",
+          "pt": "Sì, uno maturo, per favore."
+        },
+        {
+          "speaker": "joel",
+          "target": "¿Qué más?",
+          "pt": "Qualcos'altro?"
+        },
+        {
+          "speaker": "mar",
+          "target": "Al final, «papa». ¿Otra libra?",
+          "pt": "Alla fine c'è scritto “papa”, patata. Altro mezzo chilo?"
+        }
+      ],
+      "question": {
+        "id": "s01",
+        "type": "choose",
+        "prompt": "Che cosa deve ancora confermare Mar?",
+        "options": [
+          {
+            "id": "a",
+            "text": "La quantità di patate"
+          },
+          {
+            "id": "b",
+            "text": "Il grado di maturazione dell'avocado"
+          },
+          {
+            "id": "c",
+            "text": "Il prezzo al chilo"
+          }
+        ],
+        "answerId": "a",
+        "hint": "Vedi cosa è già stato deciso e dove lei esita.",
+        "explain": "Mar ha già scelto l'avocado. L'ultima parola della lista mette in dubbio la quantità di patate."
+      }
+    },
+    {
+      "id": "c02",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "Mar habla con su papá por teléfono.",
+          "pt": "Mar chiama il padre."
+        },
+        {
+          "speaker": "mar",
+          "target": "Papá, ¿una libra de papa o dos?",
+          "pt": "Papà, è mezzo chilo di patate o un chilo?"
+        },
+        {
+          "speaker": "papa",
+          "target": "Una libra de papa. Y un aguacate.",
+          "pt": "Mezzo chilo di patate. E un avocado."
+        },
+        {
+          "speaker": "mar",
+          "target": "¿Y la papa al final?",
+          "pt": "E la patata alla fine della lista?"
+        },
+        {
+          "speaker": "papa",
+          "target": "¡Es mi firma! Falta la tilde.",
+          "pt": "È la mia firma! Mancava l'accento su “papá”, papà."
+        },
+        {
+          "speaker": "mar",
+          "target": "Papá, mejor un dibujo. Un corazón.",
+          "pt": "Papà, meglio fare un disegno. Un cuore."
+        },
+        {
+          "speaker": "papa",
+          "target": "¿Y después? ¿Medio kilo de corazón?",
+          "pt": "E allora? Mezzo chilo di cuore?"
+        }
+      ],
+      "question": {
+        "id": "s02",
+        "type": "listen",
+        "target": "Una libra de papa. Y un aguacate.",
+        "prompt": "Quale acquisto corrisponde a quello che il padre conferma?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Un chilo di patate e un avocado"
+          },
+          {
+            "id": "b",
+            "text": "Mezzo chilo di patate e un avocado"
+          },
+          {
+            "id": "c",
+            "text": "Mezzo chilo di patate e due avocado"
+          }
+        ],
+        "answerId": "b",
+        "hint": "Ascolta le quantità e ricorda quanto vale una libbra al mercato colombiano.",
+        "explain": "Una libbra equivale a mezzo chilo. L'ultima parola era la firma."
+      }
+    }
+  ]
+}

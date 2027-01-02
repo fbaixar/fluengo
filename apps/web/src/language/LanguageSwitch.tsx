@@ -1,6 +1,6 @@
 import type { LearnerLocale } from '@fluengo/contracts';
 import { useEffect, useRef, useState } from 'react';
-import { englishEnabled } from './device.ts';
+import { isLearnerLocale } from './device.ts';
 import './language.css';
 
 export interface LanguageSwitchProps {
@@ -10,16 +10,17 @@ export interface LanguageSwitchProps {
   onChange: (next: LearnerLocale) => void;
 }
 
-/** Idiomas para os quais dá para trocar; sem o inglês, sempre um só. */
+/** Outros idiomas habilitados para a interface. */
 const othersOf = (locale: LearnerLocale): LearnerLocale[] =>
-  (['pt-BR', 'es-CO', 'en-US'] as const).filter(
-    (other) => other !== locale && (other !== 'en-US' || englishEnabled()),
+  (['pt-BR', 'es-CO', 'en-US', 'it-IT'] as const).filter(
+    (other) => other !== locale && isLearnerLocale(other),
   );
 
 const languageName: Record<LearnerLocale, string> = {
   'pt-BR': 'Português',
   'es-CO': 'Español',
   'en-US': 'English',
+  'it-IT': '🇮🇹 Italiano',
 };
 
 const text = {
@@ -39,6 +40,15 @@ const text = {
     cancel: 'Cancelar',
     confirmGroup: 'Confirmar cambio de idioma',
   },
+  'it-IT': {
+    group: 'Lingua che parli',
+    change: 'Cambia lingua',
+    confirm: (other: string) =>
+      `Vuoi passare a ${other}? I progressi di ogni corso restano salvati.`,
+    confirmButton: 'Cambia',
+    cancel: 'Annulla',
+    confirmGroup: 'Conferma il cambio di lingua',
+  },
   'en-US': {
     group: 'Language you speak',
     change: 'Change language',
@@ -50,9 +60,10 @@ const text = {
 } as const;
 
 const otherNames: Record<LearnerLocale, Record<LearnerLocale, string>> = {
-  'pt-BR': { 'pt-BR': 'português', 'es-CO': 'espanhol', 'en-US': 'inglês' },
-  'es-CO': { 'pt-BR': 'portugués', 'es-CO': 'español', 'en-US': 'inglés' },
-  'en-US': { 'pt-BR': 'Portuguese', 'es-CO': 'Spanish', 'en-US': 'English' },
+  'pt-BR': { 'it-IT': 'italiano', 'pt-BR': 'português', 'es-CO': 'espanhol', 'en-US': 'inglês' },
+  'es-CO': { 'it-IT': 'italiano', 'pt-BR': 'portugués', 'es-CO': 'español', 'en-US': 'inglés' },
+  'it-IT': { 'pt-BR': 'portoghese', 'es-CO': 'spagnolo', 'en-US': 'inglese', 'it-IT': 'italiano' },
+  'en-US': { 'it-IT': 'Italian', 'pt-BR': 'Portuguese', 'es-CO': 'Spanish', 'en-US': 'English' },
 };
 
 export function LanguageSwitch({ current, onChange }: LanguageSwitchProps) {

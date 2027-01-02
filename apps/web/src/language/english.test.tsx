@@ -37,3 +37,16 @@ describe('inglês escondido', () => {
     expect(screen.getByText('I speak English')).toBeTruthy();
   });
 });
+
+it('separa o italiano da interface do italiano ensinado', async () => {
+  localStorage.setItem('fluengo.language', 'it-IT');
+  answer({ locale: 'it-IT', italianEnabled: true });
+  expect(await detectLanguage()).toBeNull();
+  expect(readStoredLanguage()).toBeNull();
+  answer({ locale: 'it-IT', italianUiEnabled: true, italianEnabled: false });
+  expect(await detectLanguage()).toBe('it-IT');
+  expect(readStoredLanguage()).toBe('it-IT');
+  expect(decideInitialLanguage({ languages: ['it-CH', 'pt-BR'] }).locale).toBe('it-IT');
+  render(<LanguageChooser onChoose={() => {}} />);
+  expect(screen.getByText('Parlo italiano')).toBeTruthy();
+});

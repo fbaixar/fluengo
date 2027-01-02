@@ -36,6 +36,18 @@ class EnglishLocaleTest {
     }
 
     @Test
+    fun italianInterfaceIsIndependentOfItalianCourses() = runBlocking {
+        assertFalse(api("""{"italianEnabled":true}""").locale("it-IT").italianUiEnabled)
+        val result = api("""{"locale":"it-IT","italianUiEnabled":true}""").locale("it-IT")
+        assertTrue(result.italianUiEnabled)
+        assertFalse(result.italianEnabled)
+        assertEquals("en", communityLanguage("en-it"))
+        assertEquals("es", communityLanguage("es-it"))
+        assertEquals("pt", communityLanguage("pt-it"))
+        assertEquals("fluengo-dati-2026-12-29.json", exportFileName(LocalDate.of(2026, 12, 29), Locale.ITALY))
+    }
+
+    @Test
     fun englishLearnersUseTargetLanguageAndLocalizedHelpers() {
         assertEquals("es", communityLanguage("es-en"))
         assertEquals("pt", communityLanguage("pt-en"))

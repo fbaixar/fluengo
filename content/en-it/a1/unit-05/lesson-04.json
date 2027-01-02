@@ -1,0 +1,317 @@
+{
+  "id": "en-it-a1-u05-l04",
+  "unitId": "en-it-a1-u05",
+  "order": 4,
+  "title": "Ripasso: un programma in due",
+  "goal": "Organizzare un programma per il fine settimana.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-it-can",
+      "target": "can",
+      "pt": "sapere, riuscire (a fare qualcosa)",
+      "example": "I can spell it.",
+      "examplePt": "So fare lo spelling."
+    },
+    {
+      "id": "en-it-cant",
+      "target": "can't",
+      "pt": "non sapere, non riuscire",
+      "example": "I can't work here.",
+      "examplePt": "Non riesco a lavorare qui."
+    },
+    {
+      "id": "en-it-right-now",
+      "target": "right now",
+      "pt": "adesso, in questo momento",
+      "example": "I'm at the bank right now.",
+      "examplePt": "Sono in banca adesso."
+    },
+    {
+      "id": "en-it-what-are-you-doing",
+      "target": "what are you doing?",
+      "pt": "che cosa stai facendo?",
+      "example": "Hi, Bia! What are you doing?",
+      "examplePt": "Ciao, Bia! Che cosa stai facendo?"
+    },
+    {
+      "id": "en-it-lets",
+      "target": "let's",
+      "pt": "andiamo (invito)",
+      "example": "Let's have lunch!",
+      "examplePt": "Andiamo a pranzo!"
+    },
+    {
+      "id": "en-it-would-you-like-to",
+      "target": "would you like to…?",
+      "pt": "vuoi…? (invito a fare qualcosa)",
+      "example": "Would you like to swim?",
+      "examplePt": "Vuoi nuotare?"
+    },
+    {
+      "id": "en-it-sounds-good",
+      "target": "sounds good",
+      "pt": "buona idea, d'accordo",
+      "example": "At seven? Sounds good!",
+      "examplePt": "Alle sette? D'accordo!"
+    },
+    {
+      "id": "en-it-im-busy",
+      "target": "I'm busy",
+      "pt": "sono occupato, sono occupata",
+      "example": "I'm busy right now.",
+      "examplePt": "Sono occupata adesso."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Nanda",
+          "target": "Hi, Breno! What are you doing?",
+          "pt": "Ciao, Breno! Che cosa stai facendo?"
+        },
+        {
+          "speaker": "Breno",
+          "target": "I'm reading. And you?",
+          "pt": "Sto leggendo. E tu?"
+        },
+        {
+          "speaker": "Nanda",
+          "target": "I'm watching TV. Would you like to go to the movies on Saturday?",
+          "pt": "Sto guardando la TV. Vuoi andare al cinema sabato?"
+        },
+        {
+          "speaker": "Breno",
+          "target": "Sorry, I can't. I work on Saturday. Let's have lunch on Sunday! I can cook.",
+          "pt": "Scusa, non posso. Lavoro sabato. Andiamo a pranzare domenica! So cucinare."
+        },
+        {
+          "speaker": "Nanda",
+          "target": "Sounds good! What time?",
+          "pt": "Buona idea! A che ora?"
+        },
+        {
+          "speaker": "Breno",
+          "target": "At one o'clock.",
+          "pt": "All'una in punto."
+        },
+        {
+          "speaker": "Nanda",
+          "target": "Great! See you on Sunday.",
+          "pt": "Ottimo! A domenica."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "My sister can cook very well.",
+      "prompt": "Che cosa hai sentito?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mia sorella sta cucinando adesso."
+        },
+        {
+          "id": "b",
+          "text": "Mia sorella sa guidare molto bene."
+        },
+        {
+          "id": "c",
+          "text": "Mia sorella sa cucinare molto bene."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Ascolta l'azione e la fine della frase.",
+      "explain": "“Can cook” significa saper cucinare, e “very well” significa molto bene."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Completa: “My husband works every day. Right now he ___ TV at home.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "is watching"
+        },
+        {
+          "id": "b",
+          "text": "watches"
+        },
+        {
+          "id": "c",
+          "text": "watching"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Confronta i due momenti: uno è routine, e l'altro no.",
+      "explain": "“Right now” richiede l'azione in corso: “is” e il verbo con -ing."
+    },
+    {
+      "id": "s04",
+      "type": "order",
+      "pt": "Vuoi nuotare domenica?",
+      "tokens": [
+        "to",
+        "you",
+        "Sunday",
+        "swim",
+        "would",
+        "on",
+        "like"
+      ],
+      "answers": [
+        [
+          "would",
+          "you",
+          "like",
+          "to",
+          "swim",
+          "on",
+          "Sunday"
+        ],
+        [
+          "on",
+          "Sunday",
+          "would",
+          "you",
+          "like",
+          "to",
+          "swim"
+        ]
+      ],
+      "hint": "È un invito a fare un'azione. Pensa a ciò che viene prima del verbo.",
+      "explain": "“Would you like to” invita, e “on” accompagna il giorno."
+    },
+    {
+      "id": "s05",
+      "type": "choose",
+      "prompt": "Un'amica scrive “Let's have lunch on Sunday!”. Hai tempo libero e l'invito ti piace molto. Che cosa rispondi?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sorry, I'm busy."
+        },
+        {
+          "id": "b",
+          "text": "Sounds good!"
+        },
+        {
+          "id": "c",
+          "text": "No, thank you."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Vuoi dire sì all'invito.",
+      "explain": "“Sounds good!” accetta l'invito. Le altre due lo rifiutano."
+    },
+    {
+      "id": "s06",
+      "type": "type",
+      "pt": "Che cosa stai facendo? Sto cucinando.",
+      "accepted": [
+        "What are you doing? I'm cooking.",
+        "What are you doing? I am cooking.",
+        "What're you doing? I'm cooking.",
+        "What're you doing? I am cooking."
+      ],
+      "hint": "Domanda e risposta parlano di questo momento. Entrambe hanno un verbo con -ing.",
+      "explain": "“Are you” diventa “I'm” nella risposta, e entrambi i verbi hanno -ing."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Routine o adesso?",
+      "body": "“I cook every day” parla di routine. “I'm cooking right now” parla di ciò che accade in questo momento. Espressioni come “every day” e “right now” aiutano a scegliere."
+    },
+    {
+      "id": "s08",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "I cook every day",
+          "pt": "io cucino tutti i giorni"
+        },
+        {
+          "target": "I'm cooking",
+          "pt": "sto cucinando"
+        },
+        {
+          "target": "I can cook",
+          "pt": "io so cucinare"
+        },
+        {
+          "target": "I can't cook",
+          "pt": "io non so cucinare"
+        },
+        {
+          "target": "let's cook",
+          "pt": "andiamo a cucinare"
+        }
+      ],
+      "hint": "Il verbo è sempre lo stesso. Guarda ciò che viene prima o dopo di esso.",
+      "explain": "Le parole intorno a “cook” mostrano se si tratta di routine, azione in corso, abilità o invito."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Sorry, I'm busy on Sunday.",
+      "prompt": "Che cosa ha detto la persona?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Scusa, sono occupata sabato."
+        },
+        {
+          "id": "b",
+          "text": "Scusa, sono occupata domenica."
+        },
+        {
+          "id": "c",
+          "text": "Scusa, lavoro domenica."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Ascolta il motivo e poi il giorno.",
+      "explain": "“I'm busy” significa sono occupata, e “on Sunday” significa domenica."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "Mio marito non sa suonare la chitarra.",
+      "tokens": [
+        "guitar",
+        "husband",
+        "play",
+        "can't",
+        "the",
+        "my"
+      ],
+      "answers": [
+        [
+          "my",
+          "husband",
+          "can't",
+          "play",
+          "the",
+          "guitar"
+        ]
+      ],
+      "hint": "Di' chi è la persona prima di dire che cosa non sa fare.",
+      "explain": "“Can't” viene prima del verbo, e “the” viene prima di “guitar”."
+    },
+    {
+      "id": "s11",
+      "type": "speak",
+      "target": "I can't go on Saturday. Let's go on Sunday!",
+      "pt": "Non posso andare sabato. Andiamo domenica!",
+      "hint": "Dai enfasi a “can't” e fai una pausa tra le due frasi.",
+      "explain": "Rifiuti un giorno e ne proponi già un altro."
+    }
+  ]
+}

@@ -1,0 +1,289 @@
+{
+  "id": "en-it-story-the-elevator",
+  "course": "en-it",
+  "level": "pre-a1",
+  "fromUnitId": "en-it-pre-a1-u02",
+  "title": {
+    "target": "The elevator",
+    "pt": "L'ascensore"
+  },
+  "summary": "L'ascensore si ferma con tre persone dentro. Chi riuscirà ad aprire la porta?",
+  "minutes": 3,
+  "review": "ai-reviewed",
+  "characters": [
+    {
+      "id": "dev",
+      "name": "Dev",
+      "role": "Nuovo residente, 29 anni, dal Canada"
+    },
+    {
+      "id": "marisol",
+      "name": "Marisol",
+      "role": "Visitatore, 41 anni, dal Messico"
+    },
+    {
+      "id": "grace",
+      "name": "Grace",
+      "role": "Signora calma, 78 anni"
+    }
+  ],
+  "glossary": [
+    {
+      "target": "the",
+      "pt": "il, la"
+    },
+    {
+      "target": "elevator",
+      "pt": "ascensore"
+    },
+    {
+      "target": "stops",
+      "pt": "si ferma (da fermare)"
+    },
+    {
+      "target": "help",
+      "pt": "soccorso, aiuto"
+    },
+    {
+      "target": "software",
+      "pt": "software, programmi"
+    },
+    {
+      "target": "bus",
+      "pt": "autobus"
+    },
+    {
+      "target": "button",
+      "pt": "pulsante"
+    },
+    {
+      "target": "door",
+      "pt": "porta"
+    },
+    {
+      "target": "opens",
+      "pt": "apre"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "c01",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "Dev, Marisol, and Grace. Bump! The elevator stops.",
+          "pt": "Dev, Marisol e Grace. Tum! L'ascensore si ferma."
+        },
+        {
+          "speaker": "dev",
+          "target": "Hello? Help!",
+          "pt": "Pronto? Aiuto!"
+        },
+        {
+          "speaker": "marisol",
+          "target": "Hi. I'm Marisol. What's your name?",
+          "pt": "Ciao. Sono Marisol. Come ti chiami?"
+        },
+        {
+          "speaker": "dev",
+          "target": "I'm Dev. I'm new here.",
+          "pt": "Sono Dev. Sono nuovo qui."
+        },
+        {
+          "speaker": "marisol",
+          "target": "What do you do, Dev?",
+          "pt": "Che cosa fai, Dev?"
+        },
+        {
+          "speaker": "dev",
+          "target": "I'm an engineer.",
+          "pt": "Sono ingegnere."
+        },
+        {
+          "speaker": "marisol",
+          "target": "An engineer? Great! Thank you!",
+          "pt": "Ingegnere? Ottimo! Grazie!"
+        }
+      ],
+      "question": {
+        "id": "s01",
+        "type": "choose",
+        "prompt": "Perché Marisol ringrazia Dev?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ha già chiamato aiuto"
+          },
+          {
+            "id": "b",
+            "text": "Lei pensa che lui riparerà l'ascensore"
+          },
+          {
+            "id": "c",
+            "text": "Anche lui vive in Messico"
+          }
+        ],
+        "answerId": "b",
+        "hint": "Pensa al problema dei tre e alla professione di Dev.",
+        "explain": "Sentendo “engineer”, Marisol immagina che Dev se ne intenda di ascensori e ringrazia prima del tempo."
+      }
+    },
+    {
+      "id": "c02",
+      "lines": [
+        {
+          "speaker": "dev",
+          "target": "No, no! I'm a software engineer. I work at home.",
+          "pt": "No, no! Sono ingegnere del software. Lavoro da casa."
+        },
+        {
+          "speaker": "marisol",
+          "target": "Oh.",
+          "pt": "Ah."
+        },
+        {
+          "speaker": "dev",
+          "target": "And you? What do you do?",
+          "pt": "E tu? Che cosa fai?"
+        },
+        {
+          "speaker": "marisol",
+          "target": "I'm a driver.",
+          "pt": "Sono autista."
+        },
+        {
+          "speaker": "dev",
+          "target": "Great! An elevator driver?",
+          "pt": "Ottimo! Autista di ascensore?"
+        },
+        {
+          "speaker": "marisol",
+          "target": "No, Dev. A bus driver.",
+          "pt": "No, Dev. Autista di autobus."
+        }
+      ],
+      "question": {
+        "id": "s02",
+        "type": "listen",
+        "target": "I'm a software engineer. I work at home.",
+        "prompt": "Perché questa risposta non aiuta i tre?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Dev oggi ha il giorno libero"
+          },
+          {
+            "id": "b",
+            "text": "Dev è nuovo del mestiere"
+          },
+          {
+            "id": "c",
+            "text": "Dev non lavora con gli ascensori"
+          }
+        ],
+        "answerId": "c",
+        "hint": "Che tipo di ingegnere è?",
+        "explain": "Dev è ingegnere, ma del software: se ne intende di programmi, non di ascensori."
+      }
+    },
+    {
+      "id": "c03",
+      "lines": [
+        {
+          "speaker": "grace",
+          "target": "Hello. I'm Grace.",
+          "pt": "Ciao. Sono Grace."
+        },
+        {
+          "speaker": "dev",
+          "target": "Hi, Grace. Are you an engineer?",
+          "pt": "Salve, Grace. Lei è ingegnere?"
+        },
+        {
+          "speaker": "grace",
+          "target": "No, I'm not. I'm a student.",
+          "pt": "No, non lo sono. Sono studentessa."
+        },
+        {
+          "speaker": "marisol",
+          "target": "Oh, no.",
+          "pt": "Ah, no."
+        },
+        {
+          "speaker": "narration",
+          "target": "Grace. A button. Click! The door opens.",
+          "pt": "Grace. Un pulsante. Clicca! La porta si apre."
+        }
+      ],
+      "question": {
+        "id": "s03",
+        "type": "choose",
+        "prompt": "Che cosa risolve il problema?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Un gesto semplice di Grace"
+          },
+          {
+            "id": "b",
+            "text": "La conoscenza di Dev"
+          },
+          {
+            "id": "c",
+            "text": "L'arrivo di un tecnico"
+          }
+        ],
+        "answerId": "a",
+        "hint": "Guarda che cosa succede subito prima del “Click!”.",
+        "explain": "Grace preme un pulsante (button) e la porta si apre (the door opens)."
+      }
+    },
+    {
+      "id": "c04",
+      "lines": [
+        {
+          "speaker": "marisol",
+          "target": "Grace! Are you an elevator engineer?",
+          "pt": "Grace! Lei è ingegnere di ascensori?"
+        },
+        {
+          "speaker": "grace",
+          "target": "No, no. I live here.",
+          "pt": "No, no. Io abito qui."
+        },
+        {
+          "speaker": "dev",
+          "target": "Thank you, Grace!",
+          "pt": "Grazie, Grace!"
+        },
+        {
+          "speaker": "grace",
+          "target": "Bye, engineer!",
+          "pt": "Ciao, ingegnere!"
+        }
+      ],
+      "question": {
+        "id": "s04",
+        "type": "choose",
+        "prompt": "Che cosa lascia intendere la risposta di Grace a Marisol?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Lei studia per diventare ingegnere"
+          },
+          {
+            "id": "b",
+            "text": "Lei conosce già i capricci di questo ascensore"
+          },
+          {
+            "id": "c",
+            "text": "Lei ha fretta di arrivare a casa"
+          }
+        ],
+        "answerId": "b",
+        "hint": "Grace risponde alla domanda sulla professione parlando di che cosa?",
+        "explain": "“I live here” spiega tutto: Grace abita nel palazzo e sa già quale pulsante premere."
+      }
+    }
+  ]
+}

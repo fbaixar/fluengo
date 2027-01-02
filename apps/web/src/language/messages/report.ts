@@ -69,4 +69,28 @@ export const en: typeof pt = {
     `Too many attempts. Try again in ${formatValue(value)} s.`,
 };
 
-export const copy = () => (uiLocale() === 'en-US' ? en : uiLocale() === 'es-CO' ? es : pt);
+export const it: typeof pt = {
+  avisarErro: 'Segnala un errore',
+  titulo: 'Segnala un errore in questa lezione',
+  instrucao: 'Raccontaci cos’è successo. Puoi inviare una segnalazione anche senza account.',
+  tipo: 'Tipo di errore',
+  tipoResposta: 'Risposta corretta non accettata',
+  tipoTraducao: 'Traduzione',
+  tipoAudio: 'Audio',
+  tipoTexto: 'Testo',
+  tipoOutro: 'Altro',
+  observacao: 'Nota (facoltativa)',
+  enviar: 'Invia segnalazione',
+  enviando: 'Invio…',
+  tentarDeNovo: 'Riprova',
+  obrigado: 'Grazie! Abbiamo ricevuto la segnalazione.',
+  fechar: 'Chiudi',
+  naoDeuParaEnviar: 'Invio della segnalazione non riuscito. Riprova.',
+  semConexao: 'Sei offline. Controlla la connessione e riprova.',
+  muitasTentativas: 'Troppi tentativi. Attendi un po’ e riprova.',
+  muitasTentativasEm: (value: string | number) =>
+    `Troppi tentativi. Riprova tra ${formatValue(value)} s.`,
+};
+
+export const copy = () =>
+  uiLocale() === 'it-IT' ? it : uiLocale() === 'en-US' ? en : uiLocale() === 'es-CO' ? es : pt;

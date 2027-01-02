@@ -1,0 +1,231 @@
+{
+  "id": "pt-it-pre-a1-u04-l02",
+  "unitId": "pt-it-pre-a1-u04",
+  "order": 2,
+  "title": "I giorni della settimana",
+  "goal": "Parla dei giorni della settimana e chiedi un appuntamento.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-it-v076",
+      "target": "A consulta",
+      "pt": "L'appuntamento medico",
+      "example": "A consulta é na quarta-feira.",
+      "examplePt": "L'appuntamento medico è mercoledì."
+    },
+    {
+      "id": "pt-it-v077",
+      "target": "Segunda-feira",
+      "pt": "Lunedì",
+      "example": "A consulta é na segunda-feira.",
+      "examplePt": "L'appuntamento medico è lunedì."
+    },
+    {
+      "id": "pt-it-v078",
+      "target": "Terça-feira",
+      "pt": "Martedì",
+      "example": "A consulta é na terça-feira.",
+      "examplePt": "L'appuntamento medico è martedì."
+    },
+    {
+      "id": "pt-it-v079",
+      "target": "Quarta-feira",
+      "pt": "Mercoledì",
+      "example": "A consulta é na quarta-feira.",
+      "examplePt": "L'appuntamento medico è mercoledì."
+    },
+    {
+      "id": "pt-it-v080",
+      "target": "Quinta-feira",
+      "pt": "Giovedì",
+      "example": "A consulta é na quinta-feira.",
+      "examplePt": "L'appuntamento medico è giovedì."
+    },
+    {
+      "id": "pt-it-v081",
+      "target": "Sexta-feira",
+      "pt": "Venerdì",
+      "example": "A consulta é na sexta-feira.",
+      "examplePt": "L'appuntamento medico è venerdì."
+    },
+    {
+      "id": "pt-it-v082",
+      "target": "Sábado",
+      "pt": "Sábado",
+      "example": "A consulta é no sábado.",
+      "examplePt": "L'appuntamento medico è sabato."
+    },
+    {
+      "id": "pt-it-v083",
+      "target": "Domingo",
+      "pt": "Domingo",
+      "example": "A consulta é no domingo.",
+      "examplePt": "L'appuntamento medico è domenica."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "A consulta",
+      "pt": "L'appuntamento medico"
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Segunda-feira",
+      "pt": "Lunedì",
+      "note": "Nel linguaggio quotidiano si dice solo «segunda». La sillaba «gun» è nasale."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "Terça-feira",
+      "pt": "Martedì",
+      "note": "Il «ç» suona come una s."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "Quarta-feira",
+      "pt": "Mercoledì",
+      "note": "«Hoje» significa oggi: hoje é quarta-feira."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "L'appuntamento medico è mercoledì.",
+      "tokens": [
+        "quarta-feira",
+        "é",
+        "A",
+        "na",
+        "consulta"
+      ],
+      "answers": [
+        [
+          "A",
+          "consulta",
+          "é",
+          "na",
+          "quarta-feira"
+        ]
+      ],
+      "hint": "Comincia con l'articolo e l'appuntamento; il giorno ha «na».",
+      "explain": "«Na» = em + a: na quarta-feira."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Il trucco dei giorni",
+      "body": "Domingo è il primo; segunda è il secondo; quarta è il quarto. Da lunedì a venerdì sono femminili: na quarta-feira, na sexta-feira; sábado e domingo, maschili: no sábado, no domingo. Nel linguaggio quotidiano si dice solo «segunda», «terça», «quarta»."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "Quinta-feira",
+      "pt": "Giovedì",
+      "note": "Nel linguaggio quotidiano si dice «quinta». La sillaba «quin» è nasale."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "Sexta-feira",
+      "pt": "Venerdì"
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "Sábado",
+      "pt": "Sábado"
+    },
+    {
+      "id": "s10",
+      "type": "teach",
+      "target": "Domingo",
+      "pt": "Domingo",
+      "note": "La sillaba «min» è nasale."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "Se domenica è il primo giorno della settimana, qual è il secondo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Terça"
+        },
+        {
+          "id": "b",
+          "text": "Segunda"
+        },
+        {
+          "id": "c",
+          "text": "Quinta"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Abbina il nome del giorno ai numeri ordinali.",
+      "explain": "«Segunda» è il secondo giorno se la settimana inizia la domenica."
+    },
+    {
+      "id": "s12",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Cláudia",
+          "target": "Bom dia! A consulta é na quarta-feira?",
+          "pt": "Buongiorno! L'appuntamento medico è mercoledì?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Bom dia! Não, é na quinta-feira.",
+          "pt": "Buongiorno! No, è giovedì."
+        },
+        {
+          "speaker": "Cláudia",
+          "target": "Quinta-feira. Obrigada!",
+          "pt": "Giovedì. Grazie!"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "De nada!",
+          "pt": "Prego!"
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "type": "listen",
+      "target": "A consulta é na quinta-feira.",
+      "prompt": "Quando è l'appuntamento?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mercoledì"
+        },
+        {
+          "id": "b",
+          "text": "Venerdì"
+        },
+        {
+          "id": "c",
+          "text": "Giovedì"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Ascolta il giorno che segue «na».",
+      "explain": "«Quinta-feira» è giovedì."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "A consulta é na quarta-feira.",
+      "pt": "L'appuntamento medico è mercoledì.",
+      "hint": "Comincia con «A consulta é» e metti l'accento su «fei» di «quarta-feira».",
+      "explain": "«Quarta-feira» è mercoledì; in «segunda», «quinta» e «domingo» la sillaba forte è nasale."
+    }
+  ]
+}

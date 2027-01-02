@@ -1,0 +1,262 @@
+{
+  "id": "pt-it-a2-u04-l01",
+  "unitId": "pt-it-a2-u04",
+  "order": 1,
+  "title": "La camicia è arrivata con un difetto",
+  "goal": "Spiega il difetto di un prodotto, capisci quali documenti chiede il negozio e chiedi il cambio.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-it-v361",
+      "target": "Defeito",
+      "pt": "Difetto",
+      "example": "A camisa veio com um defeito na manga.",
+      "examplePt": "La camicia è arrivata con un difetto nella manica."
+    },
+    {
+      "id": "pt-it-v362",
+      "target": "A troca",
+      "pt": "Il cambio (di prodotto)",
+      "example": "Quero pedir a troca da camisa.",
+      "examplePt": "Voglio chiedere il cambio della camicia."
+    },
+    {
+      "id": "pt-it-v363",
+      "target": "O comprovante",
+      "pt": "La ricevuta",
+      "example": "O comprovante está no meu e-mail.",
+      "examplePt": "La ricevuta è nella mia email."
+    },
+    {
+      "id": "pt-it-v364",
+      "target": "A nota fiscal",
+      "pt": "La fattura",
+      "example": "Preciso da nota fiscal para fazer a troca.",
+      "examplePt": "Ho bisogno della fattura per fare il cambio."
+    },
+    {
+      "id": "pt-it-v365",
+      "target": "A manga está rasgada",
+      "pt": "La manica è strappata",
+      "example": "A manga da camisa está rasgada.",
+      "examplePt": "La manica della camicia è strappata."
+    },
+    {
+      "id": "pt-it-v366",
+      "target": "Veio errado",
+      "pt": "È arrivato sbagliato",
+      "example": "O tamanho veio errado.",
+      "examplePt": "La taglia è arrivata sbagliata."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Defeito",
+      "pt": "Difetto",
+      "note": "«Defeito» significa difetto; «com defeito» significa con un difetto. «Defeituoso» significa difettoso."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "A manga está rasgada",
+      "pt": "La manica è strappata",
+      "note": "«Manga» significa manica (di abbigliamento); «rasgada» significa strappata e concorda con «manga»: «a manga está rasgada»."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "Veio errado",
+      "pt": "È arrivato sbagliato",
+      "note": "«Veio» significa è arrivato, dal verbo «vir»; si usa molto con «errado» per qualcosa che è arrivato sbagliato: «o tamanho veio errado», «a camisa veio errada»."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "A troca",
+      "pt": "Il cambio (di prodotto)",
+      "note": "«Troca» è il cambio o lo scambio di un prodotto; «trocar por» significa cambiare con. «Pedir a troca» significa chiedere il cambio."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "O comprovante",
+      "pt": "La ricevuta",
+      "note": "«Comprovante» è la ricevuta; serve a comprovare l'acquisto o il pagamento."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "A nota fiscal",
+      "pt": "La fattura",
+      "note": "In Brasile la «nota fiscal» è la fattura ufficiale. Negli acquisti online di solito arriva via email come «nota fiscal eletrônica»."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Restituire o cambiare in Brasile",
+      "body": "Quando un prodotto arriva con un difetto, conserva la «nota fiscal» e il «comprovante». Il negozio di solito chiede una foto del «defeito» e può offrire la «troca» con un altro prodotto o la «devolução» del denaro."
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "A camisa chegou com um defeito: a manga está rasgada. Você pode me mandar uma foto e o comprovante?",
+      "prompt": "Qual è il problema della camicia?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La taglia è arrivata sbagliata."
+        },
+        {
+          "id": "b",
+          "text": "Il colore non le piace."
+        },
+        {
+          "id": "c",
+          "text": "La manica è strappata."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Ascolta ciò che viene detto dopo la parola «defeito».",
+      "explain": "«A manga está rasgada» descrive il difetto: la manica è strappata. La taglia e il colore non vengono menzionati in questo messaggio."
+    },
+    {
+      "id": "s09",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Bruno",
+          "target": "Loja Vestir Bem, bom dia! Aqui é o Bruno.",
+          "pt": "Loja Vestir Bem, buongiorno! Parla Bruno."
+        },
+        {
+          "speaker": "Cláudia",
+          "target": "Bom dia! Comprei uma camisa azul no site de vocês e ela chegou com um defeito: a manga está rasgada.",
+          "pt": "Buongiorno! Ho comprato una camicia blu sul vostro sito web ed è arrivata con un difetto: la manica è strappata."
+        },
+        {
+          "speaker": "Bruno",
+          "target": "Poxa, que chato! Você tem o número do pedido e o comprovante?",
+          "pt": "Oh, che peccato! Hai il numero dell'ordine e la ricevuta?"
+        },
+        {
+          "speaker": "Cláudia",
+          "target": "Tenho o comprovante no e-mail. A nota fiscal também veio junto?",
+          "pt": "Ho la ricevuta nella email. È arrivata insieme anche la fattura?"
+        },
+        {
+          "speaker": "Bruno",
+          "target": "Se você comprou no site, a nota fiscal eletrônica está no seu e-mail. Pode me mandar uma foto da manga?",
+          "pt": "Se hai comprato sul sito web, la fattura elettronica è nella tua email. Puoi mandarmi una foto della manica?"
+        },
+        {
+          "speaker": "Cláudia",
+          "target": "Claro, já envio. E como funciona a troca?",
+          "pt": "Certo, la mando subito. E come funziona il cambio?"
+        },
+        {
+          "speaker": "Bruno",
+          "target": "Você pode escolher: trocar por outra camisa azul ou receber o dinheiro de volta. A troca é gratuita e a gente busca o produto na sua casa.",
+          "pt": "Puoi scegliere: cambiarla con un'altra camicia blu o ricevere indietro i soldi. Il cambio è gratuito e noi ritiriamo il prodotto a casa tua."
+        },
+        {
+          "speaker": "Cláudia",
+          "target": "Prefiro trocar pela mesma camisa, tamanho M. Pode ser?",
+          "pt": "Preferisco cambiarla con la stessa camicia, taglia M. Va bene?"
+        },
+        {
+          "speaker": "Bruno",
+          "target": "Pode, sim. Vou abrir o pedido de troca. Você recebe um código por e-mail e o motoboy busca a camisa em até três dias úteis.",
+          "pt": "Sì, va bene. Apro la richiesta di cambio. Ricevi un codice via email e il corriere ritira la camicia entro un massimo di tre giorni lavorativi."
+        },
+        {
+          "speaker": "Cláudia",
+          "target": "Ótimo! Obrigada, Bruno.",
+          "pt": "Fantastico! Grazie, Bruno."
+        },
+        {
+          "speaker": "Bruno",
+          "target": "De nada! Qualquer coisa, é só responder o e-mail.",
+          "pt": "Di niente! Per qualsiasi cosa, rispondi pure all'email."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Quali documenti chiede Bruno per aprire il cambio?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Solo la foto della manica."
+        },
+        {
+          "id": "b",
+          "text": "La foto della manica, il numero dell'ordine e la ricevuta."
+        },
+        {
+          "id": "c",
+          "text": "Solo il numero dell'ordine."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Rileggi tutto ciò che chiede Bruno durante la telefonata.",
+      "explain": "Bruno chiede il numero dell'ordine e la ricevuta all'inizio, e una foto della manica dopo; la fattura elettronica è già nell'email di Cláudia."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "La camicia è arrivata con un difetto nella manica.",
+      "tokens": [
+        "um",
+        "A",
+        "na",
+        "chegou",
+        "defeito",
+        "camisa",
+        "com",
+        "manga"
+      ],
+      "answers": [
+        [
+          "A",
+          "camisa",
+          "chegou",
+          "com",
+          "um",
+          "defeito",
+          "na",
+          "manga"
+        ]
+      ],
+      "hint": "Inizia dal soggetto e usa la preposizione che indica compagnia per descrivere il problema.",
+      "explain": "«Chegou com um defeito na manga» significa è arrivata con un difetto nella manica; in portoghese «na» unisce «em + a» prima di «manga»."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Scrivi in portoghese: «Voglio chiedere il cambio della camicia».",
+      "accepted": [
+        "Quero pedir a troca da camisa.",
+        "Eu quero pedir a troca da camisa.",
+        "Quero trocar a camisa.",
+        "Eu quero trocar a camisa.",
+        "Quero solicitar a troca da camisa.",
+        "Eu quero solicitar a troca da camisa."
+      ],
+      "hint": "Usa «quero» con il verbo della lezione per chiedere il cambio.",
+      "explain": "«Quero pedir a troca da camisa» è la forma più fedele; «quero trocar a camisa» è più diretta e anche naturale. «Solicitar a troca» è un'altra forma naturale."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Oi! Comprei uma camisa no site e ela chegou com um defeito. A manga está rasgada. O comprovante está no e-mail.",
+      "pt": "Ciao! Ho comprato una camicia sul sito web ed è arrivata con un difetto. La manica è strappata. La ricevuta è nella email.",
+      "hint": "Parla con calma e pronuncia chiaramente la parola «rasgada»; fai una breve pausa prima di dire dove si trova la ricevuta.",
+      "explain": "La frase spiega il prodotto, il difetto e dove si trova la ricevuta: le informazioni che il negozio chiede per avviare il cambio."
+    }
+  ]
+}

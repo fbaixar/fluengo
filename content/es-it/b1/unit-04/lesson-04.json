@@ -1,0 +1,426 @@
+{
+  "id": "es-it-b1-u04-l04",
+  "unitId": "es-it-b1-u04",
+  "order": 4,
+  "title": "Ripasso · L'addebito doppio",
+  "goal": "Risolvi un addebito doppio: leggi l'estratto conto, parla con la banca e conferma il rimborso.",
+  "minutes": 8,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "es-it-v1102",
+      "target": "abrir una cuenta",
+      "pt": "aprire un conto",
+      "example": "Quiero abrir una cuenta en este banco.",
+      "examplePt": "Voglio aprire un conto in questa banca."
+    },
+    {
+      "id": "es-it-v1108",
+      "target": "el cobro",
+      "pt": "l'addebito",
+      "example": "No reconozco este cobro en mi tarjeta.",
+      "examplePt": "Non riconosco questo addebito sulla mia carta."
+    },
+    {
+      "id": "es-it-v1110",
+      "target": "reclamar",
+      "pt": "reclamare, contestare",
+      "example": "Voy a reclamar en el banco.",
+      "examplePt": "Vado a reclamare in banca."
+    },
+    {
+      "id": "es-it-v1114",
+      "target": "el estado de cuenta",
+      "pt": "l'estratto conto",
+      "example": "Descargué el estado de cuenta del mes.",
+      "examplePt": "Ho scaricato l'estratto conto del mese."
+    },
+    {
+      "id": "es-it-v1115",
+      "target": "el asesor",
+      "pt": "l'impiegato, il consulente",
+      "example": "El asesor del banco me atendió muy bien.",
+      "examplePt": "L'impiegato della banca mi ha assistito molto bene."
+    },
+    {
+      "id": "es-it-v1116",
+      "target": "la solicitud",
+      "pt": "la richiesta, la domanda",
+      "example": "Hice la solicitud de devolución en la sucursal.",
+      "examplePt": "Ho fatto la richiesta di rimborso in filiale."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Paola",
+          "target": "Buenos días, Iván. Vengo por un cobro doble en mi estado de cuenta.",
+          "pt": "Buongiorno, Iván. Sono venuta per un addebito doppio nel mio estratto conto."
+        },
+        {
+          "speaker": "Iván",
+          "target": "Buenos días, Paola. ¿Me lo puede mostrar, por favor?",
+          "pt": "Buongiorno, Paola. Può mostrarmelo, per favore?"
+        },
+        {
+          "speaker": "Paola",
+          "target": "Sí, aquí está. El mismo cobro aparece el lunes y el martes.",
+          "pt": "Sì, eccolo qui. Lo stesso addebito compare lunedì e martedì."
+        },
+        {
+          "speaker": "Iván",
+          "target": "Tiene razón. ¿Quiere reclamar solo el cobro repetido o los dos?",
+          "pt": "Ha ragione. Vuole contestare solo l'addebito ripetuto o entrambi?"
+        },
+        {
+          "speaker": "Paola",
+          "target": "Solo el repetido. El otro sí corresponde a un pago que hice yo.",
+          "pt": "Solo quello ripetuto. L'altro corrisponde a un pagamento che ho fatto io."
+        },
+        {
+          "speaker": "Iván",
+          "target": "Perfecto. Llene esta solicitud y firme aquí. Se la envío al asesor por correo.",
+          "pt": "Perfetto. Compili questa richiesta e firmi qui. La mando al consulente via e-mail."
+        },
+        {
+          "speaker": "Paola",
+          "target": "Listo. ¿Me lo confirma por escrito cuando esté aprobada?",
+          "pt": "Fatto. Mi conferma per iscritto quando sarà approvata?"
+        },
+        {
+          "speaker": "Iván",
+          "target": "Claro. Se lo confirmo hoy mismo y la devolución llega en tres días hábiles.",
+          "pt": "Certo. Le confermo oggi stesso e il rimborso arriva in tre giorni lavorativi."
+        },
+        {
+          "speaker": "Paola",
+          "target": "Gracias. ¿Tengo que avisarle a alguien más?",
+          "pt": "Grazie. Devo avvisare qualcun altro?"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "el cobro",
+          "pt": "l'addebito"
+        },
+        {
+          "target": "el estado de cuenta",
+          "pt": "l'estratto conto"
+        },
+        {
+          "target": "el asesor",
+          "pt": "l'addetto, il consulente"
+        },
+        {
+          "target": "la solicitud",
+          "pt": "la richiesta, la domanda"
+        },
+        {
+          "target": "reclamar",
+          "pt": "reclamare, contestare"
+        }
+      ],
+      "hint": "Ripassa il vocabolario dell'addebito, dell'estratto conto e dell'assistenza.",
+      "explain": "“El cobro” è l'addebito; “el estado de cuenta” è l'estratto conto; “el asesor” è chi assiste; “la solicitud” è la richiesta; “reclamar” è contestare un addebito."
+    },
+    {
+      "id": "s03",
+      "type": "listen",
+      "target": "Buenos días. Llamo por un cobro doble en mi estado de cuenta: el mismo cobro aparece el lunes y el martes. Solo quiero reclamar el cobro repetido, porque el otro sí corresponde a un pago que hice yo. ¿Me lo pueden confirmar por escrito?",
+      "prompt": "Qual è il problema e cosa vuole Paola?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lo stesso addebito compare lunedì e martedì; lei vuole contestare solo quello ripetuto e ricevere conferma per iscritto."
+        },
+        {
+          "id": "b",
+          "text": "Lo stesso addebito compare lunedì e mercoledì; lei vuole contestare entrambi gli addebiti e chiedere un prestito alla banca."
+        },
+        {
+          "id": "c",
+          "text": "Lo stesso addebito compare una volta; lei vuole aprire un conto e chiedere una carta di debito."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ascolta i giorni in cui compare l'addebito, quale dei due vuole contestare e la richiesta finale.",
+      "explain": "Paola dice che lo stesso addebito compare lunedì e martedì; vuole contestare solo quello ripetuto, perché l'altro corrisponde a un pagamento che ha fatto lei, e chiede conferma per iscritto. Le altre opzioni cambiano i giorni, gli addebiti o la richiesta."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Quale messaggio deve inviare Paola per contestare l'addebito doppio e chiedere conferma per iscritto?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hola. No reconozco ningún cobro de mi estado de cuenta y quiero cerrar mi cuenta hoy mismo."
+        },
+        {
+          "id": "b",
+          "text": "Hola. Quiero reclamar los dos cobros y que me los devuelvan todos, aunque uno de ellos corresponde a un pago que hice yo."
+        },
+        {
+          "id": "c",
+          "text": "Hola. Quiero reclamar solo el cobro repetido de mi estado de cuenta y que me lo confirmen por escrito."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Lei riconosce che uno degli addebiti corrisponde a un pagamento che ha fatto e contesta solo quello ripetuto.",
+      "explain": "L'opzione c contesta solo l'addebito ripetuto e chiede conferma per iscritto. L'opzione a nega tutti gli addebiti e chiede la chiusura del conto; la b chiede il rimborso di entrambi, incluso quello che corrisponde a un pagamento fatto da Paola."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Voglio contestare l'addebito ripetuto, perché l'altro pagamento l'ho fatto io.",
+      "tokens": [
+        "repetido",
+        "porque",
+        "reclamar",
+        "hice",
+        "el",
+        "el",
+        "quiero",
+        "sí",
+        "otro",
+        "cobro",
+        "lo",
+        "yo",
+        "pago"
+      ],
+      "answers": [
+        [
+          "quiero",
+          "reclamar",
+          "el",
+          "cobro",
+          "repetido",
+          "porque",
+          "el",
+          "otro",
+          "pago",
+          "sí",
+          "lo",
+          "hice",
+          "yo"
+        ],
+        [
+          "quiero",
+          "reclamar",
+          "el",
+          "cobro",
+          "repetido",
+          "porque",
+          "el",
+          "otro",
+          "pago",
+          "yo",
+          "sí",
+          "lo",
+          "hice"
+        ],
+        [
+          "porque",
+          "el",
+          "otro",
+          "pago",
+          "sí",
+          "lo",
+          "hice",
+          "yo",
+          "quiero",
+          "reclamar",
+          "el",
+          "cobro",
+          "repetido"
+        ],
+        [
+          "porque",
+          "el",
+          "otro",
+          "pago",
+          "yo",
+          "sí",
+          "lo",
+          "hice",
+          "quiero",
+          "reclamar",
+          "el",
+          "cobro",
+          "repetido"
+        ]
+      ],
+      "hint": "Dì cosa vuoi contestare e poi il motivo, oppure inizia dal motivo.",
+      "explain": "La causa può venire dopo la richiesta o prima, separata da “porque”; “yo” può venire prima o dopo “sí”: entrambe le posizioni sono naturali."
+    },
+    {
+      "id": "s06",
+      "type": "type",
+      "pt": "Lo stesso addebito compare lunedì e martedì. Voglio contestare solo quello ripetuto.",
+      "accepted": [
+        "El mismo cobro aparece el lunes y el martes. Solo quiero reclamar el repetido.",
+        "El mismo cobro aparece el lunes y el martes. Quiero reclamar solo el repetido.",
+        "El mismo cobro aparece lunes y martes. Solo quiero reclamar el repetido.",
+        "El mismo cobro aparece lunes y martes. Quiero reclamar solo el repetido.",
+        "El mismo cobro aparece el lunes y el martes. Solo quiero reclamar el cobro repetido.",
+        "El mismo cobro aparece el lunes y el martes. Quiero reclamar solo el cobro repetido.",
+        "El mismo cobro aparece lunes y martes. Solo quiero reclamar el cobro repetido.",
+        "El mismo cobro aparece lunes y martes. Quiero reclamar solo el cobro repetido.",
+        "El mismo cobro aparece el lunes y el martes. Solamente quiero reclamar el repetido.",
+        "El mismo cobro aparece el lunes y el martes. Solamente quiero reclamar el cobro repetido.",
+        "El mismo cobro aparece lunes y martes. Solamente quiero reclamar el repetido.",
+        "El mismo cobro aparece lunes y martes. Solamente quiero reclamar el cobro repetido."
+      ],
+      "hint": "Dì quando compare l'addebito e quale dei due vuoi contestare.",
+      "explain": "“El mismo cobro aparece el lunes y el martes” colloca l'addebito ripetuto; “solo quiero reclamar el repetido” dice cosa si chiede. Accettiamo anche le due posizioni di “solo”, “solamente”, “el cobro repetido” e “lunes y martes” senza articoli."
+    },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Iván",
+          "target": "Hola, Paola. Le confirmo que la solicitud quedó aprobada.",
+          "pt": "Salve, Paola. Confermo che la richiesta è stata approvata."
+        },
+        {
+          "speaker": "Paola",
+          "target": "¡Qué bueno! ¿Cuándo me devuelven el dinero?",
+          "pt": "Che bello! Quando mi rimborsano il denaro?"
+        },
+        {
+          "speaker": "Iván",
+          "target": "La devolución se hace en tres días hábiles. Se lo confirmo por mensaje.",
+          "pt": "Il rimborso viene effettuato in tre giorni lavorativi. Le confermo via messaggio."
+        },
+        {
+          "speaker": "Paola",
+          "target": "Gracias. ¿Me puede enviar el comprobante de la devolución?",
+          "pt": "Grazie. Può inviarmi la ricevuta del rimborso?"
+        },
+        {
+          "speaker": "Iván",
+          "target": "Sí, se lo envío ahora a su correo electrónico.",
+          "pt": "Sì, gliela invio subito al suo indirizzo e-mail."
+        },
+        {
+          "speaker": "Paola",
+          "target": "Perfecto. ¿Y no me van a cobrar comisión por la devolución?",
+          "pt": "Perfetto. E non mi addebiteranno commissioni per il rimborso?"
+        },
+        {
+          "speaker": "Iván",
+          "target": "No, no hay ninguna comisión. Quedo atento a cualquier duda.",
+          "pt": "No, non c'è alcuna commissione. Resto a disposizione per qualsiasi dubbio."
+        },
+        {
+          "speaker": "Paola",
+          "target": "Muy amable. Hasta luego.",
+          "pt": "Molto gentile. Arrivederci."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "Buenos días, Paola. Le confirmo que su solicitud quedó aprobada. La devolución del cobro repetido se hace en tres días hábiles y no tiene ninguna comisión. Le envío el comprobante a su correo electrónico ahora y se lo confirmo también por mensaje.",
+      "prompt": "Cosa è stato approvato, in quanto tempo avviene il rimborso e attraverso quali canali arriva la conferma?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La richiesta è stata approvata; il rimborso parte in cinque giorni lavorativi e la conferma arriva solo per telefono."
+        },
+        {
+          "id": "b",
+          "text": "La richiesta è stata approvata; il rimborso parte in tre giorni lavorativi, senza commissioni, e la conferma arriva via e-mail e via messaggio."
+        },
+        {
+          "id": "c",
+          "text": "La richiesta è stata negata; il rimborso parte in tre giorni lavorativi, con commissione, e la conferma arriva tramite l'app."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Ascolta il termine del rimborso, se ci sono commissioni e i canali che Iván menziona alla fine.",
+      "explain": "Iván conferma che la richiesta è stata approvata, che il rimborso dell'addebito ripetuto parte in tre giorni lavorativi senza alcuna commissione e che la ricevuta arriva via e-mail e la conferma anche via messaggio. Le altre opzioni cambiano lo stato, il termine, la commissione o i canali."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "Quale risposta di Iván conferma che le invia subito la ricevuta a Paola?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sí, lo se envío ahora a su correo electrónico."
+        },
+        {
+          "id": "b",
+          "text": "Sí, se le envío ahora a su correo electrónico."
+        },
+        {
+          "id": "c",
+          "text": "Sí, se lo envío ahora a su correo electrónico."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Con due pronomi, prima viene chi riceve e poi la ricevuta.",
+      "explain": "“Se lo envío” unisce “se” (a te/Lei) e “lo” (la ricevuta), in quest'ordine. “Lo se” inverte i pronomi, e “se le” non rappresenta la ricevuta."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Contestare con pronomi doppi",
+      "body": "Addebito: “Quiero reclamar el cobro repetido”. Rimborso: “Quiero que me devuelvan el dinero del cobro repetido”. Conferma: “¿Me lo puede confirmar por escrito?”. In “Se lo confirmo hoy”: “se”=ricevente, “lo”=confermato."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "Non c'è alcuna commissione per il rimborso.",
+      "tokens": [
+        "devolución",
+        "ninguna",
+        "hay",
+        "la",
+        "comisión",
+        "no",
+        "por"
+      ],
+      "answers": [
+        [
+          "no",
+          "hay",
+          "ninguna",
+          "comisión",
+          "por",
+          "la",
+          "devolución"
+        ],
+        [
+          "por",
+          "la",
+          "devolución",
+          "no",
+          "hay",
+          "ninguna",
+          "comisión"
+        ]
+      ],
+      "hint": "Dì che non ci sono commissioni e indica l'operazione; l'espressione di riferimento può stare all'inizio o alla fine.",
+      "explain": "“No hay ninguna comisión por la devolución” e “Por la devolución no hay ninguna comisión” hanno lo stesso significato; l'espressione con “por” può aprire o chiudere la frase."
+    },
+    {
+      "id": "s12",
+      "type": "speak",
+      "target": "Vengo por un cobro doble en mi estado de cuenta: el mismo cobro aparece el lunes y el martes, y solo quiero reclamar el repetido. Ya llené la solicitud, el asesor me dijo que la devolución llega en tres días hábiles y quiero que me lo confirmen por escrito.",
+      "pt": "Sono venuta per un addebito doppio nel mio estratto conto: lo stesso addebito compare lunedì e martedì, e voglio contestare solo quello ripetuto. Ho già compilato la richiesta, il consulente mi ha detto che il rimborso arriva in tre giorni lavorativi e voglio che me lo confermino per iscritto.",
+      "hint": "Spiega l'addebito doppio, cosa vuoi contestare, cosa hai già fatto e chiedi conferma per iscritto.",
+      "explain": "“Vengo por un cobro doble en mi estado de cuenta” presenta il problema; “solo quiero reclamar el repetido” dice la richiesta; “ya llené la solicitud” mostra cosa è stato fatto; l'ultima parte usa “quiero que me lo confirmen por escrito”."
+    }
+  ]
+}

@@ -197,6 +197,7 @@ export function buildApp(options: AppOptions) {
     reply.header('cache-control', 'private, no-store');
     return {
       locale: localeForIp(request.ip),
+      italianUiEnabled: process.env.FLUENGO_ITALIAN_UI === '1',
       englishEnabled: process.env.FLUENGO_ENGLISH === '1',
       italianEnabled: process.env.FLUENGO_ITALIAN === '1',
     };
@@ -269,7 +270,10 @@ export function buildApp(options: AppOptions) {
   }
   app.get(apiRoutes.courses.path, async (request, reply) => {
     const { from } = parseBody(apiRoutes.courses.request, request.query);
-    if (from === 'en-US' && process.env.FLUENGO_ENGLISH !== '1')
+    if (
+      (from === 'it-IT' && process.env.FLUENGO_ITALIAN_UI !== '1') ||
+      (from === 'en-US' && process.env.FLUENGO_ENGLISH !== '1')
+    )
       throw new HttpError('VALIDATION_FAILED', { fields: ['from'] });
     return cached(request, reply, catalog.courses(from));
   });

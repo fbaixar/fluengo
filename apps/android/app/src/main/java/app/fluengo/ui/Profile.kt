@@ -87,9 +87,10 @@ private fun SignedIn(screens: Screens, content: @Composable () -> Unit) {
 @Composable
 private fun courseLabel(course: String): String = when (course) {
     "en" -> stringResource(R.string.profile_course_en)
+    "en-it" -> stringResource(R.string.language_en)
     "en-es" -> stringResource(R.string.profile_course_en_es)
-    "es-CO", "es-en" -> stringResource(R.string.profile_course_es_co)
-    "pt-BR", "pt-en" -> stringResource(R.string.profile_course_pt_br)
+    "es-CO", "es-en", "es-it" -> stringResource(R.string.profile_course_es_co)
+    "pt-BR", "pt-en", "pt-it" -> stringResource(R.string.profile_course_pt_br)
     "it", "it-es", "it-en" -> stringResource(R.string.profile_course_it)
     else -> course
 }

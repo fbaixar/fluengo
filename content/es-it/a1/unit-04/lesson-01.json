@@ -1,0 +1,416 @@
+{
+  "id": "es-it-a1-u04-l01",
+  "unitId": "es-it-a1-u04",
+  "order": 1,
+  "title": "La lista del mercato",
+  "goal": "Prepara la lista del mercato.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-it-v115",
+      "target": "papa",
+      "pt": "patata",
+      "example": "La papa vale dos mil pesos.",
+      "examplePt": "La patata costa duemila pesos."
+    },
+    {
+      "id": "es-it-v116",
+      "target": "aguacate",
+      "pt": "avocado",
+      "example": "Un aguacate, por favor.",
+      "examplePt": "Un avocado, per favore."
+    },
+    {
+      "id": "es-it-v117",
+      "target": "banano",
+      "pt": "banana",
+      "example": "¿Cuánto vale el banano?",
+      "examplePt": "Quanto costa la banana?"
+    },
+    {
+      "id": "es-it-v118",
+      "target": "libra",
+      "pt": "libbra (500 grammi)",
+      "example": "Una libra de papa, por favor.",
+      "examplePt": "Una libbra di patate, per favore."
+    },
+    {
+      "id": "es-it-v119",
+      "target": "medio kilo",
+      "pt": "mezzo chilo",
+      "example": "Medio kilo de banano, por favor.",
+      "examplePt": "Mezzo chilo di banana, per favore."
+    },
+    {
+      "id": "es-it-v120",
+      "target": "necesito",
+      "pt": "ho bisogno di",
+      "example": "Necesito un aguacate.",
+      "examplePt": "Ho bisogno di un avocado."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "aguacate",
+      "pt": "avocado",
+      "note": "Un aguacate, por favor. — Un avocado, per favore."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "necesito",
+      "pt": "ho bisogno di",
+      "note": "Necesito un aguacate. — Ho bisogno di un avocado. Qui, la forma più comune è usare necesitar direttamente con il sostantivo."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "banano",
+      "pt": "banana",
+      "note": "¿Cuánto vale el banano? — Quanto costa la banana? Parola maschile: el banano."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "papa",
+      "pt": "patata",
+      "note": "La papa vale dos mil pesos. — La patata costa duemila pesos."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "libra",
+      "pt": "libbra (500 grammi)",
+      "note": "Una libra de papa, por favor. — Una libbra di patate, per favore."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Quanto pesa una libbra?",
+      "body": "Nei mercati colombiani, una libra vale di solito 500 grammi, lo stesso che medio kilo. Dopo la quantità viene de: una libra de papa, dos libras de papa."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "medio kilo",
+      "pt": "mezzo chilo",
+      "note": "Medio kilo de banano, por favor. — Mezzo chilo di banana, per favore. Come in italiano, non vuole un."
+    },
+    {
+      "id": "s08",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Gloria",
+          "target": "Buenos días. ¿Qué necesita?",
+          "pt": "Buongiorno. Di cosa ha bisogno Lei?"
+        },
+        {
+          "speaker": "Pablo",
+          "target": "Necesito dos libras de papa.",
+          "pt": "Ho bisogno di due libbre di patate."
+        },
+        {
+          "speaker": "Gloria",
+          "target": "Claro. ¿Qué más?",
+          "pt": "Certo. Qualcos'altro?"
+        },
+        {
+          "speaker": "Pablo",
+          "target": "Un aguacate para hoy. ¿Tiene banano?",
+          "pt": "Un avocado per oggi. Ha banane?"
+        },
+        {
+          "speaker": "Gloria",
+          "target": "Sí, aquí está.",
+          "pt": "Sì, è qui."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "Medio kilo, por favor.",
+          "pt": "Mezzo chilo, per favore."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Necesito una libra de papa y un aguacate.",
+      "prompt": "Che cosa c'è nella lista?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Patata e banana"
+        },
+        {
+          "id": "b",
+          "text": "Banana e avocado"
+        },
+        {
+          "id": "c",
+          "text": "Patata e avocado"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Sono due prodotti, uno prima e uno dopo y.",
+      "explain": "Papa è patata, e aguacate è avocado."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "La ricetta chiede 500 grammi di patate. Che cosa chiedi al mercato?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Una libra de papa."
+        },
+        {
+          "id": "b",
+          "text": "Dos libras de papa."
+        },
+        {
+          "id": "c",
+          "text": "Una libra de banano."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Controlla la quantità e anche il prodotto.",
+      "explain": "Nel mercato colombiano, una libra vale di solito 500 grammi. Papa è patata."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "Ho bisogno di mezzo chilo di banana.",
+      "tokens": [
+        "kilo",
+        "de",
+        "necesito",
+        "banano",
+        "medio"
+      ],
+      "answers": [
+        [
+          "necesito",
+          "medio",
+          "kilo",
+          "de",
+          "banano"
+        ]
+      ],
+      "hint": "Pensa a quale delle parole deve collegare de.",
+      "explain": "In questa frase, necesito si collega direttamente alla quantità. Il de collega la quantità al prodotto."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Può darmi una libbra di patate, per favore? (con usted)",
+      "accepted": [
+        "¿Me da una libra de papa, por favor?",
+        "Por favor, ¿me da una libra de papa?",
+        "¿Me da, por favor, una libra de papa?",
+        "¿Me regala una libra de papa, por favor?",
+        "Por favor, ¿me regala una libra de papa?",
+        "¿Me regala, por favor, una libra de papa?",
+        "¿Me vende una libra de papa, por favor?",
+        "Por favor, ¿me vende una libra de papa?",
+        "¿Me vende, por favor, una libra de papa?",
+        "¿Usted me da una libra de papa, por favor?",
+        "Por favor, ¿usted me da una libra de papa?",
+        "¿Usted me da, por favor, una libra de papa?",
+        "¿Me puede dar una libra de papa, por favor?",
+        "Por favor, ¿me puede dar una libra de papa?",
+        "¿Me puede dar, por favor, una libra de papa?",
+        "¿Me puede, por favor, dar una libra de papa?",
+        "¿Puede darme una libra de papa, por favor?",
+        "Por favor, ¿puede darme una libra de papa?",
+        "¿Puede darme, por favor, una libra de papa?",
+        "¿Puede, por favor, darme una libra de papa?",
+        "¿Me puede regalar una libra de papa, por favor?",
+        "Por favor, ¿me puede regalar una libra de papa?",
+        "¿Me puede regalar, por favor, una libra de papa?",
+        "¿Me puede, por favor, regalar una libra de papa?",
+        "¿Puede regalarme una libra de papa, por favor?",
+        "Por favor, ¿puede regalarme una libra de papa?",
+        "¿Puede regalarme, por favor, una libra de papa?",
+        "¿Puede, por favor, regalarme una libra de papa?",
+        "¿Me puede vender una libra de papa, por favor?",
+        "Por favor, ¿me puede vender una libra de papa?",
+        "¿Me puede vender, por favor, una libra de papa?",
+        "¿Me puede, por favor, vender una libra de papa?",
+        "¿Puede venderme una libra de papa, por favor?",
+        "Por favor, ¿puede venderme una libra de papa?",
+        "¿Puede venderme, por favor, una libra de papa?",
+        "¿Puede, por favor, venderme una libra de papa?",
+        "¿Me podría dar una libra de papa, por favor?",
+        "Por favor, ¿me podría dar una libra de papa?",
+        "¿Me podría dar, por favor, una libra de papa?",
+        "¿Me podría, por favor, dar una libra de papa?",
+        "¿Podría darme una libra de papa, por favor?",
+        "Por favor, ¿podría darme una libra de papa?",
+        "¿Podría darme, por favor, una libra de papa?",
+        "¿Podría, por favor, darme una libra de papa?",
+        "¿Me podría regalar una libra de papa, por favor?",
+        "Por favor, ¿me podría regalar una libra de papa?",
+        "¿Me podría regalar, por favor, una libra de papa?",
+        "¿Me podría, por favor, regalar una libra de papa?",
+        "¿Podría regalarme una libra de papa, por favor?",
+        "Por favor, ¿podría regalarme una libra de papa?",
+        "¿Podría regalarme, por favor, una libra de papa?",
+        "¿Podría, por favor, regalarme una libra de papa?",
+        "¿Me podría vender una libra de papa, por favor?",
+        "Por favor, ¿me podría vender una libra de papa?",
+        "¿Me podría vender, por favor, una libra de papa?",
+        "¿Me podría, por favor, vender una libra de papa?",
+        "¿Podría venderme una libra de papa, por favor?",
+        "Por favor, ¿podría venderme una libra de papa?",
+        "¿Podría venderme, por favor, una libra de papa?",
+        "¿Podría, por favor, venderme una libra de papa?",
+        "¿Me da una libra de papas, por favor?",
+        "Por favor, ¿me da una libra de papas?",
+        "¿Me da, por favor, una libra de papas?",
+        "¿Me regala una libra de papas, por favor?",
+        "Por favor, ¿me regala una libra de papas?",
+        "¿Me regala, por favor, una libra de papas?",
+        "¿Me vende una libra de papas, por favor?",
+        "Por favor, ¿me vende una libra de papas?",
+        "¿Me vende, por favor, una libra de papas?",
+        "¿Usted me da una libra de papas, por favor?",
+        "Por favor, ¿usted me da una libra de papas?",
+        "¿Usted me da, por favor, una libra de papas?",
+        "¿Me puede dar una libra de papas, por favor?",
+        "Por favor, ¿me puede dar una libra de papas?",
+        "¿Me puede dar, por favor, una libra de papas?",
+        "¿Me puede, por favor, dar una libra de papas?",
+        "¿Puede darme una libra de papas, por favor?",
+        "Por favor, ¿puede darme una libra de papas?",
+        "¿Puede darme, por favor, una libra de papas?",
+        "¿Puede, por favor, darme una libra de papas?",
+        "¿Me puede regalar una libra de papas, por favor?",
+        "Por favor, ¿me puede regalar una libra de papas?",
+        "¿Me puede regalar, por favor, una libra de papas?",
+        "¿Me puede, por favor, regalar una libra de papas?",
+        "¿Puede regalarme una libra de papas, por favor?",
+        "Por favor, ¿puede regalarme una libra de papas?",
+        "¿Puede regalarme, por favor, una libra de papas?",
+        "¿Puede, por favor, regalarme una libra de papas?",
+        "¿Me puede vender una libra de papas, por favor?",
+        "Por favor, ¿me puede vender una libra de papas?",
+        "¿Me puede vender, por favor, una libra de papas?",
+        "¿Me puede, por favor, vender una libra de papas?",
+        "¿Puede venderme una libra de papas, por favor?",
+        "Por favor, ¿puede venderme una libra de papas?",
+        "¿Puede venderme, por favor, una libra de papas?",
+        "¿Puede, por favor, venderme una libra de papas?",
+        "¿Me podría dar una libra de papas, por favor?",
+        "Por favor, ¿me podría dar una libra de papas?",
+        "¿Me podría dar, por favor, una libra de papas?",
+        "¿Me podría, por favor, dar una libra de papas?",
+        "¿Podría darme una libra de papas, por favor?",
+        "Por favor, ¿podría darme una libra de papas?",
+        "¿Podría darme, por favor, una libra de papas?",
+        "¿Podría, por favor, darme una libra de papas?",
+        "¿Me podría regalar una libra de papas, por favor?",
+        "Por favor, ¿me podría regalar una libra de papas?",
+        "¿Me podría regalar, por favor, una libra de papas?",
+        "¿Me podría, por favor, regalar una libra de papas?",
+        "¿Podría regalarme una libra de papas, por favor?",
+        "Por favor, ¿podría regalarme una libra de papas?",
+        "¿Podría regalarme, por favor, una libra de papas?",
+        "¿Podría, por favor, regalarme una libra de papas?",
+        "¿Me podría vender una libra de papas, por favor?",
+        "Por favor, ¿me podría vender una libra de papas?",
+        "¿Me podría vender, por favor, una libra de papas?",
+        "¿Me podría, por favor, vender una libra de papas?",
+        "¿Podría venderme una libra de papas, por favor?",
+        "Por favor, ¿podría venderme una libra de papas?",
+        "¿Podría venderme, por favor, una libra de papas?",
+        "¿Podría, por favor, venderme una libra de papas?",
+        "¿Usted me puede dar una libra de papa, por favor?",
+        "Por favor, ¿usted me puede dar una libra de papa?",
+        "¿Usted me puede dar, por favor, una libra de papa?",
+        "¿Usted me puede, por favor, dar una libra de papa?",
+        "¿Usted me puede regalar una libra de papa, por favor?",
+        "¿Usted me puede vender una libra de papa, por favor?",
+        "¿Usted puede darme una libra de papa, por favor?",
+        "Por favor, ¿usted puede darme una libra de papa?",
+        "¿Usted puede darme, por favor, una libra de papa?",
+        "¿Usted puede, por favor, darme una libra de papa?",
+        "¿Puede usted darme una libra de papa, por favor?",
+        "Por favor, ¿puede usted darme una libra de papa?",
+        "¿Puede usted darme, por favor, una libra de papa?",
+        "¿Puede usted, por favor, darme una libra de papa?",
+        "¿Usted me regala una libra de papa, por favor?",
+        "Por favor, ¿usted me regala una libra de papa?",
+        "¿Usted me regala, por favor, una libra de papa?",
+        "¿Usted me vende una libra de papa, por favor?",
+        "Por favor, ¿usted me vende una libra de papa?",
+        "¿Usted me vende, por favor, una libra de papa?",
+        "¿Usted me puede dar una libra de papas, por favor?",
+        "Por favor, ¿usted me puede dar una libra de papas?",
+        "¿Usted me puede dar, por favor, una libra de papas?",
+        "¿Usted me puede, por favor, dar una libra de papas?",
+        "¿Usted me puede regalar una libra de papas, por favor?",
+        "¿Usted me puede vender una libra de papas, por favor?",
+        "¿Usted puede darme una libra de papas, por favor?",
+        "Por favor, ¿usted puede darme una libra de papas?",
+        "¿Usted puede darme, por favor, una libra de papas?",
+        "¿Usted puede, por favor, darme una libra de papas?",
+        "¿Puede usted darme una libra de papas, por favor?",
+        "Por favor, ¿puede usted darme una libra de papas?",
+        "¿Puede usted darme, por favor, una libra de papas?",
+        "¿Puede usted, por favor, darme una libra de papas?",
+        "¿Usted me regala una libra de papas, por favor?",
+        "Por favor, ¿usted me regala una libra de papas?",
+        "¿Usted me regala, por favor, una libra de papas?",
+        "¿Usted me vende una libra de papas, por favor?",
+        "Por favor, ¿usted me vende una libra de papas?",
+        "¿Usted me vende, por favor, una libra de papas?",
+        "¿Usted me podría dar una libra de papa, por favor?",
+        "Por favor, ¿usted me podría dar una libra de papa?",
+        "¿Usted me podría dar, por favor, una libra de papa?",
+        "¿Usted me podría, por favor, dar una libra de papa?",
+        "¿Usted podría darme una libra de papa, por favor?",
+        "Por favor, ¿usted podría darme una libra de papa?",
+        "¿Usted podría darme, por favor, una libra de papa?",
+        "¿Usted podría, por favor, darme una libra de papa?",
+        "¿Podría usted darme una libra de papa, por favor?",
+        "Por favor, ¿podría usted darme una libra de papa?",
+        "¿Podría usted darme, por favor, una libra de papa?",
+        "¿Podría usted, por favor, darme una libra de papa?",
+        "¿Usted me podría dar una libra de papas, por favor?",
+        "Por favor, ¿usted me podría dar una libra de papas?",
+        "¿Usted me podría dar, por favor, una libra de papas?",
+        "¿Usted me podría, por favor, dar una libra de papas?",
+        "¿Usted podría darme una libra de papas, por favor?",
+        "Por favor, ¿usted podría darme una libra de papas?",
+        "¿Usted podría darme, por favor, una libra de papas?",
+        "¿Usted podría, por favor, darme una libra de papas?",
+        "¿Podría usted darme una libra de papas, por favor?",
+        "Por favor, ¿podría usted darme una libra de papas?",
+        "¿Podría usted darme, por favor, una libra de papas?",
+        "¿Podría usted, por favor, darme una libra de papas?"
+      ],
+      "hint": "Usa la richiesta che hai imparato alla panetteria.",
+      "explain": "¿Me da…? fa la richiesta, e de collega la libra alla patata. In Colombia, si chiede anche con ¿Me regala…?, senza aspettarsi che sia gratis."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Papa e papá",
+      "body": "In papa, patata, l'accento è sulla prima sillaba. In papá, papà, è sull'ultima. Ascolta dove sale la voce."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "¿Tiene aguacate para hoy?",
+      "pt": "C'è avocado per oggi?",
+      "hint": "Dì gua come in “guanto”.",
+      "explain": "Para hoy indica che vuoi l'avocado pronto da mangiare oggi."
+    }
+  ]
+}

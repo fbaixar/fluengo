@@ -1,0 +1,224 @@
+{
+  "id": "en-it-pre-a1-u02-l01",
+  "unitId": "en-it-pre-a1-u02",
+  "order": 1,
+  "title": "Di dove sei?",
+  "goal": "Dire di dove si è e dove si abita.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-it-where-are-you-from",
+      "target": "where are you from?",
+      "pt": "di dove sei?",
+      "example": "Hi! Where are you from?",
+      "examplePt": "Ciao! Di dove sei?"
+    },
+    {
+      "id": "en-it-i-am-from",
+      "target": "I'm from",
+      "pt": "io sono di",
+      "example": "I'm from Recife.",
+      "examplePt": "Io sono di Recife."
+    },
+    {
+      "id": "en-it-brazil",
+      "target": "Brazil",
+      "pt": "Brasile",
+      "example": "I'm from Brazil.",
+      "examplePt": "Io sono del Brasile."
+    },
+    {
+      "id": "en-it-canada",
+      "target": "Canada",
+      "pt": "Canada",
+      "example": "I'm from Canada.",
+      "examplePt": "Io sono del Canada."
+    },
+    {
+      "id": "en-it-mexico",
+      "target": "Mexico",
+      "pt": "Messico",
+      "example": "I'm from Mexico.",
+      "examplePt": "Io sono del Messico."
+    },
+    {
+      "id": "en-it-i-live-in",
+      "target": "I live in",
+      "pt": "io abito a",
+      "example": "I live in Santos.",
+      "examplePt": "Io abito a Santos."
+    },
+    {
+      "id": "en-it-here",
+      "target": "here",
+      "pt": "qui",
+      "example": "I live here.",
+      "examplePt": "Io abito qui."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Where are you from?",
+      "pt": "Di dove sei?",
+      "note": "Il “from” (da) va alla fine della domanda."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "I'm from Recife.",
+      "pt": "Io sono di Recife."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "Brazil",
+      "pt": "Brasile",
+      "note": "L'accento cade alla fine: bra-ZIL."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "Canada",
+      "pt": "Canada",
+      "note": "L'accento cade all'inizio: CA-na-da."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Mexico",
+      "pt": "Messico",
+      "note": "La x suona come “ks”."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "I live in Santos.",
+      "pt": "Io abito a Santos.",
+      "note": "“From” indica l'origine. “In” indica il luogo in cui si è."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "I live here.",
+      "pt": "Io abito qui.",
+      "note": "Per dire “abito qui”, usa “I live here”. “In here” significa “qui dentro”."
+    },
+    {
+      "id": "s08",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "La r dell'inglese",
+      "body": "In “from” e “Brazil”, la lingua si curva all'indietro senza toccare il palato. Non è la r di “carro” né quella di “caro”."
+    },
+    {
+      "id": "s09",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Julia",
+          "target": "Where are you from, Ken?",
+          "pt": "Di dove sei, Ken?"
+        },
+        {
+          "speaker": "Ken",
+          "target": "I'm from Canada. And you?",
+          "pt": "Io sono del Canada. E tu?"
+        },
+        {
+          "speaker": "Julia",
+          "target": "I'm from Mexico. I live here.",
+          "pt": "Io sono del Messico. Io abito qui."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "type": "listen",
+      "target": "I'm from Mexico.",
+      "prompt": "Che cosa ha detto la persona?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Io abito in Messico."
+        },
+        {
+          "id": "b",
+          "text": "Io sono del Messico."
+        },
+        {
+          "id": "c",
+          "text": "Io sono del Canada."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Fai attenzione se la frase parla di origine o di residenza.",
+      "explain": "“I'm from” indica l'origine. Per la residenza sarebbe “I live in”."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "Sei del Canada e oggi abiti in Brasile. Quale opzione lo dice?",
+      "options": [
+        {
+          "id": "a",
+          "text": "I'm from Brazil. I live in Canada."
+        },
+        {
+          "id": "b",
+          "text": "I'm from Canada. I live in Canada."
+        },
+        {
+          "id": "c",
+          "text": "I'm from Canada. I live in Brazil."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Separa le due informazioni: di dove sei e dove abiti.",
+      "explain": "“From Canada” è l'origine e “live in Brazil” è dove abiti."
+    },
+    {
+      "id": "s12",
+      "type": "order",
+      "pt": "Di dove sei?",
+      "tokens": [
+        "you",
+        "from",
+        "where",
+        "are"
+      ],
+      "answers": [
+        [
+          "where",
+          "are",
+          "you",
+          "from"
+        ]
+      ],
+      "hint": "In inglese, la domanda non segue l'ordine dell'italiano.",
+      "explain": "Nella domanda, “are” viene prima di “you”, e “from” resta alla fine."
+    },
+    {
+      "id": "s13",
+      "type": "type",
+      "pt": "Io abito in Brasile.",
+      "accepted": [
+        "I live in Brazil.",
+        "I'm living in Brazil.",
+        "I am living in Brazil."
+      ],
+      "hint": "È una frase sulla residenza. Fai attenzione alla grafia del paese in inglese.",
+      "explain": "“I live in” è “io abito in”, e il paese in inglese si scrive “Brazil”, con la z."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "I'm from Brazil.",
+      "pt": "Io sono del Brasile.",
+      "hint": "Curva la lingua sulla r e accentua la fine di “Brazil”.",
+      "explain": "Questa è la frase che userai di più in una presentazione."
+    }
+  ]
+}

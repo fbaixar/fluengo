@@ -2,7 +2,8 @@
 const spanish = document.documentElement.lang === 'es-CO';
 // As páginas em inglês só são servidas com o inglês ligado.
 const english = document.documentElement.lang.startsWith('en');
-const pageLocale = english ? 'en-US' : spanish ? 'es-CO' : 'pt-BR';
+const italian = document.documentElement.lang.startsWith('it');
+const pageLocale = italian ? 'it-IT' : english ? 'en-US' : spanish ? 'es-CO' : 'pt-BR';
 const languageKey = 'fluengo.language';
 const portuguese = [
   '/',
@@ -11,7 +12,7 @@ const portuguese = [
   '/como-funciona',
   '/perguntas-frequentes',
 ];
-const home = location.pathname === '/' || /^\/(es|en)\/?$/.test(location.pathname);
+const home = location.pathname === '/' || /^\/(es|en|it)\/?$/.test(location.pathname);
 
 function stored(key) {
   try {
@@ -38,6 +39,35 @@ function chooseEnglish() {
   choose('en-US');
 }
 
+const settings = fetch('/api/locale')
+  .then((response) => response.json())
+  .catch(() => null);
+void settings.then((answer) => {
+  if (!answer?.italianUiEnabled) return;
+  for (const last of document.querySelectorAll('a.flag[href="/en"]')) {
+    if (last.parentElement.querySelector('a[href="/it"]')) continue;
+    const link = document.createElement('a');
+    link.className = 'flag';
+    link.href = '/it';
+    link.title = 'Italiano';
+    link.lang = 'it';
+    const flag = document.createElement('img');
+    flag.src = '/flags/IT.svg';
+    flag.width = 24;
+    flag.height = 16;
+    flag.alt = '';
+    link.append(flag, ' IT');
+    last.after(link);
+  }
+});
+function chooseItalian() {
+  try {
+    localStorage.setItem('fluengo.italianUi', '1');
+  } catch {
+    /* Senza memoria locale */
+  }
+  choose('it-IT');
+}
 async function enter() {
   if (!home) return;
   const installed = matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches;
@@ -46,17 +76,18 @@ async function enter() {
   // Quem veio de outra página do site já escolheu onde quer estar, mesmo sem armazenamento.
   if (document.referrer.startsWith(`${location.origin}/`)) return;
   let language = stored(languageKey);
-  if (!language || language === 'en-US') {
+  if (!language || language === 'en-US' || language === 'it-IT') {
     try {
-      const answer = await (await fetch('/api/locale')).json();
+      const answer = await settings;
+      if (!answer) return;
       // Escolha antiga em inglês só vale enquanto o inglês estiver ligado.
       if (!language) language = answer.locale;
-      else if (!answer.englishEnabled) return;
+      else if (language === 'it-IT' ? !answer.italianUiEnabled : !answer.englishEnabled) return;
     } catch {
       return;
     }
   }
-  const wanted = { 'pt-BR': '/', 'es-CO': '/es', 'en-US': '/en' }[language];
+  const wanted = { 'pt-BR': '/', 'es-CO': '/es', 'en-US': '/en', 'it-IT': '/it' }[language];
   if (wanted && language !== pageLocale) location.replace(wanted);
 }
 void enter();
@@ -67,11 +98,13 @@ document.addEventListener('click', (event) => {
   const href = link.getAttribute('href');
   // O link de idioma é uma escolha; criar conta e começar levam o idioma da página.
   if (href === '/es' || href.startsWith('/es/')) choose('es-CO');
+  else if (href === '/it' || href.startsWith('/it/')) chooseItalian();
   else if (href === '/en' || href.startsWith('/en/')) chooseEnglish();
   // Qualquer link de uma página em outro idioma para uma em português também é escolha.
-  else if ((spanish || english) && portuguese.includes(href)) choose('pt-BR');
+  else if ((italian || spanish || english) && portuguese.includes(href)) choose('pt-BR');
   else if (href === '/criar-conta' || href === '/idiomas') {
-    if (english) chooseEnglish();
+    if (italian) chooseItalian();
+    else if (english) chooseEnglish();
     else choose(pageLocale);
   }
 });
@@ -94,27 +127,33 @@ if (quiz && flui && greeting) {
     );
     greeting.textContent = ok ? answers[greeting.lang] : original;
     quiz.querySelector('[role=status]').textContent = ok
-      ? english
-        ? 'Correct! Now you know how to say hello.'
-        : spanish
-          ? '¡Muy bien! Ya sabes cómo saludar.'
-          : 'Acertou! Já sabe como cumprimentar.'
-      : english
-        ? "That's a farewell. Try again."
-        : spanish
-          ? 'Esa es una despedida. Inténtalo de nuevo.'
-          : 'Essa é uma despedida. Tente de novo.';
+      ? italian
+        ? 'Esatto! Ora sai come salutare.'
+        : english
+          ? 'Correct! Now you know how to say hello.'
+          : spanish
+            ? '¡Muy bien! Ya sabes cómo saludar.'
+            : 'Acertou! Já sabe como cumprimentar.'
+      : italian
+        ? 'È un saluto di commiato. Riprova.'
+        : english
+          ? "That's a farewell. Try again."
+          : spanish
+            ? 'Esa es una despedida. Inténtalo de nuevo.'
+            : 'Essa é uma despedida. Tente de novo.';
   });
 }
 
 // Animações das páginas iniciais.
 const pause = document.querySelector('.showcase .motion');
 if (pause) {
-  const jumpLabel = english
-    ? 'Make Flui jump'
-    : spanish
-      ? 'Haz que Flui salte'
-      : 'Fazer o Flui pular';
+  const jumpLabel = italian
+    ? 'Fai saltare Flui'
+    : english
+      ? 'Make Flui jump'
+      : spanish
+        ? 'Haz que Flui salte'
+        : 'Fazer o Flui pular';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const touch = matchMedia('(pointer: coarse)');
   const visible = new Set();

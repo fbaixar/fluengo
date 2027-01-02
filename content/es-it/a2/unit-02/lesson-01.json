@@ -1,0 +1,265 @@
+{
+  "id": "es-it-a2-u02-l01",
+  "unitId": "es-it-a2-u02",
+  "order": 1,
+  "title": "Due annunci di appartamento",
+  "goal": "Confronta due annunci e individua prezzo, dimensione e arredamento.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-it-v259",
+      "target": "el arriendo",
+      "pt": "l'affitto",
+      "example": "El arriendo incluye el agua.",
+      "examplePt": "L'affitto include l'acqua."
+    },
+    {
+      "id": "es-it-v260",
+      "target": "el apartamento",
+      "pt": "l'appartamento",
+      "example": "Busco un apartamento cerca del trabajo.",
+      "examplePt": "Cerco un appartamento vicino al lavoro."
+    },
+    {
+      "id": "es-it-v261",
+      "target": "amoblado",
+      "pt": "arredato",
+      "example": "El apartamento está amoblado.",
+      "examplePt": "L'appartamento è arredato."
+    },
+    {
+      "id": "es-it-v262",
+      "target": "cerca de",
+      "pt": "vicino a",
+      "example": "Queda cerca del parque.",
+      "examplePt": "Si trova vicino al parco."
+    },
+    {
+      "id": "es-it-v263",
+      "target": "¿cuál prefieres?",
+      "pt": "quale preferisci?",
+      "example": "¿Cuál prefieres, el primero o el segundo?",
+      "examplePt": "Quale preferisci, il primo o il secondo?"
+    },
+    {
+      "id": "es-it-v264",
+      "target": "más grande que",
+      "pt": "più grande di",
+      "example": "El segundo es más grande que el primero.",
+      "examplePt": "Il secondo è più grande del primo."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Agente",
+          "target": "Mira, tengo dos apartamentos cerca de la universidad.",
+          "pt": "Senti, ho due appartamenti vicino all'università."
+        },
+        {
+          "speaker": "Nico",
+          "target": "¿Cuál me recomiendas? Necesito algo amoblado.",
+          "pt": "Quale mi consigli? Ho bisogno di qualcosa di arredato."
+        },
+        {
+          "speaker": "Agente",
+          "target": "El primero está amoblado y queda cerca del parque. El arriendo incluye el agua.",
+          "pt": "Il primo è arredato e si trova vicino al parco. L'affitto include l'acqua."
+        },
+        {
+          "speaker": "Nico",
+          "target": "¿Y el segundo?",
+          "pt": "E il secondo?"
+        },
+        {
+          "speaker": "Agente",
+          "target": "El segundo es más grande que el primero, pero no está amoblado y no queda cerca del parque.",
+          "pt": "Il secondo è più grande del primo, ma non è arredato e non si trova vicino al parco."
+        },
+        {
+          "speaker": "Nico",
+          "target": "¿Cuál es más barato?",
+          "pt": "Qual è più economico?"
+        },
+        {
+          "speaker": "Agente",
+          "target": "El primero es menos caro que el segundo, y además incluye el agua.",
+          "pt": "Il primo è meno caro del secondo e inoltre include l'acqua."
+        },
+        {
+          "speaker": "Nico",
+          "target": "Entonces prefiero el primero.",
+          "pt": "Allora preferisco il primo."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "el arriendo",
+      "pt": "l'affitto",
+      "note": "El arriendo incluye el agua. — L'affitto include l'acqua."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "el apartamento",
+      "pt": "l'appartamento",
+      "note": "Busco un apartamento cerca del trabajo. — Cerco un appartamento vicino al lavoro."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "amoblado",
+      "pt": "arredato",
+      "note": "El apartamento está amoblado. — L'appartamento è arredato. Per il femminile, amoblada: la casa está amoblada."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "cerca de",
+      "pt": "vicino a",
+      "note": "Queda cerca del parque. — Si trova vicino al parco. Con el, cerca de diventa cerca del."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "¿cuál prefieres?",
+      "pt": "quale preferisci?",
+      "note": "¿Cuál prefieres, el primero o el segundo? — Quale preferisci, il primo o il secondo? Con usted, ¿cuál prefiere?."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "más grande que",
+      "pt": "più grande di",
+      "note": "El segundo es más grande que el primero. — Il secondo è più grande del primo."
+    },
+    {
+      "id": "s08",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Confrontare con más... que",
+      "body": "Per confrontare, usa más + adjetivo + que o menos + adjetivo + que: El segundo es más grande que el primero. El primero es menos caro que el segundo. Per dire che è più economico, va bene anche más barato que."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "El primero está amoblado, queda cerca del parque y es menos caro que el segundo. El segundo es más grande, pero no incluye el agua.",
+      "prompt": "Quale annuncio ha vantaggio sul prezzo e quale ha vantaggio sulla dimensione?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Il primo è più economico; il secondo è più grande"
+        },
+        {
+          "id": "b",
+          "text": "Il primo è più grande; il secondo è più economico"
+        },
+        {
+          "id": "c",
+          "text": "I due hanno lo stesso prezzo e la stessa dimensione"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ascolta menos caro que e más grande per ogni appartamento.",
+      "explain": "El primero es menos caro que el segundo dice che il primo è più economico; El segundo es más grande dice che il secondo è più grande."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Preferisci l'appartamento arredato e vicino al lavoro. Quale frase giustifica la scelta?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Prefiero el segundo porque es más grande."
+        },
+        {
+          "id": "b",
+          "text": "Prefiero el primero porque está amoblado y queda cerca del trabajo."
+        },
+        {
+          "id": "c",
+          "text": "Prefiero el primero porque no está amoblado y queda lejos del trabajo."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Cerca la frase che unisce arredamento e vicinanza.",
+      "explain": "Está amoblado y queda cerca del trabajo sono i due motivi della preferenza. Le altre opzioni non corrispondono a ciò che vuoi."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "Il secondo è più grande del primo, ma non è arredato.",
+      "tokens": [
+        "amoblado",
+        "es",
+        "primero",
+        "grande",
+        "más",
+        "que",
+        "no",
+        "el",
+        "segundo",
+        "pero",
+        "está",
+        "el"
+      ],
+      "answers": [
+        [
+          "el",
+          "segundo",
+          "es",
+          "más",
+          "grande",
+          "que",
+          "el",
+          "primero",
+          "pero",
+          "no",
+          "está",
+          "amoblado"
+        ],
+        [
+          "el",
+          "segundo",
+          "no",
+          "está",
+          "amoblado",
+          "pero",
+          "es",
+          "más",
+          "grande",
+          "que",
+          "el",
+          "primero"
+        ]
+      ],
+      "hint": "Sono due idee legate da pero, e ciascuna ha il suo el.",
+      "explain": "El segundo es más grande que el primero, pero no está amoblado è l'ordine più comune. È naturale anche iniziare dalla mancanza di arredamento."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Il primo è meno caro del secondo e include l'acqua.",
+      "accepted": [
+        "El primero es menos caro que el segundo e incluye el agua.",
+        "El primero es más barato que el segundo e incluye el agua."
+      ],
+      "hint": "Confronta con menos caro que o más barato que e di' cosa include.",
+      "explain": "Menos caro que e más barato que confrontano i prezzi; incluye el agua dice cosa copre l'affitto."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "¿Cuál prefieres? El primero está amoblado y queda cerca del parque. Es menos caro que el segundo.",
+      "pt": "Quale preferisci? Il primo è arredato e si trova vicino al parco. È meno caro del secondo.",
+      "hint": "Fai la domanda e poi presenta i tre vantaggi del primo appartamento.",
+      "explain": "¿Cuál prefieres? chiede la preferenza; está amoblado, cerca del parque e menos caro que giustificano la scelta."
+    }
+  ]
+}

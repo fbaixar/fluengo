@@ -1,0 +1,182 @@
+{
+  "id": "es-it-pre-a1-u01-l01",
+  "unitId": "es-it-pre-a1-u01",
+  "order": 1,
+  "title": "Nell'ascensore",
+  "goal": "Saluta una vicina e chiedile come sta.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-it-v001",
+      "target": "Buenos días",
+      "pt": "Buongiorno",
+      "example": "Buenos días, Luz.",
+      "examplePt": "Buongiorno, Luz."
+    },
+    {
+      "id": "es-it-v002",
+      "target": "Hola",
+      "pt": "Ciao",
+      "example": "¡Hola, Juan!",
+      "examplePt": "Ciao, Juan!"
+    },
+    {
+      "id": "es-it-v003",
+      "target": "¿Cómo está usted?",
+      "pt": "Come sta Lei?",
+      "example": "Ana, ¿cómo está usted?",
+      "examplePt": "Ana, come sta Lei?"
+    },
+    {
+      "id": "es-it-v004",
+      "target": "¿Cómo estás?",
+      "pt": "Come stai?",
+      "example": "¿Y cómo estás tú?",
+      "examplePt": "E tu, come stai?"
+    },
+    {
+      "id": "es-it-v005",
+      "target": "Muy bien",
+      "pt": "Molto bene",
+      "example": "Muy bien, gracias.",
+      "examplePt": "Molto bene, grazie."
+    },
+    {
+      "id": "es-it-v006",
+      "target": "Gracias",
+      "pt": "Grazie",
+      "example": "Gracias, Luis.",
+      "examplePt": "Grazie, Luis."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Buenos días",
+      "pt": "Buongiorno"
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Hola",
+      "pt": "Ciao"
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "¿Cómo está usted?",
+      "pt": "Come sta Lei?"
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "¿Cómo estás?",
+      "pt": "Come stai?"
+    },
+    {
+      "id": "s05",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Due modi per dire 'tu'",
+      "body": "In Colombia, la scelta dipende dalla regione e dal rapporto. Usted può indicare rispetto o vicinanza. Con tú, ascolta la s di estás. Con usted, di' está."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Muy bien",
+      "pt": "Molto bene"
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "Gracias",
+      "pt": "Grazie"
+    },
+    {
+      "id": "s08",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Luz",
+          "target": "Buenos días. ¿Cómo está usted?",
+          "pt": "Buongiorno. Come sta Lei?"
+        },
+        {
+          "speaker": "Luis",
+          "target": "Muy bien, gracias. ¿Y usted?",
+          "pt": "Molto bene, grazie. E Lei?"
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "¿Cómo está usted?",
+      "prompt": "Quale trattamento hai sentito?",
+      "options": [
+        {
+          "id": "a",
+          "text": "tú"
+        },
+        {
+          "id": "b",
+          "text": "usted"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Osserva il verbo. Termina in s?",
+      "explain": "Está si abbina a usted."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "Buongiorno",
+      "tokens": [
+        "días",
+        "Buenos"
+      ],
+      "answers": [
+        [
+          "Buenos",
+          "días"
+        ]
+      ],
+      "hint": "È il saluto usato al mattino.",
+      "explain": "In spagnolo, entrambe le parole sono al plurale."
+    },
+    {
+      "id": "s11",
+      "type": "speak",
+      "target": "Hola, ¿cómo estás?",
+      "pt": "Ciao, come stai?",
+      "hint": "Lascia comparire la s alla fine di estás.",
+      "explain": "La forma estás indica già tú. In un saluto, è comune omettere il pronome."
+    },
+    {
+      "id": "s12",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Buenos días",
+          "pt": "Buongiorno"
+        },
+        {
+          "target": "Hola",
+          "pt": "Ciao"
+        },
+        {
+          "target": "Muy bien",
+          "pt": "Molto bene"
+        },
+        {
+          "target": "Gracias",
+          "pt": "Grazie"
+        }
+      ],
+      "hint": "Separa i saluti dalla risposta e dal ringraziamento.",
+      "explain": "Buenos días indica la mattina. Hola serve a qualsiasi ora."
+    }
+  ]
+}

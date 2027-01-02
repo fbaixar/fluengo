@@ -1,0 +1,360 @@
+{
+  "id": "en-it-b1-u12-l04",
+  "unitId": "en-it-b1-u12",
+  "order": 4,
+  "title": "Ripasso: il messaggio scambiato",
+  "goal": "Ripassare i resoconti di conversazioni in un incarico di messaggi alla reception di un hotel.",
+  "minutes": 8,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "en-it-b1u12-pass-on",
+      "target": "pass on",
+      "pt": "inoltrare (un messaggio)",
+      "example": "Please pass on this message to the supervisor.",
+      "examplePt": "Per favore, inoltra questo messaggio al supervisore."
+    },
+    {
+      "id": "en-it-b1u12-take-a-message",
+      "target": "take a message",
+      "pt": "annotare un messaggio",
+      "example": "I can take a message if she is busy.",
+      "examplePt": "Posso annotare un messaggio se lei è occupata."
+    },
+    {
+      "id": "en-it-b1u12-mention",
+      "target": "mention",
+      "pt": "menzionare, commentare",
+      "example": "She mentioned the new schedule in the meeting.",
+      "examplePt": "Lei ha menzionato il nuovo orario nella riunione."
+    },
+    {
+      "id": "en-it-b1u12-promise",
+      "target": "promise",
+      "pt": "promettere",
+      "example": "I promise I will call you tonight.",
+      "examplePt": "Prometto che ti chiamerò stasera."
+    },
+    {
+      "id": "en-it-b1u12-explain",
+      "target": "explain",
+      "pt": "spiegare",
+      "example": "She explained the problem clearly.",
+      "examplePt": "Lei ha spiegato il problema con chiarezza."
+    },
+    {
+      "id": "en-it-b1u12-apparently",
+      "target": "apparently",
+      "pt": "apparentemente, a quanto pare",
+      "example": "Apparently, the meeting was moved to Friday.",
+      "examplePt": "A quanto pare, la riunione è stata spostata a venerdì."
+    },
+    {
+      "id": "en-it-b1u12-remind",
+      "target": "remind",
+      "pt": "ricordare (a qualcuno), avvisare",
+      "example": "Can you remind me to call the client at three?",
+      "examplePt": "Puoi ricordarmi di chiamare il cliente alle tre?"
+    },
+    {
+      "id": "en-it-b1u12-follow-up",
+      "target": "follow up",
+      "pt": "dare seguito, seguire",
+      "example": "I will follow up on the proposal tomorrow.",
+      "examplePt": "Darò seguito alla proposta domani."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Vitor",
+          "target": "Tânia, did Mr. Nunes call the front desk this morning?",
+          "pt": "Tânia, il signor Nunes ha chiamato la reception stamattina?"
+        },
+        {
+          "speaker": "Tânia",
+          "target": "Yes. He left a message for Ms. Prado, but she was out. I will take a message if she calls back.",
+          "pt": "Sì. Ha lasciato un messaggio per la signora Prado, ma lei era fuori. Prenderò un messaggio se richiama."
+        },
+        {
+          "speaker": "Vitor",
+          "target": "What did he say?",
+          "pt": "Che cosa ha detto?"
+        },
+        {
+          "speaker": "Tânia",
+          "target": "He said the meeting with the manager was moved from ten to eleven on Saturday.",
+          "pt": "Ha detto che la riunione con il direttore è stata spostata dalle dieci alle undici di sabato."
+        },
+        {
+          "speaker": "Vitor",
+          "target": "Did he mention where the meeting would be?",
+          "pt": "Ha menzionato dove si sarebbe tenuta la riunione?"
+        },
+        {
+          "speaker": "Tânia",
+          "target": "Yes. He explained that the meeting would be in the small room next to the front desk.",
+          "pt": "Sì. Ha spiegato che la riunione si sarebbe tenuta nella saletta accanto alla reception."
+        },
+        {
+          "speaker": "Vitor",
+          "target": "Apparently, Ms. Prado wanted to change the time, right?",
+          "pt": "A quanto pare, la signora Prado voleva cambiare l'orario, giusto?"
+        },
+        {
+          "speaker": "Tânia",
+          "target": "Yes. He promised to call her back, and he asked us to pass on the message.",
+          "pt": "Sì. Ha promesso di richiamarla e ha chiesto che inoltrassimo il messaggio."
+        },
+        {
+          "speaker": "Vitor",
+          "target": "Good. I will remind her when she comes back, and I will follow up on it tomorrow.",
+          "pt": "Bene. Le ricorderò quando tornerà e darò seguito a questo domani."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Mr. Nunes left a message for Ms. Prado at the front desk. He said the meeting with the manager was moved from ten to eleven on Saturday. He explained that the meeting would be in the small room next to the front desk, and he promised to call her back.",
+      "prompt": "Che cosa è successo alla riunione?",
+      "options": [
+        {
+          "id": "a",
+          "text": "È stata spostata dalle dieci alle undici di sabato."
+        },
+        {
+          "id": "b",
+          "text": "È stata cancellata venerdì pomeriggio."
+        },
+        {
+          "id": "c",
+          "text": "Si terrà nella sala accanto all'ascensore."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ascolta la frase con “moved from ten to eleven”.",
+      "explain": "“the meeting with the manager was moved from ten to eleven on Saturday” esprime il cambiamento."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Completa: “He promised ___ her back.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "calling"
+        },
+        {
+          "id": "b",
+          "text": "to call"
+        },
+        {
+          "id": "c",
+          "text": "call"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Dopo “promised”, usa “to” + verbo.",
+      "explain": "“Promised to call” è la forma corretta: dopo “promised”, usa “to” + verbo base. “Promised calling” e “promised call” non sono corrette qui."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "La signora Prado non c'era quando il signor Nunes ha chiamato. Che cosa dice Tânia di poter fare se lei richiama?",
+      "options": [
+        {
+          "id": "a",
+          "text": "I can mention a message."
+        },
+        {
+          "id": "b",
+          "text": "I can explain a message."
+        },
+        {
+          "id": "c",
+          "text": "I can take a message."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Cerca l'espressione che significa prendere un messaggio.",
+      "explain": "“Take a message” significa prendere un messaggio; “mention” significa menzionare e “explain” significa spiegare."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Ha spiegato che la riunione si sarebbe tenuta nella saletta.",
+      "tokens": [
+        "explained",
+        "meeting",
+        "small",
+        "he",
+        "the",
+        "would",
+        "room",
+        "the",
+        "that",
+        "be",
+        "in"
+      ],
+      "answers": [
+        [
+          "he",
+          "explained",
+          "that",
+          "the",
+          "meeting",
+          "would",
+          "be",
+          "in",
+          "the",
+          "small",
+          "room"
+        ]
+      ],
+      "hint": "Usa “that” dopo il verbo di spiegare e “would” per il futuro nel passato.",
+      "explain": "L'ordine è “He explained that the meeting would be in the small room”."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "Mi ha ricordato di richiamare il direttore.",
+      "tokens": [
+        "back",
+        "reminded",
+        "me",
+        "the",
+        "to",
+        "she",
+        "manager",
+        "call"
+      ],
+      "answers": [
+        [
+          "she",
+          "reminded",
+          "me",
+          "to",
+          "call",
+          "the",
+          "manager",
+          "back"
+        ],
+        [
+          "she",
+          "reminded",
+          "me",
+          "to",
+          "call",
+          "back",
+          "the",
+          "manager"
+        ]
+      ],
+      "hint": "Usa “reminded me to” + verbo base e metti “back” alla fine o dopo “call”.",
+      "explain": "L'ordine è “She reminded me to call the manager back”, oppure “She reminded me to call back the manager”."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Di' che mi ha ricordato di richiamarla.",
+      "accepted": [
+        "He reminded me to call her back.",
+        "He reminded me to phone her back.",
+        "He reminded me to give her a call back.",
+        "He reminded me that I should call her back.",
+        "He reminded me that I should phone her back.",
+        "He reminded me I should call her back.",
+        "He reminded me I should phone her back."
+      ],
+      "hint": "Usa il verbo di ricordare al passato, con “me” e l'azione che doveva essere fatta.",
+      "explain": "“He reminded me to call her back” esprime il ricordo con “reminded me to”."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "Di' che inoltrerai il messaggio e darai seguito alla richiesta domani. Usa “follow up on”.",
+      "accepted": [
+        "I will pass on the message and follow up on the request tomorrow.",
+        "I'll pass on the message and follow up on the request tomorrow.",
+        "I am going to pass on the message and follow up on the request tomorrow.",
+        "I'm going to pass on the message and follow up on the request tomorrow.",
+        "I will pass the message on and follow up on the request tomorrow.",
+        "I'll pass the message on and follow up on the request tomorrow.",
+        "I am going to pass the message on and follow up on the request tomorrow.",
+        "I'm going to pass the message on and follow up on the request tomorrow.",
+        "I will follow up on the request and pass on the message tomorrow.",
+        "I'll follow up on the request and pass on the message tomorrow.",
+        "I am going to follow up on the request and pass on the message tomorrow.",
+        "I'm going to follow up on the request and pass on the message tomorrow.",
+        "I will follow up on the request and pass the message on tomorrow.",
+        "I'll follow up on the request and pass the message on tomorrow.",
+        "I am going to follow up on the request and pass the message on tomorrow.",
+        "I'm going to follow up on the request and pass the message on tomorrow.",
+        "Tomorrow, I will pass on the message and follow up on the request.",
+        "Tomorrow, I will pass the message on and follow up on the request.",
+        "Tomorrow, I am going to pass on the message and follow up on the request.",
+        "Tomorrow, I am going to pass the message on and follow up on the request.",
+        "Tomorrow, I will follow up on the request and pass on the message.",
+        "Tomorrow, I will follow up on the request and pass the message on.",
+        "Tomorrow, I am going to follow up on the request and pass on the message.",
+        "Tomorrow, I am going to follow up on the request and pass the message on."
+      ],
+      "hint": "Usa il futuro e i verbi di inoltrare e seguire.",
+      "explain": "“I will pass on the message and follow up on the request tomorrow” dice che cosa farai."
+    },
+    {
+      "id": "s09",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "pass on",
+          "pt": "inoltrare un messaggio"
+        },
+        {
+          "target": "take a message",
+          "pt": "prendere un messaggio"
+        },
+        {
+          "target": "mention",
+          "pt": "menzionare"
+        },
+        {
+          "target": "remind",
+          "pt": "ricordare a qualcuno"
+        },
+        {
+          "target": "follow up",
+          "pt": "dare seguito"
+        }
+      ],
+      "hint": "Collega ogni espressione di messaggio al significato.",
+      "explain": "Questi termini compaiono quando si inoltrano messaggi e si raccontano conversazioni."
+    },
+    {
+      "id": "s10",
+      "type": "speak",
+      "target": "Mr. Nunes said the meeting with the manager was moved to eleven on Saturday. He promised to call Ms. Prado back, so I will pass on the message and remind her when she returns.",
+      "pt": "Il signor Nunes ha detto che la riunione con il direttore è stata spostata alle undici di sabato. Ha promesso di richiamare la signora Prado, quindi inoltrerò il messaggio e le ricorderò quando tornerà.",
+      "hint": "Riassumi il messaggio dell'hotel e di' che cosa farai.",
+      "explain": "Racconti il messaggio con “said” e “promised” e riprendi “pass on” e “remind”."
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Ripasso: raccontare e inoltrare",
+      "body": "Riporto: presente→passato, “will”→“would”: “She said she would call”. “told” indica chi ascolta (“told me”); “said” richiede “to” per la persona. Domande: “asked if/where”; richieste/ordini: “asked/told me to” + verbo."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Suoni del messaggio",
+      "body": "In “apparently”, l'accento cade sulla seconda sillaba: ap-PAR-ent-ly. In “message”, sulla prima: MES-sage. In “manager”, sulla prima: MA-na-ger."
+    }
+  ]
+}

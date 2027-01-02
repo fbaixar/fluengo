@@ -1,6 +1,7 @@
 import { uiLocale, formatValue, plural } from '../locale.ts';
 const registros = (n: number) => `${formatValue(n)} ${plural(n, 'registro', 'registros')}`;
 const registrosEn = (n: number) => `${formatValue(n)} ${plural(n, 'record', 'records')}`;
+const registrosIt = (n: number) => `${formatValue(n)} ${plural(n, 'dato', 'dati')}`;
 const pt = {
   carregando: 'Carregando…',
   trocarSenha: 'Trocar senha',
@@ -240,4 +241,82 @@ export const en: typeof pt = {
   licao: 'Lesson',
   historia: 'Story',
 };
-export const copy = () => (uiLocale() === 'en-US' ? en : uiLocale() === 'es-CO' ? es : pt);
+export const it: typeof pt = {
+  carregando: 'Caricamento…',
+  trocarSenha: 'Cambia password',
+  excluirConta: 'Elimina account',
+  baixarMeusDados: 'Scarica i miei dati',
+  entrar: 'Accedi',
+  criarConta: 'Crea account',
+  recuperarSenha: 'Reimposta la password',
+  continuar: 'Continua',
+  sair: 'Esci',
+  escolhaONomeDoFlui: 'Scegli il nome di Flui',
+  salvarNome: 'Salva nome',
+  loja: 'Negozio',
+  trilha: 'Percorso',
+  tentarDeNovo: 'Riprova',
+  ligarPares: 'Forma le coppie',
+  praticar: 'Esercizi',
+  revisaoDoDia: 'Ripasso di oggi',
+  testeDeNivel: 'Test di livello',
+  perfil: 'Profilo',
+  tentarEnviarDeNovo: 'Riprova a inviare',
+  historias: 'Storie',
+  ranking: 'Classifica',
+  oi: 'Ciao!',
+  interagirComOFlui: 'Interagisci con Flui',
+  naoDeuParaSalvarAgoraVoce: 'Salvataggio non riuscito. Puoi scegliere il nome nel nido.',
+  oOvoAbriu: 'L’uovo si è schiuso!',
+  seuFluiCresceu: 'Il tuo Flui è cresciuto!',
+  esteFilhoteESeu: 'Questo piccolo è tuo.',
+  agoraE: (v0: string | number) => `Ora è ${formatValue(v0)}.`,
+  pular: 'Salta',
+  soEfeitosEVibracao: 'Solo effetti e vibrazione',
+  efeitos: 'Effetti',
+  usarTemaClaro: 'Usa il tema chiaro',
+  usarTemaEscuro: 'Usa il tema scuro',
+  aindaSemConexaoTenteDeNovo: 'Sei ancora offline. Riprova quando torna la connessione.',
+  semResposta: 'nessuna risposta',
+  pularParaOConteudo: 'Vai al contenuto',
+  fluengo: 'Fluengo',
+  principal: 'Pagina iniziale',
+  ninho: 'Nido',
+  preparando: 'Preparazione…',
+  pausarAnimacoes: 'Ferma le animazioni',
+  jaEstamosChegando: 'Ci siamo quasi!',
+  cancelar: 'Annulla',
+  voceEstaSemConexao: 'Sei offline',
+  confiraAInternetVamosTentarDe: 'Controlla la connessione. Riproveremo appena sarà disponibile.',
+  paginaNaoEncontrada: 'Pagina non trovata',
+  esseEnderecoNaoExisteOuSaiu: 'Questo indirizzo non esiste o non è più disponibile.',
+  naoDeuParaAbrir: 'Impossibile aprire la pagina',
+  oServidorNaoRespondeuVamosTentar: 'Il server non ha risposto. Vuoi riprovare?',
+  aRespostaVeioDiferenteDoEsperado: 'Abbiamo ricevuto una risposta inattesa. Vuoi riprovare?',
+  voltarAoInicio: 'Torna alla pagina iniziale',
+  aContaDesteNavegadorMudouOu: (n: number) =>
+    `L’account in questo browser è cambiato o la sessione è scaduta. ${registrosIt(n)} ${n === 1 ? 'è' : 'sono'} in attesa di invio su questo dispositivo.`,
+  semConexaoFaltaEnviarGuardadoNeste: (n: number) =>
+    `Sei offline. ${registrosIt(n)} ${n === 1 ? 'è' : 'sono'} in attesa di invio su questo dispositivo.`,
+  naoDeuParaEnviarAgoraFalta: (n: number) =>
+    `Invio non riuscito. ${registrosIt(n)} ${n === 1 ? 'è' : 'sono'} in attesa di invio.`,
+  enviando: (n: number) => `Invio di ${registrosIt(n)}…`,
+  esperandoEnvio: (n: number) => `${registrosIt(n)} in attesa di invio.`,
+  oAparelhoNaoDeixouGuardarO:
+    'Il dispositivo non ha consentito il salvataggio. Se chiudi la pagina perderai i dati non ancora inviati.',
+  oNavegadorNaoGuardaOCookie:
+    'Questo browser non salva il cookie di Fluengo e i progressi non vengono registrati. Le lezioni funzionano, ma se chiudi la pagina potresti perdere i progressi. Consenti i cookie per questo sito e ricarica la pagina.',
+  registrosParados: (n: number) =>
+    n === 1
+      ? 'Impossibile inviare 1 vecchio dato di questo browser. Resta salvato qui.'
+      : `Impossibile inviare ${formatValue(n)} vecchi dati di questo browser. Restano salvati qui.`,
+  registros: registrosIt,
+  contaRecusou: (n: number) => `L’account ha rifiutato ${registrosIt(n)}.`,
+  servidorRecusou: (n: number) => `Il server ha rifiutato ${registrosIt(n)}.`,
+  entrarDeNovo: 'Accedi di nuovo',
+  idiomas: 'Lingue',
+  licao: 'Lezione',
+  historia: 'Storia',
+};
+export const copy = () =>
+  uiLocale() === 'it-IT' ? it : uiLocale() === 'en-US' ? en : uiLocale() === 'es-CO' ? es : pt;

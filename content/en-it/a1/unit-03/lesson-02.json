@@ -1,0 +1,283 @@
+{
+  "id": "en-it-a1-u03-l02",
+  "unitId": "en-it-a1-u03",
+  "order": 2,
+  "title": "Cosa ti piace mangiare?",
+  "goal": "Dire che cibo ti piace e chiedere a qualcuno.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-it-like",
+      "target": "like",
+      "pt": "piacere",
+      "example": "I like tea.",
+      "examplePt": "Mi piace il tè."
+    },
+    {
+      "id": "en-it-chicken",
+      "target": "chicken",
+      "pt": "pollo",
+      "example": "Can I have a chicken sandwich, please?",
+      "examplePt": "Puoi darmi un panino al pollo, per favore?"
+    },
+    {
+      "id": "en-it-fish",
+      "target": "fish",
+      "pt": "pesce",
+      "example": "My father likes fish.",
+      "examplePt": "A mio padre piace il pesce."
+    },
+    {
+      "id": "en-it-rice",
+      "target": "rice",
+      "pt": "riso",
+      "example": "I like chicken and rice.",
+      "examplePt": "Mi piace il pollo con il riso."
+    },
+    {
+      "id": "en-it-beans",
+      "target": "beans",
+      "pt": "fagioli",
+      "example": "I have rice and beans every day.",
+      "examplePt": "Mangio riso e fagioli tutti i giorni."
+    },
+    {
+      "id": "en-it-salad",
+      "target": "salad",
+      "pt": "insalata",
+      "example": "The salad is on the table.",
+      "examplePt": "L'insalata è sul tavolo."
+    },
+    {
+      "id": "en-it-dont-like",
+      "target": "don't like",
+      "pt": "non piacere",
+      "example": "I don't like coffee.",
+      "examplePt": "Non mi piace il caffè."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "I like chicken.",
+      "pt": "Mi piace il pollo.",
+      "note": "“Like” corrisponde già a “piacere” e non richiede preposizioni. Non dire “I like of chicken”."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "I like rice and beans.",
+      "pt": "Mi piacciono il riso e i fagioli.",
+      "note": "Come cibo, “beans” va al plurale e “rice” non prende la -s."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "I don't like fish.",
+      "pt": "Non mi piace il pesce.",
+      "note": "“Don't” è la forma contratta di “do not”."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "Do you like salad?",
+      "pt": "Ti piace l'insalata?",
+      "note": "Risposta breve: “Yes, I do.” o “No, I don't.”"
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "She likes rice. He doesn't like salad.",
+      "pt": "A lei piace il riso. A lui non piace l'insalata.",
+      "note": "Con “she” e “he”, usa “likes”. Dopo “doesn't”, torna a essere “like”."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Chicken non è kitchen",
+      "body": "“Chicken” (pollo) inizia con il suono di “tch”. “Kitchen” (cucina) inizia con il suono di “k”. La “i” di entrambe è breve, come quella di “six”. È la stessa “i” di “fish”."
+    },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Vera",
+          "target": "Do you like chicken, Ivan?",
+          "pt": "Ti piace il pollo, Ivan?"
+        },
+        {
+          "speaker": "Ivan",
+          "target": "Yes, I do. And I like salad.",
+          "pt": "Mi piace. E mi piace l'insalata."
+        },
+        {
+          "speaker": "Vera",
+          "target": "Great! And your daughter?",
+          "pt": "Ottimo! E tua figlia?"
+        },
+        {
+          "speaker": "Ivan",
+          "target": "She doesn't like chicken. She likes fish.",
+          "pt": "A lei non piace il pollo. Le piace il pesce."
+        },
+        {
+          "speaker": "Vera",
+          "target": "Great! There is fish in the kitchen.",
+          "pt": "Ottimo! C'è del pesce in cucina."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "I don't like fish.",
+      "prompt": "Che cosa ha detto la persona?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mi piace il pesce."
+        },
+        {
+          "id": "b",
+          "text": "Non mi piace il pesce."
+        },
+        {
+          "id": "c",
+          "text": "Non mi piace il pollo."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Ascolta se c'è una negazione e qual è il cibo.",
+      "explain": "“I don't like” è “non mi piace”, e “fish” è pesce."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "Completa: “My husband ___ beans.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "don't like"
+        },
+        {
+          "id": "b",
+          "text": "not like"
+        },
+        {
+          "id": "c",
+          "text": "doesn't like"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Pensa a quale pronome sostituisce “my husband”.",
+      "explain": "“My husband” equivale a “he”, e la negativa con “he” usa “doesn't”."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Un amico viene a pranzare a casa tua e pensi di preparare del pesce. Cosa gli chiedi prima?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Do you like fish?"
+        },
+        {
+          "id": "b",
+          "text": "Are you like fish?"
+        },
+        {
+          "id": "c",
+          "text": "Do you like chicken?"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Controlla il cibo e la prima parola della domanda.",
+      "explain": "Con il verbo “like”, la domanda inizia con “do you”."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "Ti piacciono il riso e i fagioli?",
+      "tokens": [
+        "beans",
+        "you",
+        "rice",
+        "do",
+        "and",
+        "like"
+      ],
+      "answers": [
+        [
+          "do",
+          "you",
+          "like",
+          "rice",
+          "and",
+          "beans"
+        ],
+        [
+          "do",
+          "you",
+          "like",
+          "beans",
+          "and",
+          "rice"
+        ]
+      ],
+      "hint": "Pensa a quale parola viene prima di “you” nella domanda.",
+      "explain": "L'ordine è “do you”, “like” e i cibi. Non c'è una parola per il “di”."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "A lei non piace il pollo.",
+      "accepted": [
+        "She doesn't like chicken.",
+        "She does not like chicken.",
+        "She dislikes chicken."
+      ],
+      "hint": "Ricorda come si forma la negativa quando si parla di “she”.",
+      "explain": "La forma più comune è “doesn't like”, con “like” senza -s."
+    },
+    {
+      "id": "s13",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "chicken",
+          "pt": "pollo"
+        },
+        {
+          "target": "fish",
+          "pt": "pesce"
+        },
+        {
+          "target": "rice",
+          "pt": "riso"
+        },
+        {
+          "target": "beans",
+          "pt": "fagioli"
+        },
+        {
+          "target": "salad",
+          "pt": "insalata"
+        }
+      ],
+      "hint": "Inizia dalla parola che ricorda l'italiano.",
+      "explain": "Con queste cinque parole, puoi già comporre un pranzo completo."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "I like chicken and I don't like fish.",
+      "pt": "Mi piace il pollo e non mi piace il pesce.",
+      "hint": "Rendi breve la “i” di “chicken” e di “fish”.",
+      "explain": "In una sola frase, dici ciò che ti piace e ciò che non ti piace."
+    }
+  ]
+}

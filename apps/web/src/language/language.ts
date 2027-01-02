@@ -1,6 +1,6 @@
 // Regras puras de idioma de quem fala. Guardar e navegar fica com a integração.
 import type { Course, LearnerLocale } from '@fluengo/contracts';
-import { englishEnabled, isLearnerLocale } from './device.ts';
+import { italianUiEnabled, englishEnabled, isLearnerLocale } from './device.ts';
 
 export interface InitialLanguageInput {
   /** Escolha já salva, se houver. */
@@ -21,6 +21,7 @@ export function localeForLanguageTag(tag: string): LearnerLocale | null {
   const normalized = tag.trim().toLowerCase();
   if (/^pt(?:[-_]|$)/.test(normalized)) return 'pt-BR';
   if (/^es(?:[-_]|$)/.test(normalized)) return 'es-CO';
+  if (/^it(?:[-_]|$)/.test(normalized) && italianUiEnabled()) return 'it-IT';
   if (/^en(?:[-_]|$)/.test(normalized) && englishEnabled()) return 'en-US';
   return null;
 }

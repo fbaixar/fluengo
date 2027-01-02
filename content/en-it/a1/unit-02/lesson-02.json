@@ -1,0 +1,279 @@
+{
+  "id": "en-it-a1-u02-l02",
+  "unitId": "en-it-a1-u02",
+  "order": 2,
+  "title": "Nel quartiere",
+  "goal": "Dire e chiedere cosa c'è nei dintorni.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-it-supermarket",
+      "target": "supermarket",
+      "pt": "supermercato",
+      "example": "I work at a supermarket.",
+      "examplePt": "Lavoro in un supermercato."
+    },
+    {
+      "id": "en-it-bank",
+      "target": "bank",
+      "pt": "banca (istituzione)",
+      "example": "My sister works at a bank.",
+      "examplePt": "Mia sorella lavora in una banca."
+    },
+    {
+      "id": "en-it-pharmacy",
+      "target": "pharmacy",
+      "pt": "farmacia",
+      "example": "The pharmacy is small.",
+      "examplePt": "La farmacia è piccola."
+    },
+    {
+      "id": "en-it-bus-stop",
+      "target": "bus stop",
+      "pt": "fermata dell'autobus",
+      "example": "I'm at the bus stop.",
+      "examplePt": "Sono alla fermata dell'autobus."
+    },
+    {
+      "id": "en-it-near",
+      "target": "near",
+      "pt": "vicino a",
+      "example": "I live near here.",
+      "examplePt": "Abito qui vicino."
+    },
+    {
+      "id": "en-it-next-to",
+      "target": "next to",
+      "pt": "accanto a",
+      "example": "The kitchen is next to the living room.",
+      "examplePt": "La cucina è accanto al soggiorno."
+    },
+    {
+      "id": "en-it-is-there",
+      "target": "is there…?",
+      "pt": "c'è…?, ci sono…?",
+      "example": "Is there a bathroom here?",
+      "examplePt": "C'è un bagno qui?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "There is a supermarket near here.",
+      "pt": "C'è un supermercato qui vicino.",
+      "note": "“Near here” significa “qui vicino”."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "The bank is next to the supermarket.",
+      "pt": "La banca è accanto al supermercato."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "Is there a pharmacy near here?",
+      "pt": "C'è una farmacia qui vicino?",
+      "note": "Nella domanda, “is” viene prima di “there”."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "Yes, there is.",
+      "pt": "Sì, c'è.",
+      "note": "È la risposta breve a “Is there…?”."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "The bus stop is near the bank.",
+      "pt": "La fermata dell'autobus è vicino alla banca."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Ph con il suono di f",
+      "body": "In “pharmacy”, come in “phone”, “ph” suona “f”. L'accento cade all'inizio della parola: PHAR-ma-cy."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "falso-cognato",
+      "title": "Library non vende libri",
+      "body": "“Library” significa biblioteca, dove si prendono libri in prestito. La libreria, dove si comprano, è “bookstore”."
+    },
+    {
+      "id": "s08",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Igor",
+          "target": "Hi! I'm new here. Is there a pharmacy near here?",
+          "pt": "Ciao! Sono nuovo qui. C'è una farmacia qui vicino?"
+        },
+        {
+          "speaker": "Rosa",
+          "target": "Yes, there is. It's next to the supermarket.",
+          "pt": "Sì, c'è. È accanto al supermercato."
+        },
+        {
+          "speaker": "Igor",
+          "target": "And is there a bank?",
+          "pt": "E c'è una banca?"
+        },
+        {
+          "speaker": "Rosa",
+          "target": "Yes, there is. The bank is near the bus stop.",
+          "pt": "Sì, c'è. La banca è vicino alla fermata dell'autobus."
+        },
+        {
+          "speaker": "Igor",
+          "target": "Great, thank you!",
+          "pt": "Perfetto, grazie!"
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Is there a bank near here?",
+      "prompt": "Cosa hanno chiesto?",
+      "options": [
+        {
+          "id": "a",
+          "text": "C'è una fermata dell'autobus qui vicino?"
+        },
+        {
+          "id": "b",
+          "text": "C'è una banca qui vicino?"
+        },
+        {
+          "id": "c",
+          "text": "C'è un supermercato qui vicino?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Fai attenzione al luogo che la persona cerca.",
+      "explain": "“Bank” significa banca."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Devi comprare una medicina. Cosa chiedi?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Is there a bank near here?"
+        },
+        {
+          "id": "b",
+          "text": "Is there a bus stop near here?"
+        },
+        {
+          "id": "c",
+          "text": "Is there a pharmacy near here?"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Pensa al luogo dove si comprano le medicine.",
+      "explain": "“Pharmacy” significa farmacia."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "La fermata dell'autobus è accanto alla farmacia.",
+      "tokens": [
+        "pharmacy",
+        "stop",
+        "is",
+        "the",
+        "to",
+        "bus",
+        "the",
+        "next"
+      ],
+      "answers": [
+        [
+          "the",
+          "bus",
+          "stop",
+          "is",
+          "next",
+          "to",
+          "the",
+          "pharmacy"
+        ],
+        [
+          "the",
+          "pharmacy",
+          "is",
+          "next",
+          "to",
+          "the",
+          "bus",
+          "stop"
+        ]
+      ],
+      "hint": "Unisci prima le due parole di “fermata dell'autobus” e le due di “accanto a”.",
+      "explain": "L'ordine è il luogo, “is”, “next to” e il riferimento."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "C'è un supermercato qui vicino?",
+      "accepted": [
+        "Is there a supermarket near here?",
+        "Is there a supermarket nearby?",
+        "Is there a supermarket around here?",
+        "Is there a supermarket close to here?",
+        "Is there a supermarket close by?",
+        "Is there a grocery store near here?",
+        "Is there a grocery store nearby?",
+        "Is there a grocery store around here?",
+        "Is there a grocery store close by?",
+        "Is there a grocery store close to here?"
+      ],
+      "hint": "Pensa all'ordine di “is” e “there” in una domanda.",
+      "explain": "“Is there” apre la domanda, e “near here” significa “qui vicino”."
+    },
+    {
+      "id": "s13",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "supermarket",
+          "pt": "supermercato"
+        },
+        {
+          "target": "bank",
+          "pt": "banca"
+        },
+        {
+          "target": "pharmacy",
+          "pt": "farmacia"
+        },
+        {
+          "target": "bus stop",
+          "pt": "fermata dell'autobus"
+        },
+        {
+          "target": "next to",
+          "pt": "accanto a"
+        }
+      ],
+      "hint": "Comincia dai nomi che assomigliano all'italiano.",
+      "explain": "Sono quattro luoghi del quartiere e un'espressione per dire dove si trovano."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Is there a pharmacy near here?",
+      "pt": "C'è una farmacia qui vicino?",
+      "hint": "Inizia “pharmacy” con il suono di “f”.",
+      "explain": "È la domanda per trovare una farmacia in un quartiere nuovo."
+    }
+  ]
+}

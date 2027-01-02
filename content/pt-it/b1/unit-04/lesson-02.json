@@ -1,0 +1,286 @@
+{
+  "id": "pt-it-b1-u04-l02",
+  "unitId": "pt-it-b1-u04",
+  "order": 2,
+  "title": "Reclamare un addebito non dovuto",
+  "goal": "Leggi un reclamo su un acquisto con la carta, distingui l'addebito corretto da quello non dovuto e usa i pronomi atoni per dire chi riceve l'azione.",
+  "minutes": 4,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "pt-it-v1108",
+      "target": "A fatura do cartão",
+      "pt": "La fattura della carta",
+      "example": "A fatura do cartão vence na próxima sexta-feira.",
+      "examplePt": "La fattura della carta scade il prossimo venerdì."
+    },
+    {
+      "id": "pt-it-v1109",
+      "target": "A cobrança indevida",
+      "pt": "L'addebito non dovuto",
+      "example": "Liguei para o banco por causa de uma cobrança indevida.",
+      "examplePt": "Ho chiamato la banca per un addebito non dovuto."
+    },
+    {
+      "id": "pt-it-v1110",
+      "target": "Contestar a cobrança",
+      "pt": "Reclamare l'addebito",
+      "example": "Vou contestar a cobrança pelo aplicativo do banco.",
+      "examplePt": "Voglio reclamare l'addebito tramite l'app della banca."
+    },
+    {
+      "id": "pt-it-v1111",
+      "target": "O débito automático",
+      "pt": "L'addebito automatico",
+      "example": "Ativei o débito automático para pagar a conta de luz.",
+      "examplePt": "Ho attivato l'addebito automatico per pagare la bolletta della luce."
+    },
+    {
+      "id": "pt-it-v1112",
+      "target": "A data de vencimento",
+      "pt": "La data di scadenza",
+      "example": "A data de vencimento mudou para o dia dez.",
+      "examplePt": "La data di scadenza è cambiata al giorno dieci."
+    },
+    {
+      "id": "pt-it-v1113",
+      "target": "O protocolo",
+      "pt": "Il numero di protocollo",
+      "example": "Anote o protocolo do atendimento.",
+      "examplePt": "Annota il numero di protocollo dell'assistenza."
+    },
+    {
+      "id": "pt-it-v1114",
+      "target": "A assinatura mensal",
+      "pt": "L'abbonamento mensile",
+      "example": "Não reconheço essa assinatura mensal de trinta reais.",
+      "examplePt": "Non riconosco quell'abbonamento mensile da trenta real."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "A fatura do cartão",
+      "pt": "La fattura della carta",
+      "note": "«Fatura» è la fattura della carta; «cartão» è la carta."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "A cobrança indevida",
+      "pt": "L'addebito non dovuto",
+      "note": "«Cobrança» è un addebito; «indevida» significa che non è un addebito che hai autorizzato."
+    },
+    {
+      "id": "s03",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Carla",
+          "target": "Central de atendimento, bom dia. Carla falando. Como posso ajudar?",
+          "pt": "Servizio clienti, buongiorno. Parla Carla. Come posso aiutarti?"
+        },
+        {
+          "speaker": "Daniel",
+          "target": "Bom dia, Carla. Apareceu uma cobrança indevida de trinta reais na minha fatura do cartão.",
+          "pt": "Buongiorno, Carla. È comparso un addebito non dovuto di trenta real sulla mia fattura della carta."
+        },
+        {
+          "speaker": "Carla",
+          "target": "Entendi. Você reconhece essa assinatura mensal?",
+          "pt": "Capito. Riconosci quell'abbonamento mensile?"
+        },
+        {
+          "speaker": "Daniel",
+          "target": "Não reconheço. Eu nunca assinei esse serviço, então quero contestar a cobrança.",
+          "pt": "Non lo riconosco. Non ho mai sottoscritto quel servizio, quindi voglio reclamare l'addebito."
+        },
+        {
+          "speaker": "Carla",
+          "target": "Claro. Vou te transferir para o setor responsável e eles vão analisar o caso.",
+          "pt": "Certo. Ti passo all'area responsabile e loro analizzeranno il caso."
+        },
+        {
+          "speaker": "Daniel",
+          "target": "Eles me devolvem o valor na próxima fatura?",
+          "pt": "Mi restituiscono l'importo nella prossima fattura?"
+        },
+        {
+          "speaker": "Carla",
+          "target": "Se a cobrança for indevida, eles te devolvem o valor e corrigem a fatura. Anote o protocolo: quatro sete zero dois.",
+          "pt": "Se l'addebito non è dovuto, loro ti restituiscono l'importo e correggono la fattura. Annota il numero di protocollo: quattro sette zero due."
+        },
+        {
+          "speaker": "Daniel",
+          "target": "Obrigado. E preciso mudar a data de vencimento da fatura?",
+          "pt": "Grazie. E devo cambiare la data di scadenza della fattura?"
+        },
+        {
+          "speaker": "Carla",
+          "target": "Não precisa. Ela continua no dia dez, e você já paga por débito automático.",
+          "pt": "Non serve. Resta il giorno dieci, e paghi già con addebito automatico."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "type": "listen",
+      "target": "Daniel, aqui é a Carla, do atendimento. Registrei a sua contestação da cobrança de trinta reais. O protocolo é quatro sete zero dois e o prazo de análise é de cinco dias úteis. Se a cobrança for indevida, nós devolvemos o valor na próxima fatura.",
+      "prompt": "Quali informazioni conferma Carla nel messaggio?",
+      "options": [
+        {
+          "id": "a",
+          "text": "L'addebito è già stato rimborsato oggi e l'analisi si è conclusa senza controllare nulla."
+        },
+        {
+          "id": "b",
+          "text": "Il reclamo è stato registrato con un termine di analisi di cinque giorni lavorativi."
+        },
+        {
+          "id": "c",
+          "text": "Daniel deve cambiare la data di scadenza e chiedere un altro addebito automatico."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Ascolta il termine menzionato con «prazo de análise» e la condizione per restituire l'importo.",
+      "explain": "Carla dice che ha registrato il reclamo, che il numero di protocollo è 4702 e che il termine di analisi è di cinque giorni lavorativi. Solo se l'addebito non è dovuto si restituisce l'importo, e non si parla di cambiare la data."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Contestar a cobrança",
+      "pt": "Reclamare l'addebito",
+      "note": "Attenzione al falso amico: in portoghese «contestar» qui significa reclamare o contestare; per rispondere si usa «responder»."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "O débito automático",
+      "pt": "L'addebito automatico",
+      "note": "«Débito automático» è l'addebito automatico sul conto per pagare una bolletta."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "A data de vencimento",
+      "pt": "La data di scadenza",
+      "note": "«Data de vencimento» è la data di scadenza di una fattura o di un conto."
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "Daniel vuole confermare che la banca gli restituisce il denaro. Quale frase usa i pronomi come si dice in Brasile?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Eles me devolvem o valor."
+        },
+        {
+          "id": "b",
+          "text": "Eles o devolvem mim."
+        },
+        {
+          "id": "c",
+          "text": "Eles devolvem eu o valor."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Pensa quale pronome si usa per la persona che riceve l'azione, senza preposizione.",
+      "explain": "In portoghese brasiliano si dice «eles me devolvem o valor»: «me» è il pronome di oggetto indiretto; «mim» va dopo una preposizione e «eu» è soggetto, non oggetto."
+    },
+    {
+      "id": "s09",
+      "type": "order",
+      "pt": "Loro mi restituiscono l'importo nella prossima fattura.",
+      "tokens": [
+        "próxima",
+        "me",
+        "valor",
+        "fatura",
+        "Eles",
+        "na",
+        "o",
+        "devolvem"
+      ],
+      "answers": [
+        [
+          "Eles",
+          "me",
+          "devolvem",
+          "o",
+          "valor",
+          "na",
+          "próxima",
+          "fatura"
+        ],
+        [
+          "Eles",
+          "me",
+          "devolvem",
+          "na",
+          "próxima",
+          "fatura",
+          "o",
+          "valor"
+        ],
+        [
+          "na",
+          "próxima",
+          "fatura",
+          "Eles",
+          "me",
+          "devolvem",
+          "o",
+          "valor"
+        ]
+      ],
+      "hint": "Metti il pronome «me» prima del verbo; l'espressione di tempo può andare all'inizio, alla fine o prima dell'oggetto.",
+      "explain": "«Eles me devolvem o valor na próxima fatura» è la forma naturale in Brasile: il pronome «me» va prima del verbo e «na próxima fatura» indica quando; l'espressione di tempo può anche aprire la frase."
+    },
+    {
+      "id": "s10",
+      "type": "type",
+      "pt": "Scrivi in portoghese: «Se l'addebito non è dovuto, mi restituiscono l'importo nella prossima fattura».",
+      "accepted": [
+        "Se a cobrança for indevida, eles me devolvem o valor na próxima fatura.",
+        "Se a cobrança for indevida, me devolvem o valor na próxima fatura.",
+        "Se a cobrança for indevida, eles devolvem o valor para mim na próxima fatura.",
+        "Se a cobrança for indevida, devolvem o valor para mim na próxima fatura.",
+        "Se a cobrança for indevida, eles vão me devolver o valor na próxima fatura.",
+        "Se a cobrança for indevida, vão me devolver o valor na próxima fatura.",
+        "Se a cobrança for indevida, eles vão devolver o valor para mim na próxima fatura.",
+        "Se a cobrança for indevida, vão devolver o valor para mim na próxima fatura.",
+        "Se a cobrança for indevida, eles me devolvem o valor na fatura seguinte.",
+        "Se a cobrança for indevida, me devolvem o valor na fatura seguinte.",
+        "Se a cobrança for indevida, eles devolvem o valor para mim na fatura seguinte.",
+        "Se a cobrança for indevida, devolvem o valor para mim na fatura seguinte.",
+        "Caso a cobrança seja indevida, eles me devolvem o valor na próxima fatura.",
+        "Caso a cobrança seja indevida, me devolvem o valor na próxima fatura.",
+        "Se a cobrança for indevida, eles me devolverão o valor na próxima fatura.",
+        "Se a cobrança for indevida, me devolverão o valor na próxima fatura.",
+        "Caso a cobrança seja indevida, eles me devolverão o valor na próxima fatura.",
+        "Caso a cobrança seja indevida, me devolverão o valor na próxima fatura.",
+        "Eles me devolvem o valor na próxima fatura se a cobrança for indevida.",
+        "Me devolvem o valor na próxima fatura se a cobrança for indevida."
+      ],
+      "hint": "Usa una condizione con la congiunzione per i casi futuri e metti il pronome prima del verbo principale.",
+      "explain": "In portoghese brasiliano la forma naturale è «eles me devolvem», «vão me devolver» o «me devolverão», con il pronome prima del verbo; anche «para mim» si sente ed è naturale."
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Pronomi nel portoghese brasiliano",
+      "body": "In Brasile il pronome di solito precede il verbo: «eles me devolvem», «vou te transferir». Con «para» si usa «mim»: «para mim»; con «com», «comigo». In banca «contestar»=reclamare/contestare; per rispondere: «responder»."
+    },
+    {
+      "id": "s12",
+      "type": "speak",
+      "target": "Olá, apareceu uma cobrança indevida na minha fatura do cartão. Quero contestar a cobrança e preciso do número do protocolo.",
+      "pt": "Ciao, è comparso un addebito non dovuto sulla mia fattura della carta. Voglio reclamare l'addebito e mi serve il numero di protocollo.",
+      "hint": "La o finale di «número» e «protocolo» suona come u, e la ç di «cobrança» suona come s.",
+      "explain": "In portoghese brasiliano, la o finale atona di «número» e «protocolo» si pronuncia come u; la ç di «cobrança» ha il suono della s."
+    }
+  ]
+}

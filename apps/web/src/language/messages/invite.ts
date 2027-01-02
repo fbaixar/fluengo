@@ -64,4 +64,27 @@ export const en: typeof pt = {
   voltarHistorias: 'Back to stories',
   voltarPraticar: 'Back to practice',
 };
-export const copy = () => (uiLocale() === 'en-US' ? en : uiLocale() === 'es-CO' ? es : pt);
+export const it: typeof pt = {
+  conviteGratis: 'Crea un account gratuito',
+  beneficio: 'Salva i progressi e continua dopo le 2 lezioni gratuite.',
+  fecharConvite: 'Chiudi invito',
+  licaoTitulo: 'Crea un account per continuare',
+  licaoTexto:
+    'Le prime due lezioni di ogni lingua sono gratuite. Con un account gratuito puoi proseguire il percorso e mantenere i progressi fatti.',
+  historiaTitulo: 'Crea un account per leggere',
+  historiaTexto:
+    'Le storie sono riservate a chi ha un account. Crearlo è gratis e mantieni tutti i progressi.',
+  revisaoTitulo: 'Crea un account per ripassare',
+  revisaoTexto:
+    'Con un account gratuito Flui ti ricorda le parole al momento giusto. Mantieni tutti i progressi.',
+  conversaTitulo: 'Crea un account per parlare',
+  conversaTexto:
+    'Per parlare con Flui serve un account. Crearlo è gratis e mantieni tutti i progressi.',
+  criarConta: 'Crea un account gratuito',
+  jaTenho: 'Ho già un account',
+  voltarTrilha: 'Torna al percorso',
+  voltarHistorias: 'Torna alle storie',
+  voltarPraticar: 'Torna agli esercizi',
+};
+export const copy = () =>
+  uiLocale() === 'it-IT' ? it : uiLocale() === 'en-US' ? en : uiLocale() === 'es-CO' ? es : pt;

@@ -1,0 +1,264 @@
+{
+  "id": "es-it-a1-u04-l02",
+  "unitId": "es-it-a1-u04",
+  "order": 2,
+  "title": "Quale avocado prendere?",
+  "goal": "Confronta i frutti.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-it-v121",
+      "target": "más caro",
+      "pt": "più caro",
+      "example": "El aguacate es más caro.",
+      "examplePt": "L'avocado è più caro."
+    },
+    {
+      "id": "es-it-v122",
+      "target": "más barato",
+      "pt": "più economico",
+      "example": "El jugo es más barato.",
+      "examplePt": "Il succo è più economico."
+    },
+    {
+      "id": "es-it-v123",
+      "target": "maduro",
+      "pt": "maduro",
+      "example": "El banano está maduro.",
+      "examplePt": "La banana è matura."
+    },
+    {
+      "id": "es-it-v124",
+      "target": "verde",
+      "pt": "verde",
+      "example": "Este banano está verde.",
+      "examplePt": "Questa banana è verde."
+    },
+    {
+      "id": "es-it-v125",
+      "target": "mejor",
+      "pt": "migliore",
+      "example": "Este aguacate es mejor.",
+      "examplePt": "Questo avocado è migliore."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "más caro",
+      "pt": "più caro",
+      "note": "El aguacate es más caro. — L'avocado è più caro."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "más barato",
+      "pt": "più economico",
+      "note": "El jugo es más barato. — Il succo è più economico."
+    },
+    {
+      "id": "s03",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Per confrontare",
+      "body": "Usa más prima della qualità e que prima dell'altro elemento: El aguacate es más caro que el banano. La qualità concorda con il prodotto: la papa es más barata. Mejor vuol dire già migliore, senza más."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "maduro",
+      "pt": "maduro",
+      "note": "El banano está maduro. — La banana è matura. Está indica il punto di maturazione del frutto in questo momento."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "verde",
+      "pt": "verde",
+      "note": "Este banano está verde. — Questa banana è verde."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "mejor",
+      "pt": "migliore",
+      "note": "Este aguacate es mejor. — Questo avocado è migliore."
+    },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Irene",
+          "target": "¿Cuánto vale este aguacate?",
+          "pt": "Quanto costa questo avocado?"
+        },
+        {
+          "speaker": "Fabio",
+          "target": "Dos mil pesos.",
+          "pt": "Duemila pesos."
+        },
+        {
+          "speaker": "Irene",
+          "target": "Es barato, pero está verde.",
+          "pt": "È economico, ma è verde."
+        },
+        {
+          "speaker": "Fabio",
+          "target": "Este está maduro, pero es más caro.",
+          "pt": "Questo è maturo, ma è più caro."
+        },
+        {
+          "speaker": "Irene",
+          "target": "Es para hoy. Entonces ese es mejor.",
+          "pt": "È per oggi. Allora questo è migliore."
+        },
+        {
+          "speaker": "Fabio",
+          "target": "¡Listo!",
+          "pt": "D'accordo!"
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "El banano está maduro. El aguacate está verde.",
+      "prompt": "Quale frutto è già maturo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "L'avocado"
+        },
+        {
+          "id": "b",
+          "text": "La banana"
+        },
+        {
+          "id": "c",
+          "text": "Nessuna delle due"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Abbina ogni frutto alla parola che ne descrive il punto di maturazione.",
+      "explain": "El banano está maduro: la banana è già matura. L'avocado è ancora verde."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "Vuoi spendere meno. Cosa chiedi al venditore?",
+      "options": [
+        {
+          "id": "a",
+          "text": "El aguacate más barato, por favor."
+        },
+        {
+          "id": "b",
+          "text": "El aguacate más caro, por favor."
+        },
+        {
+          "id": "c",
+          "text": "El aguacate maduro, por favor."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Rileggi ciò che conta per te in questo acquisto.",
+      "explain": "Más barato vuol dire più economico. Maduro parla del punto di maturazione del frutto, non del prezzo."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "L'avocado è più caro della banana.",
+      "tokens": [
+        "que",
+        "aguacate",
+        "el",
+        "más",
+        "banano",
+        "es",
+        "caro",
+        "el"
+      ],
+      "answers": [
+        [
+          "el",
+          "aguacate",
+          "es",
+          "más",
+          "caro",
+          "que",
+          "el",
+          "banano"
+        ],
+        [
+          "es",
+          "más",
+          "caro",
+          "el",
+          "aguacate",
+          "que",
+          "el",
+          "banano"
+        ]
+      ],
+      "hint": "Ogni frutto ha il suo articolo. Decidi quale costa di più.",
+      "explain": "Más caro que confronta i prezzi. L'altro elemento del confronto viene dopo que."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "Questo avocado è verde.",
+      "accepted": [
+        "Este aguacate está verde.",
+        "Está verde este aguacate."
+      ],
+      "hint": "Il verbo è lo stesso usato per dire che il frutto è maturo.",
+      "explain": "Está indica il punto di maturazione del frutto in questo momento. Este accompagna aguacate, che è maschile."
+    },
+    {
+      "id": "s12",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "más caro",
+          "pt": "più caro"
+        },
+        {
+          "target": "más barato",
+          "pt": "più economico"
+        },
+        {
+          "target": "maduro",
+          "pt": "maduro"
+        },
+        {
+          "target": "verde",
+          "pt": "verde"
+        },
+        {
+          "target": "mejor",
+          "pt": "migliore"
+        }
+      ],
+      "hint": "Separa il prezzo, il punto di maturazione del frutto e la preferenza.",
+      "explain": "Más caro e más barato parlano di prezzo. Maduro e verde parlano del punto di maturazione del frutto."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Un solo tocco su caro",
+      "body": "In caro, barato e maduro, la lingua dà un tocco rapido sulla r, senza farla vibrare come la r italiana. Se vibra, caro diventa carro, che in spagnolo è l'automobile."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Este está maduro, pero es más caro.",
+      "pt": "Questo è maturo, ma è più caro.",
+      "hint": "Dà un solo tocco sulla r di maduro e di caro.",
+      "explain": "Pero oppone le due informazioni: il punto di maturazione del frutto e il prezzo."
+    }
+  ]
+}
