@@ -131,6 +131,7 @@ describe('perguntas', () => {
     setup();
     await press('Fazer o teste');
     expect(heading()).toBe('Pergunta 1 de até 12');
+    expect(document.querySelectorAll('.pl-steps i')).toHaveLength(12);
     expect(document.activeElement?.textContent).toBe('Pergunta 1 de até 12');
     expect(prompt(0)).toBeTruthy();
     expect(prompt(1)).toBeNull();

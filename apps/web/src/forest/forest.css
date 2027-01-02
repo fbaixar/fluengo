@@ -417,3 +417,30 @@
     transform: scale(0.42);
   }
 }
+
+.ff-node {
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  min-width: 1.5em;
+  line-height: 1.5;
+  margin-inline-end: 0.45em;
+  background: var(--white);
+  color: var(--navy);
+}
+.ff-bloom .ff-node {
+  background: var(--mint);
+}
+.ff-node.ff-here {
+  background: #ffcf56;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ff-map:not(.still) .ff-here {
+    animation: unit-pop 0.55s ease-out;
+  }
+  @keyframes unit-pop {
+    45% {
+      transform: translateY(-4px) scale(1.1);
+    }
+  }
+}

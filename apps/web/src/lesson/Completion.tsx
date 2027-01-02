@@ -88,6 +88,11 @@ export function Completion({
             ))}
           </div>
           <Flui pose="comemorando" src={celebrating} />
+          <div className="finish-stars" aria-hidden="true">
+            <span>&#9733;</span>
+            <b>&#10003;</b>
+            <span>&#9733;</span>
+          </div>
           <div className="path" aria-hidden="true">
             <i />
             <i />

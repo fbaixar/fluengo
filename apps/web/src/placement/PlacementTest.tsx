@@ -194,6 +194,11 @@ export function PlacementTest({ detail, notice, onStart, onAnswer, onSkip, onCho
         <Title key={`${view.attemptId}-${question.questionId}`}>
           {copy().pergunta} {number} {copy().deAte} {learningConfig.placement.maxQuestions}
         </Title>
+        <div className="pl-steps" aria-hidden="true">
+          {Array.from({ length: learningConfig.placement.maxQuestions }, (_, i) => (
+            <i key={i} className={i < number ? 'filled' : undefined} />
+          ))}
+        </div>
         <p id="pl-prompt" className="pl-prompt" lang={audienceLang}>
           {question.prompt}
         </p>

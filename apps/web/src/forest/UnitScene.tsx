@@ -102,7 +102,17 @@ export function UnitScene({
       <Hummingbird />
       <span className="ff-spark" aria-hidden="true" />
       <div className="ff-sign">
-        <small>{copy().seletor(levelName[unit.level], unit.order, scene.place)}</small>
+        <small>
+          <span
+            aria-hidden="true"
+            className={
+              unit.lessons.some((l) => l.id === currentLessonId) ? 'ff-node ff-here' : 'ff-node'
+            }
+          >
+            {bloom ? '\u2713' : unit.order}
+          </span>
+          {copy().seletor(levelName[unit.level], unit.order, scene.place)}
+        </small>
         <h2 id={headingId}>{unit.title}</h2>
         {bloom && <small>{copy().unidadeConcluida}</small>}
       </div>

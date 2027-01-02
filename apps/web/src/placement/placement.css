@@ -138,3 +138,32 @@
     font-size: 36px;
   }
 }
+
+.pl-steps {
+  display: flex;
+  gap: 3px;
+  margin-block: 12px;
+}
+.pl-steps i {
+  flex: 1;
+  height: 8px;
+  border-radius: 5px;
+  background: var(--edge);
+  overflow: hidden;
+}
+.pl-steps i::before {
+  content: '';
+  display: block;
+  height: 100%;
+  background: var(--blue);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.pl-steps .filled::before {
+  transform: scaleX(1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pl-steps i::before {
+    transition: transform 0.45s ease;
+  }
+}

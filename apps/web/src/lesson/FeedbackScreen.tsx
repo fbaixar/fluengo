@@ -70,7 +70,23 @@ export function FeedbackScreen({ step, course, feedback, kicker, guard, onNext, 
           </div>
         </div>
         <div className={`verdict ${right ? 'right' : 'wrong'}`}>
-          <strong>{right ? copy().respostaCerta : copy().respostaIncorreta}</strong>
+          <strong>
+            <svg
+              className="answer-mark"
+              aria-hidden="true"
+              width="26"
+              height="26"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="3"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path pathLength="1" d={right ? 'M3 12l6 6L21 5' : 'M5 5l14 14M19 5L5 19'} />
+            </svg>
+            {right ? copy().respostaCerta : copy().respostaIncorreta}
+          </strong>
           {feedback === 'accent' && <span>{copy().atencaoAosAcentos}</span>}
         </div>
         {!hint && <p lang={audienceHtmlLang(course)}>{step.explain}</p>}
