@@ -1,0 +1,377 @@
+{
+  "id": "en-it-a2-u12-l04",
+  "unitId": "en-it-a2-u12",
+  "order": 4,
+  "title": "Ripasso: un errore nell'app",
+  "goal": "Risolvere un malfunzionamento dell'app e un addebito errato, rivedendo pagamento e rimborso.",
+  "minutes": 7,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-it-app",
+      "target": "app",
+      "pt": "applicazione",
+      "example": "The app doesn't open on my phone.",
+      "examplePt": "L'applicazione non si apre sul mio cellulare."
+    },
+    {
+      "id": "en-it-log-in",
+      "target": "log in",
+      "pt": "accedere (all'account)",
+      "example": "I can't log in to my email.",
+      "examplePt": "Non riesco ad accedere alla mia e-mail."
+    },
+    {
+      "id": "en-it-password",
+      "target": "password",
+      "pt": "password",
+      "example": "I forgot my password.",
+      "examplePt": "Ho dimenticato la mia password."
+    },
+    {
+      "id": "en-it-error-message",
+      "target": "error message",
+      "pt": "messaggio di errore",
+      "example": "An error message appears when I try to log in.",
+      "examplePt": "Un messaggio di errore appare quando provo ad accedere."
+    },
+    {
+      "id": "en-it-reset",
+      "target": "reset",
+      "pt": "reimpostare",
+      "example": "I need to reset my password.",
+      "examplePt": "Devo reimpostare la mia password."
+    },
+    {
+      "id": "en-it-work",
+      "target": "work",
+      "pt": "funzionare",
+      "example": "The app works now.",
+      "examplePt": "L'applicazione funziona ora."
+    },
+    {
+      "id": "en-it-there-is-a-mistake",
+      "target": "there is a mistake",
+      "pt": "c'è un errore, c'è un errore",
+      "example": "Excuse me, there is a mistake on the check.",
+      "examplePt": "Mi scusi, c'è un errore nel conto."
+    },
+    {
+      "id": "en-it-receipt",
+      "target": "receipt",
+      "pt": "ricevuta, scontrino",
+      "example": "Can I have the receipt?",
+      "examplePt": "Posso avere la ricevuta?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Suporte",
+          "target": "Good morning, how can I help you?",
+          "pt": "Buongiorno, come posso aiutarla?"
+        },
+        {
+          "speaker": "Joana",
+          "target": "Hi. My app shows a strange total. I paid for one sandwich, but there is a mistake on the receipt: it says twenty dollars.",
+          "pt": "Ciao. La mia app mostra un totale strano. Ho pagato un panino, ma c'è un errore nella ricevuta: c'è scritto venti dollari."
+        },
+        {
+          "speaker": "Suporte",
+          "target": "I'm sorry. Can you send a photo of the receipt?",
+          "pt": "Mi dispiace. Può inviare una foto della ricevuta?"
+        },
+        {
+          "speaker": "Joana",
+          "target": "Yes. Also, the app logged me out and I can't log in again. An error message appears on the screen.",
+          "pt": "Sì. Inoltre, l'app mi ha disconnesso e non riesco ad accedere di nuovo. Sullo schermo appare un messaggio di errore."
+        },
+        {
+          "speaker": "Suporte",
+          "target": "Let's fix both things. First, tap “Forgot password” and reset your password. Then, open the receipt on the screen.",
+          "pt": "Risolviamo entrambe le cose. Prima, tocchi “Password dimenticata” e reimposti la sua password. Poi, apra la ricevuta sullo schermo."
+        },
+        {
+          "speaker": "Joana",
+          "target": "OK. I'm in. I see the receipt now. Can I get a refund on my card?",
+          "pt": "Va bene. Sono entrata. Ora vedo la ricevuta. Posso ricevere un rimborso sulla mia carta?"
+        },
+        {
+          "speaker": "Suporte",
+          "target": "Yes, the refund goes to your card right away. The app works now, right?",
+          "pt": "Sì, il rimborso va sulla sua carta subito. L'app funziona ora, vero?"
+        },
+        {
+          "speaker": "Joana",
+          "target": "Yes, it works! Thank you.",
+          "pt": "Sì, funziona! Grazie."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "I'm sorry about the mistake with your total. First, reset your password and log in to the app again. Then, open the receipt on the screen. The extra money goes back to your card right away.",
+      "prompt": "Qual è la soluzione al problema di Joana?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reimpostare la password, accedere di nuovo, aprire la ricevuta e ricevere i soldi indietro sulla carta."
+        },
+        {
+          "id": "b",
+          "text": "Installare un'altra app e pagare di nuovo il panino."
+        },
+        {
+          "id": "c",
+          "text": "Parlare con l'assistenza solo la prossima settimana e annullare la carta."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ascolta i passaggi con “first” e “then” e cosa succede al denaro.",
+      "explain": "“Reset your password”, “open the receipt” e “goes back to your card right away” riassumono la soluzione."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "L'app ha addebitato due volte. Completa: “There is a ___ on the receipt.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "refund"
+        },
+        {
+          "id": "b",
+          "text": "mistake"
+        },
+        {
+          "id": "c",
+          "text": "password"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Qualcosa non va nella ricevuta.",
+      "explain": "“There is a mistake on the receipt” dice che c'è un errore nella ricevuta; “refund” è rimborso e “password” è password."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Hai dimenticato la password e vuoi accedere di nuovo. Qual è il primo passo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Enter the verification code and open a new account."
+        },
+        {
+          "id": "b",
+          "text": "Tap “Forgot password” and follow the steps."
+        },
+        {
+          "id": "c",
+          "text": "Download the receipt again."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Cerca l'opzione che risolve l'accesso all'account prima della ricevuta.",
+      "explain": "“Tap Forgot password” avvia la reimpostazione; il codice e la ricevuta vengono dopo."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Appare un messaggio di errore quando provo ad accedere.",
+      "tokens": [
+        "when",
+        "message",
+        "appears",
+        "i",
+        "error",
+        "an",
+        "log",
+        "in",
+        "try",
+        "to"
+      ],
+      "answers": [
+        [
+          "an",
+          "error",
+          "message",
+          "appears",
+          "when",
+          "i",
+          "try",
+          "to",
+          "log",
+          "in"
+        ],
+        [
+          "when",
+          "i",
+          "try",
+          "to",
+          "log",
+          "in",
+          "an",
+          "error",
+          "message",
+          "appears"
+        ]
+      ],
+      "hint": "Usa “when” per il momento; il messaggio di errore può venire prima o dopo la frase.",
+      "explain": "L'ordine è “An error message appears when I try to log in”."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "L'app si blocca quando apro la ricevuta.",
+      "tokens": [
+        "the",
+        "receipt",
+        "freezes",
+        "i",
+        "app",
+        "when",
+        "open",
+        "the"
+      ],
+      "answers": [
+        [
+          "the",
+          "app",
+          "freezes",
+          "when",
+          "i",
+          "open",
+          "the",
+          "receipt"
+        ],
+        [
+          "when",
+          "i",
+          "open",
+          "the",
+          "receipt",
+          "the",
+          "app",
+          "freezes"
+        ]
+      ],
+      "hint": "Collega il malfunzionamento al momento con “when”.",
+      "explain": "L'ordine è “The app freezes when I open the receipt”."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Digita il codice di verifica sullo schermo.",
+      "accepted": [
+        "Enter the verification code on the screen.",
+        "Type the verification code on the screen.",
+        "Type in the verification code on the screen."
+      ],
+      "hint": "Dai un'istruzione per digitare il codice di verifica.",
+      "explain": "“Enter the verification code on the screen” è l'istruzione completa."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "Per favore, parla con l'assistenza se l'app non funziona.",
+      "accepted": [
+        "Please contact support if the app doesn't work.",
+        "Please contact support if the app does not work.",
+        "Contact support if the app doesn't work.",
+        "Contact support if the app does not work.",
+        "If the app doesn't work, please contact support.",
+        "If the app doesn't work, contact support.",
+        "If the app doesn't work, contact support, please.",
+        "If the app does not work, please contact support.",
+        "If the app does not work, contact support.",
+        "If the app does not work, contact support, please.",
+        "Contact support if the app doesn't work, please.",
+        "Contact support if the app does not work, please.",
+        "Please contact customer support if the app doesn't work.",
+        "Contact customer support if the app doesn't work.",
+        "Contact customer support if the app doesn't work, please.",
+        "If the app doesn't work, please contact customer support.",
+        "If the app doesn't work, contact customer support.",
+        "If the app doesn't work, contact customer support, please."
+      ],
+      "hint": "Chiedi di contattare l'assistenza se l'app non funziona.",
+      "explain": "“Contact support if the app doesn't work” combina la richiesta con la condizione."
+    },
+    {
+      "id": "s09",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "app",
+          "pt": "app"
+        },
+        {
+          "target": "password",
+          "pt": "password"
+        },
+        {
+          "target": "error message",
+          "pt": "messaggio di errore"
+        },
+        {
+          "target": "receipt",
+          "pt": "ricevuta"
+        },
+        {
+          "target": "refund",
+          "pt": "rimborso"
+        }
+      ],
+      "hint": "Collega ogni termine digitale o di pagamento al significato.",
+      "explain": "Questi termini compaiono quando si risolve un addebito errato nell'app."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "L'app ha addebitato troppo e vuoi riavere i soldi. Cosa chiedi?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Can I get a refund, please?"
+        },
+        {
+          "id": "b",
+          "text": "Can I reset the receipt?"
+        },
+        {
+          "id": "c",
+          "text": "Can I log in the total?"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Chiedi i soldi che devono tornarti.",
+      "explain": "“Get a refund” significa ricevere un rimborso; “reset” significa reimpostare e “log in” significa accedere."
+    },
+    {
+      "id": "s11",
+      "type": "speak",
+      "target": "Hello, there is a mistake on my receipt. The total is twenty dollars, but I paid for one sandwich. Can I get a refund? Also, I can't log in, so I need to reset my password.",
+      "pt": "Ciao, c'è un errore nella mia ricevuta. Il totale è venti dollari, ma ho pagato un panino. Posso ricevere un rimborso? Inoltre non riesco ad accedere, quindi devo reimpostare la mia password.",
+      "hint": "Spiega l'errore nella ricevuta, chiedi il rimborso e indica il problema di accesso.",
+      "explain": "Descrivi i due problemi e chiedi la soluzione."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Due problemi in un messaggio",
+      "body": "Per descrivere malfunzionamenti, usa il presente e “can't”: “An error message appears”, “I can't log in”. Per raccontare cosa è successo con il pagamento, usa il passato: “I paid for one sandwich”. Per chiedere la soluzione, usa “Can I get a refund?”."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Suoni dell'assistenza",
+      "body": "Ripeti “error message”, “password”, “receipt” e “refund”. In “receipt”, la “p” è muta: ri-SÌT. In “refund” (rimborso), l'accento cade su “RE”: RI-fand. In “reset”, l'accento cade su “SET”: ri-SET."
+    }
+  ]
+}

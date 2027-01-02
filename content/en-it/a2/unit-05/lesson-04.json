@@ -1,0 +1,351 @@
+{
+  "id": "en-it-a2-u05-l04",
+  "unitId": "en-it-a2-u05",
+  "order": 4,
+  "title": "Ripasso: la cena del sabato",
+  "goal": "Chiarire gli ingredienti, proporre sostituzioni e risolvere un imprevisto nell'ordine, ripassando alimentazione e ordini.",
+  "minutes": 7,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-it-ingredients",
+      "target": "ingredients",
+      "pt": "ingredienti",
+      "example": "What are the ingredients in this dish?",
+      "examplePt": "Quali sono gli ingredienti di questo piatto?"
+    },
+    {
+      "id": "en-it-allergic-to",
+      "target": "allergic to",
+      "pt": "allergico a",
+      "example": "I'm allergic to dairy.",
+      "examplePt": "Sono allergica ai latticini."
+    },
+    {
+      "id": "en-it-nuts",
+      "target": "nuts",
+      "pt": "frutta a guscio, noci",
+      "example": "Does the sauce contain nuts?",
+      "examplePt": "La salsa contiene frutta a guscio?"
+    },
+    {
+      "id": "en-it-dairy",
+      "target": "dairy",
+      "pt": "latticini",
+      "example": "I'm allergic to dairy.",
+      "examplePt": "Sono allergica ai latticini."
+    },
+    {
+      "id": "en-it-gluten-free",
+      "target": "gluten-free",
+      "pt": "senza glutine",
+      "example": "Is the bread gluten-free?",
+      "examplePt": "Il pane è senza glutine?"
+    },
+    {
+      "id": "en-it-substitute",
+      "target": "substitute",
+      "pt": "sostituire, scambiare",
+      "example": "Can I substitute a salad for the fries?",
+      "examplePt": "Posso scambiare le patate con un'insalata?"
+    },
+    {
+      "id": "en-it-on-the-side",
+      "target": "on the side",
+      "pt": "a parte, separato dal piatto",
+      "example": "Could I have the sauce on the side?",
+      "examplePt": "Può portare la salsa a parte?"
+    },
+    {
+      "id": "en-it-not-available",
+      "target": "not available",
+      "pt": "non disponibile, oggi non c'è",
+      "example": "The chicken curry is not available today.",
+      "examplePt": "Il curry di pollo non è disponibile oggi."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Alex",
+          "target": "Good evening. Welcome. Are you ready to order?",
+          "pt": "Buonasera. Benvenuti. Avete già deciso l'ordine?"
+        },
+        {
+          "speaker": "Renata",
+          "target": "Almost. My sister is allergic to nuts and dairy. What are the ingredients in the vegetable soup?",
+          "pt": "Quasi. Mia sorella è allergica alla frutta a guscio e ai latticini. Quali sono gli ingredienti della zuppa di verdure?"
+        },
+        {
+          "speaker": "Alex",
+          "target": "It has vegetables, rice, and cream, so it contains dairy.",
+          "pt": "Ha verdure, riso e panna, quindi contiene latticini."
+        },
+        {
+          "speaker": "Renata",
+          "target": "OK. Is the chicken curry available?",
+          "pt": "Va bene. Il curry di pollo è disponibile?"
+        },
+        {
+          "speaker": "Alex",
+          "target": "I'm sorry, it's not available today. The grilled fish is gluten-free.",
+          "pt": "Mi dispiace, non è disponibile oggi. Il pesce alla griglia è senza glutine."
+        },
+        {
+          "speaker": "Renata",
+          "target": "Great. Can you substitute a salad for the rice? And could we have the sauce on the side?",
+          "pt": "Ottimo. Può sostituire il riso con un'insalata? E può portare la salsa a parte?"
+        },
+        {
+          "speaker": "Alex",
+          "target": "Of course. The grilled fish, the salad, and the sauce are all free of nuts and dairy. We can serve the sauce on the side.",
+          "pt": "Certo. Il pesce alla griglia, l'insalata e la salsa non contengono frutta a guscio né latticini. Possiamo servire la salsa a parte."
+        },
+        {
+          "speaker": "Renata",
+          "target": "Perfect. Two grilled fish with salad, please.",
+          "pt": "Perfetto. Due pesci alla griglia con insalata, per favore."
+        },
+        {
+          "speaker": "Alex",
+          "target": "Anything to drink?",
+          "pt": "Qualcosa da bere?"
+        },
+        {
+          "speaker": "Renata",
+          "target": "Water, please.",
+          "pt": "Acqua, per favore."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Good evening. This is a message from Alex at the restaurant. The chicken curry is not available today. The vegetable soup contains dairy, and the fish is gluten-free. You can substitute a salad for the rice, and we can put the sauce on the side. The salad doesn't contain nuts.",
+      "prompt": "Qual è la situazione del curry e quali modifiche si possono fare al contorno e alla salsa del pesce?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Il curry è disponibile; la zuppa è senza latticini e contiene frutta a guscio."
+        },
+        {
+          "id": "b",
+          "text": "Il curry non è disponibile oggi; il pesce è senza glutine, si può sostituire il riso con l'insalata e la salsa viene servita a parte."
+        },
+        {
+          "id": "c",
+          "text": "Il curry non è disponibile; il pesce contiene latticini e la salsa viene servita mescolata."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Ascolta quale piatto è finito, quale è senza glutine e come vengono servite l'insalata e la salsa.",
+      "explain": "“Not available today” è il curry; “gluten-free” è il pesce; “substitute a salad for the rice” e “sauce on the side” completano le opzioni."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Completa: “I'm allergic ___ dairy.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "with"
+        },
+        {
+          "id": "b",
+          "text": "for"
+        },
+        {
+          "id": "c",
+          "text": "to"
+        }
+      ],
+      "answerId": "c",
+      "hint": "L'espressione dell'allergia ha una preposizione fissa.",
+      "explain": "La combinazione è “allergic to”. “Allergic with” e “allergic for” sono errori comuni di traduzione letterale."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Il piatto è arrivato con la salsa sopra, ma lei l'aveva chiesta a parte. Cosa dice?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Could I have the sauce on the side, please?"
+        },
+        {
+          "id": "b",
+          "text": "Is it gluten-free?"
+        },
+        {
+          "id": "c",
+          "text": "Can I add nuts?"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Chiedi che la salsa venga servita a parte, come avevi chiesto.",
+      "explain": "“On the side” significa a parte, separato. “Gluten-free” riguarda il glutine, e “add nuts” chiederebbe di aggiungere frutta a guscio."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Può suggerire un piatto senza frutta a guscio?",
+      "tokens": [
+        "suggest",
+        "you",
+        "without",
+        "can",
+        "dish",
+        "a",
+        "nuts"
+      ],
+      "answers": [
+        [
+          "can",
+          "you",
+          "suggest",
+          "a",
+          "dish",
+          "without",
+          "nuts"
+        ]
+      ],
+      "hint": "Inizia con “Can you” e usa “without” per dire senza l'ingrediente.",
+      "explain": "L'ordine è “Can you suggest a dish without nuts?”. “Without nuts” va dopo “dish”."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "Per favore, porta la salsa a parte.",
+      "tokens": [
+        "side",
+        "bring",
+        "the",
+        "please",
+        "on",
+        "sauce",
+        "the"
+      ],
+      "answers": [
+        [
+          "please",
+          "bring",
+          "the",
+          "sauce",
+          "on",
+          "the",
+          "side"
+        ],
+        [
+          "bring",
+          "the",
+          "sauce",
+          "on",
+          "the",
+          "side",
+          "please"
+        ]
+      ],
+      "hint": "Costruisci la richiesta cortese con il verbo “porta” e l'espressione di luogo.",
+      "explain": "L'ordine è “Please bring the sauce on the side” o “Bring the sauce on the side, please”. Entrambe sono naturali; “please” può aprire o chiudere la richiesta."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Sono vegetariana e allergica alla frutta a guscio.",
+      "accepted": [
+        "I'm vegetarian and allergic to nuts.",
+        "I am vegetarian and allergic to nuts.",
+        "I'm a vegetarian and I'm allergic to nuts.",
+        "I am a vegetarian and I am allergic to nuts.",
+        "I'm vegetarian and I'm allergic to nuts.",
+        "I am vegetarian and I am allergic to nuts.",
+        "I'm a vegetarian and allergic to nuts.",
+        "I am a vegetarian and allergic to nuts."
+      ],
+      "hint": "Di' che non mangi carne e a cosa sei allergica.",
+      "explain": "“Vegetarian” significa senza carne; “allergic to nuts” significa allergica alla frutta a guscio. Non dimenticare “to” dopo “allergic”."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "Questo piatto contiene latticini?",
+      "accepted": [
+        "Does this dish contain dairy?",
+        "Does this dish contain dairy products?",
+        "Does this dish have dairy?",
+        "Does this dish have dairy products?",
+        "Does it contain dairy?",
+        "Does it contain dairy products?",
+        "Does it have dairy?",
+        "Does it have dairy products?",
+        "Does this dish contain any dairy products?",
+        "Does this dish contain any dairy?",
+        "Does this dish have any dairy products?",
+        "Does this dish have any dairy?",
+        "Does it contain any dairy products?",
+        "Does it contain any dairy?",
+        "Does it have any dairy products?",
+        "Does it have any dairy?",
+        "Is there any dairy in this dish?",
+        "Is there dairy in this dish?",
+        "Are there any dairy products in this dish?",
+        "Are there dairy products in this dish?"
+      ],
+      "hint": "Chiedi se ci sono latticini nel piatto.",
+      "explain": "“Does this dish contain dairy?” usa “does” per la domanda al presente con he/she/it e “contain” nella forma base. “Dairy” significa già latticini."
+    },
+    {
+      "id": "s09",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "ingredients",
+          "pt": "ingredienti"
+        },
+        {
+          "target": "allergic to",
+          "pt": "allergico a"
+        },
+        {
+          "target": "gluten-free",
+          "pt": "senza glutine"
+        },
+        {
+          "target": "on the side",
+          "pt": "a parte"
+        },
+        {
+          "target": "substitute",
+          "pt": "sostituire"
+        }
+      ],
+      "hint": "Collega ogni termine alla sua funzione nell'ordine.",
+      "explain": "Questi termini aiutano a chiedere degli ingredienti e a chiedere modifiche al piatto."
+    },
+    {
+      "id": "s10",
+      "type": "speak",
+      "target": "I'm allergic to nuts and dairy. Can you suggest a dish without nuts? Could I have the sauce on the side?",
+      "pt": "Sono allergica alla frutta a guscio e ai latticini. Può suggerire un piatto senza frutta a guscio? Può portare la salsa a parte?",
+      "hint": "Spiega l'allergia, chiedi un suggerimento e fai la richiesta della salsa.",
+      "explain": "Avvisi la restrizione, chieda un suggerimento e chieda la salsa a parte."
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Un ordine con restrizioni",
+      "body": "Allergie “I'm allergic to…” o “I'm vegetarian”; “Does it contain…?”/“Is it gluten-free?”. Finito “What do you recommend?”. Sostituisci “substitute a salad for the fries”/“swap the rice for a salad”; salsa “on the side”."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Suoni dell'ordine",
+      "body": "Ripeti “ingredients”, “allergic”, “gluten-free” e “sauce”. “Allergic” ha l'accento su “ler” (a-LÉR-djik). In “gluten-free”, evidenzia “free” (glú-ten-FRI). In “sauce”, la “c” ha suono di “s”."
+    }
+  ]
+}

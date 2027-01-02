@@ -1,0 +1,242 @@
+{
+  "id": "es-it-pre-a1-u03-l02",
+  "unitId": "es-it-pre-a1-u03",
+  "order": 2,
+  "title": "A piedi per il centro di Tunja",
+  "goal": "Segui le indicazioni a piedi.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-it-v041",
+      "target": "derecho",
+      "pt": "avanti, dritto",
+      "example": "Siga derecho.",
+      "examplePt": "Segua dritto."
+    },
+    {
+      "id": "es-it-v042",
+      "target": "a la derecha",
+      "pt": "a destra",
+      "example": "La esquina queda a la derecha.",
+      "examplePt": "L'angolo è a destra."
+    },
+    {
+      "id": "es-it-v043",
+      "target": "a la izquierda",
+      "pt": "a sinistra",
+      "example": "Queda a la izquierda.",
+      "examplePt": "È a sinistra."
+    },
+    {
+      "id": "es-it-v044",
+      "target": "cuadra",
+      "pt": "isolato, isolato",
+      "example": "Queda a una cuadra.",
+      "examplePt": "È a un isolato."
+    },
+    {
+      "id": "es-it-v045",
+      "target": "siga",
+      "pt": "siga",
+      "example": "Siga dos cuadras.",
+      "examplePt": "Segua per due isolati."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "siga",
+      "pt": "siga",
+      "note": "Forma per parlare con usted."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "derecho",
+      "pt": "avanti, dritto",
+      "note": "Siga derecho: continua senza svoltare."
+    },
+    {
+      "id": "s03",
+      "type": "tip",
+      "kind": "falso-cognato",
+      "title": "Derecho non è destra",
+      "body": "Derecho vuol dire avanti. A destra si dice a la derecha, con la a finale. Una sola lettera cambia il percorso."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "a la derecha",
+      "pt": "a destra"
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "a la izquierda",
+      "pt": "a sinistra"
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "cuadra",
+      "pt": "isolato, isolato",
+      "note": "È la distanza da un angolo all'altro: a una cuadra, a dos cuadras."
+    },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Rosa",
+          "target": "Buenos días. ¿Dónde queda la Plaza de Bolívar?",
+          "pt": "Buongiorno. Dove si trova la Plaza de Bolívar?"
+        },
+        {
+          "speaker": "Andrés",
+          "target": "Siga derecho dos cuadras.",
+          "pt": "Segua dritto per due isolati."
+        },
+        {
+          "speaker": "Rosa",
+          "target": "¿Y después?",
+          "pt": "E poi?"
+        },
+        {
+          "speaker": "Andrés",
+          "target": "Después, a la izquierda. Ahí queda la plaza.",
+          "pt": "Poi, a sinistra. La piazza è lì."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "Siga derecho una cuadra.",
+      "prompt": "Quale indicazione hai sentito?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Giri a destra dopo un isolato"
+        },
+        {
+          "id": "b",
+          "text": "Segua dritto per un isolato"
+        },
+        {
+          "id": "c",
+          "text": "Segua dritto per due isolati"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Fai attenzione alla direzione e alla quantità.",
+      "explain": "Siga derecho significa andare avanti, e una cuadra è un isolato."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "Una persona deve svoltare a destra. Quale indicazione serve?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Siga derecho."
+        },
+        {
+          "id": "b",
+          "text": "A la izquierda."
+        },
+        {
+          "id": "c",
+          "text": "A la derecha."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Leggi ogni indicazione fino alla fine prima di scegliere.",
+      "explain": "A la derecha significa a destra. Siga derecho significa andare avanti."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "Segua dritto per due isolati.",
+      "tokens": [
+        "dos",
+        "derecho",
+        "cuadras",
+        "Siga"
+      ],
+      "answers": [
+        [
+          "Siga",
+          "derecho",
+          "dos",
+          "cuadras"
+        ],
+        [
+          "Siga",
+          "dos",
+          "cuadras",
+          "derecho"
+        ]
+      ],
+      "hint": "Inizia dal verbo che ordina di continuare.",
+      "explain": "La quantità viene prima di cuadras. Lo spagnolo non ha bisogno di por in questa indicazione."
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Siga, para usted",
+      "body": "Siga è la forma per dare un'indicazione a chi tratti con usted. Tra persone che usano tú, puoi sentire sigue."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "È a un isolato, a sinistra.",
+      "accepted": [
+        "Queda a una cuadra, a la izquierda.",
+        "Queda a la izquierda, a una cuadra.",
+        "Queda a una cuadra a mano izquierda.",
+        "Está a una cuadra, a la izquierda.",
+        "Está a la izquierda, a una cuadra.",
+        "Queda a mano izquierda, a una cuadra.",
+        "Está a una cuadra, a mano izquierda.",
+        "Está a mano izquierda, a una cuadra."
+      ],
+      "hint": "Per localizzare un luogo, inizia dal verbo quedar. La distanza usa a.",
+      "explain": "Queda a una cuadra indica la distanza, e a la izquierda indica il lato."
+    },
+    {
+      "id": "s13",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "derecho",
+          "pt": "avanti"
+        },
+        {
+          "target": "a la derecha",
+          "pt": "a destra"
+        },
+        {
+          "target": "a la izquierda",
+          "pt": "a sinistra"
+        },
+        {
+          "target": "cuadra",
+          "pt": "isolato"
+        }
+      ],
+      "hint": "Separa i due lati prima di risolvere il resto.",
+      "explain": "Derecho indica andare dritto; derecha e izquierda indicano i lati."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Siga derecho dos cuadras.",
+      "pt": "Segua dritto per due isolati.",
+      "hint": "Il ch suona come la c di ciao.",
+      "explain": "In derecho, il ch si pronuncia come la c di ciao."
+    }
+  ]
+}

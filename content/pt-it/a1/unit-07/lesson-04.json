@@ -1,0 +1,349 @@
+{
+  "id": "pt-it-a1-u07-l04",
+  "unitId": "pt-it-a1-u07",
+  "order": 4,
+  "title": "Ripasso · Incontro del venerdì",
+  "goal": "Conferma, cambia e chiudi un incontro del venerdì con ora e luogo.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-it-v210",
+      "target": "Vamos ao cinema?",
+      "pt": "Andiamo al cinema?",
+      "example": "Vamos ao cinema no sábado?",
+      "examplePt": "Andiamo al cinema sabato?"
+    },
+    {
+      "id": "pt-it-v217",
+      "target": "No fim de semana",
+      "pt": "Il fine settimana",
+      "example": "No fim de semana, vou viajar para a praia.",
+      "examplePt": "Nel fine settimana viaggerò al mare."
+    },
+    {
+      "id": "pt-it-v226",
+      "target": "Você está livre?",
+      "pt": "Sei libero?",
+      "example": "Oi, você está livre na sexta à noite?",
+      "examplePt": "Ciao, sei libero venerdì sera?"
+    },
+    {
+      "id": "pt-it-v230",
+      "target": "Fica combinado",
+      "pt": "Resta inteso",
+      "example": "Então fica combinado às oito.",
+      "examplePt": "Allora resta inteso per le otto."
+    },
+    {
+      "id": "pt-it-v232",
+      "target": "O lugar",
+      "pt": "Il luogo",
+      "example": "Você conhece o lugar?",
+      "examplePt": "Conosci il luogo?"
+    },
+    {
+      "id": "pt-it-v233",
+      "target": "A gente se encontra",
+      "pt": "Ci vediamo (informale)",
+      "example": "A gente se encontra às oito.",
+      "examplePt": "Ci vediamo alle otto."
+    },
+    {
+      "id": "pt-it-v237",
+      "target": "Remarcar",
+      "pt": "Riprogrammare",
+      "example": "Preciso remarcar o encontro de sexta.",
+      "examplePt": "Devo riprogrammare l'appuntamento di venerdì."
+    },
+    {
+      "id": "pt-it-v241",
+      "target": "Mais cedo",
+      "pt": "Più presto",
+      "example": "Pode ser mais cedo, às sete?",
+      "examplePt": "Può essere più presto, alle sette?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Lívia",
+          "target": "Oi, Mateo! No fim de semana tem cinema. Vamos ao cinema na sexta?",
+          "pt": "Ciao, Mateo! Nel fine settimana c'è il cinema. Andiamo al cinema venerdì?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Vamos! Você está livre às sete?",
+          "pt": "Andiamo! Sei libero alle sette?"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Sete não dá. Preciso remarcar: pode ser mais tarde, às oito?",
+          "pt": "Alle sette non posso. Devo riprogrammare: può essere più tardi, alle otto?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Pode ser às oito. Onde a gente se encontra?",
+          "pt": "Può essere alle otto. Dove ci vediamo?"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Na porta do cinema. Te espero lá às oito em ponto.",
+          "pt": "Alla porta del cinema. Ti aspetto lì alle otto in punto."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Combinado! Fica combinado às oito.",
+          "pt": "Affare fatto! È fissato alle otto."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "A gente se encontra às oito na porta do cinema.",
+      "prompt": "Dove e a che ora si incontrano?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Alla porta del cinema, alle otto."
+        },
+        {
+          "id": "b",
+          "text": "Al caffè della piazza, alle otto."
+        },
+        {
+          "id": "c",
+          "text": "Alla porta del cinema, alle nove."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ascolta il luogo dopo «na» e l'ora dopo «às».",
+      "explain": "«Na porta do cinema» significa alla porta del cinema e «às oito» significa alle otto; le altre opzioni cambiano solo un dettaglio."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Mateo chiede: «Onde a gente se encontra?». Quale risposta conferma il luogo concordato?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Às oito em ponto."
+        },
+        {
+          "id": "b",
+          "text": "Na porta do cinema."
+        },
+        {
+          "id": "c",
+          "text": "Prefiro mais tarde."
+        }
+      ],
+      "answerId": "b",
+      "hint": "La domanda chiede il luogo, non l'ora né una preferenza.",
+      "explain": "«Na porta do cinema» risponde al luogo; «às oito em ponto» risponde all'ora e «prefiro mais tarde» esprime una preferenza."
+    },
+    {
+      "id": "s04",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Você está livre?",
+          "pt": "Sei libero?"
+        },
+        {
+          "target": "Fica combinado",
+          "pt": "È fissato"
+        },
+        {
+          "target": "A gente se encontra",
+          "pt": "Ci vediamo"
+        },
+        {
+          "target": "Remarcar",
+          "pt": "Riprogrammare"
+        },
+        {
+          "target": "Mais cedo",
+          "pt": "Più presto"
+        }
+      ],
+      "hint": "Abbina ogni espressione al suo significato.",
+      "explain": "«A gente se encontra» significa ci vediamo e «remarcar» significa riprogrammare; ripassa la differenza tra «mais cedo» e «mais tarde»."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Fica combinado",
+      "pt": "È fissato",
+      "note": "Ripasso: si usa quando il giorno, l'ora e il luogo sono già confermati."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "Che ne dici delle otto alla porta del cinema?",
+      "tokens": [
+        "oito",
+        "porta",
+        "Que",
+        "às",
+        "cinema",
+        "na",
+        "tal",
+        "do"
+      ],
+      "answers": [
+        [
+          "Que",
+          "tal",
+          "às",
+          "oito",
+          "na",
+          "porta",
+          "do",
+          "cinema"
+        ],
+        [
+          "Que",
+          "tal",
+          "na",
+          "porta",
+          "do",
+          "cinema",
+          "às",
+          "oito"
+        ],
+        [
+          "na",
+          "porta",
+          "do",
+          "cinema",
+          "Que",
+          "tal",
+          "às",
+          "oito"
+        ],
+        [
+          "às",
+          "oito",
+          "Que",
+          "tal",
+          "na",
+          "porta",
+          "do",
+          "cinema"
+        ]
+      ],
+      "hint": "Puoi iniziare da «Que tal», dall'ora o dal luogo.",
+      "explain": "«Que tal às oito na porta do cinema?» significa che ne dici delle otto alla porta del cinema?; «na porta» significa alla porta e «do cinema» significa del cinema."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Scrivi in portoghese: «Posso solo dopo le otto».",
+      "accepted": [
+        "Só posso depois das oito.",
+        "Eu só posso depois das oito.",
+        "Só posso depois das oito, sim.",
+        "Sim, só posso depois das oito.",
+        "Somente posso depois das oito.",
+        "Eu somente posso depois das oito.",
+        "Somente posso depois das oito, sim.",
+        "Sim, somente posso depois das oito.",
+        "Posso só depois das oito.",
+        "Eu posso só depois das oito.",
+        "Apenas posso depois das oito.",
+        "Eu apenas posso depois das oito.",
+        "Posso apenas depois das oito.",
+        "Eu posso apenas depois das oito."
+      ],
+      "hint": "Usa «só posso» + «depois das oito».",
+      "explain": "«Só posso depois das oito» significa posso solo dopo le otto; «das» corrisponde a «di» + «le»."
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "Non puoi alle sette e vuoi proporre più tardi. Quale frase mantiene l'appuntamento?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Prefiro mais cedo. Pode ser às seis?"
+        },
+        {
+          "id": "b",
+          "text": "Mais tarde não dá. Fica combinado às sete."
+        },
+        {
+          "id": "c",
+          "text": "Prefiro mais tarde. Pode ser às oito?"
+        }
+      ],
+      "answerId": "c",
+      "hint": "La persona non può alle sette e propone un'ora successiva.",
+      "explain": "«Prefiro mais tarde. Pode ser às oito?» propone un'ora successiva; «mais cedo» propone prima e l'altra opzione conferma l'ora in cui non può."
+    },
+    {
+      "id": "s09",
+      "type": "speak",
+      "target": "Oi, Mateo! Preciso remarcar o encontro. Você está livre às oito? A gente se encontra na porta do cinema.",
+      "pt": "Ciao, Mateo! Devo riprogrammare l'appuntamento. Sei libero alle otto? Ci vediamo alla porta del cinema.",
+      "hint": "Fai sì che la o finale di «encontro» suoni come u; in «encontra» le vocali di «en» e «on» sono nasali.",
+      "explain": "La o finale di «encontro» suona come u; in «encontra» le vocali di «en» e «on» sono nasali."
+    },
+    {
+      "id": "s10",
+      "type": "listen",
+      "target": "Só posso depois das oito, tudo bem?",
+      "prompt": "Che cosa sta dicendo la persona?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Che può solo dopo le otto."
+        },
+        {
+          "id": "b",
+          "text": "Che preferisce le sette."
+        },
+        {
+          "id": "c",
+          "text": "Che non può andare venerdì."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ascolta l'ora che segue «depois das».",
+      "explain": "«Só posso depois das oito» significa posso solo dopo le otto; «tudo bem?» chiede se va bene."
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Ripasso: incontri e orari",
+      "body": "«marcar de se ver»/«combinar de sair» = vedersi; «marcar um encontro» = romantico. «Remarcar» = riprogrammare; «a gente se encontra» = ci vediamo; «fica combinado» = fissato; «mais cedo»/«mais tarde» = più presto/tardi."
+    },
+    {
+      "id": "s12",
+      "type": "choose",
+      "prompt": "Sono le otto e venticinque. L'appuntamento era alle otto e arriverai alle otto e mezza. Cosa dici per avvisare?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Desculpa, estou atrasado. Chego em cinco minutos."
+        },
+        {
+          "id": "b",
+          "text": "Fica combinado às oito."
+        },
+        {
+          "id": "c",
+          "text": "Você está livre na sexta?"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Pensa a scusarti e ad avvisare che arriverai tardi.",
+      "explain": "«Desculpa, estou atrasado. Chego em cinco minutos» chiede scusa e avvisa del ritardo; le altre frasi confermano o chiedono, non avvisano che arrivi tardi."
+    }
+  ]
+}

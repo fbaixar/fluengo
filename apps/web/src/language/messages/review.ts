@@ -161,4 +161,60 @@ export const en: typeof pt = {
   comecaComETem: (v0: string | number, v1: string | number) =>
     `Starts with “${formatValue(v0)}” and has ${formatValue(v1)}.`,
 };
-export const copy = () => (uiLocale() === 'en-US' ? en : uiLocale() === 'es-CO' ? es : pt);
+export const it: typeof pt = {
+  enviando: 'Invio…',
+  continuar: 'Continua',
+  de: 'di',
+  tentarDeNovo: 'Riprova',
+  digiteUmaResposta: 'Scrivi una risposta.',
+  conferir: 'Verifica',
+  revisaoDoDia: 'Ripasso di oggi',
+  acerto: 'Esatto!',
+  quase: 'Quasi!',
+  significa: (v0: string | number, v1: string | number) =>
+    `“${formatValue(v0)}” significa “${formatValue(v1)}”.`,
+  soFaltouOAcentoSignifica: (v0: string | number, v1: string | number, v2: string | number) =>
+    `Manca solo l’accento: “${formatValue(v0)}”. “${formatValue(v1)}” significa “${formatValue(v2)}”.`,
+  aindaNao: 'Non ancora',
+  aRespostaCertaESignifica: (v0: string | number, v1: string | number, v2: string | number) =>
+    `La risposta corretta è “${formatValue(v0)}”. “${formatValue(v1)}” significa “${formatValue(v2)}”.`,
+  suaRespostaEstaGuardadaParaEnviar: 'Risposta salvata per l’invio successivo.',
+  naoFoiPossivelSalvarSuaResposta:
+    'Impossibile salvare la risposta su questo dispositivo. Riprova quando torna la connessione.',
+  naoDeuParaEnviarAgoraSua: 'Invio non riuscito. La risposta è salvata.',
+  naoDeuParaEnviarNemSalvar:
+    'Impossibile inviare o salvare la risposta su questo dispositivo. Riprova.',
+  voceEstaSemConexaoPodeResponder: 'Sei offline. Puoi rispondere e riprovare a inviare più tardi.',
+  nadaParaRevisarHoje: 'Niente da ripassare oggi',
+  respostasAguardandoEnvio: 'Risposte in attesa di invio',
+  voceEstaEmDiaVolteAmanha:
+    'Sei in pari. Torna domani o fai una lezione per continuare a esercitarti.',
+  respostaAguardandoEnvio: '1 risposta in attesa di invio.',
+  totalPendente: (v0: string | number) => `${formatValue(v0)} risposte in attesa di invio.`,
+  enviandoSuaResposta: 'Invio della risposta…',
+  voltar: 'Indietro',
+  revisaoConcluida: 'Ripasso completato',
+  voceRevisou: (n: number) => `Hai ripassato ${formatValue(n)} ${plural(n, 'parola', 'parole')}.`,
+  letras: (n: number) => `${formatValue(n)} ${plural(n, 'lettera', 'lettere')}`,
+  acertos: 'Risposte corrette:',
+  paraRever: 'Da ripassare ancora:',
+  xpRecebido: 'XP ricevuti:',
+  semConexaoParteDasRespostasNao:
+    'Sei offline. Alcune risposte non sono state salvate su questo dispositivo.',
+  semConexaoElasSeraoEnviadasQuando: 'Sei offline. Verranno inviate quando tornerà la connessione.',
+  tentarEnviarDeNovo: 'Riprova a inviare',
+  comoSeDiz: 'Come si dice',
+  progressoDaRevisao: 'Avanzamento del ripasso',
+  escrevaEm: 'Scrivi in',
+  suaRespostaEm: 'La tua risposta in',
+  dica: 'Suggerimento',
+  suaResposta: 'La tua risposta: “',
+  preparandoSuaResposta: 'Preparazione della risposta…',
+  respostaEnviada: 'Risposta inviata.',
+  palavrasE: (v0: string | number, v1: string | number) =>
+    `${formatValue(v0)} parole e ${formatValue(v1)}`,
+  comecaComETem: (v0: string | number, v1: string | number) =>
+    `Inizia con “${formatValue(v0)}” e ha ${formatValue(v1)}.`,
+};
+export const copy = () =>
+  uiLocale() === 'it-IT' ? it : uiLocale() === 'en-US' ? en : uiLocale() === 'es-CO' ? es : pt;

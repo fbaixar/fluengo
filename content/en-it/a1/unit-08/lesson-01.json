@@ -1,0 +1,287 @@
+{
+  "id": "en-it-a1-u08-l01",
+  "unitId": "en-it-a1-u08",
+  "order": 1,
+  "title": "Voglio fare un ordine",
+  "goal": "Fare un ordine semplice e dire se è da asporto o da consumare qui.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-it-id-like-to-order",
+      "target": "I'd like to order",
+      "pt": "vorrei fare un ordine",
+      "example": "Hello! I'd like to order a sandwich.",
+      "examplePt": "Ciao! Vorrei ordinare un panino."
+    },
+    {
+      "id": "en-it-to-go",
+      "target": "to go",
+      "pt": "da asporto",
+      "example": "A coffee to go, please.",
+      "examplePt": "Un caffè da asporto, per favore."
+    },
+    {
+      "id": "en-it-for-here",
+      "target": "for here",
+      "pt": "da consumare qui",
+      "example": "For here, please.",
+      "examplePt": "Da consumare qui, per favore."
+    },
+    {
+      "id": "en-it-without",
+      "target": "without",
+      "pt": "senza",
+      "example": "A coffee without sugar, please.",
+      "examplePt": "Un caffè senza zucchero, per favore."
+    },
+    {
+      "id": "en-it-extra",
+      "target": "extra",
+      "pt": "in più, extra",
+      "example": "An extra coffee, please.",
+      "examplePt": "Un caffè in più, per favore."
+    },
+    {
+      "id": "en-it-anything-to-drink",
+      "target": "anything to drink?",
+      "pt": "qualcosa da bere?",
+      "example": "Anything to drink?",
+      "examplePt": "Qualcosa da bere?"
+    },
+    {
+      "id": "en-it-no-sugar",
+      "target": "no sugar",
+      "pt": "senza zucchero",
+      "example": "A coffee, no sugar.",
+      "examplePt": "Un caffè, senza zucchero."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Hi! I'd like to order a sandwich.",
+      "pt": "Ciao! Vorrei ordinare un panino.",
+      "note": "“I'd like” è già cortese. Con “to order”, indichi che vuoi fare un ordine."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "For here or to go?",
+      "pt": "Da consumare qui o da asporto?",
+      "note": "“To go” significa da asporto. Per consumare qui, dì “for here”."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "A coffee, no sugar, please.",
+      "pt": "Un caffè, senza zucchero, per favore.",
+      "note": "“No sugar” significa senza zucchero. Per dire senza qualcosa, usa anche “without”: “without sugar”."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "Anything to drink?",
+      "pt": "Qualcosa da bere?",
+      "note": "Domanda dell'addetto dopo l'ordine. Rispondi con la bevanda: “A water, please.”"
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "An extra coffee, please.",
+      "pt": "Un caffè in più, per favore.",
+      "note": "“Extra” significa in più: un caffè in più."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "For here o to go?",
+      "body": "Al bancone, l'addetto chiede “For here or to go?”. Usa “to go” per l'asporto e “for here” per consumare qui. “To go” di solito viene dopo il prodotto: “a sandwich to go”."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Order e sugar",
+      "body": "“Order” ha l'accento sulla prima sillaba: ÓR-der. La “r” finale non diventa una sillaba in più. In “sugar”, la “s” ha il suono di “sh”: SHU-gar."
+    },
+    {
+      "id": "s08",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Atendente",
+          "target": "Good morning! What would you like?",
+          "pt": "Buongiorno! Cosa vorrebbe?"
+        },
+        {
+          "speaker": "Marina",
+          "target": "Good morning! I'd like to order a sandwich.",
+          "pt": "Buongiorno! Vorrei ordinare un panino."
+        },
+        {
+          "speaker": "Atendente",
+          "target": "For here or to go?",
+          "pt": "Da consumare qui o da asporto?"
+        },
+        {
+          "speaker": "Marina",
+          "target": "To go, please.",
+          "pt": "Da asporto, per favore."
+        },
+        {
+          "speaker": "Atendente",
+          "target": "Anything to drink?",
+          "pt": "Qualcosa da bere?"
+        },
+        {
+          "speaker": "Marina",
+          "target": "Yes. Can I have a coffee, no sugar? And an extra water, please.",
+          "pt": "Sì. Va bene un caffè, senza zucchero? E un'acqua in più, per favore."
+        },
+        {
+          "speaker": "Atendente",
+          "target": "Sure. Anything else?",
+          "pt": "Certo. Qualcos'altro?"
+        },
+        {
+          "speaker": "Marina",
+          "target": "No, thank you.",
+          "pt": "No, grazie."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "A coffee to go, no sugar, please.",
+      "prompt": "Cosa ha ordinato la cliente?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Un caffè da asporto, senza zucchero."
+        },
+        {
+          "id": "b",
+          "text": "Un caffè da consumare qui, con zucchero."
+        },
+        {
+          "id": "c",
+          "text": "Un caffè da asporto, con zucchero."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ascolta come verrà servito il caffè e se c'è lo zucchero.",
+      "explain": "“To go” significa da asporto, e “no sugar” significa senza zucchero."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "L'addetto chiede “For here or to go?”. Tu vuoi consumare qui. Cosa rispondi?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To go, please."
+        },
+        {
+          "id": "b",
+          "text": "For here, please."
+        },
+        {
+          "id": "c",
+          "text": "No sugar, please."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Scegli l'opzione che dice che consumerai qui.",
+      "explain": "“For here, please” dice che consumerai qui."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "Completa l'ordine: “I'd like to ___ a sandwich.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "ordering"
+        },
+        {
+          "id": "b",
+          "text": "to order"
+        },
+        {
+          "id": "c",
+          "text": "order"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Dopo “I'd like to”, il verbo resta nella forma base.",
+      "explain": "La forma giusta è “I'd like to order”, senza un'altra particella prima del verbo."
+    },
+    {
+      "id": "s12",
+      "type": "order",
+      "pt": "Un caffè da asporto, senza zucchero, per favore.",
+      "tokens": [
+        "to",
+        "coffee",
+        "sugar",
+        "a",
+        "please",
+        "no",
+        "go"
+      ],
+      "answers": [
+        [
+          "a",
+          "coffee",
+          "to",
+          "go",
+          "no",
+          "sugar",
+          "please"
+        ],
+        [
+          "a",
+          "coffee",
+          "no",
+          "sugar",
+          "to",
+          "go",
+          "please"
+        ]
+      ],
+      "hint": "Inizia dal prodotto, dì che è da asporto e che non ha zucchero.",
+      "explain": "“A coffee to go” è il caffè da asporto; “no sugar” dice senza zucchero."
+    },
+    {
+      "id": "s13",
+      "type": "type",
+      "pt": "Qualcosa da bere?",
+      "accepted": [
+        "Anything to drink?",
+        "Anything for you to drink?",
+        "Would you like anything to drink?",
+        "Would you like something to drink?",
+        "Do you want anything to drink?",
+        "Do you want something to drink?",
+        "Something to drink?",
+        "Would you like a drink?",
+        "Can I get you something to drink?",
+        "Can I get you anything to drink?"
+      ],
+      "hint": "Usa la domanda breve da bancone con “anything to drink”.",
+      "explain": "“Anything to drink?” è la domanda breve e naturale dell'addetto."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "I'd like to order a sandwich to go.",
+      "pt": "Vorrei ordinare un panino da asporto.",
+      "hint": "Unisci “I'd like” e “order” con naturalezza e dai enfasi a “to go”.",
+      "explain": "È un ordine cortese con il prodotto e la modalità di asporto."
+    }
+  ]
+}

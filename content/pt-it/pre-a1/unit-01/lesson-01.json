@@ -1,0 +1,233 @@
+{
+  "id": "pt-it-pre-a1-u01-l01",
+  "unitId": "pt-it-pre-a1-u01",
+  "order": 1,
+  "title": "Ciao, come stai?",
+  "goal": "Saluta, chiedi come sta qualcuno e congedati.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-it-v001",
+      "target": "Oi",
+      "pt": "Ciao (informale)",
+      "example": "Oi, Ana!",
+      "examplePt": "Ciao, Ana!"
+    },
+    {
+      "id": "pt-it-v002",
+      "target": "Olá",
+      "pt": "Salve",
+      "example": "Olá, Mateo!",
+      "examplePt": "Salve, Mateo!"
+    },
+    {
+      "id": "pt-it-v003",
+      "target": "Tudo bem?",
+      "pt": "Come stai? / Come va?",
+      "example": "Oi, tudo bem?",
+      "examplePt": "Ciao, come stai?"
+    },
+    {
+      "id": "pt-it-v004",
+      "target": "Bem",
+      "pt": "Bene",
+      "example": "Bem, obrigado.",
+      "examplePt": "Bene, grazie."
+    },
+    {
+      "id": "pt-it-v005",
+      "target": "Obrigado",
+      "pt": "Grazie (lo dice un uomo)",
+      "example": "Bem, obrigado.",
+      "examplePt": "Bene, grazie."
+    },
+    {
+      "id": "pt-it-v006",
+      "target": "Obrigada",
+      "pt": "Grazie (lo dice una donna)",
+      "example": "Bem, obrigada.",
+      "examplePt": "Bene, grazie."
+    },
+    {
+      "id": "pt-it-v007",
+      "target": "Prazer",
+      "pt": "Piacere",
+      "example": "Prazer, Ana.",
+      "examplePt": "Piacere, Ana."
+    },
+    {
+      "id": "pt-it-v008",
+      "target": "Tchau",
+      "pt": "Ciao",
+      "example": "Tchau, Mateo!",
+      "examplePt": "Ciao, Mateo!"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Oi",
+      "pt": "Ciao (informale)",
+      "note": "Si usa tra amici, colleghi e persone di fiducia."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Olá",
+      "pt": "Salve",
+      "note": "È un saluto neutro, valido con chiunque."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "Tudo bem?",
+      "pt": "Come stai? / Come va?",
+      "note": "Serve per salutare e anche per chiedere come sta l'altra persona."
+    },
+    {
+      "id": "s04",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "La «o» finale di solito suona come «u»",
+      "body": "In gran parte del Brasile, la o finale atona di solito suona come u: «tudo» suona «tudu» e «obrigado» suona «obrigadu»."
+    },
+    {
+      "id": "s05",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "La «z» e la «s» sonore",
+      "body": "La z di «prazer» e la s tra vocali, come in «casa», si pronunciano come la s sonora dell'italiano in «rosa»: suonano come un ronzio d'ape (zzz). La s sorda dell'italiano, come in «sale», esce senza quel ronzio."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Bem",
+      "pt": "Bene"
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "Obrigado",
+      "pt": "Grazie (lo dice un uomo)",
+      "note": "Una donna dice «obrigada»."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "Prazer",
+      "pt": "Piacere"
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "Tchau",
+      "pt": "Ciao"
+    },
+    {
+      "id": "s10",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Ana",
+          "target": "Oi, tudo bem?",
+          "pt": "Ciao, come stai?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Olá, Ana! Tudo bem, obrigado. Tudo bem?",
+          "pt": "Ciao, Ana! Tutto bene, grazie. E tu?"
+        },
+        {
+          "speaker": "Ana",
+          "target": "Tudo bem, obrigada. Tchau, Mateo!",
+          "pt": "Tutto bene, grazie. Ciao, Mateo!"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Tchau!",
+          "pt": "Ciao!"
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "type": "listen",
+      "target": "Oi, tudo bem?",
+      "prompt": "Che cosa hai appena sentito?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Un saluto di commiato"
+        },
+        {
+          "id": "b",
+          "text": "Un saluto e una domanda su come stai"
+        },
+        {
+          "id": "c",
+          "text": "Un ringraziamento"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Fai attenzione all'intonazione interrogativa alla fine.",
+      "explain": "«Tudo bem?» è un saluto quotidiano che chiede come stai."
+    },
+    {
+      "id": "s12",
+      "type": "order",
+      "pt": "Ciao, come stai?",
+      "tokens": [
+        "bem",
+        "Oi",
+        "tudo"
+      ],
+      "answers": [
+        [
+          "Oi",
+          "tudo",
+          "bem"
+        ]
+      ],
+      "hint": "Inizia con il saluto.",
+      "explain": "«Oi, tudo bem?» è un saluto completo e molto comune."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Oi, tudo bem?",
+      "pt": "Ciao, come stai?",
+      "hint": "Fai suonare come u la o finale di «tudo» e marca l'intonazione interrogativa alla fine.",
+      "explain": "«Tudo» termina con il suono di u; «bem» suona nasale."
+    },
+    {
+      "id": "s14",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Oi",
+          "pt": "Ciao (informale)"
+        },
+        {
+          "target": "Olá",
+          "pt": "Salve"
+        },
+        {
+          "target": "Bem",
+          "pt": "Bene"
+        },
+        {
+          "target": "Obrigado",
+          "pt": "Grazie (lo dice un uomo)"
+        },
+        {
+          "target": "Prazer",
+          "pt": "Piacere"
+        }
+      ],
+      "hint": "Abbina ogni parola al suo significato in italiano.",
+      "explain": "«Oi» è più informale di «olá»; «obrigado» lo dice un uomo e «obrigada», una donna."
+    }
+  ]
+}

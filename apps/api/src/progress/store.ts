@@ -176,6 +176,9 @@ function indexCatalog(catalog: Catalog) {
 /** Cursos escondidos por variável de ambiente só existem quando o catálogo os publica. */
 function assertAvailable(catalog: Catalog, course: CourseId) {
   const hidden =
+    course === 'en-it' ||
+    course === 'es-it' ||
+    course === 'pt-it' ||
     course === 'es-en' ||
     course === 'pt-en' ||
     course === 'it' ||

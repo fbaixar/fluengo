@@ -28,6 +28,7 @@ const languagesFor = (italian: boolean): CommunityLanguage[] =>
 const courseFor: Record<LearnerLocale, Partial<Record<CommunityLanguage, CourseId>>> = {
   'pt-BR': { en: 'en', es: 'es-CO', it: 'it' },
   'es-CO': { en: 'en-es', pt: 'pt-BR', it: 'it-es' },
+  'it-IT': { en: 'en-it', es: 'es-it', pt: 'pt-it' },
   'en-US': { es: 'es-en', pt: 'pt-en', it: 'it-en' },
 };
 

@@ -47,9 +47,11 @@ const entry = <T>(body: T, hash = sha256(JSON.stringify(body))): Entry<T> => ({
   etag: `"${hash}"`,
 });
 
+const uiOff = () => process.env.FLUENGO_ITALIAN_UI !== '1';
 const englishOff = () => process.env.FLUENGO_ENGLISH !== '1';
 const italianOff = () => process.env.FLUENGO_ITALIAN !== '1';
 const hiddenByFlag = (file: string) =>
+  (uiOff() && /^(en|es|pt)-it\//.test(file)) ||
   (englishOff() && /^(es-en|pt-en)\//.test(file)) ||
   (italianOff() && /^it(?:-es|-en)?\//.test(file));
 
@@ -158,6 +160,7 @@ export function loadCatalog(root: string): Catalog {
   const all = entry({ courses: [...courses.values()] });
   const byLearner = new Map<LearnerLocale, Entry<{ courses: Course[] }>>(
     learnerLocaleSchema.options
+      .filter((from) => from !== 'it-IT' || !uiOff())
       .filter((from) => from !== 'en-US' || !englishOff())
       .map((from) => [
         from,

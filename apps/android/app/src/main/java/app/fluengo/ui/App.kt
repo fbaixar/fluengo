@@ -47,6 +47,7 @@ import androidx.navigation.compose.rememberNavController
 import app.fluengo.R
 import kotlinx.coroutines.delay
 import app.fluengo.data.LocaleResponse
+import app.fluengo.ITALIAN_UI_SCREENS
 import app.fluengo.ENGLISH_SCREENS
 import app.fluengo.data.Acceptance
 import app.fluengo.data.ApiException
@@ -452,9 +453,14 @@ private fun AccountRoute(
 fun FluengoRoot(app: Fluengo, accountExtra: @Composable () -> Unit = {}) {
     val activity = LocalActivity.current as ComponentActivity
     val deviceLanguage = android.content.res.Resources.getSystem().configuration.locales[0].toLanguageTag()
+    val deviceItalian = deviceLanguage.startsWith("it", true)
     val deviceEnglish = deviceLanguage.startsWith("en", true)
-    // Só espera o servidor quem tem o aparelho em inglês e ainda não tem resposta guardada.
-    var ready by remember(app) { mutableStateOf(app.localeChecked || app.englishEnabled || !deviceEnglish) }
+    // Aparelhos em inglês ou italiano aguardam a primeira resposta do servidor.
+    var ready by remember(app) {
+        mutableStateOf(
+            app.localeChecked || ((app.englishEnabled || !deviceEnglish) && (app.italianUiEnabled || !deviceItalian)),
+        )
+    }
     // Muda só quando a resposta do servidor troca o idioma: a navegação recomeça na tela certa.
     var shown by rememberSaveable { mutableStateOf(app.language.orEmpty()) }
     LaunchedEffect(app) {
@@ -475,23 +481,33 @@ fun FluengoRoot(app: Fluengo, accountExtra: @Composable () -> Unit = {}) {
             }
         }
         app.localeChecked = true
+        app.italianUiEnabled = result.italianUiEnabled
         app.englishEnabled = result.englishEnabled
         app.italianEnabled = result.italianEnabled
         if (!result.italianEnabled && isItalianCourse(app.courseId)) app.courseId = null
         val preferences = activity.getSharedPreferences("fluengo", android.content.Context.MODE_PRIVATE)
+        val allowedItalian = preferences.getString(ITALIAN_UI_SCREENS, null) == "1"
+        preferences.edit().putString(ITALIAN_UI_SCREENS, if (result.italianUiEnabled) "1" else null).apply()
         val wasAllowed = preferences.getString(ENGLISH_SCREENS, null) == "1"
         preferences.edit().putString(ENGLISH_SCREENS, if (result.englishEnabled) "1" else null).apply()
-        // Lido antes de apagar a escolha: a tela que está em inglês precisa ser recriada.
+        // Lido antes de apagar a escolha: a tela precisa ser recriada se a autorização mudar.
         val before = app.language
         val wasEnglish = before == "en-US"
-        if (!result.englishEnabled && wasEnglish) {
+        if (!result.italianUiEnabled && app.courseId?.endsWith("-it") == true) app.courseId = null
+        if (before == "it-IT" && !result.italianUiEnabled) {
+            app.language = null
+            app.courseId = null
+        } else if (result.italianUiEnabled && before == null && deviceItalian && result.locale == "it-IT") {
+            app.language = "it-IT"
+        } else if (!result.englishEnabled && wasEnglish) {
             app.language = null
             app.courseId = null
         } else if (result.englishEnabled && app.language == null && deviceEnglish && result.locale == "en-US") {
             app.language = "en-US"
         }
         if (app.language != before) shown = app.language.orEmpty()
-        if (wasAllowed != result.englishEnabled && (wasEnglish || app.language == "en-US" || deviceEnglish)) {
+        if (allowedItalian != result.italianUiEnabled && (before == "it-IT" || deviceItalian) ||
+            wasAllowed != result.englishEnabled && (wasEnglish || app.language == "en-US" || deviceEnglish)) {
             activity.recreate()
         } else {
             ready = true
@@ -568,7 +584,7 @@ private fun FluengoContent(app: Fluengo, accountExtra: @Composable () -> Unit) {
                 ),
         ) {
             composable("language") {
-                LanguageScreen(app.englishEnabled) { language ->
+                LanguageScreen(app.englishEnabled, app.italianUiEnabled) { language ->
                     app.language = language
                     app.courseId = null
                     navigation.navigate("courses") { popUpTo(0) }

@@ -134,3 +134,17 @@ export const achievementTitlesEn = {
   'cinco-historias': '5 stories',
   'mil-xp': '1000 XP',
 } satisfies Record<(typeof learningConfig.achievements)[number]['id'], string>;
+export const achievementTitlesIt = {
+  'primeira-licao': 'Prima lezione',
+  'cinco-licoes': '5 lezioni',
+  'vinte-licoes': '20 lezioni',
+  'primeira-unidade': 'Prima unità',
+  'cinco-unidades': '5 unità',
+  'tres-dias': '3 giorni di studio',
+  'sete-dias': '7 giorni di studio',
+  'trinta-dias': '30 giorni di studio',
+  'cem-revisoes': '100 ripassi',
+  'primeira-historia': 'Prima storia',
+  'cinco-historias': '5 storie',
+  'mil-xp': '1000 XP',
+} satisfies Record<(typeof learningConfig.achievements)[number]['id'], string>;

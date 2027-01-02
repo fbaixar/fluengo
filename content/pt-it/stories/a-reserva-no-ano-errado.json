@@ -1,0 +1,303 @@
+{
+  "id": "pt-it-story-a-reserva-no-ano-errado",
+  "course": "pt-it",
+  "level": "a2",
+  "fromUnitId": "pt-it-a2-u10",
+  "title": {
+    "target": "A reserva para sexta-feira",
+    "pt": "La prenotazione per venerdì"
+  },
+  "summary": "Fernanda chiama la locanda per confermare una prenotazione di due notti prima di partire con sua sorella.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "characters": [
+    {
+      "id": "fernanda",
+      "name": "Fernanda",
+      "role": "Ospite della locanda"
+    },
+    {
+      "id": "cesar",
+      "name": "César",
+      "role": "Impiegato della locanda"
+    },
+    {
+      "id": "lucia",
+      "name": "Lúcia",
+      "role": "Receptionist della locanda"
+    }
+  ],
+  "glossary": [
+    {
+      "target": "ano",
+      "pt": "l'anno"
+    },
+    {
+      "target": "a caminho",
+      "pt": "in viaggio"
+    },
+    {
+      "target": "irmã",
+      "pt": "la sorella"
+    },
+    {
+      "target": "cancelamento",
+      "pt": "la cancellazione"
+    },
+    {
+      "target": "desligar",
+      "pt": "riagganciare"
+    },
+    {
+      "target": "sorte",
+      "pt": "la fortuna"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "c01",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "Fernanda liga para a Pousada Mar Azul para confirmar uma reserva.",
+          "pt": "Fernanda chiama la Posada Mar Azul per confermare una prenotazione."
+        },
+        {
+          "speaker": "cesar",
+          "target": "Pousada Mar Azul, boa tarde! Em que posso ajudar?",
+          "pt": "Posada Mar Azul, buon pomeriggio! Come posso aiutarla?"
+        },
+        {
+          "speaker": "fernanda",
+          "target": "Boa tarde! Queria confirmar a minha reserva: duas noites, quarto para duas pessoas, check-in na sexta-feira.",
+          "pt": "Buon pomeriggio! Vorrei confermare la mia prenotazione: due notti, camera per due persone, check-in venerdì."
+        },
+        {
+          "speaker": "cesar",
+          "target": "Um momento. Qual é o nome da reserva?",
+          "pt": "Un momento. A nome di chi è la prenotazione?"
+        },
+        {
+          "speaker": "fernanda",
+          "target": "Fernanda Lopes.",
+          "pt": "Fernanda Lopes."
+        },
+        {
+          "speaker": "cesar",
+          "target": "Achei. Duas noites, duas camas de solteiro. A diária sai por duzentos e cinquenta reais, com café da manhã incluso.",
+          "pt": "L'ho trovata. Due notti, due letti singoli. La notte costa duecentocinquanta real, colazione inclusa."
+        },
+        {
+          "speaker": "fernanda",
+          "target": "Ótimo, está tudo certo. É para esta sexta, né?",
+          "pt": "Perfetto, va tutto bene. È per questo venerdì, giusto?"
+        },
+        {
+          "speaker": "cesar",
+          "target": "Deixa eu ver... Não. A reserva está para a sexta do ano que vem.",
+          "pt": "Fammi vedere... No. La prenotazione è per il venerdì dell'anno prossimo."
+        }
+      ],
+      "question": {
+        "id": "s01",
+        "type": "choose",
+        "prompt": "Qual è il problema della prenotazione di Fernanda?",
+        "options": [
+          {
+            "id": "a",
+            "text": "La prenotazione è a nome di un'altra persona."
+          },
+          {
+            "id": "b",
+            "text": "La prenotazione è per il venerdì dell'anno prossimo."
+          },
+          {
+            "id": "c",
+            "text": "La prenotazione è per una sola notte."
+          }
+        ],
+        "answerId": "b",
+        "hint": "Guarda cosa dice César dopo aver controllato la data.",
+        "explain": "César dice «A reserva está para a sexta do ano que vem»: la prenotazione è rimasta per il venerdì dell'anno prossimo, non per questo."
+      }
+    },
+    {
+      "id": "c02",
+      "lines": [
+        {
+          "speaker": "fernanda",
+          "target": "Do ano que vem? Mas eu já estou a caminho!",
+          "pt": "Dell'anno prossimo? Ma sono già in viaggio!"
+        },
+        {
+          "speaker": "cesar",
+          "target": "Calma, vou verificar se tem quarto para hoje à noite.",
+          "pt": "Stia tranquilla, verifico se c'è una camera per stasera."
+        },
+        {
+          "speaker": "fernanda",
+          "target": "Por favor. Eu viajo com a minha irmã, a gente precisa de duas camas.",
+          "pt": "Per favore. Viaggio con mia sorella, ci servono due letti."
+        },
+        {
+          "speaker": "cesar",
+          "target": "Só tenho um quarto de casal disponível para hoje.",
+          "pt": "Ho solo una camera con letto matrimoniale disponibile per oggi."
+        },
+        {
+          "speaker": "fernanda",
+          "target": "Quarto de casal não dá. Tem mais nada?",
+          "pt": "Una camera con letto matrimoniale non ci va bene. Non c'è altro?"
+        }
+      ],
+      "question": {
+        "id": "s02",
+        "type": "listen",
+        "target": "Só tenho um quarto de casal disponível para hoje.",
+        "prompt": "Quale camera trova César per quella notte?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Trova una camera con due letti singoli."
+          },
+          {
+            "id": "b",
+            "text": "Non trova nessuna camera disponibile."
+          },
+          {
+            "id": "c",
+            "text": "Trova solo una camera con letto matrimoniale."
+          }
+        ],
+        "answerId": "c",
+        "hint": "Ascolta che tipo di camera menziona César dopo «só tenho».",
+        "explain": "César dice «Só tenho um quarto de casal disponível para hoje»: per quella notte c'è solo una camera con letto matrimoniale."
+      }
+    },
+    {
+      "id": "c03",
+      "lines": [
+        {
+          "speaker": "cesar",
+          "target": "Espera um pouco... Teve um cancelamento agora. Consegui um quarto com duas camas de solteiro.",
+          "pt": "Aspetta un momento... C'è stata una cancellazione proprio ora. Ho trovato una camera con due letti singoli."
+        },
+        {
+          "speaker": "fernanda",
+          "target": "Que sorte! Pode trocar a reserva para hoje, então?",
+          "pt": "Che fortuna! Puoi cambiare la prenotazione per oggi, allora?"
+        },
+        {
+          "speaker": "cesar",
+          "target": "Posso, sim. Vou corrigir a reserva e já te mando o comprovante.",
+          "pt": "Sì, posso. Correggo la prenotazione e ti mando subito la ricevuta."
+        },
+        {
+          "speaker": "fernanda",
+          "target": "Antes de desligar, me manda o comprovante? Da última vez houve um erro.",
+          "pt": "Prima di riagganciare, mi mandi la ricevuta? L'ultima volta c'è stato un errore."
+        }
+      ],
+      "question": {
+        "id": "s03",
+        "type": "choose",
+        "prompt": "Perché Fernanda chiede la ricevuta prima di riagganciare?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Perché vuole verificare che la prenotazione sia andata a buon fine."
+          },
+          {
+            "id": "b",
+            "text": "Perché deve pagare la prenotazione al telefono."
+          },
+          {
+            "id": "c",
+            "text": "Perché vuole cambiare l'orario del check-in."
+          }
+        ],
+        "answerId": "a",
+        "hint": "Guarda il motivo che Fernanda dà nella sua ultima frase.",
+        "explain": "Fernanda chiede la ricevuta e ricorda «Da última vez houve um erro»: vuole assicurarsi che questa volta la prenotazione sia andata a buon fine."
+      }
+    },
+    {
+      "id": "c04",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "Mais tarde, Fernanda chega à Pousada Mar Azul com a irmã.",
+          "pt": "Più tardi, Fernanda arriva alla Posada Mar Azul con sua sorella."
+        },
+        {
+          "speaker": "lucia",
+          "target": "Boa noite! A reserva está no nome de quem?",
+          "pt": "Buonasera! A nome di chi è la prenotazione?"
+        },
+        {
+          "speaker": "fernanda",
+          "target": "Fernanda Lopes. Duas camas de solteiro, para hoje.",
+          "pt": "Fernanda Lopes. Due letti singoli, per oggi."
+        },
+        {
+          "speaker": "lucia",
+          "target": "Um momento... Não acho nenhuma reserva no nome de Fernanda Lopes.",
+          "pt": "Un momento... Non trovo nessuna prenotazione a nome di Fernanda Lopes."
+        },
+        {
+          "speaker": "fernanda",
+          "target": "Como não? Eu tenho o comprovante novo aqui, olha.",
+          "pt": "Come sarebbe a dire che no? Ho qui la nuova ricevuta, guarda."
+        }
+      ]
+    },
+    {
+      "id": "c05",
+      "lines": [
+        {
+          "speaker": "lucia",
+          "target": "Ah, achei. Mas no comprovante aparece Lopes Fernanda, não Fernanda Lopes.",
+          "pt": "Ah, l'ho trovata. Ma sulla ricevuta appare Lopes Fernanda, non Fernanda Lopes."
+        },
+        {
+          "speaker": "fernanda",
+          "target": "Sério? O nome também saiu errado?",
+          "pt": "Davvero? Anche il nome è venuto male?"
+        },
+        {
+          "speaker": "lucia",
+          "target": "Está aqui a chave. Qual de vocês é a senhora Lopes Fernanda?",
+          "pt": "Ecco la chiave. Quale di voi è la signora Lopes Fernanda?"
+        },
+        {
+          "speaker": "fernanda",
+          "target": "Hoje pode ser qualquer uma das duas.",
+          "pt": "Oggi può essere una qualsiasi delle due."
+        }
+      ],
+      "question": {
+        "id": "s04",
+        "type": "listen",
+        "target": "Ah, achei. Mas no comprovante aparece Lopes Fernanda, não Fernanda Lopes.",
+        "prompt": "Qual è l'errore nella nuova ricevuta?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Il nome appare in ordine invertito."
+          },
+          {
+            "id": "b",
+            "text": "La prenotazione appare per l'anno prossimo."
+          },
+          {
+            "id": "c",
+            "text": "La ricevuta mostra un letto matrimoniale."
+          }
+        ],
+        "answerId": "a",
+        "hint": "Ascolta i due nomi che Lúcia confronta dopo «aparece».",
+        "explain": "Lúcia dice «no comprovante aparece Lopes Fernanda, não Fernanda Lopes»: il nome è rimasto al contrario nella nuova ricevuta."
+      }
+    }
+  ]
+}

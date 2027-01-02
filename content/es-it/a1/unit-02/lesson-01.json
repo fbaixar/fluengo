@@ -1,0 +1,230 @@
+{
+  "id": "es-it-a1-u02-l01",
+  "unitId": "es-it-a1-u02",
+  "order": 1,
+  "title": "Una notte a Salento",
+  "goal": "Chiedi una camera libera.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-it-v083",
+      "target": "habitación",
+      "pt": "camera",
+      "example": "La habitación es para dos.",
+      "examplePt": "La camera è per due persone."
+    },
+    {
+      "id": "es-it-v084",
+      "target": "hay",
+      "pt": "c'è, esiste",
+      "example": "Hay una habitación.",
+      "examplePt": "C'è una camera."
+    },
+    {
+      "id": "es-it-v085",
+      "target": "libre",
+      "pt": "disponibile",
+      "example": "La habitación está libre.",
+      "examplePt": "La camera è disponibile."
+    },
+    {
+      "id": "es-it-v086",
+      "target": "una noche",
+      "pt": "una notte",
+      "example": "Es para una noche.",
+      "examplePt": "È per una notte."
+    },
+    {
+      "id": "es-it-v087",
+      "target": "reserva",
+      "pt": "reserva",
+      "example": "Tengo una reserva.",
+      "examplePt": "Ho una prenotazione."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "habitación",
+      "pt": "camera",
+      "note": "La habitación es para dos. — La camera è per due persone."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "hay",
+      "pt": "c'è, esiste",
+      "note": "Hay una habitación. — C'è una camera."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "libre",
+      "pt": "disponibile",
+      "note": "La habitación está libre. — La camera è disponibile."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "una noche",
+      "pt": "una notte",
+      "note": "Es para una noche. — È per una notte."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "reserva",
+      "pt": "reserva",
+      "note": "Tengo una reserva. — Ho una prenotazione."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "C'è una camera?",
+      "body": "Per chiedere se c'è una camera libera, usa hay. La forma è la stessa in ¿Hay una habitación libre? e ¿Hay dos habitaciones libres? Si sente anche ¿Tiene una habitación disponible? Per parlare di una prenotazione a tuo nome, di' tengo una reserva."
+    },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Luisa",
+          "target": "Buenos días. ¿Hay una habitación libre para hoy?",
+          "pt": "Buongiorno. C'è una camera disponibile per oggi?"
+        },
+        {
+          "speaker": "Recepção",
+          "target": "¿Tiene reserva?",
+          "pt": "Ha una prenotazione?"
+        },
+        {
+          "speaker": "Luisa",
+          "target": "No. Es para una noche.",
+          "pt": "No. È per una notte."
+        },
+        {
+          "speaker": "Recepção",
+          "target": "Sí, hay una habitación libre.",
+          "pt": "Sì, c'è una camera disponibile."
+        },
+        {
+          "speaker": "Luisa",
+          "target": "Listo, gracias.",
+          "pt": "Ottimo, grazie."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "La reserva es para el viernes por la tarde.",
+      "prompt": "Per quando è la prenotazione?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lunedì pomeriggio"
+        },
+        {
+          "id": "b",
+          "text": "Venerdì mattina"
+        },
+        {
+          "id": "c",
+          "text": "Venerdì pomeriggio"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Ascolta la data dopo il riferimento alla prenotazione.",
+      "explain": "El viernes indica venerdì e por la tarde indica il periodo."
+    },
+    {
+      "id": "s09",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "La h non ha suono",
+      "body": "La h non ha suono in habitación né in hay. Comincia habitación dalla a e dai più forza alla fine ción. Hay suona come “ai”."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Sei arrivato senza prenotazione e vuoi sapere se c'è una camera libera. Quale domanda fai?",
+      "options": [
+        {
+          "id": "a",
+          "text": "¿Hay una habitación libre?"
+        },
+        {
+          "id": "b",
+          "text": "¿Cuánto vale la noche?"
+        },
+        {
+          "id": "c",
+          "text": "¿Tiene reserva?"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Pensa a ciò che devi sapere appena arrivi alla reception.",
+      "explain": "Hay chiede se esiste una camera e libre indica disponibilità."
+    },
+    {
+      "id": "s11",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "habitación",
+          "pt": "camera"
+        },
+        {
+          "target": "hay",
+          "pt": "c'è, esiste"
+        },
+        {
+          "target": "libre",
+          "pt": "disponibile"
+        },
+        {
+          "target": "una noche",
+          "pt": "una notte"
+        },
+        {
+          "target": "reserva",
+          "pt": "reserva"
+        }
+      ],
+      "hint": "Ricorda cosa si chiede prima di passare la notte nella locanda.",
+      "explain": "habitación — camera • hay — c'è, esiste • libre — disponibile • una noche — una notte • reserva — prenotazione"
+    },
+    {
+      "id": "s12",
+      "type": "order",
+      "pt": "C'è una camera disponibile?",
+      "tokens": [
+        "libre",
+        "habitación",
+        "una",
+        "Hay"
+      ],
+      "answers": [
+        [
+          "Hay",
+          "una",
+          "habitación",
+          "libre"
+        ]
+      ],
+      "hint": "Pensa a come verificare la disponibilità.",
+      "explain": "Hay chiede se esiste una camera. Libre viene dopo habitación e indica che è disponibile."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Es para una noche.",
+      "pt": "È per una notte.",
+      "hint": "Di' subito la durata del soggiorno.",
+      "explain": "Para introduce la durata del soggiorno nella richiesta."
+    }
+  ]
+}

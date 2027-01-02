@@ -64,6 +64,7 @@ export const linesIt: Record<'pt-BR' | 'es-CO' | 'en-US', [string, string, strin
 export const summaryExamples = {
   'pt-BR': { why: 'Exemplo do provedor de teste.', translation: 'exemplo' },
   'es-CO': { why: 'Ejemplo del proveedor de prueba.', translation: 'ejemplo' },
+  'it-IT': { why: 'Esempio del servizio di prova.', translation: 'esempio' },
   'en-US': { why: 'Example from the test provider.', translation: 'example' },
 } as const;
 
@@ -78,8 +79,14 @@ export function fakeProvider(): ConversationProvider {
             : lines[target];
       const [text, translation, answer, answerTranslation] = selected ?? lines['en-US']!;
       return {
-        reply: { text, translation },
-        suggestion: { text: answer, translation: answerTranslation },
+        reply: {
+          text,
+          translation: learner === 'it-IT' ? 'Che bello! Cosa ti piace fare?' : translation,
+        },
+        suggestion: {
+          text: answer,
+          translation: learner === 'it-IT' ? 'Mi piace la musica.' : answerTranslation,
+        },
       };
     },
     async summary({ messages, learner }) {

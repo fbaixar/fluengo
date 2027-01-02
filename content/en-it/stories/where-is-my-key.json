@@ -1,0 +1,210 @@
+{
+  "id": "en-it-story-where-is-my-key",
+  "course": "en-it",
+  "level": "pre-a1",
+  "fromUnitId": "en-it-pre-a1-u04",
+  "title": {
+    "target": "Where's my key?",
+    "pt": "Dov'è la mia chiave?"
+  },
+  "summary": "Nina è alla porta di casa e non trova la chiave. Omar, un nuovo amico, cerca di aiutare.",
+  "minutes": 3,
+  "review": "ai-reviewed",
+  "characters": [
+    {
+      "id": "nina",
+      "name": "Nina",
+      "role": "Abitante che non trova la chiave"
+    },
+    {
+      "id": "omar",
+      "name": "Omar",
+      "role": "Nuovo amico di Nina"
+    }
+  ],
+  "glossary": [
+    {
+      "target": "door",
+      "pt": "porta"
+    },
+    {
+      "target": "look",
+      "pt": "guarda, cerca"
+    },
+    {
+      "target": "banana",
+      "pt": "banana"
+    },
+    {
+      "target": "very",
+      "pt": "molto"
+    },
+    {
+      "target": "wait",
+      "pt": "aspetta"
+    },
+    {
+      "target": "hand",
+      "pt": "mano"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "c01",
+      "lines": [
+        {
+          "speaker": "narration",
+          "target": "Nina is at the door. She's very tired.",
+          "pt": "Nina è alla porta. È molto stanca."
+        },
+        {
+          "speaker": "nina",
+          "target": "Oh, no! Where's my key?",
+          "pt": "Ah, no! Dov'è la mia chiave?"
+        },
+        {
+          "speaker": "narration",
+          "target": "This is Omar. He's her new friend.",
+          "pt": "Questo è Omar. È il suo nuovo amico."
+        },
+        {
+          "speaker": "omar",
+          "target": "Hi, Nina! How are you?",
+          "pt": "Ciao, Nina! Come stai?"
+        },
+        {
+          "speaker": "nina",
+          "target": "Not bad... No! I'm not fine. Where's my key?",
+          "pt": "Non c'è male... No! Non sto bene. Dov'è la mia chiave?"
+        }
+      ],
+      "question": {
+        "id": "s01",
+        "type": "choose",
+        "prompt": "Perché Nina cambia la risposta che ha iniziato con “Not bad...”?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Perché Omar non ha sentito la risposta"
+          },
+          {
+            "id": "b",
+            "text": "Perché il problema di lei non permette che nulla vada bene"
+          },
+          {
+            "id": "c",
+            "text": "Perché non vuole parlare con Omar"
+          }
+        ],
+        "answerId": "b",
+        "hint": "Che cosa dice subito dopo il “No!”?",
+        "explain": "“Not bad” le è uscito per abitudine. Senza la chiave, si corregge: “I'm not fine.”"
+      }
+    },
+    {
+      "id": "c02",
+      "lines": [
+        {
+          "speaker": "omar",
+          "target": "Look in your bag, please.",
+          "pt": "Guarda nella tua borsa, per favore."
+        },
+        {
+          "speaker": "narration",
+          "target": "In her bag: a phone, three books and a banana. No key.",
+          "pt": "Nella sua borsa: un cellulare, tre libri e una banana. Nessuna chiave."
+        },
+        {
+          "speaker": "omar",
+          "target": "Three books? Are you a teacher?",
+          "pt": "Tre libri? Sei professoressa?"
+        },
+        {
+          "speaker": "nina",
+          "target": "No, I'm not. I'm a student.",
+          "pt": "No, non lo sono. Sono studentessa."
+        }
+      ],
+      "question": {
+        "id": "s02",
+        "type": "listen",
+        "target": "No, I'm not. I'm a student.",
+        "prompt": "Che cosa dice Nina di essere?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Professoressa"
+          },
+          {
+            "id": "b",
+            "text": "Infermiera"
+          },
+          {
+            "id": "c",
+            "text": "Studentessa"
+          }
+        ],
+        "answerId": "c",
+        "hint": "Ascolta la seconda frase.",
+        "explain": "Student significa studente/studentessa; \"I'm not\" risponde che lei non è professoressa."
+      }
+    },
+    {
+      "id": "c03",
+      "lines": [
+        {
+          "speaker": "nina",
+          "target": "My key! It's on the table... at home.",
+          "pt": "La mia chiave! È sul tavolo... a casa."
+        },
+        {
+          "speaker": "omar",
+          "target": "Wait. What's this, in your hand?",
+          "pt": "Aspetta. Che cos'è quello, nella tua mano?"
+        },
+        {
+          "speaker": "nina",
+          "target": "It's... my key!",
+          "pt": "È... la mia chiave!"
+        },
+        {
+          "speaker": "omar",
+          "target": "Nice to meet you, key!",
+          "pt": "Piacere di conoscerti, chiave!"
+        },
+        {
+          "speaker": "nina",
+          "target": "Thank you, Omar. Good night!",
+          "pt": "Grazie, Omar. Buonanotte!"
+        },
+        {
+          "speaker": "omar",
+          "target": "Good night? Nina, it's ten! Good morning!",
+          "pt": "Buonanotte? Nina, sono le dieci! Buongiorno!"
+        }
+      ],
+      "question": {
+        "id": "s03",
+        "type": "choose",
+        "prompt": "Dov'era la chiave?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Nella mano di Nina"
+          },
+          {
+            "id": "b",
+            "text": "Sul tavolo"
+          },
+          {
+            "id": "c",
+            "text": "Nella borsa"
+          }
+        ],
+        "answerId": "a",
+        "hint": "Guarda che cosa nota Omar.",
+        "explain": "Omar chiede \"What's this, in your hand?\": la chiave era nella mano di Nina."
+      }
+    }
+  ]
+}

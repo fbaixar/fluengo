@@ -1,0 +1,257 @@
+{
+  "id": "es-it-pre-a1-u03-l01",
+  "unitId": "es-it-pre-a1-u03",
+  "order": 1,
+  "title": "Un indirizzo a Bogotá",
+  "goal": "Chiedi un indirizzo.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-it-v036",
+      "target": "calle",
+      "pt": "via",
+      "example": "Vivo en la calle diez.",
+      "examplePt": "Abito in via dieci."
+    },
+    {
+      "id": "es-it-v037",
+      "target": "carrera",
+      "pt": "carrera, via che interseca le calles",
+      "example": "Queda en la carrera quinta.",
+      "examplePt": "Si trova nella carrera quinta."
+    },
+    {
+      "id": "es-it-v038",
+      "target": "dirección",
+      "pt": "indirizzo",
+      "example": "¿Me da la dirección, por favor?",
+      "examplePt": "Mi può dare l'indirizzo, per favore?"
+    },
+    {
+      "id": "es-it-v039",
+      "target": "esquina",
+      "pt": "esquina",
+      "example": "Queda en la esquina.",
+      "examplePt": "Si trova all'angolo."
+    },
+    {
+      "id": "es-it-v040",
+      "target": "¿dónde queda?",
+      "pt": "dove si trova?",
+      "example": "¿Dónde queda la calle diez?",
+      "examplePt": "Dove si trova via dieci?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "calle",
+      "pt": "via",
+      "note": "Parola femminile: la calle."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "carrera",
+      "pt": "carrera, via che interseca le calles",
+      "note": "Negli indirizzi colombiani, non ha nulla a che fare con la professione."
+    },
+    {
+      "id": "s03",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Vie con numero",
+      "body": "A Bogotá, molte vie hanno un numero. In generale, le calles vanno da est a ovest e le carreras da nord a sud. In “Calle 10 # 5-20”, il luogo si trova nella calle 10, vicino alla carrera 5."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "dirección",
+      "pt": "indirizzo",
+      "note": "Parola femminile: la dirección."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "¿dónde queda?",
+      "pt": "dove si trova?",
+      "note": "Per localizzare un luogo, usa quedar: ¿Dónde queda? Queda en la esquina."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "esquina",
+      "pt": "esquina"
+    },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Marta",
+          "target": "Buenos días. ¿Me da la dirección de la panadería?",
+          "pt": "Buongiorno. Mi può dare l'indirizzo del panificio?"
+        },
+        {
+          "speaker": "Nico",
+          "target": "Claro. Calle diez con carrera quinta.",
+          "pt": "Certo. Via dieci con la carrera quinta."
+        },
+        {
+          "speaker": "Marta",
+          "target": "¿Queda en la esquina?",
+          "pt": "Si trova all'angolo?"
+        },
+        {
+          "speaker": "Nico",
+          "target": "Sí, en la esquina.",
+          "pt": "Sì, all'angolo."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "¿Me da la dirección, por favor?",
+      "prompt": "Cosa sta chiedendo la persona?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Un caffè nero"
+        },
+        {
+          "id": "b",
+          "text": "L'indirizzo"
+        },
+        {
+          "id": "c",
+          "text": "Il prezzo"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Ascolta la parola che viene dopo ¿Me da…?",
+      "explain": "Dirección significa indirizzo. Con ¿Me da…?, la persona chiede che le vengano fornite informazioni."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "Vuoi sapere dove si trova un luogo. Quale domanda serve?",
+      "options": [
+        {
+          "id": "a",
+          "text": "¿Cuánto vale?"
+        },
+        {
+          "id": "b",
+          "text": "¿De dónde es?"
+        },
+        {
+          "id": "c",
+          "text": "¿Dónde queda?"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Pensa a cosa vuoi scoprire sul luogo.",
+      "explain": "¿Dónde queda? chiede la posizione. ¿De dónde es? chiede l'origine di una persona."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "Si trova all'angolo.",
+      "tokens": [
+        "esquina",
+        "en",
+        "queda",
+        "la"
+      ],
+      "answers": [
+        [
+          "queda",
+          "en",
+          "la",
+          "esquina"
+        ],
+        [
+          "en",
+          "la",
+          "esquina",
+          "queda"
+        ]
+      ],
+      "hint": "La preposizione viene prima dell'articolo.",
+      "explain": "Queda en indica dove si trova qualcosa. Esquina è femminile e richiede la."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "Mi può dare l'indirizzo, per favore?",
+      "accepted": [
+        "¿Me da la dirección, por favor?",
+        "Por favor, ¿me da la dirección?",
+        "¿Me regala la dirección, por favor?",
+        "Por favor, ¿me regala la dirección?",
+        "¿Me puede dar la dirección, por favor?",
+        "Por favor, ¿me puede dar la dirección?",
+        "¿Puede darme la dirección, por favor?",
+        "Por favor, ¿puede darme la dirección?",
+        "¿Me puede regalar la dirección, por favor?",
+        "Por favor, ¿me puede regalar la dirección?",
+        "¿Puede regalarme la dirección, por favor?",
+        "Por favor, ¿puede regalarme la dirección?",
+        "¿Me da, por favor, la dirección?",
+        "¿Me regala, por favor, la dirección?",
+        "¿Me puede dar, por favor, la dirección?",
+        "¿Puede darme, por favor, la dirección?",
+        "¿Me puede regalar, por favor, la dirección?",
+        "¿Puede regalarme, por favor, la dirección?",
+        "¿Me puede, por favor, dar la dirección?",
+        "¿Puede, por favor, darme la dirección?",
+        "¿Me puede, por favor, regalar la dirección?",
+        "¿Puede, por favor, regalarme la dirección?"
+      ],
+      "hint": "Usa la forma di richiesta che hai già imparato al panificio.",
+      "explain": "¿Me da…? serve per chiedere un'informazione. È la dirección perché si tratta di un indirizzo specifico. In Colombia, ¿me regala…? può essere anche una richiesta gentile di informazione."
+    },
+    {
+      "id": "s12",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "calle",
+          "pt": "via"
+        },
+        {
+          "target": "carrera",
+          "pt": "via che interseca le calles"
+        },
+        {
+          "target": "dirección",
+          "pt": "indirizzo"
+        },
+        {
+          "target": "¿dónde queda?",
+          "pt": "dove si trova?"
+        }
+      ],
+      "hint": "Inizia dalla domanda e poi da ciò che si annota in una lettera.",
+      "explain": "Calle e carrera sono vie che si intersecano. La dirección combina le due con numeri."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "La rr di carrera",
+      "body": "In carrera, la punta della lingua vibra più volte sulla rr. Con un solo tocco, dici un'altra cosa. Confronta: caro, con un tocco, e carro, con vibrazione."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "¿Dónde queda la carrera quinta?",
+      "pt": "Dove si trova la carrera quinta?",
+      "hint": "Vibra la lingua sulla rr e alza il tono nella domanda.",
+      "explain": "Dónde queda apre la domanda sulla posizione, e carrera richiede la rr forte."
+    }
+  ]
+}

@@ -1,0 +1,316 @@
+{
+  "id": "pt-it-a2-u13-l04",
+  "unitId": "pt-it-a2-u13",
+  "order": 4,
+  "title": "Missione · Miglioramenti per il quartiere",
+  "goal": "Riconosci i problemi del quartiere, scrivi un messaggio con proposte e conferma un piano d'azione con il tuo vicino.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-it-v801",
+      "target": "O lixo não foi recolhido",
+      "pt": "Non hanno ritirato la spazzatura",
+      "example": "Faz três dias que o lixo não é recolhido.",
+      "examplePt": "Da tre giorni non ritirano la spazzatura."
+    },
+    {
+      "id": "pt-it-v802",
+      "target": "A calçada está quebrada",
+      "pt": "Il marciapiede è danneggiato",
+      "example": "Cuidado: a calçada está quebrada na frente do prédio.",
+      "examplePt": "Attenzione: il marciapiede è danneggiato davanti all'edificio."
+    },
+    {
+      "id": "pt-it-v804",
+      "target": "O poste está apagado",
+      "pt": "Il lampione è spento",
+      "example": "À noite fica escuro porque o poste está apagado.",
+      "examplePt": "Di notte resta buio perché il lampione è spento."
+    },
+    {
+      "id": "pt-it-v807",
+      "target": "Por que você não fala com o síndico?",
+      "pt": "Perché non parli con l'amministratore del condominio?",
+      "example": "Por que você não fala com o síndico sobre o barulho?",
+      "examplePt": "Perché non parli con l'amministratore del condominio riguardo al rumore?"
+    },
+    {
+      "id": "pt-it-v808",
+      "target": "Que tal pedir mais lixeiras?",
+      "pt": "Che ne dici di chiedere più bidoni?",
+      "example": "Que tal pedir mais lixeiras para a praça?",
+      "examplePt": "Che ne dici di chiedere più bidoni per la piazza?"
+    },
+    {
+      "id": "pt-it-v809",
+      "target": "Dá para consertar a calçada?",
+      "pt": "Si può sistemare il marciapiede?",
+      "example": "Dá para consertar a calçada este mês?",
+      "examplePt": "Si può sistemare il marciapiede questo mese?"
+    },
+    {
+      "id": "pt-it-v810",
+      "target": "Seria bom melhorar a iluminação.",
+      "pt": "Sarebbe bene migliorare l'illuminazione.",
+      "example": "Seria bom melhorar a iluminação da rua.",
+      "examplePt": "Sarebbe bene migliorare l'illuminazione della strada."
+    },
+    {
+      "id": "pt-it-v816",
+      "target": "Sugiro que coloquem mais lixeiras.",
+      "pt": "Suggerisco che mettano più cestini.",
+      "example": "Sugiro que coloquem mais lixeiras na esquina.",
+      "examplePt": "Suggerisco che mettano più cestini all'angolo."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Helena",
+          "target": "Paulo, boa noite! O lixo não é recolhido desde segunda-feira.",
+          "pt": "Paulo, buonasera! Non ritirano la spazzatura da lunedì."
+        },
+        {
+          "speaker": "Paulo",
+          "target": "Boa noite, Helena! Vi que a calçada também está quebrada. E o poste da esquina está apagado.",
+          "pt": "Buonasera, Helena! Ho visto che anche il marciapiede è danneggiato. E il lampione all'angolo è spento."
+        },
+        {
+          "speaker": "Helena",
+          "target": "Pois é. O barulho do bar também não para. Você pode falar com a prefeitura?",
+          "pt": "È così. Anche il rumore del bar non smette. Puoi parlare con il municipio?"
+        },
+        {
+          "speaker": "Paulo",
+          "target": "Posso. Mas acho melhor nós escrevermos juntos. Por que você não escreve a mensagem e eu envio?",
+          "pt": "Posso. Ma credo che sia meglio che scriviamo insieme. Perché non scrivi tu il messaggio e io lo invio?"
+        },
+        {
+          "speaker": "Helena",
+          "target": "Combinado. Eu sugiro que coloquem mais lixeiras e que consertem a calçada.",
+          "pt": "D'accordo. Suggerisco che mettano più cestini e che sistemino il marciapiede."
+        },
+        {
+          "speaker": "Paulo",
+          "target": "Ótimo. Seria bom melhorar a iluminação também. Eu envio hoje.",
+          "pt": "Eccellente. Sarebbe bene migliorare anche l'illuminazione. Lo invio io oggi."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "O lixo não é recolhido desde segunda-feira e o poste da esquina está apagado.",
+      "prompt": "Quali due problemi si menzionano nella frase?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La spazzatura e il lampione."
+        },
+        {
+          "id": "b",
+          "text": "Il marciapiede e il rumore."
+        },
+        {
+          "id": "c",
+          "text": "La buca e l'illuminazione."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ascolta cosa è successo con la spazzatura e cosa è spento all'angolo.",
+      "explain": "«O lixo não é recolhido» significa che non ritirano la spazzatura e «o poste da esquina está apagado» significa che il lampione all'angolo è spento; la frase non menziona il marciapiede né il rumore."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Nel gruppo del palazzo vuoi proporre più cestini all'angolo in modo educato. Quale messaggio è migliore?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mais lixeiras na esquina. Já!"
+        },
+        {
+          "id": "b",
+          "text": "Sugiro que coloquem mais lixeiras na esquina."
+        },
+        {
+          "id": "c",
+          "text": "O lixo não foi recolhido, então resolvam."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Cerca una proposta educata con verbo al congiuntivo.",
+      "explain": "«Sugiro que coloquem...» è una proposta educata; la prima è un ordine brusco e la terza non propone un miglioramento."
+    },
+    {
+      "id": "s04",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "O lixo não foi recolhido",
+          "pt": "Non hanno ritirato la spazzatura"
+        },
+        {
+          "target": "A calçada está quebrada",
+          "pt": "Il marciapiede è danneggiato"
+        },
+        {
+          "target": "O poste está apagado",
+          "pt": "Il lampione è spento"
+        },
+        {
+          "target": "Que tal pedir mais lixeiras?",
+          "pt": "Che ne dici di chiedere più cestini?"
+        },
+        {
+          "target": "Dá para consertar a calçada?",
+          "pt": "Si può sistemare il marciapiede?"
+        }
+      ],
+      "hint": "Collega ogni problema o proposta con il suo significato in italiano.",
+      "explain": "«O lixo não foi recolhido» significa non hanno ritirato la spazzatura e «dá para consertar a calçada?» significa «si può sistemare il marciapiede?»; le altre frasi parlano del lampione o propongono più cestini."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Sarebbe bene migliorare l'illuminazione e chiedere più cestini.",
+      "tokens": [
+        "melhorar",
+        "mais",
+        "Seria",
+        "a",
+        "e",
+        "bom",
+        "pedir",
+        "iluminação",
+        "lixeiras"
+      ],
+      "answers": [
+        [
+          "Seria",
+          "bom",
+          "melhorar",
+          "a",
+          "iluminação",
+          "e",
+          "pedir",
+          "mais",
+          "lixeiras"
+        ],
+        [
+          "Seria",
+          "bom",
+          "pedir",
+          "mais",
+          "lixeiras",
+          "e",
+          "melhorar",
+          "a",
+          "iluminação"
+        ]
+      ],
+      "hint": "Inizia con «Seria bom» e unisci i due miglioramenti con «e».",
+      "explain": "«Seria bom melhorar a iluminação e pedir mais lixeiras» unisce due miglioramenti; si accetta anche l'ordine inverso: «Seria bom pedir mais lixeiras e melhorar a iluminação»."
+    },
+    {
+      "id": "s06",
+      "type": "type",
+      "pt": "Scrivi in portoghese: «Perché non parli con l'amministratore del palazzo?».",
+      "accepted": [
+        "Por que você não fala com o síndico?",
+        "Por que você não fala com o síndico do prédio?",
+        "Por que você não conversa com o síndico?",
+        "Por que não fala com o síndico?",
+        "Por que não fala com o síndico do prédio?",
+        "Por que não conversa com o síndico?",
+        "Por que você não conversa com o síndico do prédio?",
+        "Por que você não fala com o administrador do prédio?",
+        "Por que você não conversa com o administrador do prédio?",
+        "Por que não conversa com o síndico do prédio?",
+        "Por que não fala com o administrador do prédio?",
+        "Por que não conversa com o administrador do prédio?",
+        "Por que você não fala com o administrador do edifício?",
+        "Por que não fala com o administrador do edifício?",
+        "Por que você não conversa com o administrador do edifício?",
+        "Por que não conversa com o administrador do edifício?",
+        "Por que você não fala com o síndico do edifício?",
+        "Por que não fala com o síndico do edifício?",
+        "Por que você não conversa com o síndico do edifício?",
+        "Por que não conversa com o síndico do edifício?"
+      ],
+      "hint": "Usa la struttura «Por que você não» + verbo al presente.",
+      "explain": "«Por que você não fala com o síndico?» è il modo naturale di suggerire; anche «conversa com o síndico» è naturale."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "Dá para consertar a calçada?",
+      "pt": "Si può sistemare il marciapiede?",
+      "note": "Ripasso: «dá para + infinitivo» chiede se qualcosa è possibile. «Consertar» significa sistemare e «calçada» significa marciapiede."
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "Vuoi chiedere che sistemino il marciapiede e migliorare l'illuminazione. Quale frase riassume la tua proposta con la grammatica corretta?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sugiro que consertem a calçada e seria bom melhorar a iluminação."
+        },
+        {
+          "id": "b",
+          "text": "Sugiro que consertar a calçada e melhorar a iluminação."
+        },
+        {
+          "id": "c",
+          "text": "Sugiro que consertem a calçada e melhorar a iluminação."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Fai attenzione alla forma del verbo dopo «sugiro que» e alla struttura di «seria bom».",
+      "explain": "Dopo «sugiro que» usiamo il congiuntivo: «consertem». Con «seria bom» + verbo, usiamo l'infinito: «melhorar». Solo la prima opzione combina bene le due strutture."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Por que você não fala com o síndico? Ele pode enviar a reclamação hoje.",
+      "prompt": "Cosa propone la persona che parla all'altra?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Che chiami il municipio."
+        },
+        {
+          "id": "b",
+          "text": "Che parli con l'amministratore del palazzo."
+        },
+        {
+          "id": "c",
+          "text": "Che scriva un'email al bar."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Ascolta la persona che compare dopo «fala com».",
+      "explain": "«Fala com o síndico» significa parlare con l'amministratore del palazzo; l'«ele» della frase successiva è l'amministratore, che può inviare il reclamo oggi."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Ripasso: reclamare, suggerire e chiedere",
+      "body": "Per presentare un problema: «faz três dias que o lixo não é recolhido». Per suggerire: «que tal pedir...», «sugiro que coloquem...», «seria bom melhorar...». Per chiedere con cortesia: «vocês poderiam resolver isso?». «Síndico» è l'amministratore del palazzo."
+    },
+    {
+      "id": "s11",
+      "type": "speak",
+      "target": "Boa noite! O lixo não é recolhido desde segunda-feira e o poste está apagado. Sugiro que coloquem mais lixeiras e seria bom melhorar a iluminação.",
+      "pt": "Buonasera! Non ritirano la spazzatura da lunedì e il lampione è spento. Suggerisco che mettano più cestini e sarebbe bene migliorare l'illuminazione.",
+      "hint": "Fai in modo che la o finale di «lixo» e «apagado» suoni come u; la x di «lixo» suona come la «c» di «cena», ma più morbida e senza l'attacco iniziale.",
+      "explain": "La o finale di «lixo» e «apagado» suona come u; in «lixo», la x suona come la «c» di «cena» senza l'attacco iniziale, più morbida."
+    }
+  ]
+}

@@ -15,6 +15,9 @@ const fallback: Record<CourseId, CourseLanguageData> = {
   'pt-en': { from: 'en-US', locale: 'pt-BR' },
   it: { from: 'pt-BR', locale: 'it-IT' },
   'it-es': { from: 'es-CO', locale: 'it-IT' },
+  'en-it': { from: 'it-IT', locale: 'en-US' },
+  'es-it': { from: 'it-IT', locale: 'es-CO' },
+  'pt-it': { from: 'it-IT', locale: 'pt-BR' },
   'it-en': { from: 'en-US', locale: 'it-IT' },
 };
 
@@ -70,6 +73,7 @@ export function targetLanguageName(course: CourseLike): string {
 
 export function audienceLanguageName(course: CourseLike): string {
   const audience = courseAudience(course);
+  if (audience === 'it-IT') return copy().italiano;
   if (audience === 'en-US') return copy().ingles;
   return audience === 'pt-BR' ? copy().portugues : copy().espanholIdioma;
 }

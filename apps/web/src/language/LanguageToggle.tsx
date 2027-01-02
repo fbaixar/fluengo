@@ -1,13 +1,14 @@
 // Troca de idioma sempre à mão, no topo. O progresso de cada curso continua guardado.
 import type { LearnerLocale } from '@fluengo/contracts';
 import { useLocation, useNavigate } from 'react-router';
-import { englishEnabled } from './device.ts';
+import { isLearnerLocale } from './device.ts';
 import { isAccountRoute, useLanguage } from './LanguageProvider.tsx';
 import './language.css';
 
 const options: { locale: LearnerLocale; short: string; name: string }[] = [
   { locale: 'pt-BR', short: 'PT', name: 'Português' },
   { locale: 'es-CO', short: 'ES', name: 'Español' },
+  { locale: 'it-IT', short: 'IT', name: 'Italiano' },
   { locale: 'en-US', short: 'EN', name: 'English' },
 ];
 
@@ -25,9 +26,9 @@ export function LanguageToggle() {
   };
 
   return (
-    <div className="lang-toggle" role="group" aria-label="Idioma">
+    <div className="lang-toggle" role="group" aria-label={locale === 'it-IT' ? 'Lingua' : 'Idioma'}>
       {options
-        .filter((option) => option.locale !== 'en-US' || englishEnabled())
+        .filter((option) => isLearnerLocale(option.locale))
         .map((option) => (
           <button
             key={option.locale}

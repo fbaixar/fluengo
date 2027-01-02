@@ -1,0 +1,594 @@
+{
+  "id": "en-it-a1-u06-l04",
+  "unitId": "en-it-a1-u06",
+  "order": 4,
+  "title": "Ripasso: la nuova collega",
+  "goal": "Parlare del fine settimana, organizzare un pranzo e raccontare i programmi.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-it-how-was",
+      "target": "how was…?",
+      "pt": "com'è andata…?",
+      "example": "How was lunch?",
+      "examplePt": "Com'è andato il pranzo?"
+    },
+    {
+      "id": "en-it-weekend",
+      "target": "weekend",
+      "pt": "fine settimana",
+      "example": "My weekend was great.",
+      "examplePt": "Il mio fine settimana è stato ottimo."
+    },
+    {
+      "id": "en-it-went",
+      "target": "went",
+      "pt": "sono andato, è andato (in un luogo)",
+      "example": "My mother went to the bank.",
+      "examplePt": "Mia madre è andata in banca."
+    },
+    {
+      "id": "en-it-didnt",
+      "target": "didn't",
+      "pt": "non (nel passato)",
+      "example": "She didn't like the book.",
+      "examplePt": "Non le è piaciuto il libro."
+    },
+    {
+      "id": "en-it-going-to",
+      "target": "going to",
+      "pt": "vado, vai (piano)",
+      "example": "He's going to cook.",
+      "examplePt": "Lui cucinerà."
+    },
+    {
+      "id": "en-it-tomorrow",
+      "target": "tomorrow",
+      "pt": "domani",
+      "example": "See you tomorrow!",
+      "examplePt": "A domani!"
+    },
+    {
+      "id": "en-it-across-from",
+      "target": "across from",
+      "pt": "di fronte a, dall'altra parte della strada rispetto a",
+      "example": "I live across from the bank.",
+      "examplePt": "Abito di fronte alla banca."
+    },
+    {
+      "id": "en-it-id-like",
+      "target": "I'd like",
+      "pt": "vorrei (richiesta cortese)",
+      "example": "I'd like a tea, please.",
+      "examplePt": "Vorrei un tè, per favore."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Kelly",
+          "target": "Good morning, Renato! How was your weekend?",
+          "pt": "Buongiorno, Renato! Com'è andato il tuo fine settimana?"
+        },
+        {
+          "speaker": "Renato",
+          "target": "It was fun! I went to the movies. And you?",
+          "pt": "È stato divertente! Sono andato al cinema. E tu?"
+        },
+        {
+          "speaker": "Kelly",
+          "target": "I'm new here. I was at home, and it was boring.",
+          "pt": "Sono nuova qui. Sono rimasta a casa, ed è stato noioso."
+        },
+        {
+          "speaker": "Renato",
+          "target": "I'm going to have lunch near here tomorrow. Would you like to go?",
+          "pt": "Domani vado a pranzare qui vicino. Vuoi venire?"
+        },
+        {
+          "speaker": "Kelly",
+          "target": "Sounds good! What time?",
+          "pt": "Buona idea! A che ora?"
+        },
+        {
+          "speaker": "Renato",
+          "target": "At twelve thirty, at the bus stop across from the bank.",
+          "pt": "A mezzogiorno e mezzo, alla fermata dell'autobus di fronte alla banca."
+        },
+        {
+          "speaker": "Kelly",
+          "target": "Great! See you tomorrow.",
+          "pt": "Ottimo! A domani."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "I went to the movies, and it was fun.",
+      "prompt": "Che cosa ha raccontato la persona?",
+      "options": [
+        {
+          "id": "a",
+          "text": "È andata al cinema, ed è stato divertente."
+        },
+        {
+          "id": "b",
+          "text": "È andata al cinema, ed è stato noioso."
+        },
+        {
+          "id": "c",
+          "text": "Andrà al cinema domani."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ascolta se è già successo e com'è andata.",
+      "explain": "“Went” è il passato di “go”, e “fun” significa divertente."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Kelly chiede “Did you work yesterday?”. Ieri era il tuo giorno libero e non sei uscito di casa. Cosa rispondi?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No, I'm not. I'm at home."
+        },
+        {
+          "id": "b",
+          "text": "Yes, I did. I was at home."
+        },
+        {
+          "id": "c",
+          "text": "No, I didn't. I was at home."
+        }
+      ],
+      "answerId": "c",
+      "hint": "La risposta breve usa la stessa parola che apre la domanda.",
+      "explain": "A “Did you…?” si risponde con “did” o “didn't”, e “I was” indica dove eri ieri."
+    },
+    {
+      "id": "s04",
+      "type": "order",
+      "pt": "Vai dritto e gira a destra alla banca.",
+      "tokens": [
+        "the",
+        "turn",
+        "straight",
+        "at",
+        "go",
+        "right",
+        "bank",
+        "and"
+      ],
+      "answers": [
+        [
+          "go",
+          "straight",
+          "and",
+          "turn",
+          "right",
+          "at",
+          "the",
+          "bank"
+        ],
+        [
+          "go",
+          "straight",
+          "and",
+          "at",
+          "the",
+          "bank",
+          "turn",
+          "right"
+        ]
+      ],
+      "hint": "Stai spiegando il percorso a Kelly. Ogni istruzione inizia con il verbo.",
+      "explain": "“Go straight” e “turn right” sono le istruzioni, e “at the bank” dice dove girare."
+    },
+    {
+      "id": "s05",
+      "type": "type",
+      "pt": "Vorrei il pesce e un'acqua, per favore.",
+      "accepted": [
+        "I'd like the fish and a water, please.",
+        "I'd like the fish and some water, please.",
+        "I'd like the fish and water, please.",
+        "I'd like the fish and a glass of water, please.",
+        "I'd like the fish and a bottle of water, please.",
+        "I'd like a water and the fish, please.",
+        "I'd like some water and the fish, please.",
+        "I'd like water and the fish, please.",
+        "I would like the fish and a water, please.",
+        "I would like the fish and some water, please.",
+        "I would like the fish and water, please.",
+        "I would like the fish and a glass of water, please.",
+        "I would like the fish and a bottle of water, please.",
+        "I would like a water and the fish, please.",
+        "I would like some water and the fish, please.",
+        "I would like water and the fish, please.",
+        "I'd like to have the fish and a water, please.",
+        "I'd like to have the fish and some water, please.",
+        "I'd like to have the fish and water, please.",
+        "I'd like to have the fish and a glass of water, please.",
+        "I'd like to have the fish and a bottle of water, please.",
+        "I'd like to have a water and the fish, please.",
+        "I'd like to have some water and the fish, please.",
+        "I'd like to have water and the fish, please.",
+        "I would like to have the fish and a water, please.",
+        "I would like to have the fish and some water, please.",
+        "I would like to have the fish and water, please.",
+        "I would like to have the fish and a glass of water, please.",
+        "I would like to have the fish and a bottle of water, please.",
+        "I would like to have a water and the fish, please.",
+        "I would like to have some water and the fish, please.",
+        "I would like to have water and the fish, please.",
+        "I'd like to order the fish and a water, please.",
+        "I'd like to order the fish and some water, please.",
+        "I'd like to order the fish and water, please.",
+        "I'd like to order the fish and a glass of water, please.",
+        "I'd like to order the fish and a bottle of water, please.",
+        "I'd like to order a water and the fish, please.",
+        "I'd like to order some water and the fish, please.",
+        "I'd like to order water and the fish, please.",
+        "I would like to order the fish and a water, please.",
+        "I would like to order the fish and some water, please.",
+        "I would like to order the fish and water, please.",
+        "I would like to order the fish and a glass of water, please.",
+        "I would like to order the fish and a bottle of water, please.",
+        "I would like to order a water and the fish, please.",
+        "I would like to order some water and the fish, please.",
+        "I would like to order water and the fish, please.",
+        "I'll have the fish and a water, please.",
+        "I'll have the fish and some water, please.",
+        "I'll have the fish and water, please.",
+        "I'll have the fish and a glass of water, please.",
+        "I'll have the fish and a bottle of water, please.",
+        "I'll have a water and the fish, please.",
+        "I'll have some water and the fish, please.",
+        "I'll have water and the fish, please.",
+        "I will have the fish and a water, please.",
+        "I will have the fish and some water, please.",
+        "I will have the fish and water, please.",
+        "I will have the fish and a glass of water, please.",
+        "I will have the fish and a bottle of water, please.",
+        "I will have a water and the fish, please.",
+        "I will have some water and the fish, please.",
+        "I will have water and the fish, please.",
+        "I'll take the fish and a water, please.",
+        "I'll take the fish and some water, please.",
+        "I'll take the fish and water, please.",
+        "I'll take the fish and a glass of water, please.",
+        "I'll take the fish and a bottle of water, please.",
+        "I'll take a water and the fish, please.",
+        "I'll take some water and the fish, please.",
+        "I'll take water and the fish, please.",
+        "I will take the fish and a water, please.",
+        "I will take the fish and some water, please.",
+        "I will take the fish and water, please.",
+        "I will take the fish and a glass of water, please.",
+        "I will take the fish and a bottle of water, please.",
+        "I will take a water and the fish, please.",
+        "I will take some water and the fish, please.",
+        "I will take water and the fish, please.",
+        "Please, I'd like the fish and a water.",
+        "Please, I'd like the fish and some water.",
+        "Please, I'd like the fish and water.",
+        "Please, I'd like the fish and a glass of water.",
+        "Please, I'd like the fish and a bottle of water.",
+        "Please, I'd like a water and the fish.",
+        "Please, I'd like some water and the fish.",
+        "Please, I'd like water and the fish.",
+        "Please, I would like the fish and a water.",
+        "Please, I would like the fish and some water.",
+        "Please, I would like the fish and water.",
+        "Please, I would like the fish and a glass of water.",
+        "Please, I would like the fish and a bottle of water.",
+        "Please, I would like a water and the fish.",
+        "Please, I would like some water and the fish.",
+        "Please, I would like water and the fish.",
+        "Please, I'll have the fish and a water.",
+        "Please, I'll have the fish and some water.",
+        "Please, I'll have the fish and water.",
+        "Please, I'll have the fish and a glass of water.",
+        "Please, I'll have the fish and a bottle of water.",
+        "Please, I'll have a water and the fish.",
+        "Please, I'll have some water and the fish.",
+        "Please, I'll have water and the fish.",
+        "Please, I will have the fish and a water.",
+        "Please, I will have the fish and some water.",
+        "Please, I will have the fish and water.",
+        "Please, I will have the fish and a glass of water.",
+        "Please, I will have the fish and a bottle of water.",
+        "Please, I will have a water and the fish.",
+        "Please, I will have some water and the fish.",
+        "Please, I will have water and the fish.",
+        "Can I have the fish and a water, please?",
+        "Can I have the fish and some water, please?",
+        "Can I have the fish and water, please?",
+        "Can I have the fish and a glass of water, please?",
+        "Can I have the fish and a bottle of water, please?",
+        "Can I have a water and the fish, please?",
+        "Can I have some water and the fish, please?",
+        "Can I have water and the fish, please?",
+        "Can I get the fish and a water, please?",
+        "Can I get the fish and some water, please?",
+        "Can I get the fish and water, please?",
+        "Can I get the fish and a glass of water, please?",
+        "Can I get the fish and a bottle of water, please?",
+        "Can I get a water and the fish, please?",
+        "Can I get some water and the fish, please?",
+        "Can I get water and the fish, please?",
+        "Could I have the fish and a water, please?",
+        "Could I have the fish and some water, please?",
+        "Could I have the fish and water, please?",
+        "Could I have the fish and a glass of water, please?",
+        "Could I have the fish and a bottle of water, please?",
+        "Could I have a water and the fish, please?",
+        "Could I have some water and the fish, please?",
+        "Could I have water and the fish, please?",
+        "Could I get the fish and a water, please?",
+        "Could I get the fish and some water, please?",
+        "Could I get the fish and water, please?",
+        "Could I get the fish and a glass of water, please?",
+        "Could I get the fish and a bottle of water, please?",
+        "Could I get a water and the fish, please?",
+        "Could I get some water and the fish, please?",
+        "Could I get water and the fish, please?",
+        "May I have the fish and a water, please?",
+        "May I have the fish and some water, please?",
+        "May I have the fish and water, please?",
+        "May I have the fish and a glass of water, please?",
+        "May I have the fish and a bottle of water, please?",
+        "May I have a water and the fish, please?",
+        "May I have some water and the fish, please?",
+        "May I have water and the fish, please?",
+        "May I get the fish and a water, please?",
+        "May I get the fish and some water, please?",
+        "May I get the fish and water, please?",
+        "May I get the fish and a glass of water, please?",
+        "May I get the fish and a bottle of water, please?",
+        "May I get a water and the fish, please?",
+        "May I get some water and the fish, please?",
+        "May I get water and the fish, please?",
+        "Please, can I have the fish and a water?",
+        "Please, can I have the fish and some water?",
+        "Please, can I have the fish and water?",
+        "Please, can I have the fish and a glass of water?",
+        "Please, can I have the fish and a bottle of water?",
+        "Please, can I have a water and the fish?",
+        "Please, can I have some water and the fish?",
+        "Please, can I have water and the fish?",
+        "Please, can I get the fish and a water?",
+        "Please, can I get the fish and some water?",
+        "Please, can I get the fish and water?",
+        "Please, can I get the fish and a glass of water?",
+        "Please, can I get the fish and a bottle of water?",
+        "Please, can I get a water and the fish?",
+        "Please, can I get some water and the fish?",
+        "Please, can I get water and the fish?",
+        "Please, could I have the fish and a water?",
+        "Please, could I have the fish and some water?",
+        "Please, could I have the fish and water?",
+        "Please, could I have the fish and a glass of water?",
+        "Please, could I have the fish and a bottle of water?",
+        "Please, could I have a water and the fish?",
+        "Please, could I have some water and the fish?",
+        "Please, could I have water and the fish?",
+        "Please, could I get the fish and a water?",
+        "Please, could I get the fish and some water?",
+        "Please, could I get the fish and water?",
+        "Please, could I get the fish and a glass of water?",
+        "Please, could I get the fish and a bottle of water?",
+        "Please, could I get a water and the fish?",
+        "Please, could I get some water and the fish?",
+        "Please, could I get water and the fish?",
+        "Please, may I have the fish and a water?",
+        "Please, may I have the fish and some water?",
+        "Please, may I have the fish and water?",
+        "Please, may I have the fish and a glass of water?",
+        "Please, may I have the fish and a bottle of water?",
+        "Please, may I have a water and the fish?",
+        "Please, may I have some water and the fish?",
+        "Please, may I have water and the fish?",
+        "Please, may I get the fish and a water?",
+        "Please, may I get the fish and some water?",
+        "Please, may I get the fish and water?",
+        "Please, may I get the fish and a glass of water?",
+        "Please, may I get the fish and a bottle of water?",
+        "Please, may I get a water and the fish?",
+        "Please, may I get some water and the fish?",
+        "Please, may I get water and the fish?",
+        "Can I please have the fish and a water?",
+        "Can I please have the fish and some water?",
+        "Can I please have the fish and water?",
+        "Can I please have the fish and a glass of water?",
+        "Can I please have the fish and a bottle of water?",
+        "Can I please have a water and the fish?",
+        "Can I please have some water and the fish?",
+        "Can I please have water and the fish?",
+        "Can I please get the fish and a water?",
+        "Can I please get the fish and some water?",
+        "Can I please get the fish and water?",
+        "Can I please get the fish and a glass of water?",
+        "Can I please get the fish and a bottle of water?",
+        "Can I please get a water and the fish?",
+        "Can I please get some water and the fish?",
+        "Can I please get water and the fish?",
+        "Could I please have the fish and a water?",
+        "Could I please have the fish and some water?",
+        "Could I please have the fish and water?",
+        "Could I please have the fish and a glass of water?",
+        "Could I please have the fish and a bottle of water?",
+        "Could I please have a water and the fish?",
+        "Could I please have some water and the fish?",
+        "Could I please have water and the fish?",
+        "Could I please get the fish and a water?",
+        "Could I please get the fish and some water?",
+        "Could I please get the fish and water?",
+        "Could I please get the fish and a glass of water?",
+        "Could I please get the fish and a bottle of water?",
+        "Could I please get a water and the fish?",
+        "Could I please get some water and the fish?",
+        "Could I please get water and the fish?",
+        "May I please have the fish and a water?",
+        "May I please have the fish and some water?",
+        "May I please have the fish and water?",
+        "May I please have the fish and a glass of water?",
+        "May I please have the fish and a bottle of water?",
+        "May I please have a water and the fish?",
+        "May I please have some water and the fish?",
+        "May I please have water and the fish?",
+        "May I please get the fish and a water?",
+        "May I please get the fish and some water?",
+        "May I please get the fish and water?",
+        "May I please get the fish and a glass of water?",
+        "May I please get the fish and a bottle of water?",
+        "May I please get a water and the fish?",
+        "May I please get some water and the fish?",
+        "May I please get water and the fish?",
+        "I'd like the fish with a glass of water, please.",
+        "I'll have the fish with a glass of water, please."
+      ],
+      "hint": "Il cameriere sta prendendo nota. Fai un ordine cortese, con entrambe le cose.",
+      "explain": "“I'd like” chiede con cortesia, e “and” unisce il piatto e la bevanda."
+    },
+    {
+      "id": "s06",
+      "type": "choose",
+      "prompt": "Dopo pranzo, provi una giacca in un negozio. Ti è venuta enorme. Cosa dici al commesso?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It's too big."
+        },
+        {
+          "id": "b",
+          "text": "It's too small."
+        },
+        {
+          "id": "c",
+          "text": "I'll take it."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Pensa alla taglia del capo.",
+      "explain": "“Too big” significa troppo grande. “I'll take it” sarebbe la decisione di comprarlo."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Quattro momenti",
+      "body": "Lo stesso verbo viaggia nel tempo: “I work every day” (routine), “I'm working right now” (adesso), “I worked yesterday” (passato) e “I'm going to work tomorrow” (piano)."
+    },
+    {
+      "id": "s08",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "last night",
+          "pt": "ieri sera"
+        },
+        {
+          "target": "yesterday",
+          "pt": "ieri"
+        },
+        {
+          "target": "right now",
+          "pt": "adesso"
+        },
+        {
+          "target": "tomorrow",
+          "pt": "domani"
+        },
+        {
+          "target": "next week",
+          "pt": "la settimana prossima"
+        }
+      ],
+      "hint": "Separa ciò che è già passato da ciò che deve ancora venire.",
+      "explain": "Queste parole indicano se la frase parla del passato, di adesso o di un piano."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "There is a pharmacy next to the supermarket.",
+      "prompt": "Che cosa ha scoperto Kelly sul quartiere?",
+      "options": [
+        {
+          "id": "a",
+          "text": "C'è una farmacia di fronte al supermercato."
+        },
+        {
+          "id": "b",
+          "text": "C'è una farmacia accanto al supermercato."
+        },
+        {
+          "id": "c",
+          "text": "C'è una banca accanto al supermercato."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Ascolta il primo luogo e l'espressione che viene dopo.",
+      "explain": "“Pharmacy” è farmacia, e “next to” è accanto a."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Completa: “___ my sister tomorrow.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "I visited"
+        },
+        {
+          "id": "b",
+          "text": "I'm going to visit"
+        },
+        {
+          "id": "c",
+          "text": "I didn't visit"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Guarda quale parola della frase dice quando.",
+      "explain": "“Tomorrow” significa domani. Tra le opzioni, “I'm going to visit” esprime un piano per quel momento."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "Che cosa farai domani?",
+      "accepted": [
+        "What are you going to do tomorrow?",
+        "What are you gonna do tomorrow?",
+        "What're you going to do tomorrow?",
+        "What're you gonna do tomorrow?",
+        "Tomorrow, what are you going to do?",
+        "Tomorrow, what are you gonna do?",
+        "Tomorrow, what're you going to do?",
+        "Tomorrow, what're you gonna do?",
+        "What are you doing tomorrow?",
+        "What're you doing tomorrow?",
+        "What will you do tomorrow?",
+        "Tomorrow, what will you do?",
+        "Tomorrow, what are you doing?",
+        "Tomorrow, what're you doing?"
+      ],
+      "hint": "Chiedi del piano di qualcuno. Ricorda cosa viene prima di “you”.",
+      "explain": "“What are you going to do” chiede il piano, e “tomorrow” dice quando."
+    },
+    {
+      "id": "s12",
+      "type": "speak",
+      "target": "My weekend was fun. I'm going to travel next week.",
+      "pt": "Il mio fine settimana è stato divertente. Viaggerò la settimana prossima.",
+      "hint": "Fai una pausa tra ciò che è già passato e il piano.",
+      "explain": "Con due frasi, racconti com'è andata e cosa viene dopo."
+    }
+  ]
+}

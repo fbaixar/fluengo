@@ -1,0 +1,469 @@
+{
+  "id": "en-it-b2-u08-l04",
+  "unitId": "en-it-b2-u08",
+  "order": 4,
+  "title": "Missione: l'app del quartiere",
+  "goal": "Mediare un dibattito su un'app del quartiere, valutando rischi e benefici.",
+  "minutes": 8,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "en-it-b2u08-personal-data",
+      "target": "personal data",
+      "pt": "dati personali",
+      "example": "The form asks for personal data like my name and address.",
+      "examplePt": "Il modulo chiede dati personali come il mio nome e indirizzo."
+    },
+    {
+      "id": "en-it-b2u08-consent",
+      "target": "consent",
+      "pt": "consenso",
+      "example": "The company cannot sell your data without your consent.",
+      "examplePt": "L'azienda non può vendere i tuoi dati senza il tuo consenso."
+    },
+    {
+      "id": "en-it-b2u08-tracking",
+      "target": "tracking",
+      "pt": "tracciamento",
+      "example": "The app uses tracking to follow the bus in real time.",
+      "examplePt": "L'app usa il tracciamento per seguire l'autobus in tempo reale."
+    },
+    {
+      "id": "en-it-b2u08-leak",
+      "target": "leak",
+      "pt": "fuga di dati",
+      "example": "After the data leak, the company sent an email to all users.",
+      "examplePt": "Dopo la fuga di dati, l'azienda ha inviato un'e-mail a tutti gli utenti."
+    },
+    {
+      "id": "en-it-b2u08-suspicious",
+      "target": "suspicious",
+      "pt": "sospetto, sospetta",
+      "example": "I got a suspicious email asking for my password.",
+      "examplePt": "Ho ricevuto una e-mail sospetta che mi chiedeva la password."
+    },
+    {
+      "id": "en-it-b2u08-access",
+      "target": "access",
+      "pt": "accesso",
+      "example": "Only employees have access to that information.",
+      "examplePt": "Solo i dipendenti hanno accesso a questa informazione."
+    },
+    {
+      "id": "en-it-b2u08-trade-off",
+      "target": "trade-off",
+      "pt": "compromesso, scelta tra vantaggi e svantaggi",
+      "example": "There is a trade-off: you get a free app, but you share your data.",
+      "examplePt": "C'è un compromesso: ottieni un'app gratuita, ma condividi i tuoi dati."
+    },
+    {
+      "id": "en-it-b2u08-transparent",
+      "target": "transparent",
+      "pt": "trasparente",
+      "example": "The company must be transparent about how it uses your data.",
+      "examplePt": "L'azienda deve essere trasparente su come usa i tuoi dati."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Vera",
+          "target": "Thank you for coming to the public hearing about the new neighborhood app.",
+          "pt": "Grazie per essere venuti all'audizione pubblica sulla nuova app del quartiere."
+        },
+        {
+          "speaker": "Nádia",
+          "target": "I use the app every day, even though I worry about how it uses my personal data.",
+          "pt": "Uso l'app tutti i giorni, anche se mi preoccupa il modo in cui usa i miei dati personali."
+        },
+        {
+          "speaker": "Vera",
+          "target": "What do you see as the main benefit of the app?",
+          "pt": "Quale vedete come il principale beneficio dell'app?"
+        },
+        {
+          "speaker": "César",
+          "target": "For my shop, the benefit is clear: the app helps customers find us and pay bills quickly.",
+          "pt": "Per il mio negozio, il beneficio è chiaro: l'app aiuta i clienti a trovarci e a pagare le bollette rapidamente."
+        },
+        {
+          "speaker": "Nádia",
+          "target": "True, but the app must be tracking our location even when we are at home.",
+          "pt": "È vero, ma l'app deve stare tracciando la nostra posizione anche quando siamo a casa."
+        },
+        {
+          "speaker": "Vera",
+          "target": "César, what do you think about the tracking?",
+          "pt": "César, cosa pensi del tracciamento?"
+        },
+        {
+          "speaker": "César",
+          "target": "I did not know about the tracking. If there is a risk of a leak, the company must be transparent.",
+          "pt": "Non sapevo del tracciamento. Se c'è il rischio di una fuga di dati, l'azienda deve essere trasparente."
+        },
+        {
+          "speaker": "Nádia",
+          "target": "I agree. Every user should be able to opt out of tracking, despite the benefits.",
+          "pt": "Sono d'accordo. Ogni utente dovrebbe poter rifiutare il tracciamento, nonostante i benefici."
+        },
+        {
+          "speaker": "Vera",
+          "target": "I wish the company would show a clear consent screen before the next update.",
+          "pt": "Vorrei che l'azienda mostrasse una schermata di consenso chiara prima del prossimo aggiornamento."
+        },
+        {
+          "speaker": "César",
+          "target": "Good idea. I will ask the company to take our proposal into account before the next update.",
+          "pt": "Buona idea. Chiederò all'azienda di tenere conto della nostra proposta prima del prossimo aggiornamento."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "At the public hearing, Nádia said she uses the neighborhood app every day, even though she worries about how the app uses her personal data. César, a shop owner, sees a clear benefit for his customers. Nádia believes the app must be tracking users even at home, and César agrees that the company must be transparent about any risk of a leak.",
+      "prompt": "Qual è la principale preoccupazione di Nádia riguardo all'app?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Che l'app tracci gli utenti anche a casa e usi i dati personali."
+        },
+        {
+          "id": "b",
+          "text": "Che l'app smetta di mostrare la posizione degli autobus ai residenti."
+        },
+        {
+          "id": "c",
+          "text": "Che i clienti del negozio di César non riescano a pagare le bollette tramite l'app."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ascolta cosa dice Nádia sui dati personali e sul tracciamento.",
+      "explain": "“She worries about how the app uses her personal data” e “the app must be tracking users even at home” mostrano la sua preoccupazione."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Cosa propone César alla fine dell'audizione?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Chiedere che l'app venga sospesa immediatamente in città."
+        },
+        {
+          "id": "b",
+          "text": "Chiedere che l'azienda tenga conto della proposta dei residenti prima del prossimo aggiornamento."
+        },
+        {
+          "id": "c",
+          "text": "Smettere di usare l'app per pubblicizzare il proprio negozio."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Rileggi l'ultimo intervento di César.",
+      "explain": "“I will ask the company to take our proposal into account before the next update” è la sua proposta."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Nádia crede che il tracciamento continui. Completa: “The app ___ be tracking us even when we are at home.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "must have"
+        },
+        {
+          "id": "b",
+          "text": "can't"
+        },
+        {
+          "id": "c",
+          "text": "must"
+        }
+      ],
+      "answerId": "c",
+      "hint": "La frase esprime una deduzione su ciò che sta accadendo ora.",
+      "explain": "“Must be tracking” è la deduzione sul momento attuale; “must have” richiederebbe un participio e “can't” contraddirebbe la preoccupazione di Nádia."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Uso l'app tutti i giorni, anche se mi preoccupo per i miei dati personali.",
+      "tokens": [
+        "app",
+        "my",
+        "every",
+        "though",
+        "worry",
+        "i",
+        "personal",
+        "the",
+        "even",
+        "about",
+        "i",
+        "data",
+        "use",
+        "day"
+      ],
+      "answers": [
+        [
+          "i",
+          "use",
+          "the",
+          "app",
+          "every",
+          "day",
+          "even",
+          "though",
+          "i",
+          "worry",
+          "about",
+          "my",
+          "personal",
+          "data"
+        ],
+        [
+          "even",
+          "though",
+          "i",
+          "worry",
+          "about",
+          "my",
+          "personal",
+          "data",
+          "i",
+          "use",
+          "the",
+          "app",
+          "every",
+          "day"
+        ],
+        [
+          "every",
+          "day",
+          "i",
+          "use",
+          "the",
+          "app",
+          "even",
+          "though",
+          "i",
+          "worry",
+          "about",
+          "my",
+          "personal",
+          "data"
+        ],
+        [
+          "even",
+          "though",
+          "i",
+          "worry",
+          "about",
+          "my",
+          "personal",
+          "data",
+          "every",
+          "day",
+          "i",
+          "use",
+          "the",
+          "app"
+        ]
+      ],
+      "hint": "La concessiva con “even though” può venire prima o dopo l'idea principale.",
+      "explain": "L'ordine è “I use the app every day, even though I worry about my personal data”; la concessiva può anche aprire la frase."
+    },
+    {
+      "id": "s06",
+      "type": "type",
+      "pt": "L'app deve stare tracciando i nostri dati, anche a casa. Rifiuterò il tracciamento se l'azienda non sarà trasparente.",
+      "accepted": [
+        "The app must be tracking our data, even at home. I will opt out of tracking if the company is not transparent.",
+        "The app must be tracking our data, even at home. I'll opt out of tracking if the company is not transparent.",
+        "The app must be tracking our data, even at home. I am going to opt out of tracking if the company is not transparent.",
+        "The app must be tracking our data, even at home. I'm going to opt out of tracking if the company is not transparent.",
+        "The app must be tracking our data, even at home. I will opt out of tracking if the company isn't transparent.",
+        "The app must be tracking our data, even at home. I'll opt out of tracking if the company isn't transparent.",
+        "The app must be tracking our data, even at home. I am going to opt out of tracking if the company isn't transparent.",
+        "The app must be tracking our data, even at home. I'm going to opt out of tracking if the company isn't transparent.",
+        "The app must be tracking our data even when we are at home. I will opt out of tracking if the company is not transparent.",
+        "The app must be tracking our data even when we are at home. I'll opt out of tracking if the company is not transparent.",
+        "The app must be tracking our data even when we are at home. I am going to opt out of tracking if the company is not transparent.",
+        "The app must be tracking our data even when we are at home. I'm going to opt out of tracking if the company is not transparent.",
+        "The app must be tracking our data even when we are at home. I will opt out of tracking if the company isn't transparent.",
+        "The app must be tracking our data even when we are at home. I'll opt out of tracking if the company isn't transparent.",
+        "The app must be tracking our data even when we are at home. I am going to opt out of tracking if the company isn't transparent.",
+        "The app must be tracking our data even when we are at home. I'm going to opt out of tracking if the company isn't transparent."
+      ],
+      "hint": "La prima frase è una deduzione sul presente; nella seconda, usa il futuro e la condizione con “if”.",
+      "explain": "“Must be tracking” è la deduzione in corso; “will opt out... if the company is not transparent” mostra il piano e la condizione."
+    },
+    {
+      "id": "s07",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "tracking",
+          "pt": "tracciamento"
+        },
+        {
+          "target": "leak",
+          "pt": "fuga di dati"
+        },
+        {
+          "target": "suspicious",
+          "pt": "sospetto, sospetta"
+        },
+        {
+          "target": "trade-off",
+          "pt": "compromesso, scelta tra vantaggi e svantaggi"
+        },
+        {
+          "target": "opt out",
+          "pt": "rifiutare di partecipare, annullare l'iscrizione"
+        }
+      ],
+      "hint": "Collega ogni termine di tecnologia e privacy al significato in italiano.",
+      "explain": "Questi termini compaiono nelle tre lezioni precedenti e aiutano a valutare rischi e benefici."
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "Per chiedere che l'azienda spieghi come usa i dati, completa: “The company must be ___ about how it uses our data.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "transparent"
+        },
+        {
+          "id": "b",
+          "text": "suspicious"
+        },
+        {
+          "id": "c",
+          "text": "convenient"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Vuoi chiedere chiarezza sull'uso dei dati.",
+      "explain": "“Transparent” significa trasparente, chiaro; “suspicious” significa sospetto e “convenient” significa pratico."
+    },
+    {
+      "id": "s09",
+      "type": "type",
+      "pt": "L'azienda deve aver raccolto i nostri dati senza consenso. Cancellerò il mio account se ci sarà una fuga di dati.",
+      "accepted": [
+        "The company must have collected our data without consent. I will delete my account if there is a leak.",
+        "The company must have collected our data without consent. I will delete my account if there's a leak.",
+        "The company must have collected our data without consent. I will delete my account if a leak happens.",
+        "The company must have collected our data without consent. I'll delete my account if there is a leak.",
+        "The company must have collected our data without consent. I'll delete my account if there's a leak.",
+        "The company must have collected our data without consent. I'll delete my account if a leak happens.",
+        "The company must have collected our data without consent. I am going to delete my account if there is a leak.",
+        "The company must have collected our data without consent. I am going to delete my account if there's a leak.",
+        "The company must have collected our data without consent. I am going to delete my account if a leak happens.",
+        "The company must have collected our data without consent. I'm going to delete my account if there is a leak.",
+        "The company must have collected our data without consent. I'm going to delete my account if there's a leak.",
+        "The company must have collected our data without consent. I'm going to delete my account if a leak happens.",
+        "The company must have collected our data without our consent. I will delete my account if there is a leak.",
+        "The company must have collected our data without our consent. I will delete my account if there's a leak.",
+        "The company must have collected our data without our consent. I will delete my account if a leak happens.",
+        "The company must have collected our data without our consent. I'll delete my account if there is a leak.",
+        "The company must have collected our data without our consent. I'll delete my account if there's a leak.",
+        "The company must have collected our data without our consent. I'll delete my account if a leak happens.",
+        "The company must have collected our data without our consent. I am going to delete my account if there is a leak.",
+        "The company must have collected our data without our consent. I am going to delete my account if there's a leak.",
+        "The company must have collected our data without our consent. I am going to delete my account if a leak happens.",
+        "The company must have collected our data without our consent. I'm going to delete my account if there is a leak.",
+        "The company must have collected our data without our consent. I'm going to delete my account if there's a leak.",
+        "The company must have collected our data without our consent. I'm going to delete my account if a leak happens."
+      ],
+      "hint": "La prima frase deduce qualcosa dal passato; la seconda parla di un piano con una condizione.",
+      "explain": "“Must have collected” è una deduzione sul passato; “will delete... if there is a leak” collega il piano alla condizione."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "L'azienda deve essere trasparente se vuole che gli utenti si fidino di lei.",
+      "tokens": [
+        "transparent",
+        "it",
+        "company",
+        "to",
+        "if",
+        "the",
+        "trust",
+        "must",
+        "wants",
+        "it",
+        "users",
+        "be"
+      ],
+      "answers": [
+        [
+          "the",
+          "company",
+          "must",
+          "be",
+          "transparent",
+          "if",
+          "it",
+          "wants",
+          "users",
+          "to",
+          "trust",
+          "it"
+        ],
+        [
+          "if",
+          "it",
+          "wants",
+          "users",
+          "to",
+          "trust",
+          "it",
+          "the",
+          "company",
+          "must",
+          "be",
+          "transparent"
+        ],
+        [
+          "if",
+          "the",
+          "company",
+          "wants",
+          "users",
+          "to",
+          "trust",
+          "it",
+          "it",
+          "must",
+          "be",
+          "transparent"
+        ]
+      ],
+      "hint": "La condizione con “if” può venire prima o dopo l'idea principale.",
+      "explain": "L'ordine è “The company must be transparent if it wants users to trust it”; la condizione può anche aprire la frase."
+    },
+    {
+      "id": "s11",
+      "type": "speak",
+      "target": "Even though the neighborhood app is convenient, it must be tracking our location, and the company must have collected our personal data. I will opt out of tracking and delete my account if the company is not transparent about the leak.",
+      "pt": "Anche se l'app del quartiere è pratica, deve stare tracciando la nostra posizione, e l'azienda deve aver raccolto i nostri dati personali. Rifiuterò il tracciamento e cancellerò il mio account se l'azienda non sarà trasparente sulla fuga di dati.",
+      "hint": "Riassumi la posizione dei residenti con una deduzione, una concessiva e una condizione.",
+      "explain": "Riunisci “even though”, “must be tracking”, “must have collected” e “if” per valutare rischi e benefici."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Suoni della privacy",
+      "body": "In “tracking”, l'accento cade su “TRA”: TRA-king. In “consent”, l'accento cade su “SENT”: con-SENT. In “leak”, “ea” suona come in “see”: LIIK. In “update” (sostantivo), l'accento cade su “UP”: UP-deit."
+    }
+  ]
+}

@@ -1,0 +1,235 @@
+{
+  "id": "pt-it-a1-u03-l03",
+  "unitId": "pt-it-a1-u03",
+  "order": 3,
+  "title": "Studi e corsi",
+  "goal": "Parla dei tuoi studi, dei tuoi corsi e delle loro date.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-it-v151",
+      "target": "A aula",
+      "pt": "La lezione",
+      "example": "A aula é às nove na faculdade.",
+      "examplePt": "La lezione è alle nove all'università."
+    },
+    {
+      "id": "pt-it-v152",
+      "target": "A prova",
+      "pt": "L'esame",
+      "example": "A prova é na sexta-feira.",
+      "examplePt": "L'esame è venerdì."
+    },
+    {
+      "id": "pt-it-v153",
+      "target": "O trabalho em grupo",
+      "pt": "Il lavoro di gruppo",
+      "example": "O trabalho em grupo é para segunda-feira.",
+      "examplePt": "Il lavoro di gruppo è per lunedì."
+    },
+    {
+      "id": "pt-it-v154",
+      "target": "O prazo",
+      "pt": "La scadenza",
+      "example": "O prazo é na sexta-feira.",
+      "examplePt": "La scadenza è venerdì."
+    },
+    {
+      "id": "pt-it-v155",
+      "target": "A bolsa de estudos",
+      "pt": "La borsa di studio",
+      "example": "Tenho bolsa de estudos na faculdade.",
+      "examplePt": "Ho una borsa di studio all'università."
+    },
+    {
+      "id": "pt-it-v156",
+      "target": "O curso",
+      "pt": "Il corso",
+      "example": "O curso é na faculdade.",
+      "examplePt": "Il corso è all'università."
+    },
+    {
+      "id": "pt-it-v157",
+      "target": "As tarefas",
+      "pt": "I compiti",
+      "example": "As tarefas são para hoje.",
+      "examplePt": "I compiti sono per oggi."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "A aula",
+      "pt": "La lezione"
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "A prova",
+      "pt": "L'esame"
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "O trabalho em grupo",
+      "pt": "Il lavoro di gruppo"
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "All'università, quale parola significa «esame»?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A aula"
+        },
+        {
+          "id": "b",
+          "text": "A prova"
+        },
+        {
+          "id": "c",
+          "text": "O prazo"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Osserva la parola che indica una valutazione, non una lezione né una data.",
+      "explain": "«A prova» è l'esame; «a aula» è la lezione; «o prazo» è la scadenza."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "O prazo",
+      "pt": "La scadenza"
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "A bolsa de estudos",
+      "pt": "La borsa di studio"
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "falso-cognato",
+      "title": "«Aula», «prova» e «prazo»",
+      "body": "In portoghese, «aula» è la lezione; l'aula è «a sala de aula». «Prova» è prova o esame. «Prazo» è termine o scadenza. «Bolsa de estudos» è borsa di studio."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "O curso",
+      "pt": "Il corso"
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "As tarefas",
+      "pt": "I compiti"
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "La «l» di «bolsa» e la «z» di «prazo»",
+      "body": "In «bolsa», la l davanti a consonante suona come una u morbida: «bousa». In «prazo», la z si pronuncia come la s sonora dell'italiano, con la voce accesa, come un ronzio d'ape (zzz). La o finale di «prazo» suona come u."
+    },
+    {
+      "id": "s11",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Mateo",
+          "target": "Oi, Lívia! O trabalho em grupo é para hoje?",
+          "pt": "Ciao, Lívia! Il lavoro di gruppo è per oggi?"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Não, o prazo é na sexta-feira.",
+          "pt": "No, la scadenza è venerdì."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "E a prova?",
+          "pt": "E l'esame?"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "A prova é na sexta-feira também.",
+          "pt": "Anche l'esame è venerdì."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "As tarefas são para hoje?",
+          "pt": "I compiti sono per oggi?"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "São. A aula é às nove?",
+          "pt": "Sì. La lezione è alle nove?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "É. Tenho bolsa de estudos e gosto do curso.",
+          "pt": "Sì. Ho una borsa di studio e mi piace il corso."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "type": "listen",
+      "target": "O prazo é na sexta-feira.",
+      "prompt": "Quando è la scadenza?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lunedì"
+        },
+        {
+          "id": "b",
+          "text": "Mercoledì"
+        },
+        {
+          "id": "c",
+          "text": "Venerdì"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Ascolta il giorno che segue «na».",
+      "explain": "«Sexta-feira» è venerdì; «prazo» è termine o scadenza."
+    },
+    {
+      "id": "s13",
+      "type": "order",
+      "pt": "I compiti sono per oggi.",
+      "tokens": [
+        "para",
+        "são",
+        "As",
+        "hoje",
+        "tarefas"
+      ],
+      "answers": [
+        [
+          "As",
+          "tarefas",
+          "são",
+          "para",
+          "hoje"
+        ]
+      ],
+      "hint": "Inizia da ciò che bisogna fare e finisci con il tempo.",
+      "explain": "«São para hoje» vuol dire sono per oggi."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "A aula é às nove. O prazo é na sexta-feira.",
+      "pt": "La lezione è alle nove. La scadenza è venerdì.",
+      "hint": "Fai in modo che la z di «prazo» si pronunci con la voce accesa e pronuncia la o finale di «prazo» come u.",
+      "explain": "In «prazo», la z si pronuncia come la s sonora dell'italiano (zzz); la o finale di «prazo» suona come u; «a aula» è la lezione."
+    }
+  ]
+}

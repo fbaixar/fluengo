@@ -1,0 +1,282 @@
+{
+  "id": "en-it-a2-u03-l02",
+  "unitId": "en-it-a2-u03",
+  "order": 2,
+  "title": "Qual è l'alternativa?",
+  "goal": "Leggere un dialogo e chiedere alternative con cortesia.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-it-alternative",
+      "target": "alternative",
+      "pt": "alternativa",
+      "example": "Is there an alternative flight?",
+      "examplePt": "C'è qualche volo alternativo?"
+    },
+    {
+      "id": "en-it-is-there-any-way",
+      "target": "is there any way…?",
+      "pt": "c'è un modo per…?",
+      "example": "Is there any way to catch the next flight?",
+      "examplePt": "C'è un modo per prendere il prossimo volo?"
+    },
+    {
+      "id": "en-it-could-you-put-me-on",
+      "target": "could you put me on…?",
+      "pt": "potrebbe mettermi su…?",
+      "example": "Could you put me on the next flight?",
+      "examplePt": "Potrebbe mettermi sul prossimo volo?"
+    },
+    {
+      "id": "en-it-train",
+      "target": "train",
+      "pt": "treno",
+      "example": "Is there a train at eight?",
+      "examplePt": "C'è un treno alle otto?"
+    },
+    {
+      "id": "en-it-ticket",
+      "target": "ticket",
+      "pt": "biglietto, biglietto aereo",
+      "example": "Here is my ticket.",
+      "examplePt": "Ecco il mio biglietto."
+    },
+    {
+      "id": "en-it-waiting-list",
+      "target": "waiting list",
+      "pt": "lista d'attesa",
+      "example": "Can you put me on the waiting list?",
+      "examplePt": "Può mettermi in lista d'attesa?"
+    },
+    {
+      "id": "en-it-refund",
+      "target": "refund",
+      "pt": "rimborso",
+      "example": "Can I get a refund?",
+      "examplePt": "Posso ricevere un rimborso?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Is there any way to catch the next flight?",
+      "pt": "C'è un modo per prendere il prossimo volo?",
+      "note": "“Is there any way to…” chiede se esiste qualche soluzione."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Could you put me on the next flight?",
+      "pt": "Potrebbe mettermi sul prossimo volo?",
+      "note": "“Put me on” significa mettermi su un volo, un autobus o in una lista."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "Is there a train at eight?",
+      "pt": "C'è un treno alle otto?",
+      "note": "“Train” è treno. Usa “at” per l'ora."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "Can you put me on the waiting list?",
+      "pt": "Può mettermi in lista d'attesa?",
+      "note": "“Waiting list” è lista d'attesa per un posto."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Do I need a new ticket? Can I get a refund?",
+      "pt": "Ho bisogno di un nuovo biglietto? Posso ricevere un rimborso?",
+      "note": "“Ticket” è biglietto o biglietto aereo; “refund” è rimborso."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Could you e Do I need",
+      "body": "Usa “Could you put me on the next flight?” per chiedere con cortesia. Per chiedere se serve qualcosa, usa “Do I need…?”: “Do I need a new ticket?”. La risposta breve può essere “Yes, you do” o “No, you don't”."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Ticket e refund",
+      "body": "In “ticket”, l'accento cade sulla prima sillaba: TI-ket. In “refund”, l'accento cade anche all'inizio: RI-fand. In “train”, “ai” ha il suono di “ei”, come in “wait”."
+    },
+    {
+      "id": "s08",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Atendente",
+          "target": "I'm sorry. The next flight is at four thirty, but I can't put you on it.",
+          "pt": "Mi dispiace. Il prossimo volo è alle quattro e mezza, ma non posso metterla su quel volo."
+        },
+        {
+          "speaker": "Vera",
+          "target": "Is there any alternative?",
+          "pt": "C'è qualche alternativa?"
+        },
+        {
+          "speaker": "Atendente",
+          "target": "Yes. There is a train at five.",
+          "pt": "Sì. C'è un treno alle cinque."
+        },
+        {
+          "speaker": "Vera",
+          "target": "Can you put me on the waiting list for the next flight?",
+          "pt": "Può mettermi in lista d'attesa per il prossimo volo?"
+        },
+        {
+          "speaker": "Atendente",
+          "target": "Sure. Do you want a refund or a new ticket?",
+          "pt": "Certo. Vuole un rimborso o un biglietto nuovo?"
+        },
+        {
+          "speaker": "Vera",
+          "target": "A new ticket, please. Here is my boarding pass.",
+          "pt": "Un biglietto nuovo, per favore. Ecco la mia carta d'imbarco."
+        },
+        {
+          "speaker": "Atendente",
+          "target": "OK. Here is your new ticket.",
+          "pt": "Va bene. Ecco il suo nuovo biglietto."
+        },
+        {
+          "speaker": "Vera",
+          "target": "Thank you.",
+          "pt": "Grazie."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "I'm sorry, but I can't put you on the next flight. Can I put you on the waiting list for the flight at five?",
+      "prompt": "Quale alternativa offre l'addetto?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Metterla in lista d'attesa per il volo delle cinque."
+        },
+        {
+          "id": "b",
+          "text": "Dare un rimborso e cancellare il viaggio."
+        },
+        {
+          "id": "c",
+          "text": "Metterla sul volo delle quattro e mezza."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ascolta cosa chiede l'addetto dopo “waiting list”.",
+      "explain": "“Waiting list for the flight at five” è la lista d'attesa per il volo delle cinque."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Preferisci chiedere una soluzione con cortesia. Quale domanda è la più adatta?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Put me on the next flight."
+        },
+        {
+          "id": "b",
+          "text": "Could you put me on the next flight?"
+        },
+        {
+          "id": "c",
+          "text": "You put me on the next flight?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Inizia con “could you” per risultare cortese.",
+      "explain": "“Could you put me on the next flight?” è una richiesta cortese."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "Completa: “Is there any way ___ catch the train?”",
+      "options": [
+        {
+          "id": "a",
+          "text": "for"
+        },
+        {
+          "id": "b",
+          "text": "at"
+        },
+        {
+          "id": "c",
+          "text": "to"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Dopo “way” usa “to” + verbo.",
+      "explain": "“Is there any way to catch…” chiede se c'è un modo per prendere il treno."
+    },
+    {
+      "id": "s12",
+      "type": "order",
+      "pt": "Potrebbe mettermi in lista d'attesa?",
+      "tokens": [
+        "me",
+        "waiting",
+        "you",
+        "on",
+        "could",
+        "the",
+        "put",
+        "list"
+      ],
+      "answers": [
+        [
+          "could",
+          "you",
+          "put",
+          "me",
+          "on",
+          "the",
+          "waiting",
+          "list"
+        ]
+      ],
+      "hint": "Inizia con “could you put me on”.",
+      "explain": "L'ordine è “Could you put me on the waiting list?”."
+    },
+    {
+      "id": "s13",
+      "type": "type",
+      "pt": "C'è un modo per prendere il prossimo volo?",
+      "accepted": [
+        "Is there any way to catch the next flight?",
+        "Is there any way I can catch the next flight?",
+        "Is there a way to catch the next flight?",
+        "Is there a way I can catch the next flight?",
+        "Is there any way to take the next flight?",
+        "Is there any way I can take the next flight?",
+        "Is there a way to take the next flight?",
+        "Is there a way I can take the next flight?",
+        "Is there any way for me to catch the next flight?",
+        "Is there a way for me to catch the next flight?",
+        "Is there any way for me to take the next flight?",
+        "Is there a way for me to take the next flight?"
+      ],
+      "hint": "Usa “is there any way to” + verbo.",
+      "explain": "“Is there any way to catch the next flight?” chiede se c'è una soluzione."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Could you put me on the waiting list? Is there any way to catch the next flight?",
+      "pt": "Potrebbe mettermi in lista d'attesa? C'è un modo per prendere il prossimo volo?",
+      "hint": "Chiedi con “could you” e poi chiedi informazioni sull'alternativa con “is there any way”.",
+      "explain": "Chiedi di entrare in lista e domandi se è ancora possibile prendere il volo."
+    }
+  ]
+}

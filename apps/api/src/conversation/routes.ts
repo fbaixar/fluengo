@@ -119,6 +119,7 @@ export function conversationRoutes(
     checkExpectedUser(request, user.id);
     const body: ConversationRequest = parseBody(schema, request.body);
     if (
+      (process.env.FLUENGO_ITALIAN_UI !== '1' && body.course.endsWith('-it')) ||
       (process.env.FLUENGO_ENGLISH !== '1' &&
         (body.course === 'es-en' || body.course === 'pt-en')) ||
       (process.env.FLUENGO_ITALIAN !== '1' &&

@@ -1,0 +1,268 @@
+{
+  "id": "en-it-pre-a1-u02-l04",
+  "unitId": "en-it-pre-a1-u02",
+  "order": 4,
+  "title": "Ripasso: il nuovo collega",
+  "goal": "Dire chi sei a qualcuno che hai appena conosciuto.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-it-where-are-you-from",
+      "target": "where are you from?",
+      "pt": "di dove sei?",
+      "example": "Hi! Where are you from?",
+      "examplePt": "Ciao! Di dove sei?"
+    },
+    {
+      "id": "en-it-i-live-in",
+      "target": "I live in",
+      "pt": "io abito a",
+      "example": "I live in Santos.",
+      "examplePt": "Io abito a Santos."
+    },
+    {
+      "id": "en-it-what-do-you-do",
+      "target": "what do you do?",
+      "pt": "che cosa fai? (professione)",
+      "example": "And you? What do you do?",
+      "examplePt": "E tu? Che cosa fai?"
+    },
+    {
+      "id": "en-it-at-home",
+      "target": "at home",
+      "pt": "a casa",
+      "example": "I work at home.",
+      "examplePt": "Io lavoro a casa."
+    },
+    {
+      "id": "en-it-engineer",
+      "target": "an engineer",
+      "pt": "ingegnere, ingegnera",
+      "example": "I'm an engineer.",
+      "examplePt": "Sono ingegnera."
+    },
+    {
+      "id": "en-it-new",
+      "target": "new",
+      "pt": "nuovo, nuova",
+      "example": "I'm new here.",
+      "examplePt": "Sono nuovo qui."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Sofia",
+          "target": "Hi! Are you new here?",
+          "pt": "Ciao! Sei nuovo qui?"
+        },
+        {
+          "speaker": "Andre",
+          "target": "Yes, I am. My name is Andre.",
+          "pt": "Sì, lo sono. Mi chiamo Andre."
+        },
+        {
+          "speaker": "Sofia",
+          "target": "Nice to meet you. Where are you from?",
+          "pt": "Piacere di conoscerti. Di dove sei?"
+        },
+        {
+          "speaker": "Andre",
+          "target": "I'm from Brazil. I live in Canada.",
+          "pt": "Sono del Brasile. Abito in Canada."
+        },
+        {
+          "speaker": "Sofia",
+          "target": "What do you do?",
+          "pt": "Che cosa fai?"
+        },
+        {
+          "speaker": "Andre",
+          "target": "I'm a teacher. I work at home.",
+          "pt": "Sono professore. Lavoro a casa."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "choose",
+      "prompt": "Vuoi sapere la professione di qualcuno. Che cosa chiedi?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Where are you from?"
+        },
+        {
+          "id": "b",
+          "text": "What do you do?"
+        },
+        {
+          "id": "c",
+          "text": "How are you?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Pensa alla domanda che faresti prima di sentire “I'm a teacher”.",
+      "explain": "“What do you do?” chiede che lavoro fa la persona."
+    },
+    {
+      "id": "s03",
+      "type": "listen",
+      "target": "I work at home.",
+      "prompt": "Che cosa hai sentito?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Io abito qui."
+        },
+        {
+          "id": "b",
+          "text": "Io lavoro qui."
+        },
+        {
+          "id": "c",
+          "text": "Io lavoro a casa."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Fai attenzione al verbo e anche alla fine della frase.",
+      "explain": "“Work” significa lavorare e “at home” significa a casa."
+    },
+    {
+      "id": "s04",
+      "type": "order",
+      "pt": "Sei nuovo qui?",
+      "tokens": [
+        "new",
+        "you",
+        "here",
+        "are"
+      ],
+      "answers": [
+        [
+          "are",
+          "you",
+          "new",
+          "here"
+        ]
+      ],
+      "hint": "Pensa a che cosa cambia nell'ordine quando la frase diventa una domanda.",
+      "explain": "L'ordine è “are you”, poi “new” e infine “here”."
+    },
+    {
+      "id": "s05",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "a nurse",
+          "pt": "infermiera"
+        },
+        {
+          "target": "a driver",
+          "pt": "autista"
+        },
+        {
+          "target": "a student",
+          "pt": "studente"
+        },
+        {
+          "target": "an engineer",
+          "pt": "ingegnera"
+        },
+        {
+          "target": "a teacher",
+          "pt": "professoressa"
+        }
+      ],
+      "hint": "Comincia dalla professione che usa “an”.",
+      "explain": "Tutte hanno davanti “a” o “an”; solo “engineer” inizia con un suono vocalico."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "From o in?",
+      "body": "“I'm from Brazil” dice di dove sei. “I live in Canada” dice dove abiti."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Io sono del Brasile.",
+      "accepted": [
+        "I'm from Brazil.",
+        "I am from Brazil.",
+        "I come from Brazil."
+      ],
+      "hint": "La frase parla di origine, non di residenza.",
+      "explain": "L'origine si dice con “I'm from” seguito dal paese."
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "Ti chiedono “Are you from Canada?”. Tu sei del Brasile. Che cosa rispondi?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No, I'm not. I'm from Brazil."
+        },
+        {
+          "id": "b",
+          "text": "Yes, I am. I'm from Brazil."
+        },
+        {
+          "id": "c",
+          "text": "No, I'm not. I'm from Canada."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Prima decidi tra sì e no; poi controlla il paese.",
+      "explain": "Non sei del Canada, quindi neghi e dici di dove sei."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Are you an engineer?",
+      "prompt": "Che cosa ti hanno chiesto?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sei studente?"
+        },
+        {
+          "id": "b",
+          "text": "Sei ingegnere?"
+        },
+        {
+          "id": "c",
+          "text": "Sei professore?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Ascolta la parola che viene alla fine della domanda.",
+      "explain": "“Engineer” significa ingegnere ed è la professione che richiede “an”."
+    },
+    {
+      "id": "s10",
+      "type": "type",
+      "pt": "Sono infermiera.",
+      "accepted": [
+        "I'm a nurse.",
+        "I am a nurse."
+      ],
+      "hint": "Ti servono il soggetto con il verbo, l'articolo e la professione.",
+      "explain": "In inglese la professione vuole l'articolo: “a nurse”."
+    },
+    {
+      "id": "s11",
+      "type": "speak",
+      "target": "I'm from Brazil, and I live here.",
+      "pt": "Sono del Brasile e abito qui.",
+      "hint": "Curva la lingua sulla r di “from” e di “Brazil”.",
+      "explain": "“And” unisce le due informazioni in una sola frase."
+    }
+  ]
+}

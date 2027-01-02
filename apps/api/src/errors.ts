@@ -123,6 +123,32 @@ export const errorsEn = {
   UNAVAILABLE: "Flui can't chat right now. Try again in a little while.",
   INTERNAL_ERROR: 'Something went wrong on our end. Try again.',
 } as const satisfies Record<keyof typeof errors, string>;
+export const errorsIt = {
+  ACCOUNT_CHANGED: 'L’account in questo browser è cambiato.',
+  VALIDATION_FAILED: 'Controlla i dati e riprova.',
+  UNAUTHENTICATED: 'Accedi al tuo account per continuare.',
+  INVALID_CREDENTIALS: 'Email o password errata.',
+  INVALID_CODE: 'Codice non valido o scaduto. Richiedine un altro.',
+  ORIGIN_NOT_ALLOWED: 'Richiesta rifiutata perché proviene da un altro indirizzo.',
+  NOT_FOUND: 'Elemento non trovato.',
+  EVENT_CONFLICT: 'Questo ID è già stato usato per un’altra operazione.',
+  LESSON_CHANGED: 'La lezione è cambiata. Riaprila per continuare.',
+  NOT_FOR_SALE: 'Questo oggetto non è in vendita. Si ottiene studiando.',
+  ALREADY_OWNED: 'Possiedi già questo oggetto.',
+  STAGE_REQUIRED: 'Il tuo Flui deve crescere ancora un po’.',
+  ACHIEVEMENT_REQUIRED: 'Per ottenere questo oggetto devi prima raggiungere un traguardo.',
+  INSUFFICIENT_SEEDS: 'Semi insufficienti. Fai una lezione per guadagnarne altri.',
+  NOT_OWNED: 'Non possiedi ancora questo oggetto.',
+  WRONG_CATEGORY: 'Questo oggetto non è adatto.',
+  NAME_REFUSED: 'Che ne dici di un altro nome per il tuo Flui?',
+  RATE_LIMITED: 'Troppi tentativi. Attendi un momento e riprova.',
+  FORBIDDEN: 'Non hai accesso a questo contenuto.',
+  ACCOUNT_REQUIRED: 'Crea un account gratuito per continuare.',
+  COMMUNITY_REQUIRED: 'Accetta di partecipare alla community per continuare.',
+  POST_REFUSED: 'Non possiamo pubblicare questo testo. Prova a riformularlo.',
+  UNAVAILABLE: 'Flui non può parlare ora. Riprova tra poco.',
+  INTERNAL_ERROR: 'Si è verificato un errore sul nostro server. Riprova.',
+} as const satisfies Record<keyof typeof errors, string>;
 
 /** Mensagem própria de uma recusa: português e espanhol. */
 export type Message = readonly [pt: string, es: string];
@@ -156,9 +182,11 @@ export class HttpError extends Error {
     const spanish = locale === 'es-CO';
     const message = this.reason
       ? nameMessage(this.reason, locale)
-      : locale === 'en-US'
-        ? errorsEn[this.code]
-        : (this.custom?.[spanish ? 1 : 0] ?? errors[this.code][spanish ? 2 : 1]);
+      : locale === 'it-IT'
+        ? errorsIt[this.code]
+        : locale === 'en-US'
+          ? errorsEn[this.code]
+          : (this.custom?.[spanish ? 1 : 0] ?? errors[this.code][spanish ? 2 : 1]);
     return { error: { code: this.code, message, ...(this.fields ? { fields: this.fields } : {}) } };
   }
 }

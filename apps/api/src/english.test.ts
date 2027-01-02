@@ -32,3 +32,20 @@ it('habilita inglês apenas com a chave', async () => {
   });
   vi.unstubAllEnvs();
 });
+
+it('ativa it-IT como idioma do aluno independentemente do curso de italiano', () => {
+  const request = { headers: { 'accept-language': 'it-CH, es;q=0.5' } } as FastifyRequest;
+  const ranges = parseRanges('33554432,33554687,IT');
+  try {
+    vi.stubEnv('FLUENGO_ITALIAN_UI', '0');
+    expect(requestLocale(request)).toBe('es-CO');
+    expect(localeInRanges(ranges, '2.0.0.1')).toBeNull();
+    vi.stubEnv('FLUENGO_ITALIAN_UI', '1');
+    expect(requestLocale(request)).toBe('it-IT');
+    expect(localeInRanges(ranges, '2.0.0.1')).toBe('it-IT');
+    expect(new HttpError('NOT_FOUND').body('it-IT').error.message).toBe('Elemento non trovato.');
+    expect(messagesFor('it-IT').registrationCode('a', '123456').subject).toContain('Il tuo codice');
+  } finally {
+    vi.unstubAllEnvs();
+  }
+});

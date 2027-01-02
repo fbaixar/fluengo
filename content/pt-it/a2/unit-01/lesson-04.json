@@ -1,0 +1,313 @@
+{
+  "id": "pt-it-a2-u01-l04",
+  "unitId": "pt-it-a2-u01",
+  "order": 4,
+  "title": "Missione: cambiare il piano senza perdere il posto",
+  "goal": "Risolvi una chiamata per riprogrammare un appuntamento: spiega il motivo, chiedi la nuova data e conferma luogo e ora.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-it-v301",
+      "target": "Surgiu um imprevisto",
+      "pt": "Si è presentato un imprevisto",
+      "example": "Surgiu um imprevisto no trabalho.",
+      "examplePt": "Si è presentato un imprevisto al lavoro."
+    },
+    {
+      "id": "pt-it-v302",
+      "target": "Passou para as dezessete",
+      "pt": "È stato spostato alle cinque del pomeriggio",
+      "example": "O encontro passou para as dezessete.",
+      "examplePt": "L'incontro è stato spostato alle cinque del pomeriggio."
+    },
+    {
+      "id": "pt-it-v303",
+      "target": "O encontro",
+      "pt": "L'incontro",
+      "example": "O encontro é às dezessete na porta da biblioteca.",
+      "examplePt": "L'incontro è alle cinque del pomeriggio alla porta della biblioteca."
+    },
+    {
+      "id": "pt-it-v310",
+      "target": "Não dá para",
+      "pt": "Non si può",
+      "example": "Hoje não dá para eu chegar às quinze.",
+      "examplePt": "Oggi non posso arrivare alle tre del pomeriggio."
+    },
+    {
+      "id": "pt-it-v314",
+      "target": "Posso remarcar?",
+      "pt": "Posso riprogrammare?",
+      "example": "Posso remarcar o encontro para amanhã?",
+      "examplePt": "Posso riprogrammare l'incontro per domani?"
+    },
+    {
+      "id": "pt-it-v319",
+      "target": "Fica para",
+      "pt": "Si fissa per",
+      "example": "Então fica para quinta, às dezessete.",
+      "examplePt": "Allora si fissa per giovedì alle cinque del pomeriggio."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Vera",
+          "target": "Clínica Vida, bom dia!",
+          "pt": "Clinica Vida, buongiorno!"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Bom dia! Eu tenho uma consulta hoje às dezesseis, mas surgiu um imprevisto no trabalho. Posso remarcar?",
+          "pt": "Buongiorno! Ho una visita oggi alle quattro del pomeriggio, ma c'è stato un imprevisto al lavoro. Posso riprogrammare?"
+        },
+        {
+          "speaker": "Vera",
+          "target": "Claro. Só consigo encaixar você na segunda-feira, às dez.",
+          "pt": "Certo. Posso spostarti solo a lunedì alle dieci."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Segunda às dez está ótimo. Não dá para chegar hoje mesmo, porque a reunião passou para as dezessete.",
+          "pt": "Lunedì alle dieci va benissimo. Non posso arrivare oggi stesso, perché la riunione è stata spostata alle cinque del pomeriggio."
+        },
+        {
+          "speaker": "Vera",
+          "target": "Sem problema. Fica para segunda-feira, às dez, com a Dra. Helena. A clínica fica na Rua das Flores, 220.",
+          "pt": "Nessun problema. Si fissa per lunedì alle dieci, con la dottoressa Helena. La clinica si trova in Rua das Flores, 220."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Perfeito. Fechado para segunda às dez. Obrigado!",
+          "pt": "Perfetto. Pronto per lunedì alle dieci. Grazie!"
+        },
+        {
+          "speaker": "Vera",
+          "target": "De nada! Até segunda.",
+          "pt": "Prego! A lunedì."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Só consigo encaixar você na segunda-feira, às dez.",
+      "prompt": "Quando può ricevere Mateo la clinica?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lunedì alle quattro del pomeriggio."
+        },
+        {
+          "id": "b",
+          "text": "Lunedì alle dieci di mattina."
+        },
+        {
+          "id": "c",
+          "text": "Martedì alle dieci di mattina."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Ascolta il giorno e l'ora che dice Vera dopo «encaixar».",
+      "explain": "«Segunda-feira, às dez» è lunedì alle dieci; in quel contesto, «às dez» senza «da noite» si intende di mattina. Le altre opzioni cambiano l'ora o il giorno."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "Surgiu um imprevisto",
+      "pt": "C'è stato un imprevisto",
+      "note": "Ripasso dell'unità: si usa per spiegare il motivo di un cambio di programmi."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Vera conferma il nuovo orario. Quale risposta di Mateo chiude la chiamata senza cambiare alcun dettaglio?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fechado para segunda às dez, na Clínica Vida."
+        },
+        {
+          "id": "b",
+          "text": "Fechado para sexta às dez, na Clínica Vida."
+        },
+        {
+          "id": "c",
+          "text": "Fechado para segunda às dezessete, na Clínica Vida."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ripassa il giorno e l'ora concordati nella chiamata.",
+      "explain": "«Segunda às dez» conferma il giorno e l'ora nuovi; le altre opzioni cambiano solo un dato di quanto concordato."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Posso remarcar?",
+      "pt": "Posso riprogrammare?",
+      "note": "Ripasso: si usa per chiedere con cortesia il cambio di un appuntamento o di un incontro."
+    },
+    {
+      "id": "s06",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Surgiu um imprevisto",
+          "pt": "C'è stato un imprevisto"
+        },
+        {
+          "target": "Passou para as dezessete",
+          "pt": "È stato spostato alle cinque del pomeriggio"
+        },
+        {
+          "target": "Posso remarcar?",
+          "pt": "Posso riprogrammare?"
+        },
+        {
+          "target": "Não dá para",
+          "pt": "Non si può"
+        },
+        {
+          "target": "Fica para",
+          "pt": "Si fissa per"
+        }
+      ],
+      "hint": "Collega ogni espressione al suo significato in italiano.",
+      "explain": "Ripasso dell'unità: «surgiu um imprevisto» significa che c'è stato un imprevisto e «fica para» indica la nuova data concordata."
+    },
+    {
+      "id": "s07",
+      "type": "order",
+      "pt": "Posso riprogrammare l'incontro per lunedì alle dieci?",
+      "tokens": [
+        "remarcar",
+        "segunda",
+        "Posso",
+        "às",
+        "o",
+        "encontro",
+        "para",
+        "dez"
+      ],
+      "answers": [
+        [
+          "Posso",
+          "remarcar",
+          "o",
+          "encontro",
+          "para",
+          "segunda",
+          "às",
+          "dez"
+        ]
+      ],
+      "hint": "Inizia con la domanda di permesso e termina con l'ora.",
+      "explain": "«Posso remarcar o encontro para segunda às dez?» chiede il cambio di giorno e ora."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "Scrivi in portoghese: «C'è stato un imprevisto e non posso andare venerdì».",
+      "accepted": [
+        "Surgiu um imprevisto e não posso ir na sexta.",
+        "Surgiu um imprevisto e não consigo ir na sexta.",
+        "Surgiu um imprevisto e não posso ir sexta.",
+        "Surgiu um imprevisto e não consigo ir sexta.",
+        "Surgiu um imprevisto e não vou poder ir na sexta.",
+        "Surgiu um imprevisto e não vou poder ir sexta.",
+        "Surgiu um imprevisto e eu não posso ir na sexta.",
+        "Surgiu um imprevisto e eu não consigo ir na sexta.",
+        "Surgiu um imprevisto e não posso ir na sexta-feira.",
+        "Surgiu um imprevisto e não consigo ir na sexta-feira.",
+        "Surgiu um imprevisto e não posso ir sexta-feira.",
+        "Surgiu um imprevisto e não consigo ir sexta-feira.",
+        "Surgiu um imprevisto e não vou poder ir na sexta-feira.",
+        "Surgiu um imprevisto e não vou poder ir sexta-feira.",
+        "Surgiu um imprevisto e eu não posso ir na sexta-feira.",
+        "Surgiu um imprevisto e eu não consigo ir na sexta-feira.",
+        "Surgiu um imprevisto e não dá para ir na sexta.",
+        "Surgiu um imprevisto e não dá para ir sexta.",
+        "Surgiu um imprevisto e não dá para ir na sexta-feira.",
+        "Surgiu um imprevisto e não dá para ir sexta-feira.",
+        "Surgiu um imprevisto e não dá para eu ir na sexta.",
+        "Surgiu um imprevisto e não dá para eu ir sexta.",
+        "Surgiu um imprevisto e não dá para eu ir na sexta-feira.",
+        "Surgiu um imprevisto e não dá para eu ir sexta-feira.",
+        "Surgiu um imprevisto e não dá pra ir na sexta.",
+        "Surgiu um imprevisto e não dá pra ir sexta.",
+        "Surgiu um imprevisto e não dá pra ir na sexta-feira.",
+        "Surgiu um imprevisto e não dá pra ir sexta-feira.",
+        "Surgiu um imprevisto e não dá pra eu ir na sexta.",
+        "Surgiu um imprevisto e não dá pra eu ir sexta.",
+        "Surgiu um imprevisto e não dá pra eu ir na sexta-feira.",
+        "Surgiu um imprevisto e não dá pra eu ir sexta-feira."
+      ],
+      "hint": "Usa l'espressione dell'unità per l'imprevisto e un modo per dire che non puoi andare; ricorda la preposizione con il giorno.",
+      "explain": "«Não posso ir» e «não consigo ir» esprimono che non puoi; «na sexta» è venerdì in portoghese brasiliano."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "A consulta ficou para segunda-feira, às dez, na Rua das Flores, 220.",
+      "prompt": "Quali dati conferma la registrazione?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lunedì alle dieci, in Rua das Flores, 220."
+        },
+        {
+          "id": "b",
+          "text": "Lunedì alle dieci, in Rua das Flores, 202."
+        },
+        {
+          "id": "c",
+          "text": "Martedì alle dieci, in Rua das Flores, 220."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Fai attenzione al giorno, all'ora e al numero dell'indirizzo.",
+      "explain": "La registrazione conferma lunedì alle dieci in Rua das Flores, 220; le altre opzioni cambiano il giorno o il numero dell'indirizzo."
+    },
+    {
+      "id": "s10",
+      "type": "speak",
+      "target": "Bom dia! Surgiu um imprevisto e não vou poder ir hoje. Posso remarcar para segunda?",
+      "pt": "Buongiorno! C'è stato un imprevisto e non potrò andare oggi. Posso riprogrammare per lunedì?",
+      "hint": "Parla con calma e fai una breve pausa dopo «imprevisto»; intona la domanda finale con voce ascendente.",
+      "explain": "«Surgiu um imprevisto» spiega il motivo e «posso remarcar» chiede il cambio; la frase risulta completa e cortese."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "Nella chiamata, Mateo dice che la riunione è stata spostata a «as dezessete». Che cosa significa?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Che la riunione è terminata alle cinque."
+        },
+        {
+          "id": "b",
+          "text": "Che mancano sette ore alla riunione."
+        },
+        {
+          "id": "c",
+          "text": "Che la riunione è stata spostata alle cinque del pomeriggio."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Pensa a ciò che indica un cambio d'ora e ricorda come si leggono le ore del pomeriggio.",
+      "explain": "«Passou para as dezessete» significa che è stato spostato alle cinque del pomeriggio; «dezessete» non significa sette in questo contesto."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Riprogrammare in Brasile",
+      "body": "In Brasile, per riprogrammare al telefono si usano «posso remarcar?», «sem problema», «fica para...» e «fechado». Dire «fechado» conferma l'accordo in modo amichevole e diretto."
+    }
+  ]
+}

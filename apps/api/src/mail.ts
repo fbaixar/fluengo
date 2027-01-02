@@ -119,6 +119,25 @@ export const subjectsEn = {
 const severalEn =
   "Got more than one code? If one doesn't work, try the other one or request a new one.";
 const signEn = '\n\nSee you soon,\nFlui, from Fluengo';
+const codeIt = (code: string) =>
+  `Il tuo codice è ${code}. Vale 15 minuti e può essere usato una sola volta. Se hai richiesto più codici, usa il più recente. Se non hai fatto tu la richiesta, ignora questa email.\n\nFluengo`;
+const messagesIt: typeof messages = {
+  registrationCode: (to, code) => ({
+    to,
+    subject: 'Il tuo codice per iscriverti a Fluengo',
+    text: 'Ciao! Crea il tuo account Fluengo. ' + codeIt(code),
+  }),
+  alreadyRegistered: (to) => ({
+    to,
+    subject: 'Hai già un account Fluengo',
+    text: 'Ciao! Qualcuno ha provato a registrarsi con questa email. Hai già un account. Accedi con email e password. Se non ricordi la password, scegli “Ho dimenticato la password”. Se non hai fatto tu la richiesta, ignora questa email. Non è cambiato nulla.\n\nFluengo',
+  }),
+  passwordResetCode: (to, code) => ({
+    to,
+    subject: 'Reimposta la password di Fluengo',
+    text: 'Ciao! Per creare una nuova password usa questo codice. ' + codeIt(code),
+  }),
+};
 export const messagesEn: typeof messages = {
   registrationCode: (to, code) => ({
     to,
@@ -152,5 +171,6 @@ If you didn't request it, you can ignore this email: your password stays the sam
 };
 
 export function messagesFor(locale: LearnerLocale = 'pt-BR') {
+  if (locale === 'it-IT') return messagesIt;
   return locale === 'en-US' ? messagesEn : locale === 'es-CO' ? spanish : messages;
 }

@@ -42,4 +42,19 @@ export const en: typeof pt = {
   novidades: 'News by email',
   naoCarregouNovidades: "Couldn't load this choice.",
 };
-export const copy = () => (uiLocale() === 'en-US' ? en : uiLocale() === 'es-CO' ? es : pt);
+export const it: typeof pt = {
+  privacidade: 'Informativa sulla privacy',
+  termos: 'Condizioni d’uso',
+  emPreparacao: 'Stiamo preparando questo testo. Lo pubblicheremo qui.',
+  aoContinuar: 'Continuando confermi di avere almeno 18 anni, di accettare le',
+  eLeu: 'e di aver preso visione di quanto indicato in',
+  autoriza: '',
+  tenho18: 'Ho almeno 18 anni',
+  marque18: 'Per creare un account conferma di avere almeno 18 anni.',
+  queroNovidades:
+    'Voglio ricevere novità e offerte di Fluengo via email (facoltativo). L’invio è gestito da un’azienda negli Stati Uniti, dove vengono trasferiti i miei dati. Posso disattivare l’opzione dal profilo.',
+  novidades: 'Novità via email',
+  naoCarregouNovidades: 'Impossibile caricare questa preferenza.',
+};
+export const copy = () =>
+  uiLocale() === 'it-IT' ? it : uiLocale() === 'en-US' ? en : uiLocale() === 'es-CO' ? es : pt;

@@ -1,0 +1,246 @@
+{
+  "id": "pt-it-pre-a1-u02-l01",
+  "unitId": "pt-it-pre-a1-u02",
+  "order": 1,
+  "title": "In panetteria",
+  "goal": "Ordina una colazione in panetteria e chiedi quanto costa.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-it-v022",
+      "target": "Bom dia",
+      "pt": "Buongiorno",
+      "example": "Bom dia! Um café com leite, por favor.",
+      "examplePt": "Buongiorno! Un caffè con latte, per favore."
+    },
+    {
+      "id": "pt-it-v023",
+      "target": "Pão de queijo",
+      "pt": "Pane al formaggio",
+      "example": "Um pão de queijo, por favor.",
+      "examplePt": "Un pane al formaggio, per favore."
+    },
+    {
+      "id": "pt-it-v024",
+      "target": "Café com leite",
+      "pt": "Caffè con latte",
+      "example": "Um café com leite, por favor.",
+      "examplePt": "Un caffè con latte, per favore."
+    },
+    {
+      "id": "pt-it-v025",
+      "target": "Suco de laranja",
+      "pt": "Succo d'arancia",
+      "example": "Um suco de laranja, por favor.",
+      "examplePt": "Un succo d'arancia, per favore."
+    },
+    {
+      "id": "pt-it-v026",
+      "target": "Sem açúcar",
+      "pt": "Senza zucchero",
+      "example": "Um café sem açúcar.",
+      "examplePt": "Un caffè senza zucchero."
+    },
+    {
+      "id": "pt-it-v027",
+      "target": "Não",
+      "pt": "No",
+      "example": "Não, obrigado.",
+      "examplePt": "No, grazie."
+    },
+    {
+      "id": "pt-it-v029",
+      "target": "Quanto custa?",
+      "pt": "Quanto costa?",
+      "example": "Quanto custa o café?",
+      "examplePt": "Quanto costa il caffè?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Bom dia",
+      "pt": "Buongiorno",
+      "note": "Nel pomeriggio si dice «boa tarde» e la sera «boa noite»."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Pão de queijo",
+      "pt": "Pane al formaggio",
+      "note": "Per ordinare, aggiungi «por favor» alla fine: um pão de queijo, por favor. «De nada» risponde a «obrigado»."
+    },
+    {
+      "id": "s03",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "La nasalizzazione di «ão»",
+      "body": "In «pão» e «não», l'aria esce dal naso e dalla bocca nello stesso tempo: la terminazione «ão» è un dittongo nasale. Non suona come la parola italiana «pane»."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "Café com leite",
+      "pt": "Caffè con latte"
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Suco de laranja",
+      "pt": "Succo d'arancia",
+      "note": "In Brasile si dice «suco»; in portoghese non si usa «jugo» per indicare una bevanda."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Sem açúcar",
+      "pt": "Senza zucchero",
+      "note": "«Sem» significa senza e «com» significa con."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "Não",
+      "pt": "No",
+      "note": "«Não» significa no. La «ão» di «não» è nasale, come in «pão»."
+    },
+    {
+      "id": "s08",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "La «padaria»",
+      "body": "In Brasile, la «padaria» è la panetteria e anche una caffetteria di quartiere. Spesso si ordina al bancone, si paga e si può mangiare in piedi o ai tavoli alti."
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "Quanto custa?",
+      "pt": "Quanto costa?",
+      "note": "Serve per chiedere il prezzo di qualsiasi prodotto."
+    },
+    {
+      "id": "s10",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Mateo",
+          "target": "Bom dia! Um pão de queijo e um café com leite, por favor.",
+          "pt": "Buongiorno! Un pane al formaggio e un caffè con latte, per favore."
+        },
+        {
+          "speaker": "Lúcia",
+          "target": "Bom dia. Com açúcar?",
+          "pt": "Buongiorno. Con zucchero?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Não, sem açúcar. Um suco de laranja também, por favor.",
+          "pt": "No, senza zucchero. Anche un succo d'arancia, per favore."
+        },
+        {
+          "speaker": "Lúcia",
+          "target": "Um pão de queijo, um café com leite e um suco de laranja.",
+          "pt": "Un pane al formaggio, un caffè con latte e un succo d'arancia."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Obrigado!",
+          "pt": "Grazie!"
+        },
+        {
+          "speaker": "Lúcia",
+          "target": "De nada!",
+          "pt": "Prego!"
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "Sei in panetteria e vuoi sapere il prezzo. Cosa chiedi?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bom dia!"
+        },
+        {
+          "id": "b",
+          "text": "Quanto custa?"
+        },
+        {
+          "id": "c",
+          "text": "Obrigado!"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Pensa all'espressione che chiede il prezzo.",
+      "explain": "«Quanto custa?» chiede quanto costa qualcosa."
+    },
+    {
+      "id": "s12",
+      "type": "listen",
+      "target": "Bom dia! Um café com leite, por favor.",
+      "prompt": "Cosa ha ordinato il cliente?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Un caffè con latte"
+        },
+        {
+          "id": "b",
+          "text": "Un succo d'arancia"
+        },
+        {
+          "id": "c",
+          "text": "Un pane al formaggio e un caffè"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Fai attenzione a ciò che viene dopo «um».",
+      "explain": "Il cliente ordina «um café com leite» e nient'altro."
+    },
+    {
+      "id": "s13",
+      "type": "order",
+      "pt": "Un pane al formaggio, per favore.",
+      "tokens": [
+        "queijo",
+        "por",
+        "Um",
+        "pão",
+        "de",
+        "favor"
+      ],
+      "answers": [
+        [
+          "Um",
+          "pão",
+          "de",
+          "queijo",
+          "por",
+          "favor"
+        ],
+        [
+          "por",
+          "favor",
+          "Um",
+          "pão",
+          "de",
+          "queijo"
+        ]
+      ],
+      "hint": "Puoi iniziare con la quantità o con «por favor».",
+      "explain": "«Um pão de queijo» è un'espressione fissa; «por favor» può andare all'inizio o alla fine."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Um café com leite sem açúcar, por favor.",
+      "pt": "Un caffè con latte senza zucchero, per favore.",
+      "hint": "Pronuncia in modo nasale «um» e «sem» e di' «açúcar» con l'accento su «çú».",
+      "explain": "«Um» e «sem» suonano nasali; «açúcar» ha l'accento sulla seconda sillaba."
+    }
+  ]
+}

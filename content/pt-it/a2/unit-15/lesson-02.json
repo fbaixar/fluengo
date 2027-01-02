@@ -1,0 +1,310 @@
+{
+  "id": "pt-it-a2-u15-l02",
+  "unitId": "pt-it-a2-u15",
+  "order": 2,
+  "title": "Adattare il viaggio al budget",
+  "goal": "Confronta opzioni di viaggio e leggi una conversazione per adattare orario e budget.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-it-v843",
+      "target": "Cabe no orçamento",
+      "pt": "Rientra nel budget",
+      "example": "Um hotel mais simples ainda cabe no orçamento.",
+      "examplePt": "Un hotel più semplice rientra ancora nel budget."
+    },
+    {
+      "id": "pt-it-v844",
+      "target": "Sai mais barato",
+      "pt": "Costa meno",
+      "example": "Ir de ônibus sai mais barato, mas demora mais.",
+      "examplePt": "Andare in autobus costa meno, ma richiede più tempo."
+    },
+    {
+      "id": "pt-it-v845",
+      "target": "Em vez de",
+      "pt": "Invece di",
+      "example": "Em vez de cancelar, podemos mudar a data.",
+      "examplePt": "Invece di cancellare, possiamo cambiare la data."
+    },
+    {
+      "id": "pt-it-v846",
+      "target": "Ainda dá tempo",
+      "pt": "C'è ancora tempo",
+      "example": "Se sairmos às seis da manhã, ainda dá tempo de pegar o voo.",
+      "examplePt": "Se partiamo alle sei del mattino, c'è ancora tempo per prendere il volo."
+    },
+    {
+      "id": "pt-it-v847",
+      "target": "Perder o voo",
+      "pt": "Perdere il volo",
+      "example": "Se o ônibus atrasar, a gente perde o voo.",
+      "examplePt": "Se l'autobus ritarda, perdiamo il volo."
+    },
+    {
+      "id": "pt-it-v848",
+      "target": "Remarcar a passagem",
+      "pt": "Riprogrammare il biglietto",
+      "example": "Dá para remarcar a passagem sem taxa?",
+      "examplePt": "Si può riprogrammare il biglietto senza costi aggiuntivi?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Cabe no orçamento",
+      "pt": "Rientra nel budget",
+      "note": "«Caber» significa starci o entrare; «mais simples» significa più semplice."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Sai mais barato",
+      "pt": "Costa meno",
+      "note": "«Sai mais barato» significa costa meno; «mas» significa ma."
+    },
+    {
+      "id": "s03",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Tiago",
+          "target": "Sofia, o que a agência respondeu sobre a mudança de horário?",
+          "pt": "Sofía, cosa ha risposto l'agenzia sul cambio di orario?"
+        },
+        {
+          "speaker": "Sofia",
+          "target": "Eles disseram que podemos remarcar a passagem sem taxa, porque o horário mudou.",
+          "pt": "Hanno detto che possiamo riprogrammare il biglietto senza costi aggiuntivi, perché l'orario è cambiato."
+        },
+        {
+          "speaker": "Tiago",
+          "target": "Ótimo. E o voo agora sai às dezoito horas. Se sairmos de casa às quatro, ainda dá tempo de chegar ao aeroporto?",
+          "pt": "Eccellente. E il volo ora parte alle sei di sera. Se usciamo di casa alle quattro, c'è ancora tempo per arrivare all'aeroporto?"
+        },
+        {
+          "speaker": "Sofia",
+          "target": "Acho que sim, mas o trânsito pode atrasar. Em vez de ir de táxi, podemos pegar o metrô.",
+          "pt": "Credo di sì, ma il traffico può ritardarci. Invece di andare in taxi, possiamo prendere la metropolitana."
+        },
+        {
+          "speaker": "Tiago",
+          "target": "Boa. E o hotel? A diária subiu sessenta reais.",
+          "pt": "Bene. E l'hotel? La tariffa per notte è aumentata di sessanta reais."
+        },
+        {
+          "speaker": "Sofia",
+          "target": "Sim. O hotel do centro ficou caro, mas um hotel mais simples perto do aeroporto ainda cabe no orçamento.",
+          "pt": "Sì. L'hotel del centro è diventato caro, ma un hotel più semplice vicino all'aeroporto rientra ancora nel budget."
+        },
+        {
+          "speaker": "Tiago",
+          "target": "E se a gente for de ônibus? Sai mais barato, mas perdemos um dia de viagem.",
+          "pt": "E se andiamo in autobus? Costa meno, ma perdiamo un giorno di viaggio."
+        },
+        {
+          "speaker": "Sofia",
+          "target": "Verdade. Vamos ficar com o hotel mais simples e manter o voo. Assim não perdemos o voo nem estouramos o orçamento.",
+          "pt": "Giusto. Teniamoci l'hotel più semplice e manteniamo il volo. Così non perdiamo il volo né sforiamo il budget."
+        },
+        {
+          "speaker": "Tiago",
+          "target": "Combinado. Você responde à mensagem da agência e eu confirmo o hotel?",
+          "pt": "D'accordo. Tu rispondi al messaggio dell'agenzia e io confermo l'hotel?"
+        },
+        {
+          "speaker": "Sofia",
+          "target": "Pode deixar.",
+          "pt": "Me ne occupo io."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "type": "listen",
+      "target": "Em vez de ir de táxi, podemos pegar o metrô. Se sairmos às quatro, ainda dá tempo de chegar ao aeroporto.",
+      "prompt": "Cosa propone Sofía per arrivare all'aeroporto?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Andare in taxi per arrivare più velocemente."
+        },
+        {
+          "id": "b",
+          "text": "Prendere la metropolitana invece del taxi."
+        },
+        {
+          "id": "c",
+          "text": "Cambiare il volo per un altro orario."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Ascolta quale mezzo compare con «em vez de» e quale propongono di prendere.",
+      "explain": "«Em vez de ir de táxi, podemos pegar o metrô» significa prendere la metropolitana invece del taxi; non propone di cambiare il volo."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Ainda dá tempo",
+      "pt": "C'è ancora tempo",
+      "note": "«Ainda dá tempo de» significa c'è ancora tempo per; «pegar o voo» significa prendere il volo."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Perder o voo",
+      "pt": "Perdere il volo",
+      "note": "«Perder» significa perdere; qui «atrasar» significa ritardare."
+    },
+    {
+      "id": "s07",
+      "type": "choose",
+      "prompt": "Vuoi proporre di cambiare la data invece di cancellare il viaggio. Quale frase è corretta?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Em vez que cancelar, podemos mudar a data."
+        },
+        {
+          "id": "b",
+          "text": "Em vez de cancelamos, podemos mudar a data."
+        },
+        {
+          "id": "c",
+          "text": "Em vez de cancelar, podemos mudar a data."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Osserva la forma del verbo che segue «em vez de».",
+      "explain": "Quando è seguito da un verbo, «em vez de» vuole l'infinito: «em vez de cancelar», «em vez de ir». «Em vez que» e «em vez de cancelamos» non sono corretti."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "Em vez de",
+      "pt": "Invece di",
+      "note": "«Em vez de» significa invece di o al posto di; «mudar a data» significa cambiare la data."
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "Remarcar a passagem",
+      "pt": "Riprogrammare il biglietto",
+      "note": "«Remarcar a passagem» significa cambiare la data o l'orario del biglietto; «sem taxa» significa senza costi aggiuntivi."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "Se l'autobus ritarda, perdiamo il volo.",
+      "tokens": [
+        "voo",
+        "atrasar",
+        "perde",
+        "Se",
+        "o",
+        "a",
+        "gente",
+        "ônibus",
+        "o"
+      ],
+      "answers": [
+        [
+          "Se",
+          "o",
+          "ônibus",
+          "atrasar",
+          "a",
+          "gente",
+          "perde",
+          "o",
+          "voo"
+        ],
+        [
+          "a",
+          "gente",
+          "perde",
+          "o",
+          "voo",
+          "Se",
+          "o",
+          "ônibus",
+          "atrasar"
+        ]
+      ],
+      "hint": "Inizia con «Se o ônibus atrasar» o con «a gente perde o voo», e termina con l'altra parte.",
+      "explain": "«Se o ônibus atrasar, a gente perde o voo» significa che se l'autobus ritarda, perdiamo il volo; è naturale anche «a gente perde o voo se o ônibus atrasar»."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "Scrivi in portoghese: «Andare in autobus costa meno, ma richiede più tempo».",
+      "accepted": [
+        "Ir de ônibus sai mais barato, mas demora mais.",
+        "Andar de ônibus sai mais barato, mas demora mais.",
+        "Ir de ônibus sai mais barato, mas leva mais tempo.",
+        "Andar de ônibus sai mais barato, mas leva mais tempo.",
+        "Ir de ônibus é mais barato, mas demora mais.",
+        "Andar de ônibus é mais barato, mas demora mais.",
+        "Ir de ônibus é mais barato, mas leva mais tempo.",
+        "Andar de ônibus é mais barato, mas leva mais tempo.",
+        "Viajar de ônibus sai mais barato, mas demora mais.",
+        "Viajar de ônibus sai mais barato, mas leva mais tempo.",
+        "Viajar de ônibus é mais barato, mas demora mais.",
+        "Viajar de ônibus é mais barato, mas leva mais tempo.",
+        "Ir de ônibus sai mais barato, mas demora mais tempo.",
+        "Andar de ônibus sai mais barato, mas demora mais tempo.",
+        "Viajar de ônibus sai mais barato, mas demora mais tempo.",
+        "Ir de ônibus é mais barato, mas demora mais tempo.",
+        "Andar de ônibus é mais barato, mas demora mais tempo.",
+        "Viajar de ônibus é mais barato, mas demora mais tempo.",
+        "Pegar o ônibus sai mais barato, mas demora mais.",
+        "Pegar o ônibus sai mais barato, mas leva mais tempo.",
+        "Pegar o ônibus sai mais barato, mas demora mais tempo.",
+        "Pegar o ônibus é mais barato, mas demora mais.",
+        "Pegar o ônibus é mais barato, mas leva mais tempo.",
+        "Pegar o ônibus é mais barato, mas demora mais tempo."
+      ],
+      "hint": "Usa «ir de ônibus», «sai mais barato» e «mas demora mais».",
+      "explain": "«Ir de ônibus sai mais barato, mas demora mais» confronta prezzo e tempo; «sai mais barato» significa costa meno e «mas» significa ma."
+    },
+    {
+      "id": "s12",
+      "type": "choose",
+      "prompt": "Sono le quattro e il volo parte alle sei; l'aeroporto dista un'ora. Cosa dici?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ainda dá tempo de chegar ao aeroporto."
+        },
+        {
+          "id": "b",
+          "text": "A gente já perdeu o voo."
+        },
+        {
+          "id": "c",
+          "text": "Vamos estourar o orçamento."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Pensa al tempo che manca e a ciò che dice la frase sull'arrivo all'aeroporto.",
+      "explain": "Con due ore di differenza e un'ora di tragitto, «ainda dá tempo» è corretto: c'è ancora tempo; «já perdeu o voo» e «estourar o orçamento» parlano di altri problemi."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "«Em vez de», «ainda dá tempo» e «cabe no orçamento»",
+      "body": "Con un verbo, «em vez de» vuole l'infinito: «em vez de cancelar», «em vez de ir de táxi». «Ainda dá tempo de» significa c'è ancora tempo per: «ainda dá tempo de pegar o voo». «Cabe no orçamento» significa rientra nel budget e «sai mais barato» significa costa meno."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Em vez de cancelar, podemos mudar a data. Um hotel mais simples ainda cabe no orçamento.",
+      "pt": "Invece di cancellare, possiamo cambiare la data. Un hotel più semplice rientra ancora nel budget.",
+      "hint": "La ç di «orçamento» suona come s e la o finale suona come u. In «podemos mudar», la s finale di «podemos» è sonora perché viene prima della m.",
+      "explain": "La ç di «orçamento» suona come s e la o finale suona come u. In «podemos mudar», la s finale di «podemos» è sonora perché viene prima della m."
+    }
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "id": "es-it-pre-a1-u02-l04",
+  "unitId": "es-it-pre-a1-u02",
+  "order": 4,
+  "title": "Ripasso · Prima dell'autobus",
+  "goal": "Ordina uno spuntino da portare via e controlla il pagamento.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-it-v018",
+      "target": "un tinto",
+      "pt": "un caffè nero",
+      "example": "Un tinto, por favor.",
+      "examplePt": "Un caffè nero, per favore."
+    },
+    {
+      "id": "es-it-v019",
+      "target": "una arepa",
+      "pt": "un'arepa",
+      "example": "Una arepa, por favor.",
+      "examplePt": "Un'arepa, per favore."
+    },
+    {
+      "id": "es-it-v021",
+      "target": "por favor",
+      "pt": "por favor",
+      "example": "Un tinto, por favor.",
+      "examplePt": "Un caffè nero, per favore."
+    },
+    {
+      "id": "es-it-v022",
+      "target": "con gusto",
+      "pt": "por nada",
+      "example": "Con gusto, Ana.",
+      "examplePt": "Por nada, Ana."
+    },
+    {
+      "id": "es-it-v028",
+      "target": "para llevar",
+      "pt": "da asporto",
+      "example": "Un jugo para llevar.",
+      "examplePt": "Un succo da asporto."
+    },
+    {
+      "id": "es-it-v030",
+      "target": "¿Cuánto vale?",
+      "pt": "Quanto costa?",
+      "example": "¿Cuánto vale el jugo?",
+      "examplePt": "Quanto costa il succo?"
+    },
+    {
+      "id": "es-it-v032",
+      "target": "dos mil pesos",
+      "pt": "duemila pesos",
+      "example": "Son dos mil pesos.",
+      "examplePt": "Sono duemila pesos."
+    },
+    {
+      "id": "es-it-v034",
+      "target": "con tarjeta",
+      "pt": "con carta",
+      "example": "Pago con tarjeta.",
+      "examplePt": "Pago con carta."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Ana",
+          "target": "Una arepa para llevar, por favor. ¿Cuánto vale?",
+          "pt": "Un'arepa da portare via, per favore. Quanto costa?"
+        },
+        {
+          "speaker": "Leo",
+          "target": "Dos mil pesos.",
+          "pt": "Duemila pesos."
+        },
+        {
+          "speaker": "Ana",
+          "target": "Pago con tarjeta. Gracias.",
+          "pt": "Pago con carta. Grazie."
+        },
+        {
+          "speaker": "Leo",
+          "target": "Con gusto.",
+          "pt": "Por nada."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "choose",
+      "prompt": "Cosa prenderà Ana?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Un caffè"
+        },
+        {
+          "id": "b",
+          "text": "Un succo"
+        },
+        {
+          "id": "c",
+          "text": "Un'arepa"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Torna all'inizio dell'ordine.",
+      "explain": "Una arepa identifica il cibo."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "para llevar",
+      "pt": "da portare via"
+    },
+    {
+      "id": "s04",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "un tinto",
+          "pt": "un caffè nero"
+        },
+        {
+          "target": "con gusto",
+          "pt": "por nada"
+        },
+        {
+          "target": "para llevar",
+          "pt": "da portare via"
+        },
+        {
+          "target": "¿Cuánto vale?",
+          "pt": "Quanto costa?"
+        }
+      ],
+      "hint": "Cerca una bevanda, una risposta, una destinazione e una domanda.",
+      "explain": "Para llevar indica che si porta via. Cuánto vale chiede il prezzo."
+    },
+    {
+      "id": "s05",
+      "type": "listen",
+      "target": "Pago con tarjeta.",
+      "prompt": "Qual è stata la forma di pagamento?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Carta"
+        },
+        {
+          "id": "b",
+          "text": "Contanti"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Pensa alle due forme di pagamento del chiosco.",
+      "explain": "Con tarjeta indica carta."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "Un caffè nero da portare via",
+      "tokens": [
+        "llevar",
+        "tinto",
+        "para",
+        "Un"
+      ],
+      "answers": [
+        [
+          "Un",
+          "tinto",
+          "para",
+          "llevar"
+        ]
+      ],
+      "hint": "Unisci l'articolo e la bevanda.",
+      "explain": "Para llevar indica che esci con l'ordine."
+    },
+    {
+      "id": "s07",
+      "type": "speak",
+      "target": "¿Cuánto vale la arepa?",
+      "pt": "Quanto costa l'arepa?",
+      "hint": "Metti in evidenza la prima sillaba di cuánto.",
+      "explain": "Cuánto apre la domanda sul prezzo."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "dos mil pesos",
+      "pt": "duemila pesos"
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "Quale espressione di servizio ha chiuso la conversazione?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mucho gusto."
+        },
+        {
+          "id": "b",
+          "text": "Con gusto."
+        },
+        {
+          "id": "c",
+          "text": "Hasta luego."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Pensa a ciò che è venuto dopo il ringraziamento.",
+      "explain": "Con gusto risponde a un ringraziamento. Mucho gusto si usa nelle presentazioni."
+    },
+    {
+      "id": "s10",
+      "type": "speak",
+      "target": "Un tinto, por favor.",
+      "pt": "Un caffè nero, per favore.",
+      "hint": "Fai una breve pausa dopo la bevanda.",
+      "explain": "Por favor addolcisce la richiesta."
+    }
+  ]
+}

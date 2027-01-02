@@ -14,7 +14,7 @@ export interface LegalIdentity {
   /** Empresa que entrega os e-mails com código. */
   provedor_email: string;
   /** Onde ela trata os dados e em que regra da LGPD (art. 33) isso se apoia, por idioma. */
-  transferencia_email: { pt: string; es: string; en: string };
+  transferencia_email: { pt: string; es: string; en: string; it?: string };
 }
 
 export const identity: LegalIdentity = {
@@ -29,12 +29,18 @@ export const identity: LegalIdentity = {
   transferencia_email: {
     pt: 'A Resend pode tratar e guardar os dados das mensagens nos Estados Unidos. O envio dos códigos e avisos da conta é necessário para cumprir o contrato que você pediu (LGPD, art. 33, IX, com o art. 7º, V). As novidades dependem da sua autorização específica, pedida em caixa própria que avisa que os dados vão para os Estados Unidos (art. 33, VIII); ela pode ser retirada a qualquer momento.',
     es: 'Resend puede tratar y conservar los datos de los mensajes en Estados Unidos. El envío de los códigos y avisos de la cuenta es necesario para cumplir el contrato que pediste (LGPD, art. 33, IX, con el art. 7, V). Las novedades dependen de tu autorización específica, pedida en una casilla propia que avisa que los datos van a Estados Unidos (art. 33, VIII); puedes retirarla en cualquier momento.',
+    it: 'Resend può trattare e conservare i dati dei messaggi negli Stati Uniti. L’invio dei codici e degli avvisi dell’account è necessario per eseguire il contratto che hai richiesto (LGPD, art. 33, IX, con art. 7, V). Le novità richiedono un’autorizzazione specifica tramite una casella separata che segnala il trasferimento dei dati negli Stati Uniti (art. 33, VIII). Puoi revocarla in qualsiasi momento.',
     en: 'Resend may process and store message data in the United States. Sending account codes and notices is necessary to perform the contract you requested (LGPD, art. 33, IX, with art. 7, V). News depends on your specific consent, requested in a separate checkbox that states the data goes to the United States (art. 33, VIII); you can withdraw it at any time.',
   },
 };
 
-export type LegalLanguage = 'pt' | 'es' | 'en';
-const dateLocales: Record<LegalLanguage, string> = { pt: 'pt-BR', es: 'es-CO', en: 'en-US' };
+export type LegalLanguage = 'pt' | 'es' | 'en' | 'it';
+const dateLocales: Record<LegalLanguage, string> = {
+  pt: 'pt-BR',
+  es: 'es-CO',
+  en: 'en-US',
+  it: 'it-IT',
+};
 
 /** Os valores de um idioma, ou `undefined` se faltar algum. */
 export function legalValues(from: LegalIdentity, language: LegalLanguage) {
@@ -45,7 +51,7 @@ export function legalValues(from: LegalIdentity, language: LegalLanguage) {
     return undefined;
   const values: Record<string, string> = {
     ...from,
-    transferencia_email: from.transferencia_email[language],
+    transferencia_email: from.transferencia_email[language] ?? '',
     vigencia: date.toLocaleDateString(dateLocales[language], {
       day: 'numeric',
       month: 'long',

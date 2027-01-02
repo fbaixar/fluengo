@@ -255,4 +255,92 @@ export const en: typeof pt = {
   lembreteDescricao: 'Daily reminder to do a lesson on Fluengo.',
   lembreteAlarme: 'Time to practice on Fluengo!',
 };
-export const copy = () => (uiLocale() === 'en-US' ? en : uiLocale() === 'es-CO' ? es : pt);
+export const it: typeof pt = {
+  ranking: 'Classifica',
+  carregando: 'Caricamento…',
+  tentarDeNovo: 'Riprova',
+  alguemDoFluengo: 'Qualcuno su Fluengo',
+  voce: 'Tu',
+  lugar: (n: number) => `Posizione ${formatValue(n)}`,
+  posicao: (n: number) => `#${formatValue(n)}`,
+  xp: (n: number) => `${formatValue(n)} XP`,
+  idioma: { en: 'Inglese', es: 'Spagnolo', pt: 'Portoghese', it: 'Italiano' },
+  idiomasDoRanking: 'Lingua della classifica',
+  semana: 'Settimana',
+  estaSemana: 'Questa settimana',
+  semanaPassada: 'Settimana scorsa',
+  semanaNumero: (n: number) => `Settimana ${formatValue(n)}`,
+  semanaEncerrada: 'Settimana conclusa.',
+  viraEm: (tempo: string) => `La classifica si azzera tra ${tempo}.`,
+  tempoRestante: (dias: number, horas: number, minutos: number) => {
+    const partes: string[] = [];
+    if (dias > 0) partes.push(`${formatValue(dias)} ${dias === 1 ? 'giorno' : 'giorni'}`);
+    if (horas > 0) partes.push(`${formatValue(horas)} ${horas === 1 ? 'ora' : 'ore'}`);
+    if (minutos > 0 || partes.length === 0)
+      partes.push(
+        `${formatValue(Math.max(1, minutos))} ${Math.max(1, minutos) === 1 ? 'minuto' : 'minuti'}`,
+      );
+    return partes.reduce(
+      (acc, part, i) =>
+        i === 0 ? part : i === partes.length - 1 ? `${acc} e ${part}` : `${acc}, ${part}`,
+      '',
+    );
+  },
+  listaDoRanking: (idioma: string) => `Classifica di ${idioma}`,
+  suaPosicao: 'La tua posizione',
+  fazerLicao: 'Fai una lezione',
+  listaVazia: 'Nessuno ha ancora fatto punti questa settimana. Fai una lezione per comparire qui!',
+  listaVaziaEncerrada: 'Nessuno ha fatto punti la settimana scorsa.',
+  conviteTitulo: 'Vuoi comparire in classifica?',
+  conviteTexto:
+    'Chi partecipa compare in classifica e nelle domande con il nome del proprio Flui, l’ID pubblico FL-…, il Paese scelto e i distintivi. Email e nome vero restano privati. Puoi disattivare questa opzione quando vuoi.',
+  conviteBotao: 'Voglio comparire in classifica',
+  entrandoNoRanking: 'Iscrizione alla classifica…',
+  agoraNoRanking: 'Fatto! Ora sei in classifica.',
+  erroNoRanking: 'Iscrizione non riuscita. Riprova.',
+  naoDeuParaCarregarRanking: 'Impossibile caricare la classifica.',
+  sessaoVencida: 'Sessione scaduta. Accedi per continuare.',
+  entrarDeNovo: 'Accedi di nuovo',
+  mudancaNaoSalva: 'Hai una modifica non ancora salvata.',
+  semContaTitulo: 'Accedi per vedere la classifica',
+  semContaTexto:
+    'La classifica è riservata a chi ha un account Fluengo. Accedi o crea un account per partecipare.',
+  entrar: 'Accedi',
+  criarConta: 'Crea account',
+  paisOpcional: 'Paese (facoltativo)',
+  prefiroNaoDizer: 'Preferisco non dirlo',
+  queroAparecer: 'Voglio comparire in classifica e nelle domande',
+  oQueOsOutrosVeem:
+    'Gli altri vedono il nome del tuo Flui, l’ID pubblico FL-…, il Paese che scegli e i distintivi. Email e nome vero restano privati.',
+  comunidade: 'Community',
+  apareceNoRanking: 'Compari in classifica e nelle domande.',
+  naoApareceNoRanking: 'Non compari ancora in classifica né nelle domande.',
+  suaIdentidade: 'La tua identità nella community',
+  ajudasFeitas: (n: number) => `Hai già aiutato ${formatValue(n)} ${plural(n, 'volta', 'volte')}.`,
+  proximaAjuda: (xp: number) => `Il prossimo aiuto vale fino a ${formatValue(xp)} XP.`,
+  meusSelos: 'I tuoi distintivi',
+  semSelos: 'Ancora nessun distintivo. Arriveranno a fine settimana.',
+  salvarEscolha: 'Salva scelta',
+  salvando: 'Salvataggio…',
+  escolhaSalva: 'Scelta salvata.',
+  naoDeuParaSalvarComunidade: 'Salvataggio non riuscito. Riprova.',
+  naoDeuParaCarregarComunidade: 'Impossibile caricare la community.',
+  salvandoComunidade: 'Salvataggio delle preferenze della community…',
+  comunidadeSalva: 'Preferenze della community salvate.',
+  comunidadeNaoSalva:
+    'Account creato. Non è stato possibile salvare le preferenze della community. Puoi riprovare dal profilo.',
+  lembreteTitulo: 'Promemoria giornaliero',
+  lembreteTexto:
+    'Scegli a che ora ricevere ogni giorno un promemoria per esercitarti su Fluengo. Il file funziona con il calendario del telefono o del computer.',
+  horario: 'Orario del promemoria',
+  porNaAgenda: 'Aggiungi al calendario',
+  lembreteArquivo: 'promemoria-fluengo.ics',
+  lembreteBaixado: 'File scaricato. Aprilo per aggiungere il promemoria al calendario.',
+  lembreteErro: 'Impossibile preparare il file. Riprova.',
+  horarioInvalido: 'Scegli un orario.',
+  lembreteResumo: 'Esercitati con le lingue su Fluengo',
+  lembreteDescricao: 'Promemoria giornaliero per fare una lezione su Fluengo.',
+  lembreteAlarme: 'È ora di esercitarti su Fluengo!',
+};
+export const copy = () =>
+  uiLocale() === 'it-IT' ? it : uiLocale() === 'en-US' ? en : uiLocale() === 'es-CO' ? es : pt;

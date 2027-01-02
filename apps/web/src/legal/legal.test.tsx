@@ -17,7 +17,12 @@ const complete: LegalIdentity = {
   encarregado: 'Pessoa de Exemplo',
   vigencia: '2027-01-15',
   provedor_email: 'Correio de Exemplo',
-  transferencia_email: { pt: 'regra em português', es: 'regla en español', en: 'Text' },
+  transferencia_email: {
+    pt: 'regra em português',
+    es: 'regla en español',
+    en: 'Text',
+    it: 'Testo',
+  },
 };
 const documents: LegalDocument[] = ['privacidade', 'termos'];
 const fields = (text: string) => [...new Set(text.match(/\{\{\w+\}\}/g))].sort();
@@ -36,15 +41,21 @@ afterEach(() => {
 });
 
 describe('textos legais', () => {
-  it.each(documents)('%s tem a mesma estrutura e os mesmos campos nos dois idiomas', (document) => {
-    const { pt, es } = legalSources[document];
-    const shape = (text: string, language: 'pt' | 'es') =>
-      parse(text, legalValues(complete, language)!).map((block) =>
-        block.kind === 'ul' ? `ul${block.items.length}` : block.kind,
-      );
-    expect(shape(es, 'es')).toEqual(shape(pt, 'pt'));
-    expect(fields(es)).toEqual(fields(pt));
-  });
+  it.each(documents)(
+    '%s tem a mesma estrutura e os mesmos campos em português, espanhol e italiano',
+    (document) => {
+      const { pt, es, en, it: italian } = legalSources[document];
+      const shape = (text: string, language: 'pt' | 'es' | 'it' | 'en') =>
+        parse(text, legalValues(complete, language)!).map((block) =>
+          block.kind === 'ul' ? `ul${block.items.length}` : block.kind,
+        );
+      expect(shape(es, 'es')).toEqual(shape(pt, 'pt'));
+      expect(fields(es)).toEqual(fields(pt));
+      // As traduções inglesa e italiana incluem um aviso sobre a versão original.
+      expect(shape(italian, 'it')).toEqual(shape(en, 'en'));
+      expect(fields(italian)).toEqual(fields(pt));
+    },
+  );
 
   it.each(documents)('%s sai sem campo aberto nem marca de Markdown', (document) => {
     localStorage.setItem('fluengo-locale', 'pt-BR');

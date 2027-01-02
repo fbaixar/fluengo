@@ -1,0 +1,324 @@
+{
+  "id": "pt-it-a2-u04-l04",
+  "unitId": "pt-it-a2-u04",
+  "order": 4,
+  "title": "Missione: risolvere un problema di acquisto",
+  "goal": "Risolvi una chiamata per una caffettiera difettosa: confronta le opzioni, giustifica la tua decisione e riprogramma il ritiro.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-it-v361",
+      "target": "Defeito",
+      "pt": "Difetto",
+      "example": "A camisa veio com um defeito na manga.",
+      "examplePt": "La camicia è arrivata con un difetto nella manica."
+    },
+    {
+      "id": "pt-it-v362",
+      "target": "A troca",
+      "pt": "Il cambio (di prodotto)",
+      "example": "Quero pedir a troca da camisa.",
+      "examplePt": "Voglio chiedere il cambio della camicia."
+    },
+    {
+      "id": "pt-it-v370",
+      "target": "A devolução",
+      "pt": "La restituzione",
+      "example": "A devolução do dinheiro leva até dez dias.",
+      "examplePt": "La restituzione del denaro richiede fino a dieci giorni."
+    },
+    {
+      "id": "pt-it-v375",
+      "target": "O prazo",
+      "pt": "Il termine",
+      "example": "Qual é o prazo para a troca?",
+      "examplePt": "Qual è il termine per il cambio?"
+    },
+    {
+      "id": "pt-it-v374",
+      "target": "Agendar a coleta",
+      "pt": "Fissare il ritiro",
+      "example": "Posso agendar a coleta para sexta-feira?",
+      "examplePt": "Posso fissare il ritiro per venerdì?"
+    },
+    {
+      "id": "pt-it-v379",
+      "target": "Me confirma o endereço",
+      "pt": "Confermami l'indirizzo",
+      "example": "Me confirma o endereço, por favor?",
+      "examplePt": "Mi confermi l'indirizzo, per favore?"
+    },
+    {
+      "id": "pt-it-v301",
+      "target": "Surgiu um imprevisto",
+      "pt": "Si è presentato un imprevisto",
+      "example": "Surgiu um imprevisto no trabalho.",
+      "examplePt": "Si è presentato un imprevisto al lavoro."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Marina",
+          "target": "Loja Casa & Cia, boa tarde!",
+          "pt": "Loja Casa & Cia, buon pomeriggio!"
+        },
+        {
+          "speaker": "Pedro",
+          "target": "Boa tarde! Comprei uma cafeteira no site e ela veio com um defeito: está vazando água pela base.",
+          "pt": "Buon pomeriggio! Ho comprato una caffettiera sul sito web ed è arrivata difettosa: perde acqua dalla base."
+        },
+        {
+          "speaker": "Marina",
+          "target": "Que pena! Você tem o código do pedido e o comprovante?",
+          "pt": "Che peccato! Hai il codice dell'ordine e la ricevuta?"
+        },
+        {
+          "speaker": "Pedro",
+          "target": "Tenho os dois no e-mail. E tenho direito a quê?",
+          "pt": "Ho entrambi nell'email. E a cosa ho diritto?"
+        },
+        {
+          "speaker": "Marina",
+          "target": "Você pode escolher entre a troca por outra cafeteira ou a devolução do dinheiro. A troca leva até dez dias; a devolução cai na sua conta em até sete dias.",
+          "pt": "Puoi scegliere tra la sostituzione con un'altra caffettiera o il rimborso del denaro. La sostituzione richiede fino a dieci giorni; il rimborso arriva sul tuo conto entro un termine massimo di sette giorni."
+        },
+        {
+          "speaker": "Pedro",
+          "target": "Prefiro a devolução, porque é mais rápida e eu posso comprar outra cafeteira perto de casa.",
+          "pt": "Preferisco il rimborso, perché è più rapido e posso comprare un'altra caffettiera vicino a casa."
+        },
+        {
+          "speaker": "Marina",
+          "target": "Boa escolha, então. A gente agenda a coleta do produto com defeito. Pode ser quarta-feira?",
+          "pt": "Buona scelta, allora. Programiamo il ritiro del prodotto difettoso. Può essere mercoledì?"
+        },
+        {
+          "speaker": "Pedro",
+          "target": "Quarta não dá: surgiu um imprevisto no trabalho. Pode remarcar para quinta às dez?",
+          "pt": "Mercoledì non posso: è sopraggiunto un imprevisto al lavoro. Può riprogrammare per giovedì alle dieci?"
+        },
+        {
+          "speaker": "Marina",
+          "target": "Pode, sim. Fica para quinta-feira às dez. Me confirma o endereço?",
+          "pt": "Sì, certo. Resta fissato per giovedì alle dieci. Mi confermi l'indirizzo?"
+        },
+        {
+          "speaker": "Pedro",
+          "target": "Rua das Palmeiras, 310, apartamento 14. Tudo certo, então!",
+          "pt": "Rua das Palmeiras, 310, apartamento 14. Tutto bene, allora!"
+        },
+        {
+          "speaker": "Marina",
+          "target": "Tudo certo! Vou enviar a etiqueta de devolução por e-mail.",
+          "pt": "Tutto bene! Invierò l'etichetta di reso via email."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "A troca leva até dez dias; a devolução cai na sua conta em até sete dias.",
+      "prompt": "Quale opzione ha il termine massimo più breve?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Il rimborso del denaro, che richiede fino a sette giorni."
+        },
+        {
+          "id": "b",
+          "text": "La sostituzione con un'altra caffettiera, che richiede fino a dieci giorni."
+        },
+        {
+          "id": "c",
+          "text": "Entrambe richiedono lo stesso tempo."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Confronta i due termini menzionati nell'audio.",
+      "explain": "Il rimborso arriva sul conto entro un termine massimo di sette giorni e la sostituzione richiede fino a dieci giorni; per questo il rimborso ha il termine massimo più breve."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "Defeito",
+      "pt": "Difetto",
+      "note": "Ripasso: «defeito» è difetto; «com defeito» descrive il prodotto che è arrivato difettoso."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Pedro sceglie il rimborso. Qual è la sua ragione?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Perché vuole un'altra caffettiera dello stesso modello."
+        },
+        {
+          "id": "b",
+          "text": "Perché il negozio non fa sostituzioni."
+        },
+        {
+          "id": "c",
+          "text": "Perché è più rapido e può comprarne un'altra vicino a casa."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Cerca la spiegazione che dà Pedro dopo aver detto cosa preferisce.",
+      "explain": "Pedro sceglie il rimborso perché è più rapido e può comprare un'altra caffettiera vicino a casa; il negozio offre sì la sostituzione, ma richiede più tempo."
+    },
+    {
+      "id": "s05",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Defeito",
+          "pt": "Difetto"
+        },
+        {
+          "target": "A devolução",
+          "pt": "Il rimborso"
+        },
+        {
+          "target": "O prazo",
+          "pt": "Il termine"
+        },
+        {
+          "target": "Agendar a coleta",
+          "pt": "Programmare il ritiro"
+        },
+        {
+          "target": "Me confirma o endereço",
+          "pt": "Confermami l'indirizzo"
+        }
+      ],
+      "hint": "Abbina ogni espressione al suo significato in italiano.",
+      "explain": "Ripasso: «defeito» è difetto, «prazo» è termine e «me confirma o endereço» chiede di confermare l'indirizzo."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Me confirma o endereço",
+      "pt": "Confermami l'indirizzo",
+      "note": "Ripasso: «me confirma» chiede la conferma di un dato; qui, l'indirizzo del ritiro."
+    },
+    {
+      "id": "s07",
+      "type": "order",
+      "pt": "Preferisco il rimborso perché è più rapido.",
+      "tokens": [
+        "devolução",
+        "Prefiro",
+        "é",
+        "porque",
+        "a",
+        "mais",
+        "rápida"
+      ],
+      "answers": [
+        [
+          "Prefiro",
+          "a",
+          "devolução",
+          "porque",
+          "é",
+          "mais",
+          "rápida"
+        ]
+      ],
+      "hint": "Inizia dalla scelta e giustificala con il connettore di causa.",
+      "explain": "«Prefiro a devolução porque é mais rápida» giustifica la scelta; «mais rápida» è il comparativo di velocità."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "Scrivi in portoghese: «È sopraggiunto un imprevisto; posso riprogrammare il ritiro per giovedì?»",
+      "accepted": [
+        "Surgiu um imprevisto; posso remarcar a coleta para quinta?",
+        "Surgiu um imprevisto. Posso remarcar a coleta para quinta?",
+        "Surgiu um imprevisto, posso remarcar a coleta para quinta?",
+        "Surgiu um imprevisto; posso remarcar a coleta para quinta-feira?",
+        "Surgiu um imprevisto. Posso remarcar a coleta para quinta-feira?",
+        "Surgiu um imprevisto, posso remarcar a coleta para quinta-feira?",
+        "Surgiu um imprevisto; posso mudar a coleta para quinta?",
+        "Surgiu um imprevisto. Posso mudar a coleta para quinta?",
+        "Surgiu um imprevisto. Posso mudar a coleta para quinta-feira?",
+        "Surgiu um imprevisto. Posso reagendar a coleta para quinta?",
+        "Surgiu um imprevisto. Posso reagendar a coleta para quinta-feira?"
+      ],
+      "hint": "Usa l'espressione dell'unità 1 per l'imprevisto e il verbo dell'unità 1 per cambiare la data del ritiro.",
+      "explain": "«Surgiu um imprevisto» spiega il problema; «posso remarcar a coleta para quinta?» chiede il cambio di data. «Reagendar» è anche naturale."
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "Agendar a coleta",
+      "pt": "Programmare il ritiro",
+      "note": "Ripasso: «agendar» è programmare e «coleta» è il ritiro del prodotto a casa tua."
+    },
+    {
+      "id": "s10",
+      "type": "listen",
+      "target": "Pode ser quarta-feira? Quarta não dá: surgiu um imprevisto. Pode remarcar para quinta às dez?",
+      "prompt": "Quale modifica chiede Pedro?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cambiare il ritiro da mercoledì a giovedì alle dieci."
+        },
+        {
+          "id": "b",
+          "text": "Cambiare il ritiro da giovedì a mercoledì alle dieci."
+        },
+        {
+          "id": "c",
+          "text": "Annullare il ritiro perché non ha la ricevuta."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ascolta il giorno in cui non può e il nuovo giorno che propone.",
+      "explain": "Pedro non può mercoledì per un imprevisto e chiede di cambiare il ritiro a giovedì alle dieci; non annulla il ritiro."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "Cosa resta confermato alla fine della chiamata?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Il rimborso del denaro e il ritiro mercoledì."
+        },
+        {
+          "id": "b",
+          "text": "Il rimborso del denaro e il ritiro giovedì alle dieci in Rua das Palmeiras, 310."
+        },
+        {
+          "id": "c",
+          "text": "La sostituzione con un'altra caffettiera e il ritiro giovedì."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Ripassa la decisione di Pedro e i dati che Marina conferma alla fine.",
+      "explain": "Pedro sceglie il rimborso e il ritiro resta fissato per giovedì alle dieci in Rua das Palmeiras, 310, apartamento 14; la sostituzione è stata scartata."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Confrontare e giustificare in un acquisto",
+      "body": "Usa «prefiro... porque...» e comparativi come «mais rápida»; se un piano cambia, «surgiu um imprevisto» e «pode remarcar?»."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Prefiro a devolução, porque é mais rápida. Surgiu um imprevisto, então posso remarcar a coleta para quinta às dez?",
+      "pt": "Preferisco il rimborso, perché è più rapido. È sopraggiunto un imprevisto, quindi posso riprogrammare il ritiro per giovedì alle dieci?",
+      "hint": "Pronuncia la nasale di «devolução» e «então» con chiarezza e fai la domanda finale con intonazione ascendente.",
+      "explain": "La frase giustifica la scelta con «porque» e chiede il cambio di data con «surgiu um imprevisto» e «posso remarcar»."
+    }
+  ]
+}

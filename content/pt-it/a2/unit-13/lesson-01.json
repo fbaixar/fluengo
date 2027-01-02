@@ -1,0 +1,268 @@
+{
+  "id": "pt-it-a2-u13-l01",
+  "unitId": "pt-it-a2-u13",
+  "order": 1,
+  "title": "Problemi in strada",
+  "goal": "Elenca i problemi del quartiere e comprendi una conversazione su ciò che succede nella tua strada.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-it-v801",
+      "target": "O lixo não foi recolhido",
+      "pt": "Non hanno ritirato la spazzatura",
+      "example": "Faz três dias que o lixo não é recolhido.",
+      "examplePt": "Da tre giorni non ritirano la spazzatura."
+    },
+    {
+      "id": "pt-it-v802",
+      "target": "A calçada está quebrada",
+      "pt": "Il marciapiede è danneggiato",
+      "example": "Cuidado: a calçada está quebrada na frente do prédio.",
+      "examplePt": "Attenzione: il marciapiede è danneggiato davanti all'edificio."
+    },
+    {
+      "id": "pt-it-v803",
+      "target": "Tem um buraco na rua",
+      "pt": "C'è una buca in strada",
+      "example": "Tem um buraco na rua desde a semana passada.",
+      "examplePt": "C'è una buca in strada dalla settimana scorsa."
+    },
+    {
+      "id": "pt-it-v804",
+      "target": "O poste está apagado",
+      "pt": "Il lampione è spento",
+      "example": "À noite fica escuro porque o poste está apagado.",
+      "examplePt": "Di notte resta buio perché il lampione è spento."
+    },
+    {
+      "id": "pt-it-v805",
+      "target": "A iluminação pública",
+      "pt": "L'illuminazione pubblica",
+      "example": "A iluminação pública da nossa rua é fraca.",
+      "examplePt": "L'illuminazione pubblica della nostra strada è insufficiente."
+    },
+    {
+      "id": "pt-it-v806",
+      "target": "O barulho não para",
+      "pt": "Il rumore non smette",
+      "example": "O barulho do bar da esquina não para até meia-noite.",
+      "examplePt": "Il rumore del bar all'angolo non smette fino a mezzanotte."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "O lixo não foi recolhido",
+      "pt": "Non hanno ritirato la spazzatura",
+      "note": "«Recolher o lixo» significa ritirare la spazzatura; «não foi recolhido» significa che non l'hanno ritirata. Con «faz três dias que» o «há três dias» indichi da quanto tempo va avanti così e usi il presente: «o lixo não é recolhido»."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "A calçada está quebrada",
+      "pt": "Il marciapiede è danneggiato",
+      "note": "«Calçada» è il marciapiede della strada e «quebrada» significa danneggiata o rotta. «Na frente do prédio» significa davanti all'edificio."
+    },
+    {
+      "id": "s03",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Renata",
+          "target": "Bruno, faz três dias que o lixo não é recolhido. Você viu?",
+          "pt": "Bruno, da tre giorni non ritirano la spazzatura. Hai visto?"
+        },
+        {
+          "speaker": "Bruno",
+          "target": "Vi sim. E a calçada está quebrada ali na frente. Alguém já caiu?",
+          "pt": "Sì, l'ho visto. E il marciapiede è danneggiato lì davanti. Qualcuno è già caduto?"
+        },
+        {
+          "speaker": "Renata",
+          "target": "Uma senhora tropeçou ontem. Também tem um buraco na rua, perto do poste.",
+          "pt": "Una signora è inciampata ieri. C'è anche una buca in strada, vicino al lampione."
+        },
+        {
+          "speaker": "Bruno",
+          "target": "E o poste está apagado. À noite fica tudo escuro.",
+          "pt": "E il lampione è spento. Di notte resta tutto buio."
+        },
+        {
+          "speaker": "Renata",
+          "target": "A iluminação pública está péssima. Vamos fazer uma reclamação na prefeitura?",
+          "pt": "L'illuminazione pubblica è pessima. Facciamo un reclamo in comune?"
+        },
+        {
+          "speaker": "Bruno",
+          "target": "Vamos. Eu tiro fotos e você escreve a mensagem.",
+          "pt": "Andiamo. Io faccio le foto e tu scrivi il messaggio."
+        },
+        {
+          "speaker": "Renata",
+          "target": "Combinado. Hoje mesmo eu envio.",
+          "pt": "D'accordo. Lo invio oggi stesso."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "type": "listen",
+      "target": "Faz três dias que o lixo não é recolhido e a calçada está quebrada.",
+      "prompt": "Quali problemi descrive la persona?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Che non ritirano la spazzatura e che il marciapiede è danneggiato."
+        },
+        {
+          "id": "b",
+          "text": "Che il lampione è spento e che non ritirano la spazzatura."
+        },
+        {
+          "id": "c",
+          "text": "Che c'è una buca in strada e che il marciapiede è danneggiato."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ascolta cosa succede con la spazzatura e come sta la «calçada».",
+      "explain": "«O lixo não é recolhido» significa che non ritirano la spazzatura e «a calçada está quebrada» significa che il marciapiede è danneggiato; l'audio non menziona il lampione né la buca."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Tem um buraco na rua",
+      "pt": "C'è una buca in strada",
+      "note": "«Buraco» significa buca; «na rua» significa in strada. «Desde a semana passada» significa dalla settimana scorsa."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "O poste está apagado",
+      "pt": "Il lampione è spento",
+      "note": "«Poste» significa lampione e «apagado» significa spento. Per la luce del lampione si dice anche «a luz está apagada»."
+    },
+    {
+      "id": "s07",
+      "type": "choose",
+      "prompt": "Sei all'angolo e la spazzatura è da tre giorni che non viene ritirata. Cosa dici?",
+      "options": [
+        {
+          "id": "a",
+          "text": "O poste está apagado há três dias."
+        },
+        {
+          "id": "b",
+          "text": "O lixo não é recolhido há três dias."
+        },
+        {
+          "id": "c",
+          "text": "Tem um buraco na rua há três dias."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Fai attenzione a ciò che è da tre giorni che non viene ritirato; la frase corretta non parla di luce né di una buca.",
+      "explain": "«O lixo não é recolhido há três dias» parla della spazzatura; «o poste está apagado» e «tem um buraco na rua» descrivono altri problemi del quartiere. «Há três dias» e «faz três dias» esprimono la stessa cosa."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "A iluminação pública",
+      "pt": "L'illuminazione pubblica",
+      "note": "«Iluminação» significa illuminazione o illuminazione pubblica; «pública» significa pubblica. In italiano si dice «illuminazione pubblica»."
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "O barulho não para",
+      "pt": "Il rumore non smette",
+      "note": "«Barulho» significa rumore; «não para» significa che non smette. «Até meia-noite» significa fino a mezzanotte."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "Il marciapiede è danneggiato e il lampione è spento.",
+      "tokens": [
+        "está",
+        "A",
+        "e",
+        "apagado",
+        "quebrada",
+        "calçada",
+        "o",
+        "poste",
+        "está"
+      ],
+      "answers": [
+        [
+          "A",
+          "calçada",
+          "está",
+          "quebrada",
+          "e",
+          "o",
+          "poste",
+          "está",
+          "apagado"
+        ],
+        [
+          "o",
+          "poste",
+          "está",
+          "apagado",
+          "e",
+          "A",
+          "calçada",
+          "está",
+          "quebrada"
+        ]
+      ],
+      "hint": "Inizia con uno dei due problemi e uniscili con «e»; puoi iniziare dal marciapiede o dal lampione.",
+      "explain": "«A calçada está quebrada e o poste está apagado» unisce i due problemi con «e»; l'ordine delle due parti può essere invertito senza cambiare il senso."
+    },
+    {
+      "id": "s11",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "O lixo não foi recolhido",
+          "pt": "Non hanno ritirato la spazzatura"
+        },
+        {
+          "target": "A calçada está quebrada",
+          "pt": "Il marciapiede è danneggiato"
+        },
+        {
+          "target": "Tem um buraco na rua",
+          "pt": "C'è una buca in strada"
+        },
+        {
+          "target": "O poste está apagado",
+          "pt": "Il lampione è spento"
+        },
+        {
+          "target": "A iluminação pública",
+          "pt": "L'illuminazione pubblica"
+        }
+      ],
+      "hint": "Abbina ogni problema al suo significato in italiano.",
+      "explain": "«A calçada está quebrada» è il marciapiede danneggiato e «o poste está apagado» è il lampione spento; «o lixo não foi recolhido» parla della spazzatura."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Fare un reclamo nel quartiere",
+      "body": "Problema continuo: «faz três dias que...» o «há três dias que...» + presente: «o lixo não é recolhido». «Recolher o lixo»=ritirare la spazzatura; «calçada»=marciapiede. Al comune: inizia con «Bom dia» e spiega con calma."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Bom dia! Faz três dias que o lixo não é recolhido e a calçada está quebrada perto do poste.",
+      "pt": "Buongiorno! Da tre giorni non ritirano la spazzatura e il marciapiede è danneggiato vicino al lampione.",
+      "hint": "La o finale di «lixo» suona come u e la ç di «calçada» suona come s. In «três dias», la s finale di «três» è sonora perché viene prima della d.",
+      "explain": "La o finale di «lixo» suona come u e la ç di «calçada» suona come s. In «três dias», la s finale di «três» è sonora perché viene prima della d."
+    }
+  ]
+}

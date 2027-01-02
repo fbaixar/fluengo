@@ -1,0 +1,301 @@
+{
+  "id": "es-it-pre-a1-u04-l04",
+  "unitId": "es-it-pre-a1-u04",
+  "order": 4,
+  "title": "Ripasso · Spostare un appuntamento a Cali",
+  "goal": "Spostare un appuntamento.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-it-v062",
+      "target": "cita",
+      "pt": "appuntamento, orario fissato",
+      "example": "¿Me da una cita, por favor?",
+      "examplePt": "Può fissarmi un appuntamento, per favore?"
+    },
+    {
+      "id": "es-it-v058",
+      "target": "mañana",
+      "pt": "domani",
+      "example": "La cita es mañana.",
+      "examplePt": "L'appuntamento è domani."
+    },
+    {
+      "id": "es-it-v059",
+      "target": "el lunes",
+      "pt": "lunedì",
+      "example": "La cita es el lunes.",
+      "examplePt": "L'appuntamento è lunedì."
+    },
+    {
+      "id": "es-it-v061",
+      "target": "por la tarde",
+      "pt": "nel pomeriggio",
+      "example": "Mañana por la tarde.",
+      "examplePt": "Domani pomeriggio."
+    },
+    {
+      "id": "es-it-v055",
+      "target": "y media",
+      "pt": "e mezza",
+      "example": "Es la una y media.",
+      "examplePt": "È l'una e mezza."
+    },
+    {
+      "id": "es-it-v067",
+      "target": "perdón",
+      "pt": "scusa",
+      "example": "Perdón, Luis.",
+      "examplePt": "Scusa, Luis."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Paula",
+          "target": "Buenos días, ¿en qué le puedo ayudar?",
+          "pt": "Buongiorno, come posso aiutarla?"
+        },
+        {
+          "speaker": "Hugo",
+          "target": "Perdón, hoy no puedo ir. ¿Me puede cambiar la cita?",
+          "pt": "Mi scusi, oggi non posso venire. Può spostare l'appuntamento?"
+        },
+        {
+          "speaker": "Paula",
+          "target": "Claro. ¿Mañana por la tarde?",
+          "pt": "Certo. Domani pomeriggio?"
+        },
+        {
+          "speaker": "Hugo",
+          "target": "Mañana no puedo. ¿El lunes?",
+          "pt": "Domani non posso. Lunedì?"
+        },
+        {
+          "speaker": "Paula",
+          "target": "El lunes a las dos y media.",
+          "pt": "Lunedì alle due e mezza."
+        },
+        {
+          "speaker": "Hugo",
+          "target": "Listo, gracias.",
+          "pt": "D'accordo, grazie."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "choose",
+      "prompt": "Per quando è fissato l'appuntamento di Hugo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Domani pomeriggio"
+        },
+        {
+          "id": "b",
+          "text": "Lunedì, alle due e mezza"
+        },
+        {
+          "id": "c",
+          "text": "Lunedì, all'una e mezza"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Vale quanto concordato alla fine della conversazione.",
+      "explain": "El lunes a las dos y media significa lunedì alle due e mezza."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "y media",
+      "pt": "e mezza"
+    },
+    {
+      "id": "s04",
+      "type": "listen",
+      "target": "Mañana por la tarde.",
+      "prompt": "Quale momento hai sentito?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Oggi pomeriggio"
+        },
+        {
+          "id": "b",
+          "text": "Lunedì pomeriggio"
+        },
+        {
+          "id": "c",
+          "text": "Domani pomeriggio"
+        }
+      ],
+      "answerId": "c",
+      "hint": "La prima parola indica il giorno.",
+      "explain": "Mañana significa domani, e por la tarde significa nel pomeriggio."
+    },
+    {
+      "id": "s05",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "cita",
+          "pt": "appuntamento"
+        },
+        {
+          "target": "mañana",
+          "pt": "domani"
+        },
+        {
+          "target": "por la tarde",
+          "pt": "nel pomeriggio"
+        },
+        {
+          "target": "perdón",
+          "pt": "scusa"
+        }
+      ],
+      "hint": "Separa ciò che indica il tempo da ciò che è una scusa.",
+      "explain": "Cita è l'orario fissato, e perdón introduce una scusa."
+    },
+    {
+      "id": "s06",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Giorno e ora",
+      "body": "Per il giorno, usa el: el lunes. Per l'ora fissata, usa a las: a las dos y media. Per l'una, a la una."
+    },
+    {
+      "id": "s07",
+      "type": "order",
+      "pt": "L'appuntamento è lunedì pomeriggio.",
+      "tokens": [
+        "tarde",
+        "el",
+        "cita",
+        "por",
+        "la",
+        "es",
+        "la",
+        "lunes"
+      ],
+      "answers": [
+        [
+          "la",
+          "cita",
+          "es",
+          "el",
+          "lunes",
+          "por",
+          "la",
+          "tarde"
+        ],
+        [
+          "el",
+          "lunes",
+          "por",
+          "la",
+          "tarde",
+          "es",
+          "la",
+          "cita"
+        ],
+        [
+          "el",
+          "lunes",
+          "la",
+          "cita",
+          "es",
+          "por",
+          "la",
+          "tarde"
+        ],
+        [
+          "la",
+          "cita",
+          "es",
+          "por",
+          "la",
+          "tarde",
+          "el",
+          "lunes"
+        ]
+      ],
+      "hint": "Un'opzione è dire prima il giorno e poi la parte del giorno.",
+      "explain": "Prima di lunes viene solo el, senza en."
+    },
+    {
+      "id": "s08",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "ñ e ll",
+      "body": "In mañana, la ñ suona come gn. In llego, la ll ricorda la i di «ieri»."
+    },
+    {
+      "id": "s09",
+      "type": "type",
+      "pt": "Mi scusi, l'appuntamento è domani?",
+      "accepted": [
+        "Perdón, ¿la cita es mañana?",
+        "Perdón, ¿mañana es la cita?",
+        "Perdón, ¿es mañana la cita?",
+        "Disculpe, ¿la cita es mañana?",
+        "Perdone, ¿la cita es mañana?",
+        "Disculpa, ¿la cita es mañana?",
+        "Disculpa, ¿mañana es la cita?",
+        "Disculpa, ¿es mañana la cita?",
+        "Disculpe, ¿mañana es la cita?",
+        "Disculpe, ¿es mañana la cita?",
+        "Perdona, ¿la cita es mañana?",
+        "Perdona, ¿mañana es la cita?",
+        "Perdona, ¿es mañana la cita?",
+        "Perdone, ¿mañana es la cita?",
+        "Perdone, ¿es mañana la cita?"
+      ],
+      "hint": "Chiedi scusa e poi fai la domanda con la cita.",
+      "explain": "Perdón richiama l'attenzione con cortesia, e la cita è mañana chiede la data."
+    },
+    {
+      "id": "s10",
+      "type": "speak",
+      "target": "Perdón, ¿me da una cita para el lunes?",
+      "pt": "Mi scusi, può fissarmi un appuntamento lunedì?",
+      "hint": "Fai una pausa dopo perdón.",
+      "explain": "Per el lunes si indica il giorno che desideri."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "Preferisci lunedì pomeriggio. Cosa rispondi?",
+      "options": [
+        {
+          "id": "a",
+          "text": "El lunes por la tarde."
+        },
+        {
+          "id": "b",
+          "text": "El viernes por la tarde."
+        },
+        {
+          "id": "c",
+          "text": "Mañana por la tarde."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Controlla il nome del giorno.",
+      "explain": "Lunes è lunedì. Viernes è venerdì."
+    },
+    {
+      "id": "s12",
+      "type": "speak",
+      "target": "Son las dos y media.",
+      "pt": "Sono le due e mezza.",
+      "hint": "Inizia dal plurale e finisci con i minuti.",
+      "explain": "Son las concorda con dos, e y media aggiunge trenta minuti."
+    }
+  ]
+}

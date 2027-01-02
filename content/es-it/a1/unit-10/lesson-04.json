@@ -1,0 +1,389 @@
+{
+  "id": "es-it-a1-u10-l04",
+  "unitId": "es-it-a1-u10",
+  "order": 4,
+  "title": "Revisione finale · Un invito a Santa Marta",
+  "goal": "Fai un invito, riprogramma e conferma i dettagli via messaggio.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-it-v222",
+      "target": "te invito",
+      "pt": "ti invito",
+      "example": "Te invito a la cena en mi casa.",
+      "examplePt": "Ti invito a cena a casa mia."
+    },
+    {
+      "id": "es-it-v223",
+      "target": "la invitación",
+      "pt": "l'invito",
+      "example": "Gracias por la invitación.",
+      "examplePt": "Grazie per l'invito."
+    },
+    {
+      "id": "es-it-v224",
+      "target": "¿vienes?",
+      "pt": "vieni?",
+      "example": "¿Vienes a la cena del sábado?",
+      "examplePt": "Vieni a cena sabato?"
+    },
+    {
+      "id": "es-it-v229",
+      "target": "el domingo",
+      "pt": "la domenica",
+      "example": "El domingo no trabajo.",
+      "examplePt": "Domenica non lavoro."
+    },
+    {
+      "id": "es-it-v230",
+      "target": "se me complicó",
+      "pt": "è diventato complicato per me",
+      "example": "Se me complicó el sábado.",
+      "examplePt": "Il sabato è diventato complicato per me."
+    },
+    {
+      "id": "es-it-v233",
+      "target": "te aviso",
+      "pt": "ti avviso",
+      "example": "Te aviso mañana.",
+      "examplePt": "Ti avviso domani."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Valentina",
+          "target": "Hola, Camila. Te invito a la cena en mi casa el sábado.",
+          "pt": "Ciao, Camila. Ti invito a cena a casa mia sabato."
+        },
+        {
+          "speaker": "Camila",
+          "target": "¡Gracias por la invitación! ¿A qué hora?",
+          "pt": "Grazie per l'invito! A che ora?"
+        },
+        {
+          "speaker": "Valentina",
+          "target": "A las siete. ¿Vienes?",
+          "pt": "Alle sette. Vieni?"
+        },
+        {
+          "speaker": "Camila",
+          "target": "Sí, claro. ¿Llevo algo?",
+          "pt": "Sì, certo. Porto qualcosa?"
+        },
+        {
+          "speaker": "Valentina",
+          "target": "No, gracias. Te mando la dirección por mensaje.",
+          "pt": "No, grazie. Ti mando l'indirizzo via messaggio."
+        },
+        {
+          "speaker": "Camila",
+          "target": "Valentina, lo siento. Se me complicó el sábado. Me salió un turno en el taller.",
+          "pt": "Valentina, mi dispiace molto. Sabato è diventato complicato per me. È saltato fuori un turno in officina."
+        },
+        {
+          "speaker": "Valentina",
+          "target": "No te preocupes. ¿Te queda bien el domingo?",
+          "pt": "Non preoccuparti. Ti va bene domenica?"
+        },
+        {
+          "speaker": "Camila",
+          "target": "El domingo sí. ¿Lo dejamos para el domingo a las siete?",
+          "pt": "Domenica sì. Lo lasciamo per domenica alle sette?"
+        },
+        {
+          "speaker": "Valentina",
+          "target": "Perfecto. Te aviso si algo cambia.",
+          "pt": "Perfetto. Ti avviso se qualcosa cambia."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "te invito",
+          "pt": "ti invito"
+        },
+        {
+          "target": "la invitación",
+          "pt": "l'invito"
+        },
+        {
+          "target": "se me complicó",
+          "pt": "è diventato complicato per me"
+        },
+        {
+          "target": "el domingo",
+          "pt": "la domenica"
+        },
+        {
+          "target": "te aviso",
+          "pt": "ti avviso"
+        }
+      ],
+      "hint": "Pensa all'invito di Valentina e alla risposta di Camila.",
+      "explain": "Te invito e la invitación riguardano l'invito; se me complicó spiega l'imprevisto; el domingo è il nuovo giorno; te aviso promette di avvisare."
+    },
+    {
+      "id": "s03",
+      "type": "listen",
+      "target": "Te invito a la cena del sábado en mi casa. ¿Vienes? Te mando la dirección por mensaje.",
+      "prompt": "Cosa chiede la persona dopo l'invito?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Se l'altra persona viene"
+        },
+        {
+          "id": "b",
+          "text": "Se l'altra persona porta qualcosa"
+        },
+        {
+          "id": "c",
+          "text": "A che ora è la cena"
+        }
+      ],
+      "answerId": "a",
+      "hint": "La domanda dopo l'invito ha una sola parola.",
+      "explain": "¿Vienes? chiede se la persona viene alla cena. L'orario non viene chiesto in questa battuta."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Devi rifiutare sabato per un imprevisto e proporre domenica. Cosa dici?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Gracias por la invitación. ¿Llevo algo?"
+        },
+        {
+          "id": "b",
+          "text": "Te invito a la cena en mi casa."
+        },
+        {
+          "id": "c",
+          "text": "Lo siento, se me complicó el sábado. ¿Lo dejamos para el domingo?"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Scusati, spiega il sabato e proponi la domenica.",
+      "explain": "Lo siento, se me complicó el sábado. ¿Lo dejamos para el domingo? rifiuta con gentilezza e riprogramma."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Ti mando l'indirizzo via messaggio.",
+      "tokens": [
+        "dirección",
+        "mensaje",
+        "te",
+        "la",
+        "por",
+        "mando"
+      ],
+      "answers": [
+        [
+          "te",
+          "mando",
+          "la",
+          "dirección",
+          "por",
+          "mensaje"
+        ],
+        [
+          "te",
+          "mando",
+          "por",
+          "mensaje",
+          "la",
+          "dirección"
+        ],
+        [
+          "por",
+          "mensaje",
+          "te",
+          "mando",
+          "la",
+          "dirección"
+        ]
+      ],
+      "hint": "Por mensaje può venire all'inizio, tra te mando e la dirección o alla fine.",
+      "explain": "Te mando la dirección por mensaje è l'ordine più comune. È naturale anche te mando por mensaje la dirección."
+    },
+    {
+      "id": "s06",
+      "type": "type",
+      "pt": "Mi dispiace molto, sabato è diventato complicato. Ti avviso.",
+      "accepted": [
+        "Lo siento, se me complicó el sábado. Te aviso.",
+        "Lo siento, se me complicó el sábado. Yo te aviso.",
+        "Lo siento, se me complicó el sábado. Te aviso después.",
+        "Lo siento, se me complicó el sábado. Te aviso luego.",
+        "Lo siento, se me complicó el sábado. Yo te aviso después.",
+        "Lo siento, se me complicó el sábado. Yo te aviso luego.",
+        "Lo siento, el sábado se me complicó. Te aviso.",
+        "Lo siento, el sábado se me complicó. Yo te aviso.",
+        "Lo siento, el sábado se me complicó. Te aviso después.",
+        "Lo siento, el sábado se me complicó. Te aviso luego.",
+        "Lo siento, el sábado se me complicó. Yo te aviso después.",
+        "Lo siento, el sábado se me complicó. Yo te aviso luego."
+      ],
+      "hint": "Usa lo siento, se me complicó e te aviso.",
+      "explain": "Lo siento addolcisce il rifiuto, se me complicó el sábado spiega l'imprevisto e te aviso promette di avvisare."
+    },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Camila",
+          "target": "Hola, Valentina. Estoy frente a la droguería. ¿Tu casa es la azul?",
+          "pt": "Ciao, Valentina. Sono davanti alla farmacia. La tua casa è quella blu?"
+        },
+        {
+          "speaker": "Valentina",
+          "target": "Sí, esa es. La entrada está al lado del parque, a la izquierda.",
+          "pt": "Sì, è quella. L'ingresso è accanto al parco, a sinistra."
+        },
+        {
+          "speaker": "Camila",
+          "target": "Perfecto. Ya voy. Llevo un jugo de mora.",
+          "pt": "Perfetto. Vengo subito. Porto un succo di mora."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "Hola. Mi casa queda frente a la droguería, al lado del parque. La entrada está a la izquierda.",
+      "prompt": "Come identificare la casa di Valentina?",
+      "options": [
+        {
+          "id": "a",
+          "text": "È la casa di fronte alla farmacia, accanto al parco, con ingresso a sinistra"
+        },
+        {
+          "id": "b",
+          "text": "È la casa di fronte al parco, accanto alla farmacia, con ingresso a destra"
+        },
+        {
+          "id": "c",
+          "text": "È la casa dietro la farmacia, accanto al parco, con ingresso a sinistra"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Controlla i tre riferimenti: farmacia, parco e sinistra.",
+      "explain": "Frente a la droguería, al lado del parque e a la izquierda descrivono la posizione della casa. Le altre opzioni scambiano un riferimento."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "Vuoi chiedere se devi portare qualcosa per la cena. Cosa dici?",
+      "options": [
+        {
+          "id": "a",
+          "text": "¿Te mando algo?"
+        },
+        {
+          "id": "b",
+          "text": "¿Llevo algo?"
+        },
+        {
+          "id": "c",
+          "text": "¿Vienes algo?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Il verbo portare è llevar.",
+      "explain": "¿Llevo algo? chiede se devi portare qualcosa. Te mando parla di inviare, e vienes algo non ha senso."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Invito e riprogrammazione",
+      "body": "Un invito breve ha un saluto, un invito e una domanda: Te invito a la cena. ¿Vienes? Se qualcosa cambia, scusati, spiega e proponi un altro giorno: Lo siento, se me complicó el sábado. ¿Lo dejamos para el domingo? Conferma con ¿Quedamos así?"
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "Vieni alla cena di sabato? Ti mando l'indirizzo.",
+      "tokens": [
+        "dirección",
+        "cena",
+        "la",
+        "vienes",
+        "sábado",
+        "te",
+        "del",
+        "a",
+        "mando",
+        "la"
+      ],
+      "answers": [
+        [
+          "vienes",
+          "a",
+          "la",
+          "cena",
+          "del",
+          "sábado",
+          "te",
+          "mando",
+          "la",
+          "dirección"
+        ],
+        [
+          "te",
+          "mando",
+          "la",
+          "dirección",
+          "vienes",
+          "a",
+          "la",
+          "cena",
+          "del",
+          "sábado"
+        ]
+      ],
+      "hint": "Sono due idee: la domanda e l'invio dell'indirizzo. Entrambe usano la.",
+      "explain": "¿Vienes a la cena del sábado? Te mando la dirección è l'ordine più comune. È naturale anche mandare prima l'indirizzo."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Va bene così? Ti avviso se qualcosa cambia.",
+      "accepted": [
+        "¿Quedamos así? Te aviso si algo cambia.",
+        "Quedamos así. Te aviso si algo cambia.",
+        "¿Quedamos así? Yo te aviso si algo cambia.",
+        "Quedamos así. Yo te aviso si algo cambia.",
+        "¿Quedamos así? Si algo cambia, te aviso.",
+        "¿Quedamos así? Si algo cambia, yo te aviso."
+      ],
+      "hint": "Fai la domanda che conferma l'accordo e poi avvisa con te aviso si algo cambia.",
+      "explain": "¿Quedamos así? conferma l'accordo, e te aviso si algo cambia avvisa sui cambiamenti."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Invito a casa in Colombia",
+      "body": "In Colombia, un invito a casa di solito è informale, ed è comune chiedere ¿Llevo algo? La risposta sincera può essere No, gracias, o suggerire qualcosa di semplice, come un jugo. Per arrivare, conferma l'indirizzo e avvisa quando sei vicino."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Te invito a la cena del domingo en mi casa. ¿Vienes? Te mando la dirección por mensaje.",
+      "pt": "Ti invito a cena domenica a casa mia. Vieni? Ti mando l'indirizzo via messaggio.",
+      "hint": "Di' l'invito con calma, fai la domanda e offri l'indirizzo.",
+      "explain": "Te invito a... fa l'invito, ¿Vienes? chiede se la persona viene, e te mando... dice come verrà inviato l'indirizzo."
+    }
+  ]
+}

@@ -1,0 +1,245 @@
+{
+  "id": "en-it-a1-u02-l03",
+  "unitId": "en-it-a1-u02",
+  "order": 3,
+  "title": "Come ci arrivo?",
+  "goal": "Chiedere e dare indicazioni brevi.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-it-excuse-me",
+      "target": "excuse me",
+      "pt": "mi scusi",
+      "example": "Excuse me, what time is it?",
+      "examplePt": "Mi scusi, che ore sono?"
+    },
+    {
+      "id": "en-it-go-straight",
+      "target": "go straight",
+      "pt": "vada dritto",
+      "example": "Go straight, please.",
+      "examplePt": "Vada dritto, per favore."
+    },
+    {
+      "id": "en-it-turn-left",
+      "target": "turn left",
+      "pt": "giri a sinistra",
+      "example": "Turn left at the bank.",
+      "examplePt": "Giri a sinistra alla banca."
+    },
+    {
+      "id": "en-it-turn-right",
+      "target": "turn right",
+      "pt": "giri a destra",
+      "example": "Turn right at the pharmacy.",
+      "examplePt": "Giri a destra alla farmacia."
+    },
+    {
+      "id": "en-it-corner",
+      "target": "corner",
+      "pt": "angolo",
+      "example": "The supermarket is on the corner.",
+      "examplePt": "Il supermercato è all'angolo."
+    },
+    {
+      "id": "en-it-across-from",
+      "target": "across from",
+      "pt": "di fronte a, dall'altra parte della strada rispetto a",
+      "example": "I live across from the bank.",
+      "examplePt": "Abito di fronte alla banca."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Excuse me. Where's the bank?",
+      "pt": "Mi scusi. Dov'è la banca?",
+      "note": "“Excuse me” serve per chiamare qualcuno con cortesia."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Go straight.",
+      "pt": "Vada dritto."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "Turn left.",
+      "pt": "Giri a sinistra."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "Turn right at the corner.",
+      "pt": "Giri a destra all'angolo."
+    },
+    {
+      "id": "s05",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Indicazioni senza soggetto",
+      "body": "Per dare un'istruzione, inizia dal verbo, senza “you”: “Go straight.” “Turn left.” Con “please”, diventa più gentile."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "The pharmacy is across from the supermarket.",
+      "pt": "La farmacia è di fronte al supermercato.",
+      "note": "“Across from” è dall'altra parte, di fronte. “Next to” è accanto."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Right non è light",
+      "body": "In “right” e “straight”, il “gh” non si pronuncia. “Right” inizia con la r inglese, senza che la lingua tocchi il palato. Con la “l”, diventa “light” (luce)."
+    },
+    {
+      "id": "s08",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Nina",
+          "target": "Excuse me. Is there a pharmacy near here?",
+          "pt": "Mi scusi. C'è una farmacia qui vicino?"
+        },
+        {
+          "speaker": "Guarda",
+          "target": "Yes, there is. Go straight and turn left at the corner.",
+          "pt": "Sì, c'è. Vada dritto e giri a sinistra all'angolo."
+        },
+        {
+          "speaker": "Nina",
+          "target": "Left at the corner?",
+          "pt": "A sinistra all'angolo?"
+        },
+        {
+          "speaker": "Guarda",
+          "target": "Yes. The pharmacy is across from the bank.",
+          "pt": "Esatto. La farmacia è di fronte alla banca."
+        },
+        {
+          "speaker": "Nina",
+          "target": "Thank you!",
+          "pt": "Grazie!"
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Turn right at the corner.",
+      "prompt": "Quale indicazione hai sentito?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Giri a sinistra all'angolo."
+        },
+        {
+          "id": "b",
+          "text": "Giri a destra all'angolo."
+        },
+        {
+          "id": "c",
+          "text": "Vada dritto fino all'angolo."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Fai attenzione alle prime due parole.",
+      "explain": "“Turn right” significa giri a destra."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Vuoi fermare una persona per strada per chiedere un'informazione. Come inizi?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Excuse me."
+        },
+        {
+          "id": "b",
+          "text": "Goodbye."
+        },
+        {
+          "id": "c",
+          "text": "Nice to meet you."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Stai per iniziare a parlare e non vuoi essere scortese.",
+      "explain": "“Excuse me” serve ad attirare l'attenzione con cortesia."
+    },
+    {
+      "id": "s11",
+      "type": "choose",
+      "prompt": "La farmacia è dall'altra parte della strada, di fronte alla banca. Completa: “The pharmacy is ___ the bank.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "next to"
+        },
+        {
+          "id": "b",
+          "text": "on"
+        },
+        {
+          "id": "c",
+          "text": "across from"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Tra i due luoghi passa la strada.",
+      "explain": "“Across from” significa di fronte, dall'altra parte. “Next to” sarebbe accanto."
+    },
+    {
+      "id": "s12",
+      "type": "order",
+      "pt": "Vada dritto e giri a destra.",
+      "tokens": [
+        "right",
+        "straight",
+        "turn",
+        "and",
+        "go"
+      ],
+      "answers": [
+        [
+          "go",
+          "straight",
+          "and",
+          "turn",
+          "right"
+        ]
+      ],
+      "hint": "Componi le due istruzioni nell'ordine in cui si cammina.",
+      "explain": "Ogni istruzione inizia dal verbo: “go” e “turn”."
+    },
+    {
+      "id": "s13",
+      "type": "type",
+      "pt": "Mi scusi. Dov'è la fermata dell'autobus?",
+      "accepted": [
+        "Excuse me. Where's the bus stop?",
+        "Excuse me. Where is the bus stop?",
+        "Excuse me. Where's the bus stop, please?",
+        "Excuse me. Where is the bus stop, please?",
+        "Excuse me. Please, where is the bus stop?",
+        "Excuse me. Please, where's the bus stop?"
+      ],
+      "hint": "Prima chiama la persona; poi chiedi del luogo.",
+      "explain": "“Excuse me” apre la conversazione e “where's” chiede dove si trova."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Go straight and turn left.",
+      "pt": "Vada dritto e giri a sinistra.",
+      "hint": "Non pronunciare il “gh” di “straight”.",
+      "explain": "Due istruzioni brevi collegate da “and”."
+    }
+  ]
+}

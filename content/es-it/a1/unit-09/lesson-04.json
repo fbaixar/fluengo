@@ -1,0 +1,415 @@
+{
+  "id": "es-it-a1-u09-l04",
+  "unitId": "es-it-a1-u09",
+  "order": 4,
+  "title": "Ripasso · Servizio in centro",
+  "goal": "Individua il servizio, segui le istruzioni e controlla il prezzo.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-it-v203",
+      "target": "la oficina de correos",
+      "pt": "l'ufficio postale",
+      "example": "¿Dónde queda la oficina de correos?",
+      "examplePt": "Dov'è l'ufficio postale?"
+    },
+    {
+      "id": "es-it-v207",
+      "target": "la ventanilla",
+      "pt": "lo sportello",
+      "example": "El turno es para la ventanilla tres.",
+      "examplePt": "Il ticket è per lo sportello tre."
+    },
+    {
+      "id": "es-it-v211",
+      "target": "llene este formulario",
+      "pt": "compili questo modulo",
+      "example": "Llene este formulario, por favor.",
+      "examplePt": "Compili questo modulo, per favore."
+    },
+    {
+      "id": "es-it-v213",
+      "target": "la cédula",
+      "pt": "il documento d'identità (documento)",
+      "example": "¿Me da su cédula, por favor?",
+      "examplePt": "Mi dà il suo documento d'identità, per favore?"
+    },
+    {
+      "id": "es-it-v219",
+      "target": "la estampilla",
+      "pt": "il francobollo",
+      "example": "¿Cuánto cuesta la estampilla?",
+      "examplePt": "Quanto costa il francobollo?"
+    },
+    {
+      "id": "es-it-v220",
+      "target": "al fondo",
+      "pt": "in fondo",
+      "example": "La ventanilla está al fondo, a la derecha.",
+      "examplePt": "Lo sportello è in fondo, a destra."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Diego",
+          "target": "Buenos días. ¿Dónde queda la oficina de correos?",
+          "pt": "Buongiorno. Dov'è l'ufficio postale?"
+        },
+        {
+          "speaker": "Vigilante",
+          "target": "Está al fondo, al lado del banco.",
+          "pt": "È in fondo, accanto alla banca."
+        },
+        {
+          "speaker": "Diego",
+          "target": "Gracias. Necesito enviar un paquete.",
+          "pt": "Grazie. Devo spedire un pacco."
+        },
+        {
+          "speaker": "Empleada",
+          "target": "Buenos días. Pase a la ventanilla uno, por favor.",
+          "pt": "Buongiorno. Passi allo sportello uno, per favore."
+        },
+        {
+          "speaker": "Diego",
+          "target": "¿Tengo que hacer la fila?",
+          "pt": "Devo fare la fila?"
+        },
+        {
+          "speaker": "Empleada",
+          "target": "No, ya es su turno. ¿Me da su cédula, por favor?",
+          "pt": "No, è già il suo turno. Mi dà il suo documento d'identità, per favore?"
+        },
+        {
+          "speaker": "Diego",
+          "target": "Sí, aquí está. También necesito dos estampillas.",
+          "pt": "Sì, eccolo. Ho bisogno anche di due francobolli."
+        },
+        {
+          "speaker": "Empleada",
+          "target": "Muy bien. Llene este formulario y firme aquí.",
+          "pt": "Molto bene. Compili questo modulo e firmi qui."
+        },
+        {
+          "speaker": "Diego",
+          "target": "Listo. ¿Cuánto cuesta todo?",
+          "pt": "Fatto. Quanto costa tutto?"
+        },
+        {
+          "speaker": "Empleada",
+          "target": "Son diez mil pesos.",
+          "pt": "Sono diecimila pesos."
+        },
+        {
+          "speaker": "Diego",
+          "target": "Disculpe, ¿me cobra diez mil? La etiqueta dice ocho mil.",
+          "pt": "Scusi, mi sta facendo pagare diecimila? L'etichetta dice ottomila."
+        },
+        {
+          "speaker": "Empleada",
+          "target": "Tiene razón, está mal. Son ocho mil pesos.",
+          "pt": "Ha ragione, è sbagliato. Sono ottomila pesos."
+        },
+        {
+          "speaker": "Diego",
+          "target": "Perfecto. ¿Me da el comprobante, por favor?",
+          "pt": "Perfetto. Mi dà la ricevuta, per favore?"
+        },
+        {
+          "speaker": "Empleada",
+          "target": "Con gusto. Aquí está.",
+          "pt": "Con piacere. Eccola."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "la oficina de correos",
+          "pt": "l'ufficio postale"
+        },
+        {
+          "target": "la ventanilla",
+          "pt": "lo sportello"
+        },
+        {
+          "target": "la cédula",
+          "pt": "il documento d'identità"
+        },
+        {
+          "target": "la estampilla",
+          "pt": "il francobollo"
+        },
+        {
+          "target": "al fondo",
+          "pt": "in fondo"
+        }
+      ],
+      "hint": "Pensa al luogo e agli oggetti usati durante l'assistenza.",
+      "explain": "La ventanilla è dove si viene serviti, la cédula è il documento d'identità, la estampilla è il francobollo e al fondo indica la posizione."
+    },
+    {
+      "id": "s03",
+      "type": "listen",
+      "target": "Primero llene este formulario y firme aquí. Después pase a la ventanilla tres, al fondo.",
+      "prompt": "Qual è l'ordine delle istruzioni?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Compilare e firmare; poi andare allo sportello tre in fondo"
+        },
+        {
+          "id": "b",
+          "text": "Andare allo sportello tre; poi compilare e firmare"
+        },
+        {
+          "id": "c",
+          "text": "Compilare e firmare; poi andare allo sportello tre all'ingresso"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Primero annuncia la prima azione; después annuncia la successiva.",
+      "explain": "Primero llene este formulario y firme aquí viene prima di después pase a la ventanilla tres, al fondo."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Vuoi sapere quanto costa il francobollo. Cosa chiedi?",
+      "options": [
+        {
+          "id": "a",
+          "text": "¿Dónde está el sobre?"
+        },
+        {
+          "id": "b",
+          "text": "¿Cuánto cuesta la estampilla?"
+        },
+        {
+          "id": "c",
+          "text": "¿Me da su cédula?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Chiedi il prezzo con cuánto cuesta e usa il nome colombiano del francobollo.",
+      "explain": "¿Cuánto cuesta? chiede il prezzo, e la estampilla è il francobollo in Colombia. Le altre opzioni chiedono il luogo o richiedono un documento."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Compila questo modulo e firma qui, per favore.",
+      "tokens": [
+        "aquí",
+        "este",
+        "favor",
+        "firme",
+        "formulario",
+        "llene",
+        "y",
+        "por"
+      ],
+      "answers": [
+        [
+          "llene",
+          "este",
+          "formulario",
+          "y",
+          "firme",
+          "aquí",
+          "por",
+          "favor"
+        ],
+        [
+          "por",
+          "favor",
+          "llene",
+          "este",
+          "formulario",
+          "y",
+          "firme",
+          "aquí"
+        ]
+      ],
+      "hint": "Per favore può venire all'inizio o alla fine.",
+      "explain": "Llene este formulario y firme aquí, por favor è l'ordine più comune. È naturale anche iniziare con por favor."
+    },
+    {
+      "id": "s06",
+      "type": "type",
+      "pt": "Compila questo modulo, per favore.",
+      "accepted": [
+        "Llene este formulario, por favor.",
+        "Llene este formulario.",
+        "Por favor, llene este formulario.",
+        "Complete este formulario, por favor.",
+        "Complete este formulario.",
+        "Por favor, complete este formulario.",
+        "Diligencie este formulario, por favor.",
+        "Diligencie este formulario.",
+        "Por favor, diligencie este formulario.",
+        "Llena este formulario, por favor.",
+        "Llena este formulario.",
+        "Por favor, llena este formulario.",
+        "Completa este formulario, por favor.",
+        "Completa este formulario.",
+        "Por favor, completa este formulario.",
+        "Diligencia este formulario, por favor.",
+        "Diligencia este formulario.",
+        "Por favor, diligencia este formulario."
+      ],
+      "hint": "Con usted, usa llene, complete o diligencie. Con tú, usa llena, completa o diligencia.",
+      "explain": "Llene este formulario è l'istruzione per compilare; complete e diligencie sono sinonimi. Por favor può venire all'inizio o alla fine."
+    },
+    {
+      "id": "s07",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Diego",
+          "target": "Disculpe, ¿el cajero está cerrado?",
+          "pt": "Scusi, il bancomat è chiuso?"
+        },
+        {
+          "speaker": "Vigilante",
+          "target": "Sí, pero puede usar la ventanilla.",
+          "pt": "Sì, ma può usare lo sportello."
+        },
+        {
+          "speaker": "Diego",
+          "target": "¿Tengo que hacer la fila?",
+          "pt": "Devo fare la fila?"
+        },
+        {
+          "speaker": "Vigilante",
+          "target": "No, espere un momento y pase.",
+          "pt": "No, aspetti un momento e passi."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "type": "listen",
+      "target": "El cajero está cerrado. Use la ventanilla dos, al fondo. Espere un momento.",
+      "prompt": "Dov'è lo sportello che la persona deve usare?",
+      "options": [
+        {
+          "id": "a",
+          "text": "All'ingresso"
+        },
+        {
+          "id": "b",
+          "text": "In fondo"
+        },
+        {
+          "id": "c",
+          "text": "Accanto al parco"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Dopo ventanilla dos viene l'indicazione del luogo.",
+      "explain": "Usa la ventanilla dos, al fondo indica che lo sportello è in fondo. All'ingresso sarebbe en la entrada."
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "L'addetto chiede \"¿Me da su cédula?\". Qual è la risposta adeguata?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No, gracias."
+        },
+        {
+          "id": "b",
+          "text": "Sí, aquí está."
+        },
+        {
+          "id": "c",
+          "text": "Al fondo, a la derecha."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Devi consegnare il documento richiesto.",
+      "explain": "Sí, aquí está consegna il documento d'identità. No, gracias rifiuterebbe la richiesta, e al fondo, a la derecha indica il luogo."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Un servizio passo passo",
+      "body": "In un servizio, le istruzioni di solito arrivano in tre parti: dove andare (pase a la ventanilla tres, al fondo), cosa fare (llene este formulario, firme aquí) e cosa mostrare (¿me da su cédula?). Usa por favor per rendere più cortese."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "Quanto costa il francobollo?",
+      "tokens": [
+        "cuesta",
+        "estampilla",
+        "cuánto",
+        "la"
+      ],
+      "answers": [
+        [
+          "cuánto",
+          "cuesta",
+          "la",
+          "estampilla"
+        ],
+        [
+          "la",
+          "estampilla",
+          "cuánto",
+          "cuesta"
+        ]
+      ],
+      "hint": "La estampilla può aprire la domanda o stare alla fine.",
+      "explain": "¿Cuánto cuesta la estampilla? è la domanda più comune. Si sente anche la estampilla, ¿cuánto cuesta?."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Scusi, l'etichetta dice ottomila e mi fa pagare diecimila.",
+      "accepted": [
+        "Disculpe, la etiqueta dice ocho mil y me cobra diez mil.",
+        "Disculpe, la etiqueta dice ocho mil, pero me cobra diez mil.",
+        "Disculpe, la etiqueta dice ocho mil y usted me cobra diez mil.",
+        "Disculpe, la etiqueta dice ocho mil, pero usted me cobra diez mil.",
+        "Disculpe, la etiqueta dice ocho mil y me está cobrando diez mil.",
+        "Disculpe, la etiqueta dice ocho mil, pero me está cobrando diez mil.",
+        "Disculpe, la etiqueta dice ocho mil y usted me está cobrando diez mil.",
+        "Disculpe, la etiqueta dice ocho mil, pero usted me está cobrando diez mil.",
+        "Disculpa, la etiqueta dice ocho mil y me cobras diez mil.",
+        "Disculpa, la etiqueta dice ocho mil, pero me cobras diez mil.",
+        "Disculpa, la etiqueta dice ocho mil y tú me cobras diez mil.",
+        "Disculpa, la etiqueta dice ocho mil, pero tú me cobras diez mil.",
+        "Disculpa, la etiqueta dice ocho mil y me estás cobrando diez mil.",
+        "Disculpa, la etiqueta dice ocho mil, pero me estás cobrando diez mil.",
+        "Disculpa, la etiqueta dice ocho mil y tú me estás cobrando diez mil.",
+        "Disculpa, la etiqueta dice ocho mil, pero tú me estás cobrando diez mil."
+      ],
+      "hint": "Confronta i due valori con la etiqueta dice... e me cobra (o me está cobrando)...",
+      "explain": "Disculpe attenua il reclamo; la etiqueta dice ocho mil y me cobra diez mil mostra la differenza di prezzo."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "File e turni in Colombia",
+      "body": "In banca, all'ufficio postale e in clinica, è comune ricevere un turno (un biglietto con un numero) e aspettare di essere chiamati. Quando c'è molta gente, la fila può essere fuori dall'edificio. Fai attenzione al numero sullo schermo o all'avviso dell'addetta."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Disculpe, ¿dónde queda la ventanilla tres? Necesito enviar este paquete y comprar dos estampillas.",
+      "pt": "Scusi, dov'è lo sportello tre? Devo spedire questo pacco e comprare due francobolli.",
+      "hint": "Fai prima la domanda e poi di' cosa ti serve.",
+      "explain": "¿Dónde queda...? individua lo sportello, e necesito enviar... dice il servizio che vuoi risolvere."
+    }
+  ]
+}

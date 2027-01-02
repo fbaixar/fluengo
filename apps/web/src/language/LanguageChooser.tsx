@@ -4,7 +4,7 @@ import flui from '../assets/flui-acenando.webp';
 import logoDark from '../assets/logo-escuro.svg';
 import logo from '../assets/logo.svg';
 import { reducedMotion } from '../ui/motion.ts';
-import { englishEnabled } from './device.ts';
+import { englishEnabled, italianUiEnabled, isLearnerLocale } from './device.ts';
 import './language.css';
 
 export interface LanguageChooserProps {
@@ -20,6 +20,7 @@ export interface LanguageChooserProps {
 const options = [
   { locale: 'pt-BR', label: 'Falo português', bubble: 'Oi!', hint: 'Sugerido para você' },
   { locale: 'es-CO', label: 'Hablo español', bubble: '¡Hola!', hint: 'Sugerido para ti' },
+  { locale: 'it-IT', label: 'Parlo italiano', bubble: 'Ciao!', hint: 'Consigliato per te' },
   { locale: 'en-US', label: 'I speak English', bubble: 'Hello!', hint: 'Suggested for you' },
 ] as const satisfies readonly {
   locale: LearnerLocale;
@@ -31,12 +32,14 @@ const options = [
 const greetings: Record<LearnerLocale, string> = {
   'pt-BR': 'Oi!',
   'es-CO': '¡Hola!',
+  'it-IT': 'Ciao!',
   'en-US': 'Hello!',
 };
 
 const goCalls: Record<LearnerLocale, string> = {
   'pt-BR': 'Vamos!',
   'es-CO': '¡Vamos!',
+  'it-IT': 'Andiamo!',
   'en-US': 'Let’s go!',
 };
 
@@ -296,11 +299,12 @@ export function LanguageChooser({
           <span lang="pt-BR">Qual idioma você fala?</span>
           <span lang="es-CO">¿Qué idioma hablas?</span>
           {englishEnabled() && <span lang="en-US">Which language do you speak?</span>}
+          {italianUiEnabled() && <span lang="it-IT">Che lingua parli?</span>}
         </h1>
 
         <div className="lang-options" role="group" aria-labelledby={headingId}>
           {options
-            .filter((option) => option.locale !== 'en-US' || englishEnabled())
+            .filter((option) => isLearnerLocale(option.locale))
             .map((option) => {
               const isChosen = chosen === option.locale;
               return (
@@ -345,6 +349,7 @@ export function LanguageChooser({
           <span lang="pt-BR">Você pode trocar depois no seu perfil.</span>
           <span lang="es-CO">Puedes cambiarlo después en tu perfil.</span>
           {englishEnabled() && <span lang="en-US">You can change it later in your profile.</span>}
+          {italianUiEnabled() && <span lang="it-IT">Puoi cambiarla più tardi dal profilo.</span>}
         </p>
       </div>
     </section>

@@ -1,0 +1,290 @@
+{
+  "id": "pt-it-pre-a1-u04-l04",
+  "unitId": "pt-it-pre-a1-u04",
+  "order": 4,
+  "title": "Ripasso · Cambio d'orario in clinica",
+  "goal": "Sposta un appuntamento con giorno e ora e avvisa che arrivi tardi.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-it-v068",
+      "target": "Que horas são?",
+      "pt": "Che ore sono?",
+      "example": "Que horas são?",
+      "examplePt": "Che ore sono?"
+    },
+    {
+      "id": "pt-it-v071",
+      "target": "E meia",
+      "pt": "E mezza",
+      "example": "São duas e meia.",
+      "examplePt": "Sono le due e mezza."
+    },
+    {
+      "id": "pt-it-v076",
+      "target": "A consulta",
+      "pt": "L'appuntamento medico",
+      "example": "A consulta é na quarta-feira.",
+      "examplePt": "L'appuntamento medico è mercoledì."
+    },
+    {
+      "id": "pt-it-v079",
+      "target": "Quarta-feira",
+      "pt": "Mercoledì",
+      "example": "A consulta é na quarta-feira.",
+      "examplePt": "L'appuntamento medico è mercoledì."
+    },
+    {
+      "id": "pt-it-v080",
+      "target": "Quinta-feira",
+      "pt": "Giovedì",
+      "example": "A consulta é na quinta-feira.",
+      "examplePt": "L'appuntamento medico è giovedì."
+    },
+    {
+      "id": "pt-it-v084",
+      "target": "Pode ser?",
+      "pt": "Può essere?",
+      "example": "Pode ser às três?",
+      "examplePt": "Può essere alle tre?"
+    },
+    {
+      "id": "pt-it-v088",
+      "target": "Estou atrasado",
+      "pt": "Sono in ritardo (lo dice un uomo)",
+      "example": "Estou atrasado.",
+      "examplePt": "Sono in ritardo."
+    },
+    {
+      "id": "pt-it-v091",
+      "target": "Desculpa",
+      "pt": "Scusa",
+      "example": "Desculpa, estou atrasado.",
+      "examplePt": "Scusa, sono in ritardo."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Mateo",
+          "target": "Oi! Desculpa, estou atrasado. A consulta é hoje?",
+          "pt": "Ciao! Scusa, sono in ritardo. L'appuntamento è oggi?"
+        },
+        {
+          "speaker": "Beatriz",
+          "target": "Tudo bem. Hoje é quarta-feira e a consulta é às nove horas da manhã.",
+          "pt": "Va bene. Oggi è mercoledì e l'appuntamento è alle nove di mattina."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Pode ser na quinta-feira, às quatro e meia?",
+          "pt": "Si può fare giovedì, alle quattro e mezza?"
+        },
+        {
+          "speaker": "Beatriz",
+          "target": "Pode ser. Até logo!",
+          "pt": "Si può fare. A dopo!"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Até logo!",
+          "pt": "A dopo!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Hoje é quarta-feira e a consulta é às nove horas da manhã.",
+      "prompt": "Quando è l'appuntamento?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Giovedì alle quattro e mezza"
+        },
+        {
+          "id": "b",
+          "text": "Mercoledì alle due e mezza"
+        },
+        {
+          "id": "c",
+          "text": "Mercoledì alle nove di mattina"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Ascolta il giorno e l'ora menzionati.",
+      "explain": "«Hoje é quarta-feira e a consulta é às nove horas da manhã» significa «oggi è mercoledì e l'appuntamento è alle nove di mattina»."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Mateo dice: «Estou atrasado». E se lo dice Ana, cosa dice?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Estou atrasada."
+        },
+        {
+          "id": "b",
+          "text": "Estou atrasado."
+        },
+        {
+          "id": "c",
+          "text": "Já estou indo."
+        }
+      ],
+      "answerId": "a",
+      "hint": "L'aggettivo concorda con chi parla.",
+      "explain": "Ana dice «estou atrasada»; Mateo dice «estou atrasado»."
+    },
+    {
+      "id": "s04",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "A consulta",
+          "pt": "L'appuntamento medico"
+        },
+        {
+          "target": "Quarta-feira",
+          "pt": "Mercoledì"
+        },
+        {
+          "target": "Quinta-feira",
+          "pt": "Giovedì"
+        },
+        {
+          "target": "Pode ser?",
+          "pt": "Si può fare?"
+        },
+        {
+          "target": "Estou atrasado",
+          "pt": "Sono in ritardo"
+        }
+      ],
+      "hint": "Abbina ogni espressione al suo significato.",
+      "explain": "«Quarta-feira» è mercoledì e «quinta-feira» è giovedì."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "A consulta",
+      "pt": "L'appuntamento medico",
+      "note": "Ricorda: in Brasile è comune dire «a consulta» per l'appuntamento medico."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "L'appuntamento medico è mercoledì.",
+      "tokens": [
+        "quarta-feira",
+        "é",
+        "A",
+        "na",
+        "consulta"
+      ],
+      "answers": [
+        [
+          "A",
+          "consulta",
+          "é",
+          "na",
+          "quarta-feira"
+        ]
+      ],
+      "hint": "Inizia con l'articolo e l'appuntamento; il giorno porta «na».",
+      "explain": "«Na» = em + a: na quarta-feira."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Scrivi in portoghese: «Si può fare giovedì alle quattro e mezza?».",
+      "accepted": [
+        "Pode ser na quinta-feira, às quatro e meia?",
+        "Pode ser na quinta-feira, às quatro e meia",
+        "Pode ser quinta-feira, às quatro e meia?",
+        "Pode ser quinta-feira, às quatro e meia",
+        "Pode ser na quinta-feira às quatro e meia?",
+        "Pode ser na quinta-feira às quatro e meia",
+        "Pode ser na quinta, às quatro e meia?",
+        "Pode ser na quinta, às quatro e meia",
+        "Pode ser às quatro e meia na quinta-feira?",
+        "Pode ser às quatro e meia na quinta-feira",
+        "Pode ser às quatro e meia, na quinta-feira?",
+        "Pode ser às quatro e meia, na quinta-feira",
+        "Pode ser quinta às quatro e meia?",
+        "Pode ser quinta às quatro e meia",
+        "Pode ser na quinta às quatro e meia?",
+        "Pode ser na quinta às quatro e meia",
+        "Pode ser às quatro e meia na quinta?",
+        "Pode ser às quatro e meia na quinta"
+      ],
+      "hint": "Usa «pode ser», il giorno con «na» e l'ora con «às».",
+      "explain": "«Pode ser na quinta-feira, às quatro e meia?» propone il giorno e l'ora."
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "Vuoi cambiare l'appuntamento da mercoledì a giovedì. Cosa chiedi?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A consulta é na quarta-feira?"
+        },
+        {
+          "id": "b",
+          "text": "Pode ser na quinta-feira?"
+        },
+        {
+          "id": "c",
+          "text": "Que horas são?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Pensa al nuovo giorno: giovedì.",
+      "explain": "«Pode ser na quinta-feira?» propone di cambiare l'appuntamento a giovedì."
+    },
+    {
+      "id": "s09",
+      "type": "speak",
+      "target": "Desculpa, estou atrasado. Pode ser às quatro e meia?",
+      "pt": "Scusa, sono in ritardo. Si può fare alle quattro e mezza?",
+      "hint": "Fai in modo che la s di «atrasado» sia sonora e alza la voce alla fine della domanda.",
+      "explain": "In «atrasado», la s tra vocali si pronuncia sonora, come un ronzio d'ape (zzz); «pode ser?» propone un orario."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Ripasso dei suoni dell'unità",
+      "body": "In «já», la j suona come la j francese. In «atrasado», la s tra vocali si pronuncia sonora (zzz). In «segunda», «quinta» e «domingo», la sillaba forte è nasale. In «são», la desinenza «ão» è nasale; per la mezz'ora si dice «meia»."
+    },
+    {
+      "id": "s11",
+      "type": "listen",
+      "target": "Pode ser às quatro e meia?",
+      "prompt": "Che ora propone la persona?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Alle tre"
+        },
+        {
+          "id": "b",
+          "text": "Alle cinque e mezza"
+        },
+        {
+          "id": "c",
+          "text": "Alle quattro e mezza"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Ascolta il numero che viene dopo «às» e se dice «meia».",
+      "explain": "«Às quatro e meia» è alle quattro e mezza."
+    }
+  ]
+}

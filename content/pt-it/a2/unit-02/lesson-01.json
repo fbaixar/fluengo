@@ -1,0 +1,280 @@
+{
+  "id": "pt-it-a2-u02-l01",
+  "unitId": "pt-it-a2-u02",
+  "order": 1,
+  "title": "Due annunci nella stessa città",
+  "goal": "Comprendi un audio con due opzioni di appartamento ed estrai prezzo, dimensione e ubicazione.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-it-v321",
+      "target": "O anúncio",
+      "pt": "L'annuncio",
+      "example": "Vi dois anúncios de apartamento para alugar.",
+      "examplePt": "Ho visto due annunci di appartamento in affitto."
+    },
+    {
+      "id": "pt-it-v322",
+      "target": "Aluguel",
+      "pt": "L'affitto",
+      "example": "O aluguel é de mil e oitocentos reais.",
+      "examplePt": "L'affitto è di milleottocento real."
+    },
+    {
+      "id": "pt-it-v323",
+      "target": "O condomínio",
+      "pt": "Le spese condominiali",
+      "example": "O condomínio está incluído no aluguel.",
+      "examplePt": "Le spese condominiali sono incluse nell'affitto."
+    },
+    {
+      "id": "pt-it-v324",
+      "target": "Tudo incluído",
+      "pt": "Tutto incluso",
+      "example": "O aluguel é dois mil e duzentos, tudo incluído.",
+      "examplePt": "L'affitto è di duemiladuecento, tutto incluso."
+    },
+    {
+      "id": "pt-it-v325",
+      "target": "Um quarto e sala",
+      "pt": "Un appartamento con una camera e soggiorno",
+      "example": "O apartamento é de um quarto e sala.",
+      "examplePt": "L'appartamento è composto da una camera e soggiorno."
+    },
+    {
+      "id": "pt-it-v326",
+      "target": "Fica perto do metrô",
+      "pt": "Si trova vicino alla metro",
+      "example": "O prédio fica perto do metrô.",
+      "examplePt": "L'edificio si trova vicino alla metro."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "O anúncio",
+      "pt": "L'annuncio",
+      "note": "«Anúncio» significa annuncio; «anúncio de apartamento» è un annuncio di appartamento, molto comune su siti e applicazioni di affitto."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Aluguel",
+      "pt": "L'affitto",
+      "note": "«Aluguel» significa affitto; il verbo è «alugar». Negli annunci compare il valore «por mês» (al mese)."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "O condomínio",
+      "pt": "Le spese condominiali",
+      "note": "In Brasile il «condomínio» è la quota condominiale dell'edificio. Può essere inclusa nell'affitto o essere «à parte» (a parte)."
+    },
+    {
+      "id": "s04",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Affitto e spese condominiali negli annunci",
+      "body": "In Brasile gli annunci di solito mostrano l'affitto mensile e le spese condominiali a parte. «Tudo incluído» indica che il prezzo copre già le spese condominiali e altre spese; «à parte» indica che si pagano separatamente."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Tudo incluído",
+      "pt": "Tutto incluso",
+      "note": "«Tudo incluído» significa tutto incluso: il prezzo annunciato copre già le spese condominiali e, a volte, altre spese come internet."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Um quarto e sala",
+      "pt": "Un appartamento con una camera e soggiorno",
+      "note": "In Brasile «um quarto e sala» descrive un appartamento con una camera e soggiorno: una camera da letto con soggiorno; «dois quartos» indica due camere da letto. Il soggiorno e la camera sono separati."
+    },
+    {
+      "id": "s07",
+      "type": "listen",
+      "target": "Oi, Mateo! O do centro tem um quarto e sala e custa mil e oitocentos por mês, mas o condomínio é à parte. O de São José tem dois quartos e sai por dois mil e duzentos com tudo incluído.",
+      "prompt": "Quale differenza menziona Lívia sul secondo appartamento?",
+      "options": [
+        {
+          "id": "a",
+          "text": "È più economico e ha una sola camera."
+        },
+        {
+          "id": "b",
+          "text": "È più piccolo e si trova vicino al centro."
+        },
+        {
+          "id": "c",
+          "text": "Ha due camere e il prezzo include già tutto."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Ascolta quante camere ha quello di São José e cosa dice sul prezzo.",
+      "explain": "Quello di São José ha due camere e il prezzo include già le spese condominiali («com tudo incluído»); quello del centro è più economico, ma ha una sola camera e le spese condominiali sono a parte."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "Fica perto do metrô",
+      "pt": "Si trova vicino alla metro",
+      "note": "«Perto de» significa vicino a; «fica perto do metrô» significa si trova vicino alla metro. Per l'ubicazione si usa molto «fica»."
+    },
+    {
+      "id": "s09",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Mateo",
+          "target": "Lívia, ouvi seu áudio. Os dois anúncios parecem bons.",
+          "pt": "Lívia, ho ascoltato il tuo audio. I due annunci sembrano buoni."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Pois é. O do centro fica perto do metrô e custa menos.",
+          "pt": "Sì. Quello del centro si trova vicino alla metro e costa meno."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Quanto é o condomínio lá?",
+          "pt": "Quanto sono le spese condominiali lì?"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Trezentos reais. Fica tudo em dois mil e cem.",
+          "pt": "Trecento real. Il totale è duemilacento."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Aí cabe no meu orçamento. E o de São José?",
+          "pt": "Così rientra nel mio budget. E quello di São José?"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "O aluguel é dois mil e duzentos, mas já vem com condomínio e internet. É maior e tem dois quartos.",
+          "pt": "L'affitto è duemiladuecento, ma include già spese condominiali e internet. È più grande e ha due camere."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Só que eu queria ficar perto do metrô... Você acha que vale a pena pagar cem reais a mais?",
+          "pt": "Solo che io volevo stare vicino alla metro... Pensi che valga la pena pagare cento real in più?"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Se você não precisa de dois quartos, o do centro é mais prático. Mas, se quiser espaço, o de São José sai melhor.",
+          "pt": "Se non ti servono due camere, quello del centro è più pratico. Ma, se vuoi spazio, quello di São José conviene di più."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Verdade. Vou visitar os dois no sábado e decidir.",
+          "pt": "Giusto. Sabato visiterò entrambi e deciderò."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Secondo gli annunci, qual è la spesa totale dell'appartamento del centro?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Milleottocento real."
+        },
+        {
+          "id": "b",
+          "text": "Duemilacento real."
+        },
+        {
+          "id": "c",
+          "text": "Duemiladuecento real."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Somma l'affitto e le spese condominiali che si pagano a parte.",
+      "explain": "L'affitto del centro è milleottocento e le spese condominiali sono di trecento: il totale è duemilacento. Duemiladuecento è quello di São José con tutto incluso."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "L'affitto è di milleottocento al mese.",
+      "tokens": [
+        "é",
+        "O",
+        "por",
+        "aluguel",
+        "mês",
+        "mil",
+        "e",
+        "oitocentos"
+      ],
+      "answers": [
+        [
+          "O",
+          "aluguel",
+          "é",
+          "mil",
+          "e",
+          "oitocentos",
+          "por",
+          "mês"
+        ]
+      ],
+      "hint": "Inizia con il soggetto e lascia l'espressione di tempo alla fine.",
+      "explain": "«Por mês» significa al mese; negli annunci brasiliani l'affitto quasi sempre si annuncia al mese."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Scrivi in portoghese: «Le spese condominiali sono incluse?»",
+      "accepted": [
+        "O condomínio está incluído?",
+        "O condomínio está incluso?",
+        "O condomínio já está incluído?",
+        "O condomínio está incluído no preço?",
+        "O condomínio está incluso no preço?",
+        "O condomínio já está incluído no preço?",
+        "O condomínio já está incluso?",
+        "O condomínio já está incluso no preço?",
+        "O condomínio está incluído no aluguel?",
+        "O condomínio está incluso no aluguel?",
+        "O condomínio já está incluído no aluguel?",
+        "O condomínio já está incluso no aluguel?"
+      ],
+      "hint": "Chiedi se le spese condominiali dell'edificio sono comprese nell'affitto.",
+      "explain": "«O condomínio está incluído?» chiede se le spese condominiali sono incluse; anche «incluso» si capisce, sebbene «incluído» sia la forma più diretta."
+    },
+    {
+      "id": "s13",
+      "type": "choose",
+      "prompt": "Mateo dice: «Queria ficar perto do metrô». Quale annuncio soddisfa meglio questo desiderio?",
+      "options": [
+        {
+          "id": "a",
+          "text": "O do centro, que fica perto do metrô."
+        },
+        {
+          "id": "b",
+          "text": "O de São José, que tem dois quartos."
+        },
+        {
+          "id": "c",
+          "text": "Nenhum dos dois fica perto do metrô."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Cerca nel dialogo quale dei due si trova vicino alla metro.",
+      "explain": "Lívia dice che quello del centro si trova vicino alla metro; per quello di São José non si specifica la distanza dalla metro."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Oi! Vi o anúncio do apartamento de um quarto e sala. O aluguel é mil e oitocentos por mês?",
+      "pt": "Ciao! Ho visto l'annuncio dell'appartamento con una camera e soggiorno. L'affitto è di milleottocento al mese?",
+      "hint": "Pronuncia con calma «aluguel» e fai l'intonazione di domanda alla fine.",
+      "explain": "«Um quarto e sala» descrive un appartamento con una camera e soggiorno; «por mês» indica che il valore è mensile."
+    }
+  ]
+}

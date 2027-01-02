@@ -1,0 +1,318 @@
+{
+  "id": "pt-it-a2-u09-l04",
+  "unitId": "pt-it-a2-u09",
+  "order": 4,
+  "title": "Missione · Il sabato di Camila",
+  "goal": "Confronta due programmi per lo stesso orario, scegline uno e rifiuta l'altro con gentilezza.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-it-v519",
+      "target": "Tem show no sábado",
+      "pt": "C'è un concerto sabato",
+      "example": "Tem show no sábado à noite, na praça.",
+      "examplePt": "C'è un concerto sabato sera, in piazza."
+    },
+    {
+      "id": "pt-it-v522",
+      "target": "É mais barato que",
+      "pt": "È più economico di",
+      "example": "O cinema é mais barato que o show.",
+      "examplePt": "Il cinema è più economico del concerto."
+    },
+    {
+      "id": "pt-it-v525",
+      "target": "Mais caro do que",
+      "pt": "Più caro di",
+      "example": "O show é mais caro do que o cinema.",
+      "examplePt": "Il concerto è più caro del cinema."
+    },
+    {
+      "id": "pt-it-v531",
+      "target": "Que pena",
+      "pt": "Che peccato",
+      "example": "Que pena, não vou poder ir.",
+      "examplePt": "Che peccato, non potrò venire."
+    },
+    {
+      "id": "pt-it-v533",
+      "target": "Obrigado pelo convite",
+      "pt": "Grazie per l'invito",
+      "example": "Obrigado pelo convite! Mas já tenho outro compromisso.",
+      "examplePt": "Grazie per l'invito! Ma ho già un altro impegno."
+    },
+    {
+      "id": "pt-it-v535",
+      "target": "Se mudar de ideia, me avisa",
+      "pt": "Se cambi idea, avvisami",
+      "example": "Se mudar de ideia, me avisa!",
+      "examplePt": "Se cambi idea, avvisami!"
+    },
+    {
+      "id": "pt-it-v515",
+      "target": "Só para confirmar",
+      "pt": "Solo per confermare",
+      "example": "Só para confirmar: o prazo é sexta, certo?",
+      "examplePt": "Solo per confermare: la scadenza è venerdì, giusto?"
+    },
+    {
+      "id": "pt-it-v280",
+      "target": "Te convido",
+      "pt": "Ti invito",
+      "example": "Te convido para o meu aniversário!",
+      "examplePt": "Ti invito al mio compleanno!"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Lívia",
+          "target": "Camila, te convido para o show de sábado, às nove da noite, na Praça da Estação. Com meia-entrada, fica vinte reais.",
+          "pt": "Camila, ti invito al concerto di sabato, alle nove di sera, in Piazza della Stazione. Con l'ingresso a metà prezzo, viene venti real."
+        },
+        {
+          "speaker": "Camila",
+          "target": "Obrigada pelo convite, Lívia! Só para confirmar: o show começa às nove?",
+          "pt": "Grazie per l'invito, Lívia! Solo per confermare: il concerto inizia alle nove?"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Isso mesmo. E aí, você vai?",
+          "pt": "Esatto. E allora, ci vai?"
+        },
+        {
+          "speaker": "Camila",
+          "target": "Que pena, mas já tenho outro compromisso no sábado à noite: combinei de ir ao cinema com o Mateo às nove e meia. O cinema é mais barato, mas o show parece tão bom quanto o cinema!",
+          "pt": "Che peccato, ma ho già un altro impegno sabato sera: ho fissato di andare al cinema con Mateo alle nove e mezza. Il cinema è più economico, ma il concerto sembra buono quanto il cinema."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Tudo bem! Se mudar de ideia, me avisa.",
+          "pt": "Va bene! Se cambi idea, avvisami."
+        },
+        {
+          "speaker": "Camila",
+          "target": "Da próxima vez eu vou, com certeza! A gente se vê na próxima.",
+          "pt": "La prossima volta sì che vengo, senza fallo! Ci vediamo la prossima."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Combinado! Bom filme!",
+          "pt": "Fatto! Buon film!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Só para confirmar",
+      "pt": "Solo per confermare",
+      "note": "Ripasso: si usa per verificare un dato prima di rispondere: «só para confirmar: o show começa às nove?»."
+    },
+    {
+      "id": "s03",
+      "type": "listen",
+      "target": "O show começa às nove da noite e a meia-entrada custa vinte reais.",
+      "prompt": "Quali dati del concerto conferma l'audio?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Che inizia alle nove e il biglietto scontato costa venti real."
+        },
+        {
+          "id": "b",
+          "text": "Che inizia alle dieci e il biglietto intero costa quaranta real."
+        },
+        {
+          "id": "c",
+          "text": "Che inizia alle nove e mezza e costa quindici real."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ascolta l'ora che segue «começa» e il prezzo che segue «meia-entrada».",
+      "explain": "L'audio dice «às nove da noite» e «meia-entrada custa vinte reais»; le altre opzioni cambiano l'ora o mescolano il biglietto intero con quello a metà prezzo. Errore tipico: confondere il biglietto intero con la meia-entrada."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "Tão bom quanto",
+      "pt": "Buono quanto",
+      "note": "Ripasso: «tão bom quanto» significa buono quanto; confronta due cose in modo paritario."
+    },
+    {
+      "id": "s05",
+      "type": "choose",
+      "prompt": "Camila confronta il concerto e il cinema. Quale frase esprime correttamente che le sembrano entrambi ugualmente buoni?",
+      "options": [
+        {
+          "id": "a",
+          "text": "O show é mais barato do que o cinema."
+        },
+        {
+          "id": "b",
+          "text": "O show é tão bom quanto o cinema."
+        },
+        {
+          "id": "c",
+          "text": "O show é menos lotado do que o cinema."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Cerca la frase che usa «tão … quanto».",
+      "explain": "«O show é tão bom quanto o cinema» dice che sono entrambi ugualmente buoni; le altre frasi confrontano il prezzo o la quantità di persone, non la qualità. Errore tipico: usare «tão bom que» invece di «tão bom quanto»."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Obrigado pelo convite",
+      "pt": "Grazie per l'invito",
+      "note": "Ripasso: «obrigado pelo convite» significa grazie per l'invito; se sei donna, dici «obrigada»."
+    },
+    {
+      "id": "s07",
+      "type": "order",
+      "pt": "La prossima volta sì che vengo, senza fallo.",
+      "tokens": [
+        "vou",
+        "Da",
+        "vez",
+        "eu",
+        "próxima",
+        "certeza",
+        "com"
+      ],
+      "answers": [
+        [
+          "Da",
+          "próxima",
+          "vez",
+          "eu",
+          "vou",
+          "com",
+          "certeza"
+        ],
+        [
+          "Da",
+          "próxima",
+          "vez",
+          "eu",
+          "com",
+          "certeza",
+          "vou"
+        ],
+        [
+          "Da",
+          "próxima",
+          "vez",
+          "com",
+          "certeza",
+          "eu",
+          "vou"
+        ]
+      ],
+      "hint": "Inizia con «Da próxima vez»; «com certeza» può andare alla fine o prima del verbo.",
+      "explain": "«Da próxima vez eu vou, com certeza» esprime che la prossima volta sì che andrà; «com certeza» rafforza l'impegno."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "Se mudar de ideia, me avisa",
+      "pt": "Se cambi idea, avvisami",
+      "note": "Ripasso: «se mudar de ideia, me avisa» lascia aperta la possibilità di cambiare programma."
+    },
+    {
+      "id": "s09",
+      "type": "type",
+      "pt": "Scrivi in portoghese: «Grazie per l'invito, ma ho già un altro impegno».",
+      "accepted": [
+        "Obrigado pelo convite, mas já tenho outro compromisso.",
+        "Obrigada pelo convite, mas já tenho outro compromisso.",
+        "Obrigado pelo convite, mas eu já tenho outro compromisso.",
+        "Obrigada pelo convite, mas eu já tenho outro compromisso.",
+        "Obrigado pelo convite, mas já tenho um outro compromisso.",
+        "Obrigada pelo convite, mas já tenho um outro compromisso.",
+        "Obrigado pelo convite, mas eu já tenho um outro compromisso.",
+        "Obrigada pelo convite, mas eu já tenho um outro compromisso.",
+        "Agradeço o convite, mas já tenho outro compromisso.",
+        "Agradeço pelo convite, mas já tenho outro compromisso.",
+        "Agradeço o convite, mas eu já tenho outro compromisso.",
+        "Agradeço pelo convite, mas eu já tenho outro compromisso.",
+        "Agradeço o convite, mas já tenho um outro compromisso.",
+        "Agradeço pelo convite, mas já tenho um outro compromisso.",
+        "Agradeço o convite, mas eu já tenho um outro compromisso.",
+        "Agradeço pelo convite, mas eu já tenho um outro compromisso."
+      ],
+      "hint": "Inizia ringraziando con «obrigado» o «obrigada» e unisci le idee con «mas».",
+      "explain": "«Obrigado(a) pelo convite, mas já tenho outro compromisso» ringrazia e spiega il motivo; se sei donna, usa «obrigada»."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Lívia riceve la risposta di Camila. Quale risposta mantiene l'amicizia?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Então tá. Você sempre tem outro compromisso."
+        },
+        {
+          "id": "b",
+          "text": "Tudo bem! Se mudar de ideia, me avisa. A gente se vê na próxima."
+        },
+        {
+          "id": "c",
+          "text": "Poxa, logo no dia do meu show?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Scegli la risposta che accetta che Camila non possa venire senza farla sentire in colpa.",
+      "explain": "L'opzione b accetta con serenità che Camila non possa venire e lascia la porta aperta. Le altre due esprimono un rimprovero o fanno sentire in colpa Camila."
+    },
+    {
+      "id": "s11",
+      "type": "speak",
+      "target": "Obrigada pelo convite! Que pena, mas já tenho outro compromisso no sábado. Da próxima vez eu vou!",
+      "pt": "Grazie per l'invito! Che peccato, ma ho già un altro impegno sabato. La prossima volta sì che vengo!",
+      "hint": "Segna la sillaba tonica di «convite» su «vi» e quella di «compromisso» su «mis».",
+      "explain": "«Convite» ha l'accento su «vi» e «compromisso» su «mis»; la vocale finale di «convite» suona come una «i» morbida."
+    },
+    {
+      "id": "s12",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Tem show no sábado",
+          "pt": "C'è un concerto sabato"
+        },
+        {
+          "target": "É mais barato que",
+          "pt": "È più economico di"
+        },
+        {
+          "target": "Que pena",
+          "pt": "Che peccato"
+        },
+        {
+          "target": "Obrigado pelo convite",
+          "pt": "Grazie per l'invito"
+        },
+        {
+          "target": "Se mudar de ideia, me avisa",
+          "pt": "Se cambi idea, avvisami"
+        }
+      ],
+      "hint": "Abbina ogni espressione al suo significato in italiano.",
+      "explain": "«É mais barato que» significa è più economico di e «que pena» significa che peccato; «se mudar de ideia, me avisa» significa se cambi idea, avvisami."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Ripasso: confrontare e rifiutare con gentilezza",
+      "body": "Confronta con «mais barato que», «mais caro do que», «tão bom quanto». Per rifiutare: «que pena», «obrigado pelo convite» e «já tenho outro compromisso». Addolcisci con «da próxima vez eu vou». Chi invita dice: «se mudar de ideia, me avisa». «Só para confirmar» verifica dati."
+    }
+  ]
+}

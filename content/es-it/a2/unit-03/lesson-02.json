@@ -1,0 +1,262 @@
+{
+  "id": "es-it-a2-u03-l02",
+  "unitId": "es-it-a2-u03",
+  "order": 2,
+  "title": "È già partito o non ancora?",
+  "goal": "Comprendi orari e partenze con ya, todavía no e hace.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-it-v283",
+      "target": "ya salió",
+      "pt": "è già partito",
+      "example": "El bus de las dos ya salió.",
+      "examplePt": "L'autobus delle due è già partito."
+    },
+    {
+      "id": "es-it-v284",
+      "target": "todavía no",
+      "pt": "non ancora",
+      "example": "¿Ya salió el próximo bus? Todavía no.",
+      "examplePt": "Il prossimo autobus è già partito? Non ancora."
+    },
+    {
+      "id": "es-it-v285",
+      "target": "hace… minutos",
+      "pt": "… minuti fa",
+      "example": "El bus salió hace diez minutos.",
+      "examplePt": "L'autobus è partito dieci minuti fa."
+    },
+    {
+      "id": "es-it-v286",
+      "target": "con tiempo",
+      "pt": "in anticipo",
+      "example": "Es mejor llegar con tiempo.",
+      "examplePt": "È meglio arrivare in anticipo."
+    },
+    {
+      "id": "es-it-v287",
+      "target": "la plataforma",
+      "pt": "la banchina",
+      "example": "El bus sale de la plataforma cuatro.",
+      "examplePt": "L'autobus parte dalla banchina quattro."
+    },
+    {
+      "id": "es-it-v288",
+      "target": "la sala de espera",
+      "pt": "la sala d'attesa",
+      "example": "Espere en la sala de espera.",
+      "examplePt": "Aspetti nella sala d'attesa."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Empleado",
+          "target": "¿Busca el bus de las dos y media?",
+          "pt": "Stai cercando l'autobus delle due e mezza?"
+        },
+        {
+          "speaker": "Cliente",
+          "target": "Sí, ¿ya salió?",
+          "pt": "Sì, è già partito?"
+        },
+        {
+          "speaker": "Empleado",
+          "target": "Todavía no. Sale de la plataforma cuatro.",
+          "pt": "Non ancora. Parte dalla banchina quattro."
+        },
+        {
+          "speaker": "Cliente",
+          "target": "Menos mal. Llegué con tiempo.",
+          "pt": "Meno male. Sono arrivato in anticipo."
+        },
+        {
+          "speaker": "Empleado",
+          "target": "El bus anterior salió hace diez minutos.",
+          "pt": "L'autobus precedente è partito dieci minuti fa."
+        },
+        {
+          "speaker": "Cliente",
+          "target": "¿Dónde espero?",
+          "pt": "Dove aspetto?"
+        },
+        {
+          "speaker": "Empleado",
+          "target": "En la sala de espera, cerca de la plataforma cuatro.",
+          "pt": "Nella sala d'attesa, vicino alla banchina quattro."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "ya salió",
+      "pt": "è già partito",
+      "note": "El bus de las dos ya salió. — L'autobus delle due è già partito."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "todavía no",
+      "pt": "non ancora",
+      "note": "¿Ya salió el próximo bus? Todavía no. — Il prossimo autobus è già partito? Non ancora. Si dice anche todavía no ha salido: Todavía no ha salido el próximo bus."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "hace… minutos",
+      "pt": "… minuti fa",
+      "note": "El bus salió hace diez minutos. — L'autobus è partito dieci minuti fa. Hace indica un tempo già passato."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "con tiempo",
+      "pt": "in anticipo",
+      "note": "Es mejor llegar con tiempo. — È meglio arrivare in anticipo."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "la plataforma",
+      "pt": "la banchina",
+      "note": "El bus sale de la plataforma cuatro. — L'autobus parte dalla banchina quattro."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "la sala de espera",
+      "pt": "la sala d'attesa",
+      "note": "Espere en la sala de espera. — Aspetti nella sala d'attesa."
+    },
+    {
+      "id": "s08",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Ya, todavía e hace",
+      "body": "Usi ya per qualcosa che è già successo e todavía no per qualcosa che non è ancora successo: ¿Ya salió el bus? Todavía no. Per dire quanto tempo è passato, usi hace: Salió hace diez minutos. E con tiempo significa in anticipo."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "El bus de las dos ya salió, hace cinco minutos. Todavía no sale el de las dos y media; espere en la sala de espera.",
+      "prompt": "Quale autobus è già partito e dove aspettare il prossimo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Quello delle due è già partito cinque minuti fa; aspetti nella sala d'attesa"
+        },
+        {
+          "id": "b",
+          "text": "Quello delle due e mezza è già partito; aspetti sulla banchina"
+        },
+        {
+          "id": "c",
+          "text": "Quello delle due non è ancora partito; aspetti nella sala d'attesa"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ya salió indica ciò che è già partito; todavía no indica ciò che rimane.",
+      "explain": "El bus de las dos ya salió, hace cinco minutos dice che quello delle due è già partito; el de las dos y media todavía no sale e l'attesa è nella sala d'attesa."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Quale frase dice che l'autobus è partito dieci minuti fa?",
+      "options": [
+        {
+          "id": "a",
+          "text": "El bus sale hace diez minutos."
+        },
+        {
+          "id": "b",
+          "text": "El bus salió hace diez minutos."
+        },
+        {
+          "id": "c",
+          "text": "El bus salió en diez minutos."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Il verbo salir va al passato con hace.",
+      "explain": "Salió hace diez minutos usa salir al passato con hace, indicando che sono dieci minuti che l'autobus è partito. Sale e en non indicano tempo passato."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "Il prossimo autobus non è ancora partito.",
+      "tokens": [
+        "sale",
+        "próximo",
+        "todavía",
+        "bus",
+        "no",
+        "el"
+      ],
+      "answers": [
+        [
+          "el",
+          "próximo",
+          "bus",
+          "todavía",
+          "no",
+          "sale"
+        ],
+        [
+          "todavía",
+          "no",
+          "sale",
+          "el",
+          "próximo",
+          "bus"
+        ],
+        [
+          "el",
+          "próximo",
+          "bus",
+          "no",
+          "sale",
+          "todavía"
+        ]
+      ],
+      "hint": "El próximo bus può aprire la frase o stare alla fine. Usi todavía no sale o no sale todavía.",
+      "explain": "El próximo bus todavía no sale è l'ordine più comune. È anche naturale iniziare con todavía no sale o dire no sale todavía."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "L'autobus precedente è partito dieci minuti fa. Sono arrivato in anticipo.",
+      "accepted": [
+        "El bus anterior salió hace diez minutos. Llegué con tiempo.",
+        "El bus anterior salió hace diez minutos, llegué con tiempo.",
+        "El bus anterior salió hace diez minutos; llegué con tiempo.",
+        "El bus anterior salió hace diez minutos. Llegué con anticipación.",
+        "El bus anterior salió hace diez minutos. Llegué con antelación.",
+        "El bus anterior salió hace diez minutos. Llegué temprano.",
+        "Hace diez minutos salió el bus anterior. Llegué con tiempo.",
+        "Hace diez minutos salió el bus anterior. Llegué con anticipación.",
+        "Hace diez minutos salió el bus anterior. Llegué con antelación.",
+        "Hace diez minutos salió el bus anterior. Llegué temprano.",
+        "Hace diez minutos que salió el bus anterior. Llegué con tiempo.",
+        "Hace diez minutos que salió el bus anterior. Llegué con anticipación.",
+        "Hace diez minutos que salió el bus anterior. Llegué con antelación.",
+        "Hace diez minutos que salió el bus anterior. Llegué temprano."
+      ],
+      "hint": "Usi salió hace diez minutos e llegué con tiempo.",
+      "explain": "Salió hace diez minutos indica quando l'autobus è partito; llegué con tiempo mostra che sei arrivato in anticipo."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "¿Ya salió el bus de las dos y media? Todavía no. Sale de la plataforma cuatro y espero en la sala de espera.",
+      "pt": "L'autobus delle due e mezza è già partito? Non ancora. Parte dalla banchina quattro e io aspetto nella sala d'attesa.",
+      "hint": "Fai la domanda e rispondi con todavía no, con una pausa chiara.",
+      "explain": "¿Ya salió...? chiede se l'autobus è partito; todavía no nega; sale de la plataforma cuatro indica l'imbarco e la sala d'attesa è dove si aspetta."
+    }
+  ]
+}

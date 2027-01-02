@@ -1,0 +1,247 @@
+{
+  "id": "pt-it-a1-u10-l01",
+  "unitId": "pt-it-a1-u10",
+  "order": 1,
+  "title": "Inviare un invito",
+  "goal": "Fai un invito semplice via messaggio e capisci risposte brevi.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-it-v280",
+      "target": "Te convido",
+      "pt": "Ti invito",
+      "example": "Te convido para o meu aniversário!",
+      "examplePt": "Ti invito al mio compleanno!"
+    },
+    {
+      "id": "pt-it-v281",
+      "target": "Vamos comemorar",
+      "pt": "Andiamo a festeggiare",
+      "example": "Vamos comemorar no sábado!",
+      "examplePt": "Andiamo a festeggiare sabato!"
+    },
+    {
+      "id": "pt-it-v282",
+      "target": "O meu aniversário",
+      "pt": "Il mio compleanno",
+      "example": "No sábado é o meu aniversário.",
+      "examplePt": "Sabato è il mio compleanno."
+    },
+    {
+      "id": "pt-it-v283",
+      "target": "No sábado à tarde",
+      "pt": "Sabato pomeriggio",
+      "example": "No sábado à tarde vou ao parque.",
+      "examplePt": "Sabato pomeriggio vado al parco."
+    },
+    {
+      "id": "pt-it-v284",
+      "target": "Você pode ir?",
+      "pt": "Puoi venire?",
+      "example": "Te convido! Você pode ir?",
+      "examplePt": "Ti invito! Puoi venire?"
+    },
+    {
+      "id": "pt-it-v285",
+      "target": "Me avisa",
+      "pt": "Avvisami",
+      "example": "Me avisa se você vai.",
+      "examplePt": "Avvisami se vieni."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Te convido",
+      "pt": "Ti invito",
+      "note": "«Te convido» significa ti invito; serve per invitare una persona."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Vamos comemorar",
+      "pt": "Andiamo a festeggiare",
+      "note": "«Comemorar» significa celebrare o festeggiare; «vamos comemorar» significa andiamo a festeggiare."
+    },
+    {
+      "id": "s03",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Lívia",
+          "target": "Oi, Mateo! No sábado à tarde vou comemorar o meu aniversário no parque. Te convido!",
+          "pt": "Ciao, Mateo! Sabato pomeriggio vado a festeggiare il mio compleanno al parco. Ti invito!"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Que legal! Que horas?",
+          "pt": "Che bello! A che ora?"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Às três da tarde. Você pode ir?",
+          "pt": "Alle tre del pomeriggio. Puoi venire?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Posso, sim! Me avisa se mudar o lugar.",
+          "pt": "Sì, posso! Avvisami se cambia il luogo."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Combinado! Até sábado!",
+          "pt": "Affare fatto! Ci vediamo sabato!"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "type": "listen",
+      "target": "No sábado à tarde vou comemorar o meu aniversário no parque.",
+      "prompt": "Che evento c'è sabato pomeriggio?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Una festa di compleanno al parco."
+        },
+        {
+          "id": "b",
+          "text": "Una cena al caffè della piazza."
+        },
+        {
+          "id": "c",
+          "text": "Una festa di compleanno al centro commerciale."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ascolta il luogo che segue «no» e l'evento che viene dopo «comemorar».",
+      "explain": "«Comemorar o meu aniversário» significa celebrare il mio compleanno e «no parque» significa al parco; le altre opzioni cambiano il luogo o l'evento."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "O meu aniversário",
+      "pt": "Il mio compleanno",
+      "note": "«Aniversário» significa compleanno; «o meu aniversário» significa il mio compleanno."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "No sábado à tarde",
+      "pt": "Sabato pomeriggio",
+      "note": "Con il giorno della settimana usiamo «no» o «na»: no sábado, na sexta. «À tarde» significa nel pomeriggio: no sábado à tarde."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "Você pode ir?",
+      "pt": "Puoi venire?",
+      "note": "«Poder» significa potere; «você pode ir?» significa puoi venire?"
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "Vuoi invitare un amico al tuo compleanno sabato pomeriggio. Quale messaggio è naturale?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Te convido para o meu aniversário, mas não vou poder ir."
+        },
+        {
+          "id": "b",
+          "text": "Fica para a próxima, pode ser?"
+        },
+        {
+          "id": "c",
+          "text": "Te convido para o meu aniversário no sábado à tarde. Você pode ir?"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Cerca il messaggio che invita, dice quando e chiede se può venire.",
+      "explain": "«Te convido para o meu aniversário no sábado à tarde. Você pode ir?» invita, indica il giorno e chiede; la prima opzione si contraddice e la seconda non invita, rimanda il programma a un'altra occasione."
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "Me avisa",
+      "pt": "Avvisami",
+      "note": "«Me avisa» significa avvisami; si usa per chiedere all'altra persona di dirti qualche cambiamento."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "Ti invito a festeggiare il mio compleanno sabato.",
+      "tokens": [
+        "meu",
+        "comemorar",
+        "Te",
+        "o",
+        "sábado",
+        "convido",
+        "aniversário",
+        "no",
+        "para"
+      ],
+      "answers": [
+        [
+          "Te",
+          "convido",
+          "para",
+          "comemorar",
+          "o",
+          "meu",
+          "aniversário",
+          "no",
+          "sábado"
+        ]
+      ],
+      "hint": "Inizia con «Te convido» e termina con il giorno.",
+      "explain": "«Te convido para comemorar o meu aniversário no sábado» significa ti invito a festeggiare il mio compleanno sabato; «para comemorar» significa per festeggiare."
+    },
+    {
+      "id": "s11",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Te convido",
+          "pt": "Ti invito"
+        },
+        {
+          "target": "Vamos comemorar",
+          "pt": "Andiamo a festeggiare"
+        },
+        {
+          "target": "O meu aniversário",
+          "pt": "Il mio compleanno"
+        },
+        {
+          "target": "Você pode ir?",
+          "pt": "Puoi venire?"
+        },
+        {
+          "target": "Me avisa",
+          "pt": "Avvisami"
+        }
+      ],
+      "hint": "Abbina ogni espressione al suo significato.",
+      "explain": "«Te convido» significa ti invito e «me avisa» significa avvisami; «vamos comemorar» significa andiamo a festeggiare."
+    },
+    {
+      "id": "s12",
+      "type": "speak",
+      "target": "Oi! Te convido para o meu aniversário no sábado à tarde. Você pode ir?",
+      "pt": "Ciao! Ti invito al mio compleanno sabato pomeriggio. Puoi venire?",
+      "hint": "Fai in modo che la s di «sábado» suoni come la s di «sole» e che la o finale di «sábado» suoni come u.",
+      "explain": "La s di «sábado» suona come la s di «sole», non come sh; la o finale di «sábado» suona come u."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "«Te convido», «você pode» e «me avisa»",
+      "body": "«Te convido» significa ti invito; «você pode ir?» significa puoi venire?; «me avisa» significa avvisami. Con «você» il verbo va alla terza persona: você pode, você vai, você quer. «No sábado à tarde» significa sabato pomeriggio."
+    }
+  ]
+}

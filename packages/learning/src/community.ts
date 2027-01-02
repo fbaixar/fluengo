@@ -18,6 +18,9 @@ const languages: Record<CourseId, CommunityLanguage> = {
   'pt-BR': 'pt',
   'es-en': 'es',
   'pt-en': 'pt',
+  'en-it': 'en',
+  'es-it': 'es',
+  'pt-it': 'pt',
   it: 'it',
   'it-es': 'it',
   'it-en': 'it',
@@ -137,20 +140,42 @@ export function postProblem(input: string): PostProblem | null {
 
 /** Título de um selo, sem a semana. */
 export const badgeTitles: Record<BadgeKind, Record<LearnerLocale, string>> = {
-  gold: { 'pt-BR': 'Ouro da semana', 'es-CO': 'Oro de la semana', 'en-US': 'Gold of the week' },
+  gold: {
+    'pt-BR': 'Ouro da semana',
+    'es-CO': 'Oro de la semana',
+    'it-IT': 'Oro della settimana',
+    'en-US': 'Gold of the week',
+  },
   silver: {
     'pt-BR': 'Prata da semana',
     'es-CO': 'Plata de la semana',
+    'it-IT': 'Argento della settimana',
     'en-US': 'Silver of the week',
   },
   bronze: {
     'pt-BR': 'Bronze da semana',
     'es-CO': 'Bronce de la semana',
+    'it-IT': 'Bronzo della settimana',
     'en-US': 'Bronze of the week',
   },
-  teacher: { 'pt-BR': 'Melhor professor', 'es-CO': 'Mejor profe', 'en-US': 'Best teacher' },
-  helper: { 'pt-BR': 'Mais ativo na ajuda', 'es-CO': 'Quien más participa', 'en-US': 'Top helper' },
-  'full-week': { 'pt-BR': 'Semana completa', 'es-CO': 'Semana completa', 'en-US': 'Full week' },
+  teacher: {
+    'pt-BR': 'Melhor professor',
+    'es-CO': 'Mejor profe',
+    'it-IT': 'Miglior insegnante',
+    'en-US': 'Best teacher',
+  },
+  helper: {
+    'pt-BR': 'Mais ativo na ajuda',
+    'es-CO': 'Quien más participa',
+    'it-IT': 'Sempre pronto ad aiutare',
+    'en-US': 'Top helper',
+  },
+  'full-week': {
+    'pt-BR': 'Semana completa',
+    'es-CO': 'Semana completa',
+    'it-IT': 'Settimana completa',
+    'en-US': 'Full week',
+  },
 };
 
 /** Títulos dos selos em inglês (en-US). */

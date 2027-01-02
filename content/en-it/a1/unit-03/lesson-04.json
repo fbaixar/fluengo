@@ -1,0 +1,444 @@
+{
+  "id": "en-it-a1-u03-l04",
+  "unitId": "en-it-a1-u03",
+  "order": 4,
+  "title": "Ripasso: pranzo con un collega",
+  "goal": "Parlare di gusti, fare l'ordine e pagare il pranzo.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-it-can-i-have",
+      "target": "can I have…?",
+      "pt": "mi può dare…?",
+      "example": "Can I have a water, please?",
+      "examplePt": "Mi può dare un'acqua, per favore?"
+    },
+    {
+      "id": "en-it-water",
+      "target": "water",
+      "pt": "acqua",
+      "example": "There is water in the kitchen.",
+      "examplePt": "C'è acqua in cucina."
+    },
+    {
+      "id": "en-it-chicken",
+      "target": "chicken",
+      "pt": "pollo",
+      "example": "Can I have a chicken sandwich, please?",
+      "examplePt": "Puoi darmi un panino al pollo, per favore?"
+    },
+    {
+      "id": "en-it-dont-like",
+      "target": "don't like",
+      "pt": "non piacere",
+      "example": "I don't like coffee.",
+      "examplePt": "Non mi piace il caffè."
+    },
+    {
+      "id": "en-it-id-like",
+      "target": "I'd like",
+      "pt": "vorrei (richiesta cortese)",
+      "example": "I'd like a tea, please.",
+      "examplePt": "Vorrei un tè, per favore."
+    },
+    {
+      "id": "en-it-would-you-like",
+      "target": "would you like…?",
+      "pt": "vuoi…? (quando si offre)",
+      "example": "Would you like a coffee?",
+      "examplePt": "Vuoi un caffè?"
+    },
+    {
+      "id": "en-it-check",
+      "target": "check",
+      "pt": "conto (del ristorante)",
+      "example": "Can I have the check, please?",
+      "examplePt": "Mi può dare il conto, per favore?"
+    },
+    {
+      "id": "en-it-card",
+      "target": "card",
+      "pt": "carta",
+      "example": "Where's my card?",
+      "examplePt": "Dov'è la mia carta?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Rui",
+          "target": "Do you like fish, Kate?",
+          "pt": "Ti piace il pesce, Kate?"
+        },
+        {
+          "speaker": "Kate",
+          "target": "No, I don't. I like chicken.",
+          "pt": "No. Mi piace il pollo."
+        },
+        {
+          "speaker": "Garçom",
+          "target": "Hi! Would you like the menu?",
+          "pt": "Ciao! Volete il menù?"
+        },
+        {
+          "speaker": "Rui",
+          "target": "No, thank you. I'd like the fish and a water, please.",
+          "pt": "No, grazie. Vorrei il pesce e un'acqua, per favore."
+        },
+        {
+          "speaker": "Kate",
+          "target": "Can I have the chicken and a juice, please?",
+          "pt": "Posso avere il pollo e un succo, per favore?"
+        },
+        {
+          "speaker": "Garçom",
+          "target": "Sure!",
+          "pt": "Certo!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Would you like a coffee?",
+      "prompt": "Cosa hanno chiesto?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Vuoi un caffè?"
+        },
+        {
+          "id": "b",
+          "text": "Ti piace il caffè?"
+        },
+        {
+          "id": "c",
+          "text": "Vuoi un tè?"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Fai attenzione all'inizio della domanda e alla bevanda.",
+      "explain": "“Would you like” offre qualcosa. “Do you like” chiede se ti piace."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Il cameriere chiede “Would you like a salad?”, e tu vuoi. Cosa rispondi?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes, I am."
+        },
+        {
+          "id": "b",
+          "text": "No, thank you."
+        },
+        {
+          "id": "c",
+          "text": "Yes, please."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Sta offrendo qualcosa e tu accetterai.",
+      "explain": "“Yes, please” accetta un'offerta con cortesia."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Il tuo collega vuole sapere cosa ti piace. Non stai chiedendo nulla, stai solo dicendo. Cosa dici?",
+      "options": [
+        {
+          "id": "a",
+          "text": "I'd like rice and beans, please."
+        },
+        {
+          "id": "b",
+          "text": "I like rice and beans."
+        },
+        {
+          "id": "c",
+          "text": "Would you like rice and beans?"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Una delle frasi chiede, un'altra offre e un'altra parla di gusto.",
+      "explain": "“I like” parla di ciò che ti piace in generale."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Vorrei il pollo e un'insalata, per favore.",
+      "tokens": [
+        "salad",
+        "like",
+        "the",
+        "please",
+        "I'd",
+        "a",
+        "chicken",
+        "and"
+      ],
+      "answers": [
+        [
+          "I'd",
+          "like",
+          "the",
+          "chicken",
+          "and",
+          "a",
+          "salad",
+          "please"
+        ],
+        [
+          "please",
+          "I'd",
+          "like",
+          "the",
+          "chicken",
+          "and",
+          "a",
+          "salad"
+        ],
+        [
+          "I'd",
+          "like",
+          "a",
+          "salad",
+          "and",
+          "the",
+          "chicken",
+          "please"
+        ],
+        [
+          "please",
+          "I'd",
+          "like",
+          "a",
+          "salad",
+          "and",
+          "the",
+          "chicken"
+        ]
+      ],
+      "hint": "Inizia decidendo quali parole formano la richiesta cortese. Poi unisci ogni cibo al suo articolo.",
+      "explain": "“I'd like” fa la richiesta, e “and” collega i due piatti."
+    },
+    {
+      "id": "s06",
+      "type": "type",
+      "pt": "Posso avere il conto, per favore?",
+      "accepted": [
+        "Can I have the check, please?",
+        "Please, can I have the check?",
+        "Can I please have the check?",
+        "Can I have the bill, please?",
+        "Please, can I have the bill?",
+        "Can I please have the bill?",
+        "Can I get the check, please?",
+        "Please, can I get the check?",
+        "Can I please get the check?",
+        "Can I get the bill, please?",
+        "Please, can I get the bill?",
+        "Can I please get the bill?",
+        "Could I have the check, please?",
+        "Please, could I have the check?",
+        "Could I please have the check?",
+        "Could I have the bill, please?",
+        "Please, could I have the bill?",
+        "Could I please have the bill?",
+        "Could I get the check, please?",
+        "Please, could I get the check?",
+        "Could I please get the check?",
+        "Could I get the bill, please?",
+        "Please, could I get the bill?",
+        "Could I please get the bill?",
+        "May I have the check, please?",
+        "Please, may I have the check?",
+        "May I please have the check?",
+        "May I have the bill, please?",
+        "Please, may I have the bill?",
+        "May I please have the bill?",
+        "May I get the check, please?",
+        "Please, may I get the check?",
+        "May I please get the check?",
+        "May I get the bill, please?",
+        "Please, may I get the bill?",
+        "May I please get the bill?",
+        "Can you bring me the check, please?",
+        "Please, can you bring me the check?",
+        "Can you please bring me the check?",
+        "Can you bring me the bill, please?",
+        "Please, can you bring me the bill?",
+        "Can you please bring me the bill?",
+        "Can you give me the check, please?",
+        "Please, can you give me the check?",
+        "Can you please give me the check?",
+        "Can you give me the bill, please?",
+        "Please, can you give me the bill?",
+        "Can you please give me the bill?",
+        "Can you get me the check, please?",
+        "Please, can you get me the check?",
+        "Can you please get me the check?",
+        "Can you get me the bill, please?",
+        "Please, can you get me the bill?",
+        "Can you please get me the bill?",
+        "Can you bring the check, please?",
+        "Please, can you bring the check?",
+        "Can you please bring the check?",
+        "Can you bring the bill, please?",
+        "Please, can you bring the bill?",
+        "Can you please bring the bill?",
+        "Could you bring me the check, please?",
+        "Please, could you bring me the check?",
+        "Could you please bring me the check?",
+        "Could you bring me the bill, please?",
+        "Please, could you bring me the bill?",
+        "Could you please bring me the bill?",
+        "Could you give me the check, please?",
+        "Please, could you give me the check?",
+        "Could you please give me the check?",
+        "Could you give me the bill, please?",
+        "Please, could you give me the bill?",
+        "Could you please give me the bill?",
+        "Could you get me the check, please?",
+        "Please, could you get me the check?",
+        "Could you please get me the check?",
+        "Could you get me the bill, please?",
+        "Please, could you get me the bill?",
+        "Could you please get me the bill?",
+        "Could you bring the check, please?",
+        "Please, could you bring the check?",
+        "Could you please bring the check?",
+        "Could you bring the bill, please?",
+        "Please, could you bring the bill?",
+        "Could you please bring the bill?",
+        "I'd like the check, please.",
+        "Please, I'd like the check.",
+        "I'd like the bill, please.",
+        "Please, I'd like the bill.",
+        "I would like the check, please.",
+        "Please, I would like the check.",
+        "I would like the bill, please.",
+        "Please, I would like the bill.",
+        "Can we have the check, please?",
+        "Please, can we have the check?",
+        "Can we please have the check?",
+        "Can we get the check, please?",
+        "Please, can we get the check?",
+        "Can we please get the check?",
+        "Could we have the check, please?",
+        "Please, could we have the check?",
+        "Could we please have the check?",
+        "Could we get the check, please?",
+        "Please, could we get the check?",
+        "Could we please get the check?",
+        "Can we have the bill, please?",
+        "Please, can we have the bill?",
+        "Can we please have the bill?",
+        "Can we get the bill, please?",
+        "Please, can we get the bill?",
+        "Can we please get the bill?",
+        "Could we have the bill, please?",
+        "Please, could we have the bill?",
+        "Could we please have the bill?",
+        "Could we get the bill, please?",
+        "Please, could we get the bill?",
+        "Could we please get the bill?"
+      ],
+      "hint": "Ricorda come si chiede qualcosa al cameriere con cortesia.",
+      "explain": "“The check” è il conto. Con “Can I have” e “please”, la richiesta diventa cortese."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Gusto o richiesta?",
+      "body": "“I like coffee” dice che ti piace il caffè. “I'd like a coffee” chiede un caffè adesso. Nelle domande, “Do you like…?” parla di gusto e “Would you like…?” offre."
+    },
+    {
+      "id": "s08",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "I like",
+          "pt": "mi piace"
+        },
+        {
+          "target": "I don't like",
+          "pt": "non mi piace"
+        },
+        {
+          "target": "I'd like",
+          "pt": "vorrei"
+        },
+        {
+          "target": "do you like…?",
+          "pt": "ti piace…?"
+        },
+        {
+          "target": "would you like…?",
+          "pt": "vuoi…?"
+        }
+      ],
+      "hint": "Separa prima le domande dalle frasi su di te.",
+      "explain": "Il suono di “d” in “I'd” e “would” separa richieste e offerte dai gusti."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Can I have a water and the check, please?",
+      "prompt": "Cosa ha chiesto la persona?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Un succo e il conto."
+        },
+        {
+          "id": "b",
+          "text": "Un'acqua e il menù."
+        },
+        {
+          "id": "c",
+          "text": "Un'acqua e il conto."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Sono due richieste: ascolta ciò che viene prima e dopo “and”.",
+      "explain": "“A water” è un'acqua, e “the check” è il conto."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Il cameriere chiede “Card or cash?”. Hai solo la carta. Cosa rispondi?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Card, please."
+        },
+        {
+          "id": "b",
+          "text": "Cash, please."
+        },
+        {
+          "id": "c",
+          "text": "No, thank you."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Vuole sapere come pagherai.",
+      "explain": "“Card” è carta, e “cash” è denaro contante."
+    },
+    {
+      "id": "s11",
+      "type": "speak",
+      "target": "I'd like the fish and a salad, please.",
+      "pt": "Vorrei il pesce e un'insalata, per favore.",
+      "hint": "Pronuncia la d rapida di “I'd” e la “i” breve di “fish”.",
+      "explain": "È una richiesta completa e cortese."
+    }
+  ]
+}

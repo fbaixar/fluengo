@@ -1,0 +1,329 @@
+{
+  "id": "pt-it-a2-u08-l04",
+  "unitId": "pt-it-a2-u08",
+  "order": 4,
+  "title": "Missione · L'iscrizione al tutoraggio",
+  "goal": "Comprendi l'avviso di un'attività di tutoraggio, chiarisci la scadenza e conferma via messaggio come fare l'iscrizione.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-it-v501",
+      "target": "O aviso",
+      "pt": "L'avviso",
+      "example": "Saiu um aviso novo no grupo do curso.",
+      "examplePt": "È uscito un nuovo avviso nel gruppo del corso."
+    },
+    {
+      "id": "pt-it-v504",
+      "target": "Ficou marcada para",
+      "pt": "È stata fissata per",
+      "example": "A entrega ficou marcada para quarta-feira.",
+      "examplePt": "La consegna è stata fissata per mercoledì."
+    },
+    {
+      "id": "pt-it-v511",
+      "target": "O que significa",
+      "pt": "Cosa significa?",
+      "example": "O que significa «monitoria»?",
+      "examplePt": "Cosa significa «tutoraggio»?"
+    },
+    {
+      "id": "pt-it-v512",
+      "target": "Enviar por e-mail",
+      "pt": "Inviare per e-mail",
+      "example": "Tem que enviar o formulário por e-mail.",
+      "examplePt": "Bisogna inviare il modulo per e-mail."
+    },
+    {
+      "id": "pt-it-v515",
+      "target": "Só para confirmar",
+      "pt": "Solo per confermare",
+      "example": "Só para confirmar: o prazo é sexta, certo?",
+      "examplePt": "Solo per confermare: la scadenza è venerdì, giusto?"
+    },
+    {
+      "id": "pt-it-v518",
+      "target": "Fico no aguardo",
+      "pt": "Rimango in attesa",
+      "example": "Fico no aguardo da sua resposta.",
+      "examplePt": "Rimango in attesa della tua risposta."
+    },
+    {
+      "id": "pt-it-v154",
+      "target": "O prazo",
+      "pt": "La scadenza",
+      "example": "O prazo é na sexta-feira.",
+      "examplePt": "La scadenza è venerdì."
+    },
+    {
+      "id": "pt-it-v152",
+      "target": "A prova",
+      "pt": "L'esame",
+      "example": "A prova é na sexta-feira.",
+      "examplePt": "L'esame è venerdì."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Rafael",
+          "target": "Oi, professora Renata. Vi o aviso da monitoria de matemática, mas não ficou claro o prazo. As inscrições vão até quarta ou até sexta?",
+          "pt": "Hola, profesora Renata. Vi el aviso de la monitoría de matemáticas, pero no quedó claro el plazo. ¿Las inscripciones están abiertas hasta el miércoles o hasta el viernes?"
+        },
+        {
+          "speaker": "Renata",
+          "target": "Oi, Rafael! O aviso saiu ontem: as inscrições vão até sexta-feira, às cinco da tarde.",
+          "pt": "¡Hola, Rafael! El aviso salió ayer: las inscripciones están abiertas hasta el viernes, a las cinco de la tarde."
+        },
+        {
+          "speaker": "Rafael",
+          "target": "Só para confirmar: o formulário vai por e-mail, certo?",
+          "pt": "Solo para confirmar: el formulario va por correo electrónico, ¿cierto?"
+        },
+        {
+          "speaker": "Renata",
+          "target": "Isso mesmo, só por e-mail, até sexta às cinco. A entrega dos formulários ficou marcada para sexta-feira.",
+          "pt": "Así es, solo por correo electrónico, a más tardar el viernes a las cinco. La entrega de los formularios quedó programada para el viernes."
+        },
+        {
+          "speaker": "Rafael",
+          "target": "E a reunião com os monitores? Quando é?",
+          "pt": "¿Y la reunión con los monitores? ¿Cuándo es?"
+        },
+        {
+          "speaker": "Renata",
+          "target": "Ficou marcada para segunda-feira, às dez da manhã. Se você tiver dúvida, pergunte com antecedência.",
+          "pt": "Quedó programada para el lunes, a las diez de la mañana. Si tienes dudas, pregunta con anticipación."
+        },
+        {
+          "speaker": "Rafael",
+          "target": "Perfeito! Vou enviar o formulário hoje. Fico no aguardo. Obrigado!",
+          "pt": "¡Perfecto! Voy a enviar el formulario hoy. Quedo a la espera. ¡Gracias!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "O que significa",
+      "pt": "Che cosa significa?",
+      "note": "Ripasso: «o que significa…?» chiede il significato di una parola o espressione."
+    },
+    {
+      "id": "s03",
+      "type": "listen",
+      "target": "As inscrições para a monitoria vão até sexta-feira, às cinco da tarde.",
+      "prompt": "Qual è la scadenza per l'iscrizione al tutoraggio?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Entro giovedì alle cinque del pomeriggio."
+        },
+        {
+          "id": "b",
+          "text": "Entro venerdì alle cinque del pomeriggio."
+        },
+        {
+          "id": "c",
+          "text": "Entro venerdì alle dieci del mattino."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Ascolta il giorno che viene dopo «até» e l'ora che lo accompagna.",
+      "explain": "«Até sexta-feira, às cinco da tarde» fissa la data limite: entro venerdì alle cinque; le altre opzioni cambiano il giorno o l'ora. Errore tipico: confondere «sexta» (venerdì) con «quinta» (giovedì)."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "Só para confirmar",
+      "pt": "Solo per confermare",
+      "note": "Ripasso: si usa per verificare un dato prima di agire: «só para confirmar, o prazo é sexta?»."
+    },
+    {
+      "id": "s05",
+      "type": "choose",
+      "prompt": "Rafael non ha capito se il modulo si consegna di persona o via e-mail. Quale messaggio scrive alla professoressa?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Professora, o formulário vai por e-mail ou tem que entregar na coordenação?"
+        },
+        {
+          "id": "b",
+          "text": "Professora, já mandei tudo. Qualquer coisa me avisa."
+        },
+        {
+          "id": "c",
+          "text": "Professora, não entendi nada. Depois eu explico."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Cerca la domanda che menziona le due possibili modalità di consegna.",
+      "explain": "L'opzione a chiede se il modulo va via e-mail o si consegna alla coordinazione; la b dà per scontato che abbia già inviato tutto e la c non chiede nulla. Errore tipico: dire «já mandei tudo» quando ancora non sai come consegnare."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Não ficou claro",
+      "pt": "Non è stato chiaro",
+      "note": "Ripasso: «não ficou claro» significa non è stato chiaro."
+    },
+    {
+      "id": "s07",
+      "type": "order",
+      "pt": "Solo per confermare: il modulo va via e-mail.",
+      "tokens": [
+        "formulário",
+        "Só",
+        "por",
+        "confirmar",
+        "vai",
+        "e-mail",
+        "o",
+        "para"
+      ],
+      "answers": [
+        [
+          "Só",
+          "para",
+          "confirmar",
+          "o",
+          "formulário",
+          "vai",
+          "por",
+          "e-mail"
+        ]
+      ],
+      "hint": "Inizia con la formula per verificare e termina con il mezzo di invio.",
+      "explain": "«Só para confirmar: o formulário vai por e-mail» significa solo per confermare: il modulo va via e-mail. Errore tipico: dire «vai no e-mail» invece di «vai por e-mail»."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "Fico no aguardo",
+      "pt": "Resto in attesa",
+      "note": "Ripasso: «fico no aguardo» significa resto in attesa di una risposta."
+    },
+    {
+      "id": "s09",
+      "type": "type",
+      "pt": "Scrivi in portoghese: «Non è stata chiara la scadenza. Puoi spiegare meglio?».",
+      "accepted": [
+        "Não ficou claro o prazo. Pode explicar melhor?",
+        "Não ficou claro o prazo. Você pode explicar melhor?",
+        "Não ficou claro o prazo, pode explicar melhor?",
+        "Não ficou claro o prazo, você pode explicar melhor?",
+        "O prazo não ficou claro. Pode explicar melhor?",
+        "O prazo não ficou claro. Você pode explicar melhor?",
+        "O prazo não ficou claro, pode explicar melhor?",
+        "O prazo não ficou claro, você pode explicar melhor?",
+        "Não ficou claro o prazo. Pode me explicar melhor?",
+        "Não ficou claro o prazo. Você pode me explicar melhor?",
+        "O prazo não ficou claro. Pode me explicar melhor?",
+        "O prazo não ficou claro. Você pode me explicar melhor?",
+        "Não ficou claro o prazo. Poderia explicar melhor?",
+        "Não ficou claro o prazo. Você poderia explicar melhor?",
+        "Não ficou claro o prazo. Poderia me explicar melhor?",
+        "Não ficou claro o prazo. Você poderia me explicar melhor?",
+        "O prazo não ficou claro. Poderia explicar melhor?",
+        "O prazo não ficou claro. Você poderia explicar melhor?",
+        "O prazo não ficou claro. Poderia me explicar melhor?",
+        "O prazo não ficou claro. Você poderia me explicar melhor?"
+      ],
+      "hint": "Inizia dicendo che cosa non è stato chiaro e termina chiedendo che lo spieghino meglio.",
+      "explain": "«Não ficou claro o prazo. Pode explicar melhor?» è il modo naturale per dire che la scadenza non è stata chiara; aggiungere «você» non cambia il senso."
+    },
+    {
+      "id": "s10",
+      "type": "listen",
+      "target": "O formulário vai por e-mail, até sexta-feira às cinco da tarde.",
+      "prompt": "Come si consegna il modulo e qual è la scadenza?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Alla coordinazione, entro venerdì alle cinque."
+        },
+        {
+          "id": "b",
+          "text": "Via e-mail, entro giovedì alle cinque."
+        },
+        {
+          "id": "c",
+          "text": "Via e-mail, entro venerdì alle cinque."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Ascolta il mezzo di invio che viene dopo «vai» e il giorno che segue «até».",
+      "explain": "«Por e-mail, até sexta-feira às cinco da tarde» indica via e-mail entro venerdì alle cinque; le altre opzioni cambiano il mezzo o il giorno. Errore tipico: fermarsi solo su «formulário» e supporre che si consegni di persona."
+    },
+    {
+      "id": "s11",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "O aviso",
+          "pt": "L'avviso"
+        },
+        {
+          "target": "Ficou marcada para",
+          "pt": "È stata programmata per"
+        },
+        {
+          "target": "Enviar por e-mail",
+          "pt": "Inviare via e-mail"
+        },
+        {
+          "target": "Só para confirmar",
+          "pt": "Solo per confermare"
+        },
+        {
+          "target": "Fico no aguardo",
+          "pt": "Resto in attesa"
+        }
+      ],
+      "hint": "Abbina ogni espressione al suo significato in italiano.",
+      "explain": "«O aviso» è l'avviso e «enviar por e-mail» è inviare via e-mail; «só para confirmar» e «fico no aguardo» si usano quando si verificano dati via messaggio."
+    },
+    {
+      "id": "s12",
+      "type": "choose",
+      "prompt": "Rafael vuole confermare con cortesia il giorno e l'ora limite prima di inviare il modulo. Quale frase usa?",
+      "options": [
+        {
+          "id": "a",
+          "text": "O prazo é sexta ou não? Responde."
+        },
+        {
+          "id": "b",
+          "text": "Só para confirmar: o prazo é sexta, às cinco?"
+        },
+        {
+          "id": "c",
+          "text": "Já enviei o formulário. Obrigado."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Scegli la frase che verifica il dato con cortesia.",
+      "explain": "«Só para confirmar: o prazo é sexta, às cinco?» verifica la scadenza con cortesia; l'opzione a suona esigente e la c non chiede nulla. Errore tipico: dimenticare il tono nei messaggi brevi e sembrare frettoloso."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Professora, não ficou claro se o formulário vai por e-mail. Pode explicar melhor? Fico no aguardo.",
+      "pt": "Professoressa, non è stato chiaro se il modulo va via e-mail. Puoi spiegare meglio? Resto in attesa.",
+      "hint": "Rendi nasale il dittongo finale di «não» e pronuncia «e-mail» come «imeiu».",
+      "explain": "«Não» termina con un dittongo nasale «ão» che esce come «au» con aria dal naso; in Brasile «e-mail» si pronuncia come «imeiu»."
+    },
+    {
+      "id": "s14",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Ripasso: avvisi, scadenze e chiarimenti",
+      "body": "Per le scadenze: «até sexta» (entro venerdì), «às cinco», «antes do prazo». «Prorrogaram o prazo» avvisa di un cambiamento. «Não ficou claro», «pode explicar melhor?» e «só para confirmar» chiedono un chiarimento; «fico no aguardo» chiude in attesa di risposta."
+    }
+  ]
+}

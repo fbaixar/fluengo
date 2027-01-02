@@ -1,0 +1,261 @@
+{
+  "id": "pt-it-a1-u10-l03",
+  "unitId": "pt-it-a1-u10",
+  "order": 3,
+  "title": "Rispondere a un invito",
+  "goal": "Rispondi a un invito, accetta o scusati e conferma i dettagli.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-it-v292",
+      "target": "Adoraria",
+      "pt": "Mi piacerebbe molto",
+      "example": "Adoraria ir ao cinema com você.",
+      "examplePt": "Mi piacerebbe molto andare al cinema con te."
+    },
+    {
+      "id": "pt-it-v293",
+      "target": "Mas não vou poder",
+      "pt": "Ma non potrò",
+      "example": "Adoraria ir, mas não vou poder.",
+      "examplePt": "Mi piacerebbe molto andare, ma non potrò."
+    },
+    {
+      "id": "pt-it-v294",
+      "target": "Posso levar alguém?",
+      "pt": "Posso portare qualcuno?",
+      "example": "Posso levar alguém ao parque?",
+      "examplePt": "Posso portare qualcuno al parco?"
+    },
+    {
+      "id": "pt-it-v295",
+      "target": "Fico feliz",
+      "pt": "Mi fa piacere",
+      "example": "Fico feliz que você vá!",
+      "examplePt": "Mi fa piacere che tu venga!"
+    },
+    {
+      "id": "pt-it-v296",
+      "target": "Conta comigo",
+      "pt": "Puoi contare su di me",
+      "example": "Pode contar comigo!",
+      "examplePt": "Puoi contare su di me!"
+    },
+    {
+      "id": "pt-it-v297",
+      "target": "Vou confirmar até quinta",
+      "pt": "Confermerò al più tardi giovedì",
+      "example": "Vou confirmar até quinta, pode ser?",
+      "examplePt": "Confermerò al più tardi giovedì, va bene?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Adoraria",
+      "pt": "Mi piacerebbe molto",
+      "note": "«Adoraria» significa «mi piacerebbe molto»; addolcisce la risposta, sia per accettare sia per dare una brutta notizia."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Mas não vou poder",
+      "pt": "Ma non potrò",
+      "note": "«Mas» significa «ma»; «mas não vou poder» annuncia che non potrai andare."
+    },
+    {
+      "id": "s03",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Lívia",
+          "target": "Oi, Mateo! Você recebeu o meu convite?",
+          "pt": "Ciao, Mateo! Hai ricevuto il mio invito?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Recebi, sim! Adoraria ir. Conta comigo!",
+          "pt": "Sì, l'ho ricevuto! Mi piacerebbe molto andare. Puoi contare su di me!"
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Que bom! Fico feliz. Você pode trazer alguém?",
+          "pt": "Che bello! Mi fa piacere. Puoi portare qualcuno?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Posso levar minha irmã? Ela adora parques.",
+          "pt": "Posso portare mia sorella? A lei piacciono molto i parchi."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Claro! Me confirma até quinta, pode ser?",
+          "pt": "Certo! Confermami al più tardi giovedì, va bene?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Pode ser. Vou confirmar até quinta. Até lá!",
+          "pt": "Va bene. Confermerò al più tardi giovedì. Fino ad allora!"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "type": "listen",
+      "target": "Adoraria ir ao seu aniversário, mas não vou poder. Sinto muito.",
+      "prompt": "Che tipo di risposta è?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Accetta con entusiasmo."
+        },
+        {
+          "id": "b",
+          "text": "Rifiuta con cortesia."
+        },
+        {
+          "id": "c",
+          "text": "Chiede di cambiare l'orario."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Ascolta la frase che segue «mas».",
+      "explain": "«Mas não vou poder» mostra che non potrà andare; «adoraria» addolcisce il rifiuto e «sinto muito» lo fa con cortesia."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Posso levar alguém?",
+      "pt": "Posso portare qualcuno?",
+      "note": "«Levar» significa portare; «alguém» significa qualcuno."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Fico feliz",
+      "pt": "Mi fa piacere",
+      "note": "«Fico feliz» significa «mi fa piacere»; si usa quando si riceve una buona notizia."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "Conta comigo",
+      "pt": "Puoi contare su di me",
+      "note": "«Conta comigo» significa «puoi contare su di me»; conferma che la persona può contare su di te."
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "Hai ricevuto un invito, vuoi accettare e confermare la tua presenza. Cosa dici?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mas não vou poder. Sinto muito."
+        },
+        {
+          "id": "b",
+          "text": "Fica para a próxima."
+        },
+        {
+          "id": "c",
+          "text": "Adoraria ir! Conta comigo!"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Accetta con entusiasmo e conferma che puoi andare.",
+      "explain": "«Adoraria ir! Conta comigo!» accetta e conferma la presenza; le altre opzioni rifiutano o rimandano il programma a un'altra occasione."
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "Vou confirmar até quinta",
+      "pt": "Confermerò al più tardi giovedì",
+      "note": "«Até quinta», come scadenza, significa «al più tardi giovedì»; serve a fissare una data limite per confermare."
+    },
+    {
+      "id": "s10",
+      "type": "order",
+      "pt": "Mi piacerebbe molto andare. Posso portare qualcuno?",
+      "tokens": [
+        "alguém",
+        "Adoraria",
+        "levar",
+        "ir",
+        "Posso"
+      ],
+      "answers": [
+        [
+          "Adoraria",
+          "ir",
+          "Posso",
+          "levar",
+          "alguém"
+        ]
+      ],
+      "hint": "Inizia con «Adoraria ir» e termina chiedendo se puoi portare qualcuno.",
+      "explain": "«Adoraria ir. Posso levar alguém?» significa «mi piacerebbe molto andare, posso portare qualcuno?»; «adoraria» addolcisce la risposta."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "Scrivi in portoghese: «Mi piacerebbe molto andare, ma non potrò».",
+      "accepted": [
+        "Adoraria ir, mas não vou poder.",
+        "Eu adoraria ir, mas não vou poder.",
+        "Adoraria ir, mas não vou poder ir.",
+        "Eu adoraria ir, mas não vou poder ir.",
+        "Adoraria ir, mas não poderei.",
+        "Eu adoraria ir, mas não poderei.",
+        "Adoraria ir, mas não poderei ir.",
+        "Eu adoraria ir, mas não poderei ir."
+      ],
+      "hint": "Usa «adoraria ir» + «mas não vou poder».",
+      "explain": "«Adoraria ir, mas não vou poder» significa «mi piacerebbe molto andare, ma non potrò»; «mas» significa «ma»."
+    },
+    {
+      "id": "s12",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Adoraria",
+          "pt": "Mi piacerebbe molto"
+        },
+        {
+          "target": "Mas não vou poder",
+          "pt": "Ma non potrò"
+        },
+        {
+          "target": "Posso levar alguém?",
+          "pt": "Posso portare qualcuno?"
+        },
+        {
+          "target": "Fico feliz",
+          "pt": "Mi fa piacere"
+        },
+        {
+          "target": "Conta comigo",
+          "pt": "Puoi contare su di me"
+        }
+      ],
+      "hint": "Abbina ogni espressione al suo significato.",
+      "explain": "«Adoraria» significa «mi piacerebbe molto» e «conta comigo» significa «puoi contare su di me»; usale per accettare o addolcire una risposta."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Invitare e rispondere via messaggio in Brasile",
+      "body": "Nei messaggi è comune rispondere «adoraria ir!», «conta comigo!» o «mas não vou poder, sinto muito». «Me avisa» chiede che ti informino e «me confirma até quinta» chiede una conferma; «até quinta», come scadenza, significa «al più tardi giovedì»."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Adoraria ir ao seu aniversário. Posso levar alguém? Conta comigo!",
+      "pt": "Mi piacerebbe molto andare alla tua festa di compleanno. Posso portare qualcuno? Puoi contare su di me!",
+      "hint": "Rendi brevi e rilassate le a finali di «adoraria» e «conta»; la nasale di «alguém» cade alla fine.",
+      "explain": "Le a finali di «adoraria» e «conta» sono brevi e rilassate; in «alguém» la vocale nasale è il dittongo finale «ém», pronunciato con la bocca nasale."
+    }
+  ]
+}

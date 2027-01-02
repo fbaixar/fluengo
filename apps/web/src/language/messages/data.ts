@@ -20,4 +20,12 @@ export const en: typeof pt = {
   aRespostaAindaNaoFoiAceita: "The answer hasn't been accepted yet.",
   travaEntreAbas: "Couldn't reserve the cross-tab lock.",
 };
-export const copy = () => (uiLocale() === 'en-US' ? en : uiLocale() === 'es-CO' ? es : pt);
+export const it: typeof pt = {
+  semArmazenamento: 'memoria non disponibile',
+  oAparelhoNaoDeixouGuardar: 'Il dispositivo non ha consentito il salvataggio.',
+  aContaDesteNavegadorMudou: 'L’account in questo browser è cambiato.',
+  aRespostaAindaNaoFoiAceita: 'La risposta non è ancora stata accettata.',
+  travaEntreAbas: 'Impossibile ottenere l’accesso esclusivo tra le schede.',
+};
+export const copy = () =>
+  uiLocale() === 'it-IT' ? it : uiLocale() === 'en-US' ? en : uiLocale() === 'es-CO' ? es : pt;

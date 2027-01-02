@@ -1,0 +1,483 @@
+{
+  "id": "pt-it-a2-u05-l01",
+  "unitId": "pt-it-a2-u05",
+  "order": 1,
+  "title": "Cosa contiene il piatto?",
+  "goal": "Chiedi quali ingredienti contiene un piatto, spiega allergie e intolleranze e capisci la spiegazione del cameriere.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-it-v701",
+      "target": "O que leva?",
+      "pt": "Cosa contiene?",
+      "example": "O que leva a feijoada?",
+      "examplePt": "Cosa contiene la feijoada?"
+    },
+    {
+      "id": "pt-it-v702",
+      "target": "Leva carne de porco",
+      "pt": "Contiene carne di maiale",
+      "example": "A feijoada leva carne de porco e feijão preto.",
+      "examplePt": "La feijoada contiene carne di maiale e fagioli neri."
+    },
+    {
+      "id": "pt-it-v703",
+      "target": "Frutos do mar",
+      "pt": "Frutti di mare",
+      "example": "Não como frutos do mar.",
+      "examplePt": "Non mangio frutti di mare."
+    },
+    {
+      "id": "pt-it-v704",
+      "target": "Sou alérgico a",
+      "pt": "Sono allergico a",
+      "example": "Sou alérgico a frutos do mar.",
+      "examplePt": "Sono allergico ai frutti di mare."
+    },
+    {
+      "id": "pt-it-v705",
+      "target": "Tem glúten?",
+      "pt": "Contiene glutine?",
+      "example": "Esse pão tem glúten?",
+      "examplePt": "Quel pane contiene glutine?"
+    },
+    {
+      "id": "pt-it-v706",
+      "target": "Sem lactose",
+      "pt": "Senza lattosio",
+      "example": "Tem algum prato sem lactose?",
+      "examplePt": "Avete qualche piatto senza lattosio?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "O que leva?",
+      "pt": "Cosa contiene?",
+      "note": "«O que leva?» chiede quali ingredienti contiene un piatto. «Leva» deriva da «levar» e qui equivale a «contiene» o «comprende»."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Leva carne de porco",
+      "pt": "Contiene carne di maiale",
+      "note": "«Carne de porco» è carne di maiale; «porco» è maiale. «Leva» serve a dire quali ingredienti contiene un piatto."
+    },
+    {
+      "id": "s03",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Garçom Otávio",
+          "target": "Boa tarde! Já sabe o que vai pedir?",
+          "pt": "Buon pomeriggio! Sa già cosa ordinare?"
+        },
+        {
+          "speaker": "Larissa",
+          "target": "Ainda não. Eu queria a feijoada, mas antes preciso saber: o que leva a feijoada?",
+          "pt": "Non ancora. Vorrei la feijoada, ma prima devo sapere: cosa contiene la feijoada?"
+        },
+        {
+          "speaker": "Otávio",
+          "target": "Ela leva feijão preto, carne de porco e linguiça. Custa 42 reais.",
+          "pt": "Contiene fagioli neri, carne di maiale e salsiccia. Costa 42 reais."
+        },
+        {
+          "speaker": "Larissa",
+          "target": "E tem alguma versão sem carne de porco? Eu não como carne de porco.",
+          "pt": "E c'è una versione senza carne di maiale? Io non mangio carne di maiale."
+        },
+        {
+          "speaker": "Otávio",
+          "target": "Tem a feijoada de legumes, que não leva carne de porco. Custa 36 reais.",
+          "pt": "Abbiamo la feijoada di verdure, che non contiene carne di maiale. Costa 36 reais."
+        },
+        {
+          "speaker": "Larissa",
+          "target": "Ela tem glúten?",
+          "pt": "Contiene glutine?"
+        },
+        {
+          "speaker": "Otávio",
+          "target": "Não, não tem glúten. E também não tem lactose.",
+          "pt": "No, non contiene glutine. E non contiene nemmeno lattosio."
+        },
+        {
+          "speaker": "Larissa",
+          "target": "Perfeito. Então eu quero a feijoada de legumes, por favor.",
+          "pt": "Perfetto. Allora vorrei la feijoada di verdure, per favore."
+        },
+        {
+          "speaker": "Otávio",
+          "target": "Ótima escolha! Já trago.",
+          "pt": "Ottima scelta! Gliela porto subito."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "type": "listen",
+      "target": "A feijoada leva carne de porco e linguiça. A versão de legumes não leva carne de porco e custa 36 reais.",
+      "prompt": "Secondo l'audio, cosa è vero sulla feijoada di verdure?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Non contiene carne di maiale e costa 36 reais."
+        },
+        {
+          "id": "b",
+          "text": "Contiene carne di maiale e costa 42 reais."
+        },
+        {
+          "id": "c",
+          "text": "Non contiene glutine e costa 42 reais."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ascolta il prezzo che viene dopo «custa» e ciò che non contiene la versione di legumes.",
+      "explain": "La versione di verdure non contiene carne di maiale e costa 36 reais. Errore tipico: confondere «legumes» (verdure) con «legumi» e restare con la feijoada da 42 reais."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Frutos do mar",
+      "pt": "Frutti di mare",
+      "note": "«Frutos do mar» è il modo usuale per dire frutti di mare. «Não como frutos do mar» significa non mangio frutti di mare."
+    },
+    {
+      "id": "s06",
+      "type": "choose",
+      "prompt": "Sei in un ristorante e vuoi sapere se il piatto che stai per ordinare contiene frutti di mare. Cosa chiedi?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Você gosta de frutos do mar?"
+        },
+        {
+          "id": "b",
+          "text": "Esse prato leva carne de porco?"
+        },
+        {
+          "id": "c",
+          "text": "Esse prato leva frutos do mar?"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Chiedi gli ingredienti di quel piatto specifico.",
+      "explain": "«Esse prato leva frutos do mar?» chiede se quel piatto contiene frutti di mare; «você gosta» chiede se piace e «carne de porco» è un altro ingrediente. Errore tipico: tradurre «frutti di mare» come «frutas do mar»; in portoghese si dice «frutos do mar»."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "Sou alérgico a",
+      "pt": "Sono allergico a",
+      "note": "Una donna dice «sou alérgica a». Si usa con l'ingrediente: «sou alérgico a frutos do mar»."
+    },
+    {
+      "id": "s08",
+      "type": "order",
+      "pt": "Sono allergico ai frutti di mare. Cosa contiene questo piatto?",
+      "tokens": [
+        "prato",
+        "alérgica",
+        "leva",
+        "O",
+        "mar",
+        "Sou",
+        "que",
+        "frutos",
+        "esse",
+        "a",
+        "este",
+        "do",
+        "alérgico"
+      ],
+      "answers": [
+        [
+          "Sou",
+          "alérgico",
+          "a",
+          "frutos",
+          "do",
+          "mar",
+          "O",
+          "que",
+          "leva",
+          "este",
+          "prato"
+        ],
+        [
+          "Sou",
+          "alérgica",
+          "a",
+          "frutos",
+          "do",
+          "mar",
+          "O",
+          "que",
+          "leva",
+          "este",
+          "prato"
+        ],
+        [
+          "O",
+          "que",
+          "leva",
+          "este",
+          "prato",
+          "Sou",
+          "alérgico",
+          "a",
+          "frutos",
+          "do",
+          "mar"
+        ],
+        [
+          "O",
+          "que",
+          "leva",
+          "este",
+          "prato",
+          "Sou",
+          "alérgica",
+          "a",
+          "frutos",
+          "do",
+          "mar"
+        ],
+        [
+          "Sou",
+          "alérgico",
+          "a",
+          "frutos",
+          "do",
+          "mar",
+          "O",
+          "que",
+          "leva",
+          "esse",
+          "prato"
+        ],
+        [
+          "Sou",
+          "alérgica",
+          "a",
+          "frutos",
+          "do",
+          "mar",
+          "O",
+          "que",
+          "leva",
+          "esse",
+          "prato"
+        ],
+        [
+          "O",
+          "que",
+          "leva",
+          "esse",
+          "prato",
+          "Sou",
+          "alérgico",
+          "a",
+          "frutos",
+          "do",
+          "mar"
+        ],
+        [
+          "O",
+          "que",
+          "leva",
+          "esse",
+          "prato",
+          "Sou",
+          "alérgica",
+          "a",
+          "frutos",
+          "do",
+          "mar"
+        ],
+        [
+          "Sou",
+          "alérgico",
+          "a",
+          "frutos",
+          "do",
+          "mar",
+          "O",
+          "que",
+          "este",
+          "prato",
+          "leva"
+        ],
+        [
+          "Sou",
+          "alérgica",
+          "a",
+          "frutos",
+          "do",
+          "mar",
+          "O",
+          "que",
+          "este",
+          "prato",
+          "leva"
+        ],
+        [
+          "O",
+          "que",
+          "este",
+          "prato",
+          "leva",
+          "Sou",
+          "alérgico",
+          "a",
+          "frutos",
+          "do",
+          "mar"
+        ],
+        [
+          "O",
+          "que",
+          "este",
+          "prato",
+          "leva",
+          "Sou",
+          "alérgica",
+          "a",
+          "frutos",
+          "do",
+          "mar"
+        ],
+        [
+          "Sou",
+          "alérgico",
+          "a",
+          "frutos",
+          "do",
+          "mar",
+          "O",
+          "que",
+          "esse",
+          "prato",
+          "leva"
+        ],
+        [
+          "Sou",
+          "alérgica",
+          "a",
+          "frutos",
+          "do",
+          "mar",
+          "O",
+          "que",
+          "esse",
+          "prato",
+          "leva"
+        ],
+        [
+          "O",
+          "que",
+          "esse",
+          "prato",
+          "leva",
+          "Sou",
+          "alérgico",
+          "a",
+          "frutos",
+          "do",
+          "mar"
+        ],
+        [
+          "O",
+          "que",
+          "esse",
+          "prato",
+          "leva",
+          "Sou",
+          "alérgica",
+          "a",
+          "frutos",
+          "do",
+          "mar"
+        ]
+      ],
+      "hint": "Puoi presentare la tua allergia e poi chiedere gli ingredienti del piatto.",
+      "explain": "«Sou alérgico a frutos do mar» significa sono allergico ai frutti di mare; «o que leva este prato?» chiede quali ingredienti contiene. Errore tipico: dimenticare la preposizione «a» dopo «alérgico»."
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "Tem glúten?",
+      "pt": "Contiene glutine?",
+      "note": "«Glúten» si scrive con l'accento in portoghese. Per chiedere quali ingredienti devi evitare: «tem glúten?», «tem lactose?»."
+    },
+    {
+      "id": "s10",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "O que leva?",
+          "pt": "Cosa contiene?"
+        },
+        {
+          "target": "Leva carne de porco",
+          "pt": "Contiene carne di maiale"
+        },
+        {
+          "target": "Frutos do mar",
+          "pt": "Frutti di mare"
+        },
+        {
+          "target": "Tem glúten?",
+          "pt": "Contiene glutine?"
+        },
+        {
+          "target": "Sem lactose",
+          "pt": "Senza lattosio"
+        }
+      ],
+      "hint": "Abbina ogni espressione al suo significato in italiano.",
+      "explain": "«O que leva?» chiede gli ingredienti; «sem lactose» significa senza lattosio e «tem glúten?» significa contiene glutine?"
+    },
+    {
+      "id": "s11",
+      "type": "teach",
+      "target": "Sem lactose",
+      "pt": "Senza lattosio",
+      "note": "«Sem» significa senza. «Sem lactose» e «sem açúcar» si usano molto per chiedere piatti speciali."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Scrivi in portoghese: «Senza lattosio. Questo piatto contiene glutine?»",
+      "accepted": [
+        "Sem lactose. Esse prato tem glúten?",
+        "Sem lactose. Este prato tem glúten?",
+        "Sem lactose. Esse prato leva glúten?",
+        "Sem lactose. Este prato leva glúten?",
+        "Sem lactose. Tem glúten nesse prato?",
+        "Sem lactose. Tem glúten neste prato?"
+      ],
+      "hint": "Usa «sem» per dire senza e chiedi con «tem» o «leva» se il piatto contiene glutine.",
+      "explain": "«Sem lactose. Esse prato tem glúten?» equivale a «senza lattosio, questo piatto contiene glutine?»; «esse» e «este» sono forme naturali per dire questo. Errore tipico: scrivere «gluten» senza accento; in portoghese è «glúten»."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Boa tarde! Eu sou alérgico a frutos do mar. Esse prato leva frutos do mar?",
+      "pt": "Buon pomeriggio! Sono allergico ai frutti di mare. Quel piatto contiene frutti di mare?",
+      "hint": "Pronuncia «esse» come «ê-si» e fai in modo che la o finale di «prato» suoni come u. La g di «alérgico» ha lo stesso suono della j portoghese.",
+      "explain": "In «esse», la prima e è chiusa e l'ultima di solito suona come i. La g di «alérgico» ha il suono /ʒ/, come la j portoghese di «já»."
+    },
+    {
+      "id": "s14",
+      "type": "tip",
+      "kind": "falso-cognato",
+      "title": "«Legumes» non sono legumi",
+      "body": "In portoghese, «legumes» sono verdure o ortaggi, non legumi. Per questo «feijoada de legumes» contiene verdure invece di carne di maiale. Attenzione anche a «frutos do mar»: sono frutti di mare, non frutta."
+    }
+  ]
+}

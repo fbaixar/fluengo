@@ -1,0 +1,291 @@
+{
+  "id": "pt-it-a2-u12-l03",
+  "unitId": "pt-it-a2-u12",
+  "order": 3,
+  "title": "Descrivere il malfunzionamento",
+  "goal": "Descrivi in dettaglio cosa succede nell'applicazione, quanto dura il malfunzionamento e chiedi aiuto all'assistenza.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-it-v585",
+      "target": "Não consigo entrar",
+      "pt": "Non riesco a entrare",
+      "example": "Não consigo entrar na minha conta.",
+      "examplePt": "Non riesco a entrare nel mio account."
+    },
+    {
+      "id": "pt-it-v586",
+      "target": "Aparece uma mensagem",
+      "pt": "Compare un messaggio",
+      "example": "Aparece uma mensagem de erro na tela.",
+      "examplePt": "Compare un messaggio di errore sullo schermo."
+    },
+    {
+      "id": "pt-it-v587",
+      "target": "Já tentei várias vezes",
+      "pt": "Ho già provato diverse volte",
+      "example": "Já tentei várias vezes e não funciona.",
+      "examplePt": "Ho già provato diverse volte e non funziona."
+    },
+    {
+      "id": "pt-it-v588",
+      "target": "O problema continua",
+      "pt": "Il problema continua",
+      "example": "Reiniciei o celular, mas o problema continua.",
+      "examplePt": "Ho riavviato il cellulare, ma il problema continua."
+    },
+    {
+      "id": "pt-it-v589",
+      "target": "Pode me ajudar?",
+      "pt": "Puoi aiutarmi?",
+      "example": "Boa tarde, pode me ajudar com um problema no aplicativo?",
+      "examplePt": "Buon pomeriggio, puoi aiutarmi con un problema nell'applicazione?"
+    },
+    {
+      "id": "pt-it-v590",
+      "target": "Faz dois dias que",
+      "pt": "Sono due giorni che",
+      "example": "Faz dois dias que não consigo pagar pelo aplicativo.",
+      "examplePt": "Sono due giorni che non riesco a pagare tramite l'applicazione."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Não consigo entrar",
+      "pt": "Non riesco a entrare",
+      "note": "«Não consigo entrar» significa non riesco a entrare; «consigo» significa riesco o posso."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Aparece uma mensagem",
+      "pt": "Compare un messaggio",
+      "note": "«Aparece uma mensagem» significa compare un messaggio; «tela» significa schermo."
+    },
+    {
+      "id": "s03",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Atendente",
+          "target": "Boa tarde! Suporte do banco. Em que posso ajudar?",
+          "pt": "Buon pomeriggio! Assistenza della banca. In cosa posso aiutarti?"
+        },
+        {
+          "speaker": "Camila",
+          "target": "Boa tarde, pode me ajudar? Não consigo entrar na minha conta pelo aplicativo. Aparece uma mensagem de erro.",
+          "pt": "Buon pomeriggio, puoi aiutarmi? Non riesco a entrare nel mio account tramite l'applicazione. Compare un messaggio di errore."
+        },
+        {
+          "speaker": "Atendente",
+          "target": "Qual mensagem aparece na tela?",
+          "pt": "Quale messaggio compare sullo schermo?"
+        },
+        {
+          "speaker": "Camila",
+          "target": "«Senha inválida». Mas a senha está certa. Já tentei várias vezes.",
+          "pt": "«Password non valida». Ma la password è corretta. Ho già provato diverse volte."
+        },
+        {
+          "speaker": "Atendente",
+          "target": "Faz quantos dias que você não consegue entrar?",
+          "pt": "Da quanti giorni non riesci a entrare?"
+        },
+        {
+          "speaker": "Camila",
+          "target": "Faz dois dias que não consigo pagar pelo aplicativo. O problema continua.",
+          "pt": "Sono due giorni che non riesco a pagare tramite l'applicazione. Il problema continua."
+        },
+        {
+          "speaker": "Atendente",
+          "target": "Entendi. Toque em «esqueci a senha» e digite o seu e-mail.",
+          "pt": "Ho capito. Tocca «password dimenticata» e scrivi la tua email."
+        },
+        {
+          "speaker": "Camila",
+          "target": "Pronto, chegou um código.",
+          "pt": "Fatto, è arrivato un codice."
+        },
+        {
+          "speaker": "Atendente",
+          "target": "Digite o código e crie uma senha nova. Caso não funcione, abra o aplicativo em outro celular.",
+          "pt": "Inserisci il codice e crea una nuova password. Se non funziona, apri l'applicazione su un altro cellulare."
+        },
+        {
+          "speaker": "Camila",
+          "target": "Consegui entrar! Obrigada!",
+          "pt": "Sono riuscito a entrare! Grazie!"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "type": "listen",
+      "target": "Boa tarde, pode me ajudar? Não consigo entrar na minha conta. Já tentei várias vezes.",
+      "prompt": "Qual è il problema della persona che chiama?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Non riesce a entrare nel suo account, anche se ha già provato diverse volte."
+        },
+        {
+          "id": "b",
+          "text": "È già entrato nel suo account, ma non riesce a pagare."
+        },
+        {
+          "id": "c",
+          "text": "Ha dimenticato l'email e non ha un cellulare."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ascolta quello che dice dopo «não consigo» e dopo «já tentei».",
+      "explain": "«Não consigo entrar na minha conta» significa non riesco a entrare nel mio account e «já tentei várias vezes» significa ho già provato diverse volte; le altre opzioni cambiano il problema. Errore tipico: confondere «entrar» (entrare o accedere) con «pagar»."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Já tentei várias vezes",
+      "pt": "Ho già provato diverse volte",
+      "note": "«Já tentei várias vezes» significa ho già provato diverse volte; «já» sottolinea che l'azione è già avvenuta."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "O problema continua",
+      "pt": "Il problema continua",
+      "note": "«O problema continua» significa il problema continua o persiste; «continua» significa continua."
+    },
+    {
+      "id": "s07",
+      "type": "choose",
+      "prompt": "Da due giorni non riesci a entrare nell'applicazione. Quale messaggio descrive il problema completo all'assistenza?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Boa tarde. O aplicativo é muito bonito e funciona bem."
+        },
+        {
+          "id": "b",
+          "text": "Boa tarde. Não gosto do aplicativo, quero outro."
+        },
+        {
+          "id": "c",
+          "text": "Boa tarde. Faz dois dias que não consigo entrar no aplicativo. Aparece uma mensagem de erro e o problema continua."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Cerca il messaggio con il saluto, la durata e cosa compare sullo schermo.",
+      "explain": "L'opzione c dice da quanto è iniziato il malfunzionamento, cosa succede e che continua così; le altre non descrivono alcun problema tecnico. Errore tipico: scrivere solo «não funciona» e non chiarire da quando né quale messaggio compare."
+    },
+    {
+      "id": "s08",
+      "type": "teach",
+      "target": "Pode me ajudar?",
+      "pt": "Puoi aiutarmi?",
+      "note": "«Pode me ajudar?» significa puoi aiutarmi?; apre una richiesta di aiuto con cortesia."
+    },
+    {
+      "id": "s09",
+      "type": "order",
+      "pt": "Sono due giorni che non riesco a pagare tramite l'applicazione.",
+      "tokens": [
+        "dias",
+        "Faz",
+        "que",
+        "pagar",
+        "dois",
+        "consigo",
+        "não",
+        "pelo",
+        "aplicativo"
+      ],
+      "answers": [
+        [
+          "Faz",
+          "dois",
+          "dias",
+          "que",
+          "não",
+          "consigo",
+          "pagar",
+          "pelo",
+          "aplicativo"
+        ]
+      ],
+      "hint": "Inizia con «Faz dois dias que» e termina con «pelo aplicativo».",
+      "explain": "«Faz dois dias que não consigo pagar pelo aplicativo» significa sono due giorni che non riesco a pagare tramite l'applicazione; «faz» si usa con il tempo trascorso."
+    },
+    {
+      "id": "s10",
+      "type": "teach",
+      "target": "Faz dois dias que",
+      "pt": "Sono due giorni che",
+      "note": "«Faz dois dias que» significa sono due giorni che; si usa per parlare del tempo che dura un problema."
+    },
+    {
+      "id": "s11",
+      "type": "type",
+      "pt": "Scrivi in portoghese: «Puoi aiutarmi con un problema nell'applicazione?».",
+      "accepted": [
+        "Pode me ajudar com um problema no aplicativo?",
+        "Você pode me ajudar com um problema no aplicativo?",
+        "Pode me ajudar com um problema no app?",
+        "Você pode me ajudar com um problema no app?",
+        "Pode ajudar com um problema no aplicativo?",
+        "Pode ajudar-me com um problema no aplicativo?",
+        "Você pode ajudar-me com um problema no aplicativo?",
+        "Pode ajudar-me com um problema no app?",
+        "Você pode ajudar-me com um problema no app?",
+        "Você pode ajudar com um problema no aplicativo?",
+        "Pode ajudar com um problema no app?",
+        "Você pode ajudar com um problema no app?",
+        "Você consegue me ajudar com um problema no aplicativo?",
+        "Consegue me ajudar com um problema no aplicativo?",
+        "Você consegue me ajudar com um problema no app?",
+        "Consegue me ajudar com um problema no app?"
+      ],
+      "hint": "Usa «pode me ajudar» o «consegue me ajudar», e «no aplicativo».",
+      "explain": "«Pode me ajudar com um problema no aplicativo?» è una forma naturale in Brasile. Si dice anche «consegue me ajudar» e «app». «Pode ajudar-me» è corretto, anche se suona più formale."
+    },
+    {
+      "id": "s12",
+      "type": "choose",
+      "prompt": "L'assistenza ti chiede di descrivere quale messaggio vedi sullo schermo. Cosa rispondi?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Aparece uma mensagem de erro e depois a tela trava."
+        },
+        {
+          "id": "b",
+          "text": "Faz dois dias que eu gosto do aplicativo."
+        },
+        {
+          "id": "c",
+          "text": "Pode me ajudar, por favor?"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Rispondi indicando cosa compare sullo schermo.",
+      "explain": "«Aparece uma mensagem de erro e depois a tela trava» descrive ciò che si vede sullo schermo; la b non ha senso e la c ripete la richiesta di aiuto. Errore tipico: rispondere con il saluto quando ti hanno già chiesto cosa c'è sullo schermo."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Boa tarde, pode me ajudar? Não consigo entrar na minha conta. Aparece uma mensagem de erro e o problema continua.",
+      "pt": "Buon pomeriggio, puoi aiutarmi? Non riesco a entrare nel mio account. Compare un messaggio di errore e il problema continua.",
+      "hint": "Rendi nasale la sillaba «con» di «consigo» e il dittongo finale di «não».",
+      "explain": "In «consigo» la sillaba «con» esce nasale; «não» termina con il dittongo nasale «ão»."
+    },
+    {
+      "id": "s14",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Descrivere un malfunzionamento e chiedere aiuto",
+      "body": "Per descrivere: «não consigo entrar», «aparece uma mensagem de erro», «a tela travou», «já tentei várias vezes», «faz dois dias que…», «o problema continua». Per chiedere aiuto: «pode me ajudar?». L'assistenza risponde con dei passaggi: «abra», «toque», «digite», «reinicie»."
+    }
+  ]
+}

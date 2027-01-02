@@ -1,0 +1,281 @@
+{
+  "id": "es-it-a1-u02-l04",
+  "unitId": "es-it-a1-u02",
+  "order": 4,
+  "title": "Ripasso · Aiuto a Pasto",
+  "goal": "Chiedi aiuto in camera.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-it-v093",
+      "target": "llave",
+      "pt": "chiave",
+      "example": "Aquí está la llave.",
+      "examplePt": "Ecco la chiave."
+    },
+    {
+      "id": "es-it-v083",
+      "target": "habitación",
+      "pt": "camera",
+      "example": "La habitación es para dos.",
+      "examplePt": "La camera è per due persone."
+    },
+    {
+      "id": "es-it-v092",
+      "target": "ducha",
+      "pt": "doccia",
+      "example": "El baño tiene ducha.",
+      "examplePt": "Il bagno ha la doccia."
+    },
+    {
+      "id": "es-it-v094",
+      "target": "no funciona",
+      "pt": "non funziona",
+      "example": "La ducha no funciona.",
+      "examplePt": "La doccia non funziona."
+    },
+    {
+      "id": "es-it-v098",
+      "target": "¿puede revisar?",
+      "pt": "può controllare?",
+      "example": "¿Puede revisar la ducha?",
+      "examplePt": "Può controllare la doccia?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Una richiesta alla reception",
+      "body": "In ¿Puede revisar la ducha?, puede accompagna la forma di cortesia usted. Il secondo verbo resta all'infinito, revisar. Per segnalare il guasto, dica la ducha no funciona."
+    },
+    {
+      "id": "s02",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Saúl",
+          "target": "Buenos días. La llave de la habitación no funciona.",
+          "pt": "Buongiorno. La chiave della camera non funziona."
+        },
+        {
+          "speaker": "Recepção",
+          "target": "¿Ya probó otra vez?",
+          "pt": "Ha già riprovato?"
+        },
+        {
+          "speaker": "Saúl",
+          "target": "Sí, pero no funciona. ¿Puede revisar, por favor?",
+          "pt": "Sì, ma non funziona. Può verificare, per favore?"
+        },
+        {
+          "speaker": "Recepção",
+          "target": "Claro. ¿Está en la habitación?",
+          "pt": "Certo. Lei è in camera?"
+        },
+        {
+          "speaker": "Saúl",
+          "target": "Sí, aquí lo espero.",
+          "pt": "Sì, la aspetto qui."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "type": "listen",
+      "target": "La llave funciona. La ducha no funciona.",
+      "prompt": "Qual è il guasto?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La luce"
+        },
+        {
+          "id": "b",
+          "text": "La chiave"
+        },
+        {
+          "id": "c",
+          "text": "La doccia"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Osserva in quale parte del discorso compare la negazione.",
+      "explain": "La prima frase conferma che la chiave funziona. La seconda indica il guasto alla ducha."
+    },
+    {
+      "id": "s04",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Dalla doccia alla chiave",
+      "body": "Il ch di ducha suona come la c di ciao. Per chiedere la chiave della camera, riprendi il ll di llave, che in molte voci ricorda la i di «ieri»."
+    },
+    {
+      "id": "s05",
+      "type": "choose",
+      "prompt": "Che cosa chiede Saúl alla reception di fare?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Verifichi il problema"
+        },
+        {
+          "id": "b",
+          "text": "Prenoti una camera"
+        },
+        {
+          "id": "c",
+          "text": "Comunichi il prezzo"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Torna alla domanda che Saúl fa dopo aver risposto alla reception.",
+      "explain": "¿Puede revisar? chiede che qualcuno verifichi la situazione."
+    },
+    {
+      "id": "s06",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "llave",
+          "pt": "chiave"
+        },
+        {
+          "target": "habitación",
+          "pt": "camera"
+        },
+        {
+          "target": "ducha",
+          "pt": "doccia"
+        },
+        {
+          "target": "no funciona",
+          "pt": "non funziona"
+        },
+        {
+          "target": "¿puede revisar?",
+          "pt": "può verificare?"
+        }
+      ],
+      "hint": "Ricorda la conversazione con la reception sul guasto.",
+      "explain": "llave — chiave • habitación — camera • ducha — doccia • no funciona — non funziona • ¿puede revisar? — può verificare?"
+    },
+    {
+      "id": "s07",
+      "type": "order",
+      "pt": "Può verificare la chiave?",
+      "tokens": [
+        "llave",
+        "la",
+        "revisar",
+        "Puede"
+      ],
+      "answers": [
+        [
+          "Puede",
+          "revisar",
+          "la",
+          "llave"
+        ]
+      ],
+      "hint": "Pensa a come fare una richiesta con due verbi.",
+      "explain": "Puede è accompagnato da revisar all'infinito. La llave indica che cosa verificare."
+    },
+    {
+      "id": "s08",
+      "type": "speak",
+      "target": "La ducha no funciona.",
+      "pt": "La doccia non funziona.",
+      "hint": "Metti in evidenza la parte che indica il problema.",
+      "explain": "No prima di funciona indica che la doccia è guasta."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Falta una almohada en la habitación.",
+      "prompt": "Che cosa manca?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Una chiave"
+        },
+        {
+          "id": "b",
+          "text": "Un cuscino"
+        },
+        {
+          "id": "c",
+          "text": "Una coperta"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Presta attenzione all'oggetto menzionato subito dopo falta.",
+      "explain": "Una almohada è un cuscino. En la habitación indica il luogo."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Come segnalare che la chiave è guasta?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Falta una llave."
+        },
+        {
+          "id": "b",
+          "text": "Aquí está la llave."
+        },
+        {
+          "id": "c",
+          "text": "La llave no funciona."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Ricorda come Saúl ha iniziato la conversazione con la reception.",
+      "explain": "No funciona indica che la chiave non funziona."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "La luce del bagno non funziona.",
+      "tokens": [
+        "funciona",
+        "no",
+        "baño",
+        "del",
+        "luz",
+        "La"
+      ],
+      "answers": [
+        [
+          "La",
+          "luz",
+          "del",
+          "baño",
+          "no",
+          "funciona"
+        ],
+        [
+          "no",
+          "funciona",
+          "La",
+          "luz",
+          "del",
+          "baño"
+        ]
+      ],
+      "hint": "Raggruppa la luce e il luogo a cui appartiene.",
+      "explain": "Del unisce de ed el in la luz del baño. No viene prima di funciona. Si dice anche No funciona la luz del baño."
+    },
+    {
+      "id": "s12",
+      "type": "speak",
+      "target": "¿Puede revisar la luz del baño?",
+      "pt": "Può verificare la luce del bagno?",
+      "hint": "Prova prima la parte che identifica il luogo.",
+      "explain": "Del baño specifica quale luce deve essere verificata."
+    }
+  ]
+}

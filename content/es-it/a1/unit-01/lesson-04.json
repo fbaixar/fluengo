@@ -1,0 +1,271 @@
+{
+  "id": "es-it-a1-u01-l04",
+  "unitId": "es-it-a1-u01",
+  "order": 4,
+  "title": "Ripasso · Arrivo a Medellín",
+  "goal": "Identifica chi è venuto a prenderti.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-it-v071",
+      "target": "mi pareja",
+      "pt": "il mio compagno o la mia compagna",
+      "example": "Mi pareja se llama Paz.",
+      "examplePt": "La mia compagna si chiama Paz."
+    },
+    {
+      "id": "es-it-v070",
+      "target": "mis hermanos",
+      "pt": "i miei fratelli",
+      "example": "Mis hermanos son de aquí.",
+      "examplePt": "I miei fratelli sono di qui."
+    },
+    {
+      "id": "es-it-v075",
+      "target": "lleva gafas",
+      "pt": "porta gli occhiali",
+      "example": "Iván lleva gafas.",
+      "examplePt": "Iván porta gli occhiali."
+    },
+    {
+      "id": "es-it-v077",
+      "target": "camisa azul",
+      "pt": "camisa azul",
+      "example": "Lleva una camisa azul.",
+      "examplePt": "Indossa una camicia blu."
+    },
+    {
+      "id": "es-it-v078",
+      "target": "¿Qué más?",
+      "pt": "Che si dice?",
+      "example": "¿Qué más, Nico?",
+      "examplePt": "Che si dice, Nico?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Chi sta aspettando?",
+      "body": "Mi pareja indica una persona. Mis hermanos indica più di una. Per riconoscere qualcuno dall'abbigliamento, riprendi lleva e il capo che la persona indossa."
+    },
+    {
+      "id": "s02",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Paz",
+          "target": "¿Qué más, Dani? Ya llegué.",
+          "pt": "Che si dice, Dani? Sono già arrivato."
+        },
+        {
+          "speaker": "Dani",
+          "target": "Hola, Paz. Mi pareja está allá, en la esquina.",
+          "pt": "Ciao, Paz. La mia compagna è là, all'angolo."
+        },
+        {
+          "speaker": "Paz",
+          "target": "¿Lleva una camisa azul?",
+          "pt": "Está de camisa azul?"
+        },
+        {
+          "speaker": "Dani",
+          "target": "Sí, y lleva gafas.",
+          "pt": "Sì, e porta gli occhiali."
+        },
+        {
+          "speaker": "Paz",
+          "target": "¡Ya la veo!",
+          "pt": "L'ho già visto!"
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "type": "listen",
+      "target": "Mis hermanos están en el paradero. Mi pareja está en la esquina.",
+      "prompt": "Chi è alla fermata dell'autobus?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Il padre"
+        },
+        {
+          "id": "b",
+          "text": "I fratelli"
+        },
+        {
+          "id": "c",
+          "text": "La compagna"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Associa ogni persona al luogo menzionato nella stessa frase.",
+      "explain": "Mis hermanos compaiono con el paradero, la fermata dell'autobus."
+    },
+    {
+      "id": "s04",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Due dettagli",
+      "body": "In gafas, la g suona come in gatto. In ¿Qué más?, ascolta l'accento su más nel saluto tra amici."
+    },
+    {
+      "id": "s05",
+      "type": "choose",
+      "prompt": "Quale dettaglio ha chiesto Paz per riconoscere la persona?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Il colore della camicia"
+        },
+        {
+          "id": "b",
+          "text": "La lunghezza dei capelli"
+        },
+        {
+          "id": "c",
+          "text": "L'altezza"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Torna alla domanda che Paz ha fatto dopo aver saputo dove si trovava la persona.",
+      "explain": "Paz ha chiesto se la persona era in camicia blu."
+    },
+    {
+      "id": "s06",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "mi pareja",
+          "pt": "il mio compagno o la mia compagna"
+        },
+        {
+          "target": "mis hermanos",
+          "pt": "i miei fratelli"
+        },
+        {
+          "target": "lleva gafas",
+          "pt": "porta gli occhiali"
+        },
+        {
+          "target": "camisa azul",
+          "pt": "camisa azul"
+        },
+        {
+          "target": "¿Qué más?",
+          "pt": "Che si dice?"
+        }
+      ],
+      "hint": "Immagina di stare cercando qualcuno all'angolo.",
+      "explain": "mi pareja — il mio compagno o la mia compagna • mis hermanos — i miei fratelli • lleva gafas — porta gli occhiali • camisa azul — camisa azul • ¿Qué más? — Che si dice?"
+    },
+    {
+      "id": "s07",
+      "type": "order",
+      "pt": "La mia compagna porta gli occhiali.",
+      "tokens": [
+        "gafas",
+        "lleva",
+        "pareja",
+        "Mi"
+      ],
+      "answers": [
+        [
+          "Mi",
+          "pareja",
+          "lleva",
+          "gafas"
+        ]
+      ],
+      "hint": "Identifica la persona e il dettaglio che aiuta a riconoscerla.",
+      "explain": "Mi pareja può indicare una compagna. Lleva gafas descrive l'uso degli occhiali."
+    },
+    {
+      "id": "s08",
+      "type": "speak",
+      "target": "Mi pareja lleva una camisa azul.",
+      "pt": "La mia compagna è in camicia blu.",
+      "hint": "Pronuncia il capo di abbigliamento e il colore con lo stesso ritmo.",
+      "explain": "Lleva indica ciò che la persona indossa."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Mis hermanos se llaman Diego y José.",
+      "prompt": "Quali parenti sono stati presentati?",
+      "options": [
+        {
+          "id": "a",
+          "text": "I genitori"
+        },
+        {
+          "id": "b",
+          "text": "I fratelli"
+        },
+        {
+          "id": "c",
+          "text": "I figli"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Ascolta il termine che presenta la coppia.",
+      "explain": "Mis hermanos significa i miei fratelli."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Quale frase serve come saluto tra amici all'arrivo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "¿Cuánto vale?"
+        },
+        {
+          "id": "b",
+          "text": "¿Dónde queda?"
+        },
+        {
+          "id": "c",
+          "text": "¿Qué más?"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Immagina il primo contatto quando ci si incontra per strada.",
+      "explain": "In questo incontro, ¿Qué más? equivale a “Che si dice?”."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "I miei fratelli sono di Cali.",
+      "tokens": [
+        "Cali",
+        "de",
+        "son",
+        "hermanos",
+        "Mis"
+      ],
+      "answers": [
+        [
+          "Mis",
+          "hermanos",
+          "son",
+          "de",
+          "Cali"
+        ]
+      ],
+      "hint": "Pensa a come indicare l'origine di un gruppo.",
+      "explain": "Son de collega i fratelli alla città di origine."
+    },
+    {
+      "id": "s12",
+      "type": "speak",
+      "target": "¿Lleva gafas?",
+      "pt": "Porta gli occhiali?",
+      "hint": "Fai la domanda come se stessi cercando qualcuno.",
+      "explain": "Gafas significa occhiali e inizia con il suono della g di gatto."
+    }
+  ]
+}

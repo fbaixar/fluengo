@@ -1,0 +1,259 @@
+{
+  "id": "pt-it-a1-u08-l01",
+  "unitId": "pt-it-a1-u08",
+  "order": 1,
+  "title": "Fare un ordine",
+  "goal": "Ordina una porzione di patatine e delle birre e specifica se è da asporto.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-it-v243",
+      "target": "Fazer um pedido",
+      "pt": "Fare un ordine",
+      "example": "Vamos fazer um pedido no balcão?",
+      "examplePt": "Facciamo un ordine al bancone?"
+    },
+    {
+      "id": "pt-it-v244",
+      "target": "Eu queria",
+      "pt": "Vorrei",
+      "example": "Eu queria uma porção de batata, por favor.",
+      "examplePt": "Vorrei una porzione di patatine, per favore."
+    },
+    {
+      "id": "pt-it-v245",
+      "target": "Uma porção de batata",
+      "pt": "Una porzione di patatine",
+      "example": "Uma porção de batata para dividir, por favor.",
+      "examplePt": "Una porzione di patatine da condividere, per favore."
+    },
+    {
+      "id": "pt-it-v246",
+      "target": "Duas cervejas",
+      "pt": "Due birre",
+      "example": "Duas cervejas, por favor.",
+      "examplePt": "Due birre, per favore."
+    },
+    {
+      "id": "pt-it-v247",
+      "target": "Sem cebola",
+      "pt": "Senza cipolla",
+      "example": "Eu queria uma porção de batata sem cebola.",
+      "examplePt": "Vorrei una porzione di patatine senza cipolla."
+    },
+    {
+      "id": "pt-it-v248",
+      "target": "Para viagem",
+      "pt": "Da asporto",
+      "example": "É para viagem ou para comer aqui?",
+      "examplePt": "È da asporto o da consumare qui?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "Fazer um pedido",
+      "pt": "Fare un ordine",
+      "note": "«Fazer um pedido» significa fare un ordine; «pedido» è maschile: o pedido."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "Eu queria",
+      "pt": "Vorrei",
+      "note": "«Eu queria» è un modo gentile di chiedere in un ristorante o in un negozio."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "Uma porção de batata",
+      "pt": "Una porzione di patatine",
+      "note": "«Porção» significa porzione; «batata» significa patata. Si usa «uma porção de…» per chiedere una porzione da condividere."
+    },
+    {
+      "id": "s04",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Garçom",
+          "target": "Boa noite! Já fizeram o pedido?",
+          "pt": "Buonasera! Avete già fatto l'ordine?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Ainda não. Eu queria uma porção de batata e duas cervejas.",
+          "pt": "Non ancora. Vorrei una porzione di patatine e due birre."
+        },
+        {
+          "speaker": "Garçom",
+          "target": "As cervejas são grandes ou pequenas?",
+          "pt": "Le birre sono grandi o piccole?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Pequenas, por favor. E a batata sem cebola.",
+          "pt": "Piccole, per favore. E le patatine senza cipolla."
+        },
+        {
+          "speaker": "Garçom",
+          "target": "Certo. Para viagem?",
+          "pt": "Bene. Da asporto?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Não, para comer aqui.",
+          "pt": "No, da consumare qui."
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "type": "listen",
+      "target": "Eu queria uma porção de batata sem cebola.",
+      "prompt": "Che cosa ha ordinato la persona?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Una porzione di patatine senza cipolla."
+        },
+        {
+          "id": "b",
+          "text": "Una porzione di patatine con la cipolla."
+        },
+        {
+          "id": "c",
+          "text": "Due porzioni di patatine senza cipolla."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ascolta dopo «porção de batata»: quale ingrediente non vuole?",
+      "explain": "«Sem cebola» significa senza cipolla; «uma porção» significa una porzione. La persona ha ordinato una porzione senza cipolla."
+    },
+    {
+      "id": "s06",
+      "type": "choose",
+      "prompt": "Vuoi ordinare una porzione di patatine e due birre. Che cosa dici?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Eu queria uma porção de batata e duas cervejas."
+        },
+        {
+          "id": "b",
+          "text": "Eu queria duas porções de batata e uma cerveja."
+        },
+        {
+          "id": "c",
+          "text": "Eu queria uma cerveja e uma batata."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Fai attenzione alla quantità: una porzione di patatine e due birre.",
+      "explain": "«Eu queria uma porção de batata e duas cervejas» significa vorrei una porzione di patatine e due birre; le altre opzioni cambiano le quantità."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "Duas cervejas",
+      "pt": "Due birre",
+      "note": "«Cerveja» è femminile: uma cerveja, duas cervejas."
+    },
+    {
+      "id": "s08",
+      "type": "order",
+      "pt": "Vorrei una porzione di patatine senza cipolla.",
+      "tokens": [
+        "porção",
+        "sem",
+        "queria",
+        "batata",
+        "Eu",
+        "cebola",
+        "uma",
+        "de"
+      ],
+      "answers": [
+        [
+          "Eu",
+          "queria",
+          "uma",
+          "porção",
+          "de",
+          "batata",
+          "sem",
+          "cebola"
+        ],
+        [
+          "queria",
+          "uma",
+          "porção",
+          "de",
+          "batata",
+          "sem",
+          "cebola"
+        ]
+      ],
+      "hint": "Inizia con «Eu queria» o con «queria», e termina con «sem cebola».",
+      "explain": "«Eu queria uma porção de batata sem cebola» significa vorrei una porzione di patatine senza cipolla; «sem» significa senza."
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "Sem cebola",
+      "pt": "Senza cipolla",
+      "note": "«Sem» significa senza; «cebola» significa cipolla."
+    },
+    {
+      "id": "s10",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Fazer um pedido",
+          "pt": "Fare un ordine"
+        },
+        {
+          "target": "Eu queria",
+          "pt": "Vorrei"
+        },
+        {
+          "target": "Uma porção de batata",
+          "pt": "Una porzione di patatine"
+        },
+        {
+          "target": "Sem cebola",
+          "pt": "Senza cipolla"
+        },
+        {
+          "target": "Para viagem",
+          "pt": "Da asporto"
+        }
+      ],
+      "hint": "Abbina ogni espressione al suo significato.",
+      "explain": "«Eu queria» significa vorrei, una forma gentile di chiedere; «para viagem» significa da asporto."
+    },
+    {
+      "id": "s11",
+      "type": "teach",
+      "target": "Para viagem",
+      "pt": "Da asporto",
+      "note": "«Para viagem» si usa quando il cibo non si mangia sul posto."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "«Eu queria» per chiedere con cortesia",
+      "body": "«Eu queria» è una forma gentile di chiedere: eu queria uma porção de batata. Si usa anche «Eu quero», ma suona più diretto. «Para viagem» significa da asporto e «sem cebola» significa senza cipolla."
+    },
+    {
+      "id": "s13",
+      "type": "speak",
+      "target": "Boa noite! Eu queria uma porção de batata sem cebola, por favor.",
+      "pt": "Buonasera! Vorrei una porzione di patatine senza cipolla, per favore.",
+      "hint": "Pronuncia la ç di «porção» come una s chiara e fai in modo che la a finale di «queria» suoni breve e rilassata.",
+      "explain": "La ç di «porção» suona come una s chiara; la a finale di «queria» è breve e rilassata, e «porção» termina con il dittongo nasale «ão»."
+    }
+  ]
+}

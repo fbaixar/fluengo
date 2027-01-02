@@ -87,4 +87,35 @@ export const en: typeof pt = {
   comecarPorAqui: 'Start here',
   escolherOutroPonto: 'Choose another point',
 };
-export const copy = () => (uiLocale() === 'en-US' ? en : uiLocale() === 'es-CO' ? es : pt);
+export const it: typeof pt = {
+  continuar: 'Continua',
+  algoDeuErradoDoNossoLado: 'Si è verificato un errore sul nostro server. Riprova.',
+  tentarDeNovo: 'Riprova',
+  testeDeNivel: 'Test di livello',
+  semConexaoQuandoAInternetVoltar: 'Sei offline. Riprova quando torna la connessione.',
+  muitasTentativasSeguidasEspereAlgunsMinutos:
+    'Troppi tentativi consecutivi. Attendi qualche minuto e riprova.',
+  estaTentativaVenceuRecomeceERapidinho: 'Tentativo scaduto. Ricomincia, basta un minuto.',
+  oTesteNaoEstaDisponivelAgora:
+    'Il test non è disponibile al momento. Puoi iniziare anche senza farlo.',
+  recomecarOTeste: 'Ricomincia il test',
+  enviarDeNovo: 'Invia di nuovo',
+  introducao: (value: number) =>
+    `È facoltativo. Puoi saltarlo e partire dall’inizio. Ti proporremo fino a ${formatValue(value)} domande, una alla volta, per suggerirti da dove cominciare. Non riceverai un voto.`,
+  preparandoOTeste: 'Preparazione del test…',
+  fazerOTeste: 'Fai il test',
+  pularEComecarDoInicio: 'Salta e parti dall’inizio',
+  pularOTeste: 'Salta il test',
+  pergunta: 'Domanda',
+  deAte: 'di',
+  naoSei: 'Non lo so',
+  escolhaUmaAlternativaOuToqueEm: 'Scegli un’opzione o tocca “Non lo so”.',
+  enviando: 'Invio…',
+  sugestaoDeComeco: 'Punto di partenza consigliato',
+  nivel: 'Livello',
+  eSoUmaSugestaoVocePode: 'È solo un consiglio. Puoi iniziare da dove vuoi.',
+  comecarPorAqui: 'Inizia qui',
+  escolherOutroPonto: 'Scegli un altro punto',
+};
+export const copy = () =>
+  uiLocale() === 'it-IT' ? it : uiLocale() === 'en-US' ? en : uiLocale() === 'es-CO' ? es : pt;

@@ -95,6 +95,24 @@
 		file_server
 	}
 
+	# Páginas em italiano: escondidas até FLUENGO_ITALIAN_UI=1.
+	@it_desligado {
+		expression `"{$FLUENGO_ITALIAN_UI:0}" != "1"`
+		path /site/it /site/it/*
+	}
+	rewrite @it_desligado /index.html
+	@it {
+		expression `"{$FLUENGO_ITALIAN_UI:0}" == "1"`
+		path /it /it/learn-spanish /it/learn-portuguese /it/how-it-works /it/faq
+	}
+	handle @it {
+		root * /srv
+		header Cache-Control "no-cache"
+		rewrite /it /site/it/inicio.html
+		try_files /site{path}.html {path}
+		file_server
+	}
+
 	# Com barra no fim, um endereço só: o sem barra.
 	@barra path_regexp barra ^(/(?:aprender-ingles|aprender-espanhol-colombiano|como-funciona|perguntas-frequentes|es(?:/[a-z-]+)?))/$
 	redir @barra {re.barra.1} permanent

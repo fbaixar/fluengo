@@ -7,6 +7,7 @@ export const languageStorageKey = 'fluengo.language';
 export const englishStorageKey = 'fluengo.english';
 /** Guardado no aparelho só enquanto o servidor disser que o italiano está ligado. */
 export const italianStorageKey = 'fluengo.italian';
+export const italianUiStorageKey = 'fluengo.italianUi';
 
 export function englishEnabled(): boolean {
   try {
@@ -19,6 +20,13 @@ export function englishEnabled(): boolean {
 export function italianEnabled(): boolean {
   try {
     return deviceStorage()?.getItem(italianStorageKey) === '1';
+  } catch {
+    return false;
+  }
+}
+export function italianUiEnabled(): boolean {
+  try {
+    return deviceStorage()?.getItem(italianUiStorageKey) === '1';
   } catch {
     return false;
   }
@@ -41,9 +49,22 @@ function writeItalian(on: boolean): void {
     // Sem armazenamento, o italiano fica escondido.
   }
 }
+function writeItalianUi(on: boolean): void {
+  try {
+    if (on) deviceStorage()?.setItem(italianUiStorageKey, '1');
+    else deviceStorage()?.removeItem(italianUiStorageKey);
+  } catch {
+    // Sem armazenamento, o italiano fica escondido.
+  }
+}
 
 export function isLearnerLocale(value: unknown): value is LearnerLocale {
-  return value === 'pt-BR' || value === 'es-CO' || (value === 'en-US' && englishEnabled());
+  return (
+    (value === 'it-IT' && italianUiEnabled()) ||
+    value === 'pt-BR' ||
+    value === 'es-CO' ||
+    (value === 'en-US' && englishEnabled())
+  );
 }
 
 function deviceStorage(): Storage | undefined {
@@ -84,9 +105,11 @@ export async function detectLanguage(): Promise<LearnerLocale | null> {
     const response = await fetch('/api/locale');
     const body = (await response.json()) as {
       locale?: unknown;
+      italianUiEnabled?: unknown;
       englishEnabled?: unknown;
       italianEnabled?: unknown;
     };
+    writeItalianUi(body.italianUiEnabled === true);
     writeEnglish(body.englishEnabled === true);
     writeItalian(body.italianEnabled === true);
     return isLearnerLocale(body.locale) ? body.locale : null;

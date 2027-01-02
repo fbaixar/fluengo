@@ -19,9 +19,12 @@ export function makeDetail(course: CourseId = 'en'): CourseDetail {
     'pt-en': 'Portuguese',
     it: 'Italiano',
     'it-es': 'Italiano',
+    'en-it': 'Inglese',
+    'es-it': 'Spagnolo',
+    'pt-it': 'Portoghese',
     'it-en': 'Italian',
   };
-  const from: Record<CourseId, 'pt-BR' | 'es-CO' | 'en-US'> = {
+  const from: Record<CourseId, 'pt-BR' | 'es-CO' | 'en-US' | 'it-IT'> = {
     en: 'pt-BR',
     'es-CO': 'pt-BR',
     'en-es': 'es-CO',
@@ -30,6 +33,9 @@ export function makeDetail(course: CourseId = 'en'): CourseDetail {
     'pt-en': 'en-US',
     it: 'pt-BR',
     'it-es': 'es-CO',
+    'en-it': 'it-IT',
+    'es-it': 'it-IT',
+    'pt-it': 'it-IT',
     'it-en': 'en-US',
   };
   const locale: Record<CourseId, 'en-US' | 'es-CO' | 'pt-BR' | 'it-IT'> = {
@@ -41,6 +47,9 @@ export function makeDetail(course: CourseId = 'en'): CourseDetail {
     'pt-en': 'pt-BR',
     it: 'it-IT',
     'it-es': 'it-IT',
+    'en-it': 'en-US',
+    'es-it': 'es-CO',
+    'pt-it': 'pt-BR',
     'it-en': 'it-IT',
   };
   const seeds: LessonSeed[] = [

@@ -1,0 +1,239 @@
+{
+  "id": "pt-it-a1-u02-l03",
+  "unitId": "pt-it-a1-u02",
+  "order": 3,
+  "title": "Pagare il conto",
+  "goal": "Paga il conto e conferma il resto.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-it-v129",
+      "target": "O caixa",
+      "pt": "La cassa",
+      "example": "No caixa, por favor.",
+      "examplePt": "Alla cassa, per favore."
+    },
+    {
+      "id": "pt-it-v130",
+      "target": "O cartão",
+      "pt": "La carta",
+      "example": "O cartão, por favor.",
+      "examplePt": "La carta, per favore."
+    },
+    {
+      "id": "pt-it-v131",
+      "target": "O troco",
+      "pt": "Il resto",
+      "example": "O troco está certo?",
+      "examplePt": "Il resto è giusto?"
+    },
+    {
+      "id": "pt-it-v132",
+      "target": "No débito",
+      "pt": "In debito",
+      "example": "No débito, por favor.",
+      "examplePt": "In debito, per favore."
+    },
+    {
+      "id": "pt-it-v133",
+      "target": "No crédito",
+      "pt": "In credito",
+      "example": "No crédito, por favor.",
+      "examplePt": "In credito, per favore."
+    },
+    {
+      "id": "pt-it-v134",
+      "target": "Em duas vezes",
+      "pt": "In due rate",
+      "example": "Em duas vezes, por favor.",
+      "examplePt": "In due rate, per favore."
+    },
+    {
+      "id": "pt-it-v135",
+      "target": "Está certo",
+      "pt": "Va bene",
+      "example": "Está certo. Obrigado!",
+      "examplePt": "Va bene. Grazie!"
+    },
+    {
+      "id": "pt-it-v136",
+      "target": "Faltou",
+      "pt": "Mancava",
+      "example": "Faltou dinheiro no troco.",
+      "examplePt": "Mancava denaro nel resto."
+    },
+    {
+      "id": "pt-it-v035",
+      "target": "Em dinheiro",
+      "pt": "In contanti",
+      "example": "Em dinheiro, por favor.",
+      "examplePt": "In contanti, per favore."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "O caixa",
+      "pt": "La cassa",
+      "note": "«O caixa» è la cassa dove si paga; «a caixa» è la cassa o l'imballaggio. «Aqui está» significa ecco qua."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "O cartão",
+      "pt": "La carta"
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "No débito",
+      "pt": "In debito"
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "No crédito",
+      "pt": "In credito"
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "In credito, per favore.",
+      "tokens": [
+        "crédito",
+        "No",
+        "por",
+        "favor"
+      ],
+      "answers": [
+        [
+          "No",
+          "crédito",
+          "por",
+          "favor"
+        ],
+        [
+          "por",
+          "favor",
+          "No",
+          "crédito"
+        ]
+      ],
+      "hint": "Puoi mettere «por favor» all'inizio o alla fine.",
+      "explain": "«No crédito, por favor» chiede di pagare con carta di credito."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "Em duas vezes",
+      "pt": "In due rate"
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "O troco",
+      "pt": "Il resto"
+    },
+    {
+      "id": "s08",
+      "type": "tip",
+      "kind": "falso-cognato",
+      "title": "Cartão, caixa, troco e «vezes»",
+      "body": "«Cartão» significa carta, non cartone. «Caixa» significa cassa e la sua x suona come la «sc» italiana di «sci»: «caiscia». «Troco» è il cambio o il resto. In «vezes», la z si pronuncia come la s sonora dell'italiano di «casa», con la voce sonora, come un ronzio d'ape (zzz)."
+    },
+    {
+      "id": "s09",
+      "type": "teach",
+      "target": "Em dinheiro",
+      "pt": "In contanti",
+      "note": "C'è resto solo quando si paga in contanti; con la carta non c'è resto."
+    },
+    {
+      "id": "s10",
+      "type": "teach",
+      "target": "Está certo",
+      "pt": "Va bene"
+    },
+    {
+      "id": "s11",
+      "type": "teach",
+      "target": "Faltou",
+      "pt": "Mancava",
+      "note": "Per un resto incompleto: «faltou dinheiro no troco» o «faltaram dois reais». «Faltou o troco» significa che non hanno restituito nulla."
+    },
+    {
+      "id": "s12",
+      "type": "listen",
+      "target": "Em dinheiro, por favor.",
+      "prompt": "Come pagherà il cliente?",
+      "options": [
+        {
+          "id": "a",
+          "text": "In contanti"
+        },
+        {
+          "id": "b",
+          "text": "In due rate"
+        },
+        {
+          "id": "c",
+          "text": "Con la carta"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ascolta la forma di pagamento che compare dopo «em».",
+      "explain": "«Em dinheiro» significa in contanti; il cliente pagherà in contanti."
+    },
+    {
+      "id": "s13",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Rita",
+          "target": "Bom dia! Em dinheiro ou no cartão?",
+          "pt": "Buongiorno! In contanti o con la carta?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Em dinheiro, por favor.",
+          "pt": "In contanti, per favore."
+        },
+        {
+          "speaker": "Rita",
+          "target": "O troco está certo?",
+          "pt": "Il resto è giusto?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Não. Faltaram dois reais.",
+          "pt": "No. Mancavano due real."
+        },
+        {
+          "speaker": "Rita",
+          "target": "Desculpa! Aqui está.",
+          "pt": "Scusi! Ecco qua."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Está certo. Obrigado!",
+          "pt": "Va bene. Grazie!"
+        },
+        {
+          "speaker": "Rita",
+          "target": "De nada!",
+          "pt": "Prego!"
+        }
+      ]
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Em dinheiro, por favor.",
+      "pt": "In contanti, per favore.",
+      "hint": "Fai in modo che la nh di «dinheiro» suoni come la gn italiana di «gnocchi» e pronuncia la o finale di «dinheiro» come u.",
+      "explain": "In «dinheiro», la nh suona come la gn italiana; la o finale di «dinheiro» suona come u; «em dinheiro» significa in contanti."
+    }
+  ]
+}

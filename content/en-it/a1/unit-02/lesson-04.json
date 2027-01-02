@@ -1,0 +1,281 @@
+{
+  "id": "en-it-a1-u02-l04",
+  "unitId": "en-it-a1-u02",
+  "order": 4,
+  "title": "Ripasso: una visita a casa",
+  "goal": "Guidare una persona in visita fino a casa tua e mostrare le stanze.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-it-living-room",
+      "target": "living room",
+      "pt": "soggiorno",
+      "example": "Your bag is in the living room.",
+      "examplePt": "La tua borsa è in soggiorno."
+    },
+    {
+      "id": "en-it-there-are",
+      "target": "there are",
+      "pt": "ci sono (più di uno)",
+      "example": "There are two phones on the table.",
+      "examplePt": "Ci sono due telefoni sul tavolo."
+    },
+    {
+      "id": "en-it-near",
+      "target": "near",
+      "pt": "vicino a",
+      "example": "I live near here.",
+      "examplePt": "Abito qui vicino."
+    },
+    {
+      "id": "en-it-next-to",
+      "target": "next to",
+      "pt": "accanto a",
+      "example": "The kitchen is next to the living room.",
+      "examplePt": "La cucina è accanto al soggiorno."
+    },
+    {
+      "id": "en-it-turn-left",
+      "target": "turn left",
+      "pt": "giri a sinistra",
+      "example": "Turn left at the bank.",
+      "examplePt": "Giri a sinistra alla banca."
+    },
+    {
+      "id": "en-it-turn-right",
+      "target": "turn right",
+      "pt": "giri a destra",
+      "example": "Turn right at the pharmacy.",
+      "examplePt": "Giri a destra alla farmacia."
+    },
+    {
+      "id": "en-it-across-from",
+      "target": "across from",
+      "pt": "di fronte a, dall'altra parte della strada rispetto a",
+      "example": "I live across from the bank.",
+      "examplePt": "Abito di fronte alla banca."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Bruno",
+          "target": "Hi, Tati! I'm at the bus stop near the bank.",
+          "pt": "Ciao, Tati! Sono alla fermata dell'autobus vicino alla banca."
+        },
+        {
+          "speaker": "Tati",
+          "target": "Great! Go straight and turn right at the corner.",
+          "pt": "Ottimo! Continua dritto e gira a destra all'angolo."
+        },
+        {
+          "speaker": "Bruno",
+          "target": "Is there a supermarket?",
+          "pt": "C'è un supermercato?"
+        },
+        {
+          "speaker": "Tati",
+          "target": "Yes, there is. I live across from the supermarket.",
+          "pt": "Sì, c'è. Abito di fronte al supermercato."
+        },
+        {
+          "speaker": "Bruno",
+          "target": "Great. See you!",
+          "pt": "Ottimo. A più tardi!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "I live across from the bank.",
+      "prompt": "Che cosa hai sentito?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Abito accanto alla banca."
+        },
+        {
+          "id": "b",
+          "text": "Abito vicino alla banca."
+        },
+        {
+          "id": "c",
+          "text": "Abito di fronte alla banca."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Fai attenzione alle parole tra “live” e “the”.",
+      "explain": "“Across from” significa di fronte a."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Vedi due bagni nella pianta. Come descrivi la casa?",
+      "options": [
+        {
+          "id": "a",
+          "text": "There is a bathroom here."
+        },
+        {
+          "id": "b",
+          "text": "There are two bathrooms here."
+        },
+        {
+          "id": "c",
+          "text": "There are two bedrooms here."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Osserva la quantità e la stanza.",
+      "explain": "Sono due bagni: “there are two bathrooms”."
+    },
+    {
+      "id": "s04",
+      "type": "order",
+      "pt": "Gira a sinistra all'angolo.",
+      "tokens": [
+        "corner",
+        "left",
+        "the",
+        "turn",
+        "at"
+      ],
+      "answers": [
+        [
+          "turn",
+          "left",
+          "at",
+          "the",
+          "corner"
+        ],
+        [
+          "at",
+          "the",
+          "corner",
+          "turn",
+          "left"
+        ]
+      ],
+      "hint": "L'istruzione ha un verbo, un lato e un luogo.",
+      "explain": "“Turn left” è l'azione e “at the corner” indica dove."
+    },
+    {
+      "id": "s05",
+      "type": "choose",
+      "prompt": "La persona in visita chiede “Is there a bus stop near here?”. C'è una fermata accanto al supermercato. Quale risposta aiuta?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes, there is. It's next to the supermarket."
+        },
+        {
+          "id": "b",
+          "text": "Yes, there is. It's next to the bank."
+        },
+        {
+          "id": "c",
+          "text": "Yes, I am. I'm at the supermarket."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Rileggi la domanda e confrontala con la situazione.",
+      "explain": "A “Is there” si risponde con “there is”, e la fermata è accanto al supermercato."
+    },
+    {
+      "id": "s06",
+      "type": "type",
+      "pt": "Il soggiorno è grande e la cucina è piccola.",
+      "accepted": [
+        "The living room is big and the kitchen is small.",
+        "The living room's big and the kitchen is small.",
+        "The living room is big and the kitchen's small.",
+        "The living room's big and the kitchen's small.",
+        "The living room is large and the kitchen is small.",
+        "The living room's large and the kitchen is small.",
+        "The living room is large and the kitchen's small.",
+        "The living room's large and the kitchen's small.",
+        "The sitting room is big and the kitchen is small.",
+        "The sitting room's big and the kitchen is small.",
+        "The sitting room is big and the kitchen's small.",
+        "The sitting room's big and the kitchen's small.",
+        "The sitting room is large and the kitchen is small.",
+        "The sitting room's large and the kitchen is small.",
+        "The sitting room is large and the kitchen's small.",
+        "The sitting room's large and the kitchen's small."
+      ],
+      "hint": "Sono due frasi unite da “and”. Ognuna ha articolo, stanza, verbo e dimensione.",
+      "explain": "In inglese, l'articolo “the” e il verbo compaiono in entrambe le parti."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Una direzione alla volta",
+      "body": "Quando dai indicazioni a qualcuno, parla lentamente e separa i passaggi con “and”. Se la persona ripete quello che ha sentito, conferma con “Yes” e passa al successivo."
+    },
+    {
+      "id": "s08",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "next to",
+          "pt": "accanto a"
+        },
+        {
+          "target": "across from",
+          "pt": "di fronte a"
+        },
+        {
+          "target": "near",
+          "pt": "vicino a"
+        },
+        {
+          "target": "turn left",
+          "pt": "gira a sinistra"
+        },
+        {
+          "target": "turn right",
+          "pt": "gira a destra"
+        }
+      ],
+      "hint": "Separa le istruzioni dalle espressioni di luogo.",
+      "explain": "“Turn” serve a cambiare direzione; le altre tre dicono dove si trova qualcosa."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Turn left at the pharmacy.",
+      "prompt": "Quale direzione hanno dato?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Gira a sinistra alla farmacia."
+        },
+        {
+          "id": "b",
+          "text": "Gira a destra alla farmacia."
+        },
+        {
+          "id": "c",
+          "text": "Gira a sinistra alla banca."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ascolta il lato e il punto di riferimento.",
+      "explain": "“Left” è sinistra e “pharmacy” è farmacia."
+    },
+    {
+      "id": "s10",
+      "type": "speak",
+      "target": "Go straight and turn right at the corner.",
+      "pt": "Continua dritto e gira a destra all'angolo.",
+      "hint": "Fai attenzione alla r di “right” e non pronunciare la “gh”.",
+      "explain": "È un'istruzione completa per guidare la persona in visita."
+    }
+  ]
+}

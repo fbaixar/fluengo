@@ -1,0 +1,375 @@
+{
+  "id": "es-it-b1-u08-l04",
+  "unitId": "es-it-b1-u08",
+  "order": 4,
+  "title": "Ripasso · Il rimborso del bagaglio smarrito",
+  "goal": "Risolvi un imprevisto di viaggio al bancone e organizza una richiesta di rimborso.",
+  "minutes": 8,
+  "review": "draft",
+  "vocabulary": [
+    {
+      "id": "es-it-v1224",
+      "target": "el mostrador",
+      "pt": "il bancone",
+      "example": "Pregunta en el mostrador principal.",
+      "examplePt": "Chiedi al bancone principale."
+    },
+    {
+      "id": "es-it-v1225",
+      "target": "el extravío",
+      "pt": "lo smarrimento",
+      "example": "El extravío de la maleta se reporta en el aeropuerto.",
+      "examplePt": "Lo smarrimento della valigia viene registrato in aeroporto."
+    },
+    {
+      "id": "es-it-v1230",
+      "target": "el reclamo",
+      "pt": "il reclamo",
+      "example": "Hice el reclamo en el mostrador.",
+      "examplePt": "Ho fatto il reclamo allo sportello."
+    },
+    {
+      "id": "es-it-v1231",
+      "target": "el trámite",
+      "pt": "la procedura",
+      "example": "El trámite para el reembolso es sencillo.",
+      "examplePt": "La procedura per il rimborso è semplice."
+    },
+    {
+      "id": "es-it-v1237",
+      "target": "el seguro de viaje",
+      "pt": "l'assicurazione di viaggio",
+      "example": "El seguro de viaje cubre la pérdida del equipaje.",
+      "examplePt": "L'assicurazione di viaggio copre la perdita del bagaglio."
+    },
+    {
+      "id": "es-it-v1238",
+      "target": "el formato",
+      "pt": "il modulo",
+      "example": "Llené el formato de reclamo en la ventanilla.",
+      "examplePt": "Ho compilato il modulo di reclamo allo sportello."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Hugo",
+          "target": "Buenas tardes. ¿En qué le puedo ayudar?",
+          "pt": "Buon pomeriggio. Come posso aiutarla?"
+        },
+        {
+          "speaker": "Elena",
+          "target": "Buenas tardes. Mi equipaje no llegó y necesito reportar el extravío.",
+          "pt": "Buon pomeriggio. Il mio bagaglio non è arrivato e devo registrare lo smarrimento."
+        },
+        {
+          "speaker": "Hugo",
+          "target": "¿En qué vuelo viajó? ¿Hizo alguna escala?",
+          "pt": "Su quale volo ha viaggiato? Ha fatto qualche scalo?"
+        },
+        {
+          "speaker": "Elena",
+          "target": "Viajé en un vuelo que hizo escala en otra ciudad. Había hecho la conexión sin problema.",
+          "pt": "Ho viaggiato su un volo che faceva scalo in un'altra città. Avevo fatto la coincidenza senza problemi."
+        },
+        {
+          "speaker": "Hugo",
+          "target": "¿Ya llenó el formato en el mostrador?",
+          "pt": "Ha già compilato il modulo al bancone?"
+        },
+        {
+          "speaker": "Elena",
+          "target": "Todavía no. Solo hablé con una agente, pero no había presentado el reclamo escrito.",
+          "pt": "Non ancora. Ho solo parlato con un'addetta, ma non avevo presentato il reclamo per iscritto."
+        },
+        {
+          "speaker": "Hugo",
+          "target": "Perfecto. Aquí está el formato. ¿Había comprado el seguro de viaje?",
+          "pt": "Perfetto. Ecco il modulo. Aveva acquistato l'assicurazione di viaggio?"
+        },
+        {
+          "speaker": "Elena",
+          "target": "Sí, lo había comprado antes del viaje. También había guardado los recibos de lo que compré esta mañana.",
+          "pt": "Sì, l'avevo acquistata prima del viaggio. Avevo anche conservato le ricevute di ciò che ho comprato stamattina."
+        },
+        {
+          "speaker": "Hugo",
+          "target": "Muy bien. Con el formato y los recibos, el trámite queda completo.",
+          "pt": "Molto bene. Con il modulo e le ricevute, la procedura è completa."
+        },
+        {
+          "speaker": "Elena",
+          "target": "Gracias. ¿Y la compensación demora mucho?",
+          "pt": "Grazie. E il risarcimento richiede molto tempo?"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "el extravío",
+          "pt": "lo smarrimento"
+        },
+        {
+          "target": "el mostrador",
+          "pt": "il bancone"
+        },
+        {
+          "target": "el reclamo",
+          "pt": "il reclamo"
+        },
+        {
+          "target": "el trámite",
+          "pt": "la procedura"
+        },
+        {
+          "target": "el formato",
+          "pt": "il modulo"
+        }
+      ],
+      "hint": "Pensa al problema del bagaglio, al luogo in cui viene registrato, alla richiesta e ai documenti del rimborso.",
+      "explain": "“El extravío” è lo smarrimento del bagaglio; “el mostrador” è il bancone; “el reclamo” è il reclamo; “el trámite” è la procedura; “el formato” è il modulo."
+    },
+    {
+      "id": "s03",
+      "type": "listen",
+      "target": "Hola, Elena. Somos del seguro de viaje. Recibimos su formato y los recibos de los gastos. Como usted había comprado el seguro antes del viaje, la compensación está confirmada. El trámite termina en tres días y le escribimos al correo.",
+      "prompt": "Che cosa conferma l'assicurazione per Elena e in quanto tempo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "L'assicurazione ha ricevuto il modulo e le ricevute; poiché lei aveva acquistato l'assicurazione prima, il risarcimento è confermato e la procedura si conclude in tre giorni."
+        },
+        {
+          "id": "b",
+          "text": "L'assicurazione non ha ricevuto le ricevute delle spese; il risarcimento richiederà più tempo e la procedura si conclude in cinque giorni."
+        },
+        {
+          "id": "c",
+          "text": "L'assicurazione le ha chiesto di acquistare un'altra assicurazione; la procedura si conclude oggi."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ascolta ciò che l'assicurazione ha ricevuto, la condizione che lei ha soddisfatto e il termine.",
+      "explain": "L'assicurazione ha ricevuto il modulo e le ricevute. Poiché Elena aveva acquistato l'assicurazione prima del viaggio, il risarcimento è confermato e la procedura si conclude in tre giorni."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Quale frase riassume la situazione di Elena al bancone?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Non aveva l'assicurazione e non aveva ancora parlato con nessun addetto."
+        },
+        {
+          "id": "b",
+          "text": "Aveva acquistato l'assicurazione e conservato le ricevute; ora deve compilare il modulo per completare la procedura."
+        },
+        {
+          "id": "c",
+          "text": "Aveva già presentato il reclamo scritto e non aveva bisogno del modulo."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Pensa a ciò che Elena aveva già fatto prima e a ciò che resta ancora da fare.",
+      "explain": "Elena aveva acquistato l'assicurazione prima del viaggio e conservato le ricevute; al bancone, deve ancora compilare il modulo per completare la procedura."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Avevo acquistato l'assicurazione di viaggio prima di partire.",
+      "tokens": [
+        "salir",
+        "seguro",
+        "de",
+        "comprado",
+        "antes",
+        "el",
+        "viaje",
+        "había",
+        "de"
+      ],
+      "answers": [
+        [
+          "había",
+          "comprado",
+          "el",
+          "seguro",
+          "de",
+          "viaje",
+          "antes",
+          "de",
+          "salir"
+        ],
+        [
+          "antes",
+          "de",
+          "salir",
+          "había",
+          "comprado",
+          "el",
+          "seguro",
+          "de",
+          "viaje"
+        ],
+        [
+          "había",
+          "comprado",
+          "antes",
+          "de",
+          "salir",
+          "el",
+          "seguro",
+          "de",
+          "viaje"
+        ]
+      ],
+      "hint": "Di' che cosa aveva acquistato e quando; usa il piuccheperfetto.",
+      "explain": "“Había comprado el seguro de viaje” dice che cosa aveva acquistato; “antes de salir” indica quando."
+    },
+    {
+      "id": "s06",
+      "type": "type",
+      "pt": "Lei aveva conservato le ricevute e il modulo era al bancone.",
+      "accepted": [
+        "Había guardado los recibos y el formato estaba en el mostrador.",
+        "Había guardado los recibos y el formulario estaba en el mostrador.",
+        "Ella había guardado los recibos y el formato estaba en el mostrador.",
+        "Ella había guardado los recibos y el formulario estaba en el mostrador.",
+        "El formato estaba en el mostrador y había guardado los recibos.",
+        "El formato estaba en el mostrador y ella había guardado los recibos.",
+        "El formulario estaba en el mostrador y había guardado los recibos.",
+        "El formulario estaba en el mostrador y ella había guardado los recibos.",
+        "Había guardado los recibos y el formato estaba sobre el mostrador.",
+        "Había guardado los recibos y el formulario estaba sobre el mostrador.",
+        "Ella había guardado los recibos y el formato estaba sobre el mostrador.",
+        "Ella había guardado los recibos y el formulario estaba sobre el mostrador.",
+        "El formato estaba sobre el mostrador y había guardado los recibos.",
+        "El formato estaba sobre el mostrador y ella había guardado los recibos.",
+        "El formulario estaba sobre el mostrador y había guardado los recibos.",
+        "El formulario estaba sobre el mostrador y ella había guardado los recibos."
+      ],
+      "hint": "Di' che cosa aveva conservato e dove si trovava il modulo, collegando le due idee con “y”.",
+      "explain": "“Había guardado los recibos” dice che cosa aveva conservato; “el formato estaba en el mostrador” dice dove si trovava il modulo."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Il piuccheperfetto in azione",
+      "body": "“había”+participio per ciò già accaduto prima di un fatto passato: “Había comprado el seguro antes del viaje”. Poi, pretérito: “Recibimos su formato”. In dialogo, “¿Había guardado los recibos?” chiede cosa era già fatto."
+    },
+    {
+      "id": "s08",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Elena",
+          "target": "Hugo, ya llené el formato y adjunté los recibos.",
+          "pt": "Hugo, ho già compilato il modulo e allegato le ricevute."
+        },
+        {
+          "speaker": "Hugo",
+          "target": "Gracias. ¿También adjuntó una copia del documento?",
+          "pt": "Grazie. Ha allegato anche una copia del documento?"
+        },
+        {
+          "speaker": "Elena",
+          "target": "Sí, aquí está. ¿El trámite ya está completo?",
+          "pt": "Sì, eccola. La procedura è già completa?"
+        },
+        {
+          "speaker": "Hugo",
+          "target": "Sí. La aerolínea revisa el reclamo y le responde al correo electrónico.",
+          "pt": "Sì. La compagnia aerea esamina il reclamo e le risponde via e-mail."
+        },
+        {
+          "speaker": "Elena",
+          "target": "¿Y cuánto dinero cubre la compensación?",
+          "pt": "E quanto denaro copre il risarcimento?"
+        },
+        {
+          "speaker": "Hugo",
+          "target": "Cubre los gastos de los que usted había guardado los recibos.",
+          "pt": "Copre le spese di cui lei aveva conservato le ricevute."
+        },
+        {
+          "speaker": "Elena",
+          "target": "Perfecto. Muchas gracias por la ayuda.",
+          "pt": "Perfetto. Grazie mille per l'aiuto."
+        },
+        {
+          "speaker": "Hugo",
+          "target": "Con gusto. Le escribimos hoy con la respuesta.",
+          "pt": "Con piacere. Le scriviamo oggi con la risposta."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Elena ya había llenado el formato y había adjuntado los recibos. El agente le dijo que el trámite quedó completo. La compensación cubre los gastos que ella había comprobado con los recibos y la aerolínea responde hoy al correo electrónico. Elena ya puede volver al hotel.",
+      "prompt": "Che cosa è stato deciso sulla richiesta di Elena?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La procedura è rimasta incompleta perché lei non aveva le ricevute delle spese a casa."
+        },
+        {
+          "id": "b",
+          "text": "La procedura è completa; il risarcimento copre le spese che lei aveva documentato con le ricevute e la compagnia risponde oggi."
+        },
+        {
+          "id": "c",
+          "text": "La compagnia ha negato il risarcimento e ha chiesto un altro modulo."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Ascolta se la procedura è completa, che cosa copre il risarcimento e quando rispondono.",
+      "explain": "La procedura è completa; il risarcimento copre le spese che Elena aveva documentato con le ricevute e la compagnia aerea risponde oggi via e-mail."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Quale messaggio può inviare Elena per confermare che tutto è stato consegnato?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hola, Hugo. No había comprado el seguro y no tengo los recibos. ¿Puedo entregar los recibos después?"
+        },
+        {
+          "id": "b",
+          "text": "Hola, Hugo. El formato estaba en la cinta de equipaje, pero mi maleta ya llegó."
+        },
+        {
+          "id": "c",
+          "text": "Hola, Hugo. Ya había guardado los recibos y hoy entregué el formato en el mostrador. ¿Me confirma que el trámite quedó completo?"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Il messaggio giusto conferma le ricevute, la consegna del modulo e chiede se la procedura è completa.",
+      "explain": "Il messaggio di Elena conferma che aveva già conservato le ricevute, che ha consegnato il modulo al bancone e chiede se la procedura è completa. Gli altri contraddicono ciò che lei ha già fatto."
+    },
+    {
+      "id": "s11",
+      "type": "speak",
+      "target": "Había comprado el seguro de viaje y había guardado los recibos. Ya llené el formato en el mostrador y quiero saber si el trámite está completo.",
+      "pt": "Avevo acquistato l'assicurazione di viaggio e avevo conservato le ricevute. Ho già compilato il modulo al bancone e voglio sapere se la procedura è completa.",
+      "hint": "Di' che cosa avevi acquistato e conservato, che cosa hai già compilato e che cosa vuoi confermare.",
+      "explain": "“Había comprado” e “había guardado” mostrano ciò che era già accaduto. “Ya llené el formato” dice che hai già compilato il modulo. “Quiero saber si el trámite está completo” chiede una conferma."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "cultura",
+      "title": "Ricevute e termini per il rimborso",
+      "body": "Rimborso bagaglio: conserva ricevute e copia i documenti prima di consegnarli. Annota numero pratica e conferma per iscritto il termine di risposta. Se chiedono un modulo, leggilo con calma e allega solo il richiesto."
+    }
+  ]
+}

@@ -1,0 +1,242 @@
+{
+  "id": "es-it-a1-u07-l03",
+  "unitId": "es-it-a1-u07",
+  "order": 3,
+  "title": "Cambiare l'orario a Medellín",
+  "goal": "Proponi un orario, negozia un cambio e conferma.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-it-v176",
+      "target": "¿te parece si…?",
+      "pt": "che ne dici se…?",
+      "example": "¿Te parece si nos vemos a las siete?",
+      "examplePt": "Che ne dici se ci incontriamo alle sette?"
+    },
+    {
+      "id": "es-it-v177",
+      "target": "me queda bien",
+      "pt": "mi va bene",
+      "example": "El sábado a las cinco me queda bien.",
+      "examplePt": "Sabato alle cinque mi va bene."
+    },
+    {
+      "id": "es-it-v178",
+      "target": "cambiar la hora",
+      "pt": "cambiare l'orario",
+      "example": "¿Podemos cambiar la hora?",
+      "examplePt": "Possiamo cambiare l'orario?"
+    },
+    {
+      "id": "es-it-v179",
+      "target": "más temprano",
+      "pt": "prima",
+      "example": "¿Nos vemos más temprano?",
+      "examplePt": "Ci incontriamo prima?"
+    },
+    {
+      "id": "es-it-v180",
+      "target": "a tiempo",
+      "pt": "in tempo",
+      "example": "Voy a llegar a tiempo.",
+      "examplePt": "Arriverò in tempo."
+    },
+    {
+      "id": "es-it-v181",
+      "target": "de acuerdo",
+      "pt": "d'accordo",
+      "example": "De acuerdo, nos vemos allí.",
+      "examplePt": "D'accordo, ci vediamo lì."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Sofía",
+          "target": "Mateo, ¿te parece si nos vemos el sábado a las seis?",
+          "pt": "Mateo, che ne dici se ci incontriamo sabato alle sei?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "A las seis no me queda bien. Salgo del taller a esa hora.",
+          "pt": "Alle sei non mi va bene. Esco dall'officina a quell'ora."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "¿Podemos cambiar la hora? A las siete y media.",
+          "pt": "Possiamo cambiare l'orario? Alle sette e mezza."
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Sí, a las siete y media me queda bien. Más temprano no puedo.",
+          "pt": "Sì, alle sette e mezza mi va bene. Prima non posso."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Perfecto. ¿Te espero en la entrada de la biblioteca?",
+          "pt": "Perfetto. Ti aspetto all'ingresso della biblioteca?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "De acuerdo. Voy a llegar a tiempo.",
+          "pt": "D'accordo. Arriverò in tempo."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "¿te parece si…?",
+      "pt": "che ne dici se…?",
+      "note": "¿Te parece si nos vemos a las siete? — Che ne dici se ci incontriamo alle sette? Dopo si, il verbo va coniugato."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "me queda bien",
+      "pt": "mi va bene",
+      "note": "El sábado a las cinco me queda bien. — Sabato alle cinque mi va bene."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "cambiar la hora",
+      "pt": "cambiare l'orario",
+      "note": "¿Podemos cambiar la hora? — Possiamo cambiare l'orario?"
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "más temprano",
+      "pt": "prima",
+      "note": "¿Nos vemos más temprano? — Ci incontriamo prima?"
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "a tiempo",
+      "pt": "in tempo",
+      "note": "Voy a llegar a tiempo. — Arriverò in tempo."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "de acuerdo",
+      "pt": "d'accordo",
+      "note": "De acuerdo, nos vemos allí. — D'accordo, ci vediamo lì. Si sente anche listo."
+    },
+    {
+      "id": "s08",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Proporre e rispondere",
+      "body": "Per proporre un piano, usa ¿Te parece si...? più il verbo coniugato: ¿Te parece si nos vemos a las siete? La risposta può essere me queda bien (mi va bene) o de acuerdo (d'accordo)."
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "¿Te parece si nos vemos a las siete? A las seis no me queda bien.",
+      "prompt": "Quale orario va bene alla persona?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Alle sei"
+        },
+        {
+          "id": "b",
+          "text": "Alle sette"
+        },
+        {
+          "id": "c",
+          "text": "Alle sette e mezza"
+        }
+      ],
+      "answerId": "b",
+      "hint": "La prima frase propone; la seconda rifiuta un altro orario.",
+      "explain": "A las seis no me queda bien rifiuta le sei. La proposta che resta è a las siete."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Vuoi proporre un incontro alle sei. Cosa dici?",
+      "options": [
+        {
+          "id": "a",
+          "text": "¿Te parece si nos vemos a las seis?"
+        },
+        {
+          "id": "b",
+          "text": "¿Me queda bien si nos vemos a las seis?"
+        },
+        {
+          "id": "c",
+          "text": "¿Cambiar la hora a las seis?"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Chi propone chiede te parece si.",
+      "explain": "¿Te parece si nos vemos a las seis? propone l'incontro. Me queda bien esprime disponibilità. Per proporre un cambio di orario, puoi anche dire ¿Cambiamos la hora?"
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "Quale orario ti va bene?",
+      "tokens": [
+        "bien",
+        "qué",
+        "te",
+        "hora",
+        "queda",
+        "a"
+      ],
+      "answers": [
+        [
+          "a",
+          "qué",
+          "hora",
+          "te",
+          "queda",
+          "bien"
+        ]
+      ],
+      "hint": "Inizia dalla preposizione che accompagna l'ora.",
+      "explain": "¿A qué hora te queda bien? chiede l'orario che va bene all'altra persona."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "D'accordo. Arriverò in tempo.",
+      "accepted": [
+        "De acuerdo. Voy a llegar a tiempo.",
+        "De acuerdo, voy a llegar a tiempo.",
+        "Listo. Voy a llegar a tiempo.",
+        "Listo, voy a llegar a tiempo.",
+        "De acuerdo. Yo voy a llegar a tiempo.",
+        "Listo. Yo voy a llegar a tiempo.",
+        "De acuerdo. Llegaré a tiempo.",
+        "Listo. Llegaré a tiempo."
+      ],
+      "hint": "Usa de acuerdo o listo per iniziare.",
+      "explain": "De acuerdo conferma l'accordo, e voy a llegar a tiempo usa voy a più il verbo all'infinito."
+    },
+    {
+      "id": "s13",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "La u di queda e de acuerdo",
+      "body": "In acuerdo non c'è q: la parola è a-CUER-do, la u si pronuncia, insieme alla e, in una sola sillaba. In queda, la u dopo la q non si pronuncia: dì KE-da. In parece, l'accento è su re: pa-RE-ce, e la c ha il suono della s."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "¿Te parece si nos vemos a las siete? Sí, me queda bien.",
+      "pt": "Che ne dici se ci incontriamo alle sette? Sì, mi va bene.",
+      "hint": "Dai enfasi a me per sottolineare che è la tua preferenza.",
+      "explain": "¿Te parece si nos vemos...? propone il piano, e me queda bien risponde che l'orario va bene."
+    }
+  ]
+}

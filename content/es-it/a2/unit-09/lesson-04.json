@@ -1,0 +1,362 @@
+{
+  "id": "es-it-a2-u09-l04",
+  "unitId": "es-it-a2-u09",
+  "order": 4,
+  "title": "Ripasso · Programmi a Bucaramanga",
+  "goal": "Confronta i programmi, rifiuta un invito con gentilezza e conferma il piano scelto.",
+  "minutes": 6,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "es-it-v391",
+      "target": "el plan",
+      "pt": "il programma, il piano (uscita)",
+      "example": "El plan del viernes es ir al cine.",
+      "examplePt": "Il programma di venerdì è andare al cinema."
+    },
+    {
+      "id": "es-it-v393",
+      "target": "la función",
+      "pt": "lo spettacolo (di cinema o teatro)",
+      "example": "La función empieza a las ocho.",
+      "examplePt": "Lo spettacolo inizia alle otto."
+    },
+    {
+      "id": "es-it-v394",
+      "target": "la boleta",
+      "pt": "il biglietto",
+      "example": "¿Cuánto cuesta la boleta?",
+      "examplePt": "Quanto costa il biglietto?"
+    },
+    {
+      "id": "es-it-v403",
+      "target": "¿te animas?",
+      "pt": "ti va?",
+      "example": "¿Te animas a ir al concierto?",
+      "examplePt": "Ti va di andare al concerto?"
+    },
+    {
+      "id": "es-it-v404",
+      "target": "me queda mal",
+      "pt": "mi viene male",
+      "example": "El sábado me queda mal.",
+      "examplePt": "Sabato mi viene male."
+    },
+    {
+      "id": "es-it-v405",
+      "target": "el compromiso",
+      "pt": "l'impegno",
+      "example": "Tengo un compromiso familiar el domingo.",
+      "examplePt": "Ho un impegno familiare domenica."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Lina",
+          "target": "Hola, Mauricio. ¿Te animas a ir al concierto de vallenato el viernes a las ocho de la noche?",
+          "pt": "Ciao, Mauricio. Ti va di andare allo show di vallenato venerdì alle otto di sera?"
+        },
+        {
+          "speaker": "Mauricio",
+          "target": "Gracias por la invitación, pero el viernes me queda mal: tengo un compromiso familiar.",
+          "pt": "Grazie per l'invito, ma venerdì non mi va bene: ho un impegno familiare."
+        },
+        {
+          "speaker": "Lina",
+          "target": "¿Y el sábado? Hay una obra de teatro a las siete y media y una función de cine a las nueve.",
+          "pt": "E sabato? C'è uno spettacolo teatrale alle sette e mezza e una proiezione cinematografica alle nove."
+        },
+        {
+          "speaker": "Mauricio",
+          "target": "El sábado también está complicado. ¿Lo pasamos para el domingo?",
+          "pt": "Anche sabato è complicato. Lo spostiamo a domenica?"
+        },
+        {
+          "speaker": "Lina",
+          "target": "El domingo en la tarde hay un concierto de música clásica a las cuatro y una obra de teatro a las cinco.",
+          "pt": "Domenica pomeriggio c'è un concerto di musica classica alle quattro e uno spettacolo teatrale alle cinque."
+        },
+        {
+          "speaker": "Mauricio",
+          "target": "¿Cuánto cuesta la boleta del concierto?",
+          "pt": "Quanto costa il biglietto del concerto?"
+        },
+        {
+          "speaker": "Lina",
+          "target": "La boleta del concierto cuesta cuarenta mil pesos; la entrada del teatro cuesta veinticinco mil.",
+          "pt": "Il biglietto del concerto costa quarantamila pesos; il biglietto del teatro costa venticinquemila."
+        },
+        {
+          "speaker": "Mauricio",
+          "target": "La entrada del teatro es más barata y la obra me interesa más. ¿Vamos a la obra de las cinco?",
+          "pt": "Il biglietto del teatro è più economico e lo spettacolo mi interessa di più. Andiamo allo spettacolo delle cinque?"
+        },
+        {
+          "speaker": "Lina",
+          "target": "Me queda bien. Otra vez será el vallenato.",
+          "pt": "Mi va bene. Il vallenato resta per la prossima volta."
+        },
+        {
+          "speaker": "Mauricio",
+          "target": "Confirmado: domingo a las cinco en el teatro.",
+          "pt": "Confermato: domenica alle cinque a teatro."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "el plan",
+          "pt": "il programma, il piano (uscita)"
+        },
+        {
+          "target": "la función",
+          "pt": "lo spettacolo"
+        },
+        {
+          "target": "la boleta",
+          "pt": "il biglietto"
+        },
+        {
+          "target": "¿te animas?",
+          "pt": "ti va?"
+        },
+        {
+          "target": "me queda mal",
+          "pt": "non mi va bene"
+        }
+      ],
+      "hint": "Pensa ai programmi, ai biglietti e alle risposte all'invito.",
+      "explain": "El plan, la función, la boleta, ¿te animas? e me queda mal compaiono nella scelta del programma e nel rifiuto dell'invito."
+    },
+    {
+      "id": "s03",
+      "type": "listen",
+      "target": "El viernes hay un concierto de vallenato a las ocho de la noche. El sábado hay una obra de teatro a las siete y media y una función de cine a las nueve. El domingo hay un concierto de música clásica a las cuatro y la obra de teatro a las cinco. La boleta del concierto clásico cuesta cuarenta mil pesos y la entrada del teatro cuesta veinticinco mil pesos.",
+      "prompt": "Quale programma è più economico la domenica e a che ora inizia?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Il concerto di musica classica alle quattro, per quarantamila"
+        },
+        {
+          "id": "b",
+          "text": "Lo spettacolo teatrale alle cinque, per venticinquemila"
+        },
+        {
+          "id": "c",
+          "text": "La proiezione cinematografica alle nove, per venticinquemila"
+        }
+      ],
+      "answerId": "b",
+      "hint": "Ascolta i due programmi della domenica, i prezzi e scegli il più economico.",
+      "explain": "La domenica, il concerto di musica classica è alle quattro e costa quarantamila pesos. Lo spettacolo teatrale è alle cinque e costa venticinquemila pesos. Lo spettacolo è più economico. L'opzione A è più cara, e la C è la proiezione cinematografica di sabato, non di domenica."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Mauricio vuole rifiutare l'invito di venerdì con gentilezza e proporre domenica. Quale frase lo fa?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Gracias por la invitación, pero el viernes me queda mal. ¿Lo pasamos para el domingo?"
+        },
+        {
+          "id": "b",
+          "text": "No puedo. Otro día."
+        },
+        {
+          "id": "c",
+          "text": "El viernes me queda mal. Otra vez será."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ringrazia, spiega che venerdì non va bene e proponi domenica.",
+      "explain": "L'opzione A ringrazia, usa me queda mal per rifiutare e propone la domenica con ¿Lo pasamos para...?. La B è brusca e non propone una data, e la C non accetta né propone un altro giorno."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Lo spettacolo teatrale è domenica alle cinque e il biglietto costa venticinquemila pesos.",
+      "tokens": [
+        "teatro",
+        "cinco",
+        "domingo",
+        "obra",
+        "veinticinco",
+        "es",
+        "entrada",
+        "las",
+        "de",
+        "la",
+        "el",
+        "y",
+        "mil",
+        "cuesta",
+        "pesos",
+        "a",
+        "la"
+      ],
+      "answers": [
+        [
+          "la",
+          "obra",
+          "de",
+          "teatro",
+          "es",
+          "el",
+          "domingo",
+          "a",
+          "las",
+          "cinco",
+          "y",
+          "la",
+          "entrada",
+          "cuesta",
+          "veinticinco",
+          "mil",
+          "pesos"
+        ],
+        [
+          "la",
+          "entrada",
+          "cuesta",
+          "veinticinco",
+          "mil",
+          "pesos",
+          "y",
+          "la",
+          "obra",
+          "de",
+          "teatro",
+          "es",
+          "el",
+          "domingo",
+          "a",
+          "las",
+          "cinco"
+        ]
+      ],
+      "hint": "Usa la obra de teatro es el domingo a las cinco per il giorno e l'orario e la entrada cuesta... per il prezzo; le due parti possono scambiarsi di ordine.",
+      "explain": "La obra de teatro es el domingo a las cinco dà giorno e orario; la entrada cuesta veinticinco mil pesos indica il prezzo. Le due informazioni possono essere scambiate di ordine."
+    },
+    {
+      "id": "s06",
+      "type": "type",
+      "pt": "Scusa, domenica pomeriggio non mi va bene; lo lasciamo per un altro giorno?",
+      "accepted": [
+        "Lo siento, el domingo en la tarde me queda mal. ¿Lo dejamos para otro día?",
+        "Lo siento, el domingo en la tarde me queda mal; ¿lo dejamos para otro día?",
+        "Perdón, el domingo en la tarde me queda mal. ¿Lo dejamos para otro día?",
+        "Lo siento, el domingo en la tarde me queda mal. ¿Lo pasamos para otro día?",
+        "Lo siento, el domingo por la tarde me queda mal. ¿Lo dejamos para otro día?",
+        "Perdón, el domingo por la tarde me queda mal. ¿Lo dejamos para otro día?",
+        "Lo siento, el domingo por la tarde me queda mal. ¿Lo pasamos para otro día?",
+        "Perdón, el domingo en la tarde me queda mal. ¿Lo pasamos para otro día?",
+        "Perdón, el domingo por la tarde me queda mal. ¿Lo pasamos para otro día?",
+        "Disculpa, el domingo en la tarde me queda mal. ¿Lo dejamos para otro día?",
+        "Disculpa, el domingo por la tarde me queda mal. ¿Lo dejamos para otro día?",
+        "Disculpa, el domingo en la tarde me queda mal. ¿Lo pasamos para otro día?",
+        "Disculpa, el domingo por la tarde me queda mal. ¿Lo pasamos para otro día?",
+        "Disculpe, el domingo en la tarde me queda mal. ¿Lo dejamos para otro día?",
+        "Disculpe, el domingo en la tarde me queda mal. ¿Lo pasamos para otro día?",
+        "Disculpe, el domingo por la tarde me queda mal. ¿Lo dejamos para otro día?",
+        "Disculpe, el domingo por la tarde me queda mal. ¿Lo pasamos para otro día?"
+      ],
+      "hint": "Attenua con lo siento, disculpa o disculpe, di' che el domingo en la tarde me queda mal e proponi di rimandare con ¿lo dejamos...?",
+      "explain": "Lo siento addolcisce il rifiuto. El domingo en la tarde me queda mal dice che l'orario non va bene. ¿Lo dejamos para otro día? propone di rimandare. È naturale anche dire ¿Lo pasamos para otro día?"
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Confrontare e rifiutare i piani",
+      "body": "Per confrontare i piani, usa orario, prezzo e preferenza: la obra es a las cinco y la entrada es más barata; la función de las nueve es más tarde. Per rifiutare con gentilezza, ringrazia, spiega con me queda mal e proponi: ¿Lo pasamos para el domingo? Otra vez será."
+    },
+    {
+      "id": "s08",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Lina",
+          "target": "Hola, Mauricio. Confirmado: la obra de teatro es el domingo a las cinco. ¿Te queda bien?",
+          "pt": "Ciao, Mauricio. Confermato: lo spettacolo teatrale è domenica alle cinque. Ti va bene?"
+        },
+        {
+          "speaker": "Mauricio",
+          "target": "Sí, me queda bien. ¿Cuánto cuesta la entrada?",
+          "pt": "Sì, mi va bene. Quanto costa il biglietto?"
+        },
+        {
+          "speaker": "Lina",
+          "target": "Veinticinco mil pesos. Yo compro las boletas en línea y te mando la confirmación por escrito.",
+          "pt": "Venticinquemila pesos. Compro i biglietti online e invio la conferma per iscritto."
+        },
+        {
+          "speaker": "Mauricio",
+          "target": "Perfecto. Otra vez será el vallenato.",
+          "pt": "Perfetto. Il vallenato resta per la prossima volta."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "type": "listen",
+      "target": "Confirmado: la obra de teatro es el domingo a las cinco en el teatro del centro. La entrada cuesta veinticinco mil pesos y Lina compra las boletas en línea. El concierto de vallenato queda para otra vez.",
+      "prompt": "Che cosa è stato confermato e qual è il prezzo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lo spettacolo teatrale domenica alle cinque, al teatro del centro, per venticinquemila; il vallenato resta per un'altra volta"
+        },
+        {
+          "id": "b",
+          "text": "Il concerto di vallenato domenica alle cinque, in centro, per venticinquemila; lo spettacolo resta per un'altra volta"
+        },
+        {
+          "id": "c",
+          "text": "Lo spettacolo teatrale sabato alle cinque, al teatro del centro, per quarantamila"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ascolta il programma confermato, il giorno e l'ora, il luogo e il prezzo.",
+      "explain": "Lo spettacolo teatrale è domenica alle cinque, al teatro del centro, per venticinquemila pesos. Il vallenato resta per un'altra volta. L'opzione B scambia i programmi, e la C scambia il giorno e il prezzo."
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Lina vuole confermare per iscritto il programma di domenica. Quale messaggio è corretto e completo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La obra de teatro es el sábado a las cinco y la entrada cuesta veinticinco mil pesos."
+        },
+        {
+          "id": "b",
+          "text": "El concierto de vallenato es el domingo a las ocho y la boleta cuesta cuarenta mil pesos."
+        },
+        {
+          "id": "c",
+          "text": "La obra de teatro es el domingo a las cinco y la entrada cuesta veinticinco mil pesos."
+        }
+      ],
+      "answerId": "c",
+      "hint": "Controlla il programma scelto, il giorno, l'ora e il prezzo.",
+      "explain": "Lo spettacolo teatrale è rimasto per domenica alle cinque e il biglietto costa venticinquemila pesos. L'opzione A scambia il giorno, e la B mantiene il concerto di vallenato, che è rimasto per un'altra volta."
+    },
+    {
+      "id": "s11",
+      "type": "speak",
+      "target": "Gracias por la invitación al concierto, pero el viernes me queda mal. ¿Lo pasamos para el domingo? Me queda bien la obra de teatro a las cinco. Otra vez será el vallenato.",
+      "pt": "Grazie per l'invito allo show, ma venerdì non mi va bene. Lo spostiamo a domenica? Lo spettacolo teatrale delle cinque mi va bene. Il vallenato resta per la prossima volta.",
+      "hint": "Ringrazia, rifiuta venerdì con gentilezza, proponi domenica e conferma lo spettacolo alle cinque.",
+      "explain": "Gracias por la invitación... el viernes me queda mal rifiuta con gentilezza; ¿Lo pasamos para el domingo? propone il nuovo giorno; me queda bien la obra de teatro a las cinco conferma il programma; otra vez será el vallenato chiude bene."
+    }
+  ]
+}

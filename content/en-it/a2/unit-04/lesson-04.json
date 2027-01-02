@@ -1,0 +1,331 @@
+{
+  "id": "en-it-a2-u04-l04",
+  "unitId": "en-it-a2-u04",
+  "order": 4,
+  "title": "Ripasso: la sostituzione della caffettiera",
+  "goal": "Gestire una sostituzione in negozio, spiegando il difetto, verificando la politica e concordando il pagamento della differenza, ripassando acquisti e scadenze.",
+  "minutes": 7,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-it-defective",
+      "target": "defective",
+      "pt": "difettoso, con un difetto",
+      "example": "I bought this jacket yesterday, and it's defective.",
+      "examplePt": "Ho comprato questa giacca ieri e ha un difetto."
+    },
+    {
+      "id": "en-it-exchange",
+      "target": "exchange",
+      "pt": "cambiare, cambio",
+      "example": "Can I exchange this jacket?",
+      "examplePt": "Posso cambiare questa giacca?"
+    },
+    {
+      "id": "en-it-zipper",
+      "target": "zipper",
+      "pt": "cerniera",
+      "example": "Please check the zipper.",
+      "examplePt": "Per favore, controlla la cerniera."
+    },
+    {
+      "id": "en-it-return-policy",
+      "target": "return policy",
+      "pt": "politica di reso",
+      "example": "Our return policy is 30 days.",
+      "examplePt": "La nostra politica di reso è di 30 giorni."
+    },
+    {
+      "id": "en-it-within-30-days",
+      "target": "within 30 days",
+      "pt": "entro 30 giorni",
+      "example": "You can return the item within 30 days.",
+      "examplePt": "Puoi restituire l'articolo entro 30 giorni."
+    },
+    {
+      "id": "en-it-store-credit",
+      "target": "store credit",
+      "pt": "credito in negozio",
+      "example": "After 30 days, we offer store credit only.",
+      "examplePt": "Dopo 30 giorni, offriamo solo credito in negozio."
+    },
+    {
+      "id": "en-it-price-difference",
+      "target": "price difference",
+      "pt": "differenza di prezzo",
+      "example": "There is a price difference of twelve dollars.",
+      "examplePt": "C'è una differenza di prezzo di dodici dollari."
+    },
+    {
+      "id": "en-it-pay-the-difference",
+      "target": "pay the difference",
+      "pt": "pagare la differenza",
+      "example": "You can pay the difference here.",
+      "examplePt": "Puoi pagare la differenza qui."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Priya",
+          "target": "Hi, how can I help you?",
+          "pt": "Ciao, come posso aiutarti?"
+        },
+        {
+          "speaker": "Leo",
+          "target": "I bought this coffee maker ten days ago, and it's defective. It stops working after five minutes.",
+          "pt": "Ho comprato questa caffettiera dieci giorni fa e ha un difetto. Smette di funzionare dopo cinque minuti."
+        },
+        {
+          "speaker": "Priya",
+          "target": "I'm sorry. Do you have the receipt?",
+          "pt": "Mi dispiace. Hai lo scontrino?"
+        },
+        {
+          "speaker": "Leo",
+          "target": "Yes, here it is. Can I exchange it for another model?",
+          "pt": "Sì, eccolo. Posso sostituirla con un altro modello?"
+        },
+        {
+          "speaker": "Priya",
+          "target": "Yes. Our return policy is 30 days, so you can exchange it. The other model costs fifteen dollars more.",
+          "pt": "Sì. La nostra politica di reso è di 30 giorni, quindi puoi sostituirla. L'altro modello costa US$ 15 in più."
+        },
+        {
+          "speaker": "Leo",
+          "target": "So there is a price difference of fifteen dollars? That's fine. I'll pay the difference.",
+          "pt": "Quindi c'è una differenza di prezzo di US$ 15? Va bene. Pago io la differenza."
+        },
+        {
+          "speaker": "Priya",
+          "target": "Great. Here is your new coffee maker.",
+          "pt": "Perfetto. Ecco la tua nuova caffettiera."
+        },
+        {
+          "speaker": "Leo",
+          "target": "Thank you!",
+          "pt": "Grazie!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Hi, this is Leo. I bought a coffee maker ten days ago, and it's defective. I have the receipt, and I'd like to exchange it for a new model. There is a price difference of fifteen dollars, and I can pay the difference today.",
+      "prompt": "Cosa vuole Leo e qual è l'importo della differenza?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sostituire la caffettiera con un modello nuovo e pagare US$ 15 di differenza."
+        },
+        {
+          "id": "b",
+          "text": "Restituire la caffettiera e ricevere US$ 15 in contanti."
+        },
+        {
+          "id": "c",
+          "text": "Sostituire la caffettiera con credito in negozio e pagare US$ 50 di differenza."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ascolta il motivo, la richiesta e l'importo in dollari.",
+      "explain": "“Exchange it for a new model” è la richiesta; “price difference of $15” è l'importo che pagherà. Non chiede un rimborso né credito in negozio."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Completa la regola per ricevere un rimborso in contanti: “You can return the item ___ 30 days with the receipt.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "after"
+        },
+        {
+          "id": "b",
+          "text": "during"
+        },
+        {
+          "id": "c",
+          "text": "within"
+        }
+      ],
+      "answerId": "c",
+      "hint": "La frase parla del termine massimo di 30 giorni.",
+      "explain": "“Within 30 days” significa entro 30 giorni. “After 30 days” indica dopo il termine, e “during 30 days” non si usa per questo limite."
+    },
+    {
+      "id": "s04",
+      "type": "choose",
+      "prompt": "Il nuovo modello costa US$ 15 in più. Cosa deve fare il cliente?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Chiedere credito in negozio e non pagare nulla."
+        },
+        {
+          "id": "b",
+          "text": "Pagare la differenza di prezzo."
+        },
+        {
+          "id": "c",
+          "text": "Restituire il prodotto senza scontrino."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Se il nuovo modello costa di più, cosa resta da saldare?",
+      "explain": "“Pay the price difference” significa pagare la differenza tra i prezzi. Non è credito in negozio, e lo scontrino è necessario per la sostituzione."
+    },
+    {
+      "id": "s05",
+      "type": "order",
+      "pt": "Vorrei sostituire questo articolo con uno nuovo.",
+      "tokens": [
+        "new",
+        "i'd",
+        "item",
+        "for",
+        "exchange",
+        "this",
+        "like",
+        "to",
+        "one",
+        "a"
+      ],
+      "answers": [
+        [
+          "i'd",
+          "like",
+          "to",
+          "exchange",
+          "this",
+          "item",
+          "for",
+          "a",
+          "new",
+          "one"
+        ]
+      ],
+      "hint": "Inizia con la richiesta cortese e indica con quale articolo vuoi sostituirlo.",
+      "explain": "L'ordine è “I'd like to exchange this item for a new one”. Il verbo “exchange” viene prima dell'articolo vecchio, e “for a new one” indica quello nuovo."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "La politica di reso è di 30 giorni.",
+      "tokens": [
+        "30",
+        "policy",
+        "is",
+        "return",
+        "days",
+        "the"
+      ],
+      "answers": [
+        [
+          "the",
+          "return",
+          "policy",
+          "is",
+          "30",
+          "days"
+        ]
+      ],
+      "hint": "Inizia dal soggetto della frase e termina con il numero di giorni.",
+      "explain": "L'ordine è “The return policy is 30 days”. Il termine viene dopo “is”."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Il prodotto ha un difetto, quindi voglio sostituirlo.",
+      "accepted": [
+        "The product is defective, so I want to exchange it.",
+        "The item is defective, so I want to exchange it.",
+        "The product is defective, so I'd like to exchange it.",
+        "The item is defective, so I'd like to exchange it.",
+        "The product is defective, so I want to exchange it for a new one.",
+        "The item is defective, so I want to exchange it for a new one.",
+        "The product is defective, so I would like to exchange it.",
+        "The item is defective, so I would like to exchange it.",
+        "The product is faulty, so I want to exchange it.",
+        "The item is faulty, so I want to exchange it.",
+        "The product is faulty, so I'd like to exchange it.",
+        "The item is faulty, so I'd like to exchange it."
+      ],
+      "hint": "Indica qual è il difetto e qual è la richiesta di sostituzione.",
+      "explain": "“Defective” significa con un difetto; “so” collega il motivo alla richiesta. “Exchange it” significa sostituirlo."
+    },
+    {
+      "id": "s08",
+      "type": "type",
+      "pt": "Hai la prova d'acquisto?",
+      "accepted": [
+        "Do you have the proof of purchase?",
+        "Do you have proof of purchase?",
+        "Do you have your proof of purchase?",
+        "Do you have the receipt?",
+        "Do you have a receipt?",
+        "Do you have your receipt?",
+        "Have you got proof of purchase?",
+        "Have you got your proof of purchase?",
+        "Have you got the receipt?",
+        "Have you got a receipt?",
+        "Have you got your receipt?"
+      ],
+      "hint": "Chiedi se la persona ha il documento che dimostra che ha comprato il prodotto.",
+      "explain": "“Proof of purchase” è la prova d'acquisto; va bene anche lo scontrino: “Do you have the receipt?”."
+    },
+    {
+      "id": "s09",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "defective",
+          "pt": "con un difetto"
+        },
+        {
+          "target": "zipper",
+          "pt": "cerniera"
+        },
+        {
+          "target": "return policy",
+          "pt": "politica di reso"
+        },
+        {
+          "target": "store credit",
+          "pt": "credito in negozio"
+        },
+        {
+          "target": "price difference",
+          "pt": "differenza di prezzo"
+        }
+      ],
+      "hint": "Collega ogni termine alla sua funzione nella sostituzione.",
+      "explain": "Questi termini compaiono quando si spiega il difetto, si verifica la politica e si concorda la sostituzione."
+    },
+    {
+      "id": "s10",
+      "type": "speak",
+      "target": "I bought this coffee maker ten days ago, and it's defective. Can I exchange it for a new one? I'll pay the price difference.",
+      "pt": "Ho comprato questa caffettiera dieci giorni fa e ha un difetto. Posso sostituirla con una nuova? Pago io la differenza di prezzo.",
+      "hint": "Racconta quando l'hai comprata, il difetto, chiedi la sostituzione e parla della differenza.",
+      "explain": "Presenti il problema, chiedi la sostituzione e confermi che paghi la differenza."
+    },
+    {
+      "id": "s11",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Una richiesta di sostituzione completa",
+      "body": "Per sostituire un prodotto: indica il difetto (“It's defective”), mostra lo scontrino e chiedi “Can I exchange it for a new one?”. Se il negozio lo chiede, usa “within 30 days” e “original packaging”. Se il nuovo costa di più, offri “pay the price difference”."
+    },
+    {
+      "id": "s12",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Suoni della sostituzione",
+      "body": "Ripeti “defective”, “exchange”, “zipper” e “receipt”. L'accento cade su “fec” (di-FÈK-tiv), su “change” (eks-CÈINDG) e su “zip” (ZÌ-per). In “receipt”, la “p” è muta: ri-SÌT."
+    }
+  ]
+}

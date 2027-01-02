@@ -1,0 +1,301 @@
+{
+  "id": "pt-it-a1-u01-l04",
+  "unitId": "pt-it-a1-u01",
+  "order": 4,
+  "title": "Ripasso · Visita di colleghi",
+  "goal": "Ricevi visite e presenta la tua famiglia e la tua casa.",
+  "minutes": 4,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "pt-it-v092",
+      "target": "Minha mãe",
+      "pt": "Mia mamma",
+      "example": "Minha mãe põe a mesa.",
+      "examplePt": "Mia mamma apparecchia la tavola."
+    },
+    {
+      "id": "pt-it-v093",
+      "target": "Meu pai",
+      "pt": "Mio papà",
+      "example": "Meu pai trabalha no escritório.",
+      "examplePt": "Mio papà lavora in ufficio."
+    },
+    {
+      "id": "pt-it-v095",
+      "target": "Meus irmãos",
+      "pt": "I miei fratelli",
+      "example": "Meus irmãos moram em Belo Horizonte.",
+      "examplePt": "I miei fratelli vivono a Belo Horizonte."
+    },
+    {
+      "id": "pt-it-v098",
+      "target": "A gente",
+      "pt": "Noi (informale)",
+      "example": "A gente põe a mesa.",
+      "examplePt": "Noi apparecchiamo la tavola."
+    },
+    {
+      "id": "pt-it-v099",
+      "target": "Põe a mesa",
+      "pt": "Apparecchia la tavola",
+      "example": "Minha mãe põe a mesa.",
+      "examplePt": "Mia mamma apparecchia la tavola."
+    },
+    {
+      "id": "pt-it-v100",
+      "target": "Ele é alto",
+      "pt": "Lui è alto",
+      "example": "Meu irmão é alto.",
+      "examplePt": "Mio fratello è alto."
+    },
+    {
+      "id": "pt-it-v104",
+      "target": "Usa óculos",
+      "pt": "Porta gli occhiali",
+      "example": "Meu pai usa óculos no escritório.",
+      "examplePt": "Mio papà porta gli occhiali in ufficio."
+    },
+    {
+      "id": "pt-it-v112",
+      "target": "O vaso de flores",
+      "pt": "Il vaso da fiori",
+      "example": "O vaso de flores está na sala.",
+      "examplePt": "Il vaso da fiori è nel soggiorno."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Lívia",
+          "target": "Mateo, a chave está na mesa?",
+          "pt": "Mateo, la chiave è sul tavolo?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Não. A chave está na sala.",
+          "pt": "No. La chiave è in soggiorno."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "E o copo?",
+          "pt": "E il bicchiere?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "O copo está na cozinha. E o vaso de flores está na sala.",
+          "pt": "Il bicchiere è in cucina. E il vaso da fiori è in soggiorno."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Sua mãe põe a mesa?",
+          "pt": "Tua mamma apparecchia la tavola?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "Minha mãe está na cozinha. Meu pai e meus irmãos põem a mesa.",
+          "pt": "Mia mamma è in cucina. Mio papà e i miei fratelli apparecchiano la tavola."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "E a gente?",
+          "pt": "E noi?"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "A gente põe a mesa também.",
+          "pt": "Anche noi apparecchiamo la tavola."
+        },
+        {
+          "speaker": "Lívia",
+          "target": "Tudo bem. Obrigada, Mateo!",
+          "pt": "Va bene. Grazie, Mateo!"
+        },
+        {
+          "speaker": "Mateo",
+          "target": "De nada!",
+          "pt": "Di niente!"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "listen",
+      "target": "Meu pai é alto e usa óculos.",
+      "prompt": "Com'è il papà?",
+      "options": [
+        {
+          "id": "a",
+          "text": "È basso e porta gli occhiali"
+        },
+        {
+          "id": "b",
+          "text": "È alto e porta una maglietta blu"
+        },
+        {
+          "id": "c",
+          "text": "È alto e porta gli occhiali"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Ascolta l'aggettivo e l'accessorio che menziona.",
+      "explain": "«Alto» significa alto e «óculos» significa occhiali."
+    },
+    {
+      "id": "s03",
+      "type": "choose",
+      "prompt": "Vuoi dell'acqua in un bicchiere, non nel vaso da fiori. Cosa chiedi?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Um copo, por favor."
+        },
+        {
+          "id": "b",
+          "text": "Um vaso, por favor."
+        },
+        {
+          "id": "c",
+          "text": "O vaso de flores, por favor."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ricorda la differenza tra «copo» e «vaso».",
+      "explain": "«Copo» è il bicchiere per bere; «vaso» è il vaso da fiori."
+    },
+    {
+      "id": "s04",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "Minha mãe",
+          "pt": "Mia mamma"
+        },
+        {
+          "target": "Meu pai",
+          "pt": "Mio papà"
+        },
+        {
+          "target": "Põe a mesa",
+          "pt": "Apparecchia la tavola"
+        },
+        {
+          "target": "Usa óculos",
+          "pt": "Porta gli occhiali"
+        },
+        {
+          "target": "O vaso de flores",
+          "pt": "Il vaso da fiori"
+        }
+      ],
+      "hint": "Abbina ogni espressione al suo significato.",
+      "explain": "«Põe a mesa» significa apparecchia la tavola e «usa óculos» significa porta gli occhiali."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "O vaso de flores",
+      "pt": "Il vaso da fiori",
+      "note": "Ricorda: «copo» è il bicchiere per bere e «vaso» è il vaso da fiori o il vaso decorativo."
+    },
+    {
+      "id": "s06",
+      "type": "order",
+      "pt": "Mia mamma apparecchia la tavola.",
+      "tokens": [
+        "põe",
+        "mãe",
+        "Minha",
+        "a",
+        "mesa"
+      ],
+      "answers": [
+        [
+          "Minha",
+          "mãe",
+          "põe",
+          "a",
+          "mesa"
+        ]
+      ],
+      "hint": "Inizia dalla persona e termina con «a mesa».",
+      "explain": "«Minha mãe» significa mia mamma; «põe a mesa» significa apparecchia la tavola."
+    },
+    {
+      "id": "s07",
+      "type": "type",
+      "pt": "Scrivi in portoghese: «Mia sorella è bassa».",
+      "accepted": [
+        "Minha irmã é baixa.",
+        "A minha irmã é baixa.",
+        "Minha irmã é baixinha.",
+        "A minha irmã é baixinha."
+      ],
+      "hint": "Usa il possessivo femminile e l'aggettivo femminile.",
+      "explain": "«Minha irmã» significa mia sorella; «baixa» significa bassa."
+    },
+    {
+      "id": "s08",
+      "type": "choose",
+      "prompt": "Tua nonna apparecchia la tavola. Come lo dici?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Meu avô põe a mesa."
+        },
+        {
+          "id": "b",
+          "text": "Minha avó põe a mesa."
+        },
+        {
+          "id": "c",
+          "text": "Minha irmã põe a mesa."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Ricorda come cambia la o aperta e chiusa in «avó» e «avô».",
+      "explain": "«Avó» significa nonna; «avô» significa nonno."
+    },
+    {
+      "id": "s09",
+      "type": "speak",
+      "target": "A gente põe a mesa.",
+      "pt": "Noi apparecchiamo la tavola.",
+      "hint": "In «a gente põe», il verbo va alla 3ª persona singolare; la «õe» di «põe» è nasale.",
+      "explain": "«A gente» equivale a noi, ma con il verbo al singolare."
+    },
+    {
+      "id": "s10",
+      "type": "tip",
+      "kind": "falso-cognato",
+      "title": "Ripasso di casa e famiglia",
+      "body": "«Avó» ha la o aperta e «avô» la o chiusa. In «chave», la ch suona come la sc di «scienza». «Copo» è il bicchiere per bere e «vaso» è il vaso da fiori. In «usa», la s tra vocali si pronuncia sonora (zzz)."
+    },
+    {
+      "id": "s11",
+      "type": "listen",
+      "target": "O copo está na cozinha.",
+      "prompt": "Dov'è il bicchiere?",
+      "options": [
+        {
+          "id": "a",
+          "text": "In soggiorno"
+        },
+        {
+          "id": "b",
+          "text": "In bagno"
+        },
+        {
+          "id": "c",
+          "text": "In cucina"
+        }
+      ],
+      "answerId": "c",
+      "hint": "Ascolta il luogo che compare alla fine.",
+      "explain": "«Na cozinha» significa in cucina."
+    }
+  ]
+}

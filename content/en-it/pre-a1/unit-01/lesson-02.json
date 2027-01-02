@@ -1,0 +1,232 @@
+{
+  "id": "en-it-pre-a1-u01-l02",
+  "unitId": "en-it-pre-a1-u01",
+  "order": 2,
+  "title": "Come ti chiami?",
+  "goal": "Dire e chiedere il nome.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-it-my-name-is",
+      "target": "my name is",
+      "pt": "mi chiamo",
+      "example": "My name is Rita.",
+      "examplePt": "Mi chiamo Rita."
+    },
+    {
+      "id": "en-it-i-am",
+      "target": "I'm",
+      "pt": "io sono, io sto",
+      "example": "Hi, I'm Omar.",
+      "examplePt": "Ciao, sono Omar."
+    },
+    {
+      "id": "en-it-whats-your-name",
+      "target": "what's your name?",
+      "pt": "come ti chiami?",
+      "example": "Hello! What's your name?",
+      "examplePt": "Ciao! Come ti chiami?"
+    },
+    {
+      "id": "en-it-nice-to-meet-you",
+      "target": "nice to meet you",
+      "pt": "piacere di conoscerti",
+      "example": "Nice to meet you, Nina.",
+      "examplePt": "Piacere di conoscerti, Nina."
+    },
+    {
+      "id": "en-it-and",
+      "target": "and",
+      "pt": "e",
+      "example": "Nina and Omar",
+      "examplePt": "Nina e Omar"
+    },
+    {
+      "id": "en-it-you",
+      "target": "you",
+      "pt": "tu",
+      "example": "And you?",
+      "examplePt": "E tu?"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "My name is Rita.",
+      "pt": "Mi chiamo Rita."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "I'm Rita.",
+      "pt": "Sono Rita.",
+      "note": "“I'm” è la forma contratta di “I am”. La “I” è sempre maiuscola."
+    },
+    {
+      "id": "s03",
+      "type": "tip",
+      "kind": "gramatica",
+      "title": "Non dimenticare la “I”",
+      "body": "In italiano si può dire solo “Sono Rita”. In inglese il soggetto deve comparire: “I'm Rita”."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "What's your name?",
+      "pt": "Come ti chiami?",
+      "note": "“Your” significa “tuo” o “tua”."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "Rita and Paulo",
+      "pt": "Rita e Paulo"
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "And you?",
+      "pt": "E tu?",
+      "note": "Restituisce la domanda senza ripetere l'intera frase."
+    },
+    {
+      "id": "s07",
+      "type": "teach",
+      "target": "Nice to meet you.",
+      "pt": "Piacere di conoscerti.",
+      "note": "Si usa quando due persone si sono appena conosciute."
+    },
+    {
+      "id": "s08",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "Fermati sulla consonante",
+      "body": "In “nice”, “meet” e “name” non c'è una “i” finale. Pronuncia “meet” fermandoti sulla t, senza farlo diventare “miti”."
+    },
+    {
+      "id": "s09",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Nina",
+          "target": "Hello! I'm Nina. What's your name?",
+          "pt": "Ciao! Sono Nina. Come ti chiami?"
+        },
+        {
+          "speaker": "Omar",
+          "target": "Hi! My name is Omar.",
+          "pt": "Ciao! Mi chiamo Omar."
+        },
+        {
+          "speaker": "Nina",
+          "target": "Nice to meet you, Omar.",
+          "pt": "Piacere di conoscerti, Omar."
+        },
+        {
+          "speaker": "Omar",
+          "target": "Nice to meet you, Nina.",
+          "pt": "Piacere di conoscerti, Nina."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "type": "choose",
+      "prompt": "Un nuovo collega dice: “Hi, I'm Lucas.” Come rispondi educatamente?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nice to meet you, Lucas."
+        },
+        {
+          "id": "b",
+          "text": "Goodbye, Lucas."
+        },
+        {
+          "id": "c",
+          "text": "My name is Lucas."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Vi siete appena conosciuti.",
+      "explain": "“Nice to meet you” è la risposta educata a una presentazione. Le altre si congedano o dicono che il tuo nome è Lucas."
+    },
+    {
+      "id": "s11",
+      "type": "listen",
+      "target": "What's your name?",
+      "prompt": "Che cosa ha chiesto la persona?",
+      "options": [
+        {
+          "id": "a",
+          "text": "E tu?"
+        },
+        {
+          "id": "b",
+          "text": "Come ti chiami?"
+        },
+        {
+          "id": "c",
+          "text": "Piacere di conoscerti."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Pensa a ciò che la persona vuole sapere o raccontare.",
+      "explain": "“What's your name?” chiede il nome di qualcuno."
+    },
+    {
+      "id": "s12",
+      "type": "order",
+      "pt": "Ciao, mi chiamo Carla.",
+      "tokens": [
+        "name",
+        "hi",
+        "is",
+        "Carla",
+        "my"
+      ],
+      "answers": [
+        [
+          "hi",
+          "my",
+          "name",
+          "is",
+          "Carla"
+        ]
+      ],
+      "hint": "Quale parte della frase serve per salutare?",
+      "explain": "L'ordine è “my name is” e poi il nome."
+    },
+    {
+      "id": "s13",
+      "type": "type",
+      "pt": "Sono Pedro. E tu?",
+      "accepted": [
+        "I'm Pedro. And you?",
+        "I am Pedro. And you?",
+        "My name is Pedro. And you?",
+        "My name's Pedro. And you?",
+        "I'm Pedro. What about you?",
+        "I'm Pedro. How about you?",
+        "I am Pedro. What about you?",
+        "I am Pedro. How about you?",
+        "My name is Pedro. What about you?",
+        "My name is Pedro. How about you?",
+        "My name's Pedro. What about you?",
+        "My name's Pedro. How about you?"
+      ],
+      "hint": "Sono due frasi brevi. Non omettere il soggetto.",
+      "explain": "“I'm Pedro” ti presenta e “And you?” restituisce la domanda."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "Nice to meet you.",
+      "pt": "Piacere di conoscerti.",
+      "hint": "Non mettere una “i” dopo “nice” né dopo “meet”.",
+      "explain": "La frase viene quasi tutta di seguito, come un unico blocco."
+    }
+  ]
+}

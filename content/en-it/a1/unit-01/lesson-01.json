@@ -1,0 +1,261 @@
+{
+  "id": "en-it-a1-u01-l01",
+  "unitId": "en-it-a1-u01",
+  "order": 1,
+  "title": "Di mattina",
+  "goal": "Raccontare l'inizio della tua giornata.",
+  "minutes": 5,
+  "review": "ai-reviewed",
+  "vocabulary": [
+    {
+      "id": "en-it-wake-up",
+      "target": "wake up",
+      "pt": "svegliarsi",
+      "example": "I wake up and get up.",
+      "examplePt": "Io mi sveglio e mi alzo."
+    },
+    {
+      "id": "en-it-get-up",
+      "target": "get up",
+      "pt": "alzarsi (dal letto)",
+      "example": "I get up and take a shower.",
+      "examplePt": "Io mi alzo e faccio la doccia."
+    },
+    {
+      "id": "en-it-take-a-shower",
+      "target": "take a shower",
+      "pt": "fare la doccia",
+      "example": "I take a shower at home.",
+      "examplePt": "Io faccio la doccia a casa."
+    },
+    {
+      "id": "en-it-have-breakfast",
+      "target": "have breakfast",
+      "pt": "fare colazione",
+      "example": "I have breakfast at home.",
+      "examplePt": "Io faccio colazione a casa."
+    },
+    {
+      "id": "en-it-go-to-work",
+      "target": "go to work",
+      "pt": "andare al lavoro",
+      "example": "I have breakfast and go to work.",
+      "examplePt": "Io faccio colazione e vado al lavoro."
+    },
+    {
+      "id": "en-it-every-day",
+      "target": "every day",
+      "pt": "tutti i giorni",
+      "example": "I work every day.",
+      "examplePt": "Io lavoro tutti i giorni."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s01",
+      "type": "teach",
+      "target": "I wake up.",
+      "pt": "Io mi sveglio.",
+      "note": "“Wake up” significa svegliarsi, aprire gli occhi."
+    },
+    {
+      "id": "s02",
+      "type": "teach",
+      "target": "I get up.",
+      "pt": "Io mi alzo.",
+      "note": "“Get up” significa uscire dal letto. In inglese qui non si usa “me”."
+    },
+    {
+      "id": "s03",
+      "type": "teach",
+      "target": "I take a shower.",
+      "pt": "Io faccio la doccia."
+    },
+    {
+      "id": "s04",
+      "type": "teach",
+      "target": "I have breakfast.",
+      "pt": "Io faccio colazione.",
+      "note": "Per i pasti, l'italiano “prendere” diventa “have”, e non “take”."
+    },
+    {
+      "id": "s05",
+      "type": "teach",
+      "target": "I go to work.",
+      "pt": "Io vado al lavoro."
+    },
+    {
+      "id": "s06",
+      "type": "teach",
+      "target": "You work every day.",
+      "pt": "Tu lavori tutti i giorni.",
+      "note": "Con “I” e “you”, il verbo resta uguale: “I work”, “you work”."
+    },
+    {
+      "id": "s07",
+      "type": "tip",
+      "kind": "pronuncia",
+      "title": "La k finale",
+      "body": "In “wake” e “take”, la “e” finale è muta. La parola finisce con un “k” secco, senza una “i” dopo: non si pronuncia “uèichi” né “tèichi”."
+    },
+    {
+      "id": "s08",
+      "type": "dialogue",
+      "lines": [
+        {
+          "speaker": "Bianca",
+          "target": "Good morning, Rafa! Are you tired?",
+          "pt": "Buongiorno, Rafa! Sei stanco?"
+        },
+        {
+          "speaker": "Rafa",
+          "target": "Yes, I am. I wake up and go to work. I have breakfast here.",
+          "pt": "Sì, lo sono. Mi sveglio e vado al lavoro. Faccio colazione qui."
+        },
+        {
+          "speaker": "Bianca",
+          "target": "Every day?",
+          "pt": "Tutti i giorni?"
+        },
+        {
+          "speaker": "Rafa",
+          "target": "Yes, every day. And you?",
+          "pt": "Sì, tutti i giorni. E tu?"
+        },
+        {
+          "speaker": "Bianca",
+          "target": "I get up, take a shower and have breakfast at home. I'm not tired!",
+          "pt": "Mi alzo, faccio la doccia e faccio colazione a casa. Non sono stanca!"
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "type": "choose",
+      "prompt": "Ogni giorno, quando la sveglia suona, apri gli occhi, ma resti a letto. Come descrivi questo momento della routine?",
+      "options": [
+        {
+          "id": "a",
+          "text": "I get up."
+        },
+        {
+          "id": "b",
+          "text": "I wake up."
+        },
+        {
+          "id": "c",
+          "text": "I go to work."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Pensa all'ordine delle azioni di una mattina.",
+      "explain": "“Wake up” significa svegliarsi. “Get up” significa uscire dal letto."
+    },
+    {
+      "id": "s10",
+      "type": "listen",
+      "target": "I take a shower.",
+      "prompt": "Che cosa ha detto la persona?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Io faccio colazione."
+        },
+        {
+          "id": "b",
+          "text": "Io faccio la doccia."
+        },
+        {
+          "id": "c",
+          "text": "Io vado al lavoro."
+        }
+      ],
+      "answerId": "b",
+      "hint": "Fai attenzione all'ultima parola.",
+      "explain": "“Take a shower” significa fare la doccia."
+    },
+    {
+      "id": "s11",
+      "type": "order",
+      "pt": "Io faccio colazione tutti i giorni.",
+      "tokens": [
+        "every",
+        "have",
+        "I",
+        "day",
+        "breakfast"
+      ],
+      "answers": [
+        [
+          "I",
+          "have",
+          "breakfast",
+          "every",
+          "day"
+        ],
+        [
+          "every",
+          "day",
+          "I",
+          "have",
+          "breakfast"
+        ]
+      ],
+      "hint": "Di' chi fa e che cosa fa. La frequenza va in uno dei due estremi della frase.",
+      "explain": "“Every day” di solito va alla fine, ma può anche aprire la frase."
+    },
+    {
+      "id": "s12",
+      "type": "type",
+      "pt": "Io mi sveglio e mi alzo.",
+      "accepted": [
+        "I wake up and get up.",
+        "I wake up and I get up.",
+        "I wake up and then get up.",
+        "I wake up and then I get up.",
+        "I wake and get up.",
+        "I wake and I get up.",
+        "I wake and then get up.",
+        "I wake and then I get up."
+      ],
+      "hint": "Sono due azioni collegate da “e”. Nella forma che hai imparato, entrambe finiscono con “up”.",
+      "explain": "“Wake up” significa svegliarsi e “get up” significa alzarsi. L'“I” all'inizio può valere per tutti e due i verbi."
+    },
+    {
+      "id": "s13",
+      "type": "match",
+      "pairs": [
+        {
+          "target": "wake up",
+          "pt": "svegliarsi"
+        },
+        {
+          "target": "get up",
+          "pt": "alzarsi"
+        },
+        {
+          "target": "take a shower",
+          "pt": "fare la doccia"
+        },
+        {
+          "target": "have breakfast",
+          "pt": "fare colazione"
+        },
+        {
+          "target": "go to work",
+          "pt": "andare al lavoro"
+        }
+      ],
+      "hint": "Inizia dalle espressioni che contengono un pasto o il lavoro.",
+      "explain": "Questa è una mattina qualunque, dal risveglio all'uscita per andare al lavoro."
+    },
+    {
+      "id": "s14",
+      "type": "speak",
+      "target": "I wake up and take a shower.",
+      "pt": "Io mi sveglio e faccio la doccia.",
+      "hint": "Finisci “wake” e “take” con il suono “k”, senza una “i” dopo.",
+      "explain": "Collegare due azioni con “and” rende il racconto più naturale."
+    }
+  ]
+}
